@@ -7,8 +7,9 @@ and `AsyncThrowingPublisher`, each with its initializer, its `makeAsyncIterator(
 and its nested `Iterator` with `next()` (PROMPT.md §7.6 step 2). Every statement under "Documented
 behavior" is an own-words summary of the cited page; nothing is quoted. "Unspecified" marks what
 the pages do not say; each such item states the inputs that make the open answers differ and the
-value that tells them apart. Only the section "Ended the process" rests on an observation (the
-oracle run of 2026-11-29, cycle 38); every other statement was written before the oracle ran.
+value that tells them apart. The sections "Answers of the oracle run" and "Ended the process" rest
+on the oracle run of 2026-11-29 (cycle 38); the items under "Unspecified" are the questions as they
+were put before that run, and their answers are in "Answers of the oracle run".
 
 The pages say very little: that the elements of the publisher arrive through `for await`, that
 the sequence ends when the publisher finishes, and that a failure is thrown. When the upstream is
@@ -131,9 +132,9 @@ To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that fi
   Both are taken for slips of wording; no behavior is read from them.
 - Declared in `Sources/Combine/AsyncPublisher.swift` and
   `Sources/Combine/AsyncThrowingPublisher.swift`, each with its structure, the nested iterator,
-  and the property of `Publisher` that returns it. Every initializer, method, and property getter
-  has the body `nashiUnimplemented("<Type.member>")`; the type aliases have none. The availability
-  is recorded in `api-docs` only, as for the rest of the module.
+  and the property of `Publisher` that returns it; both iterators share the internal subscriber of
+  `Sources/Combine/AsyncValuesSubscriber.swift`. The availability is recorded in `api-docs` only,
+  as for the rest of the module.
 
 ## Documented behavior
 
@@ -491,6 +492,69 @@ each step.
 - X9. `handleEvents(receiveCancel:)` on a subject in front of `values`, the task cancelled with a
   `next()` pending: whether the closure ran (as C1, through a public publisher) and the outcome.
 
+## Answers of the oracle run
+
+Source: the goldens of the oracle run of 2026-11-29 (cycle 38); the public probe whose golden
+shows each answer is named in parentheses. The implementation follows every answer below.
+
+- K1 to K9: every use listed builds as written, with the types the items name (the `compile_k*`
+  probes; K7 also `generic_functions`, which counts 3 for each of the four generic calls). The
+  constrained `values` is chosen where both apply, and the unconstrained one where the variable's
+  type asks for `AsyncThrowingPublisher`.
+- S1, S2: neither `values` nor `init(_:)` subscribes the upstream (`subscribe_on_values`,
+  `subscribe_on_values_throwing`, `subscribe_on_init`, `subscribe_on_init_throwing`).
+- S3: `makeAsyncIterator()` subscribes the upstream and requests nothing
+  (`subscribe_on_make_iterator`, `subscribe_on_make_iterator_throwing`).
+- S4, S5: the subscriber is an object, `Cancellable`, not an `AnySubscriber`, and none of
+  `CustomStringConvertible`, `CustomReflectable`, `CustomPlaygroundDisplayConvertible`
+  (`subscriber_kind`, `subscriber_kind_throwing`); its mirror has the children `lock`, `pending`,
+  `state`, `pendingDemand`, in that order (`subscriber_description`).
+- S6: each iterator subscribes on its own, with its own `combineIdentifier`
+  (`two_iterators_subscribe`).
+- S7, S8: an iterator dropped without `next()` cancels the upstream; copies share one
+  subscription, and the upstream is cancelled only when the last copy goes away
+  (`iterator_dropped`, `iterator_dropped_unkept`, `iterator_copied`).
+- S9: a subscription handed late is asked for nothing unless a `next()` is pending, and then for
+  `max(1)`; an iterator dropped after the upstream finished cancels nothing (`late_subscription`,
+  `late_subscription_pending`).
+- S10: the sequence value keeps the upstream alive; the iterator does not
+  (`values_keeps_upstream`, `iterator_keeps_upstream`).
+- S11: a second subscription is cancelled at once and the call returns (`second_subscription`).
+- D1 to D3, D8: every call of `next()` requests `max(1)` and nothing is asked ahead; `receive(_:)`
+  returns `max(0)`; when the task ends with the iterator, the upstream is cancelled unless it had
+  ended (`demand_first_next`, `demand_not_ahead`, `demand_three_calls`, `answering_upstream`).
+  `held_before_first_next` shows no request before the first `next()`.
+- D9 to D15: `sequence_loop`, `sequence_requests` (one `max(1)` per element, no `cancel` after the
+  end), `just_twice`, `current_value_subject`, `passthrough_before_next` (what a subject sends
+  before any request is lost), `passthrough_burst` (what it sends with no request outstanding is
+  lost), `optional_loop` and `optional_next` (an element that is `nil` is delivered as one),
+  `void_output`.
+- E1 to E4: the end answers a pending `next()` with `nil`, is kept when nobody waits, and makes
+  every later call return `nil` without a request; the upstream is not cancelled after it ended
+  (`finish_pending`, `finish_without_waiter`, `after_end`).
+- E5 to E7: a failure is thrown to the pending call, or kept and thrown to the next call when
+  nobody waits; every call after it returns `nil` (`fail_pending`, `fail_without_waiter`,
+  `after_failure`).
+- E8 to E13: `empty_next`, `empty_loop`, `empty_never_completing` (`pending`), `fail_twice`,
+  `fail_loop`, `try_filter_example`, `throwing_over_never`, `element_after_end` (an element after
+  the end returns `max(0)` and is not delivered), `second_finish`, `failure_after_finish` (a
+  completion after the end changes nothing), `element_then_failure`.
+- C1 to C5, C11: cancelling the task answers a pending `next()` with `nil`, for both iterators (no
+  `CancellationError`), and cancels the upstream; a call in a task that is already cancelled
+  returns `nil` at once and cancels the upstream without a request; the cancellation of a task
+  between two calls is noticed only by the next call; after the end it cancels nothing; an element
+  sent after the cancellation returns `max(0)` (`cancel_pending`, `cancel_pending_throwing`,
+  `next_after_cancel`, `cancel_then_element`, `cancel_before_first_next`, `cancel_after_make`,
+  `cancel_between_calls`, `cancel_after_finish`, `cancel_after_end`).
+- C6 to C10: `cancelled_loop` (`done` alone), `break_from_loop`, `first_where`, `prefix_loop`
+  (two requests, then `cancel`), `task_ends_with_iterator`: leaving the iterator behind cancels
+  the upstream.
+- I1 to I5: `two_iterators_in_turn`, `two_loops` (each loop subscribes anew), `copied_iterator`
+  (copies share one subscription), `iterator_between_tasks`, `beside_sink`.
+- X1 to X9: `filter_example`, `future_success`, `future_failure`, `deferred_count` (0, 1, 1),
+  `published_property`, `buffer_in_front`, `reduce`, `map_loop`, `contains`, `erased`,
+  `erased_throwing`, `replace_error`, `handle_events_cancel`.
+
 ## Boundaries and interactions of each symbol
 
 For each public symbol: the items that are its ordinary use, its boundaries, and its interaction
@@ -570,6 +634,18 @@ settle the case are named.
   them, and they hold the upstream and storage that is not public.
 - The examples of [values] and [valuesT] as printed text: the pages show no output; X1 and E10
   record the elements instead.
+- An element beyond the demand sent to the subscriber of an `AsyncThrowingPublisher` iterator: the
+  three recorded cases are of `AsyncPublisher` only. Taken: the same precondition as under "Ended
+  the process", since both iterators are documented alike apart from the failure. Inputs that
+  would settle it: the probe `demand_not_ahead` with the failing manual upstream, 8 sent while
+  the task is held (last step, alone).
+- A failure kept while nobody waits, and then the task cancelled before its next call: taken, the
+  next call still throws the failure (a cancellation after the upstream ended changes nothing, as
+  `cancel_after_finish` shows for the end). Inputs that would settle it: `fail_without_waiter`
+  with `cancel()` before the gate opens.
+- An element or a completion sent to the subscriber before it received a subscription, with a
+  `next()` pending: taken, delivered to the pending call as after a subscription. Inputs that
+  would settle it: `late_subscription_pending` with 7 sent before the handing (last step, alone).
 - Elements delivered by the upstream from a thread other than the probe's while the task is
   between two calls of `next()`, not held: the answer depends on which ran first. Every item
   that sends without a pending `next()` holds the task.
