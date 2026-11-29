@@ -1,0 +1,74 @@
+{
+ "case": {
+  "id": "s234",
+  "ops": [
+   {
+    "each": 1,
+    "initial": 0,
+    "op": "demand"
+   },
+   {
+    "kind": "current",
+    "op": "source",
+    "value": 4
+   },
+   {
+    "count": 9223372036854775807,
+    "name": "flatMap",
+    "op": "operator",
+    "values": [
+     3,
+     2
+    ]
+   },
+   {
+    "op": "send",
+    "value": 2
+   },
+   {
+    "op": "request"
+   }
+  ]
+ },
+ "differences": [
+  "case.value[4]: expected \"value 5\", got \"value 6\"",
+  "case.value[5]: expected \"value 6\", got \"value 5\""
+ ],
+ "expected": {
+  "kind": "value",
+  "value": [
+   "subscription",
+   "> send",
+   "> request",
+   "value 7",
+   "value 5",
+   "value 6",
+   "value 4"
+  ]
+ },
+ "interpreter_sha256": "bab20bde2395e81094e2eba30945893810baf2da9e27a091869e788571d31332",
+ "linux": {
+  "record": {
+   "kind": "value",
+   "value": [
+    "subscription",
+    "> send",
+    "> request",
+    "value 7",
+    "value 6",
+    "value 5",
+    "value 4"
+   ]
+  },
+  "status": "ok"
+ },
+ "module": "Combine",
+ "oracle_env_sha256": "549b181107a6e0b776acf2bdf61b64b39a1ec3e628b39c5e1d201efaa4bcfcd4",
+ "origin": {
+  "class": "boundary",
+  "id": "s234",
+  "seed": 234
+ },
+ "origin_ops": 12,
+ "regression": 1
+}
