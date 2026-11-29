@@ -4,7 +4,7 @@
     {
       "key": "outcomes",
       "kind": "value",
-      "value": ["nil", "done"]
+      "value": ["nil"]
     },
     {
       "key": "events",
@@ -14,5 +14,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c07e1a62505ad77562b6d7a4d7d15c62052cb7134cb861226cda0be78449ac11"
+  "source_sha256": "8341bc10a345aa77fa3a4a50c42d860366a21d961b3217aae50df0e354befe5e"
 }

@@ -17,17 +17,17 @@
       "value": "max(0)"
     },
     {
-      "key": "upstream",
-      "kind": "value",
-      "value": ["subscribe", "request max(1)", "request max(1)", "cancel"]
-    },
-    {
       "key": "outcomes",
       "kind": "value",
       "value": ["4", "5", "done"]
+    },
+    {
+      "key": "upstream",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)", "request max(1)", "cancel"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "1b8740c6b832d84fc1c7ef3e76f280f0371c7e19422f3c408d806f9220a8f7ad"
+  "source_sha256": "9238542b5d6e07564d6d468d576256e604e17be38d0bc3b65f1401584c126595"
 }

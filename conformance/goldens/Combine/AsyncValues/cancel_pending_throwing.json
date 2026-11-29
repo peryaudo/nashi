@@ -4,7 +4,7 @@
     {
       "key": "outcomes",
       "kind": "value",
-      "value": ["nil", "done"]
+      "value": ["nil"]
     },
     {
       "key": "upstream",
@@ -14,5 +14,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "4de3129cd86c83c19275d6014d1b1698636300b8610b9eb3ff0e74f2d9959a1d"
+  "source_sha256": "dde2c8522222a9df56339431b311eeba3ed080c7c8277b3dce7bad3454a1a235"
 }
