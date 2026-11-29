@@ -47,7 +47,8 @@ extension Publisher {
 /// element. Any run of a timer action while the stream is live times out: the current timer is
 /// cancelled, the closure is called, the upstream is cancelled, and the completion is delivered
 /// in that action. Elements and the upstream's completion are delivered through the one-shot form
-/// with the options; the upstream's completion first cancels the timer.
+/// with the options; the upstream's completion first cancels the timer. A timer action that runs
+/// before the downstream is handed its subscription stops the process, as in the simulator.
 final class TimeoutSubscriber<Downstream, Context>: Subscriber, Subscription, CustomStringConvertible, CustomPlaygroundDisplayConvertible
 where Downstream: Subscriber, Context: Scheduler {
     typealias Input = Downstream.Input
@@ -61,6 +62,7 @@ where Downstream: Subscriber, Context: Scheduler {
     private var status = SubscriptionStatus.awaitingSubscription
     private var downstream: Downstream?
     private var timer: (any Cancellable)?
+    private var handedOver = false
 
     init(downstream: Downstream, interval: Context.SchedulerTimeType.Stride, scheduler: Context, options: Context.SchedulerOptions?, customError: (() -> Failure)?) {
         self.downstream = downstream
@@ -81,6 +83,7 @@ where Downstream: Subscriber, Context: Scheduler {
             return
         }
         restartTimer(cancellingFirst: false)
+        lock.withLock { handedOver = true }
         target.receive(subscription: self)
     }
 
@@ -125,6 +128,7 @@ where Downstream: Subscriber, Context: Scheduler {
     private func timedOut() {
         let ended = lock.withLock { () -> (any Subscription, (any Cancellable)?, Downstream?)? in
             guard case .subscribed(let subscription) = status else { return nil }
+            precondition(handedOver, "Timeout: the timer fired before the subscriber received its subscription")
             status = .terminal
             let current = timer
             timer = nil

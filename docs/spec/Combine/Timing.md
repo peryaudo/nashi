@@ -608,8 +608,8 @@ Publisher under test: `upstream.timeout(50, scheduler: clock, options: Options(3
   the value the downstream receives is that of the first call.
 - T22. With `ImmediateScheduler.shared`, interval 1, a subject as the upstream, into a `sink`:
   the log directly after `sink` returned (already completed, or not), then after one `send`.
-  Last step, alone, per step. The oracle ended the process in both steps (cycle 33), so the
-  item is not probed ("Not probed").
+  Last step, alone, per step. The oracle ended the process in both steps (cycle 33); the case
+  is recorded under "Ended the process".
 - T23. The demand the upstream is given back when the downstream returns `.max(2)` from
   `receive(_:)`: what `receive(_:)` of the publisher's subscriber returns, or what the upstream
   subscription is asked for.
@@ -956,7 +956,8 @@ without the operator's demand.
 - T19: `timeout_empty_never_completes`.
 - T20: `timeout_two_subscribers`.
 - T21: `timeout_closure_values`, and a holdout probe.
-- T22: none; the oracle ended the process for both probes written for it ("Not probed").
+- T22: none with a golden; the oracle ended the process for both probes written for it, and the
+  probes that bound the case are listed under "Ended the process".
 - T23: `timeout_downstream_demand`.
 - T24: `timeout_send_inside_closure`.
 - M1: `measure_properties_init`, `measure_properties_operator`.
@@ -1031,7 +1032,7 @@ on Linux the declaration. K1 to K3 have compile probes of their own ("Probes per
 ## Probes and holdout
 
 228 public probes, 44 of them compile probes, and 60 holdout probes (20.8% of the 288). Every
-Unspecified item but T22 has at least one public probe ("Probes per item"); every entry of `api-docs` has at
+Unspecified item but T22 has at least one public probe (T22 is under "Ended the process") ("Probes per item"); every entry of `api-docs` has at
 least three public probes besides its compile probe.
 
 Every holdout probe is the sibling of one public probe and names it in its header: the same calls in
@@ -1040,6 +1041,36 @@ the same order with other inputs (other lengths, dates, start times, and demands
 are of 60 different public probes, each named above under its item or its symbol, so no behavior is
 observed by the holdout alone (RULEBOOK R60). No holdout probe makes a call that the items ask for
 as "last step, alone".
+
+## Ended the process
+
+Source: the oracle run of 2026-11-28 (cycle 33) of this area. Both public probes written for T22
+ended the oracle host's process in every run; the oracle keeps no record of a probe that ends, so
+no golden exists. The fault is not in the probes' own code. The probes were removed (R64).
+
+- Call: `sink(receiveCompletion:receiveValue:)` on `subject.timeout(1, scheduler:
+  ImmediateScheduler.shared)` (probes `timeout_immediate_subscribe` and `timeout_immediate_send`,
+  removed). The process ended inside that call, before it returned; the second probe's
+  `send(1)` was never reached.
+- Receiver and state: a `Publishers.Timeout<PassthroughSubject<Int, Never>, ImmediateScheduler>`
+  to which nothing had subscribed; its upstream had sent nothing and had not ended.
+- Inputs: the interval 1, no options, no closure.
+- What is known of the path: the subject hands its subscription over inside the call; the timeout
+  subscriber then calls the repeating form of `schedule` before the downstream gets its
+  subscription (T2, `timeout_first_period`); and `ImmediateScheduler` runs the action of the
+  repeating form once inside that call (`docs/spec/Combine/Schedulers.md`, I4). So the timer's
+  action runs before the downstream has received its subscription.
+- Precondition: a run of the timer's action, while the stream is live, comes after the subscriber
+  has handed its subscription to the downstream. The recorded case fails it, and no golden
+  contradicts it: in every golden the timer's actions are run after the hand-over, and an action
+  run at the earliest instant after it times out normally (`timeout_early_action_by_hand`, T9).
+  Nashi traps when the precondition fails, and nowhere else.
+- Bounded by: `timeout_first_period` (the same subscription over the clock scheduler, the timer
+  stored and not run) and `timeout_early_action_by_hand` (the next state, the action run right
+  after the hand-over). No golden yet bounds the case with `ImmediateScheduler` itself, one step
+  short of the call (the publisher built over `ImmediateScheduler.shared` and its properties read,
+  nothing subscribed), or with a scheduler of the probe whose repeating form stores its action
+  while its one-shot form runs at once; these probes are for the probe author to add.
 
 ## Not probed
 
@@ -1057,12 +1088,6 @@ What a probe cannot ask, recorded so that the choice is on record as unobserved 
   runs on one thread.
 - What `options` of `measureInterval` is used for when the answer to M2 is that the scheduler is
   never called: nothing a probe can observe then depends on it.
-- T22, `timeout` with `ImmediateScheduler.shared`: the two probes written for it (a `sink`
-  subscribing to `subject.timeout(1, scheduler: ImmediateScheduler.shared)` with a
-  `PassthroughSubject<Int, _>` upstream, the log read after `sink` returned, and after one
-  `send(1)`) both ended the process on the oracle in cycle 33, both already in the call
-  of `sink`, so no golden records the log. Nashi may stop the process there as well; a probe
-  that settles it would have to observe the end of the process itself.
 - Choices the implementation makes where no golden decides (R62), each with the inputs that would
   settle it:
   - `throttle`, a completion while an element is held but no emission is scheduled (demand
@@ -1075,5 +1100,25 @@ What a probe cannot ask, recorded so that the choice is on record as unobserved 
     sending an element and running the timer action by hand before the element's action.
   - `delay`, demand the downstream returns after the upstream completed: it is not requested.
     Settled by an element and `.finished` before advancing, with a downstream returning `.max(1)`.
+  - `timeout`, a request after the upstream completed and before the scheduled completion ran:
+    it is swallowed and starts no timer; a timer action run in that window does nothing, so
+    "live" in T8 means before the upstream's completion was received. Settled by `.finished`
+    from the manual upstream, then `request(.max(1))` or the stored timer action run by hand,
+    before the stored completion action.
+  - `debounce` and `delay`, `cancel()` after the upstream completed and before the scheduled
+    completion ran: the completion is not delivered and the upstream is not cancelled again.
+    Settled by `.finished`, `cancel()`, then advancing.
+  - `debounce`, a request after `cancel()` or the completion: the demand is still counted, and
+    nothing can use it. Settled only by a request after the end, which earlier memos record near
+    an end of the process.
+  - `throttle`, a request after the upstream completed while an element is held without demand:
+    the request reads `now` and schedules an emission besides the completion already scheduled;
+    run before the completion's action, that emission delivers the element, run after it, nothing.
+    Settled by `throttle(for: 50, scheduler: clock, latest: true)`, no request, one element,
+    `.finished`, `request(.max(1))`, and the two stored actions run by hand in either order.
+  - The description of each subscription the downstream receives ("Debounce", "Delay",
+    "MeasureInterval", "Throttle", "Timeout", the operator's name, as in the other operators of
+    Nashi) and its mirror. Settled by a downstream that records `String(describing:)` of its
+    subscription and `Mirror(reflecting:).children.count`.
   - A second subscription handed to any of the five subscribers is cancelled, as in the other
     operators of Nashi. Settled only by a call the earlier memos record as ending the process.
