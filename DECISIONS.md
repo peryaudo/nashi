@@ -166,9 +166,7 @@ Decision (2026-11-25, cycle 15): completion condition (a) of M1 is read literall
 
 ## ADR-0034 — The four bridge members known from swiftlang/swift stay; `M2/bridge-private-selectors` is closed without running
 
-- Date: 2026-11-28 (cycle 29)
-- Situation: ADR-0033 left open whether answering the four selectors the standard library sends is against §2.1 item 1, and queued a critical task to remove them or patch them away. While cycle 29 ran that task, the human answered in the supervising session (PROMPT_AMENDMENTS item 28, commit `78cab7f9`): official OSS is a permitted source for such an API and what is implemented stays.
-- Decision: this supersedes the open question of ADR-0033. The four members stay as merged. The run was stopped before it committed; its uncommitted files in `shard-0` (a patch 0024 that made the target's standard library send none of the four, the removal, tests) were discarded, nothing was recorded for the item, its BACKLOG line is ticked, and the shared toolchain tree it had built from 24 patches is rebuilt from main's 23. M2 completion no longer waits for it.
+Decision (2026-11-28, cycle 29): the four bridge selectors known only from swiftlang/swift stay implemented and `M2/bridge-private-selectors` is closed without running, as PROMPT_AMENDMENTS item 28 now states in full (pruned under ADR-0025).
 
 ## ADR-0035 — A spec memo does not record the text or the source file of a crash of Apple's code
 
@@ -190,4 +188,8 @@ Decision (2026-11-25, cycle 15): completion condition (a) of M1 is read literall
 - Unmet or left open, none a completion condition: the probe stage is not built for the target (ADR-0036); aarch64 only; the block class names (`Foundation/BlockClasses`); the open harness findings of `docs/known-gaps.md`.
 - §3 rows at completion: the Mac's newest installed runtime is the pinned iOS 26.2 (Xcode 26.3; `harness/oracle-request --kind env`), the newest Swift release tag is the pinned 6.4.3, and no successor of Fable 5.2 or Opus 5.5 is available: nothing switches.
 - Decision for M3: thirteen Combine areas were merged beside M2 through `area-loop` under the rules as they stand, which is more than the trial of §4.6 measures, so M3 goes on without a separate trial run. The open lines of `## M2` move to `## M3` (Combine areas, the narrow regenerations, harness tasks) or `## M4` (what needs the ObjC-layer Foundation). M4 may now start (§9.1 M2); it is decomposed when M3's queue of areas is empty or waits on the oracle, and its first units get the trial of §4.6.
+
+## ADR-0038 — A repaired quarantined probe returns under a new id; `Combine/Future` runs twice in cycle 35
+
+Decision (2026-11-29, cycle 35): the first run of `Combine/Future` ended `oracle-refused` (status 4) as `conformance/quarantine.txt` still listed `deferred_subscription_passed` after its author repaired it, so the supervisor discarded it with `tools/conform --discard` (§7.6 step 5), and in the second run the repaired source came back as the new probe `deferred_subscription_handed_over` with a golden of three agreeing oracle runs, which §7.6 step 5, §2.3 item 3 and R57 allow (new id, source and cache key; nothing written by hand). Rejected: editing the list by hand (PROMPT_AMENDMENTS item 15).
 
