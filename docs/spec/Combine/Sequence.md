@@ -14,12 +14,19 @@ The oracle has run every public probe; each Unspecified item below is settled by
 the public probe it names, and "Answers of the oracle run" states what those goldens show and
 the implementation uses. Every body of this area under `Sources/Combine/` is implemented.
 
+Open since the regeneration of cycle 41 (RULEBOOK R64): the one public probe that ended the
+oracle host's process is recorded under "Ended the process" with its precondition, and the
+items B1 to B12 at the end of "Unspecified" ask the oracle for the cases around it. Those
+items have no golden yet and name no probe; nothing else of the memo changed.
+
 ## Sources
 
 Fetched 2026-11-26, one page at a time, more than one second apart. The developer.apple.com
 pages were read as the page data the documentation site renders
 (`https://developer.apple.com/tutorials/data/documentation/<path>.json` for the page
-`https://developer.apple.com/documentation/<path>`). The exact URL of each symbol is in
+`https://developer.apple.com/documentation/<path>`). The page of `output(in:)` under [Opt]
+and https://developer.apple.com/documentation/combine/publisher/output(in:) were read again on
+2026-11-29 for "Ended the process"; neither states a precondition on the range. The exact URL of each symbol is in
 `api-docs/Combine.json` under `url`.
 
 | Tag | Page |
@@ -744,6 +751,55 @@ The operator overloads of `Result.Publisher`. Probe names start with `result_op_
 - Whether a record publisher and its recording have the same encoded form:
   `record_decodes_what_recording_encodes`.
 
+`output(in:)` of `Optional.Publisher` around the case under "Ended the process". The page of
+the overload ([Opt], `output(in:)`) gives the signature alone: any `RangeExpression` over `Int`,
+and the result type `Optional<Wrapped>.Publisher`. It states no precondition and no behavior. The
+items B1 to B12 are open, and each needs a public probe of its own (RULEBOOK R59, R64). Each
+makes the call with the result annotated as `Optional<Int>.Publisher`, records one value right
+after the call returns (so that a golden shows the call survived), and goes no further than the
+item says. Where an item subscribes, the subscriber logs every call it receives. A probe whose
+run ends the oracle host's process is recorded under "Ended the process" beside the first case,
+and the precondition there is stated again as that section says.
+
+One step short of the recorded case (the same receiver and the same range, `Optional<Int>`
+with a value and a `PartialRangeFrom<Int>` that starts at zero):
+- B1. Whether the call alone returns: the call is made, nothing subscribes, and the probe records
+  that it returned and whether the `output` of the publisher returned is the value or `nil`.
+- B2. Whether subscribing without demand survives: a subscriber that requests nothing in
+  `receive(subscription:)`; the log of what it received.
+- B3. Whether a request of one survives, where the recorded case requested without limit: the
+  subscriber requests `.max(1)` in `receive(subscription:)`; the log of what it received.
+
+The nearest other inputs, each with a receiver that holds a value and a subscriber that
+requests without limit unless the item says otherwise; the record is the `output` of the
+publisher returned and the log of the subscriber:
+- B4. A range without an upper bound that does not hold zero: a `PartialRangeFrom<Int>` that
+  starts at one. It separates "no upper bound" from "no upper bound and position zero".
+- B5. A half-open range from zero whose upper bound is the greatest `Int`. Taken relative to
+  zero up to the greatest `Int` it is the same range as the recorded one, but its type has an
+  upper bound: it separates the type of the range from the bounds it resolves to.
+- B6. A half-open range from zero whose upper bound is the greatest `Int` less one, and
+- B7. a closed range from zero whose upper bound is the greatest `Int` less one (which ends, as
+  a half-open range, at the greatest `Int`): where B5 ends the process, these two show whether
+  the bound that matters is the greatest `Int` itself and whether it is the bound as written or
+  as resolved.
+- B8. A half-open range from one whose upper bound is the greatest `Int`: the bounds of B5
+  without position zero.
+- B9. A range with an upper bound only that holds zero, in both forms: through zero
+  (`PartialRangeThrough<Int>`) and up to one (`PartialRangeUpTo<Int>`). Both resolve to the
+  range the probes of the plain case already use; what is open is whether a range without a
+  lower bound is taken as that one.
+- B10. A closed range of zero alone.
+- B11. A range without an upper bound that starts at zero, held in a value of a generic
+  function's parameter type (`func f<R: RangeExpression>(_ r: R) -> Optional<Int>.Publisher
+  where R.Bound == Int`), called without a subscriber as in B1: whether the answer of B1 depends
+  on the range's type being known where the call is written.
+
+Another receiver, the same range:
+- B12. An `Optional<Int>.Publisher` made from `nil`, with the `PartialRangeFrom<Int>` that
+  starts at zero: first the call alone as in B1, and, in a second probe, with a subscriber that
+  requests without limit. It shows whether the precondition needs the receiver to hold a value.
+
 A documented statement the probes also test, because the simulator decides where the two
 differ (RULEBOOK R2): [Seq] says the publisher finishes with the request after the last
 element. `sequence_demand_equals_count`, `sequence_demand_in_steps`, and
@@ -842,6 +898,51 @@ What the goldens of the public probes show, which the implementation follows.
   also for a failure (`result_op_ignore_output_boundary`). `tryMap` of a failure does not call
   its closure (`result_try_map_upstream_failure`).
 
+## Ended the process
+
+Oracle observations of public probes that ended the oracle host's process (RULEBOOK R64). Such a
+probe gets no golden (PROMPT.md §7.2) and was discarded. Only that the process ended is recorded,
+never what the host's log said (RULEBOOK R66).
+
+1. `output(in:)` of an optional publisher with a range that has no upper bound and starts at
+   zero.
+   - Call: `Optional.Publisher.output(in:)` ([Opt]), followed by `subscribe(_:)` on the publisher
+     it returns. The probe recorded nothing between the two, so the runs do not show which of
+     the steps ended the process: the call, the subscription, or the request the subscriber made
+     inside `receive(subscription:)`.
+   - Receiver and state: an `Optional<Int>.Publisher` made with `init(_:)` from an optional that
+     holds a value, with no earlier subscriber.
+   - Inputs recorded: the value 5; the range `0...`, of type `PartialRangeFrom<Int>`, once
+     written in the call and once held in a constant of that type; a subscriber that requests
+     without limit in `receive(subscription:)`. Both runs ended the process (cycle 23).
+   - Precondition: where the receiver holds a value, the range given to `output(in:)` is not one
+     whose type has no upper bound (a `PartialRangeFrom<Int>`) and which holds position zero.
+     The page states no precondition, and no other page under Sources does; the recorded case
+     meets this one, and no golden contradicts it: the goldens of this area call the overload
+     with half-open ranges only, from zero up to one and from one up to three.
+   - This is the narrowest general property the one recorded case supports. Each of the items
+     B4 to B12 under "Unspecified" varies one part of it (the lower bound, the type of the
+     range, the bounds it resolves to, the receiver). When one of them ends the process as
+     well, it is recorded here as a further case with its call, receiver, state, and inputs, and
+     the precondition is stated again as the one general property that every recorded case
+     meets and that no golden contradicts; a variation that got a golden stays outside it.
+   - Where the trap belongs: at the first of the three steps (the call, the subscription
+     without demand, the first request with demand) that no golden shows the simulator
+     surviving, for the inputs the precondition excludes. The items B1 to B3 are
+     the steps: if B1 has no golden the trap is in `output(in:)` itself; if B1 has one and B2
+     has none it is in `receive(subscriber:)` of the publisher returned, and what B1 recorded
+     says what that publisher holds; if both have one it is in the first request with demand,
+     and B3 says whether a request of one is enough.
+   - What the implementation does: it ends the process with a trap for exactly the inputs the
+     precondition excludes, at that step, and for nothing else. It does not trap for a case
+     that only resembles the recorded ones (another receiver, another kind of range, another
+     publisher); those are under "Not probed". It never tests for the recorded values
+     themselves (RULEBOOK R10).
+   - Bounded by: the public probes of B1 to B3 (one step short) and of B4 to B12 (the nearest
+     other inputs and the other receiver), as far as the oracle wrote goldens for them, and by
+     the existing goldens of the overload with ranges that have both bounds.
+   - Discarded: `optional_output_in_partial_range` (cycle 23), in both forms.
+
 ## Not probed
 
 No golden will decide the cases below. Each names the inputs that would settle it (RULEBOOK
@@ -888,17 +989,16 @@ R62).
   conformances do not hold under weaker conditions: a probe must build.
 - Decoding a record from JSON written by hand: its form is what `record_encode_json_finished`
   and `record_encode_json_failure` will show; the round-trip probes decode what was encoded.
-- What `output(in:)` of an optional publisher gives for a range without an upper bound that
-  starts at zero. Oracle observation: a probe that made
-  `Optional<Int>.Publisher(5).output(in: 0...)` and attached a subscriber with unlimited demand
-  ended the oracle host's process in two runs (the range written in place, and held in a
-  constant of type `PartialRangeFrom<Int>`), so it got no golden and was discarded in step 5
-  (PROMPT.md §7.2). The runs do not show whether the call or the subscription ends the process.
-  Settled by a probe that records a value after the call and before it subscribes, and by the
-  same call with `1...`, `...0`, and `..<1`, if the process survives. Until then the
-  implementation does not trap: for any range it returns the publisher itself when the range
-  contains zero and an empty one otherwise, so this input delivers the value 5 and then
-  finishes, which diverges from the oracle's ending of the process.
+- `output(in:)` of an optional publisher for the ranges and receivers that only resemble the
+  case under "Ended the process": a range without an upper bound that starts below zero or above
+  it, a range with an upper bound that is the greatest `Int` or near it, a receiver made from
+  `nil`, and the same ranges for `Result.Publisher`, which has no `output(in:)` of its own
+  ([Res] lists none) and so reaches the operator of `Publisher`. Until a golden of the items B4
+  to B12 decides one of them, the implementation does not trap there (RULEBOOK R62, R64): it
+  returns the receiver when the range holds position zero and a publisher without a value
+  otherwise. A range that starts below zero is asked by no item: settled by
+  `Optional<Int>.Publisher(5).output(in: (-1)...)` and by the half-open range from -1 up to 1,
+  each with a record after the call, if the process survives.
 - Which subscription an empty sequence publisher or an empty record hands over: the
   implementation hands over `Subscriptions.empty`, as `Empty` does. Settled by a probe that
   compares the `combineIdentifier` of the subscription `[Int]().publisher` hands over with that
