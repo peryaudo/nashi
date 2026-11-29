@@ -19,6 +19,10 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
 ## Combine
 
+- 2026-11-28 API coverage, `tools/api-coverage Combine` on main at `7fe0af81` (`M3/coverage-audit`): 96.5%, 1152 of 1193 current symbols; no unimplemented trap. What is missing, for the queue:
+  - `Combine/ErrorHandling`: all 41 entries have no `compileProbe` in `api-docs/Combine.json`, though the area has 32 compile probes, all listed as passing; a narrow task of the probe author names them (and writes any that is missing).
+  - Fewer than three probes: none shown. The count is an upper bound by name, and only for the 645 members code must name; the 548 types, conformances, aliases and requirements are not counted (docstring of the tool).
+  - The tool sees only what `api-docs` holds. Not there yet: the areas queued in `BACKLOG.md` (`Timing`, `Connectable`, `Future`, `Debugging`, `Buffering`, and `FoundationIntegration` under M4), and, in no queued area, `Publisher.values` with `AsyncPublisher` and `AsyncThrowingPublisher` (to be confirmed on their pages).
 - 2026-11-28 `Combine/Schedulers` (cycle 31, five open, none must-fix; `harness/review-findings.jsonl`): no golden observes `Stride.seconds(_:)` of a non-finite `Double`, or a completion before the subscription through `receive(on:)`.
 - 2026-11-28 `Combine/ErrorHandling` (cycle 31, eight open, none must-fix; `harness/review-findings.jsonl`): the traps of `catch`, `tryCatch` and `retry` hold in states no golden observes (after `cancel()`, after the end, a second failure before the handover); the default `file` of `assertNoFailure` is taken as `#filePath` on one boolean; three stale lines in the memo.
 - 2026-11-28 `Combine/Flattening` (cycle 29, six open, none must-fix; `harness/review-findings.jsonl`): no probe settles a finite-to-unlimited request of `flatMap` with inner publishers active, a late hand-over in `switchToLatest` after a failure or cancel, or `request(.none)` after the end; the memo says how holdout probes derive from public ones (R56).
@@ -50,6 +54,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
 Left open by PROMPT_AMENDMENTS item 22(d): real, but no judge gives a wrong verdict. Each is in full in `harness/review-findings.jsonl` under its unit.
 
+- 2026-11-28 `M3/coverage-audit`: `make check` does not run `tools/tests/test_api_coverage.py`. A step of the Makefile must be entered in `MakeCheck.BY_GROUP` of `harness/tests/test_check_scope.py`, which lay outside the unit; with the line `$(call reached,harness)python3 tools/tests/test_api_coverage.py` alone that test fails 28 times. Queue both lines as one task.
 - 2026-11-28 `M2/build-with-nashi-toolchain` (cycle 32, ADR-0036; eight open, none must-fix): the probes, ProbeKit and the probe host are built with the official toolchain only, so a difference on the Nashi target alone is caught by compilation and the acceptance tests, not by a probe, until `M4/probe-stage-on-target`; a new entry of `Sources/` fails every build until `harness/build-daemon` names it.
 - 2026-11-28 open from cycle 28 (`M2/oracle-daemon-start`, eleven, none must-fix; `harness/review-findings.jsonl`): a run job left queued after exit 6 gets no daemon and each retry queues another (R57); exit 6 also means a busy Mac; `oracle/README.md` lacks `--area` and `--unreachable`; `--area` skips nested probe files.
 - 2026-11-28 open from cycle 27 (`M2/root-class`, ten open, none must-fix; `harness/review-findings.jsonl`): a program linked with `libobjc.so` alone still gets the port's `description` that answers nil and no forward handler; `BOOL` is `signed char` on the Nashi triple (iOS arm64: `bool`); the ObjectiveC module has no api-docs file; edge cases of pools and forwarding.

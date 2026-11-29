@@ -1,0 +1,508 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""The API coverage of a module and what it still lacks (PROMPT.md §7.5 item 4, §7.6, §9.1).
+
+Usage:
+  tools/api-coverage <Module> [--root <tree>] [--verdicts <file>] [--json] [--complete]
+
+Reads api-docs/<Module>.json, the public probes, the record of the probes that pass on Linux, and
+Sources/. It builds and runs nothing, writes nothing, and never opens the holdout.
+
+A symbol is *current* when it is not deprecated and api-docs does not say that iOS lacks it
+(`availability.iOS` is null). An entry whose availability does not name iOS at all is counted as
+current, and named, so that a gap in api-docs cannot shrink the denominator.
+
+A current symbol is *covered* (§7.5 item 4) when both hold:
+- its `compileProbe` is a public probe of the tree that passes on Linux: it is listed in
+  conformance/PASSING.txt, the record the merge queue keeps (tools/comparator/README.md), or,
+  with --verdicts, it is PASS in that document, which is what `tools/conform --json` printed for
+  the tree (a document of a filtered run holds no verdict for the rest, which then does not pass);
+- no unimplemented trap names it: no call `nashiUnimplemented("<name>")` or
+  `NASHI_UNIMPLEMENTED("<name>")` anywhere under Sources/ whose text is exactly the symbol's
+  `name`. Entries that share a name (overloads) are all taken for trapping.
+API coverage is covered / current.
+
+Printed, each list by area and for current symbols only:
+- the coverage, and the counts of every area;
+- every symbol without a compile probe passing on Linux, with what is missing;
+- every symbol that is an unimplemented trap, with the place of the call; and, for the module's
+  own directory Sources/<Module>, every such call whose text is no symbol of api-docs and every
+  other mention of the two words (a call whose argument is not one string literal cannot be
+  attributed here and must be read);
+- every symbol that has fewer than three probes (§7.6 step 4). api-docs does not say which
+  probes are a symbol's, so the count is an upper bound: the public probes of the module, the
+  compile probes api-docs names left out, whose text holds the member's name as a whole word (for
+  an initializer the name of its type or the word `init`; for an operator its spelling). No probe
+  can use a member without writing that, so a symbol listed here has fewer than three probes;
+  a symbol not listed may still have fewer. Comments and string literals count too, and the
+  type a member belongs to is not resolved.
+  Not counted, and reported as a number per reason: what code uses without writing its name
+  (types, protocols, conformances, type aliases, associated types, subscripts, members with
+  `requirementOf`, `wrappedValue`, `projectedValue`, `callAsFunction`), and a name or kind this
+  tool cannot read.
+
+--json prints the same as one document (`version` 1): `module`, `verdicts`, `symbols`, `current`,
+`covered`, `coverage` (tenths of a percent rounded down, as a string, or null without a current
+symbol), `availabilityNotStated`, `noCompileProbe`, `traps`, `otherTraps`, `mentions`,
+`fewProbes`, `notCounted`, `areas`, `complete`.
+
+Exit status: 0 the report was printed; 1 with --complete, the report was printed and the module
+is not complete (a current symbol is not covered, or a trap was found); 2 a wrong command line;
+3 an input is missing, unreadable, malformed, or duplicated, and nothing is reported.
+"""
+import argparse
+import json
+import os
+import re
+import stat
+import sys
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "comparator"))
+
+import compare  # noqa: E402
+import judge  # noqa: E402
+
+VERSION = 1
+UNUSABLE = 3
+ENOUGH_PROBES = 3
+MODULE = re.compile(judge.LEADING + r"\Z")
+IOS_VERSION = re.compile(r"[0-9]+(\.[0-9]+)*\Z")
+WORD = re.compile(r"\w+")
+IDENTIFIER = re.compile(r"[^\W\d]\w*\Z")
+OWNER = re.compile(r"((?:[^\W\d]\w*\.)*)(.+)\Z", re.S)
+TRAP_WORD = re.compile(rb"(?<![A-Za-z0-9_])(nashiUnimplemented|NASHI_UNIMPLEMENTED)(?![A-Za-z0-9_])")
+TRAP_CALL = re.compile(rb'\s*\(\s*"((?:[^"\\\n]|\\[^\n])*)"')
+TYPE_KINDS = ("struct", "class", "enum", "protocol", "actor", "conformance", "typealias", "associatedtype")
+NAMED_KINDS = ("method", "property", "case", "function")
+IMPLICIT = ("wrappedValue", "projectedValue", "callAsFunction")
+REASONS = (
+    ("unnamed", "a type, protocol, conformance, type alias, or associated type: code uses it without writing its name"),
+    ("requirement", "a member with `requirementOf`: code reaches it through the protocol or the language feature"),
+    ("implicit", "a subscript, or a member the language calls by a fixed name (%s)" % ", ".join(IMPLICIT)),
+    ("unread", "a name or kind this tool cannot read"),
+)
+
+
+class Unusable(Exception):
+    """An input cannot be used; nothing is reported."""
+
+
+def read(root, parts, what):
+    """The bytes of a regular file of the tree, or None when nothing is there."""
+    try:
+        twin = judge.other_spelling(root, parts)
+        if twin:
+            raise Unusable("%s: %s differs only in letter case from %s, the name that is read" % (what, ", ".join(twin[1]), twin[0]))
+        return judge.read_bytes(root, parts)
+    except (OSError, ValueError) as error:
+        raise Unusable("%s cannot be read: %s" % (what, getattr(error, "strerror", None) or error))
+
+
+def decoded(data, what):
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        raise Unusable("%s cannot be read: it is not UTF-8 text" % what)
+
+
+def parsed(data, what):
+    try:
+        return compare.loads(decoded(data, what))
+    except (ValueError, RecursionError) as error:
+        raise Unusable("%s is not a JSON document that can be used: %s" % (what, error))
+
+
+def load_symbols(root, module):
+    """The entries of api-docs/<module>.json, each checked for what this tool reads of it."""
+    what = "api-docs/%s.json" % module
+    data = read(root, ("api-docs", module + ".json"), what)
+    if data is None:
+        raise Unusable("%s does not exist" % what)
+    document = parsed(data, what)
+    if type(document) is not dict or document.get("module") != module or type(document.get("symbols")) is not list:
+        raise Unusable("%s must be an object with \"module\": \"%s\" and the array \"symbols\"" % (what, module))
+    seen = set()
+    for index, entry in enumerate(document["symbols"]):
+        here = "%s: symbols[%d]" % (what, index)
+        if type(entry) is not dict:
+            raise Unusable("%s is not an object" % here)
+        for key in ("name", "kind", "area"):
+            if type(entry.get(key)) is not str or not entry[key]:
+                raise Unusable("%s has no \"%s\" that is a string" % (here, key))
+        here += " (%s)" % entry["name"]
+        if type(entry.get("deprecated")) is not bool:
+            raise Unusable("%s: \"deprecated\" must be true or false" % here)
+        availability = entry.get("availability")
+        if type(availability) is not dict:
+            raise Unusable("%s: \"availability\" must be an object" % here)
+        ios = availability.get("iOS")
+        if ios is not None and (type(ios) is not str or not IOS_VERSION.match(ios)):
+            raise Unusable("%s: \"availability.iOS\" must be a version or null" % here)
+        probe = entry.get("compileProbe")
+        if probe is not None and (type(probe) is not str or not judge.PROBE_ID.match(probe)):
+            raise Unusable("%s: \"compileProbe\" must be a probe id or null" % here)
+        if not judge.AREA.match(entry["area"]) or entry["area"].split("/")[0] != module:
+            raise Unusable("%s: \"area\" must be %s/<Area>" % (here, module))
+        for key in ("declaration", "where", "requirementOf"):
+            if key in entry and type(entry[key]) is not str:
+                raise Unusable("%s: \"%s\" must be a string" % (here, key))
+        identity = (entry["name"], entry["kind"], entry.get("declaration"), entry.get("where"))
+        if identity in seen:
+            raise Unusable("%s is there twice with the same kind, declaration, and where clause" % here)
+        seen.add(identity)
+    return document["symbols"]
+
+
+def is_current(entry):
+    return not entry["deprecated"] and not ("iOS" in entry["availability"] and entry["availability"]["iOS"] is None)
+
+
+def load_verdicts(root, path):
+    """(a function from a probe id to why it does not pass, or None when it passes; the name of the source)."""
+    if path is None:
+        label = "/".join(judge.PASSING_FILES[judge.PUBLIC])
+        read(root, judge.PASSING_FILES[judge.PUBLIC], label)
+        try:
+            passing = judge.read_id_list(root, judge.PASSING_FILES[judge.PUBLIC])
+        except judge.ConformError as error:
+            raise Unusable(str(error))
+        if passing is None:
+            raise Unusable("%s does not exist: no run is recorded in this tree; give --verdicts the document of `tools/conform --json`" % label)
+        return (lambda probe: None if probe in passing else "is not listed in %s" % label), label
+    try:
+        # O_NONBLOCK: a FIFO is told from a file after it is opened, and must not be waited for.
+        handle = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_CLOEXEC)
+        try:
+            if not stat.S_ISREG(os.fstat(handle).st_mode):
+                raise Unusable("--verdicts %s is not a regular file" % path)
+            data = b""
+            while len(data) <= judge.MAX_FILE_BYTES:
+                piece = os.read(handle, judge.MAX_FILE_BYTES + 1 - len(data))
+                if not piece:
+                    break
+                data += piece
+        finally:
+            os.close(handle)
+    except OSError as error:
+        raise Unusable("--verdicts %s cannot be read: %s" % (path, error.strerror))
+    if len(data) > judge.MAX_FILE_BYTES:
+        raise Unusable("--verdicts %s is larger than %d bytes" % (path, judge.MAX_FILE_BYTES))
+    what = "--verdicts %s" % path
+    document = parsed(data, what)
+    if type(document) is not dict or type(document.get("probes")) is not list:
+        raise Unusable("%s is not what `tools/conform --json` prints: an object with the array \"probes\"" % what)
+    results = {}
+    for index, item in enumerate(document["probes"]):
+        if type(item) is not dict or type(item.get("id")) is not str or not judge.PROBE_ID.match(item["id"]) or item.get("result") not in judge.RESULTS:
+            raise Unusable("%s: probes[%d] has no probe id with one of the results %s" % (what, index, ", ".join(judge.RESULTS)))
+        if item["id"] in results:
+            raise Unusable("%s: %s has two verdicts" % (what, item["id"]))
+        results[item["id"]] = item["result"]
+
+    def why(probe):
+        if probe not in results:
+            return "has no verdict in the document"
+        return None if results[probe] == judge.PASS else "is %s" % results[probe]
+    return why, path
+
+
+def source_files(root, top):
+    """The regular files below Sources/<top...>, as tuples of path components, sorted. A symbolic
+    link or anything else that is neither a directory nor a regular file is an error."""
+    found = []
+
+    def scan(parts):
+        shown = "/".join(parts)
+        try:
+            with os.scandir(os.path.join(root, *parts)) as entries:
+                entries = sorted(entries, key=lambda entry: entry.name)
+        except OSError as error:
+            raise Unusable("%s cannot be read: %s" % (shown, error.strerror))
+        for entry in entries:
+            here = parts + (entry.name,)
+            try:
+                mode = entry.stat(follow_symlinks=False).st_mode
+            except OSError as error:
+                raise Unusable("%s cannot be examined: %s" % ("/".join(here), error.strerror))
+            if stat.S_ISDIR(mode):
+                scan(here)
+            elif stat.S_ISREG(mode):
+                found.append(here)
+            else:
+                raise Unusable("%s is %s; the sources are regular files in real directories" % ("/".join(here), judge.kind_of(mode)))
+
+    try:
+        mode = os.lstat(os.path.join(root, *top)).st_mode
+    except FileNotFoundError:
+        return found
+    except OSError as error:
+        raise Unusable("%s cannot be examined: %s" % ("/".join(top), error.strerror))
+    if not stat.S_ISDIR(mode):
+        raise Unusable("%s is %s, not a directory" % ("/".join(top), judge.kind_of(mode)))
+    try:
+        scan(tuple(top))
+    except RecursionError:
+        raise Unusable("%s is nested too deeply" % "/".join(top))
+    return found
+
+
+def find_traps(root):
+    """(calls, mentions) of the trap under Sources/: a call is (path, line, the text of its one
+    string literal), a mention is (path, line) of the word used in any other way."""
+    calls, mentions = [], []
+    for parts in source_files(root, ("Sources",)):
+        path = "/".join(parts)
+        data = read(root, parts, path)
+        if data is None:
+            raise Unusable("%s was there and is gone" % path)
+        for match in TRAP_WORD.finditer(data):
+            line = data.count(b"\n", 0, match.start()) + 1
+            call = TRAP_CALL.match(data, match.end())
+            if call:
+                calls.append((path, line, call.group(1).decode("utf-8", "replace")))
+            else:
+                mentions.append((path, line))
+    return calls, mentions
+
+
+def split_name(name):
+    """(the last component of the owner or None, the member without its argument labels)."""
+    if name.endswith(")") and "(" in name:
+        name = name[:name.rindex("(")]
+    owner, member = OWNER.match(name).groups() if name else ("", "")
+    last = owner.rstrip(".").split(".")[-1] if owner else None
+    return last, member
+
+
+def how_counted(entry):
+    """("words", the words of which a probe must hold one), ("text", an operator's spelling), or
+    ("skip", the key of the reason the symbol's probes are not counted)."""
+    kind = entry["kind"]
+    if kind in TYPE_KINDS:
+        return "skip", "unnamed"
+    if "requirementOf" in entry:
+        return "skip", "requirement"
+    owner, member = split_name(entry["name"])
+    if kind == "subscript" or member in IMPLICIT:
+        return "skip", "implicit"
+    if kind == "operator":
+        return ("text", member) if member and not WORD.search(member) else ("skip", "unread")
+    if kind == "init":
+        return ("words", (owner, "init")) if member == "init" and owner else ("skip", "unread")
+    if kind in NAMED_KINDS and IDENTIFIER.match(member):
+        return "words", (member,)
+    return "skip", "unread"
+
+
+def probe_texts(root, module, compile_probes):
+    """The text of every public probe of the module that api-docs does not name as a compile probe."""
+    twin = judge.other_spelling(root, judge.PROBE_DIRS[judge.PUBLIC])
+    if twin:
+        raise Unusable("conformance: %s differs only in letter case from %s, the name that is read" % (", ".join(twin[1]), twin[0]))
+    try:
+        ids = judge.discover(root, judge.PUBLIC)
+    except judge.ConformError as error:
+        raise Unusable(str(error))
+    texts = []
+    for probe in ids:
+        if probe.split("/")[0] != module or probe in compile_probes:
+            continue
+        parts = judge.PROBE_DIRS[judge.PUBLIC] + tuple(probe.split("/"))
+        parts = parts[:-1] + (parts[-1] + judge.SUFFIX,)
+        what = "/".join(parts)
+        data = read(root, parts, what)
+        if data is None:
+            raise Unusable("%s was there and is gone" % what)
+        texts.append(decoded(data, what))
+    return set(ids), texts
+
+
+def shown(entry, shared):
+    """A symbol for a line of the report; overloads that share a name are told apart by their declaration."""
+    text = "%s [%s]" % (entry["name"], entry["kind"])
+    if entry["name"] in shared:
+        text += " `%s%s`" % (entry.get("declaration", ""), " where " + entry["where"] if "where" in entry else "")
+    return text
+
+
+def identity(entry):
+    made = {key: entry[key] for key in ("name", "kind", "declaration", "where", "area") if key in entry}
+    return made
+
+
+def audit(root, module, verdicts_path):
+    # Not judge.check_layout: it lists the directory of the holdout's goldens.
+    try:
+        mode = os.lstat(os.path.join(root, "conformance")).st_mode
+    except OSError:
+        raise Unusable("%s has no conformance directory" % root)
+    if not stat.S_ISDIR(mode):
+        raise Unusable("conformance is %s; the conformance tree is made of real directories" % judge.kind_of(mode))
+    symbols = load_symbols(root, module)
+    why_not_passing, verdicts = load_verdicts(root, verdicts_path)
+    calls, mentions = find_traps(root)
+    compile_probes = {entry["compileProbe"] for entry in symbols if entry.get("compileProbe") is not None}
+    public, texts = probe_texts(root, module, compile_probes)
+    words = {}
+    for index, text in enumerate(texts):
+        for word in set(WORD.findall(text)):
+            words.setdefault(word, set()).add(index)
+    spelled = {}
+
+    def probes_of(entry):
+        how, detail = how_counted(entry)
+        if how == "skip":
+            return None, detail
+        if how == "text":
+            if detail not in spelled:
+                spelled[detail] = sum(1 for text in texts if detail in text)
+            return spelled[detail], None
+        return len(set().union(*(words.get(word, ()) for word in detail))), None
+
+    names = {}
+    for entry in symbols:
+        names.setdefault(entry["name"], []).append(entry)
+    own = "Sources/%s/" % module
+    trapped = {}
+    other_traps = []
+    for path, line, name in calls:
+        if name in names:
+            trapped.setdefault(name, []).append({"file": path, "line": line})
+        elif path.startswith(own):
+            other_traps.append({"file": path, "line": line, "name": name})
+
+    report = {
+        "version": VERSION, "module": module, "verdicts": verdicts, "symbols": len(symbols), "current": 0, "covered": 0, "coverage": None,
+        "availabilityNotStated": [], "noCompileProbe": [], "traps": [], "otherTraps": other_traps,
+        "mentions": [{"file": path, "line": line} for path, line in mentions if path.startswith(own)],
+        "fewProbes": [], "notCounted": {key: 0 for key, _ in REASONS}, "areas": {},
+    }
+    shared = {name for name, entries in names.items() if len(entries) > 1}
+    for entry in symbols:
+        if not is_current(entry):
+            continue
+        area = report["areas"].setdefault(entry["area"], {"current": 0, "covered": 0, "noCompileProbe": 0, "traps": 0, "fewProbes": 0})
+        report["current"] += 1
+        area["current"] += 1
+        item = dict(identity(entry), shown=shown(entry, shared))
+        if "iOS" not in entry["availability"]:
+            report["availabilityNotStated"].append(item)
+        probe = entry.get("compileProbe")
+        if probe is None:
+            missing = "api-docs names no compile probe"
+        elif probe not in public:
+            missing = "its compile probe %s is not a public probe of the tree" % probe
+        else:
+            reason = why_not_passing(probe)
+            missing = reason and "its compile probe %s %s" % (probe, reason)
+        if missing:
+            report["noCompileProbe"].append(dict(item, reason=missing))
+            area["noCompileProbe"] += 1
+        if entry["name"] in trapped:
+            report["traps"].append(dict(item, calls=trapped[entry["name"]]))
+            area["traps"] += 1
+        if not missing and entry["name"] not in trapped:
+            report["covered"] += 1
+            area["covered"] += 1
+        count, skipped = probes_of(entry)
+        if skipped:
+            report["notCounted"][skipped] += 1
+        elif count < ENOUGH_PROBES:
+            report["fewProbes"].append(dict(item, probes=count))
+            area["fewProbes"] += 1
+    if report["current"]:
+        tenths = report["covered"] * 1000 // report["current"]
+        report["coverage"] = "%d.%d" % (tenths // 10, tenths % 10)
+    report["complete"] = report["covered"] == report["current"] and not report["traps"] and not other_traps
+    return report
+
+
+def by_area(items):
+    grouped = {}
+    for item in items:
+        grouped.setdefault(item["area"], []).append(item)
+    return sorted(grouped.items())
+
+
+def render(report):
+    module = report["module"]
+    lines = []
+    if report["coverage"] is None:
+        lines.append("api-coverage: %s: no current symbol among the %d of api-docs/%s.json; the coverage is not defined"
+                     % (module, report["symbols"], module))
+    else:
+        lines.append("api-coverage: %s: API coverage %s%% (%d of %d current symbols; api-docs/%s.json holds %d)"
+                     % (module, report["coverage"], report["covered"], report["current"], module, report["symbols"]))
+    lines.append("Linux verdicts: %s" % report["verdicts"])
+    lines.append("")
+    lines.append("Areas (current, covered, no compile probe passing, traps, fewer than %d probes):" % ENOUGH_PROBES)
+    for area, counts in sorted(report["areas"].items()):
+        lines.append("  %s: %d, %d, %d, %d, %d" % (area, counts["current"], counts["covered"], counts["noCompileProbe"], counts["traps"], counts["fewProbes"]))
+    if report["availabilityNotStated"]:
+        lines.append("")
+        lines.append("Availability that does not name iOS, counted as current (%d):" % len(report["availabilityNotStated"]))
+        for area, items in by_area(report["availabilityNotStated"]):
+            lines.extend("  %s: %s" % (area, item["shown"]) for item in items)
+    lines.append("")
+    lines.append("No compile probe passing on Linux (%d):" % len(report["noCompileProbe"]))
+    for area, items in by_area(report["noCompileProbe"]):
+        lines.extend("  %s: %s: %s" % (area, item["shown"], item["reason"]) for item in items)
+    lines.append("")
+    lines.append("Unimplemented traps (%d):" % len(report["traps"]))
+    for area, items in by_area(report["traps"]):
+        lines.extend("  %s: %s: %s" % (area, item["shown"], ", ".join("%s:%d" % (call["file"], call["line"]) for call in item["calls"])) for item in items)
+    if report["otherTraps"]:
+        lines.append("")
+        lines.append("Traps in Sources/%s whose text is no symbol of api-docs/%s.json (%d):" % (module, module, len(report["otherTraps"])))
+        lines.extend("  %s:%d: %s" % (trap["file"], trap["line"], json.dumps(trap["name"])) for trap in report["otherTraps"])
+    if report["mentions"]:
+        lines.append("")
+        lines.append("Other mentions of the trap in Sources/%s, not attributed (%d):" % (module, len(report["mentions"])))
+        lines.extend("  %s:%d" % (mention["file"], mention["line"]) for mention in report["mentions"])
+    lines.append("")
+    lines.append("Fewer than %d probes, counted as the docstring of tools/api-coverage says (%d):" % (ENOUGH_PROBES, len(report["fewProbes"])))
+    for area, items in by_area(report["fewProbes"]):
+        lines.extend("  %s: %s: at most %d" % (area, item["shown"], item["probes"]) for item in items)
+    lines.append("")
+    lines.append("Probes not counted (%d):" % sum(report["notCounted"].values()))
+    lines.extend("  %d: %s" % (report["notCounted"][key], text) for key, text in REASONS if report["notCounted"][key])
+    return "\n".join(lines) + "\n"
+
+
+class Parser(argparse.ArgumentParser):
+    def error(self, message):
+        self.exit(2, "api-coverage: %s\n%s" % (message, self.format_usage()))
+
+
+def main(argv):
+    parser = Parser(prog="tools/api-coverage", description="The API coverage of a module and what it still lacks.", allow_abbrev=False)
+    parser.add_argument("module")
+    parser.add_argument("--root", default=os.path.dirname(HERE), help="the tree to read (default: the one this tool is in)")
+    parser.add_argument("--verdicts", help="what `tools/conform --json` printed, in place of conformance/PASSING.txt")
+    parser.add_argument("--json", action="store_true")
+    parser.add_argument("--complete", action="store_true", help="exit with 1 unless every current symbol is covered and there is no trap")
+    args = parser.parse_args(argv)
+    if not MODULE.match(args.module):
+        parser.error("%r is not the name of a module" % args.module)
+    try:
+        if not os.path.isdir(args.root):
+            raise Unusable("--root %s is not a directory" % args.root)
+        report = audit(os.path.abspath(args.root), args.module, args.verdicts)
+    except Unusable as error:
+        print("api-coverage: %s" % error, file=sys.stderr)
+        return UNUSABLE
+    sys.stdout.write(json.dumps(report, indent=1, sort_keys=True) + "\n" if args.json else render(report))
+    sys.stdout.flush()
+    return 1 if args.complete and not report["complete"] else 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except BrokenPipeError:
+        sys.exit(UNUSABLE)
+    except Exception as error:  # the machinery itself failed: its own diagnostic and status (RULEBOOK R54)
+        print("api-coverage: internal error: %s: %s" % (type(error).__name__, error), file=sys.stderr)
+        sys.exit(UNUSABLE)
