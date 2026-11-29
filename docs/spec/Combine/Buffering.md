@@ -346,6 +346,9 @@ without them.
 - K4. Whether a `switch` over a `Publishers.PrefetchStrategy` with the two cases and no `default`
   builds, and one over a `Publishers.BufferingStrategy<TheError>` with the three cases, binding
   the closure of `customError`, and no `default`. The build decides (a warning is not a failure).
+  The oracle's build rejected both switches: neither enumeration is frozen, so a switch must also
+  handle unknown values. The two probes of K4 therefore add `@unknown default` and show that the
+  listed cases (and the binding of the closure) build beside it.
 - K5. Whether `Publishers.BufferingStrategy<Never>.customError` can be written (its closure can
   only be one that does not return, such as `{ fatalError() }`) and given to `buffer` over a
   `Just<Int>`; the closure is never called. The build decides.
@@ -520,7 +523,8 @@ Sizes at the edge
 - B37. Size 1 under each prefetch and each strategy: two elements without demand, then
   `.unlimited`; the values, the closure's counter, the link's log.
 - B38. Size 0 under `byRequest`: the properties; then, with demand, one element (delivered, or
-  taken for an overflow); and, without demand, one element under each strategy. The subscription
+  taken for an overflow); and, without demand, one element under `dropNewest` and under
+  `customError` (`dropOldest` ended the oracle host's process; see "Not probed"). The subscription
   and each send are a last step, alone.
 - B39. Size 0 under `keepFull`: the publisher made and its properties read, nothing subscribed;
   and, apart, the subscription and hand-over of the link (by [keepFull] a request for no
@@ -761,6 +765,12 @@ written beside each (R62); the inputs that would settle the case are named.
   (B40 bounds the case with `byRequest`, B39 with size 0, B5 with size 1). Inputs that would
   settle it: `buffer(size: -1, prefetch: .keepFull, whenFull: .dropNewest)` over the manual
   upstream, subscribed, the link handed over.
+- One element sent without demand to a buffer of size 0 under `byRequest` and `dropOldest`
+  (B38): on the oracle the send ended the process with the standard library's fatal error for
+  removing the first element of an empty collection. Taken: that send is a precondition failure;
+  nothing else is assumed of it. Inputs that would settle it: `buffer(size: 0, prefetch:
+  .byRequest, whenFull: .dropOldest)` over the manual upstream, the link handed over, one element
+  sent without demand.
 - The closure of `customError` for a failure type of `Never` being called (K5): it cannot
   return. Taken: it is called where B20 shows the closure is called, whatever the failure type.
 - Events from several threads at once (whether two deliveries can interleave, whether the closure

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Compile probe: a switch over Publishers.PrefetchStrategy with its two cases and no default builds (memo item K4).
+// Compile probe: a switch over Publishers.PrefetchStrategy with its two cases and @unknown default builds; the oracle's build rejected the switch without it (memo item K4).
 import Combine
 import ProbeKit
 
@@ -24,6 +24,7 @@ func probe_Combine_Buffering_compile_k4_switch_prefetch(_ r: Recorder) {
         switch value {
         case .byRequest: return "byRequest"
         case .keepFull: return "keepFull"
+        @unknown default: return "unknown"
         }
     }
     _ = name(.keepFull)
