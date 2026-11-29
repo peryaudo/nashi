@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/compile_k4_switch_buffering",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f258f176468aaa916683a9143ef7af6b64ef3859a3dd8344d7674b27afc50ba9"
+}

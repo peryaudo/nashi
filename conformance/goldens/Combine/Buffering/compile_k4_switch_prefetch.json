@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Buffering/compile_k4_switch_prefetch",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49b00531291b94874c07d6b75c35138e0618246380ee0566313a3f1a8ddb6fa8"
+}
