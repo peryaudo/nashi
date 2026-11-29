@@ -23613,6 +23613,249 @@
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
       "area": "Combine/Connectable",
       "compileProbe": "Combine/Connectable/compile_conformances_Autoconnect"
+    },
+    {
+      "name": "Future",
+      "kind": "class",
+      "declaration": "final class Future<Output, Failure> where Failure : Error",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/future",
+      "area": "Combine/Future"
+    },
+    {
+      "name": "Future.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ attemptToFulfill: @escaping (@escaping Future<Output, Failure>.Promise) -> Void)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/future/init(_:)",
+      "area": "Combine/Future"
+    },
+    {
+      "name": "Future.Promise",
+      "kind": "typealias",
+      "declaration": "typealias Promise = (Result<Output, Failure>) -> Void",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/future/promise",
+      "area": "Combine/Future"
+    },
+    {
+      "name": "Future.value",
+      "kind": "property",
+      "declaration": "final var value: Output { get async }",
+      "where": "Failure == Never",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/future/value-9iwjz",
+      "area": "Combine/Future"
+    },
+    {
+      "name": "Future.value",
+      "kind": "property",
+      "declaration": "final var value: Output { get async throws }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/future/value-5iprp",
+      "area": "Combine/Future"
+    },
+    {
+      "name": "Future:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Future : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/future",
+      "area": "Combine/Future"
+    },
+    {
+      "name": "Future.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "final func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Failure == S.Failure, Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Future"
+    },
+    {
+      "name": "Deferred",
+      "kind": "struct",
+      "declaration": "struct Deferred<DeferredPublisher> where DeferredPublisher : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/deferred",
+      "area": "Combine/Future"
+    },
+    {
+      "name": "Deferred.init(createPublisher:)",
+      "kind": "init",
+      "declaration": "init(createPublisher: @escaping () -> DeferredPublisher)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/deferred/init(createpublisher:)",
+      "area": "Combine/Future"
+    },
+    {
+      "name": "Deferred.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = DeferredPublisher.Output",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/deferred/output",
+      "area": "Combine/Future"
+    },
+    {
+      "name": "Deferred.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = DeferredPublisher.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/deferred/failure",
+      "area": "Combine/Future"
+    },
+    {
+      "name": "Deferred.createPublisher",
+      "kind": "property",
+      "declaration": "let createPublisher: () -> DeferredPublisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/deferred/createpublisher",
+      "area": "Combine/Future"
+    },
+    {
+      "name": "Deferred:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Deferred : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/deferred",
+      "area": "Combine/Future"
+    },
+    {
+      "name": "Deferred.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, DeferredPublisher.Failure == S.Failure, DeferredPublisher.Output == S.Input",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/Future"
     }
   ]
 }
