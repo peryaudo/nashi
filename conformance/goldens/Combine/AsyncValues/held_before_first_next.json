@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/AsyncValues/held_before_first_next",
+  "records": [
+    {
+      "key": "upstream while held",
+      "kind": "value",
+      "value": ["subscribe"]
+    },
+    {
+      "key": "upstream before the element",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)"]
+    },
+    {
+      "key": "returned demand",
+      "kind": "value",
+      "value": "max(0)"
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["7", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3ca91f5df453008c6475133091ab8fd6652d99da048fcd10a5c6fec35cf3c26"
+}
