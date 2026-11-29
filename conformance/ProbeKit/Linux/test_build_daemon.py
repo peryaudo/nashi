@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 """Runs the tests of the build daemon, whose builds the runner asks for (harness/build-daemon
---self-test): that a build is the package and then every module of Sources/ for the Nashi target
-with Nashi's compilers (PROMPT.md §6.3), and what its answer says when either step fails.
-Run by `tools/conform --selftest`, and so by `make check`. The tests build with Nashi's compilers
-and fail on a machine without them.
+--self-test): what the second step of a build refuses before it builds, and what the daemon's
+answer says when either step fails. Run by `tools/conform --selftest`, and so by `make check`.
+None of them starts a compiler: the daemon's tests that build with Nashi's compilers are run by
+the daemon itself, after the first good build of its life (the docstring of harness/build-daemon).
 """
 import os
 import re
@@ -17,6 +17,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 DAEMON = os.path.join(REPO, "harness", "build-daemon")
 # The fewest tests a run of the daemon's own tests holds; a run of fewer has lost some.
 TESTS = 17
+REFUSED = "harness/build-daemon: the tests that build are run by the build daemon alone, after its first good build (harness/build-request)\n"
 
 
 class BuildDaemon(unittest.TestCase):
@@ -28,6 +29,10 @@ class BuildDaemon(unittest.TestCase):
         self.assertIsNotNone(ran, done.stdout[-8000:])
         self.assertGreaterEqual(int(ran.group(1)), TESTS, done.stdout[-8000:])
         self.assertRegex(done.stdout, r"(?m)^OK$")
+
+    def test_the_tests_that_build_are_not_run_for_whoever_types_them(self):
+        done = subprocess.run([sys.executable, "-B", DAEMON, "--self-test-builds"], cwd=REPO, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
+        self.assertEqual((done.returncode, done.stdout, done.stderr), (2, "", REFUSED))
 
     def test_the_daemon_takes_no_other_argument(self):
         done = subprocess.run([sys.executable, "-B", DAEMON, "--self-test", "--quick"], cwd=REPO, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
