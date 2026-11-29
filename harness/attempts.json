@@ -3,6 +3,10 @@
   "fails": 0,
   "moved": 0
  },
+ "Combine/Connectable": {
+  "fails": 0,
+  "moved": 0
+ },
  "Combine/ErrorHandling": {
   "fails": 1,
   "moved": 0
