@@ -19601,7 +19601,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/catch(_:)",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_Publisher_catch"
     },
     {
       "name": "Publishers.Catch",
@@ -19618,7 +19619,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/catch",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_type_Catch"
     },
     {
       "name": "Publishers.Catch:Publisher",
@@ -19635,7 +19637,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/catch",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_conformances_Catch"
     },
     {
       "name": "Publishers.Catch.Output",
@@ -19652,7 +19655,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/catch/output",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_conformances_Catch"
     },
     {
       "name": "Publishers.Catch.Failure",
@@ -19669,7 +19673,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/catch/failure",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_conformances_Catch"
     },
     {
       "name": "Publishers.Catch.receive(subscriber:)",
@@ -19688,7 +19693,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_conformances_Catch"
     },
     {
       "name": "Publishers.Catch.init(upstream:handler:)",
@@ -19705,7 +19711,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/catch/init(upstream:handler:)",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_Catch_init"
     },
     {
       "name": "Publishers.Catch.upstream",
@@ -19722,7 +19729,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/catch/upstream",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_Catch_upstream"
     },
     {
       "name": "Publishers.Catch.handler",
@@ -19739,7 +19747,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/catch/handler",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_Catch_handler"
     },
     {
       "name": "Publisher.tryCatch(_:)",
@@ -19757,7 +19766,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/trycatch(_:)",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_Publisher_try_catch"
     },
     {
       "name": "Publishers.TryCatch",
@@ -19774,7 +19784,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/trycatch",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_type_TryCatch"
     },
     {
       "name": "Publishers.TryCatch:Publisher",
@@ -19791,7 +19802,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/trycatch",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_conformances_TryCatch"
     },
     {
       "name": "Publishers.TryCatch.Output",
@@ -19808,7 +19820,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/trycatch/output",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_conformances_TryCatch"
     },
     {
       "name": "Publishers.TryCatch.Failure",
@@ -19825,7 +19838,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/trycatch/failure",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_conformances_TryCatch"
     },
     {
       "name": "Publishers.TryCatch.receive(subscriber:)",
@@ -19844,7 +19858,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_conformances_TryCatch"
     },
     {
       "name": "Publishers.TryCatch.init(upstream:handler:)",
@@ -19861,7 +19876,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/trycatch/init(upstream:handler:)",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_TryCatch_init"
     },
     {
       "name": "Publishers.TryCatch.upstream",
@@ -19878,7 +19894,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/trycatch/upstream",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_TryCatch_upstream"
     },
     {
       "name": "Publishers.TryCatch.handler",
@@ -19895,7 +19912,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/trycatch/handler",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_TryCatch_handler"
     },
     {
       "name": "Publisher.retry(_:)",
@@ -19912,7 +19930,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/retry(_:)",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_Publisher_retry"
     },
     {
       "name": "Publishers.Retry",
@@ -19929,7 +19948,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/retry",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_type_Retry"
     },
     {
       "name": "Publishers.Retry:Publisher",
@@ -19946,7 +19966,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/retry",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_conformances_Retry"
     },
     {
       "name": "Publishers.Retry.Output",
@@ -19963,7 +19984,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/retry/output",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_conformances_Retry"
     },
     {
       "name": "Publishers.Retry.Failure",
@@ -19980,7 +20002,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/retry/failure",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_conformances_Retry"
     },
     {
       "name": "Publishers.Retry.receive(subscriber:)",
@@ -19999,7 +20022,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_conformances_Retry"
     },
     {
       "name": "Publishers.Retry:Equatable",
@@ -20017,7 +20041,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/retry",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_Retry_equatable"
     },
     {
       "name": "Publishers.Retry.init(upstream:retries:)",
@@ -20034,7 +20059,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/retry/init(upstream:retries:)",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_Retry_init"
     },
     {
       "name": "Publishers.Retry.upstream",
@@ -20051,7 +20077,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/retry/upstream",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_Retry_upstream"
     },
     {
       "name": "Publishers.Retry.retries",
@@ -20068,7 +20095,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/retry/retries",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_Retry_retries"
     },
     {
       "name": "Publishers.Retry.==(_:_:)",
@@ -20086,7 +20114,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/retry/==(_:_:)",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_Retry_equatable"
     },
     {
       "name": "Publisher.assertNoFailure(_:file:line:)",
@@ -20103,7 +20132,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/assertnofailure(_:file:line:)",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_Publisher_assert_no_failure"
     },
     {
       "name": "Publishers.AssertNoFailure",
@@ -20120,7 +20150,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/assertnofailure",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_type_AssertNoFailure"
     },
     {
       "name": "Publishers.AssertNoFailure:Publisher",
@@ -20137,7 +20168,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/assertnofailure",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_conformances_AssertNoFailure"
     },
     {
       "name": "Publishers.AssertNoFailure.Output",
@@ -20154,7 +20186,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/assertnofailure/output",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_conformances_AssertNoFailure"
     },
     {
       "name": "Publishers.AssertNoFailure.Failure",
@@ -20171,7 +20204,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/assertnofailure/failure",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_conformances_AssertNoFailure"
     },
     {
       "name": "Publishers.AssertNoFailure.receive(subscriber:)",
@@ -20190,7 +20224,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_conformances_AssertNoFailure"
     },
     {
       "name": "Publishers.AssertNoFailure.init(upstream:prefix:file:line:)",
@@ -20207,7 +20242,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/assertnofailure/init(upstream:prefix:file:line:)",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_AssertNoFailure_init"
     },
     {
       "name": "Publishers.AssertNoFailure.upstream",
@@ -20224,7 +20260,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/assertnofailure/upstream",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_AssertNoFailure_upstream"
     },
     {
       "name": "Publishers.AssertNoFailure.prefix",
@@ -20241,7 +20278,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/assertnofailure/prefix",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_AssertNoFailure_prefix"
     },
     {
       "name": "Publishers.AssertNoFailure.file",
@@ -20258,7 +20296,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/assertnofailure/file",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_AssertNoFailure_file"
     },
     {
       "name": "Publishers.AssertNoFailure.line",
@@ -20275,7 +20314,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/assertnofailure/line",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_AssertNoFailure_line"
     },
     {
       "name": "Just.retry(_:)",
@@ -20292,7 +20332,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/just/retry(_:)",
-      "area": "Combine/ErrorHandling"
+      "area": "Combine/ErrorHandling",
+      "compileProbe": "Combine/ErrorHandling/compile_Just_retry"
     },
     {
       "name": "Scheduler",
@@ -23629,7 +23670,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/future",
-      "area": "Combine/Future"
+      "area": "Combine/Future",
+      "compileProbe": "Combine/Future/compile_type_Future"
     },
     {
       "name": "Future.init(_:)",
@@ -23646,7 +23688,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/future/init(_:)",
-      "area": "Combine/Future"
+      "area": "Combine/Future",
+      "compileProbe": "Combine/Future/compile_Future_init"
     },
     {
       "name": "Future.Promise",
@@ -23663,7 +23706,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/future/promise",
-      "area": "Combine/Future"
+      "area": "Combine/Future",
+      "compileProbe": "Combine/Future/compile_Future_Promise"
     },
     {
       "name": "Future.value",
@@ -23681,7 +23725,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/future/value-9iwjz",
-      "area": "Combine/Future"
+      "area": "Combine/Future",
+      "compileProbe": "Combine/Future/compile_Future_value_never"
     },
     {
       "name": "Future.value",
@@ -23698,7 +23743,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/future/value-5iprp",
-      "area": "Combine/Future"
+      "area": "Combine/Future",
+      "compileProbe": "Combine/Future/compile_Future_value_throws"
     },
     {
       "name": "Future:Publisher",
@@ -23715,7 +23761,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/future",
-      "area": "Combine/Future"
+      "area": "Combine/Future",
+      "compileProbe": "Combine/Future/compile_conformance_Future_Publisher"
     },
     {
       "name": "Future.receive(subscriber:)",
@@ -23734,7 +23781,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
-      "area": "Combine/Future"
+      "area": "Combine/Future",
+      "compileProbe": "Combine/Future/compile_Future_receive_subscriber"
     },
     {
       "name": "Deferred",
@@ -23751,7 +23799,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/deferred",
-      "area": "Combine/Future"
+      "area": "Combine/Future",
+      "compileProbe": "Combine/Future/compile_type_Deferred"
     },
     {
       "name": "Deferred.init(createPublisher:)",
@@ -23768,7 +23817,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/deferred/init(createpublisher:)",
-      "area": "Combine/Future"
+      "area": "Combine/Future",
+      "compileProbe": "Combine/Future/compile_Deferred_init"
     },
     {
       "name": "Deferred.Output",
@@ -23785,7 +23835,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/deferred/output",
-      "area": "Combine/Future"
+      "area": "Combine/Future",
+      "compileProbe": "Combine/Future/compile_Deferred_Output"
     },
     {
       "name": "Deferred.Failure",
@@ -23802,7 +23853,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/deferred/failure",
-      "area": "Combine/Future"
+      "area": "Combine/Future",
+      "compileProbe": "Combine/Future/compile_Deferred_Failure"
     },
     {
       "name": "Deferred.createPublisher",
@@ -23819,7 +23871,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/deferred/createpublisher",
-      "area": "Combine/Future"
+      "area": "Combine/Future",
+      "compileProbe": "Combine/Future/compile_Deferred_createPublisher"
     },
     {
       "name": "Deferred:Publisher",
@@ -23836,7 +23889,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/deferred",
-      "area": "Combine/Future"
+      "area": "Combine/Future",
+      "compileProbe": "Combine/Future/compile_conformance_Deferred_Publisher"
     },
     {
       "name": "Deferred.receive(subscriber:)",
@@ -23855,7 +23909,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
-      "area": "Combine/Future"
+      "area": "Combine/Future",
+      "compileProbe": "Combine/Future/compile_Deferred_receive_subscriber"
     },
     {
       "name": "Publisher.handleEvents(receiveSubscription:receiveOutput:receiveCompletion:receiveCancel:receiveRequest:)",
