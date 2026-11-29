@@ -717,6 +717,215 @@ and the interaction with another API are these.
   (S3, S6 to S8, S10, S12 to S16). Interaction: `makeConnectable()` after it, `sink`, the stated
   equivalent built from `multicast` and `autoconnect()`, another `share()` (X1 to X3, X7, S21).
 
+## Probes per item
+
+Written by the probe author from the items above (PROMPT_AMENDMENTS item 27); no statement of a
+behavior above was changed. Probe names are relative to `conformance/probes/Combine/Connectable/`.
+Each Unspecified item names the public probes whose goldens are to settle it (RULEBOOK R59); "and a
+holdout probe" marks an item one of whose named public probes has a sibling in the holdout, as the
+holdout files name it. Holdout probes are counted but never named here (RULEBOOK R56). The probes
+asked for as "last step, alone" record `before`, make that one call, and then record only what the
+call left; each makes one such call. The separate probes M18 and U17 ask for
+(`make_connectable_connect_twice_deliver`, `multicast_connect_twice_deliver`) hand over the
+subscriptions and deliver one element after the second `connect()`, as those items say.
+
+How the probes realize "Means of observation": every probe that uses them carries in its own source
+the manual upstream (`Source`, whose subscriptions `UpSub` are named `up subscription 0`, `1`, ...
+in the order of `receive(subscriber:)`), the downstream (`Down`), the logging subject (`LSubject`,
+which requests `.unlimited` from each subscription it is sent unless the probe sets otherwise), the
+manual connectable (`Conn`, whose connections `Ticket` log `cancel()` and set a flag when
+deinitialized), and a wrapper (`Counted`) that counts subscriptions to a synchronous upstream. Every
+log line starts with the step of the probe in which it was written (`[connect]`, `[value]`, ...), so
+that what arrived only after a step can be read from it. Whether a subscriber is an `AnySubscriber`
+and whose `combineIdentifier` it has (a downstream's name, or `other`) is recorded under `upstream
+saw`, `conn saw`, or in the subject's log line; no identifier itself is recorded. The description,
+mirror, and playground description of a subscription are recorded only where it conforms to the
+protocol concerned. Where two downstreams are attached, each has its own log under its own key, and
+the shared log and the list of subscribers seen are recorded sorted (`events sorted`, `upstream saw
+sorted`), so that no recorded value depends on which subscriber was served first (RULEBOOK R65).
+
+- K1: answered by the oracle's build; the probe records only `compiles`:
+  `compile_make_connectable_init_failing`.
+- K2: answered by the oracle's build; the probe records only `compiles`: `compile_result_types`.
+- K3: answered by the oracle's build; the probe records only `compiles`:
+  `compile_existential_connectable`.
+- K4: answered by the oracle's build; the probe records only `compiles`:
+  `compile_share_not_equatable_upstream`.
+- K5: answered by the oracle's build; the probe records only `compiles`:
+  `compile_autoconnect_subclass`.
+- K6: answered by the oracle's build; the probe records only `compiles`: `compile_multicast_forms`.
+- M1: `make_connectable_build`.
+- M2: `make_connectable_subscribe_before_connect`.
+- M3: `make_connectable_request_before_connect`.
+- M4: `make_connectable_connect_one`.
+- M5: `make_connectable_connect_two`.
+- M6: `make_connectable_connect_without_downstream`.
+- M7: `make_connectable_upstream_demand_none`, `make_connectable_upstream_demand_max2`,
+  `make_connectable_upstream_demand_unlimited`, `make_connectable_upstream_demand_late_request`.
+- M8: `make_connectable_values`, `make_connectable_values_returned_demand`, and a holdout probe.
+- M9: `make_connectable_values_past_demand`, and a holdout probe.
+- M10: `make_connectable_independent_demands`, and a holdout probe.
+- M11: `make_connectable_finished`, and a holdout probe.
+- M12: `make_connectable_late_downstream`.
+- M13: `make_connectable_after_finished`, and a holdout probe.
+- M14: `make_connectable_cancel_connection`, and a holdout probe.
+- M15: `make_connectable_cancel_twice`.
+- M16: `make_connectable_drop_connection`, `make_connectable_connection_never_bound`, and a holdout
+  probe.
+- M17: `make_connectable_connection_kind`.
+- M18: `make_connectable_connect_twice`, `make_connectable_connect_twice_deliver`.
+- M19: `make_connectable_connect_after_cancel`, and a holdout probe.
+- M20: `make_connectable_downstream_cancels`, `make_connectable_two_downstreams_cancel`, and a
+  holdout probe.
+- M21: `make_connectable_copies`, `make_connectable_two_results`, and a holdout probe.
+- M22: `make_connectable_sequence`, `make_connectable_just`, and a holdout probe.
+- M23: `make_connectable_sequence_late`.
+- M24: `make_connectable_sequence_demand_one`, and a holdout probe.
+- M25: `make_connectable_subscription_identity`, `make_connectable_subscription_description`.
+- M26: `make_connectable_keeps_downstream`, `make_connectable_releases_after_cancel`,
+  `make_connectable_releases_after_finished`, `make_connectable_releases_after_connection_cancel`,
+  `make_connectable_chain_after_drop`, and a holdout probe.
+- M27: `make_connectable_connect_in_receive_subscription`.
+- U1: `multicast_properties_closure`, `multicast_properties_subject`, `multicast_properties_init`.
+- U2: `multicast_build_closure`, `multicast_build_subject`, `multicast_build_init`.
+- U3: `multicast_closure_calls`, `multicast_closure_calls_connect_first`.
+- U4: `multicast_subject_per_subscriber`, and a holdout probe.
+- U5: `multicast_subscribe_before_connect_closure`, `multicast_subscribe_before_connect_subject`.
+- U6: `multicast_subject_send_before_connect`, and a holdout probe.
+- U7: `multicast_current_value_subject`, and a holdout probe.
+- U8: `multicast_connect_one_closure`, `multicast_connect_one_subject`.
+- U9: `multicast_upstream_demand_none`, `multicast_upstream_demand_max2`,
+  `multicast_upstream_demand_unlimited`, `multicast_upstream_demand_passthrough`.
+- U10: `multicast_subject_cancels_subscription`.
+- U11: `multicast_values_two_closure`, `multicast_values_two_subject`, and a holdout probe.
+- U12: `multicast_finished_closure`, `multicast_finished_subject`, `multicast_failure_closure`,
+  `multicast_failure_subject`.
+- U13: `multicast_after_finished_subject`, `multicast_after_finished_closure`.
+- U14: `multicast_cancel_connection_closure`, `multicast_cancel_connection_subject`.
+- U15: `multicast_cancel_twice`, `multicast_drop_connection`, `multicast_connection_never_bound`.
+- U16: `multicast_connection_kind`.
+- U17: `multicast_connect_twice_closure`, `multicast_connect_twice_subject`,
+  `multicast_connect_twice_deliver`.
+- U18: `multicast_connect_after_cancel_closure`, `multicast_connect_after_cancel_subject`, and a
+  holdout probe.
+- U19: `multicast_connect_after_finished`, and a holdout probe.
+- U20: `multicast_downstream_cancels`, `multicast_two_downstreams_cancel`, and a holdout probe.
+- U21: `multicast_independent_demands`, and a holdout probe.
+- U22: `multicast_two_publishers_one_subject`, and a holdout probe.
+- U23: `multicast_two_publishers_one_closure`.
+- U24: `multicast_two_references`.
+- U25: `multicast_sequence_closure`, `multicast_sequence_subject`, and a holdout probe.
+- U26: `multicast_sequence_late`, and a holdout probe.
+- U27: `multicast_subscription`.
+- U28: `multicast_keeps_closure_subject`, `multicast_after_publisher_dropped`,
+  `multicast_releases_given_subject`.
+- U29: `multicast_init_direct`, and a holdout probe.
+- S1: `share_build`.
+- S2: `share_first_subscriber`.
+- S3: `share_upstream_demand`.
+- S4: `share_second_subscriber`.
+- S5: `share_values_two`, and a holdout probe.
+- S6: `share_independent_demands`, and a holdout probe.
+- S7: `share_value_without_demand`.
+- S8: `share_late_subscriber`, and a holdout probe.
+- S9: `share_finished`, `share_failure`, and a holdout probe.
+- S10: `share_after_finished`, `share_after_failure`.
+- S11: `share_one_of_two_cancels`, and a holdout probe.
+- S12: `share_last_cancels_one`, `share_last_cancels_two`.
+- S13: `share_resubscribe_after_cancel`, and a holdout probe.
+- S14: `share_sequence`, and a holdout probe.
+- S15: `share_sequence_without_demand`, and a holdout probe.
+- S16: `share_equality_same_object`, `share_equality_different_objects`, and a holdout probe.
+- S17: `share_two_references`, `share_two_results`.
+- S18: `share_subscribe_inside_receive`, and a holdout probe.
+- S19: `share_subscription`.
+- S20: `share_keeps_downstream`, `share_releases_after_cancel`, `share_releases_after_finished`,
+  `share_after_publisher_dropped`.
+- S21: `share_equivalent_first_subscriber`, `share_equivalent_second_subscriber`,
+  `share_equivalent_values_two`, `share_equivalent_finished`, `share_equivalent_failure`,
+  `share_equivalent_after_finished`, `share_equivalent_after_failure`,
+  `share_equivalent_last_cancels_one`, `share_equivalent_last_cancels_two`,
+  `share_equivalent_resubscribe_after_cancel`, and a holdout probe.
+- A1: `autoconnect_build`.
+- A2: `autoconnect_first_subscriber`.
+- A3: `autoconnect_make_connectable_sequence`, and a holdout probe.
+- A4: `autoconnect_subscriber_identity`.
+- A5: `autoconnect_second_subscriber`.
+- A6: `autoconnect_only_downstream_cancels`.
+- A7: `autoconnect_two_downstreams_cancel`.
+- A8: `autoconnect_reconnect`, and a holdout probe.
+- A9: `autoconnect_finished`, `autoconnect_failure`.
+- A10: `autoconnect_connection_lifetime`.
+- A11: `autoconnect_passes_through`, `autoconnect_subscription`, and a holdout probe.
+- A12: `autoconnect_cancel_in_receive_subscription`.
+- A13: `autoconnect_two_publishers`, `autoconnect_two_references`.
+- A14: `autoconnect_receive_subscriber_direct`.
+- A15: `autoconnect_multicast`, and a holdout probe.
+- A16: `autoconnect_subscribe_inside_connect`.
+- X1: `together_just_share_make_connectable`, and a holdout probe.
+- X2: `together_just_share`, and a holdout probe.
+- X3: `together_sink_release_make_connectable`, `together_sink_release_multicast`,
+  `together_sink_release_share`, `together_sink_release_autoconnect`, and a holdout probe.
+- X4: `together_erased_make_connectable`, `together_erased_multicast`, `together_erased_share`,
+  `together_erased_autoconnect`, and a holdout probe.
+- X5: `together_map_after_make_connectable`, and a holdout probe.
+- X6: `together_subject_make_connectable`, and a holdout probe.
+- X7: `together_multicast_after_share`, `together_share_after_share`.
+
+## Probes of each symbol
+
+The items above give each symbol its normal case, a boundary, and an interaction, as "Boundaries and
+interactions of each symbol" assigns them. These probes take the cases that section names and the
+items do not:
+
+- Output and Failure of Publishers.MakeConnectable: `make_connectable_optional_output`, and a
+  holdout probe.
+- receive(subscriber:) and init(upstream:) of Publishers.MakeConnectable:
+  `make_connectable_receive_subscriber_direct`.
+- Output and Failure of Publishers.Multicast: `multicast_optional_output`.
+- receive(subscriber:) of Publishers.Multicast: `multicast_receive_subscriber_direct`, and a holdout
+  probe.
+- Output and Failure of Publishers.Share: `share_optional_output`.
+- receive(subscriber:) and init(upstream:) of Publishers.Share: `share_receive_subscriber_direct`,
+  and a holdout probe.
+- Output and Failure of Publishers.Autoconnect: `autoconnect_optional_output`, and a holdout probe.
+
+## Compile probes
+
+One per entry of `api-docs` for the area, named there under `compileProbe`; the conformance to
+`Publisher`, the two type aliases, and `receive(subscriber:)` of each publisher share
+`compile_conformances_<Type>`, the conformance to `ConnectablePublisher` and `connect()` of the two
+connectable publishers share `compile_<Type>_connect`, and the conformance to `Equatable` and `==`
+of `Publishers.Share` share `compile_Share_equatable`. Each refers to the symbol with the documented
+types (an operator called inside a generic function or assigned to a variable of its function type,
+an initializer assigned to a variable of its function type, a property to a key path, a type passed
+to a generic function that constrains it) and records `compiles`, so that a build on the Mac
+confirms the signature and a build on Linux the declaration. K1 to K6 have compile probes of their
+own ("Probes per item"). The probe of K5 does not build on Linux, where `Publishers.Autoconnect` is
+declared `public class`; the build on the Mac decides the item as K5 says.
+
+`compile_Autoconnect_init`, `compile_Autoconnect_upstream`,
+`compile_ConnectablePublisher_autoconnect`, `compile_ConnectablePublisher_connect`,
+`compile_MakeConnectable_connect`, `compile_MakeConnectable_init`, `compile_Multicast_connect`,
+`compile_Multicast_createSubject`, `compile_Multicast_init`, `compile_Multicast_upstream`,
+`compile_Publisher_makeConnectable`, `compile_Publisher_multicast_closure`,
+`compile_Publisher_multicast_subject`, `compile_Publisher_share`, `compile_Share_equatable`,
+`compile_Share_init`, `compile_Share_upstream`, `compile_conformances_Autoconnect`,
+`compile_conformances_MakeConnectable`, `compile_conformances_Multicast`,
+`compile_conformances_Share`, `compile_protocol_ConnectablePublisher`, `compile_type_Autoconnect`,
+`compile_type_MakeConnectable`, `compile_type_Multicast`, `compile_type_Share`.
+
+## Probes and holdout
+
+205 public probes, 32 of them compile probes, and 51 holdout probes (19.9% of the 256). Every
+Unspecified item has at least one public probe ("Probes per item").
+
+Every holdout probe is the sibling of one public probe and names it in its header: the same calls in
+the same order with other inputs (elements raised by 100, the other error case, other strings). The
+51 siblings are of 51 different public probes, each named above under its item or its symbol, so no
+behavior is observed by the holdout alone (RULEBOOK R60). No holdout probe makes a call that the
+items ask for as "last step, alone".
+
 ## Not probed
 
 What a probe cannot ask, recorded so that the choice is on record as unobserved (R62).
