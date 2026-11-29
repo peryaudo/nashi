@@ -227,6 +227,10 @@
   "fails": 0,
   "moved": 0
  },
+ "M2/build-with-nashi-toolchain": {
+  "fails": 0,
+  "moved": 0
+ },
  "M2/check-during-build": {
   "fails": 0,
   "moved": 0

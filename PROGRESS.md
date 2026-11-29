@@ -1,65 +1,50 @@
 # PROGRESS
 
-Current milestone: M2 (toolchain and ObjC runtime)
-Completed milestones: M0, M1
+Current milestone: M3 (Combine)
+Completed milestones: M0, M1, M2
 Last preflight: 2026-11-28
 Last updated: 2026-11-28 (cycle 32)
 
 ## In progress
 
-- Cycle 32 launched `task-loop` on `M2/build-with-nashi-toolchain` in `shard-0`, alone
-  (run `wf_7411f02e-838`), and the full `make check` on `fbb9ab6e`. If no result of
-  either is recorded below, they were cut off: check `harness/state/merge-log.jsonl` and
-  the shard for commits with `Item: M2/build-with-nashi-toolchain` before launching again.
-- `M2/bridge-private-selectors` is closed without running (PROMPT_AMENDMENTS item 28,
-  ADR-0034): the four members known from swiftlang/swift stay. The shared toolchain tree
-  is built from main's 23 patches (rebuilt in cycle 29).
+- Nothing is in flight. Cycle 32 merged `M2/build-with-nashi-toolchain` and completed M2
+  (ADR-0002 the means of realization, ADR-0037 the completion record); `shard-0` is level
+  with main.
+- The build daemon builds the package with the official toolchain and then every module
+  of `Sources/` for `<arch>-nashi-linux-gnu` with Nashi's compilers; the probes still run
+  against the first build (ADR-0036; `M4/probe-stage-on-target` is queued under `## M4`).
+- The shared toolchain tree is built from main's 23 patches (`toolchain/patches/swift/`,
+  Swift 6.4.3). Do not start two jobs of `toolchain/build` during one `make check`. The
+  runtime is objc4-951.7 as `libobjc.so.A`, aarch64 only.
 - The 20 target-app clones (1.9 GB, gitignored) exist only under `shard-0/apps/`.
-- M2 acceptance tests: all six are met. Tests 1 to 5 passed in one run of
-  `toolchain/acceptance/run` with Nashi's toolchain and modules on `c66ee185` (cycle 31:
-  `Sources/ObjCRuntime/build-frameworks`, `Sources/UIKit/build-module`, then the runner
-  with the flags of the latter's `flags.json`; exit 0, five lines `pass`). Test 6:
-  `toolchain/rebase` moves the 23 patches from 6.4.2 to the pinned 6.4.3 (exit 0); what
-  that run does not show, and the tracking procedure, are in `docs/known-gaps.md`
-  ("Toolchain"). Still owed before the completion record of M2: ADR-0002 (the adopted
-  means of realization; `DECISIONS.md` has none yet), `M2/build-with-nashi-toolchain`
-  (the plan of cycle 30 puts it first), a full `make check`, and step 9 of the cycle.
-- M2 toolchain: twenty-three patches in `toolchain/patches/swift/` (the triple
-  `<arch>-nashi-linux-gnu`; `toolchain/README.md`). A program that hands a closure to ObjC
-  as a block needs `-lBlocksRuntime` by hand (`docs/known-gaps.md`). Do not start two jobs
-  of `toolchain/build` during one `make check`.
-- M2 runtime: objc4-951.7 is ported to ELF and glibc as `libobjc.so.A`
-  (`ThirdParty/objc4/elf/`), aarch64 only. The module `ObjectiveC` is
-  `Sources/ObjCRuntime/` (`build-frameworks`); its headers were rewritten (ADR-0032).
-- The judges run by change (`tools/check-scope`). The full `make check` of cycle 31
-  passed on `2ce52248`; the last eight full runs cover 8 narrowed merges of the 20 that
-  PROMPT_AMENDMENTS item 26 asks for, so the full run stays every cycle. Three units
-  merged after it under narrowed scopes: cycle 32 runs it (three narrowed merges).
-- M3 beside M2: twelve areas are merged (5,784 public Combine probes on the ratchet
-  list). Five `Combine/*` areas are queued, `Combine/Timing` first.
+- The judges run by change (`tools/check-scope`). Two full runs passed in cycle 32, on
+  `fbb9ab6e` (three narrowed merges) and the merge queue's on `6bb74dd4`; the last eight
+  lines of `harness/full-check.jsonl` cover 8 narrowed merges of the 20 that
+  PROMPT_AMENDMENTS item 26 asks for, so the full run stays every cycle.
+- M3: thirteen areas are merged (5,784 public Combine probes on the ratchet list, no
+  unimplemented trap under `Sources/Combine/`). Five areas are queued, `Combine/Timing`
+  first, then `M3/coverage-audit` and `Combine/fuzzer`.
 
 ## Next three things
 
-1. Complete M2. Launch `M2/build-with-nashi-toolchain` by hand, alone (it changes the
-   build daemon, so no area runs beside it); when it has merged, write ADR-0002 and the
-   completion record, and do step 9 of `harness/CYCLE.md` with a full `make check`. If it
-   is sent back, M2 is completed all the same (it is not a completion condition of
-   section 9.1) and the item moves under `## M3`. Otherwise one Combine area per cycle.
-   Two areas never run together (both edit `api-docs/Combine.json`), nor two toolchain
-   tasks. A cycle commits its state files as soon as its workflows are launched.
-2. Quarantined probes of an old shape: two of `Combine/Mapping`, three of
-   `Combine/SequenceOperators`, one of `Combine/Combining`
-   (`combine_latest_same_subject`). Discard them (`tools/conform --discard`, section 7.6
-   step 5) or have a probe author rewrite them. `M2/quarantine-holdout-path` is queued.
-3. Rework takes at most one slot in three: the four narrow regenerations under R64, then
-   `M1/implementer-commit-mark`, `M1/r2-exists-status`, `M1/judge-hardening`. `rule-amend`
-   was not due in cycle 29 (every kind at five or more had a rule; those lines are pruned). A run cut off by a usage
-   limit is `lost`: resume it with `resumeFromRunId`. An `oracle-refused` of status 4
-   whose detail is a `File exists` of the simulator's launch console went away by
-   launching the area again (cycle 31). The task output file of a workflow
-   is JSON with the items under `result`. When `tools/state-budget` names a file, cut long
-   entries to their main points (ADR-0025). Not queued yet: the Combine fuzzer, the
-   Foundation integration of Combine (after M4), the x86_64 messenger of the objc4 port.
+1. One Combine area per cycle, `Combine/Timing` first (two areas never run together:
+   both edit `api-docs/Combine.json`); beside it at most one task whose paths do not
+   meet it. `M3/coverage-audit` says which symbols still lack probes; queue the areas it
+   names. `Combine/fuzzer` is critical and changes the oracle daemon: run it alone. A
+   cycle commits its state files as soon as its workflows are launched.
+2. M4 may start now. Decompose it under `## M4` (by `docs/api-usage.md`) when M3's areas
+   are done or wait on the oracle; its first three units are the trial of section 4.6.
+   `Combine/FoundationIntegration`, `Foundation/BlockClasses`, `M4/probe-stage-on-target`
+   and `M4/objc4-x86_64` are already there. `tools/next-work` reads only `## M3`.
+3. Quarantined probes of an old shape: two of `Combine/Mapping`, three of
+   `Combine/SequenceOperators`, one of `Combine/Combining`. Discard them
+   (`tools/conform --discard`, section 7.6 step 5) or have a probe author rewrite them;
+   M3 asks for a 100% pass rate. Rework takes at most one slot in three: the four narrow
+   regenerations under R64, `M2/quarantine-holdout-path`, the three `M1/*` tasks. A run
+   cut off by a usage limit is `lost`: resume it with `resumeFromRunId`. The task output
+   file of a workflow is JSON with the items under `result`. A Bash command that both
+   names a judge output (`STATUS.json`, `PASSING.txt`) and opens or writes a file is
+   rejected by the hook: read those with `jq` or `wc` in a command of their own.
 
 ## How to resume
 
@@ -69,6 +54,13 @@ To stop, set `STOP_AFTER_MILESTONE` or `STOP_AFTER_DAYS` in `~/.nashi.env`; to s
 kill the `nashi-supervisor` window.
 
 ## Recently completed
+- 2026-11-28 (cycle 32, no stop at a usage limit): one workflow run, one unit merged with
+  one reviewer (10 findings, 2 must-fix: one fixed, one answered by ADR-0036). M2 is
+  complete (ADR-0002, ADR-0037). The full `make check` passed on `fbb9ab6e` and, in the
+  merge queue, on `6bb74dd4`. `M2/build-with-nashi-toolchain` (`task-loop`, critical):
+  the build daemon builds every module of `Sources/` for the target as a second step.
+  BACKLOG is now `## M3` and `## M4`; no newer runtime, Swift release or model.
+
 - 2026-11-28 (cycle 31, no stop at a usage limit): four workflow runs, three units merged
   with one reviewer each (25 findings, 2 must-fix, both fixed before the merge), one
   `oracle-refused` (status 4, not counted). The full `make check` passed on `2ce52248`.
@@ -102,13 +94,3 @@ kill the `nashi-supervisor` window.
   `M2/bridge-minimal` (critical; 9, 2): acceptance test 3. `Combine/Flattening`: sendback
   (counted). Queued: `M2/bridge-private-selectors` (ADR-0033),
   `M2/objc-headers-paraphrase`.
-
-- 2026-11-28 (cycle 27, no stop at a usage limit): four workflow runs, three units merged
-  with one reviewer each (23 findings, 4 must-fix, all fixed before the merge). The full
-  `make check` passed on `c26d7313`. `Combine/SequenceOperators` (`area-loop`; 5, 1): 962
-  public probes pass, three quarantined. `M2/libdispatch-notice` (`task-loop`, critical; 5,
-  0): ADR-0031 and the notices of the libdispatch a Nashi process loads. `M2/root-class`
-  (`task-loop`, critical; 13, 3): the module `ObjectiveC` and the root class of Foundation
-  on the ported runtime, for acceptance tests 1 and 2. `Combine/Combining` came back
-  `waiting-for-oracle` (not counted). Queued: `M2/oracle-daemon-start`,
-  `M2/objc-headers-provenance`.
