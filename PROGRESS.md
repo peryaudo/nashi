@@ -7,12 +7,6 @@ Last updated: 2026-11-29 (cycle 39)
 
 ## In progress
 
-- Cycle 39 merged the probe repair of `Combine/AsyncValues` (`53f2bcbd`). `area-loop` for
-  the coverage line of `Combine/ErrorHandling` ended `lost` at the spec stage (nothing for
-  the spec author to commit), so that line and the one of `Combine/Future` are now the task
-  `Combine/compile-probe-names` (ADR-0039), launched with `task-loop` alone in shard-0. A
-  cycle that finds this line reads the item's last line of
-  `harness/state/merge-log.jsonl` before it launches the task again.
 - The build daemon builds the package with the official toolchain and then every module
   of `Sources/` for `<arch>-nashi-linux-gnu` with Nashi's compilers; the probes still run
   against the first build (ADR-0036; `M4/probe-stage-on-target` is queued under `## M4`).
@@ -20,35 +14,32 @@ Last updated: 2026-11-29 (cycle 39)
   Swift 6.4.3). Do not start two jobs of `toolchain/build` during one `make check`. The
   runtime is objc4-951.7 as `libobjc.so.A`, aarch64 only.
 - The 20 target-app clones (1.9 GB, gitignored) exist only under `shard-0/apps/`.
-- The judges run by change (`tools/check-scope`). Cycle 38 ran the full check on
-  `66d38710`, before the narrowed merge of `Combine/AsyncValues` (`a53ef23f`), which
-  the next full run covers: it passed. The last eight
-  lines of `harness/full-check.jsonl` do not yet cover the 20 narrowed merges that
-  PROMPT_AMENDMENTS item 26 asks for, so the full run stays every cycle (skipped when
-  main differs from `harness/state/full-check-pass` only in state files).
+- The judges run by change (`tools/check-scope`). Cycle 39 ran the full check twice: the
+  run on `9ff9725a` failed its ratchet only by a collision with the merge of
+  `Combine/AsyncValues` under it (ADR-0040), the run on `84a98ce8` passed. The narrowed
+  merge of `Combine/compile-probe-names` (`fa2a32fd`) came after it, which the next full
+  run covers. The failed line breaks the eight passes PROMPT_AMENDMENTS item 26 asks
+  for, so the full run stays every cycle (skipped when main differs from
+  `harness/state/full-check-pass` only in state files). Start the full check only when
+  no merge of probes can land under it, or run it again after the merge.
 - A commit on main while the merge queue judges makes its fast-forward fail and the unit
   comes back `refused` with a reason that names the root worktree: run
   `harness/merge-request --json` again in the shard (step 7).
-- M3: nineteen areas are merged (6847 Combine probes on the ratchet list, no
+- M3: nineteen areas are merged (the Combine probes on the ratchet list all pass, no
   unimplemented trap under `Sources/Combine/`, nothing quarantined).
-  `tools/api-coverage Combine` prints 96.0% (1344 of 1399): the 41 entries of
-  `Combine/ErrorHandling` and the 14 of `Combine/Future` name no compile probe. Queued:
-  the probe repair of `Combine/AsyncValues` (first: six public probes on the ratchet
-  list and their holdout copies can fail by a race in the probe), those two narrow
-  lines, `Combine/fuzzer`.
+  `tools/api-coverage Combine --complete` exits 0: 100.0% (1399 of 1399). Left for the
+  completion of M3: `Combine/fuzzer` and its 100,000 cases, the open narrow lines of
+  `## M3`, then `M3/retrospective`.
 
 ## Next three things
 
-1. One Combine area per cycle, the probe repair of `Combine/AsyncValues` first (a probe of
-   that area that fails by its race in a merge gate is not a defect of the unit being
-   merged: request the merge again; two areas never run together:
-   both edit `api-docs/Combine.json`); beside it at most one task whose paths do not
-   meet it and that does not change the oracle daemon, the build daemon or the workflows
-   the area is using (cycles 34 to 38 ran the area alone for that reason). After
-   it, the narrow `Combine/ErrorHandling` and `Combine/Future`
-   lines close the coverage; check with `tools/api-coverage Combine --complete`. `Combine/fuzzer` is
-   critical and changes the oracle daemon: run it alone. A cycle commits its state files
-   as soon as its workflows are launched.
+1. `Combine/fuzzer` (`task-loop`, critical, changes the oracle daemon): run it alone,
+   then the 100,000 cases as `fuzz` items. A line that changes no memo, declaration or
+   implementation cannot pass `area-loop` (it ends `lost` at the spec or the implement
+   stage, ADR-0039): the R64 regenerations do change them and run one area per cycle
+   (two areas never run together: both edit `api-docs/Combine.json`); the bounding probes
+   of `Combine/Timing` are probes only and need the workflow changed or a memo change
+   first. A cycle commits its state files as soon as its workflows are launched.
 2. M4 may start now. Decompose it under `## M4` (by `docs/api-usage.md`) when M3's areas
    are done or wait on the oracle; its first three units are the trial of section 4.6.
    `Combine/FoundationIntegration`, `Foundation/BlockClasses`, `M4/probe-stage-on-target`
@@ -70,6 +61,15 @@ To stop, set `STOP_AFTER_MILESTONE` or `STOP_AFTER_DAYS` in `~/.nashi.env`; to s
 kill the `nashi-supervisor` window.
 
 ## Recently completed
+- 2026-11-29 (cycle 39, no stop at a usage limit): three workflow runs, two units merged
+  with one reviewer each. The full `make check` failed on `9ff9725a` by a collision with
+  a merge (ADR-0040) and passed on `84a98ce8`. `Combine/AsyncValues` (`area-loop`, probe
+  repair): the probes that read the upstream's `cancel` wait for it, goldens written
+  again by the oracle; 6 findings, none must-fix, in `docs/known-gaps.md`.
+  `Combine/ErrorHandling` (`area-loop`) was `lost` at the spec stage and became, with the
+  line of `Combine/Future`, the task `Combine/compile-probe-names` (ADR-0039,
+  `task-loop`, no finding): API coverage of Combine is 100.0%.
+
 - 2026-11-29 (cycle 38, no stop at a usage limit): one workflow run, one unit merged with
   one reviewer (5 findings, 1 must-fix, in probes and so out of the fixer's scope:
   queued first in `BACKLOG.md`). The full `make check` passed on `66d38710`.
@@ -93,10 +93,3 @@ kill the `nashi-supervisor` window.
   one reviewer (7 findings). The full `make check` passed on `bac22a72`. `Combine/Future`
   (`area-loop`): first `oracle-refused` (status 4, not counted; ADR-0038), merged on the
   second run. Queued: the compile-probe names of the area's 14 api-docs entries.
-
-- 2026-11-29 (cycle 34, no stop at a usage limit): one workflow run, one unit merged with
-  one reviewer (9 findings, 2 must-fix, both fixed before the merge). The full
-  `make check` passed on `b64145d2` and on `d04b063e`. `Combine/Connectable` (`area-loop`): 204 public and
-  51 holdout probes pass, none quarantined; the fixer broke a retain cycle of `share()`
-  and narrowed a trap to the thread inside `connect()`. The supervisor discarded the six
-  quarantined Combine probes with `tools/conform --discard`.

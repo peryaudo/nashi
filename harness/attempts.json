@@ -75,6 +75,10 @@
   "fails": 0,
   "moved": 0
  },
+ "Combine/compile-probe-names": {
+  "fails": 0,
+  "moved": 0
+ },
  "Foundation/Calendar": {
   "fails": 0,
   "moved": 0
