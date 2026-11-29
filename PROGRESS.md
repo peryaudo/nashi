@@ -3,10 +3,13 @@
 Current milestone: M3 (Combine)
 Completed milestones: M0, M1, M2
 Last preflight: 2026-11-29
-Last updated: 2026-11-29 (cycle 38)
+Last updated: 2026-11-29 (cycle 39)
 
 ## In progress
 
+- Cycle 39 launched `area-loop` for the probe repair of `Combine/AsyncValues` alone in
+  shard-0 (run `wf_929fcb16-cf1`). A cycle that finds this line reads the item's last
+  line of `harness/state/merge-log.jsonl` before it launches the area again.
 - The build daemon builds the package with the official toolchain and then every module
   of `Sources/` for `<arch>-nashi-linux-gnu` with Nashi's compilers; the probes still run
   against the first build (ADR-0036; `M4/probe-stage-on-target` is queued under `## M4`).
