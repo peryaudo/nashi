@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Connectable/multicast_two_downstreams_cancel",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw sorted",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events sorted",
+      "kind": "value",
+      "value": ["[start] subject gets subscriber: not AnySubscriber, other", "[start] subject gets subscriber: not AnySubscriber, other", "[start] subject requests unlimited", "[start] subject send subscription", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up subscription 0 request unlimited", "[value after first] subject send 1", "[value after first] up gets back max 0 from #0", "[value after first] up sends 1 to #0", "[value after second] subject send 2", "[value after second] up gets back max 0 from #0", "[value after second] up sends 2 to #0"]
+    },
+    {
+      "key": "down1 events",
+      "kind": "value",
+      "value": ["[start] down1 gets subscription", "[start] down1 requests unlimited", "[first cancels] down1 cancels"]
+    },
+    {
+      "key": "down2 events",
+      "kind": "value",
+      "value": ["[start] down2 gets subscription", "[start] down2 requests unlimited", "[value after first] down2 gets 1", "[second cancels] down2 cancels"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2eaa4bd403e03a192d149a6c462f4593c61937ff5dc837296940c34fcca373bc"
+}

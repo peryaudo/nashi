@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Connectable/compile_share_not_equatable_upstream",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8971a1285ebac6722cc5933fd12d2a8ac3310aff42e4af6e8b2cdfc548df350f"
+}

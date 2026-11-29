@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Connectable/compile_Multicast_connect",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "200c87e9ac215e5801f118de4c9bad67c93a526d0dde481f6b6ad24d182d30a7"
+}

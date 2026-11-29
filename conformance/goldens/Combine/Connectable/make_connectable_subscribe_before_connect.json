@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Connectable/make_connectable_subscribe_before_connect",
+  "records": [
+    {
+      "key": "down subscriptions",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1ea311780a82b67fb08b6658fe45bb152dcd308d5605eb6d2c6862f9bbfdb8c"
+}

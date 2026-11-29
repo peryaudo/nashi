@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Connectable/multicast_sequence_subject",
+  "records": [
+    {
+      "key": "first before connect",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "second before connect",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["First", "Second", "Third", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["First", "Second", "Third", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "093decbe5a8c89da03fd5995ee276daa682b8ab2546fa084877e1c1924641de4"
+}

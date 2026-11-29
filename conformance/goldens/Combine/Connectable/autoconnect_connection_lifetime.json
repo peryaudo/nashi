@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Connectable/autoconnect_connection_lifetime",
+  "records": [
+    {
+      "key": "while attached",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "after publisher dropped",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "after downstream dropped",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] conn gets subscriber #1", "[start] down gets subscription", "[start] conn connect #1", "[start] conn connect #1 returns"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a05fe90a8ad75ad6d470a2372f4812a36cf02a72463bbef95eaf922ca3d2e73"
+}

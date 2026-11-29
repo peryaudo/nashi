@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/multicast_connect_after_finished",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other", "not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] first gets subscription", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up sends finished to #0", "[start] first gets finished", "[late subscribes] late gets subscription", "[late subscribes] late requests unlimited", "[late subscribes] late gets finished", "[connect again] up gets subscriber #1", "[connect again] up hands over subscription 1", "[value to the second] up sends 1 to #1", "[value to the second] up gets back max 0 from #1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23f26cc8adb55781448c9a38cb4991d12fbdddd0f5430e684daf9083d0a7614e"
+}

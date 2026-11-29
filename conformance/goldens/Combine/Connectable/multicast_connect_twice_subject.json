@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Connectable/multicast_connect_twice_subject",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["[start] subject gets subscriber: not AnySubscriber, other", "[start] down gets subscription", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] subject send subscription", "[start] subject requests unlimited", "[start] up subscription 0 request unlimited"]
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "subjects",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "subscriptions sent to subjects",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d84e7ceacba849b4212a49fec5979526bfb6545881e4a7964479fc86e65e86c0"
+}

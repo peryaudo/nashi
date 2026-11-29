@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Connectable/autoconnect_two_publishers",
+  "records": [
+    {
+      "key": "connects",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "receives",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "connection released",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "events sorted",
+      "kind": "value",
+      "value": ["[start] conn connect #1", "[start] conn connect #1 returns", "[start] conn connect #2", "[start] conn connect #2 returns", "[start] conn gets subscriber #1", "[start] conn gets subscriber #2"]
+    },
+    {
+      "key": "down1 events",
+      "kind": "value",
+      "value": ["[start] down1 gets subscription"]
+    },
+    {
+      "key": "down2 events",
+      "kind": "value",
+      "value": ["[start] down2 gets subscription"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "134b4211bcf968673980a4423ea477a89ef9ffd38684bc09b809c279f6b7a22a"
+}

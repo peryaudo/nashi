@@ -1,0 +1,48 @@
+{
+  "probe": "Combine/Connectable/share_equivalent_after_failure",
+  "records": [
+    {
+      "key": "late subscription present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "late subscription is empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "late subscription description",
+      "kind": "value",
+      "value": "Multicast"
+    },
+    {
+      "key": "late subscription mirror labels",
+      "kind": "value",
+      "value": "not CustomReflectable"
+    },
+    {
+      "key": "late subscription playground",
+      "kind": "value",
+      "value": "Multicast"
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] first gets subscription", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up sends failure boom to #0", "[start] first gets failure boom", "[late subscribes] late gets subscription", "[late subscribes] late requests unlimited", "[late subscribes] late gets failure boom", "[late subscribes] up has no subscriber to hand a subscription to"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c0628d8dd033fb20717e14ec6325abc0a5a947a766fb6a022adea3b28ceefc8"
+}

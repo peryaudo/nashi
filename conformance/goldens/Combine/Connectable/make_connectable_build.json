@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/make_connectable_build",
+  "records": [
+    {
+      "key": "after operator",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after initializer",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f5504777a820d67509d0fb44cd9e22e4f34eb92aedff372423ba0b462a75ff3"
+}

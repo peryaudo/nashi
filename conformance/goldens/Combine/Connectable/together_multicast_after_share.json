@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Connectable/together_multicast_after_share",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events sorted",
+      "kind": "value",
+      "value": ["[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up subscription 0 request unlimited", "[value] up gets back max 0 from #0", "[value] up sends 1 to #0"]
+    },
+    {
+      "key": "down1 events",
+      "kind": "value",
+      "value": ["[start] down1 gets subscription", "[start] down1 requests unlimited", "[value] down1 gets 1"]
+    },
+    {
+      "key": "down2 events",
+      "kind": "value",
+      "value": ["[start] down2 gets subscription", "[start] down2 requests unlimited", "[value] down2 gets 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d366971a99ae590d17de675172f1ec15c88822527baabf6506750e38deaf0c7"
+}

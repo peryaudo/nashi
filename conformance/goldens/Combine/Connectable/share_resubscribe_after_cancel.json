@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/share_resubscribe_after_cancel",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other", "not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] first gets subscription", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[first cancels] first cancels", "[first cancels] up subscription 0 cancel", "[next subscribes] next gets subscription", "[next subscribes] next requests unlimited", "[next subscribes] up gets subscriber #1", "[next subscribes] up hands over subscription 1", "[next subscribes] up subscription 1 request unlimited", "[value to each] up sends 1 to #0", "[value to each] up gets back max 0 from #0", "[value to each] up sends 1 to #1", "[value to each] next gets 1", "[value to each] up gets back max 0 from #1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7ad64de469e1602a18439228c803f8c46c1af596af2f936a2ebf8a99201d41d"
+}

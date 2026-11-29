@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Connectable/together_sink_release_make_connectable_other",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["101"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up subscription 0 request unlimited", "[start] up sends 101 to #0", "[start] up gets back max 0 from #0", "[after release] up sends 102 to #0", "[after release] up gets back max 0 from #0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5875842779dfd516dc50a9aa7eca0edcad82052affeb74963ca0f2bf3dec989"
+}

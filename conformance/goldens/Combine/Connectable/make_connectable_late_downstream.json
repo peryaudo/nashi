@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/make_connectable_late_downstream",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] up gets subscriber #0", "[start] up hands over subscription 0", "[first value] up sends 1 to #0", "[first value] up gets back max 0 from #0", "[late subscribes] late gets subscription", "[late subscribes] up has no subscriber to hand a subscription to", "[late requests] late requests unlimited", "[late requests] up subscription 0 request unlimited", "[second value] up sends 2 to #0", "[second value] late gets 2", "[second value] up gets back max 0 from #0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "082f25a3f98d0e9dd08dea4156249717d1cd0e77dddeadfeff33ea058ed2d516"
+}

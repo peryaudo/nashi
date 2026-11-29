@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Connectable/share_build",
+  "records": [
+    {
+      "key": "operator upstream is up",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after operator",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "initializer upstream is up",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after initializer",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f4da63c05f95bf636ebe946e95445aa8a264a4ad07c6f7381d2cd29545cb127"
+}

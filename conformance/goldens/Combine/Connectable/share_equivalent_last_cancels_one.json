@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/share_equivalent_last_cancels_one",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[down cancels] down cancels", "[down cancels] up subscription 0 cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c64eb1123a4ae0451c6a6f76eab03bfc42e3a7677b962ae7f157faa87e15f80"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Connectable/multicast_build_init",
+  "records": [
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "699bb58f96e51c133fe05da26988062de0b5976c537e6c6e0a4ebd306eb57ca7"
+}

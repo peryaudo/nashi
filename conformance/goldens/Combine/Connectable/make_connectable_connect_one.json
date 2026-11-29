@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/make_connectable_connect_one",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[connect] up gets subscriber #0", "[hand over] up hands over subscription 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b822498ceb1f7515d89e85ac236db6c6c9ac73b9dc335bd457bfa1b56bb1dad4"
+}

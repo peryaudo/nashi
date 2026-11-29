@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Connectable/multicast_finished_closure",
+  "records": [
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw sorted",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events sorted",
+      "kind": "value",
+      "value": ["[completion] subject 1 send finished", "[completion] up sends finished to #0", "[start] subject 1 gets subscriber: not AnySubscriber, other", "[start] subject 1 gets subscriber: not AnySubscriber, other", "[start] subject 1 requests unlimited", "[start] subject 1 send subscription", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up subscription 0 request unlimited"]
+    },
+    {
+      "key": "down1 events",
+      "kind": "value",
+      "value": ["[start] down1 gets subscription", "[start] down1 requests unlimited", "[completion] down1 gets finished"]
+    },
+    {
+      "key": "down2 events",
+      "kind": "value",
+      "value": ["[start] down2 gets subscription", "[completion] down2 gets finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10d4fb3ba30368ac6e6131c57d4e9052ccf470dea20b4ca9842252c8997d4079"
+}

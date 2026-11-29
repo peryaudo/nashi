@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Connectable/multicast_properties_closure",
+  "records": [
+    {
+      "key": "upstream is up",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls before",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "calls after one",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "returned the made subject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls after two",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "same subject twice",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "007c7b45a672248226d5c44941ff5b5b703335420f59eb8728d8efb62db309a7"
+}

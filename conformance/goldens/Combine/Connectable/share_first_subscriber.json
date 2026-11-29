@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Connectable/share_first_subscriber",
+  "records": [
+    {
+      "key": "down subscriptions before hand over",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[subscribe] down gets subscription", "[subscribe] up gets subscriber #0", "[hand over] up hands over subscription 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e932aa868e6063c4728da373e8f96be54b11bc0d28901f462c49e08f93b78b7"
+}

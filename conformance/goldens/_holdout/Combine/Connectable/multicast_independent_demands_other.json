@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Connectable/multicast_independent_demands_other",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw sorted",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events sorted",
+      "kind": "value",
+      "value": ["[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up subscription 0 request unlimited", "[values] up gets back max 0 from #0", "[values] up gets back max 0 from #0", "[values] up gets back max 0 from #0", "[values] up sends 101 to #0", "[values] up sends 102 to #0", "[values] up sends 103 to #0"]
+    },
+    {
+      "key": "down1 events",
+      "kind": "value",
+      "value": ["[start] down1 gets subscription", "[start] down1 requests max 1", "[values] down1 gets 101"]
+    },
+    {
+      "key": "down2 events",
+      "kind": "value",
+      "value": ["[start] down2 gets subscription", "[start] down2 requests unlimited", "[values] down2 gets 101", "[values] down2 gets 102", "[values] down2 gets 103"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e4e851b67e8622096cfd935759a5157d57c0c306e02eb86c0b2b664a4caabb0"
+}

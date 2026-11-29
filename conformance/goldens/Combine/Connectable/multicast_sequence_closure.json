@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Connectable/multicast_sequence_closure",
+  "records": [
+    {
+      "key": "first before connect",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "second before connect",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["First", "Second", "Third", "finished"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["First", "Second", "Third", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aaba4832e0dec476a5547c223334c2561bdbce44483d22418dde46e931e3263f"
+}

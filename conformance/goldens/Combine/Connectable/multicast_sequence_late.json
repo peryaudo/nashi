@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/multicast_sequence_late",
+  "records": [
+    {
+      "key": "subscriptions after connect",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "late",
+      "kind": "value",
+      "value": ["First", "Second", "Third", "finished"]
+    },
+    {
+      "key": "subscriptions",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "723753f5932be33f229a322262fd31085c5565966a02a749d2f40abbecaa0ddc"
+}

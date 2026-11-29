@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Connectable/autoconnect_receive_subscriber_direct",
+  "records": [
+    {
+      "key": "through subscribe",
+      "kind": "value",
+      "value": ["[start] conn gets subscriber #1", "[start] down gets subscription", "[start] conn connect #1", "[start] conn connect #1 returns"]
+    },
+    {
+      "key": "through receive",
+      "kind": "value",
+      "value": ["[start] conn gets subscriber #1", "[start] down gets subscription", "[start] conn connect #1", "[start] conn connect #1 returns"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc546028a44b9554c7281f7cde3e02903fd5bf4e8a392fb4d96e7e9a6ba8f82e"
+}

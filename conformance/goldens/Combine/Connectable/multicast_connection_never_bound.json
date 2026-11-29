@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/multicast_connection_never_bound",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] subject gets subscriber: not AnySubscriber, other", "[start] down gets subscription", "[start] down requests unlimited", "[start] up gets subscriber #0", "[after connect] up hands over subscription 0", "[after connect] up subscription 0 cancel", "[after connect] up sends 1 to #0", "[after connect] up gets back max 0 from #0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1215a186df43355851011e3f4d48f29d8171db6dae4a346393c5f2ede7056559"
+}

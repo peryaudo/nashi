@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Connectable/make_connectable_sequence_demand_one_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests max 1", "[connect] down gets 101", "[connect] down gets finished", "[request again] down requests max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c508aabf1c7d2278adbb0c3d6752c0e576123ef1d4e82f59ed90d33c6d5291db"
+}

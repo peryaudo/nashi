@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/multicast_closure_calls_connect_first",
+  "records": [
+    {
+      "key": "after connect",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after subscribe",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] up gets subscriber #0", "[start] subject 1 gets subscriber: not AnySubscriber, other", "[start] down gets subscription"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb2750eba1ad119d6500896a37701e21dd820500672f92c35f2a7a6f210b0400"
+}

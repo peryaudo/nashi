@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Connectable/multicast_connect_one_closure",
+  "records": [
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] subject 1 gets subscriber: not AnySubscriber, other", "[start] down gets subscription", "[connect] up gets subscriber #0", "[hand over] up hands over subscription 0", "[hand over] subject 1 send subscription", "[hand over] subject 1 requests unlimited", "[hand over] up subscription 0 request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f9777b881d92be558f67f9077ec429e79c33ddab7822a882517f6d37f23e692"
+}

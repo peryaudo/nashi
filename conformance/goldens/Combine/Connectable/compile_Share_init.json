@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Connectable/compile_Share_init",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80f985ff182e24d5ac05474f87100577c75d0d18cfecd0dc22e66e2ebcbba4f6"
+}

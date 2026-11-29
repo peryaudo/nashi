@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/share_releases_after_cancel",
+  "records": [
+    {
+      "key": "alive before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alive after",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests unlimited", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up subscription 0 request unlimited", "[start] up sends 1 to #0", "[start] down gets 1", "[start] up gets back max 0 from #0", "[step] down cancels", "[step] up subscription 0 cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06a45dfb1e6f5f69ef751ffbaab06e76ebb184ada0519d61abbabfd2d37c4a06"
+}

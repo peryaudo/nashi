@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Connectable/make_connectable_connect_twice",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2aa8a030dfffe50aec589c7256b54080192208b864aa8976016e823ccc5e8723"
+}

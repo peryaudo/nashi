@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Connectable/multicast_failure_closure",
+  "records": [
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream saw sorted",
+      "kind": "value",
+      "value": ["not AnySubscriber, other"]
+    },
+    {
+      "key": "events sorted",
+      "kind": "value",
+      "value": ["[completion] subject 1 send failure boom", "[completion] up sends failure boom to #0", "[start] subject 1 gets subscriber: not AnySubscriber, other", "[start] subject 1 gets subscriber: not AnySubscriber, other", "[start] subject 1 requests unlimited", "[start] subject 1 send subscription", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up subscription 0 request unlimited"]
+    },
+    {
+      "key": "down1 events",
+      "kind": "value",
+      "value": ["[start] down1 gets subscription", "[start] down1 requests unlimited", "[completion] down1 gets failure boom"]
+    },
+    {
+      "key": "down2 events",
+      "kind": "value",
+      "value": ["[start] down2 gets subscription", "[completion] down2 gets failure boom"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56677231a3a1656281e300c3e166a6757776ef230b5ea3b6ab86d56e544b5191"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Connectable/autoconnect_reconnect",
+  "records": [
+    {
+      "key": "connects",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "receives",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "connection released",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] conn gets subscriber #1", "[start] first gets subscription", "[start] conn connect #1", "[start] conn connect #1 returns", "[start] first cancels", "[start] connection 1 cancel", "[next subscribes] conn gets subscriber #2", "[next subscribes] next gets subscription", "[next subscribes] next requests unlimited", "[next subscribes] conn connect #2", "[next subscribes] conn connect #2 returns", "[value] next gets 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9183cce7b5ec392e4caa2afa07886bc76ce9274c41f6994fbec89720171f076"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Connectable/multicast_keeps_closure_subject",
+  "records": [
+    {
+      "key": "subject alive after subscribe",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subject alive after connect",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "137066ae6e01aa75820f1e8e97b7624fe76b1b64a7b1d7f2aae595533201b090"
+}

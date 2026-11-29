@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Connectable/make_connectable_subscription_description",
+  "records": [
+    {
+      "key": "subscription present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription is empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subscription description",
+      "kind": "value",
+      "value": "Multicast"
+    },
+    {
+      "key": "subscription mirror labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "subscription mirror style",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "subscription playground",
+      "kind": "value",
+      "value": "Multicast"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f68f7c64289756cbbe4ba85f84b4e097f077ef3a27888d1ca5fdeb1592363cb"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Connectable/make_connectable_just",
+  "records": [
+    {
+      "key": "before connect",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests unlimited"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests unlimited", "[connect] down gets 1", "[connect] down gets finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35d618e05dd03e8dd994ed155de0a51f556159801b263b1475611b386bf5eaf1"
+}

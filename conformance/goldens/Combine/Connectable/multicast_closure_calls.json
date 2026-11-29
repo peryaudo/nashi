@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Connectable/multicast_closure_calls",
+  "records": [
+    {
+      "key": "after first subscribe",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after second subscribe",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after connect",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after third subscribe",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc9cb09e94e7139453c2ba71516a12306ac89bb295aba9d83fb1a0cfda1e62f4"
+}

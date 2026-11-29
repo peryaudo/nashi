@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Connectable/together_map_after_make_connectable",
+  "records": [
+    {
+      "key": "before connect",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests unlimited"]
+    },
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests unlimited", "[connect] up gets subscriber #0", "[connect] up hands over subscription 0", "[connect] up subscription 0 request unlimited", "[value] up sends 1 to #0", "[value] down gets 2", "[value] up gets back max 0 from #0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d70b14a9efa8061576d07f8340291223f49152c4dfc80ede3424a795c7d55526"
+}

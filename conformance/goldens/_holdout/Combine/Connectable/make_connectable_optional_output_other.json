@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Connectable/make_connectable_optional_output_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["[start] down gets subscription", "[start] down requests unlimited", "[start] up gets subscriber #0", "[start] up hands over subscription 0", "[start] up subscription 0 request unlimited", "[start] up sends nil to #0", "[start] down gets nil", "[start] up gets back max 0 from #0", "[start] up sends Optional(101) to #0", "[start] down gets Optional(101)", "[start] up gets back max 0 from #0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e6b31f0a2f46b0f1ce579fac73661c52d5fbfbfa0f04b4840c572dc9e84a3be"
+}
