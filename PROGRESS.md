@@ -16,11 +16,11 @@ Last updated: 2026-11-29 (cycle 34)
   Swift 6.4.3). Do not start two jobs of `toolchain/build` during one `make check`. The
   runtime is objc4-951.7 as `libobjc.so.A`, aarch64 only.
 - The 20 target-app clones (1.9 GB, gitignored) exist only under `shard-0/apps/`.
-- The judges run by change (`tools/check-scope`). The full run of cycle 34 passed on
-  `b64145d2`; `Combine/Connectable` merged after it under a narrowed scope, so cycle 35
-  runs the full check (its line counts 1 narrowed merge). The last eight lines of
-  `harness/full-check.jsonl` are far from the 20 narrowed merges that
-  PROMPT_AMENDMENTS item 26 asks for, so the full run stays every cycle.
+- The judges run by change (`tools/check-scope`). Cycle 34 ran the full check twice, on
+  `b64145d2` and, after the narrowed merge of `Combine/Connectable`, on `d04b063e`: both
+  passed. The last eight lines of `harness/full-check.jsonl` cover 8 narrowed merges of
+  the 20 that PROMPT_AMENDMENTS item 26 asks for, so the full run stays every cycle
+  (skipped when main differs from `harness/state/full-check-pass` only in state files).
 - A commit on main while the merge queue judges makes its fast-forward fail and the unit
   comes back `refused` with a reason that names the root worktree: run
   `harness/merge-request --json` again in the shard (step 7).
@@ -62,7 +62,7 @@ kill the `nashi-supervisor` window.
 ## Recently completed
 - 2026-11-29 (cycle 34, no stop at a usage limit): one workflow run, one unit merged with
   one reviewer (9 findings, 2 must-fix, both fixed before the merge). The full
-  `make check` passed on `b64145d2`. `Combine/Connectable` (`area-loop`): 204 public and
+  `make check` passed on `b64145d2` and on `d04b063e`. `Combine/Connectable` (`area-loop`): 204 public and
   51 holdout probes pass, none quarantined; the fixer broke a retain cycle of `share()`
   and narrowed a trap to the thread inside `connect()`. The supervisor discarded the six
   quarantined Combine probes with `tools/conform --discard`.
