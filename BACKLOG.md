@@ -7,7 +7,6 @@ Only the section of the current milestone is read. Order is priority.
 
 M2 is complete (ADR-0037). One area runs at a time: every area edits `api-docs/Combine.json`. Completion conditions are PROMPT.md §9.1 M3; `Combine/FoundationIntegration` is under `## M4`.
 
-- [ ] area Combine/Connectable -- M3: `ConnectablePublisher`, `connect()`, `autoconnect()`, `makeConnectable()`, `multicast` (both forms), `share()`
 - [ ] area Combine/Future -- M3: `Future` and its promise, `Deferred`; fulfilment before and after subscription, a second fulfilment
 - [ ] area Combine/Debugging -- M3: `handleEvents`, `print(_:to:)` into a stream of the probe, `breakpoint` and `breakpointOnError` as far as they do not stop the process
 - [ ] area Combine/Buffering -- M3: `buffer` with each prefetch and overflow strategy, `encode(encoder:)`, `decode(type:decoder:)`, `TopLevelEncoder`, `TopLevelDecoder` with coders written in the probe
