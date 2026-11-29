@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Connectable/autoconnect_connectable_subscribe_inside_connect",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "connects",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "receives",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "connection released",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "events sorted",
+      "kind": "value",
+      "value": ["[start] attaching down2 to conn inside connect", "[start] conn connect #1", "[start] conn connect #1 returns", "[start] conn gets subscriber #1", "[start] conn gets subscriber #2"]
+    },
+    {
+      "key": "down1 events",
+      "kind": "value",
+      "value": ["[start] down1 gets subscription"]
+    },
+    {
+      "key": "down2 events",
+      "kind": "value",
+      "value": ["[start] down2 gets subscription"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "761f27528375431f6450d023f5ff6bc613990112d69cef2f44e3aa8b93a64d90"
+}
