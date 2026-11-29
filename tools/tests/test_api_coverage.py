@@ -309,6 +309,21 @@ class TrapTest(Tree):
         self.assertEqual(report["mentions"], [{"file": "Sources/Kit/T.swift", "line": line} for line in (1, 2, 3)])
         self.assertIn("Other mentions of the trap in Sources/Kit, not attributed (3):\n  Sources/Kit/T.swift:1\n", self.tool().stdout)
 
+    def test_a_mention_in_the_module_makes_it_not_complete(self):
+        for source in ("public func a() { nashiUnimplemented(#function) }\n", "public func a() { nashiUnimplemented(#\"T.a()\"#) }\n",
+                       "- (void)a { NASHI_UNIMPLEMENTED(@\"T.a()\"); }\n", "public func a(n: String) { nashiUnimplemented(n) }\n"):
+            with self.subTest(source=source):
+                self.docs(symbol("T.a()"))
+                self.put("Sources/Kit/T.swift", source)
+                report = self.report()
+                self.assertEqual((report["traps"], report["otherTraps"]), ([], []))
+                self.assertEqual(report["mentions"], [{"file": "Sources/Kit/T.swift", "line": 1}])
+                self.assertIs(report["complete"], False)
+                self.assertEqual(self.tool("--complete").returncode, 1)
+                self.assertIs(self.report("--complete", status=1)["complete"], False)
+        self.put("Sources/Kit/T.swift", "public func a() {}\n")
+        self.assertIs(self.report("--complete")["complete"], True)
+
     def test_a_tree_without_sources_has_no_trap(self):
         os.rmdir(os.path.join(self.root, "Sources", "Kit"))
         os.rmdir(os.path.join(self.root, "Sources"))
@@ -615,6 +630,115 @@ class CommandLineTest(Tree):
         before = listing()
         self.tool()
         self.assertEqual(listing(), before)
+
+
+class StatusTest(Tree):
+    """Each failure has the status the docstring gives it and no other (RULEBOOK R54)."""
+
+    def test_the_docstring_gives_each_status_one_meaning(self):
+        with open(TOOL) as f:
+            docstring = f.read().split('"""')[1]
+        statuses = docstring.split("Exit status:")[1]
+        for status in ("0 the report", "1 with --complete", "2 a wrong", "3 an input", "4 standard", "5 the tool"):
+            self.assertEqual(statuses.count(status), 1, status)
+
+    def test_a_name_that_is_not_text_is_a_malformed_input_with_and_without_json(self):
+        for key in ("name", "kind", "declaration", "where", "requirementOf"):
+            with self.subTest(key=key):
+                entry = symbol("T.a()", where="X == Y", requirementOf="P")
+                entry[key] += "\ud800"
+                self.docs(entry)
+                said = self.unusable(says="api-docs/Kit.json: symbols[0]")
+                self.assertIn("\"%s\" holds half of a surrogate pair" % key, said)
+                self.assertNotIn("internal error", said)
+                self.assertEqual(self.unusable("--json", says="api-docs/Kit.json: symbols[0]"), said)
+        self.docs(symbol("T.\U0001F600()"))
+        self.assertEqual(self.tool().returncode, 0)
+
+    @unittest.skipIf(os.geteuid() == 0, "the superuser reads every directory")
+    def test_inputs_that_may_not_be_read_are_unusable_inputs(self):
+        self.docs(symbol("T.a()"))
+        self.put("Sources/Kit/Inner/T.swift", "func a() {}\n")
+        self.probe("Kit/Area/behavior")
+        for path in ("conformance", "conformance/probes", "conformance/probes/Kit", "conformance/probes/Kit/Area", "conformance/probes/Kit/Area/behavior.swift",
+                     "conformance/PASSING.txt", "api-docs", "api-docs/Kit.json", "Sources", "Sources/Kit", "Sources/Kit/Inner", "Sources/Kit/Inner/T.swift"):
+            with self.subTest(path=path):
+                full = os.path.join(self.root, path)
+                mode = os.stat(full).st_mode
+                os.chmod(full, 0)
+                try:
+                    said = self.unusable(says="Permission denied")
+                finally:
+                    os.chmod(full, mode)
+                self.assertNotIn("internal error", said)
+                self.assertNotIn(self.root, said)
+                self.assertIn(path.split("/")[0], said)
+        self.assertEqual(self.tool().returncode, 0)
+
+    def test_a_report_that_cannot_be_written_has_its_own_status(self):
+        self.docs(symbol("T.a()"), symbol("T.b()", probe=None))
+        for arguments in ([], ["--json"], ["--complete"], ["--json", "--complete"]):
+            with self.subTest(arguments=arguments):
+                with open("/dev/full", "wb") as full:
+                    done = subprocess.run([sys.executable, TOOL, "Kit", "--root", self.root] + arguments, stdin=subprocess.DEVNULL, stdout=full,
+                                          stderr=subprocess.PIPE, text=True, timeout=TIMEOUT)
+                self.assertEqual(done.returncode, 4, done.stderr)
+                self.assertEqual(done.stderr, "api-coverage: standard output cannot be written: No space left on device\n")
+
+    def test_a_reader_that_left_has_the_status_of_a_report_not_written(self):
+        self.docs(*(symbol("T.member%d()" % index, probe=None) for index in range(4000)))
+        for arguments in ([], ["--json"]):
+            with self.subTest(arguments=arguments):
+                reading, writing = os.pipe()
+                os.close(reading)
+                try:
+                    done = subprocess.run([sys.executable, TOOL, "Kit", "--root", self.root] + arguments, stdin=subprocess.DEVNULL, stdout=writing,
+                                          stderr=subprocess.PIPE, text=True, timeout=TIMEOUT)
+                finally:
+                    os.close(writing)
+                self.assertEqual(done.returncode, 4, done.stderr)
+                self.assertEqual(done.stderr, "api-coverage: standard output cannot be written: Broken pipe\n")
+
+    def test_a_closed_standard_output_has_the_status_of_a_report_not_written(self):
+        self.docs(symbol("T.a()"))
+        done = subprocess.run([sys.executable, TOOL, "Kit", "--root", self.root], stdin=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
+                              timeout=TIMEOUT, preexec_fn=lambda: os.close(1))
+        self.assertEqual(done.returncode, 4, done.stderr)
+        self.assertTrue(done.stderr.startswith("api-coverage: standard output cannot be written: "), done.stderr)
+        self.assertEqual(len(done.stderr.splitlines()), 1)
+
+    def test_help_that_cannot_be_written_has_that_status_too(self):
+        with open("/dev/full", "wb") as full:
+            done = subprocess.run([sys.executable, TOOL, "--help"], stdin=subprocess.DEVNULL, stdout=full, stderr=subprocess.PIPE, text=True, timeout=TIMEOUT)
+        self.assertEqual(done.returncode, 4, done.stderr)
+        self.assertEqual(done.stderr, "api-coverage: standard output cannot be written: No space left on device\n")
+        done = subprocess.run([sys.executable, TOOL, "--help"], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=TIMEOUT)
+        self.assertEqual((done.returncode, done.stderr), (0, ""))
+        self.assertIn("--complete", done.stdout)
+
+    def test_a_verdicts_path_that_is_not_utf8_is_printed_as_given(self):
+        self.docs(symbol("T.a()"))
+        path = os.path.join(os.fsencode(self.root), b"v\xff.json")
+        with open(path, "w") as f:
+            json.dump({"probes": [{"id": "Kit/Area/compile_x", "result": "PASS"}]}, f)
+        for arguments in ([], [b"--json"]):
+            with self.subTest(arguments=arguments):
+                done = subprocess.run([sys.executable, TOOL, "Kit", "--root", self.root, b"--verdicts", path] + arguments, stdin=subprocess.DEVNULL,
+                                      capture_output=True, timeout=TIMEOUT)
+                self.assertEqual((done.returncode, done.stderr), (0, b""))
+                self.assertIn(b"100.0", done.stdout)
+        self.assertIn(b"Linux verdicts: " + path + b"\n", subprocess.run([sys.executable, TOOL, "Kit", "--root", self.root, b"--verdicts", path],
+                                                                         capture_output=True, timeout=TIMEOUT).stdout)
+
+    def test_a_failure_of_the_tool_itself_has_its_own_status(self):
+        self.docs(symbol("T.a()"))
+        done = subprocess.run([sys.executable, "-c", "import sys\nsys.argv = [%r, 'Kit', '--root', %r, '--json']\nimport runpy\n"
+                               "import json\njson.dumps = lambda *a, **k: (_ for _ in ()).throw(RuntimeError('the machinery broke'))\n"
+                               "runpy.run_path(%r, run_name='__main__')\n" % (TOOL, self.root, TOOL)],
+                              stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=TIMEOUT)
+        self.assertEqual(done.returncode, 5, done.stdout + done.stderr)
+        self.assertEqual(done.stdout, "")
+        self.assertEqual(done.stderr, "api-coverage: internal error: RuntimeError: the machinery broke\n")
 
 
 class RealTreeTest(unittest.TestCase):
