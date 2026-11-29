@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Future/deferred_subscription_handed_over",
+  "records": [
+    {
+      "key": "subscription is named",
+      "kind": "value",
+      "value": "inner 1 subscription 0"
+    },
+    {
+      "key": "subscription is the probe's InnerSub",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subscription is an object",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c024c6fcbc7d65a11cbb4261bb1108e2df25b925b5df1fa6751057d701bc6aab"
+}
