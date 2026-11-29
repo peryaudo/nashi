@@ -1120,10 +1120,20 @@ What a probe cannot ask, recorded so that the choice is on record as unobserved 
 - What the subscription of `Publishers.Autoconnect` describes itself as before the upstream has
   handed it a subscription: a downstream is handed that object only after then, so no public
   call reads it earlier. The implementation gives `Autoconnect` for both texts.
+- What that subscription describes itself as after a cancel or a completion when the upstream's
+  subscription would describe itself otherwise by then: the goldens (`share_after_finished`)
+  show the upstream's text after a completion, and the implementation keeps the texts the
+  upstream's subscription gave at that moment and lets the object go, because holding it would
+  keep the subscription of a multicast publisher, which holds its subscriber, and so the whole
+  chain, alive with no outside reference. Settled by an upstream subscription whose description
+  changes after its cancel, read through `autoconnect()` after the downstream cancelled, and by
+  a weak reference to an object the sink's closure captures, read after the sink of `s.share()`
+  was cancelled and dropped.
 - `Publishers.Autoconnect` after its only downstream cancelled inside `receive(subscription:)`
   (A12): the connection made then is held while no downstream is counted, and the
-  implementation connects again for the next subscriber and lets the earlier connection go
-  without `cancel()`. Settled by attaching a second downstream after the state of
+  implementation connects again for the next subscriber and drops the earlier connection
+  without calling its `cancel()`; an `AnyCancellable` connection cancels itself as it is released.
+  The same holds when the only downstream cancels later while `connect()` is still running. Settled by attaching a second downstream after the state of
   `autoconnect_cancel_in_receive_subscription` and recording `connects` and `released`.
 - A downstream of `Publishers.Autoconnect` that cancels after it received a completion: the
   implementation counts it as leaving, so the last such cancel cancels the connection. Settled by
@@ -1133,4 +1143,8 @@ What a probe cannot ask, recorded so that the choice is on record as unobserved 
   implementation calls the closure outside its lock, so both may call it, and keeps the subject
   made first.
 - The precondition under "Ended the process" is implemented as a trap of
-  `Publishers.Autoconnect.receive(subscriber:)` while its own `connect()` call has not returned.
+  `Publishers.Autoconnect.receive(subscriber:)` on the thread whose call of the upstream's
+  `connect()` from that same autoconnect publisher has not returned. A subscriber attached from
+  another thread meanwhile is counted and attached without a trap and without a second
+  `connect()`; unobserved, settled by attaching from a second thread while a manual connectable's
+  `connect()` blocks the first, recording whether the process ends and the connectable's log.
