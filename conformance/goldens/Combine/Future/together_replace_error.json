@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/together_replace_error",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request unlimited", "[start] value 0", "[start] finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "410394ff0e97697dd12f5a09465a531332d959659be6158028a33a03b36136d8"
+}

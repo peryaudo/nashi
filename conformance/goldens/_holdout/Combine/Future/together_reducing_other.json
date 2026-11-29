@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Future/together_reducing_other",
+  "records": [
+    {
+      "key": "collect",
+      "kind": "value",
+      "value": ["[start] value [3]", "[start] finished"]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": ["[start] value 1", "[start] finished"]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["[start] value 3", "[start] finished"]
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": ["[start] value 3", "[start] finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87ebc5f9205b0b2fa744c2f429128a3cf751e816105a762b5722534d8e52ae2b"
+}

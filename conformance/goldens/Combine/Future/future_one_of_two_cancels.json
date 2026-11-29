@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/future_one_of_two_cancels",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["[subscribe a] subscription", "[subscribe a] request unlimited", "[a cancels] cancel"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["[subscribe b] subscription", "[subscribe b] request unlimited", "[promise 7] value 7", "[promise 7] finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8dec0830f12940faa2707322fd297e0282f00d3ec4ece3353cf96e6a4dc4df95"
+}

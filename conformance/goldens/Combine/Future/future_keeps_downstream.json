@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Future/future_keeps_downstream",
+  "records": [
+    {
+      "key": "alive while pending",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alive after the success",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deinitialized",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88baf801e7736f89b9edacc1b0c395d7eaf4fbf801822875b05a4a3c171c3f75"
+}

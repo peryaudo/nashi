@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/future_cancel_then_request",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[subscribe] subscription", "[cancel] cancel", "[request unlimited] request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4fc42ad74e1c47f40cd906dc4138b79851020fe9ee13e8757ef4fcfb866a16e"
+}

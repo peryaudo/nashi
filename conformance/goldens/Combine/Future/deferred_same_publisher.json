@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Future/deferred_same_publisher",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request unlimited", "[send 1] value 1"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request unlimited", "[send 1] value 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ad2a4b6c71cb56e6d4c9c6395eeecc25107325d8ae6052a3ec4a3638b2a5173"
+}

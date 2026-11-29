@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/deferred_inner_fails_early",
+  "records": [
+    {
+      "key": "before the completion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[failure] failure first"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fc05fc45bb8abfc559a37ac89a6aed3c6c6c13d829e921508e5bbf2a26c56b0"
+}

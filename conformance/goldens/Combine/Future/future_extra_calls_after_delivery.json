@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/future_extra_calls_after_delivery",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[subscribe] subscription", "[subscribe] request unlimited", "[promise 7] value 7", "[promise 7] finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a23c95c9feb4bf671c8f9f2383202ad9042f5f5d6c5e7ea66701fd029c03f614"
+}

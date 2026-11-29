@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Future/together_share",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["[promise 7] value 7", "[promise 7] finished"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["[promise 7] value 7", "[promise 7] finished"]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4686c104e6b20c54f3a2c7b1769d84662b96e8439d4045b745d25586a1a4612e"
+}

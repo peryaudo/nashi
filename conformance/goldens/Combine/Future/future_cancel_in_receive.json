@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/future_cancel_in_receive",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[subscribe] subscription", "[subscribe] request unlimited", "[promise 7] value 7", "[promise 7] cancel", "[promise 7] finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98441dd7a156e1b17b7655c4d9ffc0aa84517848ace31c952699a8ae65a27e86"
+}

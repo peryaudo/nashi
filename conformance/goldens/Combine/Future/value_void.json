@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/value_void",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca48d839265eab44083d00a5f0ebe15f5272013d8619d5dfc770d55f417ac1f1"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Future/deferred_create_publisher_call",
+  "records": [
+    {
+      "key": "count before",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "count after",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["[call] create"]
+    },
+    {
+      "key": "returned the publisher the closure made",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ad2695fbc5edb6a1b2c0816dea2bd343fcbdcd32152e6a7c86b746a63e13883"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Future/together_flatmap_other",
+  "records": [
+    {
+      "key": "values sorted",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "completion",
+      "kind": "value",
+      "value": "finished"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9494130e455a8ef24b8d44012e5eb7fc7800cbdd214f3a58e3f900e2a7c79318"
+}

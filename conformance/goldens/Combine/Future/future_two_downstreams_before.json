@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/future_two_downstreams_before",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["[subscribe a] subscription", "[subscribe a] request unlimited", "[promise 7] value 7", "[promise 7] finished"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["[subscribe b] subscription", "[subscribe b] request unlimited", "[promise 7] value 7", "[promise 7] finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5f3546fd859a2747247646ef0c86c635442b3180b8a5dddf1441e5625d03d53"
+}

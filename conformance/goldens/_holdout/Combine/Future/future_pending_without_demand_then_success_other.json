@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/future_pending_without_demand_then_success_other",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[subscribe] subscription", "[first request unlimited] request unlimited", "[first request unlimited] value 12", "[first request unlimited] finished", "[second request unlimited] request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74ba21e5f67dabaadaf5044ccd79ec1f68c4f82bd5619321e8a8a95ecf4ed095"
+}

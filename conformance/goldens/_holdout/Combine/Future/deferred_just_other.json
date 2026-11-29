@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/deferred_just_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["[subscribe a] subscription", "[subscribe a] request max 1", "[subscribe a] value 5", "[subscribe a] finished"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["[subscribe b] subscription", "[b requests unlimited] request unlimited", "[b requests unlimited] value 5", "[b requests unlimited] finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57348d3541c5d48dd1dc90f516ba6ad1ceec7ec089d7b642b58cec409f203386"
+}

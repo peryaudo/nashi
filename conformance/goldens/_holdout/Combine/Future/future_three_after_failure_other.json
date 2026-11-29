@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Future/future_three_after_failure_other",
+  "records": [
+    {
+      "key": "promise kept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["[subscribe a] subscription", "[subscribe a] request unlimited", "[subscribe a] failure second"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["[subscribe b] subscription", "[subscribe b] request max 1", "[subscribe b] failure second"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c75d1f3afa4ed8f92238306ec04b28ba988f6fd6c3f41e984e9bdb58195d462"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/future_cancel_before_fulfil",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[subscribe] subscription", "[subscribe] request unlimited", "[cancel] cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb0071319feefcd238d1b2676a98bd97fee02cba5afbfb1a44bd7521c0609f30"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/together_map_error",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request unlimited", "[start] failure second"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "effd7b35f8363570d3af37c44f78f0dc2e0c4387641c3d8c49941086b4d056ad"
+}

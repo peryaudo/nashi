@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/value_throwing_failure",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["first"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a596aa3d6de95042183301e5d7ac0382a3ab2ae1fc880204ae8b75a0f2c400b8"
+}

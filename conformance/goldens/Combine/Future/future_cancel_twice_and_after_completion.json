@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Future/future_cancel_twice_and_after_completion",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["[subscribe a] subscription", "[subscribe a] request unlimited", "[first cancel] cancel", "[second cancel] cancel"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["[subscribe b] subscription", "[subscribe b] request unlimited", "[subscribe b] value 7", "[subscribe b] finished", "[cancel after completion] cancel"]
+    },
+    {
+      "key": "went on",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e4c6897c6b58c9a2e6396cc50c543be926dd2a60b46efaa679f6f558eaf6a93"
+}

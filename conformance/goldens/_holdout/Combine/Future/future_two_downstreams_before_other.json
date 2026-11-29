@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Future/future_two_downstreams_before_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request unlimited", "[promise 5] value 5", "[promise 5] finished"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request max 1", "[promise 5] value 5", "[promise 5] finished"]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request unlimited", "[promise 5] value 5", "[promise 5] finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ab005af1336b7c1c9434d7d7242ca40ba3a7c788bcb244b07b06604b2ad0808"
+}

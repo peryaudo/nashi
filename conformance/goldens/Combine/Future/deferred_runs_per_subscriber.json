@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Future/deferred_runs_per_subscriber",
+  "records": [
+    {
+      "key": "count after a",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count after b",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["[subscribe a] create", "[subscribe a] inner 1 receive(subscriber:) not AnySubscriber, a", "[subscribe b] create", "[subscribe b] inner 2 receive(subscriber:) not AnySubscriber, b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "020f9edb9974fa3a15f6beaa5124e15c04e2b48e0630d0cb6d43ef6b942a666f"
+}

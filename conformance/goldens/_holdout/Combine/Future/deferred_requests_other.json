@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/deferred_requests_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["[start] create", "[start] inner 1 receive(subscriber:) not AnySubscriber, down", "[start] inner 1 hands over inner 1 subscription 0", "[request max 4] inner 1 subscription 0 request max 4", "[request unlimited] inner 1 subscription 0 request unlimited"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18f47c1c7072edd128bad9609ff8b3a018577774ec9a4efa4d041d79fd664246"
+}

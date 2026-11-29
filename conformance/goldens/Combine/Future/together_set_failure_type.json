@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/together_set_failure_type",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request unlimited", "[start] value 7", "[start] finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4eed120b57ce64e701a5905128f3b709a19827104a1b95379b36a66f7784230a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/future_promise_in_receive",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[subscribe] subscription", "[subscribe] request unlimited", "[promise 7] value 7", "[promise 7] calls promise 8", "[promise 7] promise 8 returned", "[promise 7] finished"]
+    },
+    {
+      "key": "late",
+      "kind": "value",
+      "value": ["[subscribe late] subscription", "[subscribe late] request unlimited", "[subscribe late] value 7", "[subscribe late] finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab39042ad4bfb125806ead324a3bb105273f4cfe5a83f79b4d0f9ff28dc3d1ad"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/together_promise_from_sink",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request unlimited", "[send 7] value 7", "[send 7] finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43539d83091442d6b24a0bb191a7abc3aaee7f089d97f485d42e0e1df5b6d2eb"
+}

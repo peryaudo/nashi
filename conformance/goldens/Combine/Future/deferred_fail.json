@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/deferred_fail",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["[subscribe a] subscription", "[subscribe a] request unlimited", "[subscribe a] failure first"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["[subscribe b] subscription", "[subscribe b] failure first", "[b requests max 1] request max 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22b9973a9047df5cd2cc28560e6ca1fbe4c1fc1c007e151b66b9daf5283378db"
+}

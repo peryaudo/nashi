@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/together_assign",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a16c51055492ae5f7b7f6c9c9e15c8a9c4f062c768677f13c1acf107f7fe8171"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Future/deferred_same_downstream_twice",
+  "records": [
+    {
+      "key": "before the second subscribe",
+      "kind": "value",
+      "value": ["[first] create", "[first] inner 1 receive(subscriber:) not AnySubscriber, down"]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["[first] create", "[first] inner 1 receive(subscriber:) not AnySubscriber, down", "[second] create", "[second] inner 2 receive(subscriber:) not AnySubscriber, down"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "980868af784f951de2ed42c444397ec4662b0071ea517226be207da04609fa80"
+}

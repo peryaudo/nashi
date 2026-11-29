@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/deferred_inner_subscriber",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["[subscribe] create", "[subscribe] inner 1 receive(subscriber:) not AnySubscriber, down"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74b56cd1615486f21f592207859d3ebd6a1c209798c8dc50b192bfab818e1602"
+}

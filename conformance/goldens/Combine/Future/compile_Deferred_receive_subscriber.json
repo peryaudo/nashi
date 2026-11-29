@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/compile_Deferred_receive_subscriber",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "407d6f3d0097b66555c56d707b332b36e6062890080a366ef638593ee17802ee"
+}

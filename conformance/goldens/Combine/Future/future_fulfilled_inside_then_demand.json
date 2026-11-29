@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/future_fulfilled_inside_then_demand",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[subscribe] subscription", "[subscribe] request unlimited", "[subscribe] value 7", "[subscribe] finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a46f483d0040605685e044cb91e03c1630c92bbd75611aae3ec493ceeb8e6bc1"
+}

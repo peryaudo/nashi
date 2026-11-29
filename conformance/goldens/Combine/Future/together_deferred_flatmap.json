@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/together_deferred_flatmap",
+  "records": [
+    {
+      "key": "values sorted",
+      "kind": "value",
+      "value": [10, 20]
+    },
+    {
+      "key": "completion",
+      "kind": "value",
+      "value": "finished"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26c777bbd4201b697fcac0bc80b8330a88fbfa24cc8ab91248785aad855fce3e"
+}

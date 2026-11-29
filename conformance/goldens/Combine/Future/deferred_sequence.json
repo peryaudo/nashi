@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/deferred_sequence",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["[subscribe a] subscription", "[subscribe a] request unlimited", "[subscribe a] value 1", "[subscribe a] value 2", "[subscribe a] value 3", "[subscribe a] finished"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["[subscribe b] subscription", "[b requests max 1] request max 1", "[b requests max 1] value 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90b9633e10968a191d34cd0c9dda5bd2bff5375597d77dd9d661d3bfbb0623c7"
+}

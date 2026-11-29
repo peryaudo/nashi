@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Future/future_three_after_failure",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["[subscribe a] subscription", "[subscribe a] request unlimited", "[subscribe a] failure first"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["[subscribe b] subscription", "[subscribe b] request unlimited", "[subscribe b] failure first"]
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": ["[subscribe c] subscription", "[subscribe c] request unlimited", "[subscribe c] failure first"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a44148b913ff9e63519d38e8982cddd93de826257fb475b258803b7b333a3850"
+}

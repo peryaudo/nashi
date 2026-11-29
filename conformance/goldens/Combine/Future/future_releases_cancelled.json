@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Future/future_releases_cancelled",
+  "records": [
+    {
+      "key": "subscriptions kept",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "alive before cancel",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alive after cancel",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deinitialized",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8cc2aa17e11ffbe125a973057dd1c8ca7c691300d9bae8035feb8a10a5f42d4"
+}

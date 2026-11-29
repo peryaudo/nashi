@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/future_failure_then_success",
+  "records": [
+    {
+      "key": "promise kept before the subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[subscribe] subscription", "[subscribe] request unlimited", "[subscribe] failure first"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e4eb5c7b565ca7bb8d6c366cffcaba5f12afb206fef1ba9685eff0f4255ff4d"
+}

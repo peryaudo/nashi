@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/value_fulfilled_inside",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["7"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d0b16b7e480c7d9a30e17297fea760567979f4d1079f65347b7c372f028e8c5"
+}

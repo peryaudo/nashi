@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/together_catch",
+  "records": [
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request unlimited", "[start] value 0", "[start] finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86296459543f140adcca1a01bdaf153067af054ff152550d38924962d71c0838"
+}

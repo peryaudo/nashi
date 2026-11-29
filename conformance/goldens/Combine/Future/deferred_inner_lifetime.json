@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Future/deferred_inner_lifetime",
+  "records": [
+    {
+      "key": "inner alive with the Deferred held",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inner deinitialized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["[start] inner receive(subscriber:) not AnySubscriber, down"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "668d61e0ccc67fb06705fd4e5fd830a2eda4cac13e579d09a165de254d7557cd"
+}

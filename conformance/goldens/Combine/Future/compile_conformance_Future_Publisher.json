@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/compile_conformance_Future_Publisher",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e14833ba740fdb715bd8285d3e2b485691a8691db28f76aed6000f2b72d12188"
+}

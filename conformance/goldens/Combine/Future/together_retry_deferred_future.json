@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Future/together_retry_deferred_future",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "down",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request unlimited", "[start] value 7", "[start] finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "317765d685ff771988c5c99785a104907c192090ffb5963ba5c69bf2a4dc8750"
+}

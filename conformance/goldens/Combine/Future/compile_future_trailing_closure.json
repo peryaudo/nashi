@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Future/compile_future_trailing_closure",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c64bc2a6d130a97964187b19b2366222d655d6a7632d9d8e82f34ed16f8ee2b0"
+}

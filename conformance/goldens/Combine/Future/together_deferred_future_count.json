@@ -1,0 +1,53 @@
+{
+  "probe": "Combine/Future/together_deferred_future_count",
+  "records": [
+    {
+      "key": "deferred: calls after init",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "deferred: calls after one subscriber",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "deferred: calls after two subscribers",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request unlimited", "[start] value 7", "[start] finished"]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request unlimited", "[start] value 7", "[start] finished"]
+    },
+    {
+      "key": "bare: calls after init",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "bare: calls after two subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request unlimited", "[start] value 7", "[start] finished"]
+    },
+    {
+      "key": "e",
+      "kind": "value",
+      "value": ["[start] subscription", "[start] request unlimited", "[start] value 7", "[start] finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d001bccdf4286b10072243644a37b91ba6abb09ff706c08d58902c2e3dbfcefb"
+}

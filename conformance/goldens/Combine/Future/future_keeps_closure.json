@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Future/future_keeps_closure",
+  "records": [
+    {
+      "key": "captured alive with the future held",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "captured alive after the future was dropped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "captured deinitialized",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a87b8f50913abf8070d5ef965bbf926503f9eba5556a9c1a6416e4371333100b"
+}
