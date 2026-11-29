@@ -8,7 +8,7 @@ public enum Subscriptions {
 }
 
 /// A subscription that ignores requests and cancellation; every value shares one identifier.
-private struct EmptySubscription: Subscription {
+private struct EmptySubscription: Subscription, CustomStringConvertible {
     private static let identifierRawValue = CombineIdentifier.nextRawValue()
 
     var combineIdentifier: CombineIdentifier { CombineIdentifier(rawValue: EmptySubscription.identifierRawValue) }
@@ -16,4 +16,8 @@ private struct EmptySubscription: Subscription {
     func request(_ demand: Subscribers.Demand) {}
 
     func cancel() {}
+
+    var description: String {
+        "Empty"
+    }
 }

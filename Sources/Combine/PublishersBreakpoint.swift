@@ -1,6 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
-import NashiRuntime
+#if canImport(Glibc)
+import Glibc
+#elseif canImport(Musl)
+import Musl
+#elseif canImport(Darwin)
+import Darwin
+#endif
 
 extension Publishers {
     /// A publisher that raises the debugger signal when one of the closures it was given asks for it.
@@ -22,12 +28,22 @@ extension Publishers {
             receiveOutput: ((Upstream.Output) -> Bool)? = nil,
             receiveCompletion: ((Subscribers.Completion<Publishers.Breakpoint<Upstream>.Failure>) -> Bool)? = nil
         ) {
-            nashiUnimplemented("Publishers.Breakpoint.init(upstream:receiveSubscription:receiveOutput:receiveCompletion:)")
+            self.upstream = upstream
+            self.receiveSubscription = receiveSubscription
+            self.receiveOutput = receiveOutput
+            self.receiveCompletion = receiveCompletion
         }
 
         public func receive<S>(subscriber: S)
         where S: Subscriber, Upstream.Failure == S.Failure, Upstream.Output == S.Input {
-            nashiUnimplemented("Publishers.Breakpoint.receive(subscriber:)")
+            upstream.subscribe(
+                BreakpointSubscriber(
+                    receiveSubscription: receiveSubscription,
+                    receiveOutput: receiveOutput,
+                    receiveCompletion: receiveCompletion,
+                    downstream: subscriber
+                )
+            )
         }
     }
 }
@@ -39,11 +55,81 @@ extension Publisher {
         receiveOutput: ((Self.Output) -> Bool)? = nil,
         receiveCompletion: ((Subscribers.Completion<Self.Failure>) -> Bool)? = nil
     ) -> Publishers.Breakpoint<Self> {
-        nashiUnimplemented("Publisher.breakpoint(receiveSubscription:receiveOutput:receiveCompletion:)")
+        Publishers.Breakpoint(
+            upstream: self,
+            receiveSubscription: receiveSubscription,
+            receiveOutput: receiveOutput,
+            receiveCompletion: receiveCompletion
+        )
     }
 
     /// Raises the debugger signal when the upstream fails.
     public func breakpointOnError() -> Publishers.Breakpoint<Self> {
-        nashiUnimplemented("Publisher.breakpointOnError()")
+        Publishers.Breakpoint(upstream: self, receiveCompletion: { completion in
+            if case .failure = completion {
+                return true
+            }
+            return false
+        })
+    }
+}
+
+/// What `Breakpoint` subscribes to its upstream: a value that asks its closure about each
+/// subscription, element, and completion, raises `SIGTRAP` when the closure answers `true`, and
+/// then passes the event on; the downstream receives the upstream's subscription itself.
+struct BreakpointSubscriber<Downstream>: Subscriber, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
+where Downstream: Subscriber {
+    typealias Input = Downstream.Input
+    typealias Failure = Downstream.Failure
+
+    let combineIdentifier = CombineIdentifier()
+    private let receiveSubscription: ((any Subscription) -> Bool)?
+    private let receiveOutput: ((Input) -> Bool)?
+    private let receiveCompletion: ((Subscribers.Completion<Failure>) -> Bool)?
+    private let downstream: Downstream
+
+    init(
+        receiveSubscription: ((any Subscription) -> Bool)?,
+        receiveOutput: ((Input) -> Bool)?,
+        receiveCompletion: ((Subscribers.Completion<Failure>) -> Bool)?,
+        downstream: Downstream
+    ) {
+        self.receiveSubscription = receiveSubscription
+        self.receiveOutput = receiveOutput
+        self.receiveCompletion = receiveCompletion
+        self.downstream = downstream
+    }
+
+    private func stop(if answer: Bool?) {
+        if answer == true {
+            raise(SIGTRAP)
+        }
+    }
+
+    func receive(subscription: any Subscription) {
+        stop(if: receiveSubscription?(subscription))
+        downstream.receive(subscription: subscription)
+    }
+
+    func receive(_ input: Input) -> Subscribers.Demand {
+        stop(if: receiveOutput?(input))
+        return downstream.receive(input)
+    }
+
+    func receive(completion: Subscribers.Completion<Failure>) {
+        stop(if: receiveCompletion?(completion))
+        downstream.receive(completion: completion)
+    }
+
+    var description: String {
+        "Breakpoint"
+    }
+
+    var customMirror: Mirror {
+        Mirror(self, children: [:])
+    }
+
+    var playgroundDescription: Any {
+        description
     }
 }
