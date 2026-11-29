@@ -28,7 +28,7 @@ Printed, each list by area and for current symbols only:
 - every symbol that is an unimplemented trap, with the place of the call; and, for the module's
   own directory Sources/<Module>, every such call whose text is no symbol of api-docs and every
   other mention of the two words (a call whose argument is not one string literal cannot be
-  attributed here and must be read);
+  attributed here and must be read, so the module is not complete while one is there);
 - every symbol that has fewer than three probes (§7.6 step 4). api-docs does not say which
   probes are a symbol's, so the count is an upper bound: the public probes of the module, the
   compile probes api-docs names left out, whose text holds the member's name as a whole word (for
@@ -47,8 +47,11 @@ symbol), `availabilityNotStated`, `noCompileProbe`, `traps`, `otherTraps`, `ment
 `fewProbes`, `notCounted`, `areas`, `complete`.
 
 Exit status: 0 the report was printed; 1 with --complete, the report was printed and the module
-is not complete (a current symbol is not covered, or a trap was found); 2 a wrong command line;
-3 an input is missing, unreadable, malformed, or duplicated, and nothing is reported.
+is not complete (a current symbol is not covered, a trap was found, or Sources/<Module> holds a
+trap whose text is no symbol or a mention that is not attributed); 2 a wrong command line;
+3 an input is missing, unreadable, malformed, or duplicated, and nothing is reported; 4 standard
+output is closed or cannot be written, and the report is not, or not wholly, printed; 5 the tool
+itself failed (an internal error).
 """
 import argparse
 import json
@@ -66,6 +69,8 @@ import judge  # noqa: E402
 
 VERSION = 1
 UNUSABLE = 3
+NOT_WRITTEN = 4
+INTERNAL = 5
 ENOUGH_PROBES = 3
 MODULE = re.compile(judge.LEADING + r"\Z")
 IOS_VERSION = re.compile(r"[0-9]+(\.[0-9]+)*\Z")
@@ -89,6 +94,10 @@ class Unusable(Exception):
     """An input cannot be used; nothing is reported."""
 
 
+class NotWritten(Exception):
+    """Standard output is closed or cannot be written."""
+
+
 def read(root, parts, what):
     """The bytes of a regular file of the tree, or None when nothing is there."""
     try:
@@ -105,6 +114,15 @@ def decoded(data, what):
         return data.decode("utf-8")
     except UnicodeDecodeError:
         raise Unusable("%s cannot be read: it is not UTF-8 text" % what)
+
+
+def writable(text):
+    """Whether a string of a JSON document is text: no half of a surrogate pair, which UTF-8 cannot hold."""
+    try:
+        text.encode("utf-8")
+    except UnicodeEncodeError:
+        return False
+    return True
 
 
 def parsed(data, what):
@@ -131,6 +149,8 @@ def load_symbols(root, module):
         for key in ("name", "kind", "area"):
             if type(entry.get(key)) is not str or not entry[key]:
                 raise Unusable("%s has no \"%s\" that is a string" % (here, key))
+            if not writable(entry[key]):
+                raise Unusable("%s: \"%s\" holds half of a surrogate pair, which is not text" % (here, key))
         here += " (%s)" % entry["name"]
         if type(entry.get("deprecated")) is not bool:
             raise Unusable("%s: \"deprecated\" must be true or false" % here)
@@ -148,6 +168,8 @@ def load_symbols(root, module):
         for key in ("declaration", "where", "requirementOf"):
             if key in entry and type(entry[key]) is not str:
                 raise Unusable("%s: \"%s\" must be a string" % (here, key))
+            if key in entry and not writable(entry[key]):
+                raise Unusable("%s: \"%s\" holds half of a surrogate pair, which is not text" % (here, key))
         identity = (entry["name"], entry["kind"], entry.get("declaration"), entry.get("where"))
         if identity in seen:
             raise Unusable("%s is there twice with the same kind, declaration, and where clause" % here)
@@ -415,7 +437,7 @@ def audit(root, module, verdicts_path):
     if report["current"]:
         tenths = report["covered"] * 1000 // report["current"]
         report["coverage"] = "%d.%d" % (tenths // 10, tenths % 10)
-    report["complete"] = report["covered"] == report["current"] and not report["traps"] and not other_traps
+    report["complete"] = report["covered"] == report["current"] and not report["traps"] and not other_traps and not report["mentions"]
     return report
 
 
@@ -482,27 +504,74 @@ def main(argv):
     parser.add_argument("--root", default=os.path.dirname(HERE), help="the tree to read (default: the one this tool is in)")
     parser.add_argument("--verdicts", help="what `tools/conform --json` printed, in place of conformance/PASSING.txt")
     parser.add_argument("--json", action="store_true")
-    parser.add_argument("--complete", action="store_true", help="exit with 1 unless every current symbol is covered and there is no trap")
+    parser.add_argument("--complete", action="store_true", help="exit with 1 unless every current symbol is covered and there is no trap or unattributed mention of one")
     args = parser.parse_args(argv)
     if not MODULE.match(args.module):
         parser.error("%r is not the name of a module" % args.module)
     try:
         if not os.path.isdir(args.root):
             raise Unusable("--root %s is not a directory" % args.root)
-        report = audit(os.path.abspath(args.root), args.module, args.verdicts)
+        root = os.path.abspath(args.root)
+        try:
+            report = audit(root, args.module, args.verdicts)
+        except OSError as error:  # audit only reads: a call that fails there is an input that cannot be read
+            name = error.filename if isinstance(error.filename, str) else None
+            if name and os.path.commonpath([root, os.path.abspath(name)]) == root:
+                name = os.path.relpath(name, root)
+            raise Unusable("%s cannot be read: %s" % (name or "an input", error.strerror or error))
     except Unusable as error:
         print("api-coverage: %s" % error, file=sys.stderr)
         return UNUSABLE
-    sys.stdout.write(json.dumps(report, indent=1, sort_keys=True) + "\n" if args.json else render(report))
-    sys.stdout.flush()
+    text = json.dumps(report, indent=1, sort_keys=True) + "\n" if args.json else render(report)
+    # surrogateescape: the path given to --verdicts is printed with the bytes it was given in.
+    write(text.encode("utf-8", "surrogateescape"))
     return 1 if args.complete and not report["complete"] else 0
 
 
-if __name__ == "__main__":
+def write(data):
+    """Writes all of `data` to standard output, or raises NotWritten."""
     try:
-        sys.exit(main(sys.argv[1:]))
-    except BrokenPipeError:
-        sys.exit(UNUSABLE)
-    except Exception as error:  # the machinery itself failed: its own diagnostic and status (RULEBOOK R54)
-        print("api-coverage: internal error: %s: %s" % (type(error).__name__, error), file=sys.stderr)
-        sys.exit(UNUSABLE)
+        if sys.stdout is None:
+            raise NotWritten("it is closed")
+        sys.stdout.flush()
+        handle = sys.stdout.fileno()
+        while data:
+            data = data[os.write(handle, data):]
+    except (OSError, ValueError) as error:
+        raise NotWritten(getattr(error, "strerror", None) or str(error))
+
+
+def run(argv):
+    """The exit status. Every failure of the machinery gets its own diagnostic and status (RULEBOOK R54)."""
+    try:
+        try:
+            status = main(argv)
+        except SystemExit as leaving:  # argparse: a wrong command line (2), or --help (0)
+            status = leaving.code
+        if sys.stdout is not None:
+            try:
+                sys.stdout.flush()  # what argparse printed; left to the interpreter, a failure here is status 120
+            except (OSError, ValueError) as error:
+                raise NotWritten(getattr(error, "strerror", None) or str(error))
+        return status
+    except NotWritten as error:
+        diagnose("standard output cannot be written: %s" % error)
+        try:  # so that the interpreter does not try what is left in the buffer again as it exits
+            os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        except (OSError, ValueError, AttributeError):
+            pass
+        return NOT_WRITTEN
+    except Exception as error:
+        diagnose("internal error: %s: %s" % (type(error).__name__, ascii(str(error))[1:-1]))
+        return INTERNAL
+
+
+def diagnose(message):
+    try:
+        print("api-coverage: %s" % message, file=sys.stderr)
+    except (OSError, ValueError, AttributeError):
+        pass
+
+
+if __name__ == "__main__":
+    sys.exit(run(sys.argv[1:]))
