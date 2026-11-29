@@ -325,5 +325,8 @@ func probe_Combine_AsyncValues_prefix_loop(_ r: Recorder) {
         return halt("the end of the loop", [("upstream", up.log), ("outcomes", out)])
     }
     r.record("outcomes", out.entries)
+    guard run.wait({ up.log.entries.last == "cancel" }) else {
+        return halt("the cancel", [("upstream", up.log)])
+    }
     r.record("upstream", up.log.entries)
 }

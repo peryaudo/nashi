@@ -313,10 +313,12 @@ func probe_Combine_AsyncValues_passthrough_burst(_ r: Recorder) {
     let out = Log()
     let requests = Log()
     run.task = Task {
-        var iterator = Step.watched(subject.value, requests).values.makeAsyncIterator()
-        await Step.next(&iterator, out)
-        await gate.pass()
-        await Step.next(&iterator, out)
+        do {
+            var iterator = Step.watched(subject.value, requests).values.makeAsyncIterator()
+            await Step.next(&iterator, out)
+            await gate.pass()
+            await Step.next(&iterator, out)
+        }
         out.add("done")
     }
     guard run.wait({ requests.count("request") >= 1 }) else {
@@ -339,6 +341,8 @@ func probe_Combine_AsyncValues_passthrough_burst(_ r: Recorder) {
         return halt("the second outcome", [("requests", requests), ("outcomes", out)])
     }
     r.record("outcomes", out.entries)
+    guard run.wait({ requests.entries.last == "cancel" }) else {
+        return halt("the cancel", [("requests", requests)])
+    }
     r.record("requests", requests.entries)
-    gate.open()
 }

@@ -313,9 +313,11 @@ func probe_Combine_AsyncValues_break_from_loop(_ r: Recorder) {
     let sequence = Shared(up.values)
     let out = Log()
     run.task = Task {
-        for await value in sequence.value {
-            out.add("\(value)")
-            break
+        do {
+            for await value in sequence.value {
+                out.add("\(value)")
+                break
+            }
         }
         out.add("done")
     }
@@ -327,6 +329,9 @@ func probe_Combine_AsyncValues_break_from_loop(_ r: Recorder) {
         return halt("the end of the loop", [("upstream", up.log), ("outcomes", out)])
     }
     r.record("outcomes", out.entries)
+    guard run.wait({ up.log.entries.last == "cancel" }) else {
+        return halt("the cancel", [("upstream", up.log)])
+    }
     r.record("upstream after the loop", up.log.entries)
     up.release()
     r.record("upstream after the release", up.log.entries)

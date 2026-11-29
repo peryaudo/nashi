@@ -312,10 +312,12 @@ func probe_Combine_AsyncValues_demand_three_calls(_ r: Recorder) {
     let up = Upstream<Never>()
     let out = Log()
     run.task = Task {
-        var iterator = up.values.makeAsyncIterator()
-        await Step.next(&iterator, out)
-        await Step.next(&iterator, out)
-        await Step.next(&iterator, out)
+        do {
+            var iterator = up.values.makeAsyncIterator()
+            await Step.next(&iterator, out)
+            await Step.next(&iterator, out)
+            await Step.next(&iterator, out)
+        }
         out.add("done")
     }
     var demands: [String] = []
@@ -329,6 +331,9 @@ func probe_Combine_AsyncValues_demand_three_calls(_ r: Recorder) {
         return halt("the third outcome", [("upstream", up.log), ("outcomes", out)])
     }
     r.record("returned demands", demands)
-    r.record("upstream", up.log.entries)
     r.record("outcomes", out.entries)
+    guard run.wait({ up.log.entries.last == "cancel" }) else {
+        return halt("the cancel", [("upstream", up.log)])
+    }
+    r.record("upstream", up.log.entries)
 }

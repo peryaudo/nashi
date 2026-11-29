@@ -312,10 +312,8 @@ func probe_Combine_AsyncValues_task_ends_with_iterator(_ r: Recorder) {
     let up = Upstream<Never>()
     let out = Log()
     run.task = Task {
-        do {
-            var iterator = up.values.makeAsyncIterator()
-            await Step.next(&iterator, out)
-        }
+        var iterator = up.values.makeAsyncIterator()
+        await Step.next(&iterator, out)
         out.add("done")
     }
     guard run.wait({ up.log.count("request") >= 1 }) else {
@@ -326,6 +324,9 @@ func probe_Combine_AsyncValues_task_ends_with_iterator(_ r: Recorder) {
         return halt("the end of the task", [("upstream", up.log), ("outcomes", out)])
     }
     r.record("outcomes", out.entries)
+    guard run.wait({ up.log.entries.last == "cancel" }) else {
+        return halt("the cancel", [("upstream", up.log)])
+    }
     r.record("upstream after the task", up.log.entries)
     up.release()
     r.record("upstream after the release", up.log.entries)

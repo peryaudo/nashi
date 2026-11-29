@@ -313,9 +313,11 @@ func probe_Combine_AsyncValues_current_value_subject(_ r: Recorder) {
     let out = Log()
     let requests = Log()
     run.task = Task {
-        var iterator = Step.watched(subject.value, requests).values.makeAsyncIterator()
-        await Step.next(&iterator, out)
-        await Step.next(&iterator, out)
+        do {
+            var iterator = Step.watched(subject.value, requests).values.makeAsyncIterator()
+            await Step.next(&iterator, out)
+            await Step.next(&iterator, out)
+        }
         out.add("done")
     }
     guard run.wait({ out.count >= 1 }) else {
@@ -330,5 +332,8 @@ func probe_Combine_AsyncValues_current_value_subject(_ r: Recorder) {
         return halt("the second outcome", [("requests", requests), ("outcomes", out)])
     }
     r.record("outcomes", out.entries)
+    guard run.wait({ requests.entries.last == "cancel" }) else {
+        return halt("the cancel", [("requests", requests)])
+    }
     r.record("requests", requests.entries)
 }

@@ -329,5 +329,8 @@ func probe_Combine_AsyncValues_first_where_other(_ r: Recorder) {
         return halt("the outcome", [("upstream", up.log), ("outcomes", out)])
     }
     r.record("outcomes", out.entries)
+    guard run.wait({ up.log.entries.last == "cancel" }) else {
+        return halt("the cancel", [("upstream", up.log)])
+    }
     r.record("upstream", up.log.entries)
 }

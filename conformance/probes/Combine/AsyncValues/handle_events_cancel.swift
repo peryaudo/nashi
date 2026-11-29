@@ -313,17 +313,24 @@ func probe_Combine_AsyncValues_handle_events_cancel(_ r: Recorder) {
     let out = Log()
     let events = Log()
     run.task = Task {
-        var iterator = Step.watched(subject.value, events).values.makeAsyncIterator()
-        await Step.next(&iterator, out)
+        do {
+            var iterator = Step.watched(subject.value, events).values.makeAsyncIterator()
+            await Step.next(&iterator, out)
+            await gate.pass()
+        }
         out.add("done")
     }
     guard run.wait({ events.count("request") >= 1 }) else {
         return halt("the first request", [("events", events), ("outcomes", out)])
     }
     run.task?.cancel()
-    guard run.wait({ out.has("done") }) else {
+    guard run.wait({ out.count >= 1 }) else {
         return halt("the outcome after the cancellation", [("events", events), ("outcomes", out)])
     }
     r.record("outcomes", out.entries)
+    guard run.wait({ events.entries.last == "cancel" }) else {
+        return halt("the cancel", [("events", events)])
+    }
     r.record("events", events.entries)
+    gate.open()
 }

@@ -312,8 +312,11 @@ func probe_Combine_AsyncValues_cancel_pending_throwing(_ r: Recorder) {
     let up = Upstream<TheError>()
     let out = Log()
     run.task = Task {
-        var iterator = up.values.makeAsyncIterator()
-        await Step.next(&iterator, out)
+        do {
+            var iterator = up.values.makeAsyncIterator()
+            await Step.next(&iterator, out)
+            await gate.pass()
+        }
         out.add("done")
     }
     guard run.wait({ up.log.count("request") >= 1 }) else {
@@ -321,9 +324,13 @@ func probe_Combine_AsyncValues_cancel_pending_throwing(_ r: Recorder) {
     }
 
     run.task?.cancel()
-    guard run.wait({ out.has("done") }) else {
+    guard run.wait({ out.count >= 1 }) else {
         return halt("the outcome after the cancellation", [("upstream", up.log), ("outcomes", out)])
     }
     r.record("outcomes", out.entries)
+    guard run.wait({ up.log.entries.last == "cancel" }) else {
+        return halt("the cancel", [("upstream", up.log)])
+    }
     r.record("upstream", up.log.entries)
+    gate.open()
 }

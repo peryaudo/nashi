@@ -313,8 +313,11 @@ func probe_Combine_AsyncValues_cancel_then_element_other(_ r: Recorder) {
     let up = Upstream<Never>()
     let out = Log()
     run.task = Task {
-        var iterator = up.values.makeAsyncIterator()
-        await Step.next(&iterator, out)
+        do {
+            var iterator = up.values.makeAsyncIterator()
+            await Step.next(&iterator, out)
+            await gate.pass()
+        }
         out.add("done")
     }
     guard run.wait({ up.log.count("request") >= 1 }) else {
@@ -322,10 +325,14 @@ func probe_Combine_AsyncValues_cancel_then_element_other(_ r: Recorder) {
     }
 
     run.task?.cancel()
-    _ = ProbeRunLoop.run(until: { out.has("done") }, timeout: 0.3)
-    r.record("outcomes after the cancellation", out.has("done") ? out.entries : out.entries + ["pending"])
+    let answered = run.wait({ out.count >= 1 })
+    r.record("outcomes after the cancellation", answered ? out.entries : out.entries + ["pending"])
+    guard run.wait({ up.log.entries.last == "cancel" }) else {
+        return halt("the cancel", [("upstream", up.log)])
+    }
     r.record("upstream after the cancellation", up.log.entries)
     r.record("returned demand", up.send(4))
-    _ = ProbeRunLoop.run(until: { out.has("done") }, timeout: 0.3)
-    r.record("outcomes after the element", out.has("done") ? out.entries : out.entries + ["pending"])
+    let delivered = run.wait({ out.count >= 1 })
+    r.record("outcomes after the element", delivered ? out.entries : out.entries + ["pending"])
+    gate.open()
 }

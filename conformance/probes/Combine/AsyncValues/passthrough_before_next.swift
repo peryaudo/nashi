@@ -316,8 +316,11 @@ func probe_Combine_AsyncValues_passthrough_before_next(_ r: Recorder) {
     r.record("requests after makeAsyncIterator", requests.entries)
     subject.value.send(7)
     run.task = Task {
-        guard var iterator = slot.take() else { return }
-        await Step.next(&iterator, out)
+        do {
+            if var iterator = slot.take() {
+                await Step.next(&iterator, out)
+            }
+        }
         out.add("done")
     }
     guard run.wait({ requests.count("request") >= 1 }) else {
@@ -328,5 +331,8 @@ func probe_Combine_AsyncValues_passthrough_before_next(_ r: Recorder) {
         return halt("the outcome", [("requests", requests), ("outcomes", out)])
     }
     r.record("outcomes", out.entries)
+    guard run.wait({ requests.entries.last == "cancel" }) else {
+        return halt("the cancel", [("requests", requests)])
+    }
     r.record("requests", requests.entries)
 }
