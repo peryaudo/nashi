@@ -7,10 +7,12 @@ Last updated: 2026-11-29 (cycle 39)
 
 ## In progress
 
-- Cycle 39 merged the probe repair of `Combine/AsyncValues` (`53f2bcbd`) and then launched
-  `area-loop` for the narrow coverage line of `Combine/ErrorHandling` alone in shard-0
-  (run `wf_20122226-ab6`). A cycle that finds this line reads the item's last line of
-  `harness/state/merge-log.jsonl` before it launches the area again.
+- Cycle 39 merged the probe repair of `Combine/AsyncValues` (`53f2bcbd`). `area-loop` for
+  the coverage line of `Combine/ErrorHandling` ended `lost` at the spec stage (nothing for
+  the spec author to commit), so that line and the one of `Combine/Future` are now the task
+  `Combine/compile-probe-names` (ADR-0039), launched with `task-loop` alone in shard-0. A
+  cycle that finds this line reads the item's last line of
+  `harness/state/merge-log.jsonl` before it launches the task again.
 - The build daemon builds the package with the official toolchain and then every module
   of `Sources/` for `<arch>-nashi-linux-gnu` with Nashi's compilers; the probes still run
   against the first build (ADR-0036; `M4/probe-stage-on-target` is queued under `## M4`).
