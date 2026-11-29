@@ -24508,7 +24508,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/buffer(size:prefetch:whenfull:)",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_Publisher_buffer"
     },
     {
       "name": "Publishers.Buffer",
@@ -24525,7 +24526,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/buffer",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_type_Buffer"
     },
     {
       "name": "Publishers.Buffer:Publisher",
@@ -24542,7 +24544,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/buffer",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_conformance_Buffer_Publisher"
     },
     {
       "name": "Publishers.Buffer.Output",
@@ -24559,7 +24562,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/buffer/output",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_Buffer_Output"
     },
     {
       "name": "Publishers.Buffer.Failure",
@@ -24576,7 +24580,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/buffer/failure",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_Buffer_Failure"
     },
     {
       "name": "Publishers.Buffer.init(upstream:size:prefetch:whenFull:)",
@@ -24593,7 +24598,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/buffer/init(upstream:size:prefetch:whenfull:)",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_Buffer_init"
     },
     {
       "name": "Publishers.Buffer.upstream",
@@ -24610,7 +24616,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/buffer/upstream",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_Buffer_upstream"
     },
     {
       "name": "Publishers.Buffer.size",
@@ -24627,7 +24634,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/buffer/size",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_Buffer_size"
     },
     {
       "name": "Publishers.Buffer.prefetch",
@@ -24644,7 +24652,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/buffer/prefetch",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_Buffer_prefetch"
     },
     {
       "name": "Publishers.Buffer.whenFull",
@@ -24661,7 +24670,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/buffer/whenfull",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_Buffer_whenFull"
     },
     {
       "name": "Publishers.Buffer.receive(subscriber:)",
@@ -24680,7 +24690,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_Buffer_receive_subscriber"
     },
     {
       "name": "Publishers.PrefetchStrategy",
@@ -24697,7 +24708,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/prefetchstrategy",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_type_PrefetchStrategy"
     },
     {
       "name": "Publishers.PrefetchStrategy:Equatable",
@@ -24714,7 +24726,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/prefetchstrategy",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_conformances_PrefetchStrategy"
     },
     {
       "name": "Publishers.PrefetchStrategy:Hashable",
@@ -24731,7 +24744,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/prefetchstrategy",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_conformances_PrefetchStrategy"
     },
     {
       "name": "Publishers.PrefetchStrategy.byRequest",
@@ -24748,7 +24762,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/prefetchstrategy/byrequest",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_PrefetchStrategy_byRequest"
     },
     {
       "name": "Publishers.PrefetchStrategy.keepFull",
@@ -24765,7 +24780,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/prefetchstrategy/keepfull",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_PrefetchStrategy_keepFull"
     },
     {
       "name": "Publishers.PrefetchStrategy.==(_:_:)",
@@ -24783,7 +24799,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_PrefetchStrategy_equal"
     },
     {
       "name": "Publishers.PrefetchStrategy.hash(into:)",
@@ -24801,7 +24818,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_PrefetchStrategy_hash"
     },
     {
       "name": "Publishers.BufferingStrategy",
@@ -24818,7 +24836,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/bufferingstrategy",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_type_BufferingStrategy"
     },
     {
       "name": "Publishers.BufferingStrategy.dropNewest",
@@ -24835,7 +24854,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/bufferingstrategy/dropnewest",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_BufferingStrategy_dropNewest"
     },
     {
       "name": "Publishers.BufferingStrategy.dropOldest",
@@ -24852,7 +24872,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/bufferingstrategy/dropoldest",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_BufferingStrategy_dropOldest"
     },
     {
       "name": "Publishers.BufferingStrategy.customError(_:)",
@@ -24869,7 +24890,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/bufferingstrategy/customerror(_:)",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_BufferingStrategy_customError"
     },
     {
       "name": "Publisher.encode(encoder:)",
@@ -24887,7 +24909,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/encode(encoder:)",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_Publisher_encode"
     },
     {
       "name": "Publishers.Encode",
@@ -24904,7 +24927,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/encode",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_type_Encode"
     },
     {
       "name": "Publishers.Encode:Publisher",
@@ -24921,7 +24945,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/encode",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_conformance_Encode_Publisher"
     },
     {
       "name": "Publishers.Encode.Output",
@@ -24938,7 +24963,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/encode/output",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_Encode_Output"
     },
     {
       "name": "Publishers.Encode.Failure",
@@ -24955,7 +24981,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/encode/failure",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_Encode_Failure"
     },
     {
       "name": "Publishers.Encode.init(upstream:encoder:)",
@@ -24972,7 +24999,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/encode/init(upstream:encoder:)",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_Encode_init"
     },
     {
       "name": "Publishers.Encode.upstream",
@@ -24989,7 +25017,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/encode/upstream",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_Encode_upstream"
     },
     {
       "name": "Publishers.Encode.receive(subscriber:)",
@@ -25008,7 +25037,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_Encode_receive_subscriber"
     },
     {
       "name": "Publisher.decode(type:decoder:)",
@@ -25026,7 +25056,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/decode(type:decoder:)",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_Publisher_decode"
     },
     {
       "name": "Publishers.Decode",
@@ -25043,7 +25074,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/decode",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_type_Decode"
     },
     {
       "name": "Publishers.Decode:Publisher",
@@ -25060,7 +25092,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/decode",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_conformance_Decode_Publisher"
     },
     {
       "name": "Publishers.Decode.Failure",
@@ -25077,7 +25110,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/decode/failure",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_Decode_Failure"
     },
     {
       "name": "Publishers.Decode.init(upstream:decoder:)",
@@ -25094,7 +25128,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/decode/init(upstream:decoder:)",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_Decode_init"
     },
     {
       "name": "Publishers.Decode.upstream",
@@ -25111,7 +25146,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publishers/decode/upstream",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_Decode_upstream"
     },
     {
       "name": "Publishers.Decode.receive(subscriber:)",
@@ -25130,7 +25166,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_Decode_receive_subscriber"
     },
     {
       "name": "TopLevelEncoder",
@@ -25147,7 +25184,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/toplevelencoder",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_protocol_TopLevelEncoder"
     },
     {
       "name": "TopLevelEncoder.Output",
@@ -25164,7 +25202,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/toplevelencoder/output",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_TopLevelEncoder_Output"
     },
     {
       "name": "TopLevelEncoder.encode(_:)",
@@ -25182,7 +25221,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/toplevelencoder/encode(_:)",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_TopLevelEncoder_encode"
     },
     {
       "name": "TopLevelDecoder",
@@ -25199,7 +25239,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/topleveldecoder",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_protocol_TopLevelDecoder"
     },
     {
       "name": "TopLevelDecoder.Input",
@@ -25216,7 +25257,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/topleveldecoder/input",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_TopLevelDecoder_Input"
     },
     {
       "name": "TopLevelDecoder.decode(_:from:)",
@@ -25234,7 +25276,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/combine/topleveldecoder/decode(_:from:)",
-      "area": "Combine/Buffering"
+      "area": "Combine/Buffering",
+      "compileProbe": "Combine/Buffering/compile_TopLevelDecoder_decode"
     }
   ]
 }
