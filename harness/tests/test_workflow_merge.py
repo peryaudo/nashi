@@ -51,6 +51,11 @@ from the prompt and run against the real harness/oracle-request and harness/orac
 repository of its own with the stand-in Mac of oracle/OracleHost/pytests/test_daemon.py: no daemon
 runs before, the shell that started the request is killed, and the daemon is killed while the
 request waits.
+
+FuzzLoopTest covers fuzz-loop after its trial of cycle 40: each group of differing cases goes to
+burndown with the <Module>/<Area> whose gate judges its fix, the unit of the run (the regression
+cases) is submitted once every group has merged, and the helpers of the fuzz run and the minimizer
+are given the commands that exist, run through the real harness/long-run.
 """
 import importlib.machinery
 import importlib.util
@@ -118,12 +123,21 @@ async function agent(prompt, options) {
 const parallel = thunks => Promise.all(thunks.map(thunk => thunk()))
 const pipeline = (items, each) => Promise.all(items.map(each))
 const phase = () => {}
-const workflow = () => { throw new Error('no nested workflow is expected') }
+// A nested workflow answers what the test gives under 'workflow <name>': a status, which every group
+// of its arguments then has, or the value itself. Without such an answer none is expected.
+const workflows = []
+async function workflow(name, nested) {
+  const given = answers.find(([prefix]) => prefix === 'workflow ' + name)
+  if (!given) throw new Error('no nested workflow is expected')
+  workflows.push({ name, args: nested, after: calls.length })
+  if (typeof given[1] === 'string') return nested.groups.map(group => ({ id: group.id, module: group.module, status: given[1] }))
+  return given[1]
+}
 
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor
 new AsyncFunction('args', 'agent', 'parallel', 'pipeline', 'phase', 'workflow', source)(
   JSON.parse(argsJson), agent, parallel, pipeline, phase, workflow,
-).then(result => process.stdout.write(JSON.stringify({ result, calls })))
+).then(result => process.stdout.write(JSON.stringify({ result, calls, workflows })))
   .catch(error => { process.stderr.write(String(error && error.stack || error)); process.exit(1) })
 """
 
@@ -150,10 +164,19 @@ CASES = {
         {"milestone": "M1", "shardDir": SHARD, "id": "M1/unit", "findingsLog": "/log.jsonl"},
         [["amend ", {"rules": [{"rule": "R", "kind": "k", "occurrences": 5}], "regenerate": ["M1/x"],
                      "promotedToClaudeMd": [], "committed": True}]], False),
+    # One case differs, its group's fix merges, and the unit of the run, the regression case, is submitted.
+    "fuzz-loop": (
+        {"milestone": "M1", "shardDir": SHARD, "id": "M1/unit", "module": "UIKit", "seedStart": 0, "seedEnd": 999, "critical": False, "reviewers": 1},
+        [["fuzz ", {"exitStatus": 1, "printedSummary": True, "cases": 1000, "diffs": 1, "diffFiles": [".build/fuzz/UIKit/seeds-0-999/diffs/s17.json"],
+                    "simulatorCrashes": ["s4"], "unstable": []}],
+         ["minimize ", {"exitStatus": 0, "printedResult": True, "regressionCases": ["conformance/regressions/UIKit/s17.json"], "notDiffering": [],
+                        "committed": True, "uncommitted": 0}],
+         ["group ", {"groups": [{"slug": "order", "area": "UIKit/Area", "hint": "h", "cases": ["conformance/regressions/UIKit/s17.json"]}]}],
+         ["workflow burndown", "merged"]], False),
 }
 
 # The reviewer count each case's arguments give; rule-amend always has one.
-REVIEWERS = {"task-loop": 2, "area-loop": 1, "burndown": 1, "compile-fix": 2, "rule-amend": 1}
+REVIEWERS = {"task-loop": 2, "area-loop": 1, "burndown": 1, "compile-fix": 2, "rule-amend": 1, "fuzz-loop": 1}
 
 
 
@@ -191,11 +214,13 @@ MERGE_COMMANDS = {
     "burndown": 'harness/merge-request --item M1/unit --reviewers 1 --area UIKit/Area --json; echo "exit=$?"',
     "compile-fix": 'harness/merge-request --item M1/unit --reviewers 2 --json; echo "exit=$?"',
     "rule-amend": 'harness/merge-request --item M1/unit --reviewers 1 --json; echo "exit=$?"',
+    "fuzz-loop": 'harness/merge-request --item M1/unit --reviewers 1 --json; echo "exit=$?"',
 }
 REVERT_COMMAND = 'harness/item revert M1/unit; echo "exit=$?"'
 MERGE_LOG_HINT = "the last line of harness/state/merge-log.jsonl for this item"
 # Every status a workflow can return besides those of the merge stage.
-OTHER_STATUSES = {"task-loop": set(), "burndown": set(), "compile-fix": set(), "area-loop": {"waiting-for-oracle", "oracle-refused"}, "rule-amend": {"no-change"}}
+OTHER_STATUSES = {"task-loop": set(), "burndown": set(), "compile-fix": set(), "area-loop": {"waiting-for-oracle", "oracle-refused"}, "rule-amend": {"no-change"},
+                  "fuzz-loop": {"clean", "groups-unmerged", "waiting-for-oracle", "fuzz-failed", "not-reproduced"}}
 MERGE_STATUSES = {"merged", "sendback", "lost", "refused"}
 # Commit names as `harness/item commits <unit>` prints them.
 EARLIER = "a" * 40
@@ -500,7 +525,7 @@ class WorkflowMergeTest(unittest.TestCase):
             cycle = f.read()
         carrying = self.statuses_carrying_reverted()
         self.assertEqual(carrying["lost"], ["rule-amend"])
-        self.assertEqual(carrying["sendback"], ["area-loop", "burndown", "compile-fix", "rule-amend", "task-loop"])
+        self.assertEqual(carrying["sendback"], ["area-loop", "burndown", "compile-fix", "fuzz-loop", "rule-amend", "task-loop"])
         self.assertEqual(sorted(carrying), ["lost", "sendback"])
         self.assertEqual(self.unreverted_gaps(cycle, carrying), [])
         # The words of the procedure are those of the field, of revertProblem, and of harness/item.
@@ -582,7 +607,8 @@ class WorkflowExitStatusTest(unittest.TestCase):
     def labelled(self, calls, prefix):
         return [c for c in calls if c["label"].startswith(prefix)]
 
-    def test_the_five_workflows_share_one_reading_of_the_merge_and_the_revert(self):
+    def test_the_six_workflows_share_one_reading_of_the_merge_and_the_revert(self):
+        self.assertEqual(len(CASES), 6)
         blocks = set()
         for name in sorted(CASES):
             with open(os.path.join(WORKFLOWS, name + ".js")) as f:
@@ -2991,6 +3017,488 @@ class OracleStageForRealTest(test_daemon.DaemonCase, NodeTest):
         os.rmdir(os.path.join(self.root, "conformance", "probes", AREA, "directory.swift"))
         self.assertEqual(self.ask("--area", AREA), 0, self.stderr + self.daemon_log())
         self.assert_goldens_of_the_area()
+
+
+FUZZ_ARGS = {"milestone": "M3", "shardDir": SHARD, "id": "Combine/fuzz-1", "module": "Combine", "seedStart": 0, "seedEnd": 9999, "critical": False, "reviewers": 1}
+FUZZ_UNIT = "Combine/fuzz-1"
+DIFF_FILES = [".build/fuzz/Combine/seeds-0-9999/diffs/s%d.json" % seed for seed in (17, 234, 5000)]
+CASE_FILES = ["conformance/regressions/Combine/s%d.json" % seed for seed in (17, 234, 5000)]
+FUZZ_CLEAN = {"exitStatus": 0, "printedSummary": True, "cases": 10000, "diffs": 0, "diffFiles": [], "simulatorCrashes": ["s54", "s134"], "unstable": ["s9"]}
+FUZZ_DIFFS = dict(FUZZ_CLEAN, exitStatus=1, diffs=3, diffFiles=DIFF_FILES)
+MINIMIZED = {"exitStatus": 0, "printedResult": True, "regressionCases": CASE_FILES, "notDiffering": [], "committed": True, "uncommitted": 0}
+FUZZ_GROUPS = [{"slug": "flatmap-order", "area": "Combine/Flattening", "hint": "HINT-ONE.", "cases": CASE_FILES[:2]},
+               {"slug": "buffer", "area": "Combine/Buffering", "hint": "HINT-TWO.", "cases": CASE_FILES[2:]}]
+FUZZ_FOUND = [["fuzz ", FUZZ_DIFFS], ["minimize ", MINIMIZED], ["group ", {"groups": FUZZ_GROUPS}]]
+CALL_HEADS = ("Call 1, start it:", "Call 2, wait for its exit:", "Call 3, read what it printed:")
+
+
+def calls_of(prompt):
+    """The three commands a prompt gives for a command run through harness/long-run."""
+    lines = prompt.split("\n")
+    found = []
+    for head in CALL_HEADS:
+        if lines.count(head) != 1:
+            raise AssertionError("the prompt does not hold %r exactly once" % head)
+        found.append(lines[lines.index(head) + 1])
+    return tuple(found)
+
+
+class FuzzLoopTest(NodeTest):
+    """fuzz-loop (PROMPT.md §4.3, §7.7) after its trial of cycle 40: every group goes to the fix loop with
+    the <Module>/<Area> whose gate judges it, the unit of the run (the regression cases) is submitted
+    after the groups' fixes, and the helpers are given the commands that exist, run through
+    harness/long-run, whose exit statuses alone decide what the run found."""
+
+    def fuzz(self, answers, args=None):
+        """Returns (the result, the calls, the nested workflows launched)."""
+        proc = subprocess.run([self.node, self.runner, os.path.join(WORKFLOWS, "fuzz-loop.js"), json.dumps(args or FUZZ_ARGS), json.dumps(answers)],
+                              text=True, capture_output=True, timeout=60)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        out = json.loads(proc.stdout)
+        return out["result"], out["calls"], out["workflows"]
+
+    def labels(self, calls):
+        return [c["label"] for c in calls]
+
+    def assert_stops(self, answers, status, stage, labels):
+        """The run ends with the status at the stage after exactly the agents labelled, and nothing is fixed or merged."""
+        result, calls, nested = self.fuzz(answers)
+        self.assertEqual((result["status"], result.get("stage")), (status, stage), result)
+        self.assertEqual(self.labels(calls), [label + " " + FUZZ_UNIT for label in labels])
+        self.assertEqual(nested, [])
+        self.assertEqual(result["id"], FUZZ_UNIT)
+        return result
+
+    # The area of a group (the trial's refusal)
+
+    def test_each_group_goes_to_the_fix_loop_with_its_own_area_and_never_with_the_module(self):
+        result, calls, nested = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", MERGED]])
+        self.assertEqual(len(nested), 1)
+        self.assertEqual(nested[0]["name"], "burndown")
+        args = nested[0]["args"]
+        self.assertEqual((args["milestone"], args["shardDir"]), ("M3", SHARD))
+        self.assertEqual(sorted(args), ["groups", "milestone", "shardDir"])
+        groups = args["groups"]
+        self.assertEqual([g["id"] for g in groups], ["Combine/fuzz-1-flatmap-order", "Combine/fuzz-1-buffer"])
+        self.assertEqual([g["area"] for g in groups], ["Combine/Flattening", "Combine/Buffering"])
+        self.assertEqual([g["probes"] for g in groups], [CASE_FILES[:2], CASE_FILES[2:]])
+        for group, given in zip(groups, FUZZ_GROUPS):
+            self.assertEqual(sorted(group), ["area", "critical", "hint", "id", "module", "probes", "reviewers"])
+            self.assertEqual((group["module"], group["critical"], group["reviewers"]), ("Combine", False, 1))
+            self.assertNotEqual(group["area"], group["module"])
+            self.assertTrue(group["hint"].startswith(given["hint"] + " "))
+            self.assertIn("make conform FILTER=%s runs the cases of the module" % given["area"], group["hint"])
+            self.assertIn("FAIL regression Combine/<case id>", group["hint"])
+        self.assertEqual(result["status"], "merged")
+
+    def test_the_area_a_group_is_given_is_the_one_burndown_hands_the_merge_queue(self):
+        # The group as fuzz-loop passes it, run through the real burndown: the gate is asked for the area.
+        _, _, nested = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", MERGED]])
+        _, calls = self.workflow("burndown", nested[0]["args"], [["merge ", MERGED], ["revert ", REVERTED]] + HAS_DIFF)
+        merges = [c["prompt"] for c in calls if c["label"].startswith("merge ")]
+        self.assertEqual(len(merges), 2)
+        for prompt, group in zip(merges, nested[0]["args"]["groups"]):
+            self.assertIn("harness/merge-request --item %s --reviewers 1 --area %s --json; echo" % (group["id"], group["area"]), prompt)
+            self.assertNotIn("--area Combine --json", prompt)
+        self.assertIn("--area Combine/Flattening --json", merges[0])
+        self.assertIn("--area Combine/Buffering --json", merges[1])
+
+    def test_the_grouping_stage_is_asked_for_the_area_of_each_group(self):
+        _, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", MERGED]])
+        group = self.one(calls, "group ")
+        self.assertEqual((group["agentType"], group["model"], group["phase"]), ("nashi-spec-author", "claude-fable-5-2", "Group"))
+        item = group["schema"]["properties"]["groups"]["items"]
+        self.assertEqual(sorted(item["required"]), ["area", "cases", "hint", "slug"])
+        self.assertEqual(sorted(item["properties"]), ["area", "cases", "hint", "slug"])
+        for phrase in (json.dumps(CASE_FILES, separators=(",", ":")), 'Name for each group its area, "Combine/<Area>"', "conformance/probes/Combine/", "docs/spec/Combine/<Area>.md",
+                       "tools/conform --gate --holdout --filter <Module>/<Area>", "the module's name alone is no area",
+                       "cases whose differing behavior belongs to two areas are two groups", "every case is in exactly one group",
+                       "not the implementation", "Do not edit anything"):
+            self.assertIn(phrase, group["prompt"])
+
+    def test_a_grouping_the_fix_loop_could_not_judge_or_that_loses_a_case_stops_before_any_fix(self):
+        def groups(*changes):
+            made = [dict(group) for group in FUZZ_GROUPS]
+            for index, key, value in changes:
+                made[index][key] = value
+            return made
+        unusable = [
+            (groups((0, "area", "Combine")), 'the area "Combine" of the group flatmap-order is not Combine/<Area>'),
+            (groups((1, "area", "Foundation/Buffering")), 'the area "Foundation/Buffering" of the group buffer is not Combine/<Area>'),
+            (groups((0, "area", "Combine/Flattening/flatMap")), "is not Combine/<Area>"),
+            (groups((0, "area", "Combine/")), "is not Combine/<Area>"),
+            (groups((0, "area", "Combine/Flat tening")), "is not Combine/<Area>"),
+            (groups((0, "area", "CombineX/Flattening")), "is not Combine/<Area>"),
+            (groups((0, "area", "Combine/Flattening\n")), "is not Combine/<Area>"),
+            (groups((1, "slug", "flatmap-order")), "two groups have the slug flatmap-order"),
+            (groups((0, "slug", "Flat Map")), 'the slug "Flat Map" is not'),
+            (groups((0, "slug", "a/b")), 'the slug "a/b" is not'),
+            (groups((0, "slug", "")), 'the slug "" is not'),
+            (groups((0, "slug", "a--b")), 'the slug "a--b" is not'),
+            (groups((0, "slug", "a\n")), "is not lower-case letters"),
+            (groups((0, "cases", CASE_FILES[:1])), "no group holds " + CASE_FILES[1]),
+            (groups((1, "cases", CASE_FILES[1:])), "a case is in two groups or twice in one"),
+            (groups((1, "cases", [CASE_FILES[2], CASE_FILES[2]])), "a case is in two groups or twice in one"),
+            (groups((1, "cases", [CASE_FILES[2], "conformance/regressions/Combine/s1.json"])), '"conformance/regressions/Combine/s1.json" is none of the regression cases'),
+            (groups((1, "cases", [])), "the group buffer holds no case"),
+            (FUZZ_GROUPS[:1], "no group holds " + CASE_FILES[2]),
+            ([], "it names no group"),
+        ]
+        for made, phrase in unusable:
+            with self.subTest(phrase=phrase):
+                result = self.assert_stops(FUZZ_FOUND[:2] + [["group ", {"groups": made}]], "lost", "group", ["fuzz", "minimize", "group"])
+                self.assertIn("the grouping cannot be used: ", result["reason"])
+                self.assertIn(phrase, result["reason"])
+                self.assertEqual(result["regressionCases"], CASE_FILES)
+        result = self.assert_stops(FUZZ_FOUND[:2] + [["group ", None]], "lost", "group", ["fuzz", "minimize", "group"])
+        self.assertIn("gave no answer", result["reason"])
+
+    # The unit of the run
+
+    def test_the_regression_cases_are_submitted_after_the_fixes_and_without_an_area(self):
+        result, calls, nested = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", MERGED]])
+        labels = self.labels(calls)
+        self.assertEqual(labels, [label + " " + FUZZ_UNIT for label in ("fuzz", "minimize", "group", "merge")])
+        self.assertEqual(nested[0]["after"], 3, "the fix loop runs after the grouping and before the merge of the unit")
+        merge = calls[-1]
+        command = 'harness/merge-request --item Combine/fuzz-1 --reviewers 1 --json; echo "exit=$?"'
+        self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, command), merge["prompt"])
+        self.assertNotIn("--area", merge["prompt"])
+        self.assertEqual((merge["agentType"], merge["phase"]), ("nashi-helper", "Judge"))
+        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["groups"], [{"id": "Combine/fuzz-1-flatmap-order", "module": "Combine", "status": "merged"},
+                                            {"id": "Combine/fuzz-1-buffer", "module": "Combine", "status": "merged"}])
+        self.assertEqual((result["id"], result["module"], result["reviewers"]), (FUZZ_UNIT, "Combine", 1))
+        self.assertEqual((result["cases"], result["diffs"], result["simulatorCrashes"], result["unstable"]), (10000, 3, ["s54", "s134"], ["s9"]))
+        self.assertEqual((result["regressionCases"], result["notDiffering"]), (CASE_FILES, []))
+        self.assertEqual(result["runOutput"], SHARD + "/.harness/long-run/fuzz-Combine_fuzz-1/out")
+
+    def test_the_real_merge_request_takes_the_command_of_the_unit(self):
+        _, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", MERGED]])
+        command = re.search(r"and run: (harness/merge-request .*?); echo", calls[-1]["prompt"]).group(1)
+        self.git = lambda repo, *args: WorkflowExitStatusTest.git(self, repo, *args)
+        root, shard = WorkflowExitStatusTest.repository(self, "fuzz-unit")
+        proc = subprocess.run(["bash", "-c", command], cwd=shard, env=dict(GIT_ENV, PYTHONDONTWRITEBYTECODE="1"), text=True, capture_output=True, timeout=120)
+        printed = json.loads(proc.stdout)
+        self.assertEqual((proc.returncode, printed["status"], printed["item"], printed["area"]), (1, "lost", FUZZ_UNIT, None))
+        self.assertEqual(printed["reason"], NO_COMMITS["reason"].replace("M1/unit", FUZZ_UNIT))
+
+    def test_the_outcome_of_the_merge_of_the_unit_is_the_status_and_keeps_the_groups(self):
+        for merge, status in ((SENDBACK, "sendback"), (REFUSED, "refused"), (None, "lost")):
+            with self.subTest(status=status):
+                result, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", merge], ["merge-again ", None], ["revert ", REVERTED]])
+                self.assertEqual(result["status"], status)
+                self.assertEqual([g["status"] for g in result["groups"]], ["merged", "merged"])
+                self.assertEqual(result["regressionCases"], CASE_FILES)
+                reverts = [c for c in calls if c["label"].startswith("revert ")]
+                self.assertEqual(len(reverts), 1 if status == "sendback" else 0)
+                for call in reverts:
+                    self.assertIn('harness/item revert Combine/fuzz-1; echo "exit=$?"', call["prompt"])
+
+    def test_the_unit_is_not_submitted_while_a_group_has_not_merged(self):
+        for status in ("sendback", "lost", "refused", "waiting-for-oracle", "Merged", ""):
+            with self.subTest(status=status):
+                fixes = [{"id": "Combine/fuzz-1-flatmap-order", "status": "merged"}, {"id": "Combine/fuzz-1-buffer", "status": status, "reason": "r"}]
+                for order in (fixes, [dict(fixes[0], status=status), dict(fixes[1], status="merged")]):
+                    result, calls, nested = self.fuzz(FUZZ_FOUND + [["workflow burndown", order]])
+                    self.assertEqual(result["status"], "groups-unmerged")
+                    self.assertEqual(result["groups"], order)
+                    self.assertEqual(len(nested), 1)
+                    self.assertEqual(self.labels(calls), [label + " " + FUZZ_UNIT for label in ("fuzz", "minimize", "group")], "the unit was submitted")
+                    self.assertEqual(result["regressionCases"], CASE_FILES)
+                    self.assertNotIn("reverted", result)
+
+    def test_a_fix_loop_that_does_not_answer_for_every_group_loses_the_run_before_the_merge(self):
+        one = {"id": "Combine/fuzz-1-flatmap-order", "status": "merged"}
+        two = {"id": "Combine/fuzz-1-buffer", "status": "merged"}
+        for answer in (None, {}, [], [one], [two, one], [one, two, two], [one, None], [one, {"id": "Combine/fuzz-1-buffer"}], [one, dict(two, id="Combine/fuzz-1-other")]):
+            with self.subTest(answer=answer):
+                result, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", answer]])
+                self.assertEqual((result["status"], result["stage"]), ("lost", "groups"))
+                self.assertIn('["Combine/fuzz-1-flatmap-order","Combine/fuzz-1-buffer"]', result["reason"])
+                self.assertEqual([l for l in self.labels(calls) if l.startswith("merge")], [])
+
+    # A run after an earlier one (RULEBOOK R53)
+
+    def test_a_run_without_diffs_is_clean_only_when_the_unit_holds_no_commit(self):
+        result, calls, nested = self.fuzz([["fuzz ", FUZZ_CLEAN], ["commits left ", listed()]])
+        self.assertEqual(result["status"], "clean")
+        self.assertEqual(self.labels(calls), ["fuzz " + FUZZ_UNIT, "commits left " + FUZZ_UNIT])
+        self.assertEqual(nested, [])
+        self.assertEqual((result["cases"], result["diffs"], result["simulatorCrashes"], result["unstable"]), (10000, 0, ["s54", "s134"], ["s9"]))
+        self.assertIn('cd %s and run: harness/item commits Combine/fuzz-1; echo "exit=$?". Set exitStatus' % SHARD, calls[1]["prompt"])
+
+    def test_regression_cases_an_earlier_run_left_unmerged_are_submitted_by_a_run_without_diffs(self):
+        result, calls, nested = self.fuzz([["fuzz ", FUZZ_CLEAN], ["commits left ", listed(EARLIER)], ["merge ", MERGED]])
+        self.assertEqual(self.labels(calls), [label + " " + FUZZ_UNIT for label in ("fuzz", "commits left", "merge")])
+        self.assertIn('and run: harness/merge-request --item Combine/fuzz-1 --reviewers 1 --json; echo "exit=$?". Set', calls[-1]["prompt"])
+        self.assertEqual((result["status"], result["groups"], nested), ("merged", [], []))
+        result, _, _ = self.fuzz([["fuzz ", FUZZ_CLEAN], ["commits left ", listed(EARLIER)], ["merge ", REFUSED]])
+        self.assertEqual((result["status"], result["stage"]), ("refused", "merge"))
+
+    def test_a_list_of_commits_that_cannot_be_had_is_neither_clean_nor_submitted(self):
+        for answer, phrase in ((None, "gave no answer"), ({"exitStatus": 1, "commits": []}, "did not exit with status 0 (relayed: 1)"),
+                               ({"exitStatus": 0, "commits": ["x"]}, "something other than a list of distinct commit names")):
+            with self.subTest(answer=answer):
+                result, calls, _ = self.fuzz([["fuzz ", FUZZ_CLEAN], ["commits left ", answer]])
+                self.assertEqual((result["status"], result["stage"]), ("lost", "commit-check"))
+                self.assertIn(phrase, result["reason"])
+                self.assertEqual(len(calls), 2)
+
+    # The fuzz run
+
+    def test_the_fuzz_stage_names_the_command_that_exists_and_starts_it_with_long_run(self):
+        _, calls, _ = self.fuzz([["fuzz ", FUZZ_CLEAN]])
+        fuzz = calls[0]
+        self.assertEqual((fuzz["label"], fuzz["phase"], fuzz["agentType"], fuzz["model"]), ("fuzz " + FUZZ_UNIT, "Fuzz", "nashi-helper", "claude-opus-5-5"))
+        start, wait, show = calls_of(fuzz["prompt"])
+        at = "cd %s && harness/long-run " % SHARD
+        self.assertEqual(start, at + "start fuzz-Combine_fuzz-1 fuzz/Combine/run --seeds 0 9999")
+        self.assertEqual(wait, at + "wait fuzz-Combine_fuzz-1")
+        self.assertEqual(show, at + "show fuzz-Combine_fuzz-1")
+        self.assertEqual(fuzz["prompt"].count("harness/oracle-request"), 1)
+        self.assertIn("and through harness/oracle-request in the simulator", fuzz["prompt"], "the run asks the oracle; the helper does not")
+        for phrase in ("Never run it in the foreground", 'for as long as it prints "state=running"', '"start=busy"', '"exit=killed"',
+                       "Do not run the minimizer", "do not write, edit, or commit anything", "do not start the run a second time after it has exited",
+                       'simulatorCrashes as the "id" of every entry of "simulator_crashes"', "fuzz/minimize/README.md", "PROMPT.md §7.3 and §7.7"):
+            self.assertIn(phrase, fuzz["prompt"])
+        self.assertIsNone(steps_of(fuzz["prompt"]))
+        self.assertEqual(sorted(fuzz["schema"]["required"]), ["cases", "diffFiles", "diffs", "exitStatus", "printedSummary", "simulatorCrashes", "unstable"])
+        # The commands are in the tree, and the run takes the flag with its two seeds.
+        for tool in ("fuzz/Combine/run", "fuzz/minimize/minimize", "harness/long-run"):
+            self.assertTrue(os.access(os.path.join(ROOT, tool), os.X_OK), tool)
+        usage = subprocess.run([os.path.join(ROOT, "fuzz", "Combine", "run"), "--help"], text=True, capture_output=True, timeout=60,
+                               env=dict(GIT_ENV, PYTHONDONTWRITEBYTECODE="1"))
+        self.assertEqual(usage.returncode, 0, usage.stderr)
+        self.assertIn("--seeds FIRST LAST", usage.stdout)
+        _, critical, _ = self.fuzz([["fuzz ", FUZZ_CLEAN]], dict(FUZZ_ARGS, critical=True))
+        self.assertEqual([(c["agentType"], c["model"]) for c in critical], [("nashi-helper-critical", "claude-fable-5-2")] * 2)
+
+    def test_the_documents_state_the_commands_and_the_statuses_the_workflow_reads(self):
+        with open(os.path.join(ROOT, "fuzz", "minimize", "README.md")) as f:
+            readme = f.read()
+        for line in ("fuzz/<Module>/run --seeds <first> <last> [--batch <cases>] [--work <dir>]", "fuzz/minimize/minimize --module <Module> [--work <dir>] <diff file>...",
+                     "| 0 | every case is the same on both sides, or ended the simulator's host | done |", "| 1 | at least one case differs | |",
+                     "| 6 | the oracle gave no result in time; the batch stays queued with its file, and the same command later goes on from it | the same |",
+                     "(default `.build/fuzz/<Module>/seeds-<first>-<last>`)", "so the directory may be the one of\na fuzz run",
+                     "`conformance/regressions/<Module>/<case id>.json`"):
+            self.assertIn(line, readme)
+        for member in ('"diff_files"', '"simulator_crashes"', '"unstable"', '"cases"', '"diffs"', '"regressions": [paths]', '"not_differing": [case ids]'):
+            self.assertIn(member, readme)
+
+    def long_run_shard(self, name, script):
+        """A repository that holds the real harness/long-run and the script as fuzz/Combine/run and fuzz/minimize/minimize."""
+        shard = os.path.join(os.path.realpath(self.tmp.name), name)
+        for tool in ("harness/long-run", "fuzz/Combine/run", "fuzz/minimize/minimize"):
+            os.makedirs(os.path.dirname(os.path.join(shard, tool)), exist_ok=True)
+            if tool == "harness/long-run":
+                shutil.copy(os.path.join(ROOT, tool), os.path.join(shard, tool))
+            else:
+                with open(os.path.join(shard, tool), "w") as f:
+                    f.write(script)
+                os.chmod(os.path.join(shard, tool), 0o755)
+        subprocess.run(["git", "init", "-q", shard], check=True, env=GIT_ENV)
+        return shard
+
+    def shell(self, command, cwd):
+        return subprocess.run(["bash", "-c", command], cwd=cwd, env=dict(GIT_ENV, PYTHONDONTWRITEBYTECODE="1"), text=True, capture_output=True, timeout=60)
+
+    def test_the_calls_run_for_real_give_the_exit_status_and_the_summary_of_the_run(self):
+        script = ('#!/bin/bash\necho "$0 $*" >> "$(dirname "$0")/ran"\necho "progress" >&2\nuntil [ -e "$(dirname "$0")/release" ]; do sleep 0.05; done\n'
+                  'echo \'{"cases": 10000, "diffs": 3}\'\nexit 1\n')
+        shard = self.long_run_shard("calls", script)
+        elsewhere = self.tmp.name
+        for stage, answers, directory, argv in (
+                ("fuzz ", [["fuzz ", FUZZ_CLEAN]], "fuzz/Combine", "fuzz/Combine/run --seeds 0 9999"),
+                ("minimize ", FUZZ_FOUND + [["workflow burndown", "merged"]], "fuzz/minimize",
+                 "fuzz/minimize/minimize --module Combine --work .build/fuzz/Combine/seeds-0-9999 " + " ".join(DIFF_FILES))):
+            with self.subTest(stage=stage):
+                _, calls, _ = self.fuzz(answers, dict(FUZZ_ARGS, shardDir=shard))
+                start, wait, show = calls_of(self.one(calls, stage)["prompt"])
+                name = start.split(" start ")[1].split(" ")[0]
+                self.addCleanup(self.stop, os.path.join(shard, ".harness", "long-run", name, "pid"))
+                self.assertEqual(self.shell(start, elsewhere).stdout, "start=ok\n")
+                self.assertEqual(self.shell(wait + " 1", elsewhere).stdout, "state=running\n")
+                # A second helper finds the run going and starts no other.
+                again = self.shell(start, elsewhere)
+                self.assertEqual(again.stdout, "start=busy\n")
+                with open(os.path.join(shard, directory, "release"), "w"):
+                    pass
+                done = self.shell(wait, elsewhere)
+                self.assertEqual(done.stdout.splitlines()[:2], ["state=exited", "exit=1"])
+                self.assertEqual(self.shell(show, elsewhere).stdout, 'progress\n{"cases": 10000, "diffs": 3}\n')
+                with open(os.path.join(shard, directory, "ran")) as f:
+                    self.assertEqual(f.read(), "%s\n" % argv, "the command ran once, in the shard, with the arguments of the prompt")
+        ignored = subprocess.run(["git", "-C", ROOT, "check-ignore", "-q", "--no-index", ".harness/long-run/fuzz-Combine_fuzz-1/out"], env=GIT_ENV)
+        self.assertEqual(ignored.returncode, 0, "the files of a run would be in the way of a unit")
+
+    def stop(self, pid_file):
+        try:
+            with open(pid_file) as f:
+                os.killpg(int(f.read()), 9)
+        except (OSError, ValueError):
+            pass
+
+    def test_a_run_that_was_killed_is_told_from_one_that_ended(self):
+        shard = self.long_run_shard("killed", "#!/bin/bash\nsleep 60\n")
+        _, calls, _ = self.fuzz([["fuzz ", FUZZ_CLEAN]], dict(FUZZ_ARGS, shardDir=shard))
+        start, wait, _ = calls_of(calls[0]["prompt"])
+        pid = os.path.join(shard, ".harness", "long-run", "fuzz-Combine_fuzz-1", "pid")
+        self.addCleanup(self.stop, pid)
+        self.assertEqual(self.shell(start, shard).stdout, "start=ok\n")
+        self.stop(pid)
+        self.assertEqual(self.shell(wait, shard).stdout, "state=exited\nexit=killed\n")
+        result = self.assert_stops([["fuzz ", dict(FUZZ_CLEAN, exitStatus=-1, printedSummary=False, cases=0, simulatorCrashes=[], unstable=[])]], "fuzz-failed", "fuzz", ["fuzz"])
+        self.assertEqual(result["exitStatus"], -1)
+
+    def test_the_hooks_let_a_helper_make_the_calls_and_the_commit(self):
+        shard = os.path.join(ROOT, ".worktrees", "shard-9")
+        for critical, role in ((False, "nashi-helper"), (True, "nashi-helper-critical")):
+            _, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", MERGED]], dict(FUZZ_ARGS, shardDir=shard, critical=critical))
+            minimize = self.one(calls, "minimize ")
+            commands = list(calls_of(self.one(calls, "fuzz ")["prompt"]) + calls_of(minimize["prompt"]))
+            status = 'cd %s && git status --porcelain --untracked-files=all -- conformance/regressions/Combine; echo "exit=$?"' % shard
+            self.assertIn("\n%s\n" % status, minimize["prompt"])
+            self.assertIn("`cd %s && git add -- <paths>` and then `git commit -F - -- <paths> <<'EOF'`" % shard, minimize["prompt"])
+            commands += [status, "cd %s && git add -- %s" % (shard, " ".join(CASE_FILES)),
+                         "cd %s && git commit -F - -- %s <<'EOF'\n[M3][Combine] Add the regression cases\n\nWhat.\n\nItem: Combine/fuzz-1\nEOF" % (shard, " ".join(CASE_FILES))]
+            self.assertEqual(len(commands), 9)
+            for command in commands:
+                self.assertEqual(minimize["agentType"], role)
+                allowed, why = hook_allows(command, role, shard)
+                self.assertTrue(allowed, "%s: %s" % (command, why))
+        allowed, _ = hook_allows("cd %s && git add -A" % shard, "nashi-helper", shard)
+        self.assertFalse(allowed, "the hook was not asked: it lets everything through")
+
+    def test_only_the_exit_status_of_the_run_decides_what_it_found(self):
+        waiting = self.assert_stops([["fuzz ", dict(FUZZ_CLEAN, exitStatus=6, printedSummary=False, cases=0, detail="no result in time")]], "waiting-for-oracle", "fuzz", ["fuzz"])
+        self.assertEqual(waiting["detail"], "no result in time")
+        for status in (2, 3, 4, 5, 7, -1, 137):
+            for answer in (FUZZ_CLEAN, FUZZ_DIFFS):
+                with self.subTest(status=status, diffs=answer["diffs"]):
+                    result = self.assert_stops([["fuzz ", dict(answer, exitStatus=status, detail="DETAIL")]], "fuzz-failed", "fuzz", ["fuzz"])
+                    self.assertEqual((result["exitStatus"], result["detail"]), (status, "DETAIL"))
+                    self.assertIn("fuzz/Combine/run --seeds 0 9999 exited with status %d, which is no verdict" % status, result["reason"])
+                    self.assertEqual(result["runOutput"], SHARD + "/.harness/long-run/fuzz-Combine_fuzz-1/out")
+                    self.assertNotIn("cases", result)
+        result = self.assert_stops([["fuzz ", None]], "lost", "fuzz", ["fuzz"])
+        self.assertIn("gave no answer", result["reason"])
+
+    def test_a_report_of_the_run_that_contradicts_its_exit_status_is_lost(self):
+        contradictions = [
+            dict(FUZZ_CLEAN, diffs=1, diffFiles=DIFF_FILES[:1]),
+            dict(FUZZ_CLEAN, diffFiles=DIFF_FILES[:1]),
+            dict(FUZZ_CLEAN, printedSummary=False),
+            dict(FUZZ_DIFFS, printedSummary=False),
+            dict(FUZZ_DIFFS, diffs=0, diffFiles=[]),
+            dict(FUZZ_DIFFS, diffs=2),
+            dict(FUZZ_DIFFS, diffs=4),
+            dict(FUZZ_DIFFS, diffs=-3),
+            dict(FUZZ_DIFFS, diffFiles=DIFF_FILES[:2] + DIFF_FILES[:1]),
+            dict(FUZZ_DIFFS, diffFiles=DIFF_FILES[:2] + ["a b.json"]),
+            dict(FUZZ_DIFFS, diffFiles=DIFF_FILES[:2] + ["x.json; true"]),
+            dict(FUZZ_DIFFS, diffFiles=DIFF_FILES[:2] + ["$(x).json"]),
+            dict(FUZZ_DIFFS, diffFiles=DIFF_FILES[:2] + ["--work.json"]),
+            dict(FUZZ_DIFFS, diffFiles=DIFF_FILES[:2] + ["s1.json\n"]),
+            dict(FUZZ_DIFFS, diffFiles=DIFF_FILES[:2] + ["s1.txt"]),
+        ]
+        for answer in contradictions:
+            with self.subTest(answer=answer):
+                result = self.assert_stops([["fuzz ", answer]], "lost", "fuzz", ["fuzz"])
+                self.assertIn("contradicts itself or the exit status %d of the run" % answer["exitStatus"], result["reason"])
+                self.assertIn(SHARD + "/.harness/long-run/fuzz-Combine_fuzz-1/out", result["reason"])
+
+    # The minimizer
+
+    def test_the_minimize_stage_names_the_command_that_exists_and_commits_under_the_runs_id(self):
+        _, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", MERGED]])
+        minimize = self.one(calls, "minimize ")
+        self.assertEqual((minimize["label"], minimize["phase"], minimize["agentType"], minimize["model"]), ("minimize " + FUZZ_UNIT, "Minimize", "nashi-helper", "claude-opus-5-5"))
+        start, wait, show = calls_of(minimize["prompt"])
+        at = "cd %s && harness/long-run " % SHARD
+        command = "fuzz/minimize/minimize --module Combine --work .build/fuzz/Combine/seeds-0-9999 " + " ".join(DIFF_FILES)
+        self.assertEqual(start, at + "start minimize-Combine_fuzz-1 " + command)
+        self.assertEqual((wait, show), (at + "wait minimize-Combine_fuzz-1", at + "show minimize-Combine_fuzz-1"))
+        for phrase in ('the trailer "Item: Combine/fuzz-1"', 'a subject "[M3][Combine] <summary>" of at most 72 characters', "exactly as the minimizer wrote them, by explicit path",
+                       "Call 4, only when exitStatus is 0", "Call 5, only when exitStatus is 0:", "Do not write or edit any file yourself, do not change what the minimizer wrote",
+                       "conformance/regressions/Combine/<case id>.json", "Never run it in the foreground"):
+            self.assertIn(phrase, minimize["prompt"])
+        self.assertIsNone(steps_of(minimize["prompt"]))
+        self.assertNotIn("harness/oracle-request", minimize["prompt"])
+        # The real minimizer takes the command line: it gets as far as the first diff file, which is not there.
+        with tempfile.TemporaryDirectory() as empty:
+            proc = subprocess.run(["bash", "-c", os.path.join(ROOT, command)], cwd=empty, env=dict(GIT_ENV, PYTHONDONTWRITEBYTECODE="1"), text=True, capture_output=True, timeout=60)
+            self.assertEqual(proc.returncode, 2, proc.stderr)
+            self.assertIn("the diff file %s cannot be examined" % DIFF_FILES[0], proc.stderr)
+            self.assertEqual(os.listdir(empty), [])
+
+    def test_only_the_exit_status_of_the_minimizer_decides_whether_there_are_cases(self):
+        found = FUZZ_FOUND[:1]
+        waiting = self.assert_stops(found + [["minimize ", dict(MINIMIZED, exitStatus=6, printedResult=False, regressionCases=[], uncommitted=-1)]],
+                                    "waiting-for-oracle", "minimize", ["fuzz", "minimize"])
+        self.assertEqual(waiting["diffs"], 3)
+        for status in (1, 2, 4, -1, 137):
+            with self.subTest(status=status):
+                result = self.assert_stops(found + [["minimize ", dict(MINIMIZED, exitStatus=status, detail="DETAIL")]], "fuzz-failed", "minimize", ["fuzz", "minimize"])
+                self.assertEqual((result["exitStatus"], result["detail"]), (status, "DETAIL"))
+                self.assertIn("fuzz/minimize/minimize exited with status %d" % status, result["reason"])
+        result = self.assert_stops(found + [["minimize ", None]], "lost", "minimize", ["fuzz", "minimize"])
+        self.assertIn("gave no answer", result["reason"])
+
+    def test_a_report_of_the_minimizer_that_cannot_be_used_is_lost(self):
+        outside = ["conformance/regressions/Foundation/s17.json", "conformance/regressions/Combine/sub/s17.json", "conformance/regressions/Combine/../s17.json",
+                   "conformance/regressions/Combine/.s17.json", "conformance/regressions/Combine/s17.txt", "/conformance/regressions/Combine/s17.json",
+                   "conformance/regressions/Combine/s17.json\n", "conformance/regressions/CombineX/s17.json", "Sources/Combine/s17.json"]
+        answers = [dict(MINIMIZED, printedResult=False), dict(MINIMIZED, regressionCases=CASE_FILES[:2]), dict(MINIMIZED, notDiffering=["s1"]),
+                   dict(MINIMIZED, regressionCases=CASE_FILES[:2] + CASE_FILES[:1]), dict(MINIMIZED, regressionCases=[], notDiffering=["s17"])]
+        answers += [dict(MINIMIZED, regressionCases=CASE_FILES[1:] + [path]) for path in outside]
+        for answer in answers:
+            with self.subTest(answer=answer):
+                result = self.assert_stops(FUZZ_FOUND[:1] + [["minimize ", answer]], "lost", "minimize", ["fuzz", "minimize"])
+                self.assertIn("contradicts itself or the run: it must name 3 cases in all", result["reason"])
+
+    def test_regression_cases_that_are_not_committed_stop_the_run_before_any_fix(self):
+        for count in (1, 3, -1):
+            with self.subTest(uncommitted=count):
+                result = self.assert_stops(FUZZ_FOUND[:1] + [["minimize ", dict(MINIMIZED, uncommitted=count)]], "lost", "minimize", ["fuzz", "minimize"])
+                self.assertIn("git status over conformance/regressions/Combine was relayed as %d" % count, result["reason"])
+        # Files an earlier run committed and this one found unchanged are no obstacle.
+        result, _, nested = self.fuzz(FUZZ_FOUND[:1] + [["minimize ", dict(MINIMIZED, committed=False)]] + FUZZ_FOUND[2:] + [["workflow burndown", "merged"], ["merge ", MERGED]])
+        self.assertEqual((result["status"], len(nested)), ("merged", 1))
+
+    def test_cases_that_no_longer_differ_are_not_grouped_and_one_that_does_is(self):
+        gone = dict(MINIMIZED, regressionCases=[], notDiffering=["s17", "s234", "s5000"], committed=False)
+        result = self.assert_stops(FUZZ_FOUND[:1] + [["minimize ", gone]], "not-reproduced", None, ["fuzz", "minimize"])
+        self.assertEqual((result["notDiffering"], result["diffs"]), (["s17", "s234", "s5000"], 3))
+        some = dict(MINIMIZED, regressionCases=CASE_FILES[:2], notDiffering=["s5000"])
+        result, calls, nested = self.fuzz(FUZZ_FOUND[:1] + [["minimize ", some], ["group ", {"groups": FUZZ_GROUPS[:1]}], ["workflow burndown", "merged"], ["merge ", MERGED]])
+        self.assertEqual((result["status"], result["regressionCases"], result["notDiffering"]), ("merged", CASE_FILES[:2], ["s5000"]))
+        self.assertIn(json.dumps(CASE_FILES[:2], separators=(",", ":")), self.one(calls, "group ")["prompt"])
+        self.assertEqual([g["probes"] for g in nested[0]["args"]["groups"]], [CASE_FILES[:2]])
+
+    # The arguments
+
+    def test_arguments_that_cannot_be_part_of_a_command_start_nothing(self):
+        bad = [{"module": "Combine; true"}, {"module": ""}, {"module": "../x"}, {"module": 3}, {"seedStart": -1}, {"seedStart": "0"}, {"seedEnd": 1.5}, {"seedStart": 10000},
+               {"seedEnd": None}, {"id": "a b"}, {"id": "$(x)"}, {"id": ""}, {"shardDir": "/a b"}, {"shardDir": "/a'b"}]
+        for change in bad:
+            with self.subTest(change=change):
+                proc = subprocess.run([self.node, self.runner, os.path.join(WORKFLOWS, "fuzz-loop.js"), json.dumps(dict(FUZZ_ARGS, **change)), "[]"],
+                                      text=True, capture_output=True, timeout=60)
+                self.assertNotEqual(proc.returncode, 0)
+                self.assertIn("fuzz-loop cannot use its arguments", proc.stderr)
+        result, _, _ = self.fuzz([["fuzz ", dict(FUZZ_CLEAN, cases=1)]], dict(FUZZ_ARGS, seedStart=7, seedEnd=7))
+        self.assertEqual(result["status"], "clean")
+
+    def test_the_usage_text_says_what_the_supervisor_does_with_each_result(self):
+        with open(os.path.join(WORKFLOWS, "fuzz-loop.js")) as f:
+            usage = [line for line in f.read().splitlines() if line.startswith("  whenToUse: ")][0]
+        for phrase in ("args: {milestone, shardDir, id, module, seedStart, seedEnd, critical, reviewers}", "burndown units <id>-<slug>",
+                       "each judged by the gate of the <Module>/<Area> its cases belong to", "submitted only once every group has merged",
+                       "groups-unmerged (at least one group did not merge, so the unit was not submitted and its commits stay in the shard",
+                       "queue a generator-exclusion task", "waiting-for-oracle (the run or the minimizer exited with status 6",
+                       "fuzz-failed (the run or the minimizer, named by stage, exited with a status that is no verdict", "not-reproduced (", "clean (no case differs"):
+            self.assertIn(phrase, usage)
 
 
 if __name__ == "__main__":
