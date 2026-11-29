@@ -9,7 +9,9 @@ Every statement is an own-words summary of the cited page; nothing is quoted. "U
 what the pages do not say; each such item states the inputs that make the open answers differ and
 the value that tells them apart.
 
-The oracle has not run for this area. No statement below rests on an observation.
+The oracle ran for this area on 2026-11-28 (cycle 34). The items under "Unspecified" are worded
+as they were before the run; what the goldens answered, and what the implementation follows, is
+under "Answers of the oracle run".
 
 ## Sources
 
@@ -687,6 +689,152 @@ stated.
   upstream: the upstream's count of subscribers for two downstreams (one) and each downstream's
   log for one element.
 
+## Answers of the oracle run
+
+The public goldens of 2026-11-28 answer the items as follows; probe names are those of "Probes
+per item". The implementation follows each answer.
+
+The shape the answers share: a multicast publisher makes its one subject the first time a
+subscriber attaches or `connect()` runs, attaches each subscriber to that subject through a
+subscription of its own, and `connect()` is `upstream.subscribe(subject)`, so the upstream sees
+the subject's subscriber and the connection is that call's `AnyCancellable`.
+`Publishers.MakeConnectable` is a multicast publisher over a `PassthroughSubject` of its own, which
+copies of the structure share. `Publishers.Share` is a multicast publisher over a
+`PassthroughSubject` behind an autoconnect publisher.
+
+- K1 to K4, K6: the five compile probes built on the Mac. K5: see the item.
+- M1: neither the operator nor the initializer subscribes (`make_connectable_build`).
+- M2, M3: the downstream gets its subscription at once and the upstream nothing; a request before
+  `connect()` reaches no upstream (`make_connectable_subscribe_before_connect`,
+  `make_connectable_request_before_connect`).
+- M4 to M6: `connect()` subscribes the upstream once, with or without downstreams, with a
+  subscriber that is not an `AnySubscriber` and not a downstream (`make_connectable_connect_one`,
+  `make_connectable_connect_two`, `make_connectable_connect_without_downstream`).
+- M7: the upstream subscription is asked for `.unlimited` once any downstream has asked for
+  anything, before or after `connect()`, and for nothing until then
+  (`make_connectable_upstream_demand_none`, `_max2`, `_unlimited`, `_late_request`).
+- M8 to M10: what reaches each downstream is bounded by its own demand; elements past it are
+  dropped, not kept; the upstream gets `.none` back for every element (`make_connectable_values`,
+  `_values_returned_demand`, `_values_past_demand`, `_independent_demands`).
+- M11: `.finished` reaches every downstream, with demand or without (`make_connectable_finished`).
+- M12: a late downstream gets a subscription at once, no new upstream subscriber, and only what
+  comes after its request (`make_connectable_late_downstream`).
+- M13: after the completion a downstream gets a subscription of the publisher (not
+  `Subscriptions.empty`) and then `.finished`; no new upstream subscriber
+  (`make_connectable_after_finished`).
+- M14, M15: `cancel()` on the connection cancels the upstream subscription once, tells no
+  downstream, and later elements reach no one (`make_connectable_cancel_connection`,
+  `_cancel_twice`).
+- M16: dropping the connection cancels as `cancel()` does; a connection never bound cancels the
+  upstream subscription as soon as it is handed over, without a request
+  (`make_connectable_drop_connection`, `_connection_never_bound`).
+- M17: the connection is an `AnyCancellable` (`make_connectable_connection_kind`).
+- M18, M19: every `connect()` subscribes the upstream again, held or cancelled, and each
+  subscription feeds the downstreams (`make_connectable_connect_twice`, `_connect_twice_deliver`,
+  `_connect_after_cancel`).
+- M20: a downstream's cancel never cancels the upstream subscription
+  (`make_connectable_downstream_cancels`, `_two_downstreams_cancel`).
+- M21: copies share one connection; two results of the operator do not
+  (`make_connectable_copies`, `_two_results`).
+- M22 to M24: a synchronous upstream delivers at `connect()` what the downstreams asked for, drops
+  the rest, and completes; with no downstream at `connect()` it waits, and a late downstream's
+  request gets all of it, from the one subscription (`make_connectable_sequence`, `_just`,
+  `_sequence_late`, `_sequence_demand_one`).
+- M25: each downstream's subscription has its own identifier, describes itself as `Multicast` in
+  its description and playground description, and has a mirror without children or display
+  style (`make_connectable_subscription_identity`, `_subscription_description`).
+- M26: the downstream stays alive before and after `connect()`, after its cancel, after
+  `.finished`, and after `cancel()` on the connection; the kept upstream subscriber reaches the
+  downstream after the publisher value is dropped (`make_connectable_keeps_downstream`,
+  `_releases_after_cancel`, `_releases_after_finished`, `_releases_after_connection_cancel`,
+  `_chain_after_drop`).
+- M27: `connect()` inside `receive(subscription:)` returns and subscribes the upstream
+  (`make_connectable_connect_in_receive_subscription`).
+- U1, U2: `upstream` and `createSubject` are the values given; neither the operators nor the
+  initializer call the closure or subscribe (`multicast_properties_*`, `multicast_build_*`).
+- U3, U4: the closure runs once in all, at the first subscribe or `connect()`, and that one
+  subject serves every subscriber (`multicast_closure_calls`, `_closure_calls_connect_first`,
+  `_subject_per_subscriber`).
+- U5: a subscriber attaches to the subject at once through another object that is not an
+  `AnySubscriber`, and has its subscription at once (`multicast_subscribe_before_connect_*`).
+- U6, U7: what the subject itself publishes before `connect()` reaches the downstream, a
+  `CurrentValueSubject`'s current value included (`multicast_subject_send_before_connect`,
+  `multicast_current_value_subject`).
+- U8 to U10: the subject is sent one subscription per `connect()`, and what it requests, or
+  cancels, is what the upstream sees (`multicast_connect_one_*`, `multicast_upstream_demand_*`,
+  `multicast_subject_cancels_subscription`).
+- U11, U12: the subject is sent each element and the completion once
+  (`multicast_values_two_*`, `multicast_finished_*`, `multicast_failure_*`).
+- U13: as M13, and the closure is not called again (`multicast_after_finished_*`).
+- U14 to U16: as M14 to M17; the subject keeps its downstreams after the cancel
+  (`multicast_cancel_connection_*`, `_cancel_twice`, `_drop_connection`,
+  `_connection_never_bound`, `_connection_kind`).
+- U17 to U19: every `connect()` subscribes the upstream again and sends the same subject another
+  subscription; after a completed `PassthroughSubject` nothing more reaches a downstream
+  (`multicast_connect_twice_*`, `_connect_after_cancel_*`, `_connect_after_finished`).
+- U20, U21: as M20 and M10 (`multicast_downstream_cancels`, `_two_downstreams_cancel`,
+  `_independent_demands`).
+- U22 to U24: a subject given to two publishers is shared as given; two publishers from one
+  closure have a subject each; two references are one publisher
+  (`multicast_two_publishers_one_subject`, `_two_publishers_one_closure`, `_two_references`).
+- U25, U26: as M22 and M23 (`multicast_sequence_*`, `_sequence_late`).
+- U27: as M25 (`multicast_subscription`).
+- U28: the publisher keeps the subject the closure made; elements still flow after the publisher
+  is dropped; a given subject is released with the publisher and the connection
+  (`multicast_keeps_closure_subject`, `_after_publisher_dropped`, `_releases_given_subject`).
+- U29: the initializer behaves as the closure form (`multicast_init_direct`).
+- S1 to S4: no subscription at building; the first subscriber is attached and then the upstream
+  subscribed, once for all subscribers; the upstream subscription is asked for `.unlimited` at
+  the first request of any downstream (`share_build`, `share_first_subscriber`,
+  `share_upstream_demand`, `share_second_subscriber`).
+- S5 to S9: as M8 to M12 (`share_values_two`, `_independent_demands`, `_value_without_demand`,
+  `_late_subscriber`, `_finished`, `_failure`).
+- S10: after a completion a subscriber gets a subscription and the completion, and the upstream
+  is not subscribed again (`share_after_finished`, `share_after_failure`).
+- S11 to S13: the upstream subscription is cancelled when the last attached downstream cancels,
+  and a subscriber after that subscribes the upstream again (`share_one_of_two_cancels`,
+  `share_last_cancels_*`, `share_resubscribe_after_cancel`).
+- S14, S15: the first sink takes the whole synchronous sequence, the second gets `.finished`
+  only; one subscription in all (`share_sequence`, `share_sequence_without_demand`).
+- S16, S17: equality is identity; two references are one publisher, two results two
+  (`share_equality_*`, `share_two_references`, `share_two_results`).
+- S18: a subscriber attached inside another's `receive(_:)` misses that element
+  (`share_subscribe_inside_receive`).
+- S19: description and playground description `Multicast`, not `CustomReflectable`, an
+  identifier of its own (`share_subscription`).
+- S20: as M26 (`share_keeps_downstream`, `_releases_after_cancel`, `_releases_after_finished`,
+  `_after_publisher_dropped`).
+- S21: every `share_equivalent_*` golden equals the one of its `share()` counterpart.
+- A1 to A5: no connection at building; the subscriber is handed on first and `connect()` made
+  after, once while any subscriber is attached, through an object that is not an `AnySubscriber`
+  (`autoconnect_build`, `_first_subscriber`, `_make_connectable_sequence`,
+  `_subscriber_identity`, `_second_subscriber`).
+- A6 to A8: the connection is cancelled and released when the last attached downstream cancels,
+  and the next subscriber connects again (`autoconnect_only_downstream_cancels`,
+  `_two_downstreams_cancel`, `_reconnect`).
+- A9, A10: a completion keeps the connection held and the next subscriber makes no new one; the
+  connection stays held while the subscription lives, whatever the probe dropped
+  (`autoconnect_finished`, `_failure`, `_connection_lifetime`).
+- A11: requests, values, the returned demand, and the completion pass through; the subscription
+  has the upstream subscription's description and playground description and is not
+  `CustomReflectable` (`autoconnect_passes_through`, `autoconnect_subscription`).
+- A12: a cancel inside `receive(subscription:)` comes before the connection, which is made and
+  stays held (`autoconnect_cancel_in_receive_subscription`).
+- A13, A14: two autoconnect publishers connect once each; two references, and
+  `receive(subscriber:)` called directly, behave as one (`autoconnect_two_publishers`,
+  `_two_references`, `_receive_subscriber_direct`).
+- A15: as S12 (`autoconnect_multicast`). A16: see "Ended the process".
+- X1 to X7: as the items they combine (`together_*`).
+
+A documented statement the simulator contradicts elsewhere: `docs/spec/Combine/Subjects.md`
+records the mirror of a `PassthroughSubject` subscription as one child `some` with the display
+style `optional`. `autoconnect_subscription` reads that mirror from the subscription itself and
+records the children `parent`, `downstream`, `demand`, `subject` and no display style, as
+`Combine/Published/publisher_subscription_mirror` does for the subscription of `@Published`; the
+Subjects probes read it through an optional, whose own mirror is the one child `some`. Nashi's
+`PassthroughSubject` subscription now has the four children, and the Subjects probes pass as
+before.
+
 ## Boundaries and interactions of each symbol
 
 The items above are grouped by behavior; for each of the 41 symbols the normal case, the boundary,
@@ -969,3 +1117,20 @@ What a probe cannot ask, recorded so that the choice is on record as unobserved 
 - What the text of a subscription's description, its mirror, and its playground description are
   for `Publishers.Autoconnect` when the subscription turns out to be the upstream's own (A11): it
   is then that of the upstream and belongs to the upstream's area.
+- What the subscription of `Publishers.Autoconnect` describes itself as before the upstream has
+  handed it a subscription: a downstream is handed that object only after then, so no public
+  call reads it earlier. The implementation gives `Autoconnect` for both texts.
+- `Publishers.Autoconnect` after its only downstream cancelled inside `receive(subscription:)`
+  (A12): the connection made then is held while no downstream is counted, and the
+  implementation connects again for the next subscriber and lets the earlier connection go
+  without `cancel()`. Settled by attaching a second downstream after the state of
+  `autoconnect_cancel_in_receive_subscription` and recording `connects` and `released`.
+- A downstream of `Publishers.Autoconnect` that cancels after it received a completion: the
+  implementation counts it as leaving, so the last such cancel cancels the connection. Settled by
+  the state of `autoconnect_finished` followed by `first.cancel()`, recording the connection's
+  log.
+- Two threads that reach a multicast publisher's subject for the first time at once: the
+  implementation calls the closure outside its lock, so both may call it, and keeps the subject
+  made first.
+- The precondition under "Ended the process" is implemented as a trap of
+  `Publishers.Autoconnect.receive(subscriber:)` while its own `connect()` call has not returned.
