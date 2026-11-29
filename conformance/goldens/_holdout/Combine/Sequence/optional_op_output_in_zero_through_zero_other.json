@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Sequence/optional_op_output_in_zero_through_zero_other",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "value a", "finished"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d24bbdb4e399839b30555515ee7ab381897ed3f58a5c0b73e302fdb3771b8faf"
+}
