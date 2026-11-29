@@ -313,9 +313,11 @@ func probe_Combine_AsyncValues_iterator_between_tasks(_ r: Recorder) {
     let out = Log()
     let box = Slot<AsyncPublisher<Upstream<Never>>.Iterator>()
     run.task = Task {
-        var iterator = up.values.makeAsyncIterator()
-        await Step.next(&iterator, out)
-        box.put(iterator)
+        do {
+            var iterator = up.values.makeAsyncIterator()
+            await Step.next(&iterator, out)
+            box.put(iterator)
+        }
         out.add("first task done")
     }
     guard run.wait({ up.log.count("request") >= 1 }) else {
@@ -327,17 +329,30 @@ func probe_Combine_AsyncValues_iterator_between_tasks(_ r: Recorder) {
     }
     r.record("upstream between the tasks", up.log.entries)
     run.task = Task {
-        guard var iterator = box.take() else { return }
-        await Step.next(&iterator, out)
+        do {
+            if var iterator = box.take() {
+                await Step.next(&iterator, out)
+                await gate.pass()
+            }
+        }
         out.add("done")
     }
     guard run.wait({ up.log.count("request") >= 2 }) else {
         return halt("the second request", [("upstream", up.log), ("outcomes", out)])
     }
     r.record("second returned demand", up.send(8))
+    guard run.wait({ gate.arrivals >= 1 }) else {
+        return halt("the second task at the gate", [("upstream", up.log), ("outcomes", out)])
+    }
+    r.record("outcomes while held", out.entries)
+    r.record("upstream while held", up.log.entries)
+    gate.open()
     guard run.wait({ out.has("done") }) else {
-        return halt("the second outcome", [("upstream", up.log), ("outcomes", out)])
+        return halt("the end of the second task", [("upstream", up.log), ("outcomes", out)])
     }
     r.record("outcomes", out.entries)
+    guard run.wait({ up.log.entries.last == "cancel" }) else {
+        return halt("the cancel", [("upstream", up.log)])
+    }
     r.record("upstream", up.log.entries)
 }
