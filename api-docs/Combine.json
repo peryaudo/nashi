@@ -25278,6 +25278,313 @@
       "url": "https://developer.apple.com/documentation/combine/topleveldecoder/decode(_:from:)",
       "area": "Combine/Buffering",
       "compileProbe": "Combine/Buffering/compile_TopLevelDecoder_decode"
+    },
+    {
+      "name": "Publisher.values",
+      "kind": "property",
+      "declaration": "var values: AsyncPublisher<Self> { get }",
+      "where": "Failure == Never",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/values-1dm9r",
+      "area": "Combine/AsyncValues"
+    },
+    {
+      "name": "Publisher.values",
+      "kind": "property",
+      "declaration": "var values: AsyncThrowingPublisher<Self> { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/values-v7nz",
+      "area": "Combine/AsyncValues"
+    },
+    {
+      "name": "AsyncPublisher",
+      "kind": "struct",
+      "declaration": "struct AsyncPublisher<P> where P : Publisher, P.Failure == Never",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/asyncpublisher",
+      "area": "Combine/AsyncValues"
+    },
+    {
+      "name": "AsyncPublisher:AsyncSequence",
+      "kind": "conformance",
+      "declaration": "extension AsyncPublisher : AsyncSequence",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/asyncpublisher",
+      "area": "Combine/AsyncValues"
+    },
+    {
+      "name": "AsyncPublisher.Element",
+      "kind": "typealias",
+      "declaration": "typealias Element = P.Output",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/asyncpublisher/element",
+      "area": "Combine/AsyncValues"
+    },
+    {
+      "name": "AsyncPublisher.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ publisher: P)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/asyncpublisher/init(_:)",
+      "area": "Combine/AsyncValues"
+    },
+    {
+      "name": "AsyncPublisher.makeAsyncIterator()",
+      "kind": "method",
+      "declaration": "func makeAsyncIterator() -> AsyncPublisher<P>.Iterator",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/asyncpublisher/makeasynciterator()",
+      "area": "Combine/AsyncValues"
+    },
+    {
+      "name": "AsyncPublisher.Iterator",
+      "kind": "struct",
+      "declaration": "struct Iterator",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/asyncpublisher/iterator",
+      "area": "Combine/AsyncValues"
+    },
+    {
+      "name": "AsyncPublisher.Iterator:AsyncIteratorProtocol",
+      "kind": "conformance",
+      "declaration": "extension AsyncPublisher.Iterator : AsyncIteratorProtocol",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/asyncpublisher/iterator",
+      "area": "Combine/AsyncValues"
+    },
+    {
+      "name": "AsyncPublisher.Iterator.next()",
+      "kind": "method",
+      "declaration": "mutating func next() async -> P.Output?",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/asyncpublisher/iterator/next()",
+      "area": "Combine/AsyncValues"
+    },
+    {
+      "name": "AsyncThrowingPublisher",
+      "kind": "struct",
+      "declaration": "struct AsyncThrowingPublisher<P> where P : Publisher",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/asyncthrowingpublisher",
+      "area": "Combine/AsyncValues"
+    },
+    {
+      "name": "AsyncThrowingPublisher:AsyncSequence",
+      "kind": "conformance",
+      "declaration": "extension AsyncThrowingPublisher : AsyncSequence",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/asyncthrowingpublisher",
+      "area": "Combine/AsyncValues"
+    },
+    {
+      "name": "AsyncThrowingPublisher.Element",
+      "kind": "typealias",
+      "declaration": "typealias Element = P.Output",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/asyncthrowingpublisher/element",
+      "area": "Combine/AsyncValues"
+    },
+    {
+      "name": "AsyncThrowingPublisher.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ publisher: P)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/asyncthrowingpublisher/init(_:)",
+      "area": "Combine/AsyncValues"
+    },
+    {
+      "name": "AsyncThrowingPublisher.makeAsyncIterator()",
+      "kind": "method",
+      "declaration": "func makeAsyncIterator() -> AsyncThrowingPublisher<P>.Iterator",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/asyncthrowingpublisher/makeasynciterator()",
+      "area": "Combine/AsyncValues"
+    },
+    {
+      "name": "AsyncThrowingPublisher.Iterator",
+      "kind": "struct",
+      "declaration": "struct Iterator",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/asyncthrowingpublisher/iterator",
+      "area": "Combine/AsyncValues"
+    },
+    {
+      "name": "AsyncThrowingPublisher.Iterator:AsyncIteratorProtocol",
+      "kind": "conformance",
+      "declaration": "extension AsyncThrowingPublisher.Iterator : AsyncIteratorProtocol",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/asyncthrowingpublisher/iterator",
+      "area": "Combine/AsyncValues"
+    },
+    {
+      "name": "AsyncThrowingPublisher.Iterator.next()",
+      "kind": "method",
+      "declaration": "mutating func next() async throws -> P.Output?",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/asyncthrowingpublisher/iterator/next()",
+      "area": "Combine/AsyncValues"
     }
   ]
 }
