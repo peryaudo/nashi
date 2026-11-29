@@ -3,10 +3,13 @@
 Current milestone: M3 (Combine)
 Completed milestones: M0, M1, M2
 Last preflight: 2026-11-29
-Last updated: 2026-11-29 (cycle 36)
+Last updated: 2026-11-29 (cycle 37)
 
 ## In progress
 
+- Cycle 37 launched `area-loop` for `Combine/Buffering` alone in shard-0 (run
+  `wf_1836c2f3-5c7`). If no record of it follows below, read the item's last line of
+  `harness/state/merge-log.jsonl` before launching it again (step 7).
 - The build daemon builds the package with the official toolchain and then every module
   of `Sources/` for `<arch>-nashi-linux-gnu` with Nashi's compilers; the probes still run
   against the first build (ADR-0036; `M4/probe-stage-on-target` is queued under `## M4`).
