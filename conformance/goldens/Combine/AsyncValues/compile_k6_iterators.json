@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/compile_k6_iterators",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b268cd0a65129727fe560996e24cccd9e7928042ff5d5109bfb129093079a04"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/AsyncValues/beside_sink",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["7", "done"]
+    },
+    {
+      "key": "sink",
+      "kind": "value",
+      "value": ["7"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69c2095f9844199ec26004ab52e7fa781a0d79172bf108d27d26eb8be87a6142"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/AsyncValues/demand_three_calls",
+  "records": [
+    {
+      "key": "returned demands",
+      "kind": "value",
+      "value": ["max(0)", "max(0)", "max(0)"]
+    },
+    {
+      "key": "upstream",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)", "request max(1)", "request max(1)", "cancel"]
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["7", "8", "9", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c7c87390c78490899d0c0d8e69611b4b11ae02838a430aa0a3d4c9fed0f1b74"
+}

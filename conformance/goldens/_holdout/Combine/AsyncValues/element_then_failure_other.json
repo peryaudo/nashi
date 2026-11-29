@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/AsyncValues/element_then_failure_other",
+  "records": [
+    {
+      "key": "returned demand",
+      "kind": "value",
+      "value": "max(0)"
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["4", "throw second", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ba026403fa59a5d9640c3217519eaaa83391ee7992e9edbc9c2729d431f8d2b"
+}

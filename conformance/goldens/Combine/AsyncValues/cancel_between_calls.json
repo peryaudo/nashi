@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/AsyncValues/cancel_between_calls",
+  "records": [
+    {
+      "key": "returned demand",
+      "kind": "value",
+      "value": "max(0)"
+    },
+    {
+      "key": "upstream right after cancel",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)"]
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["7", "nil", "done"]
+    },
+    {
+      "key": "upstream",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)", "cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c55b1a426def829f208024c6a0bd1b09ba984ec24dd35a342fbfdaed9abb1c32"
+}

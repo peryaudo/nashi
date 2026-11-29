@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/AsyncValues/iterator_dropped",
+  "records": [
+    {
+      "key": "upstream with the iterator",
+      "kind": "value",
+      "value": ["subscribe"]
+    },
+    {
+      "key": "upstream after the scope",
+      "kind": "value",
+      "value": ["subscribe", "cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "191381cd07ed36868a1588ccc50bf29d133a5179d4052656fff706ca502bf830"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/AsyncValues/fail_without_waiter",
+  "records": [
+    {
+      "key": "returned demand",
+      "kind": "value",
+      "value": "max(0)"
+    },
+    {
+      "key": "upstream while held",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)"]
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["7", "throw first", "done"]
+    },
+    {
+      "key": "upstream",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d049b38904c2b78a7cbf70b5da8221bbace80e8d9feff96936ef58a6126e102a"
+}

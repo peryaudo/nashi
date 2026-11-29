@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/optional_next_other",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["some(nil)", "4", "some(nil)", "nil", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ae3ff6febad695bbd22e5162fc98a56bfb5503c9b1f4503209cd92815e89d31"
+}

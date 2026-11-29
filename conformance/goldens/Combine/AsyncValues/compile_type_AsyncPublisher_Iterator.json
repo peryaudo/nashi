@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/compile_type_AsyncPublisher_Iterator",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d1474efb1a3ee73b49c38c597b2139156ff6b99abf143435d3a2e2a9cf5c639"
+}

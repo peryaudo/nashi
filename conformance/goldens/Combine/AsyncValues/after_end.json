@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/AsyncValues/after_end",
+  "records": [
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["nil", "nil", "nil", "done"]
+    },
+    {
+      "key": "upstream",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ca2ddd4cc145a384b22ab413aeb4c79db28ed6956950cf911399d8431377fa3"
+}

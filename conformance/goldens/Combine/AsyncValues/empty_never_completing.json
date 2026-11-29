@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/AsyncValues/empty_never_completing",
+  "records": [
+    {
+      "key": "timed out at",
+      "kind": "value",
+      "value": "the outcome"
+    },
+    {
+      "key": "outcomes at the timeout",
+      "kind": "value",
+      "value": ["pending"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa8cc49ad9f6953722f0b15b30f8b5b3f8feb163a53807f099b410f4c23fc023"
+}

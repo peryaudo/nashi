@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/AsyncValues/next_after_cancel",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["nil", "nil", "done"]
+    },
+    {
+      "key": "upstream",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)", "cancel"]
+    },
+    {
+      "key": "returned demand",
+      "kind": "value",
+      "value": "max(0)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12046d7081feeab4a9ca670a8374fb322a90658a2ef67779dbc0023266a4f9f7"
+}

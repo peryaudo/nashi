@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/AsyncValues/iterator_copied",
+  "records": [
+    {
+      "key": "upstream after the copy",
+      "kind": "value",
+      "value": ["subscribe"]
+    },
+    {
+      "key": "upstream after the first scope",
+      "kind": "value",
+      "value": ["subscribe"]
+    },
+    {
+      "key": "upstream after the copy is dropped",
+      "kind": "value",
+      "value": ["subscribe", "cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c556598f85668905bca0b45140a4a2c6e080d2dfcf5ab976afd72ed34f7dc65"
+}

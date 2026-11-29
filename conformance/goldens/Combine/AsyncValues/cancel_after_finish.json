@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/AsyncValues/cancel_after_finish",
+  "records": [
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["nil", "done"]
+    },
+    {
+      "key": "upstream",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac5cd1f2039a24a24ae9e318a054f5401b4e1e6d6a05f4a74b8210c12c317818"
+}

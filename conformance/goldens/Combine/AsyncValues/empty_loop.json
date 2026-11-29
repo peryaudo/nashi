@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/empty_loop",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cee36c06444b8613ec12459e654a5cb25adb2400bacb52a317c93f0f92fb55d"
+}

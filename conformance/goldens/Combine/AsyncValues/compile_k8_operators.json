@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/compile_k8_operators",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11af0071b3755339b6d53a8c35865235848371efb8154786c6bf5d8aeac1f769"
+}

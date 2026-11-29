@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/compile_k9_failure_types",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50f026f33497191a1ff66b8e9e183ce205961b20e0f24c47792473eb884e47f4"
+}

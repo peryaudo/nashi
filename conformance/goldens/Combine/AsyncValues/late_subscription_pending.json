@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/AsyncValues/late_subscription_pending",
+  "records": [
+    {
+      "key": "outcomes before the handing",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "handed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upstream after the handing",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)"]
+    },
+    {
+      "key": "returned demand",
+      "kind": "value",
+      "value": "max(0)"
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["7", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ca5f2ffffe3ce621d97594e2b45787e3b9fca1b5a594602db7d0d1d608a61c5"
+}

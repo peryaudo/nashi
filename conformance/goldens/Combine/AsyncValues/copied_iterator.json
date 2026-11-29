@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/AsyncValues/copied_iterator",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["1", "2", "3", "nil", "done"]
+    },
+    {
+      "key": "subscribes",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upstream",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)", "request max(1)", "request max(1)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e5bbcfadf96d085ddbdd1a608fc13f936b826601f678a17ea198d3fb6d31158"
+}

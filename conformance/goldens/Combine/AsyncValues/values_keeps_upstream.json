@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/AsyncValues/values_keeps_upstream",
+  "records": [
+    {
+      "key": "upstream alive with values kept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upstream alive after values is dropped",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9598cda0e446706e7137fa5c146f1dc0ac4a93c5d4f582a1eac98eddcc2eba1c"
+}

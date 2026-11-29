@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/compile_k4_inits",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69f1def31d4ec896543d31f3c787f6eb60209fb591026155acdf26d3323af7ad"
+}

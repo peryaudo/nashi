@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/AsyncValues/second_finish",
+  "records": [
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finished again",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["nil", "nil", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "550791fb00a273f073ffd0eb78497c593613371eaa1cf13bbd7efcdecfd79ead"
+}

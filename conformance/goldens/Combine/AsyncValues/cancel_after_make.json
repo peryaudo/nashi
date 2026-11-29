@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/AsyncValues/cancel_after_make",
+  "records": [
+    {
+      "key": "upstream before the cancellation",
+      "kind": "value",
+      "value": ["subscribe"]
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["nil", "done"]
+    },
+    {
+      "key": "upstream",
+      "kind": "value",
+      "value": ["subscribe", "cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "035f43a2653c834122d1412ee1332c539c408e7cc2d0a8e53ad6a1fe5f0ed846"
+}

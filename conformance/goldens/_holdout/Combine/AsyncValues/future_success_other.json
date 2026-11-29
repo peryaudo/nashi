@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/future_success_other",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["4", "nil", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44977f0e57af5a70d7d48b591f649cf987910b5becaba2d7101a4a7384d8efef"
+}

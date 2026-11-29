@@ -1,0 +1,20 @@
+{
+  "probe": "Combine/AsyncValues/subscriber_description",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": ["not CustomStringConvertible"]
+    },
+    {
+      "key": "mirror labels",
+      "kind": "value",
+      "value": [
+        ["lock", "pending", "state", "pendingDemand"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f73f91b1ab81473f74024f7188922b323720dbcfa743512d3494944f1ab4c3e8"
+}

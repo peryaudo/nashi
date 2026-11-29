@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/AsyncValues/sequence_requests",
+  "records": [
+    {
+      "key": "requests",
+      "kind": "value",
+      "value": ["subscription", "request max(1)", "request max(1)", "request max(1)"]
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["1", "2", "3", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d59305082f3b0c46b8bdb8dd2e0cfc952eaf91ca2c8da016c5ddd45c73550b9"
+}

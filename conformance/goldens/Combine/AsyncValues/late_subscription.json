@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/AsyncValues/late_subscription",
+  "records": [
+    {
+      "key": "upstream after makeAsyncIterator",
+      "kind": "value",
+      "value": ["subscribe"]
+    },
+    {
+      "key": "handed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upstream after the handing",
+      "kind": "value",
+      "value": ["subscribe"]
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upstream after the iterator is dropped",
+      "kind": "value",
+      "value": ["subscribe"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "273d4b6efacbddb62baa7848112926569ea9a250c458b53ed8132dfbfb0cf018"
+}

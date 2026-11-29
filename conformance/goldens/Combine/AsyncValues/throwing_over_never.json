@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/throwing_over_never",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["7", "8", "nil", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbf88b30b0b9e7c5b6cde05c6aab269b6f3a43160adbd8a5ecc5c45758ebd24b"
+}

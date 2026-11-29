@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/AsyncValues/handle_events_cancel",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["nil", "done"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "request max(1)", "cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c07e1a62505ad77562b6d7a4d7d15c62052cb7134cb861226cda0be78449ac11"
+}

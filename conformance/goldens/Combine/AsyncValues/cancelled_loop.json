@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/cancelled_loop",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f2504d88e6056960c52f68e1329e04e728a14d4feb4f84fc7ec3b6f9803ec18"
+}

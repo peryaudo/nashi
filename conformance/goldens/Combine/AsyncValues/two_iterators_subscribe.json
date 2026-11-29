@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/AsyncValues/two_iterators_subscribe",
+  "records": [
+    {
+      "key": "subscribes after the making",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "subscribes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "identifiers differ",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a2cb62f462e3e5e9c9e227f0d31d41e2a73e90a9e0b2cc0bcaf6e13dfc6bd12"
+}

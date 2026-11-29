@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/AsyncValues/first_where_other",
+  "records": [
+    {
+      "key": "returned demand",
+      "kind": "value",
+      "value": "max(0)"
+    },
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["4", "done"]
+    },
+    {
+      "key": "upstream",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)", "cancel"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99de236edc9936a4d9289a220c82cf0389b0dbff22fd81e2d1cfd5c2dea676c3"
+}

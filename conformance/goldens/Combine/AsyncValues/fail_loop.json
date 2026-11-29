@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/fail_loop",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["catch throw first", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c3a1295081d3c82242be256e2ac2fbe13a77137061296fcf81505818f94c2d7"
+}

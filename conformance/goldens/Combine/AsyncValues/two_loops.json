@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/two_loops",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["7", "8", "end of the first loop", "7", "8", "done"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6282b4463770554b54b8052c44511bcc8b41e20e293cd2c89d8fe2edb8916145"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/AsyncValues/iterator_keeps_upstream",
+  "records": [
+    {
+      "key": "upstream alive with the iterator kept",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "upstream alive after the iterator is dropped",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finished upstream alive with the iterator kept",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ead9f1928f723a5d212a133bca2c01afee4e9b2a23341fb975da6c7b1f2cbbb"
+}

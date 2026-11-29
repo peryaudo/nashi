@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/AsyncValues/answering_upstream_other",
+  "records": [
+    {
+      "key": "outcomes",
+      "kind": "value",
+      "value": ["4", "5", "6", "nil", "done"]
+    },
+    {
+      "key": "upstream",
+      "kind": "value",
+      "value": ["subscribe", "request max(1)", "request max(1)", "request max(1)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f75b5ebed07eb0c75f116d2340e000de897e81b9c6ecebd7e47ff24f227779c"
+}

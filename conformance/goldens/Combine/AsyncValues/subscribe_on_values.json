@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/AsyncValues/subscribe_on_values",
+  "records": [
+    {
+      "key": "upstream after values",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b19d75d0f33e9f05233f29e18f9d24fb968213d97438b4f8f91eb4104db6547"
+}
