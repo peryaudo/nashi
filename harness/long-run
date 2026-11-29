@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+# Runs a command that takes minutes without one call of the agent that waits for it lasting
+# minutes. An agent's prompt cache is dropped five minutes after its last request, so a call that
+# blocks longer makes the next request write the agent's whole context to the cache again; through
+# cycle 32 that was more than half of all cache writes. Every call here returns within four minutes.
+#
+#   harness/long-run start <name> <command> [args...]
+#       Starts the command detached, in the current directory, and returns at once. Prints
+#       "start=ok", or "start=busy" and exit status 3 when a run of that name is still going.
+#   harness/long-run wait <name> [seconds]
+#       Waits for the run's end, at most the given seconds (default and maximum 240). Prints
+#       "state=running", or "state=exited" and "exit=<status>" followed by the last 60 lines of
+#       what the command printed. Repeat it while it prints "state=running".
+#   harness/long-run show <name>
+#       Prints everything the command has printed so far, standard error included.
+#   harness/long-run path <name>
+#       Prints the file that holds it, for reading a part with other tools.
+#
+# The run's files are under .harness/long-run/<name>/ of the worktree, which git ignores. A name is
+# letters, digits, and "._-". A run whose "exit" file is missing after it ended was killed.
+set -uo pipefail
+usage() { sed -n '8,19p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+[ $# -ge 2 ] || usage
+verb="$1"; name="$2"; shift 2
+case "$name" in ''|*[!A-Za-z0-9._-]*) echo "long-run: bad name: $name" >&2; exit 2 ;; esac
+top="$(git rev-parse --show-toplevel 2>/dev/null)" || { echo "long-run: not in a worktree" >&2; exit 2; }
+dir="$top/.harness/long-run/$name"
+alive() { [ -s "$dir/pid" ] && kill -0 "$(cat "$dir/pid")" 2>/dev/null; }
+case "$verb" in
+  start)
+    [ $# -ge 1 ] || usage
+    if alive; then echo "start=busy"; exit 3; fi
+    mkdir -p "$dir" && rm -f "$dir/exit" && : > "$dir/pid" && : > "$dir/out" || exit 1
+    # shellcheck disable=SC2016
+    setsid bash -c 'echo $$ > "$0/pid"; "$@"; echo $? > "$0/exit.tmp"; mv "$0/exit.tmp" "$0/exit"' \
+      "$dir" "$@" > "$dir/out" 2>&1 < /dev/null &
+    for _ in $(seq 100); do [ -s "$dir/pid" ] && break; sleep 0.1; done
+    [ -s "$dir/pid" ] || { echo "long-run: the command did not start" >&2; exit 1; }
+    echo "start=ok"
+    ;;
+  wait)
+    [ -f "$dir/pid" ] || { echo "long-run: no run named $name" >&2; exit 2; }
+    seconds="${1:-240}"
+    case "$seconds" in ''|*[!0-9]*) usage ;; esac
+    [ "$seconds" -le 240 ] || seconds=240
+    if alive; then timeout "$seconds" tail --pid="$(cat "$dir/pid")" -f /dev/null; fi
+    if alive; then echo "state=running"; exit 0; fi
+    echo "state=exited"
+    if [ -f "$dir/exit" ]; then echo "exit=$(cat "$dir/exit")"; else echo "exit=killed"; fi
+    tail -n 60 "$dir/out"
+    ;;
+  show)
+    [ -f "$dir/out" ] || { echo "long-run: no run named $name" >&2; exit 2; }
+    cat "$dir/out"
+    ;;
+  path)
+    echo "$dir/out"
+    ;;
+  *) usage ;;
+esac
