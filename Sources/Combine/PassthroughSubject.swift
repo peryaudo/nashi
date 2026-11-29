@@ -109,7 +109,12 @@ public final class PassthroughSubject<Output, Failure>: Subject where Failure: E
         }
 
         var customMirror: Mirror {
-            Mirror(reflecting: parent as Any)
+            Mirror(self, children: [
+                ("parent", parent as Any),
+                ("downstream", downstream as Any),
+                ("demand", demand),
+                ("subject", parent as Any),
+            ])
         }
 
         var playgroundDescription: Any {
