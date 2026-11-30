@@ -791,3 +791,39 @@ R62).
 - N13. Use of one number or value from several threads (`Sendable` of `NSNumber`): the
   conformance is a compile-time fact (K9).
 - N14. The members and conformances listed under "Not in this area".
+
+## Probes
+
+523 probes: 413 public and 110 holdout (21.0%). The oracle has not run them yet.
+
+- Compile probes (PROMPT.md §7.5 item 2; `api-docs` names each under `compileProbe`): one per
+  entry of the area, 93 in all, named `compile_<member>`, `compile_nsvalue_<member>`,
+  `compile_conforms_<protocol>`, `compile_nsvalue_conforms_<protocol>`, and
+  `compile_<type>_init_<form>` for the initializers of `Int`, `Double`, and `Bool`. An
+  initializer or method is bound to a constant of its function type, which picks the overload
+  among the 13 `init(value:)`; a property is bound to a `KeyPath` of its type; a conformance is
+  a generic function that requires the protocol; `value(of:)` is bound with `Int32` and also
+  called with `NSRange` (K8).
+- Behavior probes: each name starts with the item it answers (`k1_`, `t3_`, `a7_`, `s3_`,
+  `c9_`, `b6_`, `v11_`, `p10_`, `x3_`, ...), and every item of "Unspecified" has at least one
+  public probe with the inputs the item names (R59). Where an item names several inputs that
+  are one behavior they share a probe, each under its own key; inputs that are separate cases
+  (each `init(value:)` of T1, each labelled initializer of T3, each double of S3) have a probe
+  each. Five items of K are answered by the probes of other items, whose build is the answer:
+  K3 by `compile_init_<label>` and the `t3_` probes (each assigns its labelled initializer to a
+  constant of type `NSNumber`), K4 by the `t4_` probes, K5 by the `b1_` to `b5_` probes, K6 by
+  the `compile_<type>_init_*` and the `b6_` to `b8_` probes, K9 by `compile_conforms_<protocol>`
+  and `compile_nsvalue_conforms_<protocol>`.
+- The items marked "may end the process" have their own probes: `v6_getValue_size_smaller`,
+  `v6_getValue_size_larger`, `v11_value_of_int64_from_int32`, `v11_value_of_int8_from_int32`,
+  and `v11_value_of_number_int32`; each records `objCType` before the call.
+- Means of observation as applied: every number passed to `init(value:)` has its Swift type
+  written out (`Double(3.99)` for the `3.99` of A5), except in K1, which asks about untyped
+  literals; V9 takes the size of the C type from the `objCType` code by [Enc] (`l` and `L` as
+  four bytes) and records no bytes for a code outside the list; V7 makes the two encoding
+  strings in different memory with `strdup`.
+- The holdout repeats items with other inputs: other values of the integer and floating kinds,
+  other locales, other pairs for the comparisons and equalities, other structures and scalars
+  for the raw values, and other ranges and pointers. Each holdout probe was checked against
+  the public probes of its item, and each behavior it observes is observed by a public probe
+  of the same item with other inputs (R60). No compile probe is in the holdout.
