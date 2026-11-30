@@ -642,7 +642,8 @@ Record `compare` in both directions for every pair, as the strings of "Means of 
   different: D14 requires equal hashes for the equal pair. Also `isEqual(_:)` with `nil` and
   with a string.
 - V9. A number as a value: for `NSNumber(value: Int32(7))`, `getValue(_:size:)` with the size
-  of the C type its `objCType` names (found in T1; record the bytes and that code), and for
+  of the Swift type passed to `init(value:)` (`MemoryLayout<Int32>.size`, a fixed input that
+  does not depend on the answer; record the bytes and the `objCType` code), and for
   `NSNumber(value: Double(2.5))` the same. Open: whether the bytes are those of the type
   `objCType` names.
 - V10. A value against a number: `v` created with `init(bytes:objCType:)` from an `Int32` 7
@@ -852,8 +853,8 @@ public set the 13 `compile_init_<label>`, the 13 `t3_labelled_*`, and
   the process and were replaced (see "Ended the process").
 - Means of observation as applied: every number passed to `init(value:)` has its Swift type
   written out (`Double(3.99)` for the `3.99` of A5), except in K1, which asks about untyped
-  literals; V9 takes the size of the C type from the `objCType` code by [Enc] (`l` and `L` as
-  four bytes) and records no bytes for a code outside the list; V7 makes the two encoding
+  literals; V9 passes the `MemoryLayout` size of the Swift type of its input and always
+  records the bytes; V7 makes the two encoding
   strings in different memory with `strdup`.
 - The holdout repeats items with other inputs: other values of the integer and floating kinds,
   other locales, other pairs for the comparisons and equalities, other structures and scalars
