@@ -143,6 +143,10 @@
   "fails": 0,
   "moved": 0
  },
+ "Foundation/NSNumber": {
+  "fails": 0,
+  "moved": 0
+ },
  "Foundation/NumberFormatter": {
   "fails": 0,
   "moved": 0

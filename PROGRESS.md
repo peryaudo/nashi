@@ -33,16 +33,14 @@ Last updated: 2026-11-30 (cycle 44, launched)
   launch nothing late, and read `harness/state/merge-log.jsonl` and the run's
   `journal.jsonl` (under the dead session's `subagents/workflows/`) to record it.
 
-- Cycle 44 (2026-11-30): recorded cycle 43. `Combine/fuzz-4` (seeds 70000 to 99999) was
-  clean: 30,000 cases, 0 diffs, one input that ended the simulator's host (s94038) and
-  one unstable (s83169). In flight in shard-0: `area-loop` with `Foundation/NSNumber`
-  (baseline, trial; run `wf_e77a13b7-35b`; the unit's memo and 523 probes were already
-  in the shard) and `task-loop` with `Combine/fuzz-exclusions` for those two cases
-  (critical, run `wf_3de69609-733`). This is the cycle's third run: launch no more.
+- Cycle 44 (2026-11-30): recorded cycle 43; `Combine/fuzz-4` clean (30,000 cases, one
+  host-ending input s94038, one unstable s83169); `Foundation/NSNumber` merged as a
+  baseline area (`93d22173`). In flight in shard-0: `task-loop` with
+  `Combine/fuzz-exclusions` for those two cases (critical, run `wf_3de69609-733`).
 
 ## Next three things
 
-1. M4 first: `Foundation/NSNumber`, then `Foundation/NSError` and
+1. M4 first: `Foundation/NSError` and then
    `Foundation/NotificationCenter` (baseline, trial; one Foundation area at a time: all
    edit `api-docs/Foundation.json`), then read the trial's findings, amend `RULEBOOK.md`
    and the prompts, and launch `M4/probe-stage-on-target` (`task-loop`, critical; it
