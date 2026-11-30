@@ -410,5 +410,13 @@
  "M3/usage-per-role": {
   "fails": 0,
   "moved": 0
+ },
+ "M4/foundation-value-types": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M4/oracle-build-blame": {
+  "fails": 0,
+  "moved": 0
  }
 }
