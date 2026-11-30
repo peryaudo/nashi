@@ -151,6 +151,16 @@ workflows (their roles fix the models); never use built-in agent types.
     state files that changed, by explicit path: `PROGRESS.md BACKLOG.md DECISIONS.md NOTES_FOR_HUMAN.md
     README.md docs/known-gaps.md harness/usage.jsonl harness/attempts.json harness/review-yield.jsonl
     harness/review-findings.jsonl harness/full-check.jsonl harness/concurrency.json harness/started_at`.
+    The record of the cycle in `PROGRESS.md` holds the tokens per role of the cycle that is ending
+    (PROMPT_AMENDMENTS item 29 (c)): once every workflow of the cycle has returned, run
+    `tools/usage-log --cycle <n> --incomplete` and then `tools/usage-log --roles <n>`, and put the
+    lines the second command prints under the heading `## Tokens per role` of `PROGRESS.md`, in the
+    place of the previous cycle's, exactly as printed. They count the cycle up to that moment (`record not
+    final`); step 11 writes the final line of the cycle in `harness/usage.jsonl`. When the first
+    command exits with status 3, the transcripts could not be read and the summary says `missing`
+    with the reason: put that line in as it is, never a number of your own, and write the reason in
+    `NOTES_FOR_HUMAN.md`. Any other failing status of either command: put in no summary and note
+    what the command printed.
     Before that commit, keep the state files to what is live (PROMPT_AMENDMENTS item 25): run
     `tools/state-budget`, and prune every file it names; on milestone completion (step 9) prune all of
     them whatever their size. What is pruned is deleted: git history keeps it (`git log -p -- <file>`),
@@ -158,7 +168,8 @@ workflows (their roles fix the models); never use built-in agent types.
     - `BACKLOG.md`: delete the sections of completed milestones and the `[x]` lines of the current one.
       First carry every still-open line of an older section to the section it now belongs to.
     - `PROGRESS.md`: keep the five newest lines of `Recently completed`; delete the rest. `In progress`
-      and `Next three things` describe only the present; delete what no longer holds.
+      and `Next three things` describe only the present; delete what no longer holds. `Tokens per role`
+      holds the summary of one cycle, the one that is ending.
     - `docs/known-gaps.md`: delete entries that no longer hold (the gap is implemented, the probe passes,
       the harness defect is fixed), after checking each on main. Never drop one that still holds.
     - `DECISIONS.md`: delete the ADRs of milestones before the previous one, leaving for each its heading
