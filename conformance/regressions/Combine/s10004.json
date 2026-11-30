@@ -1,0 +1,62 @@
+{
+ "case": {
+  "id": "s10004",
+  "ops": [
+   {
+    "each": 1,
+    "initial": 0,
+    "op": "demand"
+   },
+   {
+    "name": "firstWhere",
+    "op": "operator",
+    "pred": "even"
+   },
+   {
+    "op": "finish"
+   },
+   {
+    "op": "cancel"
+   },
+   {
+    "count": 2,
+    "op": "request"
+   }
+  ]
+ },
+ "differences": [
+  "case.value: expected 5 elements, got 4"
+ ],
+ "expected": {
+  "kind": "value",
+  "value": [
+   "subscription",
+   "> finish",
+   "> cancel",
+   "> request",
+   "finished"
+  ]
+ },
+ "interpreter_sha256": "f37a2645f1e765578b55dcf1576217889c3412a722d49fe46d8510d83e0d986d",
+ "linux": {
+  "record": {
+   "kind": "value",
+   "value": [
+    "subscription",
+    "> finish",
+    "> cancel",
+    "> request"
+   ]
+  },
+  "status": "ok"
+ },
+ "module": "Combine",
+ "oracle_env_sha256": "549b181107a6e0b776acf2bdf61b64b39a1ec3e628b39c5e1d201efaa4bcfcd4",
+ "origin": {
+  "class": "boundary",
+  "id": "s10004",
+  "seed": 10004
+ },
+ "origin_ops": 13,
+ "regression": 1
+}
