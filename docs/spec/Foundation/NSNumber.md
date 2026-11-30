@@ -706,8 +706,9 @@ Record `compare` in both directions for every pair, as the strings of "Means of 
   true)`, against `stringValue` of each.
 - X2. Sorting with `compare`: the array of numbers created from `Double(2.5)`, `Int(1)`,
   `true`, `UInt64(3)`, `Float(-1.5)`, `Int(0)`, sorted with `sorted { $0.compare($1) ==
-  .orderedAscending }`; record the `stringValue` of each in order. No two inputs compare as
-  equal.
+  .orderedAscending }`; record the `stringValue` of each in order. `Int(1)` and `true` compare
+  as equal (C6), and both print as `1`, so the golden shows the order of the other four inputs
+  around that tie but not which of the two tied numbers comes first.
 - X3. A number inside `AnyHashable` (D33): whether `AnyHashable(NSNumber(value: Int(1))) ==
   AnyHashable(Int(1))`, the same against `AnyHashable(Int64(1))`, `AnyHashable(Double(1.0))`,
   `AnyHashable(true)`, `AnyHashable(UInt8(1))`; for `NSNumber(value: true)` against
@@ -809,8 +810,8 @@ R62).
 ## Ended the process
 
 Source: the oracle's first run of this area (cycle 44). Each public probe below ended the oracle
-host's process with an uncaught Objective-C exception raised by the call named; the probe was
-removed and the probes named beside the case bound it (RULEBOOK R64).
+host's process during the call named; the probe was removed and the probes named beside the
+case bound it (RULEBOOK R64).
 
 - `getValue(_:size:)` on an `NSValue` created with `init(bytes:objCType:)` from an `Int64`
   0x0102030405060708 with `"q"` (8 bytes), called with size 4 into an 8-byte buffer (probe
@@ -819,9 +820,10 @@ removed and the probes named beside the case bound it (RULEBOOK R64).
   the value's encoding names; D18 calls `size` the number of bytes to copy and says nothing of
   another size, the two recorded cases (one smaller, one larger) both break it, and no golden of
   this area contradicts it, since every golden that calls `getValue(_:size:)` passes the stored
-  size (V1, V3, V9, P10). Bounded by `v6_getValue_size_equal_int64` (the same value and a
-  16-byte buffer, with size 8) and `v6_getValue_size_equal_int32` (a 4-byte value with size 4
-  into an 8-byte buffer), which also show what the buffer beyond `size` holds afterwards.
+  size (V1 to V6, V9, P10; the two V6 probes that remain pass exactly the stored size).
+  Bounded by `v6_getValue_size_equal_int64` (the same value and a 16-byte buffer, with size 8)
+  and `v6_getValue_size_equal_int32` (a 4-byte value with size 4 into an 8-byte buffer), which
+  also show what the buffer beyond `size` holds afterwards.
 
 ## Probes
 
