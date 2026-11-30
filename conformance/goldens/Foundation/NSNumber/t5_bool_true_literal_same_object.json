@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/t5_bool_true_literal_same_object",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8234f8d59f146edcd3c0c457a1e6a1ce1eadb854fb55632ff9f452be659a3f0"
+}

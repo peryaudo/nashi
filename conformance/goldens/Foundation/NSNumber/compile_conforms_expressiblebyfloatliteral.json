@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/compile_conforms_expressiblebyfloatliteral",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4cf8e6d82239b6bba8d92997cbcaf60c4c6b33e3579de8260c35960e6ae05900"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/s5_stringValue_float_greatest",
+  "records": [
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "3.402823e+38"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7efe8274440a28e54d42e02c285903b92d6239d24d537e1268c8922f00f3f546"
+}

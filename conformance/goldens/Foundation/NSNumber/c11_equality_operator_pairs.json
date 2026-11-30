@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/c11_equality_operator_pairs",
+  "records": [
+    {
+      "key": "int1Double1",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "int1Int2",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "trueInt1",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "float0_1Double0_1",
+      "kind": "value",
+      "value": [false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6871df49b491f7be1b4cf14da4ad9b994026d8e1850f7efdf23948b9f9b69f7d"
+}

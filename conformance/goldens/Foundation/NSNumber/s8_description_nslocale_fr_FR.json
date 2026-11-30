@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/s8_description_nslocale_fr_FR",
+  "records": [
+    {
+      "key": "nsLocale",
+      "kind": "value",
+      "value": "1 234,5"
+    },
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "1 234,5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f82963834681926bf17bc884219f478804816cb9dd09b3240918a738adc44d0"
+}

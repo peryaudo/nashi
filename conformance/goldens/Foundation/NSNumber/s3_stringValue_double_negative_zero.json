@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/s3_stringValue_double_negative_zero",
+  "records": [
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "-0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af9d858ee711817f28e418fd39769fcdb9a844d827b032309b9ae7bdd65b7cf2"
+}

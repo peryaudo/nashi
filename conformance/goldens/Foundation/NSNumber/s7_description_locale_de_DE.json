@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSNumber/s7_description_locale_de_DE",
+  "records": [
+    {
+      "key": "double",
+      "kind": "value",
+      "value": "1.234,5"
+    },
+    {
+      "key": "doubleScalars",
+      "kind": "value",
+      "value": [49, 46, 50, 51, 52, 44, 53]
+    },
+    {
+      "key": "int",
+      "kind": "value",
+      "value": "1.234.567"
+    },
+    {
+      "key": "intScalars",
+      "kind": "value",
+      "value": [49, 46, 50, 51, 52, 46, 53, 54, 55]
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": "-0,5"
+    },
+    {
+      "key": "negativeScalars",
+      "kind": "value",
+      "value": [45, 48, 44, 53]
+    },
+    {
+      "key": "bool",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "boolScalars",
+      "kind": "value",
+      "value": [49]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "caa1204cbd1d29f3f55cff5529e8ed38deb73097a8e76b24f9b4b44518d2b4c2"
+}

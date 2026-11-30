@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSNumber/t4_literal_integer_large",
+  "records": [
+    {
+      "key": "assignedObjCType",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "directObjCType",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "typedObjCType",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "assignedString",
+      "kind": "value",
+      "value": "3000000000"
+    },
+    {
+      "key": "directString",
+      "kind": "value",
+      "value": "3000000000"
+    },
+    {
+      "key": "typedString",
+      "kind": "value",
+      "value": "3000000000"
+    },
+    {
+      "key": "assignedEqualsTyped",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cfffee5900e08d1cf649fd72da8ea2fd7ad3c9a587418b34b47159311686ccc"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/compile_nsvalue_init_range",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "806fab4ab570f753c0f7e8c842859275262975386240fbcb51dc65b8a0c125fa"
+}

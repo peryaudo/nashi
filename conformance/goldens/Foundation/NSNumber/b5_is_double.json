@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/b5_is_double",
+  "records": [
+    {
+      "key": "fitsIs",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fitsCast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "missesIs",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "missesCast",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8734abe56ebf077f321f54a0c0997fed6fb252494173b20c519329071d0aa205"
+}

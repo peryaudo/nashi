@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/k1_literal_overload_boolean",
+  "records": [
+    {
+      "key": "untypedObjCType",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "typedObjCType",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "untypedString",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "typedString",
+      "kind": "value",
+      "value": "1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "067bee1a5b6ba8db55c424ebc152e0660c1594f1bdc5e63b029d4f36da1deb38"
+}

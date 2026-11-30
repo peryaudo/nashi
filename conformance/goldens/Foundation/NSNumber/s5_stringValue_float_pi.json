@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/s5_stringValue_float_pi",
+  "records": [
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "3.141593"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "022b8f45f96a0b473a4b3ee6c4dbdce04d90ebd115f8c557729350656c460737"
+}

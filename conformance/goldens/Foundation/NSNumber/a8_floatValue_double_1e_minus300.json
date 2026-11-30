@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/a8_floatValue_double_1e_minus300",
+  "records": [
+    {
+      "key": "floatValue",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "isNaN",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13c71a9ab386af7421a4c80e95c0ac1d951ec2fcf5d98743e6fe7475ac41143f"
+}

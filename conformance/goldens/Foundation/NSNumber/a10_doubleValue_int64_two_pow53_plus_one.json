@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/a10_doubleValue_int64_two_pow53_plus_one",
+  "records": [
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "9007199254740992.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "251d5d454a7f322ecd52b969611b8fc8e545cd84dd4d719adb566e18498be4a0"
+}

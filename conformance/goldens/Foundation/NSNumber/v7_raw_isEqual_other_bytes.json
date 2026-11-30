@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/v7_raw_isEqual_other_bytes",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40d4877a90d6a2d8e6dfa5a1cbe7e7abe67058e5ef6b048aaaf088b99acbc319"
+}

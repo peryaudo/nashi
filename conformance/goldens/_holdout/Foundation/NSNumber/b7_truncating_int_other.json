@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/b7_truncating_int_other",
+  "records": [
+    {
+      "key": "doubleMinus0_5",
+      "kind": "value",
+      "value": ["0", "0"]
+    },
+    {
+      "key": "intMinus256",
+      "kind": "value",
+      "value": ["-256", "-256"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09ace55d022f961d45ea10aab2ea39c71c332d66d0d3db57544bcb77c96c2b43"
+}

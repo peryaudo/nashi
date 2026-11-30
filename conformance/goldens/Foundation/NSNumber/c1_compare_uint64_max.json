@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/c1_compare_uint64_max",
+  "records": [
+    {
+      "key": "max_maxMinus1",
+      "kind": "value",
+      "value": ["descending", "ascending"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5688f01b6215e2133fdc6c69bdfbda27d5d9be1fa773f74eb5375f3d95a6f0b7"
+}

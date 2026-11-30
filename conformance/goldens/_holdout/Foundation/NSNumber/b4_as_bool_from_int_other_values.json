@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/b4_as_bool_from_int_other_values",
+  "records": [
+    {
+      "key": "int3",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "intMinus2",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "601c99d03f62221833f90bbb61bda3e81412ad31290deab58a4c7e53885ab5e4"
+}

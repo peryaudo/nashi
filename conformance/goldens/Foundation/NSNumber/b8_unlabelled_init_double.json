@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/b8_unlabelled_init_double",
+  "records": [
+    {
+      "key": "double3_99",
+      "kind": "value",
+      "value": ["3.99", "3.99"]
+    },
+    {
+      "key": "uint64Max",
+      "kind": "value",
+      "value": ["1.8446744073709552e+19", "1.8446744073709552e+19"]
+    },
+    {
+      "key": "int2",
+      "kind": "value",
+      "value": ["2.0", "2.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fda3d42d458952537583f35e31e5f441c29104d0293ddd349ed50fe81f269353"
+}

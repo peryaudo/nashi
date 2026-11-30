@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/v7_raw_isEqual_struct_tag_other",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "264265143b4612dd1748e0f12a68f87fa8614296328a0dc768b622b2c4d0f8ed"
+}

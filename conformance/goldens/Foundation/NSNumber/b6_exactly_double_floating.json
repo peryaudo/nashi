@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/b6_exactly_double_floating",
+  "records": [
+    {
+      "key": "float0_1",
+      "kind": "value",
+      "value": ["0.10000000149011612", "0.10000000149011612"]
+    },
+    {
+      "key": "infinity",
+      "kind": "value",
+      "value": ["inf", "inf"]
+    },
+    {
+      "key": "true",
+      "kind": "value",
+      "value": ["1.0", "1.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b51ad2358ffab644b5221ea13b1ddfe4ffb024d8de1a7d31da5b2a8de1cf3a18"
+}

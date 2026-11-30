@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/a12_extremes_uint64",
+  "records": [
+    {
+      "key": "min",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": "18446744073709551615"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a64f02200731cf267f027e85de4ea728429f4e7c9c6dcbf3bdb61a272f1ac3b1"
+}

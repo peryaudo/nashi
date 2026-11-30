@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/v11_value_of_same_size_uint8",
+  "records": [
+    {
+      "key": "uint8",
+      "kind": "value",
+      "value": 200
+    },
+    {
+      "key": "int8",
+      "kind": "value",
+      "value": -56
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9235fcb5293ecd8c78db1d841a01c02d9bd5561b641d68f12f64e1e9e59aeac9"
+}

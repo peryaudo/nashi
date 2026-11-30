@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/compile_init_value_uint",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48ccc0775eb426889b3ca62a2c9dac9a24b9a73092d9cbe5ce02ed7bdaa5cafd"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/b9_dynamic_any_to_nsnumber_double",
+  "records": [
+    {
+      "key": "nonNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "1.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d14d15778bb2e821bc6caa5a3819c2752b2ee59eb58b4b7f26b7ab697af2da3a"
+}

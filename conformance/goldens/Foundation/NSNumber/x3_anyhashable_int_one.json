@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSNumber/x3_anyhashable_int_one",
+  "records": [
+    {
+      "key": "int",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "int64",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bool",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "uint8",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98c35e608a730f6b3ff5452489719cc33f454ce119e86eca00656efafa5809fa"
+}

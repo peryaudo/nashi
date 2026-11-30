@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/c3_compare_int64_two_pow53_plus_three_vs_double",
+  "records": [
+    {
+      "key": "pair",
+      "kind": "value",
+      "value": ["same", "same"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6852e1874ba6a16d5ffced7e7d05b5ffaec46e5d411ddaaaa095e484c60e2f4"
+}

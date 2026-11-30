@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/v7_raw_isEqual_itself",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40e1646a70111515702888e9146cb5154e7b603ca7ce8dd1e3f317eebf124ada"
+}

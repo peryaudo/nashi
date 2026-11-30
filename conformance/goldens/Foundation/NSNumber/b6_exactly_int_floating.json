@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSNumber/b6_exactly_int_floating",
+  "records": [
+    {
+      "key": "double42",
+      "kind": "value",
+      "value": ["42", "42"]
+    },
+    {
+      "key": "doubleMinus0",
+      "kind": "value",
+      "value": ["0", "0"]
+    },
+    {
+      "key": "float3",
+      "kind": "value",
+      "value": ["3", "3"]
+    },
+    {
+      "key": "double42_5",
+      "kind": "value",
+      "value": ["nil", "nil"]
+    },
+    {
+      "key": "double1e30",
+      "kind": "value",
+      "value": ["nil", "nil"]
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": ["nil", "nil"]
+    },
+    {
+      "key": "infinity",
+      "kind": "value",
+      "value": ["nil", "nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "539c647861cba42ab3fbce891db0ccadeb1def96df11167d6326b9a44d3a4375"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/compile_double_init_truncating",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8732d339d43906d3b9e7d75ecfd7ecbea36e2dea868403e7ab40422c296a898a"
+}

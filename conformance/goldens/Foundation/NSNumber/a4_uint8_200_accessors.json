@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/a4_uint8_200_accessors",
+  "records": [
+    {
+      "key": "int8Value",
+      "kind": "value",
+      "value": "-56"
+    },
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": "200"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02ca60dbb80cca79144608356da4b43f0c41ae54bacfc004ae926273a2bc88c7"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSNumber/a7_nonintegral_double_nan",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "int64Value",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "uint64Value",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "int32Value",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "int8Value",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "boolValue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c84e26c4db9877c493b6620e659e33a1b77fad80d09f09733663f40f2b705740"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/v9_number_getValue_int16",
+  "records": [
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "s"
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "feff"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c8489149f2b1eae9fd70c643f107eb16eb31bf5225e562084e219bfd6480f4a"
+}

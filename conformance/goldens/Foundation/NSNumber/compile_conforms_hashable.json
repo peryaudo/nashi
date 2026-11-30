@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/compile_conforms_hashable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf7a05b7d36d416375cd86c7c704503f7f5e09c9ef6b0bafa58033ba1d8aac9a"
+}

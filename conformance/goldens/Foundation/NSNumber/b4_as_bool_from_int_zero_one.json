@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/b4_as_bool_from_int_zero_one",
+  "records": [
+    {
+      "key": "int1",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "int0",
+      "kind": "value",
+      "value": "false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "786cc45af1d0e0f3d3f556c33c6b510d06e9f4c8778a27bc7545574a79b1714e"
+}

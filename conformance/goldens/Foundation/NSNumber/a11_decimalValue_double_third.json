@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/a11_decimalValue_double_third",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "0.3333333333333333"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8dd1d8cd3ef549fcbf2e8d42d45318c7586b58bff1ceb875dc768db50cca3bb2"
+}

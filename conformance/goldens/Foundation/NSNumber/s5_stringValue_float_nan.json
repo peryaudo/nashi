@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/s5_stringValue_float_nan",
+  "records": [
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "nan"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f27b747dd57c2269a931ee0326666e32037b003d39dfc717ab47386075498d27"
+}

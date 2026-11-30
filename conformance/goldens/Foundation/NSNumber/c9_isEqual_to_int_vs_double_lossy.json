@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/c9_isEqual_to_int_vs_double_lossy",
+  "records": [
+    {
+      "key": "int64TwoPow53Plus1_doubleTwoPow53",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "int64Max_doubleTwoPow63",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "uint64Max_doubleTwoPow64",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49edd35d6870aee5b5030007f10bfa426252fefda2ccd7319a40d7fefcaa2f1b"
+}

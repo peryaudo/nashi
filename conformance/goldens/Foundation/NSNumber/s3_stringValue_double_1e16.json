@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/s3_stringValue_double_1e16",
+  "records": [
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "1e+16"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b597cc8cdc0ba9635540905b2523afe4b3eef4bc93dae34aa8f8f100279b5551"
+}

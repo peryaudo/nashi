@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/compile_conforms_customdebugstringconvertible",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ae291d39110432fa32e91b8aa1b40b19439ea1ad8b683eba45ddcc96bd31129"
+}

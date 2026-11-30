@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/s3_stringValue_double_hundred",
+  "records": [
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "100"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcb396a6d37d994fd745569cc833af00c73811df70c6101ed3fc6a84ff807d6d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/s3_stringValue_double_greatest",
+  "records": [
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "1.797693134862316e+308"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81b7be38241b28e26e1336e1e1c8679c33110a954c118bba3d1bc70a5e53e8c5"
+}

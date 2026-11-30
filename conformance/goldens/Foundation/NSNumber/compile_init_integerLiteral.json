@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/compile_init_integerLiteral",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "394f2a1396736971f9cbe4234c7627624cf2c2d9d9545b228c5fea721075dece"
+}

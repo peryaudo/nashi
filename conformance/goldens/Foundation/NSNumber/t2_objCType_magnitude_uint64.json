@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/t2_objCType_magnitude_uint64",
+  "records": [
+    {
+      "key": "objCType0",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "objCType1",
+      "kind": "value",
+      "value": "Q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3ea8300942244db3df39dff7f8d6868a4d135b2c9cc436ae71631b9e3d4d9cc"
+}

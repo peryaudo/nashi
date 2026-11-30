@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/t2_objCType_magnitude_uint32_max",
+  "records": [
+    {
+      "key": "objCType0",
+      "kind": "value",
+      "value": "q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "118a83bdfbea04ae7920910aa24fafdfd8f273d98433158847cfade3ccd3f0b3"
+}

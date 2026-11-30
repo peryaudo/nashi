@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/p3_pointer_equality",
+  "records": [
+    {
+      "key": "sameIsEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differentIsEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3812acd21b0a7b0b8a0c204e23e197cf7d4a90ad5df29232b1341178ab510e4c"
+}

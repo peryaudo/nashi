@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSNumber/c9_isEqual_to_signed_vs_unsigned",
+  "records": [
+    {
+      "key": "int64_minus1_vs_uint64_max",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "int_minus1_vs_uint_1",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "int64_max_vs_uint64_two_pow63",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "int8_minus1_vs_uint8_255",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "int32_minus1_vs_uint32_max",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e331f70d2afabaab92a50dd9fa352a1d392d9cb47556b730f6339c3077e747c2"
+}

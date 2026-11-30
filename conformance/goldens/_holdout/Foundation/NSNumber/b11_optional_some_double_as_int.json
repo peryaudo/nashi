@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/b11_optional_some_double_as_int",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "4"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb7a82850df6b5cf396f0e53688e5a518644924a9e6271a2d6c7e322b20c781c"
+}

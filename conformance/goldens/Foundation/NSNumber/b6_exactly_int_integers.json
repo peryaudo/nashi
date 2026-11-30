@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSNumber/b6_exactly_int_integers",
+  "records": [
+    {
+      "key": "int42",
+      "kind": "value",
+      "value": ["42", "42"]
+    },
+    {
+      "key": "int8Minus5",
+      "kind": "value",
+      "value": ["-5", "-5"]
+    },
+    {
+      "key": "uint64_42",
+      "kind": "value",
+      "value": ["42", "42"]
+    },
+    {
+      "key": "uint64Max",
+      "kind": "value",
+      "value": ["nil", "nil"]
+    },
+    {
+      "key": "uint64Int64Max",
+      "kind": "value",
+      "value": ["9223372036854775807", "9223372036854775807"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61d3fa2f2139eeecac8cd5a696253160bd96c8e4fc602aa43e81a6560b262981"
+}

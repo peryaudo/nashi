@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/p7_nonretained_vs_pointer_second",
+  "records": [
+    {
+      "key": "againstPointer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5818c76830ab88b96388615f6a59fdaac3091573e95b3e18e1899db2c9fb3742"
+}

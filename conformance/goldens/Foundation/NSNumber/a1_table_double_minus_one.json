@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/a1_table_double_minus_one",
+  "records": [
+    {
+      "key": "boolValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": "-1"
+    },
+    {
+      "key": "uintValue",
+      "kind": "value",
+      "value": "18446744073709551615"
+    },
+    {
+      "key": "floatValue",
+      "kind": "value",
+      "value": "-1.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9389766eedd4c03e0888f980a6b2da26a1121ea042a97534e6984f6b2179d69e"
+}

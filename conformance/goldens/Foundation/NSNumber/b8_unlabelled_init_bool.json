@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/b8_unlabelled_init_bool",
+  "records": [
+    {
+      "key": "double3_99",
+      "kind": "value",
+      "value": ["true", "true"]
+    },
+    {
+      "key": "uint64Max",
+      "kind": "value",
+      "value": ["true", "true"]
+    },
+    {
+      "key": "int2",
+      "kind": "value",
+      "value": ["true", "true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45d7b8b34795c9d5bd75ae88ca042729a99f6b0a2f00ad6b81e981d4d9424143"
+}

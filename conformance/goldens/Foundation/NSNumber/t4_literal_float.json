@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSNumber/t4_literal_float",
+  "records": [
+    {
+      "key": "assignedObjCType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "directObjCType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "typedObjCType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "assignedString",
+      "kind": "value",
+      "value": "5.5"
+    },
+    {
+      "key": "directString",
+      "kind": "value",
+      "value": "5.5"
+    },
+    {
+      "key": "typedString",
+      "kind": "value",
+      "value": "5.5"
+    },
+    {
+      "key": "assignedEqualsTyped",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25f9bc10032f6200b5039ced3be10dd540934b915fe4cc65cf1e794d4dd8c078"
+}

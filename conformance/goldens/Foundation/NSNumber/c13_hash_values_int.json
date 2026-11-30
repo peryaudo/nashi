@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSNumber/c13_hash_values_int",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "one",
+      "kind": "value",
+      "value": "2654435761"
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": "5308871522"
+    },
+    {
+      "key": "fortyTwo",
+      "kind": "value",
+      "value": "111486301962"
+    },
+    {
+      "key": "minusOne",
+      "kind": "value",
+      "value": "2654435761"
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": "-9223372036854775808"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f4a5969ecb080340f983e538db40d646ce871c00e333e7177afcf88be66a59a"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/k1_literal_overload_float",
+  "records": [
+    {
+      "key": "untypedObjCType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "typedObjCType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "untypedString",
+      "kind": "value",
+      "value": "5.5"
+    },
+    {
+      "key": "typedString",
+      "kind": "value",
+      "value": "5.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "770b85e695542c04b753e56ad3584f4cb7f96c8f6f46ad9f21a54cf606d24184"
+}

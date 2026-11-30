@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/c9_isEqual_to_float_vs_double",
+  "records": [
+    {
+      "key": "float_vs_double_0_1",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "float_vs_double_0_5",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "float_two_pow24_vs_int32",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b48d10a227308f6b14e4cb98774d48072ae74c1fa915c32c81af5c69b8316be8"
+}

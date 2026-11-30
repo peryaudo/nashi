@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/x3_anyhashable_bool_true",
+  "records": [
+    {
+      "key": "bool",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "int",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "135133d70ffa5aeb522ae415a68441026ed51d27159d3da4208103f53aea800a"
+}

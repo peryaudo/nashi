@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/c7_compare_minus_infinity_vs_int64_min",
+  "records": [
+    {
+      "key": "minusInfinityInt64Min",
+      "kind": "value",
+      "value": ["ascending", "descending"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12da3aca81f4edffc5bf3f3e8eb14f960d84866484db544826f565fc2a221eaf"
+}

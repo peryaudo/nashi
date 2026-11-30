@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/a6_boolValue_all_bits_set",
+  "records": [
+    {
+      "key": "intMinusOne",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "uint64Max",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d36079bdedd5ab31380bb9cf22d344125f6c11b6bb31f810b56f052616ee347"
+}

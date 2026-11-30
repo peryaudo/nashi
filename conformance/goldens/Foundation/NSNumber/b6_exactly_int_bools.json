@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/b6_exactly_int_bools",
+  "records": [
+    {
+      "key": "true",
+      "kind": "value",
+      "value": ["1", "1"]
+    },
+    {
+      "key": "false",
+      "kind": "value",
+      "value": ["0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99b514a4920ac58e0ad52dde759a34236fbff3da75c155da089a5f23e6450a7b"
+}

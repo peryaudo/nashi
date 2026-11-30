@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/c7_compare_infinity_vs_uint64_max",
+  "records": [
+    {
+      "key": "pair",
+      "kind": "value",
+      "value": ["descending", "ascending"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a00ecf386d9d7bc86a7950e2c2011a1f3b87ed941b95de80780ca7c5110135f3"
+}

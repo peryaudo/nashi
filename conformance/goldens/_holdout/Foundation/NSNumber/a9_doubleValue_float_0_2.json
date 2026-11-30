@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/a9_doubleValue_float_0_2",
+  "records": [
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "0.20000000298023224"
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": "3fc99999a0000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ac979c89d7ea1e5816832eba21a6caf865b3bb0faf8bacc2e8ea923d95a82db"
+}

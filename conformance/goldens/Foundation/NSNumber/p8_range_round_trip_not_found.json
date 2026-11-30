@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/p8_range_round_trip_not_found",
+  "records": [
+    {
+      "key": "location",
+      "kind": "value",
+      "value": "9223372036854775807"
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28bd750fbbce65d0758c5dfffb18a9c4ffc09e2c4ea6c156ab83c9dadb3910b4"
+}

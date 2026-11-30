@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/a11_decimalValue_double_0_7",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "0.7"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b499ea43c72f124e859a6a97c46dc6f75230b043ab29aad624718b76a1e78697"
+}

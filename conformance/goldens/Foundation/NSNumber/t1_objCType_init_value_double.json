@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/t1_objCType_init_value_double",
+  "records": [
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a10b709fc7310b1ec522163012340ca0594422f2bead6fb5cd3a7c9a5abad673"
+}

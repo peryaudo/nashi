@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/p11_range_equality",
+  "records": [
+    {
+      "key": "equalIsEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalHashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherLength",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "againstPointer",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2aec604ce3cff436511205d93f9f72f850bf9cf60692145a2753359e88dcd32"
+}

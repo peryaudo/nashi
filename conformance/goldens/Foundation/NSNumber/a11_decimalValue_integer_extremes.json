@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/a11_decimalValue_integer_extremes",
+  "records": [
+    {
+      "key": "uint64Max",
+      "kind": "value",
+      "value": "18446744073709551615"
+    },
+    {
+      "key": "int64Min",
+      "kind": "value",
+      "value": "-9223372036854775808"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9dac9b6baf28537137fc08b90247d8dd7337b712d19962d57a00d99b8faa4f33"
+}

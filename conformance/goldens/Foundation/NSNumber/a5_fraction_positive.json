@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/a5_fraction_positive",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "int8Value",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "uintValue",
+      "kind": "value",
+      "value": "3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b71673793ae915207e65e9cdc5773cb0365925e02e136ed52ca53af34ed50ed"
+}

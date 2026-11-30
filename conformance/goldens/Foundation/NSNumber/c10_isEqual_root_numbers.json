@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/c10_isEqual_root_numbers",
+  "records": [
+    {
+      "key": "int1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "double1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "int2",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "072c458f972ec7ff418a069361519ee4cad0a28be1d3bc5579c2225a9a84dc11"
+}

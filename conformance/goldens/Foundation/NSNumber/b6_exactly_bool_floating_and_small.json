@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSNumber/b6_exactly_bool_floating_and_small",
+  "records": [
+    {
+      "key": "double1",
+      "kind": "value",
+      "value": ["true", "true"]
+    },
+    {
+      "key": "double0",
+      "kind": "value",
+      "value": ["false", "false"]
+    },
+    {
+      "key": "doubleMinus0",
+      "kind": "value",
+      "value": ["false", "false"]
+    },
+    {
+      "key": "double0_5",
+      "kind": "value",
+      "value": ["nil", "nil"]
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": ["nil", "nil"]
+    },
+    {
+      "key": "uint8_1",
+      "kind": "value",
+      "value": ["true", "true"]
+    },
+    {
+      "key": "float1",
+      "kind": "value",
+      "value": ["true", "true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3aa9e4b33d3a512595f55115782578fb571b526d630b7001b74a94e13902b9fc"
+}

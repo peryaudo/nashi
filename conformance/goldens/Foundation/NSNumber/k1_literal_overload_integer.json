@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/k1_literal_overload_integer",
+  "records": [
+    {
+      "key": "untypedObjCType",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "typedObjCType",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "untypedString",
+      "kind": "value",
+      "value": "5"
+    },
+    {
+      "key": "typedString",
+      "kind": "value",
+      "value": "5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76e8c7aa0b3d623eb6f4444faa154a52cb3d8530ec9cc7c63a3b521222f53444"
+}

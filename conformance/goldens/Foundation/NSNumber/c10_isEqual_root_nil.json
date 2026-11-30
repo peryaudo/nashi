@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/c10_isEqual_root_nil",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ae37d1dd00befbb150bfecc45703dd8a7e3a025048ce1af6e6cff31069e24ad"
+}

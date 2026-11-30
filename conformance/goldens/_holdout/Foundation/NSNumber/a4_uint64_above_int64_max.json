@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/a4_uint64_above_int64_max",
+  "records": [
+    {
+      "key": "int64Value",
+      "kind": "value",
+      "value": "-9223372036854775804"
+    },
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": "-9223372036854775804"
+    },
+    {
+      "key": "uint64Value",
+      "kind": "value",
+      "value": "9223372036854775812"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59f566d464c70f6a4e74b790ea344f28332218902a10f93dfe39bc86f0888994"
+}

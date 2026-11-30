@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/c5_compare_float_vs_double_0_5",
+  "records": [
+    {
+      "key": "pair",
+      "kind": "value",
+      "value": ["same", "same"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1720017179f51e1dcbac2b9f1aeb0a0d45a2955842ff916a4a5e53244628e3b4"
+}

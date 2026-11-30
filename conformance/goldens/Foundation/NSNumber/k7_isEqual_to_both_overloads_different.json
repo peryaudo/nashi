@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/k7_isEqual_to_both_overloads_different",
+  "records": [
+    {
+      "key": "numberToNumber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "numberToValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "valueToNumber",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5d64756751b0d0491691775e1845b19ccf6c5d0f11e8503e9db29320f791d07"
+}

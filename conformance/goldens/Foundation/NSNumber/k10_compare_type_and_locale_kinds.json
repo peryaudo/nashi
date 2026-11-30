@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/k10_compare_type_and_locale_kinds",
+  "records": [
+    {
+      "key": "ascending",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": "7"
+    },
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "7"
+    },
+    {
+      "key": "nsLocale",
+      "kind": "value",
+      "value": "7"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d629987827de0d4a07f078f940f1a0347a86dde385dd8243d11dec23aab67d29"
+}

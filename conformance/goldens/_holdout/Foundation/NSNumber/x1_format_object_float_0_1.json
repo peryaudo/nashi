@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/x1_format_object_float_0_1",
+  "records": [
+    {
+      "key": "formatted",
+      "kind": "value",
+      "value": "0.1"
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "0.1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07bd6e278d91e8f408650f561be60556080be8c3d86fd964cde8134585818a38"
+}

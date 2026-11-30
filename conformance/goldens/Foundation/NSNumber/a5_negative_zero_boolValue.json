@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/a5_negative_zero_boolValue",
+  "records": [
+    {
+      "key": "boolValue",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "046afaff92d27d36b7530808d1a552af024f3b8a54e7f3329f8307373d472b31"
+}

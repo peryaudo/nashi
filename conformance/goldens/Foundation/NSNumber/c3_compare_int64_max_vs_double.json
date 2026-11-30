@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/c3_compare_int64_max_vs_double",
+  "records": [
+    {
+      "key": "int64Max_doubleTwoPow63",
+      "kind": "value",
+      "value": ["same", "same"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b86ce4eba20b6c26dc55429d5e60770dedd6ed81e3f0cab7fc65a94fe0d662c7"
+}

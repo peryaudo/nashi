@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/NSNumber/s6_description_nil_equals_stringValue",
+  "records": [
+    {
+      "key": "boolDescription",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "boolStringValue",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "intDescription",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "intStringValue",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "uint64Description",
+      "kind": "value",
+      "value": "18446744073709551615"
+    },
+    {
+      "key": "uint64StringValue",
+      "kind": "value",
+      "value": "18446744073709551615"
+    },
+    {
+      "key": "floatDescription",
+      "kind": "value",
+      "value": "0.1"
+    },
+    {
+      "key": "floatStringValue",
+      "kind": "value",
+      "value": "0.1"
+    },
+    {
+      "key": "doubleDescription",
+      "kind": "value",
+      "value": "1234.5"
+    },
+    {
+      "key": "doubleStringValue",
+      "kind": "value",
+      "value": "1234.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cab07668ef311111a7d5bff1e5d55995472ee8b2e722e251face3f43e4e625ab"
+}

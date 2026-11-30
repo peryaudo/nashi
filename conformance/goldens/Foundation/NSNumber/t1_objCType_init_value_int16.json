@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/t1_objCType_init_value_int16",
+  "records": [
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e2f752222bd942062ea8cfadbeefad477a4c1c70910d2b6238a735372848227"
+}

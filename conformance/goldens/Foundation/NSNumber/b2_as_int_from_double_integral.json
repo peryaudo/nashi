@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/b2_as_int_from_double_integral",
+  "records": [
+    {
+      "key": "double42",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "doubleMinus0",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "float3",
+      "kind": "value",
+      "value": "3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "192b879f2081d4e253e830dac1868b5f0e13772a8a46603b289e2abb614ab138"
+}

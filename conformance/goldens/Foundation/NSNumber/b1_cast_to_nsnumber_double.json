@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSNumber/b1_cast_to_nsnumber_double",
+  "records": [
+    {
+      "key": "castObjCType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "madeObjCType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "castString",
+      "kind": "value",
+      "value": "1.5"
+    },
+    {
+      "key": "madeString",
+      "kind": "value",
+      "value": "1.5"
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2971508760a7be089faef552dbfc838ea51fcee30ad1196eecc1f2bd98d82a9e"
+}

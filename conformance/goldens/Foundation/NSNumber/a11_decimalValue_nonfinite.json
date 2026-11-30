@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/a11_decimalValue_nonfinite",
+  "records": [
+    {
+      "key": "nanIsNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanDescription",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "infinityIsNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinityDescription",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33f8797d641f1f26a6e880f685c7e20e94cd5dcbe97b88e5a729bf061bd00094"
+}

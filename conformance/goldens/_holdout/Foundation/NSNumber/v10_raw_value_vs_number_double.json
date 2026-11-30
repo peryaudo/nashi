@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSNumber/v10_raw_value_vs_number_double",
+  "records": [
+    {
+      "key": "valueIsNumber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "valueIsEqualToNumber",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "numberIsEqualToValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "valueIsEqualRoot",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "numberIsEqualRoot",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adb6786377fc9f38e86a8aedb72d6666c7922adc042e12a36d9d5bcff7f74845"
+}

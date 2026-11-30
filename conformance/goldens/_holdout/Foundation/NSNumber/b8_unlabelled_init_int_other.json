@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/b8_unlabelled_init_int_other",
+  "records": [
+    {
+      "key": "doubleMinus7_5",
+      "kind": "value",
+      "value": ["-7", "-7"]
+    },
+    {
+      "key": "int300",
+      "kind": "value",
+      "value": ["300", "300"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9329abf0dd00be0878cd7cafdcf2ad39623c993d5267387d6cdc7f9125a1427b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/b3_as_double_from_bool",
+  "records": [
+    {
+      "key": "true",
+      "kind": "value",
+      "value": "1.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29cc332346a5407a9d00422ed9878314e9c815b9f98914e001a879ce2523682b"
+}

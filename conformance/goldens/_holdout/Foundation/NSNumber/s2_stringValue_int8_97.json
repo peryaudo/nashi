@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/s2_stringValue_int8_97",
+  "records": [
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "97"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "535090da2efecd2c1585a412e9138d2d806be88e00913fc6c03485e6eb8f89bb"
+}

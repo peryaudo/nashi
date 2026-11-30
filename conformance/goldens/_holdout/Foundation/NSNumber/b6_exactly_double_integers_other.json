@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/b6_exactly_double_integers_other",
+  "records": [
+    {
+      "key": "twoPow53Plus2",
+      "kind": "value",
+      "value": ["9.007199254740994e+15", "9.007199254740994e+15"]
+    },
+    {
+      "key": "uint64TwoPow63Plus1",
+      "kind": "value",
+      "value": ["nil", "nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d39b53621503765d48760bdf453ebb98c44cf69200717ea4180876282b2ed186"
+}

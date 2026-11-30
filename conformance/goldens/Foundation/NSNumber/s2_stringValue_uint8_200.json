@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/s2_stringValue_uint8_200",
+  "records": [
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "200"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "851a82bf2b96579dc48424ceb3bef527112878808583524566085de99759185b"
+}

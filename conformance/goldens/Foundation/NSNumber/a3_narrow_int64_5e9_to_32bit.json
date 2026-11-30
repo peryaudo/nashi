@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/a3_narrow_int64_5e9_to_32bit",
+  "records": [
+    {
+      "key": "int32Value",
+      "kind": "value",
+      "value": "705032704"
+    },
+    {
+      "key": "uint32Value",
+      "kind": "value",
+      "value": "705032704"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c5a8da938da313d285c0b0914a0c2a6e421e0a6e769d7dcf45225d93b717467"
+}

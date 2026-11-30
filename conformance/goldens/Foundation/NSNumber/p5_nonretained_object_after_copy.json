@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/p5_nonretained_object_after_copy",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8319d65f98c2fa7c63e513e7ab7a6af73690abf24188c4e1308538ab0252bb6"
+}

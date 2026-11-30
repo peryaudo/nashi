@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/c12_hash_equal_numbers_seven",
+  "records": [
+    {
+      "key": "int8",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "uint64",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "float",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de65b2e34d7531238c88097db6e7510834571d686296c18d00075aa8004210c8"
+}

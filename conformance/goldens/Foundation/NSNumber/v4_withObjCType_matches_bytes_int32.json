@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSNumber/v4_withObjCType_matches_bytes_int32",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "valueA",
+      "kind": "value",
+      "value": "12345"
+    },
+    {
+      "key": "valueB",
+      "kind": "value",
+      "value": "12345"
+    },
+    {
+      "key": "objCTypeA",
+      "kind": "value",
+      "value": "i"
+    },
+    {
+      "key": "objCTypeB",
+      "kind": "value",
+      "value": "i"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d995cfada8bb48eb4639414f7262c9c6fbac7695f1f8493ab681353151c5e92"
+}

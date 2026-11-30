@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSNumber/c9_isEqual_to_nan",
+  "records": [
+    {
+      "key": "nanDouble1",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "nanInt1",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "nanInfinity",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "nanOther",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanItself",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e9dcb846d1b72b184f07c8c63509c753ca2e515d6ccb8dbb6b47251c3136e7a"
+}

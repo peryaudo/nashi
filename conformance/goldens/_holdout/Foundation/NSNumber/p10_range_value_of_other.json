@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/p10_range_value_of_other",
+  "records": [
+    {
+      "key": "location",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 77
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "beef36d7069d125e1b12d255c89d9e15b99b6b7ade2554abf37c12df361a3c88"
+}

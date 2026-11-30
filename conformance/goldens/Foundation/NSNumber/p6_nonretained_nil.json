@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/p6_nonretained_nil",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "^v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d93435afe0bcc83d86b2ec7b690f3e5492ec03703e98584b41df8f8303e2b0ec"
+}

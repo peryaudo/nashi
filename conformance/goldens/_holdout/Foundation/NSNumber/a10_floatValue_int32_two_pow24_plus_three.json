@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/a10_floatValue_int32_two_pow24_plus_three",
+  "records": [
+    {
+      "key": "floatValue",
+      "kind": "value",
+      "value": "1.677722e+07"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fbe1c8c231291cf6c009e538b121408a45b53a611303ab366d8c638054e235d"
+}

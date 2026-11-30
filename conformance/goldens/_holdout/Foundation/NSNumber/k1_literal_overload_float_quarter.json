@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/k1_literal_overload_float_quarter",
+  "records": [
+    {
+      "key": "untypedObjCType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "typedObjCType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "untypedString",
+      "kind": "value",
+      "value": "0.25"
+    },
+    {
+      "key": "typedString",
+      "kind": "value",
+      "value": "0.25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87efb256cb89f15e1939e0fe86fc10de2abe4080322d0948eca9c9f9dc1b1cce"
+}

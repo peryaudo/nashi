@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/b2_as_int_from_double_fraction",
+  "records": [
+    {
+      "key": "double42_5",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b81003195debfd06f27197b7b0e997b389336fba65d1996e6fdcde1178252c98"
+}

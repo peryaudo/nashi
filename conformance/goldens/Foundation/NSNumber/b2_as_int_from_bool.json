@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/b2_as_int_from_bool",
+  "records": [
+    {
+      "key": "true",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "false",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a08179461b368ff39ef13d1055328841e9ff540c7d41eacfb0b60fc7c534db74"
+}

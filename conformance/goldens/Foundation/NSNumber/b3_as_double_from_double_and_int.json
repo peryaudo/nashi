@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/b3_as_double_from_double_and_int",
+  "records": [
+    {
+      "key": "double1_5",
+      "kind": "value",
+      "value": "1.5"
+    },
+    {
+      "key": "int42",
+      "kind": "value",
+      "value": "42.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e4a2cef3c7b99fd3fe31e3452d18b112a11836ac32078febe2eae13638f337a"
+}

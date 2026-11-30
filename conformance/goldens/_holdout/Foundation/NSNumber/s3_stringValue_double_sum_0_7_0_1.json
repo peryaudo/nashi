@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/s3_stringValue_double_sum_0_7_0_1",
+  "records": [
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "0.7999999999999999"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b93176dabd3a70207917325cdd717ba1c4a4ba70939c35dce842773c9857f5e9"
+}

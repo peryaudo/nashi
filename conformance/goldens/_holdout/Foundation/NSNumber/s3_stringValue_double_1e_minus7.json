@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/s3_stringValue_double_1e_minus7",
+  "records": [
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "1e-07"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c01fc95b22ecef4a3a41800d50ebaa0672ef3027714eee7d9419698df80d8018"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/b11_optional_nil_as_int",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c47f75bc8f991fec7abecb4c10354676a203fa0e41bc5f08513ce6fae1374de2"
+}

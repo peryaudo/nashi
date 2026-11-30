@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/p7_nonretained_equality",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "againstPointer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8611e0c4b7bb07016ed3cb04203722e4e6c51ce7502ec1fff78d4bfdcc4f86b"
+}

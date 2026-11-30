@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/x3_anyhashable_int_two",
+  "records": [
+    {
+      "key": "int",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "uint8",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bool",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fb22177fa91e301f2c4ff968fa45ce10a60b9cc1a96158bc8492b53203aa086"
+}

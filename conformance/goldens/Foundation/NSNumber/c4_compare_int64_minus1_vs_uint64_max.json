@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/c4_compare_int64_minus1_vs_uint64_max",
+  "records": [
+    {
+      "key": "pair",
+      "kind": "value",
+      "value": ["ascending", "descending"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b46439fc2b67a4d9b891de2f672243f54069dc78c7aaebce934ac918e359197"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/p10_range_raw_from_objCType",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "location",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 10
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21a0958941232d359f773f665a487ed53e16cbcc1f549386932a7bdd8eae345f"
+}

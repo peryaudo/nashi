@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/a3_narrow_minus_two_to_unsigned",
+  "records": [
+    {
+      "key": "uint8Value",
+      "kind": "value",
+      "value": "254"
+    },
+    {
+      "key": "uint16Value",
+      "kind": "value",
+      "value": "65534"
+    },
+    {
+      "key": "uint32Value",
+      "kind": "value",
+      "value": "4294967294"
+    },
+    {
+      "key": "uint64Value",
+      "kind": "value",
+      "value": "18446744073709551614"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7240e6a2dd1517b04e1c7fd64311a39cccff35f5873803cfa0425a83808d1c07"
+}

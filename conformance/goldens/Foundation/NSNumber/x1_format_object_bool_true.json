@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/x1_format_object_bool_true",
+  "records": [
+    {
+      "key": "formatted",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2de5285a3bfb0a604d6ff82cdd86ce876a40e77b2b44aa09ca20231649f23bfd"
+}

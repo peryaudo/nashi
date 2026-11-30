@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSNumber/s9_description_forms_int8_minus5",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "-5"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "-5"
+    },
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": "-5"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "-5"
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "-5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab13eefae30c7c81338804b3b08915dddfe3530c2e739aeacb2af2612295d5c0"
+}

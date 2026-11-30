@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/b11_optional_int_coerced_to_nsnumber_optional",
+  "records": [
+    {
+      "key": "nonNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4625a8d7436de75187bfb2cf2f4e784fd25cbdb06d1e8327c1e2060bbb969931"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/c4_compare_int8_minus1_vs_uint8_255",
+  "records": [
+    {
+      "key": "pair",
+      "kind": "value",
+      "value": ["ascending", "descending"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e7ce5ce6fd7c938e26f2e1c3d5d25709d1af50aa41d4e348199d7060fd9eff8"
+}

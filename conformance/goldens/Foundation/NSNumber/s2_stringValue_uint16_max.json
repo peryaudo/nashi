@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/s2_stringValue_uint16_max",
+  "records": [
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "65535"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7076f1666effad2aebbb784b12409db57b73ff1922adfdbf99ece54c38187945"
+}

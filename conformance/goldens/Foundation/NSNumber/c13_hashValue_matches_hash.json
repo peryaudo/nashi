@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/c13_hashValue_matches_hash",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffdf731c3666700432966b2822c9593ba98f42ef2283ed6a1e94dd262041f814"
+}

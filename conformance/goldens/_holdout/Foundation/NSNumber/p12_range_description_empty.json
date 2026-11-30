@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/p12_range_description_empty",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "NSRange: {0, 0}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92a59c75d6e08a7162b67c42ca8d9c778f076540fa25999b204ba36a3dc43c82"
+}

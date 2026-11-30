@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/c11_equality_operator_pairs_other",
+  "records": [
+    {
+      "key": "int0False",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "double2UInt16_2",
+      "kind": "value",
+      "value": [true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e782b65431b1a98f9430a01523dd84254d404214df77d0d17f832fcfb737ed5"
+}

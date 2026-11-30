@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/compile_double_init_exactly",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c9aea705def265fd4f60197e8b05f51f4734b7c42fa4aaec05539b6e726e886"
+}

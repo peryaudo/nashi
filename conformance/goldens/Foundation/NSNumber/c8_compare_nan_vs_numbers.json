@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/c8_compare_nan_vs_numbers",
+  "records": [
+    {
+      "key": "nanDouble1",
+      "kind": "value",
+      "value": ["ascending", "descending"]
+    },
+    {
+      "key": "nanInt1",
+      "kind": "value",
+      "value": ["ascending", "descending"]
+    },
+    {
+      "key": "nanInfinity",
+      "kind": "value",
+      "value": ["ascending", "descending"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ce40daa177a23da11d93f3776bc0eb82f5c23d55bbea049f690ebc0b7092322"
+}

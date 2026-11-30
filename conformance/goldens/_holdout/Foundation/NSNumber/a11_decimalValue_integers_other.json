@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/a11_decimalValue_integers_other",
+  "records": [
+    {
+      "key": "int1000",
+      "kind": "value",
+      "value": "1000"
+    },
+    {
+      "key": "intMinus1",
+      "kind": "value",
+      "value": "-1"
+    },
+    {
+      "key": "boolFalse",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b62d7e642b43ff9b39866b1fb53c715bb1e25c153f433e7a46905678f08687e"
+}

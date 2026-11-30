@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/s3_stringValue_double_123456789_125",
+  "records": [
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "123456789.125"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "829cc1ef6c8d863de043b4b447142925602611bafdb23172c91c110e35e0e7ec"
+}

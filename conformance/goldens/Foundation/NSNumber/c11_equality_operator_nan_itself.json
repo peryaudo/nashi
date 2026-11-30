@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/c11_equality_operator_nan_itself",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd1124e805f68a360ff768270c329c9b6b37733533e4fbb75f92a9428243b2cc"
+}

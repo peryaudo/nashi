@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/c1_compare_int",
+  "records": [
+    {
+      "key": "1_2",
+      "kind": "value",
+      "value": ["ascending", "descending"]
+    },
+    {
+      "key": "2_2",
+      "kind": "value",
+      "value": ["same", "same"]
+    },
+    {
+      "key": "minus1_1",
+      "kind": "value",
+      "value": ["ascending", "descending"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40ae809ad4e802f79020b285ee69756967d2d4d0fa962e15413b14d45ce3b0a2"
+}

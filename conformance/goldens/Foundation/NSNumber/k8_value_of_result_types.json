@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/k8_value_of_result_types",
+  "records": [
+    {
+      "key": "rangeLocation",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "rangeLength",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "int32",
+      "kind": "value",
+      "value": 11
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d840f05d68d8f9bc85b542d53e029d11ebe37801c547f23a205a9fc7b02efeb"
+}

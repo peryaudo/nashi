@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/v3_raw_copy_independent_double",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "0.25"
+    },
+    {
+      "key": "source",
+      "kind": "value",
+      "value": "-8.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4096605b2173c6fb2bfc5760dce26f1e8e16e44b102ca6fe5a44b5f62dac68a5"
+}

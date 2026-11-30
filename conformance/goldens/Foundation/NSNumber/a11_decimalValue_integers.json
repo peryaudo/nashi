@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/a11_decimalValue_integers",
+  "records": [
+    {
+      "key": "int42",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "intMinus7",
+      "kind": "value",
+      "value": "-7"
+    },
+    {
+      "key": "boolTrue",
+      "kind": "value",
+      "value": "1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "129c110693a55785b2d55255093c6e4b35b2cdf1af0610d18bceff289b491824"
+}

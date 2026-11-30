@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSNumber/s9_description_forms_bool_true",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5595723dc1de92094dd31fe8e5bf884ef5885724da449b713c467a42e6f66887"
+}

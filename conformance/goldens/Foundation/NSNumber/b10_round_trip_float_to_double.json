@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/b10_round_trip_float_to_double",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "2.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d75838367c25bdb724727c3809559d227a1a0b3719a0f75c2f9d1e9021b1f4d"
+}

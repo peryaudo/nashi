@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/b10_round_trip_uint64_to_int",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5c22de69d2e495111e9c427d63f2d370a2797e0b674ef16dc9881672e9d1948"
+}

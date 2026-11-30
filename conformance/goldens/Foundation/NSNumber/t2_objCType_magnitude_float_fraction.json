@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/t2_objCType_magnitude_float_fraction",
+  "records": [
+    {
+      "key": "objCType0",
+      "kind": "value",
+      "value": "f"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9845c842cf65a8584c79dcda8318ecc58adfe7a2e3b7eeae8d854b1922cabf11"
+}

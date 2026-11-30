@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/v11_value_of_struct",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": [7, -9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7d91663277ddbf915c1212b62e03d6e112714d6289adfe78a357b78b8083e63"
+}

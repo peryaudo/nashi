@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/compile_bool_init_unlabelled",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0eb4e128161cfae77398c837e27c0e645d2cb84caaed996726094d3d1b4c3c06"
+}

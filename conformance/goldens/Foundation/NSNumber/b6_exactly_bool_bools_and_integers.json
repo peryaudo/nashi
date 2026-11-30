@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSNumber/b6_exactly_bool_bools_and_integers",
+  "records": [
+    {
+      "key": "true",
+      "kind": "value",
+      "value": ["true", "true"]
+    },
+    {
+      "key": "false",
+      "kind": "value",
+      "value": ["false", "false"]
+    },
+    {
+      "key": "int1",
+      "kind": "value",
+      "value": ["true", "true"]
+    },
+    {
+      "key": "int0",
+      "kind": "value",
+      "value": ["false", "false"]
+    },
+    {
+      "key": "int2",
+      "kind": "value",
+      "value": ["nil", "nil"]
+    },
+    {
+      "key": "intMinus1",
+      "kind": "value",
+      "value": ["nil", "nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4c96a82eaabe740e8f28d75606a479cb558b872604164a8b7150673a078fe86"
+}

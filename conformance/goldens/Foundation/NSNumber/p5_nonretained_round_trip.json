@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/p5_nonretained_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "^v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f82fbd23472c2524ccf3ff24b4d0ff8ac3fbabdde50abb341ebbb9271f24c2a3"
+}

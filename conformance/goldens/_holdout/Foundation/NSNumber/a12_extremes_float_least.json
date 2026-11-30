@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/a12_extremes_float_least",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": "1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "616f2a45af2b3d952a8e9f067f402125bfcb74071074bfdb46f6d5a7ba0d775a"
+}

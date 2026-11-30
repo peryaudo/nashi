@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSNumber/s6_description_nil_equals_stringValue_other",
+  "records": [
+    {
+      "key": "int8Description",
+      "kind": "value",
+      "value": "-3"
+    },
+    {
+      "key": "int8StringValue",
+      "kind": "value",
+      "value": "-3"
+    },
+    {
+      "key": "doubleDescription",
+      "kind": "value",
+      "value": "2.5"
+    },
+    {
+      "key": "doubleStringValue",
+      "kind": "value",
+      "value": "2.5"
+    },
+    {
+      "key": "boolFalseDescription",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "boolFalseStringValue",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ef9308953855ddead5484290715c4de8ac8ff90e307585bef591e82b4a7f043"
+}

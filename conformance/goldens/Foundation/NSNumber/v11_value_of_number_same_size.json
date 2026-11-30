@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/v11_value_of_number_same_size",
+  "records": [
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "int",
+      "kind": "value",
+      "value": "5"
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": "5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a6dc922db591481426d695b4ab617afe091f8c5846a716aa68be958a733e143"
+}
