@@ -51,6 +51,7 @@ MAX_TIMEOUT = 600.0
 LAUNCH_ALLOWANCE = 120.0
 JOINT_BUILDS = 2  # failed builds of all probes together before each probe left is built by itself
 ALONE_JOBS = max(1, min(8, os.cpu_count() or 1))  # builds of one probe that run at a time
+ALONE_UNPLACED = "the host builds without any probe and not with this probe alone; the compiler places no error in the probe:"
 NO_GOLDEN = ("quarantined", "build_error", "crash", "timeout")
 HELD_WORK = os.path.join("conformance", "holdout")  # below --work: where everything about a holdout probe is kept
 HELD_REPORT = os.path.join(HELD_WORK, "report.json")
@@ -604,47 +605,61 @@ def build_host(root, pin, python, build_dir, stage, output, host, probes):
     return status, text, table_path
 
 
-def build_alone(root, pin, python, build_dir, host, probes, log):
+def build_alone(root, pin, python, build_dir, stage, host, probes, require_bare, log):
     """Builds the host once with each probe by itself, a few at a time, and settles as
-    `build_error` each probe that does not build that way. The products are not kept."""
+    `build_error` each probe that does not build that way. `require_bare` ends the run when the
+    host does not build without any probe. The products are not kept, and what the compiler
+    said is reported with the paths of `stage`, where the builds of all probes have them."""
     alone = os.path.join(build_dir, "alone")
     empty_directory(alone)
 
     def one(numbered):
         number, probe = numbered
         directory = os.path.join(alone, "%d" % number)
-        stage = os.path.join(directory, "stage")
+        own = os.path.join(directory, "stage")
+
+        def placed(text):
+            return text.replace(own + os.sep, stage + os.sep)
+
         try:
-            status, output, table_path = build_host(root, pin, python, build_dir, stage,
+            status, output, table_path = build_host(root, pin, python, build_dir, own,
                                                     os.path.join(directory, "out", APP_NAME), host, [probe])
-            return status, output, None if status == 0 else blame(output, stage, table_path, [probe])
+            blamed, stray = ({}, False) if status == 0 else blame(output, own, table_path, [probe])
+            return status, placed(output), None if stray or probe.id not in blamed else placed(blamed[probe.id])
         finally:
             shutil.rmtree(directory, ignore_errors=True)
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=ALONE_JOBS) as pool:
-        results = list(pool.map(one, enumerate(probes)))
-    shutil.rmtree(alone)
-    for probe, (status, output, verdict) in zip(probes, results):
+    try:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=ALONE_JOBS) as pool:
+            results = list(pool.map(one, enumerate(probes)))
+    finally:
+        shutil.rmtree(alone, ignore_errors=True)
+    for probe, (status, output, diagnostics) in zip(probes, results):
         log("build of the host with the probe %s alone" % probe.id, output)
-    for probe, (status, output, verdict) in zip(probes, results):
-        if status != 0:
-            blamed, stray = verdict
-            if stray:
-                raise Stop(EXIT_FAILED, "OracleHost does not build with the probe %s alone, and an error is about no probe:\n%s"
-                           % (probe.id, shorten(output)))
-            if probe.id not in blamed:
-                raise Stop(EXIT_FAILED, "OracleHost does not build with the probe %s alone, and no diagnostic is about a probe:\n%s"
-                           % (probe.id, shorten(output)))
-            probe.settle("build_error", blamed[probe.id])
+    # Every probe with diagnostics of its own is settled before anything can end the run.
+    unplaced = []
+    for probe, (status, output, diagnostics) in zip(probes, results):
+        if status != 0 and diagnostics is not None:
+            probe.settle("build_error", diagnostics)
+        elif status != 0:
+            unplaced.append((probe, output))
+    if unplaced:
+        require_bare()
+        for probe, output in unplaced:
+            if probe.status is None:
+                probe.head = ALONE_UNPLACED
+                probe.settle("build_error", output)
 
 
 def build(root, scratch, pin, python, probes, log):
     """Builds OracleHost.app from the probes that compile. A probe with a build error is settled
     as `build_error` with its diagnostics and left out; the rest are built again without it.
 
-    A failed build need not name every probe that does not compile, so after JOINT_BUILDS of
-    them each probe left is built with the host by itself, which decides every probe that does
-    not compile alone. Every failed build after that settles a probe or ends the run."""
+    A failed build need not name every probe that does not compile, and may fail for a probe
+    with an error placed in none. So after JOINT_BUILDS failed builds, or one whose errors are
+    not all about probes, each probe left is built with the host by itself, which decides every
+    probe that does not build alone. Every failed build after that settles a probe or ends the
+    run. Only a host that does not build without any probe ends the run before that."""
     build_dir = os.path.join(scratch, "build")
     stage = os.path.join(scratch, "stage")
     empty_directory(build_dir)
@@ -657,26 +672,47 @@ def build(root, scratch, pin, python, probes, log):
     if status != 0:
         raise Stop(EXIT_FAILED, "ProbeKit does not build for the simulator:\n%s" % shorten(output))
 
+    bare_builds = []
+
+    def require_bare():
+        if bare_builds:
+            return
+        directory = os.path.join(build_dir, "bare")
+        try:
+            status, output, _ = build_host(root, pin, python, build_dir, os.path.join(directory, "stage"),
+                                           os.path.join(directory, "out", APP_NAME), host, [])
+        finally:
+            shutil.rmtree(directory, ignore_errors=True)
+        log("build of the host without any probe", output)
+        if status != 0:
+            raise Stop(EXIT_FAILED, "OracleHost does not build without any probe:\n%s" % shorten(output))
+        bare_builds.append(True)
+
     app = os.path.join(build_dir, APP_NAME + ".app")
     remaining = [probe for probe in probes if probe.status is None]
     failed = 0
+    alone_built = False
     while remaining:
         status, output, table_path = build_host(root, pin, python, build_dir, stage, os.path.join(app, APP_NAME), host, remaining)
         log("build of the host with %d probes" % len(remaining), output)
         if status == 0:
             return app
-        blamed, stray = blame(output, stage, table_path, remaining)
-        if stray:
-            raise Stop(EXIT_FAILED, "OracleHost does not build, and an error is about no probe:\n%s" % shorten(output))
-        if not blamed:
-            raise Stop(EXIT_FAILED, "OracleHost does not build, and no diagnostic is about a probe:\n%s" % shorten(output))
-        for probe in remaining:
-            if probe.id in blamed:
-                probe.settle("build_error", blamed[probe.id])
-        remaining = [probe for probe in remaining if probe.status is None]
         failed += 1
-        if failed == JOINT_BUILDS and remaining:
-            build_alone(root, pin, python, build_dir, host, remaining, log)
+        blamed, stray = blame(output, stage, table_path, remaining)
+        unplaced = stray or not blamed
+        if unplaced and alone_built:
+            raise Stop(EXIT_FAILED, "OracleHost does not build from probes that each build with it alone, and %s:\n%s"
+                       % ("an error is about no probe" if stray else "no diagnostic is about a probe", shorten(output)))
+        if unplaced:
+            require_bare()
+        else:
+            for probe in remaining:
+                if probe.id in blamed:
+                    probe.settle("build_error", blamed[probe.id])
+            remaining = [probe for probe in remaining if probe.status is None]
+        if remaining and not alone_built and (unplaced or failed >= JOINT_BUILDS):
+            build_alone(root, pin, python, build_dir, stage, host, remaining, require_bare, log)
+            alone_built = True
             remaining = [probe for probe in remaining if probe.status is None]
     return None
 
