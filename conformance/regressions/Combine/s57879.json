@@ -1,0 +1,48 @@
+{
+ "case": {
+  "id": "s57879",
+  "ops": [
+   {
+    "each": 0,
+    "initial": 2,
+    "op": "demand"
+   },
+   {
+    "name": "prepend",
+    "op": "operator",
+    "values": [
+     5,
+     5
+    ]
+   },
+   {
+    "count": 0,
+    "name": "collect",
+    "op": "operator"
+   }
+  ]
+ },
+ "differences": [
+  "on Linux the case ended the host (crash)"
+ ],
+ "expected": {
+  "kind": "value",
+  "value": [
+   "subscription"
+  ]
+ },
+ "interpreter_sha256": "f37a2645f1e765578b55dcf1576217889c3412a722d49fe46d8510d83e0d986d",
+ "linux": {
+  "detail": "robeHost                          0x0000c7000905d964 <unavailable> + 711012\n35   ProbeHost                          0x0000c70009135228 Publisher.subscribe<A>(_:) + 88\n36   ProbeHost                          0x0000c700091b75e4 <unavailable> + 2127332\n37   ProbeHost                          0x0000c700091aed78 <unavailable> + 2092408\n38   ProbeHost                          0x0000c700091c220c probe_Combine_Fuzz_Interpreter(_:) + 1332\n39   ProbeHost                          0x0000c7000903c658 HostRun.runNext() + 1176\n40   ProbeHost                          0x0000c700090368d4 <unavailable> + 551124\n41   ProbeHost                          0x0000c700090371d4 <unavailable> + 553428\n42   ProbeHost                          0x0000c700090371f8 <unavailable> + 553464\n43   ProbeHost                          0x0000c70009037294 <unavailable> + 553620\n44   ProbeHost                          0x0000c700090372c0 <unavailable> + 553664\n45   ProbeHost                          0x0000c70009036b14 <unavailable> + 551700\n46   ProbeHost                          0x0000c70009034de4 <unavailable> + 544228\n47   libFoundation.so                   0x0000e4ebd3704eb4 <unavailable> + 3362484\n48   libFoundation.so                   0x0000e4ebd37861f4 <unavailable> + 3891700\n49   libFoundation.so                   0x0000e4ebd3785d48 <unavailable> + 3890504\n50   libFoundation.so                   0x0000e4ebd3781e90 <unavailable> + 3874448\n51   libFoundation.so                   0x0000e4ebd37817d8 CFRunLoopRunSpecific + 456\n52   libFoundation.so                   0x0000e4ebd3706c44 RunLoop.run(mode:before:) + 188\n53   ProbeHost                          0x0000c70009033e24 <unavailable> + 540196\n54   ProbeHost                          0x0000c70009037308 <unavailable> + 553736\n55   libc.so.6                          0x0000e4ebd29284c4 <unavailable> + 165060\n56   libc.so.6                          0x0000e4ebd2928500 __libc_start_main + 152\n57   ProbeHost                          0x0000c70009033340 _start + 48",
+  "status": "crash"
+ },
+ "module": "Combine",
+ "oracle_env_sha256": "549b181107a6e0b776acf2bdf61b64b39a1ec3e628b39c5e1d201efaa4bcfcd4",
+ "origin": {
+  "class": "boundary",
+  "id": "s57879",
+  "seed": 57879
+ },
+ "origin_ops": 9,
+ "regression": 1
+}
