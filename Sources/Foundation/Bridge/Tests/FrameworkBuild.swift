@@ -160,11 +160,12 @@ final class FrameworkBuild: @unchecked Sendable {
     }
 
     /// Type-checks a Swift source text against the modules; how the compiler ended.
-    func typeCheck(_ text: String, name: String) throws -> Ended {
+    /// `triple` names another deployment version of the target than the one of the build.
+    func typeCheck(_ text: String, name: String, triple: String? = nil) throws -> Ended {
         let work = try fresh(name)
         let source = work.appendingPathComponent("main.swift")
         try text.write(to: source, atomically: true, encoding: .utf8)
-        return try execute([flags.swiftc, "-target", flags.triple] + flags.swiftc_flags + ["-typecheck", source.path], in: work)
+        return try execute([flags.swiftc, "-target", triple ?? flags.triple] + flags.swiftc_flags + ["-typecheck", source.path], in: work)
     }
 
     /// Checks the syntax of an Objective-C source text against the headers; how the compiler ended.

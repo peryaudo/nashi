@@ -1,0 +1,4 @@
+repository: https://github.com/swiftlang/swift-foundation
+tag: swift-6.4.3-RELEASE
+commit: 5fa10afe2b806f979c8a888e8bdeef0b321bf33c
+tree: 5a2f9d12b72286dea9c575c2958c475ed1422875

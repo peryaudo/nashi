@@ -3,6 +3,7 @@
 """Builds Nashi's modules over the Objective-C runtime for the Nashi target.
 
     Sources/ObjCRuntime/build-frameworks --out <dir> [--swiftc <swiftc>] [--timeout <seconds>]
+                                         [--third-party <dir>] [--cache <dir>] [--official-swiftc <swiftc>]
 
 The package (Package.swift) is still built with the official toolchain, which has no
 Objective-C interop, so these modules are built here, with Nashi's compilers, until the package
@@ -16,13 +17,38 @@ is. <swiftc> is the swiftc of Nashi's toolchain, with the clang of the target be
     include/Foundation/      the headers of every Sources/Foundation/<part>/include/Foundation, and
                              Foundation.h, written here: it includes each of them
     include/module.modulemap the module maps of the two (the *.modulemap files beside the headers)
-    include/<Module>.swiftmodule   NashiRuntime, ObjectiveC, Foundation
+    include/<Module>.swiftmodule   NashiRuntime, ObjectiveC, Foundation, and the modules of the
+                             value types: _FoundationCollections, FoundationEssentials,
+                             FoundationInternationalization
+    include/_FoundationCShims/, include/_foundation_unicode/   the C modules those two import
     lib/libNashiRuntime.so   Sources/NashiRuntime
     lib/libswiftObjectiveC.so      the module's own library: Sources/ObjCRuntime/*.swift, *.m and
                              the assembly of the machine, which hold what the root class needs
                              beyond the runtime library of the toolchain, libobjc
     lib/libFoundation.so     Sources/Foundation/<part>/*.m, the assembly of the machine, and
                              Sources/Foundation/<part>/*.swift
+    lib/lib_FoundationCollections.so, lib/libFoundationEssentials.so,
+    lib/libFoundationInternationalization.so, lib/lib_FoundationICU.so   the value types
+
+The value types of Foundation (Data, Date, URL, Locale, JSONEncoder and the rest) are Apple's
+swift-foundation, which the module Foundation exports again (Sources/Foundation/ValueTypes). Its
+modules are built here for the target from the sources below <third-party>, by default the
+ThirdParty/ beside toolchain/, whose pins they are at, where that directory really lies (a tree
+that reaches toolchain/ by a link shares both with the tree the link leads to):
+swift-collections/Sources as the one module _FoundationCollections, and of swift-foundation/Sources
+the C sources of _FoundationCShims, FoundationEssentials and FoundationInternationalization, each
+from every *.swift file below its directory, with the options upstream's CMake files state for a
+toolchain build and with library evolution. ICU is not built: the headers and the library
+(_FoundationICU, built of swift-foundation-icu) are copied from the official toolchain of the
+release toolchain/SWIFT_VERSION names, the one whose swiftc is <official-swiftc>, by default the
+first swiftc on PATH.
+
+That build takes minutes, so it is kept: <cache>, by default .build/nashi-value-types beside
+that ThirdParty/, holds one entry, named by a hash of everything the modules are made from (every file
+below the two Sources directories, the commands, the compilers and the standard library of the
+target, the headers and the library of ICU). A run whose hash is that of the entry copies it; any
+other run removes what the directory holds, builds, and leaves its entry. An entry that lacks a
+file it should hold is built again. Runs that share a cache wait for one another.
 
 Objective-C sources are compiled without automatic reference counting; assembly is written per
 architecture, in files named <what>-<architecture>.S (*-arm64.S on aarch64).
@@ -40,9 +66,12 @@ does. The libraries are linked by name through the modules; link_flags name thei
 also as the run path.
 
 Exit status: 0; 1 when a compiler failed or a source is not what is expected (the diagnostic is
-on standard error); 2 for a wrong command line; 3 when there is no toolchain to build with.
+on standard error); 2 for a wrong command line; 3 when there is no toolchain to build with:
+Nashi's compilers, or the official toolchain of the pinned release with its ICU.
 """
 import argparse
+import fcntl
+import hashlib
 import importlib.machinery
 import importlib.util
 import json
@@ -56,10 +85,25 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCES = os.path.dirname(HERE)
 ROOT = os.path.dirname(SOURCES)
+# The tree that toolchain/ really lies in: ThirdParty/ holds the sources of its pins.
+PINNED = os.path.dirname(os.path.realpath(os.path.join(ROOT, "toolchain")))
 FAILED, USAGE, NO_TOOLCHAIN = 1, 2, 3
 MADE = ("include", "lib", "obj", "toolchain", "flags.json")
 MARKER = ".nashi-frameworks"
 ASSEMBLY_NAMES = {"aarch64": "arm64"}
+# What an entry of the cache holds besides the files of the two C modules.
+VALUE_TYPE_MODULES = ("_FoundationCollections", "FoundationEssentials", "FoundationInternationalization")
+VALUE_TYPE_LIBRARIES = VALUE_TYPE_MODULES + ("_FoundationICU",)
+ICU_HEADERS, SHIM_HEADERS = "_foundation_unicode", "_FoundationCShims"
+# The options of swift-foundation's CMakeLists.txt files (the top one, Sources/FoundationEssentials
+# and Sources/FoundationInternationalization) for a build on Linux.
+FOUNDATION_PREVIEWS = ("6.0.2", "6.1", "6.2", "6.3", "6.4", "6.4.2")
+FOUNDATION_AVAILABILITY = "macOS 26, iOS 26, tvOS 26, watchOS 26, visionOS 26"
+FOUNDATION_FEATURES = {
+    "FoundationEssentials": ("VariadicGenerics", "Lifetimes", "AddressableTypes", "BuiltinModule", "AccessLevelOnImport", "StrictConcurrency"),
+    "FoundationInternationalization": ("AccessLevelOnImport", "Lifetimes", "ImportMacroAliases", "StrictConcurrency"),
+}
+FOUNDATION_UPCOMING = ("InferSendableFromCaptures", "MemberImportVisibility")
 
 
 class Failed(Exception):
@@ -181,13 +225,199 @@ def stage_headers(include):
                 out.write(f.read().rstrip("\n") + "\n\n")
 
 
-def build(out, swiftc, timeout):
+def tree_files(top, suffix=""):
+    """Every file below `top` whose name ends with `suffix`, as paths relative to it, sorted. An
+    entry that is neither a directory nor a regular file is an error, whatever its name."""
+    found = []
+
+    def walk(directory, relative):
+        for name in sorted(os.listdir(directory)):
+            path, inner = os.path.join(directory, name), os.path.join(relative, name)
+            mode = os.lstat(path).st_mode
+            if stat.S_ISDIR(mode):
+                walk(path, inner)
+            elif not stat.S_ISREG(mode):
+                raise Failed("%s is neither a regular file nor a directory" % path)
+            elif name.endswith(suffix):
+                found.append(inner)
+
+    if not stat.S_ISDIR(os.lstat(top).st_mode):
+        raise Failed("%s is not a directory" % top)
+    walk(top, "")
+    return found
+
+
+def official_unicode(official):
+    """The headers and the library of ICU in the official toolchain whose swiftc is `official`
+    (without it, the first swiftc on PATH), which must be of the pinned release."""
+    if not official:
+        official = shutil.which("swiftc")
+        if not official:
+            raise NoToolchain("no swiftc on PATH: the ICU of the value types comes from the official toolchain (--official-swiftc)")
+    if not (os.path.isfile(official) and os.access(official, os.X_OK)):
+        raise NoToolchain("%s is not an executable file" % official)
+    with open(os.path.join(ROOT, "toolchain", "SWIFT_VERSION")) as f:
+        release = "swift-%s-RELEASE" % f.read().strip()
+    try:
+        asked = subprocess.run([official, "--version"], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=60)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise NoToolchain("%s --version could not be run: %s" % (official, error))
+    if asked.returncode != 0 or ("(%s)" % release).encode() not in asked.stdout:
+        raise NoToolchain("%s is not the swiftc of %s (toolchain/SWIFT_VERSION), whose ICU the value types are built with" % (official, release))
+    swift = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(official))), "lib", "swift")
+    headers, library = os.path.join(swift, ICU_HEADERS), os.path.join(swift, "linux", "lib_FoundationICU.so")
+    for path, kind in ((os.path.join(headers, "module.modulemap"), stat.S_ISREG), (library, stat.S_ISREG)):
+        try:
+            good = kind(os.lstat(path).st_mode)
+        except OSError:
+            good = False
+        if not good:
+            raise NoToolchain("%s is not a regular file: the official toolchain holds no ICU there" % path)
+    return headers, library
+
+
+def value_type_steps(third_party, work, swiftc, clang, triple):
+    """The commands that build the modules of the value types into `work`, in order."""
+    include, lib, objects = (os.path.join(work, name) for name in ("include", "lib", "obj"))
+    foundation = os.path.join(third_party, "swift-foundation", "Sources")
+    collections = os.path.join(third_party, "swift-collections", "Sources")
+    steps = []
+    shims = os.path.join(foundation, "_FoundationCShims")
+    shim_objects = []
+    for source in regular_files(shims, ".c"):
+        target = os.path.join(objects, os.path.basename(source) + ".o")
+        steps.append([clang, "-target", triple, "-fPIC", "-O2", "-w", "-D_GNU_SOURCE", "-fno-omit-frame-pointer",
+                      "-I", os.path.join(include, SHIM_HEADERS), "-c", source, "-o", target])
+        shim_objects.append(target)
+    if not shim_objects:
+        raise Failed("%s holds no *.c file" % shims)
+
+    def module(name, sources, options, linked):
+        if not sources:
+            raise Failed("no *.swift file was found for the module %s below %s" % (name, third_party))
+        target = os.path.join(objects, name + ".o")
+        steps.append([swiftc, "-target", triple, "-module-name", name, "-parse-as-library", "-O", "-wmo", "-enable-library-evolution",
+                      "-suppress-warnings", "-swift-version", "5", "-module-link-name", name, *options, "-I", include,
+                      "-emit-module", "-emit-module-path", os.path.join(include, name + ".swiftmodule"), "-c", *sources, "-o", target])
+        steps.append([swiftc, "-target", triple, "-emit-library", "-L", lib, "-Xlinker", "-rpath", "-Xlinker", "$ORIGIN",
+                      "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % name, "-Xlinker", "--no-undefined", target, *linked,
+                      "-o", os.path.join(lib, "lib%s.so" % name)])
+
+    module("_FoundationCollections", [os.path.join(collections, name) for name in tree_files(collections, ".swift")],
+           ["-DCOLLECTIONS_SINGLE_MODULE", "-Xfrontend", "-allowable-client", "-Xfrontend", "FoundationEssentials"], [])
+    previews = []
+    for version in FOUNDATION_PREVIEWS:
+        previews += ["-Xfrontend", "-enable-experimental-feature", "-Xfrontend", "AvailabilityMacro=FoundationPreview %s:%s" % (version, FOUNDATION_AVAILABILITY)]
+    for name, linked in (("FoundationEssentials", shim_objects + ["-l_FoundationCollections"]),
+                         ("FoundationInternationalization", ["-lFoundationEssentials", "-l_FoundationCollections", "-l_FoundationICU"])):
+        options = ["-package-name", "SwiftFoundation", "-Xcc", "-D_GNU_SOURCE", "-Xcc", "-fno-omit-frame-pointer"]
+        for feature in FOUNDATION_FEATURES[name]:
+            options += ["-enable-experimental-feature", feature]
+        for feature in FOUNDATION_UPCOMING:
+            options += ["-enable-upcoming-feature", feature]
+        directory = os.path.join(foundation, name)
+        module(name, [os.path.join(directory, source) for source in tree_files(directory, ".swift")], options + previews, linked)
+    return steps
+
+
+def value_types_key(third_party, steps, tools, unicode_headers, unicode_library):
+    """The hash of everything the modules of the value types are made from."""
+    digest = hashlib.sha256()
+
+    def add(*words):
+        for word in words:
+            data = word if isinstance(word, bytes) else str(word).encode("utf-8", "surrogateescape")
+            digest.update(b"%d:" % len(data) + data)
+
+    def content(path):
+        inner = hashlib.sha256()
+        with open(path, "rb") as f:
+            for block in iter(lambda: f.read(1 << 20), b""):
+                inner.update(block)
+        return inner.digest()
+
+    for repository in ("swift-collections", "swift-foundation"):
+        top = os.path.join(third_party, repository, "Sources")
+        for name in tree_files(top):
+            add(repository, name, content(os.path.join(top, name)))
+    for step in steps:
+        add("step", len(step), *step)
+    for tool in tools:
+        status = os.stat(tool)
+        add("tool", os.path.realpath(tool), status.st_size, status.st_mtime_ns)
+    for name in tree_files(unicode_headers):
+        add("unicode", name, content(os.path.join(unicode_headers, name)))
+    add("unicode-library", content(unicode_library))
+    return digest.hexdigest()
+
+
+def entry_files(entry):
+    """Whether a cache entry holds the modules and the libraries it is copied for."""
+    wanted = [os.path.join("include", name + ".swiftmodule") for name in VALUE_TYPE_MODULES]
+    wanted += [os.path.join("lib", "lib%s.so" % name) for name in VALUE_TYPE_LIBRARIES]
+    wanted += [os.path.join("include", directory, "module.modulemap") for directory in (ICU_HEADERS, SHIM_HEADERS)]
+    try:
+        return all(stat.S_ISREG(os.lstat(os.path.join(entry, name)).st_mode) for name in wanted)
+    except OSError:
+        return False
+
+
+def value_types(out, third_party, cache, swiftc, clang, triple, unicode, timeout):
+    """Put the modules and the libraries of the value types into `out`/include and `out`/lib,
+    from the entry of the cache, which is built first unless it is there."""
+    headers, library = unicode
+    third_party = os.path.abspath(third_party)
+    shims = os.path.join(third_party, "swift-foundation", "Sources", "_FoundationCShims", "include")
+    stdlib = os.path.join(os.path.dirname(os.path.dirname(swiftc)), "lib", "swift", "nashi", "libswiftCore.so")
+    key = value_types_key(third_party, value_type_steps(third_party, "<work>", "<swiftc>", "<clang>", triple),
+                          (swiftc, clang, stdlib), headers, library)
+    os.makedirs(cache, exist_ok=True)
+    with open(os.path.join(cache, ".lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        entry = os.path.join(cache, key)
+        if not entry_files(entry):
+            for name in os.listdir(cache):
+                path = os.path.join(cache, name)
+                if name == ".lock":
+                    continue
+                if stat.S_ISDIR(os.lstat(path).st_mode):
+                    shutil.rmtree(path)
+                else:
+                    os.remove(path)
+            work = os.path.join(cache, "building")
+            for name in ("include", "lib", "obj"):
+                os.makedirs(os.path.join(work, name))
+            for directory, source in ((SHIM_HEADERS, shims), (ICU_HEADERS, headers)):
+                os.makedirs(os.path.join(work, "include", directory))
+                for name in tree_files(source):
+                    os.makedirs(os.path.dirname(os.path.join(work, "include", directory, name)), exist_ok=True)
+                    shutil.copyfile(os.path.join(source, name), os.path.join(work, "include", directory, name))
+            shutil.copyfile(library, os.path.join(work, "lib", "lib_FoundationICU.so"))
+            try:
+                for step in value_type_steps(third_party, work, swiftc, clang, triple):
+                    run(step, timeout)
+                shutil.rmtree(os.path.join(work, "obj"))
+                if not entry_files(work):
+                    raise Failed("the build of the value types ended without a file it must make")
+                os.rename(work, entry)
+            finally:
+                shutil.rmtree(work, ignore_errors=True)
+        for part in ("include", "lib"):
+            for name in tree_files(os.path.join(entry, part)):
+                target = os.path.join(out, part, name)
+                os.makedirs(os.path.dirname(target), exist_ok=True)
+                shutil.copyfile(os.path.join(entry, part, name), target)
+                shutil.copymode(os.path.join(entry, part, name), target)
+
+
+def build(out, swiftc, timeout, third_party, cache, official):
     machine = platform.machine()
     triple = "%s-nashi-linux-gnu" % machine
     clang = os.path.join(os.path.dirname(swiftc), "clang")
     for tool in (swiftc, clang):
         if not (os.path.isfile(tool) and os.access(tool, os.X_OK)):
             raise NoToolchain("%s is not an executable file" % tool)
+    unicode = official_unicode(official)
     empty(out)
     include, lib, objects = (os.path.join(out, name) for name in ("include", "lib", "obj"))
     os.makedirs(lib)
@@ -214,6 +444,7 @@ def build(out, swiftc, timeout):
             made.append(target)
         return made
 
+    value_types(out, third_party, cache, swiftc, clang, triple, unicode, timeout)
     swift_library("NashiRuntime", "NashiRuntime", regular_files(os.path.join(SOURCES, "NashiRuntime"), ".swift"), [])
     swift_library("ObjectiveC", "swiftObjectiveC", regular_files(HERE, ".swift") + compiled(HERE, "ObjectiveC"), ["-import-underlying-module"])
 
@@ -238,12 +469,15 @@ def main():
     parser.add_argument("--out", required=True, help="the directory to build into")
     parser.add_argument("--swiftc", help="the swiftc of Nashi's toolchain (default: the one toolchain/build kept)")
     parser.add_argument("--timeout", type=int, default=900, help="seconds each compiler may take")
+    parser.add_argument("--third-party", default=os.path.join(PINNED, "ThirdParty"), help="the directory that holds swift-foundation and swift-collections")
+    parser.add_argument("--cache", default=os.path.join(PINNED, ".build", "nashi-value-types"), help="the directory that keeps the build of the value types")
+    parser.add_argument("--official-swiftc", help="the swiftc of the official toolchain, whose ICU is used (default: the first on PATH)")
     args = parser.parse_args()
     if args.timeout < 1:
         parser.error("--timeout must be at least 1")
     try:
         swiftc = os.path.abspath(args.swiftc) if args.swiftc else kept_swiftc()
-        build(os.path.abspath(args.out), swiftc, args.timeout)
+        build(os.path.abspath(args.out), swiftc, args.timeout, args.third_party, os.path.abspath(args.cache), args.official_swiftc)
     except NoToolchain as error:
         print("build-frameworks: %s" % error, file=sys.stderr)
         return NO_TOOLCHAIN
