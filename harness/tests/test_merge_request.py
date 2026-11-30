@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 """Tests of harness/merge-request, run by `make check`, which also runs test_commit_msg.py,
-test_next_work.py, test_item_revert.py, test_api_docs_merge.py, test_merge_scope.py, and
-test_long_run.py through
+test_next_work.py, test_item_revert.py, test_api_docs_merge.py, test_merge_scope.py,
+test_long_run.py, and test_regressions_gate.py through
 this file.
 
 Each test builds a throwaway repository with a root worktree on main and a shard worktree on
@@ -776,6 +776,9 @@ def load_tests(loader, tests, pattern):
     # harness/long-run, which the judges this queue runs are waited for with.
     import test_long_run
     tests.addTests(loader.loadTestsFromModule(test_long_run))
+    # That neither this queue nor the comparator lets a change past a regression case that fails.
+    import test_regressions_gate
+    tests.addTests(loader.loadTestsFromModule(test_regressions_gate))
     return tests
 
 

@@ -18,10 +18,12 @@ Usage:
       (fuzz/minimize/tests) and the self-check of every fuzzer (--fuzz <Module> --check,
       below), then one build and one run of every probe, on whose results every
       probe listed as passing must still pass and the verification of the judges (below) is
-      made, of which (b) and (c) must hold. Writes nothing.
+      made, of which (b) and (c) must hold, then the regression cases of every module (below),
+      all of which must pass. Writes nothing.
   tools/conform --gate --holdout --filter <Module>/<Area>
       The merge gate (PROMPT_AMENDMENTS item 14). Writes nothing. Its ratchet is over every
-      listed probe, so it builds and runs every probe whoever asks for it.
+      listed probe, so it builds and runs every probe whoever asks for it, and then the
+      regression cases of every module (below): one that fails closes the gate.
   tools/conform --gate --holdout --baseline --filter <Module>/<Area>
       The merge gate of a baseline area (PROMPT_AMENDMENTS item 24): FAIL and TRAP do not close
       it, a probe without a golden or without a Linux result does. Refused with exit code 2 when
@@ -38,9 +40,16 @@ Usage:
       modules named are run, and the gate's ratchet is checked for the listed probes of those
       modules and for every listed probe of another module that the build left out because it
       no longer compiles; the other listed probes are those the ratchet of `make check` has
-      judged on the same tree. The gate's area must be of a module named. A plain run with
+      judged on the same tree. The gate's area must be of a module named, and the regression
+      cases it runs are those of the modules named. --ratchet --modules runs no regression
+      case: harness/merge-request, the judge of such a change, has the gate run them or asks
+      for them itself with --regressions --modules. A plain run with
       --modules judges and records the modules one by one, each as with --filter <Module>, and
       takes no --filter of its own.
+  tools/conform --regressions [--modules <Module>[,<Module>...]] [--json]
+      The regression cases alone (below), of every module or of the modules named: no probe
+      of the tree is built or run. Exits 0 when every case passes or there is none, 1 when one
+      fails. Writes nothing.
   tools/conform --verify-judges
       The verification of the judges (PROMPT.md §9.1 M1; conformance/verification/README.md):
       (a) every probe has the golden of three agreeing runs on the Mac, (b) what each of ten
@@ -72,7 +81,12 @@ A plain run that built and ran probes of this tree (no --root, --results, --reco
 then runs the regression cases under conformance/regressions/ of every module, or of the filter's
 module, in a second build that holds that module's interpreter alone (PROMPT.md §7.7: `make
 conform` always runs them). Each case is printed as it fails, and a case that fails makes the exit
-code 1. --ratchet and --gate do not run them: no record says which of them have passed.
+code 1. --ratchet and --gate, when they built and ran probes of this tree, run them the same way
+after the probes and require all of them, since no record says which of them have passed: a case
+that fails is a problem of the ratchet and a reason the gate is closed, so a change that makes
+one fail again does not merge. (A test of the judges, for which the runner builds nothing of
+this tree, stands in for the probes' run and gets no case run either.) Cases that could not be run (exit code 2, 3, or 6) are a verdict
+on none of them, and leave a ratchet or a gate that the probes had already failed at exit code 1.
 
 Unless --root or --results says that the results come from somewhere else, every mode first has
 the Linux probe runner (conformance/ProbeKit/Linux/README.md) build the probes through the build
@@ -425,11 +439,14 @@ def fuzzer_checks(root):
     return 0
 
 
-def regressions(root, prefix):
-    """Runs the regression cases under the filter. Returns the entries, or the exit code of a
-    run that judged none."""
+def regressions(root, prefix, modules=None):
+    """Runs the regression cases under the filter, or those of the modules named when modules
+    are. Returns the entries, or the exit code of a run that judged none."""
     try:
-        entries = fuzzlinux.judge_regressions(root, prefix)
+        if modules is None:
+            entries = fuzzlinux.judge_regressions(root, prefix)
+        else:
+            entries = [entry for module in sorted(modules) for entry in fuzzlinux.judge_regressions(root, module)]
     except fuzzlib.Unusable as error:
         print("conform: %s" % one_line(error), file=sys.stderr)
         return 2
@@ -452,6 +469,33 @@ def print_regressions(entries):
     if entries:
         passed = len([entry for entry in entries if entry["result"] == "PASS"])
         print("conform: regression cases: %d/%d PASS%s" % (passed, len(entries), "" if passed == len(entries) else "; not everything passes"))
+
+
+def failing(entries):
+    """The ids of the regression cases that do not pass."""
+    return [entry["id"] for entry in entries if entry["result"] != "PASS"]
+
+
+def regressions_alone(args, root):
+    """The --regressions command. Returns its exit code."""
+    try:
+        modules = None if args.modules is None else module_names(args.modules)
+    except judge.ConformError as error:
+        print("conform: %s" % one_line(error), file=sys.stderr)
+        return 2
+    entries = regressions(root, None, modules)
+    if not isinstance(entries, list):
+        return entries
+    if args.json:
+        document = {"ok": not failing(entries), "mode": "regressions", "regressions": entries}
+        if modules is not None:
+            document["modules"] = sorted(modules)
+        print(json.dumps(document, indent=1, sort_keys=True))
+    else:
+        print_regressions(entries)
+        if not entries:
+            print("conform: regression cases: none%s" % ("" if modules is None else " of " + ", ".join(sorted(modules))))
+    return 1 if failing(entries) else 0
 
 
 def main():
@@ -479,7 +523,14 @@ def main():
     parser.add_argument("--output", metavar="FILE", help="with --fuzz: where the result is written, in place of standard output")
     parser.add_argument("--check", action="store_true", help="with --fuzz: the self-check of the module's fuzzer (fuzz/<Module>/check.py)")
     parser.add_argument("--modules", metavar="MODULE[,MODULE...]", help="run and judge the probes of these modules only: what a change reaches (tools/check-scope)")
+    parser.add_argument("--regressions", action="store_true", help="run the regression cases of conformance/regressions alone (PROMPT.md §7.7)")
     args = parser.parse_args()
+    if args.regressions:
+        others = [name for name in ("fuzz", "filter", "results", "root", "discard", "oracle_daemon", "timeout", "seeds", "input", "output") if getattr(args, name) is not None]
+        others += [name for name in ("holdout", "ratchet", "gate", "baseline", "verify_judges", "selftest", "no_write", "record", "verbose", "check") if getattr(args, name)]
+        if others:
+            parser.error("--regressions runs the regression cases of this tree and nothing else; it takes --modules and --json, not --%s" % others[0].replace("_", "-"))
+        return regressions_alone(args, os.path.dirname(HERE))
     if args.fuzz is not None:
         others = [name for name in ("filter", "results", "root", "modules", "discard", "oracle_daemon") if getattr(args, name) is not None]
         others += [name for name in ("holdout", "ratchet", "gate", "baseline", "verify_judges", "selftest", "no_write", "record", "verbose", "json") if getattr(args, name)]
@@ -592,12 +643,23 @@ def main():
         print("conform: %s" % refused.message, file=sys.stderr)
         return refused.status
     regressed = None
+    # After the probes' run has given up its lock: the regression cases are a build of their own.
     if mode == "plain" and session is not None and not args.record and modules is None:
-        # After the probes' run has given up its lock: the regression cases are a build of their own.
         prefix = args.filter[:-1] if args.filter is not None and args.filter.endswith("/") else args.filter
         regressed = regressions(root, prefix)
         if not isinstance(regressed, list):
             return regressed
+    elif session is not None and (mode == "gate" or mode == "ratchet" and modules is None) and not os.environ.get(runner.SELFTEST):
+        # Not in a test of the judges, whose probes' run is a stand-in: the runner builds nothing of this tree for one.
+        regressed = regressions(root, None, modules)
+        if not isinstance(regressed, list):
+            if report.ok() and (verification is None or verification.ok()):
+                return regressed
+            regressed = None  # the probes have failed the run already: that verdict stands and is shown
+        elif failing(regressed):
+            said = "%d of the %d regression cases of conformance/regressions %s: %s" % (
+                len(failing(regressed)), len(regressed), "fails" if len(failing(regressed)) == 1 else "fail", ", ".join(failing(regressed)))
+            (report.gate if mode == "gate" else report.problems).append(said)
     if kept:
         print("conform: STATUS.json and the lists of passing probes are tracked here and were left as they are; "
               "harness/merge-request records them on main", file=sys.stderr)

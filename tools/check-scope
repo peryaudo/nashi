@@ -18,7 +18,9 @@ has changed, staged or not, and what is untracked and not ignored. Everything is
   commit there: nothing says what could be left out;
 - when a path is a judge (the Makefile, this tool, the merge queue, the comparator, ProbeKit and
   the runner, the oracle and its daemon, the pre-tool-use hook, the build gateway, Package.swift,
-  the pin of the toolchain, what git ignores and how it merges);
+  the pin of the toolchain, what git ignores and how it merges, the differential fuzzers under
+  fuzz/ and the regression cases under conformance/regressions/, which the ratchet of the full
+  run holds to the tests of fuzz/minimize, each fuzzer's self-check, and every case);
 - when no rule covers a path.
 
 Otherwise the answer names the groups of `make check` the paths reach and the probes to build and
@@ -32,7 +34,10 @@ run and are not named here.
   conform    the ratchet. Whenever it is named, `make check` builds and runs every probe of
              every module, holds every listed probe to passing, and verifies the judges; with `*`
              the comparator's own tests are run too. The modules named are those the paths reach
-             by the rules below, and narrow the gate and the record of the merge queue only
+             by the rules below, and narrow the gate and the record of the merge queue only.
+             The regression cases of conformance/regressions are run by the ratchet without
+             modules (`full`, `*`); for modules named they are run by the merge queue, in its
+             gate or by `tools/conform --regressions --modules` (harness/merge-request)
 
 Which probes a path reaches:
 - a probe, its golden: the probes of its module;
@@ -116,6 +121,11 @@ RULES = (
     ("tools/hook-test", FULL),
     (".gitignore", FULL),
     (".gitattributes", FULL),
+    # The differential fuzzers (PROMPT.md §7.7), which no oracle judges, and the cases they left
+    # for every later change to pass: the ratchet of the full run is what runs the tests of
+    # fuzz/minimize, the self-check of each fuzzer, and the regression cases of every module.
+    ("fuzz/**", FULL),
+    ("conformance/regressions/**", FULL),
     # Probes and what they are judged against.
     (PROBES + "/<M>/**", "probes"),
     ("conformance/holdout/<M>/**", "probes"),

@@ -27,6 +27,20 @@ attempt (the ratchet of `make check`, the gate, the record) judge one tree, so t
 session of the probe runner (conformance/ProbeKit/Linux/README.md, "Sessions"): the probes are
 built and run by the first of them that needs them, and not again.
 
+The regression cases of the differential fuzzers (conformance/regressions/, PROMPT.md §7.7) are
+judged on main plus the unit whenever the unit reaches a probe, and a case that fails sends the
+unit back. Who runs them follows from the scope, and the result says it in "regressions":
+  "make check"  the ratchet without modules runs the cases of every module: a full scope, which
+                a unit that changes fuzz/ or conformance/regressions/ always has, or one that
+                reaches the probes of every module;
+  "gate"        the scope is narrower and the unit has an area: the gate runs the cases of
+                the modules the unit reaches and of the area's;
+  "queue"       the scope names modules and the unit has no area: `make check` ran
+                `tools/conform --ratchet --modules`, which runs no case, so the queue runs
+                `tools/conform --regressions --modules <those modules>` itself after it. Exit
+                code 1 is a sendback; any other but 0 is a verdict on no case, and lost;
+  "not reached" the unit has no area and reaches no probe, and so no interpreter.
+
 api-docs/<Module>.json is one array that every area of a module appends to, so git merges it with
 the driver tools/api-docs-merge, by entries (.gitattributes). The driver's definition lives in the
 repository's configuration, which git does not version; the queue sets it (tools/api-docs-merge
@@ -64,11 +78,12 @@ with the trailer in the last paragraph (ADR-0015).
 
 The result carries "status" (PROMPT_AMENDMENTS.md item 17):
   merged    main was fast-forwarded;
-  sendback  a judge failed the unit (the replay, the reviewer count, make check, a gate that
-            tools/conform closed with exit code 1);
+  sendback  a judge failed the unit (the replay, the reviewer count, make check, a regression
+            case that fails, a gate that tools/conform closed with exit code 1);
   lost      the unit was not failed by any judge: the request was refused before judging, git
-            failed, the gate gave no verdict (tools/conform exited with anything but 0 or 1: it
-            refused the request, or the probes could not be built or run), the record of the
+            failed, the gate or the run of the regression cases gave no verdict (tools/conform
+            exited with anything but 0 or 1: it refused the request, or the probes or the cases
+            could not be built or run), the record of the
             passing probes could not be written or committed, or main could not be
             fast-forwarded. It does not count as a failure.
 "judged" tells whether the judges ran to a verdict. A lost reason starts with "not judged (lost): ".
@@ -362,6 +377,16 @@ def gate_modules(scope, area):
     return ["--modules", ",".join(sorted(set(scope["conform"] or []) | {area.split("/")[0]}))]
 
 
+def regressions_judge(scope, area):
+    """Who runs the regression cases for the unit (the docstring above): "make check", "gate",
+    "queue", or "not reached"."""
+    if scope == FULL or scope["conform"] == "*":
+        return "make check"
+    if area:
+        return "gate"
+    return "queue" if scope["conform"] else "not reached"
+
+
 def shown_scope(scope):
     """What the result says of the scope."""
     if scope == FULL:
@@ -443,7 +468,7 @@ def attempt(root, wt, item, reviewers, area, baseline=False):
     if not files:
         return sendback("the unit's commits cancel out; there is nothing to merge")
     scope, why_full = unit_scope(root, mq)
-    judged_as = {"scope": shown_scope(scope)}
+    judged_as = {"scope": shown_scope(scope), "regressions": regressions_judge(scope, area)}
     if why_full:
         judged_as["scope_reason"] = why_full
     # One session of the probe runner for the judges of this attempt: they judge one tree.
@@ -451,8 +476,20 @@ def attempt(root, wt, item, reviewers, area, baseline=False):
     check = subprocess.run(["make", "-C", mq, "check"] + (["FULL=1"] if scope == FULL else []), text=True, capture_output=True, env=env)
     if check.returncode != 0:
         return dict(sendback("make check failed on main plus this unit", (check.stdout + check.stderr)[-4000:]), **judged_as)
+    conform = os.path.join(mq, "tools", "conform")
+    if judged_as["regressions"] == "queue":
+        asked = "tools/conform --regressions --modules %s" % ",".join(scope["conform"])
+        if not os.access(conform, os.X_OK):
+            return dict(lost("tools/conform does not exist, so the regression cases of the modules the unit reaches cannot be judged"), **judged_as)
+        cases = subprocess.run([conform, "--regressions", "--modules", ",".join(scope["conform"])], cwd=mq, text=True, capture_output=True, env=env)
+        if cases.returncode == 1:
+            return dict(sendback("a regression case of conformance/regressions fails on main plus this unit (%s)" % asked,
+                                 (cases.stdout + cases.stderr)[-4000:]), **judged_as)
+        if cases.returncode != 0:
+            return dict(lost("the regression cases gave no verdict: %s exited with status %d (2: the request or a case cannot be "
+                             "used; 3: the cases could not be built or run; anything else: it did not finish)"
+                             % (asked, cases.returncode), (cases.stdout + cases.stderr)[-4000:]), **judged_as)
     if area:
-        conform = os.path.join(mq, "tools", "conform")
         if not os.access(conform, os.X_OK):
             return lost("tools/conform does not exist yet, so an API area cannot be judged")
         flags = ["--gate", "--holdout"] + (["--baseline"] if baseline else [])
