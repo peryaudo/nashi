@@ -257,7 +257,10 @@ class Rules(Fixture):
                      "conformance/ProbeKit/check-suites", "conformance/ProbeKit/Linux/runner.py", "conformance/verification/verify.py", "harness/merge-request",
                      "harness/build-request", "harness/build-daemon", "harness/limited", "harness/env.sh", "toolchain/SWIFT_VERSION", "oracle/ORACLE_ENV.json",
                      "oracle/run.sh", "oracle/OracleHost/run.py", "oracle/OracleHost/pytests/test_run.py", "oracle/OracleHost/Sources/Core/HostRun.swift",
-                     "harness/oracle-daemon", "harness/oracle-request", ".claude/hooks/pretool.py", "tools/hook-test", ".gitignore", ".gitattributes"):
+                     "harness/oracle-daemon", "harness/oracle-request", ".claude/hooks/pretool.py", "tools/hook-test", ".gitignore", ".gitattributes",
+                     "fuzz/Foundation/Generator.swift", "fuzz/Mid/Interpreter.swift", "fuzz/Mid/check.py", "fuzz/Mid/README.md", "fuzz/minimize/fuzzlib.py",
+                     "fuzz/minimize/minimize", "fuzz/minimize/tests/test_fuzz.py", "conformance/regressions/Mid/s1.json", "conformance/regressions/README.md",
+                     "conformance/regressions/9Mod/s1.json", "conformance/regressions/Mid/sub/s1.json"):
             with self.subTest(path=path):
                 decided = self.assertFull([path], path + " is a judge or what the judges rest on")
                 # Decided without a look at the package: a manifest that cannot be read does not matter.
@@ -265,8 +268,22 @@ class Rules(Fixture):
                 # Beside any other path too.
                 self.assertFull(["docs/known-gaps.md", path, "Sources/Top/File.swift"], path + " is a judge")
 
+    def test_the_fuzzers_and_the_regression_cases_select_everything_by_a_rule_of_their_own(self):
+        # The ratchet of the full run is what runs the tests of fuzz/minimize, each fuzzer's
+        # self-check, and every regression case: a rule says so, not the absence of one.
+        for path, rule in (("fuzz/Mid/Interpreter.swift", "fuzz/**"), ("fuzz/Mid/Generator.swift", "fuzz/**"), ("fuzz/minimize/fuzzlinux.py", "fuzz/**"),
+                           ("conformance/regressions/Mid/s1.json", "conformance/regressions/**"), ("conformance/regressions/.gitkeep", "conformance/regressions/**")):
+            with self.subTest(path=path):
+                self.assertEqual(scope.rule_of(path), (rule, scope.FULL, None))
+                for paths in ([path], [path, "Sources/Mid/File.swift", "conformance/probes/Mid/Area/one.swift"]):
+                    decided = self.assertFull(paths, "%s is a judge or what the judges rest on (%s)" % (path, rule))
+                    self.assertEqual((decided.words(), decided.conform()), (["full"], "*"))
+                    self.assertNotIn("no rule covers", " ".join(decided.reasons))
+        self.assertEqual([pattern for pattern, _ in scope.RULES if pattern.startswith(("fuzz", "conformance/regressions"))], ["fuzz/**", "conformance/regressions/**"])
+
     def test_a_path_no_rule_covers_selects_everything(self):
-        for path in ("unknown.txt", "ThirdParty/objc4/runtime/objc.h", "fuzz/Foundation/Generator.swift", "scripts/run", "docs", "harnes/item", "Tools/next-work",
+        for path in ("unknown.txt", "ThirdParty/objc4/runtime/objc.h", "fuzz", "Fuzz/Mid/Interpreter.swift", "conformance/regressions",
+                     "conformance/Regressions/Mid/s1.json", "scripts/run", "docs", "harnes/item", "Tools/next-work",
                      "README.md.orig", "sub/README.md", "Makefile.inc", "tools", "harness", ".claude", "docs\n/x.md", "café.txt",
                      " README.md", "README.md "):
             with self.subTest(path=path):
