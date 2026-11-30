@@ -10,6 +10,13 @@ each such item names the public probe that asks the oracle. Probe names are rela
 `conformance/probes/Combine/Sink/`; holdout probes are counted but never named here
 (RULEBOOK R56).
 
+The area was merged in cycle 20 and is run again in cycle 43 for one thing (RULEBOOK R64): the
+probe of a request for no elements on the subscription of `Just` ended the oracle host's
+process and was deleted with nothing in its place. The record of that case and its
+precondition are under "Ended the process", and the cases that bound it, which have no probe
+yet, are the items Z1 to Z8 under "Unspecified: a request for no elements". Nothing else of
+the memo is changed, and the counts under "Probes" are those of the run of cycle 20.
+
 ## Sources
 
 Fetched 2026-11-26 from developer.apple.com, one page at a time, more than one second apart,
@@ -29,8 +36,10 @@ as the page data the documentation site renders
 | [Just] | https://developer.apple.com/documentation/combine/just and its member pages `init(_:)`, `output`, `==(_:_:)`, `equatable-implementations` |
 | [Emp] | https://developer.apple.com/documentation/combine/empty and its member pages `init(completeimmediately:)`, `init(completeimmediately:outputtype:failuretype:)`, `completeimmediately`, `==(_:_:)` |
 | [Fail] | https://developer.apple.com/documentation/combine/fail and its member pages `init(error:)`, `init(outputtype:failure:)`, `error`, `==(_:_:)`, `equatable-implementations` |
+| [Req] | https://developer.apple.com/documentation/combine/subscription/request(_:) (fetched 2026-11-30) |
+| [Dem] | https://developer.apple.com/documentation/combine/subscribers/demand and its member pages `none` and `max(_:)` (fetched 2026-11-30) |
 
-The oracle has run every probe of the area except `just_request_none` (see Not probed); where
+The oracle has run every probe of the area except `just_request_none` (see Ended the process); where
 a golden settles an item the documentation leaves open, the item names the probe, and that
 golden is the source. Statements about `Subscriptions.empty`, `CombineIdentifier`, and
 `AnySubscriber` rest on `docs/spec/Combine/Protocols.md`.
@@ -128,6 +137,15 @@ golden is the source. Statements about `Subscriptions.empty`, `CombineIdentifier
 - `init(error:)` and `init(outputType:failure:)` take the failure; `error` is that value, a
   constant.
 - It is `Equatable` when `Failure` is; `==` compares the `error` values.
+
+A request for no elements [Req] [Dem]
+- `request(_:)` of a subscription tells the publisher that it may send more values. Its page
+  names no demand that may not be passed and says nothing of a demand of zero.
+- `Subscribers.Demand.none` is a request for no elements and is the same value as `.max(0)`.
+  `max(_:)` is a fatal error for a negative count only, and the publisher may send fewer
+  elements than the demand allows.
+- So no page states that `request(.none)` is an error, for any subscription, and none says
+  what a subscription does with it.
 
 ## Unspecified: confirm with a probe
 
@@ -293,6 +311,112 @@ log; the open answers differ in that log or in the value named below.
 - Whether the failure still reaches a subscriber that cancels and then requests inside
   `receive(subscription:)`: `fail_cancel_in_subscription` and a holdout probe.
 
+## Unspecified: a request for no elements
+
+Added in cycle 43; none of these items has a probe or a golden yet. They are the cases around
+the one under "Ended the process": the same call in the states next to the recorded one, on
+the subscriptions of the two other publishers of the area, and the recorded call by itself.
+
+Means of observation, the same for every item:
+- The subscriber is a class of the probe that conforms to `Subscriber`, keeps the subscription
+  it is handed, and appends one line to a log for each call it gets: `subscription`,
+  `value <element>`, `finished`, or `failure <error>`. Its `receive(_:)` returns `.none`. In
+  `receive(subscription:)` it requests the demand the item names, or nothing where the item
+  says "no demand".
+- The call under test is made on the kept subscription. It is the last call the probe makes to
+  Combine: after it the probe appends the line `after` to the log and records the log, and
+  nothing else. A log without `after` cannot be recorded, since the process has ended; a log
+  that ends with `after` shows that the call returned and what the subscriber got from it.
+- Each item is one probe function with one such call, so that a call that ends the process
+  takes no other observation with it. An item that needs a second call for the answer says so
+  and gives it its own item.
+- `.none` and `.max(0)` are one value [Dem]; an item that says `request(.none)` is met by
+  either spelling.
+- The element of `Just` is an `Int`; the failure of `Fail` is a value of an error type
+  declared in the probe.
+
+The open answers of every item are the same three, and the log tells them apart: the call
+returns and the subscriber gets nothing more (nothing between the last line before the call
+and `after`); the call returns and delivers something (a `value`, `finished`, or `failure`
+line before `after`); the process ends (no golden; RULEBOOK R64 then asks for the record under
+"Ended the process").
+
+`Just`, the states next to the recorded one
+- Z1. After the value and the end: `Just(5)` subscribed with a subscriber that requests
+  `.unlimited` in `receive(subscription:)`, so that `subscription`, `value 5`, `finished` are
+  logged before `subscribe(_:)` returns; then `request(.none)`. With a nonzero demand this
+  state delivers nothing and the process goes on (goldens `just_request_after_finish` and
+  `just_request_twice`).
+- Z2. After `cancel()`: `Just(5)` subscribed with no demand, then `cancel()` on the kept
+  subscription, then `request(.none)`. With `.max(1)` this state delivers nothing and the
+  process goes on (golden `just_cancel_before_request`).
+- Z3. After `cancel()` inside `receive(subscription:)`: the subscriber calls `cancel()` and
+  then `request(.none)` on the subscription before `receive(subscription:)` returns, and makes
+  no other request; `after` is appended once `subscribe(_:)` has returned. With `.unlimited`
+  in place of `.none` the subscriber gets nothing (golden `just_cancel_in_subscription`).
+- Z4. While the value is being delivered: the subscriber requests `.max(1)` in
+  `receive(subscription:)` and calls `request(.none)` on the subscription from inside
+  `receive(_:)`, after it logged the value and before it returns; `after` is appended inside
+  `receive(_:)` right after that call, so the log shows whether `finished` comes before or
+  after it. This asks whether the subscription counts as live while its one value is being
+  handed over.
+
+`Just`, the recorded state itself
+- Z5. `Just(5)` subscribed with no demand, then `request(.none)`, then `after`. This is the
+  first of the two calls the deleted probe made after `subscribe(_:)`, without the second. The
+  expected answer is that the process ends, which would show that the first call and not the
+  second ended it; a golden would show instead that `request(.none)` returns in this state,
+  and what it delivered.
+- Z6. Only if Z5 gets a golden: the same, then `request(.max(1))` as the call under test,
+  which is the whole of the deleted probe. Not to be written while Z5 has no golden.
+
+The subscriptions of `Empty` and `Fail`
+- Z7. `Empty<Int, Never>(completeImmediately: false)` subscribed with no demand, so that
+  nothing has ended; then `request(.none)`. The state of the recorded case, on another
+  publisher of the area.
+- Z8. After the end: (a) `Empty<Int, Never>()` and (b) a `Fail` with an `Int` output, each
+  subscribed with a subscriber that requests `.unlimited` in `receive(subscription:)`, so that
+  `subscription` and the completion are logged; then `request(.none)`. Two probe functions.
+  With `.max(2)` in place of `.none` these are the goldens `empty_request_after_finish` and
+  `fail_request_after_failure`, where nothing more arrives.
+
+Every item of this section is asked of the oracle by a public probe, and Z5 and Z6 by public
+probes alone: a holdout probe that ends the process can be recorded only under the protected
+paths (RULEBOOK R64, R56), and the precondition under "Ended the process" would then rest on
+something this memo cannot state.
+
+## Ended the process
+
+Source: the oracle run of 2026-11-26 (cycle 20) of this area. The public probe below ended the
+oracle host's process and got no golden; the oracle keeps no record of a probe that ends. The
+probe was deleted in that cycle without a record of this form, which this section supplies
+(RULEBOOK R64).
+
+- `Just`, `request(.none)` on a live subscription. Receiver: the subscription that
+  `Just<Int>(5)` handed to a subscriber of the probe; no page gives it a public type.
+  State: the subscriber requested nothing in `receive(subscription:)`, `subscribe(_:)` had
+  returned, no value and no completion had been delivered, and `cancel()` had not been called.
+  Calls: `request(.none)` on that subscription, then a line appended to the log, then
+  `request(.max(1))` on it, then the record of the log (probe `just_request_none`, removed).
+  The probe shares everything up to `request(.none)` with `just_no_demand`, and everything but
+  that call with `just_later_request`, both of which have goldens; so the call that ended the
+  process is `request(.none)`, or the `request(.max(1))` that followed it. The first is taken
+  here, as the one call no golden of the area contains; Z5 asks the oracle which.
+- Precondition: the demand passed to `request(_:)` of the subscription of `Just` is zero while
+  the subscription is live, that is, before it delivered its value and before `cancel()`. No
+  page states it ([Req] and [Dem] name no demand that may not be requested); the recorded case
+  meets it, and no golden contradicts it: no public probe of the area passes a demand of zero
+  to `request(_:)` of any subscription.
+- What bounds it today, by goldens: `just_no_demand` (the same state one step short, without
+  the call: the subscriber has only the subscription), `just_later_request` (the same state,
+  `request(.max(1))` instead: the value and `.finished`), and `just_later_request_unlimited`
+  (the same with `.unlimited`). On the side of the other states and the other publishers
+  nothing bounds it yet: Z1 to Z4, Z7, and Z8 are those cases.
+- Not covered by the precondition, since they are reached only by analogy with the recorded
+  case: `request(.none)` on the subscription of `Just` after its value was delivered, while it
+  is being delivered, or after `cancel()`, and on the subscriptions `Empty` and `Fail` hand
+  over in any state. They stand under "Not probed" until Z1 to Z4, Z7, and Z8 have goldens.
+
 ## Not probed
 
 - Thread safety of any member; every probe runs on one thread.
@@ -303,14 +427,24 @@ log; the open answers differ in that log or in the value named below.
   `CustomStringConvertible`, so the text is the runtime's rendering of the type.
 - What the pages do not let a source that must build show: that `Just` is not `Equatable`
   when `Output` is not, and `Fail` when `Failure` is not.
-- A probe above that ends the process on the Mac gets no golden (PROMPT.md §7.2) and is
-  discarded in step 5; its item then moves here.
-- What the subscription of `Just` does with a request for nothing. Oracle observation: the
-  probe `just_request_none`, which subscribed without a demand and then called
-  `request(.none)` on the subscription `Just` handed over, ended the oracle host's process
-  on the Mac and got no golden; the oracle returned no message that says why. The probe was
-  discarded, since a probe cannot record the end of its own process, and no golden settles
-  this item.
+- A probe that ends the process on the Mac gets no golden (PROMPT.md §7.2); the call, the
+  state, the inputs, and a precondition are then recorded under "Ended the process", and
+  probes one step short and with the nearest other inputs and states take its place
+  (RULEBOOK R64).
+- `request(.none)` on the subscription of `Just` once it is no longer live (the value
+  delivered, the value being delivered, or `cancel()` called), and on the subscriptions that
+  `Empty` and `Fail` hand over. No source decides these until Z1 to Z4, Z7, and Z8 have
+  goldens. Until then the behavior that assumes the least (RULEBOOK R62) is the one the
+  goldens show for every other request in those states (`just_request_after_finish`,
+  `just_request_twice`, `just_cancel_before_request`, `just_cancel_in_subscription`,
+  `empty_request_after_finish`, `fail_request_after_failure`): the call returns, the
+  subscriber gets nothing, and the process goes on. The end of the process belongs to the
+  precondition under "Ended the process" alone, so the check of the state comes before the
+  check of the demand. Inputs that would settle each: those of Z1 to Z4, Z7, and Z8.
+- A request after `request(.none)` on a live subscription of `Just` (Z6), which no probe can
+  reach while the first call ends the process.
+- `request(.none)` on the subscription of `Just` from a second thread while the first
+  delivers the value.
 
 ## Probes
 
@@ -349,7 +483,8 @@ The files show the pairing: each holdout header ends with the name of its public
 `tools/conform --filter Combine/Sink --holdout --no-write` built and ran the probes on Linux
 against the declarations on 2026-11-26: every source compiles, and it reported 256 public and
 60 holdout probes, all `NO_GOLDEN`, since the oracle had not run yet. The oracle then wrote a
-golden for each of them except `just_request_none`, which was discarded (see Not probed).
+golden for each of them except `just_request_none`, which was discarded (see Ended the
+process). The items Z1 to Z8, added in cycle 43, are not in these counts.
 
 ## Declarations
 
@@ -367,5 +502,12 @@ Oracle answers that narrow the pages:
 Not observed, so the implementation's choice has no source yet: the labels and values of the
 mirror of the `Just` subscription and its `playgroundDescription`; the values (not the labels)
 of the children of `Assign.customMirror`; `request(.none)` on a `Just` subscription that has
-delivered or been cancelled; whether that subscription releases its output after delivery;
-and calls from more than one thread at once.
+delivered or been cancelled (Z1 to Z4 ask for it; until they are answered see "Not probed");
+whether that subscription releases its output after delivery; and calls from more than one
+thread at once.
+
+What the run of cycle 43 asks of the declarations: nothing new is declared and `api-docs`
+does not change, since the subscription of `Just` has no public type. The one requirement is
+on behavior: the process ends on `request(_:)` of the subscription of `Just` exactly under the
+precondition of "Ended the process" (a demand of zero on a live subscription), not on a
+demand of zero in the states where the subscription has delivered or been cancelled.
