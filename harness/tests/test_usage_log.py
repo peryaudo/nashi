@@ -372,10 +372,24 @@ class UnreadableTest(Tree):
                     record = self.assert_missing(reason)
                     # Nothing behind the entry was counted.
                     self.assertEqual(record["tokens"], {FABLE: counts(1, 2, 3, 4)})
-                    if name not in ("a link to a directory", "a directory with the suffix"):
+                    os.utime(path, (START - 100, START - 100), follow_symlinks=False)
+                    if name in ("a link to a directory", "a directory with the suffix", "a symbolic link"):
+                        # The entry's own time says nothing of what was written behind it in the
+                        # cycle: it is still reported (R44, R49), and nothing behind it is counted.
+                        record = self.assert_missing(reason)
+                        self.assertEqual(record["tokens"], {FABLE: counts(1, 2, 3, 4)})
+                    else:
                         # An entry no one touched since before the cycle is none of the cycle's.
-                        os.utime(path, (START - 100, START - 100), follow_symlinks=False)
                         self.assert_read()
+                    if name == "a symbolic link":
+                        # A link whose target was not written in the cycle either is none of it.
+                        os.utime(target, (START - 100, START - 100))
+                        try:
+                            self.assert_read()
+                            os.utime(path, (START, START), follow_symlinks=False)
+                            self.assert_missing(reason)
+                        finally:
+                            os.utime(target)
                 finally:
                     if os.path.isdir(path) and not os.path.islink(path):
                         shutil.rmtree(path)
