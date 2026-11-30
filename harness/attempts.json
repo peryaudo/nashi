@@ -391,6 +391,10 @@
   "fails": 0,
   "moved": 0
  },
+ "M3/helper-critical-opus": {
+  "fails": 0,
+  "moved": 0
+ },
  "M3/regressions-in-gate": {
   "fails": 0,
   "moved": 0
