@@ -402,5 +402,9 @@
  "M3/subjects-memo": {
   "fails": 0,
   "moved": 0
+ },
+ "M3/usage-per-role": {
+  "fails": 0,
+  "moved": 0
  }
 }
