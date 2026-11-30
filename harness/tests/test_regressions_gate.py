@@ -86,6 +86,8 @@ class ComparatorTest(fuzzers.LinuxCase):
                 raise self.fault
             return real(self.tree.root, prefix, **self.options)
 
+        modules = conform.fuzzlinux.regression_modules
+
         def judged(*positional, **named):
             calls.append(("judge", named["mode"]))
             report = conform.judge.Report()
@@ -103,6 +105,7 @@ class ComparatorTest(fuzzers.LinuxCase):
                 unittest.mock.patch.object(conform, "selftest", lambda: 0), unittest.mock.patch.object(conform, "fuzzer_checks", lambda root: 0), \
                 unittest.mock.patch.object(conform, "record_is_tracked", lambda root: True), \
                 unittest.mock.patch.object(conform.fuzzlinux, "judge_regressions", cases), \
+                unittest.mock.patch.object(conform.fuzzlinux, "regression_modules", lambda root: modules(self.tree.root)), \
                 unittest.mock.patch.dict(os.environ), \
                 unittest.mock.patch.object(sys, "argv", ["conform"] + list(arguments)), contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             if self.under_test:
@@ -205,6 +208,69 @@ class ComparatorTest(fuzzers.LinuxCase):
                     self.assertIn("RATCHET Model/Area/name is listed in PASSING.txt and is now FAIL\n", out)
                     self.assertIn(fault.message if isinstance(fault, runner.Stop) else str(fault), err)
         self.fault, self.violations = None, []
+
+    # ---- an interpreter the tree keeps from compiling ----
+
+    def broken(self, module="Model"):
+        source = fuzzers.fuzzer_source("Interpreter", "fuzz-interpret", "// DOES_NOT_COMPILE").replace("probe_Model_", "probe_%s_" % module)
+        self.tree.write("fuzz/%s/Interpreter.swift" % module, source)
+
+    def test_an_interpreter_that_does_not_compile_fails_every_case_of_its_module(self):
+        # Built by the real FuzzRunner through the stand-in gateway, which leaves the source out.
+        self.failing()
+        self.broken()
+        said = "fuzz/Model/Interpreter.swift does not compile:"
+        both = [("Model/s1", "FAIL"), ("Model/s2", "FAIL")]
+        for flags, asked in ((["--regressions"], [None, "Model"]), (["--regressions", "--modules", "Model,Other"], ["Model", "Other"])):
+            with self.subTest(flags=flags):
+                status, out, err, calls = self.run_conform(*flags)
+                self.assertEqual((status, self.ran(calls)), (1, asked), out + err)
+                self.assertIn("FAIL regression Model/s1\n    %s\n" % said, out)
+                self.assertIn("FAIL regression Model/s2\n    %s\n" % said, out)
+                self.assertIn("conform: regression cases: 0/2 PASS; not everything passes\n", out)
+                self.assertNotIn("could not be run", err)
+                status, out, _, _ = self.run_conform(*(flags + ["--json"]))
+                document = json.loads(out)
+                self.assertEqual((status, document["ok"], [(entry["id"], entry["result"]) for entry in document["regressions"]]), (1, False, both))
+                self.assertEqual({entry["details"][0] for entry in document["regressions"]}, {said})
+        two = "2 of the 2 regression cases of conformance/regressions fail: Model/s1, Model/s2"
+        status, out, err, _ = self.run_conform("--ratchet")
+        self.assertEqual(status, 1, out + err)
+        self.assertIn("conform: %s\n" % two, out)
+        self.assertIn("conform: ratchet violated (0 probes listed)\n", out)
+        for flags in (["--gate", "--holdout", "--filter", AREA], ["--gate", "--holdout", "--filter", AREA, "--modules", "Model"]):
+            with self.subTest(flags=flags):
+                status, out, err, _ = self.run_conform(*flags)
+                self.assertEqual(status, 1, out + err)
+                self.assertIn("GATE %s\n" % two, out)
+                self.assertIn("gate closed\n", out)
+                self.assertNotIn("gate open", out)
+
+    def test_the_cases_of_the_other_modules_are_still_judged(self):
+        self.failing()
+        self.case("t1", fuzzers.sends(1), [1], module="Broken")
+        self.broken("Broken")
+        for flags in (["--regressions"], ["--regressions", "--modules", "Model,Broken"]):
+            with self.subTest(flags=flags):
+                status, out, err, _ = self.run_conform(*(flags + ["--json"]))
+                self.assertEqual(status, 1, out + err)
+                self.assertEqual([(entry["id"], entry["result"]) for entry in json.loads(out)["regressions"]],
+                                 [("Broken/t1", "FAIL"), ("Model/s1", "PASS"), ("Model/s2", "FAIL")])
+
+    def test_only_a_fuzzer_that_does_not_compile_is_a_verdict_of_a_run_that_stopped(self):
+        self.passing()
+        runner = self.conform.runner
+        for fault, flags, expected in (
+                (runner.Stop(runner.LIMITED, "fuzz/Model/Interpreter.swift does not compile:\nended"), ["--regressions"], runner.LIMITED),
+                (runner.Stop(runner.FAILED, "the build said: fuzz/Model/Interpreter.swift does not compile:\nx"), ["--regressions"], runner.FAILED),
+                (runner.Stop(runner.FAILED, "fuzz/Model/Interpreter.swift does not compile"), ["--regressions"], runner.FAILED),
+                (runner.Stop(runner.FAILED, "fuzz/Other/Interpreter.swift does not compile:\nx"), ["--regressions", "--modules", "Model"], runner.FAILED)):
+            with self.subTest(fault=fault.message, status=fault.status):
+                self.fault = fault
+                status, out, err, _ = self.run_conform(*flags)
+                self.assertEqual((status, out), (expected, ""), err)
+                self.assertIn("the regression cases could not be run: " + fault.message, err)
+        self.fault = None
 
     def test_an_entry_that_is_no_case_is_refused_by_the_ratchet_and_the_gate(self):
         self.passing()

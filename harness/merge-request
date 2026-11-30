@@ -39,6 +39,8 @@ unit back. Who runs them follows from the scope, and the result says it in "regr
                 `tools/conform --ratchet --modules`, which runs no case, so the queue runs
                 `tools/conform --regressions --modules <those modules>` itself after it. Exit
                 code 1 is a sendback; any other but 0 is a verdict on no case, and lost;
+  A unit that keeps the interpreter of a module from compiling fails every case of that module
+  (tools/conform), so it is sent back whoever runs the cases, and is never lost for it.
   "not reached" the unit has no area and reaches no probe, and so no interpreter.
 
 api-docs/<Module>.json is one array that every area of a module appends to, so git merges it with
