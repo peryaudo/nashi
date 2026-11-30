@@ -90,6 +90,10 @@ def compile_swift(machine, args):
                     sys.stderr.write("%s:2:1: warning: %s\n" % (path, machine["warnings"][identifier]))
     if machine.get("names_one_probe") and failing:  # a compiler that stops at the first source that fails
         errors = failing[0]
+    if set(machine.get("dies_together", [])) and set(machine["dies_together"]) <= set(built):  # probes that only fail in one build
+        errors = ["error: compile command failed due to signal 11"]
+    if machine.get("bare_error") and not built:  # a host that builds with a probe and not by itself
+        errors.append(machine["bare_error"])
     if machine.get("host_error"):
         errors.append("%s:5:1: error: %s" % (entry[0], machine["host_error"]))
     if machine.get("unplaced_error"):

@@ -81,18 +81,26 @@ of the refusal; otherwise the report is on standard output only and nothing is t
    `xcrun --sdk iphonesimulator swiftc`. When the build fails, every probe that has an error
    diagnostic in its source or in its row of the table is `build_error` with those diagnostics, and
    the app is built again without them. A failed build with an error that is about no probe (in
-   the host, in ProbeKit, or with no place in a source at all) ends the run with status 4, and no
-   probe of that build is `build_error`, whatever else the compiler said.
+   the host, in ProbeKit, or with no place in a source at all), or with no error about a probe,
+   makes no probe of that build `build_error`, whatever else the compiler said: the host is
+   then built once without any probe, and when that build fails the run ends with status 4.
+   Status 4 is for a host that does not build by itself, never for a probe.
    A failed build need not name every probe that does not compile (cycle 43: one of eight a
-   build), so the number of builds does not depend on how many fail: when the second build of the
-   app fails as well, the host is built once with each probe left by itself, up to eight such
-   builds at a time, below `<work>/build/alone`, which is removed afterwards. A probe whose build
-   fails with an error diagnostic about it is `build_error` with those diagnostics; a build of one
-   probe that fails any other way ends the run with status 4, as above, and the probes decided
-   before it keep their `build_error`. The app is then built from the probes that build alone.
-   Probes that build alone and not together (two that declare the same name) are decided by the
-   builds after that: each one that fails makes at least one probe `build_error` or ends the run,
-   so a run with n probes has at most 2n + 2 builds of the host and decides every probe.
+   build), so the number of builds does not depend on how many the compiler names: after the
+   second failed build of the app, or the first that is not all about probes, the host is built
+   once with each probe left by itself, up to eight such builds at a time, in a directory `alone`
+   beside the app (`<work>/build`, or `<work>/conformance/holdout/build` in a run that names a
+   holdout probe), which is removed afterwards. A probe whose build fails with error diagnostics
+   that are all about it is `build_error` with those diagnostics, and they name its source in
+   the stage, as the diagnostics of a build of all probes do. A probe whose build fails any
+   other way (the linker, a compiler that crashes or gives no answer) is `build_error` as well
+   when the host builds without any probe: its detail starts with a line that says so and goes
+   on with all the compiler printed. When the host does not build without any probe the run
+   ends with status 4, after every probe with diagnostics of its own was made `build_error`.
+   The app is then built from the probes that build alone. Probes that build alone and not
+   together (two that declare the same name) are decided by the builds after that: each one that
+   fails makes at least one probe `build_error`, or ends the run with status 4 when no error or
+   not every error is about a probe. A run with n probes has at most 2n + 3 builds of the host.
 4. Creates the dedicated device if no device has its name, boots it, installs the app.
 5. Runs the probes three times, each run a new process. A launch runs the probes in id order; a
    probe that ends the host (`crash`, `timeout`) takes no other probe with it: the host is launched
@@ -229,7 +237,7 @@ line `[...]`; the first line of an `error` that names what an earlier run left i
 |---|---|---|
 | `golden` | three runs recorded the same; the golden was written | |
 | `quarantined` | the three runs did not record the same; a line was appended to `quarantine.txt` | |
-| `build_error` | the probe does not compile; an API name or type in it is wrong | the compiler's diagnostics |
+| `build_error` | the probe does not compile, or the host does not build with it; an API name or type in it is wrong | the compiler's diagnostics about the probe, or all it printed after a line that says no error is placed in the probe ("What the run does", step 3) |
 | `crash` | the host died while the probe ran | what the host printed from the probe's start on |
 | `timeout` | the probe ran longer than `--timeout` | the same |
 | `error` | not the probe's doing: no row in the table, a document that is not the probe's result document, a golden that cannot be written, a golden or a quarantine line of an earlier run that says the opposite of this run's outcome, or the run stopped | what happened |

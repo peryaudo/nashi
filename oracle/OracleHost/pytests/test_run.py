@@ -548,17 +548,93 @@ class ProbesThatFail(OracleRunCase):
         self.assertEqual([len(built) for built in self.probes_built()], [6, 5, 1, 1, 1, 1, 3, 2])
         self.assertEqual(self.probes_built()[-1], ["p04", "p05"])
 
-    def test_a_host_that_does_not_build_with_one_probe_for_no_reason_in_the_probe_ends_the_run(self):
-        ids, messages = self.failing(2, of=5)
+    UNPLACED = "the host builds without any probe and not with this probe alone"
+
+    def test_a_probe_the_host_does_not_build_with_for_no_reason_placed_in_it_is_a_build_error(self):
+        self.unplaced_alone(())
+
+    def test_a_holdout_probe_the_host_does_not_build_with_for_no_reason_placed_in_it_is_a_build_error(self):
+        self.unplaced_alone((3,))
+
+    def unplaced_alone(self, held_at):
+        # A compiler that crashes on the probe, and a linker that fails: an error about no probe, and no error line at all.
+        for said in ("error: compile command failed due to signal 11", "ld: Undefined symbols for architecture arm64"):
+            with self.subTest(said=said):
+                self.reset()
+                self.machine = copy.deepcopy(MACHINE)
+                ids, messages = self.failing(2, of=5, held_at=held_at)
+                self.machine["names_one_probe"] = True
+                self.machine["compiler_dies_on"] = {ids[3]: said}
+                self.assertEqual(self.run_oracle(*ids), 1, self.stderr)
+                self.assertIsNone(self.report["error"])
+                self.assertEqual(self.statuses(), {i: "build_error" if i in messages or i == ids[3] else "golden" for i in ids})
+                self.assert_each_has_its_own_diagnostics(messages)
+                detail = self.entry(ids[3])["detail"]
+                self.assertTrue(detail.startswith(self.UNPLACED), detail)
+                self.assertIn(said, detail)
+                # All, all but the one named, the three left alone, the host without any probe, the two that build.
+                self.assertEqual([len(built) for built in self.probes_built()], [5, 4, 1, 1, 1, 0, 2])
+                self.assertEqual(self.probes_built()[-1], ["p02", "p04"])
+                self.assertEqual(self.written(), sorted(self.golden(i, held=n in held_at) for n, i in enumerate(ids) if n in (2, 4)))
+
+    def test_a_first_build_that_fails_for_no_reason_placed_in_a_probe_decides_every_probe(self):
+        ids = [self.probe("Foundation/Data/p%02d" % n) for n in range(6)]
+        messages = {ids[n]: "cannot find 'missing%02d' in scope" % n for n in (1, 2, 5)}
+        self.machine["build_errors"] = messages
+        self.machine["names_one_probe"] = True
+        self.machine["compiler_dies_on"] = {ids[0]: "error: compile command failed due to signal 11"}
+        self.assertEqual(self.run_oracle(*ids), 1, self.stderr)
+        self.assertEqual(self.statuses(), {i: "golden" if i in (ids[3], ids[4]) else "build_error" for i in ids})
+        self.assert_each_has_its_own_diagnostics(messages)
+        self.assertTrue(self.entry(ids[0])["detail"].startswith(self.UNPLACED))
+        # All, the host without any probe, each of the six alone, the two that build.
+        self.assertEqual([len(built) for built in self.probes_built()], [6, 0] + [1] * 6 + [2])
+
+    def test_diagnostics_of_a_build_of_one_probe_name_the_stage_and_its_logs_are_kept_in_id_order(self):
+        ids, messages = self.failing(4, of=5)
+        self.machine["names_one_probe"] = True
+        self.assertEqual(self.run_oracle(*ids), 1, self.stderr)
+        self.assertEqual([len(built) for built in self.probes_built()], [5, 4, 1, 1, 1, 1])
+        for identifier in ids[:4]:  # the first two were named by builds of all probes, the others by builds of one
+            self.assertIn("%s:3:9: error: %s" % (os.path.join(self.work, "stage", "conformance", "probes", identifier + ".swift"),
+                                                 messages[identifier]), self.entry(identifier)["detail"])
+        logs = os.path.join(self.work, "logs")
+        titles = []
+        for name in sorted(os.listdir(logs)):
+            with open(os.path.join(logs, name)) as f:
+                titles.append(f.readline().strip())
+        self.assertEqual(titles[3:6], ["# build of the host with the probe %s alone" % i for i in ids[2:]])
+        with open(os.path.join(logs, "004.log")) as f:
+            self.assertIn(messages[ids[2]], f.read())
+
+    def test_a_host_that_does_not_build_without_any_probe_ends_the_run_after_the_probes_with_diagnostics(self):
+        ids = [self.probe("Foundation/Data/p%02d" % n) for n in range(6)]
+        messages = {ids[n]: "cannot find 'missing%02d' in scope" % n for n in (0, 1, 5)}
+        self.machine["build_errors"] = messages
         self.machine["names_one_probe"] = True
         self.machine["compiler_dies_on"] = {ids[3]: "error: compile command failed due to signal 11"}
+        self.machine["bare_error"] = "error: unable to load standard library for target"
         self.assertEqual(self.run_oracle(*ids), 4, self.stderr)
-        self.assertIn("with the probe %s alone, and an error is about no probe" % ids[3], self.report["error"])
-        self.assertIn("signal 11", self.report["error"])
-        # What was decided before the run stopped stays decided, with its diagnostics.
+        self.assertIn("OracleHost does not build without any probe", self.report["error"])
+        self.assertIn("unable to load standard library", self.report["error"])
+        # The probe after the one that stopped the run has its diagnostics as well.
         self.assertEqual(self.statuses(), {i: "build_error" if i in messages else "error" for i in ids})
         self.assert_each_has_its_own_diagnostics(messages)
-        self.assertEqual([len(built) for built in self.probes_built()], [5, 4, 1, 1, 1])
+        self.assertEqual([len(built) for built in self.probes_built()], [6, 5, 1, 1, 1, 1, 0])
+        self.assertEqual(sorted(os.listdir(os.path.join(self.work, "build"))), ["OracleHost.app", "ProbeKit.swiftmodule", "libProbeKit.a"])
+        self.assertEqual(self.launches(), [])
+        self.assertEqual(self.written(), [])
+
+    def test_probes_that_build_alone_and_together_fail_for_no_reason_placed_in_a_probe_end_the_run(self):
+        ids, messages = self.failing(2, of=5)
+        self.machine["names_one_probe"] = True
+        self.machine["dies_together"] = [ids[2], ids[4]]
+        self.assertEqual(self.run_oracle(*ids), 4, self.stderr)
+        self.assertIn("probes that each build with it alone, and an error is about no probe", self.report["error"])
+        self.assertEqual(self.statuses(), {i: "build_error" if i in messages else "error" for i in ids})
+        self.assert_each_has_its_own_diagnostics(messages)
+        # All, the host without any probe, each of the five alone, and the three that build alone.
+        self.assertEqual([len(built) for built in self.probes_built()], [5, 0, 1, 1, 1, 1, 1, 3])
         self.assertEqual(self.launches(), [])
         self.assertEqual(self.written(), [])
 
@@ -587,11 +663,11 @@ class ProbesThatFail(OracleRunCase):
                     self.machine[key] = value
                     ids = [a, b][:asked]
                     self.assertEqual(self.run_oracle(*ids), 4, self.stderr)
-                    self.assertIn("about no probe", self.report["error"])
+                    self.assertIn("OracleHost does not build without any probe", self.report["error"])
                     self.assertIn(value, self.report["error"])
                     self.assertEqual(self.statuses(), {identifier: "error" for identifier in ids})
-                    # One build of ProbeKit and one of the host: nothing is built again without the probe.
-                    self.assertEqual(len(self.builds()), 2)
+                    # ProbeKit, the host with the probes, the host without any: no probe is built alone.
+                    self.assertEqual([len(built) for built in self.probes_built()], [asked, 0])
                     self.assertEqual(self.launches(), [])
                     self.assertEqual(self.written(), [])
 
