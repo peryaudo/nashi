@@ -2185,7 +2185,17 @@ What no probe of the area observes, with the inputs that would settle each (RULE
   request from inside `receive(_:)` of `combineLatest` with one publisher was observed, by the
   fuzzer ("Answers of the oracle run"); the implementation treats every element that arrives
   during the delivery of a tuple alike, whatever made the publisher send it, and whichever
-  thread it arrives on.
+  thread it arrives on. Unobserved, and so only assumed to follow that one observation:
+  - the same request with `combineLatest` of two and of three publishers, which share the
+    subscription of the form observed. Inputs: `prepend(6, 4, 2)` over a subject, combined with
+    two (three) further subjects, into `flatMap(maxPublishers: .max(1))`; send once to each
+    further subject and record the values;
+  - an element the subscriber itself sends from inside `receive(_:)` while demand is left.
+    Inputs: two subjects, `b.send(10)`, then `a.send(1)`, with a sink that calls `a.send(2)` when
+    it receives the tuple of 1; record whether the tuple of 2 and 10 arrives;
+  - an element that arrives from another thread during the delivery. Inputs: two subjects that
+    both sent once, a sink that waits inside `receive(_:)` for a second thread to have called
+    `b.send(2)` after the first called `a.send(1)`; record whether the tuple of 1 and 2 arrives.
 - Elements, ends, and requests from more than one thread at a time. Every probe runs on one
   thread.
 - What is subscribed to the publishers between the first and the last (the second of three, the
