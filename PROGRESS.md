@@ -2,11 +2,15 @@
 
 Current milestone: M3 (Combine)
 Completed milestones: M0, M1, M2
-Last preflight: 2026-11-29
-Last updated: 2026-11-30 (cycle 41)
+Last preflight: 2026-11-30
+Last updated: 2026-11-30 (cycle 42, in flight)
 
 ## In progress
 
+- Cycle 42 launched `Combine/fuzz-1` (`fuzz-loop`, seeds 0 to 9999, run `wf_d9f6a4a7-e90`)
+  alone in shard-0 and the full check on `164d45b2`; if this line is still here at the
+  start of a cycle, that cycle ended early: read the shard and the merge log for the unit
+  before launching it again.
 - The build daemon builds the package with the official toolchain and then every module
   of `Sources/` for `<arch>-nashi-linux-gnu` with Nashi's compilers; the probes still run
   against the first build (ADR-0036; `M4/probe-stage-on-target` is queued under `## M4`).
