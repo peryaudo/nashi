@@ -504,7 +504,8 @@ enum MergeElementOutcome {
 /// one that finds none replaces the element kept for its publisher, and a later request passes
 /// the kept elements on in the order of the publishers while the demand it leaves lasts, adds what
 /// the downstream returns for them only afterwards, and asks each of those publishers for one
-/// more. The downstream is finished, and any subscription still held cancelled, once every
+/// more; elements still kept then go out first at the next element, and all of them at once if
+/// the added demand is unlimited. The downstream is finished, and any subscription still held cancelled, once every
 /// publisher has finished and no kept element is left; it fails, after every publisher is
 /// cancelled, when the first publisher fails. A `cancel()` cancels the publishers and keeps a
 /// later failure from being passed on. `lock` guards every stored variable.
@@ -564,6 +565,14 @@ where Downstream: Subscriber {
     }
 
     fileprivate func receive(_ input: Downstream.Input, from index: Int) -> Subscribers.Demand {
+        let (wasUnlimited, catchUp) = lock.withLock { () -> (Bool, Bool) in
+            (demand == .unlimited, demand > 0 && buffers.contains(where: { $0 != nil }))
+        }
+        if wasUnlimited {
+            _ = downstream.receive(input)
+            return .none
+        }
+        let (drained, keptMadeUnlimited) = catchUp ? passKept() : ([], false)
         let outcome = lock.withLock { () -> MergeElementOutcome in
             if demand == .unlimited { return .unlimited }
             guard demand > 0 else {
@@ -573,26 +582,33 @@ where Downstream: Subscriber {
             demand -= 1
             return .counted
         }
+        var madeUnlimited = keptMadeUnlimited
         switch outcome {
         case .kept:
-            return .none
+            break
         case .unlimited:
             _ = downstream.receive(input)
-            return .none
         case .counted:
             let more = downstream.receive(input)
-            let others = lock.withLock { () -> [any Subscription]? in
-                let wasUnlimited = demand == .unlimited
+            madeUnlimited = lock.withLock { () -> Bool in
+                let before = demand == .unlimited
                 demand += more
-                guard !terminated, !wasUnlimited, demand == .unlimited else { return nil }
-                return subscriptions.indices.filter { $0 != index }.compactMap { subscriptions[$0] }
-            }
-            guard let others else { return .max(1) }
-            for other in others {
-                other.request(.unlimited)
-            }
-            return .unlimited
+                return !before && demand == .unlimited
+            } || madeUnlimited
         }
+        let (asks, reply) = lock.withLock { () -> ([(any Subscription, Subscribers.Demand)], Subscribers.Demand) in
+            let reply: Subscribers.Demand = outcome == .counted ? .max(1) : .none
+            guard !terminated else { return ([], reply) }
+            if madeUnlimited {
+                return (subscriptions.indices.filter { $0 != index }.compactMap { subscriptions[$0] }.map { ($0, .unlimited) }, .unlimited)
+            }
+            guard demand != .unlimited else { return ([], reply) }
+            return (drained.filter { $0 != index }.compactMap { subscriptions[$0] }.map { ($0, .max(1)) }, reply)
+        }
+        for (upstream, ask) in asks {
+            upstream.request(ask)
+        }
+        return reply
     }
 
     fileprivate func receive(completion: Subscribers.Completion<Downstream.Failure>, from index: Int) {
@@ -621,6 +637,37 @@ where Downstream: Subscriber {
         }
     }
 
+    /// Passes the kept elements on in the order of the publishers while the demand lasts and adds
+    /// what the downstream returns for them once they are passed on; if that makes the demand
+    /// unlimited, every element still kept is passed on as well. Returns the publishers whose
+    /// elements were passed on and whether the returned demand made the demand unlimited.
+    private func passKept() -> (drained: [Int], madeUnlimited: Bool) {
+        var drained: [Int] = []
+        func pass() -> Subscribers.Demand {
+            var returned = Subscribers.Demand.none
+            while let next = lock.withLock({ () -> (index: Int, element: Downstream.Input)? in
+                guard demand > 0, let index = buffers.firstIndex(where: { $0 != nil }), let element = buffers[index] else { return nil }
+                buffers[index] = nil
+                demand -= 1
+                return (index, element)
+            }) {
+                drained.append(next.index)
+                returned += downstream.receive(next.element)
+            }
+            return returned
+        }
+        let returned = pass()
+        let madeUnlimited = lock.withLock { () -> Bool in
+            let before = demand == .unlimited
+            demand += returned
+            return !before && demand == .unlimited
+        }
+        if lock.withLock({ demand == .unlimited }) {
+            _ = pass()
+        }
+        return (drained, madeUnlimited)
+    }
+
     func request(_ demand: Subscribers.Demand) {
         let wasUnlimited = lock.withLock { () -> Bool? in
             guard !terminated else { return nil }
@@ -628,19 +675,8 @@ where Downstream: Subscriber {
             return self.demand == .unlimited
         }
         guard let wasUnlimited else { return }
-        var drained: [Int] = []
-        var returned = Subscribers.Demand.none
-        while let next = lock.withLock({ () -> (index: Int, element: Downstream.Input)? in
-            guard self.demand > 0, let index = buffers.firstIndex(where: { $0 != nil }), let element = buffers[index] else { return nil }
-            buffers[index] = nil
-            self.demand -= 1
-            return (index, element)
-        }) {
-            drained.append(next.index)
-            returned += downstream.receive(next.element)
-        }
+        let drained = passKept().drained
         let (asks, upstreams) = lock.withLock { () -> ([(any Subscription, Subscribers.Demand)], [any Subscription]?) in
-            self.demand += returned
             guard !terminated else { return ([], nil) }
             var asks: [(any Subscription, Subscribers.Demand)] = []
             if self.demand == .unlimited {

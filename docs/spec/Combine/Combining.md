@@ -2053,12 +2053,13 @@ Documented statements the simulator contradicts or narrows (RULEBOOK R2):
   `merge_value_without_demand`, `merge_many_one_publisher`). A request passes the kept elements
   on in the order of the publishers while demand lasts, then asks each publisher whose element it
   passed on for one more, or, when the demand became unlimited, every publisher for an unlimited
-  number (`merge_more_than_demand`, `merge3_more_than_demand`, `merge_sequence_demand`). What
-  the subscriber returns for a kept element passed on by a request does not let that request pass
-  on a further kept element. Asked by the fuzzer, not by a probe: the regression case
-  `conformance/regressions/Combine/s50319.json`, a subscriber that requests nothing and returns
-  one for each element, the second publisher sending 14 and then the first 6, and a request of
-  one, after which only 6 is delivered.
+  number (`merge_more_than_demand`, `merge3_more_than_demand`, `merge_sequence_demand`). A
+  demand of one that the subscriber returns for the kept element a request of one passes on does
+  not let that request pass on a further kept element. Asked by the fuzzer, not by a probe: the
+  regression case `conformance/regressions/Combine/s50319.json`, a subscriber that requests
+  nothing and returns one for each element, the second publisher sending 14 and then the first 6,
+  and a request of one, after which only 6 is delivered. Other returned demands (larger than one,
+  `.unlimited`) and other requests are not observed; see "Not probed".
 - The subscriber is finished once every publisher has finished and no element is kept, at the last
   end or at the request that passes the last kept element on; a subscription still held then is
   cancelled first (`merge_values`, `merge_finish_while_holding`, `merge_request_after_result`,
@@ -2255,11 +2256,25 @@ What no probe of the area observes, with the inputs that would settle each (RULE
     is never passed on. Inputs that would settle it: `initial: nil`, `a.send(1)`, `cancel()`,
     `request(.max(1))`.
   - `merge(with:)` adds what the subscriber returns for the kept elements a request passes on to
-    the demand once that request has passed them on, so the element still kept goes out at the
-    next element or request. Whether it is added at all, and what the publishers are asked for
-    then, no golden shows. Inputs that would settle it: `initial: nil`, `returned: .max(1)`,
-    `b.send(14)`, `a.send(6)`, `request(.max(1))`, `a.send(7)`, with the demand each `Source`
-    receives logged.
+    the demand once that request has passed them on, as it adds what is returned for any other
+    element; discarding it is not taken, because no documented statement lets a returned demand
+    be lost and it would leave the subscriber short of what it asked for. An element still kept
+    then goes out at the next element, before that element, which goes out too if demand is left,
+    or at the next request; the publishers whose kept elements go out are asked for one more.
+    Whether the demand is added at all, the order at the next element, and what the publishers
+    are asked for, no golden shows. Inputs that would settle it: `initial: nil`,
+    `returned: .max(1)`, `b.send(14)`, `a.send(6)`, `request(.max(1))`, `a.send(7)`, then `a` and
+    `b` finish, with the demand each `Source` receives logged (taken here: 6, 14, 7, finished).
+  - `merge(with:)` passes every element still kept on, within the same request, when what the
+    subscriber returns for a kept element that request passes on makes the demand unlimited, and
+    then asks every publisher for `.unlimited`, as a request that makes the demand unlimited does.
+    Inputs that would settle it: `initial: nil`, `returned: .unlimited`, `b.send(14)`, `a.send(6)`,
+    `request(.max(1))`, `a.send(7)`, then `a` and `b` finish (taken here: 6, 14, 7, finished).
+  - `merge(with:)` adds a request the subscriber makes from inside `receive(_:)` while a request
+    passes kept elements on to the demand at once, so the outer request goes on passing kept
+    elements on against it, unlike a demand returned from `receive(_:)`. Inputs that would settle
+    it: `initial: nil`, a subscriber whose `receive(_:)` calls `request(.max(1))` and returns
+    `.none`, `b.send(14)`, `a.send(6)`, `request(.max(1))` (taken here: 6 and 14 delivered).
   - `merge(with:)` treats a demand that becomes unlimited through what `receive(_:)` returns as
     it treats one that becomes unlimited through a request: the publisher that sent the element
     is handed back `.unlimited` and every other publisher is asked for `.unlimited`, so no later
