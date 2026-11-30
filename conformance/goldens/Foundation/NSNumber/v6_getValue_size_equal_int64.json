@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/v6_getValue_size_equal_int64",
+  "records": [
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "0807060504030201ffffffffffffffff"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4813e6c3db435b8a1d59a0b1f3444cb830d2450797c3e283b9630eb511f78eba"
+}
