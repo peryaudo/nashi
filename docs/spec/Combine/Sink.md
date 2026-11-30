@@ -465,8 +465,8 @@ probe was deleted in that cycle without a record of this form, which this sectio
 ## Probes
 
 321 probes: 259 public and 62 holdout (19.3%). Of them, 4 public and 2 holdout were added in
-cycle 43 for Z4, Z7, and Z8 and are kept; the 5 public probes of Z1 to Z5 and one holdout
-probe ended the process on the Mac and were deleted (see "Ended the process").
+cycle 43 for Z4, Z7, and Z8 and are kept; the 5 public probes of Z1 to Z5 ended the process
+on the Mac and were deleted (see "Ended the process").
 
 - 47 compile probes, `compile_*`, all public, since `api-docs` names them under
   `compileProbe` (PROMPT.md §7.5 item 2). Each binds the member to a closure or function value
