@@ -1178,10 +1178,11 @@ an operator: `filter`, `compact_map` (the stateless pair); `try_filter`, `try_co
   has demand outstanding (`replace_error_failure_without_elements`, `replace_error_upstream_failure`),
   otherwise at its next request, which is not passed upstream (`replace_error_end_without_demand`,
   `replace_error_failure_demand_used_up`). Cancels nothing upstream on a failure. A `cancel()`
-  between such a failure and that request does not withdraw the replacement: the request still
-  delivers it and the end (oracle observation of the fuzz case
-  `conformance/regressions/Combine/s12049.json`: no initial demand, a failure, `cancel()`, then
-  `request(.max(1))`).
+  between a failure that found no demand ever requested and that request does not withdraw the
+  replacement: the request still delivers it and the end (oracle observation of the fuzz case
+  `conformance/regressions/Combine/s12049.json`: no initial demand, a failure, one `cancel()`,
+  then `request(.max(1))`). The other sequences with a cancel between the failure and the request
+  are under "Not probed".
 - After a completion, or a cancel made before the upstream failed, passes nothing on, the
   replacement included; cancels once
   (`replace_error_after_completion`, `replace_error_cancel_then_end`, `replace_error_cancel`,
@@ -1283,6 +1284,16 @@ together with these that record documented statements only:
   no demand. The implementation delivers the replacement and the end for it as for any request.
   Inputs that would settle it: the logging publisher, a subscriber that requests nothing, a failure
   (or a finish), then `request(.none)`.
+- A `cancel()` between a failure that `replaceError(with:)` holds for the next request and that
+  request, in the sequences other than the recorded one
+  (`conformance/regressions/Combine/s12049.json`: no demand ever requested, one cancel, then
+  `request(.max(1))`): a failure after the demand was requested and used up, a second `cancel()`
+  before the request, and a request of `.none` after the cancel. The implementation treats all of
+  them as the recorded case: the upstream has ended, so the cancel reaches nothing and changes
+  nothing, however often it is made, and the next request of any size delivers the replacement and
+  the end. Inputs that would settle it: `replace_error_failure_demand_used_up` with `cancel()`
+  before the request; `replace_error_end_without_demand` with two `cancel()` calls before the
+  request; and `replace_error_end_without_demand` with `cancel()` and then `request(.none)`.
 - A completion the upstream sends before it handed over a subscription, for every operator of the
   area. The implementation of `tryFilter`, `tryCompactMap`, and the `removeDuplicates` family
   drops it and cancels a subscription handed over later; `replaceEmpty(with:)` and
