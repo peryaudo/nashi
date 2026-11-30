@@ -95,6 +95,10 @@
   "fails": 0,
   "moved": 0
  },
+ "Combine/fuzz-4": {
+  "fails": 0,
+  "moved": 0
+ },
  "Combine/fuzz-exclusions": {
   "fails": 0,
   "moved": 0
