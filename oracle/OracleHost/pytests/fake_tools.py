@@ -62,6 +62,7 @@ def compile_swift(machine, args):
         rows = f.read().splitlines()
     built = []
     errors = []
+    failing = []  # the errors, by probe
     for path in sources:
         for tree in ("/stage/conformance/probes/", "/stage/conformance/holdout/"):
             if tree in path:
@@ -70,6 +71,7 @@ def compile_swift(machine, args):
                 row = [n for n, line in enumerate(rows, 1) if '"%s"' % identifier in line]
                 if len(row) != 1:
                     fail("%s:1:1: error: the table has no single row for %s" % (table[0], identifier))
+                first = len(errors)
                 if identifier in machine.get("build_errors", {}):
                     errors.append("%s:3:9: error: %s\n    let x = y\n        ^\n%s:1:1: note: declared here"
                                   % (path, machine["build_errors"][identifier], entry[0]))
@@ -80,8 +82,14 @@ def compile_swift(machine, args):
                                       % (path, other[0], machine["notes_into"][identifier][1]))
                 if identifier in machine.get("table_errors", {}):
                     errors.append("%s:%d:80: error: %s" % (table[0], row[0], machine["table_errors"][identifier]))
+                if identifier in machine.get("compiler_dies_on", {}):  # an error the probe causes that has no place in it
+                    errors.append(machine["compiler_dies_on"][identifier])
+                if len(errors) > first:
+                    failing.append(errors[first:])
                 if identifier in machine.get("warnings", {}):
                     sys.stderr.write("%s:2:1: warning: %s\n" % (path, machine["warnings"][identifier]))
+    if machine.get("names_one_probe") and failing:  # a compiler that stops at the first source that fails
+        errors = failing[0]
     if machine.get("host_error"):
         errors.append("%s:5:1: error: %s" % (entry[0], machine["host_error"]))
     if machine.get("unplaced_error"):

@@ -470,6 +470,98 @@ class ProbesThatFail(OracleRunCase):
         self.assertEqual(self.launches(), [])
         self.assertEqual(self.calls("xcrun", "simctl", "create"), [])
 
+    def failing(self, count, of, held_at=()):
+        """`of` probes of one area, the first `count` of which do not compile, each with a
+        message of its own. Returns the ids and the messages by id."""
+        ids = [self.probe("Foundation/Data/p%02d" % n, held=n in held_at) for n in range(of)]
+        messages = {identifier: "cannot find 'missing%02d' in scope" % n for n, identifier in enumerate(ids[:count])}
+        self.machine["build_errors"] = messages
+        return ids, messages
+
+    def probes_built(self):
+        """The probes of each build of the host, in the order of the builds."""
+        return [sorted(os.path.basename(a)[:-len(".swift")] for a in build["args"] if "/stage/conformance/" in a)
+                for build in self.builds()[1:]]
+
+    def assert_each_has_its_own_diagnostics(self, messages):
+        for identifier, message in messages.items():
+            detail = self.entry(identifier)["detail"]
+            self.assertIn("%s.swift:3:9: error: %s" % (identifier.split("/")[2], message), detail)
+            for other in messages.values():
+                if other != message:
+                    self.assertNotIn(other, detail)
+
+    def test_one_probe_that_does_not_compile_is_decided_in_two_builds_of_the_host(self):
+        ids, messages = self.failing(1, of=12)
+        self.machine["names_one_probe"] = True
+        self.assertEqual(self.run_oracle(*ids), 1, self.stderr)
+        self.assertEqual(self.statuses(), {i: "build_error" if i in messages else "golden" for i in ids})
+        self.assert_each_has_its_own_diagnostics(messages)
+        self.assertEqual([len(built) for built in self.probes_built()], [12, 11])
+
+    def test_every_probe_is_decided_when_the_compiler_names_one_failing_probe_a_build(self):
+        # More failing probes than any fixed number of builds of the whole host could name.
+        ids, messages = self.failing(9, of=12, held_at=(4,))
+        self.machine["names_one_probe"] = True
+        self.assertEqual(self.run_oracle(*ids), 1, self.stderr)
+        self.assertEqual(self.statuses(), {i: "build_error" if i in messages else "golden" for i in ids})
+        self.assert_each_has_its_own_diagnostics(messages)
+        self.assertEqual(self.written(), sorted(self.golden(i) for i in ids[9:]))
+        # All, all but the one named, each of the ten left by itself, and the three that compile.
+        names = [i.split("/")[2] for i in ids]
+        built = self.probes_built()
+        self.assertEqual(built[:2], [names, names[1:]])
+        self.assertEqual(sorted(built[2:12]), [[name] for name in names[2:]])
+        self.assertEqual(built[12:], [names[9:]])
+        with open(os.path.join(self.state, "counts.json")) as f:
+            self.assertEqual(json.load(f), {i: 3 for i in ids[9:]})
+        # The builds of one probe leave nothing behind, and the app is the one of the last build.
+        build = os.path.join(self.work, "conformance", HELD, "build")
+        self.assertEqual(sorted(os.listdir(build)), ["OracleHost.app", "ProbeKit.swiftmodule", "libProbeKit.a"])
+
+    def test_every_probe_is_decided_when_none_compiles(self):
+        ids, messages = self.failing(12, of=12)
+        self.machine["names_one_probe"] = True
+        self.assertEqual(self.run_oracle(*ids), 1, self.stderr)
+        self.assertEqual(self.statuses(), {i: "build_error" for i in ids})
+        self.assert_each_has_its_own_diagnostics(messages)
+        self.assertEqual([len(built) for built in self.probes_built()], [12, 11] + [1] * 10)
+        self.assertEqual(self.launches(), [])
+        self.assertEqual(self.calls("xcrun", "simctl", "create"), [])
+        self.assertEqual(self.written(), [])
+
+    def test_a_compiler_that_names_every_failing_probe_needs_no_build_of_one_probe(self):
+        ids, messages = self.failing(9, of=12)
+        self.assertEqual(self.run_oracle(*ids), 1, self.stderr)
+        self.assertEqual(self.statuses(), {i: "build_error" if i in messages else "golden" for i in ids})
+        self.assert_each_has_its_own_diagnostics(messages)
+        self.assertEqual([len(built) for built in self.probes_built()], [12, 3])
+
+    def test_probes_that_compile_alone_and_not_together_are_decided_by_the_builds_after(self):
+        ids, messages = self.failing(3, of=6)
+        self.machine["names_one_probe"] = True
+        self.machine["notes_into"] = {ids[3]: ["p04", "func helper() { let seen = 1 }"]}
+        self.assertEqual(self.run_oracle(*ids), 1, self.stderr)
+        self.assertEqual(self.statuses(), {i: "build_error" if i in ids[:4] else "golden" for i in ids})
+        self.assert_each_has_its_own_diagnostics(messages)
+        self.assertIn("p03.swift:4:6: error: invalid redeclaration of 'helper()'", self.entry(ids[3])["detail"])
+        self.assertEqual([len(built) for built in self.probes_built()], [6, 5, 1, 1, 1, 1, 3, 2])
+        self.assertEqual(self.probes_built()[-1], ["p04", "p05"])
+
+    def test_a_host_that_does_not_build_with_one_probe_for_no_reason_in_the_probe_ends_the_run(self):
+        ids, messages = self.failing(2, of=5)
+        self.machine["names_one_probe"] = True
+        self.machine["compiler_dies_on"] = {ids[3]: "error: compile command failed due to signal 11"}
+        self.assertEqual(self.run_oracle(*ids), 4, self.stderr)
+        self.assertIn("with the probe %s alone, and an error is about no probe" % ids[3], self.report["error"])
+        self.assertIn("signal 11", self.report["error"])
+        # What was decided before the run stopped stays decided, with its diagnostics.
+        self.assertEqual(self.statuses(), {i: "build_error" if i in messages else "error" for i in ids})
+        self.assert_each_has_its_own_diagnostics(messages)
+        self.assertEqual([len(built) for built in self.probes_built()], [5, 4, 1, 1, 1])
+        self.assertEqual(self.launches(), [])
+        self.assertEqual(self.written(), [])
+
     def test_an_error_that_is_about_no_probe_ends_the_run(self):
         a = self.probe("Foundation/Data/count")
         for key in ("host_error", "probekit_error"):

@@ -12,6 +12,7 @@ is written where. This file follows that document; the tests hold it to it.
 Written for the Python 3.9 that comes with Xcode: no syntax or library newer than that.
 """
 import argparse
+import concurrent.futures
 import hashlib
 import json
 import math
@@ -48,7 +49,8 @@ MAX_FILE = 16 * 1024 * 1024
 MAX_TEXT = 16000
 MAX_TIMEOUT = 600.0
 LAUNCH_ALLOWANCE = 120.0
-BUILD_ROUNDS = 8
+JOINT_BUILDS = 2  # failed builds of all probes together before each probe left is built by itself
+ALONE_JOBS = max(1, min(8, os.cpu_count() or 1))  # builds of one probe that run at a time
 NO_GOLDEN = ("quarantined", "build_error", "crash", "timeout")
 HELD_WORK = os.path.join("conformance", "holdout")  # below --work: where everything about a holdout probe is kept
 HELD_REPORT = os.path.join(HELD_WORK, "report.json")
@@ -581,9 +583,68 @@ def public_class_names(root):
     return sorted(names)
 
 
+def build_host(root, pin, python, build_dir, stage, output, host, probes):
+    """Stages the probes, has their table written, and builds the host with them. Returns the
+    compiler's status and output, and the path of the table."""
+    table_path = os.path.join(stage, "RegisteredProbes.swift")
+    empty_directory(stage)
+    for tree in ("probes", "holdout"):
+        os.makedirs(os.path.join(stage, "conformance", tree))
+    for probe in probes:
+        path = os.path.join(stage, probe.staged())
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "wb") as f:
+            f.write(probe.source)
+    status, out, err = tool([python, os.path.join(root, "tools", "gen-registry"), "--root", stage, "--output", table_path])
+    if status != 0:
+        raise Stop(EXIT_FAILED, "tools/gen-registry wrote no table for the probes to run:\n%s" % shorten(err or out))
+    empty_directory(os.path.dirname(output))
+    status, text = swiftc(pin, ["-module-name", APP_NAME, "-I", build_dir, "-L", build_dir, "-lProbeKit", "-o", output]
+                          + host + [table_path] + [os.path.join(stage, probe.staged()) for probe in probes])
+    return status, text, table_path
+
+
+def build_alone(root, pin, python, build_dir, host, probes, log):
+    """Builds the host once with each probe by itself, a few at a time, and settles as
+    `build_error` each probe that does not build that way. The products are not kept."""
+    alone = os.path.join(build_dir, "alone")
+    empty_directory(alone)
+
+    def one(numbered):
+        number, probe = numbered
+        directory = os.path.join(alone, "%d" % number)
+        stage = os.path.join(directory, "stage")
+        try:
+            status, output, table_path = build_host(root, pin, python, build_dir, stage,
+                                                    os.path.join(directory, "out", APP_NAME), host, [probe])
+            return status, output, None if status == 0 else blame(output, stage, table_path, [probe])
+        finally:
+            shutil.rmtree(directory, ignore_errors=True)
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=ALONE_JOBS) as pool:
+        results = list(pool.map(one, enumerate(probes)))
+    shutil.rmtree(alone)
+    for probe, (status, output, verdict) in zip(probes, results):
+        log("build of the host with the probe %s alone" % probe.id, output)
+    for probe, (status, output, verdict) in zip(probes, results):
+        if status != 0:
+            blamed, stray = verdict
+            if stray:
+                raise Stop(EXIT_FAILED, "OracleHost does not build with the probe %s alone, and an error is about no probe:\n%s"
+                           % (probe.id, shorten(output)))
+            if probe.id not in blamed:
+                raise Stop(EXIT_FAILED, "OracleHost does not build with the probe %s alone, and no diagnostic is about a probe:\n%s"
+                           % (probe.id, shorten(output)))
+            probe.settle("build_error", blamed[probe.id])
+
+
 def build(root, scratch, pin, python, probes, log):
     """Builds OracleHost.app from the probes that compile. A probe with a build error is settled
-    as `build_error` with its diagnostics and left out; the rest are built again without it."""
+    as `build_error` with its diagnostics and left out; the rest are built again without it.
+
+    A failed build need not name every probe that does not compile, so after JOINT_BUILDS of
+    them each probe left is built with the host by itself, which decides every probe that does
+    not compile alone. Every failed build after that settles a probe or ends the run."""
     build_dir = os.path.join(scratch, "build")
     stage = os.path.join(scratch, "stage")
     empty_directory(build_dir)
@@ -597,26 +658,10 @@ def build(root, scratch, pin, python, probes, log):
         raise Stop(EXIT_FAILED, "ProbeKit does not build for the simulator:\n%s" % shorten(output))
 
     app = os.path.join(build_dir, APP_NAME + ".app")
-    table_path = os.path.join(stage, "RegisteredProbes.swift")
     remaining = [probe for probe in probes if probe.status is None]
-    for _ in range(BUILD_ROUNDS):
-        if not remaining:
-            return None
-        empty_directory(stage)
-        for tree in ("probes", "holdout"):
-            os.makedirs(os.path.join(stage, "conformance", tree))
-        for probe in remaining:
-            path = os.path.join(stage, probe.staged())
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            with open(path, "wb") as f:
-                f.write(probe.source)
-        status, out, err = tool([python, os.path.join(root, "tools", "gen-registry"), "--root", stage, "--output", table_path])
-        if status != 0:
-            raise Stop(EXIT_FAILED, "tools/gen-registry wrote no table for the probes to run:\n%s" % shorten(err or out))
-        empty_directory(app)
-        status, output = swiftc(pin, ["-module-name", APP_NAME, "-I", build_dir, "-L", build_dir, "-lProbeKit",
-                                      "-o", os.path.join(app, APP_NAME)] + host + [table_path]
-                                + [os.path.join(stage, probe.staged()) for probe in remaining])
+    failed = 0
+    while remaining:
+        status, output, table_path = build_host(root, pin, python, build_dir, stage, os.path.join(app, APP_NAME), host, remaining)
         log("build of the host with %d probes" % len(remaining), output)
         if status == 0:
             return app
@@ -629,7 +674,11 @@ def build(root, scratch, pin, python, probes, log):
             if probe.id in blamed:
                 probe.settle("build_error", blamed[probe.id])
         remaining = [probe for probe in remaining if probe.status is None]
-    raise Stop(EXIT_FAILED, "OracleHost still does not build after %d rounds of leaving probes out" % BUILD_ROUNDS)
+        failed += 1
+        if failed == JOINT_BUILDS and remaining:
+            build_alone(root, pin, python, build_dir, host, remaining, log)
+            remaining = [probe for probe in remaining if probe.status is None]
+    return None
 
 
 def bundle(root, pin, app, classes):
