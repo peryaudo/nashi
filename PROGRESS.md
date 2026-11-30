@@ -30,11 +30,13 @@ Last updated: 2026-11-30 (cycle 43, launched)
 - `harness/review-findings.jsonl` is over its budget (188 KB of 150): nothing in it meets
   the pruning rule of step 10 until M3 completes and the 153 lines of M2 units go.
 
-- Cycle 43 (launched 2026-11-30): the full check runs on `8bf0c77a`; in shard-0
-  `task-loop` runs `Combine/fuzz-exclusions` (run `wf_e874a65a-0ef`) and `area-loop`
-  runs the R64 regeneration of `Combine/Sink` (run `wf_6c28bb1c-4b9`). `Combine/fuzz-3`
-  is launched only when both have ended: a fuzz run builds the interpreter in the shard
-  and must not meet an implementer's half-made change there.
+- Cycle 43 (2026-11-30): merged so far `Combine/fuzz-exclusions`,
+  `M3/area-loop-no-implementation`, `Combine/Sink`, `M3/helper-critical-opus`. In
+  flight in shard-0: `fuzz-loop` with `Combine/fuzz-3` (run `wf_0f76531e-3ec`,
+  `critical: false`, PROMPT_AMENDMENTS item 29) and `task-loop` with
+  `M3/usage-per-role` (run `wf_8489c16f-41e`). A workflow changed during a cycle is
+  launched by `scriptPath` of the file on main: the name gives the script the session
+  loaded at its start.
 
 ## Next three things
 
