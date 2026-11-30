@@ -18,6 +18,7 @@ public struct Just<Output>: Publisher {
 
     /// The subscription of one subscriber: the first positive request delivers the value and the
     /// completion, and the subscription lets go of the subscriber then or when it is cancelled.
+    /// A request for no elements ends the process in every state, so the demand is checked first.
     private final class Inner<Downstream>: Subscription, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
     where Downstream: Subscriber, Downstream.Input == Output, Downstream.Failure == Never {
         private let value: Output
