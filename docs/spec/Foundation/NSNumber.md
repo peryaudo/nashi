@@ -8,8 +8,9 @@ type, `stringValue` and `description(withLocale:)`, `compare(_:)`, `isEqual(to:)
 `init(exactly:)`, and `init(_:)` those three types take from an `NSNumber` (PROMPT.md §7.6 step 2).
 Every statement under "Documented behavior" is an own-words summary of the cited source; nothing
 is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
-make the open answers differ and the value that tells them apart. The oracle has not run for this
-area: no statement here rests on an observation.
+make the open answers differ and the value that tells them apart. Two statements rest on the
+oracle's first run of this area: the build diagnostics that answer K3 (and with it T3) and the
+cases of "Ended the process"; no other statement rests on an observation.
 
 This is a baseline area (PROMPT_AMENDMENTS item 24, RULEBOOK R61): `Foundation` has no target in
 `Package.swift`, so the unit is this memo, the `api-docs` entries, the probes, and their goldens,
@@ -352,7 +353,11 @@ statement about Apple's behavior.
 - K2. Whether each of the 13 `init(value:)` builds with an argument of exactly its type,
   `Int8(1)` for the `CChar` one, and whether `type(of: n.int8Value) == Int8.self`.
 - K3. Whether each of the 13 labelled initializers of D3 builds, with its label and type, as a
-  non-failable initializer whose result is assigned to a constant of type `NSNumber`.
+  non-failable initializer whose result is assigned to a constant of type `NSNumber`. Answered
+  by the oracle's build (first run of this area, R28): none builds; Xcode's compiler rejects
+  each of the 13 as obsoleted in Swift 3 and renamed to `init(value:)`. Their `api-docs` entries
+  therefore carry `"deprecated": true` with `"deprecatedAt": {"Swift": "3.0"}` and name no
+  compile probe, and no probe calls them.
 - K4. Whether `let a: NSNumber = 5`, `let b: NSNumber = 5.5`, `let c: NSNumber = true` build,
   and whether `NSNumber(integerLiteral: 5)`, `NSNumber(floatLiteral: 5.5)`,
   `NSNumber(booleanLiteral: true)` build as direct calls.
@@ -388,7 +393,8 @@ statement about Apple's behavior.
   initializer, or a code chosen by the magnitude of the value.
 - T3. Whether each labelled initializer of D3 gives the same number as the `init(value:)` of its
   type: for each of the 13, with a value that is not 0 or 1, record `objCType`, `stringValue`,
-  and `isEqual(to:)` against the `init(value:)` result.
+  and `isEqual(to:)` against the `init(value:)` result. Cannot be observed from Swift: by K3 no
+  labelled initializer builds, so the item has no probe.
 - T4. `objCType` and `stringValue` of the three literal forms of K4 against `NSNumber(value:)`
   of `Int`, `Double`, and `Bool` (D4 says they are the same).
 - T5. Whether two numbers created from the same `Bool` are one object
@@ -621,7 +627,12 @@ Record `compare` in both directions for every pair, as the strings of "Means of 
   `Int64` 0x0102030405060708 with `"q"`: size 4 into an 8-byte buffer pre-filled with 0xFF
   bytes, and size 16 into a 16-byte buffer pre-filled with 0xFF. Open: the first `size` bytes
   copied and the rest untouched; the whole value copied whatever the size; nothing copied; an
-  exception. May end the process; the two sizes are separate cases.
+  exception. May end the process; the two sizes are separate cases. Both ended the process in
+  the oracle's first run (see "Ended the process"); the probes `v6_getValue_size_equal_int64`
+  (the same value, size 8 into a 16-byte buffer pre-filled with 0xFF) and
+  `v6_getValue_size_equal_int32` (an `Int32` 0x01020304 with `"i"`, size 4 into an 8-byte
+  buffer pre-filled with 0xFF) take their place and record the bytes: whether exactly `size`
+  bytes are copied and the rest left untouched when the size is the stored size.
 - V7. `isEqual(to:)` between values (D23): same bytes and same encoding (`true`); the same four
   bytes with `"i"` and with `"I"` (`false` by D23: the type differs); the same encoding with
   other bytes (`false`); two encodings that are equal strings held in different memory;
@@ -722,7 +733,7 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | Symbols | Normal | Boundary | Interaction |
 |---|---|---|---|
 | `NSNumber.init(value:)` (13) | D2, A2, T1 | A12 (extremes of each type), T2 | T3, C1 to C6, B1 |
-| labelled initializers (13) | K3, T3 | T3 with the extremes of A12 | C1 with one labelled and one `init(value:)` operand |
+| labelled initializers (13) | K3 (they do not build; no probe can call them) | none | none |
 | literal initializers (3) | K4, T4 | T5 (`true` literal against the Boolean object) | X6 |
 | integer accessors (10) | A1, A2 | A3, A4, A5, A7, A12 | B7, X4 |
 | `boolValue` | D7, A1 | A5, A6, A7 | B7, C6 |
@@ -739,7 +750,7 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | `NSValue.init(bytes:objCType:)` | V1 | V2, V3 | V7, V10, P4, P10 |
 | `NSValue.init(_:withObjCType:)` | V4 | V4 with the structure of V2 | V4 (`isEqual(to:)` with the other initializer) |
 | `getValue(_:)` | V5 | V5 with a one-byte value | V5 against `getValue(_:size:)` |
-| `getValue(_:size:)` | V1 | V6 | V9, P10 |
+| `getValue(_:size:)` | V1 | V6 (the stored size into a larger buffer) | V9, P10 |
 | `objCType` | V1, T1 | V2, P9 | T2, X5, P10 |
 | `init(pointer:)`, `pointerValue` | P1 | P2 | P3, P4, P7 |
 | `init(nonretainedObject:)`, `nonretainedObjectValue` | P5 | P6 | P7 |
@@ -774,6 +785,8 @@ R62).
   seen by reading `objCType` after the memory of the string given has been overwritten, which
   reads freed or changed memory if the pointer was kept.
 - N8. `getValue` into a buffer smaller than the value: D18 makes the size a precondition.
+  (`getValue(_:size:)` with a size other than the stored size was probed and ended the process:
+  see "Ended the process".)
 - N9. `description(withLocale:)` with an object that holds no locale information (a string, a
   number, a dictionary): D11 names the parameter as locale information; inputs that would
   settle it are `"fr_FR" as NSString` and a `[String: Any]` dictionary with a decimal-separator
@@ -792,12 +805,33 @@ R62).
   conformance is a compile-time fact (K9).
 - N14. The members and conformances listed under "Not in this area".
 
+## Ended the process
+
+Source: the oracle's first run of this area (cycle 44). Each public probe below ended the oracle
+host's process with an uncaught Objective-C exception raised by the call named; the probe was
+removed and the probes named beside the case bound it (RULEBOOK R64).
+
+- `getValue(_:size:)` on an `NSValue` created with `init(bytes:objCType:)` from an `Int64`
+  0x0102030405060708 with `"q"` (8 bytes), called with size 4 into an 8-byte buffer (probe
+  `v6_getValue_size_smaller`, removed) and with size 16 into a 16-byte buffer (probe
+  `v6_getValue_size_larger`, removed). Precondition: the size passed equals the size of the type
+  the value's encoding names; D18 calls `size` the number of bytes to copy and says nothing of
+  another size, the two recorded cases (one smaller, one larger) both break it, and no golden of
+  this area contradicts it, since every golden that calls `getValue(_:size:)` passes the stored
+  size (V1, V3, V9, P10). Bounded by `v6_getValue_size_equal_int64` (the same value and a
+  16-byte buffer, with size 8) and `v6_getValue_size_equal_int32` (a 4-byte value with size 4
+  into an 8-byte buffer), which also show what the buffer beyond `size` holds afterwards.
+
 ## Probes
 
-523 probes: 413 public and 110 holdout (21.0%). The oracle has not run them yet.
+491 probes: 386 public and 105 holdout (21.4%). Of the probes first written, those that call a
+labelled initializer did not build in the oracle's first run (K3) and were removed: in the
+public set the 13 `compile_init_<label>`, the 13 `t3_labelled_*`, and
+`c1_compare_labelled_and_init_value`, and in the holdout the probes that called them. The two
+`v6_` probes of "Ended the process" were replaced by two others.
 
 - Compile probes (PROMPT.md §7.5 item 2; `api-docs` names each under `compileProbe`): one per
-  entry of the area, 93 in all, named `compile_<member>`, `compile_nsvalue_<member>`,
+  entry of the area except the 13 labelled initializers (K3), 80 in all, named `compile_<member>`, `compile_nsvalue_<member>`,
   `compile_conforms_<protocol>`, `compile_nsvalue_conforms_<protocol>`, and
   `compile_<type>_init_<form>` for the initializers of `Int`, `Double`, and `Bool`. An
   initializer or method is bound to a constant of its function type, which picks the overload
@@ -808,15 +842,14 @@ R62).
   `c9_`, `b6_`, `v11_`, `p10_`, `x3_`, ...), and every item of "Unspecified" has at least one
   public probe with the inputs the item names (R59). Where an item names several inputs that
   are one behavior they share a probe, each under its own key; inputs that are separate cases
-  (each `init(value:)` of T1, each labelled initializer of T3, each double of S3) have a probe
-  each. Five items of K are answered by the probes of other items, whose build is the answer:
-  K3 by `compile_init_<label>` and the `t3_` probes (each assigns its labelled initializer to a
-  constant of type `NSNumber`), K4 by the `t4_` probes, K5 by the `b1_` to `b5_` probes, K6 by
+  (each `init(value:)` of T1, each double of S3) have a probe each. K3 is answered by the
+  oracle's build diagnostics and T3 has no probe (see K3). Four items of K are answered by the
+  probes of other items, whose build is the answer: K4 by the `t4_` probes, K5 by the `b1_` to `b5_` probes, K6 by
   the `compile_<type>_init_*` and the `b6_` to `b8_` probes, K9 by `compile_conforms_<protocol>`
   and `compile_nsvalue_conforms_<protocol>`.
-- The items marked "may end the process" have their own probes: `v6_getValue_size_smaller`,
-  `v6_getValue_size_larger`, `v11_value_of_int64_from_int32`, `v11_value_of_int8_from_int32`,
-  and `v11_value_of_number_int32`; each records `objCType` before the call.
+- The items marked "may end the process" have their own probes: `v11_value_of_int64_from_int32`, `v11_value_of_int8_from_int32`,
+  and `v11_value_of_number_int32`; each records `objCType` before the call. The two of V6 ended
+  the process and were replaced (see "Ended the process").
 - Means of observation as applied: every number passed to `init(value:)` has its Swift type
   written out (`Double(3.99)` for the `3.99` of A5), except in K1, which asks about untyped
   literals; V9 takes the size of the C type from the `objCType` code by [Enc] (`l` and `L` as
