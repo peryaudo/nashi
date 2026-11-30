@@ -2446,8 +2446,11 @@ Documented statements the simulator contradicts (RULEBOOK R2):
   `conformance/regressions/Combine/s13894.json` (`first()`, no initial demand, an element,
   `cancel()`, `request(.max(1))`: the element and the end) and
   `conformance/regressions/Combine/s10004.json` (`first(where:)`, no initial demand, the end of the
-  upstream, `cancel()`, `request(.max(2))`: the end). The operator has ended by then, so the
-  cancel passes nothing upstream, as a cancel after the delivery does.
+  upstream, `cancel()`, `request(.max(2))`: the end). These are the only observations of it: the
+  cases log what the subscriber receives and nothing of what the upstream is handed, and no public
+  probe has this sequence. In `first_cancel_twice`, which the "Unspecified" item on a request after
+  `cancel()` names, the subscriber asks for everything at once, so the result is delivered before
+  the first `cancel()` and nothing waits. What is not observed is under "Not probed".
 - A closure runs outside any lock with the state as it stood when its element arrived: an element
   sent from inside the closure is handled first, and when both match the outer element then
   replaces it for `last(where:)` (`last_where_closure_sends_element`); a result decided while the upstream finished
@@ -2752,11 +2755,21 @@ of the run carried no fatal-error line, none is described.
   upstream runs (no public API shows it).
 - A `cancel()` between the result and the first request for `tryFirst(where:)`, `last()`,
   `last(where:)`, and `tryLast(where:)`, for `first(where:)` after an element that matched, and
-  for `first()` after an upstream that ended without an element. The six operators share one
-  subscription, which treats all of them as the two cases the simulator recorded
-  (`conformance/regressions/Combine/s13894.json`, `s10004.json`): the result is published at the
-  first request. Inputs that would settle it: `<operator>_end_without_demand` with `cancel()` on
-  the subscriber's subscription before the request, with and without a matching element.
+  for `first()` after an upstream that ended without an element. No source decides these forms.
+  The two recorded cases (`conformance/regressions/Combine/s13894.json`, `s10004.json`) cover an
+  element held by `first()` and a bare end held by `first(where:)`; the implementation gives the
+  other forms the same answer, the result published at the first request, because that is the
+  only recorded answer to a `cancel()` that finds a result waiting and no observation tells the
+  forms apart. The `last` forms differ from the recorded cases in holding an element together
+  with the end of an upstream that ended by itself. Inputs that would settle it:
+  `<operator>_end_without_demand` with `cancel()` on the subscriber's subscription before the
+  request, with and without a matching element.
+- What the upstream is handed by a `cancel()` that finds a result waiting. In both recorded cases
+  the upstream has ended or `first()` has cancelled it before that `cancel()`, and the
+  implementation passes it nothing more, as it does for a `cancel()` after the delivery
+  (`first_request_after_result`). Inputs that would settle it: `first_where_end_without_demand`
+  and `first_end_without_demand` with an element, each with `cancel()` on the subscriber's
+  subscription before the request, recording the events of the upstream's subscription.
 - Delivery from more than one thread at a time. Inputs that would settle it: none that a probe of
   one second can make deterministic.
 - `!=` of the six `Equatable` types beyond the `_equal_same` and `_equal_different_*` probes, and
