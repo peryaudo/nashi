@@ -9,10 +9,11 @@ const FABLE = 'claude-fable-5-2'
 const OPUS = 'claude-opus-5-5'
 const ROLES = {
   helper: { model: OPUS, agentType: 'nashi-helper' },
-  helperCritical: { model: FABLE, agentType: 'nashi-helper-critical' },
+  helperCritical: { model: OPUS, agentType: 'nashi-helper-critical' },
   spec: { model: FABLE, agentType: 'nashi-spec-author' },
 }
-// Every role on a critical path runs on Fable (PROMPT.md 4.4.1).
+// On a critical path the roles that write and judge run on Fable (PROMPT.md 4.4.1); the helper, which
+// only runs commands and relays what they print, runs on Opus there too (PROMPT_AMENDMENTS item 29).
 const helperFor = critical => (critical ? ROLES.helperCritical : ROLES.helper)
 // No unit has more than one reviewer (PROMPT_AMENDMENTS item 23).
 const REVIEWERS = 1
