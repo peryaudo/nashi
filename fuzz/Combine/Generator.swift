@@ -7,8 +7,9 @@
 // fuzz/Combine/README.md states the operations and what "valid" and "boundary" hold.
 //
 // Exclusion rules. An input that ends the simulator's process is not generated (§7.7); each rule
-// names where the precondition is recorded. `breaksRule` decides X4 and X6 to X11 for a whole
-// case; the others hold by the numbers a case is made of.
+// names where the precondition is recorded. `breaksRule` decides X4 and X6 to X14 for a whole
+// case; the others hold by the numbers a case is made of. X14 keeps out an input whose runs in
+// the simulator did not record the same, which no record can be compared with.
 //   X1  no demand below zero, as an initial demand, a returned demand, or a request
 //       (docs/spec/Combine/Protocols.md: `Subscribers.Demand.max(_:)` with a negative count).
 //   X2  no count below zero for prefix, dropFirst, outputAt, collect, or buffer
@@ -32,6 +33,24 @@
 //   X11 no replaceEmpty before replaceError or catch under a limited demand: it hands on
 //       elements that were not asked for (docs/spec/Combine/Filtering.md and ErrorHandling.md,
 //       an element without demand; README.md, "An element without demand").
+//   X12 no tryMap before a buffer that asks by request and has an operator after it, over a
+//       CurrentValueSubject. Observed (README.md, "A failure before the subscription"): in
+//       s14256 the tryMap threw for the subject's value while the buffer was being subscribed,
+//       and the host ended in the removeDuplicates after the buffer, saying that a completion
+//       had come before the subscription; in s8200, where such a buffer stands last, the
+//       subscriber of the case got the failure before its subscription and the case ran to its
+//       end; a buffer that keeps itself full handed the subscription on first (s949, s37339).
+//   X13 no retry directly after a replaceEmpty, or with one operator between them, under a
+//       demand that runs out: an initial demand of zero, or a limited one with a returned
+//       demand of zero. Observed (README.md, "An element without demand"): s33950, s36602, and
+//       s36728, each with a returned demand of zero, ended the host at an element sent after
+//       the demand was used up, which replaceEmpty handed on and retry had no demand for
+//       (ErrorHandling.md); 19 cases with these operators whose demand does not run out ran to
+//       their end.
+//   X14 no flatMap without a count and with two values or more directly after a replaceEmpty,
+//       under a demand that runs out. Observed (README.md, "Runs that did not record the
+//       same"): the three runs of s25786 in the simulator did not record the same; its flatMap
+//       held values of three publishers that the demand of one had not covered.
 import Foundation
 import ProbeKit
 
@@ -208,18 +227,19 @@ private enum CombineFuzzGenerator {
     }
 
     static func validCase(_ random: inout CombineFuzzRandom) -> [Op] {
-        var ops: [Op] = []
+        var source: [Op] = []
         if random.chance(15) {
-            ops.append(["op": "source", "kind": "current", "value": random.between(-3, 9)])
+            source.append(["op": "source", "kind": "current", "value": random.between(-3, 9)])
         }
         var sides = 0
         let chain = (0..<random.between(0, 4)).map { _ in validOperator(&random, side: &sides) }
+        var ops = breaksRule(source + chain) ? [] : source  // X12
         if random.chance(40) {
             var demand: Op = ["op": "demand", "each": random.between(0, 2)]
             if random.chance(70) {
                 demand["initial"] = random.between(1, 4)
             }
-            if !breaksRule(chain + [demand]) {  // X11
+            if !breaksRule(chain + [demand]) {  // X11, X13, X14
                 ops.append(demand)
             }
         }
@@ -320,7 +340,19 @@ private enum CombineFuzzGenerator {
         return true
     }
 
-    /// X4 and X6 to X11.
+    /// Whether the buffer asks its upstream by request, which it does when the case does not say.
+    static func asksByRequest(_ op: Op) -> Bool {
+        name(op) == "buffer" && (op["prefetch"] as? String ?? "byRequest") == "byRequest"
+    }
+
+    /// Whether the subscriber's demand runs out: it asks for nothing when it is attached, or
+    /// for a number of elements and for no more as it gets them.
+    static func demandRunsOut(_ ops: [Op]) -> Bool {
+        guard let demand = ops.first(where: { kind($0) == "demand" }), let initial = demand["initial"] as? Int else { return false }
+        return initial == 0 || (demand["each"] as? Int ?? 0) == 0
+    }
+
+    /// X4 and X6 to X14.
     static func breaksRule(_ ops: [Op]) -> Bool {
         let chain = ops.filter { kind($0) == "operator" }
         var attached = !ops.contains { kind($0) == "subscribe" }
@@ -358,6 +390,22 @@ private enum CombineFuzzGenerator {
         if ops.contains(where: { kind($0) == "demand" }), let replacing = chain.firstIndex(where: { name($0) == "replaceEmpty" }),
            chain[replacing...].contains(where: { ["replaceError", "catch"].contains(name($0)) }) {
             return true  // X11
+        }
+        if ops.first(where: { kind($0) == "source" })?["kind"] as? String == "current",
+           let throwing = chain.firstIndex(where: { name($0) == "tryMap" }),
+           chain.indices.dropLast().contains(where: { $0 > throwing && asksByRequest(chain[$0]) }) {
+            return true  // X12
+        }
+        if demandRunsOut(ops) {
+            for (index, op) in chain.enumerated() where name(op) == "replaceEmpty" {
+                let next = chain[(index + 1)...]
+                if next.prefix(2).contains(where: { name($0) == "retry" }) {
+                    return true  // X13
+                }
+                if let flat = next.first, name(flat) == "flatMap", count(flat) == nil, (flat["values"] as? [Int] ?? []).count >= 2 {
+                    return true  // X14
+                }
+            }
         }
         for (index, op) in chain.enumerated() where count(op) == 0 && zeroEnds(chain[..<index], cancelled: false) {
             if name(op) == "flatMap" || (name(op) == "buffer" && op["prefetch"] as? String == "keepFull") {

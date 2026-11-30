@@ -222,12 +222,124 @@ for _name, _flags in ZERO_BY_OPERATOR.items():
     _forms = (("live", [_one, send(2), request(0), send(4)]), ("cancel", [_one, send(2), CANCEL, request(0)]),
               ("finish", [_one, send(2), FINISH, request(0)]), ("overbuf", [_KEEP, _one, send(2), request(0), send(4)]))
     OBSERVED += [("%s_%s" % (form, _name), flag == "X", ops) for (form, ops), flag in zip(_forms, _flags) if flag != "-"]
+# Cases of the fuzz runs of the seeds 0 to 39999 (README.md, "A failure before the subscription"),
+# "r_s<seed>" being what the generator with the rules up to X11 made of the seed: the four that
+# ended the simulator's host, the one whose three runs did not record the same (r_s25786, marked
+# as they are: no record of it can be compared), and the cases around them that ran to their end
+# and recorded the same on both sides.
+FUZZ_RUNS = [
+    ("r_s949", False, [event("source", kind="current", value=4), op("tryMap", code=1, pred="even"), op("buffer", count=2, prefetch="keepFull",
+                       whenFull="dropOldest"), op("flatMap", count=0, values=[8, 1, -3]), op("contains", k=4), send(1), event("fail", code=9),
+                       send(13), event("fail", code=9)]),
+    ("r_s3280", False, [event("demand", each=2, initial=3), op("min"), op("removeDuplicates"), op("replaceEmpty", k=1), op("retry", count=1),
+                        request(2), send(11), send(8), send(1), send(11), event("fail", code=1), CANCEL]),
+    ("r_s3633", False, [event("demand", each=1, initial=2), op("replaceEmpty", k=-2), op("flatMap", count=2, values=[0, 9, 9]), request(1),
+                        request(2), send(0), send(8), request(), send(11), send(20), request(1), send(8)]),
+    ("r_s4604", False, [event("source", kind="current", value=9), event("demand", each=1, initial=1), op("replaceError", k=0), op("replaceEmpty",
+                        k=0), op("retry", count=1), op("buffer", count=2, prefetch="keepFull", whenFull="dropNewest"), op("flatMap", count=0,
+                        values=[2]), send(10), CANCEL, send(2), FINISH]),
+    ("r_s6481", False, [event("source", kind="current", value=2), event("demand", each=1, initial=3), op("scan", k=-2), op("replaceEmpty", k=5),
+                        op("prefixWhile", pred="even"), op("retry", count=1), send(15), send(16)]),
+    ("r_s8200", False, [event("source", kind="current", value=-3), op("tryMap", code=3, k=-1, pred="lt"), op("prefix", count=2), op("buffer",
+                        count=2, prefetch="byRequest", whenFull="dropNewest"), send(-4), send(15), request(2), send(-1), send(16), send(0),
+                        request(2), event("fail", code=3)]),
+    ("r_s8420", False, [event("demand", each=2, initial=3), op("replaceEmpty", k=2), op("retry", count=2), op("replaceEmpty", k=-3), request(3),
+                        send(7), request(2), send(5), send(-3), send(10), FINISH]),
+    ("r_s10245", False, [event("demand", each=1, initial=3), op("replaceEmpty", k=1), op("scale", k=3), op("retry", count=2), FINISH, send(12),
+                         send(9), send(11), send(-2), send(19), send(14)]),
+    ("r_s11605", False, [event("demand", each=1, initial=3), op("first"), op("replaceEmpty", k=4), op("retry", count=1), send(0), send(8), send(11),
+                         send(7), send(16), send(7), send(12)]),
+    ("r_s11714", False, [event("demand", each=1, initial=0), op("replaceEmpty", k=2), op("compactMap", k=5, pred="lt"), op("retry", count=2),
+                         request(2), send(10), send(-2), send(11), send(18), send(4), send(20), send(8), send(20), FINISH, CANCEL]),
+    ("r_s11740", False, [event("source", kind="current", value=1), event("demand", each=2, initial=3), op("contains", k=3), op("merge", side=1),
+                         op("replaceEmpty", k=2), op("flatMap", count=2, values=[6, 6]), send(18, 1), request(), send(10), event("finish", to=1),
+                         event("fail", code=3), send(9), send(-2)]),
+    ("r_s13925", False, [event("demand", each=1, initial=3), op("replaceEmpty", k=-1), op("retry", count=1), op("buffer", count=2,
+                         prefetch="byRequest", whenFull="dropNewest"), FINISH, send(-2), send(3), send(-4), send(16)]),
+    ("r_s14256", True, [event("source", kind="current", value=6), event("demand", each=0, initial=4), op("tryMap", code=1, pred="even"), op("buffer",
+                         count=2, prefetch="byRequest", whenFull="dropOldest"), op("removeDuplicates"), op("filter", k=5, pred="lt"), request(2),
+                         send(10), FINISH, send(15), send(6)]),
+    ("r_s15234", False, [event("demand", each=0, initial=3), op("count"), op("replaceEmpty", k=5), op("retry", count=2), op("dropFirst",
+                         count=9223372036854775807), send(9223372036854775807), FINISH, send(17)]),
+    ("r_s15838", False, [event("demand", each=1, initial=4), op("replaceEmpty", k=5), op("flatMap", values=[-1, 9]), op("dropFirst", count=3),
+                         op("reduce", k=3), send(13), event("fail", code=1)]),
+    ("r_s16126", False, [event("demand", each=2, initial=4), op("replaceEmpty", k=0), op("retry", count=2), op("prepend", values=[2, -3, 8]),
+                         send(7), send(-2), FINISH, send(15), send(13), send(19), send(-2), send(20), CANCEL]),
+    ("r_s16484", False, [event("source", kind="current", value=5), event("demand", each=1, initial=4), op("replaceEmpty", k=-2), op("retry",
+                         count=1), op("outputAt", count=1), op("max"), op("scan", k=9223372036854775807), send(9), send(7), request(2), request(3),
+                         send(-4), send(-2), send(18), FINISH]),
+    ("r_s17734", False, [event("source", kind="current", value=8), event("demand", each=2, initial=1), op("lastWhere", pred="even"), op("tryMap",
+                         code=1, k=4, pred="lt"), op("max"), op("buffer", count=1, prefetch="byRequest", whenFull="dropNewest"), op("flatMap",
+                         count=0, values=[2]), send(-4), FINISH, send(-2), send(0), send(16), send(15), send(4611686018427387904), request(2),
+                         CANCEL]),
+    ("r_s18740", False, [event("demand", each=1, initial=4), op("replaceEmpty", k=3), op("flatMap", values=[8]), op("retry", count=1),
+                         op("allSatisfy", k=4, pred="lt"), send(17), send(1), send(16), send(2), send(0), send(-2), request(), send(-1), send(8),
+                         CANCEL]),
+    ("r_s19909", False, [event("source", kind="current", value=-3), op("tryMap", code=1, k=0, pred="lt"), op("replaceError", k=-2), op("prepend",
+                         values=[]), op("buffer", count=2, prefetch="byRequest", whenFull="dropNewest"), op("collect", count=0), FINISH, request(3),
+                         send(12), send(13), send(3)]),
+    ("r_s20517", False, [event("demand", each=0, initial=4), op("replaceEmpty", k=-2), op("retry", count=2), op("min"), request(2), send(3),
+                         send(10), send(17), send(10), request(1), send(5), send(-2), send(-3), send(-5)]),
+    ("r_s20836", False, [event("demand", each=1, initial=3), op("replaceEmpty", k=-1), op("retry", count=2), request(2), request(2), request(3),
+                         FINISH, request(1), send(1), send(20), request(3)]),
+    ("r_s21290", False, [event("demand", each=0, initial=4), op("map", k=-1), op("flatMap", values=[-1, -3]), send(7), send(19), send(14), send(19),
+                         send(8), request(1), request(), send(-5), FINISH]),
+    ("r_s23236", False, [event("source", kind="current", value=3), op("tryMap", code=3, pred="even"), op("filter", k=2, pred="lt"), op("outputAt",
+                         count=3), op("buffer", count=1, prefetch="byRequest", whenFull="dropOldest"), send(5), send(13), send(13), send(14),
+                         send(18), send(4), send(-3), FINISH, send(5), send(12), send(17)]),
+    ("r_s23495", False, [event("demand", each=1, initial=3), op("replaceEmpty", k=3), op("retry", count=1), send(18), send(13), send(-3), send(12),
+                         request(1), send(12)]),
+    ("r_s23780", False, [event("source", kind="current", value=-2), event("demand", each=2, initial=2), op("replaceEmpty", k=0), op("collect",
+                         count=3), op("prepend", values=[4, 6]), op("retry", count=2), send(14), send(3), send(13), FINISH, send(-2), send(8),
+                         send(20), send(11), send(14), send(10), send(18)]),
+    ("r_s25540", False, [event("demand", each=0, initial=4), op("replaceEmpty", k=4), op("allSatisfy", k=6, pred="lt"), op("map", k=4), op("retry",
+                         count=2), send(-5), send(-2), send(-5), send(3), send(6), send(2), send(4), request(), event("fail", code=1)]),
+    ("r_s25786", True, [event("demand", each=0, initial=1), op("replaceEmpty", k=5), op("flatMap", values=[-2, 0, 8]), op("scale", k=1), send(4),
+                         send(13), send(-3), request(), event("fail", code=3), send(19), send(-4)]),
+    ("r_s27546", False, [event("source", kind="current", value=9), event("demand", each=1, initial=1), op("replaceEmpty", k=-2), op("scan", k=2),
+                         op("retry", count=2), send(8), send(5), send(-2), FINISH, send(-1), send(-1)]),
+    ("r_s29682", False, [event("demand", each=1, initial=4), op("dropWhile", pred="even"), op("replaceEmpty", k=-1), op("retry", count=0),
+                         request(3), send(8), send(0), send(-3)]),
+    ("r_s30554", False, [event("demand", each=0, initial=0), op("merge", side=1), op("replaceEmpty", k=2), op("retry", count=2), op("buffer",
+                         count=1, prefetch="keepFull", whenFull="dropOldest"), op("buffer", count=0, prefetch="keepFull", whenFull="dropNewest"),
+                         CANCEL, event("fail", code=1), event("finish", to=1), send(3), send(16)]),
+    ("r_s30826", False, [event("demand", each=0, initial=1), op("flatMap", values=[8, -1, 0]), op("scale", k=1), op("flatMap", count=1, values=[-3]),
+                         send(4), send(4), send(20), request(2), request(1), send(-2), send(6), send(20), send(18), send(-4), event("fail", code=3)]),
+    ("r_s31880", False, [event("demand", each=1, initial=4), op("replaceEmpty", k=0), op("retry", count=0), op("replaceEmpty", k=-2), op("dropFirst",
+                         count=3), send(7), send(5), request(1), send(18), send(20), send(-1), send(-2), send(20)]),
+    ("r_s32352", False, [event("demand", each=1), op("replaceEmpty", k=-3), op("retry", count=1), request(3), send(4), send(20), send(6), send(17),
+                         send(1), event("fail", code=3)]),
+    ("r_s32464", False, [event("demand", each=1, initial=3), op("replaceEmpty", k=3), op("flatMap", count=9223372036854775807, values=[7]),
+                         op("retry", count=1), op("append", values=[2, -3]), request(2), send(9), send(12), SUBSCRIBE, send(15), send(1), send(1),
+                         send(9), send(8), send(4), FINISH]),
+    ("r_s33078", False, [event("demand", each=1, initial=3), op("replaceEmpty", k=-2), op("scale", k=1), op("retry", count=2), op("dropFirst",
+                         count=2), request(), send(20), send(9), send(-3), send(19), FINISH, send(2), send(12), send(12), CANCEL]),
+    ("r_s33950", True, [event("demand", each=0, initial=3), op("replaceEmpty", k=-2), op("prepend", values=[0, 8, 8]), op("retry", count=1),
+                         op("dropWhile", k=0, pred="lt"), send(7), send(3), send(8), request(2), request(), send(6)]),
+    ("r_s35302", False, [event("demand", each=1, initial=1), op("count"), op("replaceEmpty", k=-2), op("min"), op("retry", count=2), send(11),
+                         event("fail", code=3)]),
+    ("r_s35718", False, [event("demand", each=1), op("dropWhile", k=4, pred="lt"), op("replaceEmpty", k=-2), op("retry", count=2), op("map", k=2),
+                         send(15), send(-2), send(-1), send(11), FINISH, send(14), send(3), request(3)]),
+    ("r_s36602", True, [event("demand", each=0, initial=1), op("replaceEmpty", k=0), op("retry", count=1), op("scan", k=0), send(11), send(13),
+                         event("fail", code=1)]),
+    ("r_s36728", True, [event("demand", each=0, initial=4), op("replaceEmpty", k=5), op("retry", count=2), op("retry", count=0), op("tryMap", code=1,
+                         k=-2, pred="lt"), send(4), send(6), send(6), send(4), send(15), request(3), send(11), FINISH]),
+    ("r_s37339", False, [event("source", kind="current", value=-3), op("tryMap", code=1, k=-2, pred="lt"), op("dropFirst", count=0), op("buffer",
+                         count=1, prefetch="keepFull", whenFull="dropOldest"), send(7), request(2), send(10), request(3), send(7), request(0),
+                         send(9), FINISH, send(4)]),
+    ("r_s39284", False, [event("demand", each=2, initial=2), op("replaceEmpty", k=5), op("replaceEmpty", k=0), op("retry", count=0), op("buffer",
+                         count=1, prefetch="keepFull", whenFull="dropOldest"), send(12), send(6), send(1), send(16), send(-3), send(-4), request(3),
+                         request(0), request(2)]),
+]
+OBSERVED += FUZZ_RUNS
 # The cases above that ran to their end and that the rules keep out all the same: the generator
-# cannot tell from a case that the subscriber has got its completion, nor what an operator after
-# a collect with a count of zero asks it for.
+# cannot tell from a case that the subscriber has got its completion, what an operator after
+# a collect with a count of zero asks it for, whether a tryMap throws for the value of the
+# subject and the failure reaches the buffer, nor whether more is sent than the demand covers.
 KEPT_OUT = {
     "s114", "s959", "s149", "s874", "rz_late_finish", "rz_prefix0_after", "c0_finish_req",
     "finish_tryMap", "finish_prefix", "finish_outputAt", "finish_retry", "finish_append", "finish_prepend",
+    "r_s17734", "r_s19909", "r_s11714", "r_s15234", "r_s20517", "r_s30554",
 }
 
 TASKS = [
@@ -236,6 +348,8 @@ TASKS = [
     {"seeds": (SEEDS - 7, 14)},
     {"batch": {"fuzz": 1, "module": "Combine", "cases": [{"id": name, "ops": ops} for name, ops, _ in FIXED]}},
 ] + [{"batch": {"fuzz": 1, "module": "Combine", "cases": [{"id": "unknown_" + what, "ops": ops}]}, "refused": True} for what, ops in REFUSED]
+# The seeds of FUZZ_RUNS again, each alone: what the generator makes of them now.
+TASKS += [{"seeds": (int(name[3:]), 1)} for name, _, _ in FUZZ_RUNS]
 
 
 def numbers(value):
@@ -342,6 +456,18 @@ def excluded(case):
         found.append("X11: a replaceEmpty before replaceError or catch under a limited demand")
     if any(item["name"] == "buffer" and item.get("count") == 0 and item.get("whenFull") == "dropOldest" for item in chain):
         found.append("X9: a buffer with a count of zero that drops the oldest element")
+    source = next((item for item in ops if item["op"] == "source"), {})
+    demand = next((item for item in ops if item["op"] == "demand"), {})
+    if source.get("kind") == "current" and "tryMap" in names and any(
+            item["name"] == "buffer" and item.get("prefetch", "byRequest") == "byRequest" for item in chain[names.index("tryMap") + 1:-1]):
+        found.append("X12: a tryMap before a buffer that asks by request and has an operator after it, over a CurrentValueSubject")
+    if "initial" in demand and (demand["initial"] == 0 or demand.get("each", 0) == 0):
+        for index, name in enumerate(names):
+            if name == "replaceEmpty" and "retry" in names[index + 1:index + 3]:
+                found.append("X13: a retry at most two operators after a replaceEmpty under a demand that runs out")
+            if name == "replaceEmpty" and names[index + 1:index + 2] == ["flatMap"] and "count" not in chain[index + 1] \
+                    and len(chain[index + 1].get("values", ())) >= 2:
+                found.append("X14: a flatMap without a count and with several values directly after a replaceEmpty under a demand that runs out")
     return found
 
 
@@ -387,13 +513,17 @@ COVERED_VALID = {
 }
 
 
+# The rules that come from what the simulator did with a case.
+RECORDED = ("X4", "X6", "X7", "X8", "X9", "X10", "X11", "X12", "X13", "X14")
+
+
 def rules_against_the_record():
     """What `excluded` says of the cases the simulator has run that differs from what they did."""
     problems = []
     for name, ended, ops in TRIAL + OBSERVED:
-        rules = [rule for rule in excluded({"ops": ops}) if rule.split(":")[0] in ("X4", "X6", "X7", "X8", "X9", "X10", "X11")]
+        rules = [rule for rule in excluded({"ops": ops}) if rule.split(":")[0] in RECORDED]
         if ended and not rules:
-            problems.append("no exclusion rule keeps out %s, which ended the simulator's host" % name)
+            problems.append("no exclusion rule keeps out %s, which ended the simulator's host or did not record the same twice" % name)
         if not ended and bool(rules) != (name in KEPT_OUT):
             problems.append("%s ran to its end in the simulator and %s" % (name, "; ".join(rules) or "is in KEPT_OUT, but no rule keeps it out"))
     return problems
@@ -402,7 +532,7 @@ def rules_against_the_record():
 def verify(answers):
     problems = []
     (first, outcomes), (second, _), (third, _), (fixed, logs) = answers[:4]
-    refusals = answers[4:]
+    refusals, again = answers[4:4 + len(REFUSED)], answers[4 + len(REFUSED):]
     problems += rules_against_the_record()
 
     # The generator: deterministic, a case by its seed alone, one seed in five a boundary case.
@@ -426,6 +556,24 @@ def verify(answers):
             problems.append("the %s case %s holds %s" % (case["class"], case["id"], "; ".join(beyond) or "nothing a valid case does not hold"))
         problems += ["the case %s breaks an exclusion rule: %s" % (case["id"], rule) for rule in excluded(case)]
         seen.update(item["name"] if item["op"] == "operator" else item["op"] for item in case["ops"])
+    # The seeds of the fuzz runs: a case the rules keep out is no longer made, and one that ran to
+    # its end and that no rule keeps out still is, so that a rule keeps out no more than it says.
+    # (A seed whose case a later change of the generator replaces leaves FUZZ_RUNS with that change.)
+    if len(again) != len(FUZZ_RUNS):
+        problems.append("%d of the %d seeds of the fuzz runs were generated again" % (len(again), len(FUZZ_RUNS)))
+    for (name, _, recorded), (batch, _) in zip(FUZZ_RUNS, again):
+        seed = int(name[3:])
+        cases = batch.get("cases") if isinstance(batch, dict) else None
+        if not isinstance(cases, list) or len(cases) != 1 or cases[0].get("id") != "s%d" % seed or not isinstance(cases[0].get("ops"), list):
+            problems.append("the generator gave no case s%d for the seed alone" % seed)
+            continue
+        case = cases[0]
+        kept_out = [rule for rule in excluded({"ops": recorded}) if rule.split(":")[0] in RECORDED]
+        if not kept_out and case["ops"] != recorded:
+            problems.append("the generator no longer makes the case %s, which ran to its end in the simulator and which no rule keeps out" % case["id"])
+        problems += ["the case %s breaks an exclusion rule: %s" % (case["id"], rule) for rule in excluded(case)]
+        if (case.get("class") == "boundary") != bool(beyond_valid(case)) or case.get("class") != ("boundary" if seed % 5 == 4 else "valid"):
+            problems.append("the case %s of the class %r holds %s" % (case["id"], case.get("class"), "; ".join(beyond_valid(case)) or "nothing a valid case does not hold"))
     if boundary * 5 != SEEDS:
         problems.append("%d of %d cases are boundary cases, not one in five" % (boundary, SEEDS))
     generated = [case["ops"] for case in first["cases"] if isinstance(case.get("ops"), list)]

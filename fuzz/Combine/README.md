@@ -94,7 +94,8 @@ exclusion rule, the next of the list is taken.
 An input that ends the simulator's process is not generated (§7.7). The rules are listed at the
 head of `Generator.swift`, each with the place that records the precondition; `check.py` holds
 every generated case to them. A fuzz run reports further such inputs as `simulator_crashes`, and
-each becomes a rule there.
+each becomes a rule there. So does an input it reports as `unstable`, whose three runs in the
+simulator did not record the same: no record of it can be compared (X14).
 
 ## A demand of zero
 
@@ -191,6 +192,83 @@ The rule keeps out the chains where another operator stands between the two, whi
 observed, and the cases whose demand is never used up. Whether another operator hands on
 elements that were not asked for is not known; a fuzz run reports it.
 
+`retry` is a third operator that ends the process on such an element. Three cases of the runs of
+the seeds 0 to 39999 (below) ended the simulator's host, and the trap of `retry` on Linux names
+the element as one the subscriber had not requested (`docs/spec/Combine/ErrorHandling.md`):
+
+| Case | Demand | Operators | What was sent |
+|---|---|---|---|
+| s36602 | 1, returning 0 | `replaceEmpty`, `retry`, `scan` | two elements, then a failure |
+| s36728 | 4, returning 0 | `replaceEmpty`, `retry`, `retry`, `tryMap` | five elements, then a request |
+| s33950 | 3, returning 0 | `replaceEmpty`, `prepend` of three values, `retry`, `dropWhile` | the three values used the demand up; then an element |
+
+- X13. No `retry` directly after a `replaceEmpty`, or with one operator between the two, under a
+  demand that runs out: a `demand` whose `initial` is 0, or whose `initial` is there and whose
+  `each` is 0 or absent. A valid case whose operators are such is given no `demand`, as
+  under X11 and X14.
+
+Nineteen cases of those runs with these operators and a demand that does not run out (an
+`initial` of 1 or more with an `each` of 1 or more) ran to their end, as did those without an
+`initial` (s32352, s35718) and those with two operators or more between the two (s25540, s23780);
+all are generated. The rule keeps out more than what ends the host: the generator does not
+follow the events of a case (s11714, where a request comes first; s30554, which cancels first),
+and it does not know that an operator before `replaceEmpty` keeps the elements back (s15234) or
+that one after `retry` asks for all of them (s20517).
+`check.py` names the four in `KEPT_OUT`.
+
+## A failure before the subscription
+
+The runs of the seeds 0 to 9999 and 10000 to 39999 (cycle 42, the generator with the rules up to
+X11; the second with the interpreter `f37a2645…` and the oracle environment `549b1811…`) had
+four cases that ended the simulator's host and one that was unstable; `check.py` holds them and
+38 cases around them that ran to their end (`FUZZ_RUNS`). Three of the four are X13 above.
+
+The fourth, s14256: a `CurrentValueSubject` with the value 6, `tryMap` that throws for an even
+element, `buffer` of 2 with `byRequest` and `dropOldest`, `removeDuplicates`, `filter`. The host
+ended as the subscriber was attached, in the simulator's own words because a completion was
+received before a subscription. What the runs show of it:
+
+- A `buffer` with `byRequest` asks its upstream for everything while it is being subscribed, the
+  subject answers with its value, `tryMap` throws, and the buffer hands the failure on before it
+  has handed on a subscription: in s8200 (`tryMap` that throws for the subject's value, `prefix`,
+  such a `buffer` with `dropNewest`, as the last operator) the subscriber of the case logged
+  `failure 3` and then `subscription`, in the simulator and on Linux alike.
+- A `buffer` with `keepFull` hands the subscription on first (s949, s37339: `subscription`, then
+  the failure).
+- `removeDuplicates` ends the process on a completion that comes before its subscription. No
+  other operator was observed in that place.
+
+- X12. No `tryMap` before a `buffer` with `byRequest` (or no `prefetch`) that has an operator
+  after it, in a case whose source is `current`. A valid case whose operators are such is given
+  no `source`.
+
+The rule keeps out more than what ends the host: the generator does not know whether `tryMap`
+throws for the value of the subject (s17734, where `lastWhere` stands before it) nor whether the
+failure reaches the buffer (s19909, where `replaceError` stands between); `check.py` names the
+two in `KEPT_OUT`. It keeps out every operator after the buffer and both strategies of the
+buffer, of which `removeDuplicates` and `dropOldest` were observed. Not observed, and generated:
+a failure that reaches such a buffer during the subscription by another way (a subject that had
+failed before the subscriber was attached).
+
+On Linux s14256 logged nothing at all, not the subscription either, and did not trap; that is a
+difference of `removeDuplicates` or `filter` from the simulator which the rule now hides from the
+fuzzer.
+
+## Runs that did not record the same
+
+s25786 of those runs was `unstable`: a demand of 1 returning 0, `replaceEmpty`, `flatMap` without
+a count over three values, `scale`; three elements sent, an unlimited request, a failure, two
+more elements. The three records were not kept. When the request was made, the `flatMap` held
+values of three publishers that the demand had not covered.
+
+- X14. No `flatMap` without a `count` and with two values or more directly after a
+  `replaceEmpty`, under a demand that runs out (as X13).
+
+What of the case makes its runs differ is not known. A `flatMap` that holds values of several
+publishers without a `replaceEmpty` before it recorded the same three times (s21290, s30826), as
+did one after `replaceEmpty` with a `count` (s3633, s11740) or under a demand that does not run
+out (s15838); all are generated, as is a `flatMap` with a huge `count`.
+
 ## The self-check
 
 `check.py` has the generator make the seeds 0 to 999 twice and a range that overlaps them, and
@@ -202,8 +280,11 @@ an event after a cancel, with one after the end of the upstream (and a send, a r
 other of the two among them), with either as the last event, and with neither; and some case
 with two `subscribe` events, with a request of zero, with a `collect`, a `flatMap`, and a `buffer`
 whose count is zero, with a second end of the upstream, and with a second cancel. It requires its
-own statement of the rules X4 and X6 to X11 to keep out every case of the two sections above that
-ended the simulator's host and none of the others but those of `KEPT_OUT`. It has the interpreter
+own statement of the rules X4 and X6 to X14 to keep out every case of the sections above that
+ended the simulator's host or was unstable and none of the others but those of `KEPT_OUT`. It has
+the generator make each seed of `FUZZ_RUNS` again and requires that a case a rule keeps out is no
+longer what the seed gives, and that a case which ran to its end and which no rule keeps out
+still is. It has the interpreter
 run the generated cases and a set of fixed cases whose logs are written out, and requires those
 logs; and it requires the interpreter to refuse each of the six things it does not know.
 
