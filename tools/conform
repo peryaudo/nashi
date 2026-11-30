@@ -85,7 +85,10 @@ code 1. --ratchet and --gate, when they built and ran probes of this tree, run t
 after the probes and require all of them, since no record says which of them have passed: a case
 that fails is a problem of the ratchet and a reason the gate is closed, so a change that makes
 one fail again does not merge. (A test of the judges, for which the runner builds nothing of
-this tree, stands in for the probes' run and gets no case run either.) Cases that could not be run (exit code 2, 3, or 6) are a verdict
+this tree, stands in for the probes' run and gets no case run either.) A module whose
+interpreter does not compile on this tree has every one of its cases FAIL, with the compiler's
+diagnostics, as a probe that does not compile fails. Cases that could not be run for any other
+reason (exit code 2, 3, or 6) are a verdict
 on none of them, and leave a ratchet or a gate that the probes had already failed at exit code 1.
 
 Unless --root or --results says that the results come from somewhere else, every mode first has
@@ -439,14 +442,40 @@ def fuzzer_checks(root):
     return 0
 
 
+NOT_COMPILED = re.compile(r"fuzz/([A-Za-z0-9_]+)/[A-Za-z]+\.swift does not compile:\n")
+
+
+def not_compiled(stop, module=None):
+    """The module whose fuzzer the stop says does not compile (fuzzlinux.FuzzRunner.launch), the
+    one named when one is; None for any other stop."""
+    said = NOT_COMPILED.match(stop.message) if stop.status == runner.FAILED else None
+    return said.group(1) if said and module in (None, said.group(1)) else None
+
+
 def regressions(root, prefix, modules=None):
     """Runs the regression cases under the filter, or those of the modules named when modules
-    are. Returns the entries, or the exit code of a run that judged none."""
+    are. Returns the entries, or the exit code of a run that judged none. A module whose
+    interpreter does not compile on this tree has every case FAIL, as a probe that does not
+    compile fails: that is a verdict on the tree, and the other modules are still judged."""
     try:
         if modules is None:
-            entries = fuzzlinux.judge_regressions(root, prefix)
-        else:
-            entries = [entry for module in sorted(modules) for entry in fuzzlinux.judge_regressions(root, module)]
+            try:
+                return fuzzlinux.judge_regressions(root, prefix)
+            except runner.Stop as stop:
+                if not_compiled(stop) is None:
+                    raise
+            wanted = None if prefix is None else prefix.split("/")[0]
+            modules = [module for module in fuzzlinux.regression_modules(root) if wanted is None or module == wanted]
+        entries = []
+        for module in sorted(modules):
+            try:
+                entries += fuzzlinux.judge_regressions(root, module)
+            except runner.Stop as stop:
+                if not_compiled(stop, module) is None:
+                    raise
+                details = stop.message.splitlines()
+                entries += [{"id": "%s/%s" % (module, name), "result": "FAIL", "details": details[:1] + details[1:][-4:]}
+                            for name in sorted(fuzzlinux.regression_modules(root).get(module, {}))]
     except fuzzlib.Unusable as error:
         print("conform: %s" % one_line(error), file=sys.stderr)
         return 2
