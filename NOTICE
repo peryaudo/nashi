@@ -28,6 +28,35 @@ from Nashi's Apache-2.0 code:
     with the LLVM exceptions (Apache-2.0 WITH LLVM-exception),
     https://llvm.org/LICENSE.txt.
 
+Third-party source kept in this repository and built into libraries of
+its own, beside Nashi's Apache-2.0 code:
+  swift-foundation (ThirdParty/swift-foundation/) and swift-collections
+  (ThirdParty/swift-collections/), Copyright Apple Inc. and the Swift
+  project authors. Apache License, Version 2.0, with the Runtime Library
+  Exception (Apache-2.0 WITH Swift-exception): ThirdParty/swift-foundation/
+  LICENSE.md and ThirdParty/swift-collections/LICENSE.txt. Origin, tag,
+  and commit are in the VERSION file of each directory; the changes made
+  to swift-foundation are recorded in ThirdParty/swift-foundation/README.md.
+  swift-foundation contains derivations of Fabian Fett's Base64.swift
+  (Apache License 2.0), of Daniel Lemire's chromiumbase64 (Copyright
+  2015-2016 Wojciech Mula, Alfred Klomp, Daniel Lemire; BSD-2-Clause) and
+  of Nick Galbreath's base64 (Copyright 2016 Nick Galbreath; MIT); the
+  notices are in ThirdParty/swift-foundation/NOTICE.txt.
+  Two files of swift-foundation, Sources/_FoundationCShims/uuid.c and
+  Sources/_FoundationCShims/include/uuid.h, Copyright 2004 Apple Computer,
+  Inc., keep the license notice of their headers (BSD-3-Clause).
+
+A third-party library that Sources/ObjCRuntime/build-frameworks copies
+from the official Swift toolchain beside the libraries of the Nashi
+target, where a Nashi process loads it; neither source nor library is
+kept in this repository:
+  ICU as swift-foundation-icu builds it (lib_FoundationICU.so of the
+  toolchain of the pinned release), Copyright Unicode, Inc. and others.
+  Unicode License V3 (Unicode-3.0), with the licenses of the components
+  ICU bundles; the text is the LICENSE.md file of
+  https://github.com/swiftlang/swift-foundation-icu at the tag pinned in
+  toolchain/PINS.json.
+
 Third-party libraries that the toolchain build (toolchain/build) builds
 from pinned source and places beside the libraries of the Nashi target,
 where a Nashi process loads them; neither source nor library is kept in

@@ -42,6 +42,14 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 - 2026-11-25 `Combine/Protocols` (cycle 19, open): no probe observes `Subscribers.Demand` below zero and Nashi traps there, against the pages that say `max(0)`; queued (R64).
 
 
+## Foundation on the target (for `M4/probe-stage-on-target`)
+
+- 2026-11-30 `M4/foundation-value-types` (ADR-0041): Nashi's `Foundation` for the target now exports swift-foundation (`Data`, `Date`, `URL`, `URLComponents`, `TimeZone`, `Locale`, `Calendar`, `JSONEncoder`, `JSONDecoder`, the property-list coders, `UUID`, `Decimal`, `IndexPath`, `AttributedString`, the format styles, `FileManager`, `ProcessInfo`) and the C library. Not yet provided, each checked by compiling `import Foundation` and the name for the target:
+  - used by ProbeKit, the probe host or the oracle host core: `RunLoop`, `Timer`, `FileHandle`, `NSNumber`, `NSLock`, `Thread`, `NSNull`, `NSTimeZone`, `NSDictionary`, `JSONSerialization`, `NSStringFromClass`, `Bundle`, and `DispatchTime` (the target has `libdispatch.so` and no module `Dispatch`);
+  - value-type areas of M1 that swift-foundation does not hold (they are in swift-corelibs-foundation): `NumberFormatter`, `DateFormatter`, `ISO8601DateFormatter` and the other `Formatter` classes, `IndexSet`, `Measurement` and the units, `CharacterSet` and the `String` members that take one, `Notification`, `URLResourceValues`;
+  - the other classes of the Objective-C layer (`NSData`, `NSDate`, `NSURL`, `NSError`, `NSValue`, `NSSet`, the mutable classes, coders, predicates, `UserDefaults`, `Process`, `URLSession`), and with them every bridge between a value type and its class (`Data as NSData`).
+- 2026-11-30 the same unit, differences from iOS that the build has: a type of swift-foundation describes itself with its module (`FoundationEssentials.Data`; the Linux baseline does the same); `#Predicate`, `#Expression` and `#bundle` are declared and have no plugin; `URL.homeDirectory` and the current time zone take the branches upstream gives the simulator; ICU is the official toolchain's library, not built from the pinned sources; x86_64 is untried.
+
 ## ObjC runtime (`ThirdParty/objc4`, the ELF port)
 
 - 2026-11-28 `M2/bridge-minimal` (cycle 28, seven open; `harness/review-findings.jsonl`): four members without a documentation page, which stay (PROMPT_AMENDMENTS item 28, ADR-0034); `NSMutableArray`, `NSDictionary`, `NSSet`, `NSEnumerator` are empty classes.

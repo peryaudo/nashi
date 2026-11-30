@@ -1,0 +1,4 @@
+repository: https://github.com/apple/swift-collections
+tag: 1.1.6
+commit: c11818f3cae0780656baa430b49e7f163f08dffd
+tree: 08a797c2bc3f2edc12aa2ee65a2ad87462fa5fa0
