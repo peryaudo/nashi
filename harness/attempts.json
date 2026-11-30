@@ -83,6 +83,14 @@
   "fails": 0,
   "moved": 0
  },
+ "Combine/fuzz-1": {
+  "fails": 0,
+  "moved": 0
+ },
+ "Combine/fuzz-2": {
+  "fails": 0,
+  "moved": 0
+ },
  "Combine/fuzz-exclusions": {
   "fails": 0,
   "moved": 0

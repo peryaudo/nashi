@@ -19,7 +19,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
 ## Combine
 
-- 2026-11-29 `Combine/AsyncValues` (cycles 38 and 39, 9 open; in full in `harness/review-findings.jsonl`): no golden decides an element beyond the demand of the throwing iterator (Nashi traps), a kept failure after a task's cancel (memo C3 to C5, R63).
+- 2026-11-29 `Combine/AsyncValues` (cycles 38 and 39, 9 open): no golden decides an element beyond the demand of the throwing iterator (Nashi traps), a kept failure after a task's cancel (memo C3 to C5, R63).
 - 2026-11-29 `Combine/Sequence` (cycle 41, 6 open): the trap of `Optional.Publisher.output(in:)` from an end of `Int.max - 1` is the edge of the crashed inputs; no golden bounds it from below.
 - 2026-11-29 `Combine/Buffering` (cycle 37, 7 open): no golden decides a completion after a cancel inside `receive(_:)` or a failure inside the buffer's first request; `dropOldest` trap queued (R64).
 - 2026-11-29 `Combine/Debugging` (cycle 36, five open): no golden decides a subscription handed to `handleEvents` or `print` after a completion or a cancel, a completion before any subscription, or the description of `Subscriptions.empty` (Nashi answers "Empty"); the oracle's diagnostic for `HandleEvents.init` without `receiveRequest:` is not on record.
@@ -41,6 +41,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 - 2026-11-26 `Combine/Sink` (cycle 20, open): `request(.none)` on the subscription of `Just` has no golden and Nashi traps there in every state (queued, R64); mirrors, release after the end and a racing `cancel()` are unprobed.
 - 2026-11-25 `Combine/Protocols` (cycle 19, open): no probe observes `Subscribers.Demand` below zero and Nashi traps there, against the pages that say `max(0)`; queued (R64).
 
+
 ## ObjC runtime (`ThirdParty/objc4`, the ELF port)
 
 - 2026-11-28 `M2/bridge-minimal` (cycle 28, seven open; `harness/review-findings.jsonl`): four members without a documentation page, which stay (PROMPT_AMENDMENTS item 28, ADR-0034); `NSMutableArray`, `NSDictionary`, `NSSet`, `NSEnumerator` are empty classes.
@@ -57,7 +58,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
 Left open by PROMPT_AMENDMENTS item 22(d): real, but no judge gives a wrong verdict. Each is in full in `harness/review-findings.jsonl` under its unit.
 
-- `Combine/fuzzer`, `Combine/fuzz-exclusions` (cycles 40 and 41): eleven open.
+- `Combine/fuzzer`, `fuzz-exclusions`, `fuzz-2` (cycles 40 to 42): 24 open; five cases of `fuzz-2` have no golden (queued).
 - 2026-11-28 `tools/api-coverage` (cycle 33, nine open): traps outside `Sources/<Module>/` or inside comments are misread; the fewer-than-three list counts by name, skips types and requirements and never reads the holdout; `--verdicts` and `PASSING.txt` are trusted unchecked; any version counts as current iOS.
 - 2026-11-28 `M3/coverage-audit`: `make check` does not run `tools/tests/test_api_coverage.py`. A step of the Makefile must be entered in `MakeCheck.BY_GROUP` of `harness/tests/test_check_scope.py`, which lay outside the unit; with the line `$(call reached,harness)python3 tools/tests/test_api_coverage.py` alone that test fails 28 times. Queue both lines as one task.
 - 2026-11-28 `M2/build-with-nashi-toolchain` (cycle 32, ADR-0036; eight open, none must-fix): the probes, ProbeKit and the probe host are built with the official toolchain only, so a difference on the Nashi target alone is caught by compilation and the acceptance tests, not by a probe, until `M4/probe-stage-on-target`.
