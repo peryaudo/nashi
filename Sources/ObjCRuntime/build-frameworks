@@ -38,7 +38,10 @@ that reaches toolchain/ by a link shares both with the tree the link leads to):
 swift-collections/Sources as the one module _FoundationCollections, and of swift-foundation/Sources
 the C sources of _FoundationCShims, FoundationEssentials and FoundationInternationalization, each
 from every *.swift file below its directory, with the options upstream's CMake files state for a
-toolchain build and with library evolution. ICU is not built: the headers and the library
+toolchain build and with library evolution, but for the availability macros: upstream gives every
+`FoundationPreview <version>` one OS version, since its builds outside Apple's platforms check no
+availability, and the target checks that of iOS, so each is the iOS version that introduces the
+declarations (FOUNDATION_AVAILABILITY below). ICU is not built: the headers and the library
 (_FoundationICU, built of swift-foundation-icu) are copied from the official toolchain of the
 release toolchain/SWIFT_VERSION names, the one whose swiftc is <official-swiftc>, by default the
 first swiftc on PATH.
@@ -48,7 +51,9 @@ that ThirdParty/, holds one entry, named by a hash of everything the modules are
 below the two Sources directories, the commands, the compilers and the standard library of the
 target, the headers and the library of ICU). A run whose hash is that of the entry copies it; any
 other run removes what the directory holds, builds, and leaves its entry. An entry that lacks a
-file it should hold is built again. Runs that share a cache wait for one another.
+file it should hold is built again. Runs that share a cache wait for one another. <cache> is, as
+<dir> is, a directory of this tool's: one that does not exist yet, holds nothing, or carries the
+marker an earlier run left in it; any other is refused untouched, before anything is built.
 
 Objective-C sources are compiled without automatic reference counting; assembly is written per
 architecture, in files named <what>-<architecture>.S (*-arm64.S on aarch64).
@@ -90,6 +95,7 @@ PINNED = os.path.dirname(os.path.realpath(os.path.join(ROOT, "toolchain")))
 FAILED, USAGE, NO_TOOLCHAIN = 1, 2, 3
 MADE = ("include", "lib", "obj", "toolchain", "flags.json")
 MARKER = ".nashi-frameworks"
+CACHE_MARKER, CACHE_LOCK = ".nashi-value-types", ".lock"
 ASSEMBLY_NAMES = {"aarch64": "arm64"}
 # What an entry of the cache holds besides the files of the two C modules.
 VALUE_TYPE_MODULES = ("_FoundationCollections", "FoundationEssentials", "FoundationInternationalization")
@@ -97,8 +103,12 @@ VALUE_TYPE_LIBRARIES = VALUE_TYPE_MODULES + ("_FoundationICU",)
 ICU_HEADERS, SHIM_HEADERS = "_foundation_unicode", "_FoundationCShims"
 # The options of swift-foundation's CMakeLists.txt files (the top one, Sources/FoundationEssentials
 # and Sources/FoundationInternationalization) for a build on Linux.
-FOUNDATION_PREVIEWS = ("6.0.2", "6.1", "6.2", "6.3", "6.4", "6.4.2")
-FOUNDATION_AVAILABILITY = "macOS 26, iOS 26, tvOS 26, watchOS 26, visionOS 26"
+# Not upstream's: the iOS version that introduces the declarations of each `FoundationPreview`
+# version the sources name. 6.0.2, 6.3 and 6.4 are what developer.apple.com states for
+# Calendar.RecurrenceRule.End.occurrences, UUID.random(using:) and ProgressManager; 6.2 is the
+# release of Swift 6.2 in utils/availability-macros.def of swiftlang/swift; 6.4.2 is in no
+# released iOS (the same file writes such a version as 9999).
+FOUNDATION_AVAILABILITY = (("6.0.2", "iOS 18.2"), ("6.2", "iOS 26.0"), ("6.3", "iOS 26.4"), ("6.4", "iOS 27.0"), ("6.4.2", "iOS 9999"))
 FOUNDATION_FEATURES = {
     "FoundationEssentials": ("VariadicGenerics", "Lifetimes", "AddressableTypes", "BuiltinModule", "AccessLevelOnImport", "StrictConcurrency"),
     "FoundationInternationalization": ("AccessLevelOnImport", "Lifetimes", "ImportMacroAliases", "StrictConcurrency"),
@@ -306,11 +316,14 @@ def value_type_steps(third_party, work, swiftc, clang, triple):
     module("_FoundationCollections", [os.path.join(collections, name) for name in tree_files(collections, ".swift")],
            ["-DCOLLECTIONS_SINGLE_MODULE", "-Xfrontend", "-allowable-client", "-Xfrontend", "FoundationEssentials"], [])
     previews = []
-    for version in FOUNDATION_PREVIEWS:
-        previews += ["-Xfrontend", "-enable-experimental-feature", "-Xfrontend", "AvailabilityMacro=FoundationPreview %s:%s" % (version, FOUNDATION_AVAILABILITY)]
+    for version, introduced in FOUNDATION_AVAILABILITY:
+        previews += ["-Xfrontend", "-enable-experimental-feature", "-Xfrontend", "AvailabilityMacro=FoundationPreview %s:%s" % (version, introduced)]
     for name, linked in (("FoundationEssentials", shim_objects + ["-l_FoundationCollections"]),
                          ("FoundationInternationalization", ["-lFoundationEssentials", "-l_FoundationCollections", "-l_FoundationICU"])):
-        options = ["-package-name", "SwiftFoundation", "-Xcc", "-D_GNU_SOURCE", "-Xcc", "-fno-omit-frame-pointer"]
+        # The sources use their own newer declarations without a guard, as a build of the
+        # framework for its own OS may; the declarations keep their versions for the clients.
+        options = ["-package-name", "SwiftFoundation", "-Xcc", "-D_GNU_SOURCE", "-Xcc", "-fno-omit-frame-pointer",
+                   "-Xfrontend", "-disable-availability-checking"]
         for feature in FOUNDATION_FEATURES[name]:
             options += ["-enable-experimental-feature", feature]
         for feature in FOUNDATION_UPCOMING:
@@ -362,6 +375,18 @@ def entry_files(entry):
         return False
 
 
+def own_cache(cache):
+    """Refuse a cache that is not this tool's: anything but a directory (a link to one too), and
+    a directory that holds more than a lock and does not carry the marker."""
+    if not os.path.lexists(cache):
+        return
+    if not stat.S_ISDIR(os.lstat(cache).st_mode):
+        raise Failed("%s is not a directory" % cache)
+    held = set(os.listdir(cache))
+    if held - {CACHE_LOCK} and CACHE_MARKER not in held:
+        raise Failed("%s holds something this tool did not make; name an empty directory as the cache" % cache)
+
+
 def value_types(out, third_party, cache, swiftc, clang, triple, unicode, timeout):
     """Put the modules and the libraries of the value types into `out`/include and `out`/lib,
     from the entry of the cache, which is built first unless it is there."""
@@ -372,13 +397,17 @@ def value_types(out, third_party, cache, swiftc, clang, triple, unicode, timeout
     key = value_types_key(third_party, value_type_steps(third_party, "<work>", "<swiftc>", "<clang>", triple),
                           (swiftc, clang, stdlib), headers, library)
     os.makedirs(cache, exist_ok=True)
-    with open(os.path.join(cache, ".lock"), "w") as lock:
+    own_cache(cache)
+    with open(os.path.join(cache, CACHE_LOCK), "a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        own_cache(cache)
+        with open(os.path.join(cache, CACHE_MARKER), "w") as f:
+            f.write("made by Sources/ObjCRuntime/build-frameworks\n")
         entry = os.path.join(cache, key)
         if not entry_files(entry):
             for name in os.listdir(cache):
                 path = os.path.join(cache, name)
-                if name == ".lock":
+                if name in (CACHE_LOCK, CACHE_MARKER):
                     continue
                 if stat.S_ISDIR(os.lstat(path).st_mode):
                     shutil.rmtree(path)
@@ -418,6 +447,7 @@ def build(out, swiftc, timeout, third_party, cache, official):
         if not (os.path.isfile(tool) and os.access(tool, os.X_OK)):
             raise NoToolchain("%s is not an executable file" % tool)
     unicode = official_unicode(official)
+    own_cache(cache)
     empty(out)
     include, lib, objects = (os.path.join(out, name) for name in ("include", "lib", "obj"))
     os.makedirs(lib)

@@ -55,7 +55,7 @@ final class ValueTypesTests: XCTestCase {
 
     /// The modules are built with library evolution, so a client that deploys to an earlier iOS
     /// version than the one they were built for compiles against them, and the availability of
-    /// swift-foundation's newer declarations is checked as on iOS.
+    /// a declaration that states its iOS version itself is checked as on iOS.
     func testAClientOfAnEarlierDeploymentVersionCompiles() throws {
         let frameworks = try FrameworkBuild.made()
         let pieces = frameworks.flags.triple.split(separator: "-").map(String.init)
@@ -74,6 +74,38 @@ final class ValueTypesTests: XCTestCase {
         let guarded = try frameworks.typeCheck("import Foundation\n_ = Date.now.formatted(.dateTime)\n", name: "value-types-guarded", triple: pieces[0] + "-" + pieces[1] + "-" + pieces[2] + "14.0-" + pieces[3])
         XCTAssertEqual(guarded.status, 1, guarded.everything)
         XCTAssertTrue(guarded.errors.contains("is only available in iOS 15"), guarded.errors)
+    }
+
+    /// A declaration of swift-foundation is introduced with the iOS version that introduces it
+    /// on iOS, not with the one version upstream's build gives them all: below that version a
+    /// client needs a guard, from it on none, at the default version (26.2) as at an earlier one.
+    func testDeclarationsAreIntroducedWithTheirVersionsOfIOS() throws {
+        let frameworks = try FrameworkBuild.made()
+        let pieces = frameworks.flags.triple.split(separator: "-").map(String.init)
+        XCTAssertEqual(pieces.count, 4, frameworks.flags.triple)
+        func triple(_ version: String) -> String { [pieces[0], pieces[1], pieces[2] + version, pieces[3]].joined(separator: "-") }
+        let uses: [(name: String, use: String, introduced: String, before: String?, from: String?)] = [
+            ("occurrences", "_ = Calendar.RecurrenceRule.End.afterOccurrences(3).occurrences", "18.2", triple("18.1"), triple("18.2")),
+            ("date", "_ = Calendar.RecurrenceRule.End.never.date", "18.2", triple("18.1"), triple("18.2")),
+            ("preferred", "_ = Locale.preferredLocales", "26.0", triple("18.6"), nil),
+            ("alphabet", "_ = Data.Base64EncodingOptions.base64URLAlphabet", "26.4", nil, triple("26.4")),
+            ("random", "var generator = SystemRandomNumberGenerator()\n_ = UUID.random(using: &generator)", "26.4", nil, triple("26.4")),
+            ("iana", "_ = String.Encoding.utf8.ianaName", "26.4", nil, triple("26.4")),
+            ("progress", "_ = ProgressManager.self", "27.0", nil, triple("27.0")),
+            ("subprogress", "_ = Subprogress.self", "27.0", triple("26.4"), triple("27.0")),
+        ]
+        for (name, use, introduced, before, from) in uses {
+            // `before: nil` is the default version, 26.2; `from: nil` is the default version too.
+            let refused = try frameworks.typeCheck("import Foundation\n\(use)\n", name: "value-types-before-\(name)", triple: before)
+            XCTAssertEqual(refused.status, 1, "\(name): \(refused.everything)")
+            XCTAssertTrue(refused.errors.contains("is only available in iOS \(introduced) or newer"), "\(name): \(refused.errors)")
+            let accepted = try frameworks.typeCheck("import Foundation\n\(use)\n", name: "value-types-from-\(name)", triple: from)
+            XCTAssertEqual(accepted.status, 0, "\(name): \(accepted.everything)")
+            XCTAssertEqual(accepted.everything, "", name)
+            let guarded = try frameworks.typeCheck("import Foundation\nif #available(iOS \(introduced), *) {\n\(use)\n}\n", name: "value-types-guarded-\(name)", triple: before)
+            XCTAssertEqual(guarded.status, 0, "\(name): \(guarded.everything)")
+            XCTAssertEqual(guarded.everything, "", name)
+        }
     }
 
     /// The sources under ThirdParty/ are those of the commits the toolchain pins.
@@ -157,6 +189,44 @@ final class ValueTypesTests: XCTestCase {
         XCTAssertEqual(fifth, fourth)
         XCTAssertTrue(FileManager.default.fileExists(atPath: fifth.appendingPathComponent("lib/libFoundationInternationalization.so").path))
         XCTAssertEqual(try stand.answer(), "10 20 76\n")
+    }
+
+    /// The cache is emptied only when it is this tool's: a directory that holds something and
+    /// not the marker of an earlier run, a link to a directory, and a file are refused with
+    /// their names, untouched, and nothing is built.
+    func testACacheThatIsNotThisToolsIsRefusedUntouched() throws {
+        let stand = try StandIn(name: "foreign")
+        let manager = FileManager.default
+        let foreign = stand.top.appendingPathComponent("work")
+        try manager.createDirectory(at: foreign.appendingPathComponent("kept"), withIntermediateDirectories: true)
+        try Data("mine".utf8).write(to: foreign.appendingPathComponent("kept/notes"))
+        try Data("mine".utf8).write(to: foreign.appendingPathComponent("file"))
+        let link = stand.top.appendingPathComponent("link")
+        let empty = stand.top.appendingPathComponent("empty")
+        try manager.createDirectory(at: empty, withIntermediateDirectories: true)
+        try manager.createSymbolicLink(at: link, withDestinationURL: empty)
+        for (cache, said) in [(foreign, "work holds something this tool did not make; name an empty directory as the cache"),
+                              (link, "link is not a directory"),
+                              (foreign.appendingPathComponent("file"), "file is not a directory")] {
+            let ended = try execute([buildFrameworks, "--out", stand.out.path, "--third-party", stand.thirdParty.path, "--cache", cache.path])
+            XCTAssertEqual(ended.status, 1, "\(cache.path): \(ended.everything)")
+            XCTAssertTrue(ended.errors.contains(said), "\(cache.path): \(ended.errors)")
+            XCTAssertEqual(ended.output, "")
+            XCTAssertFalse(manager.fileExists(atPath: stand.out.path), cache.path)
+        }
+        XCTAssertEqual(try manager.contentsOfDirectory(atPath: foreign.path).sorted(), ["file", "kept"])
+        XCTAssertEqual(try manager.contentsOfDirectory(atPath: foreign.appendingPathComponent("kept").path), ["notes"])
+        XCTAssertEqual(try Data(contentsOf: foreign.appendingPathComponent("kept/notes")), Data("mine".utf8))
+        XCTAssertEqual(try Data(contentsOf: foreign.appendingPathComponent("file")), Data("mine".utf8))
+        XCTAssertEqual(try manager.contentsOfDirectory(atPath: empty.path), [])
+
+        // An empty directory becomes the cache and carries the marker from then on, so the
+        // next run may empty it of what an earlier one left (testTheKeptBuildFollowsItsSources).
+        let ended = try execute([buildFrameworks, "--out", stand.out.path, "--third-party", stand.thirdParty.path, "--cache", empty.path])
+        XCTAssertEqual(ended.status, 0, ended.everything)
+        XCTAssertEqual(ended.everything, "")
+        XCTAssertTrue(manager.fileExists(atPath: empty.appendingPathComponent(".nashi-value-types").path))
+        XCTAssertEqual(try manager.contentsOfDirectory(atPath: empty.path).filter { !$0.hasPrefix(".") }.count, 1)
     }
 
     /// What is no regular file among the sources, and a module without sources, fail the build
@@ -247,12 +317,12 @@ private final class StandIn {
         try execute([buildFrameworks, "--out", out.path, "--third-party", thirdParty.path, "--cache", cache.path] + more)
     }
 
-    /// The entries of the cache: everything it holds but its lock.
+    /// The entries of the cache: everything it holds but its lock and its marker.
     func entries() throws -> [String] {
         guard FileManager.default.fileExists(atPath: cache.path) else {
             return []
         }
-        return try FileManager.default.contentsOfDirectory(atPath: cache.path).filter { $0 != ".lock" }.sorted()
+        return try FileManager.default.contentsOfDirectory(atPath: cache.path).filter { $0 != ".lock" && $0 != ".nashi-value-types" }.sorted()
     }
 
     /// Runs the build, which must succeed without a word and leave exactly one entry: that entry.
