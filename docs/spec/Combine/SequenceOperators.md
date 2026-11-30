@@ -2439,7 +2439,15 @@ Documented statements the simulator contradicts (RULEBOOK R2):
 - An element or a completion before the subscription is ignored and the subscription handed over
   later is used (`first_value_before_subscription`, `first_completion_before_subscription`); a
   second subscription is cancelled (`first_second_subscription`); nothing passes after the end or
-  `cancel()` (`first_after_completion`, `first_cancel`, `first_request_after_result`).
+  a `cancel()` made while the upstream runs (`first_after_completion`, `first_cancel`,
+  `first_request_after_result`).
+- A `cancel()` made while a result waits for the first request does not withdraw it: that request
+  still publishes it. The simulator recorded it for the fuzzer's regression cases
+  `conformance/regressions/Combine/s13894.json` (`first()`, no initial demand, an element,
+  `cancel()`, `request(.max(1))`: the element and the end) and
+  `conformance/regressions/Combine/s10004.json` (`first(where:)`, no initial demand, the end of the
+  upstream, `cancel()`, `request(.max(2))`: the end). The operator has ended by then, so the
+  cancel passes nothing upstream, as a cancel after the delivery does.
 - A closure runs outside any lock with the state as it stood when its element arrived: an element
   sent from inside the closure is handled first, and when both match the outer element then
   replaces it for `last(where:)` (`last_where_closure_sends_element`); a result decided while the upstream finished
@@ -2742,6 +2750,13 @@ of the run carried no fatal-error line, none is described.
   each stopping after the call.
 - Whether `last()`, `last(where:)`, and `tryLast(where:)` keep one element or all of them while the
   upstream runs (no public API shows it).
+- A `cancel()` between the result and the first request for `tryFirst(where:)`, `last()`,
+  `last(where:)`, and `tryLast(where:)`, for `first(where:)` after an element that matched, and
+  for `first()` after an upstream that ended without an element. The six operators share one
+  subscription, which treats all of them as the two cases the simulator recorded
+  (`conformance/regressions/Combine/s13894.json`, `s10004.json`): the result is published at the
+  first request. Inputs that would settle it: `<operator>_end_without_demand` with `cancel()` on
+  the subscriber's subscription before the request, with and without a matching element.
 - Delivery from more than one thread at a time. Inputs that would settle it: none that a probe of
   one second can make deterministic.
 - `!=` of the six `Equatable` types beyond the `_equal_same` and `_equal_different_*` probes, and
