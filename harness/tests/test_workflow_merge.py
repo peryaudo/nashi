@@ -24,6 +24,11 @@ implementer committed nothing, or whose `harness/item diff` is empty or holds no
 implementer, is lost before any reviewer is launched, and the fixer is told to report a must-fix
 finding outside the unit. The workflows list the unit's commits before and after the implementer; the
 command they give the helper is taken from the prompt and run against the real harness/item.
+In area-loop the commits of the earlier stages (memo, probes, goldens) are a diff to review: an
+implementer with nothing to commit, because the code already does what the goldens show, does not end
+the run, which goes on to the review and to harness/merge-request, and so does a run whose spec
+author found its memo committed by an earlier run (cycle 43, Combine/Sink). Only a unit without any
+commit is lost there.
 
 WorkflowBaselineTest covers what area-loop does with a baseline area (PROMPT_AMENDMENTS.md item 24):
 no implementer, a reviewer that reads the spec and probe commits, probe findings that go to the probe
@@ -959,9 +964,15 @@ class WorkflowExitStatusTest(unittest.TestCase):
 
 # The workflows that stop a unit before review, and the label and phase of each one's implementer.
 COMMIT_CHECKED = {"task-loop": "impl ", "area-loop": "impl ", "burndown": "fix "}
-# Whether the commits a unit held before its implementer ran can only be an implementer's. In
-# area-loop the spec and oracle stages commit under the same trailer, so there they cannot.
-EARLIER_WORK_IS_AN_IMPLEMENTATION = {"task-loop": True, "area-loop": False, "burndown": True}
+# Whether the commits a unit held before its implementer ran are a diff to review when the implementer
+# commits nothing. In task-loop and burndown they can only be an earlier implementer's. In area-loop
+# they are also the memo, the probes, and the goldens of the earlier stages, which are the whole unit
+# when the code already does what the goldens show (cycle 43, Combine/Sink).
+EARLIER_WORK_IS_AN_IMPLEMENTATION = {"task-loop": True, "area-loop": True, "burndown": True}
+# The usage text of each workflow on an implementer without a commit.
+NO_COMMIT_USAGE = {"task-loop": "or the implementer left no commit for the reviewers to read",
+                   "burndown": "or the implementer left no commit for the reviewers to read",
+                   "area-loop": "or the implementer committed nothing and the unit holds no commit of an earlier stage or run for the reviewers to read"}
 WORK_DONE = {"committed": True, "summary": "done"}
 NOT_COMMITTED = {"committed": False, "summary": "wrote the files and left them uncommitted"}
 COMMITS_COMMAND = 'harness/item commits M1/unit; echo "exit=$?"'
@@ -1079,7 +1090,8 @@ class WorkflowCommitCheckTest(unittest.TestCase):
     @per_checked_workflow
     def test_earlier_commits_that_are_gone_leave_nothing_to_review(self, name):
         result, calls = self.launch(name, [self.implementer(name, NOT_COMMITTED)] + self.lists(listed(EARLIER), listed()))
-        self.assert_stopped_before_review(name, result, calls, "implement" if name == "area-loop" else "commit-check")
+        self.assert_stopped_before_review(name, result, calls, "commit-check")
+        self.assertIn("harness/item diff M1/unit is empty", result["reason"])
 
     @per_checked_workflow
     def test_reported_commit_that_is_not_in_the_list_is_lost_before_review(self, name):
@@ -1264,6 +1276,101 @@ class WorkflowCommitCheckTest(unittest.TestCase):
                 self.assertTrue(result["reason"])
                 self.assertEqual([c["label"] for c in calls], ["spec M1/unit", "commits spec M1/unit"])
 
+    # ---- A unit of area-loop whose implementer has nothing to commit (cycle 43, Combine/Sink) ----
+    # The simulator ended the process in every state the probes observe and the code already trapped
+    # there, so the unit was a memo, probes, and goldens, and the run ended lost with them unreviewed.
+
+    FIVE = ["%x" % n * 40 for n in range(1, 6)]
+    STAGES = ["spec M1/unit", "probes M1/unit", "oracle M1/unit", "goldens implement M1/unit", "commits before M1/unit", "impl M1/unit",
+              "commits after M1/unit", "review1 M1/unit", "fix M1/unit", "merge M1/unit"]
+
+    def test_area_loop_reviews_and_submits_the_earlier_stages_when_the_implementer_has_nothing_to_commit(self):
+        held = listed(*self.FIVE)
+        result, calls = self.launch("area-loop", [self.implementer("area-loop", NOT_COMMITTED)] + self.lists(held, held))
+        self.assertEqual(result["status"], "merged")
+        self.assertNotIn("stage", result)
+        self.assertEqual([c["label"] for c in calls], self.STAGES)
+        review = calls[self.STAGES.index("review1 M1/unit")]
+        self.assertIn("cd %s && harness/item diff M1/unit" % SHARD, review["prompt"])
+        self.assertEqual(review["agentType"], "nashi-reviewer")
+        merge = calls[-1]
+        self.assertIn(MERGE_COMMANDS["area-loop"], merge["prompt"])
+
+    def test_area_loop_gives_such_a_unit_the_reviewers_its_item_asks_for(self):
+        args = json.loads(json.dumps(CASES["area-loop"][0]))
+        args["items"][0]["reviewers"] = 2
+        held = listed(*self.FIVE)
+        answers = [self.implementer("area-loop", NOT_COMMITTED)] + self.lists(held, held) + CASES["area-loop"][1] + [["merge ", MERGED]]
+        proc = subprocess.run([self.node, self.runner, os.path.join(WORKFLOWS, "area-loop.js"), json.dumps(args), json.dumps(answers)],
+                              text=True, capture_output=True, timeout=60)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        out = json.loads(proc.stdout)
+        labels = [c["label"] for c in out["calls"]]
+        self.assertIn("review1 M1/unit", labels)
+        self.assertIn("review2 M1/unit", labels)
+        self.assertIn("--reviewers 2 ", out["calls"][-1]["prompt"])
+        self.assertEqual(out["result"][0]["status"], "merged")
+
+    def test_the_gate_judges_such_a_unit_as_any_other(self):
+        # The implementer's report decides nothing: what harness/merge-request printed is the outcome.
+        held = listed(*self.FIVE)
+        for merge, status in ((SENDBACK, "sendback"), (REFUSED, "refused"), (NO_JSON, "lost"), (MERGED, "merged")):
+            with self.subTest(status=status):
+                result, calls = self.launch("area-loop", [["merge ", merge], self.implementer("area-loop", NOT_COMMITTED)] + self.lists(held, held))
+                self.assertEqual(result["status"], status)
+                labels = [c["label"] for c in calls]
+                self.assertEqual(labels[:len(self.STAGES)], self.STAGES)
+                # Only a judged failure is reverted; a unit that was refused or lost keeps its commits.
+                self.assertEqual(labels[len(self.STAGES):], ["revert M1/unit"] if status == "sendback" else [])
+                if status == "sendback":
+                    self.assertEqual(result["reason"], SENDBACK["reason"])
+                    self.assertIs(result["reverted"], True)
+                if status in ("refused", "lost"):
+                    self.assertEqual(result["stage"], "merge")
+
+    def test_area_loop_stays_lost_when_the_unit_holds_no_commit_at_all(self):
+        result, calls = self.launch("area-loop", [self.implementer("area-loop", NOT_COMMITTED)] + self.lists(listed(), listed()))
+        self.assert_stopped_before_review("area-loop", result, calls, "implement")
+        self.assertIn("the unit held no commit before it ran", result["reason"])
+        self.assertEqual(result["detail"], NOT_COMMITTED["summary"])
+        self.assertEqual(self.after_implementer("area-loop", calls), [])
+
+    def test_area_loop_does_not_take_an_implementer_s_word_for_a_commit_the_unit_lacks(self):
+        # A reported commit is still checked against the list: the earlier stages do not stand in for it.
+        held = listed(*self.FIVE)
+        result, calls = self.launch("area-loop", [self.implementer("area-loop", WORK_DONE)] + self.lists(held, held))
+        self.assert_stopped_before_review("area-loop", result, calls, "commit-check")
+        self.assertIn("lists none that was not there before it ran", result["reason"])
+
+    def test_area_loop_reviews_only_commits_the_command_listed_after_the_implementer(self):
+        held = listed(*self.FIVE)
+        for answer in self.UNUSABLE:
+            with self.subTest(answer=answer):
+                result, calls = self.launch("area-loop", [self.implementer("area-loop", NOT_COMMITTED)] + self.lists(held, answer))
+                self.assert_stopped_before_review("area-loop", result, calls, "commit-check")
+
+    def test_a_run_in_which_neither_the_spec_author_nor_the_implementer_commits_reaches_the_gate(self):
+        # The retry of such a unit: the memo of the earlier run is committed, and so is everything else.
+        spec = dict(CASES["area-loop"][1][0][1], committed=False)
+        held = listed(*self.FIVE)
+        for merge, status in ((MERGED, "merged"), (SENDBACK, "sendback")):
+            with self.subTest(status=status):
+                result, calls = self.launch("area-loop", [["merge ", merge], ["spec ", spec], ["commits spec ", held],
+                                                          self.implementer("area-loop", NOT_COMMITTED)] + self.lists(held, held))
+                self.assertEqual(result["status"], status)
+                labels = [c["label"] for c in calls]
+                expected = self.STAGES[:1] + ["commits spec M1/unit"] + self.STAGES[1:]
+                self.assertEqual(labels[:len(expected)], expected)
+                self.assertIn("from the spec memo docs/spec/x.md", calls[2]["prompt"])
+
+    def test_a_spec_author_without_a_commit_in_a_unit_without_one_ends_the_run_before_the_probes(self):
+        spec = dict(CASES["area-loop"][1][0][1], committed=False)
+        result, calls = self.launch("area-loop", [["spec ", spec], ["commits spec ", listed()],
+                                                  self.implementer("area-loop", NOT_COMMITTED)] + self.lists(listed(*self.FIVE), listed(*self.FIVE)))
+        self.assertEqual((result["status"], result["stage"]), ("lost", "spec"))
+        self.assertIn("the unit holds no commit", result["reason"])
+        self.assertEqual([c["label"] for c in calls], ["spec M1/unit", "commits spec M1/unit"])
+
     def test_area_loop_does_not_list_the_commits_of_a_spec_author_that_committed(self):
         _, calls = self.launch("area-loop", HAS_DIFF)
         self.assertEqual([c["label"] for c in calls][:3], ["spec M1/unit", "probes M1/unit", "oracle M1/unit"])
@@ -1322,7 +1429,10 @@ class WorkflowCommitCheckTest(unittest.TestCase):
         with open(os.path.join(WORKFLOWS, name + ".js")) as f:
             usage = [line for line in f.read().splitlines() if line.startswith("  whenToUse: ")]
         self.assertEqual(len(usage), 1)
-        self.assertIn("or the implementer left no commit for the reviewers to read", usage[0])
+        self.assertIn(NO_COMMIT_USAGE[name], usage[0])
+        if name == "area-loop":
+            self.assertNotIn("or the implementer left no commit for the reviewers to read", usage[0])
+            self.assertIn("does not end the run, which goes on to the review and to the gate", usage[0])
         self.assertIn("carries outOfScope", usage[0])
 
 
