@@ -339,6 +339,28 @@ FUZZ_RUNS += [
                          values=[6, 0]), op("tryMap", code=1, k=0, pred="lt"), op("retry", count=2), op("dropFirst", count=0), request(3),
                          send(15), send(-4), FINISH]),
 ]
+# Cases of the fuzz run of the seeds 70000 to 99999 (README.md, "An element without demand" and
+# "Runs that did not record the same"), as the generator with the rules up to X14 made them: the
+# one that ended the simulator's host (r_s94038), the one whose three runs did not record the same
+# (r_s83169), and five around them that ran to their end and recorded the same on both sides.
+FUZZ_RUNS += [
+    ("r_s76174", False, [op("allSatisfy", pred="even"), op("replaceEmpty", k=4), op("replaceError", k=0), op("zip", side=1), op("scale",
+                         k=-9223372036854775808), op("buffer", count=1, prefetch="byRequest", whenFull="dropOldest"), request(0), send(15, 1),
+                         event("finish", to=1), send(-3), send(4, 1), request(), request(3), send(19), send(11), CANCEL]),
+    ("r_s77644", False, [event("demand", each=1, initial=0), op("flatMap", values=[5, -1, 5]), op("scale", k=4), send(10), send(3), send(6),
+                         send(-2), FINISH, request(2), send(-2), request()]),
+    ("r_s78172", False, [event("source", kind="current", value=6), op("replaceEmpty", k=1), op("replaceError", k=4), send(12), send(-3), send(4),
+                         send(4), request(1), send(9), send(5), send(1)]),
+    ("r_s78489", False, [event("demand", each=1, initial=0), op("removeDuplicates"), op("flatMap", values=[5, -2, 6]), op("firstWhere", k=3,
+                         pred="lt"), send(5), send(4611686018427387904), send(0), request(), send(7), FINISH]),
+    ("r_s81174", False, [event("source", kind="current", value=9), op("replaceEmpty", k=4), op("replaceError", k=1), op("min"),
+                         op("combineLatest", side=1), op("scan", k=9007199254740992), send(18), send(13), FINISH, CANCEL]),
+    ("r_s83169", True, [event("demand", each=0, initial=0), op("flatMap", values=[8, 9, 6]), op("append", values=[3, 8]), send(17), send(-4),
+                        send(-2), request(), send(-3), send(9223372036854775807), send(10), FINISH, CANCEL]),
+    ("r_s94038", True, [event("source", kind="current", value=6), op("replaceEmpty", k=-1), op("replaceError", k=3), op("zip", side=1), send(15),
+                        event("finish", to=1), send(14), event("finish", to=1), send(17), request(1), send(-4, 1), send(10), send(19, 1),
+                        request(1)]),
+]
 OBSERVED += FUZZ_RUNS
 # The cases above that ran to their end and that the rules keep out all the same: the generator
 # cannot tell from a case that the subscriber has got its completion, what an operator after
@@ -436,6 +458,11 @@ def zero_ends(names, cancelled):
     return True
 
 
+def several_held(item):
+    """Whether the operator is a flatMap without a count whose publishers have two values or more (X14)."""
+    return item["name"] == "flatMap" and "count" not in item and len(item.get("values", ())) >= 2
+
+
 def excluded(case):
     """What a case holds that the exclusion rules at the head of Generator.swift keep out of every case."""
     found = []
@@ -444,8 +471,16 @@ def excluded(case):
     names = [item["name"] for item in chain]
     attached = not any(item["op"] == "subscribe" for item in ops)
     cancelled = counted = False
+    # What the subscriber's first request finds: how many elements were sent before it, and
+    # whether it asks for all of them (X14).
+    sent_first, first_request = 0, None
     for item in ops:
         name = item.get("name")
+        if attached and not cancelled and first_request is None:
+            if item["op"] == "send" and "to" not in item:
+                sent_first += 1
+            if item["op"] == "request":
+                first_request = item
         if item["op"] == "demand" and (item.get("initial", 0) < 0 or item.get("each", 0) < 0):
             found.append("X1: a demand below zero")
         if item["op"] == "request" and item.get("count", 0) < 0:
@@ -485,12 +520,19 @@ def excluded(case):
     if source.get("kind") == "current" and "tryMap" in names and any(
             item["name"] == "buffer" and item.get("prefetch", "byRequest") == "byRequest" for item in chain[names.index("tryMap") + 1:-1]):
         found.append("X12: a tryMap before a buffer that asks by request and has an operator after it, over a CurrentValueSubject")
+    if source.get("kind") == "current" and "replaceEmpty" in names:
+        behind = names[names.index("replaceEmpty"):]
+        if "replaceError" in behind and "zip" in behind[behind.index("replaceError"):]:
+            found.append("X15: a zip after a replaceError that stands after a replaceEmpty, over a CurrentValueSubject")
+    if demand.get("initial") == 0 and chain and several_held(chain[0]) and sent_first >= 2 \
+            and first_request is not None and "count" not in first_request:
+        found.append("X14: a flatMap without a count and with several values as the first operator, sent several elements before an "
+                     "unlimited first request under an initial demand of zero")
     if "initial" in demand and (demand["initial"] == 0 or demand.get("each", 0) == 0):
         for index, name in enumerate(names):
             if name == "replaceEmpty" and retry_reached(names[index + 1:]):
                 found.append("X13: a retry after a replaceEmpty, second at most or behind operators that hand elements on, under a demand that runs out")
-            if name == "replaceEmpty" and names[index + 1:index + 2] == ["flatMap"] and "count" not in chain[index + 1] \
-                    and len(chain[index + 1].get("values", ())) >= 2:
+            if name == "replaceEmpty" and index + 1 < len(chain) and several_held(chain[index + 1]):
                 found.append("X14: a flatMap without a count and with several values directly after a replaceEmpty under a demand that runs out")
     return found
 
@@ -538,7 +580,7 @@ COVERED_VALID = {
 
 
 # The rules that come from what the simulator did with a case.
-RECORDED = ("X4", "X6", "X7", "X8", "X9", "X10", "X11", "X12", "X13", "X14")
+RECORDED = ("X4", "X6", "X7", "X8", "X9", "X10", "X11", "X12", "X13", "X14", "X15")
 
 
 def rules_against_the_record():

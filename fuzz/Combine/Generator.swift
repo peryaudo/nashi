@@ -7,7 +7,7 @@
 // fuzz/Combine/README.md states the operations and what "valid" and "boundary" hold.
 //
 // Exclusion rules. An input that ends the simulator's process is not generated (§7.7); each rule
-// names where the precondition is recorded. `breaksRule` decides X4 and X6 to X14 for a whole
+// names where the precondition is recorded. `breaksRule` decides X4 and X6 to X15 for a whole
 // case; the others hold by the numbers a case is made of. X14 keeps out an input whose runs in
 // the simulator did not record the same, which no record can be compared with.
 //   X1  no demand below zero, as an initial demand, a returned demand, or a request
@@ -50,9 +50,18 @@
 //       and tryMap between the two, ended the host; 19 cases with these operators whose demand
 //       does not run out ran to their end, as did s25540 with allSatisfy and map between.
 //   X14 no flatMap without a count and with two values or more directly after a replaceEmpty,
-//       under a demand that runs out. Observed (README.md, "Runs that did not record the
-//       same"): the three runs of s25786 in the simulator did not record the same; its flatMap
-//       held values of three publishers that the demand of one had not covered.
+//       under a demand that runs out; nor as the first operator, under an initial demand of
+//       zero, when two elements or more are sent before the first request and that request is
+//       unlimited. Observed
+//       (README.md, "Runs that did not record the same"): the three runs of s25786 in the
+//       simulator did not record the same, and neither did those of s83169; in each the flatMap
+//       held values of three publishers that no demand had covered when everything was asked for.
+//   X15 no zip after a replaceError that stands after a replaceEmpty, over a CurrentValueSubject.
+//       Observed (README.md, "An element without demand"): s94038, which has no demand
+//       operation and so passed X11, ended the host; zip asks its upstream for nothing while
+//       it is being subscribed (docs/spec/Combine/Combining.md). The same operators over a
+//       PassthroughSubject (s76174) and the two without the zip over a CurrentValueSubject
+//       (s78172) ran to their end.
 import Foundation
 import ProbeKit
 
@@ -235,7 +244,7 @@ private enum CombineFuzzGenerator {
         }
         var sides = 0
         let chain = (0..<random.between(0, 4)).map { _ in validOperator(&random, side: &sides) }
-        var ops = breaksRule(source + chain) ? [] : source  // X12
+        var ops = breaksRule(source + chain) ? [] : source  // X12, X15
         if random.chance(40) {
             var demand: Op = ["op": "demand", "each": random.between(0, 2)]
             if random.chance(70) {
@@ -361,20 +370,36 @@ private enum CombineFuzzGenerator {
         return initial == 0 || (demand["each"] as? Int ?? 0) == 0
     }
 
-    /// X4 and X6 to X14.
+    /// Whether the operator is a flatMap without a count whose publishers have two values or more.
+    static func holdsSeveral(_ op: Op) -> Bool {
+        name(op) == "flatMap" && count(op) == nil && (op["values"] as? [Int] ?? []).count >= 2
+    }
+
+    /// X4 and X6 to X15.
     static func breaksRule(_ ops: [Op]) -> Bool {
         let chain = ops.filter { kind($0) == "operator" }
         var attached = !ops.contains { kind($0) == "subscribe" }
         var cancelled = false
         var zero = false
         var counted = false
+        var sentBeforeRequest = 0
+        var requested = false
+        var allAskedOfSeveral = false
         for op in ops {
             switch kind(op) {
             case "subscribe":
                 attached = true
             case "cancel":
                 cancelled = cancelled || attached
+            case "send":
+                if attached && !cancelled && !requested && op["to"] == nil {
+                    sentBeforeRequest += 1
+                }
             case "request":
+                if attached && !cancelled && !requested {
+                    requested = true
+                    allAskedOfSeveral = count(op) == nil && sentBeforeRequest >= 2
+                }
                 guard let count = count(op) else { continue }
                 if count == 0 {
                     zero = true
@@ -400,10 +425,20 @@ private enum CombineFuzzGenerator {
            chain[replacing...].contains(where: { ["replaceError", "catch"].contains(name($0)) }) {
             return true  // X11
         }
-        if ops.first(where: { kind($0) == "source" })?["kind"] as? String == "current",
+        let source = ops.first(where: { kind($0) == "source" })?["kind"] as? String
+        if source == "current",
            let throwing = chain.firstIndex(where: { name($0) == "tryMap" }),
            chain.indices.dropLast().contains(where: { $0 > throwing && asksByRequest(chain[$0]) }) {
             return true  // X12
+        }
+        if source == "current", let replacing = chain.firstIndex(where: { name($0) == "replaceEmpty" }),
+           let replaced = chain[replacing...].firstIndex(where: { name($0) == "replaceError" }),
+           chain[replaced...].contains(where: { name($0) == "zip" }) {
+            return true  // X15
+        }
+        if allAskedOfSeveral, let flat = chain.first, holdsSeveral(flat),
+           ops.first(where: { kind($0) == "demand" })?["initial"] as? Int == 0 {
+            return true  // X14
         }
         if demandRunsOut(ops) {
             for (index, op) in chain.enumerated() where name(op) == "replaceEmpty" {
@@ -412,7 +447,7 @@ private enum CombineFuzzGenerator {
                 if (next.prefix(2) + handed).contains(where: { name($0) == "retry" }) {
                     return true  // X13
                 }
-                if let flat = next.first, name(flat) == "flatMap", count(flat) == nil, (flat["values"] as? [Int] ?? []).count >= 2 {
+                if let flat = next.first, holdsSeveral(flat) {
                     return true  // X14
                 }
             }
