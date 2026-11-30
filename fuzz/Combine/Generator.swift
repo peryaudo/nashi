@@ -36,8 +36,8 @@
 //   X12 no tryMap before a buffer that asks by request and has an operator after it, over a
 //       CurrentValueSubject. Observed (README.md, "A failure before the subscription"): in
 //       s14256 the tryMap threw for the subject's value while the buffer was being subscribed,
-//       and the host ended in the removeDuplicates after the buffer, saying that a completion
-//       had come before the subscription; in s8200, where such a buffer stands last, the
+//       and the host ended as the subscriber was attached, with removeDuplicates and filter
+//       after the buffer; in s8200, where such a buffer stands last, the
 //       subscriber of the case got the failure before its subscription and the case ran to its
 //       end; a buffer that keeps itself full handed the subscription on first (s949, s37339).
 //   X13 no retry directly after a replaceEmpty, or with one operator between them, under a
