@@ -6288,8 +6288,10 @@ Combine/Sink/empty_finishes_without_demand
 Combine/Sink/empty_init_types
 Combine/Sink/empty_never_completes
 Combine/Sink/empty_never_completes_cancel
+Combine/Sink/empty_never_completes_request_none
 Combine/Sink/empty_never_completes_subscription_is_empty
 Combine/Sink/empty_request_after_finish
+Combine/Sink/empty_request_none_after_finish
 Combine/Sink/empty_subscription_is_empty
 Combine/Sink/empty_two_subscribers
 Combine/Sink/empty_with_failure_type_finishes
@@ -6304,6 +6306,7 @@ Combine/Sink/fail_error_existential
 Combine/Sink/fail_error_property
 Combine/Sink/fail_init_output_type
 Combine/Sink/fail_request_after_failure
+Combine/Sink/fail_request_none_after_failure
 Combine/Sink/fail_subscription_is_empty
 Combine/Sink/fail_two_subscribers
 Combine/Sink/fail_without_demand
@@ -6324,6 +6327,7 @@ Combine/Sink/just_no_demand
 Combine/Sink/just_output_optional_nil
 Combine/Sink/just_output_property
 Combine/Sink/just_request_after_finish
+Combine/Sink/just_request_in_value
 Combine/Sink/just_request_twice
 Combine/Sink/just_subscription_description
 Combine/Sink/just_subscription_identifier

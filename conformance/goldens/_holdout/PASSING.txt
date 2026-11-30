@@ -1594,6 +1594,7 @@ Combine/Sink/empty_subscription_is_empty_other
 Combine/Sink/fail_cancel_in_subscription_other
 Combine/Sink/fail_delivers_failure_other
 Combine/Sink/fail_equal_other
+Combine/Sink/fail_request_none_after_failure_other
 Combine/Sink/fail_subscription_is_empty_other
 Combine/Sink/fail_without_demand_other
 Combine/Sink/just_cancel_before_request_other
@@ -1602,6 +1603,7 @@ Combine/Sink/just_delivers_value_and_finishes_other
 Combine/Sink/just_equal_other
 Combine/Sink/just_later_request_other
 Combine/Sink/just_no_demand_other
+Combine/Sink/just_request_in_value_other
 Combine/Sink/just_subscription_identifier_other
 Combine/Sink/sink_cancel_in_value_closure_other
 Combine/Sink/sink_cancel_three_times
