@@ -331,6 +331,14 @@ FUZZ_RUNS = [
                          count=1, prefetch="keepFull", whenFull="dropOldest"), send(12), send(6), send(1), send(16), send(-3), send(-4), request(3),
                          request(0), request(2)]),
 ]
+# The case of the fuzz run of the seeds 40000 to 69999 that ended the simulator's host (README.md,
+# "An element without demand"), as the generator with the rules up to X14 made it. No other case
+# of that run held a retry after a replaceEmpty under a demand that runs out.
+FUZZ_RUNS += [
+    ("r_s49849", True, [event("demand", each=0, initial=0), event("source", kind="current", value=5), op("replaceEmpty", k=4), op("prepend",
+                         values=[6, 0]), op("tryMap", code=1, k=0, pred="lt"), op("retry", count=2), op("dropFirst", count=0), request(3),
+                         send(15), send(-4), FINISH]),
+]
 OBSERVED += FUZZ_RUNS
 # The cases above that ran to their end and that the rules keep out all the same: the generator
 # cannot tell from a case that the subscriber has got its completion, what an operator after
@@ -399,6 +407,22 @@ def is_upstream_end(item):
 PASSING = ("map", "scale", "filter", "compactMap", "scan")
 PASSING_UNTIL_CANCELLED = ("tryMap", "prefix", "outputAt", "retry", "append", "prepend")
 TAKING = ("buffer", "merge")
+# Operators that hand an element on as it arrives, changed or not, or drop it (X13).
+HANDING_ON = (
+    "map", "scale", "filter", "compactMap", "tryMap", "removeDuplicates", "dropFirst", "dropWhile", "prefix", "prefixWhile", "scan",
+    "replaceEmpty", "replaceError", "catch", "append", "prepend", "retry", "merge",
+)
+
+
+def retry_reached(names):
+    """Whether a retry stands among these operators, the ones after a replaceEmpty, where X13 keeps
+    it out: first or second, or behind operators that all hand their elements on."""
+    for index, name in enumerate(names):
+        if name == "retry":
+            return True
+        if name not in HANDING_ON:
+            return "retry" in names[index + 1:2]
+    return False
 
 
 def zero_ends(names, cancelled):
@@ -463,8 +487,8 @@ def excluded(case):
         found.append("X12: a tryMap before a buffer that asks by request and has an operator after it, over a CurrentValueSubject")
     if "initial" in demand and (demand["initial"] == 0 or demand.get("each", 0) == 0):
         for index, name in enumerate(names):
-            if name == "replaceEmpty" and "retry" in names[index + 1:index + 3]:
-                found.append("X13: a retry at most two operators after a replaceEmpty under a demand that runs out")
+            if name == "replaceEmpty" and retry_reached(names[index + 1:]):
+                found.append("X13: a retry after a replaceEmpty, second at most or behind operators that hand elements on, under a demand that runs out")
             if name == "replaceEmpty" and names[index + 1:index + 2] == ["flatMap"] and "count" not in chain[index + 1] \
                     and len(chain[index + 1].get("values", ())) >= 2:
                 found.append("X14: a flatMap without a count and with several values directly after a replaceEmpty under a demand that runs out")
