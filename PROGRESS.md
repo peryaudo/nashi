@@ -3,14 +3,10 @@
 Current milestone: M3 (Combine)
 Completed milestones: M0, M1, M2
 Last preflight: 2026-11-30
-Last updated: 2026-11-30 (cycle 42, in flight)
+Last updated: 2026-11-30 (cycle 42)
 
 ## In progress
 
-- Cycle 42 launched `Combine/fuzz-1` (`fuzz-loop`, seeds 0 to 9999, run `wf_d9f6a4a7-e90`)
-  alone in shard-0 and the full check on `164d45b2`; if this line is still here at the
-  start of a cycle, that cycle ended early: read the shard and the merge log for the unit
-  before launching it again.
 - The build daemon builds the package with the official toolchain and then every module
   of `Sources/` for `<arch>-nashi-linux-gnu` with Nashi's compilers; the probes still run
   against the first build (ADR-0036; `M4/probe-stage-on-target` is queued under `## M4`).
@@ -18,33 +14,30 @@ Last updated: 2026-11-30 (cycle 42, in flight)
   Swift 6.4.3). Do not start two jobs of `toolchain/build` during one `make check`. The
   runtime is objc4-951.7 as `libobjc.so.A`, aarch64 only.
 - The 20 target-app clones (1.9 GB, gitignored) exist only under `shard-0/apps/`.
-- The judges run by change (`tools/check-scope`). Cycle 41's full check passed on
-  `887b54da`; the merge queue then judged `0842ff14` and `57cdda6c` (main's last judged
-  commit) at scope full, `09731f7d` and `ddbcba18` narrowed. `57cdda6c` changed judges
-  (`tools/conform`, `tools/check-scope`, `harness/merge-request`), so cycle 42 runs the
-  full check whatever the count; it stays every cycle anyway (the failed line of cycle 39
-  is among the last eight, PROMPT_AMENDMENTS item 26). Start the full check only when no
-  merge of probes can land under it.
+- The judges run by change (`tools/check-scope`). Cycle 42's full check passed on
+  `164d45b2`; the merge queue then judged three fixes narrowed, one memo by lint, and
+  `52666134` (main's last judged commit, the regression cases) at scope full. The full
+  check stays every cycle (the failed line of cycle 39 is among the last eight,
+  PROMPT_AMENDMENTS item 26). Start it only when no merge of probes can land under it.
 - A commit on main while the merge queue judges makes its fast-forward fail and the unit
   comes back `refused` with a reason that names the root worktree: run
   `harness/merge-request --json` again in the shard (step 7).
-- M3: nineteen areas are merged and API coverage is 100.0% (1399 of 1399). The fuzzer,
-  its exclusions, the workflow's areas and the regression cases in the judges are merged:
-  the ratchet, the gate and the merge queue run `conformance/regressions/`. Left for the
-  completion of M3: the 100,000 cases (`Combine/fuzz-1` to `fuzz-4`), the open narrow
-  lines of `## M3`, then `M3/retrospective`.
-- `harness/review-findings.jsonl` is over its budget (177 KB of 150): nothing in it meets
+- M3: nineteen areas are merged and API coverage is 100.0% (1399 of 1399). Fuzzing:
+  seeds 0 to 9999 clean; seeds 10000 to 39999 gave 5 diffs, fixed in four units, with six
+  regression cases now in `conformance/regressions/Combine/`. Left for the completion of
+  M3: `Combine/fuzz-exclusions`, `fuzz-3`, `fuzz-4`, the confirming `fuzz-5` (seeds 0 to
+  39999 on one tree), the open narrow lines of `## M3`, then `M3/retrospective`.
+- `harness/review-findings.jsonl` is over its budget (188 KB of 150): nothing in it meets
   the pruning rule of step 10 until M3 completes and the 153 lines of M2 units go.
 
 ## Next three things
 
-1. `Combine/fuzz-1` (`fuzz-loop`, seeds 0 to 9999; the supervisor passes `seedStart`
-   and `seedEnd` from the BACKLOG line), alone in the shard first: it is the first run of
-   the changed workflow and of the changed generator, then `fuzz-2` to `fuzz-4`. Its
-   statuses are in `harness/CYCLE.md` step 7. Known before it runs
-   (`docs/known-gaps.md`, Harness): with the cases of several groups in the shard a
-   fixer's `make check` fails until every group is fixed; if a run comes back with groups
-   lost for that, queue a critical task on `fuzz-loop.js` (groups one at a time).
+1. `Combine/fuzz-exclusions` (`task-loop`, critical) first and alone: it changes what a
+   seed gives. Then `Combine/fuzz-3`, `fuzz-4`, `fuzz-5` (`fuzz-loop`, one at a time; the
+   supervisor passes `seedStart` and `seedEnd` from the BACKLOG line). 30,000 cases with
+   five diffs took over four hours: one such run is a cycle. A batch the simulator
+   refuses (`fuzz-failed`, status 4, "Unable to establish FIFO") went through when the id
+   was launched again.
    A line that changes no memo, declaration or
    implementation cannot pass `area-loop` (it ends `lost` at the spec or the implement
    stage, ADR-0039): the R64 regenerations do change them and run one area per cycle
@@ -74,6 +67,17 @@ To stop, set `STOP_AFTER_MILESTONE` or `STOP_AFTER_DAYS` in `~/.nashi.env`; to s
 kill the `nashi-supervisor` window.
 
 ## Recently completed
+- 2026-11-30 (cycle 42, no stop at a usage limit): three workflow runs, five units
+  merged with one reviewer each. The full `make check` passed on `164d45b2`.
+  `Combine/fuzz-1` (`fuzz-loop`, seeds 0 to 9999): clean. `Combine/fuzz-2` (seeds 10000
+  to 39999): the first run was `fuzz-failed` (the simulator refused a batch), the second
+  found 5 diffs in four groups, all merged: a reducing operator and `first()` keep a
+  result that waits for the first request across `cancel()`, `replaceError` keeps its
+  pending replacement likewise, `combineLatest` delivers no tuple from inside its own
+  delivery; 14 findings, 1 must-fix (a memo ahead of the code of another group, closed
+  by the order of the merges). Four inputs that end the simulator's host and one
+  unstable case are queued as generator exclusions.
+
 - 2026-11-30 (cycle 41, no stop at a usage limit): three workflow runs, four units merged
   with one reviewer each. The full `make check` passed on `887b54da`. `Combine/Sequence`
   (`area-loop`, R64 regeneration): `Optional.Publisher.output(in:)` traps where the
@@ -110,11 +114,3 @@ kill the `nashi-supervisor` window.
   queued first in `BACKLOG.md`). The full `make check` passed on `66d38710`.
   `Combine/AsyncValues` (`area-loop`): 108 public and 28 holdout probes pass, none
   quarantined; `Publisher.values`, `AsyncPublisher`, `AsyncThrowingPublisher`.
-
-- 2026-11-29 (cycle 37, no stop at a usage limit): one workflow run, one unit merged with
-  one reviewer (7 findings, none must-fix, none fixed: all in `docs/known-gaps.md`). The
-  full `make check` passed on `b004e83d`. `Combine/Buffering` (`area-loop`): 217 public
-  and 57 holdout probes pass, none quarantined; `buffer`, `encode`, `decode`, the two
-  coder protocols. One probe that ended the simulator's process was deleted: a narrow
-  regeneration under R64 is queued; the supervisor cut the crash text from the memo
-  (ADR-0035). The Foundation coders' conformances are named under `## M4`.
