@@ -6,7 +6,9 @@
       Append (or update) the record of supervisor cycle N in harness/usage.jsonl from the
       Claude Code transcripts written since the cycle started.
   tools/usage-log --verify
-      Fail if any record shows a role running on a model other than the one §4.4.1 fixes.
+      Fail if any record shows a role running on a model other than the one §4.4.1 fixes. A row
+      of the table that changed (ROLE_MODEL_BEFORE) is checked by the cycle of the record: the
+      model before in earlier cycles, either model in the cycle of the change, the new one after.
   tools/usage-log --summary
       Print total tokens per model and the share of time lost waiting on limits.
 """
@@ -34,7 +36,13 @@ ROLE_MODEL = {
     "nashi-implementer": OPUS,
     "nashi-fixer": OPUS,
     "nashi-helper": OPUS,
-    "nashi-helper-critical": FABLE,
+    "nashi-helper-critical": OPUS,
+}
+# The rows that changed: role -> (the cycle in which the change merged, the model before it).
+# Records of earlier cycles are checked by the model before; the cycle of the merge accepts either,
+# since runs launched before the merge were still in flight in it; later cycles follow ROLE_MODEL.
+ROLE_MODEL_BEFORE = {
+    "nashi-helper-critical": (43, FABLE),  # PROMPT_AMENDMENTS item 29 (b)
 }
 TOKEN_KEYS = ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")
 
@@ -113,6 +121,23 @@ def save(records):
     os.replace(USAGE + ".tmp", USAGE)
 
 
+def accepted_models(role, cycle):
+    """The models the table accepts for the role in a record of that cycle: none for a role the
+    table does not hold, and None when the row depends on a cycle the record does not give."""
+    if role not in ROLE_MODEL:
+        return ()
+    if role not in ROLE_MODEL_BEFORE:
+        return (ROLE_MODEL[role],)
+    if type(cycle) is not int:
+        return None
+    changed_in, before = ROLE_MODEL_BEFORE[role]
+    if cycle < changed_in:
+        return (before,)
+    if cycle == changed_in:
+        return (before, ROLE_MODEL[role])
+    return (ROLE_MODEL[role],)
+
+
 def violations(record):
     out = []
     if record.get("output_discarded"):
@@ -120,12 +145,17 @@ def violations(record):
         # and recorded where (an ADR), the record no longer blocks make check.
         return out
     for role, models in record.get("roles", {}).items():
-        expected = ROLE_MODEL.get(role)
+        accepted = accepted_models(role, record.get("cycle"))
+        if accepted is None:
+            out.append("cycle %r: role %s is fixed to a model by the cycle, and the record's cycle is not a whole number"
+                       % (record.get("cycle"), role))
+            continue
         for model in models:
             if model not in (FABLE, OPUS):
                 out.append("cycle %s: role %s ran on %s, which is not one of the two permitted models" % (record.get("cycle"), role, model))
-            elif expected and model != expected:
-                out.append("cycle %s: role %s ran on %s; §4.4.1 fixes it to %s" % (record.get("cycle"), role, model, expected))
+            elif accepted and model not in accepted:
+                out.append("cycle %s: role %s ran on %s; §4.4.1 fixes it to %s in that cycle"
+                           % (record.get("cycle"), role, model, " or ".join(accepted)))
     return out
 
 

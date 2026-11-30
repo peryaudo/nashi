@@ -16,10 +16,11 @@ const ROLES = {
   fixer: { model: OPUS, agentType: 'nashi-fixer' },
   fixerCritical: { model: FABLE, agentType: 'nashi-fixer-critical' },
   helper: { model: OPUS, agentType: 'nashi-helper' },
-  helperCritical: { model: FABLE, agentType: 'nashi-helper-critical' },
+  helperCritical: { model: OPUS, agentType: 'nashi-helper-critical' },
   ruleAmend: { model: FABLE, agentType: 'nashi-rule-amend' },
 }
-// Every role on a critical path runs on Fable (PROMPT.md 4.4.1).
+// On a critical path the roles that write and judge run on Fable (PROMPT.md 4.4.1); the helper, which
+// only runs commands and relays what they print, runs on Opus there too (PROMPT_AMENDMENTS item 29).
 const implementerFor = critical => (critical ? ROLES.implementerCritical : ROLES.implementer)
 const fixerFor = critical => (critical ? ROLES.fixerCritical : ROLES.fixer)
 const helperFor = critical => (critical ? ROLES.helperCritical : ROLES.helper)

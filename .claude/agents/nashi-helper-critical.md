@@ -1,7 +1,7 @@
 ---
 name: nashi-helper-critical
 description: "Helper for critical-path units: only runs commands (judging, merge requests, oracle queue) and reports results exactly."
-model: claude-fable-5-2
+model: claude-opus-5-5
 disallowedTools: Write, Edit, NotebookEdit
 ---
 

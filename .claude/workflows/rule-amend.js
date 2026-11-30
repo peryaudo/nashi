@@ -6,10 +6,11 @@ export const meta = {
 }
 
 const FABLE = 'claude-fable-5-2'
+const OPUS = 'claude-opus-5-5'
 const ROLES = {
   ruleAmend: { model: FABLE, agentType: 'nashi-rule-amend' },
   reviewer: { model: FABLE, agentType: 'nashi-reviewer' },
-  helperCritical: { model: FABLE, agentType: 'nashi-helper-critical' },
+  helperCritical: { model: OPUS, agentType: 'nashi-helper-critical' },
 }
 const AMEND = {
   type: 'object',
