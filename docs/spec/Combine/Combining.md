@@ -2053,7 +2053,12 @@ Documented statements the simulator contradicts or narrows (RULEBOOK R2):
   `merge_value_without_demand`, `merge_many_one_publisher`). A request passes the kept elements
   on in the order of the publishers while demand lasts, then asks each publisher whose element it
   passed on for one more, or, when the demand became unlimited, every publisher for an unlimited
-  number (`merge_more_than_demand`, `merge3_more_than_demand`, `merge_sequence_demand`).
+  number (`merge_more_than_demand`, `merge3_more_than_demand`, `merge_sequence_demand`). What
+  the subscriber returns for a kept element passed on by a request does not let that request pass
+  on a further kept element. Asked by the fuzzer, not by a probe: the regression case
+  `conformance/regressions/Combine/s50319.json`, a subscriber that requests nothing and returns
+  one for each element, the second publisher sending 14 and then the first 6, and a request of
+  one, after which only 6 is delivered.
 - The subscriber is finished once every publisher has finished and no element is kept, at the last
   end or at the request that passes the last kept element on; a subscription still held then is
   cancelled first (`merge_values`, `merge_finish_while_holding`, `merge_request_after_result`,
@@ -2249,6 +2254,12 @@ What no probe of the area observes, with the inputs that would settle each (RULE
   - `merge(with:)` ignores requests after `cancel()` and after a failure, so an element kept then
     is never passed on. Inputs that would settle it: `initial: nil`, `a.send(1)`, `cancel()`,
     `request(.max(1))`.
+  - `merge(with:)` adds what the subscriber returns for the kept elements a request passes on to
+    the demand once that request has passed them on, so the element still kept goes out at the
+    next element or request. Whether it is added at all, and what the publishers are asked for
+    then, no golden shows. Inputs that would settle it: `initial: nil`, `returned: .max(1)`,
+    `b.send(14)`, `a.send(6)`, `request(.max(1))`, `a.send(7)`, with the demand each `Source`
+    receives logged.
   - `merge(with:)` treats a demand that becomes unlimited through what `receive(_:)` returns as
     it treats one that becomes unlimited through a request: the publisher that sent the element
     is handed back `.unlimited` and every other publisher is asked for `.unlimited`, so no later

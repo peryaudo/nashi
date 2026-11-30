@@ -502,7 +502,8 @@ enum MergeElementOutcome {
 /// each element is passed on as it comes. Otherwise each publisher is asked for one element at a
 /// time: an element that finds demand left is passed on and the publisher is handed back one more;
 /// one that finds none replaces the element kept for its publisher, and a later request passes
-/// the kept elements on in the order of the publishers and asks each of those publishers for one
+/// the kept elements on in the order of the publishers while the demand it leaves lasts, adds what
+/// the downstream returns for them only afterwards, and asks each of those publishers for one
 /// more. The downstream is finished, and any subscription still held cancelled, once every
 /// publisher has finished and no kept element is left; it fails, after every publisher is
 /// cancelled, when the first publisher fails. A `cancel()` cancels the publishers and keeps a
@@ -628,6 +629,7 @@ where Downstream: Subscriber {
         }
         guard let wasUnlimited else { return }
         var drained: [Int] = []
+        var returned = Subscribers.Demand.none
         while let next = lock.withLock({ () -> (index: Int, element: Downstream.Input)? in
             guard self.demand > 0, let index = buffers.firstIndex(where: { $0 != nil }), let element = buffers[index] else { return nil }
             buffers[index] = nil
@@ -635,10 +637,10 @@ where Downstream: Subscriber {
             return (index, element)
         }) {
             drained.append(next.index)
-            let more = downstream.receive(next.element)
-            lock.withLock { self.demand += more }
+            returned += downstream.receive(next.element)
         }
         let (asks, upstreams) = lock.withLock { () -> ([(any Subscription, Subscribers.Demand)], [any Subscription]?) in
+            self.demand += returned
             guard !terminated else { return ([], nil) }
             var asks: [(any Subscription, Subscribers.Demand)] = []
             if self.demand == .unlimited {
