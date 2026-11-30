@@ -40,7 +40,9 @@ The record: "tokens" (per model), "roles" (the models each role ran on, which --
 "role_tokens": {role: {model: {the four counts}}}. "role_tokens" is null, and
 "role_tokens_missing" says why, when a transcript of the cycle cannot be read in full: the
 directory or a file cannot be opened, an entry that should be a transcript is not a regular file
-or has a suffix that differs in case, a line that holds a usage is not a JSON object, has no
+or has a suffix that differs in case (a directory with the suffix whenever it was modified, since
+its time says nothing of the files below it; a symbolic link when the link or what it points to
+was modified since the cycle began; any other entry when it was), a line that holds a usage is not a JSON object, has no
 usable timestamp, model, or id, or gives a count that is not a whole number of zero or more, a
 ".meta.json" does not name the agent type, or no message of a supervisor session is found. It is
 never written as zero. "tokens" and "roles" then hold what could be read.
@@ -130,7 +132,8 @@ def shown(path):
 
 def transcripts(start_epoch, problems):
     """The transcripts modified since the cycle began, by path order. An entry that carries the
-    suffix and is not a regular file, or carries it in another case, is a problem and is not opened."""
+    suffix and is not a regular file, or carries it in another case, is a problem and is not opened:
+    a directory always, a link by the later time of the link and of its target, others by their own."""
     base = transcripts_dir()
     if not os.path.isdir(base) or os.path.islink(base):
         problems.append("the transcript directory %s is not a directory" % base.replace(os.path.expanduser("~"), "~", 1))
@@ -153,7 +156,20 @@ def transcripts(start_epoch, problems):
             except OSError as error:
                 problems.append("%s: %s" % (shown(path), error.strerror or error))
                 continue
-            if status.st_mtime < start_epoch:
+            if stat.S_ISDIR(status.st_mode):
+                # Its own time does not move when a file deeper inside it is written.
+                problems.append("%s: not a regular file (a directory; nothing below it is read)" % shown(path))
+                continue
+            newest = status.st_mtime
+            if stat.S_ISLNK(status.st_mode):
+                try:
+                    newest = max(newest, os.stat(path).st_mtime)
+                except FileNotFoundError:
+                    pass  # a dangling link: nothing is behind it
+                except OSError as error:
+                    problems.append("%s: not a regular file (a symbolic link: %s)" % (shown(path), error.strerror or error))
+                    continue
+            if newest < start_epoch:
                 continue
             if not name.endswith(SUFFIX):
                 problems.append("%s: the suffix differs from %s in case" % (shown(path), SUFFIX))
