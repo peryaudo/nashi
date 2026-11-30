@@ -225,8 +225,7 @@ four cases that ended the simulator's host and one that was unstable; `check.py`
 
 The fourth, s14256: a `CurrentValueSubject` with the value 6, `tryMap` that throws for an even
 element, `buffer` of 2 with `byRequest` and `dropOldest`, `removeDuplicates`, `filter`. The host
-ended as the subscriber was attached, in the simulator's own words because a completion was
-received before a subscription. What the runs show of it:
+ended as the subscriber was attached. What the runs show of it:
 
 - A `buffer` with `byRequest` asks its upstream for everything while it is being subscribed, the
   subject answers with its value, `tryMap` throws, and the buffer hands the failure on before it
@@ -235,8 +234,8 @@ received before a subscription. What the runs show of it:
   `failure 3` and then `subscription`, in the simulator and on Linux alike.
 - A `buffer` with `keepFull` hands the subscription on first (s949, s37339: `subscription`, then
   the failure).
-- `removeDuplicates` ends the process on a completion that comes before its subscription. No
-  other operator was observed in that place.
+- Which of the operators after the buffer ended the process is not known: s14256 is the only
+  such case, and nothing a public API returned tells its two operators apart.
 
 - X12. No `tryMap` before a `buffer` with `byRequest` (or no `prefetch`) that has an operator
   after it, in a case whose source is `current`. A valid case whose operators are such is given
@@ -251,8 +250,8 @@ a failure that reaches such a buffer during the subscription by another way (a s
 failed before the subscriber was attached).
 
 On Linux s14256 logged nothing at all, not the subscription either, and did not trap; that is a
-difference of `removeDuplicates` or `filter` from the simulator which the rule now hides from the
-fuzzer.
+difference of the operators after the buffer from the simulator which the rule now hides from
+the fuzzer.
 
 ## Runs that did not record the same
 
