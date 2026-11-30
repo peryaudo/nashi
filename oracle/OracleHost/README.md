@@ -83,6 +83,16 @@ of the refusal; otherwise the report is on standard output only and nothing is t
    the app is built again without them. A failed build with an error that is about no probe (in
    the host, in ProbeKit, or with no place in a source at all) ends the run with status 4, and no
    probe of that build is `build_error`, whatever else the compiler said.
+   A failed build need not name every probe that does not compile (cycle 43: one of eight a
+   build), so the number of builds does not depend on how many fail: when the second build of the
+   app fails as well, the host is built once with each probe left by itself, up to eight such
+   builds at a time, below `<work>/build/alone`, which is removed afterwards. A probe whose build
+   fails with an error diagnostic about it is `build_error` with those diagnostics; a build of one
+   probe that fails any other way ends the run with status 4, as above, and the probes decided
+   before it keep their `build_error`. The app is then built from the probes that build alone.
+   Probes that build alone and not together (two that declare the same name) are decided by the
+   builds after that: each one that fails makes at least one probe `build_error` or ends the run,
+   so a run with n probes has at most 2n + 2 builds of the host and decides every probe.
 4. Creates the dedicated device if no device has its name, boots it, installs the app.
 5. Runs the probes three times, each run a new process. A launch runs the probes in id order; a
    probe that ends the host (`crash`, `timeout`) takes no other probe with it: the host is launched
