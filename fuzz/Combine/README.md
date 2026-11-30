@@ -192,6 +192,35 @@ The rule keeps out the chains where another operator stands between the two, whi
 observed, and the cases whose demand is never used up. Whether another operator hands on
 elements that were not asked for is not known; a fuzz run reports it.
 
+X11 looks only at a case that has a `demand` operation. The run of the seeds 70000 to 99999
+(cycle 44, the generator with the rules up to X14, the same interpreter and oracle environment as
+the runs before it) had one case that ended the simulator's host, and it has none:
+
+| Case | Demand | Operators | What was sent |
+|---|---|---|---|
+| s94038 | no `demand` operation | a `CurrentValueSubject`; `replaceEmpty`, `replaceError`, `zip` with a second subject | an element, a finish of the second subject, an element, a second finish of it, an element, a request of 1, elements to both, a request of 1 |
+
+So the demand that let it through is the default one: the subscriber asks for everything when it
+is attached, and the two requests of 1 come after that. All that is recorded of the case is that
+the simulator's host ended while it ran: where in the case is not known. On Linux the process
+ends while `zip` subscribes the operators before it, before the subscriber of the case has got
+its subscription. That fits a demand of the `zip`, not of the subscriber: `zip` asks its
+publishers for nothing until its own subscriber requests, which it can only once both are
+subscribed (`docs/spec/Combine/Combining.md`, `zip_demand_in_steps`), and by then `replaceEmpty`
+has handed the value of the subject to a `replaceError` that nothing was asked of, as in s1084.
+
+- X15. No `zip` after a `replaceError` that stands after a `replaceEmpty`, in a case whose source
+  is `current`. A valid case whose operators are such is given no `source`, as under X12.
+
+Three cases of that run bound the rule, ran to their end, and are generated: s78172 (a
+`CurrentValueSubject`, the two operators without a `zip`, no `demand` operation, a request of 1
+among the sends), s81174 (the same with `min` and `combineLatest` after the two), and s76174
+(`replaceEmpty`, `replaceError`, and `zip` in that order over a `PassthroughSubject`, after an
+`allSatisfy`). Operators between the three were not observed and are kept out, as they are under
+X11. Not observed, and generated: a `catch` in the place of the `replaceError`, a `zip` before the
+two, and a `merge` or a `combineLatest` directly after them. `check.py` holds the four cases
+(`FUZZ_RUNS`).
+
 `retry` is a third operator that ends the process on such an element. Three cases of the runs of
 the seeds 0 to 39999 (below) ended the simulator's host, and the trap of `retry` on Linux names
 the element as one the subscriber had not requested (`docs/spec/Combine/ErrorHandling.md`):
@@ -287,13 +316,30 @@ a count over three values, `scale`; three elements sent, an unlimited request, a
 more elements. The three records were not kept. When the request was made, the `flatMap` held
 values of three publishers that the demand had not covered.
 
-- X14. No `flatMap` without a `count` and with two values or more directly after a
-  `replaceEmpty`, under a demand that runs out (as X13).
+s83169 of the run of the seeds 70000 to 99999 (cycle 44) was `unstable` as well, and has no
+`replaceEmpty`: a demand of 0 returning 0, `flatMap` without a count over three values, `append`
+of two values; three elements sent, an unlimited request, three more elements, a finish, a
+cancel. The three records were not kept. Here too the `flatMap` held values of three publishers
+that no demand had covered when the request asked for everything.
 
-What of the case makes its runs differ is not known. A `flatMap` that holds values of several
-publishers without a `replaceEmpty` before it recorded the same three times (s21290, s30826), as
-did one after `replaceEmpty` with a `count` (s3633, s11740) or under a demand that does not run
-out (s15838); all are generated, as is a `flatMap` with a huge `count`.
+- X14. No `flatMap` without a `count` and with two values or more
+  - directly after a `replaceEmpty`, under a demand that runs out (as X13); or
+  - as the first operator, under an initial demand of 0, when two elements or more are sent to
+    the upstream before the subscriber's first request and that request is unlimited. The sends
+    and the request that count are those made while the subscriber is attached and has not
+    cancelled.
+
+What of the two cases makes their runs differ is not known. A `flatMap` that holds values of
+several publishers without a `replaceEmpty` before it recorded the same three times when the
+initial demand was not 0 (s21290, s30826), as did one after `replaceEmpty` with a `count` (s3633,
+s11740) or under a demand that does not run out (s15838); all are generated, as is a `flatMap`
+with a huge `count`. Under an initial demand of 0, s77644 (`flatMap` over three values as the
+first operator, four elements and a finish, then a first request of 2) recorded the same three
+times, as did s78489 (`removeDuplicates` before the `flatMap`, `firstWhere` after it, three
+elements, an unlimited request); both are generated, and `check.py` holds them with s83169
+(`FUZZ_RUNS`). Not observed, and kept out: exactly two elements before the request, and an
+operator other than `append` after the `flatMap`. Not observed, and generated: an operator
+before the `flatMap` that hands every element on, with the rest as in s83169.
 
 ## The self-check
 
@@ -306,7 +352,7 @@ an event after a cancel, with one after the end of the upstream (and a send, a r
 other of the two among them), with either as the last event, and with neither; and some case
 with two `subscribe` events, with a request of zero, with a `collect`, a `flatMap`, and a `buffer`
 whose count is zero, with a second end of the upstream, and with a second cancel. It requires its
-own statement of the rules X4 and X6 to X14 to keep out every case of the sections above that
+own statement of the rules X4 and X6 to X15 to keep out every case of the sections above that
 ended the simulator's host or was unstable and none of the others but those of `KEPT_OUT`. It has
 the generator make each seed of `FUZZ_RUNS` again and requires that a case a rule keeps out is no
 longer what the seed gives, and that a case which ran to its end and which no rule keeps out
