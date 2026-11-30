@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Sink/fail_request_none_after_failure_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["subscription", "failure Failed(code: 42)", "after"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47cc4f1be966022e0ec77f526efa220d71f931c391551ede931b7e26e8fcfceb"
+}
