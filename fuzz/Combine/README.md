@@ -202,19 +202,46 @@ the element as one the subscriber had not requested (`docs/spec/Combine/ErrorHan
 | s36728 | 4, returning 0 | `replaceEmpty`, `retry`, `retry`, `tryMap` | five elements, then a request |
 | s33950 | 3, returning 0 | `replaceEmpty`, `prepend` of three values, `retry`, `dropWhile` | the three values used the demand up; then an element |
 
-- X13. No `retry` directly after a `replaceEmpty`, or with one operator between the two, under a
-  demand that runs out: a `demand` whose `initial` is 0, or whose `initial` is there and whose
-  `each` is 0 or absent. A valid case whose operators are such is given no `demand`, as
-  under X11 and X14.
+The run of the seeds 40000 to 69999 (cycle 43, the generator with the rules up to X14, the same
+interpreter and oracle environment as the runs before it) had one more, in which two operators
+stand between the two:
 
-Nineteen cases of those runs with these operators and a demand that does not run out (an
-`initial` of 1 or more with an `each` of 1 or more) ran to their end, as did those without an
-`initial` (s32352, s35718) and those with two operators or more between the two (s25540, s23780);
-all are generated. The rule keeps out more than what ends the host: the generator does not
+| Case | Demand | Operators | What was sent |
+|---|---|---|---|
+| s49849 | 0, returning 0 | a `CurrentValueSubject`; `replaceEmpty`, `prepend` of two values, `tryMap`, `retry`, `dropFirst` with a count of zero | a request of 3, two elements, a finish |
+
+All that is recorded of it is that the simulator's host ended while the case ran: where in the
+case is not known. On Linux the case ends in the same trap of `retry` as the three above. No other case of that run held a `retry`
+anywhere after a `replaceEmpty` under a demand that runs out.
+
+- X13. No `retry` after a `replaceEmpty` under a demand that runs out (a `demand` whose `initial`
+  is 0, or whose `initial` is there and whose `each` is 0 or absent), when the two stand
+  together, or one operator of any kind stands between them, or every operator between them,
+  however many, hands an element on as it arrives: `map`, `scale`, `filter`, `compactMap`,
+  `tryMap`, `removeDuplicates`, `dropFirst`, `dropWhile`, `prefix`, `prefixWhile`, `scan`,
+  `replaceEmpty`, `replaceError`, `catch`, `append`, `prepend`, `retry`, `merge`. A valid case
+  whose operators are such is given no `demand`, as under X11 and X14.
+
+Of the operators of that list only `prepend` and `tryMap` were observed between the two; the
+others are kept out because each gives the operator after it an element for an element it gets,
+without holding it for a request. An operator that makes one value of several or of two
+upstreams (`first`, `last`, `count`, `min`, `max`, `reduce`, `collect`, `allSatisfy`, `contains`,
+`outputAt`, `firstWhere`, `lastWhere`, `zip`, `combineLatest`), a `flatMap`, or a `buffer` ends
+the list: with one of them and a second operator between the two a case is generated. One such
+case was observed and ran to its end (s25540: `allSatisfy`, `map`); the rest were not observed,
+and a fuzz run reports them.
+
+Nineteen cases of the runs of the seeds 0 to 39999 with a `retry` at most one operator after a
+`replaceEmpty` and a demand that does not run out (an `initial` of 1 or more with an `each` of 1
+or more) ran to their end, as did those without an `initial` (s32352, s35718) and s23780 (a
+`collect` and a `prepend` between the two, a returned demand of 2); all are generated. No case
+of any run had two operators or more of the list between the two under a demand that does not
+run out. The rule keeps out more than what ends the host: the generator does not
 follow the events of a case (s11714, where a request comes first; s30554, which cancels first),
 and it does not know that an operator before `replaceEmpty` keeps the elements back (s15234) or
 that one after `retry` asks for all of them (s20517).
-`check.py` names the four in `KEPT_OUT`.
+`check.py` names the four in `KEPT_OUT`, and holds s49849 with the cases of the earlier runs
+(`FUZZ_RUNS`).
 
 ## A failure before the subscription
 

@@ -40,13 +40,15 @@
 //       after the buffer; in s8200, where such a buffer stands last, the
 //       subscriber of the case got the failure before its subscription and the case ran to its
 //       end; a buffer that keeps itself full handed the subscription on first (s949, s37339).
-//   X13 no retry directly after a replaceEmpty, or with one operator between them, under a
-//       demand that runs out: an initial demand of zero, or a limited one with a returned
-//       demand of zero. Observed (README.md, "An element without demand"): s33950, s36602, and
-//       s36728, each with a returned demand of zero, ended the host at an element sent after
-//       the demand was used up, which replaceEmpty handed on and retry had no demand for
-//       (ErrorHandling.md); 19 cases with these operators whose demand does not run out ran to
-//       their end.
+//   X13 no retry after a replaceEmpty with one operator or none between them, or with any
+//       number of operators between them that each hand an element on as it arrives
+//       (`handingOn`), under a demand that runs out: an initial demand of zero, or a limited
+//       one with a returned demand of zero. Observed (README.md, "An element without demand"):
+//       s33950, s36602, and s36728, each with a returned demand of zero, ended the host at an
+//       element sent after the demand was used up, which replaceEmpty handed on and retry had
+//       no demand for (ErrorHandling.md); s49849, with an initial demand of zero and prepend
+//       and tryMap between the two, ended the host; 19 cases with these operators whose demand
+//       does not run out ran to their end, as did s25540 with allSatisfy and map between.
 //   X14 no flatMap without a count and with two values or more directly after a replaceEmpty,
 //       under a demand that runs out. Observed (README.md, "Runs that did not record the
 //       same"): the three runs of s25786 in the simulator did not record the same; its flatMap
@@ -325,6 +327,13 @@ private enum CombineFuzzGenerator {
     /// Operators whose subscription takes a request of zero.
     static let taking = ["buffer", "merge"]
 
+    /// Operators that hand an element on to the operator after them as it arrives, changed or
+    /// not, or drop it: none of them keeps elements back or makes one value of several (X13).
+    static let handingOn = [
+        "map", "scale", "filter", "compactMap", "tryMap", "removeDuplicates", "dropFirst", "dropWhile", "prefix", "prefixWhile",
+        "scan", "replaceEmpty", "replaceError", "catch", "append", "prepend", "retry", "merge",
+    ]
+
     /// Whether a request of zero made of the subscription of these operators over a subject ends
     /// the process (README.md, "A demand of zero").
     static func zeroEnds(_ operators: ArraySlice<Op>, cancelled: Bool) -> Bool {
@@ -399,7 +408,8 @@ private enum CombineFuzzGenerator {
         if demandRunsOut(ops) {
             for (index, op) in chain.enumerated() where name(op) == "replaceEmpty" {
                 let next = chain[(index + 1)...]
-                if next.prefix(2).contains(where: { name($0) == "retry" }) {
+                let handed = next.prefix(while: { handingOn.contains(name($0)) })
+                if (next.prefix(2) + handed).contains(where: { name($0) == "retry" }) {
                     return true  // X13
                 }
                 if let flat = next.first, name(flat) == "flatMap", count(flat) == nil, (flat["values"] as? [Int] ?? []).count >= 2 {
