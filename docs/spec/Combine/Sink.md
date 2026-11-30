@@ -14,8 +14,9 @@ The area was merged in cycle 20 and is run again in cycle 43 for one thing (RULE
 probe of a request for no elements on the subscription of `Just` ended the oracle host's
 process and was deleted with nothing in its place. The record of that case and its
 precondition are under "Ended the process", and the cases that bound it, which have no probe
-yet, are the items Z1 to Z8 under "Unspecified: a request for no elements". Nothing else of
-the memo is changed, and the counts under "Probes" are those of the run of cycle 20.
+are the items Z1 to Z8 under "Unspecified: a request for no elements", each with the public
+probe of cycle 43 that asks it. Nothing else of the memo is changed, and the counts under
+"Probes" are those of the run of cycle 20 with the probes of cycle 43 added.
 
 ## Sources
 
@@ -313,7 +314,7 @@ log; the open answers differ in that log or in the value named below.
 
 ## Unspecified: a request for no elements
 
-Added in cycle 43; none of these items has a probe or a golden yet. They are the cases around
+Added in cycle 43; each item names its public probe, none of which has a golden yet. They are the cases around
 the one under "Ended the process": the same call in the states next to the recorded one, on
 the subscriptions of the two other publishers of the area, and the recorded call by itself.
 
@@ -346,42 +347,46 @@ line before `after`); the process ends (no golden; RULEBOOK R64 then asks for th
   `.unlimited` in `receive(subscription:)`, so that `subscription`, `value 5`, `finished` are
   logged before `subscribe(_:)` returns; then `request(.none)`. With a nonzero demand this
   state delivers nothing and the process goes on (goldens `just_request_after_finish` and
-  `just_request_twice`).
+  `just_request_twice`). Probe `just_request_none_after_finish` and a holdout probe.
 - Z2. After `cancel()`: `Just(5)` subscribed with no demand, then `cancel()` on the kept
   subscription, then `request(.none)`. With `.max(1)` this state delivers nothing and the
-  process goes on (golden `just_cancel_before_request`).
+  process goes on (golden `just_cancel_before_request`). Probe `just_request_none_after_cancel`.
 - Z3. After `cancel()` inside `receive(subscription:)`: the subscriber calls `cancel()` and
   then `request(.none)` on the subscription before `receive(subscription:)` returns, and makes
   no other request; `after` is appended once `subscribe(_:)` has returned. With `.unlimited`
   in place of `.none` the subscriber gets nothing (golden `just_cancel_in_subscription`).
+  Probe `just_request_none_cancel_in_subscription`.
 - Z4. While the value is being delivered: the subscriber requests `.max(1)` in
   `receive(subscription:)` and calls `request(.none)` on the subscription from inside
   `receive(_:)`, after it logged the value and before it returns; `after` is appended inside
   `receive(_:)` right after that call, so the log shows whether `finished` comes before or
   after it. This asks whether the subscription counts as live while its one value is being
-  handed over.
+  handed over. Probe `just_request_none_in_value`; it records the log once `subscribe(_:)`
+  has returned.
 
 `Just`, the recorded state itself
 - Z5. `Just(5)` subscribed with no demand, then `request(.none)`, then `after`. This is the
   first of the two calls the deleted probe made after `subscribe(_:)`, without the second. The
   expected answer is that the process ends, which would show that the first call and not the
   second ended it; a golden would show instead that `request(.none)` returns in this state,
-  and what it delivered.
+  and what it delivered. Probe `just_request_none_without_demand`.
 - Z6. Only if Z5 gets a golden: the same, then `request(.max(1))` as the call under test,
   which is the whole of the deleted probe. Not to be written while Z5 has no golden.
 
 The subscriptions of `Empty` and `Fail`
 - Z7. `Empty<Int, Never>(completeImmediately: false)` subscribed with no demand, so that
   nothing has ended; then `request(.none)`. The state of the recorded case, on another
-  publisher of the area.
+  publisher of the area. Probe `empty_never_completes_request_none`.
 - Z8. After the end: (a) `Empty<Int, Never>()` and (b) a `Fail` with an `Int` output, each
   subscribed with a subscriber that requests `.unlimited` in `receive(subscription:)`, so that
   `subscription` and the completion are logged; then `request(.none)`. Two probe functions.
   With `.max(2)` in place of `.none` these are the goldens `empty_request_after_finish` and
-  `fail_request_after_failure`, where nothing more arrives.
+  `fail_request_after_failure`, where nothing more arrives. Probes (a)
+  `empty_request_none_after_finish` and (b) `fail_request_none_after_failure`, the latter
+  with a holdout probe.
 
-Every item of this section is asked of the oracle by a public probe, and Z5 and Z6 by public
-probes alone: a holdout probe that ends the process can be recorded only under the protected
+Every item of this section but Z6 is asked of the oracle by a public probe, and Z5 by a public
+probe alone; Z6 has no probe yet, as it says: a holdout probe that ends the process can be recorded only under the protected
 paths (RULEBOOK R64, R56), and the precondition under "Ended the process" would then rest on
 something this memo cannot state.
 
@@ -448,7 +453,8 @@ probe was deleted in that cycle without a record of this form, which this sectio
 
 ## Probes
 
-315 probes: 255 public and 60 holdout (19.0%).
+325 probes: 263 public and 62 holdout (19.1%). Of them, 8 public and 2 holdout were added in
+cycle 43 for Z1 to Z5, Z7, and Z8.
 
 - 47 compile probes, `compile_*`, all public, since `api-docs` names them under
   `compileProbe` (PROMPT.md §7.5 item 2). Each binds the member to a closure or function value
@@ -456,18 +462,21 @@ probe was deleted in that cycle without a record of this form, which this sectio
   constraints that is never called, so it does not reach an unimplemented body; it records
   one value because a probe that records nothing stops the run. The conformances of a type
   and the members they require share one compile probe.
-- 208 public behavior probes. 85 of them settle the Unspecified items above; their header
+- 216 public behavior probes, 8 of them the probes of Z1 to Z5, Z7, and Z8. 85 of the others settle the Unspecified items above; their header
   starts with "Unspecified in the documentation". Every symbol with a page has at least a
   probe of the plain case, one of a boundary (a value or completion out of order, a repeated
   call, an optional or nested property, a failure type that is an existential), and one that
   uses it with another API (`AnySubscriber`, `Subscriber.receive()`, `Subscriptions.empty`,
   `CombineIdentifier`, a `Set`, an array, a dictionary, `Mirror`, a hand-written publisher).
-- 60 holdout probes. Every one is a sibling of one public probe: the same statements with
+- 62 holdout probes. Every one is a sibling of one public probe: the same statements with
   other inputs of the same kind (another input or failure type, other values, another number
   of calls, another container type), the same record keys, and a header that names that
   public probe. No public probe is named by two holdout probes. No behavior is observed by
   the holdout alone; the holdout has a sibling for 35 of the 85 public probes that settle an
-  Unspecified item, as the list above says item by item, and for 25 other public probes.
+  Unspecified item, as the list above says item by item, and for 25 other public probes. Of
+  the 8 public probes of cycle 43 the holdout has a sibling for 2, the probes of Z1 and of
+  Z8 (b), with another value and another nonzero initial demand, or another output type, error
+  value, and initial demand.
 - Types a probe needs (a logging subscription, a logging subscriber, a publisher driven by
   hand, a target object, a counting cancellable, an error) are declared inside the probe
   function, because all probes are compiled into one module. A demand is recorded as its
@@ -484,7 +493,8 @@ The files show the pairing: each holdout header ends with the name of its public
 against the declarations on 2026-11-26: every source compiles, and it reported 256 public and
 60 holdout probes, all `NO_GOLDEN`, since the oracle had not run yet. The oracle then wrote a
 golden for each of them except `just_request_none`, which was discarded (see Ended the
-process). The items Z1 to Z8, added in cycle 43, are not in these counts.
+process). The probes of Z1 to Z5, Z7, and Z8, added in cycle 43, are not in these counts and
+have not been run by the oracle yet.
 
 ## Declarations
 
