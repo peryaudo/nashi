@@ -168,7 +168,9 @@ final class CombineLatestSide<Input, Downstream>: Subscriber, CustomStringConver
 ///
 /// It keeps the latest element of each publisher and the demand the downstream requested and has
 /// not yet received. An element is delivered, as the tuple of the latest elements, only when every
-/// publisher has sent one and demand is left; otherwise it only replaces the one kept. Requests go
+/// publisher has sent one and demand is left; otherwise it only replaces the one kept. An element
+/// that arrives while the downstream is still receiving a tuple (pulled in by a request the
+/// downstream makes from there) also only replaces the one kept, and uses up no demand. Requests go
 /// to every publisher that handed over a subscription by then. The downstream is finished when all
 /// publishers have finished, and fails, after the other publishers are cancelled, when one fails;
 /// an end reached while the publishers are still being subscribed to waits for the downstream's
@@ -187,6 +189,7 @@ where Downstream: Subscriber {
     private var started = false
     private var cancelled = false
     private var ended = false
+    private var delivering = false
     private var pending: Subscribers.Completion<Downstream.Failure>?
 
     init(downstream: Downstream, count: Int, combine: @escaping ([Any]) -> Downstream.Input) {
@@ -231,15 +234,19 @@ where Downstream: Subscriber {
         let values = lock.withLock { () -> [Any]? in
             guard !ended, !cancelled, !finished[index] else { return nil }
             buffers[index] = input
-            guard demand > 0 else { return nil }
+            guard !delivering, demand > 0 else { return nil }
             let values = buffers.compactMap { $0 }
             guard values.count == buffers.count else { return nil }
             demand -= 1
+            delivering = true
             return values
         }
         guard let values else { return .none }
         let more = downstream.receive(combine(values))
-        lock.withLock { demand += more }
+        lock.withLock {
+            delivering = false
+            demand += more
+        }
         return more
     }
 

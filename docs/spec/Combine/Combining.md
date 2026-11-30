@@ -1963,6 +1963,20 @@ Documented statements the simulator contradicts or narrows (RULEBOOK R2):
   (`combine_latest_more_than_demand`, `combine_latest_value_without_demand`). The publisher is
   handed back what the subscriber returned for the tuple, which also adds to the demand, and no
   demand for an element that delivered nothing (`combine_latest_returned_demand`).
+- An element that reaches `combineLatest` while its subscriber is still receiving a tuple only
+  replaces the latest element of its publisher: no tuple is delivered for it, then or later, and
+  it uses up no demand. Asked by the fuzzer, not by a probe: the regression case
+  `conformance/regressions/Combine/s36743.json` and batches of `fuzz/Combine/Interpreter.swift`
+  run through the oracle on 2026-11-29, in which the first publisher is `prepend` of 6, 4, 2 over
+  a `PassthroughSubject`, the second a `PassthroughSubject`, and the subscriber
+  `flatMap(maxPublishers: .max(1))`, which requests one more element from inside `receive(_:)`
+  when the publisher it made of the tuple has finished. That request is passed on at once: it
+  takes the next prepended element, which is not delivered, and stays as demand, so each element
+  of the second subject is combined with the prepended element after the one of the tuple before
+  (10 with 6, then 11 with 4, then 12 with 2), and an element sent to the first subject while
+  prepended ones are left reaches nothing. The same request made after `receive(_:)` returned
+  (through the subscription of a subscriber that asked for one) does deliver the tuple of the
+  element it takes.
 - A publisher that finished keeps its latest element (`combine_latest_one_finishes_first`). The
   subscriber is finished when the last publisher finishes, with or without demand
   (`combine_latest_end_without_demand`, `combine_latest_finish_while_holding`). A failure cancels
@@ -2167,7 +2181,11 @@ What no probe of the area observes, with the inputs that would settle each (RULE
   with `request(.none)` as the first request.
 - A call back into the operator from inside the subscriber: a `receive(_:)` that makes one of the
   publishers send a further element, or that requests or cancels, before it returns. Inputs:
-  `<operator>_values` with a subscriber whose `receive(_:)` calls `a.send` once.
+  `<operator>_values` with a subscriber whose `receive(_:)` calls `a.send` once. Of this only a
+  request from inside `receive(_:)` of `combineLatest` with one publisher was observed, by the
+  fuzzer ("Answers of the oracle run"); the implementation treats every element that arrives
+  during the delivery of a tuple alike, whatever made the publisher send it, and whichever
+  thread it arrives on.
 - Elements, ends, and requests from more than one thread at a time. Every probe runs on one
   thread.
 - What is subscribed to the publishers between the first and the last (the second of three, the
