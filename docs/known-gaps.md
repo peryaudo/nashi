@@ -20,7 +20,6 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 ## Combine
 
 - 2026-11-29 `Combine/AsyncValues` (cycles 38 and 39, 9 open; in full in `harness/review-findings.jsonl`): no golden decides an element beyond the demand of the throwing iterator (Nashi traps), a kept failure after a task's cancel (memo C3 to C5, R63).
-- 2026-11-29 `fuzz/Combine` generator (cycle 41, 6 open, in `harness/review-findings.jsonl`): 13 inputs that the simulator ran to their end are kept out; untried neighbours of the excluded inputs are generated.
 - 2026-11-29 `Combine/Sequence` (cycle 41, 6 open): the trap of `Optional.Publisher.output(in:)` from an end of `Int.max - 1` is the edge of the crashed inputs; no golden bounds it from below.
 - 2026-11-29 `Combine/Buffering` (cycle 37, 7 open): no golden decides a completion after a cancel inside `receive(_:)` or a failure inside the buffer's first request; `dropOldest` trap queued (R64).
 - 2026-11-29 `Combine/Debugging` (cycle 36, five open): no golden decides a subscription handed to `handleEvents` or `print` after a completion or a cancel, a completion before any subscription, or the description of `Subscriptions.empty` (Nashi answers "Empty"); the oracle's diagnostic for `HandleEvents.init` without `receiveRequest:` is not on record.
@@ -58,7 +57,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
 Left open by PROMPT_AMENDMENTS item 22(d): real, but no judge gives a wrong verdict. Each is in full in `harness/review-findings.jsonl` under its unit.
 
-- `Combine/fuzzer` (cycle 40): five open.
+- `Combine/fuzzer`, `Combine/fuzz-exclusions` (cycles 40 and 41): eleven open.
 - 2026-11-28 `tools/api-coverage` (cycle 33, nine open): traps outside `Sources/<Module>/` or inside comments are misread; the fewer-than-three list counts by name, skips types and requirements and never reads the holdout; `--verdicts` and `PASSING.txt` are trusted unchecked; any version counts as current iOS.
 - 2026-11-28 `M3/coverage-audit`: `make check` does not run `tools/tests/test_api_coverage.py`. A step of the Makefile must be entered in `MakeCheck.BY_GROUP` of `harness/tests/test_check_scope.py`, which lay outside the unit; with the line `$(call reached,harness)python3 tools/tests/test_api_coverage.py` alone that test fails 28 times. Queue both lines as one task.
 - 2026-11-28 `M2/build-with-nashi-toolchain` (cycle 32, ADR-0036; eight open, none must-fix): the probes, ProbeKit and the probe host are built with the official toolchain only, so a difference on the Nashi target alone is caught by compilation and the acceptance tests, not by a probe, until `M4/probe-stage-on-target`.
@@ -84,4 +83,4 @@ Left open by PROMPT_AMENDMENTS item 22(d): real, but no judge gives a wrong verd
 - 2026-11-24 `tools/gen-registry`: the JSON table on standard output includes holdout rows, and `oracle/OracleHost/run.py` and `conformance/ProbeKit/Linux/runner.py` read it that way (from `M1/gen-registry`).
 - 2026-11-24 shard worktrees: `tools/conform` leaves untracked `conformance/STATUS.json` and `PASSING.txt` in a shard, and `make check` run there then stops at `tools/readme-check` (status block out of date); the merge queue's worktree is not affected (from `M1/target-apps`, `M1/baseline-gate`).
 - 2026-11-24 `tools/api-usage`: `docs/api-usage.md` holds the 300 most referenced types and members without totals or module attribution, so a cumulative top-95% list cannot be read from it; `--check` compares only names where the clones are absent.
-- 2026-11-29 `fuzz-loop` (cycle 41, `M3/fuzz-loop-area`, 8 open): a fixer's `make conform` fails on another group's cases; a sent-back unit of cases is reverted and the next run is `clean`, so the cases are dropped.
+- 2026-11-29 `fuzz-loop`, `M3/regressions-in-gate` (cycle 41, 13 open): with several groups' cases in a shard, `make check` and `make conform` fail for each fixer until every group is fixed; a sent-back unit of cases is dropped; a unit that deletes a case or rewrites its `expected` passes the judges; `NASHI_CONFORM_SELFTEST` skips the cases without saying so.
