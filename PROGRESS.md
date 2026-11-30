@@ -22,8 +22,8 @@ Last updated: 2026-11-30 (cycle 44, launched)
 - A commit on main while the merge queue judges makes its fast-forward fail and the unit
   comes back `refused`: run `harness/merge-request --json` again in the shard (step 7).
 - M3: nineteen areas merged, API coverage 100.0% (1399 of 1399). Fuzzing: seeds 0 to
-  69999 run, every diff fixed, nine regression cases. Left: `fuzz-4`, the confirming
-  `fuzz-5` (seeds 0 to 39999 on one tree), the open narrow lines of `## M3`, then
+  99999 run, every diff fixed, nine regression cases. Left: the confirming `fuzz-5`
+  (seeds 0 to 39999 on one tree), the open narrow lines of `## M3`, then
   `M3/retrospective`.
 - M4 runs beside M3 and first (PROMPT_AMENDMENTS item 30): the supervisor takes the
   lines of `## M4` top to bottom itself; `tools/next-work` reads only `## M3`.
@@ -33,10 +33,12 @@ Last updated: 2026-11-30 (cycle 44, launched)
   launch nothing late, and read `harness/state/merge-log.jsonl` and the run's
   `journal.jsonl` (under the dead session's `subagents/workflows/`) to record it.
 
-- Cycle 44 (2026-11-30): recorded cycle 43. In flight in shard-0: `area-loop` with
-  `Foundation/NSNumber` (baseline, trial; run `wf_e77a13b7-35b`; the unit's memo and 523
-  probes were already in the shard) and `fuzz-loop` with `Combine/fuzz-4` (seeds 70000
-  to 99999, run `wf_4c46e4e9-aaa`).
+- Cycle 44 (2026-11-30): recorded cycle 43. `Combine/fuzz-4` (seeds 70000 to 99999) was
+  clean: 30,000 cases, 0 diffs, one input that ended the simulator's host (s94038) and
+  one unstable (s83169). In flight in shard-0: `area-loop` with `Foundation/NSNumber`
+  (baseline, trial; run `wf_e77a13b7-35b`; the unit's memo and 523 probes were already
+  in the shard) and `task-loop` with `Combine/fuzz-exclusions` for those two cases
+  (critical, run `wf_3de69609-733`). This is the cycle's third run: launch no more.
 
 ## Next three things
 
@@ -46,7 +48,7 @@ Last updated: 2026-11-30 (cycle 44, launched)
    and the prompts, and launch `M4/probe-stage-on-target` (`task-loop`, critical; it
    ends the baseline for `Foundation`, so no baseline area may be in flight when it
    merges).
-2. Beside it one fuzz unit at a time: `Combine/fuzz-4`, then `fuzz-5` (`fuzz-loop`; the
+2. Beside it `Combine/fuzz-exclusions` and then `Combine/fuzz-5` (`fuzz-loop`; the
    supervisor passes `seedStart` and `seedEnd` from the BACKLOG line). 30,000 cases take
    over four hours. A batch the simulator refuses (`fuzz-failed`, status 4) went
    through when the id was launched again. `simulatorCrashes` in a result become a new
