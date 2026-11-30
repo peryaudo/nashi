@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/b5_is_bool",
+  "records": [
+    {
+      "key": "fitsIs",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fitsCast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "missesIs",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "missesCast",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be098162e3a0694ac619a3fa794837ade403c331e14aefd494b468b4610bf6f5"
+}

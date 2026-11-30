@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/p1_pointer_round_trip_offset",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "^v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2be327916d788b1b8d820da4816add49a54e85b183d9c7fe28e7d97bd4be60fa"
+}

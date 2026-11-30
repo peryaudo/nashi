@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/compile_nsvalue_objCType",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3711fdc42e436bd6a15141aeff3feb408093790721ad4e43a09ea071ffc85145"
+}

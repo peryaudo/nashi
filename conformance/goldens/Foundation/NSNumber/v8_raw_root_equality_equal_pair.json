@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/v8_raw_root_equality_equal_pair",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41a39b11a475cf592ef7f840c38077791e87756b486ae78addcf45f03c652c0c"
+}

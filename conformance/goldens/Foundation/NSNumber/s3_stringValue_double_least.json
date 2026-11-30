@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/s3_stringValue_double_least",
+  "records": [
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "4.940656458412465e-324"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c0fb6bb8af84a66bac6d630c709e6bdfc61fa5669c8d76b205a063821e2e4e7"
+}

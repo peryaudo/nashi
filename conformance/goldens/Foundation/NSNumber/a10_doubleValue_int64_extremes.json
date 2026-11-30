@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/a10_doubleValue_int64_extremes",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": "9.223372036854776e+18"
+    },
+    {
+      "key": "min",
+      "kind": "value",
+      "value": "-9.223372036854776e+18"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a83576639d02ab68799cf686b67959161c8d8376f2003ba7daa413b8e9e8e566"
+}

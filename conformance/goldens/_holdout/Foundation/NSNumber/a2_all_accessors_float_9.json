@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/NSNumber/a2_all_accessors_float_9",
+  "records": [
+    {
+      "key": "boolValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "int8Value",
+      "kind": "value",
+      "value": "9"
+    },
+    {
+      "key": "uint8Value",
+      "kind": "value",
+      "value": "9"
+    },
+    {
+      "key": "int16Value",
+      "kind": "value",
+      "value": "9"
+    },
+    {
+      "key": "uint16Value",
+      "kind": "value",
+      "value": "9"
+    },
+    {
+      "key": "int32Value",
+      "kind": "value",
+      "value": "9"
+    },
+    {
+      "key": "uint32Value",
+      "kind": "value",
+      "value": "9"
+    },
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": "9"
+    },
+    {
+      "key": "uintValue",
+      "kind": "value",
+      "value": "9"
+    },
+    {
+      "key": "int64Value",
+      "kind": "value",
+      "value": "9"
+    },
+    {
+      "key": "uint64Value",
+      "kind": "value",
+      "value": "9"
+    },
+    {
+      "key": "floatValue",
+      "kind": "value",
+      "value": "9.0"
+    },
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "9.0"
+    },
+    {
+      "key": "decimalValue",
+      "kind": "value",
+      "value": "9"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fd748c95748be1f6d4e70303c244e0525486f6d81adb647d976bd0d2d510411"
+}

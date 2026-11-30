@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/p10_range_raw_bytes",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "location",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 10
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b99fab200188c3110086f98561fb8151b8611b3b7e303357a5e31549827f39c"
+}

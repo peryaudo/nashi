@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/x6_literal_forms_equality_other",
+  "records": [
+    {
+      "key": "literalVsInt",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "doubleVsInt",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "falseVsZero",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c40efb18079bad98f2b46ef9a6f27d33ea668ac13f1d4d6e8bc42e08bd67c1a"
+}

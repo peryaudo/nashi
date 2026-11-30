@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/b2_as_int_from_nonfinite",
+  "records": [
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "infinity",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e704d376ce2df075cb1fd4e4c8a605d24fbd80a18bc10bb3f47608a0e8a7219"
+}

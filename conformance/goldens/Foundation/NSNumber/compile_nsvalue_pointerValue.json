@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/compile_nsvalue_pointerValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a91d9ee4beff5476dfe59fd9e232b7b3b2f4cb14089677736ecdab9363bbc51"
+}

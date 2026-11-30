@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/x3_anyhashable_dictionary_lookup",
+  "records": [
+    {
+      "key": "numberKey",
+      "kind": "value",
+      "value": "int"
+    },
+    {
+      "key": "intKey",
+      "kind": "value",
+      "value": "number"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9494257c0005a44216a8f5565ec1f1fd68d31657d5c5a1aeef8d925e31f9dcf9"
+}

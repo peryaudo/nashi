@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/c3_compare_int64_two_pow53_plus_one_vs_double",
+  "records": [
+    {
+      "key": "int64TwoPow53Plus1_doubleTwoPow53",
+      "kind": "value",
+      "value": ["same", "same"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "088fd3b2b553a60c789d4cb4cd9963e3d5297789881673ccc5fd7701cb74ef8d"
+}

@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/NSNumber/a2_all_accessors_int_42",
+  "records": [
+    {
+      "key": "boolValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "int8Value",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "uint8Value",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "int16Value",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "uint16Value",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "int32Value",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "uint32Value",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "uintValue",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "int64Value",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "uint64Value",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "floatValue",
+      "kind": "value",
+      "value": "42.0"
+    },
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "42.0"
+    },
+    {
+      "key": "decimalValue",
+      "kind": "value",
+      "value": "42"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96e18e46f715eb9875bafd1c3c0e642d8de1508ea3a2996ec9d72356901c3d84"
+}

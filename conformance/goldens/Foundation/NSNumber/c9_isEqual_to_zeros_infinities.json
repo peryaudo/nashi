@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSNumber/c9_isEqual_to_zeros_infinities",
+  "records": [
+    {
+      "key": "zeroNegativeZero",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "infinityGreatest",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "infinityInt64Max",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "infinityInfinity",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "minusInfinityInt64Min",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35715bddf3b4d8c1905cbef5209cb6fcbb60fb594264a244e43e2788ab6ac72a"
+}

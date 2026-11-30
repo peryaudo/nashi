@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/b6_exactly_int_integers_other",
+  "records": [
+    {
+      "key": "uint16_9",
+      "kind": "value",
+      "value": ["9", "9"]
+    },
+    {
+      "key": "int64Min",
+      "kind": "value",
+      "value": ["-9223372036854775808", "-9223372036854775808"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0230912162221975fbeca1dccba82377afaacdcdeeadbd9f28ac57497879af5"
+}

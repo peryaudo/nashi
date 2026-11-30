@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/x2_sort_by_compare_other",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["-3", "0", "0.5", "2.25", "7"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cf99e4b7aa68cea1d786b20143e270ece6973c075832c08d4fd27fe1ff5f16d"
+}

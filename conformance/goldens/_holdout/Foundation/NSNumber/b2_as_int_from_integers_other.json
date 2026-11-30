@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/b2_as_int_from_integers_other",
+  "records": [
+    {
+      "key": "uint32_7",
+      "kind": "value",
+      "value": "7"
+    },
+    {
+      "key": "int16Minus9",
+      "kind": "value",
+      "value": "-9"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95b7686f5d6eba6424a7ff062379f0c92fd0da74fabcfb74719f446b23280be2"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/c10_isEqual_root_non_numbers",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "swiftInt",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eebe096823f86fa54a120a7388c8e232336846fb2e08a07b0dc0e4a78e8504b7"
+}

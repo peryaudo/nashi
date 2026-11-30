@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/a5_fraction_two_and_half",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "int8Value",
+      "kind": "value",
+      "value": "2"
+    },
+    {
+      "key": "uintValue",
+      "kind": "value",
+      "value": "2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0dbec5b9d247486855ade5a8fdfd4c485bc46d3f719f66dc445407610a5b418d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/b3_as_double_from_infinity",
+  "records": [
+    {
+      "key": "infinity",
+      "kind": "value",
+      "value": "inf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d762b55250c452c625ac153e082b5de0d595e04e7a333bb8069a3674bee48b6"
+}

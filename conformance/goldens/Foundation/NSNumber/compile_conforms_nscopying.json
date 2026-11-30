@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/compile_conforms_nscopying",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1afd2a8fd3b6eccf6db6b10c8fa4c14c746fdcb95c59542c8ac44836fe8b9ee0"
+}

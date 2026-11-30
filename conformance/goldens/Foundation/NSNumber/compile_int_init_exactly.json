@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/compile_int_init_exactly",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad0a0907d4054c8c3e57386cd333398bd78e143df62f54f4cc8f301f85b65581"
+}

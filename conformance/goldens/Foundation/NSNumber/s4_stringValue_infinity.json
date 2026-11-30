@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/s4_stringValue_infinity",
+  "records": [
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "inf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63307b4a744bb2eb10314033c78b9be9dc256807f6af7a5f0d45207554da7bf8"
+}

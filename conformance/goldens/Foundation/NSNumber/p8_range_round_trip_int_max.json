@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/p8_range_round_trip_int_max",
+  "records": [
+    {
+      "key": "location",
+      "kind": "value",
+      "value": "9223372036854775807"
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": "9223372036854775807"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cff1c27f9187ae3ba4d8452851635268caad758c6a8cc4377e523d4cf8c75802"
+}

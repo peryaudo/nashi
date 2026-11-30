@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/v1_raw_round_trip_int64_min",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "-9223372036854775808"
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e649e00b2c85fe8d6325428866ae7b3eca03fb1c69df5bb0c61d417870fc07f"
+}

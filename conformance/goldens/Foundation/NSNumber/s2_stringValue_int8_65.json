@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/s2_stringValue_int8_65",
+  "records": [
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "65"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "912a51895f2722fff7369f988f9ccfd2568712b5f378d23cd49856aab4aa2808"
+}

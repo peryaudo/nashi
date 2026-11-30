@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSNumber/b1_cast_to_nsnumber_int",
+  "records": [
+    {
+      "key": "castObjCType",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "madeObjCType",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "castString",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "madeString",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5ab24357ae1cecf1f5569d0955b0b54a63b4438269b82ef5791fb60e6a52d50"
+}

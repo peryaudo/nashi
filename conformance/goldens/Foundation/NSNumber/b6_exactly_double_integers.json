@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSNumber/b6_exactly_double_integers",
+  "records": [
+    {
+      "key": "double1_5",
+      "kind": "value",
+      "value": ["1.5", "1.5"]
+    },
+    {
+      "key": "int42",
+      "kind": "value",
+      "value": ["42.0", "42.0"]
+    },
+    {
+      "key": "twoPow53Plus1",
+      "kind": "value",
+      "value": ["nil", "nil"]
+    },
+    {
+      "key": "twoPow53",
+      "kind": "value",
+      "value": ["9007199254740992.0", "9007199254740992.0"]
+    },
+    {
+      "key": "uint64Max",
+      "kind": "value",
+      "value": ["nil", "nil"]
+    },
+    {
+      "key": "uint64TwoPow63",
+      "kind": "value",
+      "value": ["9.223372036854776e+18", "9.223372036854776e+18"]
+    },
+    {
+      "key": "int64Min",
+      "kind": "value",
+      "value": ["-9.223372036854776e+18", "-9.223372036854776e+18"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d0272fc5ef310c250084e5db05cb1f2d20178c330db276074a152174485f134"
+}

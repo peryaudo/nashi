@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/NSNumber/b7_truncating_bool",
+  "records": [
+    {
+      "key": "int42",
+      "kind": "value",
+      "value": ["true", "true"]
+    },
+    {
+      "key": "double3_99",
+      "kind": "value",
+      "value": ["true", "true"]
+    },
+    {
+      "key": "doubleMinus3_99",
+      "kind": "value",
+      "value": ["true", "true"]
+    },
+    {
+      "key": "uint64Max",
+      "kind": "value",
+      "value": ["true", "true"]
+    },
+    {
+      "key": "double1e30",
+      "kind": "value",
+      "value": ["true", "true"]
+    },
+    {
+      "key": "double0_5",
+      "kind": "value",
+      "value": ["true", "true"]
+    },
+    {
+      "key": "int256",
+      "kind": "value",
+      "value": ["true", "true"]
+    },
+    {
+      "key": "float0_1",
+      "kind": "value",
+      "value": ["true", "true"]
+    },
+    {
+      "key": "true",
+      "kind": "value",
+      "value": ["true", "true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8801868432b664164af4b12e04cb5c6817314ebe495e9b41b4ed5393ca86d518"
+}

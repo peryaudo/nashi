@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/x1_format_object_int_42",
+  "records": [
+    {
+      "key": "formatted",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "42"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0b463545220608f5325d87016b00d9ad3e23c957562397a8d8716d7ce07295f"
+}

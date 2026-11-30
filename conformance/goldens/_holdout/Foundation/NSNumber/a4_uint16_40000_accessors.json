@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/a4_uint16_40000_accessors",
+  "records": [
+    {
+      "key": "int16Value",
+      "kind": "value",
+      "value": "-25536"
+    },
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": "40000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5def8e6a8fdc096ed250a7463d0b1658e9079fe5dc45a36aa688681736d70432"
+}

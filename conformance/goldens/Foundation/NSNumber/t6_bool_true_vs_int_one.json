@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSNumber/t6_bool_true_vs_int_one",
+  "records": [
+    {
+      "key": "boolObjCType",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "intObjCType",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "boolString",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "intString",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "944c15dbdce9b6e62981476f1c6dd9b3b20bcb3a90244316f7211d10cedbcc18"
+}

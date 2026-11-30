@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/s4_stringValue_nan",
+  "records": [
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "nan"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3007b26557e2574c3e13f6dbcbed8b3da01062711c0aa54d1f2d6d07111c3b09"
+}

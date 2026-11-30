@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/v7_raw_isEqual_q_vs_Q",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "objCTypes",
+      "kind": "value",
+      "value": ["q", "Q"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b68fd09493dda39e4dad014a623fa589b7ea9c038bf32021f854b30fa109a311"
+}

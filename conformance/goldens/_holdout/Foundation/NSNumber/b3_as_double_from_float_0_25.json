@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/b3_as_double_from_float_0_25",
+  "records": [
+    {
+      "key": "float0_25",
+      "kind": "value",
+      "value": "0.25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c76ad1e534dd6edccdb66d84b601d02f8b8059b688fec1cf79ae18d974816883"
+}

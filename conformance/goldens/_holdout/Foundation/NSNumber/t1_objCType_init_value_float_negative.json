@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/t1_objCType_init_value_float_negative",
+  "records": [
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "f"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cdd4415bfa6ab15b70630827b9c3f812751fdd203902449ae0f1a47459c9297"
+}

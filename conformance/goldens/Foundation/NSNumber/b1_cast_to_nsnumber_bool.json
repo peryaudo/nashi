@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSNumber/b1_cast_to_nsnumber_bool",
+  "records": [
+    {
+      "key": "castObjCType",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "madeObjCType",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "castString",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "madeString",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "776274dd64058bce57f8df4db486dcfdff2a14abf3d01a64d6256d62292088b2"
+}

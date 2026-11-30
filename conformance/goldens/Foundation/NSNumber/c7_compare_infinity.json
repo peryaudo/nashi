@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/c7_compare_infinity",
+  "records": [
+    {
+      "key": "infinityGreatest",
+      "kind": "value",
+      "value": ["descending", "ascending"]
+    },
+    {
+      "key": "infinityInt64Max",
+      "kind": "value",
+      "value": ["descending", "ascending"]
+    },
+    {
+      "key": "infinityInfinity",
+      "kind": "value",
+      "value": ["same", "same"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2750bc03f41c97aaa77f51a9cd0c01d2752c9ad7cbdde889cbebc6c09badc027"
+}

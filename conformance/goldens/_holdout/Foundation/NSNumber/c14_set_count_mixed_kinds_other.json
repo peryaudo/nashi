@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/c14_set_count_mixed_kinds_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "950d5c196ef6c8a13b1c2f7f34392d2763e095f63151dbf5b2337ba36dc9aafd"
+}

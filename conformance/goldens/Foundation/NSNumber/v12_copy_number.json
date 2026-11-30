@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/v12_copy_number",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "165343bc82109f6eb67738dd15a46702c1607e06617f4e8b6ccd4f2e7867d61b"
+}

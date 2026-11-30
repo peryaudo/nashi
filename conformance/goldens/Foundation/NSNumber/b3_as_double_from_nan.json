@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/b3_as_double_from_nan",
+  "records": [
+    {
+      "key": "doubleNaN",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "floatNaN",
+      "kind": "value",
+      "value": "nan"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4112ea5f00baecdabee5fb81e6dda8ea7ed8a0ac1d8364f7099671eac3fe186"
+}

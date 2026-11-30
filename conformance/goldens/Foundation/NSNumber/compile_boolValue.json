@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/compile_boolValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a160064849a46db2e36b7a17259f692521845f31906e4a520b75e2b6bef19846"
+}

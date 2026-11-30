@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/b4_as_bool_from_double_other",
+  "records": [
+    {
+      "key": "double0_5",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18d987eee144b49ab9b1e14f4709140b9eed93b9b50bd37548d525bf02118240"
+}

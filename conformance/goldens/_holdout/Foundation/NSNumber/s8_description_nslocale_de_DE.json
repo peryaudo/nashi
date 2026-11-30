@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/s8_description_nslocale_de_DE",
+  "records": [
+    {
+      "key": "nsLocale",
+      "kind": "value",
+      "value": "1.234,5"
+    },
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "1.234,5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3939766b7ae678c5f5ef9dbc46672d6003785aa7a5134011cc9ab8352ab3bc4a"
+}

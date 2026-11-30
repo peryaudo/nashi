@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/s3_stringValue_double_pi",
+  "records": [
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "3.141592653589793"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b2470893e19e7caacddc6252d902409cb64403f4a0eac1addd195dbbffc1f46"
+}

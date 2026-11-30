@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/p2_pointer_nil",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "^v"
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4805e74e839c625f2099ae2d955f3149b9e7ce2721433d93a8633864be4131ce"
+}

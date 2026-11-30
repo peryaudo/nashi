@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/v13_description_raw_int32",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "{length = 4, bytes = 0x07000000}"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "{length = 4, bytes = 0x07000000}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05d9ab1f4f963b7a83424420e6818ce80da1df622e0f76028b116c70012fae1f"
+}

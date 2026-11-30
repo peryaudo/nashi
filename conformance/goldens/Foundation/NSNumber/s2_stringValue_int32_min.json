@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/s2_stringValue_int32_min",
+  "records": [
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "-2147483648"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19011086abe12effc8466475fa7d73ad50301728ff4150a81f956f7c46196bd8"
+}

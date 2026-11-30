@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/b8_unlabelled_init_int",
+  "records": [
+    {
+      "key": "double3_99",
+      "kind": "value",
+      "value": ["3", "3"]
+    },
+    {
+      "key": "uint64Max",
+      "kind": "value",
+      "value": ["-1", "-1"]
+    },
+    {
+      "key": "int2",
+      "kind": "value",
+      "value": ["2", "2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2128f5d8773b13ce1e06803635c4e221b6f8a9b0b496f3436e3d22997b276c93"
+}

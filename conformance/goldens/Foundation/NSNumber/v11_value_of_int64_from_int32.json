@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/v11_value_of_int64_from_int32",
+  "records": [
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "i"
+    },
+    {
+      "key": "int64",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4e8c460de3f02beccff4c8bf734e69d8f4527661e4fba4bb3689018fa9fb481"
+}

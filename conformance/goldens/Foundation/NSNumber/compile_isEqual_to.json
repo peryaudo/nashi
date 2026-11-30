@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/compile_isEqual_to",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebd38b9307803088935a88b21edc3191e8f7301481274c482af054df942d172c"
+}

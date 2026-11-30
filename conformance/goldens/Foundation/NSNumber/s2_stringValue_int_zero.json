@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/s2_stringValue_int_zero",
+  "records": [
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a13346394e5a39ac91d5cb8585e067edd69d7469bedd5f925e90e6065e2dd21d"
+}

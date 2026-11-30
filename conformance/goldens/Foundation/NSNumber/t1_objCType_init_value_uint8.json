@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/t1_objCType_init_value_uint8",
+  "records": [
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "s"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81efad9c0c8e756b11f4da108cb05dcb0be349b518932e46ed8101122d8c7b0f"
+}

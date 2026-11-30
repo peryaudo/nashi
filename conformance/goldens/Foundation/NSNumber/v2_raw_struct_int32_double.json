@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/v2_raw_struct_int32_double",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "2.5"
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "{Q=id}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8de45dd1f093c559b88b073d36718f09249b56c3a025e93e8b18ed1988957274"
+}

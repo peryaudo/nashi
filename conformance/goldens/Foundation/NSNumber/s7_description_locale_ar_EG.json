@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSNumber/s7_description_locale_ar_EG",
+  "records": [
+    {
+      "key": "double",
+      "kind": "value",
+      "value": "١٬٢٣٤٫٥"
+    },
+    {
+      "key": "doubleScalars",
+      "kind": "value",
+      "value": [1633, 1644, 1634, 1635, 1636, 1643, 1637]
+    },
+    {
+      "key": "int",
+      "kind": "value",
+      "value": "١٬٢٣٤٬٥٦٧"
+    },
+    {
+      "key": "intScalars",
+      "kind": "value",
+      "value": [1633, 1644, 1634, 1635, 1636, 1644, 1637, 1638, 1639]
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": "؜-٠٫٥"
+    },
+    {
+      "key": "negativeScalars",
+      "kind": "value",
+      "value": [1564, 45, 1632, 1643, 1637]
+    },
+    {
+      "key": "bool",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "boolScalars",
+      "kind": "value",
+      "value": [49]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c5c9d848eda4289d7a5b26adcaecc2b38b4d50e381f25bdc703767ef5b86ab5"
+}

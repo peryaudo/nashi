@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/p9_range_objCType",
+  "records": [
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "{_NSRange=QQ}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d683cc00db60ee8a32f823441f3b213148a805153e9ab75a6a8b3e77d1400a6"
+}

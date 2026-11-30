@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/c13_hash_values_bool",
+  "records": [
+    {
+      "key": "false",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "true",
+      "kind": "value",
+      "value": "2654435761"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed9cb5115ce8084dbc198235a7a89dec00cef1ff7e310b8ef6993a858f8acb33"
+}

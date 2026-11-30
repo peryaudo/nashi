@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/a3_narrow_int_70000_to_16bit",
+  "records": [
+    {
+      "key": "int16Value",
+      "kind": "value",
+      "value": "4464"
+    },
+    {
+      "key": "uint16Value",
+      "kind": "value",
+      "value": "4464"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7de2d21cf66a63c0e7ce9aa9e329622fce8d640fcb0e9c155ca7c6d64c2ba7db"
+}

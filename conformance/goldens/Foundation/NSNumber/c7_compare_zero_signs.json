@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/c7_compare_zero_signs",
+  "records": [
+    {
+      "key": "zeroNegativeZero",
+      "kind": "value",
+      "value": ["same", "same"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e53f98d912b15dfc8e52abb9817cb017e5f0db28c3db1f9b1df267f433d93af"
+}

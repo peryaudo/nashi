@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/a5_quarter_boolValue",
+  "records": [
+    {
+      "key": "boolValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e9ebf50c685ca2095eaaa6dc57516737628f3e8b50d992bfe385210d10c7781"
+}

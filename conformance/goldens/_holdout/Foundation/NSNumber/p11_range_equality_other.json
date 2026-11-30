@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/p11_range_equality_other",
+  "records": [
+    {
+      "key": "equalIsEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalHashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherLocation",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23bc21d8471f0d813378cc6cdb6c4fc90c40b33a1b2bb0f45dfcd775df9a191e"
+}

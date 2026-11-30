@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/v11_value_of_same_size",
+  "records": [
+    {
+      "key": "int32",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "uint32",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "float",
+      "kind": "value",
+      "value": "7"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbf6ae3fe3f192b63601d98e49ff063f19559ee4556392ef0ba85865a7a17069"
+}

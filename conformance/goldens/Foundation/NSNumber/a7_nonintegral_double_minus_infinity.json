@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSNumber/a7_nonintegral_double_minus_infinity",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": "-9223372036854775808"
+    },
+    {
+      "key": "int64Value",
+      "kind": "value",
+      "value": "-9223372036854775808"
+    },
+    {
+      "key": "uint64Value",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "int32Value",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "int8Value",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "boolValue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8be96c4c8a28da04b4e7c9b2546ffe1b1e400bf3e58dd388b60ad7b241fb8bae"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/x4_accessors_after_cast",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": ["3", "3"]
+    },
+    {
+      "key": "int8Value",
+      "kind": "value",
+      "value": ["44", "44"]
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": ["1", "1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8a7fa5038793f04a9d6022634f592d14e6b688e477e8f25c54062f5dfbe154b"
+}

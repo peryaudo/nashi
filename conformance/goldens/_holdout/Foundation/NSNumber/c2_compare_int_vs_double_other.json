@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/c2_compare_int_vs_double_other",
+  "records": [
+    {
+      "key": "int3_double2_75",
+      "kind": "value",
+      "value": ["descending", "ascending"]
+    },
+    {
+      "key": "intMinus2_doubleMinus2",
+      "kind": "value",
+      "value": ["same", "same"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97eb54486ebec839d497940151e73c96ca8ff0054942fb7a326cf5191d9ad61e"
+}

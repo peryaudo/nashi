@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSNumber/b1_cast_to_nsnumber_int_min",
+  "records": [
+    {
+      "key": "castObjCType",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "madeObjCType",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "castString",
+      "kind": "value",
+      "value": "-9223372036854775808"
+    },
+    {
+      "key": "madeString",
+      "kind": "value",
+      "value": "-9223372036854775808"
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c42ba66d3509283dc7d649a6e8f963a40b0884eb55e2317740162a3192fad4c"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSNumber/t4_literal_float_negative",
+  "records": [
+    {
+      "key": "assignedObjCType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "directObjCType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "typedObjCType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "assignedString",
+      "kind": "value",
+      "value": "-0.75"
+    },
+    {
+      "key": "directString",
+      "kind": "value",
+      "value": "-0.75"
+    },
+    {
+      "key": "typedString",
+      "kind": "value",
+      "value": "-0.75"
+    },
+    {
+      "key": "assignedEqualsTyped",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cd4c25933210ecd1ba1c6f5ff909bd1e93479d67c8b96f863e06409b35e5321"
+}

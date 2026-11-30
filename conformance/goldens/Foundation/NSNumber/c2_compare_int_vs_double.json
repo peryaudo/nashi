@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/c2_compare_int_vs_double",
+  "records": [
+    {
+      "key": "int1_double1_5",
+      "kind": "value",
+      "value": ["ascending", "descending"]
+    },
+    {
+      "key": "int2_double1_5",
+      "kind": "value",
+      "value": ["descending", "ascending"]
+    },
+    {
+      "key": "int1_double1",
+      "kind": "value",
+      "value": ["same", "same"]
+    },
+    {
+      "key": "intMinus1_doubleMinus0_5",
+      "kind": "value",
+      "value": ["ascending", "descending"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d55e7b61ef4303c3385b1789bcfe1ce2cf9d961ede43abc88fcb7fb60b50c445"
+}

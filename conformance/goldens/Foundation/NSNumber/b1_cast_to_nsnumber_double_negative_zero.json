@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/b1_cast_to_nsnumber_double_negative_zero",
+  "records": [
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "signMinus",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "-0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcf3baf050f23050cbff91c275577de497f1601832032a510bc3d6a84626c1af"
+}

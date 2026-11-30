@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/v7_raw_isEqual_signedness",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "objCTypes",
+      "kind": "value",
+      "value": ["i", "I"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6160ce3724e408d37c7e288995b8a5237c07f84b00927cd036de1ff18ad69b7f"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/k2_cchar_is_int8",
+  "records": [
+    {
+      "key": "int8ValueIsInt8",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ccharIsInt8",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "int8Value",
+      "kind": "value",
+      "value": "1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4fcd9fd9b49db2810fb8e624e5b0977d51aa87b039ab89845c87a85ba09c763"
+}

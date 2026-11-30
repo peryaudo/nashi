@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/v13_description_raw_struct",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "{length = 8, bytes = 0x07000000f7ffffff}"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "{length = 8, bytes = 0x07000000f7ffffff}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "219981ce6b69487664a892648354792e82d6659ae0de1be036e36e982c51ca17"
+}

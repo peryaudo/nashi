@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/v2_raw_struct_three_int16",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": [1, -2, 3]
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "{T=sss}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9df711bd713fc9e8be88ac56cdd499f3f653402b26f3821d5324579e34208ae9"
+}

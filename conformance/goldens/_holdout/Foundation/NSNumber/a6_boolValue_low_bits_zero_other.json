@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/a6_boolValue_low_bits_zero_other",
+  "records": [
+    {
+      "key": "int512",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "int64TwoPow40",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86d72c4811b199d2f3c8e146b74295f4a62341aeea2dd15b4f2efa82997d3d7a"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/x5_number_as_nsvalue_other",
+  "records": [
+    {
+      "key": "objCTypeViaValue",
+      "kind": "value",
+      "value": "s"
+    },
+    {
+      "key": "objCTypeViaNumber",
+      "kind": "value",
+      "value": "s"
+    },
+    {
+      "key": "isEqualViaValue",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f97db2fc89ed2def25204eb884b58a1dbc6793f07ef89d736d279ed2d214576"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/b3_as_double_from_int64_min",
+  "records": [
+    {
+      "key": "int64Min",
+      "kind": "value",
+      "value": "-9.223372036854776e+18"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88ad129cccbbb573c6127390e7fe00b9cf3c5d95c77560d9bca74991079ea1f4"
+}

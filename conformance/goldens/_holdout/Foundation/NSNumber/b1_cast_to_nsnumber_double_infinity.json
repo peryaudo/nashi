@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSNumber/b1_cast_to_nsnumber_double_infinity",
+  "records": [
+    {
+      "key": "castObjCType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "madeObjCType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "castString",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "madeString",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bc32e364a0aee35a26306f22e9acb8b191a17192b42b8c88825819e4fe6ef3c"
+}

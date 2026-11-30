@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/c13_hash_values_int_other",
+  "records": [
+    {
+      "key": "three",
+      "kind": "value",
+      "value": "7963307283"
+    },
+    {
+      "key": "thousand",
+      "kind": "value",
+      "value": "2654435761000"
+    },
+    {
+      "key": "minusTwo",
+      "kind": "value",
+      "value": "5308871522"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82e7c3925da8fc0aba91820586fef4f8bc232c70a6d46f76fd61918de9467128"
+}

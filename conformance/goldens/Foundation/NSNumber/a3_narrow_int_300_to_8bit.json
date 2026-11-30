@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/a3_narrow_int_300_to_8bit",
+  "records": [
+    {
+      "key": "int8Value",
+      "kind": "value",
+      "value": "44"
+    },
+    {
+      "key": "uint8Value",
+      "kind": "value",
+      "value": "44"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5ab54f7a8dc45651314dc4852754dcf661f7f8fd67d9802a5c888c90c3000c0"
+}

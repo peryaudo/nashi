@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/c6_compare_bool_true_vs_other_kinds",
+  "records": [
+    {
+      "key": "trueInt8One",
+      "kind": "value",
+      "value": ["same", "same"]
+    },
+    {
+      "key": "trueUInt64Three",
+      "kind": "value",
+      "value": ["ascending", "descending"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5c14f904e3ffd95e609609d2c5823de40b871b054248f1cee275e3d0f85ac86"
+}

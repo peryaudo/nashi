@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSNumber/c12_hash_equal_numbers_one",
+  "records": [
+    {
+      "key": "int8",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "uint64",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "float",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bool",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "beb4c794d99df07c71ac5c9c402679b0c97ad269a4ed6cf65636f7bc7492dd0c"
+}

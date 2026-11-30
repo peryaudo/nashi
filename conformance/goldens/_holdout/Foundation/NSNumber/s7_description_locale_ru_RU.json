@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSNumber/s7_description_locale_ru_RU",
+  "records": [
+    {
+      "key": "double",
+      "kind": "value",
+      "value": "1 234,5"
+    },
+    {
+      "key": "doubleScalars",
+      "kind": "value",
+      "value": [49, 160, 50, 51, 52, 44, 53]
+    },
+    {
+      "key": "int",
+      "kind": "value",
+      "value": "1 234 567"
+    },
+    {
+      "key": "intScalars",
+      "kind": "value",
+      "value": [49, 160, 50, 51, 52, 160, 53, 54, 55]
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": "-0,5"
+    },
+    {
+      "key": "negativeScalars",
+      "kind": "value",
+      "value": [45, 48, 44, 53]
+    },
+    {
+      "key": "bool",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "boolScalars",
+      "kind": "value",
+      "value": [49]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba94a22eb425fffb1383e7f9e83c19b9637e19da48c069c2fb77510cbe636352"
+}

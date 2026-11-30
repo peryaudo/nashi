@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/v5_getValue_deprecated_one_byte",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": 171
+    },
+    {
+      "key": "sized",
+      "kind": "value",
+      "value": 171
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41199c2931f83fea017e046373c943dac5dc21a67d4bb7e68d5ad99de206e78c"
+}

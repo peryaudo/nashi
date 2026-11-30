@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/k2_cchar_argument_negative",
+  "records": [
+    {
+      "key": "int8Value",
+      "kind": "value",
+      "value": "-3"
+    },
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": "-3"
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "-3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80fe1d61121bd37a021a2d26cc3c7b255f5c1278d2078650375605f1e14ff8a1"
+}

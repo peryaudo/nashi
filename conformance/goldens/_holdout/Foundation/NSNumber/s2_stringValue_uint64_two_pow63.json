@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/s2_stringValue_uint64_two_pow63",
+  "records": [
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "9223372036854775808"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2df22c007fd1914c771cecff0861d8b8b6b42fae9589b3b6d804ffeb600dd118"
+}

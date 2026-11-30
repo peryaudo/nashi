@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/a5_fraction_negative",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": "-3"
+    },
+    {
+      "key": "int8Value",
+      "kind": "value",
+      "value": "-3"
+    },
+    {
+      "key": "uintValue",
+      "kind": "value",
+      "value": "18446744073709551615"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fbbfe0ba42a286f78272485d863dd55b3e375baa2c64054b288170801108396"
+}

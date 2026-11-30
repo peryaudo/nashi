@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/v8_raw_root_equality_nil_and_string",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee717e778224694ee6aa12a5b44cdc0543fcf482c2b73c9b4b99b0994591e6d8"
+}

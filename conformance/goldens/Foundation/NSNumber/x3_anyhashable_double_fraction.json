@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/x3_anyhashable_double_fraction",
+  "records": [
+    {
+      "key": "double",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "float",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e5d565373d6d78d42d6fa3fe1bec3771fc56436e0d5a69d407dcb78364f0a0c"
+}

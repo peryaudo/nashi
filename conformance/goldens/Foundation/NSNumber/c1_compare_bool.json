@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/c1_compare_bool",
+  "records": [
+    {
+      "key": "false_true",
+      "kind": "value",
+      "value": ["ascending", "descending"]
+    },
+    {
+      "key": "true_true",
+      "kind": "value",
+      "value": ["same", "same"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c5a892b1b0e5531c7aadf58d3947146501062907e2a22af6327e89a76f3862b"
+}

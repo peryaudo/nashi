@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/p8_range_round_trip_empty_at_zero",
+  "records": [
+    {
+      "key": "location",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bffeab3ea2141a75cbf03272625997350102f427a6f1060bd0d2fa22612ccf18"
+}

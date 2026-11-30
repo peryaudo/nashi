@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/b9_dynamic_any_to_nsnumber_int",
+  "records": [
+    {
+      "key": "nonNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "42"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e91e7cd4807d3dd29fb5e75e07c3392ba196a2539c3c6dd4bf7b32c121e8da1d"
+}

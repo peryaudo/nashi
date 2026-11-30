@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/b1_cast_to_nsnumber_double_nan",
+  "records": [
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "isNaN",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fdb6404e27ec4f995facd3ab1a26f732046e07c5f81752162f27a6a36f2a57a"
+}

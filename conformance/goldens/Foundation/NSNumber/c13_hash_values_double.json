@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/c13_hash_values_double",
+  "records": [
+    {
+      "key": "half",
+      "kind": "value",
+      "value": "-9223372034200340047"
+    },
+    {
+      "key": "oneAndHalf",
+      "kind": "value",
+      "value": "-9223372031545904286"
+    },
+    {
+      "key": "negativeZero",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be4788b603c67e4fd4037264b9ff99d995f9ec720caba027ee6237236821409c"
+}

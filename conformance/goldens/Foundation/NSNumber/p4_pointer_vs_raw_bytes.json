@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/p4_pointer_vs_raw_bytes",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rawPointerValueSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rawObjCType",
+      "kind": "value",
+      "value": "^v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2bfb9a1bef28043b52c7176cb0c1784896ef47b8737c89339a2c6d03e1799a0a"
+}

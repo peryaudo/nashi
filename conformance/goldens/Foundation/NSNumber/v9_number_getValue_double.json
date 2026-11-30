@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/v9_number_getValue_double",
+  "records": [
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "0000000000000440"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a01001593e42b238bded752c9768e3b33c0a7de911abe5ac089e3a08ca213f0"
+}

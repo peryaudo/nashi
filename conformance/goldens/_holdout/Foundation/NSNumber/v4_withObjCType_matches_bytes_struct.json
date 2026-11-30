@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/v4_withObjCType_matches_bytes_struct",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fieldsB",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "objCTypeB",
+      "kind": "value",
+      "value": "{P=ii}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92e59d4d91c9602c091add4f8d6dac0c33f21591793e61623879a212ef08a5ed"
+}

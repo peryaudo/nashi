@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSNumber/a7_nonintegral_double_1e25",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": "9223372036854775807"
+    },
+    {
+      "key": "int64Value",
+      "kind": "value",
+      "value": "9223372036854775807"
+    },
+    {
+      "key": "uint64Value",
+      "kind": "value",
+      "value": "1590897979265384448"
+    },
+    {
+      "key": "int32Value",
+      "kind": "value",
+      "value": "-1"
+    },
+    {
+      "key": "int8Value",
+      "kind": "value",
+      "value": "-1"
+    },
+    {
+      "key": "boolValue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ce6300ad5aee3aee5d4d849a7d717df1cd1a78fd81b27a703c90744de617652"
+}

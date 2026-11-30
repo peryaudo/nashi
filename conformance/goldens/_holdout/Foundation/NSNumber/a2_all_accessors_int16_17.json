@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/NSNumber/a2_all_accessors_int16_17",
+  "records": [
+    {
+      "key": "boolValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "int8Value",
+      "kind": "value",
+      "value": "17"
+    },
+    {
+      "key": "uint8Value",
+      "kind": "value",
+      "value": "17"
+    },
+    {
+      "key": "int16Value",
+      "kind": "value",
+      "value": "17"
+    },
+    {
+      "key": "uint16Value",
+      "kind": "value",
+      "value": "17"
+    },
+    {
+      "key": "int32Value",
+      "kind": "value",
+      "value": "17"
+    },
+    {
+      "key": "uint32Value",
+      "kind": "value",
+      "value": "17"
+    },
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": "17"
+    },
+    {
+      "key": "uintValue",
+      "kind": "value",
+      "value": "17"
+    },
+    {
+      "key": "int64Value",
+      "kind": "value",
+      "value": "17"
+    },
+    {
+      "key": "uint64Value",
+      "kind": "value",
+      "value": "17"
+    },
+    {
+      "key": "floatValue",
+      "kind": "value",
+      "value": "17.0"
+    },
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "17.0"
+    },
+    {
+      "key": "decimalValue",
+      "kind": "value",
+      "value": "17"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2404b90abf7142cc8461b52ef2daf672ed182d634c9e52755d8c1d70d98fb1f6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/s1_stringValue_bool_false",
+  "records": [
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4090dbb59ea246295edd9655078d086c4dd96fac29ccf6e70866ea8022e1197b"
+}

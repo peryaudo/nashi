@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/c6_compare_bool_false_vs_others",
+  "records": [
+    {
+      "key": "falseInt0",
+      "kind": "value",
+      "value": ["same", "same"]
+    },
+    {
+      "key": "falseDoubleMinus0",
+      "kind": "value",
+      "value": ["same", "same"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0b35211926ad0cb97183182fd67347f7674a020479c96ed498e1c69d9953c7b"
+}

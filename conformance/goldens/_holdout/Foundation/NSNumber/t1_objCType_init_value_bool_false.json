@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/t1_objCType_init_value_bool_false",
+  "records": [
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ead0b5331521a85bb04119d7f45cf212921f03d7ef893f37dae96d4ae15de9e"
+}

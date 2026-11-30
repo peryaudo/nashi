@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/b4_as_bool_from_small_types",
+  "records": [
+    {
+      "key": "uint8_1",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "float1",
+      "kind": "value",
+      "value": "true"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9c3225f29565d85b54b7beb3fac8e5537e9ab77ea0aabdccc31233ccd9ebfcb"
+}

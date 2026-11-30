@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/b3_as_double_from_int64_two_pow53",
+  "records": [
+    {
+      "key": "twoPow53Plus1",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "twoPow53",
+      "kind": "value",
+      "value": "9007199254740992.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0d74b081fcddf4eb71480e2e84b3dbcc5e52bbbfd02f32d235f98f893f22faf"
+}

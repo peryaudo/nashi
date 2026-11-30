@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/c1_compare_double",
+  "records": [
+    {
+      "key": "1_5_2_5",
+      "kind": "value",
+      "value": ["ascending", "descending"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44cba804bdeb4ed8e194f38e50eb9351f9e575a28edbbb1f7a3af7014d8f533f"
+}

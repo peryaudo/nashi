@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/t2_objCType_magnitude_double_one",
+  "records": [
+    {
+      "key": "objCType0",
+      "kind": "value",
+      "value": "d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "043c7e83b617855bd569f73c9a5376be24dfa2f386fb17b6f1c6683c07a8b4e1"
+}

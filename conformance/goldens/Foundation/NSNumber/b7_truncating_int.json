@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/NSNumber/b7_truncating_int",
+  "records": [
+    {
+      "key": "int42",
+      "kind": "value",
+      "value": ["42", "42"]
+    },
+    {
+      "key": "double3_99",
+      "kind": "value",
+      "value": ["3", "3"]
+    },
+    {
+      "key": "doubleMinus3_99",
+      "kind": "value",
+      "value": ["-3", "-3"]
+    },
+    {
+      "key": "uint64Max",
+      "kind": "value",
+      "value": ["-1", "-1"]
+    },
+    {
+      "key": "double1e30",
+      "kind": "value",
+      "value": ["9223372036854775807", "9223372036854775807"]
+    },
+    {
+      "key": "double0_5",
+      "kind": "value",
+      "value": ["0", "0"]
+    },
+    {
+      "key": "int256",
+      "kind": "value",
+      "value": ["256", "256"]
+    },
+    {
+      "key": "float0_1",
+      "kind": "value",
+      "value": ["0", "0"]
+    },
+    {
+      "key": "true",
+      "kind": "value",
+      "value": ["1", "1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "440e51a266b2bd7d1a6c1849310314e7c5b061f67fbe4ae2025e51ed128164d8"
+}

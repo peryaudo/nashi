@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/p8_range_round_trip_other",
+  "records": [
+    {
+      "key": "location",
+      "kind": "value",
+      "value": "100"
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": "1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07b56970256d6bbf34a8d2f687c0a9cc349d92046d460aa847b2d59f99a59160"
+}

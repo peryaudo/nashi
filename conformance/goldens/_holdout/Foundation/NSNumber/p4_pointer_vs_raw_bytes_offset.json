@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/p4_pointer_vs_raw_bytes_offset",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rawPointerValueSame",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "406b2ae754aaa6cb2fe6eb9f894b9e01c242eb9afabb9345a53c5edd10862c49"
+}

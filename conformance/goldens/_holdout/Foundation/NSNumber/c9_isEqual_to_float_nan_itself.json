@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/c9_isEqual_to_float_nan_itself",
+  "records": [
+    {
+      "key": "nanOther",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanItself",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e471d025c2f4f53e3b9112ffe00b5a9ea91adbc2984d33c37ba38775fb5bb260"
+}

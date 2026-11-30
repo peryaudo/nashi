@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/a1_table_uint_zero",
+  "records": [
+    {
+      "key": "boolValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "uintValue",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "floatValue",
+      "kind": "value",
+      "value": "0.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d2025853faf538fbad5a0ada8ff26499d98faa17f9bf78cd6b9f8c78a448a3d"
+}

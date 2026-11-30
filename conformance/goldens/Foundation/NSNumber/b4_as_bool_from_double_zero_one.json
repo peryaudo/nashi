@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/b4_as_bool_from_double_zero_one",
+  "records": [
+    {
+      "key": "double1",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "double0",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "doubleMinus0",
+      "kind": "value",
+      "value": "false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd41fd085e13aa1b81b13b61120e45886841d4334d455ce32030f60b241e8cc1"
+}

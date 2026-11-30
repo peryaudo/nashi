@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/k1_literal_overload_integer_negative",
+  "records": [
+    {
+      "key": "untypedObjCType",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "typedObjCType",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "untypedString",
+      "kind": "value",
+      "value": "-12"
+    },
+    {
+      "key": "typedString",
+      "kind": "value",
+      "value": "-12"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b025ee895481fa853f6647412dd4f6c66116b0848ffd90d0fdc6740b1ac1d360"
+}

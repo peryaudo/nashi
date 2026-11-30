@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/b9_dynamic_nsnumber_any_to_types_int_42",
+  "records": [
+    {
+      "key": "int",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": "42.0"
+    },
+    {
+      "key": "bool",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7eb29261dff7699671dc3484560803eb18b1ca9fdb50c3983a77a667954ab96"
+}

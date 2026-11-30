@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/c5_compare_float_two_pow24_vs_int32",
+  "records": [
+    {
+      "key": "pair",
+      "kind": "value",
+      "value": ["ascending", "descending"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d55bfb8b579028979813b74398d36e2be73bc6b3e59118e5cbfb9714d27b90b0"
+}

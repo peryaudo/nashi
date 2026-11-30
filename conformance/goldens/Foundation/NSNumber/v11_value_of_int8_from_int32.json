@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/v11_value_of_int8_from_int32",
+  "records": [
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "i"
+    },
+    {
+      "key": "int8",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1141a60b78a9e045c316c363fd12d2e8379d8de942d89a724e153212ca5f417"
+}

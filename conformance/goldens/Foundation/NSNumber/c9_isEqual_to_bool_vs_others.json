@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSNumber/c9_isEqual_to_bool_vs_others",
+  "records": [
+    {
+      "key": "trueInt1",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "trueInt2",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "trueDouble1",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "trueDouble0_5",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "falseInt0",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "falseDoubleMinus0",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f123b9cf6cd56fb2b3425de4d9d5cf0512afba74d91d34a39c7f23fead17988"
+}

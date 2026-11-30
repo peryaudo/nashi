@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/c8_compare_nan_vs_nan",
+  "records": [
+    {
+      "key": "other",
+      "kind": "value",
+      "value": ["same", "same"]
+    },
+    {
+      "key": "itself",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c4ef57c0d6b5be76cf0c1f67de43dc3aa76a79f159d9aee79e7286174794071"
+}

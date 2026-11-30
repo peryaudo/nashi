@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/v1_raw_round_trip_double",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "1.5"
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ba355bce3a6e25bf0994c5021f5b00ac415dca80f6da366bec4fa03ee11aa88"
+}

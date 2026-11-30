@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/b2_as_int_from_double_integral_other",
+  "records": [
+    {
+      "key": "doubleMinus8",
+      "kind": "value",
+      "value": "-8"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0188d9207c1aab1cb7bfc49cda22b672fd23a951bdbb15ceead0930cc905025d"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSNumber/s9_description_forms_int_42",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "42"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b380d0bdc3594553e17a97ec3f0330a751abbfbc2cc5dd8f6cfd0191830991b4"
+}

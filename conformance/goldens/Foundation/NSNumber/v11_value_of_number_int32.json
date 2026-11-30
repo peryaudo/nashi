@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/v11_value_of_number_int32",
+  "records": [
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "int32",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "860faf85076478f5a21413a5ba3e48b9ab8aa6bf32d12d18d26bb3afda7d2288"
+}

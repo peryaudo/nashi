@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSNumber/s9_description_forms_double_sum",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "0.3"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "0.3"
+    },
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": "0.3"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "0.3"
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "0.3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e525aee6d1a6a980e95db21edc052b8b4d330333b7cec64f7c350882b35852cf"
+}

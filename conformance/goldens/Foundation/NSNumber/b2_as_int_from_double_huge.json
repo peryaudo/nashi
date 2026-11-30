@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/b2_as_int_from_double_huge",
+  "records": [
+    {
+      "key": "double1e30",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fdb57559ab18b9368f3f9a3cd09e4f7abd5d2de60536ffec1bf5ec879f1e4f2"
+}

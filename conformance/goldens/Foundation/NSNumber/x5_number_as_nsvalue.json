@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/x5_number_as_nsvalue",
+  "records": [
+    {
+      "key": "objCTypeViaValue",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "objCTypeViaNumber",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "isEqualViaValue",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0037734f8cacbff7396b064c6644ac19e680f9c131d40ab952d0abd834785227"
+}

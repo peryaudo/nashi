@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/b6_exactly_double_nan",
+  "records": [
+    {
+      "key": "doubleNaN",
+      "kind": "value",
+      "value": ["nil", "nan"]
+    },
+    {
+      "key": "floatNaN",
+      "kind": "value",
+      "value": ["nil", "nan"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4798009fdeb11675cf81c933dcecb7c748c8d3de51b4b9a63ade189d09a338cf"
+}

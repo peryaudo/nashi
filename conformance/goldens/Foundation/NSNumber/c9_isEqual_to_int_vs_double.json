@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/c9_isEqual_to_int_vs_double",
+  "records": [
+    {
+      "key": "int1_double1_5",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "int2_double1_5",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "int1_double1",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "intMinus1_doubleMinus0_5",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4612f849604f1949d82ce5b3e74aaae52c3a52151c09ac4b4af7570e9a004426"
+}

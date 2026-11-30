@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/b5_is_int_other",
+  "records": [
+    {
+      "key": "fitsIs",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fitsCast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "missesIs",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "missesCast",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99e8112216ba20d5075df14429f9a4b8873383c5254e453e55f35dc41b3c0931"
+}

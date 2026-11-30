@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/c6_compare_bool_true_vs_others",
+  "records": [
+    {
+      "key": "trueInt1",
+      "kind": "value",
+      "value": ["same", "same"]
+    },
+    {
+      "key": "trueInt2",
+      "kind": "value",
+      "value": ["ascending", "descending"]
+    },
+    {
+      "key": "trueDouble1",
+      "kind": "value",
+      "value": ["same", "same"]
+    },
+    {
+      "key": "trueDouble0_5",
+      "kind": "value",
+      "value": ["descending", "ascending"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49b389883b9f354d91a85095384714460a584ff1818e2bbad6062db051bd6655"
+}

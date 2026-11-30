@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSNumber/t4_literal_boolean",
+  "records": [
+    {
+      "key": "assignedObjCType",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "directObjCType",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "typedObjCType",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "assignedString",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "directString",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "typedString",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "assignedEqualsTyped",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ed3f09ec71ba42fda4afac18957be7de131fa867984eb26d0aa0e17a9082759"
+}

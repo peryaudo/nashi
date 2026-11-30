@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/c14_dictionary_key_int_lookup_by_double",
+  "records": [
+    {
+      "key": "lookup",
+      "kind": "value",
+      "value": "seven"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "396a6d37865a79718189cec0f6e34ba2b411a6280d70263c59f681ef5c382f9e"
+}

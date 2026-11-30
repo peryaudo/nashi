@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSNumber/a4_uint64_max_accessors",
+  "records": [
+    {
+      "key": "int64Value",
+      "kind": "value",
+      "value": "-1"
+    },
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": "-1"
+    },
+    {
+      "key": "uint64Value",
+      "kind": "value",
+      "value": "18446744073709551615"
+    },
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "1.8446744073709552e+19"
+    },
+    {
+      "key": "floatValue",
+      "kind": "value",
+      "value": "1.8446744e+19"
+    },
+    {
+      "key": "boolValue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "616106e09fa75115f0206022551da436643c78dcb3916d37052ef235ee25dc1f"
+}

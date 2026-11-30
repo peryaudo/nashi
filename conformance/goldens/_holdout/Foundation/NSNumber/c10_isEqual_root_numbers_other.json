@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/c10_isEqual_root_numbers_other",
+  "records": [
+    {
+      "key": "float3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "uint8_3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "int4",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ba258235a4dfa9a2522821891652a1ed3fa1135bb8df3535707e19568129d04"
+}

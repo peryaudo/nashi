@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/v5_getValue_deprecated_matches_size_struct",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": [7, -9]
+    },
+    {
+      "key": "sized",
+      "kind": "value",
+      "value": [7, -9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6fdc2609ec4e4619919777c034247f903f96bd7b7c0de0715b1c19300fb283a"
+}

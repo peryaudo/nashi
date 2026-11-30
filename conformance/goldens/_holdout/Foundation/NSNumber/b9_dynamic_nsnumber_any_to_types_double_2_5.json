@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/b9_dynamic_nsnumber_any_to_types_double_2_5",
+  "records": [
+    {
+      "key": "int",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": "2.5"
+    },
+    {
+      "key": "bool",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c5dfc44284b8269a6c0c09243d08173e3eca805ec4f527db895308c34c539b3"
+}
