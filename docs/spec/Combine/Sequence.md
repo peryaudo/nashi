@@ -962,7 +962,15 @@ R62).
   request from one subscription of a sequence publisher 1000 times while the subscriber counts.
 - A request for no values (`request(.none)`) on any of the four subscriptions.
   `docs/spec/Combine/Sink.md` records that such a request on the subscription of `Just` ended
-  the oracle host's process; no probe of this area makes one.
+  the oracle host's process; no probe of this area makes one. The fuzzer's regression cases
+  `conformance/regressions/Combine/s48914.json` and `s57879.json` show that a request of
+  `.max(0)` passed through `prepend(_:)` with a sequence while its elements are still being
+  delivered under a limited demand is taken without effect: nothing more is delivered and the
+  process goes on. `prepend(_:)` passes requests to the side that runs
+  (`docs/spec/Combine/SequenceOperators.md`), so the implementation takes a request of zero on
+  the subscription of a sequence publisher (and of `Record`, which shares it) without effect.
+  Settled for the sequence publisher alone by a subscriber of `[1, 2, 3].publisher` that
+  requests `.max(1)` and then `.none`, recording what it receives.
 - What [Recg] documents as a fatal error: `receive(_:)` after a completion was added, and a
   second `receive(completion:)`, also inside the closure of `init(record:)`. A probe that ends
   the process gets no golden. Not said, and not probed for the same reason: whether

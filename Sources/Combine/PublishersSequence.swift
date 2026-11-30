@@ -22,7 +22,7 @@ extension Publishers {
 /// The iterator is made and asked for its first element before the subscriber is handed the
 /// subscription; each element is delivered after the iterator was asked for the one behind it, so
 /// the completion comes with the last element. A sequence without elements gets
-/// `Subscriptions.empty` and the completion at once.
+/// `Subscriptions.empty` and the completion at once. A request of zero is taken without effect.
 final class SequenceSubscription<Downstream, Elements>: Subscription, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
 where Downstream: Subscriber, Elements: Swift.Sequence, Downstream.Input == Elements.Element {
     private let name: String
@@ -56,8 +56,7 @@ where Downstream: Subscriber, Elements: Swift.Sequence, Downstream.Input == Elem
     }
 
     func request(_ demand: Subscribers.Demand) {
-        precondition(demand > 0, "\(name): a subscription request must be for at least one value")
-        guard downstream != nil else { return }
+        guard demand > 0, downstream != nil else { return }
         pending += demand
         guard !delivering else { return }
         delivering = true
