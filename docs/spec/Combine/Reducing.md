@@ -1968,6 +1968,11 @@ The fifteen
   `<op>_values`); a request and a cancel reach nothing (`<op>_request_after_result`,
   `<op>_throws_then_request`); cancel passes one cancel upstream, and a second cancel and a request
   after it reach nothing (`<op>_cancel`, `<op>_cancel_twice`).
+- A cancel that comes after the upstream finished while the subscriber had requested nothing does
+  not withdraw the result that waits: the first request after it still publishes the end, as the
+  simulator recorded for `min()` over an upstream without elements (the fuzzer's regression case
+  `conformance/regressions/Combine/s39259.json`). The operator has ended by then, so the cancel
+  reaches nothing, as a cancel after the delivery does.
 - A closure that makes the upstream send an element while it runs: the inner element is folded at
   once from the value accumulated before the outer one, and the outer result then replaces it
   (`reduce_closure_sends_element`, `min_by_closure_sends_element`, and the other
@@ -2185,6 +2190,13 @@ step 5, RULEBOOK R64) and the three probes named below take its place.
   would settle it: `contains_where_closure_sends_element` and `reduce_closure_finishes_upstream`
   with `initial: nil`, an outer closure for element 1 that returns false, and `request(.max(1))`
   after the elements.
+- A cancel between the end of the upstream and the first request, for the operators other than
+  `min()` and for an upstream that sent elements, and a cancel between an element that decided the
+  result of a `contains` or `allSatisfy` form and the first request. The implementation treats all
+  of them as the case the simulator recorded (`conformance/regressions/Combine/s39259.json`): the
+  operator has ended, the cancel reaches nothing, and the result and the end are published at the
+  first request. Inputs that would settle it: `<op>_end_without_demand` and
+  `<op>_match_without_demand` with `cancel()` on the subscriber's subscription before the request.
 - Calls from two threads at once (an element and a `cancel()`, or two requests). Inputs that would
   settle it: none that a probe may use, since the outcome depends on timing.
 - A demand that overflows when `collect(_:)` multiplies it by the count (a request of
