@@ -83,6 +83,10 @@
   "fails": 0,
   "moved": 0
  },
+ "Combine/fuzz-exclusions": {
+  "fails": 0,
+  "moved": 0
+ },
  "Combine/fuzzer": {
   "fails": 0,
   "moved": 0
@@ -368,6 +372,10 @@
   "moved": 0
  },
  "M3/coverage-audit": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M3/fuzz-loop-area": {
   "fails": 0,
   "moved": 0
  },

@@ -126,6 +126,17 @@ workflows (their roles fix the models); never use built-in agent types.
      with the flag `sendback` and the text `regenerate under <rule>`.
    - `app-bringup` result: add each returned area to `BACKLOG.md` as `- [ ] area <id> -- <references>
      references (<app>)`, ordered by references; add each `undocumented` symbol to `docs/known-gaps.md`.
+   - `fuzz-loop` result: its status is that of the unit `<id>`, the regression cases; each entry of
+     `groups` is recorded as a `burndown` result of its own (`<id>-<slug>`). `clean` and `merged`:
+     `tools/next-work --record <id> ok`. `cases-differ` and `sendback`: `--record <id> fail`; the
+     same id runs again. `groups-unmerged`: record nothing and do not launch the id again until
+     the merge log shows every group merged (bring each to main as its own result says).
+     `cases-unmerged`: record nothing, do not launch again; once the merge log shows every group
+     of the earlier results merged, run `harness/merge-request --json --item <id> --reviewers 1`
+     in the shard and record what it prints. `fuzz-failed`: not a failure; launch again only when
+     the cause in `detail` is gone. `not-reproduced`: record nothing, note the cases in
+     `docs/known-gaps.md`, and look in the shard for commits of the unit an earlier run left.
+     `lost`, `refused`, `waiting-for-oracle`: as above.
    - `fuzz-loop` result with `simulatorCrashes`: add `- [ ] task <Module>/fuzz-exclusions
      paths=fuzz/<Module>/Generator.swift -- exclude <inputs>` to `BACKLOG.md`.
 8. If a model is unavailable or was replaced, stop that work, do not adopt its output, and write it in
