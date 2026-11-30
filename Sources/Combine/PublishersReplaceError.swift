@@ -40,8 +40,8 @@ extension Publisher {
 ///
 /// It passes requests on and counts the demand the downstream has outstanding. When the upstream
 /// fails, it publishes `output` and finishes at once if that demand is above zero, and otherwise
-/// at the next request. An element that arrives without demand stops the process, as the
-/// simulator does. `lock` guards `status` and `demand`.
+/// at the next request, which a `cancel()` in between does not prevent. An element that arrives
+/// without demand stops the process, as the simulator does. `lock` guards `status` and `demand`.
 final class ReplaceErrorSubscription<Input, Failure, Downstream>: Subscriber, Subscription, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
 where Failure: Error, Downstream: Subscriber, Downstream.Input == Input, Downstream.Failure == Never {
     private enum Status {
@@ -143,6 +143,7 @@ where Failure: Error, Downstream: Subscriber, Downstream.Input == Input, Downstr
     func cancel() {
         let ended = lock.withLock { () -> Status in
             let ended = status
+            if case .failedWithoutDemand = ended { return ended }
             status = .terminal
             return ended
         }

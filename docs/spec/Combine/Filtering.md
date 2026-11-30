@@ -1177,8 +1177,13 @@ an operator: `filter`, `compact_map` (the stateless pair); `try_filter`, `try_co
 - When the upstream fails: delivers the replacement and a normal end at once while the subscriber
   has demand outstanding (`replace_error_failure_without_elements`, `replace_error_upstream_failure`),
   otherwise at its next request, which is not passed upstream (`replace_error_end_without_demand`,
-  `replace_error_failure_demand_used_up`). Cancels nothing upstream on a failure.
-- After a completion or a cancel passes nothing on, the replacement included; cancels once
+  `replace_error_failure_demand_used_up`). Cancels nothing upstream on a failure. A `cancel()`
+  between such a failure and that request does not withdraw the replacement: the request still
+  delivers it and the end (oracle observation of the fuzz case
+  `conformance/regressions/Combine/s12049.json`: no initial demand, a failure, `cancel()`, then
+  `request(.max(1))`).
+- After a completion, or a cancel made before the upstream failed, passes nothing on, the
+  replacement included; cancels once
   (`replace_error_after_completion`, `replace_error_cancel_then_end`, `replace_error_cancel`,
   `replace_error_cancel_twice`); cancels a second subscription
   (`replace_error_second_subscription`).
