@@ -19196,7 +19196,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsvalue",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_nsvalue_class"
     },
     {
       "name": "NSValue.init(bytes:objCType:)",
@@ -19213,7 +19214,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsvalue/init(bytes:objctype:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_nsvalue_init_bytes_objCType"
     },
     {
       "name": "NSValue.init(_:withObjCType:)",
@@ -19230,7 +19232,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsvalue/init(_:withobjctype:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_nsvalue_init_withObjCType"
     },
     {
       "name": "NSValue.getValue(_:)",
@@ -19256,7 +19259,8 @@
         "watchOS": "27.3"
       },
       "url": "https://developer.apple.com/documentation/foundation/nsvalue/getvalue(_:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_nsvalue_getValue"
     },
     {
       "name": "NSValue.getValue(_:size:)",
@@ -19273,7 +19277,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsvalue/getvalue(_:size:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_nsvalue_getValue_size"
     },
     {
       "name": "NSValue.objCType",
@@ -19290,7 +19295,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsvalue/objctype",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_nsvalue_objCType"
     },
     {
       "name": "NSValue.init(pointer:)",
@@ -19307,7 +19313,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsvalue/init(pointer:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_nsvalue_init_pointer"
     },
     {
       "name": "NSValue.init(nonretainedObject:)",
@@ -19324,7 +19331,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsvalue/init(nonretainedobject:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_nsvalue_init_nonretainedObject"
     },
     {
       "name": "NSValue.pointerValue",
@@ -19341,7 +19349,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsvalue/pointervalue",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_nsvalue_pointerValue"
     },
     {
       "name": "NSValue.nonretainedObjectValue",
@@ -19358,7 +19367,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsvalue/nonretainedobjectvalue",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_nsvalue_nonretainedObjectValue"
     },
     {
       "name": "NSValue.init(range:)",
@@ -19375,7 +19385,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsvalue/init(range:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_nsvalue_init_range"
     },
     {
       "name": "NSValue.rangeValue",
@@ -19392,7 +19403,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsvalue/rangevalue",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_nsvalue_rangeValue"
     },
     {
       "name": "NSValue.isEqual(to:)",
@@ -19409,7 +19421,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsvalue/isequal(to:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_nsvalue_isEqual_to"
     },
     {
       "name": "NSValue.value(of:)",
@@ -19426,7 +19439,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsvalue/value(of:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_nsvalue_value_of"
     },
     {
       "name": "NSValue:CVarArg",
@@ -19443,7 +19457,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsvalue",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_nsvalue_conforms_cvararg"
     },
     {
       "name": "NSValue:CustomDebugStringConvertible",
@@ -19460,7 +19475,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsvalue",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_nsvalue_conforms_customdebugstringconvertible"
     },
     {
       "name": "NSValue:CustomStringConvertible",
@@ -19477,7 +19493,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsvalue",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_nsvalue_conforms_customstringconvertible"
     },
     {
       "name": "NSValue:Equatable",
@@ -19494,7 +19511,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsvalue",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_nsvalue_conforms_equatable"
     },
     {
       "name": "NSValue:Hashable",
@@ -19511,7 +19529,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsvalue",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_nsvalue_conforms_hashable"
     },
     {
       "name": "NSValue:NSCoding",
@@ -19528,7 +19547,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsvalue",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_nsvalue_conforms_nscoding"
     },
     {
       "name": "NSValue:NSCopying",
@@ -19545,7 +19565,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsvalue",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_nsvalue_conforms_nscopying"
     },
     {
       "name": "NSValue:NSObjectProtocol",
@@ -19562,7 +19583,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsvalue",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_nsvalue_conforms_nsobjectprotocol"
     },
     {
       "name": "NSValue:NSSecureCoding",
@@ -19579,7 +19601,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsvalue",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_nsvalue_conforms_nssecurecoding"
     },
     {
       "name": "NSNumber.init(value:)",
@@ -19596,7 +19619,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(value:)-1ojz2",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_value_bool"
     },
     {
       "name": "NSNumber.init(value:)",
@@ -19613,7 +19637,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(value:)-8krjs",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_value_cchar"
     },
     {
       "name": "NSNumber.init(value:)",
@@ -19630,7 +19655,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(value:)-15chk",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_value_double"
     },
     {
       "name": "NSNumber.init(value:)",
@@ -19647,7 +19673,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(value:)-2vlwk",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_value_float"
     },
     {
       "name": "NSNumber.init(value:)",
@@ -19664,7 +19691,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(value:)-7jvmg",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_value_int32"
     },
     {
       "name": "NSNumber.init(value:)",
@@ -19681,7 +19709,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(value:)-5jcjl",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_value_int"
     },
     {
       "name": "NSNumber.init(value:)",
@@ -19698,7 +19727,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(value:)-40ad0",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_value_int64"
     },
     {
       "name": "NSNumber.init(value:)",
@@ -19715,7 +19745,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(value:)-16drx",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_value_int16"
     },
     {
       "name": "NSNumber.init(value:)",
@@ -19732,7 +19763,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(value:)-8se67",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_value_uint8"
     },
     {
       "name": "NSNumber.init(value:)",
@@ -19749,7 +19781,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(value:)-47coa",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_value_uint32"
     },
     {
       "name": "NSNumber.init(value:)",
@@ -19766,7 +19799,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(value:)-3l4ek",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_value_uint"
     },
     {
       "name": "NSNumber.init(value:)",
@@ -19783,7 +19817,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(value:)-43lc7",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_value_uint64"
     },
     {
       "name": "NSNumber.init(value:)",
@@ -19800,7 +19835,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(value:)-87y9m",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_value_uint16"
     },
     {
       "name": "NSNumber.boolValue",
@@ -19817,7 +19853,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/boolvalue",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_boolValue"
     },
     {
       "name": "NSNumber.int8Value",
@@ -19834,7 +19871,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/int8value",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_int8Value"
     },
     {
       "name": "NSNumber.decimalValue",
@@ -19851,7 +19889,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/decimalvalue",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_decimalValue"
     },
     {
       "name": "NSNumber.doubleValue",
@@ -19868,7 +19907,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/doublevalue",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_doubleValue"
     },
     {
       "name": "NSNumber.floatValue",
@@ -19885,7 +19925,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/floatvalue",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_floatValue"
     },
     {
       "name": "NSNumber.int32Value",
@@ -19902,7 +19943,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/int32value",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_int32Value"
     },
     {
       "name": "NSNumber.intValue",
@@ -19919,7 +19961,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/intvalue-95zzp",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_intValue"
     },
     {
       "name": "NSNumber.int64Value",
@@ -19936,7 +19979,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/int64value",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_int64Value"
     },
     {
       "name": "NSNumber.int16Value",
@@ -19953,7 +19997,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/int16value",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_int16Value"
     },
     {
       "name": "NSNumber.uint8Value",
@@ -19970,7 +20015,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/uint8value",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_uint8Value"
     },
     {
       "name": "NSNumber.uintValue",
@@ -19987,7 +20033,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/uintvalue",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_uintValue"
     },
     {
       "name": "NSNumber.uint32Value",
@@ -20004,7 +20051,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/uint32value",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_uint32Value"
     },
     {
       "name": "NSNumber.uint64Value",
@@ -20021,7 +20069,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/uint64value",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_uint64Value"
     },
     {
       "name": "NSNumber.uint16Value",
@@ -20038,7 +20087,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/uint16value",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_uint16Value"
     },
     {
       "name": "NSNumber.description(withLocale:)",
@@ -20055,7 +20105,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/description(withlocale:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_description_withLocale"
     },
     {
       "name": "NSNumber.stringValue",
@@ -20072,7 +20123,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/stringvalue",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_stringValue"
     },
     {
       "name": "NSNumber.compare(_:)",
@@ -20089,7 +20141,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/compare(_:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_compare"
     },
     {
       "name": "NSNumber.isEqual(to:)",
@@ -20106,7 +20159,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/isequal(to:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_isEqual_to"
     },
     {
       "name": "NSNumber.init(bool:)",
@@ -20123,7 +20177,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(bool:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_bool"
     },
     {
       "name": "NSNumber.init(char:)",
@@ -20140,7 +20195,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(char:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_char"
     },
     {
       "name": "NSNumber.init(double:)",
@@ -20157,7 +20213,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(double:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_double"
     },
     {
       "name": "NSNumber.init(float:)",
@@ -20174,7 +20231,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(float:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_float"
     },
     {
       "name": "NSNumber.init(int:)",
@@ -20191,7 +20249,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(int:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_int"
     },
     {
       "name": "NSNumber.init(integer:)",
@@ -20208,7 +20267,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(integer:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_integer"
     },
     {
       "name": "NSNumber.init(longLong:)",
@@ -20225,7 +20285,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(longlong:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_longLong"
     },
     {
       "name": "NSNumber.init(short:)",
@@ -20242,7 +20303,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(short:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_short"
     },
     {
       "name": "NSNumber.init(unsignedChar:)",
@@ -20259,7 +20321,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(unsignedchar:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_unsignedChar"
     },
     {
       "name": "NSNumber.init(unsignedInt:)",
@@ -20276,7 +20339,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(unsignedint:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_unsignedInt"
     },
     {
       "name": "NSNumber.init(unsignedInteger:)",
@@ -20293,7 +20357,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(unsignedinteger:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_unsignedInteger"
     },
     {
       "name": "NSNumber.init(unsignedLongLong:)",
@@ -20310,7 +20375,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(unsignedlonglong:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_unsignedLongLong"
     },
     {
       "name": "NSNumber.init(unsignedShort:)",
@@ -20327,7 +20393,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(unsignedshort:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_unsignedShort"
     },
     {
       "name": "NSNumber.init(booleanLiteral:)",
@@ -20344,7 +20411,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(booleanliteral:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_booleanLiteral"
     },
     {
       "name": "NSNumber.init(floatLiteral:)",
@@ -20361,7 +20429,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(floatliteral:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_floatLiteral"
     },
     {
       "name": "NSNumber.init(integerLiteral:)",
@@ -20378,7 +20447,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(integerliteral:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_init_integerLiteral"
     },
     {
       "name": "NSNumber:CVarArg",
@@ -20395,7 +20465,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_conforms_cvararg"
     },
     {
       "name": "NSNumber:CustomDebugStringConvertible",
@@ -20412,7 +20483,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_conforms_customdebugstringconvertible"
     },
     {
       "name": "NSNumber:CustomStringConvertible",
@@ -20429,7 +20501,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_conforms_customstringconvertible"
     },
     {
       "name": "NSNumber:Equatable",
@@ -20446,7 +20519,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_conforms_equatable"
     },
     {
       "name": "NSNumber:ExpressibleByBooleanLiteral",
@@ -20463,7 +20537,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_conforms_expressiblebybooleanliteral"
     },
     {
       "name": "NSNumber:ExpressibleByFloatLiteral",
@@ -20480,7 +20555,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_conforms_expressiblebyfloatliteral"
     },
     {
       "name": "NSNumber:ExpressibleByIntegerLiteral",
@@ -20497,7 +20573,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_conforms_expressiblebyintegerliteral"
     },
     {
       "name": "NSNumber:Hashable",
@@ -20514,7 +20591,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_conforms_hashable"
     },
     {
       "name": "NSNumber:NSCoding",
@@ -20531,7 +20609,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_conforms_nscoding"
     },
     {
       "name": "NSNumber:NSCopying",
@@ -20548,7 +20627,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_conforms_nscopying"
     },
     {
       "name": "NSNumber:NSObjectProtocol",
@@ -20565,7 +20645,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_conforms_nsobjectprotocol"
     },
     {
       "name": "NSNumber:NSSecureCoding",
@@ -20582,7 +20663,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_conforms_nssecurecoding"
     },
     {
       "name": "NSNumber:Sendable",
@@ -20599,7 +20681,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_conforms_sendable"
     },
     {
       "name": "NSNumber:SendableMetatype",
@@ -20616,7 +20699,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnumber",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_conforms_sendablemetatype"
     },
     {
       "name": "Int.init(truncating:)",
@@ -20633,7 +20717,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/int/init(truncating:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_int_init_truncating"
     },
     {
       "name": "Int.init(exactly:)",
@@ -20650,7 +20735,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/int/init(exactly:)-177ax",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_int_init_exactly"
     },
     {
       "name": "Int.init(_:)",
@@ -20670,7 +20756,8 @@
         "Swift": "4.0"
       },
       "url": "https://developer.apple.com/documentation/swift/int/init(_:)-3mb3q",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_int_init_unlabelled"
     },
     {
       "name": "Double.init(truncating:)",
@@ -20687,7 +20774,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/double/init(truncating:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_double_init_truncating"
     },
     {
       "name": "Double.init(exactly:)",
@@ -20704,7 +20792,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/double/init(exactly:)-8e00y",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_double_init_exactly"
     },
     {
       "name": "Double.init(_:)",
@@ -20724,7 +20813,8 @@
         "Swift": "4.0"
       },
       "url": "https://developer.apple.com/documentation/swift/double/init(_:)-8kme5",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_double_init_unlabelled"
     },
     {
       "name": "Bool.init(truncating:)",
@@ -20741,7 +20831,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/bool/init(truncating:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_bool_init_truncating"
     },
     {
       "name": "Bool.init(exactly:)",
@@ -20758,7 +20849,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/bool/init(exactly:)",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_bool_init_exactly"
     },
     {
       "name": "Bool.init(_:)",
@@ -20778,7 +20870,8 @@
         "Swift": "4.0"
       },
       "url": "https://developer.apple.com/documentation/swift/bool/init(_:)-3mody",
-      "area": "Foundation/NSNumber"
+      "area": "Foundation/NSNumber",
+      "compileProbe": "Foundation/NSNumber/compile_bool_init_unlabelled"
     }
   ]
 }

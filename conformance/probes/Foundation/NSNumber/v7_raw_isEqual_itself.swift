@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_NSNumber_v7_raw_isEqual_itself(_ r: Recorder) {
+    let a_source: Int32 = 5
+    let a = withUnsafeBytes(of: a_source) { NSValue(bytes: $0.baseAddress!, objCType: "i") }
+    r.record("isEqual", a.isEqual(to: a))
+}
