@@ -365,7 +365,9 @@ line before `after`); the process ends (no golden; RULEBOOK R64 then asks for th
   after it. This asks whether the subscription counts as live while its one value is being
   handed over. Answer: the process ended (probe `just_request_none_in_value`, deleted). The
   same call with `.max(1)` in place of `.none` is asked by the public probe
-  `just_request_in_value`, so that a golden bounds this state with the nearest other input.
+  `just_request_in_value`, so that a golden bounds this state with the nearest other input:
+  that call returns before `.finished` is delivered and delivers nothing (`subscription`,
+  `value 5`, `after`, `finished`).
 
 `Just`, the recorded state itself
 - Z5. `Just(5)` subscribed with no demand, then `request(.none)`, then `after`. This is the
@@ -507,7 +509,7 @@ against the declarations on 2026-11-26: every source compiles, and it reported 2
 golden for each of them except `just_request_none`, which was discarded (see Ended the
 process). The probes added in cycle 43 are not in these counts. The oracle run of cycle 43
 wrote goldens for those of Z7 and Z8; the five of Z1 to Z5 ended the process and were
-deleted, and `just_request_in_value` was added in their place and asked of the oracle.
+deleted, and `just_request_in_value`, added in their place, has a golden.
 
 ## Declarations
 
