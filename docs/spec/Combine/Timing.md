@@ -609,7 +609,7 @@ Publisher under test: `upstream.timeout(50, scheduler: clock, options: Options(3
 - T22. With `ImmediateScheduler.shared`, interval 1, a subject as the upstream, into a `sink`:
   the log directly after `sink` returned (already completed, or not), then after one `send`.
   Last step, alone, per step. The oracle ended the process in both steps (cycle 33); the case
-  is recorded under "Ended the process".
+  is recorded under "Ended the process", and the cases B1 to B4 there bound it.
 - T23. The demand the upstream is given back when the downstream returns `.max(2)` from
   `receive(_:)`: what `receive(_:)` of the publisher's subscriber returns, or what the upstream
   subscription is asked for.
@@ -1065,12 +1065,89 @@ no golden exists. The fault is not in the probes' own code. The probes were remo
   contradicts it: in every golden the timer's actions are run after the hand-over, and an action
   run at the earliest instant after it times out normally (`timeout_early_action_by_hand`, T9).
   Nashi traps when the precondition fails, and nowhere else.
-- Bounded by: `timeout_first_period` (the same subscription over the clock scheduler, the timer
-  stored and not run) and `timeout_early_action_by_hand` (the next state, the action run right
-  after the hand-over). No golden yet bounds the case with `ImmediateScheduler` itself, one step
-  short of the call (the publisher built over `ImmediateScheduler.shared` and its properties read,
-  nothing subscribed), or with a scheduler of the probe whose repeating form stores its action
-  while its one-shot form runs at once; these probes are for the probe author to add.
+- Bounded so far by: `timeout_first_period` (the same subscription over the clock scheduler, the
+  timer stored and not run) and `timeout_early_action_by_hand` (the next state, the action run
+  right after the hand-over). Neither uses `ImmediateScheduler`, and neither uses a scheduler that
+  runs anything inside a call of `schedule`. The cases B1 to B4 below close that; they are asked
+  of the probe author (sendback of cycle 33, R64) and no golden exists for them yet.
+
+### Cases that bound the recorded call
+
+Each case is public, stays on the side of the precondition that holds, and is written so that the
+statement that comes nearest the recorded call is the last one of its probe and nothing is
+observed after it ("last step, alone"). Elements are sent only after `sink` or `subscribe`
+returned; no case sends an element to a subscriber that has no subscription, requests `.none`, or
+hands over a second subscription (the calls earlier memos record near an end of the process).
+
+- B1. One step short, `ImmediateScheduler` itself: the publisher built and read, nothing
+  subscribed. `let s = PassthroughSubject<Int, Never>()` and
+  `let p = s.timeout(1, scheduler: ImmediateScheduler.shared)`, the recorded receiver exactly.
+  Recorded: `p.upstream === s`; `p.interval.magnitude` (an `Int`; the stride of
+  `ImmediateScheduler` has no other readable state, `docs/spec/Combine/Schedulers.md`);
+  `p.options == nil`; `p.customError == nil`. `ImmediateScheduler` is a structure without
+  identity, so `scheduler` is recorded by use: `p.scheduler.minimumTolerance.magnitude`, and a
+  flag set by `p.scheduler.schedule { }` read directly after that call. Expected from T1: the
+  values given, and building calls nothing. The same through
+  `Publishers.Timeout(upstream: s, interval: 1, scheduler: ImmediateScheduler.shared, options:
+  nil, customError: nil)`. The same with a closure, on a subject whose failure is the probe's
+  error: the probe's counter is 0 after building, and the stored closure called by the probe
+  returns `e` and raises the counter to 1. The boundary of this case is the interval: 0, and a
+  literal `1.0` (the stride is expressible by a floating-point literal), read back the same way.
+  Open answer: whether anything of T1 differs when the context is `ImmediateScheduler` (a
+  closure called, a property that does not hold what was given).
+- B2. One step short, `ImmediateScheduler` itself, subscribed, the upstream's subscription
+  withheld. The manual upstream of "Means of observation", which keeps the subscriber and hands
+  it nothing; `manual.timeout(1, scheduler: ImmediateScheduler.shared)` subscribed with the
+  probe's downstream through `subscribe(_:)`. Recorded after `subscribe(_:)` returned: how many
+  subscribers the manual upstream was given (1), and the downstream's log. By T2 and T3 the
+  first call of the scheduler and the downstream's subscription both come with the upstream's
+  subscription, so the expected log is empty; the open answer is whether the downstream has a
+  subscription already, and whether a timeout was delivered (a completion in the log) although
+  no subscription arrived. The probe ends there: it hands no subscription over, sends nothing,
+  and calls nothing of the publisher's subscriber. Last step, alone.
+- B3. The nearest other scheduler, the same call. "The half-immediate scheduler", a class of the
+  probe with the time type, stride, options type, `now` (1000), and `minimumTolerance` (7) of
+  the clock scheduler, and the same log. Its two one-shot forms (`schedule(options:_:)` and
+  `schedule(after:tolerance:options:_:)`) append their record and then run the action inside the
+  call, as `ImmediateScheduler` does. Its repeating form appends its record, stores the action
+  without running it, and returns a cancellable of the probe that logs `cancel()`; a cancelled
+  action stays in the store. This differs from `ImmediateScheduler` in one thing: the timer's
+  action does not run inside the call that schedules it, so the precondition holds. Publisher:
+  `subject.timeout(50, scheduler: half, options: Options(3))` into
+  `sink(receiveCompletion:receiveValue:)`, the recorded call; the cancellable `sink` returns is
+  kept to the end of the probe. Steps, each recorded with the scheduler's log (method, date,
+  interval, tolerance, options), the cancellables' log, the number of stored actions, and what
+  the sink has received:
+  - after `sink` returned: by T2 and T3 two calls of the repeating form are expected (at the
+    hand-over, and at the request `sink` makes), the first timer cancelled, and nothing
+    received. Open: whether both calls are made, in which order with the cancel, and whether
+    the sink has received anything;
+  - after `subject.send(1)`: by T6 and T7 the element is expected to go through
+    `schedule(options:_:)`, which here runs at once, so the open answer is whether the sink has
+    the element when `send` returns, and whether the new timer is scheduled before or after the
+    element reached the sink (the sink's closure records the length of the scheduler's log);
+  - after `subject.send(completion: .finished)`: by T12 expected inside the call; whether the
+    last timer is cancelled and the sink has exactly one completion.
+  Boundary: the interval 0 (the date of the repeating call equals `now`, nothing delivered until
+  a stored action is run). The same case with the manual upstream and the probe's downstream
+  records in addition what `receive(_:)` returns to the upstream and the upstream subscription's
+  log.
+- B4. The nearest state, the timer's action run right after the hand-over, with the scheduler of
+  B3 and the receiver of the recorded call. After `sink` returned, the probe runs one stored
+  action by hand, `now` unchanged: in one case the action stored last (the live timer), in
+  another the action stored first (scheduled at the hand-over, cancelled since). Recorded: what
+  the sink received (`.finished` expected in both, by T8 and T9), the cancellables' log, and the
+  scheduler's log after it. With the closure, on a subject whose failure is the probe's error:
+  `.failure(e)` and the counter 1; here the failure itself goes through whichever path the
+  publisher uses, and the open answer is whether it reaches the sink inside the action. After
+  the timeout one more `subject.send(2)`: nothing more is received (T11). Last step, alone.
+
+Not to be written as a probe, since each fails the precondition as the recorded case does: a
+subscription of `timeout` over `ImmediateScheduler` whose upstream hands over a subscription
+(a subject, `Just`, `Empty`, a sequence publisher, or the manual upstream once it hands one over),
+whatever the interval, the options, the closure, or the subscriber; and a scheduler of the probe
+whose repeating form runs its action inside the call. The first is the recorded case with other
+inputs. The second is reached by analogy only and stands under "Not probed".
 
 ## Not probed
 
@@ -1120,5 +1197,10 @@ What a probe cannot ask, recorded so that the choice is on record as unobserved 
     "MeasureInterval", "Throttle", "Timeout", the operator's name, as in the other operators of
     Nashi) and its mirror. Settled by a downstream that records `String(describing:)` of its
     subscription and `Mirror(reflecting:).children.count`.
+  - `timeout` over a scheduler other than `ImmediateScheduler` whose repeating form runs the
+    action inside the call: Nashi applies the precondition of "Ended the process" and traps, as
+    for `ImmediateScheduler`; the simulator was observed with `ImmediateScheduler` only. Settled
+    only by `subject.timeout(50, scheduler:)` into `sink` over such a scheduler of the probe,
+    which is expected to end the process and is not asked for.
   - A second subscription handed to any of the five subscribers is cancelled, as in the other
     operators of Nashi. Settled only by a call the earlier memos record as ending the process.
