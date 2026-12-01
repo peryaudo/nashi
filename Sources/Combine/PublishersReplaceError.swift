@@ -40,7 +40,7 @@ extension Publisher {
 ///
 /// It passes requests on and counts the demand the downstream has outstanding. When the upstream
 /// fails, it publishes `output` and finishes at once if that demand is above zero, and otherwise
-/// at the next request, which a `cancel()` in between does not prevent. An element that arrives
+/// at every later request, which a `cancel()` in between does not prevent. An element that arrives
 /// without demand stops the process, as the simulator does. `lock` guards `status` and `demand`.
 final class ReplaceErrorSubscription<Input, Failure, Downstream>: Subscriber, Subscription, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
 where Failure: Error, Downstream: Subscriber, Downstream.Input == Input, Downstream.Failure == Never {
@@ -123,9 +123,7 @@ where Failure: Error, Downstream: Subscriber, Downstream.Input == Input, Downstr
             switch current {
             case .subscribed:
                 self.demand += demand
-            case .failedWithoutDemand:
-                status = .terminal
-            case .awaitingSubscription, .terminal:
+            case .failedWithoutDemand, .awaitingSubscription, .terminal:
                 break
             }
             return current
