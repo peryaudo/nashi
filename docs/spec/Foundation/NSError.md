@@ -797,6 +797,9 @@ R62).
   default domain may hold a context that differs between runs, so no golden can hold it. It
   would be settled by recording only whether `domain` equals `String(reflecting:)` of the type
   for such a type.
+- N14. `domain` and `localizedDescription` of an `NSError` made by `init()` (X5): the second
+  ended the process ("Ended the process"); the first would be settled by a probe that records a
+  value, makes the error, and records `domain`.
 
 ## Ended the process
 
@@ -831,17 +834,25 @@ case bound it (RULEBOOK R64).
   `p9_members_empty_values`, and `r3_provider_answers`.
 - `NSError()` followed by reading `domain`, `code`, the count of `userInfo`, and
   `localizedDescription` (probe `x5_init_empty`, removed): the value recorded before the call
-  came back, nothing after it. Precondition: none can be given yet, since the one probe does not
-  tell the creation from the four reads. The probes `x5_init_only` (the creation alone),
-  `x5_init_code`, `x5_init_userInfo_count`, and `x5_init_description` (the creation and one
-  read each) take its place; `domain` is read by none of them, and until their goldens show
-  which call ends the process the case is Not probed.
+  came back, nothing after it. Of the probes that took its place, the oracle's next run
+  recorded a golden for `x5_init_only` (the creation alone), `x5_init_code`, and
+  `x5_init_userInfo_count`, and `x5_init_description` (the creation, then whether
+  `localizedDescription` is non-empty, with `true` recorded before) ended the process after the
+  value recorded before it; it was removed. So the call that ends the process is
+  `localizedDescription` of an `NSError` made by `init()`, whose `code` and `userInfo` count the
+  goldens show; the creation and those two reads do not end it. Precondition: none can be given:
+  the documentation says nothing of the domain of such an error, and no probe records it.
+  Bounded by the three probes above, which stop one step short, and by `p4_domain_empty`, the
+  nearest other state, where an error with the domain `""` gives a non-empty
+  `localizedDescription`. `domain` of an `NSError` made by `init()` is Not probed; it would be
+  settled by a probe that records a value, makes the error, and records `domain`.
 
 ## Probes
 
-259 probes: 207 public and 52 holdout (20.1%). Of the probes first written, the eight public
+258 probes: 206 public and 52 holdout (20.2%). Of the probes first written, the eight public
 probes of "Ended the process" ended the oracle host's process in its first run and were replaced
-by the eleven probes named there.
+by the eleven probes named there, of which `x5_init_description` ended the process as well and
+was removed.
 
 - Compile probes (PROMPT.md §7.5 item 2; `api-docs` names each under `compileProbe`): one per
   entry of the area, 61 in all, named `compile_<member>`, `compile_constant_<name>`,
@@ -857,7 +868,7 @@ by the eleven probes named there.
 - Behavior probes: each name starts with the item it answers (`k1_`, `v3_`, `p12_`, `q2_`,
   `r8_`, `l5_`, `c11_`, `b7_`, `a4_`, `x6_`, ...), and every item of "Unspecified" has at least
   one public probe with the inputs the item names (R59). K2 is answered by the build of
-  `compile_init` and the four `x5_init_` probes. Where an item names separate cases they have a probe each:
+  `compile_init` and the three `x5_init_` probes. Where an item names separate cases they have a probe each:
   C1 and C6 per kind of type, C3 per raw-value type, C8 (a) and (b), C11 per type, B2 for the
   `NSError` and the enumeration, the seven pairs of B7 (`b7_hashable_equal`,
   `b7_hashable_different_cases`, `b7_payloads_differ`, `b7_not_equatable_struct`,
@@ -875,8 +886,8 @@ by the eleven probes named there.
   process", `p6_description_key_int_stored`, `p6_description_key_array_stored`,
   `p9_wrong_type_suggestion_int_stored`, `p9_wrong_type_options_string_stored`,
   `p9_wrong_type_help_int_stored`, `r12_wrong_type_description_int_answer`,
-  `r12_wrong_type_options_string_answer`, `x5_init_only`, `x5_init_code`,
-  `x5_init_userInfo_count`, and `x5_init_description`.
+  `r12_wrong_type_options_string_answer`, `x5_init_only`, `x5_init_code`, and
+  `x5_init_userInfo_count`.
 - Means of observation as applied: every domain is `"probe.NSError.<probe name>"` or made from
   it, and every error type is declared at file scope by one probe, named `PE_<probe name>_<X>`;
   a default domain is recorded only as its equality with `String(reflecting:)` and the text
