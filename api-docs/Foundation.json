@@ -22006,6 +22006,1015 @@
       "url": "https://developer.apple.com/documentation/swift/error/localizeddescription",
       "area": "Foundation/NSError",
       "compileProbe": "Foundation/NSError/compile_error_localizedDescription"
+    },
+    {
+      "name": "NotificationCenter",
+      "kind": "class",
+      "declaration": "class NotificationCenter",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NotificationCenter.default",
+      "kind": "property",
+      "declaration": "class var `default`: NotificationCenter { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/default",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NotificationCenter.addObserver(forName:object:queue:using:)",
+      "kind": "method",
+      "declaration": "func addObserver(forName name: NSNotification.Name?, object obj: Any?, queue: OperationQueue?, using block: @escaping @Sendable (Notification) -> Void) -> any NSObjectProtocol",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/addobserver(forname:object:queue:using:)",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NotificationCenter.addObserver(_:selector:name:object:)",
+      "kind": "method",
+      "declaration": "func addObserver(_ observer: Any, selector aSelector: Selector, name aName: NSNotification.Name?, object anObject: Any?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/addobserver(_:selector:name:object:)",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NotificationCenter.removeObserver(_:name:object:)",
+      "kind": "method",
+      "declaration": "func removeObserver(_ observer: Any, name aName: NSNotification.Name?, object anObject: Any?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/removeobserver(_:name:object:)",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NotificationCenter.removeObserver(_:)",
+      "kind": "method",
+      "declaration": "func removeObserver(_ observer: Any)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/removeobserver(_:)-2yciv",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NotificationCenter.post(_:)",
+      "kind": "method",
+      "declaration": "func post(_ notification: Notification)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/post(_:)-3x2st",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NotificationCenter.post(name:object:userInfo:)",
+      "kind": "method",
+      "declaration": "func post(name aName: NSNotification.Name, object anObject: Any?, userInfo aUserInfo: [AnyHashable : Any]? = nil)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/post(name:object:userinfo:)",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NotificationCenter.post(name:object:)",
+      "kind": "method",
+      "declaration": "func post(name aName: NSNotification.Name, object anObject: Any?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/post(name:object:)",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NotificationCenter:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NotificationCenter : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NotificationCenter:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NotificationCenter : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NotificationCenter:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NotificationCenter : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NotificationCenter:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NotificationCenter : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NotificationCenter:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NotificationCenter : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NotificationCenter:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NotificationCenter : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NotificationCenter:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NotificationCenter : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NotificationCenter:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NotificationCenter : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "Notification",
+      "kind": "struct",
+      "declaration": "struct Notification",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notification",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "Notification.init(name:object:userInfo:)",
+      "kind": "init",
+      "declaration": "init(name: Notification.Name, object: Any? = nil, userInfo: [AnyHashable : Any]? = nil)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notification/init(name:object:userinfo:)",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "Notification.name",
+      "kind": "property",
+      "declaration": "var name: Notification.Name",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notification/name-swift.property",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "Notification.object",
+      "kind": "property",
+      "declaration": "var object: Any?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notification/object",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "Notification.userInfo",
+      "kind": "property",
+      "declaration": "var userInfo: [AnyHashable : Any]?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notification/userinfo",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "Notification.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Notification, rhs: Notification) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notification/==(_:_:)",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "Notification.Name",
+      "kind": "typealias",
+      "declaration": "typealias Name = NSNotification.Name",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notification/name-swift.typealias",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "Notification.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "requirementOf": "CustomStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "Notification.debugDescription",
+      "kind": "property",
+      "declaration": "var debugDescription: String { get }",
+      "requirementOf": "CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customdebugstringconvertible/debugdescription",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "Notification.customMirror",
+      "kind": "property",
+      "declaration": "var customMirror: Mirror { get }",
+      "requirementOf": "CustomReflectable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customreflectable/custommirror",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "Notification.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "Notification.ReferenceType",
+      "kind": "typealias",
+      "declaration": "typealias ReferenceType = NSNotification",
+      "requirementOf": "ReferenceConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/referenceconvertible/referencetype",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "Notification:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Notification : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notification",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "Notification:CustomReflectable",
+      "kind": "conformance",
+      "declaration": "extension Notification : CustomReflectable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notification",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "Notification:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Notification : CustomStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notification",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "Notification:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Notification : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notification",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "Notification:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Notification : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notification",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "Notification:ReferenceConvertible",
+      "kind": "conformance",
+      "declaration": "extension Notification : ReferenceConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notification",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification",
+      "kind": "class",
+      "declaration": "class NSNotification",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification/init(coder:)",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification.init(name:object:)",
+      "kind": "init",
+      "declaration": "convenience init(name aName: NSNotification.Name, object anObject: Any?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification/init(name:object:)",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification.init(name:object:userInfo:)",
+      "kind": "init",
+      "declaration": "init(name: NSNotification.Name, object: Any?, userInfo: [AnyHashable : Any]? = nil)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification/init(name:object:userinfo:)",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification.name",
+      "kind": "property",
+      "declaration": "var name: NSNotification.Name { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.property",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification.object",
+      "kind": "property",
+      "declaration": "var object: Any? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification/object",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification.userInfo",
+      "kind": "property",
+      "declaration": "var userInfo: [AnyHashable : Any]? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification/userinfo",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSNotification : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSNotification : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSNotification : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSNotification : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSNotification : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSNotification : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSNotification : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSNotification : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification.Name",
+      "kind": "struct",
+      "declaration": "struct Name",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification.Name.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/init(_:)",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification.Name.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/init(rawvalue:)",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification.Name.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification.Name:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSNotification.Name : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification.Name:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSNotification.Name : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification.Name:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSNotification.Name : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification.Name:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSNotification.Name : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification.Name:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSNotification.Name : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct",
+      "area": "Foundation/NotificationCenter"
     }
   ]
 }
