@@ -10,6 +10,10 @@ func probe_Foundation_NSString_l5_init_utf8String_invalid(_ r: Recorder) {
     }
     let bad: [UInt8] = [0x61, 0xFF, 0x62, 0]
     let cut: [UInt8] = [0x61, 0xE2, 0x82, 0]
+    let overlong: [UInt8] = [0x61, 0xC1, 0x81, 0x62, 0]
+    let surrogate: [UInt8] = [0x61, 0xED, 0xB0, 0x80, 0x62, 0]
     r.record("invalid_byte", opt(withC(bad) { NSString(utf8String: $0) }))
     r.record("truncated_sequence", opt(withC(cut) { NSString(utf8String: $0) }))
+    r.record("overlong_form", opt(withC(overlong) { NSString(utf8String: $0) }))
+    r.record("encoded_surrogate", opt(withC(surrogate) { NSString(utf8String: $0) }))
 }

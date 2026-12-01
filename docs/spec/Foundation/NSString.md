@@ -580,8 +580,10 @@ statement about Apple's behavior.
   (`[0x61, 0xD83D, 0x62]`), a lone low surrogate, and a reversed pair. Open: the object keeps
   the code units as given (length 3, the same values back), or repairs them. With length 0:
   the empty string.
-- L5. `init(utf8String:)` with bytes that are not valid UTF-8 (`[0x61, 0xFF, 0x62, 0]`, and a
-  truncated three-byte sequence). Open: `nil`, or a string with a replacement character.
+- L5. `init(utf8String:)` with bytes that are not valid UTF-8 (`[0x61, 0xFF, 0x62, 0]`, a
+  truncated three-byte sequence, an overlong two-byte form of an ASCII letter, and the
+  three-byte form of a surrogate). Open: `nil`, or a string with a replacement character (for
+  the overlong form and the surrogate also: the decoded letter or surrogate).
 - L6. `init(bytes:length:encoding:)`: valid UTF-8 with a length that stops in the middle of a
   multi-byte sequence (open: `nil` or a shorter or repaired string); length 0 (open: the empty
   string or `nil`); bytes that hold a NUL in the middle, with the full length (D8: no
@@ -762,17 +764,18 @@ statement about Apple's behavior.
 
 - V1. Plain cases of all six members on `"42"`, `"-17"`, `"3.75"`, `"0"`, `""`, `"abc"` (D41,
   D42, D43).
-- V2. What may precede the number (D41, D42 say whitespace): spaces; a tab; a newline; U+00A0
-  and U+3000 (open: skipped or not); a `+` sign; `"- 5"` (a space after the sign); `"--5"`;
-  `"+-5"`.
+- V2. What may precede the number (D41, D42 say whitespace): spaces; a tab; a newline; U+00A0,
+  U+3000, U+2002 and U+2007 (open: skipped or not); a `+` sign; `"- 5"` (a space after the
+  sign); `"--5"`; `"+-5"`.
 - V3. What stops the number: `"12abc"` (12); `"12 34"` (12); `"1,234"` (1 by D41's
   non-localized format); `"3.9"` and `"-3.9"` for the three integer members (3 and -3: the
   integer ends at the period; open only if rounding were applied); `"1e3"` for the integer
   members (1) and for `doubleValue` (open: 1000 or 1); `"1e"`, `"1e+"`, `".5"`, `"5."`, `"-.5"`,
   `"."` for `doubleValue`.
-- V4. Other notations: `"0x1A"` (open for the integer members: 0 or 26; for `doubleValue`: 0 or
-  26); `"0b11"`; `"010"` (10, decimal by D42); `"inf"`, `"-inf"`, `"infinity"`, `"nan"`,
-  `"NaN"` for `doubleValue` (open: 0, or the special value); full-width digits `"１２"` and
+- V4. Other notations: `"0x1A"` (open for the integer members, `intValue`, `integerValue` and
+  `longLongValue`: 0 or 26; for `doubleValue`: 0 or 26); `"0b11"`; `"0o17"`; `"010"` (10,
+  decimal by D42); `"inf"`, `"-inf"`, `"+Inf"`, `"infinity"`, `"nan"`, `"NaN"`, `"-NaN"`,
+  `"+nan"` for `doubleValue` (open: 0, or the special value); full-width digits `"１２"` and
   Arabic-Indic digits (open: 0 or 12); a number of 400 digits for `doubleValue` (infinity by
   D41); `"1e-400"` (0 by D41); `"-0"` and `"-0.0"` for `doubleValue` (the sign of zero, recorded
   with `String(x)`).
@@ -803,9 +806,10 @@ statement about Apple's behavior.
   the big-endian and the little-endian constant (open: with or without a mark); U+1F600 (the
   surrogate pair in the chosen order); the empty string (open: empty data, or the mark alone).
   The same for the UTF-32 family.
-- E4. A round trip: for each constant, the data of E2 and E3 given back to
-  `init(data:encoding:)` with the same constant gives the same code units, without a U+FEFF at
-  the start.
+- E4. A round trip: for each of the eleven constants, the data of the texts of E2 and E3
+  (`"abc"`, `"é"`, U+1F600, `""`, `"hi"`) given back to `init(data:encoding:)` with the same
+  constant gives the same code units, without a U+FEFF at the start (where the data is not
+  `nil`: E5).
 - E5. Lossless failure (D45): `"é"` with ASCII is `nil`; `"日本"` with Latin 1 is `nil`; `"é"`
   with Latin 1 and with Mac OS Roman is one byte each (recorded); a lone surrogate (L4) with
   UTF-8 (open: `nil` or bytes).
