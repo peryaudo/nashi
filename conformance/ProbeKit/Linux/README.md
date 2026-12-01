@@ -28,7 +28,9 @@ the one in the docstring of `tools/gen-registry`, format 2; the build is asked o
 | `test_modules.py`, `test_session.py`, `test_filter.py` | the same for a run of some modules ("Modules"), for the runs of one session ("Sessions"), and for a run under a filter ("Filters") |
 | `test_pending.py` | the same for what a change of the package does to the list of probes that do not compile ("What a run does"), against manifests that the real SwiftPM reads |
 | `test_limits.py` | the same for a build that a signal or the memory limit ended ("Builds that are ended") and for a run built in parts ("Parts"), and tests of the real `harness/limited` against what those two sections say of it |
-| `test_build_daemon.py` | runs the tests of the build daemon itself that start no compiler (`harness/build-daemon --self-test`): the two steps of a build and its answer ("Builds that are ended"). Those that build with Nashi's compilers are run by the daemon itself, as a part of the second step of the first good build of its life |
+| `test_build_daemon.py` | runs the tests of the build daemon itself that start no compiler (`harness/build-daemon --self-test`): the three steps of a build and its answer ("Builds that are ended"). Those that build with Nashi's compilers are run by the daemon itself, as a part of the second step of the first good build of its life |
+| `target.py` | the third step of a build: ProbeKit's core, a stage of the self-probes, and the host for the Nashi target, and the self-probes run in that host ("The Nashi target"). Started by the build daemon alone |
+| `test_target.py` | tests of `target.py` against stand-ins for Nashi's compiler and for the host it writes; run by `tools/conform --selftest`, and so by `make check` |
 
 ## When it runs
 
@@ -549,7 +551,8 @@ crash to no core handler, and a probe that crashes ends the host at once), in a 
 own, which is killed when the host has ended, and through `harness/limited` (PROMPT.md §4.5). It
 makes its standard output unbuffered, so that what a probe prints is in the log before the next
 line of the journal, and refuses to run when it cannot. It
-makes the plan's time zone its default and runs nothing when its current time zone is then
+makes the plan's time zone the `TZ` of its own process, which Foundation reads when it is first
+asked for the current time zone, and runs nothing when its current time zone is then
 another one. No public API sets the default locale, and the Foundation of the stock toolchain
 has a fixed one, so the locale is journaled and not required: a probe that depends on the
 default locale (RULEBOOK R20 forbids it) fails by comparison with its golden.
@@ -571,7 +574,8 @@ printed on standard error after `ProbeHost: `.
 | `end` | after the last probe; the host then exits with status 0 |
 
 Probes run in the plan's order, one at a time, on the main actor, each started from the main run
-loop, which the host turns without waiting between probes. A journal whose last line is a
+loop, which the host turns without waiting between probes (`ProbeStart` of ProbeKit; a host built
+without ProbeKit's run-loop set calls each probe directly, "The Nashi target"). A journal whose last line is a
 `start` is that of a host that ended in that probe, and one whose last line is a `done` that of
 a host that ended between two probes ("What a run does", step 7). `runner.py` also ends a host that has not
 ended after the time its probes may take and 30 seconds more; the probe it was in is a `timeout`.
@@ -591,11 +595,34 @@ the probe at position `<n>` of the plan, counted from 0, when it is journaled as
 | 70 | a probe ran past its time |
 | 71 | the main run loop does not run a block the host put on it |
 
+## The Nashi target
+
+Every build of the build daemon has a third step (ADR-0042, the docstring of `target.py`): with
+`.build/nashi-target/flags.json` of the second step it compiles, for `<arch>-nashi-linux-gnu` and
+against Nashi's `Foundation` as it is, the core of ProbeKit (`../README.md`, "Source sets"), a stage
+that holds the self-probes of `SelfProbes/` and their table, and `Host/main.swift`, into
+`.build/nashi-target/ProbeKit/`, and then runs that host as "Self-check" says: a plan of another
+stage must be refused, and `ok`, `environment`, `modules`, `trap`, `crash` and `timeout` must each
+end as written. `run_loop` needs ProbeKit's run-loop set, which is not built for the target until
+`Foundation/RunLoop` is there, and is not staged; the host then calls each probe directly. A step
+that fails fails the build (`probekit_ok` of the daemon's answer), and what the compiler said is in
+the build log. `.build/nashi-target/ProbeKit/flags.json` is the flags of the second step with the
+search paths of that ProbeKit added: what a stage of probes for the target will be compiled with.
+
+The host is written for both builds: it writes, locks, waits and reads the time with the C
+library, since the target has none of `FileHandle`, `NSLock`, `Thread`, `DispatchTime` and
+`NSTimeZone` yet.
+
 ## Not here yet
 
-- The stage, ProbeKit and the host are not built for the Nashi target (PROMPT.md §6.3): every
-  result of a run is one of the build daemon's first step. The second step runs no probe; its
-  `.build/nashi-target/flags.json` is what a build of the stage for the target will pass.
+- No probe of `conformance/` is built or judged for the Nashi target (PROMPT.md §6.3,
+  PROMPT_AMENDMENTS item 31): every result of a run is one of the build daemon's first step, and
+  the third step runs the self-probes only. The areas of `conformance/TARGET_AREAS.txt` are
+  `M4/probe-stage-on-target`.
+- ProbeKit's sets beside the core (`../README.md`, "Source sets") are not built for the target:
+  geometry and objects wait for the types they convert, the run-loop set and the self-probe
+  `run_loop` for `Foundation/RunLoop`, the UIKit set for UIKit. `target.py` names each in the
+  build log; moving a set into `TARGET_SETS` there is all that building it takes.
 - Screenshots (`r.screenshot`, PROMPT.md §7.8) exist only where UIKit does; the host writes none.
 - The self-check is the only test of `Host/main.swift`; its refusals of a malformed plan other
   than a plan of another stage have no test, because `runner.py` writes no such plan.

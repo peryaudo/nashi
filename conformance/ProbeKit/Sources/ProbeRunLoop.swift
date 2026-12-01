@@ -70,3 +70,35 @@ public enum ProbeRunLoop {
         }
     }
 }
+
+/// A block the host starts from the main run loop, and whether it has run.
+private final class StartedBlock: @unchecked Sendable {
+    let body: @MainActor () -> Void
+    var hasRun = false
+
+    init(_ body: @escaping @MainActor () -> Void) {
+        self.body = body
+    }
+}
+
+extension RunLoopSet: MainRunLoopStart {
+    @MainActor
+    static func start(passLimit: Int, _ body: @escaping @MainActor () -> Void) -> Bool {
+        let block = StartedBlock(body)
+        RunLoop.main.perform {
+            MainActor.assumeIsolated {
+                block.body()
+                block.hasRun = true
+            }
+        }
+        var passes = 0
+        while !block.hasRun {
+            _ = RunLoop.main.run(mode: .default, before: Date.distantPast)
+            passes += 1
+            if passes > passLimit {
+                return false
+            }
+        }
+        return true
+    }
+}

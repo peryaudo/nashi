@@ -6,6 +6,6 @@ import ProbeKit
 func probe_ProbeKitSelfTest_Host_timeout(_ r: Recorder) {
     r.record("before", true)
     while true {
-        Thread.sleep(forTimeInterval: 0.01)
+        usleep(10_000)
     }
 }

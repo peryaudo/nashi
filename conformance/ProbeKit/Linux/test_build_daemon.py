@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 DAEMON = os.path.join(REPO, "harness", "build-daemon")
 # The fewest tests a run of the daemon's own tests holds; a run of fewer has lost some.
-TESTS = 17
+TESTS = 27
 REFUSED = "harness/build-daemon: the tests that build are run by the build daemon alone, after its first good build (harness/build-request)\n"
 
 

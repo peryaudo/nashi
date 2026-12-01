@@ -357,4 +357,27 @@ final class ProbeRunLoopTests: XCTestCase {
         XCTAssertTrue(ProbeRunLoop.run(until: { !done.all.isEmpty }, timeout: 1))
         XCTAssertEqual(done.all, ["false"])
     }
+
+    @MainActor
+    func testAHostStartsAProbeFromTheMainRunLoopInABuildWithTheRunLoopSet() {
+        XCTAssertTrue(ProbeStart.isFromMainRunLoop)
+        let log = Log()
+        RunLoop.main.perform { log.add("performed before") }
+        XCTAssertTrue(ProbeStart.run(passLimit: 1_000) {
+            log.add("body, on the main thread: \(Thread.isMainThread)")
+        })
+        // The body ran inside a pass of the run loop, after what was put on the loop before it.
+        XCTAssertEqual(log.all, ["performed before", "body, on the main thread: true"])
+    }
+
+    @MainActor
+    func testWhatAProbePutsOnTheMainQueueRunsWhileItDrivesTheRunLoop() {
+        let log = Log()
+        XCTAssertTrue(ProbeStart.run(passLimit: 1_000) {
+            DispatchQueue.main.async { log.add("queue") }
+            RunLoop.current.perform { log.add("perform") }
+            _ = ProbeRunLoop.run(until: { log.all.count == 2 }, timeout: 1)
+        })
+        XCTAssertEqual(log.all.sorted(), ["perform", "queue"])
+    }
 }

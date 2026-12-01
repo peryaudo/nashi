@@ -191,7 +191,7 @@ extension JSONValue {
 
     /// Refuses the container `value` when `depth` containers already lie around it, whatever it
     /// holds.
-    private static func checkNesting(of value: Any, path: String, depth: Int) throws {
+    static func checkNesting(of value: Any, path: String, depth: Int) throws {
         if depth >= maximumDepth {
             throw JSONConversionError(path: path, typeName: "\(type(of: value))", hint: "nested more than \(maximumDepth) levels deep")
         }
@@ -220,10 +220,12 @@ extension JSONValue {
 
     /// Converts a value passed to `Recorder.record`.
     ///
-    /// Accepted: `nil`, `Bool`, the integer types, `Double`, `Float`, `CGFloat`, `String`,
-    /// `Substring`, `Character`, `CGPoint` (`[x, y]`), `CGSize` (`[width, height]`), `CGRect`
-    /// (`[x, y, width, height]`), optionals, arrays (`Array`, `ArraySlice`, `ContiguousArray`) and
-    /// dictionaries with string keys of any of these, and the Foundation objects
+    /// Accepted: `nil`, `Bool`, the integer types, `Double`, `Float`, `String`, `Substring`,
+    /// `Character`, optionals, arrays (`Array`, `ArraySlice`, `ContiguousArray`) and
+    /// dictionaries with string keys of any of these. A build that holds the set of geometry
+    /// values (`JSONGeometry.swift`; README.md, "Source sets") also takes `CGFloat`, `CGPoint`
+    /// (`[x, y]`), `CGSize` (`[width, height]`), and `CGRect` (`[x, y, width, height]`), and one
+    /// that holds the set of Foundation objects (`JSONObjects.swift`) the objects
     /// `NSNull`, `NSNumber`, `NSString`, `NSArray`, and `NSDictionary` with string keys.
     /// A `JSONValue` is taken as it is.
     /// Everything else is an error, including sets, whose order is not defined, a dictionary that
@@ -238,7 +240,10 @@ extension JSONValue {
             return try converting(mirror.children.first?.value, path: path, depth: depth)
         }
         if type(of: value) is AnyClass {
-            return try convertingObject(value, path: path, depth: depth)
+            if let objects = FoundationObjects.conversion, let converted = try objects.converting(value, path: path, depth: depth) {
+                return converted
+            }
+            throw JSONConversionError(path: path, typeName: "\(type(of: value))", hint: "")
         }
         switch value {
         case let v as JSONValue:
@@ -260,20 +265,10 @@ extension JSONValue {
         case let v as UInt64: return unsigned(v)
         case let v as Double: return .number(v)
         case let v as Float: return .number(Double(v))
-        case let v as CGFloat: return .number(Double(v))
-        case let v as CGPoint:
-            try checkNesting(of: value, path: path, depth: depth)
-            return .array([.number(Double(v.x)), .number(Double(v.y))])
-        case let v as CGSize:
-            try checkNesting(of: value, path: path, depth: depth)
-            return .array([.number(Double(v.width)), .number(Double(v.height))])
-        case let v as CGRect:
-            try checkNesting(of: value, path: path, depth: depth)
-            return .array([
-                .number(Double(v.origin.x)), .number(Double(v.origin.y)),
-                .number(Double(v.size.width)), .number(Double(v.size.height)),
-            ])
         default: break
+        }
+        if let geometry = GeometryValues.conversion, let converted = try geometry.converting(value, path: path, depth: depth) {
+            return converted
         }
         switch mirror.displayStyle {
         case .collection:
@@ -301,53 +296,13 @@ extension JSONValue {
         }
     }
 
-    private static func add(_ key: String, _ member: JSONValue, to members: inout [String: JSONValue], path: String, typeName: String) throws {
+    static func add(_ key: String, _ member: JSONValue, to members: inout [String: JSONValue], path: String, typeName: String) throws {
         if members.updateValue(member, forKey: key) != nil {
             throw JSONConversionError(path: path, typeName: typeName, hint: "the key \"\(key)\" occurs twice")
         }
     }
 
-    private static func unsigned(_ value: UInt64) -> JSONValue {
+    static func unsigned(_ value: UInt64) -> JSONValue {
         value <= UInt64(Int64.max) ? .integer(Int64(value)) : .unsignedInteger(value)
-    }
-
-    /// Whether `number` was made from a `Bool`. On Apple platforms the two boolean objects are
-    /// singletons and report the same type code as an 8-bit integer; where they are not
-    /// singletons a boolean reports the type code "B".
-    private static func isBoolean(_ number: NSNumber) -> Bool {
-        number === NSNumber(value: true) || number === NSNumber(value: false) || String(cString: number.objCType) == "B"
-    }
-
-    private static func convertingObject(_ value: Any, path: String, depth: Int) throws -> JSONValue {
-        if value is NSNull { return .null }
-        if let number = value as? NSNumber {
-            if isBoolean(number) { return .bool(number.boolValue) }
-            switch String(cString: number.objCType) {
-            case "d", "f": return .number(number.doubleValue)
-            case "Q": return unsigned(number.uint64Value)
-            default: return .integer(number.int64Value)
-            }
-        }
-        if value is NSString, let string = value as? String { return .string(string) }
-        if value is NSArray, let elements = value as? [Any] {
-            try checkNesting(of: value, path: path, depth: depth)
-            var out: [JSONValue] = []
-            for (index, element) in elements.enumerated() {
-                out.append(try converting(element, path: "\(path)[\(index)]", depth: depth + 1))
-            }
-            return .array(out)
-        }
-        if value is NSDictionary, let pairs = value as? [AnyHashable: Any] {
-            try checkNesting(of: value, path: path, depth: depth)
-            var members: [String: JSONValue] = [:]
-            for (anyKey, member) in pairs {
-                guard let key = anyKey.base as? String else {
-                    throw JSONConversionError(path: path, typeName: "\(type(of: value))", hint: "dictionary keys must be String")
-                }
-                try add(key, try converting(member, path: "\(path).\(key)", depth: depth + 1), to: &members, path: path, typeName: "\(type(of: value))")
-            }
-            return .object(members)
-        }
-        throw JSONConversionError(path: path, typeName: "\(type(of: value))", hint: "")
     }
 }

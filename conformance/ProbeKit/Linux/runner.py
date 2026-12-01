@@ -356,6 +356,11 @@ def check_document(data, probe):
         raise ValueError("it has no records")
 
 
+def stage_token(rows, probes):
+    """The token of a stage: of the bytes of its table and of the ids and source hashes of its probes."""
+    return sha256(("stage %d\n%s\n" % (PLAN_VERSION, sha256(rows))).encode() + b"".join(("%s %s\n" % (p.id, p.digest)).encode() for p in probes))
+
+
 def trap_name(text):
     """The API named by the last report of `nashiUnimplemented` in what the host printed, or None."""
     for line in reversed(text.splitlines()):
@@ -594,9 +599,12 @@ class Runner:
             probe.digest = sha256(probe.source)
         return sorted(probes, key=lambda probe: probe.id)
 
-    def own_probes(self):
+    def own_probes(self, without=()):
+        """The runner's own probes by name; `without` names those a build has no part of ProbeKit for (target.py)."""
         probes = {}
         for name in SELF_PROBES:
+            if name in without:
+                continue
             identifier = "%s/%s/%s" % (SELF_MODULE, SELF_AREA, name)
             path = os.path.join(self.self_probes, SELF_MODULE, SELF_AREA, name + ".swift")
             try:
@@ -863,7 +871,7 @@ class Runner:
             rows = read_regular(table, "the table of the stage")
         except ValueError as error:
             raise Stop(FAILED, str(error))
-        token = sha256(("stage %d\n%s\n" % (PLAN_VERSION, sha256(rows))).encode() + b"".join(("%s %s\n" % (p.id, p.digest)).encode() for p in probes))
+        token = stage_token(rows, probes)
         wanted[("conformance", "holdout", "RegisteredProbes.swift")] = rows
         wanted[("conformance", "holdout", "Staged.swift")] = (STAGED % token).encode()
         homes = {parts[:length] for parts in wanted for length in range(1, len(parts))}
@@ -1473,21 +1481,26 @@ class Runner:
             remaining = remaining[self.launch_once(remaining[:PLAN_PROBES], token, timeout, timezone, classes,
                                                    parts or self.sealed_parts + ("launch",), strict):]
 
-    def self_check(self, own, token, timezone):
+    def self_check(self, own, token, timezone, without=()):
         """Runs the runner's own probes and requires of each the outcome it was written for:
-        the real host, built by the real build, is checked in every run."""
+        the real host, built by the real build, is checked in every run. `own` holds every one
+        of them but those `without` names, which a host built without a part of ProbeKit does
+        not hold (target.py); nothing is required of those."""
+        if sorted(own) != sorted(set(SELF_PROBES) - set(without)) or not set(without) <= set(SELF_PROBES) - {"ok"}:
+            raise Stop(FAILED, "the runner's self-check was given other probes than its own: %s" % ", ".join(sorted(own)))
         parts = self.work_parts + ("self-check",)
         directory, status, _, log = self.host_process(parts, "0" * 64, self.self_check_timeout, timezone, [], [own["ok"]])
         if status != HOST_REFUSED or os.listdir(os.path.join(directory, "out")):
             raise Stop(FAILED, "the runner's self-check failed: the host did not refuse a plan of another stage than its own (status %d)" % status)
         # `crash` and `trap` end the host, so each leads a launch; no probe here leaves anything behind.
-        self.launch([own["crash"]] + [own[name] for name in ("environment", "modules", "ok", "run_loop")], token, self.self_check_timeout, timezone, [], parts, strict=True)
-        self.launch([own["trap"]], token, self.self_check_timeout, timezone, [], parts, strict=True)
-        self.launch([own["timeout"]], token, self.self_timeout, timezone, [], parts, strict=True)
+        self.launch([own[name] for name in ("crash", "environment", "modules", "ok", "run_loop") if name in own], token, self.self_check_timeout, timezone, [], parts, strict=True)
+        for name, timeout in (("trap", self.self_check_timeout), ("timeout", self.self_timeout)):
+            if name in own:
+                self.launch([own[name]], token, timeout, timezone, [], parts, strict=True)
 
         def records(name):
-            probe = own[name]
-            if probe.status != "ok":
+            probe = own.get(name)
+            if probe is None or probe.status != "ok":
                 return None
             document = strict_json(probe.document, "the document")
             expected = {"probe", "records", "schema", "screenshots", "source_sha256"}
@@ -1496,16 +1509,17 @@ class Runner:
         def value(key, content):
             return {"key": key, "kind": "value", "value": content}
 
+        outcome = {name: (probe.status, probe.trap, probe.detail) for name, probe in own.items()}
         checks = {
             "ok": same(records("ok"), [value("values", [2, 4, 6]), value("sum", 0.3), value("text", "nashi")]),
             "environment": same(records("environment"), [value("locale", self.environment[0]), value("timezone", self.environment[1])]),
             "modules": same(records("modules"), [value("imported", list(SELF_MODULES))]),
             "run_loop": same(records("run_loop"), [value("finished", True), value("ran", ["perform", "queue"]), value("main_thread", True)]),
-            "trap": own["trap"].status == "trap" and own["trap"].trap == SELF_TRAP,
-            "crash": own["crash"].status == "crash" and SELF_CRASH in own["crash"].detail and SELF_PRINTED in own["crash"].detail,
-            "timeout": own["timeout"].status == "timeout",
+            "trap": outcome.get("trap", ())[:2] == ("trap", SELF_TRAP),
+            "crash": outcome.get("crash", ())[:1] == ("crash",) and SELF_CRASH in outcome["crash"][2] and SELF_PRINTED in outcome["crash"][2],
+            "timeout": outcome.get("timeout", ())[:1] == ("timeout",),
         }
-        failed = sorted(name for name, passed in checks.items() if not passed)
+        failed = sorted(name for name, passed in checks.items() if not passed and name in own)
         if failed:
             raise Stop(FAILED, "the runner's self-check failed, so no result of this host can be trusted: %s"
                        % "; ".join("%s is %s %s" % (name, own[name].status, one_line((own[name].document or own[name].detail.encode()).decode("utf-8", "replace"))[:600])

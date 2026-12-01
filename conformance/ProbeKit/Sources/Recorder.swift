@@ -113,10 +113,8 @@ public final class Recorder: @unchecked Sendable {
     /// recorded by `snapshot` as `"<private>"`.
     public let publicClassNames: Set<String>
 
-    /// The virtual clock of this probe run.
-    public let clock = VirtualClock()
-
-    private let lock = NSLock()
+    private let lock = ProbeLock()
+    private var parts: [ObjectIdentifier: AnyObject] = [:]
     private var entries: [(key: String, kind: String, value: JSONValue)] = []
     private var images: [(key: String, png: Data)] = []
     private var usedKeys: Set<String> = []
@@ -127,6 +125,19 @@ public final class Recorder: @unchecked Sendable {
         stopOnError { try Recorder.check(probeID: probeID) }
         self.probeID = probeID
         self.publicClassNames = publicClassNames
+    }
+
+    /// The one object of the type `Part` that belongs to this recorder, made by `make` when it is
+    /// first asked for. A source set outside the core keeps what it adds to a recorder here.
+    func part<Part: AnyObject>(_ make: () -> Part) -> Part {
+        lock.lock()
+        defer { lock.unlock() }
+        if let kept = parts[ObjectIdentifier(Part.self)] as? Part {
+            return kept
+        }
+        let made = make()
+        parts[ObjectIdentifier(Part.self)] = made
+        return made
     }
 
     /// A probe ID has exactly three components of ASCII letters, digits, and `_`, as

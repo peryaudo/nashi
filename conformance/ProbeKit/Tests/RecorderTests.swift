@@ -581,4 +581,76 @@ final class RecorderTests: XCTestCase {
             Recorder(probeID: "M/A/p").record("deep", value)
         }
     }
+
+    func testARecorderHasOneClockOfItsOwn() {
+        let recorder = Recorder(probeID: "M/A/p")
+        let clock = recorder.clock
+        clock.advance(by: 2)
+        XCTAssertTrue(recorder.clock === clock)
+        XCTAssertEqual(recorder.clock.now, 2)
+        let other = Recorder(probeID: "M/A/p")
+        XCTAssertFalse(other.clock === clock)
+        XCTAssertEqual(other.clock.now, 0)
+    }
+
+    func testAPartOfARecorderIsMadeOnceForEachType() {
+        final class First {}
+        final class Second {}
+        let recorder = Recorder(probeID: "M/A/p")
+        var made = 0
+        let first = recorder.part { () -> First in made += 1; return First() }
+        XCTAssertTrue(recorder.part { () -> First in made += 1; return First() } === first)
+        _ = recorder.part { () -> Second in made += 1; return Second() }
+        XCTAssertTrue(recorder.part { () -> First in made += 1; return First() } === first)
+        XCTAssertEqual(made, 2)
+    }
+
+    func testALockLetsOneThreadInAtATime() {
+        final class Count: @unchecked Sendable {
+            var value = 0
+        }
+        let lock = ProbeLock()
+        let count = Count()
+        let finished = Log()
+        let threads = 8
+        let rounds = 20_000
+        for _ in 0..<threads {
+            let thread = Thread {
+                for _ in 0..<rounds {
+                    lock.lock()
+                    count.value += 1
+                    lock.unlock()
+                }
+                finished.add("done")
+            }
+            thread.start()
+        }
+        while finished.all.count < threads {
+            Thread.sleep(forTimeInterval: 0.001)
+        }
+        XCTAssertEqual(count.value, threads * rounds)
+    }
+
+    func testRecordsFromManyThreadsAreAllKept() throws {
+        let recorder = Recorder(probeID: "M/A/p")
+        let finished = Log()
+        let threads = 8
+        let each = 200
+        for thread in 0..<threads {
+            let started = Thread {
+                for index in 0..<each {
+                    recorder.record("t\(thread)_\(index)", index)
+                }
+                finished.add("done")
+            }
+            started.start()
+        }
+        while finished.all.count < threads {
+            Thread.sleep(forTimeInterval: 0.001)
+        }
+        guard case .object(let document) = recorder.result, case .array(let records)? = document["records"] else {
+            return XCTFail("the result is not a document")
+        }
+        XCTAssertEqual(records.count, threads * each)
+    }
 }
