@@ -18,18 +18,23 @@ workflows (their roles fix the models); never use built-in agent types.
    full pass (`harness/state/full-check-pass`, which holds that commit) only in the state files of
    step 10; after a pass, write `git rev-parse main` there. When it reports a failure, launch nothing
    further, let the workflows in flight finish, and then handle it as below.
-   How often the full run is needed is decided by a count, not by judgment (PROMPT_AMENDMENTS item 26).
-   After every full run append one line to `harness/full-check.jsonl`:
+   How often the full run is needed is decided by a count, not by judgment (PROMPT_AMENDMENTS items
+   26 and 32). After every full run append one line to `harness/full-check.jsonl`:
    `{"cycle": n, "commit": "<main>", "result": "pass"|"fail", "narrowed_merges": k, "missed": true|false}`,
    where `narrowed_merges` is the number of units merged since the previous full run under a scope
    other than `full`, and `missed` is true when the run failed on something one of those narrowed
    runs should have caught (not a collision, a flake, or a machinery fault; say which in an ADR).
-   - Every cycle (the starting state): until the last 8 lines are all `pass` with `missed: false` and
-     together count at least 20 narrowed merges.
-   - Then every fourth cycle, and always at a milestone completion (step 9) and after any commit that
-     changes a judge (`Makefile`, `tools/check-scope`, `tools/conform`, `harness/merge-request`).
-   - A line with `missed: true` returns to every cycle and starts the count again; queue a critical
-     task that makes `tools/check-scope` reach what was missed.
+   - Every fourth cycle (the state from cycle 49 on, by the human's decision of 2026-12-01, item 32):
+     run it when the last line of `harness/full-check.jsonl` is of cycle n-4 or earlier, and always
+     at a milestone completion (step 9) and in the cycle after any commit that changes a judge
+     (`Makefile`, `tools/check-scope`, `tools/conform`, `harness/merge-request`). In any other cycle
+     skip step 4 and write no line.
+   - A line with `missed: true` returns the full run to every cycle and starts the count again;
+     queue a critical task that makes `tools/check-scope` reach what was missed. From then on the
+     full run stays every cycle until the consecutive lines since the last line that has
+     `missed: true` or `result: "fail"` are all `pass` with `missed: false`, number at least 8, and
+     together count at least 20 narrowed merges (the lines before that miss or failure do not
+     count, and there is no window of eight); then it is every fourth cycle again.
    On a failure:
    - If the failure is `tools/usage-log --verify`: a role ran on the wrong model. Do not launch a
      workflow. Revert what that cycle merged (`git revert`, by explicit commits), write an ADR and a
