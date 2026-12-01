@@ -20914,7 +20914,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_class_NSError"
     },
     {
       "name": "NSError.init(domain:code:userInfo:)",
@@ -20931,7 +20932,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror/init(domain:code:userinfo:)",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_init_domain_code_userInfo"
     },
     {
       "name": "NSError.init()",
@@ -20957,7 +20959,8 @@
         "watchOS": "27.0"
       },
       "url": "https://developer.apple.com/documentation/foundation/nserror/init()",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_init"
     },
     {
       "name": "NSError.domain",
@@ -20974,7 +20977,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror/domain",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_domain"
     },
     {
       "name": "NSError.code",
@@ -20991,7 +20995,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror/code",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_code"
     },
     {
       "name": "NSError.userInfo",
@@ -21008,7 +21013,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror/userinfo",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_userInfo"
     },
     {
       "name": "NSError.localizedDescription",
@@ -21025,7 +21031,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror/localizeddescription",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_localizedDescription"
     },
     {
       "name": "NSError.localizedFailureReason",
@@ -21042,7 +21049,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror/localizedfailurereason",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_localizedFailureReason"
     },
     {
       "name": "NSError.localizedRecoverySuggestion",
@@ -21059,7 +21067,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror/localizedrecoverysuggestion",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_localizedRecoverySuggestion"
     },
     {
       "name": "NSError.localizedRecoveryOptions",
@@ -21076,7 +21085,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror/localizedrecoveryoptions",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_localizedRecoveryOptions"
     },
     {
       "name": "NSError.recoveryAttempter",
@@ -21093,7 +21103,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror/recoveryattempter",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_recoveryAttempter"
     },
     {
       "name": "NSError.helpAnchor",
@@ -21110,7 +21121,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror/helpanchor",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_helpAnchor"
     },
     {
       "name": "NSError.underlyingErrors",
@@ -21127,7 +21139,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror/underlyingerrors",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_underlyingErrors"
     },
     {
       "name": "NSError.setUserInfoValueProvider(forDomain:provider:)",
@@ -21144,7 +21157,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror/setuserinfovalueprovider(fordomain:provider:)",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_setUserInfoValueProvider"
     },
     {
       "name": "NSError.userInfoValueProvider(forDomain:)",
@@ -21161,7 +21175,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror/userinfovalueprovider(fordomain:)",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_userInfoValueProvider"
     },
     {
       "name": "NSError.UserInfoKey",
@@ -21178,7 +21193,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror/userinfokey",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_typealias_UserInfoKey"
     },
     {
       "name": "NSErrorDomain",
@@ -21195,7 +21211,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserrordomain",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_typealias_NSErrorDomain"
     },
     {
       "name": "NSLocalizedDescriptionKey",
@@ -21212,7 +21229,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nslocalizeddescriptionkey",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_constant_NSLocalizedDescriptionKey"
     },
     {
       "name": "NSLocalizedFailureReasonErrorKey",
@@ -21229,7 +21247,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nslocalizedfailurereasonerrorkey",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_constant_NSLocalizedFailureReasonErrorKey"
     },
     {
       "name": "NSLocalizedRecoverySuggestionErrorKey",
@@ -21246,7 +21265,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nslocalizedrecoverysuggestionerrorkey",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_constant_NSLocalizedRecoverySuggestionErrorKey"
     },
     {
       "name": "NSLocalizedRecoveryOptionsErrorKey",
@@ -21263,7 +21283,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nslocalizedrecoveryoptionserrorkey",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_constant_NSLocalizedRecoveryOptionsErrorKey"
     },
     {
       "name": "NSRecoveryAttempterErrorKey",
@@ -21280,7 +21301,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsrecoveryattemptererrorkey",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_constant_NSRecoveryAttempterErrorKey"
     },
     {
       "name": "NSHelpAnchorErrorKey",
@@ -21297,7 +21319,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nshelpanchorerrorkey",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_constant_NSHelpAnchorErrorKey"
     },
     {
       "name": "NSLocalizedFailureErrorKey",
@@ -21314,7 +21337,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nslocalizedfailureerrorkey",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_constant_NSLocalizedFailureErrorKey"
     },
     {
       "name": "NSDebugDescriptionErrorKey",
@@ -21331,7 +21355,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdebugdescriptionerrorkey",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_constant_NSDebugDescriptionErrorKey"
     },
     {
       "name": "NSUnderlyingErrorKey",
@@ -21348,7 +21373,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsunderlyingerrorkey",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_constant_NSUnderlyingErrorKey"
     },
     {
       "name": "NSMultipleUnderlyingErrorsKey",
@@ -21365,7 +21391,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmultipleunderlyingerrorskey",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_constant_NSMultipleUnderlyingErrorsKey"
     },
     {
       "name": "NSStringEncodingErrorKey",
@@ -21382,7 +21409,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstringencodingerrorkey",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_constant_NSStringEncodingErrorKey"
     },
     {
       "name": "NSURLErrorKey",
@@ -21399,7 +21427,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlerrorkey",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_constant_NSURLErrorKey"
     },
     {
       "name": "NSFilePathErrorKey",
@@ -21416,7 +21445,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsfilepatherrorkey",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_constant_NSFilePathErrorKey"
     },
     {
       "name": "NSCocoaErrorDomain",
@@ -21433,7 +21463,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscocoaerrordomain",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_constant_NSCocoaErrorDomain"
     },
     {
       "name": "NSPOSIXErrorDomain",
@@ -21450,7 +21481,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsposixerrordomain",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_constant_NSPOSIXErrorDomain"
     },
     {
       "name": "NSOSStatusErrorDomain",
@@ -21467,7 +21499,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsosstatuserrordomain",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_constant_NSOSStatusErrorDomain"
     },
     {
       "name": "NSMachErrorDomain",
@@ -21484,7 +21517,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmacherrordomain",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_constant_NSMachErrorDomain"
     },
     {
       "name": "NSError:CVarArg",
@@ -21501,7 +21535,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_conforms_cvararg"
     },
     {
       "name": "NSError:CustomDebugStringConvertible",
@@ -21518,7 +21553,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_conforms_customdebugstringconvertible"
     },
     {
       "name": "NSError:CustomStringConvertible",
@@ -21535,7 +21571,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_conforms_customstringconvertible"
     },
     {
       "name": "NSError:Equatable",
@@ -21552,7 +21589,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_conforms_equatable"
     },
     {
       "name": "NSError:Error",
@@ -21569,7 +21607,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_conforms_error"
     },
     {
       "name": "NSError:Hashable",
@@ -21586,7 +21625,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_conforms_hashable"
     },
     {
       "name": "NSError:NSCoding",
@@ -21603,7 +21643,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_conforms_nscoding"
     },
     {
       "name": "NSError:NSCopying",
@@ -21620,7 +21661,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_conforms_nscopying"
     },
     {
       "name": "NSError:NSObjectProtocol",
@@ -21637,7 +21679,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_conforms_nsobjectprotocol"
     },
     {
       "name": "NSError:NSSecureCoding",
@@ -21654,7 +21697,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_conforms_nssecurecoding"
     },
     {
       "name": "NSError:Sendable",
@@ -21671,7 +21715,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_conforms_sendable"
     },
     {
       "name": "NSError:SendableMetatype",
@@ -21688,7 +21733,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserror",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_conforms_sendablemetatype"
     },
     {
       "name": "CustomNSError",
@@ -21705,7 +21751,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/customnserror",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_protocol_CustomNSError"
     },
     {
       "name": "CustomNSError.errorDomain",
@@ -21722,7 +21769,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/customnserror/errordomain",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_customnserror_errorDomain"
     },
     {
       "name": "CustomNSError.errorCode",
@@ -21739,7 +21787,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/customnserror/errorcode",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_customnserror_errorCode"
     },
     {
       "name": "CustomNSError.errorCode",
@@ -21757,7 +21806,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/customnserror/errorcode-839wu",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_customnserror_errorCode_rawvalue"
     },
     {
       "name": "CustomNSError.errorUserInfo",
@@ -21774,7 +21824,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/customnserror/erroruserinfo",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_customnserror_errorUserInfo"
     },
     {
       "name": "LocalizedError",
@@ -21791,7 +21842,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizederror",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_protocol_LocalizedError"
     },
     {
       "name": "LocalizedError.errorDescription",
@@ -21808,7 +21860,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizederror/errordescription",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_localizederror_errorDescription"
     },
     {
       "name": "LocalizedError.failureReason",
@@ -21825,7 +21878,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizederror/failurereason",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_localizederror_failureReason"
     },
     {
       "name": "LocalizedError.recoverySuggestion",
@@ -21842,7 +21896,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizederror/recoverysuggestion",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_localizederror_recoverySuggestion"
     },
     {
       "name": "LocalizedError.helpAnchor",
@@ -21859,7 +21914,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/localizederror/helpanchor",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_localizederror_helpAnchor"
     },
     {
       "name": "RecoverableError",
@@ -21876,7 +21932,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/recoverableerror",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_protocol_RecoverableError"
     },
     {
       "name": "RecoverableError.recoveryOptions",
@@ -21893,7 +21950,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/recoverableerror/recoveryoptions",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_recoverableerror_recoveryOptions"
     },
     {
       "name": "RecoverableError.attemptRecovery(optionIndex:)",
@@ -21910,7 +21968,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/recoverableerror/attemptrecovery(optionindex:)",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_recoverableerror_attemptRecovery"
     },
     {
       "name": "RecoverableError.attemptRecovery(optionIndex:resultHandler:)",
@@ -21927,7 +21986,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/recoverableerror/attemptrecovery(optionindex:resulthandler:)",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_recoverableerror_attemptRecovery_resultHandler"
     },
     {
       "name": "Error.localizedDescription",
@@ -21944,7 +22004,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/error/localizeddescription",
-      "area": "Foundation/NSError"
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_error_localizedDescription"
     }
   ]
 }
