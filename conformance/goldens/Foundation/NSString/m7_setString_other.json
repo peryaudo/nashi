@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/m7_setString_other",
+  "records": [
+    {
+      "key": "other",
+      "kind": "value",
+      "value": [55357, 56832, 101, 769]
+    },
+    {
+      "key": "itself",
+      "kind": "value",
+      "value": [55357, 56832, 101, 769]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40481bfbf213022e897c41b2704719c126d5a7f8e7611d96ee78c81c0d1a7438"
+}

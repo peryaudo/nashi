@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSString/m11_inherited_members_after_changes_other",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 3, 2]
+    },
+    {
+      "key": "uppercased",
+      "kind": "value",
+      "value": "XYZZY"
+    },
+    {
+      "key": "hash_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a02ed43854f04478c5493a6703fce434673ee9bd9cccb9837c136a06bb77d52f"
+}

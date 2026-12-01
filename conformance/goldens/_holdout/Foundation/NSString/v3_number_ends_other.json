@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSString/v3_number_ends_other",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": [7, 9, 2, 0, 0, 2]
+    },
+    {
+      "key": "integerValue",
+      "kind": "value",
+      "value": [7, 9, 2, 0, 0, 2]
+    },
+    {
+      "key": "longLongValue",
+      "kind": "value",
+      "value": ["7", "9", "2", "0", "0", "2"]
+    },
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": ["7.0", "2.0", "200.0", "3.0", "3.0", "0.25", "8.0", "-0.25", "0.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0df889e42fea8a62818933207ba3de6903310f1f19ef385ce3af301c425f2cc6"
+}

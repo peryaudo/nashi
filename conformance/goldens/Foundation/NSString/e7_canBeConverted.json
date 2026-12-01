@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSString/e7_canBeConverted",
+  "records": [
+    {
+      "key": "canBeConverted",
+      "kind": "value",
+      "value": [
+        [false, true, true, true],
+        [false, false, true, true],
+        [false, false, true, true],
+        [true, true, true, true]
+      ]
+    },
+    {
+      "key": "matches_data",
+      "kind": "value",
+      "value": [
+        [true, true, true, true],
+        [true, true, true, true],
+        [true, true, false, true],
+        [true, true, true, true]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ee85348e4fe956c94e22c0e82ff00262cce2306b09499de8cb1f45f7838a67c"
+}

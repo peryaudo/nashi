@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/x7_uppercased_then_compare_other",
+  "records": [
+    {
+      "key": "uppercased",
+      "kind": "value",
+      "value": [70, 73, 78, 69]
+    },
+    {
+      "key": "compare",
+      "kind": "value",
+      "value": ["same", "same"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55bfb9f7a29bf43baf68460a3e84097aeb1e5bb88d3e5615f6f56b20b467c044"
+}

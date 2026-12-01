@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/NSString/p8_appendingPathExtension_nil",
+  "records": [
+    {
+      "key": "extensions_on_a",
+      "kind": "value",
+      "value": [
+        [false, "a"],
+        [false, "a..txt"],
+        [true, "<nil>"],
+        [true, "<nil>"]
+      ]
+    },
+    {
+      "key": "receivers_txt",
+      "kind": "value",
+      "value": [
+        [true, "<nil>"],
+        [true, "<nil>"],
+        [false, "a.txt"],
+        [false, "a.txt"],
+        [false, "~.txt"],
+        [false, "~a.txt"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b5e9fa83ec55445a8ef627e5558a466f3ed32b87ecca0de13ce1c562d90c4aa"
+}

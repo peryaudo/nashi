@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_isAbsolutePath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b64b680fccb289990f89cf53d227c183ab57bafdf93106dfc666e2ac32b5894"
+}

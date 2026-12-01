@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/t4_components_empty_separator",
+  "records": [
+    {
+      "key": "receiver_length",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "pieces",
+      "kind": "value",
+      "value": ["abc"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0d9395d051313b705d63e58954babd4a2f4e4d56f235b48ab4befb4edacaffa"
+}

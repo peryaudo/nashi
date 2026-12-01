@@ -1,0 +1,34 @@
+{
+  "probe": "Foundation/NSString/q2_longer_sequences_other",
+  "records": [
+    {
+      "key": "at_0",
+      "kind": "value",
+      "value": [
+        [false, 0, 4],
+        [false, 0, 4],
+        [false, 0, 4],
+        [false, 0, 4],
+        [false, 0, 5],
+        [false, 0, 1],
+        [false, 0, 3]
+      ]
+    },
+    {
+      "key": "at_last",
+      "kind": "value",
+      "value": [
+        [false, 0, 4],
+        [false, 0, 4],
+        [false, 4, 4],
+        [false, 0, 4],
+        [false, 0, 5],
+        [false, 3, 1],
+        [false, 0, 3]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65e22408958f41f9165415af586456346ffc567343255adb0bbd6c8431e4ad88"
+}

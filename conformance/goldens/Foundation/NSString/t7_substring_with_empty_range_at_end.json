@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/t7_substring_with_empty_range_at_end",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "412fc660b03923d762fa2278958160cd859c43fa8295433a012f62df87ff873e"
+}

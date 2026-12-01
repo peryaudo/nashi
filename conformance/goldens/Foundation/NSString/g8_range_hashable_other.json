@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/g8_range_hashable_other",
+  "records": [
+    {
+      "key": "hash_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "set_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "lookup",
+      "kind": "value",
+      "value": ["first", "second", "<none>"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21ec474745a37427eeeea9049e951129c44933256de136c4bc9d5fbb0a1b4a93"
+}

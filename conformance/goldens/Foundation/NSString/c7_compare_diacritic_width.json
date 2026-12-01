@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/c7_compare_diacritic_width",
+  "records": [
+    {
+      "key": "diacritic",
+      "kind": "value",
+      "value": ["same", "descending"]
+    },
+    {
+      "key": "width",
+      "kind": "value",
+      "value": ["same", "descending"]
+    },
+    {
+      "key": "combined",
+      "kind": "value",
+      "value": ["same", "same"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c30f804a2cef40cf78d90d0a209cad8c6a23d75c75e3331b5eae60e54299c8a2"
+}

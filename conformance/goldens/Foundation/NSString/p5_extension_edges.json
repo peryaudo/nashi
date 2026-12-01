@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/p5_extension_edges",
+  "records": [
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": ["", "", "c", "gz", "", "b", "txt", "", "txt", "", "", "length:300"]
+    },
+    {
+      "key": "deletingPathExtension",
+      "kind": "value",
+      "value": [".tiff", "a.", "a.b", "a.tar", "/a.b/c", "/a", "a ", "a.t xt", "a", "..a", "a.b/.c", "a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a3f4a05543b6fc54c582576513b7a9e11bd42a5ec2247c4b89832db312c33f4"
+}

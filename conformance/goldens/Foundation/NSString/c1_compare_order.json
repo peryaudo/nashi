@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/c1_compare_order",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": ["descending", "ascending", "ascending", "descending", "ascending", "ascending", "ascending", "same"]
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": ["ascending", "descending", "descending", "ascending", "descending", "descending", "descending", "same"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7c0a96e1a6c16142b2be5e0d17406eaff5c31e66fca43ff3b1d56013f9a2703"
+}

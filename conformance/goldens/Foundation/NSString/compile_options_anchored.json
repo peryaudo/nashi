@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_options_anchored",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cebf56d3cf6c685d4c529ce42c90c4f3bef8672c91e1604600f32f12bcc97a23"
+}

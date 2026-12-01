@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSString/t1_appending_other",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": "123"
+    },
+    {
+      "key": "empty_argument",
+      "kind": "value",
+      "value": "xyz"
+    },
+    {
+      "key": "empty_receiver",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "lone_high_utf16",
+      "kind": "value",
+      "value": [65533, 121, 122]
+    },
+    {
+      "key": "lone_high_scalars",
+      "kind": "value",
+      "value": [65533, 121, 122]
+    },
+    {
+      "key": "combining",
+      "kind": "value",
+      "value": [110, 111, 776]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77b1b664cb8225d7bf2190d8ed15d49513807e203ed1023993b5dc272580773b"
+}

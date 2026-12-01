@@ -1,0 +1,54 @@
+{
+  "probe": "Foundation/NSString/k2_default_options",
+  "records": [
+    {
+      "key": "compare",
+      "kind": "value",
+      "value": ["same", "same"]
+    },
+    {
+      "key": "range_of",
+      "kind": "value",
+      "value": [
+        [false, 1, 1],
+        [false, 1, 1]
+      ]
+    },
+    {
+      "key": "rangeOfCharacter",
+      "kind": "value",
+      "value": [
+        [false, 2, 1],
+        [false, 2, 1]
+      ]
+    },
+    {
+      "key": "replacingOccurrences",
+      "kind": "value",
+      "value": ["bonona", "bonona"]
+    },
+    {
+      "key": "replaceOccurrences",
+      "kind": "value",
+      "value": [2, 2]
+    },
+    {
+      "key": "replaceOccurrences_content",
+      "kind": "value",
+      "value": ["bonona", "bonona"]
+    },
+    {
+      "key": "compare_short",
+      "kind": "value",
+      "value": "same"
+    },
+    {
+      "key": "range_short",
+      "kind": "value",
+      "value": [false, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f60a60d773097278b3cd8a0402ea899a8e43df758176dff417157d14a77c01b"
+}

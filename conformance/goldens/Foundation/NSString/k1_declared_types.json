@@ -1,0 +1,93 @@
+{
+  "probe": "Foundation/NSString/k1_declared_types",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "character",
+      "kind": "value",
+      "value": 98
+    },
+    {
+      "key": "substring",
+      "kind": "value",
+      "value": "bc"
+    },
+    {
+      "key": "lowercased",
+      "kind": "value",
+      "value": "abc"
+    },
+    {
+      "key": "appending",
+      "kind": "value",
+      "value": "abcd"
+    },
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": "a.b"
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["a", "c"]
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "tmp", "a.b"]
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 2, 1]
+    },
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": -7
+    },
+    {
+      "key": "integerValue",
+      "kind": "value",
+      "value": -7
+    },
+    {
+      "key": "longLongValue",
+      "kind": "value",
+      "value": "-7"
+    },
+    {
+      "key": "floatValue",
+      "kind": "value",
+      "value": "2.5"
+    },
+    {
+      "key": "utf8String_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cString_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "appendingPathExtension",
+      "kind": "value",
+      "value": "abc.txt"
+    },
+    {
+      "key": "replaceOccurrences",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "609e537a0b6a731ce5a46cc2548ba5a27d07525264434e4fa75b07f04674e56c"
+}

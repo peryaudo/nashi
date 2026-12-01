@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/k9_range_fields",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": [3, 2]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1df540b516d6778afd3bb4f349ce0ec604a670de0a4e2c8f30539fe179a0aba"
+}

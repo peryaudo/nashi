@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSString/p7_appendingPathComponent_edges_other",
+  "records": [
+    {
+      "key": "leading_separator",
+      "kind": "value",
+      "value": "usr/y"
+    },
+    {
+      "key": "trailing_separator",
+      "kind": "value",
+      "value": "usr/y"
+    },
+    {
+      "key": "empty_component",
+      "kind": "value",
+      "value": "usr"
+    },
+    {
+      "key": "two_components",
+      "kind": "value",
+      "value": "usr/c/d"
+    },
+    {
+      "key": "doubled_receiver",
+      "kind": "value",
+      "value": "usr/x"
+    },
+    {
+      "key": "relative_receiver",
+      "kind": "value",
+      "value": "/x"
+    },
+    {
+      "key": "dot_dot",
+      "kind": "value",
+      "value": "usr/."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bddff9b07d814598da08a56163ae2ccefcbf709a1cf01dbcf5d9c756156740cb"
+}

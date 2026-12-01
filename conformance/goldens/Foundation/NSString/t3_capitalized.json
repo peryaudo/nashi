@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSString/t3_capitalized",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": ["Hello World", "Hello World"]
+    },
+    {
+      "key": "separators",
+      "kind": "value",
+      "value": ["One\tTwo", "One\nTwo", "One   Two"]
+    },
+    {
+      "key": "punctuation",
+      "kind": "value",
+      "value": ["Hello-World", "O'neil"]
+    },
+    {
+      "key": "digits",
+      "kind": "value",
+      "value": ["3D View", "A1B"]
+    },
+    {
+      "key": "dz",
+      "kind": "value",
+      "value": [453, 117, 110, 103, 108, 97]
+    },
+    {
+      "key": "sharp_s",
+      "kind": "value",
+      "value": [83, 115, 97]
+    },
+    {
+      "key": "no_break_space",
+      "kind": "value",
+      "value": [65, 98, 160, 67, 100]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d8522e9d51675b0cd8955bf47f382dd4e0d3e166990221ab0c2c2e5465ca2fa"
+}

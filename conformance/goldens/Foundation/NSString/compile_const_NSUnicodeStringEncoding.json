@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_const_NSUnicodeStringEncoding",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41c886285c61c7cb85823d420235c3ba5f9f0124528c8db87842bd9f1355edd6"
+}

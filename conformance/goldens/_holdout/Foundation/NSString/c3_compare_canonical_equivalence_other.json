@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/c3_compare_canonical_equivalence_other",
+  "records": [
+    {
+      "key": "none",
+      "kind": "value",
+      "value": ["same", "same", "same"]
+    },
+    {
+      "key": "literal",
+      "kind": "value",
+      "value": ["ascending", "descending", "descending"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b505619ab8ec649c5a2aa8983261eb66f31ca77931386422b138dccdc9bd91aa"
+}

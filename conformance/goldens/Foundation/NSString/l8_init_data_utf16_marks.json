@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSString/l8_init_data_utf16_marks",
+  "records": [
+    {
+      "key": "utf16_be_bare",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [104, 105]
+      }
+    },
+    {
+      "key": "utf16_be_mark",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [104, 105]
+      }
+    },
+    {
+      "key": "utf16_le_mark",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [104, 105]
+      }
+    },
+    {
+      "key": "utf16_le_bare",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [26624, 26880]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f801d289eb00be08b513b7c9caf90a8d3487eaa504272fd652f3a404b2ac033"
+}

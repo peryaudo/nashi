@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/g4_equalRanges_other",
+  "records": [
+    {
+      "key": "NSEqualRanges",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "equal_op",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "empty_ranges",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a03dadf74ab21a08d180a25067666a2f758852590a04d8297c3d1b07af0c03c"
+}

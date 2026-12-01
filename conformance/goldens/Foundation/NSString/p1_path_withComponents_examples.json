@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/p1_path_withComponents_examples",
+  "records": [
+    {
+      "key": "absolute",
+      "kind": "value",
+      "value": "/tmp/scratch"
+    },
+    {
+      "key": "trailing",
+      "kind": "value",
+      "value": "tmp/scratch"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec1a37712bd62870c32d2bd7a7d171d5c0eea8d538fe38a1ed216beaf5d95d91"
+}

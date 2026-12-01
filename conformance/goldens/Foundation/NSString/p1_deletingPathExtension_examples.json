@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p1_deletingPathExtension_examples",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["/tmp/scratch", "/tmp", "scratch", "scratch.", ".tiff", "/"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bad3f1c210da19f63ec23fa62e517052b4e6ac9f2931d2966a7441e323251f23"
+}

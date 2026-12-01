@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_options_init_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28b4556e5b6f5804ea2c57766ee324ccbbc03bc88cd9f950651a435c4a0673ba"
+}

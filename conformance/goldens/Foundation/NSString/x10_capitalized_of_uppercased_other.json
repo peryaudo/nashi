@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/x10_capitalized_of_uppercased_other",
+  "records": [
+    {
+      "key": "from_upper",
+      "kind": "value",
+      "value": "Mixed Case"
+    },
+    {
+      "key": "direct",
+      "kind": "value",
+      "value": "Mixed Case"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdaafe08d3546b7f4abc79f002cc9215f2c781d220763337545048825b7aa615"
+}

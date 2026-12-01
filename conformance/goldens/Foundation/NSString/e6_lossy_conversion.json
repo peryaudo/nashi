@@ -1,0 +1,50 @@
+{
+  "probe": "Foundation/NSString/e6_lossy_conversion",
+  "records": [
+    {
+      "key": "ascii_lossy",
+      "kind": "value",
+      "value": [
+        {
+          "bytes": [65],
+          "nil": false
+        },
+        {
+          "bytes": [101],
+          "nil": false
+        },
+        {
+          "bytes": [115],
+          "nil": false
+        },
+        {
+          "bytes": [63],
+          "nil": false
+        },
+        {
+          "bytes": [97, 63],
+          "nil": false
+        },
+        {
+          "bytes": [63],
+          "nil": false
+        }
+      ]
+    },
+    {
+      "key": "lone_surrogate_utf8_lossy",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    },
+    {
+      "key": "lossless_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d2ac7506ac31003c332ed38024fb6b3a1c8f9831ef972ace454c2a8934ca5ac"
+}

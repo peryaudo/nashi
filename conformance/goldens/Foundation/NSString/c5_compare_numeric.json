@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/c5_compare_numeric",
+  "records": [
+    {
+      "key": "numeric",
+      "kind": "value",
+      "value": ["ascending", "same", "ascending", "descending", "ascending", "descending", "descending"]
+    },
+    {
+      "key": "none",
+      "kind": "value",
+      "value": ["descending", "ascending", "descending", "descending", "ascending", "descending", "descending"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a44a3fcf425bfc62ba23353d5da3e0675c7536a070801d069c819b19f1a462c2"
+}

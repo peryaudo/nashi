@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSString/k3_options_raw_values_combination",
+  "records": [
+    {
+      "key": "one_type",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "combination_raw",
+      "kind": "value",
+      "value": 74
+    },
+    {
+      "key": "combination_is_or",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "init_rawValue_round_trip",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e7c5fb7d1b0f546456f7eed70da087f6a97139d20f491efd423197268dfc4e9"
+}

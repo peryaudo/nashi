@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p9_deletingLastPathComponent_edges_other",
+  "records": [
+    {
+      "key": "deletingLastPathComponent",
+      "kind": "value",
+      "value": ["x", "", "/", "/", "x", "~/x", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "485aefad767bcbb86fe97bdaa40266b5f2b2394876f075b3d5a6756ab07673ed"
+}

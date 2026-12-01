@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/g11_negative_fields_other",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": [-100, 5]
+    },
+    {
+      "key": "make",
+      "kind": "value",
+      "value": [7, -7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d47f81109744bd2238fc8fa3e74fc02a8ea18300191260dbe95ad3de214d78a2"
+}

@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/NSString/e2_data_utf8",
+  "records": [
+    {
+      "key": "utf8",
+      "kind": "value",
+      "value": [
+        {
+          "bytes": [97, 98, 99],
+          "nil": false
+        },
+        {
+          "bytes": [195, 169],
+          "nil": false
+        },
+        {
+          "bytes": [240, 159, 152, 128],
+          "nil": false
+        },
+        {
+          "bytes": [],
+          "nil": false
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95b2b56b933a591c53c197224fba55e5a167b4d412883026140793c99b82360f"
+}

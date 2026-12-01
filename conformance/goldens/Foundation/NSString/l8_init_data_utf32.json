@@ -1,0 +1,80 @@
+{
+  "probe": "Foundation/NSString/l8_init_data_utf32",
+  "records": [
+    {
+      "key": "utf32",
+      "kind": "value",
+      "value": [
+        {
+          "nil": false,
+          "units": [65]
+        },
+        {
+          "nil": false,
+          "units": [65]
+        },
+        {
+          "nil": false,
+          "units": [65]
+        },
+        {
+          "nil": true
+        },
+        {
+          "nil": false,
+          "units": [65]
+        }
+      ]
+    },
+    {
+      "key": "utf32_big_endian",
+      "kind": "value",
+      "value": [
+        {
+          "nil": false,
+          "units": [65]
+        },
+        {
+          "nil": false,
+          "units": [65279, 65]
+        },
+        {
+          "nil": true
+        },
+        {
+          "nil": true
+        },
+        {
+          "nil": false,
+          "units": [65]
+        }
+      ]
+    },
+    {
+      "key": "utf32_little_endian",
+      "kind": "value",
+      "value": [
+        {
+          "nil": true
+        },
+        {
+          "nil": true
+        },
+        {
+          "nil": false,
+          "units": [65279, 65]
+        },
+        {
+          "nil": false,
+          "units": [65]
+        },
+        {
+          "nil": true
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81295beb8e91c28970b1bf9d4a445ddea7da121ea3adadd9e87b30c7316ce35b"
+}

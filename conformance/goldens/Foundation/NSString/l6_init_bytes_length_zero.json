@@ -1,0 +1,24 @@
+{
+  "probe": "Foundation/NSString/l6_init_bytes_length_zero",
+  "records": [
+    {
+      "key": "utf8",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": []
+      }
+    },
+    {
+      "key": "ascii",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": []
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a1d5dd3de6585b278a41577e0b1f4d2c5285ba0a5d0617c630adaf57b18a7ab"
+}

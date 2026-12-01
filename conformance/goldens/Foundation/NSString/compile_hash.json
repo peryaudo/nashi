@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_hash",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9731c2715eee1a971ae3030661d5b41f1435e2528aefed72062731ab88e152d8"
+}

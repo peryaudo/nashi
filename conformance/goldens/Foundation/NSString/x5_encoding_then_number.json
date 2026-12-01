@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/x5_encoding_then_number",
+  "records": [
+    {
+      "key": "back_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "integerValue",
+      "kind": "value",
+      "value": 42
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "624010a4ab4d8bcc7c119c0868316e92a32493da4974baebd885c6d192807aaf"
+}

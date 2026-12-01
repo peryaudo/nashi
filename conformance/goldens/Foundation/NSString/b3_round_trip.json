@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/b3_round_trip",
+  "records": [
+    {
+      "key": "string_round_trip",
+      "kind": "value",
+      "value": [true, true, true, true, true, true]
+    },
+    {
+      "key": "object_round_trip",
+      "kind": "value",
+      "value": [true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acb5cb7fc0bb973e294e762e938342bba3928471d4c501a591905f321a75b721"
+}

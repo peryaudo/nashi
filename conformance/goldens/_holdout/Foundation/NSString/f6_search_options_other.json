@@ -1,0 +1,36 @@
+{
+  "probe": "Foundation/NSString/f6_search_options_other",
+  "records": [
+    {
+      "key": "case",
+      "kind": "value",
+      "value": [false, 2, 2]
+    },
+    {
+      "key": "sharp_s",
+      "kind": "value",
+      "value": [false, 0, 1]
+    },
+    {
+      "key": "diacritic",
+      "kind": "value",
+      "value": [false, 1, 3]
+    },
+    {
+      "key": "width",
+      "kind": "value",
+      "value": [false, 0, 2]
+    },
+    {
+      "key": "numeric",
+      "kind": "value",
+      "value": [
+        [false, 2, 2],
+        [false, 2, 2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16fc48838f4e8791f914f9b0af5c91c20c9f24c960ae82716c3839d00b7cb66e"
+}

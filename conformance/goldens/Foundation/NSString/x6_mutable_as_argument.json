@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/x6_mutable_as_argument",
+  "records": [
+    {
+      "key": "compare",
+      "kind": "value",
+      "value": "same"
+    },
+    {
+      "key": "appending",
+      "kind": "value",
+      "value": "abcabc"
+    },
+    {
+      "key": "lookup",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b355aa044a9564cf72827a1c6757bc78f7a7b31ced255069a5ed0a8282399a52"
+}

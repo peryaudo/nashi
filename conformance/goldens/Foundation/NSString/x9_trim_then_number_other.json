@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/x9_trim_then_number_other",
+  "records": [
+    {
+      "key": "trimmed",
+      "kind": "value",
+      "value": -7
+    },
+    {
+      "key": "untrimmed",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4f7528ba61ae2439b1ebead26257898ce84c5919db641f021eae343e5847f65"
+}

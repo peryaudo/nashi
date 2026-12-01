@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/p10_path_withComponents_other",
+  "records": [
+    {
+      "key": "paths",
+      "kind": "value",
+      "value": ["/usr/lib/x", "x/y/z", "x", "", "x", "x/y", "/", "x/y"]
+    },
+    {
+      "key": "round_trip",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a9ee720e48fd53c2cb35485e941f4226f520c318f16e2d6ddcb9af31330a8c4"
+}

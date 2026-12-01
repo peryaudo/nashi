@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/l6_init_bytes_truncated_utf8",
+  "records": [
+    {
+      "key": "cut",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    },
+    {
+      "key": "full",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [97, 233, 98]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4adf0720770fce0f90186c322cb50a8e96e6e4ece4087ebb5b2bcfe1b71bcb09"
+}

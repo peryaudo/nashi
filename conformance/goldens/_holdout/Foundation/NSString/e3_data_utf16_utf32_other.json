@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/NSString/e3_data_utf16_utf32_other",
+  "records": [
+    {
+      "key": "hi",
+      "kind": "value",
+      "value": [
+        {
+          "bytes": [255, 254, 79, 0, 107, 0, 33, 0],
+          "nil": false
+        },
+        {
+          "bytes": [0, 79, 0, 107, 0, 33],
+          "nil": false
+        },
+        {
+          "bytes": [79, 0, 107, 0, 33, 0],
+          "nil": false
+        },
+        {
+          "bytes": [255, 254, 0, 0, 79, 0, 0, 0, 107, 0, 0, 0, 33, 0, 0, 0],
+          "nil": false
+        },
+        {
+          "bytes": [0, 0, 0, 79, 0, 0, 0, 107, 0, 0, 0, 33],
+          "nil": false
+        },
+        {
+          "bytes": [79, 0, 0, 0, 107, 0, 0, 0, 33, 0, 0, 0],
+          "nil": false
+        }
+      ]
+    },
+    {
+      "key": "face",
+      "kind": "value",
+      "value": [
+        {
+          "bytes": [255, 254, 61, 216, 77, 220, 120, 0],
+          "nil": false
+        },
+        {
+          "bytes": [216, 61, 220, 77, 0, 120],
+          "nil": false
+        },
+        {
+          "bytes": [61, 216, 77, 220, 120, 0],
+          "nil": false
+        },
+        {
+          "bytes": [255, 254, 0, 0, 77, 244, 1, 0, 120, 0, 0, 0],
+          "nil": false
+        },
+        {
+          "bytes": [0, 1, 244, 77, 0, 0, 0, 120],
+          "nil": false
+        },
+        {
+          "bytes": [77, 244, 1, 0, 120, 0, 0, 0],
+          "nil": false
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": [
+        {
+          "bytes": [255, 254],
+          "nil": false
+        },
+        {
+          "bytes": [],
+          "nil": false
+        },
+        {
+          "bytes": [],
+          "nil": false
+        },
+        {
+          "bytes": [255, 254, 0, 0],
+          "nil": false
+        },
+        {
+          "bytes": [],
+          "nil": false
+        },
+        {
+          "bytes": [],
+          "nil": false
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9d9b9110f23d2a392c1991a47c8fc33a9ae118b6931f09ad6cd7a4748553a0f"
+}

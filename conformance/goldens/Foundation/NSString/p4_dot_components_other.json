@@ -1,0 +1,34 @@
+{
+  "probe": "Foundation/NSString/p4_dot_components_other",
+  "records": [
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": [
+        ["x", ".", "y", "."],
+        ["..", "x", ".."],
+        [".", "/"],
+        ["..", "/"],
+        ["..."]
+      ]
+    },
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": [".", "..", ".", "..", "..."]
+    },
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": ["", "", "", "", ""]
+    },
+    {
+      "key": "deletingLastPathComponent",
+      "kind": "value",
+      "value": ["x/./y", "../x", "", "", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edef549e9ad3b2e731e764198e9c1f11fbbcfeeca9ec1a68e9c9a4c09a09a6a1"
+}

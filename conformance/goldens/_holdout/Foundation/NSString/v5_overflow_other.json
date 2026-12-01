@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/v5_overflow_other",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": [2147483647, -2147483648, 2147483647]
+    },
+    {
+      "key": "longLongValue",
+      "kind": "value",
+      "value": ["9223372036854775807", "-9223372036854775808", "9223372036854775807", "-9223372036854775808"]
+    },
+    {
+      "key": "integerValue",
+      "kind": "value",
+      "value": ["9223372036854775807", "-9223372036854775808", "9223372036854775807", "-9223372036854775808"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6341694b7cfb1447b3f28a1211228323c161abb371e963aa1197b664ac8ef6eb"
+}

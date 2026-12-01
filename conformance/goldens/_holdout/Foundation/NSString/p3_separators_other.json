@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/NSString/p3_separators_other",
+  "records": [
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": [
+        ["/", "/"],
+        ["/", "usr", "lib"],
+        ["x", "y", "/"],
+        ["/", "usr", "/"],
+        ["xy", "/"],
+        ["a", "b", "c"]
+      ]
+    },
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": ["/", "lib", "y", "usr", "xy", "c"]
+    },
+    {
+      "key": "deletingLastPathComponent",
+      "kind": "value",
+      "value": ["/", "/usr", "x", "/", "", "a/b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b5cccb7a0d2b1d1f90124d5bdb47aaf40e7275f3115f9fb4b9f38d200d10419"
+}

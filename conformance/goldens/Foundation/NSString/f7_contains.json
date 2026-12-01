@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/f7_contains",
+  "records": [
+    {
+      "key": "cases",
+      "kind": "value",
+      "value": [true, false, true, false, false]
+    },
+    {
+      "key": "spellings",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b78bb76a874404f697f6c6076f23df9dbf035f73632f76a2fb8ea6dd8a0bbb64"
+}

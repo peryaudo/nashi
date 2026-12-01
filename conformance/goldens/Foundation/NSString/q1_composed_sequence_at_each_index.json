@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/NSString/q1_composed_sequence_at_each_index",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [false, 0, 1],
+        [false, 1, 2],
+        [false, 1, 2],
+        [false, 3, 2],
+        [false, 3, 2],
+        [false, 5, 1]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5273db5d2602bf18dea2f34fe2d8269b8bc43896194eb75f9d8c1f1af0f0c9d"
+}

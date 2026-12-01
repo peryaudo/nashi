@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/x8_widen_before_substring",
+  "records": [
+    {
+      "key": "widened",
+      "kind": "value",
+      "value": [false, 1, 2]
+    },
+    {
+      "key": "substring",
+      "kind": "value",
+      "value": [55357, 56832]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cbf8ccd335a9ee7474fe902308e823106df40c237c2157b40d9fbc41ff9de79"
+}

@@ -1,0 +1,57 @@
+{
+  "probe": "Foundation/NSString/t4_components_by_string",
+  "records": [
+    {
+      "key": "example",
+      "kind": "value",
+      "value": ["", "Norman", "Stanley", "Fletcher"]
+    },
+    {
+      "key": "long_separator",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    },
+    {
+      "key": "separator_is_receiver",
+      "kind": "value",
+      "value": ["", ""]
+    },
+    {
+      "key": "empty_receiver",
+      "kind": "value",
+      "value": [""]
+    },
+    {
+      "key": "adjacent_and_ends",
+      "kind": "value",
+      "value": ["", "a", "", "b", ""]
+    },
+    {
+      "key": "none",
+      "kind": "value",
+      "value": ["abc"]
+    },
+    {
+      "key": "overlap",
+      "kind": "value",
+      "value": ["", "a"]
+    },
+    {
+      "key": "spellings",
+      "kind": "value",
+      "value": [
+        [
+          [120],
+          [121]
+        ],
+        [
+          [120],
+          [121]
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52650f887e8ec8c47ae4ef3bd0a650d33cd4d94db59377faf27064d71458758e"
+}

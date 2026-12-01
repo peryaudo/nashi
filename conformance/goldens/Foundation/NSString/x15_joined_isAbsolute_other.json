@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/x15_joined_isAbsolute_other",
+  "records": [
+    {
+      "key": "absolute",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "relative",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1520ee4a425b4469ecd5ddd9598a50001b2cf03775301b1679f04d2c49f9a03"
+}

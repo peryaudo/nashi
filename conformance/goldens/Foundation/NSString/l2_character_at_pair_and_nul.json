@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/l2_character_at_pair_and_nul",
+  "records": [
+    {
+      "key": "face",
+      "kind": "value",
+      "value": [55357, 56832]
+    },
+    {
+      "key": "nul",
+      "kind": "value",
+      "value": [97, 0, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b368563a9fcedd248b82ab0ffb607e8aacaba37ac6aa949aebc63c28bc41b4ad"
+}

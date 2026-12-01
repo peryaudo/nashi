@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p1_lastPathComponent_examples",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["scratch.tiff", "scratch", "tmp", "scratch", "/"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0fceacc6153c0753f093f57f8f61161e20017ed3bb7ca8659cc38ff4395b919"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSString/b10_description_other",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": ["\\", "tab\there", "'q'"]
+    },
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": ["\\", "tab\there", "'q'"]
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": ["\\", "tab\there", "'q'"]
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": ["\\", "tab\there", "'q'"]
+    },
+    {
+      "key": "reflecting",
+      "kind": "value",
+      "value": ["\\", "tab\there", "'q'"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c8004941aa94dcdb3649414a7801d64d0649cc1655acb5a61fca225bfb61679"
+}

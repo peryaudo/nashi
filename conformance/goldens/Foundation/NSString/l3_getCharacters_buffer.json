@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/l3_getCharacters_buffer",
+  "records": [
+    {
+      "key": "middle",
+      "kind": "value",
+      "value": [99, 100, 101, 65535, 65535, 65535, 65535, 65535]
+    },
+    {
+      "key": "whole",
+      "kind": "value",
+      "value": [97, 98, 99, 100, 101, 102, 65535, 65535]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": [65535, 65535, 65535, 65535, 65535, 65535, 65535, 65535]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdc214a036dbb4678ec240072b9dbfe847d630fcf91dc51911f66fb10407a20a"
+}

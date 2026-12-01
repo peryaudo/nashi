@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/e1_encoding_values",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1, 4, 5, 30, 10, 10, 2415919360, 2483028224, 2348810496, 2550137088, 2617245952]
+    },
+    {
+      "key": "utf16_is_unicode",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal_to_string_encoding",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54a4c1e35ec006c735ddf272da5289943c062703c41da059339578c51235b2e5"
+}

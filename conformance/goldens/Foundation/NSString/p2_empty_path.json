@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/NSString/p2_empty_path",
+  "records": [
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "deletingLastPathComponent",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "deletingPathExtension",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "isAbsolutePath",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "appendingPathComponent",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "appendingPathExtension_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "appendingPathExtension",
+      "kind": "value",
+      "value": "<nil>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4235d347ae84e071a2c27e92aab332e94f1314b2c90189b7706827e26a88c5b9"
+}

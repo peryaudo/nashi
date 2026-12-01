@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x14_utf8String_round_trip_other",
+  "records": [
+    {
+      "key": "round_trip_equal",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b61ad4b7eb98cd6948d7b922376004cd91b5e8474faeb4f415d4c061c24b93cb"
+}

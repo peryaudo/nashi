@@ -1,0 +1,56 @@
+{
+  "probe": "Foundation/NSString/g6_intersectionRange_other",
+  "records": [
+    {
+      "key": "overlapping",
+      "kind": "value",
+      "value": [
+        [false, 6, 2],
+        [false, 6, 2]
+      ]
+    },
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [
+        [false, 3, 1],
+        [false, 3, 1]
+      ]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [
+        [false, 0, 7],
+        [false, 0, 7]
+      ]
+    },
+    {
+      "key": "apart",
+      "kind": "value",
+      "value": [
+        [false, 0, 0],
+        [false, 0, 0]
+      ]
+    },
+    {
+      "key": "adjacent",
+      "kind": "value",
+      "value": [
+        [false, 0, 0],
+        [false, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_inside",
+      "kind": "value",
+      "value": [
+        [false, 6, 0],
+        [false, 6, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44ca1bb4adcd6a4aacad8bbec8a78b5f34f5dec5abae28473eab112c020e7725"
+}

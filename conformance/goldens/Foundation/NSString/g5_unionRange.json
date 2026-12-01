@@ -1,0 +1,56 @@
+{
+  "probe": "Foundation/NSString/g5_unionRange",
+  "records": [
+    {
+      "key": "overlapping",
+      "kind": "value",
+      "value": [
+        [false, 0, 8],
+        [false, 0, 8]
+      ]
+    },
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [
+        [false, 0, 10],
+        [false, 0, 10]
+      ]
+    },
+    {
+      "key": "apart",
+      "kind": "value",
+      "value": [
+        [false, 0, 7],
+        [false, 0, 7]
+      ]
+    },
+    {
+      "key": "adjacent",
+      "kind": "value",
+      "value": [
+        [false, 0, 4],
+        [false, 0, 4]
+      ]
+    },
+    {
+      "key": "empty_apart",
+      "kind": "value",
+      "value": [
+        [false, 0, 7],
+        [false, 0, 7]
+      ]
+    },
+    {
+      "key": "two_empty",
+      "kind": "value",
+      "value": [
+        [false, 1, 3],
+        [false, 1, 3]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f69c5f79402095169b8217912a685c4646b2b506957e4fb562c51083e2e9c49"
+}

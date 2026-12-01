@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/NSString/b2_nsstring_to_string_other",
+  "records": [
+    {
+      "key": "as_equals_init",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    },
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [
+        [90, 122],
+        [241],
+        [110, 771],
+        [55357, 56397],
+        [0]
+      ]
+    },
+    {
+      "key": "init_utf16",
+      "kind": "value",
+      "value": [
+        [90, 122],
+        [241],
+        [110, 771],
+        [55357, 56397],
+        [0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84db6225e60ed3e23e567aca0d7886cb24d19bca8a5ac634bff26502924105e5"
+}

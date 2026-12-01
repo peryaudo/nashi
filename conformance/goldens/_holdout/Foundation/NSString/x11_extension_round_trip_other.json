@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/x11_extension_round_trip_other",
+  "records": [
+    {
+      "key": "appended",
+      "kind": "value",
+      "value": ["/x/y.gz", "z.tar.gz"]
+    },
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": ["gz", "gz"]
+    },
+    {
+      "key": "deletingPathExtension",
+      "kind": "value",
+      "value": ["/x/y", "z.tar"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e4f1e5f448e67814ca195d75333e4228f6b3b15999460da3c64b5183b814f4c"
+}

@@ -1,0 +1,52 @@
+{
+  "probe": "Foundation/NSString/l8_init_data_utf16_explicit_order",
+  "records": [
+    {
+      "key": "utf16_big_endian",
+      "kind": "value",
+      "value": [
+        {
+          "nil": false,
+          "units": [104, 105]
+        },
+        {
+          "nil": false,
+          "units": [65279, 104, 105]
+        },
+        {
+          "nil": false,
+          "units": [65534, 26624, 26880]
+        },
+        {
+          "nil": false,
+          "units": [26624, 26880]
+        }
+      ]
+    },
+    {
+      "key": "utf16_little_endian",
+      "kind": "value",
+      "value": [
+        {
+          "nil": false,
+          "units": [26624, 26880]
+        },
+        {
+          "nil": false,
+          "units": [65534, 26624, 26880]
+        },
+        {
+          "nil": false,
+          "units": [65279, 104, 105]
+        },
+        {
+          "nil": false,
+          "units": [104, 105]
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d080c5ce9975e45e6af8d96e73a1abb669f430084bae34739366f65005204ca"
+}

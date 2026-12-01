@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/c2_compare_beyond_bmp_other",
+  "records": [
+    {
+      "key": "fffd_1f44d",
+      "kind": "value",
+      "value": ["ascending", "descending"]
+    },
+    {
+      "key": "f8ff_10400",
+      "kind": "value",
+      "value": ["ascending", "descending"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56d849422f4bf0d97af38fd428146634673d0e503e6e8335e43bc93d399c7775"
+}

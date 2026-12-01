@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSString/f4_search_range_other",
+  "records": [
+    {
+      "key": "from_2",
+      "kind": "value",
+      "value": [false, 3, 2]
+    },
+    {
+      "key": "ends_outside",
+      "kind": "value",
+      "value": [true, "NSNotFound", 0]
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": [false, 3, 2]
+    },
+    {
+      "key": "empty_middle",
+      "kind": "value",
+      "value": [true, "NSNotFound", 0]
+    },
+    {
+      "key": "empty_end",
+      "kind": "value",
+      "value": [true, "NSNotFound", 0]
+    },
+    {
+      "key": "anchored_range",
+      "kind": "value",
+      "value": [false, 2, 2]
+    },
+    {
+      "key": "anchored_backwards_range",
+      "kind": "value",
+      "value": [false, 3, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a27b525f58fe7ca3fec97d37cc03a7095a8c3651e07489bc3b47b083e8244bfc"
+}

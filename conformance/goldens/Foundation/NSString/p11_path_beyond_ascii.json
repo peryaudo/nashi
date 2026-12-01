@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/p11_path_beyond_ascii",
+  "records": [
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": [114, 101, 769, 115, 117, 109, 101, 769, 46, 116, 233, 120, 116]
+    },
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": [116, 233, 120, 116]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52bef80ec00dfe184e60ec691800ded90738fb8b820b3e21cb78a10a12683bdb"
+}

@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSString/m8_reference_semantics_other",
+  "records": [
+    {
+      "key": "both_show",
+      "kind": "value",
+      "value": [
+        [113],
+        [113]
+      ]
+    },
+    {
+      "key": "after_call",
+      "kind": "value",
+      "value": [100, 111, 110, 101]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a15cb1c209c62d5d9b610d94a750ec211e601f5efa704ccaafd861e9fd2a4621"
+}

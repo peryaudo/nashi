@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x12_delete_then_append_other",
+  "records": [
+    {
+      "key": "rebuilt",
+      "kind": "value",
+      "value": ["/x/y/z", "x", "x/y"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06708ce18384d76ce3b07b8651c99f01790db2ec49f59cb0ec2483f363316894"
+}

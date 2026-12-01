@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/b8_equality_across_bridge_other",
+  "records": [
+    {
+      "key": "nsstring_equal_op",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "isEqual_any",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "string_equal_op",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0528c2b1d6869d81c1e4e5e4cbccea367b6a302be67e4ed038055ee5f20793ae"
+}

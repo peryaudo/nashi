@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/k6_mutable_literal",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [97, 98, 99]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [97, 98, 99, 100]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13a95431c46349821af292707388772b2e8131225fff0ea5b01189869447af97"
+}

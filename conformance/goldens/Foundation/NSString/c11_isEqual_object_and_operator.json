@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/c11_isEqual_object_and_operator",
+  "records": [
+    {
+      "key": "number",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal_op",
+      "kind": "value",
+      "value": [true, false, false, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17dc0557157c58c558e5b97bf5521cead79213811c278649a064883693514223"
+}

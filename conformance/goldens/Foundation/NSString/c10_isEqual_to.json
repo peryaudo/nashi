@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSString/c10_isEqual_to",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "case",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "spellings",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable_vs_immutable",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54d635ecec46267141394b01cce9224642cacea71e40aa7bf342e22ee450f729"
+}

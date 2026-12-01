@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/x11_extension_round_trip",
+  "records": [
+    {
+      "key": "appended",
+      "kind": "value",
+      "value": ["a.txt", "/tmp/a.b.txt"]
+    },
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": ["txt", "txt"]
+    },
+    {
+      "key": "deletingPathExtension",
+      "kind": "value",
+      "value": ["a", "/tmp/a.b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d56a657695d7ab154e7f4f942ab678d6d65968a1374339bf1706e36d9ee966d"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSString/m4_deleteCharacters_other",
+  "records": [
+    {
+      "key": "middle",
+      "kind": "value",
+      "value": [48, 49, 50, 51, 52, 56, 57]
+    },
+    {
+      "key": "empty_middle",
+      "kind": "value",
+      "value": [48, 49, 50, 51, 52, 56, 57]
+    },
+    {
+      "key": "empty_at_length",
+      "kind": "value",
+      "value": [48, 49, 50, 51, 52, 56, 57]
+    },
+    {
+      "key": "whole",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "half_pair",
+      "kind": "value",
+      "value": [56397]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4316a2ea21acf27855872e580a64f0d704995b97eaf5babef58f6373824ed547"
+}

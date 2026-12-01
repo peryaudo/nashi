@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/k5_literal_forms_other",
+  "records": [
+    {
+      "key": "string_literal",
+      "kind": "value",
+      "value": [120, 32, 121]
+    },
+    {
+      "key": "scalar_literal",
+      "kind": "value",
+      "value": [55357, 56832]
+    },
+    {
+      "key": "cluster_literal",
+      "kind": "value",
+      "value": [97, 776]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96cf091f7d53429e4a3ac29d4cf51f5cf5b6ee20c160b8deb57c7f762690c74e"
+}

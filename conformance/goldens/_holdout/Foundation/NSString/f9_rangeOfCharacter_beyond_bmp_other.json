@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/NSString/f9_rangeOfCharacter_beyond_bmp_other",
+  "records": [
+    {
+      "key": "face",
+      "kind": "value",
+      "value": [
+        [false, 2, 2],
+        [false, 4, 2]
+      ]
+    },
+    {
+      "key": "decomposed_vs_precomposed",
+      "kind": "value",
+      "value": [true, "NSNotFound", 0]
+    },
+    {
+      "key": "decomposed_vs_mark",
+      "kind": "value",
+      "value": [false, 2, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93ef01ef4a023ab58c4692d0859d68881f5b14159d2e9464cd823e9e52552f4f"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSString/t3_capitalized_other",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": ["Big Red Dog", "Big Red Dog"]
+    },
+    {
+      "key": "separators",
+      "kind": "value",
+      "value": ["Ab\tCd", "Ab\nCd", "Ab  Cd"]
+    },
+    {
+      "key": "punctuation",
+      "kind": "value",
+      "value": ["X-Ray-Gun", "Don't Stop"]
+    },
+    {
+      "key": "digits",
+      "kind": "value",
+      "value": ["2Nd Place", "X9Yz"]
+    },
+    {
+      "key": "dz",
+      "kind": "value",
+      "value": [456, 117, 98, 108, 106, 97, 110, 97]
+    },
+    {
+      "key": "sharp_s",
+      "kind": "value",
+      "value": [83, 115, 223]
+    },
+    {
+      "key": "no_break_space",
+      "kind": "value",
+      "value": [88, 121, 160, 90, 119]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4c70cebeab32bd68d74d3e8f999d009828fa7d13f5ca0fcabbb6acc93f2f73b"
+}

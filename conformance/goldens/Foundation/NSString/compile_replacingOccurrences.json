@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_replacingOccurrences",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a763886aa51a602de0373a5fa026a85e37295a2064ba2ed762f2d5d9c399f89c"
+}

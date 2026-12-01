@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/NSString/g1_range_init",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": [false, 0, 0]
+    },
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": [
+        [false, 3, 4],
+        [false, 3, 4]
+      ]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e58c22c3e87545d26a6e98edb7e1ce64cda903b6f3402d82b2c16f0376b53a3e"
+}

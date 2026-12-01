@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/c9_caseInsensitiveCompare_forwards",
+  "records": [
+    {
+      "key": "equal_results",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    },
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["same", "same", "descending", "same", "ascending"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81aab1548e2775e5810ec60a0cf5c2b8394219aa753916d61189acedba228296"
+}

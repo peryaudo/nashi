@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSString/m9_copies_other",
+  "records": [
+    {
+      "key": "copy_keeps",
+      "kind": "value",
+      "value": [55357, 56832]
+    },
+    {
+      "key": "mutable_copy_changed",
+      "kind": "value",
+      "value": [63, 113]
+    },
+    {
+      "key": "original_kept",
+      "kind": "value",
+      "value": [113]
+    },
+    {
+      "key": "mutable_of_mutable_distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable_of_mutable_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "immutable_copy_identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72b3d44d3b20f3064c5898f4ebb0d67841508272f0426d6be7001ec41ab1712f"
+}

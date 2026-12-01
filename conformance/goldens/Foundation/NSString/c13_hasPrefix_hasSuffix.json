@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSString/c13_hasPrefix_hasSuffix",
+  "records": [
+    {
+      "key": "prefix",
+      "kind": "value",
+      "value": [true, false, false, false, true, false, false]
+    },
+    {
+      "key": "suffix",
+      "kind": "value",
+      "value": [true, false, false, false, true, false, false]
+    },
+    {
+      "key": "decomposed_prefix",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "precomposed_suffix",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a10f7c6da4fec84bb103f9f1b50e82e10b4336fa0a0b64a353c77ceabe190034"
+}

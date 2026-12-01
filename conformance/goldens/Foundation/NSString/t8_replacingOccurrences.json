@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSString/t8_replacingOccurrences",
+  "records": [
+    {
+      "key": "every",
+      "kind": "value",
+      "value": "a+b+c"
+    },
+    {
+      "key": "none",
+      "kind": "value",
+      "value": "abc"
+    },
+    {
+      "key": "replacement_contains_target",
+      "kind": "value",
+      "value": "aaaa"
+    },
+    {
+      "key": "overlap",
+      "kind": "value",
+      "value": "ba"
+    },
+    {
+      "key": "empty_replacement",
+      "kind": "value",
+      "value": "abc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d309591055b3cb0c0c250a518c93459685c6d4206a26008201a4d45e5f32a321"
+}

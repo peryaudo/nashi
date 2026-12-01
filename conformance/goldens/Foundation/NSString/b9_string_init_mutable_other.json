@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/b9_string_init_mutable_other",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "object",
+      "kind": "value",
+      "value": [108, 97, 116, 101, 114]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0fb75cbd117aa4c1c762ef7339959ccedd52fa1a7a8fce3dbc07bb484f746b2"
+}

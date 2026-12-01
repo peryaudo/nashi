@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v6_floatValue_other",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["inf", "0.3", "1.677722e+07", "-inf"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1b774af66df62bdbde15fae5ea191a2e8cd7863ab39a6be0d1ab99322815cfb"
+}

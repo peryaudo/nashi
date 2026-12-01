@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/k10_notfound_is_int_max",
+  "records": [
+    {
+      "key": "equal_int_max",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "9223372036854775807"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc68ed0bcc850955a600b0249450454dddfc1e70717ecc1357a6f6a47b469802"
+}

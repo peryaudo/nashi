@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSString/x4_split_and_join_other",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["a", "b", "c", ""]
+    },
+    {
+      "key": "joined_components",
+      "kind": "value",
+      "value": "a/b/c"
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["a", "b", "c", "/"]
+    },
+    {
+      "key": "joined_pathComponents",
+      "kind": "value",
+      "value": "a/b/c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "081ce7b733ebd2c820f187267fd106c0b79602b0a5bfac9d7aa47fbae6184e22"
+}

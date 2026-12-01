@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/NSString/m6_replaceOccurrences_other",
+  "records": [
+    {
+      "key": "three",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "three_content",
+      "kind": "value",
+      "value": [99, 46, 99, 46, 99]
+    },
+    {
+      "key": "none",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "none_content",
+      "kind": "value",
+      "value": [98, 46, 98, 46, 98]
+    },
+    {
+      "key": "two_of_three",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "two_of_three_content",
+      "kind": "value",
+      "value": [98, 46, 99, 46, 99]
+    },
+    {
+      "key": "caseInsensitive",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "caseInsensitive_content",
+      "kind": "value",
+      "value": [99, 46, 99, 46, 99]
+    },
+    {
+      "key": "backwards_overlap",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "backwards_overlap_content",
+      "kind": "value",
+      "value": [122, 121, 121]
+    },
+    {
+      "key": "anchored",
+      "kind": "value",
+      "value": [4]
+    },
+    {
+      "key": "anchored_content",
+      "kind": "value",
+      "value": [112, 112, 112, 112, 114]
+    },
+    {
+      "key": "longer_with_range",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "longer_with_range_content",
+      "kind": "value",
+      "value": [98, 46, 49, 50, 51, 52, 46, 49, 50, 51, 52]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ffca76e7342acf0e7f6d401d537a822f50283560fbdf4851e58273ad9aab28a"
+}

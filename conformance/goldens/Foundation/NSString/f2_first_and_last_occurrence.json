@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSString/f2_first_and_last_occurrence",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [false, 1, 2]
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": [false, 4, 2]
+    },
+    {
+      "key": "overlap_forward",
+      "kind": "value",
+      "value": [false, 0, 2]
+    },
+    {
+      "key": "overlap_backward",
+      "kind": "value",
+      "value": [false, 2, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e62c7efd09d25d1ede047fb1f23671b4f9830519d1074aba569cfd3003bb9047"
+}

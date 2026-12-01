@@ -1,0 +1,36 @@
+{
+  "probe": "Foundation/NSString/f3_anchored_search_other",
+  "records": [
+    {
+      "key": "anchored_start",
+      "kind": "value",
+      "value": [false, 0, 2]
+    },
+    {
+      "key": "anchored_inside",
+      "kind": "value",
+      "value": [true, "NSNotFound", 0]
+    },
+    {
+      "key": "anchored_backwards",
+      "kind": "value",
+      "value": [false, 2, 3]
+    },
+    {
+      "key": "anchored_backwards_miss",
+      "kind": "value",
+      "value": [true, "NSNotFound", 0]
+    },
+    {
+      "key": "guide_examples",
+      "kind": "value",
+      "value": [
+        [false, 0, 3],
+        [false, 4, 2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "315afdd320f9c75a6167068102c34f4aa77c6a2891d54e831365e3204da807ea"
+}

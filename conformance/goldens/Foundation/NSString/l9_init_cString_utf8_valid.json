@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/l9_init_cString_utf8_valid",
+  "records": [
+    {
+      "key": "utf8",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [99, 97, 102, 233]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6597890f6443be601078727d63c225666e24206f350f4c835948ed2f45cb65f"
+}

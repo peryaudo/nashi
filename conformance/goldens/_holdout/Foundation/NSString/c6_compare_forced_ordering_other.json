@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSString/c6_compare_forced_ordering_other",
+  "records": [
+    {
+      "key": "aaa_AAA",
+      "kind": "value",
+      "value": ["ascending", "descending"]
+    },
+    {
+      "key": "a007_a7",
+      "kind": "value",
+      "value": ["descending", "ascending"]
+    },
+    {
+      "key": "equal_alone",
+      "kind": "value",
+      "value": "same"
+    },
+    {
+      "key": "aaa_AAA_without",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75158bc90c34390b0790cbde49cebcd95209a3ee757cfdc0b4d18ae81429ba1d"
+}

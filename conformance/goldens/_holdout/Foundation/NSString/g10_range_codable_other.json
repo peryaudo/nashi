@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/NSString/g10_range_codable_other",
+  "records": [
+    {
+      "key": "encoded_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "[[0,12]]"
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": [
+        [false, 0, 12]
+      ]
+    },
+    {
+      "key": "short_input_throws",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0948aa0e1f9a0aaf812f71bc048ee96029881f175b08dc8e005263e59c645af"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/g2_maxRange_overflow",
+  "records": [
+    {
+      "key": "location_is_notfound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": "-9223372036854775808"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e48a0b32e56efe1d003c2a196c0d3c4a31aae4741b415b5866323b1e5500325"
+}

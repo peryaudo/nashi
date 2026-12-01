@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/NSString/f5_empty_argument_other",
+  "records": [
+    {
+      "key": "nonempty",
+      "kind": "value",
+      "value": [
+        [true, "NSNotFound", 0],
+        [true, "NSNotFound", 0],
+        [true, "NSNotFound", 0]
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": [
+        [true, "NSNotFound", 0],
+        [true, "NSNotFound", 0],
+        [true, "NSNotFound", 0]
+      ]
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a27b063d12ef4b8481ccb19dbcabc1f0ed934f6dfad7c0056937013a7ca87f88"
+}

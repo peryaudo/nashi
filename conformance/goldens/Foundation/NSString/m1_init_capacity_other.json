@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSString/m1_init_capacity_other",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "four",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "four_after_append",
+      "kind": "value",
+      "value": 1500
+    },
+    {
+      "key": "zero_after_append",
+      "kind": "value",
+      "value": [55357, 56832]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1257cba117ee1f8739f411aa1a4a646b9a5496125be347cad8d12fd22ac2708c"
+}

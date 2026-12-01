@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/x13_union_intersection_symmetric_other",
+  "records": [
+    {
+      "key": "union_symmetric",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "intersection_symmetric",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a0f3ba36fb520b42e952f855877dd621f4885c2596f386ce0b25b2b55182b5c"
+}

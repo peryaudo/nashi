@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/x16_convert_to_own_encodings_other",
+  "records": [
+    {
+      "key": "smallest",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    },
+    {
+      "key": "fastest",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "531a5fed593896b6f2ca0d10ff04017eb06a7c45c37699e72330f653c9804749"
+}

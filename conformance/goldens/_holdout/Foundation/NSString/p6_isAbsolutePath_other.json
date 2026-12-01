@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/p6_isAbsolutePath_other",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["/x/y/", "x/", "~x", "~/", "../a", "\t/a", "///", "a~/b"]
+    },
+    {
+      "key": "isAbsolutePath",
+      "kind": "value",
+      "value": [true, false, true, true, false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61a8914afe9e997b867ed5819f2a91555bc838fb3881fb71cddbb8f4f580b216"
+}

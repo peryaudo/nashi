@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSString/q4_composed_sequences_for_range_other",
+  "records": [
+    {
+      "key": "mark_alone",
+      "kind": "value",
+      "value": [false, 1, 2]
+    },
+    {
+      "key": "mark_and_half",
+      "kind": "value",
+      "value": [false, 3, 2]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [false, 1, 2]
+    },
+    {
+      "key": "empty_inside",
+      "kind": "value",
+      "value": [false, 1, 2]
+    },
+    {
+      "key": "empty_at_0",
+      "kind": "value",
+      "value": [false, 0, 1]
+    },
+    {
+      "key": "empty_at_length",
+      "kind": "value",
+      "value": [false, 5, 0]
+    },
+    {
+      "key": "whole",
+      "kind": "value",
+      "value": [false, 0, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "180454358097987ebb47b702b296470e63a5be460a4fc8b1dc50778a53764896"
+}

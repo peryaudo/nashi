@@ -1,0 +1,22 @@
+{
+  "probe": "Foundation/NSString/v2_leading_characters_other",
+  "records": [
+    {
+      "key": "double_float_int_integer_longlong_bool",
+      "kind": "value",
+      "value": [
+        ["0.0", "0.0", "0", "0", "0", "false"],
+        ["8.0", "8.0", "8", "8", "8", "true"],
+        ["8.0", "8.0", "8", "8", "8", "true"],
+        ["8.0", "8.0", "8", "8", "8", "true"],
+        ["8.0", "8.0", "8", "8", "8", "true"],
+        ["0.0", "0.0", "-8", "-8", "-8", "false"],
+        ["0.0", "0.0", "0", "0", "0", "false"],
+        ["0.0", "0.0", "0", "0", "0", "false"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5efea91c001d65ab265211a57db3dc96ade027e16de7efe973323519d0f6302"
+}

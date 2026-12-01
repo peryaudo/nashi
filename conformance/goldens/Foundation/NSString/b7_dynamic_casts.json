@@ -1,0 +1,74 @@
+{
+  "probe": "Foundation/NSString/b7_dynamic_casts",
+  "records": [
+    {
+      "key": "string_any_to_nsstring",
+      "kind": "value",
+      "value": [
+        true,
+        [104, 101, 108, 108, 111]
+      ]
+    },
+    {
+      "key": "string_anyobject_to_nsstring",
+      "kind": "value",
+      "value": [
+        true,
+        [104, 101, 108, 108, 111]
+      ]
+    },
+    {
+      "key": "string_anyobject_is_nsstring",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsstring_any_to_string",
+      "kind": "value",
+      "value": [
+        true,
+        [119, 111, 114, 108, 100]
+      ]
+    },
+    {
+      "key": "nsstring_anyobject_to_string",
+      "kind": "value",
+      "value": [
+        true,
+        [119, 111, 114, 108, 100]
+      ]
+    },
+    {
+      "key": "mutable_any_to_string",
+      "kind": "value",
+      "value": [
+        true,
+        [109, 117, 116, 97, 98, 108, 101]
+      ]
+    },
+    {
+      "key": "nsstring_any_is_string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "substring_any_to_nsstring",
+      "kind": "value",
+      "value": [
+        true,
+        [115, 117, 98, 115, 116, 114, 105, 110, 103]
+      ]
+    },
+    {
+      "key": "substring_anyobject_to_nsstring",
+      "kind": "value",
+      "value": [
+        true,
+        [115, 117, 98, 115, 116, 114, 105, 110, 103]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06a98142de51933dc964342f039cef7b70de3ce81eaf5ab57aea0c4e0202bcb2"
+}

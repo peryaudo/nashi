@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSString/m2_append_other",
+  "records": [
+    {
+      "key": "to_empty",
+      "kind": "value",
+      "value": [233]
+    },
+    {
+      "key": "twice",
+      "kind": "value",
+      "value": [233, 55357, 56832]
+    },
+    {
+      "key": "empty_argument",
+      "kind": "value",
+      "value": [233, 55357, 56832]
+    },
+    {
+      "key": "own_content",
+      "kind": "value",
+      "value": [233, 55357, 56832, 233, 55357, 56832]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d50841c54b214cecb3059a28973c202d17f1ce6e64bcde85361c1cd730bf0de"
+}

@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/NSString/f1_search_canonical_equivalence",
+  "records": [
+    {
+      "key": "pre_for_dec",
+      "kind": "value",
+      "value": [
+        [false, 3, 1],
+        [true, "NSNotFound", 0]
+      ]
+    },
+    {
+      "key": "dec_for_pre",
+      "kind": "value",
+      "value": [
+        [false, 3, 2],
+        [true, "NSNotFound", 0]
+      ]
+    },
+    {
+      "key": "dec_for_base",
+      "kind": "value",
+      "value": [
+        [true, "NSNotFound", 0],
+        [false, 3, 1]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e99b4f53054227c4dd459a19b5b75757ba07fc2218745ccf22f43ab755de1f9e"
+}
