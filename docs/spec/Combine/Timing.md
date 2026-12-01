@@ -1035,14 +1035,14 @@ on Linux the declaration. K1 to K3 have compile probes of their own ("Probes per
 
 ## Probes and holdout
 
-228 public probes, 44 of them compile probes, and 60 holdout probes (20.8% of the 288). Every
+243 public probes, 44 of them compile probes, and 64 holdout probes (20.8% of the 307). Every
 Unspecified item but T22 has at least one public probe (T22 is under "Ended the process") ("Probes per item"); every entry of `api-docs` has at
 least three public probes besides its compile probe.
 
 Every holdout probe is the sibling of one public probe and names it in its header: the same calls in
 the same order with other inputs (other lengths, dates, start times, and demands; elements raised by
-100, options 9 in place of 3, the other error case, the other value of `latest`). The 60 siblings
-are of 60 different public probes, each named above under its item or its symbol, so no behavior is
+100, options 9 in place of 3, the other error case, the other value of `latest`). The 64 siblings
+are of 64 different public probes, each named above under its item or its symbol, so no behavior is
 observed by the holdout alone (RULEBOOK R60). No holdout probe makes a call that the items ask for
 as "last step, alone".
 
@@ -1152,6 +1152,22 @@ subscription of `timeout` over `ImmediateScheduler` whose upstream hands over a 
 whatever the interval, the options, the closure, or the subscriber; and a scheduler of the probe
 whose repeating form runs its action inside the call. The first is the recorded case with other
 inputs. The second is reached by analogy only and stands under "Not probed".
+
+Probes of these cases, written by the probe author from B1 to B4 (no golden yet); names relative to
+`conformance/probes/Combine/Timing/`, holdout probes counted and not named (R56):
+
+- B1: `timeout_immediate_properties_operator` (and a holdout probe),
+  `timeout_immediate_properties_init`, `timeout_immediate_properties_closure`,
+  `timeout_immediate_properties_boundary` (0 and `1.0`).
+- B2: `timeout_immediate_withheld_subscription` (last step, alone).
+- B3: `timeout_half_immediate_sink` (ends after `sink`), `timeout_half_immediate_send` (and a
+  holdout probe; ends after `send(1)`), `timeout_half_immediate_finished` (and a holdout probe;
+  ends after `.finished`), `timeout_half_immediate_zero_interval` (the interval 0),
+  `timeout_half_immediate_manual` (the manual upstream and the probe's downstream).
+- B4: `timeout_half_immediate_live_action`, `timeout_half_immediate_cancelled_action`,
+  `timeout_half_immediate_live_action_closure` (and a holdout probe),
+  `timeout_half_immediate_cancelled_action_closure`, `timeout_half_immediate_send_after_timeout`
+  (`send(2)` after the timeout; last step, alone).
 
 ## Not probed
 
