@@ -14,8 +14,9 @@ The oracle ran for this area in cycle 33. The items under "Unspecified" are kept
 asked; the answers the goldens give, and the public probe that shows each, are in "Answers from
 the oracle run" below.
 
-The cases B1 to B4 under "Ended the process" were added in cycle 48 and have not been before the
-oracle: what they call "expected" is what the answers to T1 to T12 lead to, not an observation.
+The cases B1 to B4 under "Ended the process" were added in cycle 48 and ran on the oracle in that
+cycle; the cases keep what was expected when they were asked, and "Answers of B1 to B4" there
+gives what the goldens show.
 
 ## Sources
 
@@ -1072,8 +1073,8 @@ no golden exists. The fault is not in the probes' own code. The probes were remo
 - Bounded so far by: `timeout_first_period` (the same subscription over the clock scheduler, the
   timer stored and not run) and `timeout_early_action_by_hand` (the next state, the action run
   right after the hand-over). Neither uses `ImmediateScheduler`, and neither uses a scheduler that
-  runs anything inside a call of `schedule`. The cases B1 to B4 below close that; they are asked
-  of the probe author (sendback of cycle 33, R64) and no golden exists for them yet.
+  runs anything inside a call of `schedule`. The cases B1 to B4 below close that (sendback of
+  cycle 33, R64); their goldens were recorded in cycle 48, and none of them ended the process.
 
 ### Cases that bound the recorded call
 
@@ -1153,7 +1154,7 @@ whatever the interval, the options, the closure, or the subscriber; and a schedu
 whose repeating form runs its action inside the call. The first is the recorded case with other
 inputs. The second is reached by analogy only and stands under "Not probed".
 
-Probes of these cases, written by the probe author from B1 to B4 (no golden yet); names relative to
+Probes of these cases, written by the probe author from B1 to B4; names relative to
 `conformance/probes/Combine/Timing/`, holdout probes counted and not named (R56):
 
 - B1: `timeout_immediate_properties_operator` (and a holdout probe),
@@ -1168,6 +1169,30 @@ Probes of these cases, written by the probe author from B1 to B4 (no golden yet)
   `timeout_half_immediate_live_action_closure` (and a holdout probe),
   `timeout_half_immediate_cancelled_action_closure`, `timeout_half_immediate_send_after_timeout`
   (`send(2)` after the timeout; last step, alone).
+
+### Answers of B1 to B4
+
+From the goldens of cycle 48; each answer is what the existing implementation already did, and
+the precondition above stands as stated.
+
+- B1: nothing of T1 differs over `ImmediateScheduler`: the properties hold what was given,
+  building calls nothing, and the closure is called only when the probe calls it
+  (`timeout_immediate_properties_closure`).
+- B2: the upstream was given one subscriber, the downstream has no subscription, and no
+  completion was delivered (`timeout_immediate_withheld_subscription`). So the process does not
+  end while the upstream's subscription is withheld.
+- B3: after `sink`, two calls of the repeating form, then the first timer cancelled, nothing
+  received (`timeout_half_immediate_sink`). After `send(1)`: the timer is cancelled, a new one
+  scheduled, then the element goes through `schedule(options:_:)` and reaches the sink inside
+  `send` (`timeout_half_immediate_send`). After `.finished`: the live timer is cancelled, then the
+  completion goes through `schedule(options:_:)` and the sink has exactly one completion
+  (`timeout_half_immediate_finished`).
+- B4: the live action and the first, cancelled action both time out: the live timer is cancelled
+  and the completion reaches the sink inside the action, with no further scheduler call
+  (`timeout_half_immediate_live_action`, `timeout_half_immediate_cancelled_action`); with the
+  closure, the closure is called once, before the failure reaches the sink
+  (`timeout_half_immediate_live_action_closure`). A `send(2)` after the timeout calls nothing and
+  delivers nothing (`timeout_half_immediate_send_after_timeout`).
 
 ## Not probed
 
