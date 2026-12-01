@@ -1177,12 +1177,16 @@ an operator: `filter`, `compact_map` (the stateless pair); `try_filter`, `try_co
 - When the upstream fails: delivers the replacement and a normal end at once while the subscriber
   has demand outstanding (`replace_error_failure_without_elements`, `replace_error_upstream_failure`),
   otherwise at its next request, which is not passed upstream (`replace_error_end_without_demand`,
-  `replace_error_failure_demand_used_up`). Cancels nothing upstream on a failure. A `cancel()`
-  between a failure that found no demand ever requested and that request does not withdraw the
-  replacement: the request still delivers it and the end (oracle observation of the fuzz case
-  `conformance/regressions/Combine/s12049.json`: no initial demand, a failure, one `cancel()`,
-  then `request(.max(1))`). The other sequences with a cancel between the failure and the request
-  are under "Not probed".
+  `replace_error_failure_demand_used_up`). After a failure that found no demand ever requested,
+  each later request delivers the replacement and the end again (oracle observation of the fuzz
+  case `conformance/regressions/Combine/s12049.json`: no initial demand, a failure, then two
+  requests of `.max(1)`, each followed by the value and the end; no public probe records the
+  second request yet). Cancels nothing upstream on a failure. A `cancel()` between a failure that
+  found no demand ever requested and that request does not withdraw the replacement: the request
+  still delivers it and the end (oracle observation of the fuzz case `s12049` as commit 2eafdcdd
+  added it, before it was minimized again: no initial demand, a failure, one `cancel()`, then
+  `request(.max(1))`; no case in the tree records it now). The other sequences with a cancel
+  between the failure and the request are under "Not probed".
 - After a completion, or a cancel made before the upstream failed, passes nothing on, the
   replacement included; cancels once
   (`replace_error_after_completion`, `replace_error_cancel_then_end`, `replace_error_cancel`,
@@ -1271,29 +1275,39 @@ together with these that record documented statements only:
   referred to.
 - The exact text an error thrown by a closure has inside the failure when it is not the probe's own
   enumeration.
-- What `replaceError(with:)` delivers for a second request after an upstream that failed while the
-  subscriber had no demand. Settled by the fuzzer's regression case
-  `conformance/regressions/Combine/s12049.json` (no demand, a failure, then two requests of
-  `.max(1)`): the simulator delivers the replacement and the end again at each request, and the
-  implementation does the same for every later request.
+- The sequences of `replaceError(with:)` with more than one request after a held failure other
+  than the recorded one (no demand ever requested, a failure, two requests of `.max(1)`): a failure
+  after the demand was requested and used up, then two requests; a `cancel()` after the failure,
+  then two requests; and two requests of `.none`. The implementation treats all of them as the
+  recorded case and delivers the replacement and the end at every request. Inputs that would
+  settle it: `replace_error_failure_demand_used_up` with two requests;
+  `replace_error_end_without_demand` with `cancel()` and then two requests of `.max(1)`; and
+  `replace_error_end_without_demand` with two requests of `.none`.
+- A request that the subscriber of `replaceError(with:)` makes from inside `receive(_:)` while a
+  held replacement is being delivered to it. The implementation delivers nothing for that request,
+  so that the delivery in progress, which ends with the end, is the only one, instead of a
+  recursion without bound. Inputs that would settle it: the logging publisher, a subscriber that
+  requests nothing on subscription and whose `receive(_:)` calls `request(.max(1))`, a failure,
+  then one `request(.max(1))`.
 - An element the upstream sends to `replaceError(with:)` after the subscriber's demand was
   requested and used up (as opposed to never requested). The implementation treats it as the
   observed no-demand case and stops the process. Inputs that would settle it: the logging
   publisher, a subscriber that requests `.max(1)` and returns `.none`, then the elements 1 and 3.
 - A request of `.none` to `replaceError(with:)` after the upstream failed while the subscriber had
   no demand, and to `replaceEmpty(with:)` after the upstream finished empty while the subscriber had
-  no demand. The implementation delivers the replacement and the end for it as for any request.
+  no demand. The implementation delivers the replacement and the end for it as for any request,
+  which for `replaceError(with:)` means at every such request.
   Inputs that would settle it: the logging publisher, a subscriber that requests nothing, a failure
   (or a finish), then `request(.none)`.
-- A `cancel()` between a failure that `replaceError(with:)` holds for the next request and that
-  request, in the sequences other than the recorded one
+- A `cancel()` between a failure that `replaceError(with:)` holds for the later requests and the
+  first of them, in the sequences other than the recorded one
   (`conformance/regressions/Combine/s12049.json` as commit 2eafdcdd added it, before it was
   minimized again: no demand ever requested, one cancel, then
   `request(.max(1))`): a failure after the demand was requested and used up, a second `cancel()`
   before the request, and a request of `.none` after the cancel. The implementation treats all of
   them as the recorded case: the upstream has ended, so the cancel reaches nothing and changes
-  nothing, however often it is made, and the next request of any size delivers the replacement and
-  the end. Inputs that would settle it: `replace_error_failure_demand_used_up` with `cancel()`
+  nothing, however often it is made, and each later request of any size delivers the replacement
+  and the end. Inputs that would settle it: `replace_error_failure_demand_used_up` with `cancel()`
   before the request; `replace_error_end_without_demand` with two `cancel()` calls before the
   request; and `replace_error_end_without_demand` with `cancel()` and then `request(.none)`.
 - A completion the upstream sends before it handed over a subscription, for every operator of the

@@ -40,14 +40,16 @@ extension Publisher {
 ///
 /// It passes requests on and counts the demand the downstream has outstanding. When the upstream
 /// fails, it publishes `output` and finishes at once if that demand is above zero, and otherwise
-/// at every later request, which a `cancel()` in between does not prevent. An element that arrives
-/// without demand stops the process, as the simulator does. `lock` guards `status` and `demand`.
+/// at every later request, which a `cancel()` in between does not prevent; a request made while
+/// that delivery is under way delivers nothing more. An element that arrives without demand stops
+/// the process, as the simulator does. `lock` guards `status` and `demand`.
 final class ReplaceErrorSubscription<Input, Failure, Downstream>: Subscriber, Subscription, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
 where Failure: Error, Downstream: Subscriber, Downstream.Input == Input, Downstream.Failure == Never {
     private enum Status {
         case awaitingSubscription
         case subscribed(any Subscription)
         case failedWithoutDemand
+        case replacing
         case terminal
     }
 
@@ -123,7 +125,9 @@ where Failure: Error, Downstream: Subscriber, Downstream.Input == Input, Downstr
             switch current {
             case .subscribed:
                 self.demand += demand
-            case .failedWithoutDemand, .awaitingSubscription, .terminal:
+            case .failedWithoutDemand:
+                status = .replacing
+            case .replacing, .awaitingSubscription, .terminal:
                 break
             }
             return current
@@ -133,7 +137,8 @@ where Failure: Error, Downstream: Subscriber, Downstream.Input == Input, Downstr
             upstream.request(demand)
         case .failedWithoutDemand:
             deliverReplacement()
-        case .awaitingSubscription, .terminal:
+            lock.withLock { status = .failedWithoutDemand }
+        case .replacing, .awaitingSubscription, .terminal:
             return
         }
     }
@@ -141,7 +146,12 @@ where Failure: Error, Downstream: Subscriber, Downstream.Input == Input, Downstr
     func cancel() {
         let ended = lock.withLock { () -> Status in
             let ended = status
-            if case .failedWithoutDemand = ended { return ended }
+            switch ended {
+            case .failedWithoutDemand, .replacing:
+                return ended
+            case .awaitingSubscription, .subscribed, .terminal:
+                break
+            }
             status = .terminal
             return ended
         }
