@@ -2,27 +2,27 @@
   "probe": "Foundation/NSString/m1_init_capacity_other",
   "records": [
     {
-      "key": "one",
+      "key": "zero",
       "kind": "value",
       "value": 0
     },
     {
-      "key": "thousand",
+      "key": "four",
       "kind": "value",
       "value": 0
     },
     {
-      "key": "thousand_after_append",
+      "key": "four_after_append",
       "kind": "value",
       "value": 1500
     },
     {
-      "key": "one_after_append",
+      "key": "zero_after_append",
       "kind": "value",
       "value": [55357, 56832]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f79e48b3e16d23356be8b8d808939f6cf8071bed3878b81110eb3ca591fe4b72"
+  "source_sha256": "1257cba117ee1f8739f411aa1a4a646b9a5496125be347cad8d12fd22ac2708c"
 }
