@@ -388,8 +388,9 @@ statement about Apple's behavior.
   block registered for the first on a center is called by a post of the second (count 0 or
   1). The three answers need not agree with each other.
 - N4. The empty name: a block registered for `Name("")` and a post of `Name("")`: called or
-  not; and whether a post of `Name("")` reaches a block registered for another name (it must
-  not act as "no name").
+  not; whether a post of `Name("")` reaches a block registered for another name (it must
+  not act as "no name"); and whether a post of the other name reaches the block registered for
+  `Name("")` (it would if the empty name registered as "no name").
 
 ### P: posting and matching
 
@@ -421,7 +422,12 @@ statement about Apple's behavior.
   an `Int` (7), a `String` (`"sender"`), a structure of the probe with one `Int` field, and an
   enumeration case without payload: register a block with the value as `object`, then post
   three times: with the same constant, with a second value built equal to it, and with a
-  different value. Record the three counts per kind (one key per kind), and whether the
+  different value. A converted object made at the call is released when the call returns, so
+  a later conversion may take its address and match by identity by chance: for the structure
+  and the enumeration, and for an `Int` (`Int.max`) and a `String` (40 non-ASCII characters)
+  whose conversions are not shared objects, register instead with the object the value
+  converts to (`value as AnyObject`), held for the whole probe, and post with that object
+  first, then the three values. Record the three counts per kind (one key per kind), and whether the
   received `object` casts back to the Swift type with the value posted. The open answers are
   "matched by value", "matched only when the conversion happens to give the same object", and
   "never matched", and they may differ per kind.
@@ -437,6 +443,8 @@ statement about Apple's behavior.
   post.
 - P11. `NotificationCenter.default` read twice gives the same object (`===`), and `==` and
   `isEqual(_:)` between the default center and a new one, and between a center and itself.
+  And `hash` of the default center read twice, `hashValue == hash`, and the count of a `Set`
+  of the default center twice and a new one.
 - P12. The notification of a nested scope: whether the `Notification` a block received can be
   kept after the block returns and still read (the log class keeps `name.rawValue` taken
   inside, and the whole value; after `post` returns, record the kept value's `name.rawValue`,
@@ -445,8 +453,9 @@ statement about Apple's behavior.
   it with name `A`, set the name to `B`, post: which of the blocks for `A` and for `B` is
   called. And the same notification posted twice: the count.
 - P14. The thread of a block without a queue (D11): record `Thread.current === t` inside the
-  block, where `t` is `Thread.current` taken before the post, and `Thread.isMainThread` in
-  both places.
+  block, where `t` is `Thread.current` taken before the post, and whether
+  `Thread.isMainThread` inside the block equals its value before the post (never the value
+  itself, which is a property of the probe host).
 
 ### O: order and multiplicity
 
@@ -576,7 +585,8 @@ Each item of this group may not return, and is written under the guard it states
   results. [Ovl] predicts identity decides.
 - V5. `==` by object when the object is a Swift value, where [Ovl]'s conversion to `AnyObject`
   on each side decides and the answer for one notification compared with itself is open. For
-  each of an `Int` (7), a `String` (`"obj"`), and a structure of the probe: `n == n`; `n ==
+  each of an `Int` (7, and `Int.max`), a `String` (`"obj"`, and 40 non-ASCII characters), and
+  a structure of the probe: `n == n`; `n ==
   m` where `m` is a copy of `n`; `n == k` where `k` was built separately with an equal value;
   and against a different value. Record the four results per kind, one key per kind.
 - V6. `==` by `userInfo` (D21): `nil` against `nil`; `nil` against `[:]`; `[:]` against
@@ -588,7 +598,9 @@ Each item of this group may not return, and is written under the guard it states
   instance of a probe class): the same instance on both sides; two instances.
 - V8. Hash (D22): the equality of `hashValue` for: two equal notifications of V3; two that
   differ only in the object; two that differ only in the value of one `userInfo` key; two
-  with the same two keys inserted in opposite orders; two that differ in name; two that differ
+  with the same eight keys inserted in opposite orders into dictionaries of very different
+  capacities (two dictionaries of one capacity present equal keys in one order whatever the
+  order of insertion); two that differ in name; two that differ
   in the keys. [Ovl] predicts equal, equal, equal, equal, unequal, unequal. And whether every
   pair that V3 to V6 found equal has equal hashes (a `Bool` per pair).
 - V9. `description` and `debugDescription` (D23), recorded whole for: name `"n1"` alone; with
@@ -624,8 +636,9 @@ Each item of this group may not return, and is written under the guard it states
 - B6. `copy()` of an `NSNotification` (`NSCopying`): `===` with the original (an immutable
   object may return itself), `isEqual`, and the three fields of the copy. `description` of an
   `NSNotification` made with name `"n1"`, no object, no dictionary: whether it contains
-  `"n1"`, and the same with a `userInfo` key `"k"`: whether it contains `"k"`; never the whole
-  text.
+  `"n1"`, and the same with a `userInfo` key `"probeUserInfoKeyQ7"`: whether it contains that
+  key, and whether the description without `userInfo` contains it (the control); never the
+  whole text.
 - B7. `AnyHashable` (D28): `AnyHashable(ns) == AnyHashable(ns as Notification)`;
   `AnyHashable(ns).base is Notification`; and a `Set<AnyHashable>` holding `ns` and the equal
   value: the count.
@@ -639,16 +652,16 @@ Each item of this group may not return, and is written under the guard it states
 ### L: lifetime of the registration
 
 - L1. A center of the probe's own that is released while registrations exist: make a center in
-  a scope, register a block that captures an object of the probe, let the scope end without
-  removing. Record the weak reference to the center (released or not) and to the captured
-  object. Open: whether the center's end releases its blocks. The second answer is unreliable
-  in the way of R9. May end the process.
+  a scope inside `autoreleasepool`, register a block that captures an object of the probe, let
+  the scope end without removing, so that no pending autorelease is left when the weak
+  references are read. Record the weak reference to the center (released or not) and to the
+  captured object. Open: whether the center's end releases its blocks. May end the process.
 - L2. A registration whose object filter has been released: register with `object: o` where
   `o` is held only in a scope, let the scope end, then post with a new object and with `nil`.
   Record the two counts (0 and 0 expected by D13) and the weak reference to `o` (whether the
-  center kept the sender alive). The count for the new object could be 1 only if the new
-  object took the released one's address, which the probe cannot rule out: record it under a
-  key of its own.
+  center kept the sender alive). The new object is made before `o` is released, so the two
+  never share an address and the count for it is not an effect of address reuse; record it
+  under a key of its own.
 
 ## Boundaries and interactions of each symbol
 
@@ -739,7 +752,8 @@ R62).
 
 ## Probes
 
-181 probes: 143 public and 38 holdout (21.0%). The oracle has not run them yet.
+189 probes: 151 public and 38 holdout (20.1%). The oracle ran the first 181; the eight added
+after the review and the probes changed then wait for its next run.
 
 - Compile probes (PROMPT.md §7.5 item 2; `api-docs` names each under `compileProbe`): one per
   entry of the area, 59 in all, named `compile_class_<type>`, `compile_struct_<type>`,
@@ -757,9 +771,12 @@ R62).
   `r5_`, `m6_`, `q2_`, `v9_`, `b4_`, `l1_`, ...), and every item of "Unspecified" has at least
   one public probe with the inputs the item names that records the value telling its open
   answers apart (R59). Items with separate cases have a probe each: K3 for the value and the
-  class, P7 per kind of sender (`int`, `string`, `struct`, `enum`), R2 for removing twice, an
-  object never registered, and a token of another center, V5 per kind of object, and B6 for
-  `copy()` and for the description.
+  class, P7 per kind of sender (`int`, `string`, `struct`, `enum`, and `int_large` and
+  `string_long` for values whose conversions are not shared objects), R2 for removing twice,
+  an object never registered, and a token of another center, V5 per kind of object (with
+  `int_large` and `string_long` as for P7), P11 for identity and equality and for the hash,
+  K7 for the bare call, `removeObserver(_:)`, and `removeObserver(_:name:object:)`, B9 for
+  the post and for the two initializers, and B6 for `copy()` and for the description.
 - Means of observation as applied: every probe that registers or posts makes its own center,
   except P10, which also registers on `NotificationCenter.default` for a name no other probe
   uses and removes that registration before it returns; K1 and P11 only read the default
@@ -769,13 +786,19 @@ R62).
   that registers removes its registrations, except K7's bare call, R8, and L1, which are about
   a registration whose token is not kept. Probes with more than one block for one post record a
   counter or a log per block, or a count, except the order items O1, O2, O4, and O5 (R65).
+- No probe compares a sender with an object that was released earlier in the probe: the
+  object P7 registers for the structure, the enumeration, `int_large`, and `string_long` is
+  the converted object held for the whole probe, and the new object of L2 is made before the
+  registered one is released, so no match can come from a reused address (X12).
 - M8 is written so that its count does not depend on O1: the block that is called first,
   whichever it is, removes all five registrations, so the count of the first post is 1 when a
   removal takes effect within the delivery and 5 when the delivery goes to the observers present
   when the post began. M2 and M6 are symmetric for the same reason, as their items say.
 - The items that may not return (group Q) are alone in their probes and follow the guard each
   item states; Q1 records only `Thread.isMainThread` when the probe does not run on the main
-  thread. The items that may end the process (R2, L1) are alone in their probes, each case of R2
+  thread. P14 records the thread of the block only relative to the poster's (`===` and the
+  equality of `Thread.isMainThread` inside and outside), never which thread the host runs the
+  probe on. The items that may end the process (R2, L1) are alone in their probes, each case of R2
   in its own, and each records a value before the call in question.
 - The holdout repeats, with other names, senders, dictionaries, strings, counts, or orders of
   posts, the items K5, N1 to N3, P1 to P9 (P7 for the `Int` and the `String` sender), P12, P13,
