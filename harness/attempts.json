@@ -151,6 +151,10 @@
   "fails": 0,
   "moved": 0
  },
+ "Foundation/NSAttributedString": {
+  "fails": 1,
+  "moved": 0
+ },
  "Foundation/NSError": {
   "fails": 0,
   "moved": 0
@@ -448,6 +452,10 @@
   "moved": 0
  },
  "M4/oracle-launch-retry": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M4/probe-stage-on-target": {
   "fails": 0,
   "moved": 0
  },
