@@ -581,12 +581,16 @@ statement about Apple's behavior.
 - K3. `NSString.CompareOptions` and `String.CompareOptions` are one type: a value of one is
   bound to a constant of the other. The raw value of each of the eight constants, recorded as
   an `Int` (no page gives a number), and that `[.caseInsensitive, .backwards]` has the raw value
-  of the two combined and `[]` the raw value 0.
+  of the two combined and `[]` the raw value 0. `init(rawValue:)` with `1 << 20`, a bit no
+  constant names: open, whether the raw value is kept (recorded: the raw value).
 - K4. The encoding constants are `UInt` and are passed where `encoding: UInt` is expected. Their
   values are item E1.
 - K5. The three literal forms: `let a: NSString = "abc"`, a constant of type `NSString` from a
   literal of one Unicode scalar and from one of one extended grapheme cluster (a base letter
-  with U+0301). Recorded: the code units of each.
+  with U+0301). Recorded: the code units of each. Because a typed literal may go through
+  `init(stringLiteral:)` alone, the other two initializers are also called through a generic
+  function constrained to `ExpressibleByUnicodeScalarLiteral` and to
+  `ExpressibleByExtendedGraphemeClusterLiteral`.
 - K6. A literal for the subclass: whether `let m: NSMutableString = "abc"` builds ([M] lists the
   literal conformances and D11 marks the initializer `required`), and if it does, whether the
   object can be changed with `append(_:)` (recorded: the content afterwards).
@@ -628,7 +632,8 @@ statement about Apple's behavior.
   truncated three-byte sequence, an overlong two-byte form of an ASCII letter, and the
   three-byte form of a surrogate). Open: `nil`, or a string with a replacement character (for
   the overlong form and the surrogate also: the decoded letter or surrogate).
-- L6. `init(bytes:length:encoding:)`: valid UTF-8 with a length that stops in the middle of a
+- L6. `init(bytes:length:encoding:)`: valid UTF-8 `61 C3 A9` with its full length (the code
+  units of `"aé"` by D8); valid UTF-8 with a length that stops in the middle of a
   multi-byte sequence (open: `nil` or a shorter or repaired string); length 0 (open: the empty
   string or `nil`); bytes that hold a NUL in the middle, with the full length (D8: no
   terminator is needed; open: whether the NUL is a character of the result); ASCII encoding
@@ -691,8 +696,9 @@ statement about Apple's behavior.
 - C12. `hash`: equal for two objects with equal content made in different ways (literal,
   `init(characters:length:)`, a mutable string, a copy) (D23); recorded as equalities. Whether
   the two spellings of `é` have different hashes is recorded but decides nothing. A string of
-  200 characters against the same with one character changed in the middle: open, whether the
-  hash reads the whole string (recorded as an equality).
+  200 characters against the same with one character changed in the middle, and with one
+  changed at index 50 (away from the start, the middle and the end): open, whether the hash
+  reads the whole string or samples some places of it (recorded as equalities).
 - C13. `hasPrefix(_:)` and `hasSuffix(_:)`: a true and a false case each; the empty argument
   (false by D24) on a non-empty and on the empty receiver; the argument equal to the receiver;
   the argument longer than the receiver; case differs (false, no option can be passed).
@@ -772,7 +778,9 @@ statement about Apple's behavior.
   the end with `.whitespaces` (kept) and with `.whitespacesAndNewlines` (removed); characters
   of the set inside (kept); a receiver made only of them (empty); the empty receiver; the empty
   set; nothing to trim (the same content).
-- T7. `substring(from:)`, `substring(to:)`, `substring(with:)` (D37): an index in the middle; 0;
+- T7. `substring(from:)`, `substring(to:)`, `substring(with:)` (D37): an index in the middle
+  (for `substring(with:)` the range `{2, 3}` of `"abcdef"`, and `{0, 2}` of `"ae\u{301}b"`,
+  which cuts between a base letter and its mark); 0;
   the length; the range `{0, length}`; an empty range in the middle; the empty range at the end
   (`{length, 0}`: D37 says only that the range must not exceed the bounds; "may end the
   process"); a cut between the two halves of a surrogate pair, recorded as the `utf16` code
@@ -837,8 +845,8 @@ statement about Apple's behavior.
   `Int32`); `"9223372036854775808"` and a 30-digit number, positive and negative, for
   `longLongValue` (the extremes of `Int64`) and for `integerValue` (open: the extremes, or a
   wrapped value); `"99999999999"` for `intValue` (the largest `Int32`, not the low 32 bits).
-- V6. `floatValue`: `"3.4e39"` (open: infinity, the huge value of D41 not fitting a `Float`, or
-  the largest finite `Float`); `"0.1"` recorded with `String(x)`; `"16777217"` (the nearest
+- V6. `floatValue`: `"3.4e39"` and `"-3.4e39"` (open: infinity of that sign, the huge value of
+  D41 not fitting a `Float`, or the largest finite `Float` of that sign); `"0.1"` recorded with `String(x)`; `"16777217"` (the nearest
   `Float`).
 - V7. `boolValue` (D43): `"Y"`, `"y"`, `"T"`, `"t"`, `"1"`, `"9"`, `"yes"`, `"true"`, `"YES"`
   (true); `"N"`, `"n"`, `"F"`, `"f"`, `"no"`, `"false"`, `"0"`, `""`, `"x"` (false); `"  y"`,
@@ -964,7 +972,9 @@ statement about Apple's behavior.
   `init(string:)` from 40 characters of text is the same object (`===`; D60 allows either).
 - M10. The class of an object (D12): `x is NSMutableString` and `x as? NSMutableString != nil`
   for an `NSString` made by a literal, by `init(string:)` from 40 characters, by `as` from a
-  `String`, by `copy()` of a mutable string, and for an `NSMutableString`. Open for every
+  `String`, by `copy()` of a mutable string, and for an `NSMutableString`; the literal, the
+  `init(string:)` and the `copy()` each with both 3 to 7 and 40 characters, so that the goldens
+  tell whether the way the object is made or its length decides the answer. Open for every
   immutable one: D12 says only that the concrete classes are private. `x is NSString` for each
   (true).
 - M11. The inherited members on a mutable string after changes: `length`, `range(of:)`,
