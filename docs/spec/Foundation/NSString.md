@@ -588,9 +588,10 @@ statement about Apple's behavior.
 - K5. The three literal forms: `let a: NSString = "abc"`, a constant of type `NSString` from a
   literal of one Unicode scalar and from one of one extended grapheme cluster (a base letter
   with U+0301). Recorded: the code units of each. Because a typed literal may go through
-  `init(stringLiteral:)` alone, the other two initializers are also called through a generic
-  function constrained to `ExpressibleByUnicodeScalarLiteral` and to
-  `ExpressibleByExtendedGraphemeClusterLiteral`.
+  `init(stringLiteral:)` alone, the cluster initializer is also called through a generic
+  function constrained to `ExpressibleByExtendedGraphemeClusterLiteral`. The same through
+  `ExpressibleByUnicodeScalarLiteral` crashed the oracle host for U+00E9 and for `"e"`, so no
+  probe observes it.
 - K6. A literal for the subclass: whether `let m: NSMutableString = "abc"` builds ([M] lists the
   literal conformances and D11 marks the initializer `required`), and if it does, whether the
   object can be changed with `append(_:)` (recorded: the content afterwards).
