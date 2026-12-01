@@ -50,7 +50,10 @@ workflows (their roles fix the models); never use built-in agent types.
    - `area-loop`: `{milestone, shardDir, items: [{id, module, critical, reviewers, sampled, baseline}]}`
      (`baseline` exactly as `tools/next-work` prints it, a boolean: PROMPT_AMENDMENTS item 24. A merged
      baseline area returns `failingPublicProbes`: list them in `docs/known-gaps.md` and queue them under
-     the milestone that gives the module its target.)
+     the milestone that gives the module its target. Right after its oracle stage the run measures the
+     gap between the public and holdout pass rates with the comparator and has the probe author draw
+     the holdout again when it is over the 10 points of the gate, at most twice; its results carry
+     `holdoutRedraws`, and a gap that stays is the status `holdout-gap` of step 7: ADR-0043.)
    - `task-loop`: `{milestone, shardDir, items: [{id, module, description, paths, critical, reviewers}]}`
    - `burndown`: `{milestone, shardDir, groups: [{id, module, area, probes, hint, critical, reviewers}]}`
    - `compile-fix`: `{milestone, shardDir, id, critical, reviewers, files: [{file, errors}]}`
@@ -124,6 +127,20 @@ workflows (their roles fix the models); never use built-in agent types.
      item until `oracle/ORACLE_ENV.json` and the Mac agree. Status 4: launch again only once the
      cause the detail names is gone. Bound: three such results in a row with the same status for
      one item go to `docs/stuck/<id>.md` and a note in `NOTES_FOR_HUMAN.md`.
+   - `holdout-gap` (`area-loop` only, a baseline area, ADR-0043: the comparator still puts the public
+     and holdout pass rates more than 10 points apart after the probe author drew the holdout again
+     as often as one run allows, or the author changed no probe): record nothing with
+     `tools/next-work`. It is not a failure and never recorded as merged, the unit was not reviewed,
+     and the unit's commits stay in the shard. Do not run `harness/merge-request` for it: the gate of
+     PROMPT_AMENDMENTS item 24 is unchanged and would send the unit back. Launch the item again in a
+     later cycle; the run continues from those commits, measures again, and draws again within the
+     same bound. Edit no probe and move none between the sets yourself, and tell the workflow and
+     the probe author nothing of the measure: never a rate, a result or a probe name. Bound: two
+     such results in a row for one item go to `docs/stuck/<id>.md` and a note in
+     `NOTES_FOR_HUMAN.md`; then decide by PROMPT.md §3 and write the ADR (the area as it is cut may
+     have too few probes for a holdout of one in five to stand for it), and when the decision gives
+     the unit up, run `harness/item revert <id>` in the shard before anything else is queued on its
+     paths.
    - Review yield is no longer recorded: no unit has a second reviewer (PROMPT_AMENDMENTS item 23).
    - Append every finding as one JSON line `{"unit", "module", "kind", "mustFix", "problem"}` to
      `harness/review-findings.jsonl`; when a kind reaches 5 occurrences, launch `rule-amend`.

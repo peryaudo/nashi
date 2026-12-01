@@ -1,7 +1,7 @@
 export const meta = {
   name: 'area-loop',
   description: 'Spec, probes, oracle, implement, adversarial review, fix, judge per API area (PROMPT.md 7.6)',
-  whenToUse: 'For BACKLOG items of kind area. args: {milestone, shardDir, items: [{id, module, critical, reviewers, sampled, baseline}]} from tools/next-work. A result that reached the fixer carries outOfScope: the must-fix findings whose file lies outside the unit, reported and left unfixed (queue each as its own item). An item with baseline true is a baseline area (its module has no target in Package.swift, PROMPT_AMENDMENTS item 24): no implementer runs, the reviewer reads the spec memo and the probes, findings in probes go to the probe author and the changed probes to the oracle again, the oracle also writes again every golden with a must-fix finding (a must-fix finding in a golden that is not the golden of one probe of the area is a sendback), the unit is merged through the baseline gate, and a result that reached the merge carries failingPublicProbes, the ids of the public probes that are FAIL or TRAP on Linux (list them in docs/known-gaps.md and queue them under the milestone that gives the module its target). Result statuses: merged; sendback (judged and failed, counts as a failure, and reverted: when the result has reverted false, harness/item revert is not known to have succeeded, the commits of the unit may still be in the shard, and the item must not run again until what revertProblem says has been done there); lost (an agent gave no usable answer, harness/oracle-request ended without an answer of the run job, or the implementer committed nothing and the unit holds no commit of an earlier stage or run for the reviewers to read: not judged, the item stays queued, while an implementer with nothing to commit in a unit that holds the memo, the probes, or the goldens does not end the run, which goes on to the review and to the gate); waiting-for-oracle (harness/oracle-request exited with status 6, the Mac cannot be reached: the item stays queued, and so does its job); oracle-refused (harness/oracle-request exited with status 2, 3, or 4, an answer of the run job that asking again does not change by itself: the request or the worktree cannot be used and the probe author did not repair it, ORACLE_ENV.json and the Mac disagree, or the run itself failed. Not judged, not a failure, and nothing is recorded: the commits of the unit stay in the shard, the result carries exitStatus and a reason that says what clears it, and the item must not run again until that has been done); refused (harness/merge-request refused the unit without judging it: its commits stay in the shard, it is not a failure and never recorded as merged, and running the workflow again does not clear it: follow harness/CYCLE.md step 7).',
+  whenToUse: 'For BACKLOG items of kind area. args: {milestone, shardDir, items: [{id, module, critical, reviewers, sampled, baseline}]} from tools/next-work. A result that reached the fixer carries outOfScope: the must-fix findings whose file lies outside the unit, reported and left unfixed (queue each as its own item). An item with baseline true is a baseline area (its module has no target in Package.swift, PROMPT_AMENDMENTS item 24): no implementer runs, the reviewer reads the spec memo and the probes, findings in probes go to the probe author and the changed probes to the oracle again, the oracle also writes again every golden with a must-fix finding (a must-fix finding in a golden that is not the golden of one probe of the area is a sendback), right after the oracle stage and before the review a helper runs the comparator on the area with its holdout and, when the two pass rates are more than 10 points apart, the probe author draws the holdout again as a sample of the behaviors the public set observes, told only that it is not one, and the changed probes go to the oracle again, at most twice in one run (every result from then on carries holdoutRedraws), the unit is merged through the baseline gate, and a result that reached the merge carries failingPublicProbes, the ids of the public probes that are FAIL or TRAP on Linux (list them in docs/known-gaps.md and queue them under the milestone that gives the module its target). Result statuses: merged; sendback (judged and failed, counts as a failure, and reverted: when the result has reverted false, harness/item revert is not known to have succeeded, the commits of the unit may still be in the shard, and the item must not run again until what revertProblem says has been done there); lost (an agent gave no usable answer, harness/oracle-request ended without an answer of the run job, or the implementer committed nothing and the unit holds no commit of an earlier stage or run for the reviewers to read: not judged, the item stays queued, while an implementer with nothing to commit in a unit that holds the memo, the probes, or the goldens does not end the run, which goes on to the review and to the gate); waiting-for-oracle (harness/oracle-request exited with status 6, the Mac cannot be reached: the item stays queued, and so does its job); holdout-gap (a baseline area only, ADR-0043: the comparator, run on the area with its holdout right after the oracle stage, still put the public and holdout pass rates more than 10 points apart after the probe author had drawn the holdout again as often as one run allows, or the author changed no probe when asked to, so the baseline gate would refuse the unit as it stands and no reviewer was launched. Not judged, not a failure, and nothing is recorded: the commits of the unit stay in the shard, the result carries holdoutRedraws, and the item runs again only as harness/CYCLE.md step 7 says, each run measuring again and drawing again within the same bound); oracle-refused (harness/oracle-request exited with status 2, 3, or 4, an answer of the run job that asking again does not change by itself: the request or the worktree cannot be used and the probe author did not repair it, ORACLE_ENV.json and the Mac disagree, or the run itself failed. Not judged, not a failure, and nothing is recorded: the commits of the unit stay in the shard, the result carries exitStatus and a reason that says what clears it, and the item must not run again until that has been done); refused (harness/merge-request refused the unit without judging it: its commits stay in the shard, it is not a failure and never recorded as merged, and running the workflow again does not clear it: follow harness/CYCLE.md step 7).',
   phases: [{ title: 'Spec and probes' }, { title: 'Oracle' }, { title: 'Implement' }, { title: 'Review' }, { title: 'Fix' }, { title: 'Judge' }],
 }
 
@@ -580,6 +580,83 @@ ${longRun(`failing-${area}`, command)}cd ${args.shardDir} and run: ${command}. S
   return { failing: ids }
 }
 
+// ---- The holdout gap of a baseline area (ADR-0043) ----
+// The baseline gate closes when the public and holdout pass rates differ by more than 10 points
+// (PROMPT_AMENDMENTS item 24). No implementation exists that could have been fitted to the public
+// set, so such a gap says that the holdout is not a sample of what the public set observes, and it
+// is measured here, after the oracle stage and before the review, where drawing the holdout again
+// costs one stage. The gate itself is unchanged and judges the unit at the end.
+const GAP_POINTS = 10
+// How often one run hands the holdout back to the probe author.
+const GAP_REDRAWS = 2
+// What a helper relays of the comparator's run over the area with its holdout: the counts its two
+// pass rates are made of, and whether the comparator itself listed the area as over the limit.
+const GAP = {
+  type: 'object',
+  properties: {
+    exitStatus: { type: 'integer', description: 'the number after "exit=" on the last line printed; -1 when there is no such line' },
+    printedJson: { type: 'boolean', description: 'false when tools/conform printed no JSON object' },
+    publicProbes: { type: 'integer' },
+    publicQuarantined: { type: 'integer' },
+    publicPassing: { type: 'integer' },
+    holdoutProbes: { type: 'integer' },
+    holdoutQuarantined: { type: 'integer' },
+    holdoutPassing: { type: 'integer' },
+    overLimit: { type: 'boolean', description: 'true when the member "overfit" of the JSON object holds the area' },
+    detail: { type: 'string' },
+  },
+  required: ['exitStatus', 'printedJson', 'publicProbes', 'publicQuarantined', 'publicPassing', 'holdoutProbes', 'holdoutQuarantined', 'holdoutPassing', 'overLimit'],
+}
+const gapCommand = area => stateCommand(area)
+
+// Whether the comparator puts the two pass rates of the area more than GAP_POINTS apart: {over}, or
+// {problem} with the reason of a lost unit. The comparator decides (its member "overfit"); the
+// counts are relayed beside it as printed, and an answer in which the two disagree is no measure.
+// No reason holds a count of the holdout (RULEBOOK R56).
+async function holdoutGap(area, critical, round) {
+  const command = gapCommand(area)
+  const answer = await agent(
+    `${read('PROMPT.md §7.3 and §7.4')}
+${longRun(`gap-${area}`, command)}cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. If it printed a JSON object before that line, set printedJson to true and take six counts from the member "${area}" of its member "areas", exactly as printed: publicProbes is public.total, publicQuarantined is public.quarantined, publicPassing is public.pass, holdoutProbes is holdout.total, holdoutQuarantined is holdout.quarantined, and holdoutPassing is holdout.pass; a member that is not there counts as 0. Set overLimit to true when the list that is its member "overfit" holds "${area}", and to false otherwise. Compute nothing yourself and report nothing else of the holdout. If it printed no JSON object, set printedJson to false, every count to 0, and overLimit to false, and put what it printed in detail. Do not edit anything, do not commit, and do not retry.`,
+    { label: `gap${round} ${area}`, phase: 'Oracle', schema: GAP, ...helperFor(critical) })
+  if (!answer) return { problem: { reason: `the helper that runs ${command} gave no answer, so it is not known whether the public and holdout pass rates of ${area} are within ${GAP_POINTS} points` } }
+  const detail = typeof answer.detail === 'string' && answer.detail ? { detail: answer.detail } : {}
+  if (answer.printedJson !== true || !judgedExit(answer.exitStatus)) {
+    return { problem: { reason: `tools/conform did not judge the area ${area} with its holdout (relayed exit status ${JSON.stringify(answer.exitStatus)}), so it is not known whether its public and holdout pass rates are within ${GAP_POINTS} points`, ...detail } }
+  }
+  const sets = [[answer.publicProbes, answer.publicQuarantined, answer.publicPassing], [answer.holdoutProbes, answer.holdoutQuarantined, answer.holdoutPassing]]
+  if (!sets.every(set => set.every(count) && set[1] + set[2] <= set[0])) {
+    return { problem: { reason: `the counts behind the pass rates of the area ${area} were relayed as something other than counts of probes`, ...detail } }
+  }
+  if (typeof answer.overLimit !== 'boolean') {
+    return { problem: { reason: `whether tools/conform lists the area ${area} as over the limit was relayed as something other than true or false`, ...detail } }
+  }
+  // The rate of a set is taken over its probes that are not quarantined, and a set without one has
+  // no rate: the comparator then reports no gap, and the gate closes on that set by itself.
+  const [n1, n2] = sets.map(set => set[0] - set[1])
+  const apart = n1 > 0 && n2 > 0 && Math.abs(sets[0][2] * n2 - sets[1][2] * n1) * 100 > GAP_POINTS * n1 * n2
+  if (apart !== answer.overLimit) {
+    return { problem: { reason: `the relayed counts of the area ${area} and the relayed answer of tools/conform to whether its pass rates are more than ${GAP_POINTS} points apart contradict each other, so the gap is not known`, ...detail } }
+  }
+  if (apart && answer.exitStatus === 0) {
+    return { problem: { reason: `tools/conform was relayed as exiting with status 0, which says that nothing is wrong in ${area}, together with pass rates more than ${GAP_POINTS} points apart`, ...detail } }
+  }
+  return { over: apart }
+}
+
+// What the probe author reports of a holdout it drew again.
+const REDRAW = {
+  type: 'object',
+  properties: {
+    changedProbes: { type: 'array', items: { type: 'string' }, description: 'the id <Module>/<Area>/<name> of every probe that was written, changed, or moved to the other set' },
+    committed: { type: 'boolean', description: 'true when every probe of the area in the shard is committed' },
+  },
+  required: ['changedProbes', 'committed'],
+}
+// All the probe author learns of the measure is that the holdout is not a sample: no rate, no
+// result, and no name of a probe, so that the holdout is drawn and not chosen by what passes.
+const redrawPrompt = (area, memo, round) => `The holdout of the baseline API area ${area} (${memo}) is ${round > 1 ? 'still ' : ''}not a sample of the behaviors its public probes observe${round > 1 ? ', after you drew it again' : ''}, and it has to be one (PROMPT.md §7.4, RULEBOOK R27 and R60): about one probe in five, spread over all the behaviors of the area in the proportions the public set has them, each holdout probe beside a public probe that observes the same behavior with other inputs. That is all you are told, and it is all you may use. Draw the holdout again. List the behaviors the public probes observe, from the memo and the public probes alone, group by group (each symbol of the api-docs entries and each item of the memo with its normal, boundary, and interaction cases), and give every group its share of the holdout: where the holdout has more than a fifth of a group, move holdout probes of that group to conformance/probes/${area}/ with their source unchanged but for what the path decides (R18); where it has less, write new holdout probes for that group, with inputs of their own. Never move a probe that is or was public into the holdout, because its golden stays where implementers read it, and delete no probe. Decide which probes the holdout holds by the behaviors alone, without knowing which probes pass: do not run tools/conform, make conform, or a build of the probes, do not read conformance/STATUS.json, a list of passing probes, or the output of an earlier run, and do not choose, shape, or place a probe by whether you expect it to build, pass, fail, or trap on Linux; the oracle's build decides whether its API names and types are right and the simulator decides its values (PROMPT_AMENDMENTS item 24). Never edit, add, or delete a golden: the oracle writes the golden of every probe you list. List under changedProbes the id <Module>/<Area>/<name> of every probe you wrote, changed, or moved, of both sets, and an empty list when there is none.`
+
 async function baselineArea(item) {
   const area = item.id
   const base = { id: area, module: item.module, reviewers: item.reviewers, baseline: true }
@@ -627,6 +704,33 @@ Carry out step 4 of PROMPT.md §7.6 for the baseline API area ${area} (PROMPT_AM
   if (!specDone || state.withoutGolden > 0) {
     const registered = await oracleStage(area, base, item.critical, `every probe of the area ${area} (public and holdout) that has no golden of its present source`, { oracle: 'oracle', fix: 'probe-fix' })
     if (registered.stop) return registered.stop
+  }
+
+  // The gap is measured on every run, a retry that asks no oracle included: an earlier run may have
+  // ended over the limit or in the middle of a redraw (RULEBOOK R53).
+  for (let redraws = 0; ; redraws += 1) {
+    const gap = await holdoutGap(area, item.critical, redraws + 1)
+    if (gap.problem) return { ...lost('holdout-measure'), ...gap.problem }
+    base.holdoutRedraws = redraws
+    if (!gap.over) break
+    const unrepaired = why => ({ ...base, status: 'holdout-gap', stage: 'holdout-measure', reason: `tools/conform puts the public and holdout pass rates of ${area} more than ${GAP_POINTS} points apart, ${why}; the baseline gate would refuse the unit as it stands, so it was not reviewed and not submitted, and its commits stay in the shard (harness/CYCLE.md step 7)` })
+    if (redraws === GAP_REDRAWS) return unrepaired(`and they still are after the probe author drew the holdout again ${GAP_REDRAWS} times in this run`)
+    const drawn = await agent(
+      `${read('PROMPT.md §2.3, §7.1, §7.4, and §7.5–7.6')}${where(area)}
+${redrawPrompt(area, memo, redraws + 1)}${PROBE_RULES}${BASELINE_RULE} Commit.`,
+      { label: `redraw${redraws + 1} ${area}`, phase: 'Oracle', schema: REDRAW, ...ROLES.probes })
+    if (!drawn) return lost('holdout-redraw')
+    if (!Array.isArray(drawn.changedProbes) || !drawn.changedProbes.every(id => typeof id === 'string' && id.startsWith(`${area}/`) && /^[A-Za-z0-9_]+$/.test(id.slice(area.length + 1)))) {
+      return { ...lost('holdout-redraw'), reason: `the probe author's list of the probes it changed is not a list of probe ids of ${area}, so they cannot be sent to the oracle again` }
+    }
+    if (drawn.committed !== true) {
+      return { ...lost('holdout-redraw'), reason: 'the probe author did not report that every probe of the area is committed, so the oracle and the reviewer would not have the holdout it drew again' }
+    }
+    base.holdoutRedraws = redraws + 1
+    if (drawn.changedProbes.length === 0) return unrepaired('and the probe author, asked to draw the holdout again, changed no probe')
+    const again = [...new Set(drawn.changedProbes)]
+    const asked = await oracleStage(area, base, item.critical, `these probes of the area ${area}, which the probe author wrote, changed, or moved to the other set when it drew the holdout again, so that none of them has a golden of its present source in its present set: ${JSON.stringify(again)}`, { oracle: `oracle-redraw${redraws + 1}`, fix: `probe-redraw-fix${redraws + 1}` })
+    if (asked.stop) return asked.stop
   }
 
   // The reviewers read harness/item diff, which is the spec, probe, and golden commits of the unit.
