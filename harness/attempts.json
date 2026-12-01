@@ -99,6 +99,10 @@
   "fails": 0,
   "moved": 0
  },
+ "Combine/fuzz-5": {
+  "fails": 0,
+  "moved": 0
+ },
  "Combine/fuzz-exclusions": {
   "fails": 0,
   "moved": 0
@@ -140,6 +144,10 @@
   "moved": 0
  },
  "Foundation/Measurement": {
+  "fails": 0,
+  "moved": 0
+ },
+ "Foundation/NSError": {
   "fails": 0,
   "moved": 0
  },
@@ -424,6 +432,10 @@
   "moved": 0
  },
  "M4/oracle-build-blame": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M4/oracle-launch-retry": {
   "fails": 0,
   "moved": 0
  }
