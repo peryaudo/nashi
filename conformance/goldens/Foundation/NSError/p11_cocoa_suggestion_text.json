@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/NSError/p11_cocoa_suggestion_text",
+  "records": [
+    {
+      "key": "suggestions",
+      "kind": "value",
+      "value": [
+        ["To view or change permissions, select the item in the Finder and choose File > Get Info."],
+        ["To view or change permissions, select the item in the Finder and choose File > Get Info."],
+        ["Try saving the file to another volume."],
+        [],
+        []
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14d050a6aae319fffa955de9a37f17ecdadc8960e528893c68af96bc522c22d1"
+}

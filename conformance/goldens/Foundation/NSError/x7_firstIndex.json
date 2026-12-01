@@ -2,17 +2,22 @@
   "probe": "Foundation/NSError/x7_firstIndex",
   "records": [
     {
-      "key": "index_b",
+      "key": "same_code",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "index_p2",
       "kind": "value",
       "value": 1
     },
     {
-      "key": "index_c",
+      "key": "index_p3",
       "kind": "value",
       "value": 2
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "badb6fb3bcf269b9615723887192eba4b920706e6589b900fc94eff07a16132b"
+  "source_sha256": "c932a30245a6df81629873b20a1e91cb223cd6879f0f4d7bda43aa375554600e"
 }

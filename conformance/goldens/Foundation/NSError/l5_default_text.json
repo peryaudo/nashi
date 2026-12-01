@@ -4,15 +4,15 @@
     {
       "key": "plain",
       "kind": "value",
-      "value": "The operation couldn’t be completed. (OracleHost.PE_l5_default_text_Plain error 0.)"
+      "value": "The operation couldn’t be completed. (PE_l5_default_text_Plain error 0.)"
     },
     {
       "key": "nil_description",
       "kind": "value",
-      "value": "The operation couldn’t be completed. (OracleHost.PE_l5_default_text_NilDescription error 0.)"
+      "value": "The operation couldn’t be completed. (PE_l5_default_text_NilDescription error 0.)"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "69e8e5a0817cdd0a2cf6f022df363ed175f212fdb5e70860bcec9c50b22cc92c"
+  "source_sha256": "4437d9a2254b178f81eedf912e3858da5ce7f08df1c29fbab99132938cafe8cc"
 }
