@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_protocol_CustomNSError",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87db22f1912275d1d15a98e1742f4066a0902dd336198f16a3320551f1419df3"
+}

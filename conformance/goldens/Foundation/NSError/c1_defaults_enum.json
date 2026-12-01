@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSError/c1_defaults_enum",
+  "records": [
+    {
+      "key": "domain_is_reflecting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain_suffix",
+      "kind": "value",
+      "value": "PE_c1_defaults_enum_E"
+    },
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "userInfo_counts",
+      "kind": "value",
+      "value": [0, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bacb921b5ac25889d688ce21ba2f679a420900b77ad7b11cf777af9f8e172a7c"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSError/p8_failure_reason_without_key",
+  "records": [
+    {
+      "key": "none_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "none",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "described_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "described",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34cecd54077fb0da48b1573cc169569a2e55c32aa0e766e5b50e5f4987eb4e55"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_constant_NSPOSIXErrorDomain",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8f322da57e9fc711ff2918dbf6487c3fdbf73e64cb3913e322c01ba0e4d06e5"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/l8_empty_description",
+  "records": [
+    {
+      "key": "is_empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals_plain_nserror",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9f1f6065be7ffa6da314c49aa992bafcf1d141068d15a8696a2833cedbf58d1"
+}

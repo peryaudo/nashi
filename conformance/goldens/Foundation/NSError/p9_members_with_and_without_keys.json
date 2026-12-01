@@ -1,0 +1,50 @@
+{
+  "probe": "Foundation/NSError/p9_members_with_and_without_keys",
+  "records": [
+    {
+      "key": "absent_suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absent_options_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absent_attempter_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absent_help_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "suggestion",
+      "kind": "value",
+      "value": ["P9-SUGGEST"]
+    },
+    {
+      "key": "options",
+      "kind": "value",
+      "value": [
+        ["One", "Two"]
+      ]
+    },
+    {
+      "key": "attempter",
+      "kind": "value",
+      "value": "P9-ATTEMPTER"
+    },
+    {
+      "key": "help",
+      "kind": "value",
+      "value": ["P9-HELP"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba9536e581f70619056d8a65cdbfe6646db24df4ed99ddf9086e83b1c9c08596"
+}

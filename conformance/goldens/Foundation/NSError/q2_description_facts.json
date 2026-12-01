@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/NSError/q2_description_facts",
+  "records": [
+    {
+      "key": "0_contains_domain",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "0_contains_code",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "0_contains_k",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "0_contains_v",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "0_contains_DESC",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "0_description_equals_debugDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0_describing_equals_description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0_reflecting_equals_debugDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1_contains_domain",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "1_contains_code",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "1_contains_k",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "1_contains_v",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "1_contains_DESC",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "1_description_equals_debugDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1_describing_equals_description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1_reflecting_equals_debugDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2_contains_domain",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "2_contains_code",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "2_contains_k",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "2_contains_v",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "2_contains_DESC",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "2_description_equals_debugDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2_describing_equals_description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2_reflecting_equals_debugDescription",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7a1205139d23ba3fde2a2292947469c72935a53039e3045ad3f7030d52621ff"
+}

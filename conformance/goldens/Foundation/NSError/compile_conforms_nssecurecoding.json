@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_conforms_nssecurecoding",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c630c0ad7668ccb01897ff841897baa9448c9743991459ca2e5ed4f86d0f8ee3"
+}

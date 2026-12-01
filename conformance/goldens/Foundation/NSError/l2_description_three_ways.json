@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/l2_description_three_ways",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "E-DESC"
+    },
+    {
+      "key": "existential",
+      "kind": "value",
+      "value": "E-DESC"
+    },
+    {
+      "key": "nserror",
+      "kind": "value",
+      "value": "E-DESC"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cef5c6a7e6180f483f4b9301d9a909b4902c0111586ceece0edadea522bfaa4f"
+}

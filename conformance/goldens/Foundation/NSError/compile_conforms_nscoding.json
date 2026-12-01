@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_conforms_nscoding",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f57d5423e5974ba1fee96c6e25cf6bb4e9948931d5ca31a465578c2fe8f4e5fd"
+}

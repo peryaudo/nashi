@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSError/c11_registration_error_only",
+  "records": [
+    {
+      "key": "before_cast_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain_is_expected",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_cast_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after_userInfo_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after_description_is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47e1d25e370a92a741c8f7f65947dd59e95bb49151857188bdbe144862637237"
+}

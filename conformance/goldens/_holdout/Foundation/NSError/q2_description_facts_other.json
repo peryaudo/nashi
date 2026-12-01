@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/NSError/q2_description_facts_other",
+  "records": [
+    {
+      "key": "0_contains_domain",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "0_contains_code",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "0_contains_k",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "0_contains_v",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "0_contains_DESC",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "0_description_equals_debugDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0_describing_equals_description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0_reflecting_equals_debugDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1_contains_domain",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "1_contains_code",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "1_contains_k",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "1_contains_v",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "1_contains_DESC",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "1_description_equals_debugDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1_describing_equals_description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1_reflecting_equals_debugDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2_contains_domain",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "2_contains_code",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "2_contains_k",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "2_contains_v",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "2_contains_DESC",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "2_description_equals_debugDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2_describing_equals_description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2_reflecting_equals_debugDescription",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae95365ab6b021f4738082cde3be13d63830c52ff7b14c685300f0b5bcbc45de"
+}

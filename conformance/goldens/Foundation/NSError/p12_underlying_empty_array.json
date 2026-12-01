@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/p12_underlying_empty_array",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66a323af02d32d7ac8edfadbfcec0bec325d6a97a482fbd83002461eaa9a7442"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_customnserror_errorDomain",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56ad46471bcb9c1c448e3dbffc2ab76e30e9e7878b8b5ab4f60c7bc263f2df02"
+}

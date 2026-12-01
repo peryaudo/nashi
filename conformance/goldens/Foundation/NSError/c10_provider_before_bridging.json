@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/c10_provider_before_bridging",
+  "records": [
+    {
+      "key": "localizedDescription",
+      "kind": "value",
+      "value": "PROBE-PROVIDER"
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f5f8215944096daba93752d24cf7ebcc2df56b449fbd5a86b72a965e6c045bd"
+}

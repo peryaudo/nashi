@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/p14_reads_leave_userInfo",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["own.key"]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": ["own.key"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "958b640e0a730711cc774eaff3f3ad615959f67c57564ecd9f21a49593ba8587"
+}

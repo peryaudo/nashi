@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_constant_NSRecoveryAttempterErrorKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25f7b61aa727646daa5f9d6cfee3011219f0f2d9525f6294440172d02443a5c6"
+}

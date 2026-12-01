@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSError/r3_provider_answers",
+  "records": [
+    {
+      "key": "localizedDescription",
+      "kind": "value",
+      "value": "R3-DESC"
+    },
+    {
+      "key": "localizedFailureReason",
+      "kind": "value",
+      "value": ["R3-REASON"]
+    },
+    {
+      "key": "localizedRecoverySuggestion",
+      "kind": "value",
+      "value": ["R3-SUGGEST"]
+    },
+    {
+      "key": "localizedRecoveryOptions",
+      "kind": "value",
+      "value": [
+        ["R3-A", "R3-B"]
+      ]
+    },
+    {
+      "key": "recoveryAttempter_identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "helpAnchor",
+      "kind": "value",
+      "value": ["R3-HELP"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a30c3b5f33a84c4d504a3db5c6cb05484547ac92d35ce2f8668e096fd05afea"
+}

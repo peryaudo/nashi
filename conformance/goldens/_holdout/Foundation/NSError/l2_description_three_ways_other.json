@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/l2_description_three_ways_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "Other é description"
+    },
+    {
+      "key": "existential",
+      "kind": "value",
+      "value": "Other é description"
+    },
+    {
+      "key": "nserror",
+      "kind": "value",
+      "value": "Other é description"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7b454451489df17e909a66001aa1bb3595e22172a719c22760cecd7872cf49f"
+}

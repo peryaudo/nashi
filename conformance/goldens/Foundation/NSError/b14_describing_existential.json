@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/b14_describing_existential",
+  "records": [
+    {
+      "key": "describing_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interpolated_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72bafcb3c9ed8d90a3277d8ce7585b12e8e87225e450a087b340532fb2baf89d"
+}

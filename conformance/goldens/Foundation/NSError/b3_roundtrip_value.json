@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSError/b3_roundtrip_value",
+  "records": [
+    {
+      "key": "succeeds",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "payload",
+      "kind": "value",
+      "value": ["42", "B3"]
+    },
+    {
+      "key": "other_type_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "via_any_succeeds",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "via_any_payload",
+      "kind": "value",
+      "value": ["42", "B3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18f2801d26f8d3b13f9c16cb9ae521392cfaedcb60629b775a6b970251fdca69"
+}

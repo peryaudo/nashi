@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSError/q3_copy",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_NSError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d56cb75753570a2bfbfc8162d03be62404a80409b048c3242db532c95e3e8a3a"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSError/p10_debug_description_key_other",
+  "records": [
+    {
+      "key": "descriptions_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description_contains",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "debugDescription_contains",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failureReason",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b46821bec835a181b59cf054fcaa064b3e3b9d9709ec316208577c52a8919368"
+}

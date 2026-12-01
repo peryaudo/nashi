@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/x2_errorUserInfo_underlying",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": [5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "793498a8ada88e9f9f2386ec15a577a1bf82c57c90b3b60551aa645c9b649c4f"
+}

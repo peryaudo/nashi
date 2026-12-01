@@ -1,0 +1,73 @@
+{
+  "probe": "Foundation/NSError/v1_key_values",
+  "records": [
+    {
+      "key": "NSLocalizedDescriptionKey",
+      "kind": "value",
+      "value": "NSLocalizedDescription"
+    },
+    {
+      "key": "NSLocalizedFailureReasonErrorKey",
+      "kind": "value",
+      "value": "NSLocalizedFailureReason"
+    },
+    {
+      "key": "NSLocalizedRecoverySuggestionErrorKey",
+      "kind": "value",
+      "value": "NSLocalizedRecoverySuggestion"
+    },
+    {
+      "key": "NSLocalizedRecoveryOptionsErrorKey",
+      "kind": "value",
+      "value": "NSLocalizedRecoveryOptions"
+    },
+    {
+      "key": "NSRecoveryAttempterErrorKey",
+      "kind": "value",
+      "value": "NSRecoveryAttempter"
+    },
+    {
+      "key": "NSHelpAnchorErrorKey",
+      "kind": "value",
+      "value": "NSHelpAnchor"
+    },
+    {
+      "key": "NSLocalizedFailureErrorKey",
+      "kind": "value",
+      "value": "NSLocalizedFailure"
+    },
+    {
+      "key": "NSDebugDescriptionErrorKey",
+      "kind": "value",
+      "value": "NSDebugDescription"
+    },
+    {
+      "key": "NSUnderlyingErrorKey",
+      "kind": "value",
+      "value": "NSUnderlyingError"
+    },
+    {
+      "key": "NSMultipleUnderlyingErrorsKey",
+      "kind": "value",
+      "value": "NSMultipleUnderlyingErrorsKey"
+    },
+    {
+      "key": "NSStringEncodingErrorKey",
+      "kind": "value",
+      "value": "NSStringEncoding"
+    },
+    {
+      "key": "NSURLErrorKey",
+      "kind": "value",
+      "value": "NSURL"
+    },
+    {
+      "key": "NSFilePathErrorKey",
+      "kind": "value",
+      "value": "NSFilePath"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ed2f73e722db39515b8a88db4813fd1baed8bb5090e53c77e8a0294b36050ec"
+}

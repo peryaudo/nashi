@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/NSError/p11_osstatus_text",
+  "records": [
+    {
+      "key": "descriptions",
+      "kind": "value",
+      "value": ["The operation couldn’t be completed. (OSStatus error -50.)", "The operation couldn’t be completed. (OSStatus error 987654321.)"]
+    },
+    {
+      "key": "failureReasons",
+      "kind": "value",
+      "value": [
+        [],
+        []
+      ]
+    },
+    {
+      "key": "suggestions",
+      "kind": "value",
+      "value": [
+        [],
+        []
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "953a7fc61573ab21aff73c4b5e31ca227f0911024defaf4a84bb9fe202e1a476"
+}

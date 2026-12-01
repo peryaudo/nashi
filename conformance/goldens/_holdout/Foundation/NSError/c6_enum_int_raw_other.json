@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/c6_enum_int_raw_other",
+  "records": [
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": [0, 5, 1000]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c57b3be99f0f2cdf5ff1985a81938c15a3131603b630b321e1c6f5bce2e2176a"
+}

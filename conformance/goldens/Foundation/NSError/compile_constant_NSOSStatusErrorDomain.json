@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_constant_NSOSStatusErrorDomain",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5989f819097c7600a3e1e4eae819c8dbbd1bf2f819cb82973cffd17cefd0029"
+}

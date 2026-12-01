@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSError/b12_subclass_override",
+  "records": [
+    {
+      "key": "error_description",
+      "kind": "value",
+      "value": "OVERRIDDEN"
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40c0fa4166ea1fdce319a9bc71d9aaa3299b7f5796efcaeb7e4d9da9a64c91ce"
+}

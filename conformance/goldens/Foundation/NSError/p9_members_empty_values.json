@@ -1,0 +1,50 @@
+{
+  "probe": "Foundation/NSError/p9_members_empty_values",
+  "records": [
+    {
+      "key": "absent_suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absent_options_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absent_attempter_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absent_help_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "suggestion",
+      "kind": "value",
+      "value": [""]
+    },
+    {
+      "key": "options",
+      "kind": "value",
+      "value": [
+        []
+      ]
+    },
+    {
+      "key": "attempter",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "help",
+      "kind": "value",
+      "value": [""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bba0ba6d5fffb08d426beed92bb4ba0cde916987e41d8d7ec676a1dd0224b36"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/r5_no_caching_three_reads",
+  "records": [
+    {
+      "key": "reads",
+      "kind": "value",
+      "value": ["X", "Y", "Z"]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c353da8c1e0b13907c09980d99c3279e45153e1402a23d8b830b46083e4068bf"
+}

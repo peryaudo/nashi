@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSError/c9_cocoa_domain",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSHelpAnchor", "NSLocalizedDescription", "NSLocalizedFailureReason", "NSLocalizedRecoverySuggestion"]
+    },
+    {
+      "key": "localizedDescription",
+      "kind": "value",
+      "value": "C9-DESC"
+    },
+    {
+      "key": "localizedFailureReason",
+      "kind": "value",
+      "value": ["C9-REASON"]
+    },
+    {
+      "key": "localizedRecoverySuggestion",
+      "kind": "value",
+      "value": ["C9-SUGGEST"]
+    },
+    {
+      "key": "helpAnchor",
+      "kind": "value",
+      "value": ["C9-HELP"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1709ac4f0229aa9234a21c729e29a4260674ec55b46af2ed79ad578c7bb000b1"
+}

@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/NSError/a7_options_both",
+  "records": [
+    {
+      "key": "userInfo_value",
+      "kind": "value",
+      "value": ["FROM-USERINFO"]
+    },
+    {
+      "key": "localizedRecoveryOptions",
+      "kind": "value",
+      "value": [
+        ["FROM-USERINFO"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18f2b6c0e015b9fce4892ec0be0add92a51918aaf579a76c58add3723a2a3443"
+}

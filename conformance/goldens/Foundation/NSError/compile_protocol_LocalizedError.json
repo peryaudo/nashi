@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_protocol_LocalizedError",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "671938b99ee33235542a5e977cbaf28902622adc173c0b6b8e3729799ef8c369"
+}

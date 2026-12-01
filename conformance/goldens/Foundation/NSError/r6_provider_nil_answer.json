@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSError/r6_provider_nil_answer",
+  "records": [
+    {
+      "key": "description_is_default",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain_contains_domain",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "options_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attempter_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a307d42cc48904b97f60397c7fb87810e852d9d016a28022152fcb8b4cffab33"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSError/p7_failure_keys_facts_other",
+  "records": [
+    {
+      "key": "contains_reason",
+      "kind": "value",
+      "value": [true, false, true, false]
+    },
+    {
+      "key": "contains_failure",
+      "kind": "value",
+      "value": [false, true, true, false]
+    },
+    {
+      "key": "equals_neither",
+      "kind": "value",
+      "value": [false, false, false, true]
+    },
+    {
+      "key": "failureReason",
+      "kind": "value",
+      "value": [
+        ["WHY-IT-FAILED"],
+        [],
+        ["WHY-IT-FAILED"],
+        []
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "399a36850a549549c13d6e7d487e0a2ddf31af77c427be5a191f4fa462db04ef"
+}

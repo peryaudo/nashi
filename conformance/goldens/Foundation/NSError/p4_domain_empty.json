@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/p4_domain_empty",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "description_nonempty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44016c5803a3bcd6559702276ce143f81cd41e475bd255a7b1101362d4955bd3"
+}

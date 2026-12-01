@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/l9_class_error_other",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": "one"
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": "two"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a66d191a57af6545ba4994d29d86e1d970111214b5253e9271728d63f97c8093"
+}

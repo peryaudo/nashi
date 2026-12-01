@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/l9_class_error",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": "L9-FIRST"
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": "L9-SECOND"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46bf6ca76ef8ec6630f35363625caaadd9ae65c486b75ca7113349b171b9705a"
+}

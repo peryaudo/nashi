@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSError/r13_provider_reads_error",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "R13-PROVIDER"
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSLocalizedDescription", "NSLocalizedFailureReason"]
+    },
+    {
+      "key": "domains_match",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": [13, 13]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee5e4c94a7879e506047257da10b90a70395d79e2fdd11065d6e462ecb79a258"
+}

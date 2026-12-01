@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSError/q4_set_and_anyhashable",
+  "records": [
+    {
+      "key": "equal_set_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equal_anyhashable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "different_set_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "different_anyhashable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77fdaff768445f5baa1cbdbe2620868bb3529eaaa41e9c4f1046f957901210f1"
+}

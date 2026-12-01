@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_constant_NSDebugDescriptionErrorKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "266314a0f0b3586eb2af4fab693ed42544ed9211095fd3bafeac94c35125dbc7"
+}

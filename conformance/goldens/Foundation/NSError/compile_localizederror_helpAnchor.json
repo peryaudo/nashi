@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_localizederror_helpAnchor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ae18d7ec8248999fa3a46c0f872a9ddf7f54d84f192790441a652d00e347d0d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/p12_underlying_multiple",
+  "records": [
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f4612f6719824ed84e23fd67240c2ef302f8a9b60e250d32b4f182e120f7d76"
+}

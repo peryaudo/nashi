@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSError/p11_mach_facts",
+  "records": [
+    {
+      "key": "userInfo_count_before",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "contains_domain",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "contains_code",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "suggestion_is_nil",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "userInfo_count_after",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "322ce0ee85cd340f2561b9329d27a6b5a8e3d91c17824ef5b32a70b686d3aaff"
+}

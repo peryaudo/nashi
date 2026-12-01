@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/p6_description_key_strings_other",
+  "records": [
+    {
+      "key": "returned_unchanged",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "returned_default",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60a3a71ea253302ba74fe62aebdbea90f3f3d6b2a25870f9623c2b1f4c042431"
+}

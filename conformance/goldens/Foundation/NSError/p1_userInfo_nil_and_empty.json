@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/p1_userInfo_nil_and_empty",
+  "records": [
+    {
+      "key": "nil_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "empty_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61c8f923f27c43cdbe2708318f8b9635658fcbfa79cd32ff299e46e6b7d21aa0"
+}

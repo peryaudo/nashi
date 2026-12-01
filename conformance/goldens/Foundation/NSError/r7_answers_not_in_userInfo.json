@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/r7_answers_not_in_userInfo",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb7ac64eb434e2e3af491699c2e61ed913ed08ed5dc18f33c8799d138e43f37e"
+}

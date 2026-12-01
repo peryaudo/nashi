@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/b7_hashable_equal",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "hash_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c7f8d601e23bfdc4c538f71bd5f0ad236c964fa3870be8da09d775eb1a878b0"
+}

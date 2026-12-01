@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_constant_NSMultipleUnderlyingErrorsKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b96de98c9bdd88200a8c41cb60663e522d41ac13ab2a1ab27b11d215192f1e9f"
+}

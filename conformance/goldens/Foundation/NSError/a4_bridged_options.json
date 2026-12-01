@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/NSError/a4_bridged_options",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localizedRecoveryOptions",
+      "kind": "value",
+      "value": [
+        ["Retry", "Cancel"]
+      ]
+    },
+    {
+      "key": "recoveryAttempter_is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8725c109f53d2b504757b0dbb8bf8547f546d113dfa16ae90e759e87a42bc715"
+}

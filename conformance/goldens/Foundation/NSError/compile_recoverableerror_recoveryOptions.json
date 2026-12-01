@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_recoverableerror_recoveryOptions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a80cc20c4954eea2d2f45ecd7afaa0adb04adc9668b8411c8b8e1fd8a1784b7f"
+}

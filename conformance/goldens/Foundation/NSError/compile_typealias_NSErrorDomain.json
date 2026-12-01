@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_typealias_NSErrorDomain",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6be970f8c77567439263e637cb306e1f346c4f8d3018f7323fe74d15d4d3720"
+}

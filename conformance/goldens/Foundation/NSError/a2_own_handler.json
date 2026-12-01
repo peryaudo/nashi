@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/a2_own_handler",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["own 0", "handler false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93ed7853e5c972d6b0db41e4843206988b9abff22fdd565a1c5158bdceccd12f"
+}

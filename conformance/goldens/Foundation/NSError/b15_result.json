@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/b15_result",
+  "records": [
+    {
+      "key": "same_domain",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same_code",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2b2f16501876810e5d9efb7c71f1bf9b5886a56a8bc9e19284dd1ac924091fe"
+}

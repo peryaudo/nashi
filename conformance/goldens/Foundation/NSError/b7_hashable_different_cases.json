@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/b7_hashable_different_cases",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "hash_equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d46ae09483d483b323e2542f9c304b73c3340927a07879de88b4260a498e143"
+}

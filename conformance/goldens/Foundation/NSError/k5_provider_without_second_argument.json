@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSError/k5_provider_without_second_argument",
+  "records": [
+    {
+      "key": "before_provider_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "before_description",
+      "kind": "value",
+      "value": "K5-PROVIDER"
+    },
+    {
+      "key": "after_provider_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_description_is_provider",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c22aaf13d33d262ddbef17711257bbcca599fbe88d68f0ed22ba6caf334521b"
+}

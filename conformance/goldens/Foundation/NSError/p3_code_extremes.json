@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/p3_code_extremes",
+  "records": [
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": ["0", "-1", "9223372036854775807", "-9223372036854775808"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da5eaf41c00d4dbf7012ef67cd7ed2b1c32f35c200fb4f08ef56e65a4760353b"
+}

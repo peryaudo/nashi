@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_constant_NSMachErrorDomain",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c243ef2d3b354994a25896fb77bd189387a38d2dc3ab62ba663411d9dc3c73c"
+}

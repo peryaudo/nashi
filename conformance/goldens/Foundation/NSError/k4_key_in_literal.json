@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/k4_key_in_literal",
+  "records": [
+    {
+      "key": "userInfo_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "localizedDescription",
+      "kind": "value",
+      "value": "x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "222187e9eb9e61f689d6d89a01b550410832803416250f8675d98db248c16ad7"
+}

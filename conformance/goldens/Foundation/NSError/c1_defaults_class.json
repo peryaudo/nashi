@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSError/c1_defaults_class",
+  "records": [
+    {
+      "key": "domain_is_reflecting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain_suffix",
+      "kind": "value",
+      "value": "PE_c1_defaults_class_E"
+    },
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "userInfo_counts",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21d29750852a382c708b79f8833949a4f21a02801599eb7c5c96510ea845d3a7"
+}

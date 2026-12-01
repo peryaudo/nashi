@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/k3_recoverableerror_minimal",
+  "records": [
+    {
+      "key": "recoveryOptions",
+      "kind": "value",
+      "value": ["K3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9fba1b3ed134d5d9ed7ac47c7268988bc45c3e48dab798693d633a04c494bc9"
+}

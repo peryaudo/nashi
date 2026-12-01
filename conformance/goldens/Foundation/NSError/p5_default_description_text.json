@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/p5_default_description_text",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["The operation couldn’t be completed. (probe.NSError.p5_default_description_text error 42.)", "The operation couldn’t be completed. (probe.NSError.p5_default_description_text error 0.)", "The operation couldn’t be completed. (probe.NSError.p5_default_description_text error -7.)", "The operation couldn’t be completed. (probe.NSError.p5_default_description_text error 9223372036854775807.)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b478839a8124c9b5b435e35991d92fdd3f327cb5d6fe72ca31d842c61b162a1"
+}

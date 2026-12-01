@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/v3_key_case",
+  "records": [
+    {
+      "key": "other_differs_from_key",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description_is_value",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "description_is_default",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b0c6dbce2e2976c892e81b7d35a6f229b9194170dd86759e3edd51aa5eaa4f7"
+}

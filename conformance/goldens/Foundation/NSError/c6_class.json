@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/c6_class",
+  "records": [
+    {
+      "key": "domain_is_reflecting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain_suffix",
+      "kind": "value",
+      "value": "PE_c6_class_E"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "752421aa401ef2b41dc987884954c52e30c7add7e81832df126414af3689f7d1"
+}

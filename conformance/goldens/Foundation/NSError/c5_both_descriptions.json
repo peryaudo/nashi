@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/c5_both_descriptions",
+  "records": [
+    {
+      "key": "userInfo_value",
+      "kind": "value",
+      "value": "FROM-USERINFO"
+    },
+    {
+      "key": "localizedDescription",
+      "kind": "value",
+      "value": "FROM-USERINFO"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2bd6f12daaf2d00224e4ad6d5da518273a72ef81d27a35ea9a55a4bded3236f"
+}

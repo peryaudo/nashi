@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_conforms_sendable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d07623db8680f89d770dbe0a2d6f9c73087e171c4fd356b77f906450821ab72"
+}

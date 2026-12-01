@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/k3_customnserror_only",
+  "records": [
+    {
+      "key": "errorUserInfo_count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17ff282ece5bb885ae2e709a8fc2b34724ed8e9d5a2f81ac3683ee44ee81531c"
+}

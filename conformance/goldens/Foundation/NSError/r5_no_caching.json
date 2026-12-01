@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/r5_no_caching",
+  "records": [
+    {
+      "key": "reads",
+      "kind": "value",
+      "value": ["A", "B"]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4746ad50e849a0886c8b35857dbe9cd8170e7913adb9ad067b737e2bd2e8788e"
+}

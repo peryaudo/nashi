@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_constant_NSCocoaErrorDomain",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "065411e83f68de3a370f7ba4405fda3d3df1c358708fd60d5519a8450c079c4b"
+}

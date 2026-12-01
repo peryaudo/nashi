@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSError/k1_init_two_arguments",
+  "records": [
+    {
+      "key": "two_domain_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two_code",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "two_userInfo_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "three_domain_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "three_code",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "three_userInfo_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11134ee0b3984b1bffbb5e2de01c0224613e6bd37773bcf5f054cd6af74cc0f9"
+}

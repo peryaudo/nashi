@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/b7_payloads_differ",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "hash_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1bc21c62fdad2ff2dd313cd4f2368bfa2805c3485aa76f7e1e516e06303c1e6"
+}

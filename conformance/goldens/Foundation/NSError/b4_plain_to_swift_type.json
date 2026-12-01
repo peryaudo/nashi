@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/b4_plain_to_swift_type",
+  "records": [
+    {
+      "key": "first_code",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "cast_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b3e92b686cd5d09745cf37b4e7216a42a47b52f034d01aa0bf5fa92c0009baf"
+}

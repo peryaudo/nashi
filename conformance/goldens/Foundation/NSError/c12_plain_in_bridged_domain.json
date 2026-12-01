@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/c12_plain_in_bridged_domain",
+  "records": [
+    {
+      "key": "localizedDescription",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (probe.NSError.c12_plain_in_bridged_domain error 12.)"
+    },
+    {
+      "key": "is_protocol",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_default",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16f251b9b1f29376e20ed26a03f7756192ff55a9ecc711cd59006fe8b50d4d59"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_constant_NSFilePathErrorKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e2e8190cefcffaa54ce6d35bab8c231b45dc98e05c2c53196782097be7d4360"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/a3_index_unchecked",
+  "records": [
+    {
+      "key": "received",
+      "kind": "value",
+      "value": ["-1", "-1", "99", "99"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1464727b83737172cfed5d8b844624aa2789c0a1db3c6e54c63739c15315f3e1"
+}

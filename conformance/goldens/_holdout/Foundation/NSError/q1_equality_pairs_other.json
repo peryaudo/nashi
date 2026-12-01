@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSError/q1_equality_pairs_other",
+  "records": [
+    {
+      "key": "same_all",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "same_no_userInfo",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "codes_differ",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "domains_differ",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "userInfo_values_differ",
+      "kind": "value",
+      "value": [false, false, false, true]
+    },
+    {
+      "key": "userInfo_against_none",
+      "kind": "value",
+      "value": [false, false, false, true]
+    },
+    {
+      "key": "nil_against_empty",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "self",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8085abf613a17c12db49da3d6500178f4c75735b2b4bb2c945d9aac036a58e44"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/p12_underlying_single",
+  "records": [
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4487389a409906216e2687b98e1c8a68afa153c3e55fe64a425417e817bbc43"
+}

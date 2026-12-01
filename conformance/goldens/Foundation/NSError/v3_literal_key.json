@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/v3_literal_key",
+  "records": [
+    {
+      "key": "literal_equals_constant",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "localizedDescription_is_value",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8003ef8f049c5f97eb9beb278d4a2fc8880b81893aeacc2aefe0ec9892b0c375"
+}

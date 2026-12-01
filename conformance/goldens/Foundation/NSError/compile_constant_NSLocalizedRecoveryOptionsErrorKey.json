@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_constant_NSLocalizedRecoveryOptionsErrorKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b850396a9f1a29e7a6db18e465b632a9cf31a1c9dc89e607459a587600773861"
+}

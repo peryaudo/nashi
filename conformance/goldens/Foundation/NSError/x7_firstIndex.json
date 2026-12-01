@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/x7_firstIndex",
+  "records": [
+    {
+      "key": "index_b",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "index_c",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "badb6fb3bcf269b9615723887192eba4b920706e6589b900fc94eff07a16132b"
+}

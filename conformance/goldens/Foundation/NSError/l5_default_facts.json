@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSError/l5_default_facts",
+  "records": [
+    {
+      "key": "plain_contains_type_name",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain_contains_code",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain_equals_plain_nserror",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil_description_contains_type_name",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil_description_contains_code",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil_description_equals_plain_nserror",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "586f51019b6a92463dc9bef05faa167544c93a1b6a6b6bdccd54b522493541a9"
+}

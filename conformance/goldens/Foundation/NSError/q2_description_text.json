@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/NSError/q2_description_text",
+  "records": [
+    {
+      "key": "0_description",
+      "kind": "value",
+      "value": "Error Domain=probe.NSError.q2_description_text Code=7 \"(null)\""
+    },
+    {
+      "key": "0_debugDescription",
+      "kind": "value",
+      "value": "Error Domain=probe.NSError.q2_description_text Code=7 \"(null)\""
+    },
+    {
+      "key": "0_describing",
+      "kind": "value",
+      "value": "Error Domain=probe.NSError.q2_description_text Code=7 \"(null)\""
+    },
+    {
+      "key": "0_reflecting",
+      "kind": "value",
+      "value": "Error Domain=probe.NSError.q2_description_text Code=7 \"(null)\""
+    },
+    {
+      "key": "1_description",
+      "kind": "value",
+      "value": "Error Domain=probe.NSError.q2_description_text Code=7 \"(null)\" UserInfo={k=v}"
+    },
+    {
+      "key": "1_debugDescription",
+      "kind": "value",
+      "value": "Error Domain=probe.NSError.q2_description_text Code=7 \"(null)\" UserInfo={k=v}"
+    },
+    {
+      "key": "1_describing",
+      "kind": "value",
+      "value": "Error Domain=probe.NSError.q2_description_text Code=7 \"(null)\" UserInfo={k=v}"
+    },
+    {
+      "key": "1_reflecting",
+      "kind": "value",
+      "value": "Error Domain=probe.NSError.q2_description_text Code=7 \"(null)\" UserInfo={k=v}"
+    },
+    {
+      "key": "2_description",
+      "kind": "value",
+      "value": "Error Domain=probe.NSError.q2_description_text Code=7 \"DESC\" UserInfo={NSLocalizedDescription=DESC}"
+    },
+    {
+      "key": "2_debugDescription",
+      "kind": "value",
+      "value": "Error Domain=probe.NSError.q2_description_text Code=7 \"DESC\" UserInfo={NSLocalizedDescription=DESC}"
+    },
+    {
+      "key": "2_describing",
+      "kind": "value",
+      "value": "Error Domain=probe.NSError.q2_description_text Code=7 \"DESC\" UserInfo={NSLocalizedDescription=DESC}"
+    },
+    {
+      "key": "2_reflecting",
+      "kind": "value",
+      "value": "Error Domain=probe.NSError.q2_description_text Code=7 \"DESC\" UserInfo={NSLocalizedDescription=DESC}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fc0681f620c0748ae5e38e6e9db9eb7eca3947baf76909eae489c668032bb19"
+}

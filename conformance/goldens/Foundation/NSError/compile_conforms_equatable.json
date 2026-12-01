@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_conforms_equatable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7348c86f3aa030d247cd2027592e0990ae152741a3df36ef5ea78314e66ff34"
+}

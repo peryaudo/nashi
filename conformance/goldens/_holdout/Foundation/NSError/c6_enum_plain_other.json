@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/c6_enum_plain_other",
+  "records": [
+    {
+      "key": "domain_is_reflecting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain_suffix",
+      "kind": "value",
+      "value": "PE_c6_enum_plain_other_E"
+    },
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": [3, 2, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e71b484f53b6e121651efd2dd51e8b09e3c0d6fdf92bd8f0d9a5672cb21ba0a"
+}

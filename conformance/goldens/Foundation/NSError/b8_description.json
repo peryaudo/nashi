@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSError/b8_description",
+  "records": [
+    {
+      "key": "payload_description_equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "custom_description",
+      "kind": "value",
+      "value": "CUSTOM-TEXT"
+    },
+    {
+      "key": "custom_description_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "debug_debugDescription",
+      "kind": "value",
+      "value": "CUSTOM-DEBUG-TEXT"
+    },
+    {
+      "key": "debug_debugDescription_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01b0774b0b0e516f04042a53dbf03012c337332116aa0ba8a314d6c8ed158949"
+}
