@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+# The areas whose probes are built for the Nashi target (<arch>-nashi-linux-gnu) and judged against
+# that build; the probes of every other area are built with the official toolchain
+# (PROMPT_AMENDMENTS item 31, ADR-0042).
+#
+# Format, which tools/conform reads and checks (`tools/conform --target-areas`, run by `make check`)
+# and harness/merge-request holds a unit to: UTF-8 text in which every line ends with a newline and
+# is empty, a comment that starts with `#`, or exactly `<Module>/<Area>` as the area is spelled
+# under conformance/probes, with nothing before or after it. No area is listed twice.
+#
+# Only the unit that implements an area under Sources/ adds its line, and that unit is merged
+# through the ordinary gate of the area (`harness/merge-request --area <Module>/<Area>`, never
+# --baseline), which judges it on the target. A line is never removed.

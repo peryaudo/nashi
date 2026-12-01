@@ -12,8 +12,20 @@ main inside the dedicated worktree .worktrees/merge-queue. There, in order:
   3. with --area, the conformance gate `tools/conform --gate --holdout --filter <area>` must pass;
      with --baseline it is the gate of a baseline area, `tools/conform --gate --holdout --baseline
      --filter <area>` (PROMPT_AMENDMENTS.md item 24), which tools/conform refuses for an area whose
-     module has a target in Package.swift. --baseline without --area is a usage error.
+     module has a target in Package.swift and for an area that conformance/TARGET_AREAS.txt lists.
+     --baseline without --area is a usage error.
 Only then is main fast-forwarded. Requests are serialized by a lock; a rejection leaves main untouched.
+
+conformance/TARGET_AREAS.txt lists the areas whose probes are built and judged on the Nashi target
+(PROMPT_AMENDMENTS.md item 31; the head of that file states its format). The queue compares the
+lines of the file on main with those on main plus the unit, before any judge runs:
+  - a unit that takes a line away, or the file with lines in it, is sent back: a line is never
+    removed;
+  - a unit that adds more than one line is sent back: a unit lists the one area it implements;
+  - a unit that adds one line must be asked for with --area <that line> and without --baseline,
+    so that the ordinary gate judges that area, which tools/conform then builds and runs on the
+    target because the tree of the queue lists it. Any other request for it is refused (lost).
+The result says in "target_area" which area the unit lists, or null.
 
 The judges run for what the unit can reach. tools/check-scope of the root worktree, which is
 main's and so not the unit's to change, decides it from the paths in which the queue's worktree
@@ -336,6 +348,37 @@ def record(mq, item, area, modules=(), env=None):
     return True, None
 
 
+TARGET_AREAS = "conformance/TARGET_AREAS.txt"
+
+
+def listed_areas(wt, commit):
+    """The lines of conformance/TARGET_AREAS.txt in the commit that are neither empty nor comments, as
+    they are written; none when the commit has no such file. What a line must be is for tools/conform
+    to say: here two versions of the list are compared, line by line."""
+    if not git(wt, "ls-tree", "--name-only", commit, "--", TARGET_AREAS).stdout.strip():
+        return set()
+    text = git(wt, "show", "%s:%s" % (commit, TARGET_AREAS)).stdout
+    return {line for line in text.split("\n") if line and not line.startswith("#")}
+
+
+def target_area(mq, area, baseline):
+    """Holds the unit in the queue's worktree to the rules of the docstring above for
+    conformance/TARGET_AREAS.txt. Returns (the area the unit lists or None, None), or (None, the
+    result that ends the attempt)."""
+    before, after = listed_areas(mq, "main"), listed_areas(mq, "HEAD")
+    removed, added = sorted(before - after), sorted(after - before)
+    if removed:
+        return None, sendback("the unit removes %s from %s; a line of that list is never removed (PROMPT_AMENDMENTS.md item 31)"
+                              % (", ".join(printable(line) for line in removed), TARGET_AREAS))
+    if len(added) > 1:
+        return None, sendback("the unit adds %d lines to %s (%s); a unit lists the one area it implements, and is judged by the gate of "
+                              "that area (PROMPT_AMENDMENTS.md item 31)" % (len(added), TARGET_AREAS, ", ".join(printable(line) for line in added)))
+    if added and (added[0] != area or baseline):
+        return None, lost("the unit lists %s in %s, so it is judged by the ordinary gate of that area on the Nashi target: ask again with "
+                          "--area %s and without --baseline (PROMPT_AMENDMENTS.md item 31)" % (printable(added[0]), TARGET_AREAS, printable(added[0])))
+    return (added[0] if added else None), None
+
+
 FULL = "full"
 SCOPE_TIMEOUT = 900
 
@@ -469,8 +512,11 @@ def attempt(root, wt, item, reviewers, area, baseline=False):
     critical = critical_files(root, files)
     if not files:
         return sendback("the unit's commits cancel out; there is nothing to merge")
+    listed, refusal = target_area(mq, area, baseline)
+    if refusal:
+        return refusal
     scope, why_full = unit_scope(root, mq)
-    judged_as = {"scope": shown_scope(scope), "regressions": regressions_judge(scope, area)}
+    judged_as = {"scope": shown_scope(scope), "regressions": regressions_judge(scope, area), "target_area": listed}
     if why_full:
         judged_as["scope_reason"] = why_full
     # One session of the probe runner for the judges of this attempt: they judge one tree.
