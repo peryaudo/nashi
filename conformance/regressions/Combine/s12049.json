@@ -17,7 +17,8 @@
     "op": "fail"
    },
    {
-    "op": "cancel"
+    "count": 1,
+    "op": "request"
    },
    {
     "count": 1,
@@ -26,14 +27,16 @@
   ]
  },
  "differences": [
-  "case.value: expected 6 elements, got 4"
+  "case.value: expected 8 elements, got 6"
  ],
  "expected": {
   "kind": "value",
   "value": [
    "subscription",
    "> fail",
-   "> cancel",
+   "> request",
+   "value -3",
+   "finished",
    "> request",
    "value -3",
    "finished"
@@ -46,7 +49,9 @@
    "value": [
     "subscription",
     "> fail",
-    "> cancel",
+    "> request",
+    "value -3",
+    "finished",
     "> request"
    ]
   },
