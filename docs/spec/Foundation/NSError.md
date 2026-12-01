@@ -797,3 +797,56 @@ R62).
   default domain may hold a context that differs between runs, so no golden can hold it. It
   would be settled by recording only whether `domain` equals `String(reflecting:)` of the type
   for such a type.
+
+## Probes
+
+256 probes: 204 public and 52 holdout (20.3%). The oracle has not run them yet.
+
+- Compile probes (PROMPT.md §7.5 item 2; `api-docs` names each under `compileProbe`): one per
+  entry of the area, 61 in all, named `compile_<member>`, `compile_constant_<name>`,
+  `compile_typealias_<name>`, `compile_conforms_<protocol>`, `compile_protocol_<protocol>`,
+  `compile_customnserror_<member>`, `compile_localizederror_<member>`,
+  `compile_recoverableerror_<member>`, and `compile_error_localizedDescription`. An initializer
+  or class method is bound to a constant of its function type, a property to a `KeyPath` of its
+  type, a global constant to a `String` constant, a type alias to `NSString.Type`, and a
+  conformance to a generic function that requires the protocol. A protocol member is reached
+  through a generic function over the protocol and, where it is an instance property, through a
+  `KeyPath` on a type of the probe that takes the default; the second `errorCode` entry is a
+  `KeyPath` on an enumeration with an `Int` raw value.
+- Behavior probes: each name starts with the item it answers (`k1_`, `v3_`, `p12_`, `q2_`,
+  `r8_`, `l5_`, `c11_`, `b7_`, `a4_`, `x6_`, ...), and every item of "Unspecified" has at least
+  one public probe with the inputs the item names (R59). K2 is answered by the build of
+  `compile_init` and `x5_init_empty`. Where an item names separate cases they have a probe each:
+  C1 and C6 per kind of type, C3 per raw-value type, C8 (a) and (b), C11 per type, B2 for the
+  `NSError` and the enumeration, the seven pairs of B7 (`b7_hashable_equal`,
+  `b7_hashable_different_cases`, `b7_payloads_differ`, `b7_not_equatable_struct`,
+  `b7_against_plain`, `b7_eq_always_true`, `b7_eq_always_false`), P11 per domain, P12 per
+  content of the two keys, and A4 as `a4_bridged_options`, `a4_bridged_empty_options`, and
+  `a4_attempter_call`.
+- The default texts are in probes of their own beside the facts that do not depend on the
+  language (Means of observation): `p5_default_description_text` and `_facts`,
+  `p7_failure_keys_text` and `_facts`, `p11_<domain>_text` and `_facts`, `l5_default_text` and
+  `_facts`, `l6_failure_reason_in_description_text` and `_facts`, `q2_description_text` and
+  `q2_description_facts`.
+- The items marked "may end the process" have their own probes, each recording a value before
+  the call in question: `p4_domain_empty`, `p6_description_key_int`, `p6_description_key_array`,
+  `p9_wrong_type_suggestion_int`, `p9_wrong_type_options_string`, `p9_wrong_type_help_int`,
+  `p12_wrong_type_single_string`, `p12_wrong_type_array_string`,
+  `r12_wrong_type_description_int`, `r12_wrong_type_options_string`, `c3_raw_uint_max`, and
+  `x5_init_empty`.
+- Means of observation as applied: every domain is `"probe.NSError.<probe name>"` or made from
+  it, and every error type is declared at file scope by one probe, named `PE_<probe name>_<X>`;
+  a default domain is recorded only as its equality with `String(reflecting:)` and the text
+  after its last `.`; an optional string is recorded as a one-element or empty array; every
+  probe that sets a provider sets it to `nil` at its end, and so do C10 to C12, whose domains
+  bridging may register; the counts of C8 are recorded as differences from the probe's start,
+  because the counter of the static `errorDomain` lives as long as the process; an instance of
+  a class that conforms to `Error` is converted to `NSError` through `any Error`.
+- The holdout repeats items with other inputs: other codes, values, strings, and options for P2
+  to P15, Q1 to Q4, L2, L3, L7, L9, C4, C5, A1, A3, A4, X1, X3, and X6; another key for V3 (the
+  failure reason); other provider answers, read counts, and domain variants for R3 to R5 and R9;
+  other case lists and raw-value types for C1 to C3 and C6 (`Int16`, other `UInt8` values,
+  non-negative `Int` raw values); other payloads and kinds of type for B1, B3, B7 (a) and (c),
+  B9 to B13, and A6. Each holdout probe was checked against the public probes of its item, and
+  each behavior it observes is observed by a public probe of the same item with other inputs
+  (R60). No compile probe is in the holdout.
