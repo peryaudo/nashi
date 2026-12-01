@@ -1272,9 +1272,10 @@ together with these that record documented statements only:
 - The exact text an error thrown by a closure has inside the failure when it is not the probe's own
   enumeration.
 - What `replaceError(with:)` delivers for a second request after an upstream that failed while the
-  subscriber had no demand. The implementation delivers the replacement and the end once, at the
-  first request. Inputs that would settle it: the logging publisher, a subscriber that requests
-  nothing, a failure, then two requests.
+  subscriber had no demand. Settled by the fuzzer's regression case
+  `conformance/regressions/Combine/s12049.json` (no demand, a failure, then two requests of
+  `.max(1)`): the simulator delivers the replacement and the end again at each request, and the
+  implementation does the same for every later request.
 - An element the upstream sends to `replaceError(with:)` after the subscriber's demand was
   requested and used up (as opposed to never requested). The implementation treats it as the
   observed no-demand case and stops the process. Inputs that would settle it: the logging
@@ -1286,7 +1287,8 @@ together with these that record documented statements only:
   (or a finish), then `request(.none)`.
 - A `cancel()` between a failure that `replaceError(with:)` holds for the next request and that
   request, in the sequences other than the recorded one
-  (`conformance/regressions/Combine/s12049.json`: no demand ever requested, one cancel, then
+  (`conformance/regressions/Combine/s12049.json` as commit 2eafdcdd added it, before it was
+  minimized again: no demand ever requested, one cancel, then
   `request(.max(1))`): a failure after the demand was requested and used up, a second `cancel()`
   before the request, and a request of `.none` after the cancel. The implementation treats all of
   them as the recorded case: the upstream has ended, so the cancel reaches nothing and changes
