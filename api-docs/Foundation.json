@@ -22022,7 +22022,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notificationcenter",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_class_NotificationCenter"
     },
     {
       "name": "NotificationCenter.default",
@@ -22039,7 +22040,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notificationcenter/default",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_center_default"
     },
     {
       "name": "NotificationCenter.addObserver(forName:object:queue:using:)",
@@ -22056,7 +22058,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notificationcenter/addobserver(forname:object:queue:using:)",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_center_addObserver_block"
     },
     {
       "name": "NotificationCenter.addObserver(_:selector:name:object:)",
@@ -22073,7 +22076,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notificationcenter/addobserver(_:selector:name:object:)",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_center_addObserver_selector"
     },
     {
       "name": "NotificationCenter.removeObserver(_:name:object:)",
@@ -22090,7 +22094,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notificationcenter/removeobserver(_:name:object:)",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_center_removeObserver_name_object"
     },
     {
       "name": "NotificationCenter.removeObserver(_:)",
@@ -22107,7 +22112,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notificationcenter/removeobserver(_:)-2yciv",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_center_removeObserver"
     },
     {
       "name": "NotificationCenter.post(_:)",
@@ -22124,7 +22130,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notificationcenter/post(_:)-3x2st",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_center_post_notification"
     },
     {
       "name": "NotificationCenter.post(name:object:userInfo:)",
@@ -22141,7 +22148,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notificationcenter/post(name:object:userinfo:)",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_center_post_name_object_userInfo"
     },
     {
       "name": "NotificationCenter.post(name:object:)",
@@ -22158,7 +22166,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notificationcenter/post(name:object:)",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_center_post_name_object"
     },
     {
       "name": "NotificationCenter:CVarArg",
@@ -22175,7 +22184,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notificationcenter",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_center_conforms_cvararg"
     },
     {
       "name": "NotificationCenter:CustomDebugStringConvertible",
@@ -22192,7 +22202,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notificationcenter",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_center_conforms_customdebugstringconvertible"
     },
     {
       "name": "NotificationCenter:CustomStringConvertible",
@@ -22209,7 +22220,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notificationcenter",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_center_conforms_customstringconvertible"
     },
     {
       "name": "NotificationCenter:Equatable",
@@ -22226,7 +22238,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notificationcenter",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_center_conforms_equatable"
     },
     {
       "name": "NotificationCenter:Hashable",
@@ -22243,7 +22256,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notificationcenter",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_center_conforms_hashable"
     },
     {
       "name": "NotificationCenter:NSObjectProtocol",
@@ -22260,7 +22274,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notificationcenter",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_center_conforms_nsobjectprotocol"
     },
     {
       "name": "NotificationCenter:Sendable",
@@ -22277,7 +22292,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notificationcenter",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_center_conforms_sendable"
     },
     {
       "name": "NotificationCenter:SendableMetatype",
@@ -22294,7 +22310,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notificationcenter",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_center_conforms_sendablemetatype"
     },
     {
       "name": "Notification",
@@ -22311,7 +22328,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notification",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_struct_Notification"
     },
     {
       "name": "Notification.init(name:object:userInfo:)",
@@ -22328,7 +22346,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notification/init(name:object:userinfo:)",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_notification_init"
     },
     {
       "name": "Notification.name",
@@ -22345,7 +22364,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notification/name-swift.property",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_notification_name"
     },
     {
       "name": "Notification.object",
@@ -22362,7 +22382,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notification/object",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_notification_object"
     },
     {
       "name": "Notification.userInfo",
@@ -22379,7 +22400,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notification/userinfo",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_notification_userInfo"
     },
     {
       "name": "Notification.==(_:_:)",
@@ -22396,7 +22418,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notification/==(_:_:)",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_notification_equal"
     },
     {
       "name": "Notification.Name",
@@ -22413,7 +22436,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notification/name-swift.typealias",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_typealias_Notification_Name"
     },
     {
       "name": "Notification.description",
@@ -22431,7 +22455,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_notification_description"
     },
     {
       "name": "Notification.debugDescription",
@@ -22449,7 +22474,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/customdebugstringconvertible/debugdescription",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_notification_debugDescription"
     },
     {
       "name": "Notification.customMirror",
@@ -22467,7 +22493,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/customreflectable/custommirror",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_notification_customMirror"
     },
     {
       "name": "Notification.hash(into:)",
@@ -22485,7 +22512,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_notification_hash_into"
     },
     {
       "name": "Notification.ReferenceType",
@@ -22503,7 +22531,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/referenceconvertible/referencetype",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_typealias_ReferenceType"
     },
     {
       "name": "Notification:CustomDebugStringConvertible",
@@ -22520,7 +22549,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notification",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_notification_conforms_customdebugstringconvertible"
     },
     {
       "name": "Notification:CustomReflectable",
@@ -22537,7 +22567,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notification",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_notification_conforms_customreflectable"
     },
     {
       "name": "Notification:CustomStringConvertible",
@@ -22554,7 +22585,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notification",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_notification_conforms_customstringconvertible"
     },
     {
       "name": "Notification:Equatable",
@@ -22571,7 +22603,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notification",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_notification_conforms_equatable"
     },
     {
       "name": "Notification:Hashable",
@@ -22588,7 +22621,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notification",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_notification_conforms_hashable"
     },
     {
       "name": "Notification:ReferenceConvertible",
@@ -22605,7 +22639,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/notification",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_notification_conforms_referenceconvertible"
     },
     {
       "name": "NSNotification",
@@ -22622,7 +22657,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnotification",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_class_NSNotification"
     },
     {
       "name": "NSNotification.init(coder:)",
@@ -22639,7 +22675,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnotification/init(coder:)",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_nsnotification_init_coder"
     },
     {
       "name": "NSNotification.init(name:object:)",
@@ -22656,7 +22693,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnotification/init(name:object:)",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_nsnotification_init_name_object"
     },
     {
       "name": "NSNotification.init(name:object:userInfo:)",
@@ -22673,7 +22711,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnotification/init(name:object:userinfo:)",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_nsnotification_init_name_object_userInfo"
     },
     {
       "name": "NSNotification.name",
@@ -22690,7 +22729,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.property",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_nsnotification_name"
     },
     {
       "name": "NSNotification.object",
@@ -22707,7 +22747,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnotification/object",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_nsnotification_object"
     },
     {
       "name": "NSNotification.userInfo",
@@ -22724,7 +22765,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnotification/userinfo",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_nsnotification_userInfo"
     },
     {
       "name": "NSNotification:CVarArg",
@@ -22741,7 +22783,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnotification",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_nsnotification_conforms_cvararg"
     },
     {
       "name": "NSNotification:CustomDebugStringConvertible",
@@ -22758,7 +22801,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnotification",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_nsnotification_conforms_customdebugstringconvertible"
     },
     {
       "name": "NSNotification:CustomStringConvertible",
@@ -22775,7 +22819,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnotification",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_nsnotification_conforms_customstringconvertible"
     },
     {
       "name": "NSNotification:Equatable",
@@ -22792,7 +22837,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnotification",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_nsnotification_conforms_equatable"
     },
     {
       "name": "NSNotification:Hashable",
@@ -22809,7 +22855,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnotification",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_nsnotification_conforms_hashable"
     },
     {
       "name": "NSNotification:NSCoding",
@@ -22826,7 +22873,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnotification",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_nsnotification_conforms_nscoding"
     },
     {
       "name": "NSNotification:NSCopying",
@@ -22843,7 +22891,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnotification",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_nsnotification_conforms_nscopying"
     },
     {
       "name": "NSNotification:NSObjectProtocol",
@@ -22860,7 +22909,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnotification",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_nsnotification_conforms_nsobjectprotocol"
     },
     {
       "name": "NSNotification.Name",
@@ -22877,7 +22927,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_struct_Name"
     },
     {
       "name": "NSNotification.Name.init(_:)",
@@ -22894,7 +22945,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/init(_:)",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_name_init"
     },
     {
       "name": "NSNotification.Name.init(rawValue:)",
@@ -22911,7 +22963,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/init(rawvalue:)",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_name_init_rawValue"
     },
     {
       "name": "NSNotification.Name.rawValue",
@@ -22929,7 +22982,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_name_rawValue"
     },
     {
       "name": "NSNotification.Name:Equatable",
@@ -22946,7 +23000,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_name_conforms_equatable"
     },
     {
       "name": "NSNotification.Name:Hashable",
@@ -22963,7 +23018,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_name_conforms_hashable"
     },
     {
       "name": "NSNotification.Name:RawRepresentable",
@@ -22980,7 +23036,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_name_conforms_rawrepresentable"
     },
     {
       "name": "NSNotification.Name:Sendable",
@@ -22997,7 +23054,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_name_conforms_sendable"
     },
     {
       "name": "NSNotification.Name:SendableMetatype",
@@ -23014,7 +23072,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct",
-      "area": "Foundation/NotificationCenter"
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_name_conforms_sendablemetatype"
     }
   ]
 }

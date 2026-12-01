@@ -736,3 +736,53 @@ R62).
 - X13. What the build rejects: a block that captures a value that is not `Sendable`, a call of
   `NSNotification()`, an assignment to a property of an `NSNotification`. A probe that does not
   build records nothing; the compile probes show only what builds.
+
+## Probes
+
+181 probes: 143 public and 38 holdout (21.0%). The oracle has not run them yet.
+
+- Compile probes (PROMPT.md §7.5 item 2; `api-docs` names each under `compileProbe`): one per
+  entry of the area, 59 in all, named `compile_class_<type>`, `compile_struct_<type>`,
+  `compile_center_<member>`, `compile_notification_<member>`, `compile_nsnotification_<member>`,
+  `compile_name_<member>`, `compile_typealias_<name>`, and `compile_<type>_conforms_<protocol>`.
+  A method or initializer is bound to a constant of its function type (an instance method of a
+  center through the unapplied reference, so that `removeObserver(_:)` is chosen by the
+  parameter type `Any` and not the message API's overload), a property to a `KeyPath` of its
+  type (`WritableKeyPath` for the three of `Notification`), a type alias to the metatype of the
+  type it names, a member that is a protocol requirement to a generic function over the
+  protocol and, where it is a property, also to a `KeyPath`, and a conformance to a generic
+  function that requires the protocol. `compile_name_rawValue` is the check of K4's reading of
+  `rawValue` as `String`.
+- Behavior probes: each name starts with the item it answers (`k3_`, `n2_`, `p7_`, `o1_`,
+  `r5_`, `m6_`, `q2_`, `v9_`, `b4_`, `l1_`, ...), and every item of "Unspecified" has at least
+  one public probe with the inputs the item names that records the value telling its open
+  answers apart (R59). Items with separate cases have a probe each: K3 for the value and the
+  class, P7 per kind of sender (`int`, `string`, `struct`, `enum`), R2 for removing twice, an
+  object never registered, and a token of another center, V5 per kind of object, and B6 for
+  `copy()` and for the description.
+- Means of observation as applied: every probe that registers or posts makes its own center,
+  except P10, which also registers on `NotificationCenter.default` for a name no other probe
+  uses and removes that registration before it returns; K1 and P11 only read the default
+  center. Every name is
+  `"probe.NotificationCenter.<probe>.<n>"`, except where the item names the string (N1 to N3,
+  V3, V9, B6). Blocks write to a local final class marked `@unchecked Sendable`, and every probe
+  that registers removes its registrations, except K7's bare call, R8, and L1, which are about
+  a registration whose token is not kept. Probes with more than one block for one post record a
+  counter or a log per block, or a count, except the order items O1, O2, O4, and O5 (R65).
+- M8 is written so that its count does not depend on O1: the block that is called first,
+  whichever it is, removes all five registrations, so the count of the first post is 1 when a
+  removal takes effect within the delivery and 5 when the delivery goes to the observers present
+  when the post began. M2 and M6 are symmetric for the same reason, as their items say.
+- The items that may not return (group Q) are alone in their probes and follow the guard each
+  item states; Q1 records only `Thread.isMainThread` when the probe does not run on the main
+  thread. The items that may end the process (R2, L1) are alone in their probes, each case of R2
+  in its own, and each records a value before the call in question.
+- The holdout repeats, with other names, senders, dictionaries, strings, counts, or orders of
+  posts, the items K5, N1 to N3, P1 to P9 (P7 for the `Int` and the `String` sender), P12, P13,
+  O3, R1, R4 to R7, M1, M4, M5, V1 to V4, V6, V8 to V11, B1, B2, B4, and B8. Each holdout probe
+  was checked against the public probe of its item: it observes the same behavior with other
+  inputs and records nothing that no public probe records (R60). No compile probe is in the
+  holdout.
+- Nothing is written under `Sources/` (R61). Whether a probe builds on Linux against the
+  toolchain's Foundation was not checked and did not shape any probe; the oracle's build decides
+  the names and types.
