@@ -1040,6 +1040,33 @@ class Device(OracleRunCase):
                 self.assertEqual(self.statuses(), {a: "error"})
                 self.assertEqual(self.written(), [])
 
+    def test_a_failure_that_left_anything_for_a_journal_is_not_launched_again(self):
+        # Only a host that started leaves an entry where the journal belongs, whatever it holds.
+        a = self.probe("Foundation/Data/count")
+        b = self.probe("Foundation/Data/crashes")
+        cases = [{"launch_refused_on": [1], "refusal_leaves_journal": kind, "refusal_leaves_output": leaves}
+                 for kind in ("other_token", "not_utf8", "empty", "directory", "link") for leaves in (False, True)]
+        cases += [{"launch_refused_on": [2], "refusal_leaves_journal": "other_token", "refusal_leaves_output": True},
+                  {"host": "other_token", "probes": {b: {"crash_on": [1]}}}]
+        for case in cases:
+            with self.subTest(case=case):
+                self.reset()
+                self.machine = copy.deepcopy(MACHINE)
+                self.machine.update(case)
+                self.assertEqual(self.run_oracle(a, b), 4, self.stderr)
+                first = case.get("launch_refused_on", [1])[0]
+                self.assertEqual(len(self.launches()), first)
+                self.assertIn("the host did not start the plan it was given:", self.report["error"])
+                self.assertNotIn("simctl refused", self.report["error"])
+                self.assertEqual([title for title, _ in self.launch_logs()], ["# run %d, launch %d" % (n, n) for n in range(1, first + 1)])
+                self.assertEqual(self.statuses(), {a: "error", b: "error"})
+                self.assertEqual(self.written(), [])
+                if "host" in case:  # the host ran the plan once and is not given it again
+                    self.assertEqual(len(self.state_lines("plans.jsonl")), 1)
+                    self.assertNotIn("Unable to establish FIFO", self.report["error"])
+                else:
+                    self.assertIn("Unable to establish FIFO", self.report["error"])
+
     def test_a_failure_without_a_journal_is_bounded_whoever_failed(self):
         # simctl's status does not say whether simctl or a host that wrote nothing failed.
         a = self.probe("Foundation/Data/count")

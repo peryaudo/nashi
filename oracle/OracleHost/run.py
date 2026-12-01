@@ -839,18 +839,20 @@ class Runner:
 
     def launch(self, probes, run):
         """One launch of the host for the probes, in order. Returns the journal's events and the
-        console output. A launch simctl refuses (it ends with a failure and there is no journal
-        of the launch's token) ran nothing and is made again, LAUNCH_ATTEMPTS times in all."""
+        console output. A launch simctl refuses (it ends with a failure and nothing is where the
+        journal belongs) is made again, LAUNCH_ATTEMPTS times in all. Anything there that is not
+        the journal of the launch's token was left by a host that started: the run stops."""
         self.launches += 1
         title = "run %d, launch %d" % (run, self.launches)
         for attempt in range(1, LAUNCH_ATTEMPTS + 1):
             token = "r%d-l%d-%s" % (run, self.launches, os.urandom(6).hex())
             status, console = self.start(probes, token)
-            events = read_journal(os.path.join(self.directory, "out", "journal.txt"), token)
+            journal = os.path.join(self.directory, "out", "journal.txt")
+            events = read_journal(journal, token)
             if events is not None:
                 self.log(title, console)
                 return events, console
-            if status is None or status == 0:
+            if status is None or status == 0 or os.path.lexists(journal):
                 self.log(title, console)
                 raise Stop(EXIT_FAILED, "the host did not start the plan it was given:\n%s" % shorten(console))
             self.log("%s: simctl refused with status %d, attempt %d of %d" % (title, status, attempt, LAUNCH_ATTEMPTS), console)

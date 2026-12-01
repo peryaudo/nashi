@@ -248,25 +248,37 @@ def host(machine, args):
 def refuse_launch(machine, number):
     """A simctl that ends with a failure and starts no host: the plan it was given is recorded
     for the test, and nothing of it runs. With `refusal_leaves_output` the container then holds
-    what a launch that was not this one would have left: a journal under another token, with a
-    document of another value for every probe."""
+    a document of another value for every probe, and with `refusal_leaves_journal` an entry
+    where the journal belongs, which only a host that started leaves: `other_token` (a whole
+    journal of another launch), `not_utf8`, `empty`, `directory`, or `link` (to no file)."""
     directory = os.path.join(STATE, "container", "Documents", "oracle")
     with open(os.path.join(directory, "plan.json")) as f:
         plan = json.load(f)
     with open(os.path.join(STATE, "refused-plans.jsonl"), "a") as f:
         f.write(json.dumps(plan) + "\n")
+    out = os.path.join(directory, "out")
     if machine.get("refusal_leaves_output"):
-        out = os.path.join(directory, "out")
-        lines = ["begin r0-l0-stale", "env " + json.dumps({"locale": plan["locale"], "locale_expected": plan["locale"],
-                                                             "timezone": plan["timezone"], "timezone_expected": plan["timezone"]})]
         for entry in plan["probes"]:
             path = os.path.join(out, "results", entry["id"] + ".json")
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w") as f:
                 f.write(document(entry["id"], entry["source_sha256"], "of no launch", []))
+    kind = machine.get("refusal_leaves_journal")
+    if kind:
+        os.makedirs(out, exist_ok=True)
+        journal = os.path.join(out, "journal.txt")
+        lines = ["begin r0-l0-stale", "env " + json.dumps({"locale": plan["locale"], "locale_expected": plan["locale"],
+                                                             "timezone": plan["timezone"], "timezone_expected": plan["timezone"]})]
+        for entry in plan["probes"]:
             lines += ["start " + entry["id"], "done " + entry["id"]]
-        with open(os.path.join(out, "journal.txt"), "w") as f:
-            f.write("\n".join(lines + ["end"]) + "\n")
+        if kind == "directory":
+            os.mkdir(journal)
+        elif kind == "link":
+            os.symlink(os.path.join(out, "absent"), journal)
+        else:
+            with open(journal, "wb") as f:
+                f.write({"other_token": ("\n".join(lines + ["end"]) + "\n").encode(),
+                         "not_utf8": b"begin " + plan["run"].encode() + b"\n\xff\n", "empty": b""}[kind])
     fail("An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=17):\n"
          "Unable to establish FIFO at /devices/%s/data/tmp/launch_console-%d-1: Error 17\n"
          "File exists" % (machine.get("refusal_names", "FAKE"), number), machine.get("refusal_status", 17))

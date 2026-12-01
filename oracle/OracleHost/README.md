@@ -105,16 +105,19 @@ of the refusal; otherwise the report is on standard output only and nothing is t
 5. Runs the probes three times, each run a new process. A launch runs the probes in id order; a
    probe that ends the host (`crash`, `timeout`) takes no other probe with it: the host is launched
    again for the probes after it. Such a probe is not run again. A launch that `simctl` refuses
-   ran nothing and is made again, three times in all: it is one for which
-   `xcrun simctl launch` ends with a status other than 0 and there is no journal that begins with
-   the launch's token ("Journal"), as when `simctl` cannot set up the console and starts no
-   process. Each such launch gets a plan with a token of its own and the same probes, counts as
-   no run of any probe, and has its console in a log of its own below `logs/`, whose first line
-   says `simctl refused` with the status and the attempt. When the third is refused too the run
-   ends with status 4, as it does at once when `simctl` ends with status 0, or the host had to
-   be terminated for running too long, and there is no journal of the launch: that host
-   started and wrote nothing. The status does not tell a `simctl` that refused from a host that
-   ended with a failure before its journal's first line; that host is launched three times too.
+   is made again, three times in all: it is one for which `xcrun simctl launch` ends with a
+   status other than 0 and nothing at all is where the journal belongs ("Journal"), as when
+   `simctl` cannot set up the console and starts no process. Each such launch gets a plan with a
+   token of its own and the same probes, no result is taken from it, and its console is in a log
+   of its own below `logs/`, whose first line says `simctl refused` with the status and the
+   attempt. When the third is refused too the run ends with status 4. It ends with status 4 at
+   once, without another launch, when there is no journal of the launch's token and either
+   `simctl` ended with status 0, or the host had to be terminated for running too long, or
+   anything is where the journal belongs (a journal of another token, one that cannot be read,
+   an empty one, an entry that is not a regular file): that host started, and may have run
+   probes. The status does not tell a `simctl` that refused from a host that ended with a
+   failure before it created its journal; that host ran no probe and is launched three times
+   too, and its logs say `simctl refused` as well.
 6. A probe whose three documents are the same bytes gets that document as its golden. A probe
    whose documents differ gets no golden and a line in `quarantine.txt`.
 7. Removes the plan and the output of the last launch from the app's data container.
