@@ -2260,12 +2260,29 @@ What no probe of the area observes, with the inputs that would settle each (RULE
   - `merge(with:)` adds what the subscriber returns for the kept elements a request passes on to
     the demand once that request has passed them on, as it adds what is returned for any other
     element. The regression case s50319 shows the next element then going out against that
-    demand while the element still kept stays kept; that the kept element goes out at the next
-    request, that the publishers whose kept elements go out are asked for one more, and what
-    happens when every publisher finishes with an element still kept, no golden shows. Inputs that would settle it:
-    `initial: nil`, `returned: .max(1)`, `b.send(14)`, `a.send(6)`, `request(.max(1))`,
-    `a.send(7)`, `request(.max(1))`, then `a` and `b` finish, with the demand each `Source`
-    receives logged (taken here: 6, 7, 14, finished).
+    demand while the element still kept stays kept, which does not tell keeping it from dropping
+    it. Keeping it is taken, because no documented statement lets an element be lost; it goes out
+    at the next request, and the publishers whose kept elements go out are asked for one more.
+    No golden shows either. Inputs that would settle it: `initial: nil`, `returned: .max(1)`,
+    `b.send(14)`, `a.send(6)`, `request(.max(1))`, `a.send(7)`, `request(.max(1))`, then `a`
+    and `b` finish, with the demand each `Source` receives logged (taken here: 6, 7, 14,
+    finished).
+  - `merge(with:)`, when every publisher finishes while an element is kept and demand is left,
+    neither passes the kept element on nor finishes the subscriber until a later request: an end
+    is not taken as a reason to deliver, since no source says it is one. Inputs that would settle
+    it: `initial: nil`, `returned: .max(1)`, `b.send(14)`, `a.send(6)`, `request(.max(1))`,
+    `a.send(-2)`, then `a` and `b` finish, and no further request (taken here: 6, -2, and
+    nothing more).
+  - `merge(with:)` passes an element that a publisher sends beyond what it was asked for, while an
+    earlier element of the same publisher is still kept and demand is left, on ahead of that kept
+    element, as for an element of any other publisher. Inputs that would settle it: a `Source`
+    that ignores demand, `initial: nil`, `returned: .max(1)`, `b.send(14)`, `a.send(6)`,
+    `request(.max(1))`, `b.send(15)`, `request(.max(1))` (taken here: 6, 15, 14).
+  - `merge(with:)` passes every element still kept on at once when what the subscriber returns
+    for an arriving element makes the demand unlimited, and then asks the other publishers for
+    `.unlimited`. Inputs that would settle it: `initial: nil`, a subscriber that returns
+    `.max(1)` for its first element and `.unlimited` for its second, `b.send(14)`, `a.send(6)`,
+    `request(.max(1))`, `a.send(7)`, then `a` and `b` finish (taken here: 6, 7, 14, finished).
   - `merge(with:)` passes every element still kept on, within the same request, when what the
     subscriber returns for a kept element that request passes on makes the demand unlimited, and
     then asks every publisher for `.unlimited`, as a request that makes the demand unlimited does.

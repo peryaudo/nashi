@@ -505,7 +505,9 @@ enum MergeElementOutcome {
 /// the kept elements on in the order of the publishers while the demand it leaves lasts, adds what
 /// the downstream returns for them only afterwards, and asks each of those publishers for one
 /// more; elements still kept then wait for a later request while arriving elements go out past
-/// them, and all of them go out at once if the added demand is unlimited. The downstream is finished, and any subscription still held cancelled, once every
+/// them. Whenever demand the downstream returns or requests makes the demand unlimited, every
+/// element still kept goes out at once before the other publishers are asked for unlimited
+/// elements. The downstream is finished, and any subscription still held cancelled, once every
 /// publisher has finished and no kept element is left; it fails, after every publisher is
 /// cancelled, when the first publisher fails. A `cancel()` cancels the publishers and keeps a
 /// later failure from being passed on. `lock` guards every stored variable.
@@ -593,6 +595,7 @@ where Downstream: Subscriber {
             return subscriptions.indices.filter { $0 != index }.compactMap { subscriptions[$0] }
         }
         guard let others else { return outcome == .counted ? .max(1) : .none }
+        _ = passKept()
         for other in others {
             other.request(.unlimited)
         }
