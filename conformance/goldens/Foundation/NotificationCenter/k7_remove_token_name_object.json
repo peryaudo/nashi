@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/k7_remove_token_name_object",
+  "records": [
+    {
+      "key": "after_removeObserver_name_object",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "832899cdd66551c4053a7d5b5cc744c206fce626c406347e6fb7bc3175ef26b1"
+}

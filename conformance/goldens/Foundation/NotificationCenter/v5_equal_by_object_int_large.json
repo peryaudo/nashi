@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NotificationCenter/v5_equal_by_object_int_large",
+  "records": [
+    {
+      "key": "itself",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "built_equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "different",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eefc6dba52430b1c707af4887b1f39821b9ee1a5889a6264eb3fd4ac0992f04c"
+}

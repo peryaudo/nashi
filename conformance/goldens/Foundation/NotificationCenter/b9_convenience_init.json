@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/b9_convenience_init",
+  "records": [
+    {
+      "key": "inits_same_name",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inits_same_object",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "inits_userInfo_nil",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3a2048ca35f754df66ce4864aae56df158dd8c3a587dcf9b2fe003844799a17"
+}

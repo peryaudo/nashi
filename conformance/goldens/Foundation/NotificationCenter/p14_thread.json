@@ -2,22 +2,17 @@
   "probe": "Foundation/NotificationCenter/p14_thread",
   "records": [
     {
-      "key": "main_outside",
-      "kind": "value",
-      "value": true
-    },
-    {
       "key": "same_thread",
       "kind": "value",
       "value": [true]
     },
     {
-      "key": "main_inside",
+      "key": "main_inside_equals_outside",
       "kind": "value",
       "value": [true]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d4968ab5722fcbbacad01167ede73283b49edf43c0bde9b2030a3e6d7e57d03d"
+  "source_sha256": "ae6b9bc88c506617f54672e2e7b48dec76bae46e2c39f1126a6ee5405e940396"
 }

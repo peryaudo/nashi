@@ -10,9 +10,14 @@
       "key": "other_block_calls",
       "kind": "value",
       "value": 0
+    },
+    {
+      "key": "empty_block_calls_on_other_post",
+      "kind": "value",
+      "value": 0
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "3d9e1b297569dae8e2dd6db12c9bdcbfeb34e45518c7c4e0f14b853de5346bf0"
+  "source_sha256": "1d241c2b4612cb3d4bc157b82dc8136ea0d56667385b3ce8952bcae48c7ee976"
 }
