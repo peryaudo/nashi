@@ -14,9 +14,23 @@
       "value": {
         "nil": true
       }
+    },
+    {
+      "key": "overlong_form",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    },
+    {
+      "key": "encoded_surrogate",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "e1cba21c422cea0e3e234cec296321a9e953a35122a725382422796a9ee0db1a"
+  "source_sha256": "4eef81c931cd25d00b73752c1896b862f95099caa922933412bb12a456390468"
 }

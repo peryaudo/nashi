@@ -4,7 +4,7 @@
     {
       "key": "pathExtension",
       "kind": "value",
-      "value": ["", "", "c", "gz", "", "b", "txt", "", "txt", "", "", "length:300"]
+      "value": ["", "", "c", "gz", "", "b", "txt", "", "txt", "", "", "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"]
     },
     {
       "key": "deletingPathExtension",
@@ -14,5 +14,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "9a3f4a05543b6fc54c582576513b7a9e11bd42a5ec2247c4b89832db312c33f4"
+  "source_sha256": "a08992d5a61b1785c13745dab4c29bbc8b243aadd103ec61b244d81339577bbb"
 }

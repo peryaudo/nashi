@@ -4,17 +4,22 @@
     {
       "key": "intValue",
       "kind": "value",
-      "value": [0, 0, 10, 12, 12]
+      "value": [0, 0, 0, 10, 12, 12]
     },
     {
       "key": "integerValue",
       "kind": "value",
-      "value": [0, 0, 10, 12, 12]
+      "value": [0, 0, 0, 10, 12, 12]
+    },
+    {
+      "key": "longLongValue",
+      "kind": "value",
+      "value": [0, 0, 0, 10, 12, 12]
     },
     {
       "key": "doubleValue",
       "kind": "value",
-      "value": ["0.0", "0.0", "10.0", "0.0", "0.0", "0.0", "0.0", "0.0", "12.0", "12.0", "0.0", "-0.0", "-0.0"]
+      "value": ["0.0", "0.0", "0.0", "10.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "0.0", "12.0", "12.0", "0.0", "-0.0", "-0.0"]
     },
     {
       "key": "doubleValue_400_digits",
@@ -24,5 +29,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d65a8c162b949e1b1b14264e1074b55ba09f19aed22588f674b645eef2e30e06"
+  "source_sha256": "88d7c08b119a6cec9063fd56f80aad0b9b4c90b33ba11b856e73802aeb65a9b8"
 }
