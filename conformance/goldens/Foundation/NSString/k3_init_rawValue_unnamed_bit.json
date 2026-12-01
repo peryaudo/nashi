@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/k3_init_rawValue_unnamed_bit",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 1048576
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "009abd8e93604f5cc4a065f30fe78ca024da01736dc25b45239ede819d2cbbbc"
+}

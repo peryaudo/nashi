@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSString/m10_class_literal_long",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 40
+    },
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "as_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nsstring",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17bd36be5870c997767f31535db9d55552c0399435bcfed71f52aa837897d845"
+}

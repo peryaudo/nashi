@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c12_hash_long_quarter_change",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7496dec2340250a3119449ce2dd21d47c7d7daf7217b8bbaa396f5aaecf114e9"
+}
