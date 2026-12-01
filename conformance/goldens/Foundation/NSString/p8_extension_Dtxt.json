@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/p8_extension_Dtxt",
+  "records": [
+    {
+      "key": "appendingPathExtension",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "value": "a..txt"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3945339aa25779f5d539d145b264c18be61ca99c6eee739ea439e6f4e29d7dfa"
+}

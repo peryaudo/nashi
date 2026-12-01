@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m2_append_empty",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 98, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b866bae6a76aee21b143d2f55823df9ff77b9eb5c8a13203abc9bfb0b1986e0"
+}

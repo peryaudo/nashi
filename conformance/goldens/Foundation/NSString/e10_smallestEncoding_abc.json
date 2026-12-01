@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/e10_smallestEncoding_abc",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "is_one_of_eleven",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea9551c6d3a28545095538a20104bf661f46c16157be1882985489a66b0cbe16"
+}

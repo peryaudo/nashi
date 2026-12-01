@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/e7_canBeConverted_empty_ascii",
+  "records": [
+    {
+      "key": "canBeConverted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals_data_not_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70b336b35ac8e84a86f50bcae7b783e2769cb63c6552c34c811b3791ab00c3d4"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t1_appending_plain",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [97, 98, 99, 100, 101, 102]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "414dbac4be2054078086ec8d5f4b8ce72dc467bc7193bb3fa8250026c0d1aa80"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t6_trim_all",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95dbef0230ccfe6c3635145ae7cd9ede4a46f4e25555edf5d5cb0f22a70acc40"
+}

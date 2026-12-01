@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/e5_chinese_latin1_h",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97a91ed3a0ae89541cf570d3b00749416e5e7ff91be7abc7a5a3d42146a9d017"
+}

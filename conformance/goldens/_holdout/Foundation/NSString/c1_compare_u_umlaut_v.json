@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c1_compare_u_umlaut_v",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9be49e8629cf79f6ea6488270905444f174c44691805448494e413306e92e6a5"
+}

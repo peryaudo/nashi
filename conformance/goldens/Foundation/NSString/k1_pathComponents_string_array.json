@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/k1_pathComponents_string_array",
+  "records": [
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "tmp", "a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9542cadd83111d872f1ecb717562be82aaa120d063783d5846f4f909db658530"
+}

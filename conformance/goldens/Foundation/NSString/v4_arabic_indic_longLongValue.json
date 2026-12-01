@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v4_arabic_indic_longLongValue",
+  "records": [
+    {
+      "key": "longLongValue",
+      "kind": "value",
+      "value": "12"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67d50c5a6ba24d0bfa74287fd05eb50a65829228fc118d7347e0b3c5fd2d8437"
+}

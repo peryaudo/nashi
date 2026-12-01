@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/b10_debugDescription_h_quote_tab",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [113, 34, 114, 10, 115]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83fa6be6e70f2a6725b8a8784fc05c84450576ea483384ad6815afb8db3d3bd4"
+}

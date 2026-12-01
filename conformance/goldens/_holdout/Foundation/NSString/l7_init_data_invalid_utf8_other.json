@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/l7_init_data_invalid_utf8_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a4599686babfbbba17528179fc9730009b2a056c16c874e981570bf5510e06d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/l1_length_bridge_rocket",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "141dfd2844c24d215eb1dae2115faba7ae904b0a2343e4fde39f07c14b36802b"
+}

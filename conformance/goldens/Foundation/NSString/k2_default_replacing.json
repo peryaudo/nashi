@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/k2_default_replacing",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": "bonona"
+    },
+    {
+      "key": "empty_options",
+      "kind": "value",
+      "value": "bonona"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54d691c85f00f37a6515a6fbe252145e08f416e9db59ba22f48e730143962cf6"
+}

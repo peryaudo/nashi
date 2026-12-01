@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/t4_components_decomposed_separator",
+  "records": [
+    {
+      "key": "pieces",
+      "kind": "value",
+      "value": [
+        [120],
+        [121]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea450b6a61a4f15f6ff4fa69d360490f9e4556a0eebd653c0eef68fc484c55c5"
+}

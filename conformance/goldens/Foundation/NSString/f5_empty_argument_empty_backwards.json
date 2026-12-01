@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f5_empty_argument_empty_backwards",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [true, "NSNotFound", 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a17533befcf89b8b10988e15b2ae90dc924d7b5b2c8a94e6bad75f481994cbb7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x6_compare_mutable",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51cdca86c630dbeea4b9ecf7e3de7a01c428a2bd0f1f606ab50ed2f312f279c4"
+}

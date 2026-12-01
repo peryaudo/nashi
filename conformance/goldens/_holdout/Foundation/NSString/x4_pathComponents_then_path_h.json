@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x4_pathComponents_then_path_h",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/var/tmp/x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69b2cac7b8218dc866f4f654576c4aec153962077564c33f4affe73b7ff6e7ea"
+}

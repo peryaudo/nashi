@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_mutable_conforms_nssecurecoding",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "addea8af2e9932e3a2795b22a0886d95d2947d5fe01fd431fb0261fd202f6564"
+}

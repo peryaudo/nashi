@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/e2_utf8_e_acute",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "bytes": [195, 169],
+        "nil": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d2da88b0fb66fc598d16a7d85c616993462bde810212e9fcd495ce9410a69e6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c5_numeric_thirty_digits",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27950621ac74cd1a2d538c0c57c468d4fc78606f1ad5406d12c0aac8869dfab7"
+}

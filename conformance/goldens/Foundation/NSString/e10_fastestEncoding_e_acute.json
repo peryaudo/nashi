@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/e10_fastestEncoding_e_acute",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "is_one_of_eleven",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e146d949e8ae3e1f06dc8382cb0e506fb1facfdc3521bb14b5558465e96fd37"
+}

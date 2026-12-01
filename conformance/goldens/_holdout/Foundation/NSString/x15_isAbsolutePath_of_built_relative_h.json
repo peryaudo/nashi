@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x15_isAbsolutePath_of_built_relative_h",
+  "records": [
+    {
+      "key": "isAbsolutePath",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26e58e5d3135686af495d44a048c2bd72092ceadae6cb9f88ef7932d41444269"
+}

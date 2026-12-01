@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/t5_set_empty_set",
+  "records": [
+    {
+      "key": "pieces",
+      "kind": "value",
+      "value": [
+        [97, 32, 98]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47ef355dd7257da049e4ae16752dccd6de84fffcbfe689f2242e302ccef3bece"
+}

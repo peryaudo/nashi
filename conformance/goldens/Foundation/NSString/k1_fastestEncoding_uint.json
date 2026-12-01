@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/k1_fastestEncoding_uint",
+  "records": [
+    {
+      "key": "is_uint",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c4d868b3a4cb1b9b6f204d94832850795be19427fd0a73d7f1c911f97d4f4b2"
+}

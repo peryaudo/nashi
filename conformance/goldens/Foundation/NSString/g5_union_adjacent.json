@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/g5_union_adjacent",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c4b0f20decff1ebdf2c98fd9393e32a48bc4df9a04f56c99642abc23afc08d5"
+}

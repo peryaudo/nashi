@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/l5_init_utf8String_truncated",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77e7e20876ad137fb0ad65cc96a218bc529ef90cd665427bae069fe5069a7a30"
+}

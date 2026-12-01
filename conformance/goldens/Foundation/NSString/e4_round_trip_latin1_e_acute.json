@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSString/e4_round_trip_latin1_e_acute",
+  "records": [
+    {
+      "key": "data_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [233]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f664ed95f655ad1cf749f6e34856558f41c485992aaf5703af2ccd1a0a3adbc"
+}

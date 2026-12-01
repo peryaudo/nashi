@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p5_pathExtension_SaDbSc",
+  "records": [
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15c2d63b59c8fa27e6ba77c733819480f69db7e5cfcf24caff54f8b92fc255e2"
+}

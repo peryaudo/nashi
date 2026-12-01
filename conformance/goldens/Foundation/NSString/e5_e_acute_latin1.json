@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/e5_e_acute_latin1",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "bytes": [233],
+        "nil": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c803f9e6fbce1bdd68d4b68e2dc477386b1f65b486c8fd40a5b7f8b64202ebeb"
+}

@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSString/e4_round_trip_macroman_u_umlaut_h",
+  "records": [
+    {
+      "key": "data_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [252]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e88c565c8a63a1645da1b3451cef39fc0a4494853b5fd5e074d45be3feb095a7"
+}

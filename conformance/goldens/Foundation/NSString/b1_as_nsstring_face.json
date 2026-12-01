@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/b1_as_nsstring_face",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [55357, 56832]
+    },
+    {
+      "key": "equal_utf16",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4d900a4d6c1b0e7e1a509f62ac801d97b72df55cf75cf07f30658e961a1c4ec"
+}

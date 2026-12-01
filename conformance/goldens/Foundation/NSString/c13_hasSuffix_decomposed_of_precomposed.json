@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c13_hasSuffix_decomposed_of_precomposed",
+  "records": [
+    {
+      "key": "hasSuffix",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23db6cb30f0ab705e8e238433430144d5d05b785ee82eec16f1dc2ccde5e8a99"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c5_numeric_sign",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8451fc89b08f43413b039310183d8595ca7e48a8b6283ef70f62339156f66737"
+}

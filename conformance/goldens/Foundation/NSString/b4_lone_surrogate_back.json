@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/b4_lone_surrogate_back",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 55357, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd4fb403046a69d82d93650a0388238a3f6c6ddaf61b0f1f00db804422dbf1e2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v4_octal_integerValue",
+  "records": [
+    {
+      "key": "integerValue",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3eb1e984db8b9633e52cca83c000ca0b87439e0c0043ea934fe5d6682c8bd465"
+}

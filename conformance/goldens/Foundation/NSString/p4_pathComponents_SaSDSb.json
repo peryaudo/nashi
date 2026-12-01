@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p4_pathComponents_SaSDSb",
+  "records": [
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "a", ".", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f791dbae90e97c45c6eda1937b390b1c23daf4248abcbbc651c482ff1593a01b"
+}

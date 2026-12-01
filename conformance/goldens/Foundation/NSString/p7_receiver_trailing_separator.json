@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p7_receiver_trailing_separator",
+  "records": [
+    {
+      "key": "appendingPathComponent",
+      "kind": "value",
+      "value": "a/x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1ce9b4ed531279ee9a95cc99b01ac71360464d390293396b1afb6821cabc936"
+}

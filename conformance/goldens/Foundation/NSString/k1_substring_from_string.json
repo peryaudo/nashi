@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/k1_substring_from_string",
+  "records": [
+    {
+      "key": "substring",
+      "kind": "value",
+      "value": "bc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "407372bba3654379034383ec0d164b4f1c6d81f14e0e3bb1c6b4adb2b81611da"
+}

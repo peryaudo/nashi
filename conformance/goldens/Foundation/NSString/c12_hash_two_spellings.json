@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c12_hash_two_spellings",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2394ab7276a1bbe9b13d3e405128aefea927fd245e824b4fe032b5f27b761a29"
+}

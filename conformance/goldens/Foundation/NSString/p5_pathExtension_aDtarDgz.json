@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p5_pathExtension_aDtarDgz",
+  "records": [
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": "gz"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "175ade38e0366091de50e9d5955c80fd634a360f46c6d0560a8e69eb8d8069a3"
+}

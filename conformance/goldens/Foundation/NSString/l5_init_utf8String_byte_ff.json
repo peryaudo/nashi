@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/l5_init_utf8String_byte_ff",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e185853951e5793c6e4793fd9b75a78f43670c45aa1774fa9d0854a24d1d29ce"
+}

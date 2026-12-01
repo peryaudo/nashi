@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/e3_utf32le_rocket_h",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "bytes": [128, 246, 1, 0],
+        "nil": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71474fac327508126184ca0433cef9e1d6402f425b44729479ae26e7f38b9359"
+}

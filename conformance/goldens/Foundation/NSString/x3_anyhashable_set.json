@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x3_anyhashable_set",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b52684084f4fff0b410f85b06455619dc32b0186b412b9d5d3e43b8e151643c3"
+}

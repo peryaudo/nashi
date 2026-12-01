@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/l1_length_bridge_flag",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2651ada714085e94bedc3892fb182c9a5d9df1a74c7b47a032e11387064ec14d"
+}

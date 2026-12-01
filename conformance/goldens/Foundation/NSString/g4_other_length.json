@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/g4_other_length",
+  "records": [
+    {
+      "key": "NSEqualRanges",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "operator",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c574d29705abf40e817136582c0e65362e7054fe7268d40ab2ad9294501aea6e"
+}

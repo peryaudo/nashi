@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f8_anchored_backwards",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 10, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a32babaca1f7b147879e200ea2d79d040fb3332b8c93ffb27bc77a8f7813af4"
+}

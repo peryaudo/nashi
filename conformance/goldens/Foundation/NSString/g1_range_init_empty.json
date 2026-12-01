@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/g1_range_init_empty",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9204f5def7714d01e431da20a989c87177d77b0b192c5fbc03c2e26a24665809"
+}

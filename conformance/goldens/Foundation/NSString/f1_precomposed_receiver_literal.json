@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f1_precomposed_receiver_literal",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [true, "NSNotFound", 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d44d9be881f4f4294b03768453320ea364daae4b47c67125a74ae4bc8662f342"
+}

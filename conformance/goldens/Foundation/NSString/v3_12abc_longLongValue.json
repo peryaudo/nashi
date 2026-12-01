@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v3_12abc_longLongValue",
+  "records": [
+    {
+      "key": "longLongValue",
+      "kind": "value",
+      "value": "12"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56b76bf7e682d71c0b865f40a48ce8379bcef96557b66af08ceedd9fe520791c"
+}

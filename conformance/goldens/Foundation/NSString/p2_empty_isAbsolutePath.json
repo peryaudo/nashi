@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p2_empty_isAbsolutePath",
+  "records": [
+    {
+      "key": "isAbsolutePath",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d7eafce01f749adbffc743eb5bf7f383ff38088e1bb293b19312009eebdd582"
+}

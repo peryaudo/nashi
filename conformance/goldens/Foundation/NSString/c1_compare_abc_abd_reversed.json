@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c1_compare_abc_abd_reversed",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8e8fc7798003699016f53f0fb5b1a13cd445e760c65fa2877f0cce79416be37"
+}

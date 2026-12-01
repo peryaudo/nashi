@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/g5_union_empty_apart",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0426fa3f91542f284372899b86be68e90cc33e9b999fd403ef4b033409c62557"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t6_trim_spaces",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [97, 98, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dee3d100be80f0c940c96074d2ce7a2fcecc82fe8c7ba2a74b8e871dde1a8eda"
+}

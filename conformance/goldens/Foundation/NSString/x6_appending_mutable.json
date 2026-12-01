@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x6_appending_mutable",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "wxy"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "feef5cd37c32e5f5baf8a02b1639b3032bf9f687b9eb5fbaa86df9355796115c"
+}

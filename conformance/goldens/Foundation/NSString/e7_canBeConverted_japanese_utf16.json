@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/e7_canBeConverted_japanese_utf16",
+  "records": [
+    {
+      "key": "canBeConverted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals_data_not_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16ee2994cd15eb9c1d56995e8259f149cbd948841291b1f5acda71e3c3326490"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p11_pathExtension_decomposed",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [116, 120, 116]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a74fa0e85334d19bfb99ad68025df18ccff6f18e669d7634c8a84aabb6e07ca0"
+}

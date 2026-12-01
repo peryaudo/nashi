@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f6_case_insensitive_sharp_s",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 4, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06f9735d3f66f2edfaabcfe59a91d938948dd3d61cd76b9955c7b8322287cbff"
+}

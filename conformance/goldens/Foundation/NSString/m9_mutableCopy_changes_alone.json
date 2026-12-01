@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/m9_mutableCopy_changes_alone",
+  "records": [
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": [120, 121, 122, 33]
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": [120, 121, 122]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "921942cd093ff874141873d06c27ddf08fee795551b61c6ff8e3571d1a60870a"
+}

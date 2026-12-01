@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c13_hasSuffix_case",
+  "records": [
+    {
+      "key": "hasSuffix",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cca744f052b5eac4f20de658d63c253a1a86e2cbb8a1487c41fcda57c36fe803"
+}

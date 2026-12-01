@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c4_case_insensitive_final_sigma",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f76f9abf23df41623e3915bbb5002c29510a549d365110d08e8f0252c0dc020"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p7_component_dotdot",
+  "records": [
+    {
+      "key": "appendingPathComponent",
+      "kind": "value",
+      "value": "/tmp/.."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49b65a5d8487a84df945fa15b2b1009fc4859e1780d7190557936b5e33002a72"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t10_replacing_insert_start",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [88, 97, 98, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "384ad7baf492b60b4284f693f0a9cc4abe019146755f4a8674f2e3eada399e77"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v2_ideographic_space_7_doubleValue_h",
+  "records": [
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "7.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03d218a17a0e464a9ec4b9fa9516354f3b6d4e0972ce8843d60a551dfd28a1af"
+}

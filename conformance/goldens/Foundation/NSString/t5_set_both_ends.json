@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/NSString/t5_set_both_ends",
+  "records": [
+    {
+      "key": "pieces",
+      "kind": "value",
+      "value": [
+        [],
+        [97],
+        []
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7f174fef596991a208ccca69dec1f1be3bd9a301b0e9b0a28f41ecb6c888e43"
+}

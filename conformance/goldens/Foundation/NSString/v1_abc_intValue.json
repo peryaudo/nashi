@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v1_abc_intValue",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1be52bd04d99d6da108f66be69dcaee55e75733f37f4ec1649410c3fd18c7579"
+}

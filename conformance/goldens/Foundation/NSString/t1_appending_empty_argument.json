@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t1_appending_empty_argument",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [97, 98, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96c029ffa1f3da9ac0c3144b7c481927c47b37f125cbb34613d7aba935092a2f"
+}

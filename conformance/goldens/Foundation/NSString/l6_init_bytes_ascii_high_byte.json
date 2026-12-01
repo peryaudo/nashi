@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/l6_init_bytes_ascii_high_byte",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [97, 233, 98]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d064dc12753331b2f3d13496b7059c00fc3a441e8597cef5f7ab9323959138d2"
+}

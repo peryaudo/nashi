@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x16_canBeConverted_smallestEncoding_abc",
+  "records": [
+    {
+      "key": "canBeConverted",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53a0fb3fc4a1ce608aeb789c5ded7b6ecdf71908db136ac138d5e82dc852a148"
+}

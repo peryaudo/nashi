@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m1_init_capacity_4_append_100",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 100
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edba525837750f680bd4e1872c7d71f8b949f3f3eee3a12a033642bbd450f621"
+}

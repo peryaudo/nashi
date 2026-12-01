@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c1_compare_xyz_xyzw",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acce1617049ceed4450bbf6826c13678102406c29ef97e9ff5bb0adab63406db"
+}

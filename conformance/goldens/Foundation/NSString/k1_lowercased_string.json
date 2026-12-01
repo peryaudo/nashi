@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/k1_lowercased_string",
+  "records": [
+    {
+      "key": "lowercased",
+      "kind": "value",
+      "value": "abc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d194a345604c9a77e59d8c2df6fb231b4afc18c357a1e43ec89e306bc719fa1f"
+}

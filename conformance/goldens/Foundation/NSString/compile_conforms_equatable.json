@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_conforms_equatable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fc003ba5a7a33c48314f5600452a3862750e2ee47ed349634d44bdf93d9f5c9"
+}

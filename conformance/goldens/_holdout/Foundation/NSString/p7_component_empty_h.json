@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p7_component_empty_h",
+  "records": [
+    {
+      "key": "appendingPathComponent",
+      "kind": "value",
+      "value": "/var"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef7d255a2c4d9084882b12af879360326c8bb5e8c26361f7830d5d47463ec9bc"
+}

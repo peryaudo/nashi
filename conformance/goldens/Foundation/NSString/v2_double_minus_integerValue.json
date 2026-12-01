@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v2_double_minus_integerValue",
+  "records": [
+    {
+      "key": "integerValue",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1172d5d69b710165e5f0403bc7e02c5ab02b6d61d4d65dc59c87bc41281cfb46"
+}

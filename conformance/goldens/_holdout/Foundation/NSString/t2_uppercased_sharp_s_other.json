@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t2_uppercased_sharp_s_other",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [70, 85, 83, 83]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f70814268ef7b4a53f66d317cc917168e24ce7989079460c2b323e43e3dfea93"
+}

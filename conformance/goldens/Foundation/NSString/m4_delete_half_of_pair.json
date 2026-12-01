@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m4_delete_half_of_pair",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 56832, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20b845545a551c1d1868dada7ad87e33d1e2ab9fec76b1c26c91f7d1789ad1cb"
+}

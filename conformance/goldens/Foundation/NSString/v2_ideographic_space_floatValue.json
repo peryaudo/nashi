@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v2_ideographic_space_floatValue",
+  "records": [
+    {
+      "key": "floatValue",
+      "kind": "value",
+      "value": "5.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53b9293cd4e2865da56bbfa2b2fad059be7b389acccf5380d2f7524849d655bb"
+}

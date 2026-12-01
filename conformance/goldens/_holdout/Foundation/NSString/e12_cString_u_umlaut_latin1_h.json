@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/e12_cString_u_umlaut_latin1_h",
+  "records": [
+    {
+      "key": "cString",
+      "kind": "value",
+      "value": {
+        "bytes": [252],
+        "nil": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fddd2fe710213337e659792929f91141be45d6fe0ba77fe9e535651a2e7eeac"
+}

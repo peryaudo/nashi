@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/g7_debugDescription_notfound_0",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "{NSNotFound, 0}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6161e72899d1cd88049bd4da09a4ae997e75820be2712c305d5a06bd75fd392a"
+}

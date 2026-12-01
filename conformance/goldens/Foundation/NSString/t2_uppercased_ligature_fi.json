@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t2_uppercased_ligature_fi",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [70, 73]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0cd89fe35b36153ab930b74fe6f1e0f119a61e16366d5b47493a946c9ccbb40"
+}

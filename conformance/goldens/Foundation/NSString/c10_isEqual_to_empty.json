@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c10_isEqual_to_empty",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "802bcd53a338bc3f0f8cec68ff6fe9b6c325679c786424de6134007cac74cd84"
+}

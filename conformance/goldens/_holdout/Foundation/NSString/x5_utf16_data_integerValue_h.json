@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/x5_utf16_data_integerValue_h",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "integerValue",
+      "kind": "value",
+      "value": 317
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c0635d3460bb989dd653e46e900d3c4eed32a8e868f8e8e98a8d12daf2ba3e2"
+}

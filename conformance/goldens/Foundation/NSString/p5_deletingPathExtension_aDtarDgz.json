@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p5_deletingPathExtension_aDtarDgz",
+  "records": [
+    {
+      "key": "deletingPathExtension",
+      "kind": "value",
+      "value": "a.tar"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7852c0e5ee26c8b865af68462095ece07ad0632d024a4afd87cbecd5b79a814a"
+}

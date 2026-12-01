@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v2_carriage_return_doubleValue",
+  "records": [
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "0.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94ed336430961041cb9e81226567f322f071c5007c3e63654ef31a1e2a3fccbe"
+}

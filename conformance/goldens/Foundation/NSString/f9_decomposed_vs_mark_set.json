@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f9_decomposed_vs_mark_set",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06555760803a07f55fb2aff811ee63c2feb46d0302f481e7491d6ca7fe161833"
+}

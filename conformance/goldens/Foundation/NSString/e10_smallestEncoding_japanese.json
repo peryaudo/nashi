@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/e10_smallestEncoding_japanese",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "is_one_of_eleven",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "705a269a38c0f312911b576f97be29b71d5fedd54ea70e939c008d0b9c8a3bf0"
+}

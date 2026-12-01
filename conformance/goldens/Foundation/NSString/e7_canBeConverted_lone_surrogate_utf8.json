@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/e7_canBeConverted_lone_surrogate_utf8",
+  "records": [
+    {
+      "key": "canBeConverted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals_data_not_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "094a39866f4fcbc9e72db69f6b1b89197eca4985c6b7e0da50593efe9cdfc933"
+}

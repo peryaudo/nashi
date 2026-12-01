@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c6_forced_lower_upper_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e47dc72c232e97dee6914e7424ff8b6587dee677ee26906e6b034b5796898edf"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c11_operator_case",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "508b5fef5f1148ba01199ed0b043559b1a60d7295d1bb0587e857fa1a75e258a"
+}

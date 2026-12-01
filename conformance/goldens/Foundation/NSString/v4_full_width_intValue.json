@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v4_full_width_intValue",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": 12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b88f54ea7c3eaedba137fec79e2fc1f1e9039dd2bb567f6c1146d05dc65bd4b8"
+}

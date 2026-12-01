@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f3_anchored_backwards_not_at_end",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [true, "NSNotFound", 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b2c097f510fdf89d2cf1ff2c751efb0f0f33e1648abda4f2991dec346021b34"
+}

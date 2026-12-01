@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t3_capitalized_hyphen_other",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [87, 101, 108, 108, 45, 75, 110, 111, 119, 110]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92ac46194099866b77b39ef40ac6cffc1e7877f01a172ec56f7aa7a65ec94685"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/b6_mutable_snapshot",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abc"
+    },
+    {
+      "key": "object",
+      "kind": "value",
+      "value": [97, 98, 99, 120]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a362985d07d6c53c5a281afcafbcbe7980910edff73b7a8ae110798c51d7189a"
+}

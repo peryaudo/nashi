@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p5_deletingPathExtension_aD",
+  "records": [
+    {
+      "key": "deletingPathExtension",
+      "kind": "value",
+      "value": "a."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03d18068dfea3aa89506f3a0fa0a42fd127681937adeefd2e5654f59f3f85fa1"
+}

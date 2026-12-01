@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/e6_lossy_utf8_lone_surrogate",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "610a8081cdee67245cb6119a47c8fed933b33bf23f2438b58b33bea3253b2a83"
+}

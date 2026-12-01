@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/b5_identity_string",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab2e8772e385133e5b7558dc88407ceb977c09869d984c7d3b55312501f3aaff"
+}

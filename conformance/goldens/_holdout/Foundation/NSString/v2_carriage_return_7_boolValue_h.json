@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v2_carriage_return_7_boolValue_h",
+  "records": [
+    {
+      "key": "boolValue",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74e198c4954ad67875d6883f7b4f84b2adacfaa122149bf6f48771f91ce47541"
+}

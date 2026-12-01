@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/b2_to_string_u_umlaut_h",
+  "records": [
+    {
+      "key": "cast",
+      "kind": "value",
+      "value": [252]
+    },
+    {
+      "key": "init",
+      "kind": "value",
+      "value": [252]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7ddb1e98419c8064111760ae5273f769087e1922513d3d11c1f792bcdda7718"
+}

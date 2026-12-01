@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/b7_nsstring_anyobject_to_string",
+  "records": [
+    {
+      "key": "succeeds",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [119, 111, 114, 108, 100]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1db106e55939af16d36907819cdf453bd480acb7a7e8854954f199e38d2e9d6f"
+}

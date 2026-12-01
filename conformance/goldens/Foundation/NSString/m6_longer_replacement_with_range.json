@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/m6_longer_replacement_with_range",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 43, 43, 43, 98, 43, 43, 43, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f774a5db144c9b9f27bfe3fd1e663db649a4b95523baede33363855043226f9e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f8_first_of_set_other",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 4, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abdd7984eba70ad53cdf4c55fbe5115790973e0916e4b0b0d850406908b41afc"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c3_compare_ohm_no_options",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f1243cccc744372ee2ebea9fb0d4b8425b8c4a10b309bed677c52fed666a57d"
+}

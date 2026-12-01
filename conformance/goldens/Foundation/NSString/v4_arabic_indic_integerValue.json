@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v4_arabic_indic_integerValue",
+  "records": [
+    {
+      "key": "integerValue",
+      "kind": "value",
+      "value": 12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2420c00a54071d3c029464c983a39df8f97f90a335faaa498663738c110ca6b1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p2_empty_pathComponents",
+  "records": [
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5295cad6fcae67f5760f231f4a1a51ac50cca51393af8ae9f2cb983d8c136e1a"
+}

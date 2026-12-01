@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c11_isEqual_nil",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77f579ffe8c4740e10c91e9faab206647da1e0099057638406cb5b775e34c5b9"
+}

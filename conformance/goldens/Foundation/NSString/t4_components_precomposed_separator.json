@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/t4_components_precomposed_separator",
+  "records": [
+    {
+      "key": "pieces",
+      "kind": "value",
+      "value": [
+        [120],
+        [121]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f1271ef5fb2bad26fb82b9ee17bd3a7556132996bbeeeea4b0b92637da45558"
+}

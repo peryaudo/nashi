@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_range_conforms_sendable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "243d3486b20429f55ca9fb8a18b12c7ed8e85df3cc2f91ae4d0993e1af13d6b6"
+}

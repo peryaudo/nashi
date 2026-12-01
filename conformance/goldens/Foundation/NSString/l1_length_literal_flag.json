@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/l1_length_literal_flag",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53813b1fa441067d239c9c315f8cd039041338f042a1a64f0946b8286cb91418"
+}

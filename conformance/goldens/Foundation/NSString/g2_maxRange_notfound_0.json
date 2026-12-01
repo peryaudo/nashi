@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/g2_maxRange_notfound_0",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": "9223372036854775807"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f24bc026dda823ce9093c4729ac543f2866ef876629b5f71803ea7c19c795a0"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/b2_to_string_face",
+  "records": [
+    {
+      "key": "cast",
+      "kind": "value",
+      "value": [55357, 56832]
+    },
+    {
+      "key": "init",
+      "kind": "value",
+      "value": [55357, 56832]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2e810a3d9ba3941bae4e395d74da3638c5f4eaaa93fb657a9c502c5ef064626"
+}

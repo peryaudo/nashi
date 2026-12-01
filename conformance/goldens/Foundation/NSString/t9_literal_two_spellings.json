@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t9_literal_two_spellings",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [99, 97, 102, 233]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a589b54f2f56da5e015b09a078d298e5716a2cfe0ec9134eb84bb881f0b99670"
+}

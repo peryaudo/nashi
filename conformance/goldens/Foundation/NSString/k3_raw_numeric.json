@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/k3_raw_numeric",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "init_rawValue_round_trip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1fdb2ff01286db7c96ac85775bba4dd11a10ef6cd74c4a908137e85cce35777"
+}

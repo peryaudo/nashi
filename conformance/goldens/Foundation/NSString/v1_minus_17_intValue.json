@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v1_minus_17_intValue",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": -17
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a97f3365f0ec5b85446c364bbc85c1a56713c19146430885c50d12c5cec4c21"
+}

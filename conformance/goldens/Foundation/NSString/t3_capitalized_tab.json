@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t3_capitalized_tab",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [79, 110, 101, 9, 84, 119, 111]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2d364e0c6c2d5abaee3c891329046a8bd2b679239c38d7661d560c09d8e9972"
+}

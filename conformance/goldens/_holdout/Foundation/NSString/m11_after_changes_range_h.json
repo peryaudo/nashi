@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m11_after_changes_range_h",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 2, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0bf3b30581064babe7f58199d13153d3d2d1eafb532392068d9e7d2bb20eaa1"
+}

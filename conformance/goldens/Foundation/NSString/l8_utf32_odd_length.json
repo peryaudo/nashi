@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/l8_utf32_odd_length",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [104]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ee485c5a291604b6d2637bbe6fac49d00f7bfd70f59b4102d836734eddf9e79"
+}

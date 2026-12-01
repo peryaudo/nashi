@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/m10_class_init_string_h",
+  "records": [
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "as_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nsstring",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f127393f25cf4fe9a6fd235e4a1bdb08bcadd073739bf3c6a3db16822c7014b8"
+}

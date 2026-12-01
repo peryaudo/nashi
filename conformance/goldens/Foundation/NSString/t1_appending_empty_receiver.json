@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t1_appending_empty_receiver",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [97, 98, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea5c8b9f058556f21741bc9dfb905b1a893281225d585e177dced0a956a0ce07"
+}

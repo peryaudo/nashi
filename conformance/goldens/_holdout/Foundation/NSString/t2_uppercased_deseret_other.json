@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t2_uppercased_deseret_other",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [55297, 56327]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed9fd9123bc0e272c28979145316fd518dc41231950ff02303b87ed40c710224"
+}

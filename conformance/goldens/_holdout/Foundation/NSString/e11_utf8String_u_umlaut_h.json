@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/e11_utf8String_u_umlaut_h",
+  "records": [
+    {
+      "key": "utf8String",
+      "kind": "value",
+      "value": {
+        "bytes": [195, 188],
+        "nil": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2fd86bd6cbf7f812c1749d208b2b18462049e27bfe2da2f355a647e64d40192"
+}

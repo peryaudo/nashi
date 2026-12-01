@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/e12_cString_e_acute_ascii",
+  "records": [
+    {
+      "key": "cString",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56fb8e21ecd790c272cb945539728bce46135ab73f8408aa5470cd4f19efd538"
+}

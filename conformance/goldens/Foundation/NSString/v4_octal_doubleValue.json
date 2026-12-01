@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v4_octal_doubleValue",
+  "records": [
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "0.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba4ebf1e677c449ae5b6f35a83153e837e0ee175a7008c5c113e0bd2dd3fe848"
+}

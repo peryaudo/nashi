@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/g1_range_init_vs_make_h",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": [9, 2, 9, 2]
+    },
+    {
+      "key": "NSEqualRanges",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "operator",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d283dc20572231b8f52e55022733c464c4c03eadc2d20c67c565230965f943ef"
+}

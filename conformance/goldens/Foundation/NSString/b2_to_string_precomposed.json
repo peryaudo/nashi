@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/b2_to_string_precomposed",
+  "records": [
+    {
+      "key": "cast",
+      "kind": "value",
+      "value": [233]
+    },
+    {
+      "key": "init",
+      "kind": "value",
+      "value": [233]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13709148e5d89a9d02d395cf206dbb9030ace5269ff6c39f4d2d238741651c50"
+}

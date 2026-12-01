@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/e3_utf32_face",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "bytes": [255, 254, 0, 0, 0, 246, 1, 0],
+        "nil": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32162337d8408d9bc648bb1b72a3f1984b9f7598a72da2780d2870c19a58c902"
+}

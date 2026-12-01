@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m5_replace_insert_start",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [88, 97, 98, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "767aefdded6ef9f9777d49087163b72919cc85164891866b34eeab036b1cf86e"
+}

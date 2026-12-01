@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/p8_extension_tSx",
+  "records": [
+    {
+      "key": "appendingPathExtension",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12e19525607542905497daf6a8df142cb6058eb671c6cbf0678aa0420e33271e"
+}

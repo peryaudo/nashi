@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/e6_lossy_ascii_face",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "bytes": [63],
+        "nil": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b55df8e36898b7beec003d9b0b87238ac340eaca31f413e74e5672dd954744a2"
+}

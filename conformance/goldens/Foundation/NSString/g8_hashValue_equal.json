@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/g8_hashValue_equal",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8721e0c7dec902e09627ca2503b88de41c022bb7f1bf03fcd6dea257fb653a5"
+}

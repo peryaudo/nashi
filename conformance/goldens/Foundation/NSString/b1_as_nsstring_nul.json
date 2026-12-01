@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/b1_as_nsstring_nul",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 0, 98]
+    },
+    {
+      "key": "equal_utf16",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c72509b6efce03bf4a2108d5f89e639927054703faadcbaf2c49c29e5bcc7d6"
+}

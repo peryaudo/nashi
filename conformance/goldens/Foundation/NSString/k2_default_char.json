@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/k2_default_char",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": [false, 2, 1]
+    },
+    {
+      "key": "empty_options",
+      "kind": "value",
+      "value": [false, 2, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc77b3fcf3058c4b5b9b2a10828bfe68e3d2171f0c30a4e923b5c7dd960d48e4"
+}

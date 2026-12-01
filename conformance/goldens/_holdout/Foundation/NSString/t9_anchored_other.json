@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t9_anchored_other",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [119, 119, 119, 113]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fa22c57a28d9e29fe004cf929a2a13609dadfb70ef2a9164d6aff2379c47999"
+}

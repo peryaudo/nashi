@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/x4_components_then_path",
+  "records": [
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": ["", "usr", "local", "bin"]
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "usr/local/bin"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84170da296a3a357dcc3205dc5c3699b13624bac3dd31d8e4a6de6ea7b56bfed"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/q2_skin_tone",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7b08c60bc0de656522a723740d9be0db61584ff20c03235285970e099cc0f98"
+}

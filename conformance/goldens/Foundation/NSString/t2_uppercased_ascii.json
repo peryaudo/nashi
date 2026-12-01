@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t2_uppercased_ascii",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [72, 69, 76, 76, 79, 32, 87, 79, 82, 76, 68]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1376b1418cc537e56a61a018e28654898e226055e1fdf4ed913c83344d3fd7f"
+}

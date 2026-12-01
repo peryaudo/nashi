@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/l6_init_bytes_truncated_utf8",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d4b60b6ff4fe142f9f7b542523caa1dec350a77d59f51ccd68034c2080dc95b"
+}

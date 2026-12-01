@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/g5_union_overlap",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d5d145630135568bd94bb18930272e935663c2206d54bb17219dcbbbe08199e"
+}

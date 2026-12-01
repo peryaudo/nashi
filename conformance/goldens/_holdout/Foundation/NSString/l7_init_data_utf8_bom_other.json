@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/l7_init_data_utf8_bom_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [122, 122]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05c8bad2d0e6c8af769c7c1364252d45d9d2cf317384c9a49c488b08706047b9"
+}

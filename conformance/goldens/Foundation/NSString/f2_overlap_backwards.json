@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f2_overlap_backwards",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 2, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fbab7431a4e2e54efa33b75b01643e196dcebf99338abe01782e9fd585f5fad"
+}

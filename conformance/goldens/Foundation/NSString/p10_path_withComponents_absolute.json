@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p10_path_withComponents_absolute",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/tmp/a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c8aeb6ffd5db83df4390210a9d2ae3fc46e1684e44b51f5335228cd68e05d1a"
+}

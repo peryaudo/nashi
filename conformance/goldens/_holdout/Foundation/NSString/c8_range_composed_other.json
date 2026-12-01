@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c8_range_composed_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f6617678974c8344c3ca3f978ed5093aaf5b71a60f11ed94aac0075eb047dad"
+}

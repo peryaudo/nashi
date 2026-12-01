@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/q2_family_other",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4144e124af314f1c0af2c42eb56fab9b5bef96b71afff780df262c30b893daca"
+}

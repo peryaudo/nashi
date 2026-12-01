@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c5_numeric_full_width",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d8d9649f48945644bd590dd08fc4adb8d18882e02756cbd51af50528c694959"
+}

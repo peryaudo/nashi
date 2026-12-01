@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/x10_capitalized_of_uppercased_h",
+  "records": [
+    {
+      "key": "capitalized",
+      "kind": "value",
+      "value": "Good Night Moon"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4cd31fb272961fa6e0c7f39f5aa99e2abc8d31b5cca23337592b2e113ff04dcd"
+}

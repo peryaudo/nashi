@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/b10_string_reflecting_h_xyz",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [120, 121, 122]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a88c8dc339cfd764b7c83cc0ca93c8030dd3807d8588abb687a94a66c1b5e45d"
+}

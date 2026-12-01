@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f8_empty_set",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [true, "NSNotFound", 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49a2fcd9b95e7afb40fea3125f0ff6828a7e2e54cf89fda2ac498bbd3eab9e8d"
+}

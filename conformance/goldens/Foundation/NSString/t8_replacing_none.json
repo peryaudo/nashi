@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t8_replacing_none",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [97, 98, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b44c064e16508b9d107ec6649519790018ac847e13d4f76169d09874a2f0f7ff"
+}

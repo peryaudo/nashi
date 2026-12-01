@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/l5_init_utf8String_overlong_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43e6c6d2d7f3c713c4a3539e6378c283ffe8714f436b470185e9ed1b99ea07c7"
+}

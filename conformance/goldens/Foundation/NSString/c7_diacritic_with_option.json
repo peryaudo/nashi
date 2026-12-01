@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c7_diacritic_with_option",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b90414b933c6b3e417b8b90cf42db002464005ad1c1185c91e9473edf03e160a"
+}

@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/NSString/t4_components_at_end",
+  "records": [
+    {
+      "key": "pieces",
+      "kind": "value",
+      "value": [
+        [97],
+        [98],
+        []
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fe87febbb10662eab4f5ddc0a636c3e695d6f59404df0a0822dd313d1ee6bfa"
+}

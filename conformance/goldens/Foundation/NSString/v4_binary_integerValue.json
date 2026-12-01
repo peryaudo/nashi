@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v4_binary_integerValue",
+  "records": [
+    {
+      "key": "integerValue",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fbb3d972e68299736761cc88f6bc111cda80a2aa8c573323ddf8f5aa74ed2ed"
+}

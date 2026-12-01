@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/g4_two_empty_h",
+  "records": [
+    {
+      "key": "NSEqualRanges",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "operator",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a165e43de85aaab85be3d901ca5c7a33e6e5da326c3bacd572d9d5ce7c3fcd0d"
+}

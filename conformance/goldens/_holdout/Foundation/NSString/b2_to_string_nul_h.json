@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/b2_to_string_nul_h",
+  "records": [
+    {
+      "key": "cast",
+      "kind": "value",
+      "value": [0, 120, 121]
+    },
+    {
+      "key": "init",
+      "kind": "value",
+      "value": [0, 120, 121]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "871cf81c0f280cbe5d2e6fd76db413764f89d7da50fa74c8b0f82f555a84ab30"
+}

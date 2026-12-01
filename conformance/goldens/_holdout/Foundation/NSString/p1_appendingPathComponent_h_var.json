@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p1_appendingPathComponent_h_var",
+  "records": [
+    {
+      "key": "appendingPathComponent",
+      "kind": "value",
+      "value": "/var/x.png"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b634dc3e0c8874623f2d00c65edbf4185645cc985635058f033ed7fb33e30536"
+}

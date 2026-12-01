@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x13_union_symmetric",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13de1479448e63b65c7256fe9f39544fffb5defa8c9b2e775bfaae65eb4ada4b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/k5_cluster_literal",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [101, 769]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1be7609640ac683d45a98ec9c714f76131be3e12225e84cd377e6fe60bbbdc6e"
+}

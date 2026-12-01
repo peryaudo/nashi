@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v2_ideographic_space_intValue",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b18b4c1360308059c899de3edcc6a6c7d477104ca161e738cab196173364d2b"
+}

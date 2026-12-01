@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/g10_decode_short_throws",
+  "records": [
+    {
+      "key": "throws",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "769549624b27fb2adf9faeeca49fcc55b4d063d737beda91e2a2e66e9a8955fe"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/l3_getCharacters_whole",
+  "records": [
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [97, 98, 99, 100, 101, 102, 43981, 43981]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f02f5c18bd2a4a072dc8edcae926536f4db0006a04ca4359230a3445f27111fc"
+}

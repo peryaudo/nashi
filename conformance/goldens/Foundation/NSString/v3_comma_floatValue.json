@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v3_comma_floatValue",
+  "records": [
+    {
+      "key": "floatValue",
+      "kind": "value",
+      "value": "1.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6ff0edd64e4c719c0b4ed692cb52e2eff9bcc0f18e249cd3736b047544d6f99"
+}

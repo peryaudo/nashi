@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/q2_four_regional_indicators",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f4a0c55c57e1763ea8a5dfa65ecd68dbd0f84214f40748d46b902095da5b921"
+}

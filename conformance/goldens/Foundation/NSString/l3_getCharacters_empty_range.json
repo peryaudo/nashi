@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/l3_getCharacters_empty_range",
+  "records": [
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [43981, 43981, 43981, 43981, 43981, 43981, 43981, 43981]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d921c97a3dd61cbb942c88fa0061a8d07eff6f6b4306727e8dd83f572ad31018"
+}

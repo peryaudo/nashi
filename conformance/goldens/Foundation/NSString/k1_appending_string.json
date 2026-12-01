@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/k1_appending_string",
+  "records": [
+    {
+      "key": "appending",
+      "kind": "value",
+      "value": "abcd"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdd2c2ac6b615291c4e8f6d6b7436bca788619e2a236f9c4492f2a25b619bb0a"
+}

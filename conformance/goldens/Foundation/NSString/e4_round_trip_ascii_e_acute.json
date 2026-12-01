@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/e4_round_trip_ascii_e_acute",
+  "records": [
+    {
+      "key": "data_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68e7367be368753e10f1db784367f1090429ec958eacac7069b4ad19d7229e5e"
+}

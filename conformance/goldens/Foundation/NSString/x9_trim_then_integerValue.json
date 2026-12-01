@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x9_trim_then_integerValue",
+  "records": [
+    {
+      "key": "integerValue",
+      "kind": "value",
+      "value": 42
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18b4ae14d5839abd40dcf62905ca886754a00fcbe061cf16bee2ac7ead6b05bf"
+}

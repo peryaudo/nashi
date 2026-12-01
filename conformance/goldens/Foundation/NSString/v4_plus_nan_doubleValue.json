@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v4_plus_nan_doubleValue",
+  "records": [
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "0.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9b411839c5dc262b4b3e7f2e673d6764b87f6c3ba10b757a48e01dabbe23332"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/e7_canBeConverted_chinese_latin1_h",
+  "records": [
+    {
+      "key": "canBeConverted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equals_data_not_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa2db45643320a685cebf166421f117eab073967e0b56ad98412275adb9065ea"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x1_substring_from_max",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab00ee153c2c1eb6d13a29f519971830a3cfb286b1ce2b74af402702a23d8410"
+}

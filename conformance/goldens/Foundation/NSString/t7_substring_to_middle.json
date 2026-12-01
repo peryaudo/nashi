@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t7_substring_to_middle",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [97, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a09688c9b21380383af1881e29908cfb496d9d6e65c37c55e5a3014bd773d921"
+}

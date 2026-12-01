@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p9_deletingLastPathComponent_h_tilde_x",
+  "records": [
+    {
+      "key": "deletingLastPathComponent",
+      "kind": "value",
+      "value": "~"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d2da1f00e74fc209440910c2a64c61cf09d264109528d4ca53cc2d711c23b99"
+}

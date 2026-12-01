@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/NSString/t4_components_adjacent",
+  "records": [
+    {
+      "key": "pieces",
+      "kind": "value",
+      "value": [
+        [97],
+        [],
+        [98]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f875e0ae4d013197544aa7e21663b40d338ed1bd37ba9269d2af41b11950a569"
+}

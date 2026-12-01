@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x11_extension_then_pathExtension_tmp_a_b",
+  "records": [
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": "txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "038517e69414e8d110c698fb263ad8fdfeb21bec48541aa396fea11b6782f85f"
+}

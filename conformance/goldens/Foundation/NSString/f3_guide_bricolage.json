@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f3_guide_bricolage",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 6, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc6590781d007bf131be89e6af00b537259bd7fe989d78bfd77d8ac39dab2838"
+}

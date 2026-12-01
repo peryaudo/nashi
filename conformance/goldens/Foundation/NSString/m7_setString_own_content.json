@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m7_setString_own_content",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 98, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c948d9a3a42483e14b0cbce39a792fcf130a05da99ee2e3860edc0b337f2b287"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/k5_string_literal",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 98, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91fe332c2180a04dc891714c17540bdb753c53f9501bc2bf2b2fdc0303d02630"
+}

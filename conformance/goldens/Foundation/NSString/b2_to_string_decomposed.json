@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/b2_to_string_decomposed",
+  "records": [
+    {
+      "key": "cast",
+      "kind": "value",
+      "value": [101, 769]
+    },
+    {
+      "key": "init",
+      "kind": "value",
+      "value": [101, 769]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70ea69828d2bedc0d8b84cb216ec44ee633869becc00442933ca22906a7fc4dd"
+}

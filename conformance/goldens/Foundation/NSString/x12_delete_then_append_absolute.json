@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/x12_delete_then_append_absolute",
+  "records": [
+    {
+      "key": "back",
+      "kind": "value",
+      "value": "/a/b"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b58ad96e147d1f5b2c307c94177d5244c72d84b97b701b66947473b930b7829"
+}

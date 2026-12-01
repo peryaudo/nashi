@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c3_compare_u_umlaut_no_options",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37841243e48dc252a9e6266a246cbc19daff1bc8f126e217520ba6b5abbfe568"
+}

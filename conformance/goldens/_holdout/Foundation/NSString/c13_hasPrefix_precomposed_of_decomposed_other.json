@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c13_hasPrefix_precomposed_of_decomposed_other",
+  "records": [
+    {
+      "key": "hasPrefix",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1428dd09dbef75610cce1c9521b5ecdd2a15530fd2d4660ae9820b39d1b8e3ed"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/m9_init_string_nsstring_copies_h",
+  "records": [
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": [104, 101, 108, 108, 111]
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": [120]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05979094366fb89c2ed5f7ce32ce102d679daefc377f9b7721dcc1b88540d13c"
+}

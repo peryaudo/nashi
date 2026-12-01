@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v7_bool_Tango_h",
+  "records": [
+    {
+      "key": "boolValue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8e796391fb0bcf01db23d918f2b8fae9c7802c8c75e6416a64fa3e5346f2a20"
+}

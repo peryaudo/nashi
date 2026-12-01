@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m5_replace_middle",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 98, 88, 89, 101, 102]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e13cb048f96c381909bb71f06c5157efe69675948901522d003e96828526faf"
+}

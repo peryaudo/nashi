@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/b9_string_init_mutable_after_append",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "abc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "facd9bdd51151128494759be7411ef12fd53ccba618b4c463d3bfb4a842eba67"
+}

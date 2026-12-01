@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/c9_caseInsensitiveCompare_a_B",
+  "records": [
+    {
+      "key": "caseInsensitiveCompare",
+      "kind": "value",
+      "value": "ascending"
+    },
+    {
+      "key": "compare_options",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20572701c649171326999c538f070fb36f54f07afd93d1c34c399cf22686631d"
+}

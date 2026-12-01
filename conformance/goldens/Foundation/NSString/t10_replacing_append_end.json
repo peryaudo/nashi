@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t10_replacing_append_end",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [97, 98, 99, 88]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9422f49475100f1a3c8f52e11eb82defe4fea64ebe1bea894e047d67a05ff182"
+}

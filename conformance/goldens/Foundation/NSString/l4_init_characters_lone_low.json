@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/l4_init_characters_lone_low",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 56832, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a364905cab9fdf65f243dfdbcc8ce2ecdfa802d495b5d9048e188cd4ed01bb2"
+}

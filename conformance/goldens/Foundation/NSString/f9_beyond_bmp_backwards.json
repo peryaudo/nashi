@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f9_beyond_bmp_backwards",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5326afb3d804efdeec93c22999593e7bd7041f675b23e65780a170c3a7c1f36b"
+}

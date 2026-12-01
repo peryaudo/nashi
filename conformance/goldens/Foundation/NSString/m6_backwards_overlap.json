@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/m6_backwards_overlap",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c143bf38ce9d34a01432df575e1388628398eb43dddf7227fd4ccb593ea6f8a0"
+}

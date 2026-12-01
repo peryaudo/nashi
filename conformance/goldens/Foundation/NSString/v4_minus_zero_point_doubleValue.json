@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v4_minus_zero_point_doubleValue",
+  "records": [
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "-0.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39b65dee1bacf5c7552796acd51658c492ac276a0ea3f15a214f7d99a53de706"
+}

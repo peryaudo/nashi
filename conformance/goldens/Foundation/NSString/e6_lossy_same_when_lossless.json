@@ -1,0 +1,24 @@
+{
+  "probe": "Foundation/NSString/e6_lossy_same_when_lossless",
+  "records": [
+    {
+      "key": "lossless",
+      "kind": "value",
+      "value": {
+        "bytes": [97, 98, 99],
+        "nil": false
+      }
+    },
+    {
+      "key": "lossy",
+      "kind": "value",
+      "value": {
+        "bytes": [97, 98, 99],
+        "nil": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d292802714858f66a8e3175d445a3451bab0380cfae1dbc325f8c9b064afac1"
+}

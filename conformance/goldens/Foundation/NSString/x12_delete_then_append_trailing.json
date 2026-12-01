@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/x12_delete_then_append_trailing",
+  "records": [
+    {
+      "key": "back",
+      "kind": "value",
+      "value": "/a/b"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f7ee14425bc5b5670a3f2a1a2118e974dcddcd12478fef962a950ec7a12f07d"
+}

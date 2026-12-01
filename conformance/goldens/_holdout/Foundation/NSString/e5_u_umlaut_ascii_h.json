@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/e5_u_umlaut_ascii_h",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "969e6e3944c5cc8650615ca27412b2873eda4f9425ecd913398f6bba4aa162e3"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/k3_raw_backwards",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "init_rawValue_round_trip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c622ac6d348c99fecbce96ed2ecb00e0316d171aef2ba4beb91daf3fc2bebc3"
+}

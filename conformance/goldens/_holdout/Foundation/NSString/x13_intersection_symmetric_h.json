@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x13_intersection_symmetric_h",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b1ca43ff757772f7da6b86a25b423a0755f421a211755d1e3cf374d8074e4b6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x3_anyhashable_nsstring_h",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5222eff535ade9cd7e10227693144df8cf0a5dcb2ceb59f5597885edcb30a6c5"
+}

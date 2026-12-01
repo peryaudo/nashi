@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/l4_init_characters_length_zero",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e41f986415e4d1e80110c37973eeab3775f08c55fdaf34170bcca2a4b043fbae"
+}

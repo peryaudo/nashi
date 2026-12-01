@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/l4_init_characters_reversed_pair_other",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [56320, 56319]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd0e380c10a75c707f505d76a207c13836cd030be800d3c98cc6791f530c78e5"
+}

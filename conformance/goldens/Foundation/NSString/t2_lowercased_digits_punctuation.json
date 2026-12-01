@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t2_lowercased_digits_punctuation",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [49, 50, 51, 32, 33, 63, 45]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd52648492343654a0a4816dcad3f5652805e96efa72662a56f25e7e6e40e703"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/b1_as_nsstring_decomposed",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [101, 769]
+    },
+    {
+      "key": "equal_utf16",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55fdfa4dc30a2d4fe4abcd8823a0e9ae13be59ea500dd9e6babb6e08caaf6f1a"
+}

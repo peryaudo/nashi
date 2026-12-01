@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/l2_character_at_nul",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 0, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba4ff16fa8caf98d892f63266e591fbf37fcd64d861589e14b1186c8e1dcb495"
+}

@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/l9_init_cString_ascii_high",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [97, 233]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e303c8913264150538f6bca002b01d4972671f03793f71f5df82142341aeaa23"
+}

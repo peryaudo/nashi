@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_pathComponents",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ea036d4d2adb7f513f876a9c53b8569cf9d4ec9a7ae5a847f45750394f64135"
+}

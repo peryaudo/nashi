@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m8_two_references_h",
+  "records": [
+    {
+      "key": "through_first",
+      "kind": "value",
+      "value": [120, 121, 122, 122]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a27468269dbd06818b38840e07acd779696014c4574cbe92fe787d724c7ddb63"
+}

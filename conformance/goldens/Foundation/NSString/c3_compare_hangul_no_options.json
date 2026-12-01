@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c3_compare_hangul_no_options",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "405cd2d6123dffd1dc2f0b68c30813bdca0b6431c0edfffc38bfe27e50b6e12e"
+}

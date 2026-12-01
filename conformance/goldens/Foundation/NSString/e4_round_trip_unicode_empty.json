@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSString/e4_round_trip_unicode_empty",
+  "records": [
+    {
+      "key": "data_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": []
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec61015ec9c16a498512f70b2cf7ec5f9280ee440615b826ffeaa0cac750063b"
+}

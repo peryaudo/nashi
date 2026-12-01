@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c4_case_insensitive_hello_HeLLo",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03440f12d1d55856d3ce6a00f9e16c04da6b94f13427862e06bf4bf3459e856e"
+}

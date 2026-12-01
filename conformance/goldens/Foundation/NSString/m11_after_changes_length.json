@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m11_after_changes_length",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": [11, 11]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6cdab92246ea05403d34daae81bc3f8701c97fba104bb239c6ff7f2e75692f6"
+}

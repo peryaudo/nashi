@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/b10_debugDescription_abc",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [97, 98, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5173f53ccf10da5463571c343531eb1531dbac4a779ef95cd40e9e69029e1869"
+}

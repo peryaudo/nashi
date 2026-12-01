@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p1_lastPathComponent_StmpS",
+  "records": [
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": "tmp"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eee701664b21c6df8bf450db479b3d7a6da4d039783ec2c35f87d4453997ba56"
+}

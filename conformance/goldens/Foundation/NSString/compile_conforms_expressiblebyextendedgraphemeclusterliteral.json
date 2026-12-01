@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_conforms_expressiblebyextendedgraphemeclusterliteral",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e63aaed495a2605ebef743777acb8228e83634d829e8d9942c1c5923794ce23"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/k7_mutable_init_string",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 98, 99, 100]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77791a87da92c53993360b6fa78cefc967c77fdbebe9319cb145a6f447964d25"
+}

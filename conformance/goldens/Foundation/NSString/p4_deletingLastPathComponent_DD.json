@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p4_deletingLastPathComponent_DD",
+  "records": [
+    {
+      "key": "deletingLastPathComponent",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0dd07e95e0e0640161e25469678787337f147a048d3e995c374b15f19f330ad7"
+}

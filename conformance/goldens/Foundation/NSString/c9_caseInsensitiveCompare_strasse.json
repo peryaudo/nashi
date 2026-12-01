@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/c9_caseInsensitiveCompare_strasse",
+  "records": [
+    {
+      "key": "caseInsensitiveCompare",
+      "kind": "value",
+      "value": "same"
+    },
+    {
+      "key": "compare_options",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea331897308033c98514383a4b613362bfa9d9ede9082b0e17ea8a08f57d6ae2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m9_copy_keeps_content_h",
+  "records": [
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": [104, 101, 108, 108, 111]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d62320ccc6a426adde566d199b0422c38f372a93665e04a24f1aead0ed1ef6bb"
+}

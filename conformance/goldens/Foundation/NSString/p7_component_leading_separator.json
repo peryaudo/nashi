@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p7_component_leading_separator",
+  "records": [
+    {
+      "key": "appendingPathComponent",
+      "kind": "value",
+      "value": "/tmp/x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b03d1e4c8a2a399662d4ad6d1eccfe41788f26ef9a0fcaf467d6467943a42dfc"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_substring_to",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e4a918f0fe1ba3ee2b0cc867823e5a5e2e96256757fc491690897df37c1517c"
+}

@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/e5_e_acute_ascii",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f154e7c1618deed56bab0f4cd953017b555dbeabd6c6429fffe5f3ecd083440a"
+}

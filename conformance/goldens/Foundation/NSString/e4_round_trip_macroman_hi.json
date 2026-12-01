@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSString/e4_round_trip_macroman_hi",
+  "records": [
+    {
+      "key": "data_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [104, 105]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa1b7a0b14b66d803e0c693d008c2be36edf8f6d065e6db6caec25ee731fbd3b"
+}

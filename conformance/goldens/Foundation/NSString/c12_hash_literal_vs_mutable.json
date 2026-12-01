@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c12_hash_literal_vs_mutable",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4443756712f873e1d824df9110fa80a13f442d20d7208f7ca2b3f56b9e795d4"
+}

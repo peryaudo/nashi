@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/t4_components_overlap",
+  "records": [
+    {
+      "key": "pieces",
+      "kind": "value",
+      "value": [
+        [],
+        [97]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4000992297883ffe0c051c0fe4365ac1733b580e9062a6262f30c45cc83b6ef3"
+}

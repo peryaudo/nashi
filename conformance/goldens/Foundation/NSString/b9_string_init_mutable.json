@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/b9_string_init_mutable",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "abc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "537ec0a6df4c07379fd0ddc57a1469fa8d3036b13a5613326d8ac86986aaf369"
+}

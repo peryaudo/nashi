@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/k1_appendingPathExtension_optional_png",
+  "records": [
+    {
+      "key": "appendingPathExtension",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "value": "/tmp/b.png"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37b53d016d65b06bff8c5d45949bd5b66d45e2ae1430fbeed8d3ea036d763f1a"
+}

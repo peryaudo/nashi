@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_func_NSLocationInRange",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e5937cfca68cac8d9a0eb5e398f8720b5bb2ae72027206daa05805fac8d2e4a"
+}

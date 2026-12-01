@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/g6_intersection_apart",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4929c3c6cf314cda25ad4aa1f0de54891954eddd4ec296a7b726be47011205fe"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f9_decomposed_vs_precomposed_set_other",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [true, "NSNotFound", 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41c622f98646a5762d4c7a1b0f6f768cc01275bca4f34bcdde803524f55cd788"
+}

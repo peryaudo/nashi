@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/k3_raw_widthInsensitive",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 256
+    },
+    {
+      "key": "init_rawValue_round_trip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2f7e8c8f2ff4d195d7f6c4ee88d8ef66e116d9052abce272547f384d5a99e4f"
+}

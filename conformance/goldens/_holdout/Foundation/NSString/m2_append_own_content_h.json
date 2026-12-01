@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m2_append_own_content_h",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [120, 121, 120, 121]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c445460666114d44ba03755cd49fff33b5d2ac40ef9252830e00831110f97a81"
+}

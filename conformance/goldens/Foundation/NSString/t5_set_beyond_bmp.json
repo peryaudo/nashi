@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/t5_set_beyond_bmp",
+  "records": [
+    {
+      "key": "pieces",
+      "kind": "value",
+      "value": [
+        [97],
+        [98]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e83f6cdc3490e9a03f64e6444067f884fc4604c038b0132ccd6aad7caf56706"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/g8_dictionary_key",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a6d173d54fce0b6eb3a63a15731c8e7ecd6b90c064d70a4e32a10f0eeccfb07"
+}

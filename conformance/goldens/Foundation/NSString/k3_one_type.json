@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/k3_one_type",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bed410ecc04bb44e3dea39b1f43509f03bb280777741230f6b2b36134cbd11dd"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v2_tab_floatValue",
+  "records": [
+    {
+      "key": "floatValue",
+      "kind": "value",
+      "value": "5.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebba5bc51f76cf9b1def869efe94c7e3d57c91c575b1368658f77a9168737369"
+}

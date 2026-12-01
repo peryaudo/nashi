@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t9_crossing_range_end_other",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [120, 81, 120, 121, 122]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1ef741ab95c5280f37d1f783ec099c71ea94488f0c52e38d913c478d3019933"
+}

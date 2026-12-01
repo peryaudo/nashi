@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x1_substring_with_found",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "bc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "009c34e9776153c0631fc5b04355a09516c364f0d196721ae124ff97d288d665"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p1_lastPathComponent_h_var_log",
+  "records": [
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": "log"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66b9008b942f64a7ceef9b951076424615e8fc7376c3c0def8b60fac5f5fff4e"
+}

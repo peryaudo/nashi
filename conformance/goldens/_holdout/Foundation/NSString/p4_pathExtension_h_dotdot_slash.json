@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p4_pathExtension_h_dotdot_slash",
+  "records": [
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "871e385e4b4febcb0b4c9d39436ac03ed6bc59b39b88c2ff83dae71c0092bbb6"
+}

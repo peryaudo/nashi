@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_options_caseInsensitive",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b57eb7e1646c458dfca512082db4856a940c88d6f053929cb5e5d645de5dff33"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x6_mutable_dictionary_key_h",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49ef290f5b25418a38f75ef3dfb6288d44bd0373096edfd67601e0e5ae496735"
+}

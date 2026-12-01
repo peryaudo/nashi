@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p3_pathComponents_h_xS",
+  "records": [
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["x", "/"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b9b68f2a8503ae7301db842d25aac9c3dbf974cb839ecce83e61ffff8bdec22"
+}

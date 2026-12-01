@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c1_compare_Z_a_reversed",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97f21195173febb3ccec7a23584472859276244d3826ce0c19fe68301eeeb6e9"
+}

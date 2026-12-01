@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t7_substring_to_length",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [97, 98, 99, 100, 101, 102]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "575078475739471444a608a47c466b2bfb3a495a907759bdb75f75c82df786b5"
+}

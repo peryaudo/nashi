@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p1_pathExtension_StmpSscratchDDtiff",
+  "records": [
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": "tiff"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd0bee429d103b220db04735d7f1ecd1436b1943e4914379e18651e1ee51a347"
+}

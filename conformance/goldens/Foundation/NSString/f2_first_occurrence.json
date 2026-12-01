@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f2_first_occurrence",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "044dfde0b6b898b20a13133035c4f5ea88ebb310ccb0f8336e63d442ec3b1800"
+}

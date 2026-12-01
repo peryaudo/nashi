@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_hasSuffix",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa6b81c731e80b8498b5fc9a36ef35c5c159e1745b9a63121ea9f2baf0568bf7"
+}

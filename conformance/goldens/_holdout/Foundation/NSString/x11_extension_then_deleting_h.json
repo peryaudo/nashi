@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x11_extension_then_deleting_h",
+  "records": [
+    {
+      "key": "deletingPathExtension",
+      "kind": "value",
+      "value": "/var/q.r"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3620c080a0d5fac950b528ffacff221f2ef3940222aa3d0c36e58f2eb99e98a"
+}

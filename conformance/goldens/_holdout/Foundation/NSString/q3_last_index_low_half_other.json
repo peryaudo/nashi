@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/q3_last_index_low_half_other",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 2, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b95ff3311db61603635a3dc40982fb4bf1aa26593e74566768b81b8bfc2c296"
+}

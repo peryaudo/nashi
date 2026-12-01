@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x1_replacing_found",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "aXd"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25306fd052fb6d7cf630ed90176f9ddbaf1c4e464b2e79e4bad75b6816f325c1"
+}

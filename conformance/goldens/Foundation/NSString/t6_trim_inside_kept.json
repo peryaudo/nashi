@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t6_trim_inside_kept",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [97, 32, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f567919663faac89e7a5070cb468d4468eca066782f48e61eca169db0c1ef59"
+}

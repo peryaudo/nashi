@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m7_setString_empty",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8709f5f42de72996550b7cb5d54a4f63db29ca64d0f4ca48edbbc081d731f823"
+}

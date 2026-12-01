@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/b8_operator_two_spellings",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c69d3f68a9cf6dddf1dc28fc5f7cff7352bcfaeabaa7e5fce8e055a804d7ff3"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/k3_empty",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "equals_init_0",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99f2441406243c0b110b73071f3d542e3b6d4bf8f60aaff1bf135a2bcacf594d"
+}

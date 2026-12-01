@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/e10_smallestEncoding_u_umlaut_h",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "is_one_of_eleven",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddbb3a980a13795288833f215eb1d2e6d1bca377daefac20ee6770fbade40ab6"
+}

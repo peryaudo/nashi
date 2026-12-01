@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/g10_encode",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "[[3,4]]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b968c43191653b90c7df5bceaec939e4b07a494157045758c14e0526ba7cbd6b"
+}

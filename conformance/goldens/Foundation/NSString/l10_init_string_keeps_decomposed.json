@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/l10_init_string_keeps_decomposed",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [99, 97, 102, 101, 769]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a711fdd261bca41e10830981fcb54f82f0fc7071710b96164580168250b42087"
+}

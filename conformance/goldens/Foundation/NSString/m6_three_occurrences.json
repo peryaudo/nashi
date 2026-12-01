@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/m6_three_occurrences",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 43, 98, 43, 99, 43, 100]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e491517e00cb751beb9d9a94a11a1a29d1172a92b6c95fa0f243d2c529bcfb4"
+}

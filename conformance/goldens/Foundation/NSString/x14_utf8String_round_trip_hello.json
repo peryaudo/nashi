@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/x14_utf8String_round_trip_hello",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d7e04811e324290cfaafa2d0a8ddfe2172bbcf92a04994ac8a3252e4bb74bad"
+}

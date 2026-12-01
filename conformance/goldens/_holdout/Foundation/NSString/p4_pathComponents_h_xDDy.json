@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p4_pathComponents_h_xDDy",
+  "records": [
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["x", "..", "y"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0cad9436697cbc05b18d6e76b9856c00fc894c752d38dbcf26b70af06b74e9e"
+}

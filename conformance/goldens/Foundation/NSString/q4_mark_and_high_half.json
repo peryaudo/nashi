@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/q4_mark_and_high_half",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 1, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "def12368f5568acb4bce598ca30ffa4b0185f837adb3a5af0d4894ecd08a9322"
+}
