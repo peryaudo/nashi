@@ -24,11 +24,15 @@
    {
     "count": 1,
     "op": "request"
+   },
+   {
+    "op": "send",
+    "value": -2
    }
   ]
  },
  "differences": [
-  "case.value: expected 5 elements, got 6"
+  "case.value: expected 7 elements, got 8"
  ],
  "expected": {
   "kind": "value",
@@ -37,7 +41,9 @@
    "> send",
    "> send",
    "> request",
-   "value 6"
+   "value 6",
+   "> send",
+   "value -2"
   ]
  },
  "interpreter_sha256": "f37a2645f1e765578b55dcf1576217889c3412a722d49fe46d8510d83e0d986d",
@@ -50,7 +56,9 @@
     "> send",
     "> request",
     "value 6",
-    "value 14"
+    "> send",
+    "value 14",
+    "value -2"
    ]
   },
   "status": "ok"
