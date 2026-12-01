@@ -103,6 +103,10 @@
   "fails": 0,
   "moved": 0
  },
+ "Combine/fuzz-6": {
+  "fails": 0,
+  "moved": 0
+ },
  "Combine/fuzz-exclusions": {
   "fails": 0,
   "moved": 0
@@ -152,6 +156,10 @@
   "moved": 0
  },
  "Foundation/NSNumber": {
+  "fails": 0,
+  "moved": 0
+ },
+ "Foundation/NotificationCenter": {
   "fails": 0,
   "moved": 0
  },
