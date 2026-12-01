@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/x5_init_userInfo_count",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userInfo_count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f607fc07753bd71db6991ede74d4bb46cde7d089d47dfcea5721585ece8b0781"
+}

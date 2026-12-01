@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/x5_init_only",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7698179ec0c2023cba5dadd7174aa9f29d147b4178480c8511b6feac9a08a7e"
+}

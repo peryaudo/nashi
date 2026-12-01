@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSError/p6_description_key_int_stored",
+  "records": [
+    {
+      "key": "domain_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "userInfo_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": [5]
+    },
+    {
+      "key": "stored_is_string",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b47f45fe651005ca8bfd71ba717b5c04bd9eacd62609956c10c396816cc22c7"
+}

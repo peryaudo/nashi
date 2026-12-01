@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSError/p9_wrong_type_options_string_stored",
+  "records": [
+    {
+      "key": "domain_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "userInfo_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": ["Retry"]
+    },
+    {
+      "key": "stored_is_string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "486ca78f93ac3295cad0f3691849e6194381447d8092807cf8d9733167ef7fd9"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSError/p9_wrong_type_help_int_stored",
+  "records": [
+    {
+      "key": "domain_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "userInfo_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": [5]
+    },
+    {
+      "key": "stored_is_string",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "471259743bd8f9f0446876b040dd145fc1057844ea49898fd6a822324eeb3e2d"
+}
