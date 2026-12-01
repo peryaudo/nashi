@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NotificationCenter/b5_nsnotification_hash",
+  "records": [
+    {
+      "key": "itself",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "same_fields_no_userInfo",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "equal_userInfo",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "nil_empty",
+      "kind": "value",
+      "value": [false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2bddd4a328ae90bf37b92b9b6d3482f9a20d0162fc45a73a0129699d21b6d5d4"
+}

@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/NotificationCenter/v9_description",
+  "records": [
+    {
+      "key": "name_only",
+      "kind": "value",
+      "value": "name = n1, object = nil, userInfo = nil"
+    },
+    {
+      "key": "name_only_same_as_debug",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "object_int",
+      "kind": "value",
+      "value": "name = n1, object = Optional(7), userInfo = nil"
+    },
+    {
+      "key": "object_int_same_as_debug",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "object_string",
+      "kind": "value",
+      "value": "name = n1, object = Optional(\"s\"), userInfo = nil"
+    },
+    {
+      "key": "object_string_same_as_debug",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userInfo_one",
+      "kind": "value",
+      "value": "name = n1, object = nil, userInfo = Optional([AnyHashable(\"k\"): 1])"
+    },
+    {
+      "key": "userInfo_one_same_as_debug",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userInfo_empty",
+      "kind": "value",
+      "value": "name = n1, object = nil, userInfo = Optional([:])"
+    },
+    {
+      "key": "userInfo_empty_same_as_debug",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "all_three",
+      "kind": "value",
+      "value": "name = n1, object = Optional(7), userInfo = Optional([AnyHashable(\"k\"): 1])"
+    },
+    {
+      "key": "all_three_same_as_debug",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interpolated",
+      "kind": "value",
+      "value": "name = n1, object = nil, userInfo = nil"
+    },
+    {
+      "key": "reflecting",
+      "kind": "value",
+      "value": "name = n1, object = nil, userInfo = nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a654c390dc62a7661cc8d0d272c493a1fc2d66de4b070f16b795a19ec8f355b"
+}

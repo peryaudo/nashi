@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/r2_remove_foreign_token",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "removal_returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0afee8135376c07b27612b5fbb267dd84809c33b634510184893255ff3ddd0f1"
+}

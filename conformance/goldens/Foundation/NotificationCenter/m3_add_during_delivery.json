@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/m3_add_during_delivery",
+  "records": [
+    {
+      "key": "z_after_first_post",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "z_after_second_post",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "x_calls",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e507b39b2115efef551db32e6e601c34a14014b712f8ae322a8d8a77b3c10c1"
+}

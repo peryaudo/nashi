@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/compile_notification_conforms_referenceconvertible",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dac1bb0d815216b86be35e08715f3e6fe9c222657ce5d207bc938447aee7e8a3"
+}

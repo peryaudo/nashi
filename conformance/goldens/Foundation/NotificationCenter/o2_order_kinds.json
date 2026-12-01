@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/o2_order_kinds",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["nil-nil-1", "A-nil-1", "nil-o-1", "A-o-1", "nil-nil-2", "A-nil-2", "nil-o-2", "A-o-2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "280de781a72ab7a243b912823dab6f350bb4933e79447e2e5338a353527efc11"
+}

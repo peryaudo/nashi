@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/r7_one_token_other",
+  "records": [
+    {
+      "key": "calls_A_B_C_D",
+      "kind": "value",
+      "value": [0, 1, 1, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b451c02b9329d2e6655291a661c5a66c8f9a68cdb6bea3f64d4a09b9654eca5"
+}

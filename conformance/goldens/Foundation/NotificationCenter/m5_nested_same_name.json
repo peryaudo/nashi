@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/m5_nested_same_name",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["begin0", "begin1", "begin2", "end2", "end1", "end0"]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "407a4ef04720a12b8da019f07def9ecdc27027fd7bc39e8e80b8ca0b21fd2f7e"
+}

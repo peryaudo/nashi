@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/compile_notification_customMirror",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdc0b6d7453a9c3da2ba268469635a73c7dfb6573d5bcb6b5e085b58139e5b68"
+}

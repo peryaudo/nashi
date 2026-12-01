@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/m2_mutual_removal",
+  "records": [
+    {
+      "key": "blocks_called_first_post",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "blocks_called_second_post",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0460ec5bd29d6bc02c237d66d38316b4bd1ba92af4bb702a4d83928ebc3d1ee4"
+}

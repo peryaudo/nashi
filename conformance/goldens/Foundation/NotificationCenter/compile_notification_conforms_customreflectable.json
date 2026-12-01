@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/compile_notification_conforms_customreflectable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a14aeaa87ccb29820b21b05d0b34db5f1abfe909f80067b98e2e07e90b10a2f6"
+}

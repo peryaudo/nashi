@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/compile_center_post_name_object_userInfo",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "485940923fc85fa66e249e5ef861e2a3acbfc7f552421671d2e9c00733f3103f"
+}

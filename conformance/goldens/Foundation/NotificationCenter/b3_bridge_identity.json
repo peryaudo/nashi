@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NotificationCenter/b3_bridge_identity",
+  "records": [
+    {
+      "key": "value_bridged_twice_identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "object_round_trip_identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "received_bridges_to_posted_object",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28458647d8e3776acc9345cc4dbc09fc6dc6faffa37ab86536098baf7cda28b8"
+}

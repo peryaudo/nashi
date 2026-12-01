@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NotificationCenter/v2_copy_other",
+  "records": [
+    {
+      "key": "original_name",
+      "kind": "value",
+      "value": "probe.NotificationCenter.v2_copy_other.A"
+    },
+    {
+      "key": "original_userInfo_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "original_k",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "copy_name",
+      "kind": "value",
+      "value": "probe.NotificationCenter.v2_copy_other.B"
+    },
+    {
+      "key": "copy_userInfo_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "copy_k",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9ac42bf459174919b7120414753d16db574167b5257dd0243cfcc09a95c8142"
+}

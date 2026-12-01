@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NotificationCenter/p1_plain_other",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "probe.NotificationCenter.p1_plain_other.A"
+    },
+    {
+      "key": "object_identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userInfo_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "userInfo_k",
+      "kind": "value",
+      "value": "w"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69b64c4924838dd32801020d2d307a897d7a9ccf4b87a1e14326321f7325acb1"
+}

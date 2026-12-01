@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/k8_bridge_casts",
+  "records": [
+    {
+      "key": "to_value_name",
+      "kind": "value",
+      "value": "probe.NotificationCenter.k8_bridge_casts.A"
+    },
+    {
+      "key": "to_object_name",
+      "kind": "value",
+      "value": "probe.NotificationCenter.k8_bridge_casts.B"
+    },
+    {
+      "key": "reference_type_is_nsnotification",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "583669255166b4f8fd98b1eec75b7103fd241b0ac5960979e42192c02538b959"
+}

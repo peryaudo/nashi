@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/q1_main_queue",
+  "records": [
+    {
+      "key": "main_thread",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "called_when_post_returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "main_inside",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "517a39b7232b0a3f119052944cd4d93adda4c7517bb4fa08547d2943e9e40953"
+}

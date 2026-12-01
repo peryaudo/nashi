@@ -1,0 +1,64 @@
+{
+  "probe": "Foundation/NotificationCenter/b4_nsnotification_equality_other",
+  "records": [
+    {
+      "key": "itself",
+      "kind": "value",
+      "value": {
+        "eq": true,
+        "isEqual": true
+      }
+    },
+    {
+      "key": "same_fields_no_userInfo",
+      "kind": "value",
+      "value": {
+        "eq": true,
+        "isEqual": true
+      }
+    },
+    {
+      "key": "equal_userInfo",
+      "kind": "value",
+      "value": {
+        "eq": true,
+        "isEqual": true
+      }
+    },
+    {
+      "key": "different_names",
+      "kind": "value",
+      "value": {
+        "eq": false,
+        "isEqual": false
+      }
+    },
+    {
+      "key": "different_objects",
+      "kind": "value",
+      "value": {
+        "eq": false,
+        "isEqual": false
+      }
+    },
+    {
+      "key": "different_values",
+      "kind": "value",
+      "value": {
+        "eq": false,
+        "isEqual": false
+      }
+    },
+    {
+      "key": "nil_empty",
+      "kind": "value",
+      "value": {
+        "eq": false,
+        "isEqual": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b06da6010fdd80b161f134bb4c418d637b19dc389e8dea3a1f0e036e70e81b49"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/m4_nested_other_name",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["A-begin", "B", "A-end"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f66d0578582286b43b37e37d5876a0751309da857095bc762c7bb572efdb4ae6"
+}

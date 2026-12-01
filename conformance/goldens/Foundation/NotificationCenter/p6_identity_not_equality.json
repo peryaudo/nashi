@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/p6_identity_not_equality",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls_s1_s2_other",
+      "kind": "value",
+      "value": [1, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "879005fd5b14eee5beee435c197820512035e4c597e37c5b1928a18db0ac1806"
+}

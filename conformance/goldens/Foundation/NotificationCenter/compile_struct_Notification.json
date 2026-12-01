@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/compile_struct_Notification",
+  "records": [
+    {
+      "key": "isClass",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87cc2455a49298c2e95deb43b444e3167820c9871cbfe2ea8c348c80faf5e55b"
+}

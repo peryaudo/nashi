@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/m7_remove_self_and_repost",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07ab8e184e52fdc8ca982d7c7c392cf8a357b71c487657f30be95d51b54f3fb9"
+}

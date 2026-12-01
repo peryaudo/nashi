@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NotificationCenter/k4_name_alias",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": "probe.NotificationCenter.k4_name_alias.x"
+    },
+    {
+      "key": "through_ns_spelling",
+      "kind": "value",
+      "value": "probe.NotificationCenter.k4_name_alias.x"
+    },
+    {
+      "key": "through_alias_spelling",
+      "kind": "value",
+      "value": "probe.NotificationCenter.k4_name_alias.x"
+    },
+    {
+      "key": "same_type",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw_init_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56d931c4cdeefc32d808ddc0c85b0f08bd498f8c5c5fb9b503190db4df5b8e22"
+}

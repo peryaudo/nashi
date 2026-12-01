@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NotificationCenter/b8_nsnotification_fields",
+  "records": [
+    {
+      "key": "userInfo_nil_given_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userInfo_nil_given_empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "userInfo_count_given_empty",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "userInfo_count_given_one",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "struct_cast_back",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "struct_field",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "int_cast_back",
+      "kind": "value",
+      "value": 12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "600d601f5916fa98fdecf889f3be459adf21d0f0aef770fda7a6a6e85993dc9f"
+}

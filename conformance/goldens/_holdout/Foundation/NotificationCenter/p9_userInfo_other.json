@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/NotificationCenter/p9_userInfo_other",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "s_is_Int",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "s",
+      "kind": "value",
+      "value": 40
+    },
+    {
+      "key": "int_key_is_String",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "int_key",
+      "kind": "value",
+      "value": "deux"
+    },
+    {
+      "key": "p_is_Payload",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "p_field",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "a_is_Int_array",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1df754869950c9ffd65984011eb34f643860d1eb434f2d457fa59952f8fb7691"
+}

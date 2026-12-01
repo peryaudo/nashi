@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NotificationCenter/p12_keep_notification",
+  "records": [
+    {
+      "key": "inside_name",
+      "kind": "value",
+      "value": "probe.NotificationCenter.p12_keep_notification.A"
+    },
+    {
+      "key": "kept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept_name",
+      "kind": "value",
+      "value": "probe.NotificationCenter.p12_keep_notification.A"
+    },
+    {
+      "key": "kept_userInfo_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "kept_object_identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "549744ea2023a400601db37a9900a1b6bd99e2480765502d3099f3141213db52"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/l2_sender_released",
+  "records": [
+    {
+      "key": "sender_released",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls_new_object",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "calls_nil_object",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84876507e091df6d2920967c55ab06889eee719f6a266d97036b24619a08498a"
+}

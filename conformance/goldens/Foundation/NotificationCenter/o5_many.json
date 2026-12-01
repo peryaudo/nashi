@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NotificationCenter/o5_many",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 200
+    },
+    {
+      "key": "registration_order",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reverse_order",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 200
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24d7538a1a2585010ce203bb5332f9aa50f7b709d422f0bcb28f15c0733ebce2"
+}

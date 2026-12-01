@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/v3_equal_by_name_other",
+  "records": [
+    {
+      "key": "same_name",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "different_names",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "two_initializers",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95270330edcd81df285a0eb5c51fd0bee0b6c02ce512e19bb7e26559ecf6dce7"
+}

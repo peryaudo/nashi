@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/q4_remove_with_queue",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a18e535d49cbbb5307a307c70afa81c2ab662db5ee155fe5437b90ceea1c2303"
+}

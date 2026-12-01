@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/k7_discard_and_remove",
+  "records": [
+    {
+      "key": "bare_call_registered",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after_removeObserver",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after_removeObserver_name_object",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e93a1d6c8b9adb23ab74a51640234ba648145bd1fe853fd8927ce88de02621cb"
+}

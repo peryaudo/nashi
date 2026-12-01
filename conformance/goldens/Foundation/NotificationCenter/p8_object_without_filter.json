@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NotificationCenter/p8_object_without_filter",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "object_identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "struct_cast_back",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "struct_field",
+      "kind": "value",
+      "value": 42
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4881a5b1274f440634c83737e9134fd9224ca7124df031a4a86718f51e3b56f"
+}

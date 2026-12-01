@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/p13_changed_notification",
+  "records": [
+    {
+      "key": "after_one_post",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "after_two_posts",
+      "kind": "value",
+      "value": [0, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f54cf731183e1e69d71219064f0e4747f9959e3745913e7abf3cc978072ddf39"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/q3_queue_and_no_queue",
+  "records": [
+    {
+      "key": "direct_called_when_post_returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "direct_calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "queued_calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78c8a00faf26dc4520b5abf9234739d22d5f8dfa6695265181ae67a4314de865"
+}

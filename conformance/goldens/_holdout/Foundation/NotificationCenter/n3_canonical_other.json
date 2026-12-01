@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NotificationCenter/n3_canonical_other",
+  "records": [
+    {
+      "key": "names_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashes_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "post_other_form_calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "post_same_form_calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "004874bd4144c2c4b4a4c69cafac255ab203c3e798d581237c0113a80a95aa15"
+}

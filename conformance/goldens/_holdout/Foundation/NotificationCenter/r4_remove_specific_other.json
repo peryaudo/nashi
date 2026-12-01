@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NotificationCenter/r4_remove_specific_other",
+  "records": [
+    {
+      "key": "remove_B_o2",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "remove_B_nil",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "remove_nil_o2",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "remove_nil_nil",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "remove_A_o2",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "remove_B_o",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "remove_A_nil",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ab2768fff7574cda8cd72d4b13400c916bc5e3909a7ab3b778daf196b96aec6"
+}

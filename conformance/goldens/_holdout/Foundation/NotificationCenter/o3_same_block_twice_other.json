@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/o3_same_block_twice_other",
+  "records": [
+    {
+      "key": "tokens_identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls_both_registered",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "calls_after_removing_first",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c59cd974c0cde4f960525660440cb4208a4ff6c47ca70acdf242225c4aa89e2"
+}

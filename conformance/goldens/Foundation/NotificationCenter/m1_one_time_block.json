@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/m1_one_time_block",
+  "records": [
+    {
+      "key": "calls_after_each_post",
+      "kind": "value",
+      "value": [1, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01b2f6502d2f70128ef6e92f5a1c38116bb63711030ef7375587f4f7eed223a7"
+}

@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/NotificationCenter/v10_mirror",
+  "records": [
+    {
+      "key": "name_only_labels",
+      "kind": "value",
+      "value": ["name"]
+    },
+    {
+      "key": "name_only_style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.class)"
+    },
+    {
+      "key": "name_only_first_is_String",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name_only_first",
+      "kind": "value",
+      "value": "probe.NotificationCenter.v10_mirror.A"
+    },
+    {
+      "key": "object_labels",
+      "kind": "value",
+      "value": ["name", "object"]
+    },
+    {
+      "key": "object_style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.class)"
+    },
+    {
+      "key": "object_first_is_String",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "object_first",
+      "kind": "value",
+      "value": "probe.NotificationCenter.v10_mirror.A"
+    },
+    {
+      "key": "userInfo_labels",
+      "kind": "value",
+      "value": ["name", "userInfo"]
+    },
+    {
+      "key": "userInfo_style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.class)"
+    },
+    {
+      "key": "userInfo_first_is_String",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userInfo_first",
+      "kind": "value",
+      "value": "probe.NotificationCenter.v10_mirror.A"
+    },
+    {
+      "key": "both_labels",
+      "kind": "value",
+      "value": ["name", "object", "userInfo"]
+    },
+    {
+      "key": "both_style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.class)"
+    },
+    {
+      "key": "both_first_is_String",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "both_first",
+      "kind": "value",
+      "value": "probe.NotificationCenter.v10_mirror.A"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0efdb82fe4ecd8564bf83fcca904975c565211ccd2338e698f48dda07a87f3fa"
+}

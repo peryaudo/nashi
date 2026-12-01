@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NotificationCenter/r4_remove_specific_registration",
+  "records": [
+    {
+      "key": "remove_A_o",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "remove_A_nil",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "remove_nil_o",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "remove_nil_nil",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "remove_B_o",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "remove_A_o2",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "remove_B_nil",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48537eaec7b08df1ff22bcf94d12b9ac56d3c9a3ef0c09886d17e8cb6429e424"
+}

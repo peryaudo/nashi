@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NotificationCenter/r5_remove_from_wildcard_other",
+  "records": [
+    {
+      "key": "remove_B_nil",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "remove_nil_o2",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "remove_B_o2",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "remove_A_o2",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e6dd8a91a31e72bbed55df0ca61cc1db02541e5ddd7d72928f34850fffcca60"
+}

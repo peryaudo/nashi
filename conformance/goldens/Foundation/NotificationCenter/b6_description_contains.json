@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/b6_description_contains",
+  "records": [
+    {
+      "key": "plain_contains_name",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "with_userInfo_contains_name",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "with_userInfo_contains_key",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a0deea5aea5ea73ec2f27684f2cf4f2798979a027f7b09142479fca170dca89"
+}

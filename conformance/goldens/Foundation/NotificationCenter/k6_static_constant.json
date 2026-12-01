@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/k6_static_constant",
+  "records": [
+    {
+      "key": "after_post_name",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after_post_notification",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ba7cfae9288bf9a680d1b8e8d55e321872e227f41d9bece3356996989737529"
+}

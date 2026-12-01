@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NotificationCenter/b9_post_nsnotification",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "probe.NotificationCenter.b9_post_nsnotification.A"
+    },
+    {
+      "key": "object_identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userInfo_k",
+      "kind": "value",
+      "value": "v"
+    },
+    {
+      "key": "inits_same_name",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inits_same_object",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "inits_userInfo_nil",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de99e3132626bd27f7308de51226719bdf66f3acd50fd3e42eaf2dd96f1788ef"
+}
