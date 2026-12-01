@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/timeout_half_immediate_send_after_timeout",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["half #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "half #1 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "half #0 cancelled at now 1000", "half runs #1 by hand at now 1000", "half #1 cancelled at now 1000", "sink gets finished, scheduler calls 2", "half ran #1", "-- before: calls 2, stored 2, live 0, cancels 2, now 1000, now reads 2, tolerance reads 2", "-- after send: calls 2, stored 2, live 0, cancels 2, now 1000, now reads 2, tolerance reads 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "076107e5059d405c78a00598c0f2c499a8bf1e9d30c699c28929132d7abe3bbc"
+}

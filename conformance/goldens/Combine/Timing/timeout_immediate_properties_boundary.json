@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Timing/timeout_immediate_properties_boundary",
+  "records": [
+    {
+      "key": "zero interval magnitude",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "float interval magnitude",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "zero upstream is the subject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "float upstream is the subject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero options is nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "float customError is nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9545bd826af558a0c0c02010bcd7e125e0ce8c0a4d11b770824da262b0a1d66"
+}

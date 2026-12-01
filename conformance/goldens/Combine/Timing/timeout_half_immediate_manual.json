@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Timing/timeout_half_immediate_manual",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": "max 0"
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "-- subscribed: calls 0, stored 0, live 0, cancels 0, now 1000, now reads 0, tolerance reads 0", "up hands over 0", "half #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "down gets subscription", "up handed over 0", "-- handed over: calls 1, stored 1, live 1, cancels 0, now 1000, now reads 1, tolerance reads 1", "down requests unlimited", "half #1 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "half #0 cancelled at now 1000", "up subscription 0 request unlimited", "down request returned", "-- requested: calls 2, stored 2, live 1, cancels 1, now 1000, now reads 2, tolerance reads 2", "up sends 1", "half #1 cancelled at now 1000", "half #2 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "half #3 schedule options 3 at now 1000", "half runs #3 inside the call at now 1000", "down gets 1", "down returns max 0", "half ran #3", "up gets back max 0", "-- sent: calls 4, stored 3, live 1, cancels 2, now 1000, now reads 3, tolerance reads 3", "up sends finished", "half #2 cancelled at now 1000", "half #4 schedule options 3 at now 1000", "half runs #4 inside the call at now 1000", "down gets finished", "half ran #4", "up finish returned", "-- finished: calls 5, stored 3, live 0, cancels 3, now 1000, now reads 3, tolerance reads 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd53efec7de742966099603086ee5edea7d4f3249010dafb0e8392a0fc144a8c"
+}

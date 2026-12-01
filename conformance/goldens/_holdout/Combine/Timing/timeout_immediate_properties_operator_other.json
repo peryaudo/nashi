@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Timing/timeout_immediate_properties_operator_other",
+  "records": [
+    {
+      "key": "upstream is the subject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interval magnitude",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "options is nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "customError is nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scheduler minimumTolerance magnitude",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "scheduler schedule ran its action in the call",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "303dbf1c38eb1ab6b24eabf418dad98d959815c069cf3b9b965a87e1d3c4d06b"
+}

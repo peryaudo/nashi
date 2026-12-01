@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Timing/timeout_immediate_withheld_subscription",
+  "records": [
+    {
+      "key": "upstream subscribers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "downstream has a subscription",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["before", "up gets subscriber"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3872d6e27b8dc5297ab9ab9c689c40dc1f3481ba103cee8830b0937ec8dfc0c9"
+}

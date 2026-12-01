@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/timeout_half_immediate_finished_other",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["half #0 schedule after 2080 interval 80 tolerance 7 options 9 at now 2000", "half #1 schedule after 2080 interval 80 tolerance 7 options 9 at now 2000", "half #0 cancelled at now 2000", "-- after sink: calls 2, stored 2, live 1, cancels 1, now 2000, now reads 2, tolerance reads 2", "half #1 cancelled at now 2000", "half #2 schedule after 2080 interval 80 tolerance 7 options 9 at now 2000", "half #3 schedule options 9 at now 2000", "half runs #3 inside the call at now 2000", "sink gets 101, scheduler calls 4", "half ran #3", "-- after send: calls 4, stored 3, live 1, cancels 2, now 2000, now reads 3, tolerance reads 3", "half #2 cancelled at now 2000", "half #4 schedule options 9 at now 2000", "half runs #4 inside the call at now 2000", "sink gets finished, scheduler calls 5", "half ran #4", "-- after finished: calls 5, stored 3, live 0, cancels 3, now 2000, now reads 3, tolerance reads 3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4866c7b69fdb52c93889491bf6494e07d228dc9b083667103346c24964905c5b"
+}
