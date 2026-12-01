@@ -337,7 +337,8 @@ statement about Apple's behavior.
 - The qualified name of a type starts with the name of the module the probe was built into,
   which need not be the same on the two platforms. Record a default domain as a `Bool`, its
   equality with `String(reflecting: T.self)`, and as the text after the last `.` of the domain;
-  never the whole string.
+  never the whole string. Record a text that holds a default domain with that domain replaced
+  by the text after its last `.`.
 - An item that records what holds before the first bridging of a type (C11) is true once per
   process. Such a probe records the state before, does the cast, records the state after, and
   ends by setting the provider of its domain to `nil`; whether that restores the first state is
@@ -393,7 +394,8 @@ statement about Apple's behavior.
   default `nil` of [Eprov]) (R8 uses the answer).
 - K6. Whether `localizedDescription` is available on a value of a concrete Swift error type and
   on `any Error` alike (D35): read it from an enumeration value and from the same value held as
-  `any Error`; record both strings and whether they are equal.
+  `any Error`; record both strings, each with the bridged `domain` replaced by the text after
+  its last `.` (Means of observation), and whether the two full strings are equal.
 
 ### V: the values of the constants
 
@@ -455,7 +457,10 @@ no provider set for it.
   with `5`. (The codes are arbitrary integers; this memo does not claim what they denote, except
   that [Guide] lists 2 among the POSIX codes.) Record for each the `localizedDescription`,
   whether it contains the domain string, `localizedFailureReason`, `localizedRecoverySuggestion`,
-  and the count of `userInfo` before and after those reads.
+  and the count of `userInfo` before and after those reads. Whether a system domain supplies a
+  recovery suggestion at all: `NSCocoaErrorDomain` with the codes `257`, `513`, `642`, `3840`,
+  and `4865`, recording `localizedRecoverySuggestion` and the count of `userInfo` before and
+  after (`p11_cocoa_suggestion_text` and `_facts`).
 - P12. `underlyingErrors` (D11): with neither key (count); with only `NSUnderlyingErrorKey`;
   with only `NSMultipleUnderlyingErrorsKey` holding two errors; with both, where the single one
   has code 1 and the array holds codes 2 and 3: record the codes in the order returned, and
@@ -488,7 +493,8 @@ no provider set for it.
   `description` and `String(reflecting:)` equals `debugDescription`; and, in a probe of its own,
   the four texts.
 - Q3. `copy()` of a plain error (D21): `===` with the receiver, and `==`; its domain, code, and
-  `userInfo` keys.
+  `userInfo` keys, for an error without `userInfo` and for one with three keys
+  (`q3_copy_userInfo_keys`).
 - Q4. Errors as hashed values: two equal errors by Q1 inserted into a `Set<NSError>` (count),
   and `AnyHashable` of each compared; the same for two that differ in code.
 
@@ -554,7 +560,8 @@ Each item sets a provider for a domain of the probe's own and sets it to `nil` a
   bridged error of L3 (all four declared), read before any localized member and again after all
   of them. [Ovl] gives no key; the first sketch of [SE112] gives the four keys.
 - L5. `localizedDescription` of an error that gives none: (a) an enumeration that conforms to
-  `Error` only; (b) a `LocalizedError` whose `errorDescription` is `nil`. Record each text;
+  `Error` only; (b) a `LocalizedError` whose `errorDescription` is `nil`. Record each text
+  with the bridged `domain` replaced by the text after its last `.` (Means of observation);
   whether it contains the type's name (the text after the last `.` of the domain); whether it
   contains the code in decimal; and whether it equals the description of a plain `NSError`
   created with the bridged error's `domain` and `code` (created and read after the cast, so
@@ -722,7 +729,10 @@ Each item sets a provider for a domain of the probe's own and sets it to `nil` a
   `userInfo` hold, under `NSUnderlyingErrorKey`, two separately created errors that are equal,
   and two that differ in code; record `==` of the outer pair in each case.
 - X7. A Swift error bridged, stored in an `[NSError]`, and sorted or searched: `firstIndex(of:)`
-  with another cast of an equal value (B7 (a) through `Equatable` of the array).
+  with another cast of an equal value (B7 (a) through `Equatable` of the array). The cases carry
+  payloads and have one code (`p(1)`, `p(2)`, `p(3)`), so that equality by `Hashable` gives the
+  indexes 1 and 2 and equality by domain and code alone gives 0 for both; record also that the
+  codes are equal.
 
 ## Boundaries and interactions of each symbol
 
@@ -877,8 +887,9 @@ was removed.
   `a4_attempter_call`.
 - The default texts are in probes of their own beside the facts that do not depend on the
   language (Means of observation): `p5_default_description_text` and `_facts`,
-  `p7_failure_keys_text` and `_facts`, `p11_<domain>_text` and `_facts`, `l5_default_text` and
-  `_facts`, `l6_failure_reason_in_description_text` and `_facts`, `q2_description_text` and
+  `p7_failure_keys_text` and `_facts`, `p11_<domain>_text` and `_facts`,
+  `p11_cocoa_suggestion_text` and `_facts`, `l5_default_text` and `_facts`,
+  `l6_failure_reason_in_description_text` and `_facts`, `q2_description_text` and
   `q2_description_facts`.
 - The items marked "may end the process" have their own probes, each recording a value before
   the call in question: `p4_domain_empty`, `p12_wrong_type_single_string`,
@@ -891,7 +902,8 @@ was removed.
 - Means of observation as applied: every domain is `"probe.NSError.<probe name>"` or made from
   it, and every error type is declared at file scope by one probe, named `PE_<probe name>_<X>`;
   a default domain is recorded only as its equality with `String(reflecting:)` and the text
-  after its last `.`; an optional string is recorded as a one-element or empty array; every
+  after its last `.`, and a text that holds a default domain (`k6_`, `l5_default_text`) is
+  recorded with that domain replaced by the text after its last `.`; an optional string is recorded as a one-element or empty array; every
   probe that sets a provider sets it to `nil` at its end, and so do C10 to C12, whose domains
   bridging may register; the counts of C8 are recorded as differences from the probe's start,
   because the counter of the static `errorDomain` lives as long as the process; an instance of
