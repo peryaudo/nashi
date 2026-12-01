@@ -17,7 +17,7 @@ This is a baseline area (PROMPT_AMENDMENTS item 24, RULEBOOK R61): `Foundation` 
 and nothing under `Sources/`.
 
 The reference pages are short. They give the parameters of each method, that a `nil` name or a
-`nil` object is "not a criterion", that a block registered without a queue runs on the posting
+`nil` object places no restriction on matching, that a block registered without a queue runs on the posting
 thread, and that the center keeps the block and the returned object until the registration is
 removed. That delivery is synchronous, and what an observer registered by name only or by object
 only receives, is said only by an archived guide of 2009, written before the block-based method
@@ -202,7 +202,7 @@ The pages `description`, `debugdescription`, `custommirror`, `hash(into:)`, `has
   observer registered on [G-C], [G-T]; for a block that is the case of `queue: nil` (D4).
 - D12. An observer need not give both a name and an object. With an object only, it receives
   every notification that carries that object; with a name only, every notification of that
-  name whatever its object [G-R]. [Cblk] says the same by "not a criterion". What an observer
+  name whatever its object [G-R]. [Cblk] says the same: a `nil` argument does not restrict matching. What an observer
   with neither receives is not said in words (P4).
 - D13. The objects of notifications are compared by pointer identity in a center of this kind
   (as opposed to the distributed one, which compares strings by content) [NS].
