@@ -104,7 +104,17 @@ of the refusal; otherwise the report is on standard output only and nothing is t
 4. Creates the dedicated device if no device has its name, boots it, installs the app.
 5. Runs the probes three times, each run a new process. A launch runs the probes in id order; a
    probe that ends the host (`crash`, `timeout`) takes no other probe with it: the host is launched
-   again for the probes after it. Such a probe is not run again.
+   again for the probes after it. Such a probe is not run again. A launch that `simctl` refuses
+   ran nothing and is made again, three times in all: it is one for which
+   `xcrun simctl launch` ends with a status other than 0 and there is no journal that begins with
+   the launch's token ("Journal"), as when `simctl` cannot set up the console and starts no
+   process. Each such launch gets a plan with a token of its own and the same probes, counts as
+   no run of any probe, and has its console in a log of its own below `logs/`, whose first line
+   says `simctl refused` with the status and the attempt. When the third is refused too the run
+   ends with status 4, as it does at once when `simctl` ends with status 0, or the host had to
+   be terminated for running too long, and there is no journal of the launch: that host
+   started and wrote nothing. The status does not tell a `simctl` that refused from a host that
+   ended with a failure before its journal's first line; that host is launched three times too.
 6. A probe whose three documents are the same bytes gets that document as its golden. A probe
    whose documents differ gets no golden and a line in `quarantine.txt`.
 7. Removes the plan and the output of the last launch from the app's data container.
@@ -301,7 +311,8 @@ only when they are regular files of at most 16 MiB.
  "probes": [{"id": "Foundation/Data/count", "source_sha256": "<64 hexadecimal digits>"}]}
 ```
 
-`run` is a token of letters, digits, `_`, and `-` that is new for every launch. `timeout_seconds`
+`run` is a token of letters, digits, `_`, and `-` that is new for every launch, also for one made
+again after `simctl` refused ("What the run does", step 5). `timeout_seconds`
 is above 0 and at most 600. An `id` is one `tools/gen-registry` takes from a path (its docstring,
 "What fails"): module, area, and name of ASCII letters, digits, and `_`, the module and the area
 starting with a letter. The host refuses a plan of another format, without one of the members,

@@ -940,6 +940,125 @@ class Device(OracleRunCase):
                 self.assertEqual(self.statuses(), {a: "error"})
                 self.assertEqual(self.written(), [])
 
+    def state_lines(self, name):
+        try:
+            with open(os.path.join(self.state, name)) as f:
+                return [json.loads(line) for line in f]
+        except FileNotFoundError:
+            return []
+
+    def launch_logs(self):
+        """The title and the text of every log of a launch, in the order written."""
+        logs = os.path.join(self.work, "logs")
+        found = []
+        for name in sorted(os.listdir(logs)):
+            with open(os.path.join(logs, name)) as f:
+                title, _, text = f.read().partition("\n")
+            if title.startswith("# run "):
+                found.append((title, text))
+        return found
+
+    def test_a_launch_simctl_refuses_is_made_again_and_runs_nothing(self):
+        a = self.probe("Foundation/Data/count")
+        b = self.probe("Foundation/Data/other")
+        for refused in ([1], [2], [3, 4], [1, 2, 4, 6, 7]):
+            for leaves in (False, True):
+                with self.subTest(refused=refused, leaves=leaves):
+                    self.reset()
+                    self.machine = copy.deepcopy(MACHINE)
+                    self.machine.update(launch_refused_on=refused, refusal_leaves_output=leaves)
+                    self.assertEqual(self.run_oracle(a, b), 0, self.stderr)
+                    self.assertEqual(self.statuses(), {a: "golden", b: "golden"})
+                    for probe in (a, b):
+                        with open(os.path.join(self.out, self.golden(probe)), "rb") as f:
+                            self.assertEqual(f.read(), document(probe, self.sources[probe], 1))
+                    self.assertEqual(len(self.launches()), 3 + len(refused))
+                    started, turned_away = self.state_lines("plans.jsonl"), self.state_lines("refused-plans.jsonl")
+                    self.assertEqual(len(started), 3)
+                    self.assertEqual(len(turned_away), len(refused))
+                    with open(os.path.join(self.state, "counts.json")) as f:
+                        self.assertEqual(json.load(f), {a: 3, b: 3})
+                    # Every launch has a token of its own, and a launch made again is the same launch of the same run.
+                    tokens = [plan["run"] for plan in started + turned_away]
+                    self.assertEqual(len(set(tokens)), len(tokens))
+                    self.assertEqual([plan["run"].rsplit("-", 1)[0] for plan in started], ["r1-l1", "r2-l2", "r3-l3"])
+                    order = sorted(set(range(1, 4 + len(refused))) - set(refused))  # the calls that started the host
+                    for number, plan in zip(refused, turned_away):
+                        follows = started[[n > number for n in order].index(True)]
+                        self.assertEqual(plan["run"].rsplit("-", 1)[0], follows["run"].rsplit("-", 1)[0])
+                        self.assertEqual(dict(plan, run=""), dict(follows, run=""))
+                    logs = self.launch_logs()
+                    self.assertEqual(len(logs), 3 + len(refused))
+                    said = [(title, text) for title, text in logs if "simctl refused" in title]
+                    self.assertEqual(len(said), len(refused))
+                    for title, text in said:
+                        self.assertRegex(title, r"\A# run \d, launch \d: simctl refused with status 17, attempt [12] of 3\Z")
+                        self.assertIn("Unable to establish FIFO", text)
+                        self.assertNotIn("OracleHost:", text)
+
+    def test_a_simctl_that_refuses_every_launch_ends_the_run_after_three(self):
+        a = self.probe("Foundation/Data/count")
+        for case in ({"launch_refused_on": "always"}, {"launch_refused_on": "always", "refusal_leaves_output": True},
+                     {"launch_refused_on": "always", "refusal_status": 1}, {"launch_refused_on": [2, 3, 4]}):
+            with self.subTest(case=case):
+                self.reset()
+                self.machine = copy.deepcopy(MACHINE)
+                self.machine.update(case)
+                self.assertEqual(self.run_oracle(a), 4, self.stderr)
+                self.assertEqual(self.statuses(), {a: "error"})
+                self.assertEqual(self.written(), [])
+                status = case.get("refusal_status", 17)
+                self.assertIn("the host did not start the plan it was given: simctl refused each of 3 launches, the last with status %d:" % status,
+                              self.report["error"])
+                self.assertIn("Unable to establish FIFO", self.report["error"])
+                ran = 0 if case["launch_refused_on"] == "always" else 1
+                self.assertEqual(len(self.launches()), ran + 3)
+                self.assertEqual(len(self.state_lines("plans.jsonl")), ran)
+                self.assertEqual([title for title, _ in self.launch_logs()][ran:],
+                                 ["# run %d, launch %d: simctl refused with status %d, attempt %d of 3" % (ran + 1, ran + 1, status, n)
+                                  for n in (1, 2, 3)])
+                self.assertFalse(os.path.lexists(os.path.join(self.state, "container", "Documents", "oracle")))
+
+    def test_the_refusals_of_one_launch_do_not_count_against_the_next(self):
+        a = self.probe("Foundation/Data/count")
+        self.machine["launch_refused_on"] = [1, 2, 4, 5, 7, 8]
+        self.assertEqual(self.run_oracle(a), 0, self.stderr)
+        self.assertEqual(len(self.launches()), 9)
+
+    def test_a_host_that_started_and_wrote_no_journal_is_not_launched_again(self):
+        a = self.probe("Foundation/Data/count")
+        for mode in ("silent", "other_token"):
+            with self.subTest(mode=mode):
+                self.reset()
+                self.machine = copy.deepcopy(MACHINE)
+                self.machine["host"] = mode
+                self.assertEqual(self.run_oracle(a), 4, self.stderr)
+                self.assertEqual(len(self.launches()), 1)
+                self.assertIn("the host did not start the plan it was given:", self.report["error"])
+                self.assertNotIn("simctl refused", self.report["error"])
+                self.assertEqual([title for title, _ in self.launch_logs()], ["# run 1, launch 1"])
+                self.assertEqual(self.statuses(), {a: "error"})
+                self.assertEqual(self.written(), [])
+
+    def test_a_failure_without_a_journal_is_bounded_whoever_failed(self):
+        # simctl's status does not say whether simctl or a host that wrote nothing failed.
+        a = self.probe("Foundation/Data/count")
+        self.machine["host"] = "dies_silent"
+        self.assertEqual(self.run_oracle(a), 4, self.stderr)
+        self.assertEqual(len(self.launches()), 3)
+        self.assertIn("simctl refused each of 3 launches, the last with status 134", self.report["error"])
+        self.assertEqual(self.statuses(), {a: "error"})
+        self.assertEqual(self.written(), [])
+
+    def test_a_host_that_ends_with_a_failure_after_its_journal_is_not_a_refusal(self):
+        a = self.probe("Foundation/Data/count")
+        b = self.probe("Foundation/Data/crashes")
+        self.machine["probes"] = {b: {"crash_on": [1]}}
+        self.assertEqual(self.run_oracle(a, b), 1, self.stderr)
+        self.assertEqual(self.statuses(), {a: "golden", b: "crash"})
+        self.assertEqual(len(self.launches()), 3)
+        self.assertEqual([title for title, _ in self.launch_logs()], ["# run %d, launch %d" % (n, n) for n in (1, 2, 3)])
+
     def test_output_of_an_earlier_launch_is_not_read(self):
         a = self.probe("Foundation/Data/count")
         self.assertEqual(self.run_oracle(a), 0, self.stderr)
@@ -1701,6 +1820,10 @@ class Contract(unittest.TestCase):
         for sentence in (POINTER, WITHHELD_LINE, WITHHELD_LOG,
                          "what an earlier run left for this id says the opposite of this run's outcome (<outcome>); the whole report names it"):
             self.assertIn("`%s`" % sentence, report)
+
+    def test_the_number_of_launches_of_one_plan_is_the_documented_one(self):
+        self.assertRegex(self.program, r"(?m)^LAUNCH_ATTEMPTS = 3\b")
+        self.assertIn("three times in all", " ".join(self.readme.split("## What the run does")[1].split("\n## ")[0].split()))
 
     def test_the_journal_words_are_documented(self):
         journal = self.readme.split("## Journal")[1].split("\n## ")[0]
