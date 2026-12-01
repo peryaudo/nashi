@@ -7,7 +7,7 @@ judging in `judge.py`, and the tests in `test_*.py` (`tools/conform --selftest`;
 `make check`, runs them before it trusts a verdict): `test_compare.py` for the rules,
 `test_conform.py` for the judging, `test_entries.py` for the kinds of file-system entry,
 `test_baseline.py` for the gate of a baseline area, `test_discard.py` for `--discard` and the
-oracle daemon's `--forget`, and `test_contract.py` for the text of this file. The tests run with their address space capped
+oracle daemon's `--forget`, `test_reading.py` for the one reading of a tree, and `test_contract.py` for the text of this file. The tests run with their address space capped
 at 2 GiB, so a test that allocates without limit fails alone (RULEBOOK R47).
 
 This file is the contract for whatever shares a format or a convention with the comparator
@@ -333,6 +333,86 @@ holdout probe in `Combine/Operators`:
 
 Exit codes: 0 everything judged passes, 1 something does not, 2 the request or the tree is unusable.
 `--discard` exits 0 when the probe is discarded, 2 when it is refused, and 5 when it stopped half-way.
+
+## One reading
+
+A run of `tools/conform` reads a probe source, a golden, a result, and the names in a directory
+once, however often it judges them. Until cycle 48 it did not: the ratchet of `make check` judged
+the tree once, and the verification of the judges (`conformance/verification/README.md`) then
+judged all of it another 33 times, 13 times in the process itself and 20 times by starting
+`tools/conform` anew, and for every one of the documents of a probe each of them listed the three
+directories on the way to it again, to look for another spelling of a name: for an area with
+500 probes the directory of its goldens and that of its results were each listed 500 times in
+one pass.
+
+What is kept (`judge.Reading`, in memory, for the life of the process):
+
+- the bytes of a file `read_bytes` read, and the names in a directory `other_spelling` listed,
+  each with the stamp of the entry they were read from: device, inode, size, modification time,
+  and change time, taken from the open entry before its content was read;
+- nothing else: a document is parsed, a source hashed, and every probe compared and judged each
+  time, by the same code as before, so what is judged does not depend on what was kept.
+
+What is kept is checked against the tree every time it is asked for: the entry is looked up
+again (`lstat`, as before, with every directory on the way to it), and the bytes or names are
+taken only while its stamp is the one kept. A file that was written again, replaced, removed, or
+whose place a symbolic link, a FIFO, or a directory took is read again or reported exactly as it
+was before; a directory in which an entry appeared, left, or was renamed is listed again.
+
+Two changes within one tick of the file system's clock would leave the stamp of a file of the
+same size as it was. So an entry is kept only when its last change lies at least two seconds
+(`SETTLED_NS`) before the reading: a change made after the reading then carries a later time,
+for any file system whose times are no coarser than that. An entry that is younger, or dated
+after the reading, is read every time, which is what the comparator's own tests see, since they
+judge what they have just written. This rests on the times of the files being those of this
+machine's clock and on a file being changed by writing or replacing it; the conformance tree and
+`.build/` are on a local disk. At most 512 MiB of bytes are kept (`KEPT_BYTES`); beyond that
+files are read every time.
+
+The verification of the judges still runs `tools/conform` with the arguments it names for every
+break. While `tools/conform` verifies (`--ratchet` after its own run, `--verify-judges`), that
+command is not started as a new interpreter: it is the command's `main` with those arguments in
+a child forked from the process that has read the tree (`forked` in `tools/conform`), which so
+starts with everything that was read and reads only what the break wrote. The verification gets
+the child's exit code, its standard output, and its standard error as it got them from a process
+started anew, and makes the same checks of them; a child that raises ends with a traceback and
+status 1, one that a signal ends is reported with that signal, and one that outlives the time the
+verification allows is killed. A command that is not `tools/conform` itself (the stand-ins of the
+verification's tests) is started as before. What a child reads is not handed back: the nine
+commands on the copy of the tree that part (c) makes each read that copy.
+
+Nothing of what is judged has changed: the same probes, results, tolerances, ratchet, and
+`VERIFY` lines. `test_reading.py` holds this: for one tree with every result in both sets, every
+mode prints the same lines and exits with the same code with nothing kept and every command
+started anew, and with one reading and forked commands; and a file or directory that changes in
+any of the ways above is seen. On the repository itself the lines of `tools/conform --ratchet`
+before and after are the same but for the counts of the comparator's own tests.
+
+Times of `tools/conform --ratchet` on the tree of cycle 49 (15,537 public and 3,920 holdout
+probes), in seconds, measured around the functions of one run before and one run after:
+
+| Part | Before | After |
+|---|---|---|
+| The ratchet: the first pass over the tree | 9.8 | 2.8 |
+| The verification of the judges | 321.9 | 84.6 |
+| of it (a) | 4.9 | 0.8 |
+| of it (b): 12 passes in the process, 11 commands, and the broken results written 11 times | 233.3 | 62.3 |
+| of it (c): the copy of the tree and 9 commands on it | 82.3 | 20.6 |
+| One pass in the process, of the 12 | 9.0 to 9.7 | 1.2 to 2.7 |
+| One command, of the 20 | 8.6 to 9.8 | 1.6 to 2.8 |
+
+Before, a pass took the same 9 to 10 seconds whether the process made it again or a new one
+did, most of them in listing directories. What is left of a pass is the looking up of every
+entry, the parsing, and the comparison.
+
+The rest of a run is not touched by this. In the run before it took 400.8 seconds for the
+judges' own tests, 111.8 for the fuzzers' tests and self-checks, 1,314.2 for the build and the
+run of the probes, and 45.3 for the regression cases: 2,203.8 seconds in all, alone on the
+machine. In the build and the run of the probes (1,427.0 seconds in the run after) the runner
+waits for the build daemon (39 builds, 1,339 seconds) and for the host (86 seconds of launches,
+44 of self-checks); finding and staging the probes took 8 seconds, so nothing there reads the
+tree again and again. A check that is started while another one runs in the same worktree waits
+for the runner's lock all that time, as the run after did for 790 seconds.
 
 ## Not here yet
 
