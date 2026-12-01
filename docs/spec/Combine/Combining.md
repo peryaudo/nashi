@@ -2058,7 +2058,9 @@ Documented statements the simulator contradicts or narrows (RULEBOOK R2):
   not let that request pass on a further kept element. Asked by the fuzzer, not by a probe: the
   regression case `conformance/regressions/Combine/s50319.json`, a subscriber that requests
   nothing and returns one for each element, the second publisher sending 14 and then the first 6,
-  and a request of one, after which only 6 is delivered. Other returned demands (larger than one,
+  and a request of one, after which only 6 is delivered; a next element of the first publisher,
+  -2, is then delivered and 14 is not, so the demand returned for 6 is kept and an arriving
+  element goes out past an element still kept. Other returned demands (larger than one,
   `.unlimited`) and other requests are not observed; see "Not probed".
 - The subscriber is finished once every publisher has finished and no element is kept, at the last
   end or at the request that passes the last kept element on; a subscription still held then is
@@ -2257,14 +2259,13 @@ What no probe of the area observes, with the inputs that would settle each (RULE
     `request(.max(1))`.
   - `merge(with:)` adds what the subscriber returns for the kept elements a request passes on to
     the demand once that request has passed them on, as it adds what is returned for any other
-    element; discarding it is not taken, because no documented statement lets a returned demand
-    be lost and it would leave the subscriber short of what it asked for. An element still kept
-    then goes out at the next element, before that element, which goes out too if demand is left,
-    or at the next request; the publishers whose kept elements go out are asked for one more.
-    Whether the demand is added at all, the order at the next element, and what the publishers
-    are asked for, no golden shows. Inputs that would settle it: `initial: nil`,
-    `returned: .max(1)`, `b.send(14)`, `a.send(6)`, `request(.max(1))`, `a.send(7)`, then `a` and
-    `b` finish, with the demand each `Source` receives logged (taken here: 6, 14, 7, finished).
+    element. The regression case s50319 shows the next element then going out against that
+    demand while the element still kept stays kept; that the kept element goes out at the next
+    request, that the publishers whose kept elements go out are asked for one more, and what
+    happens when every publisher finishes with an element still kept, no golden shows. Inputs that would settle it:
+    `initial: nil`, `returned: .max(1)`, `b.send(14)`, `a.send(6)`, `request(.max(1))`,
+    `a.send(7)`, `request(.max(1))`, then `a` and `b` finish, with the demand each `Source`
+    receives logged (taken here: 6, 7, 14, finished).
   - `merge(with:)` passes every element still kept on, within the same request, when what the
     subscriber returns for a kept element that request passes on makes the demand unlimited, and
     then asks every publisher for `.unlimited`, as a request that makes the demand unlimited does.

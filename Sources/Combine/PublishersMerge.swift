@@ -504,8 +504,8 @@ enum MergeElementOutcome {
 /// one that finds none replaces the element kept for its publisher, and a later request passes
 /// the kept elements on in the order of the publishers while the demand it leaves lasts, adds what
 /// the downstream returns for them only afterwards, and asks each of those publishers for one
-/// more; elements still kept then go out first at the next element, and all of them at once if
-/// the added demand is unlimited. The downstream is finished, and any subscription still held cancelled, once every
+/// more; elements still kept then wait for a later request while arriving elements go out past
+/// them, and all of them go out at once if the added demand is unlimited. The downstream is finished, and any subscription still held cancelled, once every
 /// publisher has finished and no kept element is left; it fails, after every publisher is
 /// cancelled, when the first publisher fails. A `cancel()` cancels the publishers and keeps a
 /// later failure from being passed on. `lock` guards every stored variable.
@@ -565,14 +565,6 @@ where Downstream: Subscriber {
     }
 
     fileprivate func receive(_ input: Downstream.Input, from index: Int) -> Subscribers.Demand {
-        let (wasUnlimited, catchUp) = lock.withLock { () -> (Bool, Bool) in
-            (demand == .unlimited, demand > 0 && buffers.contains(where: { $0 != nil }))
-        }
-        if wasUnlimited {
-            _ = downstream.receive(input)
-            return .none
-        }
-        let (drained, keptMadeUnlimited) = catchUp ? passKept() : ([], false)
         let outcome = lock.withLock { () -> MergeElementOutcome in
             if demand == .unlimited { return .unlimited }
             guard demand > 0 else {
@@ -582,7 +574,7 @@ where Downstream: Subscriber {
             demand -= 1
             return .counted
         }
-        var madeUnlimited = keptMadeUnlimited
+        var madeUnlimited = false
         switch outcome {
         case .kept:
             break
@@ -594,21 +586,17 @@ where Downstream: Subscriber {
                 let before = demand == .unlimited
                 demand += more
                 return !before && demand == .unlimited
-            } || madeUnlimited
-        }
-        let (asks, reply) = lock.withLock { () -> ([(any Subscription, Subscribers.Demand)], Subscribers.Demand) in
-            let reply: Subscribers.Demand = outcome == .counted ? .max(1) : .none
-            guard !terminated else { return ([], reply) }
-            if madeUnlimited {
-                return (subscriptions.indices.filter { $0 != index }.compactMap { subscriptions[$0] }.map { ($0, .unlimited) }, .unlimited)
             }
-            guard demand != .unlimited else { return ([], reply) }
-            return (drained.filter { $0 != index }.compactMap { subscriptions[$0] }.map { ($0, .max(1)) }, reply)
         }
-        for (upstream, ask) in asks {
-            upstream.request(ask)
+        let others = lock.withLock { () -> [any Subscription]? in
+            guard !terminated, madeUnlimited else { return nil }
+            return subscriptions.indices.filter { $0 != index }.compactMap { subscriptions[$0] }
         }
-        return reply
+        guard let others else { return outcome == .counted ? .max(1) : .none }
+        for other in others {
+            other.request(.unlimited)
+        }
+        return .unlimited
     }
 
     fileprivate func receive(completion: Subscribers.Completion<Downstream.Failure>, from index: Int) {
