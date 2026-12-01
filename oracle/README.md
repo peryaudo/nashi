@@ -134,7 +134,7 @@ The `exit` of the result and the exit status of `harness/oracle-request <probe-i
 | 1 | at least one probe has no golden (`quarantined`, `build_error`, `crash`, `timeout`) |
 | 2 | the request or the worktree cannot be used (a bad id, an id twice, an id no probe or both sets have, a worktree of another repository, an entry that is not a file where one is needed); nothing was run |
 | 3 | `ORACLE_ENV.json` and the Mac disagree (PROMPT.md §7.2 item 6, then §3) |
-| 4 | the run itself failed, a probe is `error`, or a screenshot could not be uploaded |
+| 4 | the run itself failed, a probe is `error`, or a screenshot could not be uploaded (a launch that `simctl` refuses is not yet a failure: `oracle/OracleHost/README.md`, "What the run does", step 5) |
 | 5 | `harness/oracle-request` could not do its work, or the daemon it started ended with a failure while no daemon holds the lock; the job is then taken off the queue, and the message carries the end of `harness/state/oracle-daemon.log` (not a status of a result) |
 | 6 | no result in time: the Mac is unreachable or busy, and the job stays queued (not a status of a result) |
 

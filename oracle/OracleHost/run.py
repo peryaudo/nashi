@@ -49,6 +49,7 @@ MAX_FILE = 16 * 1024 * 1024
 MAX_TEXT = 16000
 MAX_TIMEOUT = 600.0
 LAUNCH_ALLOWANCE = 120.0
+LAUNCH_ATTEMPTS = 3  # launches of one plan before a simctl that refuses each of them ends the run
 JOINT_BUILDS = 2  # failed builds of all probes together before each probe left is built by itself
 ALONE_JOBS = max(1, min(8, os.cpu_count() or 1))  # builds of one probe that run at a time
 ALONE_UNPLACED = "the host builds without any probe and not with this probe alone; the compiler places no error in the probe:"
@@ -838,9 +839,28 @@ class Runner:
 
     def launch(self, probes, run):
         """One launch of the host for the probes, in order. Returns the journal's events and the
-        console output."""
+        console output. A launch simctl refuses (it ends with a failure and there is no journal
+        of the launch's token) ran nothing and is made again, LAUNCH_ATTEMPTS times in all."""
         self.launches += 1
-        token = "r%d-l%d-%s" % (run, self.launches, os.urandom(6).hex())
+        title = "run %d, launch %d" % (run, self.launches)
+        for attempt in range(1, LAUNCH_ATTEMPTS + 1):
+            token = "r%d-l%d-%s" % (run, self.launches, os.urandom(6).hex())
+            status, console = self.start(probes, token)
+            events = read_journal(os.path.join(self.directory, "out", "journal.txt"), token)
+            if events is not None:
+                self.log(title, console)
+                return events, console
+            if status is None or status == 0:
+                self.log(title, console)
+                raise Stop(EXIT_FAILED, "the host did not start the plan it was given:\n%s" % shorten(console))
+            self.log("%s: simctl refused with status %d, attempt %d of %d" % (title, status, attempt, LAUNCH_ATTEMPTS), console)
+        raise Stop(EXIT_FAILED, "the host did not start the plan it was given: simctl refused each of %d launches, the last with status %d:\n%s"
+                                % (LAUNCH_ATTEMPTS, status, shorten(console)))
+
+    def start(self, probes, token):
+        """Writes the plan under the token and has simctl launch the host once. Returns simctl's
+        exit status, or None when the host did not end in time and was terminated, and the
+        console output."""
         out = os.path.join(self.directory, "out")
         if os.path.islink(self.directory) or os.path.islink(out):
             raise Stop(EXIT_FAILED, "%s holds a symbolic link where the host's directory belongs" % self.directory)
@@ -872,17 +892,12 @@ class Runner:
         budget = LAUNCH_ALLOWANCE + len(probes) * (self.timeout + 1.0)
         try:
             done = subprocess.run(argv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=budget, env=environment)
-            console = done.stdout.decode("utf-8", "replace")
         except subprocess.TimeoutExpired as error:
-            console = (error.stdout or b"").decode("utf-8", "replace") + "\noracle: the host did not end within %ds and was terminated\n" % budget
             tool(["xcrun", "simctl", "terminate", self.udid, BUNDLE_ID], timeout=60)
+            return None, (error.stdout or b"").decode("utf-8", "replace") + "\noracle: the host did not end within %ds and was terminated\n" % budget
         except OSError as error:
             raise Stop(EXIT_FAILED, "the host cannot be launched (%s)" % type(error).__name__)
-        self.log("run %d, launch %d" % (run, self.launches), console)
-        events = read_journal(os.path.join(out, "journal.txt"), token)
-        if events is None:
-            raise Stop(EXIT_FAILED, "the host did not start the plan it was given:\n%s" % shorten(console))
-        return events, console
+        return done.returncode, done.stdout.decode("utf-8", "replace")
 
     def clear(self):
         """Removes the plan and the output of the last launch, which name the probes that ran,
