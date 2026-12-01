@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSError/q3_copy_userInfo_keys",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_NSError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["x", "y", "z"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b6a81c1d1657442ee4423c2bdd2112da3e6efb93a5c6d30eebbe2785e5b2115"
+}

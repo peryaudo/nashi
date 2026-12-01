@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/p11_cocoa_suggestion_facts",
+  "records": [
+    {
+      "key": "userInfo_count_before",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0]
+    },
+    {
+      "key": "suggestion_is_nil",
+      "kind": "value",
+      "value": [false, false, false, true, true]
+    },
+    {
+      "key": "userInfo_count_after",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9005876904dca1f51e8d75cb10c403ffe6b7a8fc36238fbd20e1b295018ad2f"
+}
