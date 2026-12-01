@@ -20898,6 +20898,1053 @@
       "url": "https://developer.apple.com/documentation/swift/bool/init(_:)-3mody",
       "area": "Foundation/NSNumber",
       "compileProbe": "Foundation/NSNumber/compile_bool_init_unlabelled"
+    },
+    {
+      "name": "NSError",
+      "kind": "class",
+      "declaration": "class NSError",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError.init(domain:code:userInfo:)",
+      "kind": "init",
+      "declaration": "init(domain: String, code: Int, userInfo dict: [String : Any]? = nil)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror/init(domain:code:userinfo:)",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError.init()",
+      "kind": "init",
+      "declaration": "convenience init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0",
+        "watchOS": "27.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nserror/init()",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError.domain",
+      "kind": "property",
+      "declaration": "var domain: String { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror/domain",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError.code",
+      "kind": "property",
+      "declaration": "var code: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror/code",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError.userInfo",
+      "kind": "property",
+      "declaration": "var userInfo: [String : Any] { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror/userinfo",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError.localizedDescription",
+      "kind": "property",
+      "declaration": "var localizedDescription: String { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror/localizeddescription",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError.localizedFailureReason",
+      "kind": "property",
+      "declaration": "var localizedFailureReason: String? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror/localizedfailurereason",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError.localizedRecoverySuggestion",
+      "kind": "property",
+      "declaration": "var localizedRecoverySuggestion: String? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror/localizedrecoverysuggestion",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError.localizedRecoveryOptions",
+      "kind": "property",
+      "declaration": "var localizedRecoveryOptions: [String]? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror/localizedrecoveryoptions",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError.recoveryAttempter",
+      "kind": "property",
+      "declaration": "var recoveryAttempter: Any? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror/recoveryattempter",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError.helpAnchor",
+      "kind": "property",
+      "declaration": "var helpAnchor: String? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror/helpanchor",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError.underlyingErrors",
+      "kind": "property",
+      "declaration": "var underlyingErrors: [any Error] { get }",
+      "availability": {
+        "iOS": "14.5",
+        "iPadOS": "14.5",
+        "macCatalyst": "14.5",
+        "macOS": "11.3",
+        "tvOS": "14.5",
+        "visionOS": "1.0",
+        "watchOS": "7.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror/underlyingerrors",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError.setUserInfoValueProvider(forDomain:provider:)",
+      "kind": "method",
+      "declaration": "class func setUserInfoValueProvider(forDomain errorDomain: String, provider: (@Sendable (any Error, String) -> Any?)? = nil)",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror/setuserinfovalueprovider(fordomain:provider:)",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError.userInfoValueProvider(forDomain:)",
+      "kind": "method",
+      "declaration": "class func userInfoValueProvider(forDomain errorDomain: String) -> (@Sendable (any Error, String) -> Any?)?",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror/userinfovalueprovider(fordomain:)",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError.UserInfoKey",
+      "kind": "typealias",
+      "declaration": "typealias UserInfoKey = NSString",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror/userinfokey",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSErrorDomain",
+      "kind": "typealias",
+      "declaration": "typealias NSErrorDomain = NSString",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserrordomain",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSLocalizedDescriptionKey",
+      "kind": "property",
+      "declaration": "let NSLocalizedDescriptionKey: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslocalizeddescriptionkey",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSLocalizedFailureReasonErrorKey",
+      "kind": "property",
+      "declaration": "let NSLocalizedFailureReasonErrorKey: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslocalizedfailurereasonerrorkey",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSLocalizedRecoverySuggestionErrorKey",
+      "kind": "property",
+      "declaration": "let NSLocalizedRecoverySuggestionErrorKey: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslocalizedrecoverysuggestionerrorkey",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSLocalizedRecoveryOptionsErrorKey",
+      "kind": "property",
+      "declaration": "let NSLocalizedRecoveryOptionsErrorKey: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslocalizedrecoveryoptionserrorkey",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSRecoveryAttempterErrorKey",
+      "kind": "property",
+      "declaration": "let NSRecoveryAttempterErrorKey: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsrecoveryattemptererrorkey",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSHelpAnchorErrorKey",
+      "kind": "property",
+      "declaration": "let NSHelpAnchorErrorKey: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nshelpanchorerrorkey",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSLocalizedFailureErrorKey",
+      "kind": "property",
+      "declaration": "let NSLocalizedFailureErrorKey: String",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslocalizedfailureerrorkey",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSDebugDescriptionErrorKey",
+      "kind": "property",
+      "declaration": "let NSDebugDescriptionErrorKey: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdebugdescriptionerrorkey",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSUnderlyingErrorKey",
+      "kind": "property",
+      "declaration": "let NSUnderlyingErrorKey: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsunderlyingerrorkey",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSMultipleUnderlyingErrorsKey",
+      "kind": "property",
+      "declaration": "let NSMultipleUnderlyingErrorsKey: String",
+      "availability": {
+        "iOS": "14.5",
+        "iPadOS": "14.5",
+        "macCatalyst": "14.5",
+        "macOS": "11.3",
+        "tvOS": "14.5",
+        "visionOS": "1.0",
+        "watchOS": "7.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmultipleunderlyingerrorskey",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSStringEncodingErrorKey",
+      "kind": "property",
+      "declaration": "let NSStringEncodingErrorKey: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstringencodingerrorkey",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSURLErrorKey",
+      "kind": "property",
+      "declaration": "let NSURLErrorKey: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlerrorkey",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSFilePathErrorKey",
+      "kind": "property",
+      "declaration": "let NSFilePathErrorKey: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsfilepatherrorkey",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSCocoaErrorDomain",
+      "kind": "property",
+      "declaration": "let NSCocoaErrorDomain: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscocoaerrordomain",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSPOSIXErrorDomain",
+      "kind": "property",
+      "declaration": "let NSPOSIXErrorDomain: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsposixerrordomain",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSOSStatusErrorDomain",
+      "kind": "property",
+      "declaration": "let NSOSStatusErrorDomain: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsosstatuserrordomain",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSMachErrorDomain",
+      "kind": "property",
+      "declaration": "let NSMachErrorDomain: String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmacherrordomain",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSError : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSError : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSError : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSError : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError:Error",
+      "kind": "conformance",
+      "declaration": "extension NSError : Error",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSError : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSError : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSError : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSError : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSError : NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSError : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "NSError:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSError : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "CustomNSError",
+      "kind": "protocol",
+      "declaration": "protocol CustomNSError : Error",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/customnserror",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "CustomNSError.errorDomain",
+      "kind": "property",
+      "declaration": "static var errorDomain: String { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/customnserror/errordomain",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "CustomNSError.errorCode",
+      "kind": "property",
+      "declaration": "var errorCode: Int { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/customnserror/errorcode",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "CustomNSError.errorCode",
+      "kind": "property",
+      "declaration": "var errorCode: Int { get }",
+      "where": "Self : RawRepresentable, Self.RawValue : FixedWidthInteger",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/customnserror/errorcode-839wu",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "CustomNSError.errorUserInfo",
+      "kind": "property",
+      "declaration": "var errorUserInfo: [String : Any] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/customnserror/erroruserinfo",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "LocalizedError",
+      "kind": "protocol",
+      "declaration": "protocol LocalizedError : Error",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizederror",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "LocalizedError.errorDescription",
+      "kind": "property",
+      "declaration": "var errorDescription: String? { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizederror/errordescription",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "LocalizedError.failureReason",
+      "kind": "property",
+      "declaration": "var failureReason: String? { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizederror/failurereason",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "LocalizedError.recoverySuggestion",
+      "kind": "property",
+      "declaration": "var recoverySuggestion: String? { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizederror/recoverysuggestion",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "LocalizedError.helpAnchor",
+      "kind": "property",
+      "declaration": "var helpAnchor: String? { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/localizederror/helpanchor",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "RecoverableError",
+      "kind": "protocol",
+      "declaration": "protocol RecoverableError : Error",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/recoverableerror",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "RecoverableError.recoveryOptions",
+      "kind": "property",
+      "declaration": "var recoveryOptions: [String] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/recoverableerror/recoveryoptions",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "RecoverableError.attemptRecovery(optionIndex:)",
+      "kind": "method",
+      "declaration": "func attemptRecovery(optionIndex recoveryOptionIndex: Int) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/recoverableerror/attemptrecovery(optionindex:)",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "RecoverableError.attemptRecovery(optionIndex:resultHandler:)",
+      "kind": "method",
+      "declaration": "func attemptRecovery(optionIndex recoveryOptionIndex: Int, resultHandler handler: @escaping (Bool) -> Void)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/recoverableerror/attemptrecovery(optionindex:resulthandler:)",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "Error.localizedDescription",
+      "kind": "property",
+      "declaration": "var localizedDescription: String { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/error/localizeddescription",
+      "area": "Foundation/NSError"
     }
   ]
 }

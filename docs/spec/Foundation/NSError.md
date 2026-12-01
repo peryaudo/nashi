@@ -1,0 +1,799 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Foundation/NSError
+
+Spec memo for the class `NSError` (domain, code, `userInfo` and its keys, `localizedDescription`
+and the other localized members with and without the keys, the user info value providers,
+equality, description, copying), for the three protocols `CustomNSError`, `LocalizedError`, and
+`RecoverableError`, and for the bridging of a Swift `Error` to `NSError` and back (PROMPT.md §7.6
+step 2). Every statement under "Documented behavior" is an own-words summary of the cited source;
+nothing is quoted. "Unspecified" marks what the sources do not say; each such item states the
+inputs that make the open answers differ and the value that tells them apart. No statement of
+this memo rests on an observation: the oracle has not run this area.
+
+This is a baseline area (PROMPT_AMENDMENTS item 24, RULEBOOK R61): `Foundation` has no target in
+`Package.swift`, so the unit is this memo, the `api-docs` entries, the probes, and their goldens,
+and nothing under `Sources/`.
+
+The reference pages say little. For `NSError` they give: the initializer, that each localized
+member is the value of one key of `userInfo`, that `localizedDescription` falls back to a string
+made from the domain and the code, and when a user info value provider is called. For the three
+protocols they give the members and that defaults exist. How a Swift error becomes an `NSError`
+(its domain, its code, its `userInfo`, where the localized strings come from) is on no reference
+page: it is known from the Swift evolution proposal and from Apple's published sources, which
+describe an implementation and not a contract, so every such statement is repeated as an
+Unspecified item for the oracle.
+
+## Sources
+
+Fetched 2026-11-30, one page at a time, more than one second apart. The developer.apple.com
+reference pages were read as the page data the documentation site renders
+(`https://developer.apple.com/tutorials/data/documentation/<path>.json` for the page
+`https://developer.apple.com/documentation/<path>`); the archived guide was read as the HTML page
+named; the files of Apple's open-source repositories were read at the URLs named. The exact URL
+of each symbol is in `api-docs/Foundation.json` under `url`.
+
+| Tag | Source |
+|---|---|
+| [E] | https://developer.apple.com/documentation/foundation/nserror (overview, subclassing note, the lists of members and conformances) |
+| [Einit] | https://developer.apple.com/documentation/foundation/nserror/init(domain:code:userinfo:) |
+| [Einit0] | https://developer.apple.com/documentation/foundation/nserror/init() |
+| [Eprop] | the three pages under [E] `domain`, `code`, `userinfo` |
+| [Eloc] | the six pages under [E] `localizeddescription`, `localizedfailurereason`, `localizedrecoverysuggestion`, `localizedrecoveryoptions`, `recoveryattempter`, `helpanchor` |
+| [Eund] | https://developer.apple.com/documentation/foundation/nserror/underlyingerrors |
+| [Eprov] | the two pages under [E] `setuserinfovalueprovider(fordomain:provider:)`, `userinfovalueprovider(fordomain:)` |
+| [Key] | https://developer.apple.com/documentation/foundation/nserror/userinfokey and the 13 pages of the constants it lists (`foundation/nslocalizeddescriptionkey`, `nslocalizedfailurereasonerrorkey`, `nslocalizedrecoverysuggestionerrorkey`, `nslocalizedrecoveryoptionserrorkey`, `nsrecoveryattemptererrorkey`, `nshelpanchorerrorkey`, `nslocalizedfailureerrorkey`, `nsdebugdescriptionerrorkey`, `nsunderlyingerrorkey`, `nsmultipleunderlyingerrorskey`, `nsstringencodingerrorkey`, `nsurlerrorkey`, `nsfilepatherrorkey`) |
+| [Dom] | https://developer.apple.com/documentation/foundation/nserrordomain and the four pages `foundation/nscocoaerrordomain`, `nsposixerrordomain`, `nsosstatuserrordomain`, `nsmacherrordomain` |
+| [Ptr] | the two pages `foundation/errorpointer`, `foundation/nserrorpointer`, and https://developer.apple.com/documentation/foundation/erroruserinfokey (read to decide the scope) |
+| [CNE] | https://developer.apple.com/documentation/foundation/customnserror, its three member pages `errordomain`, `errorcode`, `erroruserinfo`, and the four pages of the default implementations they list (`errordomain-84tuj`, `errorcode-2opgi`, `errorcode-839wu`, `erroruserinfo-1aas5`) |
+| [LE] | https://developer.apple.com/documentation/foundation/localizederror, its four member pages `errordescription`, `failurereason`, `recoverysuggestion`, `helpanchor`, and the four pages of the default implementations they list (`errordescription-5o849`, `failurereason-3iucu`, `recoverysuggestion-7xzo1`, `helpanchor-7ij2f`) |
+| [RE] | https://developer.apple.com/documentation/foundation/recoverableerror, its three member pages `recoveryoptions`, `attemptrecovery(optionindex:)`, `attemptrecovery(optionindex:resulthandler:)`, and the page of the default implementation `attemptrecovery(optionindex:resulthandler:)-1zbgz` |
+| [RA] | https://developer.apple.com/documentation/foundation/nserrorrecoveryattempting and the two pages it lists, `objectivec/nsobject-swift.class/attemptrecovery(fromerror:optionindex:)` and `objectivec/nsobject-swift.class/attemptrecovery(fromerror:optionindex:delegate:didrecoverselector:contextinfo:)` |
+| [SErr] | https://developer.apple.com/documentation/swift/error |
+| [SLoc] | https://developer.apple.com/documentation/swift/error/localizeddescription |
+| [HCE] | https://developer.apple.com/documentation/swift/handling-cocoa-errors-in-swift |
+| [ICE] | https://developer.apple.com/documentation/swift/about-imported-cocoa-error-parameters |
+| [OEq] | https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:) |
+| [OHash] | https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash |
+| [ODesc] | the two pages `objectivec/nsobjectprotocol/description`, `objectivec/nsobjectprotocol/debugdescription` |
+| [Guide] | https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ErrorHandlingCocoa/ErrorObjectsDomains/ErrorObjectsDomains.html (archived "Error Handling Programming Guide", chapter on error objects, domains, and codes) |
+| [SE112] | https://github.com/swiftlang/swift-evolution/blob/main/proposals/0112-nserror-bridging.md (Swift evolution proposal SE-0112) |
+| [Ovl] | https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSError.swift (the Foundation overlay for `NSError` as Apple published it in the Swift repository; read up to the declaration of the protocols for imported error types) |
+| [Std] | https://github.com/swiftlang/swift/blob/swift-6.2-RELEASE/stdlib/public/core/ErrorType.swift (the standard library's `Error` protocol) |
+| [RT] | https://github.com/swiftlang/swift/blob/swift-6.2-RELEASE/stdlib/public/runtime/ErrorObject.mm and https://github.com/swiftlang/swift/blob/swift-6.2-RELEASE/stdlib/public/runtime/ErrorDefaultImpls.cpp (the Swift runtime's error box on platforms with Objective-C, and the default error code) |
+
+[SE112], [Ovl], [Std], and [RT] are Apple's official open-source repositories (PROMPT.md §2.1
+item 4). [SE112] describes a design, partly as code "for exposition". [Ovl] is the last published
+state of an overlay that has since left that repository: the simulator's Foundation may have
+changed since. [Std] and [RT] are the runtime of one toolchain release, not necessarily the one
+in the oracle's simulator. Every statement taken from these four is therefore repeated under
+"Unspecified" as an item for the oracle, and where the simulator disagrees the simulator decides
+(RULEBOOK R2).
+
+## Scope
+
+### The declarations
+
+61 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSError"`:
+
+- `NSError`, kind `class` [E]; 14 members: `init(domain:code:userInfo:)`, `init()`, `domain`,
+  `code`, `userInfo`, `localizedDescription`, `localizedFailureReason`,
+  `localizedRecoverySuggestion`, `localizedRecoveryOptions`, `recoveryAttempter`, `helpAnchor`,
+  `underlyingErrors`, `setUserInfoValueProvider(forDomain:provider:)`,
+  `userInfoValueProvider(forDomain:)`; the type alias `NSError.UserInfoKey`; and 12 conformances
+  [E] lists: `CVarArg`, `CustomDebugStringConvertible`, `CustomStringConvertible`, `Equatable`,
+  `Error`, `Hashable`, `NSCoding`, `NSCopying`, `NSObjectProtocol`, `NSSecureCoding`,
+  `Sendable`, `SendableMetatype`.
+- 13 global constants of type `String`, the keys of `userInfo` [Key]:
+  `NSLocalizedDescriptionKey`, `NSLocalizedFailureReasonErrorKey`,
+  `NSLocalizedRecoverySuggestionErrorKey`, `NSLocalizedRecoveryOptionsErrorKey`,
+  `NSRecoveryAttempterErrorKey`, `NSHelpAnchorErrorKey`, `NSLocalizedFailureErrorKey`,
+  `NSDebugDescriptionErrorKey`, `NSUnderlyingErrorKey`, `NSMultipleUnderlyingErrorsKey`,
+  `NSStringEncodingErrorKey`, `NSURLErrorKey`, `NSFilePathErrorKey`. They are recorded with the
+  kind `property` and the declaration `let <name>: String`.
+- 4 global constants of type `String`, the domains [Dom]: `NSCocoaErrorDomain`,
+  `NSPOSIXErrorDomain`, `NSOSStatusErrorDomain`, `NSMachErrorDomain`; and the type alias
+  `NSErrorDomain`.
+- `CustomNSError`, kind `protocol` [CNE], with `errorDomain` (static), `errorCode`,
+  `errorUserInfo`, and a second entry `errorCode` with the `where` clause of the default
+  implementation that exists only for a type with an integer raw value.
+- `LocalizedError`, kind `protocol` [LE], with `errorDescription`, `failureReason`,
+  `recoverySuggestion`, `helpAnchor`.
+- `RecoverableError`, kind `protocol` [RE], with `recoveryOptions`,
+  `attemptRecovery(optionIndex:)`, `attemptRecovery(optionIndex:resultHandler:)`.
+- `Error.localizedDescription` [SLoc]: the page is under the Swift module, with availability
+  from iOS 8.0; [Ovl] shows that Foundation declares it as an extension of `Error`, so the entry
+  is in `api-docs/Foundation.json` and the member exists only where Foundation is imported.
+
+### Decisions taken from the pages
+
+- [E] gives `NSObject` as the superclass. Availability of the class and of every member is from
+  iOS 2.0, except: the two provider methods from iOS 9.0; `underlyingErrors` and
+  `NSMultipleUnderlyingErrorsKey` from iOS 14.5; `NSLocalizedFailureErrorKey` from iOS 11.0. The
+  three protocols and their members are listed from iOS 8.0.
+- `init()` is declared `convenience init()` and marked deprecated from version 27.0 of every
+  platform [Einit0]. The oracle's runtime is iOS 26.2 (DECISIONS.md), where it is not yet
+  deprecated; the entry records what the page says (`"deprecated": true` with `deprecatedAt`).
+  The page has no description (X5).
+- The declaration of `init(domain:code:userInfo:)` gives the third parameter the internal name
+  `dict` and the default value `nil`; the two provider methods take and return a closure marked
+  `@Sendable` of the type `(any Error, String) -> Any?`, and the `provider` parameter has the
+  default value `nil` [Einit], [Eprov]. The entries keep those spellings.
+- A protocol requirement and its unconstrained default implementation have one declaration and
+  would be one identity in `api-docs`, so each such pair is one entry, with the URL of the
+  requirement. The defaults that exist are: all three members of `CustomNSError` [CNE], all four
+  of `LocalizedError` [LE], and `attemptRecovery(optionIndex:resultHandler:)` of
+  `RecoverableError` [RE]. `recoveryOptions` and `attemptRecovery(optionIndex:)` have none.
+- The three protocols are each declared as refining `Error`; the pages also list `Sendable` and
+  `SendableMetatype` as inherited, which come with `Error` [SErr]. No conformance entry is
+  written for a protocol.
+- `NSError.UserInfoKey` and `NSErrorDomain` are both aliases of `NSString` [Key], [Dom], while
+  the constants themselves are declared `String`.
+
+### Not in this area
+
+- `init(coder:)` and the members of `NSCoding` and `NSSecureCoding`: `Foundation/NSCoding`.
+  Here the two conformances are entries and nothing is archived.
+- `CocoaError`, `POSIXError`, `MachError`, `URLError` (the conforming types [CNE] lists), their
+  code types, the error codes of the Cocoa domain, and with them the cast of an `NSError` to one
+  of those structures and the `catch` patterns over their codes that [HCE] shows: an area of
+  their own. This area uses the four domain constants only as strings.
+- `NSURLErrorDomain`, `NSStreamSOCKSErrorDomain`, `NSStreamSocketSSLErrorDomain` [E]: the areas
+  of URL loading and of streams.
+- `ErrorPointer` and `NSErrorPointer` [Ptr], and the import of Objective-C methods with an error
+  parameter as throwing methods [ICE]: they need `AutoreleasingUnsafeMutablePointer` and an
+  Objective-C method to call; the bridge milestone.
+- `ErrorUserInfoKey` [Ptr]: a structure whose ten static members are all marked deprecated; the
+  BACKLOG line names the keys of `userInfo`, which are the constants of [Key].
+- `fileProviderErrorForCollision(with:)` and the two other type methods [E] lists for the File
+  Provider framework; `new()`, which belongs to `NSObject` (`Foundation/NSObject`).
+- The two methods of the informal protocol [RA] are declared on `NSObject` in the Objective-C
+  module and get no entry here. Item A4 calls the first of them on the recovery attempter of a
+  bridged error, because that is the only way the object can be observed.
+- The conformances [E] lists that every class type has (`Copyable`, `Escapable`).
+- The toll-free bridging to `CFError` [E]: CoreFoundation.
+- `_domain`, `_code`, `_userInfo`, and `_getEmbeddedNSError()`, the requirements of `Error`
+  that [Std] shows, and the protocols `_ObjectiveCBridgeableError`, `_BridgedNSError`, and
+  `_BridgedStoredNSError` of [Ovl]: they have no documentation page and get no entry (RULEBOOK
+  R6); probes reach them only through `as`, `as?`, `is`, `throw`, and `catch`. The unit that
+  implements this area under `Sources/Foundation/` will need them, known from [Std], [RT], and
+  [Ovl] (PROMPT_AMENDMENTS item 28).
+- Presenting an error (alerts, sheets, the layout of buttons [Eloc], [Guide]): UIKit and AppKit.
+
+## Documented behavior
+
+### NSError: creation and the three stored properties
+
+- D1. `init(domain:code:userInfo:)` is the designated initializer. The domain is one of the
+  predefined domains or any string naming a domain of the caller's own, and must not be absent;
+  the code is the error's code; the dictionary may be `nil` [Einit]. The declaration's default
+  for `userInfo` is `nil`, so the call with two arguments is the call with `nil`.
+- D2. `domain` is the domain string and `code` the code [Eprop]. A code is a signed integer and
+  has a meaning only within its domain [Eprop], [Guide]. The recommended form of an own domain
+  is a reverse-DNS string ending in `ErrorDomain` [Guide]; nothing requires it.
+- D3. `userInfo` is the dictionary given. [Eprop] says of an error created without one both
+  that the property is `nil` and that, from macOS 10.8 on, it is an empty dictionary; the Swift
+  type is not optional. It says nothing of iOS (P1).
+- D4. Every error object has a `userInfo` dictionary, which may carry any information of the
+  caller's besides the predefined keys [Guide].
+
+### NSError: the members read from userInfo
+
+- D5. `localizedDescription` is the value `userInfo` holds for `NSLocalizedDescriptionKey`;
+  when there is none, a default string is built from the domain and the code [Eloc]. It is never
+  absent [Guide]. For a well-known domain such as the Cocoa domain, the class instead tries to
+  obtain a fitting string from that domain [Guide]. The text of the default string is not given
+  (P5, P11). The description often includes the failure reason [Guide] (P7).
+- D6. `localizedFailureReason` is the value for `NSLocalizedFailureReasonErrorKey` [Eloc]; it
+  can be absent [Guide]. The page does not say what the property is without the key (P8).
+- D7. `localizedRecoverySuggestion` is the value for `NSLocalizedRecoverySuggestionErrorKey`,
+  and `nil` when `userInfo` has none [Eloc].
+- D8. `localizedRecoveryOptions` is the value for `NSLocalizedRecoveryOptionsErrorKey`, an
+  array of button titles, and `nil` when `userInfo` has none [Eloc].
+- D9. `recoveryAttempter` is the value for `NSRecoveryAttempterErrorKey`, and `nil` when
+  `userInfo` has none. The object is expected to implement the informal protocol of [RA] and to
+  understand an index into the recovery options [Eloc], [Key].
+- D10. `helpAnchor` is the value for `NSHelpAnchorErrorKey`, and `nil` when `userInfo` has none
+  [Eloc].
+- D11. `underlyingErrors` has the type `[any Error]` and no description [Eund]. The value for
+  `NSUnderlyingErrorKey` is an error of an underlying layer that caused the receiver's error;
+  `NSMultipleUnderlyingErrorsKey` has no description [Key] (P12).
+- D12. The remaining keys name values this class has no member for: `NSStringEncodingErrorKey`
+  (a number holding a string encoding), `NSURLErrorKey` (a URL object), `NSFilePathErrorKey` (a
+  path string); `NSDebugDescriptionErrorKey` and `NSLocalizedFailureErrorKey` have no
+  description [Key] (P7, P10).
+- D13. None of the 13 key pages and none of the four domain pages gives the string the constant
+  holds [Key], [Dom] (V1, V2). [Guide] lists the four domains from the lowest layer up: Mach,
+  POSIX, OSStatus, Cocoa.
+- D14. A caller should read the localized members through the properties and not through the
+  dictionary, because an error may compose a string on demand instead of storing it; many errors
+  of the Cocoa domain do [Guide].
+
+### NSError: user info value providers
+
+- D15. `setUserInfoValueProvider(forDomain:provider:)` names a closure for one domain. The six
+  properties `localizedDescription`, `localizedFailureReason`, `localizedRecoverySuggestion`,
+  `localizedRecoveryOptions`, `recoveryAttempter`, and `helpAnchor` call it when `userInfo` of
+  an error of that domain has no value for the property's key [Eprov].
+- D16. The closure receives the error being read and the key that belongs to the property read
+  (for `localizedDescription`, `NSLocalizedDescriptionKey`), and returns the value or `nil` for
+  a key it cannot answer or does not know [Eprov].
+- D17. The closure runs synchronously, at the time the property is read, and its result is not
+  cached [Eprov].
+- D18. A provider is optional. Only the owner of a domain is expected to set one, at most once;
+  the method is not meant for changing what the errors of a system domain report [Eprov]. What a
+  second call for the same domain does, and what a call with `nil` does, is not stated (R7, R8).
+- D19. `userInfoValueProvider(forDomain:)` returns the provider of the domain, or `nil` when
+  none was set [Eprov].
+
+### NSError: as an object
+
+- D20. [E] lists the conformances of the Scope section and says nothing of when two errors are
+  equal, of `hash`, or of the text of `description`. By the root protocol, equal objects have
+  equal hashes [OEq], [OHash], and `debugDescription` is by default the same as `description`
+  [ODesc] (Q1, Q2).
+- D21. An error object can be copied and archived [Guide]; whether a copy is the same object is
+  not stated (Q3).
+- D22. A subclass may override `localizedDescription` to give better strings [E].
+
+### The three protocols
+
+- D23. `LocalizedError` refines `Error` with four optional strings: `errorDescription` (what
+  went wrong), `failureReason` (why), `recoverySuggestion` (how one might recover), `helpAnchor`
+  (help text) [LE]. Each has a default implementation [LE]; by [Ovl] each default returns `nil`.
+- D24. `RecoverableError` refines `Error` with `recoveryOptions`, the options to offer, and two
+  methods that attempt recovery with the option at an index: `attemptRecovery(optionIndex:)`
+  returns whether recovery succeeded, and `attemptRecovery(optionIndex:resultHandler:)` must
+  call the handler with that answer [RE]. The first is meant for errors handled for the whole
+  application, the second for errors handled for one document [RE].
+- D25. The default `attemptRecovery(optionIndex:resultHandler:)` uses the method that returns a
+  `Bool` [RE]; by [Ovl] it calls that method with the same index and passes the result to the
+  handler before it returns.
+- D26. `CustomNSError` refines `Error` with a domain for the type (`errorDomain`, static), a
+  code within that domain (`errorCode`), and a dictionary (`errorUserInfo`) [CNE]. Each has a
+  default [CNE]. By [Ovl]: the default domain is the type's fully qualified name
+  (`String(reflecting:)` of the type); the default code is the runtime's default code of D30;
+  the default dictionary is empty.
+- D27. For a conforming type that is `RawRepresentable` with a raw value of a fixed-width
+  integer type, a second default `errorCode` exists [CNE]; by [Ovl] it is the raw value, a
+  signed raw value converted to `Int` and an unsigned one taken through `UInt` by its bit
+  pattern.
+
+### Bridging a Swift error to NSError
+
+- D28. Every type that conforms to `Error` is bridged to `NSError` implicitly; `error as
+  NSError` always succeeds [SE112]. `Error` itself has no public requirement [SErr].
+- D29. The domain of the bridged error: for a `CustomNSError`, `errorDomain` [SE112], [Ovl];
+  otherwise a name of the type, which [SE112] calls the mangled name and [Std] computes as the
+  qualified type name (C6).
+- D30. The code of the bridged error: for a `CustomNSError`, `errorCode` [Ovl]; otherwise, for
+  a type with a fixed-width integer raw value, that raw value (converted as in D27) [Std];
+  otherwise the runtime's default, which is the case's tag for an enumeration and 1 for every
+  other kind of type [RT]. [SE112] says only that the code follows the enumeration's
+  discriminator.
+- D31. The `userInfo` of the bridged error starts from `errorUserInfo` of a `CustomNSError`
+  and is empty otherwise; it is never absent [SE112], [Ovl], [RT].
+- D32. The localized members of the bridged error come from the protocols: `errorDescription`
+  for `NSLocalizedDescriptionKey`, `failureReason` for `NSLocalizedFailureReasonErrorKey`,
+  `recoverySuggestion` for `NSLocalizedRecoverySuggestionErrorKey`, `helpAnchor` for
+  `NSHelpAnchorErrorKey`, `recoveryOptions` for `NSLocalizedRecoveryOptionsErrorKey`, and, for a
+  `RecoverableError`, an object that implements [RA] for `NSRecoveryAttempterErrorKey` [SE112].
+- D33. How D32 is done differs between the sources. [SE112] first shows the values written into
+  the dictionary (a `nil` string left out), then says the population should be lazy, through a
+  user info value provider registered for the type's domain the first time an error of the type
+  is bridged. [Ovl] does the latter: when the default `userInfo` of an error is computed and the
+  domain is not the Cocoa domain, it sets a provider for the domain unless one is already set,
+  and leaves the six keys out of the dictionary; for the Cocoa domain it writes the values into
+  the dictionary instead. The provider of [Ovl] answers the six keys from the error it is given
+  (cast to `LocalizedError` or `RecoverableError`) and `nil` for every other key (L4, C9 to
+  C11).
+- D34. The recovery attempter of D32 forwards `attemptRecovery(fromError:optionIndex:)` to the
+  error's `attemptRecovery(optionIndex:)` and the delegate form to
+  `attemptRecovery(optionIndex:resultHandler:)`, after casting the error it is given to
+  `RecoverableError` [SE112], [Ovl], [RA].
+- D35. `Error.localizedDescription` retrieves the error's localized description [SLoc]; by
+  [Ovl] it is `localizedDescription` of the error bridged to `NSError`.
+- D36. The bridged object is an instance of a subclass of `NSError` that only the runtime
+  creates [RT]. By [RT]: its domain, code, and `userInfo` are computed once, the first time the
+  box is used as an `NSError`, and kept; its `description` is the description of the Swift
+  value; copying it returns the same instance; it archives as an `NSError`.
+- D37. Equality of bridged errors by [RT]: an object equals itself; compared with an `NSError`
+  that holds no Swift value, the rule of `NSError` decides; two bridged errors whose Swift types
+  share one `Hashable` conformance compare by that conformance (`==` of the Swift values);
+  otherwise the rule of `NSError` decides. `hash` is not overridden, so that a bridged value and
+  a plain `NSError` of the same domain and code can be equal with equal hashes.
+
+### Bridging an NSError to a Swift error
+
+- D38. `NSError` conforms to `Error` [E]. An `NSError` used as an `Error` is the same object:
+  converting it back with `as NSError` yields it, not a wrapper [Ovl], [RT].
+- D39. An error thrown from Cocoa code can be caught with `catch let error as NSError`, and an
+  `NSError` can be thrown with `throw` [HCE].
+- D40. An `NSError` that was made by bridging a Swift value can be cast back to that value's
+  type and yields the value [SE112], [RT]. An `NSError` that holds no Swift value casts to a
+  Swift error type only if that type declares itself bridged from a domain, which the error
+  types imported from Objective-C do through protocols without a documentation page [SE112],
+  [RT]; a type of the probe's own cannot (B4).
+
+## Means of observation
+
+What a probe needs in order to record these behaviors on both platforms; nothing here is a
+statement about Apple's behavior.
+
+- Record Swift values only: `Bool`, `Int`, `String`, arrays and string-keyed dictionaries of
+  them. Never hand an `NSError`, an `Error`, or a `userInfo` dictionary to the recorder. Record
+  a `userInfo` as its keys sorted, and each value after a cast to the Swift type the probe put
+  in (`as? String`, `as? Int`, `as? [String]`), with a separate `Bool` for "the cast succeeded".
+- Record an optional string as the string and a separate `Bool` for `nil`, or as a one-element
+  or empty array, so that `nil` and `""` differ in the record.
+- Domains of the probe's own are string literals that hold the probe's name
+  (`"probe.NSError.<name>"`), never one of the four system domains unless the item names it.
+  Providers and the registration of D33 are state of the process, keyed by domain, and stay
+  after the probe returns: a domain or an error type shared between two probes would let one
+  probe change what the other records.
+- For the same reason every error type of a probe is declared by that probe alone, with a name
+  that holds the probe's name. Declare it at file scope and not `private` or `fileprivate`: the
+  default domain is a qualified type name (D26, D29), and the qualified name of a private or
+  local type can hold a context that is not a stable name.
+- The qualified name of a type starts with the name of the module the probe was built into,
+  which need not be the same on the two platforms. Record a default domain as a `Bool`, its
+  equality with `String(reflecting: T.self)`, and as the text after the last `.` of the domain;
+  never the whole string.
+- An item that records what holds before the first bridging of a type (C11) is true once per
+  process. Such a probe records the state before, does the cast, records the state after, and
+  ends by setting the provider of its domain to `nil`; whether that restores the first state is
+  R8, and if the oracle's repeated runs of the probe disagree, that disagreement is the answer
+  to how long the registration lasts.
+- A provider closure is `@Sendable`: a log it writes to is a final class of the probe with
+  `@unchecked Sendable` and mutable arrays, used on the probe's thread only.
+- Count calls of a protocol member (`errorDescription`, `errorCode`) with such a class too,
+  held by the error value, since a value of a structure or enumeration is copied into the
+  bridged object.
+- The default texts (P5, P11, L5) may depend on the language the process runs in, which a probe
+  cannot set. Record the text in a probe of its own, and beside it, in another, the facts that
+  do not depend on the language: whether the text contains the domain, whether it contains the
+  code in decimal, whether two errors give the same text.
+- Texts of `description` and `debugDescription` (Q2) may hold an address. Record them in a
+  probe of their own, and the facts without the full text (contains the domain, contains the
+  code) in another.
+- Identity is observed with `===` on values typed `NSError` or `AnyObject`; the items that use
+  it say so. Never record a class name of a bridged error: the class is not public (D36).
+- Hash values are recorded as equalities between two hashes.
+- For a cast that the compiler knows always succeeds or always fails (`e as? NSError` for an
+  `Error`, `is NSError`), route the value through `Any` (`(e as Any) as? NSError`) so that the
+  cast is made at run time and builds without a diagnostic that would stop the build.
+- The method of [RA] is called on the recovery attempter through `AnyObject` (`let o =
+  attempter as AnyObject`, then `o.attemptRecovery?(fromError:optionIndex:)`); whether that
+  spelling builds is decided by the oracle's build, not by this memo.
+- Statements that may not build on Linux against the toolchain's Foundation, which is what a
+  baseline probe sees there: a member this area lists that the toolchain's module lacks, a
+  deprecated one it has removed, and the call through `AnyObject` above. Whether each builds is
+  found with `harness/build-request`, not from this memo.
+- Items marked "may end the process" can raise an Objective-C exception or trap on iOS: each is
+  alone in its probe, records every other value before the call in question, and is handled by
+  RULEBOOK R64 if it does end the process.
+
+## Unspecified: confirm with a probe
+
+### K: what the compiler decides
+
+- K1. Whether `NSError(domain:code:)`, without the third argument, builds and gives the same
+  error as with `userInfo: nil` (D1). Build both; record `domain`, `code`, and the count of
+  `userInfo` of each.
+- K2. Whether `NSError()` builds on the oracle's SDK, where the deprecation of [Einit0] has not
+  yet begun. The build of the probe of X5 answers it.
+- K3. Whether a type can adopt each protocol with the fewest members the pages allow: an
+  enumeration that declares `CustomNSError` and nothing else; one that declares `LocalizedError`
+  and nothing else; one that declares `RecoverableError` with only `recoveryOptions` and
+  `attemptRecovery(optionIndex:)`. Build each and record one member read from a value.
+- K4. Whether `NSError.UserInfoKey` and `NSErrorDomain` name the type `NSString`: bind a value
+  of `NSString` to a constant of each alias type. Whether a key constant is accepted as a key of
+  a `[String: Any]` literal and where a `String` is expected: build
+  `[NSLocalizedDescriptionKey: "x"]` as the `userInfo` argument.
+- K5. Whether `setUserInfoValueProvider(forDomain:)` builds without the second argument (the
+  default `nil` of [Eprov]) (R8 uses the answer).
+- K6. Whether `localizedDescription` is available on a value of a concrete Swift error type and
+  on `any Error` alike (D35): read it from an enumeration value and from the same value held as
+  `any Error`; record both strings and whether they are equal.
+
+### V: the values of the constants
+
+- V1. The string each of the 13 keys holds (D13). Record each constant as a string, one key per
+  recorded entry.
+- V2. The string each of the four domains holds (D13). Record each.
+- V3. Whether a literal with the same text works as the key: an error created with the literal
+  V1 records for `NSLocalizedDescriptionKey` as its only key, read with `localizedDescription`;
+  and whether keys are case-sensitive: the same literal with its first letter in the other case,
+  read with `localizedDescription` and compared with the default string of P5. The probe takes
+  the literal by computing it from the constant (`NSLocalizedDescriptionKey.lowercased()` and
+  the like), so that it holds no text this memo does not know.
+
+### P: the properties of a plain NSError
+
+"Plain" means created with `init(domain:code:userInfo:)` in a domain of the probe's own, with
+no provider set for it.
+
+- P1. `userInfo` of an error created with `nil`: its count (D3). The same for one created with
+  `[:]`, and whether the two errors are equal (Q1).
+- P2. Whether `userInfo` returns what was given: keys of the probe's own beside predefined
+  ones, and values of the kinds `String`, `Int`, `Bool`, `[String]`, a nested `[String: Int]`,
+  and another `NSError`. Record the sorted keys, each value after the cast back, and for the
+  nested error `===` with the one put in.
+- P3. Extremes of the code: `0`, `-1`, `Int.max`, `Int.min` read back from `code` (as strings
+  beyond ±2^53).
+- P4. The domain at its boundaries: the empty string, a string with spaces and non-ASCII
+  characters, and a long one (1,000 characters) read back from `domain`; for each also whether
+  `localizedDescription` is non-empty. The empty domain may end the process: it is alone in its
+  probe.
+- P5. The default `localizedDescription` (D5). Inputs: domain `"probe.NSError.<name>"` with the
+  codes `42`, `0`, `-7`, and `Int.max`, no `userInfo`. Record each text; whether it contains the
+  domain; whether it contains the code in decimal; whether the texts of two errors that differ
+  only in the code differ; whether two errors with equal domain and code give the same text.
+- P6. `localizedDescription` with the key (D5): the value is returned unchanged for an ordinary
+  string, for a string with non-ASCII characters and a newline, and for the empty string
+  (record whether `""` comes back or the default of P5). A value that is not a string (`5`, an
+  array) may end the process: one probe per kind of value, recording `domain` and `code` first
+  and then the description and whether it equals the default.
+- P7. Whether the default description uses the other keys (D5, D12). Four errors of one domain
+  and code, with `userInfo` holding: only `NSLocalizedFailureReasonErrorKey` = `"REASON."`; only
+  `NSLocalizedFailureErrorKey` = `"FAILURE."`; both; neither. Record for each the
+  `localizedDescription`, whether it contains `REASON.`, whether it contains `FAILURE.`, whether
+  it equals the text of the fourth error, and `localizedFailureReason`.
+- P8. `localizedFailureReason` without its key (D6): `nil` or a string, for a plain error of an
+  own domain with no `userInfo` and with only `NSLocalizedDescriptionKey`.
+- P9. The four members D7 to D10 give `nil` without their keys and the value with them; each
+  with its key present and absent. Boundaries: an empty array of options (`[]` or `nil` comes
+  back); an empty string for the suggestion and the help anchor. A value of the wrong type under
+  each key (a `String` where the array belongs, an `Int` where a string belongs) may end the
+  process: one probe per key, the other values recorded first.
+- P10. What `NSDebugDescriptionErrorKey` changes (D12). Two errors of one domain and code, one
+  with only that key = `"DEBUGTEXT"`, one without `userInfo`. Record whether their
+  `localizedDescription` are equal, whether `description` and `debugDescription` of the first
+  contain `DEBUGTEXT`, and `localizedFailureReason` of the first.
+- P11. The default members in the four system domains (D5, D14). Inputs, no `userInfo`:
+  `NSCocoaErrorDomain` with the codes `4`, `260`, and `987654321`; `NSPOSIXErrorDomain` with
+  `2` and `987654321`; `NSOSStatusErrorDomain` with `-50` and `987654321`; `NSMachErrorDomain`
+  with `5`. (The codes are arbitrary integers; this memo does not claim what they denote, except
+  that [Guide] lists 2 among the POSIX codes.) Record for each the `localizedDescription`,
+  whether it contains the domain string, `localizedFailureReason`, `localizedRecoverySuggestion`,
+  and the count of `userInfo` before and after those reads.
+- P12. `underlyingErrors` (D11): with neither key (count); with only `NSUnderlyingErrorKey`;
+  with only `NSMultipleUnderlyingErrorsKey` holding two errors; with both, where the single one
+  has code 1 and the array holds codes 2 and 3: record the codes in the order returned, and
+  `===` of each element (cast to `NSError`) with the object put in. An empty array under the
+  second key. A value of the wrong type (a `String` under `NSUnderlyingErrorKey`, an array
+  holding a `String` under the other) may end the process: one probe each.
+- P13. `recoveryAttempter` returns the object stored: `===` with an instance of a class of the
+  probe put under the key, and what comes back for a value that is not an object of a class (a
+  `String`): record whether it is `nil` and its cast to `String`.
+- P14. Reading the localized members does not change `userInfo`: the sorted keys before and
+  after reading all six of D15 and `underlyingErrors`, for an error with one key of the probe's
+  own.
+- P15. Whether the dictionary given is copied: build the error from a `var` dictionary of
+  strings and numbers, add a key to the variable afterwards, and record the sorted keys of the
+  error's `userInfo`.
+
+### Q: equality, hash, description, copying
+
+- Q1. When two plain errors are equal (D20). Pairs: same domain, code, and `userInfo`
+  (`["k": "v"]` in both); same domain and code, both without `userInfo`; codes differ; domains
+  differ; only `userInfo` differs (`["k": "v"]` against `["k": "w"]`, and against none); `nil`
+  against `[:]`; an error against itself. Record for each pair `==`, `isEqual(_:)` in both
+  directions, and whether the two `hash` values are equal. Also `isEqual(_:)` with `nil` and
+  with an object of another class (a string).
+- Q2. The text of `description` and `debugDescription`, and of `String(describing:)` and
+  `String(reflecting:)`, for a plain error with domain `"probe.NSError.<name>"`, code `7`, and
+  (a) no `userInfo`, (b) the one entry `["k": "v"]`, (c) only `NSLocalizedDescriptionKey` =
+  `"DESC"`. Record whether each contains the domain, the code in decimal, `k`, `v`, `DESC`;
+  whether `description` equals `debugDescription`; whether `String(describing:)` equals
+  `description` and `String(reflecting:)` equals `debugDescription`; and, in a probe of its own,
+  the four texts.
+- Q3. `copy()` of a plain error (D21): `===` with the receiver, and `==`; its domain, code, and
+  `userInfo` keys.
+- Q4. Errors as hashed values: two equal errors by Q1 inserted into a `Set<NSError>` (count),
+  and `AnyHashable` of each compared; the same for two that differ in code.
+
+### R: user info value providers
+
+Each item sets a provider for a domain of the probe's own and sets it to `nil` at its end.
+
+- R1. `userInfoValueProvider(forDomain:)` for a domain nothing has used: whether it is `nil`
+  (D19); after setting a provider: non-`nil`; and what the returned closure gives when the probe
+  calls it itself with an error and `NSLocalizedDescriptionKey` (the provider's value).
+- R2. Which keys the provider is asked for by each property (D15, D16). A provider that logs
+  every key and answers `nil`; read, one at a time and with the log cleared between,
+  `localizedDescription`, `localizedFailureReason`, `localizedRecoverySuggestion`,
+  `localizedRecoveryOptions`, `recoveryAttempter`, `helpAnchor`. Record the keys of each read in
+  order (more than one key for a read, such as the failure keys of P7 during
+  `localizedDescription`, is an answer), and whether the error passed is the one read (`===`
+  after a cast to `NSError`).
+- R3. Each of the six properties returns what the provider answers for its key: a provider that
+  answers every one of the six keys with a distinct value (strings, an array of two strings, an
+  object of the probe); record the six properties.
+- R4. The dictionary wins (D15): for an error whose `userInfo` holds
+  `NSLocalizedDescriptionKey`, record the description and how often the provider was called for
+  that key (0 or more); the same for the other five keys.
+- R5. No caching (D17): a provider that answers `"A"` the first time and `"B"` the second;
+  record two successive reads of `localizedDescription` and the number of calls.
+- R6. A provider's answer `nil` (D16): the six properties compared with those of an error of a
+  domain without provider (the default description of P5 with the domain replaced, `nil` for the
+  others).
+- R7. The answers do not enter the dictionary: the sorted keys of `userInfo` before and after
+  the reads of R3.
+- R8. A second provider for the same domain (D18): which of the two answers afterwards (record
+  the description and each provider's call count). Then `nil` as the provider: what
+  `userInfoValueProvider(forDomain:)` returns, the description (the default again or not), and
+  whether the first two providers are called.
+- R9. Domains are matched exactly: with a provider for `"probe.NSError.<name>"`, the
+  description and the call count for an error of that domain, of the same string in another
+  letter case, of the string with a suffix, and of an unrelated domain.
+- R10. Whether an error created before the provider was set uses it: create, read the
+  description, set the provider, read again; record both.
+- R11. Whether members outside the six ask the provider: with the logging provider of R2, read
+  `description`, `debugDescription`, `underlyingErrors`, `userInfo`, `domain`, `code`, `hash`,
+  and compare two errors with `==`; record the keys logged for each (an empty log is an answer).
+- R12. A provider's answer of the wrong type (an `Int` for `NSLocalizedDescriptionKey`, a
+  `String` for `NSLocalizedRecoveryOptionsErrorKey`) may end the process: one probe per key,
+  everything else recorded first.
+- R13. A provider that itself reads a property of the error it is given: reading `domain` and
+  `code` inside the provider (record them); reading `localizedFailureReason` from inside the
+  call for `NSLocalizedDescriptionKey` (record the log of keys). Reading the same property from
+  inside its own call would recurse and is not probed (N8).
+
+### L: LocalizedError
+
+- L1. The defaults (D23): for an enumeration that adopts `LocalizedError` and declares no
+  member, whether each of the four properties is `nil`, read from the value directly.
+- L2. `localizedDescription` of a `LocalizedError` (D32, D35): for a value whose
+  `errorDescription` is `"E-DESC"`, read on the value, on the value as `any Error`, and on the
+  value cast to `NSError`; record the three strings.
+- L3. The other three: for a value with `failureReason` `"E-REASON"`, `recoverySuggestion`
+  `"E-SUGGEST"`, `helpAnchor` `"E-HELP"`, record `localizedFailureReason`,
+  `localizedRecoverySuggestion`, `helpAnchor` of the bridged error; and for a value that
+  declares none, whether each is `nil`.
+- L4. Whether the strings are in the dictionary (D33): the sorted keys of `userInfo` of the
+  bridged error of L3 (all four declared), read before any localized member and again after all
+  of them. [Ovl] gives no key; the first sketch of [SE112] gives the four keys.
+- L5. `localizedDescription` of an error that gives none: (a) an enumeration that conforms to
+  `Error` only; (b) a `LocalizedError` whose `errorDescription` is `nil`. Record each text;
+  whether it contains the type's name (the text after the last `.` of the domain); whether it
+  contains the code in decimal; and whether it equals the description of a plain `NSError`
+  created with the bridged error's `domain` and `code` (created and read after the cast, so
+  that the registration of D33, if any, is the same for both).
+- L6. Whether the description uses the failure reason (P7 for a bridged error): a
+  `LocalizedError` with `failureReason` `"E-REASON"` and no `errorDescription`; record
+  `localizedDescription` and whether it contains `E-REASON`.
+- L7. How often the protocol member is read (D17, D33): an error type whose `errorDescription`
+  counts its calls; bridge one value once, read `localizedDescription` of that `NSError` twice,
+  and record the count after the cast, after the first read, and after the second.
+- L8. An empty `errorDescription` (`""`): whether `localizedDescription` is `""` or the default
+  of L5.
+- L9. A class as the error type: a final class that adopts `LocalizedError` and whose
+  `errorDescription` returns a stored variable; bridge it, change the variable, and record
+  `localizedDescription` before and after the change.
+
+### C: CustomNSError and the default domain and code
+
+- C1. The defaults of `CustomNSError` (D26), read from the value and the type directly, for an
+  enumeration with the cases `a`, `b`, `c` that declares no member: whether `errorDomain` equals
+  `String(reflecting:)` of the type, the text after its last `.`, `errorCode` of each case, the
+  count of `errorUserInfo`. The same for a structure and for a final class (one value each).
+- C2. The default code of an enumeration with payloads (D30): cases declared in the order
+  `a`, `b(Int)`, `c`, `d(String)`, `e`; record `errorCode` of one value of each case (two values
+  of `b` with different payloads included). [RT] says the tag decides; no source here says how
+  tags are numbered when some cases carry values.
+- C3. The code from a raw value (D27, D30): a `CustomNSError` enumeration with `Int` raw values
+  `10` and `-20`; one with `UInt8` raw values `0` and `255`; one with `Int8` raw value `-128`;
+  one with `UInt` raw value `UInt.max` (the bit-pattern rule gives `-1`; a trap is the other
+  answer, so this value is alone in its probe: may end the process); one with `String` raw
+  values (no integer: the default of C1). Record `errorCode` and the bridged `code` of each.
+- C4. A type that declares all three members: `errorDomain` `"probe.NSError.<name>"`,
+  `errorCode` `77`, `errorUserInfo` `["k": "v", "n": 3]`. Record `domain`, `code`, and the
+  sorted keys and values of `userInfo` of the bridged error.
+- C5. Which description wins when both are given (D33): a type that is `CustomNSError` and
+  `LocalizedError`, with `errorUserInfo` `[NSLocalizedDescriptionKey: "FROM-USERINFO"]` and
+  `errorDescription` `"FROM-PROTOCOL"`. Record `localizedDescription` of the bridged error and
+  the value under the key in its `userInfo`. By [Ovl] the dictionary's value is returned; by the
+  first sketch of [SE112] the protocol's value overwrites it.
+- C6. The domain and code of an error that is not a `CustomNSError` (D29, D30): an enumeration
+  without raw values (cases `a`, `b`): whether `domain` equals `String(reflecting:)` of the
+  type, the text after its last `.`, the code of each case; an enumeration with `Int` raw
+  values `10` and `20`: the codes; a structure: the code; a final class: the code.
+- C7. The domain of nested and generic types: an error type nested in another type of the
+  probe, and a generic structure `G<T>: Error` used as `G<Int>` and `G<String>`. Record for each
+  whether `domain` equals `String(reflecting:)` of the type, and whether the two instantiations
+  of `G` have the same domain.
+- C8. When and how often the members are read (D36): a `CustomNSError` whose `errorCode`,
+  `errorUserInfo`, and static `errorDomain` count their calls. (a) Hold one value as
+  `any Error`, cast that existential to `NSError` twice, read `code` and `userInfo` of each
+  twice; record the three counts after each step and whether the two casts give the same object
+  (`===`). (b) Cast the concrete value twice; record the same.
+- C9. `errorDomain` equal to `NSCocoaErrorDomain` (D33): a type that is `CustomNSError` with
+  that domain and code `987654321`, and `LocalizedError` with all four strings. Record the
+  sorted keys of `userInfo` of the bridged error and its four localized members. By [Ovl] the
+  four keys are in the dictionary for this domain only.
+- C10. A provider set before the first bridging (D33): the probe sets its own provider (which
+  answers `"PROBE-PROVIDER"` for `NSLocalizedDescriptionKey`) for the domain of a type that is
+  `CustomNSError` and `LocalizedError` with `errorDescription` `"FROM-PROTOCOL"`, then bridges a
+  value for the first time. Record `localizedDescription` and the provider's call count. By
+  [Ovl] the probe's provider stays and answers.
+- C11. Whether bridging registers a provider (D33): for a `LocalizedError` type with an own
+  `errorDomain`, and for a type that conforms to `Error` only (domain read from the bridged
+  error), record whether `userInfoValueProvider(forDomain:)` is `nil` before the first cast,
+  after the cast alone, after reading `userInfo`, and after reading `localizedDescription`.
+- C12. A plain `NSError` in the domain of a bridged Swift type: after bridging a
+  `LocalizedError` value with `errorDescription` `"FROM-PROTOCOL"`, create
+  `NSError(domain: <that domain>, code: <that code>)`. Record its `localizedDescription`,
+  whether it equals `"FROM-PROTOCOL"`, and whether it equals the default of P5 for that domain
+  and code.
+
+### B: bridging there and back
+
+- B1. An `NSError` as an `Error` and back (D38): `(e as Error) as NSError === e`, for a plain
+  error; `domain` and `code` read through the round trip.
+- B2. Throwing and catching (D39): a function of the probe throws a plain `NSError`; caught
+  with `catch let x as NSError`, record `x === e`; caught with a bare `catch`, record
+  `(error as NSError) === e`. The same function throwing an enumeration value, caught with
+  `catch let x as NSError`: record `domain` (as in C6) and `code`.
+- B3. The round trip of a Swift value (D40): an enumeration with a case carrying an `Int` and a
+  `String`; `((v as NSError) as Error) as? E`; record whether the cast succeeds and the payload;
+  and the cast to another error type of the probe (`nil`). The same through `Any`
+  (`(v as NSError) as Any as? E`).
+- B4. A plain `NSError` cast to a Swift error type (D40): `NSError(domain: <the domain C6
+  records for E>, code: 0) as Error as? E`, for an enumeration `E` whose first case would have
+  that code. Record whether it is `nil`.
+- B5. The dynamic casts (D28): for an enumeration value `v` held as `any Error`, record
+  `(v as Any) is NSError`, whether `(v as Any) as? NSError` is non-`nil`, and whether
+  `v as AnyObject` cast with `as? NSError` is non-`nil` with the same `domain` and `code` as
+  `v as NSError`.
+- B6. The class of the bridged object (D36): for `n = v as NSError`, record `n.isKind(of:
+  NSError.self)`, `n.isMember(of: NSError.self)`, and `type(of: n) == NSError.self`. For a plain
+  error, the same three.
+- B7. Equality of bridged errors (D37). Record `==`, `isEqual(_:)` in both directions, and the
+  equality of the hashes for: (a) two casts of equal values of a `Hashable` enumeration; (b) two
+  different cases of it; (c) two values of the same case with different payloads; (d) two values
+  of a structure that is not `Equatable`, with equal fields; (e) a bridged enumeration value
+  against a plain `NSError` with its domain and code; (f) a type whose `==` calls every two
+  values equal while their `errorCode` differ; (g) a type whose `==` calls no two values equal
+  while domain, code, and `userInfo` agree.
+- B8. `description` of a bridged error (D36): whether `(v as NSError).description` equals
+  `String(describing: v)`, for an enumeration case with a payload and for a type with its own
+  `CustomStringConvertible` text `"CUSTOM-TEXT"`; and whether `debugDescription` equals
+  `String(reflecting: v)` for a type with its own `CustomDebugStringConvertible` text. Record
+  the equalities; record the texts only for the types with a text of their own.
+- B9. `copy()` of a bridged error (D36): `===` with the receiver.
+- B10. `userInfo` of a bridged error that has none (D31): its count, for an `Error`-only
+  enumeration and for a `CustomNSError` with the default dictionary.
+- B11. A class instance as the error: a final class that conforms to `Error`; `((c as NSError)
+  as Error) as? C` compared with `===` to the instance.
+- B12. A subclass of `NSError` written in Swift that overrides `localizedDescription` to return
+  `"OVERRIDDEN"` (D22): record `(s as Error).localizedDescription`, `((s as Error) as NSError)
+  === s`, and `domain` and `code` as given to the initializer of the superclass.
+- B13. `Error.localizedDescription` of an `NSError` held as `any Error` (D35), with and without
+  `NSLocalizedDescriptionKey`: equal to the `NSError`'s own.
+- B14. The description of an error interpolated or printed as an `Error`: for a plain `NSError`
+  `e` held as `any Error`, whether `String(describing: x)` equals `e.description`.
+- B15. An optional or a `Result`: `Result<Int, any Error>.failure(v)` taken apart and cast to
+  `NSError` gives the same `domain` and `code` as `v as NSError`.
+
+### A: RecoverableError
+
+- A1. The default handler form (D25), called on the value directly: a type whose
+  `attemptRecovery(optionIndex:)` logs the index and returns `true` for index 0 and `false`
+  otherwise. Call `attemptRecovery(optionIndex:resultHandler:)` with 0 and with 1; record the
+  log of the whole call in order (method entered with which index, handler called with which
+  value, call returned), which shows that the handler runs once and before the call returns.
+- A2. A type that implements the handler form itself: called directly, record that its own
+  implementation ran and the `Bool` form did not.
+- A3. The index is passed through unchecked: `-1` and `99` with two options; record the index
+  the method received (direct call, both forms).
+- A4. The bridged error (D32): for a type with `recoveryOptions` `["Retry", "Cancel"]`, record
+  `localizedRecoveryOptions`, whether `recoveryAttempter` is `nil`, and the sorted keys of
+  `userInfo` (D33). For `recoveryOptions` `[]`: whether `localizedRecoveryOptions` is `nil` or
+  empty. The attempter (D34): `attemptRecovery?(fromError:optionIndex:)` called through
+  `AnyObject` with the bridged error and the indexes 0 and 1; record whether the optional call
+  found the method, its results, and the type's log of indexes.
+- A5. Whether the attempter is one object: `recoveryAttempter` read twice from one bridged
+  error, compared with `===` (as `AnyObject`). By [Ovl] each read makes a new object.
+- A6. An error that is not recoverable: for a bridged `Error`-only enumeration and a bridged
+  `LocalizedError`, whether `localizedRecoveryOptions` and `recoveryAttempter` are `nil`.
+- A7. A type that is `RecoverableError`, `LocalizedError`, and `CustomNSError` at once, with
+  `errorUserInfo` holding `NSLocalizedRecoveryOptionsErrorKey` = `["FROM-USERINFO"]` and
+  `recoveryOptions` `["FROM-PROTOCOL"]`: which array `localizedRecoveryOptions` gives (C5 for
+  the options).
+
+### X: together
+
+- X1. A bridged Swift error as an underlying error: a plain `NSError` whose `userInfo` holds
+  an enumeration value (cast to `NSError`) under `NSUnderlyingErrorKey`; record whether
+  `underlyingErrors.first as? E` gives the value, and the same when the value is stored without
+  the cast (`v as Any`).
+- X2. `errorUserInfo` that carries `NSUnderlyingErrorKey`: `underlyingErrors` of the bridged
+  error (count, and the code of the first).
+- X3. A chain: an error whose underlying error has an underlying error; `underlyingErrors` of
+  the outer one holds one element (not two): record the count and the codes one level at a time.
+- X4. A plain `NSError` and a provider and a bridged type sharing one domain: C10 and C12 are
+  this interaction; here, a `CustomNSError` whose `errorUserInfo` has
+  `NSLocalizedFailureReasonErrorKey` and whose domain has the probe's provider answering
+  `NSLocalizedDescriptionKey`: record both members.
+- X5. `NSError()` (K2, [Einit0]): `domain`, `code`, the count of `userInfo`, and whether
+  `localizedDescription` is non-empty. May end the process: alone in its probe, with a value
+  recorded before the call.
+- X6. Equality with nested errors (Q1): two outer errors with the same domain and code whose
+  `userInfo` hold, under `NSUnderlyingErrorKey`, two separately created errors that are equal,
+  and two that differ in code; record `==` of the outer pair in each case.
+- X7. A Swift error bridged, stored in an `[NSError]`, and sorted or searched: `firstIndex(of:)`
+  with another cast of an equal value (B7 (a) through `Equatable` of the array).
+
+## Boundaries and interactions of each symbol
+
+Where the three kinds of case of §7.6 step 4 lie for each symbol; the item names are those above.
+
+| Symbols | Normal | Boundary | Interaction |
+|---|---|---|---|
+| `NSError.init(domain:code:userInfo:)` | D1, K1, P2 | P1, P3, P4 | P15, Q1, B1 |
+| `NSError.init()` | X5 | X5 (the only call) | K2 |
+| `domain`, `code` | D2, P2 | P3, P4 | C4, C6, B2 |
+| `userInfo` | D3, P2 | P1, P15 | P14, R7, L4, C4, B10 |
+| `localizedDescription` | D5, P5, P6 | P6 (empty, wrong type), P11 | P7, R3 to R6, L2, C5, B12 |
+| `localizedFailureReason` | D6, P7 | P8, P9 | R2, R3, L3, L6 |
+| `localizedRecoverySuggestion`, `helpAnchor` | D7, D10, P9 | P9 (empty, wrong type) | R3, L3 |
+| `localizedRecoveryOptions` | D8, P9 | P9 (empty array, wrong type) | R3, A4, A7 |
+| `recoveryAttempter` | D9, P13 | P13 (a value that is no object) | R3, A4, A5 |
+| `underlyingErrors` | D11, P12 | P12 (neither key, empty array, wrong type) | X1 to X3, R11 |
+| `setUserInfoValueProvider(forDomain:provider:)` | D15, R3 | R8 (second provider, `nil`), R9 | R4, R10, C10, X4 |
+| `userInfoValueProvider(forDomain:)` | D19, R1 | R1 (unused domain), R8 | C11 |
+| the 13 keys | V1 | V3 | P6 to P13, R2 |
+| the 4 domains | V2 | P11 (unknown codes) | C9 |
+| `NSError.UserInfoKey`, `NSErrorDomain` | K4 | none (aliases) | K4 |
+| conformances `Equatable`, `Hashable`, `NSObjectProtocol` | Q1 | Q1 (`nil` against `[:]`, another class) | Q4, B7, X6, X7 |
+| conformances `CustomStringConvertible`, `CustomDebugStringConvertible` | Q2 | Q2 (no `userInfo`) | P10, B8, B14 |
+| conformance `NSCopying` | Q3 | none | B9 |
+| conformance `Error` | B1, B2 | B4 | B12, B13, B15 |
+| conformances `CVarArg`, `NSCoding`, `NSSecureCoding`, `Sendable`, `SendableMetatype` | the conformance builds | none | none (N5, N6) |
+| `CustomNSError` and its members | D26, C1, C4 | C2, C3 | C5, C8 to C12, X2 |
+| `CustomNSError.errorCode` (raw value) | D27, C3 | C3 (`UInt8` 255, `Int8` -128, `UInt.max`) | C6 |
+| `LocalizedError` and its members | D23, L2, L3 | L1, L5, L8 | L4, L6, L7, L9, C5 |
+| `RecoverableError` and its members | D24, A1, A4 | A3, A4 (no options) | A2, A5, A7 |
+| `Error.localizedDescription` | D35, L2 | L5, L8 | K6, B12, B13 |
+
+## Not probed
+
+Each case is left unobserved on purpose; the inputs that would settle it are named (RULEBOOK
+R62).
+
+- N1. A forced cast that fails (`plainError as! E`), and the recovery attempter of D34 handed an
+  error that is not a `RecoverableError` (by [Ovl] a forced cast): the program stops, and
+  nothing else can be recorded from it.
+- N2. The delegate form of [RA],
+  `attemptRecovery(fromError:optionIndex:delegate:didRecoverSelector:contextInfo:)`, on the
+  bridged attempter: it calls back a method of a delegate by selector with a C Boolean and a raw
+  pointer, which a probe would have to declare `@objc`. It would be settled by a delegate class
+  of the probe with such a method, the indexes of A4, and the log of what the delegate received.
+- N3. Setting a provider for one of the four system domains, or for a domain a framework owns:
+  [Eprov] says not to, and it would change what every later probe of the process records.
+- N4. The language of the default texts: P5, P11, and L5 record them in the language the
+  oracle's process runs in. Another language would be settled by the same inputs in a process
+  started with another preferred language, which a probe cannot choose.
+- N5. Archiving an error (`NSCoding`, `NSSecureCoding`), and with it the statement of D36 that
+  a bridged error archives as an `NSError`: `Foundation/NSCoding`, with a keyed archiver and a
+  round trip of a plain and of a bridged error.
+- N6. An error passed as a `CVarArg` (formatting with `%@`): the area of `NSString`, with
+  `String(format: "%@", e)` compared with `e.description`.
+- N7. Use from several threads: providers set or errors bridged concurrently (the lock [Ovl]
+  takes around the registration). Probes run on one thread.
+- N8. A provider that reads, from inside its call, the property being computed for the same
+  error (unbounded recursion by D17).
+- N9. What the build rejects: a type that adopts `RecoverableError` without
+  `attemptRecovery(optionIndex:)` or without `recoveryOptions` (D24 says they have no default).
+  A probe that does not build records nothing; the compile probes show only what builds.
+- N10. `userInfo` values that are mutable objects changed after the error is created
+  (`NSMutableString`, `NSMutableArray`): the areas of those classes.
+- N11. The casts between an `NSError` and the structures of the system domains (`CocoaError`,
+  `POSIXError`, `URLError`), including an `NSError` of the Cocoa domain cast with `as?
+  CocoaError`: the area of those types.
+- N12. `localizedDescription` for a domain or a code so long or so large that the default text
+  would be cut or reformatted, beyond the 1,000 characters of P4 and the `Int.max` of P5.
+- N13. An error type that is `private`, `fileprivate`, or declared inside a function: its
+  default domain may hold a context that differs between runs, so no golden can hold it. It
+  would be settled by recording only whether `domain` equals `String(reflecting:)` of the type
+  for such a type.
