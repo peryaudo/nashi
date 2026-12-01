@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/p7_sender_string_long",
+  "records": [
+    {
+      "key": "calls_registered_same_equal_different",
+      "kind": "value",
+      "value": [1, 1, 0, 0]
+    },
+    {
+      "key": "received_cast_back",
+      "kind": "value",
+      "value": ["40x233", "40x233"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc1398409a05d8f4982564313266193b6b9faa249489e94d0863af76dd88cb31"
+}

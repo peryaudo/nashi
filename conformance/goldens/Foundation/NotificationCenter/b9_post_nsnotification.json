@@ -20,24 +20,9 @@
       "key": "userInfo_k",
       "kind": "value",
       "value": "v"
-    },
-    {
-      "key": "inits_same_name",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "inits_same_object",
-      "kind": "value",
-      "value": [true, true]
-    },
-    {
-      "key": "inits_userInfo_nil",
-      "kind": "value",
-      "value": [true, true]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "de99e3132626bd27f7308de51226719bdf66f3acd50fd3e42eaf2dd96f1788ef"
+  "source_sha256": "5d58eb1c4888e04ee2766472fc5e6e42df72361ac404aca90384fcccd6a69cb3"
 }

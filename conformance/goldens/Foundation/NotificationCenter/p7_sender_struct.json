@@ -2,9 +2,9 @@
   "probe": "Foundation/NotificationCenter/p7_sender_struct",
   "records": [
     {
-      "key": "calls_same_equal_different",
+      "key": "calls_registered_same_equal_different",
       "kind": "value",
-      "value": [1, 0, 0]
+      "value": [1, 0, 0, 0]
     },
     {
       "key": "received_cast_back",
@@ -14,5 +14,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b8027d80fa156c34ad4043778ce7f767d5d5a98a6550eedb38f0264d6a699950"
+  "source_sha256": "d99c4f673805b100d34aa6707489cebb3055d807d75ada8de2ab50775850c130"
 }

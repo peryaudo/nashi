@@ -5,19 +5,9 @@
       "key": "bare_call_registered",
       "kind": "value",
       "value": 1
-    },
-    {
-      "key": "after_removeObserver",
-      "kind": "value",
-      "value": 0
-    },
-    {
-      "key": "after_removeObserver_name_object",
-      "kind": "value",
-      "value": 0
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "e93a1d6c8b9adb23ab74a51640234ba648145bd1fe853fd8927ce88de02621cb"
+  "source_sha256": "7063262dbf7fb6f60f291ce1b956072cdf9befc6adf8f54445c7c66f4ed845f4"
 }

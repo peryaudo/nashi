@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NotificationCenter/p11_default_hash",
+  "records": [
+    {
+      "key": "default_hash_twice_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "default_hashValue_equals_hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "own_hash_twice_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "set_count_default_twice_and_own",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ec3dded0127211c3330c0c4a78c5bae9662b7d879ae69383552e484e1acb07d"
+}

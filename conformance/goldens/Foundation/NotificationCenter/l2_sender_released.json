@@ -9,7 +9,7 @@
     {
       "key": "calls_new_object",
       "kind": "value",
-      "value": 1
+      "value": 0
     },
     {
       "key": "calls_nil_object",
@@ -19,5 +19,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "84876507e091df6d2920967c55ab06889eee719f6a266d97036b24619a08498a"
+  "source_sha256": "ba308b5b6733316bb9ca049f731a5e3518ba1fd1579c328971a3b2150512f1b2"
 }
