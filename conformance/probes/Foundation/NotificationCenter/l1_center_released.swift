@@ -11,7 +11,9 @@ func probe_Foundation_NotificationCenter_l1_center_released(_ r: Recorder) {
     }
     weak var weakCenter: NotificationCenter?
     weak var weakCaptured: Captured?
-    do {
+    // The pool drains before the weak references are read, so a pending autorelease cannot
+    // keep either object alive.
+    autoreleasepool {
         let center = NotificationCenter()
         weakCenter = center
         let holder = Holder(Captured())

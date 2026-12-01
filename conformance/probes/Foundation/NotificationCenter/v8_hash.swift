@@ -8,12 +8,13 @@ func probe_Foundation_NotificationCenter_v8_hash(_ r: Recorder) {
     let o1 = NSObject()
     let o2 = NSObject()
     func same(_ a: Notification, _ b: Notification) -> Bool { a.hashValue == b.hashValue }
-    var forward: [AnyHashable: Any] = [:]
-    forward["k"] = 1
-    forward["j"] = 2
-    var backward: [AnyHashable: Any] = [:]
-    backward["j"] = 2
-    backward["k"] = 1
+    // Eight keys, inserted in opposite orders into dictionaries of very different capacities,
+    // so that the two present their keys in different orders.
+    let keys = ["k", "j", "a", "b", "c", "d", "e", "f"]
+    var forward = [AnyHashable: Any](minimumCapacity: 8)
+    for (i, key) in keys.enumerated() { forward[key] = i }
+    var backward = [AnyHashable: Any](minimumCapacity: 4096)
+    for (i, key) in keys.enumerated().reversed() { backward[key] = i }
     r.record("equal_by_name", same(Notification(name: name), Notification(name: name)))
     r.record("differ_in_object", same(Notification(name: name, object: o1), Notification(name: name, object: o2)))
     r.record("differ_in_value", same(Notification(name: name, object: nil, userInfo: ["k": 1]), Notification(name: name, object: nil, userInfo: ["k": 2])))

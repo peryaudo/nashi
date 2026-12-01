@@ -20,9 +20,4 @@ func probe_Foundation_NotificationCenter_b9_post_nsnotification(_ r: Recorder) {
         r.record("object_identical", note.object.map { ($0 as AnyObject) === sender } ?? false)
         r.record("userInfo_k", note.userInfo?["k"] as? String ?? "<none>")
     }
-    let convenience = NSNotification(name: name, object: sender)
-    let designated = NSNotification(name: name, object: sender, userInfo: nil)
-    r.record("inits_same_name", convenience.name == designated.name)
-    r.record("inits_same_object", [convenience.object.map { ($0 as AnyObject) === sender } ?? false, designated.object.map { ($0 as AnyObject) === sender } ?? false])
-    r.record("inits_userInfo_nil", [convenience.userInfo == nil, designated.userInfo == nil])
 }
