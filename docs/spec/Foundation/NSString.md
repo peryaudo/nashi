@@ -9,7 +9,10 @@ constants, for `NSRange` with its six functions and `NSNotFound`, and for the br
 `String` and `NSString` (PROMPT.md §7.6 step 2). Every statement under "Documented behavior" is
 an own-words summary of the cited source; nothing is quoted. "Unspecified" marks what the sources
 do not say; each such item states the inputs that make the open answers differ and the value
-that tells them apart. No statement of this memo rests on an oracle observation yet.
+that tells them apart. The oracle has run every probe of the area (the goldens of
+`conformance/goldens/Foundation/NSString/`): K8 and the Decisions rest on its build, "Ended the
+process" on its run, and an item whose golden contradicts a documented statement says so and
+names the probe (RULEBOOK R2, R63).
 
 This is a baseline area (PROMPT_AMENDMENTS item 24, RULEBOOK R61): its line of `BACKLOG.md`
 carries the flag `baseline`, so the unit is this memo, the `api-docs` entries, the probes,
@@ -88,7 +91,7 @@ for `https://developer.apple.com/documentation/foundation/nsstring/`, `MS/` for
 They are the last published state of an overlay that has since left that repository: they say
 how these members were written then, and the simulator's Foundation may have changed since.
 Every statement taken from them is therefore repeated under "Unspecified" as an item for the
-oracle, and where the simulator disagrees the simulator decides (RULEBOOK G2). The archived
+oracle, and where the simulator disagrees the simulator decides (RULEBOOK R2). The archived
 guides date from 2014 and are treated the same way wherever a reference page says otherwise.
 
 ## Scope
@@ -202,7 +205,7 @@ here (D1 to D6, D60) and is probed in this area like that of the 147. The types
   range (`Foundation/NSNumber`).
 - The members [OvlR] gives `NSRange` that have no documentation page (`lowerBound`, `upperBound`,
   `contains(_:)`, `union(_:)`, `intersection(_:)`, `init(_:)` from a range expression,
-  `init(_:in:)`, and the `Range` initializers that take an `NSRange`): no entry (RULEBOOK G6),
+  `init(_:in:)`, and the `Range` initializers that take an `NSRange`): no entry (RULEBOOK R6),
   and probes do not call them (R29). The functions of [Rf] cover the same ground.
 - The toll-free bridging to `CFString` [S], [M]: CoreFoundation.
 - Subclassing `NSString` or `NSMutableString` ([S], subclassing notes).
@@ -335,7 +338,9 @@ here (D1 to D6, D60) and is probed in this area like that of the 147. The types
   runs through every combining character after it. `rangeOfComposedCharacterSequences(for:)`
   widens a range until it holds every composed character sequence it touches [Sseq]. [GClus]
   names what such a sequence can be: a surrogate pair, a base character with combining marks,
-  the jamo of one Hangul syllable, an Indic consonant cluster.
+  the jamo of one Hangul syllable, an Indic consonant cluster. The page of the first member
+  requires the index to lie within the receiver's bounds and names no consequence when it does
+  not; the oracle ended the process there ("Ended the process").
 
 ### Numeric values
 
@@ -385,7 +390,9 @@ here (D1 to D6, D60) and is probed in this area like that of the 147. The types
   itself [Spath].
 - D52. `path(withComponents:)` joins the components with a separator between each pair, without
   cleaning the result. A first component `"/"` makes the path absolute and an empty last
-  component gives a trailing separator [Spath].
+  component gives a trailing separator [Spath]. The simulator contradicts the last part: the
+  golden of `p1_path_withComponents_examples` gives `"tmp/scratch"` for `["tmp", "scratch", ""]`,
+  without a trailing separator (P1, R2).
 - D53. `isAbsolutePath` says whether the text is an absolute path [Spath]; by [GPath] an
   absolute path starts with a separator or with a tilde expression (`~/...`, `~user/...`).
 - D54. `lastPathComponent`, with trailing separators stripped: `"/tmp/scratch.tiff"` gives
@@ -707,8 +714,10 @@ statement about Apple's behavior.
   string; U+10428 (Deseret, outside the basic plane) uppercased.
 - T3. `capitalized` (D33): `"hello world"`; `"HELLO WORLD"`; words separated by a tab, by
   `"\n"`, by several spaces (the spaces are kept); `"hello-world"` and `"o'neil"` (by D33 only
-  the first letter is uppercase); `"3d view"` and `"a1b"` (open: whether the letter after a
-  digit is lowercase or starts a word); `"ǆungla"` (open: the first character becomes the
+  the first letter is uppercase; the golden of `t3_capitalized` contradicts D33 for the hyphen:
+  `"Hello-World"`, and `"O'neil"`); `"3d view"` and `"a1b"` (open: whether the letter after a
+  digit is lowercase or starts a word; the golden of `t3_capitalized` gives `"3D View"` and
+  `"A1B"`: a letter after a digit starts a word); `"ǆungla"` (open: the first character becomes the
   titlecase U+01C5 or the uppercase U+01C4); `"ßa"`; a no-break space U+00A0 between words
   (open: whether it ends a word); the empty string.
 - T4. `components(separatedBy:)` with a string (D34): the examples of D34; a separator longer
@@ -754,7 +763,8 @@ statement about Apple's behavior.
   with a skin-tone modifier; a family joined with U+200D (open: one sequence or several);
   `"\r\n"` (open: one sequence or two); Hangul written as three jamo.
 - Q3. At the ends: index 0 of a string that starts with a combining mark. The index equal to
-  the length and the empty string at index 0 end the process on the oracle (N14).
+  the length and the empty string at index 0 ended the process on the oracle ("Ended the
+  process").
 - Q4. `rangeOfComposedCharacterSequences(for:)` on the string of Q1: `{2, 1}` (the mark alone)
   gives `{1, 2}`; `{2, 2}` gives `{1, 4}`; `{0, 1}` stays; an empty range between the base and
   its mark (`{2, 0}`: open, stays empty or grows to `{1, 2}`); an empty range at 0 and at the
@@ -788,7 +798,9 @@ statement about Apple's behavior.
   `Float`).
 - V7. `boolValue` (D43): `"Y"`, `"y"`, `"T"`, `"t"`, `"1"`, `"9"`, `"yes"`, `"true"`, `"YES"`
   (true); `"N"`, `"n"`, `"F"`, `"f"`, `"no"`, `"false"`, `"0"`, `""`, `"x"` (false); `"  y"`,
-  `"-1"`, `"+t"`, `"0001"`, `"-000y"` (true by D43); `"000"` (false); `"0.5"` (false by D43:
+  `"-1"`, `"+t"`, `"0001"`, `"-000y"` (true by D43; the golden of `v7_boolValue` gives true for
+  `"  y"`, `"-1"`, `"0001"` and false for `"+t"` and `"-000y"`, which contradicts D43: a sign
+  followed by a letter, with or without zeros between, is false); `"000"` (false); `"0.5"` (false by D43:
   after the zeros comes a period); `"10"` (true); `"01"` (true); `"\ty"`; `"\n1"`; `"- 1"`
   (open); `"on"` (false); a full-width `Ｙ` (open).
 
@@ -1084,7 +1096,7 @@ above. A conformance without behavior of its own is covered when it builds.
 | `deleteCharacters(in:)`, `replaceCharacters(in:with:)` | D62, M4, M5 | D63, M4 (empty ranges) | M11 |
 | `replaceOccurrences(of:with:options:range:)` | D64, M6 | M6 (none, empty target) | T9, K2 |
 | `setString(_:)` | D62, M7 | M7 (empty, itself) | M8, M11 |
-| the conformances of `NSMutableString` | K6, K8, M11 | none | X3, X6 |
+| the conformances of `NSMutableString` | K6, M11 | K8 (`Sendable`, unavailable: no probe) | X3, X6 |
 | the eight option constants, `init(rawValue:)`, the conformances of the option set | K3 | K3 (raw value 0, a combination) | C4 to C7, F2 to F6 |
 | `NSRange.init()`, `init(location:length:)`, `location`, `length` | D65, G1 | G1 (empty), G11 | K9, X1 |
 | `NSMakeRange`, `NSMaxRange` | D65, D66, G1, G2 | G2 (`NSNotFound`) | X1 |
@@ -1093,6 +1105,22 @@ above. A conformance without behavior of its own is covered when it builds.
 | `NSNotFound` | D68, K10 | G2, G3 | F5 (what a failed search returns) |
 | the conformances of `NSRange` | D69, G4, G7 to G10 | G7 (`NSNotFound`), G10 (bad input) | G8 (set and dictionary) |
 | `String.init(_:)` and the casts | D70, D71, B1, B2 | B4, B1 (empty, NUL) | B3, B5 to B9, X2, X3 |
+
+## Ended the process
+
+Source: the oracle run of this area. The two public probes below ended the oracle host's
+process; they were removed, and the probes named beside them bound the case (RULEBOOK R64, R66).
+
+- `rangeOfComposedCharacterSequence(at:)` of an `NSString` made with `NSString(string:)`, given
+  the index equal to the receiver's length: the receiver `"abc"` at 3 (probe
+  `q3_index_at_length`, removed), and the empty receiver at 0 (probe `q3_empty_string_at_0`,
+  removed). Precondition, stated by the page of the member (D40): the index is less than the
+  receiver's length; an empty receiver has no index that meets it. Bounded by
+  `q1_composed_sequence_at_each_index` (every index from 0 to one less than the length of a
+  five-unit receiver: the call one step short of the length), `q2_longer_sequences` (index 0
+  and the last index of seven receivers of two to eight units), and `q3_starts_with_mark` (index
+  0 of a non-empty receiver whose first unit is a combining mark: the nearest other state to the
+  empty receiver at 0).
 
 ## Not probed
 
@@ -1142,9 +1170,6 @@ R62).
   the cases named (Lithuanian dot above, Dutch `ij`, Indic consonant clusters, emoji sequences
   added to Unicode after the runtime's version): T2, T3 and Q2 take one case per rule. Inputs
   that would extend them: U+0915 U+094D U+0937 for Q2; `"ǉ"` for T3.
-- N14. `rangeOfComposedCharacterSequence(at:)` at the index equal to the length (`"abc"` at 3)
-  and on the empty string at index 0: on the oracle both raise `NSInvalidArgumentException`
-  naming the index as invalid, which a probe cannot catch (as N1).
 
 ## Probes
 
@@ -1173,8 +1198,8 @@ R62).
 - The cases the memo marks "may end the process" are each alone in a public probe that records
   a value of the receiver before the call: `t4_components_empty_separator`,
   `t7_substring_with_empty_range_at_end`, `t8_replacingOccurrences_empty_target`,
-  `m6_replaceOccurrences_empty_target`, and `g2_maxRange_overflow` (the two cases of Q3 crashed
-  on the oracle and were removed, N14). No holdout probe holds such a case.
+  `m6_replaceOccurrences_empty_target`, and `g2_maxRange_overflow` (the two cases of Q3 ended the
+  process on the oracle and were removed, "Ended the process"). No holdout probe holds such a case.
 - Means of observation as applied: every string object is made in the probe with
   `NSString(string:)` from a `String` (`ns(_:)`), except where the item names another way (a
   literal, `as`, `init(characters:length:)`, the byte and data initializers); text beyond ASCII
