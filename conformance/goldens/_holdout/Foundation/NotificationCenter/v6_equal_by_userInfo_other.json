@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NotificationCenter/v6_equal_by_userInfo_other",
+  "records": [
+    {
+      "key": "nil_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil_empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty_empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "k1_k1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "k1_k2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "k1_j1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "k1_k1j2",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5dd1d01a7c469eed50ab37632a1506d4f757ea8163a09868f96592b3627c9a6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/compile_notification_hash_into",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9de56902b2317faa2d83834a75a34a97402f96eb7178692ae49685c1d26e911f"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/r10_token_object",
+  "records": [
+    {
+      "key": "isEqual_itself",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual_other_token",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls_three_posts_then_after_removal",
+      "kind": "value",
+      "value": [1, 1, 1, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a848bf239fa1e8ab1dd301c475c3392ff7442f932c15b3d0e5a86b61685d1245"
+}

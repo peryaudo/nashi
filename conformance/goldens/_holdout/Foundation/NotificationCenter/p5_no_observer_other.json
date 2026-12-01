@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/p5_no_observer_other",
+  "records": [
+    {
+      "key": "empty_center_returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other_names_calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "071128df3d72002423708d4127d9f037c5634eaab6cf804268b46b66c06afebe"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/compile_typealias_ReferenceType",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b94e33e0ed7faaf52f942b7a2cf741c11416ec3a697a460a872db5d466d0331"
+}

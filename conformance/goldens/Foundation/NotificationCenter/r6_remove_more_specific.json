@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/r6_remove_more_specific",
+  "records": [
+    {
+      "key": "name_only_registration_A_o_A_o2",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "object_only_registration_A_o_A_o2_B_o",
+      "kind": "value",
+      "value": [0, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c155d5fbd5da3d5d371a7b3d78b4a127d6b8d27c4cf74c37ec67833204c9f89"
+}

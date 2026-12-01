@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/compile_nsnotification_init_name_object",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4688486cd6d1441038dbcd7010e3d234f14196a20499061be9b81644ecd0e94e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/compile_center_conforms_customdebugstringconvertible",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "152d7fdeaf262acd9921d8afde9f03bf2f5a1c1c96cfe9bec74d7e41e9b8389f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/p7_sender_int_other",
+  "records": [
+    {
+      "key": "calls_same_equal_different",
+      "kind": "value",
+      "value": [1, 1, 0]
+    },
+    {
+      "key": "received_cast_back",
+      "kind": "value",
+      "value": ["9", "9"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f38ff9ec241a492992a5be3b2b35af87d6552e05f7c7dd0eadc6cfaa06dd1ce1"
+}

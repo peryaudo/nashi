@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NotificationCenter/v1_init_fields",
+  "records": [
+    {
+      "key": "plain_name",
+      "kind": "value",
+      "value": "probe.NotificationCenter.v1_init_fields.A"
+    },
+    {
+      "key": "plain_object_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain_userInfo_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "full_object_identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "full_userInfo_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "full_userInfo_k",
+      "kind": "value",
+      "value": "v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "318ccf7e4df756d0630853aea40102568965bd51832122203e0ebba80c24a0b6"
+}

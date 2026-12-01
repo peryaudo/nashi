@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/NotificationCenter/p3_post_variants",
+  "records": [
+    {
+      "key": "name_object_nil",
+      "kind": "value",
+      "value": [1, 1, -1, 1]
+    },
+    {
+      "key": "name_object_sender",
+      "kind": "value",
+      "value": [0, 1, -1, 1]
+    },
+    {
+      "key": "userInfo_nil",
+      "kind": "value",
+      "value": [1, 1, -1, 1]
+    },
+    {
+      "key": "userInfo_empty",
+      "kind": "value",
+      "value": [1, 0, 0, 1]
+    },
+    {
+      "key": "userInfo_one",
+      "kind": "value",
+      "value": [1, 0, 1, 1]
+    },
+    {
+      "key": "notification_name_only",
+      "kind": "value",
+      "value": [1, 1, -1, 1]
+    },
+    {
+      "key": "notification_sender",
+      "kind": "value",
+      "value": [0, 1, -1, 1]
+    },
+    {
+      "key": "notification_userInfo_empty",
+      "kind": "value",
+      "value": [1, 0, 0, 1]
+    },
+    {
+      "key": "notification_userInfo_one",
+      "kind": "value",
+      "value": [1, 0, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c02a3f3bf0ac1235841b037728d212c428ebb3d38a7c550e2356cac6d5941090"
+}

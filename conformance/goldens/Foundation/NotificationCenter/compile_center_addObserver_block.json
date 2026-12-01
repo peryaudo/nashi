@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/compile_center_addObserver_block",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e8b8daf4859c871089e991ead8413026c9812be91c5b1edefb7c4a17fde8a7d"
+}

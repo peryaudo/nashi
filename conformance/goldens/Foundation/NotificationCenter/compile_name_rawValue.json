@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/compile_name_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "310d881f89813e69ddf8ef88f1e49b9a7f423f43372ff6bc9b4cd09c24568347"
+}

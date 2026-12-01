@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NotificationCenter/p4_filter",
+  "records": [
+    {
+      "key": "name_A_object_nil",
+      "kind": "value",
+      "value": ["A-nil", "A-o1", "A-o2"]
+    },
+    {
+      "key": "name_nil_object_o1",
+      "kind": "value",
+      "value": ["A-o1", "B-o1"]
+    },
+    {
+      "key": "name_A_object_o1",
+      "kind": "value",
+      "value": ["A-o1"]
+    },
+    {
+      "key": "name_nil_object_nil",
+      "kind": "value",
+      "value": ["A-nil", "A-o1", "A-o2", "B-nil", "B-o1", "B-o2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "756815e446e81d81a7c8e64849c9f189b4430a0de7befbacc9451071b9c13224"
+}

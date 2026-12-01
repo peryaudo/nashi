@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NotificationCenter/p11_default_identity",
+  "records": [
+    {
+      "key": "default_twice_identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "default_eq_own",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "default_isEqual_own",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "own_eq_itself",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "own_isEqual_itself",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "default_eq_itself",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "895a15b63049ab080f413bbcb21dbe0ea713e08ead5dec05baabc5a47da20a53"
+}

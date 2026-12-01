@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/p2_synchronous",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["before", "block", "after"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b60be3f2b27b904289d69df8b6a2a02c6d1dd3dfdb8e59aee1efe72237f61cd7"
+}

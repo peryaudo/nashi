@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NotificationCenter/k3_nsnotification_inits",
+  "records": [
+    {
+      "key": "two_name",
+      "kind": "value",
+      "value": "probe.NotificationCenter.k3_nsnotification_inits.A"
+    },
+    {
+      "key": "two_object_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two_userInfo_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "three_name",
+      "kind": "value",
+      "value": "probe.NotificationCenter.k3_nsnotification_inits.A"
+    },
+    {
+      "key": "three_object_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "three_userInfo_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abdf0d8138c149e31af4aa0bb3e3ce15401ce373a2e4aeb7a46cb375741cd6f5"
+}

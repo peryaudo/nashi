@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/r9_center_keeps_block",
+  "records": [
+    {
+      "key": "nil_while_registered",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil_after_removal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff4c89745b6e1e094b848224d26ee7001c90b1330488961bd8c75d1177471ef9"
+}

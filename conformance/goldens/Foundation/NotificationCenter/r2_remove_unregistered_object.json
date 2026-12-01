@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/r2_remove_unregistered_object",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "removal_returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44b3cbe44929b6c8d5a6e2ec926c8eb3bd4731338190b0e393db293f9d335d4e"
+}

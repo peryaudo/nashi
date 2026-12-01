@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/compile_name_conforms_sendable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03a4a654a5c143b85a0d97d4ef4ba69633bf0d0ec25733a12bdbe5eec6c82253"
+}

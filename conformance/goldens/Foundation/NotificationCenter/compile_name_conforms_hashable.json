@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/compile_name_conforms_hashable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a20412fa54e3b2574d002924d82d258d8fd979d56b0ad63a717bdc0cc92d8040"
+}

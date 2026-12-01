@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/l1_center_released",
+  "records": [
+    {
+      "key": "center_released",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "captured_released",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49e4d0001234bff1276b3a5345095e2aecbf4a7bc786a50b06955da792a8bc51"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/v7_userInfo_class_value",
+  "records": [
+    {
+      "key": "same_instance",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two_instances",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d14c684245fb4a8ee8250f91fd8410c38a213d8e9d1b8e153a2e1403a8af12e"
+}

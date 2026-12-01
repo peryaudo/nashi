@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NotificationCenter/b2_object_to_value",
+  "records": [
+    {
+      "key": "full_name",
+      "kind": "value",
+      "value": "probe.NotificationCenter.b2_object_to_value.A"
+    },
+    {
+      "key": "full_object_identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "full_userInfo_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "full_userInfo_k",
+      "kind": "value",
+      "value": "v"
+    },
+    {
+      "key": "plain_name",
+      "kind": "value",
+      "value": "probe.NotificationCenter.b2_object_to_value.A"
+    },
+    {
+      "key": "plain_object_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain_userInfo_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db21c3ebd3fa58c036554762f12a1eaa7139b0f474bf0c3e295608d3209341f1"
+}

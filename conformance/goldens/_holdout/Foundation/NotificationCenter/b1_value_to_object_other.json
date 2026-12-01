@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NotificationCenter/b1_value_to_object_other",
+  "records": [
+    {
+      "key": "full_name",
+      "kind": "value",
+      "value": "probe.NotificationCenter.b1_value_to_object_other.A"
+    },
+    {
+      "key": "full_object_identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "full_userInfo_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "full_userInfo_k",
+      "kind": "value",
+      "value": "w"
+    },
+    {
+      "key": "plain_object_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain_userInfo_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ef458559dd1f4eb27475da809cf72fcfd216738cca64bd28b267f2df15518da"
+}

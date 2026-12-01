@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/m5_nested_depth_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["begin0", "begin1", "begin2", "begin3", "end3", "end2", "end1", "end0"]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc5ce194a312f4d76af0560905dc9ea10d76022fda6f28d97d343c555d765cf4"
+}

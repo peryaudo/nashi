@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/compile_name_conforms_rawrepresentable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "027884dfb1a02dd0eca74223a91ea10a11b1a7abd1fd4ac25ed1038ea591d9d2"
+}

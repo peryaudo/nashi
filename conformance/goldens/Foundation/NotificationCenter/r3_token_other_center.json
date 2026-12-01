@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/r3_token_other_center",
+  "records": [
+    {
+      "key": "calls_after_removal_from_other_center",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a3504cff5e2d4c7afb1e566b9b99d2f61ce6dd6d89735c4e00642e6a502c162"
+}

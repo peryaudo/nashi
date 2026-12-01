@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/m6_nested_while_waiting",
+  "records": [
+    {
+      "key": "outer_called_when_inner_ran",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "outer_calls",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "inner_calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5ee30d14b12e55ea9d04f7b859ab4b1c4cf528ce755e7f12d3458e4acf9d5f6"
+}

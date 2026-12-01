@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NotificationCenter/n1_rawValue_roundtrip",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "space_punctuation",
+      "kind": "value",
+      "value": "a b, c!?"
+    },
+    {
+      "key": "non_ascii",
+      "kind": "value",
+      "value": "日本語é"
+    },
+    {
+      "key": "long_count",
+      "kind": "value",
+      "value": 1000
+    },
+    {
+      "key": "long_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fa903348697a97781d6d748a1905a49ebfb4c21b1b811dfd8a90ef0d906d534"
+}

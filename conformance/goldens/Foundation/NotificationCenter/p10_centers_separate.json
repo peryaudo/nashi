@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/p10_centers_separate",
+  "records": [
+    {
+      "key": "after_c1",
+      "kind": "value",
+      "value": [1, 0, 0]
+    },
+    {
+      "key": "after_c2",
+      "kind": "value",
+      "value": [1, 1, 0]
+    },
+    {
+      "key": "after_default",
+      "kind": "value",
+      "value": [1, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9d17d31b7e5ab3e9c6b1cc70721012f1dd75b9095b73254cf09f09287c79d79"
+}

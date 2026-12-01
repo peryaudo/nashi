@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/o1_order_five",
+  "records": [
+    {
+      "key": "first_post",
+      "kind": "value",
+      "value": ["1", "2", "3", "4", "5"]
+    },
+    {
+      "key": "second_post",
+      "kind": "value",
+      "value": ["1", "2", "3", "4", "5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "934d6443ac7af4f90800e26cd68bbeb45ba9f793ab0aae539e1227c1a82c291b"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NotificationCenter/n2_equality_hash",
+  "records": [
+    {
+      "key": "init_vs_rawValue_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "init_vs_rawValue_hash_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "case_equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "different_equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "set_count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "399d7fb54c58841c0ace21a7c5cd0e71780e69d84cceb254a67ca2ee21c8d13d"
+}

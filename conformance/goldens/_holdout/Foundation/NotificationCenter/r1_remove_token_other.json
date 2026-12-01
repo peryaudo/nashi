@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/r1_remove_token_other",
+  "records": [
+    {
+      "key": "before_removal",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after_removal",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d155d843f9a12bb6d7ccc9a06441f2c4014c892497f66d1c60f86a3d8e57c9c"
+}

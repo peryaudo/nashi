@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NotificationCenter/k5_assign_fields",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "probe.NotificationCenter.k5_assign_fields.B"
+    },
+    {
+      "key": "object_identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userInfo_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "userInfo_k",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f93e742382e4625b614284b658b3ab3efff140112561d11a7e97c20a4b32758"
+}

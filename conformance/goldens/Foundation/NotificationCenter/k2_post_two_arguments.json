@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/k2_post_two_arguments",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "userInfo_nil",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d70a57e2300e037da2a17c5f7b025cf56214229c8e5c4253aaafcd5a75cfa5ff"
+}

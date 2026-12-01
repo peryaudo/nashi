@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NotificationCenter/b6_copy",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "probe.NotificationCenter.b6_copy.A"
+    },
+    {
+      "key": "object_identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userInfo_count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55ef242ed7ef2f62cde43ef008b90b531cabd0ee253159857bd199cb5af564d4"
+}

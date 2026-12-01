@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/b7_anyhashable",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "base_is_Notification",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "set_count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0382e817436abcbed0ba32a137d72999193695d538def861130a9028511704c"
+}

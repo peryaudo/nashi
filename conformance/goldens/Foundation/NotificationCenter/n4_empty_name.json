@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/n4_empty_name",
+  "records": [
+    {
+      "key": "empty_block_calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "other_block_calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d9e1b297569dae8e2dd6db12c9bdcbfeb34e45518c7c4e0f14b853de5346bf0"
+}

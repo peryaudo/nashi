@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/NotificationCenter/v8_hash",
+  "records": [
+    {
+      "key": "equal_by_name",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differ_in_object",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differ_in_value",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "keys_other_order",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differ_in_name",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "differ_in_keys",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pair_name",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "pair_object",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "pair_nil_empty",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "pair_empty_empty",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "pair_k1_k1",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93ebcca9a8dc78c4b5b9c8f2f2a7eda0a36891aeae84d395f5c574c444695ec7"
+}

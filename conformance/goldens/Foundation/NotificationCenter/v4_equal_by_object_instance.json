@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NotificationCenter/v4_equal_by_object_instance",
+  "records": [
+    {
+      "key": "same_instance",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two_instances",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal_strings_isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal_strings",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "object_vs_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17e079c4db03ae4e4a5b5a20f414955aa636ba4fe7d8ec865148af0d6e5be71d"
+}

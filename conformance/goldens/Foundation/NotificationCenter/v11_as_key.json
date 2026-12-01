@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/v11_as_key",
+  "records": [
+    {
+      "key": "set_count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "lookup",
+      "kind": "value",
+      "value": "found"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ac67977ff8f8f7732a87898c3cc3eae2bb3b4e31c70b3ae1490e818e7479e2f"
+}

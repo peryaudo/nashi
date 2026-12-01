@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/k1_init_not_default",
+  "records": [
+    {
+      "key": "new_is_default",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "second_is_default",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "two_new_identical",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c8afa944822f2af029fa7588d24736118d030a9c87bf679b8173897e1de3680"
+}

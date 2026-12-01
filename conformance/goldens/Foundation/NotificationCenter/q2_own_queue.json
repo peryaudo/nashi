@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/q2_own_queue",
+  "records": [
+    {
+      "key": "called_when_post_returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls_after_wait",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ran_on_posting_thread",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56e0609cbd5abd83ff85dc74d4e6628f613ec6bff6fb29e0ac95624f519199ef"
+}

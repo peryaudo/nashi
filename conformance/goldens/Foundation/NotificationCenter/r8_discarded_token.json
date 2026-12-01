@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/r8_discarded_token",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c30d6852fac928b5eae582b88a4faf2b640ff5382f335371ff620d6ec7a9918"
+}

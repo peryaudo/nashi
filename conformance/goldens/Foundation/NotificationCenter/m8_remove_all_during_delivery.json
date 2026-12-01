@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/m8_remove_all_during_delivery",
+  "records": [
+    {
+      "key": "called_by_first_post",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "called_by_second_post",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e3b45f20cbde32516ff71bde25a9bbaf8684dcaa6975d8292a9e24168e8f8f7"
+}

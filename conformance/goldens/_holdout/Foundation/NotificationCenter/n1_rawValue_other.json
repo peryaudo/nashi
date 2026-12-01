@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NotificationCenter/n1_rawValue_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "Z"
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "space_punctuation",
+      "kind": "value",
+      "value": "\t-;:\"x\" "
+    },
+    {
+      "key": "non_ascii",
+      "kind": "value",
+      "value": "😀пא"
+    },
+    {
+      "key": "long_count",
+      "kind": "value",
+      "value": 1400
+    },
+    {
+      "key": "long_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c6890af064f61233ff079744b649170bbb59464c71322dd7779be98d5bd53b5"
+}

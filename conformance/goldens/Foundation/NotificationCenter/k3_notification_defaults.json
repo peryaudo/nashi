@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NotificationCenter/k3_notification_defaults",
+  "records": [
+    {
+      "key": "name_only_name",
+      "kind": "value",
+      "value": "probe.NotificationCenter.k3_notification_defaults.A"
+    },
+    {
+      "key": "name_only_object_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name_only_userInfo_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "with_object_name",
+      "kind": "value",
+      "value": "probe.NotificationCenter.k3_notification_defaults.A"
+    },
+    {
+      "key": "with_object_object_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "with_object_userInfo_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75ef8b62f6d420ebfd5d6722364f5440c9620671b24539800beab2486a50cb7e"
+}

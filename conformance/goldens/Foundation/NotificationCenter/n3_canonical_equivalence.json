@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NotificationCenter/n3_canonical_equivalence",
+  "records": [
+    {
+      "key": "names_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashes_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "post_other_form_calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "post_same_form_calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "116f177e52ee1cf1a26edeae815f6453caa41e87f1c72592637f725a4791fda8"
+}
