@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f8_anchored_not_in_set",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [true, "NSNotFound", 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62c00c129c9ff28ba2a0ea805163e68b6d9ba021ada371dfed9c779bdc7fdf86"
+}

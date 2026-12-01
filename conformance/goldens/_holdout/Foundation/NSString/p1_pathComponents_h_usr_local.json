@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p1_pathComponents_h_usr_local",
+  "records": [
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "usr", "local"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc2143d7c0ffc5123860938fa3ebf1ca2e53aacaa3025cb60efddd066cb142a5"
+}

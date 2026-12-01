@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v5_int64_above_longLongValue",
+  "records": [
+    {
+      "key": "longLongValue",
+      "kind": "value",
+      "value": "9223372036854775807"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e85ef657df51d6d09faaecf6aae3dee0b157433bc8449c03c9d9a45162550fb"
+}

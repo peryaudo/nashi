@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t1_appending_after_lone_high",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [97, 65533, 120]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99cee985b5079128d8a70bd078394e3dc8a4cce16de9b7b7246c5c59d8a80005"
+}

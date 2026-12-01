@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t10_replacing_middle_other",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [117, 65, 66, 121, 122]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f2158709fd0f1c6fc550880f7dcdba7333ef91a9a30d7ff780f62c0eed93b6c"
+}

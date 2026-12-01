@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/l6_init_bytes_embedded_nul",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [97, 0, 98]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85b7eb1efde1a8776dec1e443b435ccb193c0dc5361fc3ce21577b2ddf37f075"
+}

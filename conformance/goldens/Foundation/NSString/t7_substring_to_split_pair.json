@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/t7_substring_to_split_pair",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [97, 65533]
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [97, 65533]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de151c4bf88d153a23ae2d62edafc73f2361644e12394231c4f788369b27314a"
+}

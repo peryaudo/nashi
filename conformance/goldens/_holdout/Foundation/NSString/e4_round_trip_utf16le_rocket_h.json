@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSString/e4_round_trip_utf16le_rocket_h",
+  "records": [
+    {
+      "key": "data_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [55357, 56960]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "425681d6a91817574f3844afa6beca58beef83a3dacca8d2aa2d557a64103bbf"
+}

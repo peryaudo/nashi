@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p1_pathComponents_scratch",
+  "records": [
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["scratch"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d9ff86d4c1778b689e8fff426d29058862ee8a9b26d854d75d7ed7302c2f807"
+}

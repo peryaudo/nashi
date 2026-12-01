@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f1_precomposed_receiver_no_options_other",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37e64fc7b54c1b862f7397d061c380b76e19966293e9baa9126205e72f9b1818"
+}

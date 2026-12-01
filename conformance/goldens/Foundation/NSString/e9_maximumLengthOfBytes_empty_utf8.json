@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/e9_maximumLengthOfBytes_empty_utf8",
+  "records": [
+    {
+      "key": "maximumLengthOfBytes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "at_least_exact",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db97d97d20fd0cf613ea1c7c2ced9b50d3ce5ab22abec215a6ea31c1ba411082"
+}

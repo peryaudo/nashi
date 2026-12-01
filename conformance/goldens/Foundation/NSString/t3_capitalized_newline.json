@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t3_capitalized_newline",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [79, 110, 101, 10, 84, 119, 111]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7bc67b20a92ae0a44ef00e51cab4a9b98b363df8521737f22e1c1f1572bd340"
+}

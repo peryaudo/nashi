@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t3_capitalized_digit_inside",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [65, 49, 66]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2971f252a72082d6acd6563601127ceffd49bf7651db4ced465ba35daf515874"
+}

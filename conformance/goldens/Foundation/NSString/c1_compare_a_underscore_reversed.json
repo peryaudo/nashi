@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c1_compare_a_underscore_reversed",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7de76a1296ab46e9840b72ae694cc51a28e506733f30534e404e5cfddde82ff"
+}

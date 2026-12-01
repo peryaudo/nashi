@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m3_insert_inside_pair_h",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [55357, 89, 56960, 122]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2bdba01cd6247c2ac148a808491e270adc6a183fc87b3c5f2c34bfd608d78a8d"
+}

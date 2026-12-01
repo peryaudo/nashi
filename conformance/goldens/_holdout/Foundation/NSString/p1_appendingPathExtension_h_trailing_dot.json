@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/p1_appendingPathExtension_h_trailing_dot",
+  "records": [
+    {
+      "key": "appendingPathExtension",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "value": "/var/a..png"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d033d42668714d2150a3ca346ea909061d0d8af2804845f7750490738e25d2a6"
+}

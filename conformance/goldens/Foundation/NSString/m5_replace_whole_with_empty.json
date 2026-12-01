@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m5_replace_whole_with_empty",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3bd605086708686127346307517dc2a8e03c3066e0530fad317084ad85e90b0"
+}

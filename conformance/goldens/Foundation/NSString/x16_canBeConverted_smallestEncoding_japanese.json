@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x16_canBeConverted_smallestEncoding_japanese",
+  "records": [
+    {
+      "key": "canBeConverted",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a43884d41aa92aba69eb7f36b0865a116850feaa178e16d50a084774acc83350"
+}

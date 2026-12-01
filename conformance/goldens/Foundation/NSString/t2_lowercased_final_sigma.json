@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t2_lowercased_final_sigma",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [959, 948, 959, 962]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "290f0748ec36848f45dec1eb7645dc86e34c4b60cf05fd185a79210e5b9db0f7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c8_range_empty_vs_a",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90a64ebede1932444aee54d1beb76ba719e2899a520c1fce34899a33cd51ba9e"
+}

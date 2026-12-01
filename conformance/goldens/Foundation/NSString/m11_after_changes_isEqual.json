@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m11_after_changes_isEqual",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a70b69b443b0bcae1afae55f68a4bb2cfe79884f914322540eb6039349812f4"
+}

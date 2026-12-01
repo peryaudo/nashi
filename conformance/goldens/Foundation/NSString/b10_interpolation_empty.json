@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/b10_interpolation_empty",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f3a08e1721819145de0912995d558b6c49669fb63893bb7f6d29fdeebedce47"
+}

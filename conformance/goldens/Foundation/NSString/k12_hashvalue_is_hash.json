@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/k12_hashvalue_is_hash",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28fdd1dc51644b48ace55bbf3e627285100e0d324509dad130534ae8d0b18f69"
+}

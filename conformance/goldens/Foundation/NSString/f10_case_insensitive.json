@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f10_case_insensitive",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [true, "NSNotFound", 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "950b24880512ebd5206d8a8cd1404645e4c594826d97c842bcd89695cc5960ee"
+}

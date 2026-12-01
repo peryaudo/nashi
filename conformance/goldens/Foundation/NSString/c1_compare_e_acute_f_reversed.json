@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c1_compare_e_acute_f_reversed",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63e21cd7033757f084b564566368c7cd4854a84f9da34254540047d274d5486d"
+}

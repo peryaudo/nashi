@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/b3_round_trip_nsstring",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [101, 769, 120]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc250808241be6c535050afcc282622b6e926aaf3305e41c4d202716619fc5a5"
+}

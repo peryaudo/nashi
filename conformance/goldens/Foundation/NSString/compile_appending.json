@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_appending",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e72652aeca36c65e5c8a284dd1c4266679a927dd6d2308dbc770858cbf7928f9"
+}

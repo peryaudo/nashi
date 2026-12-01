@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c7_width_without_option",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc782cadb858eda18f6b5b49151ac7e0111649874a3bb423728125d8635d769a"
+}

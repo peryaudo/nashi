@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c12_hash_long_middle_change",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "727161ee48ddd1aaf276fec200f671c16fd68dd56453cf55cec0668830c6f95e"
+}

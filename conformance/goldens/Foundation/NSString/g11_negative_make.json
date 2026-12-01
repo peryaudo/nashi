@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/g11_negative_make",
+  "records": [
+    {
+      "key": "location",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ac32fad4929fcbd1b7593b5923f9a9c600ada921bc897233b3197a6e9b1e333"
+}

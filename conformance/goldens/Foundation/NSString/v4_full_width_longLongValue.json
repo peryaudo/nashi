@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v4_full_width_longLongValue",
+  "records": [
+    {
+      "key": "longLongValue",
+      "kind": "value",
+      "value": "12"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "668f2e7ba8033e52e77977d2226ddec57e4f4ebe923098c86ce277a25179b712"
+}

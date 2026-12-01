@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v6_float_overflow_floatValue",
+  "records": [
+    {
+      "key": "floatValue",
+      "kind": "value",
+      "value": "inf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54d7de032c6f6f844d7518cc54094888362c47ac1489c86ab0b66be724c5a69a"
+}

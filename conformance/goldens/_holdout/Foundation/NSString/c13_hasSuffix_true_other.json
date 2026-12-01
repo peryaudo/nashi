@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c13_hasSuffix_true_other",
+  "records": [
+    {
+      "key": "hasSuffix",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0ba7fa48874c4e69b1390e285e9d4e55ecd05ab235df2f8f094bab53ecac006"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c4_case_insensitive_c_D",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4c74e015aefa84fa4b511969f97d37f9aa4c5e77173cb7544720bfef8555e2d"
+}

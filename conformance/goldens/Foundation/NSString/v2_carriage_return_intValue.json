@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v2_carriage_return_intValue",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0790e5d10333c6252b0ea51a60dcfa150118ed43a87aae26a255777af7f0e2e"
+}

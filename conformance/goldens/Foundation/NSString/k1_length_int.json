@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/k1_length_int",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4642f25db7b12636fc33b4b3cc040fd83dd9cee7590bde3df0171755ab743378"
+}

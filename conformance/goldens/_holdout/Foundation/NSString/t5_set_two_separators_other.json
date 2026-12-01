@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/NSString/t5_set_two_separators_other",
+  "records": [
+    {
+      "key": "pieces",
+      "kind": "value",
+      "value": [
+        [120],
+        [121],
+        [122]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce0435156e2624afd9bd7fa546c89cbb978080d6f17d859f523df0d3e31050ba"
+}

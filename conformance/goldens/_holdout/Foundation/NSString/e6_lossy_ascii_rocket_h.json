@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/e6_lossy_ascii_rocket_h",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "bytes": [63],
+        "nil": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edb69229768e4d222a67998497ce11502ef687cbfb2f76d8bc0d6bdab3da58db"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/t4_components_example",
+  "records": [
+    {
+      "key": "pieces",
+      "kind": "value",
+      "value": [
+        [],
+        [78, 111, 114, 109, 97, 110],
+        [83, 116, 97, 110, 108, 101, 121],
+        [70, 108, 101, 116, 99, 104, 101, 114]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20abde94821d424ecba921235fcefe92bd7358e0d3aa1a7cdecec953c1c08aed"
+}

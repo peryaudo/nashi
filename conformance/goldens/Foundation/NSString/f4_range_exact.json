@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f4_range_exact",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44ed57c6f5d8b23f9014eca369714c2927fb34e8778a25c0f3a6d51c323a94a6"
+}

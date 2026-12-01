@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/q1_composed_sequence_mark_other",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3c376c2ffbf05cb787c84edb1d972e832d12af5eeac3139f3a8311cdc9fe3dd"
+}

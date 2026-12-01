@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/k1_replaceOccurrences_int_two",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e83e085431991fe3187f08eb5ee223611740d79ad3727ebe6b4010ff95e76c7f"
+}

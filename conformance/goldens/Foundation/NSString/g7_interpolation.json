@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/g7_interpolation",
+  "records": [
+    {
+      "key": "interpolated",
+      "kind": "value",
+      "value": "{3, 4}"
+    },
+    {
+      "key": "equals_description",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "728b6234b0bc9dd7493999362a3397e5a4f72d46f11238001d628f8b268035b5"
+}

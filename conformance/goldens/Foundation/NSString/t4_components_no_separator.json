@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/t4_components_no_separator",
+  "records": [
+    {
+      "key": "pieces",
+      "kind": "value",
+      "value": [
+        [97, 98, 99]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b91e971ff0da5468cab5ffc34076c65819a997fcb7fec1784f46762a396788ba"
+}

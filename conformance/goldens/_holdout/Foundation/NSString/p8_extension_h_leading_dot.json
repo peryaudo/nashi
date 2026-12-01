@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/p8_extension_h_leading_dot",
+  "records": [
+    {
+      "key": "appendingPathExtension",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "value": "b..png"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "668603550af6d8acd98fd932106a4681b1261ee464a64f8987e596b30a3d5635"
+}

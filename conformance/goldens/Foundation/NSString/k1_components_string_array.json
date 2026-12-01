@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/k1_components_string_array",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93715490d99c4b9e718fcf5d21de98f0aef54a5e1427ad20a5c2100dc82e300d"
+}

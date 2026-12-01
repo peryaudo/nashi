@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p2_empty_lastPathComponent",
+  "records": [
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e1642609baf860ea1b5b2c46d7ee3a576b95a646623cde5039f165cd481c757"
+}

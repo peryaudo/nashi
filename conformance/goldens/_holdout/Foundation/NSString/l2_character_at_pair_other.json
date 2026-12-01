@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/l2_character_at_pair_other",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [55357, 56960]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "798a229da2f74dd4af9b48e8a081c03872a4c7eca399693f4548ff33dca62ff0"
+}

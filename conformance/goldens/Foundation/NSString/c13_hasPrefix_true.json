@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c13_hasPrefix_true",
+  "records": [
+    {
+      "key": "hasPrefix",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8bd1d94cb0c28e8a5560b561116bb6a2c01fcd7886c1b595e783bec30b70cab"
+}

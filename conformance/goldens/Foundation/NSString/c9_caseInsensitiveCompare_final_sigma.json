@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/c9_caseInsensitiveCompare_final_sigma",
+  "records": [
+    {
+      "key": "caseInsensitiveCompare",
+      "kind": "value",
+      "value": "same"
+    },
+    {
+      "key": "compare_options",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "456837706276fe1525a6173a7a01edc36007d721440028e93e790efcd2304bb2"
+}

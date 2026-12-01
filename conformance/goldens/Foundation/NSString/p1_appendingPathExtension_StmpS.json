@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/p1_appendingPathExtension_StmpS",
+  "records": [
+    {
+      "key": "appendingPathExtension",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "value": "/tmp.tiff"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "046c8d2ae7d74725022f4f7193927704237fbd022cc51efe73569189894ab9c4"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v7_bool_minus_y",
+  "records": [
+    {
+      "key": "boolValue",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60451e2586d27f70a551b0a72c0da776734a3af78fa04d9167042aa624842646"
+}

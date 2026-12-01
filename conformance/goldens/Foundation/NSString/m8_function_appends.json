@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m8_function_appends",
+  "records": [
+    {
+      "key": "after_call",
+      "kind": "value",
+      "value": [97, 98, 99, 33]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9e4c80e931f77e98551ddfb052425dd4e634a3059e0488e2d78f26569517593"
+}

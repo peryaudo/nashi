@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/e5_e_acute_macroman",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "bytes": [142],
+        "nil": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7b5de287629db659d79757247d5d5a269a99da83e24fa07fa3b69b56337928a"
+}

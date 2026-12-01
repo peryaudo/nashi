@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t10_replacing_shorter",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [97, 88, 102]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "272404b367ee6d3b55a37f1113b1631f5a1ba2329fc816fca060a8e667e974cd"
+}

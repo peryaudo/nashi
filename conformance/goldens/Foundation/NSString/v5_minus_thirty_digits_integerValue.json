@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v5_minus_thirty_digits_integerValue",
+  "records": [
+    {
+      "key": "integerValue",
+      "kind": "value",
+      "value": "-9223372036854775808"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e9227795b514b71d0ecc5943f62563b6f356b19a4773b940eeed88a5a5b28d8"
+}

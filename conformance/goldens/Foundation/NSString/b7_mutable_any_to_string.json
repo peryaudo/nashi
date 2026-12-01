@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/b7_mutable_any_to_string",
+  "records": [
+    {
+      "key": "succeeds",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [109, 117, 116, 97, 98, 108, 101]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5779776b1d0c87a8bba4fbc0aae86a853968a415baa9f191a083935c8956a29"
+}

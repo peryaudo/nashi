@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/k5_scalar_literal_other",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [252]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1581fc6216780ef0203fa0833e8e2718f1c8de9897e0b755cbae4736a54421f5"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c11_isEqual_number",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "595442d69cf8f49fa48ecd79c61227fd0e9e5e3bc94279ef2c4fafc3e9483f14"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f4_range_from_3_other",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 4, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc8707fb9bf63dbaaeb886925f8586c1b1ef00c665856d919b540b7be2944cde"
+}

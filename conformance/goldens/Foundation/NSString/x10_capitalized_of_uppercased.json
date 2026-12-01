@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/x10_capitalized_of_uppercased",
+  "records": [
+    {
+      "key": "capitalized",
+      "kind": "value",
+      "value": "Hello World"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7312d3dd19e4865e0c0260d931473c838ba5e504c2eb0c0cc94616b336cf8e0"
+}

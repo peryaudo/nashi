@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/g2_maxRange_5_0",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c56e77a8d315c20f2bea6fe0c83f6a69d72ae748e5e8f861c640972615a1a7c"
+}

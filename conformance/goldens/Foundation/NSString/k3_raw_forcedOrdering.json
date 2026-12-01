@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/k3_raw_forcedOrdering",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 512
+    },
+    {
+      "key": "init_rawValue_round_trip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32ed0c05a8ef6f643f8c317c4889e47615119c74921205bd86862b5903517821"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f5_empty_argument_nonempty_no_options",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [true, "NSNotFound", 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cab700fe2765f832d75781147ede48207875cb157f4d249538f1da5b15c52f9"
+}

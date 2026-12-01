@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f3_guide_agencies",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a2dd8e7def6e10246566b9e40d2baa9bef59a72a733150b68cc76d83ba5a053"
+}

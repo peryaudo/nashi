@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/p1_appendingPathExtension_scratch",
+  "records": [
+    {
+      "key": "appendingPathExtension",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "value": "scratch.tiff"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2447bffde3f011748c9055732738131b31a911053902467d637e57a17753d263"
+}

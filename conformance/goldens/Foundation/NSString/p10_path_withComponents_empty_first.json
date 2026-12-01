@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p10_path_withComponents_empty_first",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83e4069d00551db37e8760281332561657e6b5d2d8f9194fab172fcc9bf1ba33"
+}

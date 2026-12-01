@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t8_replacing_contains_target",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [97, 97, 97, 97]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7eaf03eb120f8f568e0836884279112853595f491b7ffec7595895eec26bd29a"
+}

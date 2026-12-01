@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/g7_description_notfound_0",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "{9223372036854775807, 0}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a86a85e87497e9fbb88d687a149b81bd7e2d83643f655059af633652743b7a30"
+}

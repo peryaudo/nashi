@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c6_forced_numeric_zeros",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d09af2c09c1509fa7a14e42132bc7a8fe18369814e2cc336f3e23d614207e6a"
+}

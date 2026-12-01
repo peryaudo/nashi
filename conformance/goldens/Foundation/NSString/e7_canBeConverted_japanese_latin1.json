@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/e7_canBeConverted_japanese_latin1",
+  "records": [
+    {
+      "key": "canBeConverted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equals_data_not_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cc06ad7d347eb7ad785e7194b31f13cccf2bb9d7d7adae907559dfdd387be6b"
+}

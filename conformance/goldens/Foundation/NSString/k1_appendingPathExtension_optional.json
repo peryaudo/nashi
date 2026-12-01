@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/k1_appendingPathExtension_optional",
+  "records": [
+    {
+      "key": "appendingPathExtension",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "value": "a.txt"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27ca5011adeb265e917ab259c5183a7b1387626e53bd3fd7433c38a4415d015c"
+}

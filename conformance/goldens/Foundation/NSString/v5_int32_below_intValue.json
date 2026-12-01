@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v5_int32_below_intValue",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": -2147483648
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92a9618a08b95fe979897e1ddac00be807dd8c7d219e35fcfdec8ba14e740210"
+}

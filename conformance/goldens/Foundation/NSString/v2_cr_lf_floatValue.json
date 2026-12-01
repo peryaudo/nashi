@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v2_cr_lf_floatValue",
+  "records": [
+    {
+      "key": "floatValue",
+      "kind": "value",
+      "value": "0.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d86bdabfb40aa0e9d93ef1c23fe6a339be29fb7f91d270891e01e36ebd3b357b"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/k2_default_replace_other",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": ["4", "miooiooippi"]
+    },
+    {
+      "key": "empty_options",
+      "kind": "value",
+      "value": ["4", "miooiooippi"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9def9c6cfb22c5d48f22c5ce4cd826e89fc9828734303d4c025b75dbe49dd9b"
+}

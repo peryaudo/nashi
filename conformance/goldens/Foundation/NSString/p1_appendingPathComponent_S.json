@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p1_appendingPathComponent_S",
+  "records": [
+    {
+      "key": "appendingPathComponent",
+      "kind": "value",
+      "value": "/scratch.tiff"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72c9f1a93f36d9231795b994ae681787dde83622e072ad706174effa18c32616"
+}

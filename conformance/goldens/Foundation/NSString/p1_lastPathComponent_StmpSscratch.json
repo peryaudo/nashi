@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p1_lastPathComponent_StmpSscratch",
+  "records": [
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": "scratch"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "459a0992d26b2204c0cb39d8d61802399b8d6ab8989c80c69905a63a1701b884"
+}

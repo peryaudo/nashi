@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/q3_starts_with_mark_at_0",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0aa380e76d76da26deffd4106edafb0316ac95cdd1b75f4b05a7c53bce84297d"
+}

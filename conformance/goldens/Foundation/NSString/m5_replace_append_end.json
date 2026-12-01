@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m5_replace_append_end",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 98, 99, 88]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64ed2e3afe57597d7c50da5b6ed1d061f3558b95ed25322a45a03f8e2d250b02"
+}

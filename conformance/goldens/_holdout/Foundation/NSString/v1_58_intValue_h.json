@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v1_58_intValue_h",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": 58
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "648d165b16eff61b55e95a7598e70e112a353e2c6fd73f87ae0d26046f1afb00"
+}

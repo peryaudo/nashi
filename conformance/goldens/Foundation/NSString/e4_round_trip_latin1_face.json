@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/e4_round_trip_latin1_face",
+  "records": [
+    {
+      "key": "data_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55c0ed0833107bc8e1cb91399e591404bd7e81f7ad3d2c2d442d4d8d01ac9f86"
+}

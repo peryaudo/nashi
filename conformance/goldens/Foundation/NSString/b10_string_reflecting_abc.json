@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/b10_string_reflecting_abc",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [97, 98, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2829b6c972b4d3e37c9263dfba43f43038847a64a77724220a1689efaed65e7"
+}

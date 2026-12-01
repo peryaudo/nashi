@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/l7_init_data_ascii_high_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [255]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc2c6181bfbbb8d7619e1855955c8fb50289aa0de142b1f180999a917990fde2"
+}

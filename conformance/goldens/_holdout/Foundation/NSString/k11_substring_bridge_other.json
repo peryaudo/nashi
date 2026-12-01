@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/k11_substring_bridge_other",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [99, 100, 101, 102]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4766e095c2d77835e399f37ec15e8eb3b62f442ac8bfd577a5d353486293834"
+}

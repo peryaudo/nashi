@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m3_insert_middle",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 88, 98, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcfd9d90e073ceed6735dbf7cacaf1dd7f5ed82cedadd84f92824bf8130558de"
+}

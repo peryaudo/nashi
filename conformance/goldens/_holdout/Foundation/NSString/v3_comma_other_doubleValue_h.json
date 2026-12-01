@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v3_comma_other_doubleValue_h",
+  "records": [
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "2.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02cc7e18ca3d6d23bf8089371cf0936b95b290b841b7e2b2d130aeaf29218911"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p4_pathExtension_DD",
+  "records": [
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf3fe877bdf21dd51a7df8b0a15f7d430ad9d4e15a501e9dae000ca5451ad19f"
+}

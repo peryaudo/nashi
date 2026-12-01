@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/q3_last_index_base",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 2, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d466f9c091516624a5c2b75c5edf77bcdc7f0a181d0c8845fb1338a6e985c0b4"
+}

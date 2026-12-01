@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p1_pathExtension_StmpS",
+  "records": [
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c62b613ebb4c962881614a26707c51ac5914b9b3b963016b11c38eb82f5bae4"
+}

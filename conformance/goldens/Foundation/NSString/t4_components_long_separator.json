@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/NSString/t4_components_long_separator",
+  "records": [
+    {
+      "key": "pieces",
+      "kind": "value",
+      "value": [
+        [97, 98],
+        [99, 100],
+        [101, 102]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3eeec026e8244a4090100d93d4e280f0fb502e6a17e9be8f34ed24d36719827d"
+}

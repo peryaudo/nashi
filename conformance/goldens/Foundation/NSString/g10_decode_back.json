@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/NSString/g10_decode_back",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": [
+        [false, 3, 4]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ddd2b01ed8a974320d2fefa8828513d366de5021dc2926a5bb0207c66accddf"
+}

@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSString/e4_round_trip_latin1_abc",
+  "records": [
+    {
+      "key": "data_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [97, 98, 99]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cd6aec7c45b70de96fc61caff947fbb6496cd880ea099ed48b819afb0b1c58f"
+}

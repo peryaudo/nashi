@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f7_contains_decomposed_receiver_other",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee8f4afea1e4d0ffc1d29ba9f74fc0bb80bcf4ed4f976749c2d7c7b095f5e4d9"
+}

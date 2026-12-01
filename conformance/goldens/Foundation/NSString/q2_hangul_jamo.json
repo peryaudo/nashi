@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/q2_hangul_jamo",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9dedce4a32aeb52f589f0aed8910e02f13d4c318df42af01c4fb8c584dbaab8d"
+}

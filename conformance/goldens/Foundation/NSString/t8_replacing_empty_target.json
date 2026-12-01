@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t8_replacing_empty_target",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [97, 98, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba4ace710842d877b370edaa359fc8d3bd03a58ea402a13fc4915c51381137bb"
+}

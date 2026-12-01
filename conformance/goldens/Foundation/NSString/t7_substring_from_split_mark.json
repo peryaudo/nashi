@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t7_substring_from_split_mark",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [769, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6823f66cde0f60a157b8217157db4e32d2ad240097a71d0bbbcd94708e81b7b3"
+}

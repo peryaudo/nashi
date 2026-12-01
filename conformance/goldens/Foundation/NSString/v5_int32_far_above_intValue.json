@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v5_int32_far_above_intValue",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": 2147483647
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4554b7210bf4ab0e31d9deeff9676934fa1a7c6e167babba29b2bd2f09d6e6d"
+}

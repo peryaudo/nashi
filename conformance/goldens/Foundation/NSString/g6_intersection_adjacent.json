@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/g6_intersection_adjacent",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15e8a8e6bb7d34cc28e2b9e61988ecf3895ddbf77208bd43b4b4ec9c6ee83375"
+}

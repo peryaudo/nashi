@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p10_path_withComponents_root_inside_h",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "x/y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b44537eb38982366f1740438f3ca86510ac750aa4fe20739c807c03bd772af08"
+}

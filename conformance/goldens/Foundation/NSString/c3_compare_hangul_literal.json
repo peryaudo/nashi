@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c3_compare_hangul_literal",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12cee39bdbd0460520815c13882fbd30cd241b35c016aad4ef3601b047c50aec"
+}

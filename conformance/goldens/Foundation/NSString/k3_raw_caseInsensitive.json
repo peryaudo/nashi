@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/k3_raw_caseInsensitive",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "init_rawValue_round_trip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "657f60057a61f45289a70adf2e62b026367b5b541a1b16dd63ba61b31d6a95ad"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/e1_raw_value_equal_macroman",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d3e34a625159c059368e828054caea421e235f03de7a0988d9b46d6bd42b708"
+}

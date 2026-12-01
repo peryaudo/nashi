@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v2_tab_intValue",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "117319c58b9b328c6b25b8ff488c4c168ab8ba6490b3d5c859b9bcf3c2bdbd14"
+}

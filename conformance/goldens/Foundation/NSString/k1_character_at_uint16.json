@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/k1_character_at_uint16",
+  "records": [
+    {
+      "key": "character",
+      "kind": "value",
+      "value": 98
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2143c8b2030dada763e9b9d672b3ae505954193ad45853a626527c28d58739b"
+}

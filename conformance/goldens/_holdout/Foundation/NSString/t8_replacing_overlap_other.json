@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t8_replacing_overlap_other",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [100, 100, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "255332d59add94a35f2119fdc98b73714035de8978a8ad3b1fe45fba8a2b5e27"
+}

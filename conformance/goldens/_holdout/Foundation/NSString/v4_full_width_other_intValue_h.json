@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v4_full_width_other_intValue_h",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0acd35b3027c94a470d9c85f98f0340d3ad280c0586003e962254f16034b829b"
+}

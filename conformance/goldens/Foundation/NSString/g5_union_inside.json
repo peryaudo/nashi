@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/g5_union_inside",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 10]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d753b508bcdfd50e1bb08aacd11b7d3263c8010ad1b84e7b32a872d15d4e7a34"
+}

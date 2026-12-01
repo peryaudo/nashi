@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/g6_intersection_empty_inside",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 2, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fba575358cd1b42503cc89ae38775fb016f0ea83ed7f62136c946cee108c6877"
+}

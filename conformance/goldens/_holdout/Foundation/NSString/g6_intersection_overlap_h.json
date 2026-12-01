@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/g6_intersection_overlap_h",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 4, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36ae078d936ddd9318725849acba187105bdba807ab7c6ecbbbdee182dc6df3b"
+}

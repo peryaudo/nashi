@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c4_case_insensitive_dotted_I",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c9d9fed5bc8b6e7a3294e4e6d0de6279bc07b4664a58fc04847196d8089fac3"
+}

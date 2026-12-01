@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/k1_utf8String_pointer",
+  "records": [
+    {
+      "key": "utf8String",
+      "kind": "value",
+      "value": {
+        "bytes": [97, 98, 99],
+        "nil": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f53b6bee1f182eafcf9a8015731d8f7cc46fc1a6960e136c832256d1ae55efea"
+}

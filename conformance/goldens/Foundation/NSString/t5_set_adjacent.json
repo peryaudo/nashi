@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/NSString/t5_set_adjacent",
+  "records": [
+    {
+      "key": "pieces",
+      "kind": "value",
+      "value": [
+        [97],
+        [],
+        [98]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d4409d4afc011a08c5a1163a94b38a7be6dc3e4dfbe6bb059039ffe3e5582e0"
+}

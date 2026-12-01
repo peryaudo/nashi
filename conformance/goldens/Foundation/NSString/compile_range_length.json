@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_range_length",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ee705f786101a6ac24520db5fdfdf229deb218ee5c682f35e446131ae5642c2"
+}

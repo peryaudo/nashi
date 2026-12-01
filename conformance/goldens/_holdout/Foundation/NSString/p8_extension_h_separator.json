@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/p8_extension_h_separator",
+  "records": [
+    {
+      "key": "appendingPathExtension",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7e20119f88426d9746aa32c36bab3d3009b510d2186bb181eef871f5fe9afe5"
+}

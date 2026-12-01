@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x16_canBeConverted_fastestEncoding_e_acute",
+  "records": [
+    {
+      "key": "canBeConverted",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c417c8f9b148b0c901a8f6eb0de99bc27c9adf9c7024693e4013efe4ab3b70bb"
+}

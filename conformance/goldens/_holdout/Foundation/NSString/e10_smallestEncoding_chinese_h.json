@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/e10_smallestEncoding_chinese_h",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "is_one_of_eleven",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8090aba199ce458792ceba1aa7415eefa1062fafa1282d452a06408f1d852db5"
+}

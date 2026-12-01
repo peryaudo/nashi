@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_mutable_conforms_nscopying",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48630af9f98eb685081944632d4096c9d95dbf6b47f29bb55087db2e66cb7b3e"
+}

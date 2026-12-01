@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/x2_ranges_across_bridge_h",
+  "records": [
+    {
+      "key": "location",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "characters_before",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebf23384d9cc84b85a04e2a1ecab737a2a57048dd83c302b1865fc9952e25acf"
+}

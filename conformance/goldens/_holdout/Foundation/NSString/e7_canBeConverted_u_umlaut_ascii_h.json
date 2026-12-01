@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/e7_canBeConverted_u_umlaut_ascii_h",
+  "records": [
+    {
+      "key": "canBeConverted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equals_data_not_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8351364e080a9069515440eb06cc3b3d4e805757f14e04a1e23a1052687c9e4d"
+}

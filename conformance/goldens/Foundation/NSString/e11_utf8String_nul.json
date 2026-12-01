@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/e11_utf8String_nul",
+  "records": [
+    {
+      "key": "utf8String",
+      "kind": "value",
+      "value": {
+        "bytes": [97],
+        "nil": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5922150bdf52bc7773f289a74858d4d2fda4fa1eabe8f0d83fb80c42af6394c2"
+}

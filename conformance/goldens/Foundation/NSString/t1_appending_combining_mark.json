@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t1_appending_combining_mark",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [116, 101, 769]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a310e835894e12159c9545a305d207befa549d0d4b689e87d982da14f39e5fa"
+}

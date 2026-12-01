@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_compare_options",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54b8463118b4bbb5f547b471827344be7aa444fae101b4b8b67ca8121b791e3a"
+}

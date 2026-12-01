@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/b7_substring_any_to_nsstring",
+  "records": [
+    {
+      "key": "succeeds",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [115, 117, 98, 115, 116, 114, 105, 110, 103]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2217309d62217a572a6cad864666826d6c04031dae8ae8df6ae6759b433d97b9"
+}

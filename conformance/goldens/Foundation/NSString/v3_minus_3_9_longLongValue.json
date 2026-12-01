@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v3_minus_3_9_longLongValue",
+  "records": [
+    {
+      "key": "longLongValue",
+      "kind": "value",
+      "value": "-3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fdc5b75f7233fc64494c9a8e2b798b3a5a13cc42b7ee6eda33db80e8b6fc8cb"
+}

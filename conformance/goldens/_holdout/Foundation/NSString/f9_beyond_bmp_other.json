@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f9_beyond_bmp_other",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 2, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ff67bbbb98e12f6f8eb09346b139953e1845f927595c64887c477689c148140"
+}

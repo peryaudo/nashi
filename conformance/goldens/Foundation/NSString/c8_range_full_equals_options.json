@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/c8_range_full_equals_options",
+  "records": [
+    {
+      "key": "with_range",
+      "kind": "value",
+      "value": "ascending"
+    },
+    {
+      "key": "without_range",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ec531749632dc95b6de666b573b8fc5871c5f7e234e63faa7053432777843f3"
+}

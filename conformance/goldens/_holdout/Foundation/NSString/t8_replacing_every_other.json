@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t8_replacing_every_other",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [120, 47, 121, 47, 122, 47, 119]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d58fb987c36b023418d543453b9711993faec803f30883fb1cb765e2d5e9da3a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/m6_none",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 98, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e1d11f39af39233b432eb6fecf140d8b5dcd3760155a27b1e94834986d79705"
+}

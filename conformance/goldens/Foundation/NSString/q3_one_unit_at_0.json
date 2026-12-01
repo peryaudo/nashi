@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/q3_one_unit_at_0",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba3f7928360e89705e40d5889a7171aad5dcc6db2c4189769331040fb9bbb9b4"
+}

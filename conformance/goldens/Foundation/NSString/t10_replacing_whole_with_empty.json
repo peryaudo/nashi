@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t10_replacing_whole_with_empty",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9315b7ad645333faac50df10bebbf1134799356ed7a03ad7734fa673a397a97"
+}

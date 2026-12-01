@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/k1_range_of_nsrange",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 2, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3573b6ea206ca955eea79598414dc503f8f7b572611cbf3b86cf36dd24f7807a"
+}

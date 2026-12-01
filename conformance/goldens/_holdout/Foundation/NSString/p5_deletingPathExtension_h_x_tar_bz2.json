@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p5_deletingPathExtension_h_x_tar_bz2",
+  "records": [
+    {
+      "key": "deletingPathExtension",
+      "kind": "value",
+      "value": "x.tar"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03a7aabc9580d5afb8e9f1c853f1ca15d8e8f5c1e9186adaa533cb45ae0af070"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/b1_as_nsstring_rocket_h",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [55357, 56960]
+    },
+    {
+      "key": "equal_utf16",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "716c738cc7f500aacf789d92c7ad0146ef3306324224793f0261509e475a7fd6"
+}

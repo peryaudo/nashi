@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/q4_single_base",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a882cb67def2848c57f7c1c77b65b83720d4a601fe9f093468fc663e1acac68a"
+}

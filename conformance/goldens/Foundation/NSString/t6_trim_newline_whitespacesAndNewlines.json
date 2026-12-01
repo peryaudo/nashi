@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t6_trim_newline_whitespacesAndNewlines",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [97, 98, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffbf1ac00d67cb0f608acbd9eae4ca9739bd67eb7da8621e2279f5d0207cb3df"
+}

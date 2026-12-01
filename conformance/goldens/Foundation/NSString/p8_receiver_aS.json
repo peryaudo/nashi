@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/p8_receiver_aS",
+  "records": [
+    {
+      "key": "appendingPathExtension",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "value": "a.txt"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f903145ef7d277423e2700849719c9a71febdf9b2606c1e802eeb5550b63c6f"
+}

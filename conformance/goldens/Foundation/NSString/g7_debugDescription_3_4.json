@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/g7_debugDescription_3_4",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "{3, 4}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "513a2d222078a3bae46d861dc1d72da19f534194f29e1a02ab8f01ef393f0d7a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m5_replace_shorter",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 88, 102]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed85af3b8db63076c6df96b342a8b61516e162e426baa9a512f149f707048524"
+}

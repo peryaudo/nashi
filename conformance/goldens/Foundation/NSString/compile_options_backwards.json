@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_options_backwards",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9412d2ebd034ea6dd80d677404fe1799f1241f8939b0b8548e5a539054cc072d"
+}

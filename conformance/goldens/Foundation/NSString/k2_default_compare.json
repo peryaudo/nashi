@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/k2_default_compare",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": "same"
+    },
+    {
+      "key": "empty_options",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40325ad7973f72659120429685ae16dfcdf69f9e7619619c8278a67a3493e56f"
+}

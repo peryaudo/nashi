@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/p2_empty_appendingPathExtension_h",
+  "records": [
+    {
+      "key": "appendingPathExtension",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a09331d3577fc22fbe073a721d083e1da859ca0be4ee0d073e4a5a0bc1b60f0c"
+}

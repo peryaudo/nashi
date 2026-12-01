@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/g3_locationInRange_notfound",
+  "records": [
+    {
+      "key": "in",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6ef6d6ace336b9f1adc93fb28b92de050da63e2dcd83abc7ae0eca5bb865e94"
+}

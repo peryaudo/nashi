@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/x8_widen_then_substring_h",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 2, 2]
+    },
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [55357, 56960]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7925967a8092d5a6800711c6b19e07b62b76e2ea9c4de6dd54bd7fb0eb38159"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/q1_composed_sequence_low_half_other",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 3, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75c61458864aad440fd446afa07090d7d011ed9c17286808f701ffa4984d77de"
+}

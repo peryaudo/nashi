@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p1_deletingLastPathComponent_StmpSscratchDtiff",
+  "records": [
+    {
+      "key": "deletingLastPathComponent",
+      "kind": "value",
+      "value": "/tmp"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87ab43f50aaa1dc45dff8034ae139e2fb45c84d770260120e78c3ae92b72eff5"
+}

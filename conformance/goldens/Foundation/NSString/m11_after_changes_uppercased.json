@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m11_after_changes_uppercased",
+  "records": [
+    {
+      "key": "uppercased",
+      "kind": "value",
+      "value": "HELLO WORLD"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9aaf5524618b44c1efdb549b3bc20f4a155b1e2d2d5b7cefdfb068edceafa014"
+}

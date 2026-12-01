@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m3_insert_at_length",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 98, 99, 88]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42cdc814d9557dab413a677dd7d45ad0ba8ce996f864a1fd97ae11807d8dd69b"
+}

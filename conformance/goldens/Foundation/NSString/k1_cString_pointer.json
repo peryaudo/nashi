@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/k1_cString_pointer",
+  "records": [
+    {
+      "key": "cString",
+      "kind": "value",
+      "value": {
+        "bytes": [97, 98, 99],
+        "nil": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0df4e23702a12ae51a3103663f302d92ed359ff312de13d7fe2163abe55e8684"
+}

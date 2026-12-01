@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/e8_lengthOfBytes_empty_utf8",
+  "records": [
+    {
+      "key": "lengthOfBytes",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4c6a4667f91060d94205c88ae603411e2cf35971e38072986014828c44dec02"
+}

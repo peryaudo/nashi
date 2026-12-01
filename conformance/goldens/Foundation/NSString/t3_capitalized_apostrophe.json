@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t3_capitalized_apostrophe",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [79, 39, 110, 101, 105, 108]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3ccb0a36eaa9957341a7c9076da7c581f65ffe4517d12f6b58804270d2e93c8"
+}

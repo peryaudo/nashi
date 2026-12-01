@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/t5_set_empty_receiver",
+  "records": [
+    {
+      "key": "pieces",
+      "kind": "value",
+      "value": [
+        []
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03dfc2ed22ebc85d0810d6ac24b0c0228906045968dba703e743d040b57a4916"
+}

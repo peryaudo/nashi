@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t9_empty_range",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [97, 98, 99, 97, 98, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "120f8f9a3fbe45a3b0384c50805406b8bee90b8690401661cf957c5c654821fd"
+}

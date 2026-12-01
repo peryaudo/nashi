@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/e5_japanese_latin1",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7d5cd0ee59caf35341ad9dacafe8332476b9e29f33b18982dae67118bbce1ae"
+}

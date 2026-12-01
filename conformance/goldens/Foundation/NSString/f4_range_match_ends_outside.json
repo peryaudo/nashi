@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f4_range_match_ends_outside",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [true, "NSNotFound", 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81ed4c27229c0fea054dcdbafacd80d82b11c7e18415f04a0941006c3909bbb9"
+}

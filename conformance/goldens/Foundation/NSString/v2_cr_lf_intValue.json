@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v2_cr_lf_intValue",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aac8f9c806b660ca1f97e8a1cb86c5727ed283680023bbabfb980d8a26b92c81"
+}

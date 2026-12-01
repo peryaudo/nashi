@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c4_case_insensitive_strasse",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bba08860d35187e931a1c84a70e67370684ddb653fa8a86473ffede9c3e87817"
+}

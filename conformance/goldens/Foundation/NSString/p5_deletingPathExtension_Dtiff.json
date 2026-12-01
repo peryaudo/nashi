@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p5_deletingPathExtension_Dtiff",
+  "records": [
+    {
+      "key": "deletingPathExtension",
+      "kind": "value",
+      "value": ".tiff"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccf061692fc6ce15d2ac181af41f93cc195ce735779cb9f77beb99f0f48bfdb5"
+}

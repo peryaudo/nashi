@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v3_dot25_doubleValue_h",
+  "records": [
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "0.25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bd84c0fac34022f16443614a60dae63753b75500e62f729ea96ca13f227b6dc"
+}

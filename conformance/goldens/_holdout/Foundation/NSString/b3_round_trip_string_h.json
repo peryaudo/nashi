@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/b3_round_trip_string_h",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16aaebaeb03bf63a58ec25bfa05c2ade94221ea03b692a3413c927a73906d8fa"
+}

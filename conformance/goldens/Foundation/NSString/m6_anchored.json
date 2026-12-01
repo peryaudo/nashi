@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/m6_anchored",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [120, 120, 120, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ce8d814022d487ef3b20d976f2522b7d7ebeee2fba50be4e36aae5ffab2c8e8"
+}

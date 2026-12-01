@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/e1_value_macroman",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 30
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba87f382c5d5e2dfdbaff5063db9ad9457b407efceab11aa98fb1ac3821c395e"
+}

@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/p8_receiver_h_root_png",
+  "records": [
+    {
+      "key": "appendingPathExtension",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbbe7f262b6302a9b83016b552a381457f3dd98e6292f67655759e7919e532de"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p2_empty_pathExtension",
+  "records": [
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22dfb1681e4b377931c3ba38cff13c64911ba0214ae53c3700cc4c246cb8a3b1"
+}

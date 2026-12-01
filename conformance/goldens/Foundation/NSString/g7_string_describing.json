@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/g7_string_describing",
+  "records": [
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": "{3, 4}"
+    },
+    {
+      "key": "equals_description",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc47079a9486ca32ad4f14e56e0bddfb6c138f0e57af622df5752aa1cbde4980"
+}

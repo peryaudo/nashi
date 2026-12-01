@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/e3_utf32be_hi",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "bytes": [0, 0, 0, 104, 0, 0, 0, 105],
+        "nil": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56ce9c71e6c374c6c014a8ce4c8b476e1e420170f4e40f7a58008bd8e9342e7d"
+}

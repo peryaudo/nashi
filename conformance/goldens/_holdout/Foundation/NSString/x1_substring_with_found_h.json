@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x1_substring_with_found_h",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "wx"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5d886f3d5e9e15022112f633c900835b28df2effedc1a883b8ea8d660e1277d"
+}

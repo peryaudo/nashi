@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v4_octal_intValue",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "791eb6c142c4270d9fac0a62392b61a868329ecfabf70f4cbf215798ea1e4a9a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t3_capitalized_no_break_space_other",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [88, 121, 160, 90, 119]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97505ad540254b010b4495a504a78af238b7e5dd6adc22d1a5aea08667fc6095"
+}

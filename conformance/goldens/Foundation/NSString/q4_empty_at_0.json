@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/q4_empty_at_0",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0e1b0346491b455536909741389b5b5ab0b92fbd1ee7ac13031727635ae29a4"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/x12_delete_then_append_h",
+  "records": [
+    {
+      "key": "back",
+      "kind": "value",
+      "value": "/p/q/r"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe3fc6efa53ec015d406870f0c33a10ebdf29092e48c1b7c85ef21ce4aa3c7ad"
+}

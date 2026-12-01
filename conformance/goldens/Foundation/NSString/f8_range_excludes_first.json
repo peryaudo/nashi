@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f8_range_excludes_first",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 7, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de0bed624ffe89dd1f056b8d5e084e826dd620dc50b0fa213460b02f90b4bf01"
+}

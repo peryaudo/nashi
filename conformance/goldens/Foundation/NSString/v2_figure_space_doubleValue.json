@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v2_figure_space_doubleValue",
+  "records": [
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "5.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4cc1e80ef28ce7a4291bc96f5a74421b407c9aeacf5a4e996b4804af38b4c94"
+}

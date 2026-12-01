@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/q4_mark_alone_other",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7d19739c0a8b08e345d30d5387d0816c960c1e678fa6c30fe4ff6c3a0363149"
+}

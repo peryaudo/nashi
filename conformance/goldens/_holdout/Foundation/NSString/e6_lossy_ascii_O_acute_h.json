@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/e6_lossy_ascii_O_acute_h",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "bytes": [79],
+        "nil": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88c4e168dd8720640bd915251e378444a0bf94bfcaf0110c81ebb5723f7b4d81"
+}

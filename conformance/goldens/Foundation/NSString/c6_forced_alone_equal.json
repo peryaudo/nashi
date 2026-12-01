@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c6_forced_alone_equal",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ae1eea9fd6e461baa50c1f4cc89beb662e29a8d79b9c658542c14444eaec29b"
+}

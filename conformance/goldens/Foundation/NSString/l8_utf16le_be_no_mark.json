@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/l8_utf16le_be_no_mark",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [26624, 26880]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc436eee721faa0f7ce09790f3cf8b0fe2718747fdfcafc13b101e4fb02eaa18"
+}

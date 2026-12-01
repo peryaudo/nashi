@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t9_case_insensitive",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [120, 120, 98, 120]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "327393103aced9a10a3538112115e17c994fa9aa987e4733bcd444dc8b4c8f09"
+}

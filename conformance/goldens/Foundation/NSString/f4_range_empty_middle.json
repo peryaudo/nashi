@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f4_range_empty_middle",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [true, "NSNotFound", 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ae6e57b8eba928dae664b1dff58c5917b7071d2b309fd3e0bae4bcb52693f51"
+}

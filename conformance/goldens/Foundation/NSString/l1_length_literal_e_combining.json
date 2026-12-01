@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/l1_length_literal_e_combining",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a882969786cb0736d89cebf718ca5a29b0c37e03ecf482feaf9884935f363d18"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t3_capitalized_dz",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [453, 117, 110, 103, 108, 97]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "026feb756d99a7d6b738a7dc9153ff2c1882b538fabc5313b62f4e69c1473897"
+}

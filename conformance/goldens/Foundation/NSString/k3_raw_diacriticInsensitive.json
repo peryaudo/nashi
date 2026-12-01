@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/k3_raw_diacriticInsensitive",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 128
+    },
+    {
+      "key": "init_rawValue_round_trip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30d28e6ce17446f4d30f0b0c51e5d8b27f7f6b5d43cbdad2cc45182e36497a61"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/e10_fastestEncoding_abc",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "is_one_of_eleven",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa486fe32a26782a7ec3d3d5e4f9567622fbaf8079b733dadef06c4eb8e1eae0"
+}

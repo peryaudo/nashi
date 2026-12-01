@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v5_int64_below_integerValue",
+  "records": [
+    {
+      "key": "integerValue",
+      "kind": "value",
+      "value": "-9223372036854775808"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d995415dbba1aa9bb6d590c9a16d96fc404371d4c0a1f761129d6d75366e36f"
+}

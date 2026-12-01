@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/e10_fastestEncoding_japanese",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "is_one_of_eleven",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39fcd77e8fc0c0924a89dd4397dbbfcab76575239136083e6257f544fcba2c2c"
+}

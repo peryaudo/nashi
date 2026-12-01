@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m9_copy_identity_immutable_h",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9b0386038c47e130862227b3d52d9e89ec8cab618dc127b284585ab7c9dd456"
+}

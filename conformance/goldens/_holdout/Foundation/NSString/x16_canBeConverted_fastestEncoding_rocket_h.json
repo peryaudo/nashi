@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x16_canBeConverted_fastestEncoding_rocket_h",
+  "records": [
+    {
+      "key": "canBeConverted",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a16d2378fe9d395b2ed42487e6f6beffdc9b279d26be85c8a5d55f3dcabf9fd"
+}

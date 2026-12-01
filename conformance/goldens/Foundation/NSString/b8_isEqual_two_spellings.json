@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/b8_isEqual_two_spellings",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51acbcb7866cfda8df037b9508e705be2d1647b45a13503878b4c36957b5859e"
+}

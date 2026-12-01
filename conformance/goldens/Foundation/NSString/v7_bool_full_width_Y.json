@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v7_bool_full_width_Y",
+  "records": [
+    {
+      "key": "boolValue",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05873958d92ab144df47e1c63116da0f74b721093bbe254b887493047a704e84"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p1_path_withComponents_empty_last_h",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "usr/lib"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd0ada976650514eb84f69bcdb2aeb6c0c74d57eb6e76082e7772fc4a63bef8c"
+}

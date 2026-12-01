@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/k4_constant_as_uint_ascii",
+  "records": [
+    {
+      "key": "lengthOfBytes",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acd0090bbeb3ace0449114174535bc903432be56305cb645cd36f7998d32eb10"
+}

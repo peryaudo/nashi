@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c3_compare_e_acute_literal",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba9e1c83f1c89874f7abdb99b5c2e2a8f643bbe86d7f9eb9efbad2ec5e551e46"
+}

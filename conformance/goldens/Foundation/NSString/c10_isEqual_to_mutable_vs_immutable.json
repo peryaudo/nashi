@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c10_isEqual_to_mutable_vs_immutable",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c71c0044096e2dbb718cf8779e77b8d7fce67be854b8200b6879c1c84e9a8593"
+}

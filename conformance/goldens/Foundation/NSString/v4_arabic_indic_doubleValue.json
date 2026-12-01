@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v4_arabic_indic_doubleValue",
+  "records": [
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "12.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cec047a9a2c4fbe3845aa041c570f6dccd832828f20d5e83099b9baf0fbc77c1"
+}

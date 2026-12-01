@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t2_uppercased_dz",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [452]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "690b866e50486ac75de6742ff45f38a199a40a911d9415578122cd772dd6fbab"
+}

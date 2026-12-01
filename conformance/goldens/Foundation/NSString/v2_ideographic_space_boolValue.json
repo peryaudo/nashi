@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v2_ideographic_space_boolValue",
+  "records": [
+    {
+      "key": "boolValue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82dc4156a4488b8054e5d6949f481a89bcece8a702764c91aad296a6d3c9ace6"
+}

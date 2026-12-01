@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c12_hash_literal_vs_copy",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7293e0933bcccd4888bdbcb1bdc244a8b74906cdf8ffa1fe4acd0b08dccafa9"
+}

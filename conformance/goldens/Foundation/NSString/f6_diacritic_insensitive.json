@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f6_diacritic_insensitive",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 2, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b92596f6aaf2b8b300601336247c5efdcd413d580d15f134b5cfcb1187f4b398"
+}

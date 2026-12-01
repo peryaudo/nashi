@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_const_NSUTF16LittleEndianStringEncoding",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1a98f861821cfb6d3d4621cdd51229aad3ae5ca778bbc2dea1d8df204cd148d"
+}

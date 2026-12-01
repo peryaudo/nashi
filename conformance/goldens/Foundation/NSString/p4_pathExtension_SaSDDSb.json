@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p4_pathExtension_SaSDDSb",
+  "records": [
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f08bb8d7633f43655404a505036a7dc4709837b57415ed64d8df2428bf94a07f"
+}

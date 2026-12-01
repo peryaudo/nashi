@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m4_delete_middle",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 101, 102]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bc2061f8b617f9d79c6eaa3cdd70910ade38ddf3a3c3d81bef2d996187bf371"
+}

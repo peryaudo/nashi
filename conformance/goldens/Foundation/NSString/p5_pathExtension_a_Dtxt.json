@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p5_pathExtension_a_Dtxt",
+  "records": [
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": "txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1aa0759e447569d2d0d6d1095eaa32108198bec4a60e667d36b5dd6a6ac053f"
+}

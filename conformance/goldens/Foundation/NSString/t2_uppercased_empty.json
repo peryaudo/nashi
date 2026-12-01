@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t2_uppercased_empty",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "040efcd6642b57e9ebf0e51ffe6feb3116b16f372d5510a66162bbf789c4d346"
+}

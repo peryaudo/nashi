@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c13_hasSuffix_mark_of_decomposed",
+  "records": [
+    {
+      "key": "hasSuffix",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "553b721deb7e94d95e39093d5dfe22bfee4756b871878f274eb15958613bcd2e"
+}

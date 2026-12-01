@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t2_lowercased_ascii",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [104, 101, 108, 108, 111, 32, 119, 111, 114, 108, 100]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28a734dc184edd12c2419df46107fdc53a22c69a031c19d5f41c30e071ed9d27"
+}

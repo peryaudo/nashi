@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v4_hex_other_integerValue_h",
+  "records": [
+    {
+      "key": "integerValue",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "574286434cd87e80f58dd5ce974b99a7a2882b8fc59eae643147d2b1b5cfa061"
+}

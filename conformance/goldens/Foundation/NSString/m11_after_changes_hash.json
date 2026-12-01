@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m11_after_changes_hash",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4c38005a7522c5e278a553f8d2d7c8efa67031f9150f3b975d4861d40a91b61"
+}

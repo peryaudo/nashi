@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f6_width_insensitive",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2be78cee8d196d92cbedb7a854295bcd92039c8df15e45dbc79e5467c75d47bc"
+}

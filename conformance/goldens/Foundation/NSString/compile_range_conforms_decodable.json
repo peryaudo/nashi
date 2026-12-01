@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_range_conforms_decodable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16e3dc2c0e53bb4af274d849661a10853413cb8e1bfafe60a0848c502867be6b"
+}

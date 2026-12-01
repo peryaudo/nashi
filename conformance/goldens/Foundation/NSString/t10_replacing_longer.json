@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t10_replacing_longer",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [97, 88, 89, 90, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a59afef9352cb003341efc9a9bbd11f9c073aa9672aa11c86e645d4ac9e10f9"
+}

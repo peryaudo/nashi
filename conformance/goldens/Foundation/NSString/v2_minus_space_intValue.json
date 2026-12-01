@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v2_minus_space_intValue",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": -5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63527329ea8ab3eba93006b121427015579f92c70fbcd943f243b60bb2fb44ec"
+}

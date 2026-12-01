@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f8_anchored_in_set",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c756b719d6baacec676279d138ff0272ce49c89391a67350ec5bbe189f7a584c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v4_leading_zero_intValue",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": 10
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7723bedb0a027b0af5804a666e0c690b3630bfe6a50c1a9a116427bb62ac86a9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_cString_using",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "465144aa8dc8b2e8da03f8c5929cfed7f8783a743271cb5c77025b3ac5423432"
+}

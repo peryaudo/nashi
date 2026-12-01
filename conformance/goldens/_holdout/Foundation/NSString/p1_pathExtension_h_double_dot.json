@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p1_pathExtension_h_double_dot",
+  "records": [
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": "png"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7abc8890d75382d4bfc66c4ff272de85a1d55563455d2757f4e75da4df2409ca"
+}

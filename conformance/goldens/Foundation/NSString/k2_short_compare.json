@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/k2_short_compare",
+  "records": [
+    {
+      "key": "compare",
+      "kind": "value",
+      "value": "same"
+    },
+    {
+      "key": "compare_options_empty",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "742111f8c18de8b77c03fbb742ef732c7ffd0c63a1a4c4680ebf88c6135144b3"
+}

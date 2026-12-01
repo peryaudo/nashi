@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p1_deletingPathExtension_StmpSscratchDtiff",
+  "records": [
+    {
+      "key": "deletingPathExtension",
+      "kind": "value",
+      "value": "/tmp/scratch"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20a7dec46ed245d15bc5c29910a17971eac204c46449f9bea6772d9e1f6f23b2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f5_contains_empty_empty",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23c6bdc0ece2780e29d0ea639403ef3ffae32c2d49d55bca6790d1dd782c046a"
+}

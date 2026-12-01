@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/g3_locationInRange_before",
+  "records": [
+    {
+      "key": "in",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39400eab65f2550038eca3c9294e7897bd76c7595a593a796ec77d0eb23b78bf"
+}

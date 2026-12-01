@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/b8_isEqual_equal_text",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d305421e1a39fa2cbe11397e2e553aa076a8bd5d9b7a99ea65ef6e0e749c72d"
+}

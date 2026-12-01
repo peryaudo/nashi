@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v2_figure_space_boolValue",
+  "records": [
+    {
+      "key": "boolValue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7a64d545c68ea77ef8b9143bed067c8d4063a6c4b3476cf6bc728b90435fa58"
+}

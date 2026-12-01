@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/t4_components_empty_receiver",
+  "records": [
+    {
+      "key": "pieces",
+      "kind": "value",
+      "value": [
+        []
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73fbbbb0bf87d0c5b7641c609e452cec9df4baf84fc2d9f98ec46c82eb9a4a8f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c8_range_middle_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "caa11e12454152fb9bd6c3ed7b5e059f582a36d4cc18833e0af2a7d5c8c62efa"
+}

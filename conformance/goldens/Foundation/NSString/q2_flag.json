@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/q2_flag",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e093f6a42efa777da46b138bb509008ece93796ec061dc745b5fb6d9f8470c02"
+}

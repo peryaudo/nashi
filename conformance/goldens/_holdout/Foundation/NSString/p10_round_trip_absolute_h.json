@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/p10_round_trip_absolute_h",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["/", "usr", "bin"]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6a7d9632420f8401368be92d4a24780dab8c4df8a702d194a482e591ea1b6ee"
+}

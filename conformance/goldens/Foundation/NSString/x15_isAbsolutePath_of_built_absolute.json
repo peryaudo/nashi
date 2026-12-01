@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x15_isAbsolutePath_of_built_absolute",
+  "records": [
+    {
+      "key": "isAbsolutePath",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22563434868bf155571811ab5c4b8b2ced996f58c7d3a072c562309d21aaacdb"
+}

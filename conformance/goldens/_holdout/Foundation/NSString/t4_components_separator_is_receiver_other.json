@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/t4_components_separator_is_receiver_other",
+  "records": [
+    {
+      "key": "pieces",
+      "kind": "value",
+      "value": [
+        [],
+        []
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20076640e13821c7856dc4d8187fabc06ce387caf08218a2ba03832de5c9986d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v4_octal_longLongValue",
+  "records": [
+    {
+      "key": "longLongValue",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bdda638c81566207f4ab50fa407174e97137c40dd1873efa6cb99f700abe76a"
+}

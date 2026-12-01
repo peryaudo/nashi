@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x9_untrimmed_integerValue",
+  "records": [
+    {
+      "key": "integerValue",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdee6ac40ab3facf1579a61c161f57f93d083f13f8fdbc561a21ad572d9690d4"
+}

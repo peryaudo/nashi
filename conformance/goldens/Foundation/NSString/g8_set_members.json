@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/g8_set_members",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25690be52f4423624b2e2322cb50a1b6a09e57d4fdf48f16f0c47d17f3338f7f"
+}

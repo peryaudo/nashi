@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v3_12_space_34_integerValue",
+  "records": [
+    {
+      "key": "integerValue",
+      "kind": "value",
+      "value": 12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f15c54779a44bef82d3484b2e179cfa05b044b27ae57ca6bbaa0ce73b446e57"
+}

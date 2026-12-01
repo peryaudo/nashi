@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v7_bool_upper_Y",
+  "records": [
+    {
+      "key": "boolValue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93a5c02afd0added64be48948bd990aea2a7ea8c6af4f0c23febb8dbd25e1aa0"
+}

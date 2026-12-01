@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/b2_to_string_ascii",
+  "records": [
+    {
+      "key": "cast",
+      "kind": "value",
+      "value": [97, 98, 99]
+    },
+    {
+      "key": "init",
+      "kind": "value",
+      "value": [97, 98, 99]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b4f49386b7619948ac456d0eda036c55b2c425396c34eeb27c2d3122c2884c7"
+}

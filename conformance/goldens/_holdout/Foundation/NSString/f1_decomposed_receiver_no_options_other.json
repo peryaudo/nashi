@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f1_decomposed_receiver_no_options_other",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98e9be91aee90261c1028009c3cd4f15b29ba76defe12a09310bd562444b546d"
+}

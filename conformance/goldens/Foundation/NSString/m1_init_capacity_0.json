@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m1_init_capacity_0",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e09e83783e6a161f1d598b6978e4acf0b4681f2e756a20910e07562a2c48f5a4"
+}

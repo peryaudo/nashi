@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f6_numeric_with_option",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 3, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90c40eb349d279d0064f48ce74fbfa21941a22215840a1ff24badfe3abd5405a"
+}

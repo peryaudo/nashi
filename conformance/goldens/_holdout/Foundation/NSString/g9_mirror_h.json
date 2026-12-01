@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/g9_mirror_h",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["location", "length"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["8", "1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c04fc5c6c9f055084a66553ed30ce7dfeba6058db7dba96aede71288d6df6ad0"
+}

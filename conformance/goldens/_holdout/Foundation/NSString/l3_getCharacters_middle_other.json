@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/l3_getCharacters_middle_other",
+  "records": [
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [118, 119, 120, 121, 43981, 43981, 43981, 43981]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2aa3b87c632d85192ff6dd2bfee7ce7dad00af7e49d2857d691f79f3611e8d05"
+}

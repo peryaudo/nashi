@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/m6_range_two_of_three_h",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [112, 95, 113, 61, 114, 61, 115]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58fbc4f707e5798c8dde958aec46e89865340c962732946bbc5c5331c6c7af38"
+}

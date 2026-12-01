@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/e12_cString_u_umlaut_ascii_h",
+  "records": [
+    {
+      "key": "cString",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68e7d81bc9330fbaace4f37dddf76f77ad2acb221c63ada9958d61f47e2db1f5"
+}

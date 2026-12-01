@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/e11_utf8String_lone_surrogate",
+  "records": [
+    {
+      "key": "utf8String",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b7eca60bc38c4963d6ea33d66209575c5f93bb6740fb73e411496d7214f3de4"
+}

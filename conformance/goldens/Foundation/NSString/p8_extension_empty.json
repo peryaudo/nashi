@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/p8_extension_empty",
+  "records": [
+    {
+      "key": "appendingPathExtension",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "value": "a"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8a2a6b6eb7b77d5fa02fbf70d2cab4e4ca77f3f832b5712e6de8607036e15f1"
+}

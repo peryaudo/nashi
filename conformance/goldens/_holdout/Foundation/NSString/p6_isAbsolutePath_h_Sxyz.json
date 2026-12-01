@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p6_isAbsolutePath_h_Sxyz",
+  "records": [
+    {
+      "key": "isAbsolutePath",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e313cd57dff1d01efea4d1a73a25f2bb9c7862b5e1ba6b0910e93b3f95d0c468"
+}

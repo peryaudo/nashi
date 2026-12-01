@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/b7_nsstring_any_is_string",
+  "records": [
+    {
+      "key": "is",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44daf825aa646c36cb3344f4b25cab303a94fe3e5c8081a882cb193f3f28385e"
+}

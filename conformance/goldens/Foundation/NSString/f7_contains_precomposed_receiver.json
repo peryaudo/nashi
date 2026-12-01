@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f7_contains_precomposed_receiver",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e22cb59e6414430cc6505f31500009206bc80dac4f0031055e0385815b934cac"
+}

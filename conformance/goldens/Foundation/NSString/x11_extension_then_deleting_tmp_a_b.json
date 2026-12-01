@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/x11_extension_then_deleting_tmp_a_b",
+  "records": [
+    {
+      "key": "deletingPathExtension",
+      "kind": "value",
+      "value": "/tmp/a.b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7552433fc5d60e73f0537df7d72978180762b25ef9766712e39c9fb227a9680"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f3_anchored_not_at_start",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [true, "NSNotFound", 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cc11d3e68435f65424852b7db23b58143d8e4d657d244985076387be5016531"
+}

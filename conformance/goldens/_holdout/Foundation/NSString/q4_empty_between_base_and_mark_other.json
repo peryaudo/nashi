@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/q4_empty_between_base_and_mark_other",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe3f5762c961577ee97cf42c0527d244a542c6f002d12c4355237407aa015405"
+}

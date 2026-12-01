@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/e5_u_umlaut_macroman_h",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "bytes": [159],
+        "nil": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c97192e8d06d19e5bf205fd2eb62dcee0f5d068cb142be87d1accdb835c5bb77"
+}

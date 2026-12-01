@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/b4_lone_surrogate_to_string_h",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [122, 65533]
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [122, 65533]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6df27134e7a69c31b6548d74f4fb8acb0e54ff221405dda0be3c1d152dae516a"
+}

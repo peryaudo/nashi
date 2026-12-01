@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/c11_operator_mutable",
+  "records": [
+    {
+      "key": "immutable_left",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable_left",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd1ebfc5f77e5130ff2d62cceae3512ae55c285650cd5ffaf87d31fa9146f8cb"
+}

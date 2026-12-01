@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p3_pathComponents_StmpSSscratch",
+  "records": [
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "tmp", "scratch"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df9ae6a4c976371fb3f0e737f0721353cfdf85da3827fdcaf42b8c6d7eadc665"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/b10_string_describing_quote_newline",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [97, 34, 98, 10, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73f17e584b50ae89c0cc91dd2b41bb6da92e44d280e2141402c7814ba03346d6"
+}

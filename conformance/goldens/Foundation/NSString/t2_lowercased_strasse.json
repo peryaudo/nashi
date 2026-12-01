@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t2_lowercased_strasse",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [115, 116, 114, 97, 115, 115, 101]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9771bfe89774540bcbf4e2e12462199ab06df9163372d5047994cb197ca3f235"
+}

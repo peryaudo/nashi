@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m5_replace_longer",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 88, 89, 90, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "918214be24c74251c41e638d5f4fcbec0367306eb11fe4acbb4190f70f1aabee"
+}

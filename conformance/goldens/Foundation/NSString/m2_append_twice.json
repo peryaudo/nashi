@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/m2_append_twice",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 98, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e8db8bef5d26a897366814b87f3c84376cec628c28beb0b3b869836ff3c9eea"
+}

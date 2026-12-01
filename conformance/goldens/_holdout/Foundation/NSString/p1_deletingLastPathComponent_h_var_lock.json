@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p1_deletingLastPathComponent_h_var_lock",
+  "records": [
+    {
+      "key": "deletingLastPathComponent",
+      "kind": "value",
+      "value": "/var"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ea2e16636f8b19e2017fdb493f97d990568094776d2ba7425616afad7d265e1"
+}

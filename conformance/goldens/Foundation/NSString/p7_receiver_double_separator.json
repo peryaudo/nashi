@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p7_receiver_double_separator",
+  "records": [
+    {
+      "key": "appendingPathComponent",
+      "kind": "value",
+      "value": "/tmp/x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c50b90407aa903348f124d6d64739059c2f57e331b1a731b4104150e4a6398de"
+}

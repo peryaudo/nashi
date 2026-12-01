@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/k1_hash_int",
+  "records": [
+    {
+      "key": "hash_equals_itself",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4668c9530ef5696f8797a3612fc680c992e3b4bba081c1353e86280f6b3c5455"
+}

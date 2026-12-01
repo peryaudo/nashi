@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f1_base_inside_decomposed",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [true, "NSNotFound", 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f413372a307ee225b0e7e633ce2b28ca705107231e2643fd89c3c5186159918"
+}

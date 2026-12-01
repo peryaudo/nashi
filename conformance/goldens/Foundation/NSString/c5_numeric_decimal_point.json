@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c5_numeric_decimal_point",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "964636522de471fd31e521cb6e0ca52c7bd2631aad911beb90012e28e30ae4e5"
+}

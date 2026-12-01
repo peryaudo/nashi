@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/e1_value_ascii",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecbce9a7a2c45e256bc2624b6ed6802a4241d670a346f28917d07d419d3df7c7"
+}

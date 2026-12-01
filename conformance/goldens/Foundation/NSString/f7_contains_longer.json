@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f7_contains_longer",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68f90d90be509349b33b97a43a8aafd2eb6433cb463458167dc0748ec63347a1"
+}

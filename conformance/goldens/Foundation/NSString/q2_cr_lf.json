@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/q2_cr_lf",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2642185e886391b7c7da7b7361fe76e8b10dfd7a0f1b68d225e64603746fa3d"
+}

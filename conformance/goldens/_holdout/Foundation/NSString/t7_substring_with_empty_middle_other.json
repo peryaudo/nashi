@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t7_substring_with_empty_middle_other",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3034172755be9b0615b0b0eadb83051ec5b92d52a90bcbf02cc61254ec7d3e66"
+}

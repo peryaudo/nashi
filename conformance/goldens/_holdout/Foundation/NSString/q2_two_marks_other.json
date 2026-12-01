@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/q2_two_marks_other",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa3c964ebda233e65c5468571b8f8e271bb96551596be29868f8ddb3f71872e0"
+}

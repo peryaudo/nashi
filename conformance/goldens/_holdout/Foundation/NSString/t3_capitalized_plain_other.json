@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t3_capitalized_plain_other",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [71, 111, 111, 100, 32, 77, 111, 114, 110, 105, 110, 103]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdea90a4516db4c3a1930ed1e4ca889c76d82359f189e4fa626d98dba89e29e9"
+}

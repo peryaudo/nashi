@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/f7_contains_case",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "915d3f9cf269b9c6a5ba85b34d71d41cbcf4251da65bf6a7c6f6c097193e3521"
+}

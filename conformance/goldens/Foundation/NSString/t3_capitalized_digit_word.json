@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/t3_capitalized_digit_word",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [51, 68, 32, 86, 105, 101, 119]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd7f126d156e359eb0063615a864d51479610c6d914efd4d574eeb839b31215a"
+}

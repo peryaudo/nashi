@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/e4_round_trip_macroman_face",
+  "records": [
+    {
+      "key": "data_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f776901f2a50228f143dd99a70e08be2c4a9286eb2be5cbdb5fe90e7e8d62c5d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p11_lastPathComponent_decomposed",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [114, 101, 769, 115, 117, 109, 101, 769, 46, 116, 120, 116]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf30c2c7e8ea650ebf15da18cd4ff1be657a0d12d6a454df1ac524bc85576f1a"
+}

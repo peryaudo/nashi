@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c11_operator_empty",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5374545db26b6ae738a8dddec302a8b6f87ecec23033eb1521edd5462ac9e00"
+}

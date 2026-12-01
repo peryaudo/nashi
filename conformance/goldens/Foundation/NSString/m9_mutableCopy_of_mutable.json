@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/m9_mutableCopy_of_mutable",
+  "records": [
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "108e73e7299b67993e8e259e5bef2a968cb0b2d44a4f7c151929a5e224221057"
+}

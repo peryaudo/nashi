@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c3_compare_angstrom_no_options",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1520ed6eae4755945ecbc5fff89db22397eb40b05e928bcc857bbe41a8ca4359"
+}

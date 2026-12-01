@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/p10_path_withComponents_separator_in_component",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "a/b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4c2f2d1b848f6802f864cfd7c294a7584bf769733092d1d33d390a2ff49a105"
+}

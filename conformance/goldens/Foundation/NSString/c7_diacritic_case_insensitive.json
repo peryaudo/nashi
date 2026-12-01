@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/c7_diacritic_case_insensitive",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0836de7706b65bacb4c28a98c255ccc6b18bccb149b88d01f53c44cd4c6ff14b"
+}

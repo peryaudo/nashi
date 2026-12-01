@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/v1_empty_doubleValue",
+  "records": [
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "0.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21ac744caea1a8b9bb8a63b6b66e5cd4af7f551d9f3598eb5e2cfecf6b812030"
+}

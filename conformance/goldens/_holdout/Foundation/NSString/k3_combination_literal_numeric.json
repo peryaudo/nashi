@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/k3_combination_literal_numeric",
+  "records": [
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": 66
+    },
+    {
+      "key": "is_union",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3298c49fb372d11d4e4b7fcf996499633376066f3bb2ed8317f84e79e7137f5"
+}
