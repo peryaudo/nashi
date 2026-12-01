@@ -14,6 +14,9 @@ The oracle ran for this area in cycle 33. The items under "Unspecified" are kept
 asked; the answers the goldens give, and the public probe that shows each, are in "Answers from
 the oracle run" below.
 
+The cases B1 to B4 under "Ended the process" were added in cycle 48 and have not been before the
+oracle: what they call "expected" is what the answers to T1 to T12 lead to, not an observation.
+
 ## Sources
 
 Fetched 2026-11-28, one page at a time, 1.5 seconds apart. The developer.apple.com pages were read
@@ -673,7 +676,8 @@ and the interaction with another API are these.
   to H6, L4, T4 to T7, M3 and M4). Boundary: a length of zero and a negative one (D20, H20, L16,
   T17), no demand (D13, H12, L14, T15), time that does not advance or goes back (M5, M6).
   Interaction: with `Just`, `Empty`, and a sequence publisher as the upstream, with `sink` as the
-  downstream, and with `ImmediateScheduler` (D22, H21, L18, L19, T18, T19, M13 to M15; T22 is not probed);
+  downstream, and with `ImmediateScheduler` (D22, H21, L18, L19, T18, T19, M13 to M15; T22
+  ended the process, and B1 to B4 under "Ended the process" are the cases on its near side);
   one operator after another, `upstream.delay(for: 50, ...).measureInterval(using: clock)` with
   elements at 1000 and 1030 giving strides measured at 1050 and 1080, and
   `upstream.debounce(for: 50, ...).timeout(100, ...)` over the same clock, where each element
