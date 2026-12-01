@@ -1,0 +1,70 @@
+{
+  "probe": "Foundation/NSError/p2_userInfo_roundtrip_other",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSLocalizedDescription", "own.array", "own.bool", "own.dict", "own.error", "own.int", "own.string"]
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "P2 é"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "int_is_Int",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "int",
+      "kind": "value",
+      "value": -40000
+    },
+    {
+      "key": "bool_is_Bool",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bool",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "array_is_strings",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dict_is_string_int",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dict",
+      "kind": "value",
+      "value": {
+        "z": -5
+      }
+    },
+    {
+      "key": "error_is_identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfafc4b9ef442aee1a2d03e4a0dea031efc65dce7c1c2e67931e72cb6fa3a24b"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/p13_attempter_object",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5264a8e1b05d8324d2a12bc292547bf1cc1d4cd26ffeba6a9b9c113b40ab5845"
+}

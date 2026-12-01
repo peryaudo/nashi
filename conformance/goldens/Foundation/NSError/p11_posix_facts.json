@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSError/p11_posix_facts",
+  "records": [
+    {
+      "key": "userInfo_count_before",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "contains_domain",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "contains_code",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "suggestion_is_nil",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "userInfo_count_after",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "526521ec2f32450b011058ad5a9496e030283bf250a7154408e921d06cabffe8"
+}

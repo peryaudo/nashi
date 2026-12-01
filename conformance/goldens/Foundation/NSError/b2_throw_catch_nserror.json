@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/b2_throw_catch_nserror",
+  "records": [
+    {
+      "key": "typed_identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bare_identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65bd012267ecd112e32118ec5fc63571a972d3488cc30a35f3b1c80789945183"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/NSError/r2_keys_per_property",
+  "records": [
+    {
+      "key": "localizedDescription_keys",
+      "kind": "value",
+      "value": ["NSLocalizedDescription", "NSLocalizedFailure", "NSLocalizedFailureReason", "NSDescription"]
+    },
+    {
+      "key": "localizedDescription_error_is_receiver",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "localizedFailureReason_keys",
+      "kind": "value",
+      "value": ["NSLocalizedFailureReason"]
+    },
+    {
+      "key": "localizedFailureReason_error_is_receiver",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "localizedRecoverySuggestion_keys",
+      "kind": "value",
+      "value": ["NSLocalizedRecoverySuggestion"]
+    },
+    {
+      "key": "localizedRecoverySuggestion_error_is_receiver",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "localizedRecoveryOptions_keys",
+      "kind": "value",
+      "value": ["NSLocalizedRecoveryOptions"]
+    },
+    {
+      "key": "localizedRecoveryOptions_error_is_receiver",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "recoveryAttempter_keys",
+      "kind": "value",
+      "value": ["NSRecoveryAttempter"]
+    },
+    {
+      "key": "recoveryAttempter_error_is_receiver",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "helpAnchor_keys",
+      "kind": "value",
+      "value": ["NSHelpAnchor"]
+    },
+    {
+      "key": "helpAnchor_error_is_receiver",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "061dd4014b2632e6af7cce91c939a73a71bd4411e9ab2e307ef1041c58dfa182"
+}

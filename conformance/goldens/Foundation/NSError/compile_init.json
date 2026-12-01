@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_init",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e144dd86634fff51c275fa7c0039a722e3e3f7d16dc433b3fb1940763b6e1c92"
+}

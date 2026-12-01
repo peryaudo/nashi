@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_helpAnchor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac594ec8148f4e76cc6746efb5684d9c05d8fe2648f214133bc91bcabf7ba720"
+}

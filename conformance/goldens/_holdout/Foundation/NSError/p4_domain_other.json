@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/p4_domain_other",
+  "records": [
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "probe\tNSError😀."
+    },
+    {
+      "key": "description_nonempty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1bf5fa7f68cb7bff731a85e37623153b8b77b02c4d601cd302a06595ec12b1b"
+}

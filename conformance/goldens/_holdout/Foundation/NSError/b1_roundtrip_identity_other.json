@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSError/b1_roundtrip_identity_other",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": -31
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["k"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdd462d79591e6928e69ed0d13398f76bd9e7898e31b7be0355070be24c779c4"
+}

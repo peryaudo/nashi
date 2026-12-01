@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_conforms_hashable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cd9961291bfec4a15b42f2df4ef7419227662f5663a0e2d30ca6ab7a59c5b44"
+}

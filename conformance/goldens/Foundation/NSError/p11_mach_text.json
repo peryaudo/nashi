@@ -1,0 +1,27 @@
+{
+  "probe": "Foundation/NSError/p11_mach_text",
+  "records": [
+    {
+      "key": "descriptions",
+      "kind": "value",
+      "value": ["The operation couldn’t be completed. (Mach error 5 - (os/kern) failure)"]
+    },
+    {
+      "key": "failureReasons",
+      "kind": "value",
+      "value": [
+        []
+      ]
+    },
+    {
+      "key": "suggestions",
+      "kind": "value",
+      "value": [
+        []
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ad0f0e7b6d4063811f106633db51c71e3859842656e60fea11b9471f845fe5a"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/b7_eq_always_false",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "hash_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "998c7081722575892b97bf8b465898fcdb92af9032dae51c616ac21ec901473c"
+}

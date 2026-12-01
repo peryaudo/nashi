@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/x4_shared_domain",
+  "records": [
+    {
+      "key": "localizedDescription",
+      "kind": "value",
+      "value": "X4-PROVIDER"
+    },
+    {
+      "key": "localizedFailureReason",
+      "kind": "value",
+      "value": ["X4-REASON"]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cceb373db130f243e0a749e8023830d3d542f20853aedbb23277433d2012e9e2"
+}

@@ -1,0 +1,70 @@
+{
+  "probe": "Foundation/NSError/r4_dictionary_wins_other",
+  "records": [
+    {
+      "key": "localizedDescription",
+      "kind": "value",
+      "value": "STORED-DESC"
+    },
+    {
+      "key": "localizedDescription_calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "localizedFailureReason",
+      "kind": "value",
+      "value": ["STORED-REASON"]
+    },
+    {
+      "key": "localizedFailureReason_calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "localizedRecoverySuggestion",
+      "kind": "value",
+      "value": ["STORED-SUGGEST"]
+    },
+    {
+      "key": "localizedRecoverySuggestion_calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "localizedRecoveryOptions",
+      "kind": "value",
+      "value": [
+        ["S-1", "S-2"]
+      ]
+    },
+    {
+      "key": "localizedRecoveryOptions_calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "recoveryAttempter_is_stored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "recoveryAttempter_calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "helpAnchor",
+      "kind": "value",
+      "value": ["STORED-HELP"]
+    },
+    {
+      "key": "helpAnchor_calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc2d833063695b3257886560994cf9edc6f7dc62a1a0e75c4bab7edde4f5e8e4"
+}

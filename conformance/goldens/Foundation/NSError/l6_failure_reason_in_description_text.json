@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/l6_failure_reason_in_description_text",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. E-REASON"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f166a855558468e3cc6d856ef56a7cf9dc2ccfa4187ad949f486c7397fe8d17"
+}

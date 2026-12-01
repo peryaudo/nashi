@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/c2_payload_codes_other",
+  "records": [
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": [0, 2, 1, 3, 0]
+    },
+    {
+      "key": "bridged_codes",
+      "kind": "value",
+      "value": [0, 2, 1, 3, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b615a3031758d091292a8f1986900792c345408dd3515564298c071ebd7929b"
+}

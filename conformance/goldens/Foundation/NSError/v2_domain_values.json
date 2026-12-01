@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSError/v2_domain_values",
+  "records": [
+    {
+      "key": "NSCocoaErrorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "NSPOSIXErrorDomain",
+      "kind": "value",
+      "value": "NSPOSIXErrorDomain"
+    },
+    {
+      "key": "NSOSStatusErrorDomain",
+      "kind": "value",
+      "value": "NSOSStatusErrorDomain"
+    },
+    {
+      "key": "NSMachErrorDomain",
+      "kind": "value",
+      "value": "NSMachErrorDomain"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4b4ec474275beb93484fc81cd785e0dfc3ff052524dedf9188cdbb1de3920d3"
+}

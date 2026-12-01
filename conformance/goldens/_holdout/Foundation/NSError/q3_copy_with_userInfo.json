@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSError/q3_copy_with_userInfo",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_NSError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d10e4e14c05ffd70d15e5834f7ff02698945f0b0b85dc4ffa809e9a48fff4392"
+}

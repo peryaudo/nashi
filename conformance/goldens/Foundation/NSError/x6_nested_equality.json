@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/x6_nested_equality",
+  "records": [
+    {
+      "key": "inner_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner_differ",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "611d711cc96d099fb925b3bc06fa21c304bf3ea07c94180c929e5a03be9cd863"
+}

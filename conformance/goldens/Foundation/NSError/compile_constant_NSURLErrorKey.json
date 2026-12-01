@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_constant_NSURLErrorKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "747afce2233b6ba14caf32c4fc9b58617239bff3ccf7105e73edaa17a1e2a9f4"
+}

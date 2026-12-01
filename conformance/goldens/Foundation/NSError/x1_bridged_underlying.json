@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSError/x1_bridged_underlying",
+  "records": [
+    {
+      "key": "cast_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "cast_payload",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "bare_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "bare_payload",
+      "kind": "value",
+      "value": 11
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a01c2eb7f6f9d0d1aaaa0271a30c3b6ce3267078a49c7b28aa3a50722eb57237"
+}

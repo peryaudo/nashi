@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_conforms_nsobjectprotocol",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "940f1683e419dbd46cd6ca332fa3a3db40fec361ca7008e366876f45f678fa64"
+}

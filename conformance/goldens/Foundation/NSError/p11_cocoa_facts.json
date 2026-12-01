@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSError/p11_cocoa_facts",
+  "records": [
+    {
+      "key": "userInfo_count_before",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "contains_domain",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "contains_code",
+      "kind": "value",
+      "value": [false, false, true]
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": [false, false, true]
+    },
+    {
+      "key": "suggestion_is_nil",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "userInfo_count_after",
+      "kind": "value",
+      "value": [0, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d061d557bcd029fe0d03d41e2c5b6154c9a4ffd991b9177bf8801b3e6d1cb875"
+}

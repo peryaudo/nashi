@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSError/r11_other_members",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": ["NSDebugDescription", "NSDescription", "NSLocalizedDescription", "NSLocalizedFailureReason"]
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": ["NSDebugDescription", "NSDescription", "NSLocalizedDescription", "NSLocalizedFailureReason"]
+    },
+    {
+      "key": "underlyingErrors",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "userInfo",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "hash",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "equality",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69974e64cc598ba4ce7fdcb325eb35ac98a0e543aefa160c578f221f4bc3150b"
+}

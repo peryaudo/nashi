@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/p3_code_other",
+  "records": [
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": ["1", "9223372036854775806", "-9223372036854775807", "9007199254740993"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f051f560bb364b7b6a9158e22688c3653a9cad1e16bd7b894b81cafa3db4d0f3"
+}

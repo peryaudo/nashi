@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSError/p11_osstatus_facts",
+  "records": [
+    {
+      "key": "userInfo_count_before",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "contains_domain",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "contains_code",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "suggestion_is_nil",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "userInfo_count_after",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "324415026b8cc896757eec583d7509726c9c2797217368d70800d8d70d286654"
+}

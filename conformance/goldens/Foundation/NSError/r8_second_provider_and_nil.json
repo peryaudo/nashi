@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSError/r8_second_provider_and_nil",
+  "records": [
+    {
+      "key": "two_description",
+      "kind": "value",
+      "value": "R8-SECOND"
+    },
+    {
+      "key": "two_counts",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "nil_provider_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil_description_is_first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil_description_is_second",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil_description_is_default",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil_counts",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4371dcbab1a14fd7559aa4e5cb9bcc24886dcedddfcb536e82ce2628f480e5e2"
+}

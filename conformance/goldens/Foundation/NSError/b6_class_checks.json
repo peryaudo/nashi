@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/b6_class_checks",
+  "records": [
+    {
+      "key": "bridged",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3378bd93e44ecd6925f5885c205a90fc56f615ce531ec50cb99d9b38cd90cc89"
+}

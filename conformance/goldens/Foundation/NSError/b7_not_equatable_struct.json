@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/b7_not_equatable_struct",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "hash_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ecf866f0e1c59ef10ef2132ad63e85787135b683e0f62aa42b9150575c1cc5f"
+}

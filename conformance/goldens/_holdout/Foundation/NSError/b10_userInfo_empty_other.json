@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/b10_userInfo_empty_other",
+  "records": [
+    {
+      "key": "plain_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "custom_count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e97ccb8d23578a90ec2fd2b301f4fe8cd92e4fb1eb2c5800ed26ef8390de85ce"
+}

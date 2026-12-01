@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/q1_isEqual_nil_and_other_class",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b27b6704fdfe5b2dcb7de16410fac8181fa83b77cf58753b8af4d1baa7ae8d3f"
+}

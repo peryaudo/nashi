@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_constant_NSStringEncodingErrorKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35805446437066e9c0335552911b84b7cc8053a81e7c88ce09817f0d2dca18b9"
+}

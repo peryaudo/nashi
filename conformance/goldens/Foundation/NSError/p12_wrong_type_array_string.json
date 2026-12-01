@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/p12_wrong_type_array_string",
+  "records": [
+    {
+      "key": "userInfo_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a38f0e8219b64fd591896602529e8129959a9aade5a07dc05e5e43cb66b789f"
+}

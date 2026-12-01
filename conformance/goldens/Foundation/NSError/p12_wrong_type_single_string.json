@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/p12_wrong_type_single_string",
+  "records": [
+    {
+      "key": "userInfo_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb2a4cca0b3cc722cd9253a676fd8f6626de3f6a5e4a32964a0ce26c98be5639"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/b9_copy",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b21ba68f98cdf6b7096e2ec5a8a1939fd19295caad1fadec37984ebe73549cac"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSError/p5_default_description_facts_other",
+  "records": [
+    {
+      "key": "contains_domain",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "contains_code",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "first_two_differ",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same_inputs_same_text",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "129a6200a84b2f5a4936e891e4d764789c75a3b422d127aee9de29d47365a109"
+}

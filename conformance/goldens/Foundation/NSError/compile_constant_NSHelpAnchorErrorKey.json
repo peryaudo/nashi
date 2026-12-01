@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_constant_NSHelpAnchorErrorKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e38879d02ddaff7f637c353d54ff0ce8611323426da7a1eee64b2fb380ddfe1"
+}

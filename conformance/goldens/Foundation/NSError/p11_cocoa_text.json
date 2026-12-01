@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/NSError/p11_cocoa_text",
+  "records": [
+    {
+      "key": "descriptions",
+      "kind": "value",
+      "value": ["The file doesn’t exist.", "The file couldn’t be opened because it doesn’t exist.", "The operation couldn’t be completed. (Cocoa error 987654321.)"]
+    },
+    {
+      "key": "failureReasons",
+      "kind": "value",
+      "value": [
+        ["The file doesn’t exist."],
+        ["The file doesn’t exist."],
+        []
+      ]
+    },
+    {
+      "key": "suggestions",
+      "kind": "value",
+      "value": [
+        [],
+        [],
+        []
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4100b6f9013f035bb59cb95bd8931ceac357f3563270e8ccce3bd62a5f2f61b"
+}

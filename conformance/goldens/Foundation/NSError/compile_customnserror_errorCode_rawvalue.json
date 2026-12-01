@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_customnserror_errorCode_rawvalue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ecf85455315c2596025a5ce9080782843c572af59261e77f2f7fd6cafd25232"
+}

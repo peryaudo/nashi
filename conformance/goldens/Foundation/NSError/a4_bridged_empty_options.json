@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/NSError/a4_bridged_empty_options",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "localizedRecoveryOptions",
+      "kind": "value",
+      "value": [
+        []
+      ]
+    },
+    {
+      "key": "recoveryAttempter_is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd6b3a4304ad5837dbaacbee04244a61d10eda217c6d2e3694e2a49aadcda1ef"
+}

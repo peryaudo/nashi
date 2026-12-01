@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/b13_nserror_as_error_description_other",
+  "records": [
+    {
+      "key": "with_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "with_text",
+      "kind": "value",
+      "value": "é"
+    },
+    {
+      "key": "without_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f15d623d80de57ee105ca76366a37c675aaff14b0902608e503dfa07b45791f"
+}

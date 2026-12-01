@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/r10_error_created_before",
+  "records": [
+    {
+      "key": "before_is_provider",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after_is_provider",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_equals_before",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "920822d469391fad69c4cc1e34745f2ac129a8a4a0107ef98cfed0be4b293edf"
+}

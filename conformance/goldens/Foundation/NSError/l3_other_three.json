@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSError/l3_other_three",
+  "records": [
+    {
+      "key": "localizedFailureReason",
+      "kind": "value",
+      "value": ["E-REASON"]
+    },
+    {
+      "key": "localizedRecoverySuggestion",
+      "kind": "value",
+      "value": ["E-SUGGEST"]
+    },
+    {
+      "key": "helpAnchor",
+      "kind": "value",
+      "value": ["E-HELP"]
+    },
+    {
+      "key": "none_failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "none_suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "none_helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c87ceb4ad054c67ebc301ccd80c7f7ae916645104aa8acc9a87cd24814c8e102"
+}

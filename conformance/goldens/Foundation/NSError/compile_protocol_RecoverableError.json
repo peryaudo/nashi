@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_protocol_RecoverableError",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d01b0abdfa1555d9c4d807fc7ee43ea8be76dc597f4db39c3206f6515105bcde"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSError/c4_all_members_other",
+  "records": [
+    {
+      "key": "domain_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": -77
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["k", "n"]
+    },
+    {
+      "key": "k",
+      "kind": "value",
+      "value": "w"
+    },
+    {
+      "key": "n",
+      "kind": "value",
+      "value": -4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f53b1fdd40b7a9944f219e8237038a9cfd5a66b5599afe0838837bfae671e742"
+}

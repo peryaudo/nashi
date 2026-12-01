@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/c3_raw_uint_max",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "18446744073709551615"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "bridged_code",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05ed41e16a2e3719cddd5e3907647d151aff95ca375ec5684c5608fb3b4da3ad"
+}

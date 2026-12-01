@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/c3_raw_string",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": ["x", "y"]
+    },
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "bridged_codes",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d072f4fa91cccfc079bd638f83bdd6b7abcab6dd34df71d7dea5a04d7dd8abc1"
+}

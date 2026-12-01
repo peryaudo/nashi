@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_typealias_UserInfoKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28147110dce0e780560fa2b15f0b579dea5c1427e4e9530375503750ec2e3963"
+}

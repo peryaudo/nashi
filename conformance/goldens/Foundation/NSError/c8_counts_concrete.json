@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSError/c8_counts_concrete",
+  "records": [
+    {
+      "key": "after_first_cast",
+      "kind": "value",
+      "value": [2, 1, 1]
+    },
+    {
+      "key": "after_first_reads",
+      "kind": "value",
+      "value": [2, 1, 1]
+    },
+    {
+      "key": "after_second_cast",
+      "kind": "value",
+      "value": [4, 2, 2]
+    },
+    {
+      "key": "after_second_reads",
+      "kind": "value",
+      "value": [4, 2, 2]
+    },
+    {
+      "key": "same_object",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4651e01728b9a897a68820b199ecb9ea5cd36fbefb4a9e45caf217f2750b995"
+}

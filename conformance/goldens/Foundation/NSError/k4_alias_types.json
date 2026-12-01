@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/k4_alias_types",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "k4"
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "k4"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54bc31b16828b377675b9b02d701ce854c29c93ccd3a1e7c4ccf7379c7d45c34"
+}

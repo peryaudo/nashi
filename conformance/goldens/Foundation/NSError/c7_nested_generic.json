@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSError/c7_nested_generic",
+  "records": [
+    {
+      "key": "nested_is_reflecting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nested_contains_outer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "generic_int_is_reflecting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "generic_string_is_reflecting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "generic_same_domain",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6f8b2254b358d2941fad2ecc999a9d1d88442de326d9d5647da9e14596a706e"
+}

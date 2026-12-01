@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSError/c8_counts_existential",
+  "records": [
+    {
+      "key": "after_first_cast",
+      "kind": "value",
+      "value": [2, 1, 1]
+    },
+    {
+      "key": "after_first_reads",
+      "kind": "value",
+      "value": [2, 1, 1]
+    },
+    {
+      "key": "after_second_cast",
+      "kind": "value",
+      "value": [2, 1, 1]
+    },
+    {
+      "key": "after_second_reads",
+      "kind": "value",
+      "value": [2, 1, 1]
+    },
+    {
+      "key": "same_object",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1986aab4a6dec92652596bf91bf0e2cb709d6e20c381982ce347254517484f2e"
+}

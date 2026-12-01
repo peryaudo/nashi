@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/p15_dictionary_copied",
+  "records": [
+    {
+      "key": "variable_keys",
+      "kind": "value",
+      "value": ["added", "n", "s"]
+    },
+    {
+      "key": "error_keys",
+      "kind": "value",
+      "value": ["n", "s"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b3ab3181aed5cf22d4832209cc0212c04f2406ee7d71f6b340f0d546ce70200"
+}

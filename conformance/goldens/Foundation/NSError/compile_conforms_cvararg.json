@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_conforms_cvararg",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e60a9c064442118e07d5289f63e26628f9b1fe2634f859e3b88cc79c3c99817"
+}

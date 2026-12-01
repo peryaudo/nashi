@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSError/r1_provider_get",
+  "records": [
+    {
+      "key": "unused_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "set_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "called_value",
+      "kind": "value",
+      "value": "R1-PROVIDER"
+    },
+    {
+      "key": "called_other_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d69f5b491851095feb52064d574315276393f9c1e58efcd79868dbe1327a6521"
+}

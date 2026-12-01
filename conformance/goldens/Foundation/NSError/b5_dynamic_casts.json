@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSError/b5_dynamic_casts",
+  "records": [
+    {
+      "key": "is_NSError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "as_NSError_nonnil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "as_NSError_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "anyobject_nonnil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "anyobject_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ceabb94f59cc7cd6214547cd8f8b03653b8324cc27aa3e4c482aa5d776fa3c86"
+}

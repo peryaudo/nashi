@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/l6_failure_reason_in_description_facts",
+  "records": [
+    {
+      "key": "contains_reason",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d6485a772741ee52abf3b441c4a916575bb08f534404723af3a77fee90c45cc"
+}

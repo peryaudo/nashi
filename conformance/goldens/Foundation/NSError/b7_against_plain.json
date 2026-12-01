@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/b7_against_plain",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "hash_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7adaf01e4886c9ad78cfd6872fad4089647317642f0d9890ce90cf3f0d777d78"
+}

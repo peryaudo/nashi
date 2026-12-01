@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/a5_attempter_identity",
+  "records": [
+    {
+      "key": "both_nonnil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "286dd5bc66666bf2346aa3f8eb0c2aa930183b544f2948970eef49e9da6ae2c1"
+}

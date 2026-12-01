@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/p4_domain_long",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 1000
+    },
+    {
+      "key": "domain_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description_nonempty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a201debe608cc1327c9e1cff6c99f21c9f63a89989402a93fa68ff495c4bc8a"
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/NSError/p11_posix_text",
+  "records": [
+    {
+      "key": "descriptions",
+      "kind": "value",
+      "value": ["The operation couldn’t be completed. No such file or directory", "The operation couldn’t be completed. (POSIX error 987654321 - Unknown error: 987654321)"]
+    },
+    {
+      "key": "failureReasons",
+      "kind": "value",
+      "value": [
+        ["No such file or directory"],
+        []
+      ]
+    },
+    {
+      "key": "suggestions",
+      "kind": "value",
+      "value": [
+        [],
+        []
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fbbc25b6bfcc2c7ba1ad10e1395ab05603c6702ed683be1a7107842c33d353f"
+}

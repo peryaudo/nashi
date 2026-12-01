@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/k3_localizederror_only",
+  "records": [
+    {
+      "key": "errorDescription_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "871c98ade99743f8fea22d0a5f63f4768f079692eeab291be5fa1df8c4d2a116"
+}

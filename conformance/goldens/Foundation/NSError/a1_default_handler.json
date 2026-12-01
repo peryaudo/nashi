@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/a1_default_handler",
+  "records": [
+    {
+      "key": "index_0",
+      "kind": "value",
+      "value": ["method 0", "handler true", "returned"]
+    },
+    {
+      "key": "index_1",
+      "kind": "value",
+      "value": ["method 1", "handler false", "returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87e76c55aa35a89ff236691aeda219ea80c4265b3dd9ff0b1235ea0678bf87a0"
+}

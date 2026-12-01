@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSError/b12_subclass_override_other",
+  "records": [
+    {
+      "key": "error_description",
+      "kind": "value",
+      "value": "other override"
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": -12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32d0a7e2a85a8c4c4fbdb212fd1979e1cd445dc042ea48df8097aa117a76229b"
+}

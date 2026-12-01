@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/b11_class_instance",
+  "records": [
+    {
+      "key": "succeeds",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "caa1152f6694d750f24c1aac0a6e71cfc69e821838fd98abc714e537c1a18c2c"
+}

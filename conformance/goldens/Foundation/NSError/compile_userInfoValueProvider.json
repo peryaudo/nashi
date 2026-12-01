@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_userInfoValueProvider",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8579b29207a0aad8fb428269fbecc45b26fa913be5b2ef5d4669aa1bfd978cf2"
+}

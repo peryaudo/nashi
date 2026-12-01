@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/l4_userInfo_keys",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6f64092fcb0b34656341319a06438ff406ce325f3bdc91f43af40193f8f61cf"
+}

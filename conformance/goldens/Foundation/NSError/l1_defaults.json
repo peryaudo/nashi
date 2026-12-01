@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSError/l1_defaults",
+  "records": [
+    {
+      "key": "errorDescription_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "recoverySuggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "896e52287c834d935ec8ff484bf577f7651ccc81803cd309b597720aae32be4b"
+}

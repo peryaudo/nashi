@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/x3_chain",
+  "records": [
+    {
+      "key": "level_0",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "level_1",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "level_2",
+      "kind": "value",
+      "value": [3, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3909d9e1331ebbf8f5bf1012d91d4a6994256d115c1477246725b732463fdb61"
+}

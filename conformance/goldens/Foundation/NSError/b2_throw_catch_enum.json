@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/b2_throw_catch_enum",
+  "records": [
+    {
+      "key": "domain_is_reflecting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain_suffix",
+      "kind": "value",
+      "value": "PE_b2_throw_catch_enum_E"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9039d5c2ff59aefa23793cc607c4ec90247d4cc92a355141d1245dd5f93d71bd"
+}

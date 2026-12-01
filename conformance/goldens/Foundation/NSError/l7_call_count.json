@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/l7_call_count",
+  "records": [
+    {
+      "key": "after_cast",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["L7-DESC", "L7-DESC"]
+    },
+    {
+      "key": "after_reads",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8093de2fb4318fcb87d3044ddfa840e2e8acd201ee30155e136f4126ae886e12"
+}

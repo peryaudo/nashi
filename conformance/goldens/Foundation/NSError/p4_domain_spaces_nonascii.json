@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/p4_domain_spaces_nonascii",
+  "records": [
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "probe NSError p4 é日本"
+    },
+    {
+      "key": "description_nonempty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "358da542ab6b3f46e82e6560c648d51c5cdbdbd8c1d18e5f3779cca41299963e"
+}

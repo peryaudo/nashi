@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_constant_NSLocalizedFailureErrorKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d031197543691fd5f4e313d38bcc56b222ceca0aec3109226daa40de498da7b"
+}

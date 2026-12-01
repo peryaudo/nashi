@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_init_domain_code_userInfo",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79a795909290a2efa71a24e6530e2db523f2fd513cb025aa7f11f52351658347"
+}

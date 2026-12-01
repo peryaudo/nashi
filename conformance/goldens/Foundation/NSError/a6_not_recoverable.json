@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/a6_not_recoverable",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "632ed4cd1294e7b60f35e1cafd795ff76948013ed74a74c464a6714ae2ce9c71"
+}

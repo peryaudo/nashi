@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSError/p8_failure_reason_without_key_other",
+  "records": [
+    {
+      "key": "suggested_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "suggested",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "own_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "own",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "773015440993ea8ee263c88d40011648370ea7df6067bf910009e63f260bb151"
+}

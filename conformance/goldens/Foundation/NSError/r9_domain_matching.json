@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSError/r9_domain_matching",
+  "records": [
+    {
+      "key": "0_is_provider",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0_calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "1_is_provider",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1_calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "2_is_provider",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2_calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "3_is_provider",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3_calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "528a1ebd200d823f8d839a1bad82eecfa33fd185728c1d1c54e4669c0d7c1a13"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/a4_attempter_call",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["0", "1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9afa0148191907d42756a61853bc11a6806f53cfcd0b38c49b82a126bb8c0a58"
+}

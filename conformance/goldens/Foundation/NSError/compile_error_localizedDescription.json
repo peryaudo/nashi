@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_error_localizedDescription",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acf62ccc83935231f13945e40bfc83f72e61f4c1a65cf5333f0dc22c3795aa73"
+}
