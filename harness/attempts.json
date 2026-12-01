@@ -159,6 +159,10 @@
   "fails": 0,
   "moved": 0
  },
+ "Foundation/NSString": {
+  "fails": 1,
+  "moved": 0
+ },
  "Foundation/NotificationCenter": {
   "fails": 0,
   "moved": 0
@@ -444,6 +448,10 @@
   "moved": 0
  },
  "M4/oracle-launch-retry": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M4/probekit-on-target": {
   "fails": 0,
   "moved": 0
  }
