@@ -8,7 +8,7 @@ equality, description, copying), for the three protocols `CustomNSError`, `Local
 step 2). Every statement under "Documented behavior" is an own-words summary of the cited source;
 nothing is quoted. "Unspecified" marks what the sources do not say; each such item states the
 inputs that make the open answers differ and the value that tells them apart. No statement of
-this memo rests on an observation: the oracle has not run this area.
+this memo rests on an observation, except the cases of "Ended the process".
 
 This is a baseline area (PROMPT_AMENDMENTS item 24, RULEBOOK R61): `Foundation` has no target in
 `Package.swift`, so the unit is this memo, the `api-docs` entries, the probes, and their goldens,
@@ -798,9 +798,50 @@ R62).
   would be settled by recording only whether `domain` equals `String(reflecting:)` of the type
   for such a type.
 
+## Ended the process
+
+Source: the oracle's first run of this area (cycle 44). Each public probe below ended the oracle
+host's process during the call named; the probe was removed and the probes named beside the
+case bound it (RULEBOOK R64).
+
+- Reading a localized member of a plain `NSError` whose `userInfo` holds, under the member's
+  key, a value that is not of the member's Swift type: `localizedDescription` with `5` and with
+  `["a", "b"]` under `NSLocalizedDescriptionKey` (probes `p6_description_key_int` and
+  `p6_description_key_array`, removed); `localizedRecoverySuggestion` and `helpAnchor` with `5`
+  under their keys (`p9_wrong_type_suggestion_int`, `p9_wrong_type_help_int`, removed);
+  `localizedRecoveryOptions` with `"Retry"` under its key (`p9_wrong_type_options_string`,
+  removed). The same read where the value is the answer of the domain's user info value
+  provider instead: `localizedDescription` answered with `5`, `localizedRecoveryOptions`
+  answered with `"Retry"` (`r12_wrong_type_description_int`, `r12_wrong_type_options_string`,
+  removed). Precondition: the value under the member's key, from `userInfo` or from the
+  provider, is a string for the four string members and an array of strings for
+  `localizedRecoveryOptions`. D5 to D10 say each member is the value of its key and say nothing
+  of another type; every recorded case breaks it, and no golden contradicts it: every golden
+  that reads one of these members has a value of the member's type or none under its key (P6,
+  P9, R3), and `underlyingErrors`, whose wrong-type cases P12 recorded without ending the
+  process, is not one of these members. Bounded by the probes that stop one step short, with
+  the same inputs, recording the stored value, whether it is a string, and
+  `localizedFailureReason` (a member of another key): `p6_description_key_int_stored`,
+  `p6_description_key_array_stored`, `p9_wrong_type_suggestion_int_stored`,
+  `p9_wrong_type_help_int_stored`, `p9_wrong_type_options_string_stored`; for the provider,
+  recording the provider's answer read through `userInfoValueProvider(forDomain:)` and
+  `localizedFailureReason`: `r12_wrong_type_description_int_answer`,
+  `r12_wrong_type_options_string_answer`. On the other side the values of the right type bound
+  it: `p6_description_key_strings`, `p9_members_with_and_without_keys`,
+  `p9_members_empty_values`, and `r3_provider_answers`.
+- `NSError()` followed by reading `domain`, `code`, the count of `userInfo`, and
+  `localizedDescription` (probe `x5_init_empty`, removed): the value recorded before the call
+  came back, nothing after it. Precondition: none can be given yet, since the one probe does not
+  tell the creation from the four reads. The probes `x5_init_only` (the creation alone),
+  `x5_init_code`, `x5_init_userInfo_count`, and `x5_init_description` (the creation and one
+  read each) take its place; `domain` is read by none of them, and until their goldens show
+  which call ends the process the case is Not probed.
+
 ## Probes
 
-256 probes: 204 public and 52 holdout (20.3%). The oracle has not run them yet.
+259 probes: 207 public and 52 holdout (20.1%). Of the probes first written, the eight public
+probes of "Ended the process" ended the oracle host's process in its first run and were replaced
+by the eleven probes named there.
 
 - Compile probes (PROMPT.md §7.5 item 2; `api-docs` names each under `compileProbe`): one per
   entry of the area, 61 in all, named `compile_<member>`, `compile_constant_<name>`,
@@ -816,7 +857,7 @@ R62).
 - Behavior probes: each name starts with the item it answers (`k1_`, `v3_`, `p12_`, `q2_`,
   `r8_`, `l5_`, `c11_`, `b7_`, `a4_`, `x6_`, ...), and every item of "Unspecified" has at least
   one public probe with the inputs the item names (R59). K2 is answered by the build of
-  `compile_init` and `x5_init_empty`. Where an item names separate cases they have a probe each:
+  `compile_init` and the four `x5_init_` probes. Where an item names separate cases they have a probe each:
   C1 and C6 per kind of type, C3 per raw-value type, C8 (a) and (b), C11 per type, B2 for the
   `NSError` and the enumeration, the seven pairs of B7 (`b7_hashable_equal`,
   `b7_hashable_different_cases`, `b7_payloads_differ`, `b7_not_equatable_struct`,
@@ -829,11 +870,13 @@ R62).
   `_facts`, `l6_failure_reason_in_description_text` and `_facts`, `q2_description_text` and
   `q2_description_facts`.
 - The items marked "may end the process" have their own probes, each recording a value before
-  the call in question: `p4_domain_empty`, `p6_description_key_int`, `p6_description_key_array`,
-  `p9_wrong_type_suggestion_int`, `p9_wrong_type_options_string`, `p9_wrong_type_help_int`,
-  `p12_wrong_type_single_string`, `p12_wrong_type_array_string`,
-  `r12_wrong_type_description_int`, `r12_wrong_type_options_string`, `c3_raw_uint_max`, and
-  `x5_init_empty`.
+  the call in question: `p4_domain_empty`, `p12_wrong_type_single_string`,
+  `p12_wrong_type_array_string`, `c3_raw_uint_max`, and, in place of the probes of "Ended the
+  process", `p6_description_key_int_stored`, `p6_description_key_array_stored`,
+  `p9_wrong_type_suggestion_int_stored`, `p9_wrong_type_options_string_stored`,
+  `p9_wrong_type_help_int_stored`, `r12_wrong_type_description_int_answer`,
+  `r12_wrong_type_options_string_answer`, `x5_init_only`, `x5_init_code`,
+  `x5_init_userInfo_count`, and `x5_init_description`.
 - Means of observation as applied: every domain is `"probe.NSError.<probe name>"` or made from
   it, and every error type is declared at file scope by one probe, named `PE_<probe name>_<X>`;
   a default domain is recorded only as its equality with `String(reflecting:)` and the text
