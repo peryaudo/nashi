@@ -14,7 +14,7 @@ Nashi is at the very beginning. Nothing in the list of planned frameworks is usa
 | Module | Probes | Passing | Rate |
 |---|---|---|---|
 | Combine | 6854 | 6854 | 100.0% |
-| Foundation | 7025 | 6527 | 92.9% |
+| Foundation | 7234 | 6656 | 92.0% |
 <!-- status:end -->
 
 Known limitations: [docs/known-gaps.md](docs/known-gaps.md).
