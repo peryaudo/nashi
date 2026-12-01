@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSError/r12_wrong_type_description_int_answer",
+  "records": [
+    {
+      "key": "domain_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userInfo_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "provider_set",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": [5]
+    },
+    {
+      "key": "answer_is_string",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c7147a05a487d2945266dc2342ca281bcf555bd0323b651320c05081889f7c7"
+}

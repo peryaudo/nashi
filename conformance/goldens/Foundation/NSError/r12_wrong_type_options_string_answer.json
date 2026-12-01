@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSError/r12_wrong_type_options_string_answer",
+  "records": [
+    {
+      "key": "domain_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userInfo_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "provider_set",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": ["Retry"]
+    },
+    {
+      "key": "answer_is_string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d7a9cb9389199e914ff9d55f809ac1eb2f8bca2e9ea50a980c252c6c61a72b9"
+}

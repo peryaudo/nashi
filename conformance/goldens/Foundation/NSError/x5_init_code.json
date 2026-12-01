@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/x5_init_code",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b761ecfebc214e06fbaee7a0c68c218919a18bacac7978c0b97623aa669a3e8"
+}
