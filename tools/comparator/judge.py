@@ -15,6 +15,7 @@ import shutil
 import stat
 import subprocess
 import tempfile
+import time
 
 import compare
 
@@ -200,24 +201,86 @@ def read_id_list(root, parts, secret=False):
     return ids
 
 
-def read_bytes(base, parts):
-    """The bytes of the regular file at `parts` below `base`, or None if nothing is there.
+# ---- what has been read ----
 
-    Every directory on the way must be a real directory and the entry itself a regular file of
-    at most MAX_FILE_BYTES: a symbolic link (dangling or not), a directory, a FIFO, a socket, or
-    a device in either place is a ValueError and is never opened, followed, or waited for."""
+# A file or a directory is kept only when it was last changed at least this long before it was
+# read: a change made after the reading then carries a later time than the one kept, whatever
+# the resolution of the file system's clock is, up to this (README.md, "One reading").
+SETTLED_NS = 2 * 1000 ** 3
+# The bytes of the files whose reading is kept, at most; what is read beyond that is read again.
+KEPT_BYTES = 512 * 1024 * 1024
+
+
+def stamp(status):
+    """What tells one state of a file or a directory from every later one."""
+    return status.st_dev, status.st_ino, status.st_size, status.st_mtime_ns, status.st_ctime_ns
+
+
+class Reading:
+    """What this process has read: the bytes of a file and the names in a directory, each with
+    the stamp of the entry it was read from. It is taken again only while the entry still
+    carries that stamp, which is looked up every time; anything else is read again. An entry
+    changed less than SETTLED_NS before it was read is not kept at all, since a second change
+    within the same tick of the clock would leave its stamp as it was. With `enabled` false
+    nothing is kept and everything is read."""
+
+    def __init__(self, clock=time.time_ns):
+        self.clock = clock
+        self.enabled = True
+        self.entries = {}
+        self.held = 0
+        self.taken = 0  # the answers given from what was kept
+
+    def take(self, key, status):
+        """(True, the value kept under `key`) when it was made from the entry as `status` shows it."""
+        kept = self.entries.get(key) if self.enabled else None
+        if kept is None:
+            return False, None
+        if kept[0] != stamp(status):
+            # What it was read from is no longer there as it was: it makes room.
+            del self.entries[key]
+            self.held -= kept[2]
+            return False, None
+        self.taken += 1
+        return True, kept[1]
+
+    def keep(self, key, status, before, value, size):
+        """Keeps `value`, made from an entry whose `status` was taken at or after the time
+        `before` of this reading's clock and before its content was read."""
+        former = self.entries.pop(key, None)
+        if former is not None:
+            self.held -= former[2]
+        if self.enabled and before - max(status.st_mtime_ns, status.st_ctime_ns) >= SETTLED_NS and self.held + size <= KEPT_BYTES:
+            self.entries[key] = (stamp(status), value, size)
+            self.held += size
+
+
+KEPT = Reading()
+
+
+def locate(base, parts):
+    """(the path, its lstat) of the regular file at `parts` below `base`, or None if nothing is
+    there. Every directory on the way must be a real directory and the entry itself a regular
+    file: anything else in either place is a ValueError and is never opened or followed."""
     path = base
+    status = None
     for index, part in enumerate(parts):
         path = os.path.join(path, part)
         try:
-            mode = os.lstat(path).st_mode
+            status = os.lstat(path)
         except FileNotFoundError:
             return None
         if index < len(parts) - 1:
-            if not stat.S_ISDIR(mode):
-                raise ValueError("a directory on the way to it is %s" % kind_of(mode))
-        elif not stat.S_ISREG(mode):
-            raise ValueError("it is %s, not a regular file" % kind_of(mode))
+            if not stat.S_ISDIR(status.st_mode):
+                raise ValueError("a directory on the way to it is %s" % kind_of(status.st_mode))
+        elif not stat.S_ISREG(status.st_mode):
+            raise ValueError("it is %s, not a regular file" % kind_of(status.st_mode))
+    return path, status
+
+
+def contents(path):
+    """(the bytes of the regular file at `path`, of at most MAX_FILE_BYTES; its status, taken
+    before they were read). Anything else there is a ValueError and is not waited for."""
     # Without O_NONBLOCK a FIFO that took the file's place after the lstat would block here.
     handle = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
     with os.fdopen(handle, "rb") as f:
@@ -227,6 +290,26 @@ def read_bytes(base, parts):
         data = b"" if status.st_size > MAX_FILE_BYTES else f.read(MAX_FILE_BYTES + 1)
     if status.st_size > MAX_FILE_BYTES or len(data) > MAX_FILE_BYTES:
         raise ValueError("it is larger than %d bytes" % MAX_FILE_BYTES)
+    return data, status
+
+
+def read_bytes(base, parts):
+    """The bytes of the regular file at `parts` below `base`, or None if nothing is there; read
+    once for a file that stays as it is (Reading).
+
+    Every directory on the way must be a real directory and the entry itself a regular file of
+    at most MAX_FILE_BYTES: a symbolic link (dangling or not), a directory, a FIFO, a socket, or
+    a device in either place is a ValueError and is never opened, followed, or waited for."""
+    found = locate(base, parts)
+    if found is None:
+        return None
+    key = ("file", found[0])
+    kept, data = KEPT.take(key, found[1])
+    if kept:
+        return data
+    before = KEPT.clock()
+    data, status = contents(found[0])
+    KEPT.keep(key, status, before, data, len(data))
     return data
 
 
@@ -244,6 +327,31 @@ def read_text(base, parts):
 ABSENT = object()
 
 
+def names_in(path, follow):
+    """The names in the directory at `path`, by their case-folded spelling, each list sorted;
+    the errors are those of opening it, without following a symbolic link there unless `follow`.
+    Listed once for a directory that stays as it is (Reading)."""
+    key = ("names", path)
+    try:
+        kept, names = KEPT.take(key, os.stat(path, follow_symlinks=follow))
+    except OSError:
+        kept = False  # what is wrong with it is said by opening it
+    if kept:
+        return names
+    before = KEPT.clock()
+    handle = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC | (0 if follow else os.O_NOFOLLOW))
+    try:
+        status = os.fstat(handle)
+        listed = os.listdir(handle)
+    finally:
+        os.close(handle)
+    names = {}
+    for name in sorted(listed):
+        names.setdefault(name.casefold(), []).append(name)
+    KEPT.keep(key, status, before, names, sum(len(name) for name in listed))
+    return names
+
+
 def other_spelling(base, parts):
     """None, or (the name looked up, the names found) for the first directory on the way from
     `base` to `parts` that holds an entry whose name differs from the one looked up only in
@@ -253,17 +361,14 @@ def other_spelling(base, parts):
     path = base
     for index, part in enumerate(parts):
         try:
-            handle = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC | (os.O_NOFOLLOW if index else 0))
+            names = names_in(path, follow=index == 0)
         except (FileNotFoundError, NotADirectoryError):
             return None
         except OSError as error:
             if error.errno == errno.ELOOP:
                 return None
             raise
-        try:
-            others = sorted(name for name in os.listdir(handle) if name != part and name.casefold() == part.casefold())
-        finally:
-            os.close(handle)
+        others = [name for name in names.get(part.casefold(), ()) if name != part]
         if others:
             return part, others
         path = os.path.join(path, part)

@@ -136,6 +136,11 @@ error, and did so again each time it was asked for with fewer compile jobs, whic
 on no probe
 (conformance/ProbeKit/Linux/README.md, "Builds that are ended"). Formats and rules:
 tools/comparator/README.md.
+
+One run reads a probe source, a golden, or a result once: what a process has read of a file or a
+directory that has not changed since is not read again, and the verification of the judges runs
+its commands as children forked from the process that has read the tree, which judge the same
+probes with the same rules and print the same report (tools/comparator/README.md, "One reading").
 """
 import argparse
 import contextlib
@@ -144,9 +149,13 @@ import json
 import os
 import re
 import resource
+import signal
 import stat
 import subprocess
 import sys
+import tempfile
+import time
+import traceback
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -830,7 +839,96 @@ def regressions_alone(args, root):
     return 1 if failing(entries) else 0
 
 
-def main():
+def forked(argv, arguments, timeout):
+    """`main(arguments)` in a child of this process, which starts with everything this process
+    has read (judge.Reading) and so reads only what has changed since. Returns what
+    subprocess.run would of the command `argv` in a process of its own: the exit code, or the
+    negative of the signal that ended it, and the bytes it wrote on standard output and
+    standard error. A child that has not ended after `timeout` seconds is killed, and
+    subprocess.TimeoutExpired is raised."""
+    sys.stdout.flush()
+    sys.stderr.flush()
+    with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as errors:
+        child = os.fork()
+        if child == 0:
+            # What ends a process of its own with a traceback ends it with status 1.
+            status = 1
+            try:
+                with open(os.devnull, "rb") as nothing:
+                    os.dup2(nothing.fileno(), 0)
+                os.dup2(out.fileno(), 1)
+                os.dup2(errors.fileno(), 2)
+                # What the caller had not yet written stays the caller's: its streams are left, not flushed.
+                sys.stdout = open(1, "w", closefd=False)
+                sys.stderr = open(2, "w", closefd=False, errors="backslashreplace")
+                try:
+                    status = main(arguments)
+                except SystemExit as stop:
+                    # The parser's refusal of the arguments, with the status it exits with.
+                    status = stop.code if type(stop.code) is int else 0 if stop.code is None else 1
+                    if status == 1 and type(stop.code) is not int:
+                        print(stop.code, file=sys.stderr)
+                except BaseException:
+                    traceback.print_exc()
+                sys.stdout.flush()
+                sys.stderr.flush()
+            finally:
+                # Never back into the caller's code: this is the end of the child whatever happened.
+                os._exit(status if type(status) is int and 0 <= status <= 255 else 1)
+        try:
+            deadline = None if timeout is None else time.monotonic() + timeout
+            pause = 0.001
+            while True:
+                ended, state = os.waitpid(child, os.WNOHANG)
+                if ended:
+                    break
+                if deadline is not None and time.monotonic() >= deadline:
+                    raise subprocess.TimeoutExpired(argv, timeout)
+                time.sleep(pause)
+                pause = min(pause * 2, 0.05)
+        except BaseException:
+            try:
+                os.kill(child, signal.SIGKILL)
+                os.waitpid(child, 0)
+            except OSError:
+                pass
+            raise
+        out.seek(0)
+        errors.seek(0)
+        return subprocess.CompletedProcess(argv, os.waitstatus_to_exitcode(state), out.read(), errors.read())
+
+
+class Forks:
+    """What the verification of the judges runs its commands with, in place of the module
+    `subprocess`, while `forking` is entered: the command that is this very file is not started
+    as a new process that reads the whole tree again, but is `main` with the same arguments in
+    a child forked from this process (`forked`). The verification gets the exit code and the
+    report as from a process of its own and makes the same checks of them. Any other command
+    (the stand-ins of the verification's tests) is started as before."""
+
+    def __getattr__(self, name):
+        return getattr(subprocess, name)
+
+    def run(self, argv, **options):
+        command = list(verify.COMMAND)
+        if list(argv[:len(command)]) != command or os.path.realpath(command[-1]) != os.path.realpath(__file__):
+            return subprocess.run(argv, **options)
+        return forked(argv, list(argv[len(command):]), options.get("timeout"))
+
+
+@contextlib.contextmanager
+def forking():
+    """While it is entered, the verification of the judges runs tools/conform as a child forked from this process (Forks)."""
+    real = verify.subprocess
+    verify.subprocess = Forks()
+    try:
+        yield
+    finally:
+        verify.subprocess = real
+
+
+def main(argv=None):
+    """The command, with the arguments of the command line or those given. Returns its exit code."""
     parser = argparse.ArgumentParser(description="Judge probes against goldens (PROMPT.md §7.3).")
     parser.add_argument("--filter")
     parser.add_argument("--holdout", action="store_true")
@@ -857,7 +955,7 @@ def main():
     parser.add_argument("--modules", metavar="MODULE[,MODULE...]", help="run and judge the probes of these modules only: what a change reaches (tools/check-scope)")
     parser.add_argument("--regressions", action="store_true", help="run the regression cases of conformance/regressions alone (PROMPT.md §7.7)")
     parser.add_argument("--target-areas", action="store_true", help="check conformance/TARGET_AREAS.txt and print the areas it lists (PROMPT_AMENDMENTS item 31)")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.target_areas:
         others = [name for name in ("fuzz", "filter", "results", "discard", "oracle_daemon", "timeout", "seeds", "input", "output", "modules") if getattr(args, name) is not None]
         others += [name for name in ("holdout", "ratchet", "gate", "baseline", "verify_judges", "selftest", "no_write", "record", "verbose", "check", "json", "regressions")
@@ -953,7 +1051,8 @@ def main():
         if mode == "verify":
             # The judges are verified on what the probes recorded; a tree that gave no table ran none.
             if refused is None:
-                verification = verify.run(root, results or os.path.join(root, *judge.DEFAULT_RESULTS), strict=True)
+                with forking():
+                    verification = verify.run(root, results or os.path.join(root, *judge.DEFAULT_RESULTS), strict=True)
         else:
             write = not args.no_write and args.results is None and refused is None
             if write and mode == "plain" and not args.record and record_is_tracked(root):
@@ -971,7 +1070,8 @@ def main():
                     (report.gate if mode == "gate" else report.problems).extend(removed_lines(lines_of_history(root), listed))
             if mode == "ratchet" and session is not None:
                 # `make check` proves the judges on the results of this very run, under its lock.
-                verification = verify.run(root, session.results, strict=False)
+                with forking():
+                    verification = verify.run(root, session.results, strict=False)
     except verify.VerifyError as error:
         print("conform: the verification of the judges could not be carried out: %s" % one_line(error), file=sys.stderr)
         return verify.FAILED
