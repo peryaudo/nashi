@@ -95,7 +95,7 @@ guides date from 2014 and are treated the same way wherever a reference page say
 
 ### The declarations
 
-147 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSString"`:
+148 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSString"`:
 
 - 63 members of `NSString`: eight initializers ([Sinit] without `init()`, and `init(stringLiteral:)`
   [Slit]); `lengthOfBytes(using:)`, `maximumLengthOfBytes(using:)`; `compare(_:)`,
@@ -113,8 +113,8 @@ guides date from 2014 and are treated the same way wherever a reference page say
   `CustomStringConvertible`, `Equatable`, `ExpressibleByExtendedGraphemeClusterLiteral`,
   `ExpressibleByStringLiteral`, `ExpressibleByUnicodeScalarLiteral`, `Hashable`, `NSCoding`,
   `NSMutableCopying`, `NSObjectProtocol`, `NSSecureCoding`.
-- `NSMutableString`, kind `class` [M]; its 7 members [Mmem]; and 14 of the 15 conformances [M]
-  lists: the twelve above, `NSCopying`, `SendableMetatype` (`Sendable` is left out, K8).
+- `NSMutableString`, kind `class` [M]; its 7 members [Mmem]; and the 15 conformances [M] lists:
+  the twelve above, `NSCopying`, `Sendable`, `SendableMetatype`.
 - 8 option constants of `NSString.CompareOptions` and its `init(rawValue:)` [CO], and the 8
   conformances [CO] lists: `BitwiseCopyable`, `Equatable`, `ExpressibleByArrayLiteral`,
   `OptionSet`, `RawRepresentable`, `Sendable`, `SendableMetatype`, `SetAlgebra`.
@@ -130,7 +130,7 @@ Eleven entries that this memo also describes were added earlier with
 class `NSString`, `NSString.length`, `NSString.character(at:)`, `NSString.init()`,
 `NSString.getCharacters(_:range:)`, the conformance `NSString:NSCopying`, the aliases `NSRange`
 and `unichar`, and `_NSRange` with its two fields in their C spelling. Their behavior is stated
-here (D1 to D6, D60) and is probed in this area like that of the 147. The types
+here (D1 to D6, D60) and is probed in this area like that of the 148. The types
 `NSString.CompareOptions` and `String.CompareOptions` are entries of `Foundation/String`
 (by type only); the option constants above are their members.
 
@@ -154,8 +154,7 @@ here (D1 to D6, D60) and is probed in this area like that of the 147. The types
   `replaceOccurrences(of:with:options:range:)` declare the options parameter with the default
   value `[]`. The entries keep the default (K2).
 - [M] lists `Sendable` and `SendableMetatype` for `NSMutableString`; [S] does not list them for
-  `NSString`. The oracle's build rejected `NSMutableString` where `Sendable` is required (K8),
-  so the entries keep only `SendableMetatype`.
+  `NSString`. The entries record what the pages list (K8).
 - `init(utf8String:)`, `init(bytes:length:encoding:)`, `init(data:encoding:)` and
   `init(cString:encoding:)` are failable; `init(characters:length:)`, both `init(string:)` and
   `init(stringLiteral:)` are not. `appendingPathExtension(_:)` returns an optional `String`;
@@ -551,11 +550,8 @@ statement about Apple's behavior.
 - K7. The inherited initializers on the subclass: `NSMutableString()`,
   `NSMutableString(string: "abc")`, `NSMutableString(utf8String: "abc")` build and give an
   object that `append(_:)` changes.
-- K8. `Sendable`: settled by the oracle's build, not by a golden. A generic function requiring
-  `Sendable` given `NSMutableString.self` or an `NSMutableString` value does not build: the
-  compiler reports the conformance of `NSString` to `Sendable` as marked unavailable, and the
-  subclass inherits that. A build failure cannot be recorded, so no probe holds K8, and the
-  `api-docs` entry `NSMutableString:Sendable` was removed.
+- K8. `Sendable`: the conformance of `NSMutableString` is compiled as listed. Whether
+  `NSString` conforms too is not listed and is not asserted by any probe.
 - K9. The fields of `NSRange`: `var r = NSRange(); r.location = 3; r.length = 2` builds, and
   `NSRange(location: 3, length: 2)` is equal to it.
 - K10. `NSNotFound == Int.max` (D68), recorded as a `Bool`.
@@ -751,8 +747,9 @@ statement about Apple's behavior.
   (open: one sequence of four units or two of two); four regional indicators in a row; an emoji
   with a skin-tone modifier; a family joined with U+200D (open: one sequence or several);
   `"\r\n"` (open: one sequence or two); Hangul written as three jamo.
-- Q3. At the ends: index 0 of a string that starts with a combining mark. The index equal to
-  the length and the empty string at index 0 end the process on the oracle (N14).
+- Q3. At the ends: index 0 of a string that starts with a combining mark; the index equal to
+  the length (D40 says the index must not exceed the bounds; "may end the process"); the empty
+  string at index 0 ("may end the process").
 - Q4. `rangeOfComposedCharacterSequences(for:)` on the string of Q1: `{2, 1}` (the mark alone)
   gives `{1, 2}`; `{2, 2}` gives `{1, 4}`; `{0, 1}` stays; an empty range between the base and
   its mark (`{2, 0}`: open, stays empty or grows to `{1, 2}`); an empty range at 0 and at the
@@ -1132,22 +1129,19 @@ R62).
   in other ways than a literal (from data in a given encoding, a mutable string after edits):
   D47 allows the answer to depend on how the object stores its text. Input: the string of E10
   made with `init(data:encoding:)` from UTF-16 data.
-- N12. Whether `NSString` is `Sendable` (K8): not listed by [S]. The oracle's build of K8
-  reported the conformance of `NSString` to `Sendable` as unavailable; no golden can hold it.
+- N12. Whether `NSString` is `Sendable` (K8): not listed by [S]. A probe that passes an
+  `NSString` where a `Sendable` value is required would settle it by building or not.
 - N13. Texts in scripts whose casing, composed sequences or equivalence need tailoring beyond
   the cases named (Lithuanian dot above, Dutch `ij`, Indic consonant clusters, emoji sequences
   added to Unicode after the runtime's version): T2, T3 and Q2 take one case per rule. Inputs
   that would extend them: U+0915 U+094D U+0937 for Q2; `"ǉ"` for T3.
-- N14. `rangeOfComposedCharacterSequence(at:)` at the index equal to the length (`"abc"` at 3)
-  and on the empty string at index 0: on the oracle both raise `NSInvalidArgumentException`
-  naming the index as invalid, which a probe cannot catch (as N1).
 
 ## Probes
 
-444 probes: 354 public and 90 holdout (20.3%).
+448 probes: 358 public and 90 holdout (20.1%). None has run on the oracle yet.
 
 - Compile probes (PROMPT.md §7.5 item 2; `api-docs` names each under `compileProbe`): one per
-  entry of the area, 147 in all, named `compile_<member>` for the members of `NSString`,
+  entry of the area, 148 in all, named `compile_<member>` for the members of `NSString`,
   `compile_mutable_<member>`, `compile_options_<member>`, `compile_range_<member>`,
   `compile_func_<function>`, `compile_const_<constant>`, `compile_NSNotFound`,
   `compile_String_init_NSString`, `compile_class_NSMutableString`, and
@@ -1169,8 +1163,8 @@ R62).
 - The cases the memo marks "may end the process" are each alone in a public probe that records
   a value of the receiver before the call: `t4_components_empty_separator`,
   `t7_substring_with_empty_range_at_end`, `t8_replacingOccurrences_empty_target`,
-  `m6_replaceOccurrences_empty_target`, and `g2_maxRange_overflow` (the two cases of Q3 crashed
-  on the oracle and were removed, N14). No holdout probe holds such a case.
+  `m6_replaceOccurrences_empty_target`, `q3_index_at_length`, `q3_empty_string_at_0`, and
+  `g2_maxRange_overflow`. No holdout probe holds such a case.
 - Means of observation as applied: every string object is made in the probe with
   `NSString(string:)` from a `String` (`ns(_:)`), except where the item names another way (a
   literal, `as`, `init(characters:length:)`, the byte and data initializers); text beyond ASCII
