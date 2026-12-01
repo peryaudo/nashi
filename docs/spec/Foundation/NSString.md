@@ -1135,3 +1135,52 @@ R62).
   the cases named (Lithuanian dot above, Dutch `ij`, Indic consonant clusters, emoji sequences
   added to Unicode after the runtime's version): T2, T3 and Q2 take one case per rule. Inputs
   that would extend them: U+0915 U+094D U+0937 for Q2; `"ǉ"` for T3.
+
+## Probes
+
+448 probes: 358 public and 90 holdout (20.1%). None has run on the oracle yet.
+
+- Compile probes (PROMPT.md §7.5 item 2; `api-docs` names each under `compileProbe`): one per
+  entry of the area, 148 in all, named `compile_<member>` for the members of `NSString`,
+  `compile_mutable_<member>`, `compile_options_<member>`, `compile_range_<member>`,
+  `compile_func_<function>`, `compile_const_<constant>`, `compile_NSNotFound`,
+  `compile_String_init_NSString`, `compile_class_NSMutableString`, and
+  `compile_[mutable_|options_|range_]conforms_<protocol>`. A method or initializer is bound to a
+  constant of its function type (an instance method through the unapplied reference, so that
+  the two `init(string:)` and the two `components(separatedBy:)` are chosen by their parameter
+  types and a defaulted `options` parameter is part of the type), a property to a `KeyPath` of
+  its type (`WritableKeyPath` for the two fields of `NSRange`), a static option or a global
+  constant or `NSNotFound` to a constant of its type, the class `NSMutableString` to its
+  metatype and that to `NSString.Type`, and a conformance to a generic function that requires
+  the protocol. The eleven entries of `Foundation/Bridge` that this memo also describes keep
+  having no compile probe.
+- Behavior probes: each name starts with the item it answers (`k2_`, `l8_`, `c5_`, `f4_`, `t9_`,
+  `q2_`, `v7_`, `e3_`, `p10_`, `m6_`, `g6_`, `b5_`, `x12_`, ...), and every item of
+  "Unspecified" has at least one public probe with the inputs the item names that records the
+  value telling its open answers apart (R59). Items with cases of different kinds have a probe
+  per case: L1 per way of making the string, L6, L7, L8 and L9 per kind of input, P1 per path
+  member. A public probe whose name ends in `_other` repeats its item with other inputs.
+- The cases the memo marks "may end the process" are each alone in a public probe that records
+  a value of the receiver before the call: `t4_components_empty_separator`,
+  `t7_substring_with_empty_range_at_end`, `t8_replacingOccurrences_empty_target`,
+  `m6_replaceOccurrences_empty_target`, `q3_index_at_length`, `q3_empty_string_at_0`, and
+  `g2_maxRange_overflow`. No holdout probe holds such a case.
+- Means of observation as applied: every string object is made in the probe with
+  `NSString(string:)` from a `String` (`ns(_:)`), except where the item names another way (a
+  literal, `as`, `init(characters:length:)`, the byte and data initializers); text beyond ASCII
+  is written with `\u{...}` escapes; contents are recorded as code units, ranges as
+  `[isNotFound, location, length]`, comparison results as one of three strings, data and C
+  strings as `nil` flags and bytes; no `NSString`, `NSRange` or `Data` is handed to the
+  recorder. The identity items (M9, B5) keep every object they compare alive to the end of the
+  probe (R67), and hashes are recorded only as equalities.
+- The holdout repeats, with other texts, ranges, bytes, encodings or paths, the items K3, K5,
+  L1, L3 to L8, L10, C1, C3 to C8, C10 to C13, F1 to F4, F6 to F9, T2 to T5, T7 to T9, Q1, Q2,
+  Q4, V1 to V5, V7, E3 to E7, E10, E11, P1, P3, P5 to P8, P10, M3 to M6, M9 to M11, G5 to G7,
+  G10, B1, B2, B4 to B8, B10, X2, X3, X6 to X8, X11, X12, and X14. Each holdout probe is the
+  public probe of its name without `_other` (for P1 the eight public `p1_*_examples` probes,
+  for K3 `k3_options_raw_values`) with other inputs: it records the same keys (for P1 one key per
+  member, the member each public probe records), of the same behavior, and nothing that no
+  public probe records (R60). No compile probe is in the holdout.
+- Nothing is written under `Sources/` (R61). Whether a probe builds on Linux against the
+  toolchain's Foundation was not checked and did not shape any probe; the oracle's build decides
+  the names and types.
