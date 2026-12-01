@@ -9,27 +9,34 @@ Started on demand by harness/build-request; exits after 30 idle minutes, and
 between two builds as soon as this file is not the one it was started from, so
 that no build is made by the steps of an earlier version.
 
-A build is two steps, and it is good (`build_ok`) only when both are:
+A build is three steps, and it is good (`build_ok`) only when all are:
 
 1. the package (Package.swift), with the official toolchain: `swift build`;
 2. every module of Sources/ for the Nashi target, with Nashi's compilers, the
    ones toolchain/build kept of its last good job (PROMPT.md §6.3), into
    <worktree>/.build/nashi-target/. `target_ok` of a result is how this step
-   ended, and null when step 1 failed and it was not run.
+   ended, and null when step 1 failed and it was not run;
+3. ProbeKit and the Linux probe host for the Nashi target, against the modules
+   of step 2 as its flags.json names them, into .build/nashi-target/ProbeKit/,
+   and ProbeKit's self-probes run in that host: conformance/ProbeKit/Linux/target.py,
+   which states the source sets of ProbeKit it builds and those it leaves out.
+   `probekit_ok` of a result is how this step ended, and null when it was not run.
 
 Step 2 builds the modules over the Objective-C runtime with their own tools
 (TARGET_TOOLS below) and the modules of Swift alone (TARGET_SWIFT_MODULES) with
 one compiler command each, in the language mode of the package. It fails, and
 builds nothing, when Sources/ holds an entry that neither list names or a module
 of Swift alone holds what is no source: a module that nothing builds for the
-target is not left out unseen. A step that fails leaves no flags.json. Afterwards
+target is not left out unseen. A step that fails leaves no flags.json, its own
+or step 3's. Afterwards
 .build/nashi-target/flags.json (version 1, the format of
 Sources/ObjCRuntime/build-frameworks) names the compilers, the triple and the
 flags to compile against all the modules and to link and run with them.
 
-The probe stage, ProbeKit, the probe host and the tests of the package are built
-by step 1 alone, and step 2 runs no probe (conformance/ProbeKit/Linux/README.md,
-"Not here yet").
+The probe stage and the tests of the package are built by step 1 alone, and the
+host of step 1 is the one whose results are judged: step 3 stages and runs the
+self-probes only, and no probe of conformance/ is built or judged for the target
+(conformance/ProbeKit/Linux/README.md, "The Nashi target").
 
 The tests of this file are of two kinds. `harness/build-daemon --self-test` runs
 those that start no compiler and no tool of Sources/; `make check` runs them.
@@ -73,6 +80,10 @@ SWIFT_VERSION = "6"  # the language mode of the package: `swift-tools-version:6.
 # what ended a build takes it for a failure and for no build that was ended from outside
 # (conformance/ProbeKit/Linux/README.md, "Builds that are ended", which states the line).
 TARGET_LINE = "harness/build-daemon: error: the modules were not built for the Nashi target: %s"
+# Step 3: the tool of ProbeKit that builds it and the probe host for the target and runs the self-probes, and where it builds.
+PROBEKIT_TOOL = os.path.join("conformance", "ProbeKit", "Linux", "target.py")
+PROBEKIT_OUT = "ProbeKit"
+PROBEKIT_LINE = "harness/build-daemon: error: ProbeKit and the probe host were not built for the Nashi target, or the self-probes failed there: %s"
 # How the daemon tells the tests it starts that it is the one that started them: its pid.
 STARTED_BY = "NASHI_BUILD_DAEMON_SELF_TEST"
 REFUSED = "harness/build-daemon: the tests that build are run by the build daemon alone, after its first good build (harness/build-request)"
@@ -165,8 +176,10 @@ def target_modules(log_path, root=None, out=None):
     sources = os.path.join(root, "Sources")
     try:
         final = os.path.join(out, "flags.json")
-        if os.path.lexists(final):
-            os.remove(final)
+        # The flags of step 3 are of the modules of an earlier step 2, and go with them.
+        for earlier in (final, os.path.join(out, PROBEKIT_OUT, "flags.json")):
+            if os.path.lexists(earlier):
+                os.remove(earlier)
         try:
             unbuilt = sorted(set(os.listdir(sources)) - set(TARGET_TOOLS) - set(TARGET_SWIFT_MODULES))
             missing = sorted(name for name in list(TARGET_TOOLS) + list(TARGET_SWIFT_MODULES)
@@ -202,6 +215,18 @@ def target_modules(log_path, root=None, out=None):
             log.write(TARGET_LINE % said + "\n")
         return False
     return True
+
+
+def probekit_target(log_path, root=None, out=None):
+    """Step 3 of a build: ProbeKit and the probe host for the Nashi target, against the modules step 2
+    left in `out`, and the self-probes in that host. Returns whether it was done; the log says what failed."""
+    root = root or WT
+    out = out or os.path.join(root, TARGET_OUT)
+    status = run([sys.executable, "-B", os.path.join(root, PROBEKIT_TOOL), "--flags", os.path.join(out, "flags.json"), "--out", os.path.join(out, PROBEKIT_OUT)], log_path)
+    if status != 0:
+        with open(log_path, "a") as log:
+            log.write(PROBEKIT_LINE % ("%s ended with status %d" % (PROBEKIT_TOOL, status)) + "\n")
+    return status == 0
 
 
 def diagnostics(log_path):
@@ -247,7 +272,8 @@ def process(batch):
     unfiltered = any(r.get("test") and not r.get("filter") for _, r in requests)
     package_rc = run(["swift", "build"] + (["--build-tests"] if want_tests else []), log_path)
     target_ok = (target_modules(log_path) and proven(log_path)) if package_rc == 0 else None
-    build_rc = package_rc if package_rc != 0 else 0 if target_ok else 1
+    probekit_ok = probekit_target(log_path) if target_ok else None
+    build_rc = package_rc if package_rc != 0 else 0 if target_ok and probekit_ok else 1
     test_rc = None
     if want_tests and build_rc == 0:
         test_args = ["swift", "test", "--skip-build"]
@@ -263,6 +289,7 @@ def process(batch):
             "id": req["id"],
             "build_ok": build_rc == 0,
             "target_ok": target_ok,
+            "probekit_ok": probekit_ok,
             "tests_ok": tests_ok,
             "ok": not failed,
             "diagnostics": diags,
@@ -377,6 +404,26 @@ import UIKit
 }
 """
     CLIENT_SAYS = "os(iOS)\nObjective-C interop\ncanImport(UIKit)\nvalue 42\ncompletion finished\n"
+    KIT_CLIENT = """import Foundation
+import ProbeKit
+final class Thing {}
+@main struct Client {
+    static func main() {
+        print("from the main run loop:", ProbeStart.isFromMainRunLoop)
+        let recorder = Recorder(probeID: "Module/Area/name")
+        recorder.record("values", [1, 2])
+        recorder.record("half", 0.5)
+        recorder.record("none", nil)
+        recorder.record("pair", ["a": true])
+        print(recorder.resultJSON(), terminator: "")
+        if CommandLine.arguments.count > 1 {
+            recorder.record("object", Thing())
+        }
+    }
+}
+"""
+    KIT_CLIENT_RECORDS = [{"key": "values", "kind": "value", "value": [1, 2]}, {"key": "half", "kind": "value", "value": 0.5},
+                          {"key": "none", "kind": "value", "value": None}, {"key": "pair", "kind": "value", "value": {"a": True}}]
     ON_TARGET_ONLY = "#if os(iOS) && _runtime(_ObjC)\nlet onlyOnTheTarget: Int = \"text\"\n#endif\n"
     NOT_ON_TARGET = "#if !os(iOS) || !_runtime(_ObjC)\nlet neverOnTheTarget: Int = \"text\"\n#endif\n"
 
@@ -390,7 +437,7 @@ import UIKit
             self.addCleanup(self.restore)
 
         def restore(self):
-            for name in ("STATE", "REQUESTS", "RESULTS", "LOGS", "IDLE_LIMIT", "target_modules", "own_source", "process", "run", "proven", "read_flags"):
+            for name in ("STATE", "REQUESTS", "RESULTS", "LOGS", "IDLE_LIMIT", "target_modules", "probekit_target", "own_source", "process", "run", "proven", "read_flags"):
                 globals()[name] = self.saved[name]
             PROVEN.clear()
             os.environ.clear()
@@ -405,6 +452,19 @@ import UIKit
             root = os.path.join(self.dir, "root")
             shutil.copytree(os.path.join(WT, "Sources"), os.path.join(root, "Sources"), symlinks=True)
             os.symlink(os.path.join(WT, "toolchain"), os.path.join(root, "toolchain"))
+            return root
+
+        def kit(self):
+            """A root with a copy of what step 3 reads of the tree's ProbeKit, and the tools it runs beside it."""
+            root = os.path.join(self.dir, "kit-root")
+            kit, linux = os.path.join("conformance", "ProbeKit"), os.path.join("conformance", "ProbeKit", "Linux")
+            for directory in (os.path.join(kit, "Sources"), os.path.join(linux, "Host"), os.path.join(linux, "SelfProbes")):
+                shutil.copytree(os.path.join(WT, directory), os.path.join(root, directory), symlinks=True)
+            os.makedirs(os.path.join(root, linux, "Stage"))
+            os.makedirs(os.path.join(root, "oracle"))
+            for name in (os.path.join(linux, "Stage", "Stage.swift"), os.path.join(linux, "target.py"), os.path.join(linux, "runner.py"), os.path.join("oracle", "ORACLE_ENV.json")):
+                shutil.copyfile(os.path.join(WT, name), os.path.join(root, name))
+            os.symlink(os.path.join(WT, "tools"), os.path.join(root, "tools"))
             return root
 
     class TargetModules(Scratch):
@@ -459,6 +519,56 @@ import UIKit
                 f.write(ON_TARGET_ONLY)
             self.assertFalse(target_modules(self.log, root, os.path.join(self.dir, "out")))
             self.assertEqual([os.path.basename(d["file"]) for d in diagnostics(self.log) if d["severity"] == "error"], ["AddedByTheTest.swift"])
+
+        def test_probekit_and_the_probe_host_are_built_for_the_target_and_the_self_probes_end_as_written(self):
+            out = os.path.join(self.dir, "out")
+            self.assertTrue(target_modules(self.log, WT, out), self.said())
+            self.assertTrue(probekit_target(self.log, WT, out), self.said())
+            self.assertRegex(self.said(), r"(?m)^target\.py: OK [a-z0-9_]+-nashi-linux-gnu: .* 6 self-probes ended as written: crash, environment, modules, ok, timeout, trap$")
+            self.assertRegex(self.said(), r"(?m)^target\.py: the self-probe run_loop is not run: ")
+            kit = os.path.join(out, PROBEKIT_OUT)
+            self.assertTrue(os.access(os.path.join(kit, "bin", "ProbeHost"), os.X_OK))
+            # What a build for the target has of ProbeKit: its JSON, no run loop to start from, and no object of a class as a value.
+            flags = read_flags(os.path.join(kit, "flags.json"))
+            self.assertEqual(flags["triple"], read_flags(os.path.join(out, "flags.json"))["triple"])
+            source, program = os.path.join(self.dir, "client.swift"), os.path.join(self.dir, "client")
+            with open(source, "w") as f:
+                f.write(KIT_CLIENT)
+            built = self.compile(flags, flags["triple"], source, program)
+            self.assertEqual((built.returncode, built.stdout), (0, ""))
+            ran = subprocess.run([program], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=60)
+            self.assertEqual((ran.returncode, ran.stderr), (0, ""))
+            first, _, document = ran.stdout.partition("\n")
+            self.assertEqual(first, "from the main run loop: false")
+            self.assertEqual(json.loads(document), {"probe": "Module/Area/name", "schema": 1, "screenshots": [], "records": KIT_CLIENT_RECORDS})
+            self.assertIn('"value": [1, 2]\n', document)
+            self.assertIn('"value": 0.5\n', document)
+            ran = subprocess.run([program, "object"], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, timeout=60,
+                                 env=dict(os.environ, SWIFT_BACKTRACE="enable=no"))
+            self.assertLess(ran.returncode, 0)
+            self.assertIn('ProbeKit: record("object"): the value at $, of type Thing, cannot be made into JSON', ran.stderr)
+
+        def test_a_source_of_probekit_that_is_wrong_on_the_target_alone_fails_the_third_step_with_its_diagnostic(self):
+            out = os.path.join(self.dir, "out")
+            self.assertTrue(target_modules(self.log, WT, out), self.said())
+            root = self.kit()
+            source = os.path.join(root, "conformance", "ProbeKit", "Sources", "Registry.swift")
+            with open(source) as f:
+                registry = f.read()
+            with open(source, "w") as f:
+                f.write(registry + NOT_ON_TARGET)
+            self.assertTrue(probekit_target(self.log, root, out), self.said())
+            self.assertTrue(os.path.isfile(os.path.join(out, PROBEKIT_OUT, "flags.json")))
+            os.remove(self.log)
+            with open(source, "w") as f:
+                f.write(registry + ON_TARGET_ONLY)
+            self.assertFalse(probekit_target(self.log, root, out))
+            errors = [d for d in diagnostics(self.log) if d["severity"] == "error"]
+            self.assertEqual([(os.path.basename(d["file"]), d["line"]) for d in errors], [("Registry.swift", len(registry.splitlines()) + 2)], self.said())
+            self.assertIn(PROBEKIT_LINE % ("%s ended with status 1" % PROBEKIT_TOOL), self.said())
+            # What the good run before it left does not stand for this one.
+            self.assertFalse(os.path.lexists(os.path.join(out, PROBEKIT_OUT, "flags.json")))
+            self.assertFalse(os.path.lexists(os.path.join(out, PROBEKIT_OUT, "bin", "ProbeHost")))
 
         def test_without_nashis_compilers_the_step_fails_and_says_so(self):
             out = os.path.join(self.dir, "out")
@@ -535,6 +645,19 @@ import UIKit
                     self.assertFalse(os.path.lexists(os.path.join(out, "flags.json")))
                     shutil.rmtree(os.path.join(root, "Sources", "CoreGraphics"), True)
 
+        def test_a_step_that_fails_leaves_no_flags_of_an_earlier_third_step(self):
+            root = self.tree()
+            out = os.path.join(self.dir, "out")
+            os.makedirs(os.path.join(out, PROBEKIT_OUT))
+            for name in ("flags.json", os.path.join(PROBEKIT_OUT, "flags.json")):
+                with open(os.path.join(out, name), "w") as f:
+                    f.write("{}\n")
+            os.mkdir(os.path.join(root, "Sources", "CoreGraphics"))
+            self.assertFalse(target_modules(self.log, root, out))
+            self.assertNotIn("$ ", self.said())
+            self.assertEqual(os.listdir(os.path.join(out, PROBEKIT_OUT)), [])
+            self.assertFalse(os.path.lexists(os.path.join(out, "flags.json")))
+
         def test_a_flags_file_that_is_not_one_is_refused(self):
             path = os.path.join(self.dir, "flags.json")
             good = {"version": 1, "triple": "t", "swiftc": "/s", "clang": "/c", "swiftc_flags": ["-I", "i"], "clang_flags": [], "link_flags": []}
@@ -574,10 +697,17 @@ import UIKit
                 f.write('#!/bin/sh\necho "$1" >> "$CALLS"\n[ "$1" = build ] && exit "$BUILD_STATUS"\nexit "$TEST_STATUS"\n')
             os.chmod(os.path.join(bin, "swift"), 0o755)
             os.environ.update(PATH=bin + os.pathsep + os.environ["PATH"], CALLS=self.calls, BUILD_STATUS="0", TEST_STATUS="0")
-            self.target = []
+            self.target, self.probekit = [], []
             globals()["proven"] = lambda log_path: True
 
-        def answer(self, target, test=False, build_status=0, test_status=0):
+        def answer(self, target, test=False, build_status=0, test_status=0, probekit=True):
+            def third(log_path, root=None, out=None):
+                self.probekit.append((root, out))
+                return probekit
+            globals()["probekit_target"] = third
+            return self.answer_of(target, test, build_status, test_status)
+
+        def answer_of(self, target, test, build_status, test_status):
             def stand_in(log_path, root=None, out=None):
                 self.target.append((root, out))
                 return target
@@ -595,8 +725,27 @@ import UIKit
 
         def test_a_good_package_and_good_modules_of_the_target_are_a_good_build(self):
             result, calls = self.answer(True)
-            self.assertEqual((result["build_ok"], result["target_ok"], result["tests_ok"], result["ok"]), (True, True, None, True))
-            self.assertEqual((calls, self.target), (["build"], [(None, None)]))
+            self.assertEqual((result["build_ok"], result["target_ok"], result["probekit_ok"], result["tests_ok"], result["ok"]), (True, True, True, None, True))
+            self.assertEqual((calls, self.target, self.probekit), (["build"], [(None, None)], [(None, None)]))
+
+        def test_probekit_that_fails_for_the_target_fails_the_build_and_no_test_runs(self):
+            result, calls = self.answer(True, test=True, probekit=False)
+            self.assertEqual((result["build_ok"], result["target_ok"], result["probekit_ok"], result["tests_ok"], result["ok"]), (False, True, False, False, False))
+            self.assertEqual((calls, len(self.target), len(self.probekit)), (["build"], 1, 1))
+            self.assertNotEqual(result["tail"], "")
+
+        def test_the_third_step_is_not_run_after_modules_that_failed_or_a_package_that_failed(self):
+            result, _ = self.answer(False)
+            self.assertEqual((result["build_ok"], result["target_ok"], result["probekit_ok"]), (False, False, None))
+            result, _ = self.answer(True, build_status=1)
+            self.assertEqual((result["build_ok"], result["target_ok"], result["probekit_ok"]), (False, None, None))
+            self.assertEqual(self.probekit, [])
+
+        def test_the_third_step_is_not_run_while_the_daemons_tests_that_build_fail(self):
+            self.prove([1])
+            result, _ = self.answer(True)
+            self.assertEqual((result["build_ok"], result["target_ok"], result["probekit_ok"]), (False, False, None))
+            self.assertEqual(self.probekit, [])
 
         def test_the_tests_run_after_both_steps(self):
             result, calls = self.answer(True, test=True)
@@ -670,6 +819,38 @@ import UIKit
             self.assertEqual((result["build_ok"], result["target_ok"], result["tests_ok"], result["ok"]), (False, None, False, False))
             self.assertEqual((calls, self.target), (["build"], []))
 
+    class ProbeKitStep(Scratch):
+        """What step 3 starts and how its end is read, with a stand-in for the tool."""
+
+        def third(self, status):
+            ran = []
+
+            def stand_in(args, log_path, env=None):
+                ran.append(args)
+                return status
+            globals()["run"] = stand_in
+            done = probekit_target(self.log, os.path.join(self.dir, "root"), os.path.join(self.dir, "out"))
+            return done, ran
+
+        def test_the_tool_of_probekit_is_given_the_flags_of_step_2_and_a_directory_of_its_own(self):
+            done, ran = self.third(0)
+            self.assertIs(done, True)
+            self.assertEqual(ran, [[sys.executable, "-B", os.path.join(self.dir, "root", "conformance", "ProbeKit", "Linux", "target.py"),
+                                    "--flags", os.path.join(self.dir, "out", "flags.json"), "--out", os.path.join(self.dir, "out", "ProbeKit")]])
+            self.assertFalse(os.path.exists(self.log))
+
+        def test_a_tool_that_fails_fails_the_step_and_the_log_says_so_as_an_error(self):
+            for status in (1, 2, -9):
+                with self.subTest(status=status):
+                    done, _ = self.third(status)
+                    self.assertIs(done, False)
+                    self.assertIn(PROBEKIT_LINE % ("conformance/ProbeKit/Linux/target.py ended with status %d" % status) + "\n", self.said())
+                    self.assertIn("error:", PROBEKIT_LINE)
+                    os.remove(self.log)
+
+        def test_the_tool_of_the_tree_is_there_and_runs(self):
+            self.assertTrue(os.access(os.path.join(WT, PROBEKIT_TOOL), os.X_OK))
+
     class Restart(Scratch):
         def setUp(self):
             super().setUp()
@@ -722,7 +903,7 @@ import UIKit
                                           stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
                     self.assertEqual((done.returncode, done.stdout, done.stderr), (2, "", REFUSED + "\n"))
 
-    cases = (TargetModules,) if builds else (TargetStep, Process, Restart, Refused)
+    cases = (TargetModules,) if builds else (TargetStep, Process, ProbeKitStep, Restart, Refused)
     suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(case) for case in cases)
     result = unittest.TextTestRunner(verbosity=1).run(suite)
     if result.testsRun == 0 or result.skipped:

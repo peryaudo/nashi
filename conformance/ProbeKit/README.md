@@ -24,6 +24,30 @@ recorded name becomes a file name, on the host's side, is a screenshot key, whic
 below so that the host never has to decide what a hidden name, a path, or two names that differ
 only in letter case mean.
 
+## Source sets
+
+`Sources/` is one directory, which the oracle compiles whole for the simulator and `Package.swift`
+whole for Linux with the official toolchain. For the Nashi target the build daemon's third step
+(`Linux/target.py`, which holds the list `SETS`) compiles only the sets the target's Foundation can
+carry, so every file belongs to one set:
+
+| Set | Files | Needs, beyond the standard library, the C library and the value types of Foundation |
+|---|---|---|
+| core | `Recorder.swift`, `JSONValue.swift`, `Registry.swift`, `Snapshot.swift`, `Parts.swift`, `Lock.swift` | nothing |
+| geometry | `JSONGeometry.swift` | `CGFloat`, `CGPoint`, `CGSize`, `CGRect` |
+| objects | `JSONObjects.swift` | `NSNull`, `NSNumber`, `NSString`, `NSArray`, `NSDictionary` |
+| run-loop | `ProbeRunLoop.swift`, `VirtualClock.swift` | `RunLoop`, `Timer` for `ProbeRunLoop` and the start of a probe; the clock, which a probe uses beside them, goes with them (ADR-0042) |
+| uikit | `UIKitSnapshot.swift` | the classes of UIKit |
+
+The core names nothing of another set. A set adds what it has by extending a type of the core
+(`Recorder.clock`, `Recorder.snapshot`) or by a conformance that the core looks for at run time
+(`Parts.swift`): the conversion of a recorded value asks the geometry and the object set when
+they are there, and `ProbeStart` asks the run-loop set. A build with every set, which the Mac's
+and the package's are, records what it did before the sets were told apart; a build without a
+set refuses the values of that set like any other value that cannot be made into JSON, and has
+no `r.clock`, `ProbeRunLoop`, `r.snapshot`, or `r.screenshot` to compile against. No `#if` and
+no compiler flag tells the builds apart.
+
 ## API for probes
 
 - `r.record(key, value)`: any value that can be made into JSON: `nil`, `Bool`, the integer types,
@@ -83,6 +107,13 @@ number, and the two change together. A probe function is synchronous, does not t
 written without an isolation or with `@MainActor`; the host calls `run` on the main actor, with a
 recorder made for the row's `id`. A table generated in another format, or a row whose ID is not a
 probe ID, stops the run.
+
+`ProbeStart.run(passLimit:_:)` is how a host starts each probe on the main thread: from the main
+run loop in a build with the run-loop set, so that a probe that drives the run loop also gets what
+it put on the main queue (false when the loop has not run the probe after `passLimit` passes), and
+by a direct call in a build without it; `ProbeStart.isFromMainRunLoop` says which. `ProbeLock` is
+a lock that is not recursive, made of the C library's mutex, for a host built where Foundation has
+no lock class; ProbeKit uses it itself.
 
 `Recorder(probeID:publicClassNames:)`, then `resultJSON(sourceSHA256:)` for the document and
 `screenshots` for the PNG bodies. The probe ID must be `<Module>/<Area>/<name>` in letters, digits,

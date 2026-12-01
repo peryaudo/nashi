@@ -4,6 +4,10 @@
 // order, on the main actor, and writes the result document of each. `../README.md` ("Plan",
 // "Journal", "Output", "Exit statuses of the host") is the statement of everything this file
 // shares with `../runner.py`, which builds it through the build daemon and launches it.
+//
+// The build daemon also builds this file for the Nashi target (`../target.py`), whose Foundation
+// has the value types and the C library and not yet the classes: the host writes, locks, waits
+// and reads the time with the C library, and what needs a run loop is ProbeKit's (`ProbeStart`).
 
 import Foundation
 import ProbeKit
@@ -29,8 +33,33 @@ struct HostError: Error, CustomStringConvertible {
     }
 }
 
+/// Writes all of `text` to a descriptor. False when the system refuses a part of it.
+private func put(_ text: String, to descriptor: Int32) -> Bool {
+    var rest = Array(text.utf8)[...]
+    while !rest.isEmpty {
+        let written = rest.withUnsafeBytes { write(descriptor, $0.baseAddress, $0.count) }
+        if written < 0 && errno == EINTR {
+            continue
+        }
+        if written <= 0 {
+            return false
+        }
+        rest = rest.dropFirst(written)
+    }
+    return true
+}
+
 private func say(_ message: String) {
-    FileHandle.standardError.write(Data(("ProbeHost: " + message + "\n").utf8))
+    _ = put("ProbeHost: " + message + "\n", to: STDERR_FILENO)
+}
+
+/// Nanoseconds of a clock that only goes forward.
+private func monotonicNanoseconds() -> UInt64 {
+    var now = timespec()
+    guard clock_gettime(CLOCK_MONOTONIC, &now) == 0 else {
+        fatalError("ProbeHost: the monotonic clock cannot be read")
+    }
+    return UInt64(now.tv_sec) * 1_000_000_000 + UInt64(now.tv_nsec)
 }
 
 private func refuse(_ message: String) -> Never {
@@ -143,25 +172,26 @@ struct HostPlan {
 /// is handed to the system before the next thing happens, so the journal of a host that died
 /// still says which probe it was running. Each line is also printed on standard error.
 final class HostJournal: @unchecked Sendable {
-    private let lock = NSLock()
-    private let handle: FileHandle
+    private let lock = ProbeLock()
+    private let descriptor: Int32
 
     /// Creates the journal. Something already at `path` is never written through.
     init(path: String) throws {
-        let descriptor = open(path, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0o644)
+        descriptor = open(path, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0o644)
         guard descriptor >= 0 else {
             throw HostError("the journal cannot be created in the output directory")
         }
-        handle = FileHandle(fileDescriptor: descriptor, closeOnDealloc: true)
+    }
+
+    deinit {
+        close(descriptor)
     }
 
     func write(_ line: String) {
         lock.lock()
         defer { lock.unlock() }
-        do {
-            try handle.write(contentsOf: Data((line + "\n").utf8))
-        } catch {
-            fatalError("ProbeHost: the journal cannot be written: \(error)")
+        guard put(line + "\n", to: descriptor) else {
+            fatalError("ProbeHost: the journal cannot be written (errno \(errno))")
         }
         say(line)
     }
@@ -170,19 +200,24 @@ final class HostJournal: @unchecked Sendable {
 /// Ends the process when a probe runs past its time. The probe runs on the main thread and may
 /// never return, so the watch is kept on a thread of its own.
 final class HostWatchdog: @unchecked Sendable {
-    private let lock = NSLock()
+    private let lock = ProbeLock()
     private var current: (id: String, deadline: UInt64)?
     private let journal: HostJournal
 
     init(journal: HostJournal) {
         self.journal = journal
-        let thread = Thread { [self] in watch() }
-        thread.start()
+        var thread = pthread_t()
+        let status = pthread_create(&thread, nil, { watchdog in
+            Unmanaged<HostWatchdog>.fromOpaque(watchdog!).takeUnretainedValue().watch()
+        }, Unmanaged.passRetained(self).toOpaque())
+        guard status == 0, pthread_detach(thread) == 0 else {
+            fatalError("ProbeHost: the thread that watches the time cannot be started")
+        }
     }
 
     func arm(id: String, milliseconds: Int) {
         lock.lock()
-        current = (id, DispatchTime.now().uptimeNanoseconds + UInt64(milliseconds) * 1_000_000)
+        current = (id, monotonicNanoseconds() + UInt64(milliseconds) * 1_000_000)
         lock.unlock()
     }
 
@@ -192,11 +227,11 @@ final class HostWatchdog: @unchecked Sendable {
         lock.unlock()
     }
 
-    private func watch() {
+    private func watch() -> Never {
         while true {
-            Thread.sleep(forTimeInterval: 0.01)
+            usleep(10_000)
             lock.lock()
-            if let current, DispatchTime.now().uptimeNanoseconds > current.deadline {
+            if let current, monotonicNanoseconds() > current.deadline {
                 journal.write("timeout \(current.id)")
                 _exit(HostStatus.timeout)
             }
@@ -214,6 +249,8 @@ final class HostRun {
     private let journal: HostJournal
     private let watchdog: HostWatchdog
     private var next = 0
+    /// Whether a probe of the plan is still to run.
+    var more = true
 
     init(plan: HostPlan, table rows: [RegisteredProbe], output: URL) throws {
         self.plan = plan
@@ -230,13 +267,14 @@ final class HostRun {
         journal.write("begin \(plan.stage)")
     }
 
-    /// Puts the planned time zone into effect and journals the locale and time zone the probes
-    /// will see by default. False when the time zone is not the planned one; the host then
-    /// runs nothing. No public API sets the default locale, so it is reported and not required.
+    /// Puts the planned time zone into effect, as the `TZ` of the process, which Foundation reads
+    /// when it is first asked for the current time zone, and journals the locale and time zone
+    /// the probes will see by default. False when the time zone is not the planned one; the host
+    /// then runs nothing. No public API sets the default locale, so it is reported and not required.
     func enterEnvironment() -> Bool {
         let zone = TimeZone(identifier: plan.timezone)
-        if let zone {
-            NSTimeZone.default = zone
+        if zone != nil {
+            setenv("TZ", plan.timezone, 1)
         }
         let actualLocale = Locale.current.identifier
         let actualZone = TimeZone.current.identifier
@@ -309,26 +347,12 @@ private func hostMain() -> Never {
     guard run.enterEnvironment() else {
         exit(HostStatus.environment)
     }
-    // Each probe starts from the run loop, not from a block of the main queue, so that a probe
-    // that drives the run loop also gets what it put on the main queue, as in the oracle's host.
-    // The host turns the run loop itself, without waiting, until the block has run.
-    var more = true
-    while more {
-        var returned = false
-        RunLoop.main.perform {
-            MainActor.assumeIsolated {
-                more = run.runNext()
-                returned = true
-            }
-        }
-        var passes = 0
-        while !returned {
-            _ = RunLoop.main.run(mode: .default, before: Date.distantPast)
-            passes += 1
-            if passes > HostStatus.passLimit {
-                say("the main run loop does not run what the host puts on it")
-                exit(HostStatus.runLoopStuck)
-            }
+    // Each probe starts from the main run loop where this build of ProbeKit has one to turn
+    // (`ProbeStart`), and is called directly otherwise.
+    while run.more {
+        guard ProbeStart.run(passLimit: HostStatus.passLimit, { run.more = run.runNext() }) else {
+            say("the main run loop does not run what the host puts on it")
+            exit(HostStatus.runLoopStuck)
         }
     }
     exit(HostStatus.ended)

@@ -555,4 +555,29 @@ final class JSONValueTests: XCTestCase {
         }
         try r.checkedRecord("deep", arrays(JSONValue.maximumDepth - 1, around: [Any]()))
     }
+
+    func testThisBuildHoldsTheSetsOfObjectsAndOfGeometry() throws {
+        XCTAssertNotNil(FoundationObjects.conversion)
+        XCTAssertNotNil(GeometryValues.conversion)
+        XCTAssertEqual(try FoundationObjects.conversion?.converting(NSNumber(value: 3), path: "$", depth: 0), .integer(3))
+        XCTAssertEqual(try GeometryValues.conversion?.converting(CGPoint(x: 1, y: 2), path: "$", depth: 0), .array([.number(1), .number(2)]))
+    }
+
+    func testASetTakesNothingThatIsNotItsOwn() throws {
+        final class Thing {}
+        XCTAssertNil(try FoundationObjects.conversion?.converting(Thing(), path: "$", depth: 0) as JSONValue?)
+        XCTAssertNil(try GeometryValues.conversion?.converting(Date(timeIntervalSinceReferenceDate: 0), path: "$", depth: 0) as JSONValue?)
+        XCTAssertNil(try GeometryValues.conversion?.converting(1.5, path: "$", depth: 0) as JSONValue?)
+        assertFails("the value at $[1], of type Thing, cannot be made into JSON") { _ = try JSONValue.converting([1, Thing()] as [Any]) }
+        assertFails("the value at $.d, of type Date, cannot be made into JSON") { _ = try JSONValue.converting(["d": Date(timeIntervalSinceReferenceDate: 0)]) }
+    }
+
+    func testGeometryInsideContainersAndOptionalsIsConvertedAsBare() throws {
+        let point: CGPoint? = CGPoint(x: 1, y: 2)
+        XCTAssertEqual(try JSONValue.converting(point), .array([.number(1), .number(2)]))
+        XCTAssertEqual(try JSONValue.converting([CGSize(width: 3, height: 4)]), .array([.array([.number(3), .number(4)])]))
+        XCTAssertEqual(try JSONValue.converting(["r": CGRect(x: 1, y: 2, width: 3, height: 4)]), .object(["r": .array([.number(1), .number(2), .number(3), .number(4)])]))
+        XCTAssertEqual(try JSONValue.converting(CGFloat(0.25)), .number(0.25))
+        XCTAssertEqual(try JSONValue.converting(Optional(CGFloat(0.25))), .number(0.25))
+    }
 }

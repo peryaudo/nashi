@@ -43,7 +43,7 @@ public final class VirtualClock: @unchecked Sendable {
         var action: () -> Void
     }
 
-    private let lock = NSLock()
+    private let lock = ProbeLock()
     private var nanoseconds: Int64 = 0
     private var nextID: UInt64 = 0
     private var entries: [Entry] = []
@@ -191,5 +191,12 @@ public final class VirtualClock: @unchecked Sendable {
             throw ProbeKitError("VirtualClock: \(what) of \(seconds) seconds is not a representable time")
         }
         return exact
+    }
+}
+
+extension Recorder {
+    /// The virtual clock of this probe run.
+    public var clock: VirtualClock {
+        part { VirtualClock() }
     }
 }
