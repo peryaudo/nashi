@@ -36,6 +36,12 @@ author and back to the oracle and never to the fixer, a golden with a must-fix f
 oracle writes again, a merge through the baseline gate, the failing
 public probes in the result, and a retry that continues from the commits an earlier run left.
 
+HoldoutGapTest covers the measure area-loop takes of a baseline area right after the oracle stage
+(ADR-0043): a helper runs the comparator on the area with its holdout, a gap under the limit of the
+gate changes nothing, a gap over it hands the holdout back to the probe author, who is told only
+that it is no sample, the changed probes go to the oracle and the measure is taken again, and a gap
+still over the limit at the bound stops the unit as holdout-gap before any reviewer.
+
 WorkflowLongCommandTest covers the helpers that run a judge (harness/merge-request, tools/conform):
 their prompts hold three commands that start the judge in the background, wait for its exit, and read
 what it printed, and the commands are taken from the prompts and run against a judge that does not end
@@ -233,7 +239,7 @@ MERGE_COMMANDS = {
 REVERT_COMMAND = 'harness/item revert M1/unit; echo "exit=$?"'
 MERGE_LOG_HINT = "the last line of harness/state/merge-log.jsonl for this item"
 # Every status a workflow can return besides those of the merge stage.
-OTHER_STATUSES = {"task-loop": set(), "burndown": set(), "compile-fix": set(), "area-loop": {"waiting-for-oracle", "oracle-refused"}, "rule-amend": {"no-change"},
+OTHER_STATUSES = {"task-loop": set(), "burndown": set(), "compile-fix": set(), "area-loop": {"waiting-for-oracle", "oracle-refused", "holdout-gap"}, "rule-amend": {"no-change"},
                   "fuzz-loop": {"clean", "groups-unmerged", "cases-differ", "cases-unmerged", "waiting-for-oracle", "fuzz-failed", "not-reproduced"}}
 MERGE_STATUSES = {"merged", "sendback", "lost", "refused"}
 # Commit names as `harness/item commits <unit>` prints them.
@@ -1479,6 +1485,19 @@ API_DOCS = finding("api-docs/Foundation.json", "PROBLEM-IN-API-DOCS", must_fix=F
 PROBE_FIXED = {"fixed": 2, "declined": [{"problem": "p", "why": "w"}], "changedProbes": ["Foundation/IndexSet/shift_basic", "Foundation/IndexSet/held"],
                "committed": True}
 FIXED = {"fixed": 1, "declined": [], "secondReviewerNewDefects": 0, "outOfScope": [{"file": "harness/item", "problem": "p"}]}
+
+
+def gap(public=(40, 0, 30), holdout=(10, 0, 7), over=False, **changed):
+    """What the helper relays of the comparator's run over the area with its holdout: for each set
+    its probes, the quarantined ones, and the passing ones, and whether the comparator lists the
+    area under "overfit"."""
+    return dict({"exitStatus": 1, "printedJson": True, "publicProbes": public[0], "publicQuarantined": public[1], "publicPassing": public[2],
+                 "holdoutProbes": holdout[0], "holdoutQuarantined": holdout[1], "holdoutPassing": holdout[2], "overLimit": over}, **changed)
+
+
+# 75% and 70%: within the limit. 76% of 559 against 60% of 141, about the rates of cycle 47: over it.
+GAP_UNDER = gap()
+GAP_OVER = gap(public=(559, 0, 425), holdout=(141, 0, 85), over=True)
 IMPLEMENTERS = ("nashi-implementer", "nashi-implementer-critical")
 FIXERS = ("nashi-fixer", "nashi-fixer-critical")
 
@@ -1499,10 +1518,10 @@ class WorkflowBaselineTest(unittest.TestCase):
 
     # A first run: the unit holds no commit before the spec author and two when the reviewer comes.
     FRESH = [["commits held ", listed()], ["commits review ", listed(EARLIER, NEW)], ["spec ", SPEC_DONE], ["probes ", PROBES_DONE], ["oracle ", ORACLE_DONE],
-             ["failing ", FAILING], ["merge ", MERGED], ["revert ", REVERTED]]
+             ["gap", GAP_UNDER], ["failing ", FAILING], ["merge ", MERGED], ["revert ", REVERTED]]
     # A retry: an earlier run left its spec and golden commits in the shard.
     RETRY = [["commits held ", listed(EARLIER, NEW)], ["state ", state()], ["commits review ", listed(EARLIER, NEW)],
-             ["failing ", FAILING], ["merge ", MERGED], ["revert ", REVERTED]]
+             ["gap", GAP_UNDER], ["failing ", FAILING], ["merge ", MERGED], ["revert ", REVERTED]]
 
     def launch(self, extra, item=None, base=None):
         """Runs area-loop on one item with the answers of extra first; returns (its result, the calls)."""
@@ -1542,7 +1561,7 @@ class WorkflowBaselineTest(unittest.TestCase):
 
     def test_a_baseline_area_runs_no_implementer_and_merges_through_the_baseline_gate(self):
         result, calls = self.launch([])
-        self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "probes " + AREA, "oracle " + AREA, "goldens review " + AREA,
+        self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "probes " + AREA, "oracle " + AREA, "gap1 " + AREA, "goldens review " + AREA,
                                               "commits review " + AREA, "review1 " + AREA, "failing " + AREA, "merge " + AREA])
         self.assert_no_implementer(calls)
         self.assertEqual((result["status"], result["baseline"], result["module"], result["reviewers"]), ("merged", True, "Foundation", 1))
@@ -1686,7 +1705,7 @@ class WorkflowBaselineTest(unittest.TestCase):
     def test_probe_findings_go_to_the_probe_author_and_the_rest_to_the_fixer(self):
         found = [PUBLIC_PROBE, MEMO, HELD_PROBE, GOLDEN, API_DOCS, MISSING_PROBE]
         result, calls = self.launch([["review1 ", {"findings": found}], ["probe-review ", PROBE_FIXED], ["oracle-again ", ORACLE_DONE], ["fix ", FIXED, "Fix"]])
-        self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "probes " + AREA, "oracle " + AREA, "goldens review " + AREA,
+        self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "probes " + AREA, "oracle " + AREA, "gap1 " + AREA, "goldens review " + AREA,
                                               "commits review " + AREA, "review1 " + AREA, "probe-review " + AREA, "oracle-again " + AREA,
                                               "goldens merge " + AREA, "fix " + AREA, "failing " + AREA, "merge " + AREA])
         author, fixer = self.one(calls, "probe-review "), self.one(calls, "fix ")
@@ -1917,8 +1936,8 @@ class WorkflowBaselineTest(unittest.TestCase):
 
     def test_a_retry_whose_spec_and_goldens_are_committed_writes_neither_again(self):
         result, calls = self.launch([], base=self.RETRY)
-        self.assertEqual(self.labels(calls), ["commits held " + AREA, "state " + AREA, "goldens review " + AREA, "commits review " + AREA, "review1 " + AREA,
-                                              "failing " + AREA, "merge " + AREA])
+        self.assertEqual(self.labels(calls), ["commits held " + AREA, "state " + AREA, "gap1 " + AREA, "goldens review " + AREA, "commits review " + AREA,
+                                              "review1 " + AREA, "failing " + AREA, "merge " + AREA])
         for call in calls:
             self.assertNotIn(call["agentType"], ("nashi-spec-author", "nashi-probe-author"), call["label"])
             self.assertNotIn("harness/oracle-request", call["prompt"], call["label"])
@@ -1947,8 +1966,8 @@ class WorkflowBaselineTest(unittest.TestCase):
         for counts in (dict(public_without=2), dict(holdout_without=1), dict(public_without=4, holdout_without=1)):
             with self.subTest(counts=counts):
                 result, calls = self.launch([["state ", state(**counts)], ["oracle ", ORACLE_DONE]], base=self.RETRY)
-                self.assertEqual(self.labels(calls), ["commits held " + AREA, "state " + AREA, "oracle " + AREA, "goldens review " + AREA, "commits review " + AREA,
-                                                      "review1 " + AREA, "failing " + AREA, "merge " + AREA])
+                self.assertEqual(self.labels(calls), ["commits held " + AREA, "state " + AREA, "oracle " + AREA, "gap1 " + AREA, "goldens review " + AREA,
+                                                      "commits review " + AREA, "review1 " + AREA, "failing " + AREA, "merge " + AREA])
                 self.assertEqual(result["status"], "merged")
                 oracle = self.one(calls, "oracle ")
                 self.assertIn("that has no golden of its present source", oracle["prompt"])
@@ -2127,13 +2146,14 @@ class WorkflowLongCommandTest(NodeTest):
             self.assertIn("If step 1 prints none of these lines, answer as for a command that printed nothing.", call["prompt"], call["label"])
             self.assertIn(call["agentType"], ("nashi-helper", "nashi-helper-critical"), call["label"])
             judges.setdefault(call["label"].split(" ")[0], set()).add(name)
-        self.assertEqual(judges, {"merge": set(CASES), "state": {"area-loop"}, "failing": {"area-loop"}, "oracle": {"area-loop"}, "regressions": {"fuzz-loop"}})
+        self.assertEqual(judges, {"merge": set(CASES), "state": {"area-loop"}, "gap1": {"area-loop"}, "failing": {"area-loop"}, "oracle": {"area-loop"},
+                                  "regressions": {"fuzz-loop"}})
 
     def test_the_runs_of_one_shard_do_not_share_their_files(self):
-        # The state, the failing probes, and the merge of one area each have a directory of their own under .harness/long/.
+        # The state, the holdout gap, the failing probes, and the merge of one area each have a directory of their own under .harness/long/.
         _, calls = self.baseline([], base=WorkflowBaselineTest.RETRY)
         directories = {}
-        for prefix in ("state ", "failing ", "merge "):
+        for prefix in ("state ", "gap1 ", "failing ", "merge "):
             steps = " ".join(steps_of(self.one(calls, prefix)["prompt"]))
             files = set(re.findall(r"%s/\.harness/long/[^/\s\"')]+/[a-z]+" % re.escape(SHARD), steps))
             found = {os.path.dirname(file) for file in files}
@@ -2143,7 +2163,7 @@ class WorkflowLongCommandTest(NodeTest):
             self.assertEqual(steps.count(".harness"), len(re.findall(re.escape(directory) + r"(?=[/ ])", steps)), "%sa file outside its directory" % prefix)
             self.assertRegex(os.path.basename(directory), r"^[a-z]+-Foundation_IndexSet$")
             directories[prefix] = directory
-        self.assertEqual(len(set(directories.values())), 3, directories)
+        self.assertEqual(len(set(directories.values())), 4, directories)
         # git ignores the directory in a shard, so the files are in the way of no unit (harness/merge-request refuses
         # a unit whose paths hold untracked files that are not ignored).
         ignored = subprocess.run(["git", "-C", ROOT, "check-ignore", "-q", "--no-index", ".harness/long/merge-M1_unit/out"], env=GIT_ENV)
@@ -2158,9 +2178,9 @@ class WorkflowLongCommandTest(NodeTest):
                 allowed, why = hook_allows(command, call["agentType"], shard)
                 self.assertTrue(allowed, "%s: %s: %s" % (call["label"], command, why))
                 checked += 1
-        # Besides the merges: the oracle of the ordinary area, the state, the failing probes, and the merge of the retry,
-        # and the regression cases of the fuzz run.
-        self.assertEqual(checked, 3 * (len(CASES) + 5))
+        # Besides the merges: the oracle of the ordinary area, the state, the holdout gap, the failing probes, and the
+        # merge of the retry, and the regression cases of the fuzz run.
+        self.assertEqual(checked, 3 * (len(CASES) + 6))
         allowed, why = hook_allows("git push", "nashi-helper", shard)
         self.assertFalse(allowed, "the hook was not asked: it lets everything through")
 
@@ -2461,7 +2481,8 @@ class WorkflowGoldenCheckTest(NodeTest):
                 result, calls = self.baseline([], base=base)
                 labels = self.labels(calls)
                 at = labels.index("goldens review " + AREA)
-                self.assertEqual(labels[at - 1], before + AREA)
+                # Between them only the measure of the holdout gap, which changes no file.
+                self.assertEqual(labels[at - 2:at], [before + AREA, "gap1 " + AREA])
                 self.assertEqual(labels[at + 1:at + 3], ["commits review " + AREA, "review1 " + AREA])
                 self.assertEqual(result["status"], "merged")
                 self.assertEqual([l for l in labels if l.startswith("golden-commit ")], [])
@@ -2672,6 +2693,332 @@ class SpecAuthorRulesTest(NodeTest):
         for calls in (self.baseline(review)[1], self.plain([])[1]):
             prompt = self.one(calls, "probes ")["prompt"]
             self.assertLess(prompt.index(" R60: "), prompt.rindex("Commit."))
+
+
+# ---- The holdout gap of a baseline area (ADR-0043) ----
+def load_judge():
+    """tools/comparator/judge.py, whose gate is the one the measure runs ahead of."""
+    sys.path.insert(0, os.path.join(ROOT, "tools", "comparator"))
+    before = sys.dont_write_bytecode
+    sys.dont_write_bytecode = True
+    try:
+        import judge
+    finally:
+        sys.dont_write_bytecode = before
+    return judge
+
+
+JUDGE = load_judge()
+# Counts no prompt and no result holds by chance: 733 of 964 judged public probes pass (76%) and
+# 139 of 230 judged holdout probes (60%).
+GAP_TELLING = gap(public=(977, 13, 733), holdout=(241, 11, 139), over=True)
+TELLING = ("977", "733", "241", "139", "964", "230")
+REDRAWN_IDS = ["Foundation/IndexSet/held_again", "Foundation/IndexSet/held"]
+REDRAWN = {"changedProbes": REDRAWN_IDS, "committed": True}
+GAP_STAGE = "holdout-measure"
+
+
+class HoldoutGapTest(NodeTest):
+    """area-loop measures the gap between the public and holdout pass rates of a baseline area
+    right after the oracle stage and has the probe author draw the holdout again, a bounded number
+    of times, before any reviewer reads the unit (cycles 47 and 48: two areas reverted at the gate
+    for the gap alone)."""
+
+    def labels(self, calls):
+        return [c["label"] for c in calls]
+
+    def source(self):
+        with open(os.path.join(WORKFLOWS, "area-loop.js"), encoding="utf-8") as f:
+            return f.read()
+
+    def bound(self):
+        found = re.findall(r"(?m)^const GAP_REDRAWS = (\d+)$", self.source())
+        self.assertEqual(len(found), 1)
+        return int(found[0])
+
+    def assert_stopped(self, result, calls, status, stage):
+        self.assertEqual((result["status"], result["stage"]), (status, stage), result)
+        self.assertTrue(result["reason"], result)
+        for call in calls:
+            self.assertNotIn("harness/merge-request", call["prompt"], call["label"])
+            self.assertNotIn("harness/item revert", call["prompt"], call["label"])
+            self.assertNotEqual(call["agentType"], "nashi-reviewer", call["label"])
+
+    # Under the limit
+
+    def test_a_gap_under_the_limit_is_measured_once_and_changes_nothing_else(self):
+        result, calls = self.baseline([])
+        labels = self.labels(calls)
+        self.assertEqual(labels, ["commits held " + AREA, "spec " + AREA, "probes " + AREA, "oracle " + AREA, "gap1 " + AREA, "goldens review " + AREA,
+                                  "commits review " + AREA, "review1 " + AREA, "failing " + AREA, "merge " + AREA])
+        self.assertEqual((result["status"], result["holdoutRedraws"]), ("merged", 0))
+
+    def test_the_measure_is_the_comparator_run_on_the_area_with_its_holdout_by_a_helper(self):
+        for critical, agent_type in ((False, "nashi-helper"), (True, "nashi-helper-critical")):
+            with self.subTest(critical=critical):
+                _, calls = self.baseline([], item={"critical": critical})
+                helper = self.one(calls, "gap1 ")
+                self.assertEqual((helper["agentType"], helper["phase"]), (agent_type, "Oracle"))
+                prompt = helper["prompt"]
+                self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, STATE_COMMAND), prompt)
+                self.assertEqual(LONG_COMMAND.findall(prompt), [STATE_COMMAND])
+                start = steps_of(prompt)[0]
+                self.assertIn("; %s' > " % STATE_COMMAND, start)
+                self.assertIn(".harness/long/gap-Foundation_IndexSet/", start)
+                for phrase in ('the member "Foundation/IndexSet" of its member "areas", exactly as printed', "publicProbes is public.total",
+                               "publicQuarantined is public.quarantined", "publicPassing is public.pass", "holdoutProbes is holdout.total",
+                               "holdoutQuarantined is holdout.quarantined", "holdoutPassing is holdout.pass",
+                               'Set overLimit to true when the list that is its member "overfit" holds "Foundation/IndexSet"',
+                               "Compute nothing yourself and report nothing else of the holdout", "Do not edit anything, do not commit, and do not retry"):
+                    self.assertIn(phrase, prompt)
+                self.assertEqual(sorted(helper["schema"]["required"]),
+                                 sorted(["exitStatus", "printedJson", "publicProbes", "publicQuarantined", "publicPassing", "holdoutProbes",
+                                         "holdoutQuarantined", "holdoutPassing", "overLimit"]))
+
+    def test_the_members_the_helper_reads_are_the_ones_the_comparator_prints(self):
+        counts = JUDGE.empty_counts()
+        for member in ("total", "quarantined", "pass"):
+            self.assertIn(member, counts)
+        self.assertEqual((JUDGE.PUBLIC, JUDGE.HOLDOUT), ("public", "holdout"))
+        with open(os.path.join(ROOT, "tools", "conform"), encoding="utf-8") as f:
+            conform = f.read()
+        for line in ('        "areas": report.areas,\n', '        "overfit": report.overfit,\n'):
+            self.assertEqual(conform.count(line), 1, line)
+        report = JUDGE.Report()
+        report.overfit.append(AREA)
+        self.assertFalse(report.ok(), "a plain run that lists an area under overfit exits with 0")
+
+    def test_an_ordinary_area_is_not_measured(self):
+        _, calls = self.plain([])
+        self.assertEqual([l for l in self.labels(calls) if l.startswith(("gap", "redraw", "oracle-redraw"))], [])
+
+    # Over the limit and repaired
+
+    def test_a_gap_over_the_limit_hands_the_holdout_back_and_measures_again_before_the_review(self):
+        result, calls = self.baseline([["gap1 ", GAP_OVER], ["redraw1 ", REDRAWN], ["oracle-redraw1 ", ORACLE_DONE], ["gap2 ", GAP_UNDER]])
+        self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "probes " + AREA, "oracle " + AREA, "gap1 " + AREA, "redraw1 " + AREA,
+                                              "oracle-redraw1 " + AREA, "gap2 " + AREA, "goldens review " + AREA, "commits review " + AREA, "review1 " + AREA,
+                                              "failing " + AREA, "merge " + AREA])
+        self.assertEqual((result["status"], result["holdoutRedraws"], result["failingPublicProbes"]), ("merged", 1, FAILING_IDS))
+        author = self.one(calls, "redraw1 ")
+        self.assertEqual((author["agentType"], author["model"], author["phase"]), ("nashi-probe-author", "claude-opus-5-5", "Oracle"))
+        self.assertEqual(sorted(author["schema"]["required"]), ["changedProbes", "committed"])
+        self.assertIn('the trailer "Item: %s"' % AREA, author["prompt"])
+        self.assertTrue(author["prompt"].rstrip().endswith("Commit."))
+        # The changed probes go to the oracle again, by the request of the whole area.
+        oracle = self.one(calls, "oracle-redraw1 ")
+        self.assertIn(json.dumps(REDRAWN_IDS, separators=(",", ":")), oracle["prompt"])
+        self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, ORACLE_COMMAND), oracle["prompt"])
+        self.assertIn(oracle["agentType"], ("nashi-helper",))
+        # The second measure is the first one again.
+        first, second = self.one(calls, "gap1 "), self.one(calls, "gap2 ")
+        self.assertEqual({k: v for k, v in first.items() if k != "label"}, {k: v for k, v in second.items() if k != "label"})
+
+    def test_the_gate_of_a_repaired_unit_is_the_baseline_gate_unchanged(self):
+        under = self.one(self.baseline([])[1], "merge ")
+        repaired = self.one(self.baseline([["gap1 ", GAP_OVER], ["redraw1 ", REDRAWN], ["gap2 ", GAP_UNDER]])[1], "merge ")
+        self.assertEqual(repaired, under)
+        self.assertEqual(repaired["prompt"].count(BASELINE_MERGE), 2)
+        # A unit the measure let through is still sent back when the gate refuses it.
+        result, calls = self.baseline([["merge ", dict(SENDBACK, reason="GATE Foundation/IndexSet: the public and holdout pass rates differ by more than 10 points")]])
+        self.assertEqual((result["status"], result["reverted"]), ("sendback", True))
+        self.assertEqual(len([c for c in calls if "harness/item revert" in c["prompt"]]), 1)
+
+    def test_a_retry_that_asks_no_oracle_is_measured_and_repaired_too(self):
+        result, calls = self.baseline([["gap1 ", GAP_OVER], ["redraw1 ", REDRAWN], ["oracle-redraw1 ", ORACLE_DONE], ["gap2 ", GAP_UNDER]],
+                                      base=WorkflowBaselineTest.RETRY)
+        self.assertEqual(self.labels(calls)[:7], ["commits held " + AREA, "state " + AREA, "gap1 " + AREA, "redraw1 " + AREA, "oracle-redraw1 " + AREA,
+                                                  "gap2 " + AREA, "goldens review " + AREA])
+        self.assertEqual((result["status"], result["holdoutRedraws"]), ("merged", 1))
+
+    # What the probe author is told
+
+    def test_the_author_is_told_that_the_holdout_is_no_sample_and_nothing_of_the_measure(self):
+        prompts = []
+        for measured in (GAP_OVER, GAP_TELLING, gap(public=(50, 0, 10), holdout=(10, 0, 9), over=True)):
+            _, calls = self.baseline([["gap1 ", measured], ["redraw1 ", REDRAWN], ["gap2 ", GAP_UNDER], ["failing ", FAILING]])
+            prompts.append(self.one(calls, "redraw1 ")["prompt"])
+        # Whatever was measured, and whichever set passes more, the author reads the same words.
+        self.assertEqual(len(set(prompts)), 1)
+        prompt = prompts[0]
+        for phrase in ("is not a sample of the behaviors its public probes observe", "That is all you are told, and it is all you may use",
+                       "Draw the holdout again", "about one probe in five", "without knowing which probes pass",
+                       "do not run tools/conform, make conform, or a build of the probes",
+                       "do not read conformance/STATUS.json, a list of passing probes, or the output of an earlier run",
+                       "by whether you expect it to build, pass, fail, or trap on Linux",
+                       "Never move a probe that is or was public into the holdout", "delete no probe", "Never edit, add, or delete a golden"):
+            self.assertIn(phrase, prompt)
+        for told in TELLING + ("425", "559", "141", "85", "%", "overfit", "OVERFIT", "points", "rate", "more public", "fewer", "FAIL ", "TRAP ") + tuple(FAILING_IDS):
+            self.assertNotIn(told, prompt)
+        self.assertNotRegex(prompt, r"\b\d+ (of|out of) \d+\b")
+
+    def test_a_second_redraw_is_told_only_that_the_holdout_is_still_no_sample(self):
+        _, calls = self.baseline([["gap1 ", GAP_OVER], ["gap2 ", GAP_TELLING], ["redraw", REDRAWN], ["gap3 ", GAP_UNDER]])
+        first, second = self.one(calls, "redraw1 ")["prompt"], self.one(calls, "redraw2 ")["prompt"]
+        self.assertIn("is still not a sample of the behaviors its public probes observe, after you drew it again, and it has to be one", second)
+        self.assertEqual(second.replace("is still not a sample", "is not a sample").replace(", after you drew it again", ""), first)
+        for told in TELLING:
+            self.assertNotIn(told, second)
+
+    def test_the_redraw_states_the_rules_of_the_probe_author(self):
+        _, calls = self.baseline([["gap1 ", GAP_OVER], ["redraw1 ", REDRAWN], ["gap2 ", GAP_UNDER]])
+        prompt = self.one(calls, "redraw1 ")["prompt"]
+        for number in ("R59", "R60", "R61"):
+            self.assertEqual(prompt.count(" %s: " % number), 1, number)
+        self.assertIn("RULEBOOK R27 and R60", prompt)
+        with open(os.path.join(ROOT, "RULEBOOK.md"), encoding="utf-8") as f:
+            self.assertEqual(len(re.findall(r"(?m)^- R27\. Put about one probe in five into `conformance/holdout/`", f.read())), 1)
+
+    def test_the_agent_definition_says_how_a_holdout_is_drawn_again(self):
+        with open(os.path.join(ROOT, ".claude", "agents", "nashi-probe-author.md"), encoding="utf-8") as f:
+            text = " ".join(f.read().split())
+        for phrase in ("draw the holdout again", "told only that it is not such a sample", "without knowing which probes pass",
+                       "never move a probe that is or was public into the holdout", "ADR-0043"):
+            self.assertIn(phrase, text)
+
+    # Over the limit at the bound
+
+    def test_a_gap_that_stays_over_the_limit_stops_the_unit_at_the_bound_before_any_review(self):
+        bound = self.bound()
+        self.assertEqual(bound, 2)
+        result, calls = self.baseline([["gap", GAP_TELLING], ["redraw", REDRAWN]])
+        self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "probes " + AREA, "oracle " + AREA, "gap1 " + AREA, "redraw1 " + AREA,
+                                              "oracle-redraw1 " + AREA, "gap2 " + AREA, "redraw2 " + AREA, "oracle-redraw2 " + AREA, "gap3 " + AREA])
+        self.assertEqual(len([l for l in self.labels(calls) if l.startswith("redraw")]), bound)
+        self.assert_stopped(result, calls, "holdout-gap", GAP_STAGE)
+        self.assertEqual((result["holdoutRedraws"], result["baseline"], result["id"]), (bound, True, AREA))
+        self.assertNotIn("reverted", result)
+        self.assertIn("more than 10 points apart", result["reason"])
+        self.assertIn("after the probe author drew the holdout again 2 times in this run", result["reason"])
+        self.assertIn("its commits stay in the shard (harness/CYCLE.md step 7)", result["reason"])
+        # The result holds no count of the measure (RULEBOOK R56).
+        for told in TELLING:
+            self.assertNotIn(told, json.dumps(result))
+
+    def test_an_author_that_changes_no_probe_stops_the_unit_without_another_oracle_run(self):
+        result, calls = self.baseline([["gap", GAP_OVER], ["redraw1 ", dict(REDRAWN, changedProbes=[])]])
+        self.assertEqual(self.labels(calls)[4:], ["gap1 " + AREA, "redraw1 " + AREA])
+        self.assert_stopped(result, calls, "holdout-gap", GAP_STAGE)
+        self.assertEqual(result["holdoutRedraws"], 1)
+        self.assertIn("changed no probe", result["reason"])
+
+    # The limit is the gate's
+
+    def counts(self, numbers):
+        made = JUDGE.empty_counts()
+        made.update(total=numbers[0], quarantined=numbers[1])
+        made["pass"] = numbers[2]
+        return made
+
+    def test_the_limit_and_the_rates_are_those_of_the_gate(self):
+        points = re.findall(r"(?m)^const GAP_POINTS = (\d+)$", self.source())
+        self.assertEqual(points, [str(JUDGE.OVERFIT_POINTS)])
+        cases = [((10, 0, 8), (10, 0, 7)),      # exactly 10 points apart: within the limit
+                 ((100, 0, 80), (100, 0, 69)),  # 11 points
+                 ((10, 0, 7), (10, 0, 8)), ((100, 0, 69), (100, 0, 80)),  # the holdout passes more
+                 ((559, 0, 351), (141, 0, 105)),  # cycle 48
+                 ((12, 2, 8), (10, 0, 7)), ((20, 10, 8), (10, 0, 6)),  # the rate is taken over the probes that are not quarantined
+                 ((10, 10, 0), (10, 0, 10)), ((10, 0, 10), (4, 4, 0)), ((0, 0, 0), (5, 0, 5)),  # a set without a rate has no gap
+                 ((1000, 0, 1000), (3, 0, 2)), ((7, 0, 0), (3, 0, 0)), ((7, 0, 7), (3, 0, 3))]
+        seen = set()
+        for public, holdout in cases:
+            over = JUDGE.rates_diverge(self.counts(public), self.counts(holdout))
+            seen.add(over)
+            with self.subTest(public=public, holdout=holdout, over=over):
+                result, calls = self.baseline([["gap1 ", gap(public, holdout, over)], ["redraw1 ", REDRAWN], ["gap2 ", GAP_UNDER]])
+                self.assertEqual(result["status"], "merged", result)
+                self.assertEqual(result["holdoutRedraws"], 1 if over else 0)
+                self.assertEqual(len([l for l in self.labels(calls) if l.startswith("redraw")]), 1 if over else 0)
+                # A helper whose answer disagrees with its own counts has measured nothing.
+                result, calls = self.baseline([["gap1 ", gap(public, holdout, not over)], ["redraw1 ", REDRAWN], ["gap2 ", GAP_UNDER]])
+                self.assert_stopped(result, calls, "lost", GAP_STAGE)
+                self.assertEqual(self.labels(calls)[-1], "gap1 " + AREA)
+                self.assertIn("contradict each other", result["reason"])
+        self.assertEqual(seen, {True, False})
+
+    # A measure or a redraw that cannot be used
+
+    def test_a_measure_that_cannot_be_used_loses_the_unit_before_the_review_and_asks_no_author(self):
+        missing = {key: value for key, value in GAP_OVER.items() if key != "overLimit"}
+        unusable = [None, gap(exitStatus=2), gap(exitStatus=3), gap(exitStatus=-1), gap(exitStatus="1"), gap(printedJson=False), gap(printedJson="true"),
+                    gap(public=(-1, 0, 0)), gap(public=(40, 0, 41)), gap(public=(40, 20, 21)), gap(holdout=(10, 0, 11)), gap(holdout=(10, 11, 0)),
+                    gap(holdout=(10, 0, 7.5)), gap(public=("40", 0, 30)), gap(over="false"), gap(over=None), gap(over=0), missing,
+                    dict(GAP_OVER, exitStatus=0), dict(GAP_OVER, exitStatus=2), dict(GAP_OVER, printedJson=False)]
+        for answer in unusable:
+            with self.subTest(answer=answer):
+                result, calls = self.baseline([["gap1 ", answer]])
+                self.assert_stopped(result, calls, "lost", GAP_STAGE)
+                self.assertEqual(self.labels(calls)[-1], "gap1 " + AREA)
+                self.assertNotIn("holdoutRedraws", result)
+        # The second measure is held to the same.
+        result, calls = self.baseline([["gap1 ", GAP_OVER], ["redraw1 ", REDRAWN], ["gap2 ", None]])
+        self.assert_stopped(result, calls, "lost", GAP_STAGE)
+        self.assertEqual(result["holdoutRedraws"], 1)
+
+    def test_the_reason_of_a_measure_that_cannot_be_used_holds_none_of_its_counts(self):
+        for answer in (dict(GAP_TELLING, exitStatus=0), dict(GAP_TELLING, overLimit=False), dict(GAP_TELLING, publicPassing=978)):
+            with self.subTest(answer=answer):
+                result, _ = self.baseline([["gap1 ", answer]])
+                self.assertEqual(result["status"], "lost")
+                for told in TELLING:
+                    self.assertNotIn(told, json.dumps(result))
+
+    def test_an_author_whose_answer_cannot_be_used_loses_the_unit(self):
+        unusable = [None, dict(REDRAWN, committed=False), dict(REDRAWN, committed="true"), {"changedProbes": REDRAWN_IDS}, {"committed": True},
+                    dict(REDRAWN, changedProbes="Foundation/IndexSet/held"), dict(REDRAWN, changedProbes=["Foundation/Data/held"]),
+                    dict(REDRAWN, changedProbes=["Foundation/IndexSet/"]), dict(REDRAWN, changedProbes=["Foundation/IndexSet/a/b"]),
+                    dict(REDRAWN, changedProbes=["conformance/holdout/Foundation/IndexSet/held.swift"]), dict(REDRAWN, changedProbes=[7])]
+        for answer in unusable:
+            with self.subTest(answer=answer):
+                result, calls = self.baseline([["gap", GAP_OVER], ["redraw1 ", answer]])
+                self.assertEqual((result["status"], result["stage"]), ("lost", "holdout-redraw"), result)
+                self.assertEqual(self.labels(calls)[-1], "redraw1 " + AREA)
+                for call in calls:
+                    self.assertNotIn("harness/merge-request", call["prompt"], call["label"])
+
+    def test_the_oracle_pass_of_a_redraw_can_stop_the_unit_like_the_first(self):
+        over = [["gap1 ", GAP_OVER], ["redraw1 ", REDRAWN]]
+        result, calls = self.baseline(over + [["oracle-redraw1 ", ORACLE_UNREACHABLE]])
+        self.assertEqual(result["status"], "waiting-for-oracle")
+        self.assertEqual(self.labels(calls)[-1], "oracle-redraw1 " + AREA)
+        result, calls = self.baseline(over + [["oracle-redraw1 ", None]])
+        self.assertEqual((result["status"], result["stage"]), ("lost", "oracle-redraw1"))
+        result, calls = self.baseline(over + [["oracle-redraw1 ", dict(ORACLE_DONE, exitStatus=3)]])
+        self.assertEqual((result["status"], result["stage"]), ("oracle-refused", "oracle-redraw1"))
+        # Probes the oracle rejects go back to their author, and the measure follows.
+        result, calls = self.baseline(over + [["oracle-redraw1 ", REJECTED], ["probe-redraw-fix1 ", ORACLE_DONE], ["gap2 ", GAP_UNDER]])
+        labels = self.labels(calls)
+        at = labels.index("oracle-redraw1 " + AREA)
+        self.assertEqual(labels[at:at + 3], ["oracle-redraw1 " + AREA, "probe-redraw-fix1 " + AREA, "gap2 " + AREA])
+        self.assertEqual(self.one(calls, "probe-redraw-fix1 ")["agentType"], "nashi-probe-author")
+        self.assertEqual(result["status"], "merged")
+
+    # The documents
+
+    def test_the_usage_text_says_what_the_measure_does_and_what_a_holdout_gap_result_is(self):
+        usage = [line for line in self.source().splitlines() if line.startswith("  whenToUse: ")]
+        self.assertEqual(len(usage), 1)
+        for phrase in ("right after the oracle stage and before the review a helper runs the comparator on the area with its holdout",
+                       "told only that it is not one", "at most twice in one run", "holdoutRedraws"):
+            self.assertIn(phrase, usage[0])
+        entry = [e for e in re.search(r"Result statuses: (.*)\.',$", usage[0]).group(1).split("; ") if e.startswith("holdout-gap ")]
+        self.assertEqual(len(entry), 1)
+        for phrase in ("a baseline area only", "ADR-0043", "more than 10 points apart", "no reviewer was launched", "Not judged, not a failure, and nothing is recorded",
+                       "the commits of the unit stay in the shard", "harness/CYCLE.md step 7"):
+            self.assertIn(phrase, entry[0])
+
+    def test_the_procedure_says_what_the_supervisor_does_with_a_holdout_gap_result(self):
+        with open(os.path.join(ROOT, "harness", "CYCLE.md"), encoding="utf-8") as f:
+            cycle = f.read()
+        step = re.search(r"(?ms)^7\. .*?(?=^8\. )", cycle).group(0)
+        entries = [" ".join(entry.split()) for entry in re.split(r"(?m)^   - ", step)[1:] if entry.startswith("`holdout-gap`")]
+        self.assertEqual(len(entries), 1)
+        for phrase in ("`area-loop` only", "ADR-0043", "record nothing with `tools/next-work`", "not a failure and never recorded as merged",
+                       "the unit's commits stay in the shard", "Do not run `harness/merge-request` for it", "never a rate, a result or a probe name",
+                       "two such results in a row", "`docs/stuck/<id>.md`", "`NOTES_FOR_HUMAN.md`", "PROMPT_AMENDMENTS item 24"):
+            self.assertIn(phrase, entries[0])
+        launch = " ".join(re.search(r"(?ms)^6\. .*?(?=^7\. )", cycle).group(0).split())
+        self.assertIn("`holdoutRedraws`", launch)
 
 
 # ---- The oracle stage: a request that outlasts the call that started it ----
