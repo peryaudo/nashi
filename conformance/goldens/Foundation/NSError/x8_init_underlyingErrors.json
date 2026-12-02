@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/x8_init_underlyingErrors",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "underlyingErrors_count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "582570bf8b24d6ce4a13894b2322cebe6a6adcd7133270088b7906d6c92a5cf1"
+}

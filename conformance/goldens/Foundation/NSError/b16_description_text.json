@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSError/b16_description_text",
+  "records": [
+    {
+      "key": "payload_description",
+      "kind": "value",
+      "value": "PE_b16_description_text_E.p(1)"
+    },
+    {
+      "key": "payload_debugDescription",
+      "kind": "value",
+      "value": "PE_b16_description_text_E.p(1)"
+    },
+    {
+      "key": "no_payload_description",
+      "kind": "value",
+      "value": "PE_b16_description_text_E.q"
+    },
+    {
+      "key": "no_payload_debugDescription",
+      "kind": "value",
+      "value": "PE_b16_description_text_E.q"
+    },
+    {
+      "key": "struct_description",
+      "kind": "value",
+      "value": "PE_b16_description_text_S(x: 1)"
+    },
+    {
+      "key": "struct_debugDescription",
+      "kind": "value",
+      "value": "PE_b16_description_text_S(x: 1)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0888240d89c79833c7474029eb8599c5047adfd18451ee4ec840f93fa9801907"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSError/p17_nsdescription_key_facts_other",
+  "records": [
+    {
+      "key": "contains_value",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "equals_value",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "equals_none",
+      "kind": "value",
+      "value": [false, false, true]
+    },
+    {
+      "key": "only_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "only_description_contains_value",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "584a29f824414a94dd936a15b69c46021b54b1bb2bf7b5241673eccbf370254e"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/x8_init_equality",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hashes_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46914ad11ad11ff02783d517ae9276032504ef4e3cb80127a4d96dd82acea1fc"
+}
