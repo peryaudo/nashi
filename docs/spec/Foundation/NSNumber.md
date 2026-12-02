@@ -8,15 +8,16 @@ type, `stringValue` and `description(withLocale:)`, `compare(_:)`, `isEqual(to:)
 `init(exactly:)`, and `init(_:)` those three types take from an `NSNumber` (PROMPT.md §7.6 step 2).
 Every statement under "Documented behavior" is an own-words summary of the cited source; nothing
 is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
-make the open answers differ and the value that tells them apart, and, since the oracle ran, the
-answer after "Answer" with the public probes whose goldens show it (RULEBOOK R63). Where the
-simulator contradicts a documented statement the item says so, and the simulator decides (R2).
+make the open answers differ and the value that tells them apart. Two statements rest on the
+oracle's first run of this area: the build diagnostics that answer K3 and the cases of "Ended the
+process"; no other statement rests on an observation.
 
 The area was first written as a baseline area (PROMPT_AMENDMENTS item 24; cycle 44): this memo,
 the `api-docs` entries, the probes, and their goldens. It is now implemented under
-`Sources/Foundation/Number/` and `Sources/Foundation/Bridge/NumberBridging.swift` for the Nashi
-target and listed in `conformance/TARGET_AREAS.txt` (PROMPT_AMENDMENTS item 31). "What Nashi
-declares" describes the implementation; the labelled initializers are unavailable (K3).
+`Sources/Foundation/Number/` for the Nashi target (PROMPT_AMENDMENTS item 31). This revision adds
+the declarations ("What Nashi declares"), records the labelled initializers as unavailable (K3),
+and states as items of their own the cases of five symbols that the first version held only as
+keys of one item (A13, B12 to B17, V14 to V19).
 
 The pages say little. For `NSNumber` they give: one initializer per C type, one accessor per C
 type that converts "as necessary", a table of four small conversions, the `printf` format that
@@ -63,14 +64,6 @@ The exact URL of each symbol is in `api-docs/Foundation.json` under `url`.
 | [SE170] | https://github.com/swiftlang/swift-evolution/blob/main/proposals/0170-nsnumber_bridge.md (Swift evolution proposal SE-0170, implemented in Swift 4.0) |
 | [Ovl] | https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSNumber.swift (the Foundation overlay for `NSNumber` as Apple published it in the Swift repository) |
 
-| [CFN] | https://github.com/swiftlang/swift-corelibs-foundation/blob/main/Sources/CoreFoundation/CFNumber.c and `Sources/CoreFoundation/include/ForFoundationOnly.h` of the same repository (CoreFoundation's number as Apple publishes it; fetched 2026-12-02) |
-| [Sup] | https://developer.apple.com/documentation/foundation/nscoding, https://developer.apple.com/documentation/foundation/nssecurecoding, https://developer.apple.com/documentation/foundation/nslocale, https://developer.apple.com/documentation/foundation/nslocale/init(localeidentifier:) (declarations and availability only; fetched 2026-12-02) |
-
-[CFN] is read for what no page says and no golden shows: which type a number is stored as, how a
-floating-point value becomes an integer of 128 bits, and the hash. Where a golden contradicts it
-(the comparison, C3, C7 and C8) the golden decides, and every use of it beyond the goldens is
-named under "Not probed".
-
 [SE170] and [Ovl] are Apple's official open-source repositories (PROMPT.md §2.1 item 4). [Ovl] is
 the last published state of an overlay that has since left that repository: it says how the
 bridging was written then, and the simulator's Foundation may have changed since. Every statement
@@ -81,14 +74,7 @@ the simulator disagrees the simulator decides (RULEBOOK R2).
 
 ### The declarations
 
-177 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSNumber"`: the 93 of the
-two classes and the conversions, listed here; four names of other areas that the probes of this
-one need (`NSCoding`, `NSSecureCoding`, `NSLocale`, `NSLocale.init(localeIdentifier:)`); and the
-80 of the bridge, which have no documentation page and carry the URL of [Ovl] and no
-availability, as the entries of the bridge of `String` and `Array` do (the conformance to
-`_ObjectiveCBridgeable` of each of the thirteen numeric types with its alias and four
-requirements, and the conformance of `NSNumber` to `_HasCustomAnyHashableRepresentation` with
-its one requirement). See "What Nashi declares".
+93 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSNumber"`:
 
 - `NSValue`, kind `class` [V]; 13 members: `init(bytes:objCType:)`, `init(_:withObjCType:)`,
   `getValue(_:)`, `getValue(_:size:)`, `objCType`, `init(pointer:)`, `init(nonretainedObject:)`,
@@ -115,24 +101,17 @@ transcribed (below).
 
 ### What Nashi declares
 
-`Sources/Foundation/Number/NSValue.swift` and `NSNumber.swift` hold the two classes as Swift
+`Sources/Foundation/Number/NSValue.swift` and `NSNumber.swift` declare the two classes as Swift
 classes under their Objective-C names, `open` with `open` members as an imported Objective-C
-class is, and the nine initializers of `Int`, `Double`, and `Bool` in extensions. The
-conformances `CVarArg`, `CustomStringConvertible`, `CustomDebugStringConvertible`, `Equatable`,
-`Hashable`, and `NSObjectProtocol` come by inheritance from `NSObject`; `NSCopying`, `NSCoding`
-and `NSSecureCoding` are stated on `NSValue`, `Sendable` (unchecked) and the three literal
-protocols on `NSNumber`.
+class is, and the nine initializers of `Int`, `Double`, and `Bool` in extensions. Every body is
+an unimplemented trap named as `api-docs` names the symbol. The conformances `CVarArg`,
+`CustomStringConvertible`, `CustomDebugStringConvertible`, `Equatable`, `Hashable`, and
+`NSObjectProtocol` come by inheritance from `NSObject`; `NSCopying` is stated on `NSValue`,
+`Sendable` (unchecked) and the three literal protocols on `NSNumber`.
 
-- **Storage.** A value holds a copy of the bytes of its item and a copy of the encoding
-  (`TypeEncoding.swift` gives the size of the type an encoding names, by the codes of [Enc] for
-  a 64-bit program). A number is a value whose item is one of seven C types, as T1 and T2 found
-  them: `c` for `Bool` and `Int8`, `s` for `UInt8` and `Int16`, `i` for `UInt16` and `Int32`,
-  `q` for `UInt32`, `Int`, `Int64`, and for `UInt` and `UInt64` up to `Int64.max`, `Q` for an
-  unsigned value above that, `f`, and `d`. The encoding of a number is a string of the program
-  and outlives the number, since the `t2_` probes read it after the number is gone.
 - **Selectors.** The Objective-C side of [N] and [V] gives the name of each member there:
 
-  | Swift | Objective-C | Carried |
+  | Swift | Objective-C | Carried now |
   |---|---|---|
   | `NSValue.init(bytes:objCType:)` | `initWithBytes:objCType:` | yes |
   | `NSValue.init(_:withObjCType:)` | `value:withObjCType:` (class method) | no (an initializer cannot carry it) |
@@ -152,22 +131,17 @@ protocols on `NSNumber`.
   | `description(withLocale:)` | `descriptionWithLocale:` | yes |
   | `compare(_:)` | `compare:` | no (`ComparisonResult` is a Swift enumeration here) |
   | `NSNumber.isEqual(to:)` | `isEqualToNumber:` | yes |
-  | `copy(with:)`, `isEqual(_:)`, `hash`, `description` | `copyWithZone:`, `isEqual:`, `hash`, `description` | yes |
 
   The Swift name `intValue` is the Objective-C `integerValue`, and the Objective-C `intValue`
-  is the Swift `int32Value`. The literal initializers are `@nonobjc`, as [Nlit] declares them.
-  The test program `Sources/Foundation/Number/Tests/Programs/Numbers` sends each selector from
-  Objective-C.
+  is the Swift `int32Value`; an implementation that answers selectors must not confuse the two.
+  The literal initializers are `@nonobjc`, as [Nlit] declares them.
 - **Initializers.** `NSValue.init(bytes:objCType:)` is the designated initializer ([Vraw]); the
   other four of `NSValue` are class methods of Objective-C that Swift shows as initializers,
-  which a Swift class can only write as convenience initializers. Twelve of the 13
-  `init(value:)` are designated, as [Ninit] shows them without `convenience`. The one that
-  takes a `Bool` is a convenience initializer: it answers with one of two numbers that exist
-  once (T5), which a designated initializer of a Swift class cannot do. The three literal
-  initializers are `required convenience`, as [Nlit] shows them. Because both classes state
-  designated initializers of their own, Swift source cannot write `NSValue()`, `NSNumber()`, or
-  an initializer of `NSValue` on `NSNumber` (`NSNumber(range:)`); whether iOS accepts those is
-  N10.
+  which a Swift class can only write as convenience initializers. The 13 `init(value:)` are
+  designated, as [Ninit] shows them without `convenience`; the three literal initializers are
+  `required convenience`, as [Nlit] shows them. Because both classes state designated
+  initializers of their own, Swift source cannot write `NSValue()`, `NSNumber()`, or an
+  initializer of `NSValue` on `NSNumber` (`NSNumber(range:)`); whether iOS accepts those is N10.
 - **`CChar`.** [Ninit] and [Nacc] spell the type of `init(value:)` for `signed char` and of
   `int8Value` as `CChar`. On iOS that alias names `Int8`; the declarations say `Int8`, so that
   the overload set is the same wherever `CChar` names another type. The `api-docs` entries keep
@@ -176,43 +150,27 @@ protocols on `NSNumber`.
   `description(withLocale:)` are `@discardableResult`: the compiler lets the result of a method
   it imports from Objective-C go unused, and a Swift declaration needs the attribute to behave
   the same. `value(of:)` has no Objective-C side and does not carry it.
-- **Members of the root class.** Both classes override `isEqual(_:)` and `hash`; `copy(with:)`
-  answers with the receiver (V12). `description` is added in `NumberSupport.m`, because the
-  root class's `description` in Swift sends the Objective-C message and cannot be overridden
-  from Swift; `debugDescription` of the root class sends `description`.
-- **Preconditions.** Four calls end the process with a message that names the member:
-  `getValue(_:size:)` with a size that is not the stored size ("Ended the process"); an
-  initializer given an encoding that names no type of constant length (N6); `pointerValue` and
-  `nonretainedObjectValue` of a value whose item has not the size of a pointer (N2);
-  `rangeValue` of a value whose item has not the size of a range (N3).
-- **The bridge.** `Sources/Foundation/Bridge/NumberBridging.swift` holds the conformances to
-  `_ObjectiveCBridgeable` of `Int8` to `UInt64`, `Int`, `UInt`, `Float`, `Double`, and `Bool`,
-  and the conformance of `NSNumber` to `_HasCustomAnyHashableRepresentation` (D33). Neither
-  protocol has a documentation page (their members are entries of `api-docs` with the URL of
-  [Ovl], since a public declaration needs one); both are known from [Ovl] and [SE170] and
-  needed by the casts of K5, B9, B10, and X3 (PROMPT_AMENDMENTS item 28). The probes cast `Int8`, `UInt64`,
-  and `Float` as well as the three types of this area, and [Ovl] bridges all thirteen alike.
-  Their public `init(truncating:)`, `init(exactly:)`, and `init(_:)` are declared for `Int`,
-  `Double`, and `Bool` only, the entries of this area.
-- **Names of other areas the probes need.** Each is declared here because a public probe of
-  this area does not build without it, with an entry in `api-docs` ([Sup]):
-  - `NSCoding` and `NSSecureCoding` (`NSCoding.swift`): the two protocols as names, without
-    their requirements, which name the coder class; `"membersTranscribed": false`. The
-    conformances of both classes are stated against them (`compile_conforms_nscoding`,
-    `compile_conforms_nssecurecoding`, and the two of `NSValue`). `Foundation/NSCoding` adds
-    the requirements and, with them, `init(coder:)` and `encode(with:)` of both classes.
-  - `NSLocale` and `NSLocale.init(localeIdentifier:)` (`NSLocale.swift`): an object that
-    `description(withLocale:)` reads as the locale of that identifier (K10, S8). Its other
-    members are not declared.
-  - `NSNotFound` (`Bridge/include/Foundation/NSRange.h`), an entry of `Foundation/NSString`:
-    the largest `NSInteger` (`p8_range_round_trip_not_found`).
+- **`copy(with:)`.** `NSValue` states `NSCopying`, so it declares the requirement, with a trap
+  named `NSValue.copy(with:)`. That name is no entry of this area (the requirement is
+  `NSCopying.copy(with:)` of `Foundation/Root`); the trap goes with the implementation (V12).
+- **What is inherited and not yet overridden.** `isEqual(_:)`, `hash`, `description`,
+  `debugDescription`, and the operator `==` are members of `NSObject` and have no entry in this
+  area; they are not overridden by a trap. While every initializer traps no instance exists
+  that could answer them with the root class's behavior. The implementation overrides them
+  (C10 to C14, S9, V8, V13, P12).
 
 Not declared, though `api-docs` records them:
 
 - The 13 labelled initializers: the compiler of the oracle refuses each (K3), so Nashi has no
   declaration and source that calls one does not build here either.
+- The conformances of both classes to `NSCoding` and `NSSecureCoding`: neither protocol exists
+  on the target. They stay uncovered until `Foundation/NSCoding` declares the protocols.
 - `Sendable` needs no statement beyond the class's; `SendableMetatype` holds for every class
   that is not isolated and has no declaration of its own.
+
+Not declared, and no entry of `api-docs`: the conformances of `Int`, `Double`, and `Bool` to
+`_ObjectiveCBridgeable` (see "Not in this area"). Until the implementation adds them, known from
+[Ovl] (PROMPT_AMENDMENTS item 28), the casts of K5 do not build for the target.
 
 ### Decisions taken from the pages
 
@@ -270,8 +228,8 @@ Not declared, though `api-docs` records them:
   does inside `AnyHashable`.
 - The protocol `_ObjectiveCBridgeable`, through which [Ovl] makes `as` work for `Int`, `Double`,
   and `Bool`, has no documentation page and gets no entry (RULEBOOK R6); probes reach it only
-  through `as`, `as?`, and `is`. The conformances are implemented from [Ovl]
-  (PROMPT_AMENDMENTS item 28; "What Nashi declares").
+  through `as`, `as?`, and `is`. The unit that implements this area under `Sources/Foundation/`
+  will need the conformances, known from [Ovl] (PROMPT_AMENDMENTS item 28).
 
 ## Documented behavior
 
@@ -355,8 +313,7 @@ Not declared, though `api-docs` records them:
 - D12. `compare(_:)` returns `.orderedAscending` when the argument is greater than the receiver,
   `.orderedSame` when the two are equal, `.orderedDescending` when the argument is less. It
   follows the conversion rules of C: an integer compared with a floating-point number is first
-  converted to floating point [Ncmp]. [CR] names the three cases. The simulator contradicts
-  the rules of C for a signed integer against an unsigned one: they are compared by value (C4).
+  converted to floating point [Ncmp]. [CR] names the three cases.
 - D13. `isEqual(to:)` (an `NSNumber` argument) is `true` when the two are the same object or
   have equivalent values as `compare(_:)` determines [Neq].
 - D14. `isEqual(_:)` of the root protocol defines equality of objects; with `nil` it is `false`;
@@ -488,11 +445,8 @@ statement about Apple's behavior.
   shown by `objCType` and `stringValue` being equal to those of `NSNumber(value: Int(5))`,
   `NSNumber(value: Double(5.5))`, `NSNumber(value: Bool(true))`. The build decides; `api-docs`
   is corrected from a diagnostic (R28).
-  Answer (`k1_literal_overload_*`): each builds and takes the overload of `Int`, `Double`, and
-  `Bool`.
 - K2. Whether each of the 13 `init(value:)` builds with an argument of exactly its type,
   `Int8(1)` for the `CChar` one, and whether `type(of: n.int8Value) == Int8.self`.
-  Answer (`k2_*`, `compile_init_value_*`): each builds, and `CChar` is `Int8`.
 - K3. Whether each of the 13 labelled initializers of D3 builds, with its label and type, as a
   non-failable initializer whose result is assigned to a constant of type `NSNumber`. Answered
   by the oracle's build (first run of this area, R28): none builds; Xcode's compiler rejects
@@ -503,33 +457,23 @@ statement about Apple's behavior.
 - K4. Whether `let a: NSNumber = 5`, `let b: NSNumber = 5.5`, `let c: NSNumber = true` build,
   and whether `NSNumber(integerLiteral: 5)`, `NSNumber(floatLiteral: 5.5)`,
   `NSNumber(booleanLiteral: true)` build as direct calls.
-  Answer (`t4_literal_*`): all six forms build.
 - K5. Whether, for `i: Int`, `d: Double`, `b: Bool`, and `n: NSNumber`, each of `i as NSNumber`,
   `d as NSNumber`, `b as NSNumber`, `n as? Int`, `n as? Double`, `n as? Bool`, `n is Int`,
   `n is Double`, `n is Bool` builds.
-  Answer (`b1_*` to `b5_*`): every form builds.
 - K6. Whether `Int(truncating: n)`, `Int(exactly: n)`, and the same for `Double` and `Bool`
   build, `init(exactly:)` giving an optional; whether `Int(n)`, `Double(n)`, `Bool(n)` build
   (with a deprecation warning) and give a non-optional.
-  Answer (`compile_<type>_init_*`, `b6_*` to `b8_*`): all build, `init(exactly:)` as an optional
-  and the other two not.
 - K7. Whether `n.isEqual(to: m)` with `m: NSNumber` and `n.isEqual(to: v)` with `v: NSValue`
   both build on a receiver of type `NSNumber` (the two methods differ only in the parameter
   type), and `v.isEqual(to: n)` on a receiver of type `NSValue`.
-  Answer (`k7_isEqual_to_both_overloads*`): all three build; the one that takes a number compares
-  values, and the one that takes a value compares the type and the bytes, on a receiver of either
-  class.
 - K8. Whether `v.value(of: NSRange.self)` builds and has the type `NSRange?`, and likewise
   `v.value(of: Int32.self)` the type `Int32?`.
-  Answer (`k8_value_of_result_types`): both build with those types.
 - K9. Whether a constant of type `NSNumber` can be passed to a generic function that requires
   `T: Sendable`, and both classes to ones that require `Hashable`, `CVarArg`,
   `CustomStringConvertible`, `CustomDebugStringConvertible`, `NSCopying`; `NSNumber` to ones
   that require each of the three literal protocols.
-  Answer (`compile_conforms_*`, `compile_nsvalue_conforms_*`): every one builds.
 - K10. Whether `n.compare(m)` has the type `ComparisonResult` and `n.description(withLocale:)`
   accepts `nil`, a `Locale`, and an `NSLocale`.
-  Answer (`k10_compare_type_and_locale_kinds`): all build.
 
 ### T: the type a number reports
 
@@ -538,33 +482,24 @@ statement about Apple's behavior.
   `CChar`, `C`, `s`, `S`, `i`, `I`, `q` for `Int` and `Int64`, `Q` for `UInt` and `UInt64`,
   `f`, `d`), a wider code (D5 says the type need not be kept), `l` or `L` for `Int` and `UInt`,
   or `B` for `Bool`. Record the 13 strings.
-  Answer (`t1_objCType_init_value_*`): `c` for `Bool` and `Int8`, `s` for `UInt8` and `Int16`,
-  `i` for `UInt16` and `Int32`, `q` for `UInt32`, `Int`, `UInt`, `Int64`, and `UInt64`, `f`, `d`.
-  An unsigned type is held as the next wider signed one, as [CFN] creates a number; none of `C`,
-  `S`, `I`, `B`, `l`, `L` appears.
 - T2. Whether the value changes the code: `objCType` of `NSNumber(value: Int64(1))`, of
   `NSNumber(value: Int64.max)`, of `NSNumber(value: UInt64(1))`, of
   `NSNumber(value: UInt64.max)` (a value above `Int64.max`), of `NSNumber(value: UInt32.max)`,
   of `NSNumber(value: Double(1))`, and of `NSNumber(value: Float(1.5))`. Open: one code per
   initializer, or a code chosen by the magnitude of the value.
-  Answer (`t2_objCType_magnitude_*`): one code per initializer, except that `UInt64.max` is `Q`
-  where `UInt64(1)` is `q`. At which value the code changes is N16.
 - T3. Withdrawn: it asked whether a labelled initializer of D3 gives the same number as the
   `init(value:)` of its type. By K3 no labelled initializer builds, so nothing is open; the
   number is kept so that the items after it keep theirs.
 - T4. `objCType` and `stringValue` of the three literal forms of K4 against `NSNumber(value:)`
   of `Int`, `Double`, and `Bool` (D4 says they are the same).
-  Answer (`t4_literal_*`): the same type, string, and value in all three.
 - T5. Whether two numbers created from the same `Bool` are one object
   (`NSNumber(value: true) === NSNumber(value: true)`, and the same for `false`), and whether a
   `Bool` number is the same object as `true as NSNumber` and as the literal `true` assigned to
   an `NSNumber`. [N] says Boolean values correspond to `CFBoolean`, and D30 and D33 speak of
   "the" Boolean-true object. Record the four identities.
-  Answer (`t5_*`): all four are the same object.
 - T6. Whether a number created from a `Bool` stays distinguishable from the integer 1: for
   `NSNumber(value: true)` and `NSNumber(value: Int(1))` record `objCType`, `stringValue`, `==`
   between them, and `===` between them.
-  Answer (`t6_*`): `c` against `q`, the same string, equal, and not the same object.
 
 ### A: accessors
 
@@ -574,64 +509,43 @@ For every item, record each named accessor of the one number; values per "Means 
   `UInt` 0 and 1; `Double` 0.0, 1.0, -1.0; for each, `boolValue`, `intValue`, `uintValue`,
   `floatValue`. For -1 and -1.0 the table calls `uintValue` invalid: open are `UInt.max` (the
   conversion of C for the integer), 0, and any other value.
-  Answer (`a1_table_*`): the rows as D8 gives them; `uintValue` of -1 and of -1.0 is `UInt.max`.
 - A2. All 14 accessors of one small value that every type holds: `NSNumber(value: Int(42))`,
   and the same of `NSNumber(value: Double(42))` and `NSNumber(value: true)`.
-  Answer (`a2_all_accessors_*`): every accessor gives the value (42, or 1 for `true`).
 - A3. Integers too wide for the type asked: `NSNumber(value: Int(300))` read with `int8Value`
   and `uint8Value` (open: the low byte, 44, as C truncates; a clamp to 127 and 255; 0);
   `NSNumber(value: Int(70000))` with `int16Value` and `uint16Value` (the low 16 bits are 4464);
   `NSNumber(value: Int64(5_000_000_000))` with `int32Value` and `uint32Value` (the low 32 bits
   are 705032704); `NSNumber(value: Int(-1))` with `uint8Value`, `uint16Value`, `uint32Value`,
   `uint64Value`.
-  Answer (`a3_narrow_*`): the low bits, as C truncates: 44, 4464, 705032704, and the maximum of
-  each unsigned type for -1.
 - A4. Unsigned values above the signed maximum: `NSNumber(value: UInt64.max)` with `int64Value`
   and `intValue` (open: -1, `Int64.max`), `uint64Value`, `doubleValue`, `floatValue`,
   `boolValue`; `NSNumber(value: UInt8(200))` with `int8Value` (open: -56, 127) and `intValue`
   (200 if the type is kept).
-  Answer (`a4_*`): -1 for both signed accessors of `UInt64.max`, the value itself unsigned, 2^64
-  as `double` and as `float`, `true`; -56 and 200 for `UInt8(200)`.
 - A5. Fractions read as integers: `NSNumber(value: 3.99)` and `NSNumber(value: -3.99)` with
   `intValue`, `int8Value`, `uintValue` (open for the first two: 3 and -3 as C truncates toward
   zero, or 4 and -4 by rounding); `NSNumber(value: 0.5)` with `boolValue` and `intValue` (D7
   makes `boolValue` `true` since the value is not 0; a conversion to an integer first would give
   `false`); `NSNumber(value: -0.0)` with `boolValue`.
-  Answer (`a5_*`): cut toward zero, 3 and -3, for `intValue` and `int8Value`; `uintValue` is 3
-  and, for -3.99, `UInt.max` (not 2^64 - 3: [CFN] makes the low word of a negative fraction from
-  a `double` that has rounded to 2^64). `boolValue` of 0.5 is `true` beside `intValue` 0, and of
-  -0.0 `false`.
 - A6. Whether `boolValue` looks at the whole value: `NSNumber(value: Int(256))`,
   `NSNumber(value: Int64(1) << 32)`, `NSNumber(value: Int(-1))`, `NSNumber(value: UInt64.max)`,
   each with `boolValue` (D7: all `true`; a truncation to a byte or to 32 bits first would give
   `false` for the first two).
-  Answer (`a6_*`): all `true`.
 - A7. Floating values no integer holds: `NSNumber(value: 1e30)`, `NSNumber(value: -1e30)`,
   `NSNumber(value: Double.infinity)`, `NSNumber(value: -Double.infinity)`,
   `NSNumber(value: Double.nan)`, each with `intValue`, `int64Value`, `uint64Value`,
   `int32Value`, `int8Value`, `boolValue`. D6 calls the result erroneous; open are 0, the
   minimum or the maximum of the type, and other values. Record as strings. `boolValue` of a NaN
   is `true` by D7 as written.
-  Answer (`a7_nonintegral_double_*`): `intValue` and `int64Value` are the nearest end of the type
-  (`Int64.max`, `Int64.min`) and 0 for a NaN; `int32Value` and `int8Value` are the low bits of
-  that 64-bit result (-1, 0, 0); `uint64Value` is the low 64 bits of the value as the integer of
-  128 bits [CFN] makes of it (5076964154930102272 for 1e30, 13369779918779449344 for -1e30,
-  `UInt64.max` for infinity, 0 for minus infinity and for a NaN); `boolValue` is `true` for all
-  five.
 - A8. `floatValue` of doubles: `NSNumber(value: 0.1)` (precision loss, D6), `NSNumber(value:
   1e300)` (open: infinity, the largest finite `Float`), `NSNumber(value: 1e-300)` (open: 0, the
   least positive `Float`), `NSNumber(value: Double.nan)` (`isNaN`).
-  Answer (`a8_floatValue_double_*`): the nearest `Float`; infinity for 1e300; 0 for 1e-300; a
-  NaN.
 - A9. `doubleValue` of a `Float` number: `NSNumber(value: Float(0.1))`. Open: the widened
   `Float` (0.10000000149011612) or 0.1. Record `String(n.doubleValue)`.
-  Answer (`a9_doubleValue_float_0_1`): the widened `Float`.
 - A10. `doubleValue` and `floatValue` of integers they cannot hold exactly:
   `NSNumber(value: Int64(9_007_199_254_740_993))` (2^53 + 1) with `doubleValue`,
   `NSNumber(value: Int64.max)` and `NSNumber(value: Int64.min)` with `doubleValue`,
   `NSNumber(value: Int32(16_777_217))` with `floatValue`. Open: round to nearest even, as C
   does, or another rounding. Record as strings.
-  Answer (`a10_*`): round to nearest even in each.
 - A11. `decimalValue`: its `description` for `NSNumber(value: Int(42))`, `NSNumber(value:
   Int(-7))`, `NSNumber(value: true)`, `NSNumber(value: UInt64.max)`, `NSNumber(value:
   Int64.min)`, `NSNumber(value: Double(0.1))`, `NSNumber(value: Float(0.1))`, `NSNumber(value:
@@ -639,16 +553,12 @@ For every item, record each named accessor of the one number; values per "Means 
   short decimal (`0.1`), the exact binary expansion, or a value cut at some number of digits.
   For `NSNumber(value: Double.nan)` and `NSNumber(value: Double.infinity)` record `isNaN` and
   `description`.
-  Answer (`a11_decimalValue_*`): an integer exactly; a floating-point value as the decimal number
-  its `stringValue` names (`0.1` for the `double` and for the `float`, `100000000000000000000`,
-  `0.3333333333333333`); a NaN and infinity are both the NaN of `Decimal`.
 - A12. The extremes of each integer type read back with the accessor of the same type:
   `Int8.min`, `Int8.max`, `UInt8.max`, `Int16.min`, `Int16.max`, `UInt16.max`, `Int32.min`,
   `Int32.max`, `UInt32.max`, `Int.min`, `Int.max`, `UInt.max`, `Int64.min`, `Int64.max`,
   `UInt64.max` (D2 says the number contains the value; record as strings), and
   `Float.greatestFiniteMagnitude` with `floatValue`, `Double.greatestFiniteMagnitude` and
   `Double.leastNonzeroMagnitude` with `doubleValue` (record the `bitPattern`).
-  Answer (`a12_extremes_*`): every extreme reads back unchanged.
 
 - A13. `decimalValue` beside `stringValue` of the same number: for each of `NSNumber(value:
   Int(42))`, `NSNumber(value: Int(-7))`, `NSNumber(value: UInt64.max)`, `NSNumber(value:
@@ -658,8 +568,6 @@ For every item, record each named accessor of the one number; values per "Means 
   0.5 and different where S3, S5, and A11 leave the digits open (0.1 as a `double` and as a
   `float`, 1e20, where the two may differ in digits or in the exponent form); `true` gives 1
   from one and may give a word from the other (S1). Each number is a case of its own.
-  Answer (`a13_decimal_beside_string_*`): the two strings are equal for every number but 1e20,
-  where `stringValue` is `1e+20`; `true` gives `1` from both.
 
 ### S: strings
 
@@ -669,15 +577,12 @@ value. These expectations are derived from the format, not stated on the page.
 - S1. `stringValue` of `NSNumber(value: true)` and of `NSNumber(value: false)`. D11 has no row
   for `BOOL`. Open: the digits 1 and 0 (the `char` row), the words `true` and `false`, or `YES`
   and `NO`.
-  Answer (`s1_stringValue_bool_*`): the digits 1 and 0.
 - S2. `stringValue` of the integer kinds: `NSNumber(value: Int8(65))` (open: the digits 6 and 5
   by the `%i` of the table, or the letter with that code), `NSNumber(value: Int8(-5))`,
   `NSNumber(value: UInt8(200))`, `NSNumber(value: Int16.min)`, `NSNumber(value: UInt16.max)`,
   `NSNumber(value: Int32.min)`, `NSNumber(value: UInt32.max)`, `NSNumber(value: Int(0))`,
   `NSNumber(value: Int.min)`, `NSNumber(value: Int64.max)`, `NSNumber(value: UInt64.max)`
   (open for the last: 18446744073709551615 by `%llu`, or -1 if the value is read as signed).
-  Answer (`s2_stringValue_*`): the decimal digits of the value in every case (65,
-  18446744073709551615).
 - S3. `stringValue` of doubles, where `%0.16g` and the shortest string that reads back as the
   same value differ, or where the form changes: `0.1 + 0.2` (by the table 0.3; shortest
   0.30000000000000004), `Double(1) / 3` (16 threes by the table), `Double(2) / 3`, `Double.pi`,
@@ -686,19 +591,15 @@ value. These expectations are derived from the format, not stated on the page.
   exponent), `1e15` and `1e16` (by the table the second in exponent form), `1e21`,
   `123456789.125`, `Double.greatestFiniteMagnitude`, `Double.leastNonzeroMagnitude`,
   `5e-324`.
-  Answer (`s3_stringValue_double_*`): by the table in every case.
 - S4. `stringValue` of `NSNumber(value: Double.nan)`, `NSNumber(value: Double.infinity)`,
   `NSNumber(value: -Double.infinity)`. Open: the lower-case words of the C format, capitalized
   forms, or others.
-  Answer (`s4_stringValue_*`): `nan`, `inf`, `-inf`.
 - S5. `stringValue` of floats: `Float(0.1)` (by the `float` row 0.1; if the number is formatted
   as a `double`, the widened digits), `Float(1.5)`, `Float.pi` (seven significant digits by the
   table), `Float(1234567)`, `Float(16_777_216)` (by the table in exponent form),
   `Float.greatestFiniteMagnitude`, `Float.nan`.
-  Answer (`s5_stringValue_float_*`): by the `float` row in every case.
 - S6. Whether `description(withLocale: nil)` equals `stringValue` (D10) for one number of each
   kind: `Bool`, `Int`, `UInt64.max`, `Float(0.1)`, `Double(1234.5)`.
-  Answer (`s6_description_nil_equals_stringValue`): equal for all five.
 - S7. `description(withLocale:)` with a locale, for `NSNumber(value: Double(1234.5))`,
   `NSNumber(value: Int(1234567))`, `NSNumber(value: Double(-0.5))`, and `NSNumber(value:
   true)`, with `Locale(identifier: "en_US")`, `Locale(identifier: "fr_FR")`,
@@ -706,19 +607,12 @@ value. These expectations are derived from the format, not stated on the page.
   decimal separator is the locale's, whether digits are grouped, whether the digits are the
   locale's own, whether the integer is touched at all. Record the strings, and their Unicode
   scalar values where a string is not ASCII.
-  Answer (`s7_description_locale_*`): the `double` and the integer are written with the locale's
-  decimal separator, grouping, and digits (`1,234.5` and `1,234,567` for `en_US`; U+202F between
-  groups for `fr_FR`; Arabic-Indic digits and separators for `ar_EG`, whose negative number
-  starts with U+061C before the minus sign); the Boolean number is `1` in every locale. What a
-  locale does to a value printed with an exponent is N19.
 - S8. Whether an `NSLocale` object (`NSLocale(localeIdentifier: "fr_FR")`) gives the same string
   as the `Locale` of the same identifier for `NSNumber(value: Double(1234.5))`.
-  Answer (`s8_description_nslocale_fr_FR`): the same string.
 - S9. `description`, `debugDescription`, `String(describing: n)`, and the interpolation
   `"\(n)"` against `stringValue`, for `NSNumber(value: Int(42))`, `NSNumber(value:
   Double(0.1) + 0.2)`, `NSNumber(value: true)`, `NSNumber(value: Float(0.1))`. [ODesc] says
   only that `description` describes the object. Record each string.
-  Answer (`s9_description_forms_*`): all four equal `stringValue`.
 
 ### C: comparison, equality, hash
 
@@ -726,79 +620,52 @@ Record `compare` in both directions for every pair, as the strings of "Means of 
 
 - C1. Within one kind: `Int` 1 and 2, 2 and 2, -1 and 1; `Double` 1.5 and 2.5; `UInt64.max` and
   `UInt64.max - 1`; `Int64.min` and `Int64.max`; `Bool` `false` and `true`, `true` and `true`.
-  Answer (`c1_compare_*`): by value in every pair.
 - C2. Integer against floating (D12): `Int(1)` and `Double(1.5)`, `Int(2)` and `Double(1.5)`,
   `Int(1)` and `Double(1.0)`, `Int(-1)` and `Double(-0.5)`.
-  Answer (`c2_compare_int_vs_double`): by value, as D12 says.
 - C3. Integer against floating where the conversion of D12 loses the difference:
   `Int64(9_007_199_254_740_993)` against `Double(9_007_199_254_740_992)`. Open: `.orderedSame`
   (the integer converted to `double` first, as D12 says) or `.orderedDescending` (compared
   exactly). Also `Int64.max` against `Double(9_223_372_036_854_775_807)` (which is 2^63 as a
   `double`), and `UInt64.max` against `Double(18_446_744_073_709_551_615)`.
-  Answer (`c3_compare_*`): `.orderedSame` in all three: the integer is converted to `double`
-  first. ([CFN] compares such a pair exactly; the simulator decides.)
 - C4. Signed against unsigned: `Int64(-1)` against `UInt64.max`. Open: `.orderedSame` (C
   converts the signed operand to unsigned), or `.orderedAscending` (compared by value). Also
   `Int(-1)` against `UInt(1)`, `Int64.max` against `UInt64(Int64.max) + 1`, `Int8(-1)` against
   `UInt8(255)`, `Int32(-1)` against `UInt32.max`.
-  Answer (`c4_compare_*`): `.orderedAscending` for every pair: two integers are compared by
-  value, against the conversion rules of C that D12 names.
 - C5. `Float` against `Double`: `Float(0.1)` against `Double(0.1)` (the widened float is the
   greater; equal if both are narrowed), `Float(0.5)` against `Double(0.5)`,
   `Float(16_777_216)` against `Int32(16_777_217)`.
-  Answer (`c5_compare_*`): as doubles: the widened float is the greater, 0.5 equals 0.5, and the
-  float 2^24 is below the integer 2^24 + 1.
 - C6. `Bool` against the other kinds: `true` against `Int(1)`, `Int(2)`, `Double(1.0)`,
   `Double(0.5)`; `false` against `Int(0)`, `Double(-0.0)`.
-  Answer (`c6_compare_bool_*`): `true` is 1 and `false` is 0 in every pair.
 - C7. Zeros and infinities: `Double(0.0)` against `Double(-0.0)`; `Double.infinity` against
   `Double.greatestFiniteMagnitude`, against `Int64.max`, and against itself;
   `-Double.infinity` against `Int64.min`.
-  Answer (`c7_compare_*`): the two zeros are the same; infinity is above every finite number and
-  the same as itself; minus infinity is below `Int64.min`.
 - C8. NaN: `NSNumber(value: Double.nan)` against `Double(1.0)`, `Int(1)`, `Double.infinity`,
   against a second number created from `Double.nan`, and against itself (the same object). In C
   every ordered comparison with a NaN is false, which fits none of the three results. Record
   each in both directions.
-  Answer (`c8_compare_nan_*`): a NaN is `.orderedAscending` against 1.0, 1, and infinity, each of
-  which is `.orderedDescending` against it, and `.orderedSame` against another NaN and against
-  itself. A NaN against a negative number is N17.
 - C9. `isEqual(to:)` (the `NSNumber` one) for every pair of C2 to C8, to be read against D13:
   it must be `true` exactly where `compare` gave `.orderedSame`, and for the same object. The
   NaN compared with itself, as the same object, separates the two halves of D13.
-  Answer (`c9_isEqual_to_*`): `true` exactly where `compare` gave `.orderedSame`, two NaNs
-  included.
 - C10. `isEqual(_:)` (the root protocol's, argument `Any?`) of `NSNumber(value: Int(1))` with:
   `nil`; `NSNumber(value: Int(1))`; `NSNumber(value: Double(1.0))`; `NSNumber(value: true)`;
   `NSNumber(value: Int(2))`; the string `"1"`; the Swift `Int` 1 passed as `Any`; an `NSValue`
   created with `init(bytes:objCType:)` from an `Int` 1 and the number's own `objCType`. D14
   gives `false` for `nil` and nothing else.
-  Answer (`c10_isEqual_root_*`): `false` for `nil`, the number 2, the string, and the `NSValue`
-  of the same type and bytes; `true` for the numbers of value 1 of every kind and for the Swift
-  `Int` 1.
 - C11. The operator `==` between two `NSNumber` constants, and `!=`, for the pairs `Int(1)` and
   `Double(1.0)`, `Int(1)` and `Int(2)`, `true` and `Int(1)`, `Float(0.1)` and `Double(0.1)`, a
   NaN and itself; whether `==` agrees with `isEqual(_:)` in each.
-  Answer (`c11_equality_operator_*`): `==` agrees with `isEqual(_:)` in every pair, and a NaN
-  equals itself.
 - C12. `hash` of numbers that are equal: record whether `hash` is the same for
   `NSNumber(value: Int(1))`, `NSNumber(value: Int8(1))`, `NSNumber(value: UInt64(1))`,
   `NSNumber(value: Double(1.0))`, `NSNumber(value: Float(1.0))`, `NSNumber(value: true)`. D14
   requires it for those that C10 found equal.
-  Answer (`c12_hash_equal_numbers_one`): the same for all six.
 - C13. The value of `hash`, as a string: for `Int` 0, 1, 2, 42, -1, `Int.max`; for `Double`
   0.5, 1.5, -0.0, a NaN; for `Bool` `false` and `true`. Open: the integer value itself, a mix
   of its bits, the bits of the `double`. Also whether `hashValue` (of `Hashable`) equals
   `hash`.
-  Answer (`c13_hash*`): the hash [CFN] gives: the magnitude times 2654435761 for an integer value
-  (0, 2654435761, 5308871522, 111486301962; 2654435761 for -1; 2^63 for `Int.max`, whose `double`
-  is 2^63), that of the nearest integer plus the rest scaled by 2^64 for a fraction, and 0 for
-  -0.0 and for a NaN; `false` is 0 and `true` 2654435761; `hashValue` equals `hash`.
 - C14. In a `Set<NSNumber>`: the count after inserting `NSNumber(value: Int(1))`,
   `NSNumber(value: Double(1.0))`, `NSNumber(value: true)`, `NSNumber(value: Int(2))`; and
   whether a `[NSNumber: String]` dictionary filled under the key `NSNumber(value: Int(7))`
   answers for the key `NSNumber(value: Double(7.0))`.
-  Answer (`c14_*`): the set holds 2 members, and the dictionary answers.
 
 ### B: bridging, and the initializers of Int, Double, Bool
 
@@ -806,68 +673,49 @@ Record `compare` in both directions for every pair, as the strings of "Means of 
   record of `i as NSNumber`, `d as NSNumber`, `b as NSNumber`: `objCType`, `stringValue`, and
   `isEqual(to:)` against `NSNumber(value:)` of the same variable. Boundaries: `Int.min`,
   `Double.nan` (`doubleValue.isNaN`), `-0.0` (the sign of `doubleValue`), `false`.
-  Answer (`b1_cast_to_nsnumber_*`): the number `NSNumber(value:)` makes, in every case.
 - B2. `as? Int` (D28, D30): of numbers created from `Int(42)`, `Int8(-5)`, `UInt64(42)`,
   `UInt64.max` (does not fit), `UInt64(Int64.max)`, `Double(42.0)` (open: 42, or `nil` because
   the number is floating), `Double(42.5)`, `Double(1e30)`, `Double.nan`, `Double.infinity`,
   `Double(-0.0)`, `Float(3.0)`, `true` and `false` (open: 1 and 0, or `nil`). Record the value
   or the string `nil`.
-  Answer (`b2_as_int_from_*`): the value where it is an integer `Int` holds, whatever the kind
-  (42 for the `double` 42.0, 0 for -0.0, 3 for the `float`, 1 and 0 for the Boolean numbers), and
-  `nil` for `UInt64.max`, 42.5, 1e30, a NaN, and infinity.
 - B3. `as? Double` (D28, D30, D31): of numbers created from `Double(1.5)`, `Int(42)`,
   `Int64(9_007_199_254_740_993)` (not exact as a `double`: `nil` by D30),
   `Int64(9_007_199_254_740_992)`, `UInt64.max` (`nil` by D30), `UInt64(1) << 63`,
   `Int64.min`, `Float(0.1)` (open: the widened value, or `nil`), `Double.nan` (D31: a NaN, not
   `nil`), `Float.nan`, `Double.infinity`, `true`. Record `String(value)` or `nil`.
-  Answer (`b3_as_double_from_*`): as D30 and D31: `nil` for 2^53 + 1 and `UInt64.max`, the
-  widened value for the `float`, a NaN for both NaNs, infinity, and 1.0 for `true`.
 - B4. `as? Bool` (D30): of numbers created from `true`, `false`, `Int(1)`, `Int(0)`, `Int(2)`,
   `Int(-1)`, `Double(1.0)`, `Double(0.0)`, `Double(-0.0)`, `Double(0.5)`, `Double.nan`,
   `UInt8(1)`, `Float(1.0)`. By D30 as [Ovl] writes it: the value for those equal to 0 or 1,
   `nil` for the others. Open besides: `true` for every nonzero value.
-  Answer (`b4_as_bool_from_*`): as D30: the value for a number equal to 0 or 1 of any kind, and
-  `nil` for the others.
 - B5. `is`: `n is Int`, `n is Double`, `n is Bool` for one input of B2, B3, and B4 each where
   the cast succeeds and one where it fails; D28 says `is` answers as `as?` does.
-  Answer (`b5_is_*`): `is` answers as `as?` does.
 - B6. `init(exactly:)` of each of the three types, with the same inputs as B2, B3, and B4;
   whether each result equals the conditional cast's. D31 predicts one difference: for a NaN,
   `Double(exactly:)` (open: `nil`, since a NaN equals nothing, or a NaN) against `as? Double`.
-  Answer (`b6_exactly_*`): equal to the conditional cast for every input but a NaN, where
-  `Double(exactly:)` is `nil`.
 - B7. `init(truncating:)` (D29): `Int(truncating:)` against `intValue`, `Double(truncating:)`
   against `doubleValue`, `Bool(truncating:)` against `boolValue`, for numbers created from
   `Int(42)`, `Double(3.99)`, `Double(-3.99)`, `UInt64.max`, `Double(1e30)`, `Double(0.5)`,
   `Int(256)`, `Float(0.1)`, `true`.
-  Answer (`b7_truncating_*`): equal to the accessor for every input.
 - B8. The deprecated `init(_:)` (D29): `Int(n)`, `Double(n)`, `Bool(n)` for numbers created
   from `Double(3.99)`, `UInt64.max`, `Int(2)`, against `init(truncating:)` of the same number.
-  Answer (`b8_unlabelled_init_*`): equal to `init(truncating:)` for every input.
 - B9. The dynamic forms: for `i: Int = 42`, `d: Double = 1.5`, `b: Bool = true`, whether
   `(i as Any) as? NSNumber`, `(d as Any) as? NSNumber`, `(b as Any) as? NSNumber`, and
   `(i as AnyObject) as? NSNumber` are non-nil, and their `objCType` and `stringValue`; and for
   `n = NSNumber(value: Int(42))`, `(n as Any) as? Int`, `(n as Any) as? Double`,
   `(n as Any) as? Bool`, `(n as Any) as? String` (`nil` expected: no bridge between a number
   and a string).
-  Answer (`b9_dynamic_*`): all four are numbers of the type and string `NSNumber(value:)` gives;
-  the number 42 comes back as the `Int` 42 and the `Double` 42.0, and as `nil` for `Bool` and
-  `String`.
 - B10. The round trip keeps the value and loses the type (D28): `(Int8(5) as NSNumber) as?
   Int`, `(UInt64(5) as NSNumber) as? Int`, `(Float(2.5) as NSNumber) as? Double`,
   `(Int(1) as NSNumber) as? Bool`, `(true as NSNumber) as? Int` with `true` held in a `Bool`
   variable, `(Double(1.0) as NSNumber) as? Int`.
-  Answer (`b10_round_trip_*`): 5, 5, 2.5, `true`, 1, 1.
 - B11. An optional operand: for `o: NSNumber? = nil` and for `o = NSNumber(value: Int(3))`,
   `o as? Int`; for `oi: Int? = 3`, whether `oi as NSNumber?` builds and what it holds.
-  Answer (`b11_optional_*`): `nil` and 3; `oi as NSNumber?` builds and holds 3.
 
 - B12. `init(truncating:)`, each type on values it holds (D29): `Int(truncating:)` of numbers
   created from `Int(42)`, `Int64(-7)`, `UInt8(200)`; `Double(truncating:)` of numbers created
   from `Double(1.5)`, `Int(42)`, `Float(2.5)`; `Bool(truncating:)` of numbers created from
   `true`, `false`, `Int(1)`, `Int(0)`. Record the value and whether it equals the accessor
   (`intValue`, `doubleValue`, `boolValue`) of the same number. The three types are three cases.
-  Answer (`b12_truncating_*_held`): the value, equal to the accessor, for every input.
 - B13. `init(truncating:)` at the edges, each type a case of its own. `Int(truncating:)` of
   numbers created from `UInt64.max`, `Double(1e30)`, `Double(-3.99)`, `Double.nan`
   (open as in A4, A5, A7; record as strings). `Double(truncating:)` of numbers created from
@@ -875,8 +723,6 @@ Record `compare` in both directions for every pair, as the strings of "Means of 
   A10; record `String(value)`). `Bool(truncating:)` of numbers created from `Double(0.5)`,
   `Int(256)`, `Int64(1) << 32`, `Double(-0.0)`, `Double.nan` (open as in A5 and A6). For each,
   also whether it equals the accessor of the same number.
-  Answer (`b13_truncating_*_edges`): equal to the accessor for every input (the values of A4, A5,
-  A7, A9, A10, A6).
 - B14. `init(truncating:)` together with the other ways to and from a number, each type a case
   of its own: for `i: Int = 42`, `Int(truncating: i as NSNumber)`; for `n: NSNumber = 5.5` (the
   literal form), `Int(truncating: n)`, `Double(truncating: n)`, `Bool(truncating: n)`; for a
@@ -887,23 +733,17 @@ Record `compare` in both directions for every pair, as the strings of "Means of 
   `Int(exactly: n)` (a value beside two `nil`, by D29 and D30); the same for `Bool` with a
   number created from `Int(2)`, and for `Double` with one created from
   `Int64(9_007_199_254_740_993)`.
-  Answer (`b14_truncating_*_with_other_ways`): as expected: 42; 5, 5.5, `true`; the rebuilt
-  number is not equal for 3.99 and equal for 42.0; a value beside two `nil` for each type.
 - B15. The deprecated `init(_:)` on values each type holds (D29): `Int(n)`, `Double(n)`,
   `Bool(n)` with the inputs of B12, type by type. Record the value and whether it equals
   `init(truncating:)` of the same number. Each use builds with a deprecation warning (K6).
-  Answer (`b15_unlabelled_init_*_held`): equal to `init(truncating:)` for every input.
 - B16. The deprecated `init(_:)` at the edges, with the inputs of B13, type by type. The result
   is not optional (K6). Open: the truncating value, as D29 has it from [Ovl], or another value;
   the one example of [SE170] that shows `nil` cannot hold for a result that is not optional.
   Record as in B13, and whether each equals `init(truncating:)` of the same number.
-  Answer (`b16_unlabelled_init_*_edges`): the truncating value for every input.
 - B17. The deprecated `init(_:)` together with the other ways, type by type: `Int(i as
   NSNumber)` for `i: Int = 42`; `Int(n)`, `Double(n)`, `Bool(n)` for `n: NSNumber = 5.5`;
   and, for the three numbers of B14 whose conditional cast fails, `Int(n)` beside `n as? Int`,
   `Bool(n)` beside `n as? Bool`, `Double(n)` beside `n as? Double`.
-  Answer (`b17_unlabelled_init_*_with_other_ways`): the truncating value beside a `nil` cast for
-  each type.
 
 ### V: raw values
 
@@ -911,22 +751,16 @@ Record `compare` in both directions for every pair, as the strings of "Means of 
   -123456 with `"i"`, from an `Int64.min` with `"q"`, from a `Double` 1.5 with `"d"`, from a
   `UInt8` 200 with `"C"`; read back with `getValue(_:size:)` into a variable of the same type,
   and `String(cString: objCType)` (D19: the encoding given).
-  Answer (`v1_raw_round_trip_*`): each value reads back, and `objCType` is the encoding given.
 - V2. A structure: two `Int32` fields 7 and -9 with the encoding `"{P=ii}"`, and an `Int32` 7
   followed by a `Double` 2.5 (16 bytes with padding in Swift's layout of that struct) with
   `"{Q=id}"`; read back the fields, and `objCType`. Open: whether `objCType` returns the
   string given, character for character.
-  Answer (`v2_raw_struct_*`): the fields read back, and `objCType` returns the string given,
-  character for character.
 - V3. The value is a copy (D15, D16): change the source variable after creating the value, then
   read with `getValue(_:size:)`; the original bytes are expected.
-  Answer (`v3_raw_copy_independent_int32`): the original bytes.
 - V4. `init(_:withObjCType:)` against `init(bytes:objCType:)` with the same `Int32` and `"i"`
   (D17): `isEqual(to:)` between the two, and the same bytes and `objCType` from each.
-  Answer (`v4_withObjCType_matches_bytes_int32`): equal, with the same bytes and encoding.
 - V5. `getValue(_:)` (deprecated from 27.3) against `getValue(_:size:)` for the value of V2:
   the same bytes.
-  Answer (`v5_getValue_deprecated_matches_size_struct`): the same bytes.
 - V6. `getValue(_:size:)` with a size that is not the stored size, for a value holding an
   `Int64` 0x0102030405060708 with `"q"`: size 4 into an 8-byte buffer pre-filled with 0xFF
   bytes, and size 16 into a 16-byte buffer pre-filled with 0xFF. Open: the first `size` bytes
@@ -942,29 +776,20 @@ Record `compare` in both directions for every pair, as the strings of "Means of 
   other bytes (`false`); two encodings that are equal strings held in different memory;
   `"{P=ii}"` against `"{R=ii}"` with the same bytes (open: whether the tag is part of the
   type); the value compared with itself.
-  Answer (`v7_raw_isEqual_*`): `true` for the same bytes and encoding, in the same or in other
-  memory, and for the value itself; `false` for `"i"` against `"I"`, for other bytes, and for
-  another tag: the encodings are compared as strings.
 - V8. `isEqual(_:)`, `==`, and `hash` of two values that V7 found equal and of two it found
   different: D14 requires equal hashes for the equal pair. Also `isEqual(_:)` with `nil` and
   with a string.
-  Answer (`v8_raw_root_equality_*`): `isEqual(_:)` and `==` agree with V7, the equal pair has one
-  hash, and `nil` and a string are not equal. The value of the hash is N20.
 - V9. A number as a value: for `NSNumber(value: Int32(7))`, `getValue(_:size:)` with the size
   of the Swift type passed to `init(value:)` (`MemoryLayout<Int32>.size`, a fixed input that
   does not depend on the answer; record the bytes and the `objCType` code), and for
   `NSNumber(value: Double(2.5))` the same. Open: whether the bytes are those of the type
   `objCType` names.
-  Answer (`v9_number_getValue_*`): the bytes of the type `objCType` names.
 - V10. A value against a number: `v` created with `init(bytes:objCType:)` from an `Int32` 7
   with `"i"`, and `n = NSNumber(value: Int32(7))`. Record `v is NSNumber`, `v.isEqual(to: n)`
   (the `NSValue` one), `n.isEqual(to: v)` (the `NSValue` one, K7), `v.isEqual(n)`,
   `n.isEqual(v)`, `v == n`, and whether the hashes are equal. Open: the cluster returns a
   number for a numeric encoding (D16 allows another object), or a plain value that is, or is
   not, equal to the number.
-  Answer (`v10_raw_value_vs_number_int32`): a plain value that is no number. Both `isEqual(to:)`
-  of `NSValue` are `true` (the same type `i` and the same bytes), `v.isEqual(n)` and `v == n` are
-  `true`, `n.isEqual(v)` is `false` (a number equals only a number), and the hashes differ.
 - V11. `value(of:)` (D24): for a value created from an `Int32` 7 with `"i"`:
   `value(of: Int32.self)` (expected 7), `value(of: UInt32.self)` (same size, another type:
   open 7 or `nil`), `value(of: Int64.self)` and `value(of: Int8.self)` (another size: open
@@ -972,28 +797,20 @@ Record `compare` in both directions for every pair, as the strings of "Means of 
   two `Int32`. For `NSNumber(value: Int(5))`: `value(of: Int.self)`, `value(of: Double.self)`,
   `value(of: Int32.self)`. May end the process when the size differs; the same-size cases and
   the other-size cases are separate.
-  Answer (`v11_value_of_*`): the item for a type of the stored size, whatever the encoding says
-  (7 as `UInt32`, the bits of 7 as `Float`, the bits of 5 as `Double` for the number); `nil` for
-  a type of another size, without ending the process; the fields of the structure.
 - V12. `copy()` of a value and of a number: whether the result is the same object (`===`,
   D15: immutable), and `isEqual(_:)` with the original.
-  Answer (`v12_copy_*`): the same object in both.
 - V13. `description` and `debugDescription` of a value created from an `Int32` 7 with `"i"`,
   and of the structure of V2. Record the strings (neither holds an address by construction;
   if a string turns out to hold one, the item is "Not probed").
-  Answer (`v13_description_raw_*`): `{length = 4, bytes = 0x07000000}` and `{length = 8, bytes =
-  0x07000000f7ffffff}`, the same from `debugDescription`. A longer item is N20.
 
 - V14. `init(_:withObjCType:)` alone, on scalars (D17): a value created with it from an `Int32`
   -123456 with `"i"`, from an `Int64.min` with `"q"`, from a `Double` 1.5 with `"d"`, from a
   `UInt8` 200 with `"C"`; read back with `getValue(_:size:)` into a variable of the same type,
   and `String(cString: objCType)`. D17 expects what V1 finds for the other initializer.
-  Answer (`v14_withObjCType_round_trip_*`): as V1.
 - V15. `init(_:withObjCType:)` at the edges: the two structures of V2 (`"{P=ii}"`, and
   `"{Q=id}"` with its padding), read back field by field, with `objCType`; a one-byte value
   (an `Int8` -1 with `"c"`); and the copy of V3 (change the source variable after creating the
   value, then read).
-  Answer (`v15_withObjCType_*`): as V2 and V3; the one byte reads back with `c`.
 - V16. `init(_:withObjCType:)` together with the other members: created from the address of a
   variable that holds a pointer `p`, with `"^v"`: whether `pointerValue` equals `p` and whether
   it is `isEqual(to:)` `NSValue(pointer: p)` (D20); created from an `NSRange` with the
@@ -1001,11 +818,8 @@ Record `compare` in both directions for every pair, as the strings of "Means of 
   `init(range:)`; created from an `Int32` 7 with `"i"`: `value(of: Int32.self)`, `isEqual(to:)`
   and equality of `hash` with the value `init(bytes:objCType:)` makes of the same variable, and
   the questions of V10 against `NSNumber(value: Int32(7))`.
-  Answer (`v16_withObjCType_*`): equal to the value of `init(pointer:)`, of `init(range:)`, and
-  of `init(bytes:objCType:)` with one hash, and against the number as V10.
 - V17. `getValue(_:)` alone, on scalars (D18): the four values of V1, each read with
   `getValue(_:)` into a variable of exactly the stored type; record the value read.
-  Answer (`v17_getValue_round_trip_*`): each value reads back.
 - V18. `getValue(_:)` at the edges: a one-byte value (a `UInt8` 200 with `"C"`, an `Int8` -1
   with `"c"`); the 16-byte structure `"{Q=id}"` of V2, all 16 bytes recorded after the buffer
   was pre-filled with 0xFF (open: whether the four padding bytes are copied from the source,
@@ -1013,78 +827,57 @@ Record `compare` in both directions for every pair, as the strings of "Means of 
   memory the probe zeroed first); a value from an `Int32` 0x01020304 with `"i"` read into an
   8-byte buffer pre-filled with 0xFF (D18 asks only that the buffer be large enough; open:
   whether the four bytes beyond the value stay 0xFF).
-  Answer (`v18_getValue_*`): the one byte reads back; all 16 bytes of the structure are copied,
-  the padding as the source held it; the four bytes beyond the `Int32` stay 0xFF.
 - V19. `getValue(_:)` on values the other initializers made: a range value `{4, 10}` read into
   an `NSRange`; a value of `init(pointer:)` read into a pointer variable (equality with the
   pointer, never the address); a value of `init(nonretainedObject:)` read into a pointer-sized
   variable, compared with `Unmanaged.passUnretained(object).toOpaque()`; a number created from
   `Double(2.5)` read into a `Double`; and, for each, whether `getValue(_:size:)` with the
   stored size gives the same bytes.
-  Answer (`v19_getValue_*`): each item reads back, the same bytes as `getValue(_:size:)` gives.
 
 ### P: pointers, objects, ranges
 
 - P1. `init(pointer:)` with the address of memory the probe allocated and keeps alive:
   `pointerValue` equals that pointer (record the equality, never the address), and
   `String(cString: objCType)` (D20: `^v`).
-  Answer (`p1_pointer_round_trip`): the same pointer, and `^v`.
 - P2. `init(pointer: nil)`: `pointerValue` is `nil`; `objCType`; and `isEqual(to:)` between two
   such values.
-  Answer (`p2_pointer_nil`): `nil`, `^v`, and the two are equal.
 - P3. Two values created from the same pointer: `isEqual(to:)`, `==`, equal hashes; two values
   from different pointers: not equal.
-  Answer (`p3_pointer_equality`): equal with one hash for the same pointer, not equal for
-  different ones.
 - P4. A pointer value against a raw value of the same bytes: `init(pointer: p)` against
   `init(bytes:objCType:)` given the address of a variable holding `p` and `"^v"` (D20 says they
   are equivalent): `isEqual(to:)`, and `pointerValue` of the second equals `p`.
-  Answer (`p4_pointer_vs_raw_bytes`): equal, and the pointer comes back.
 - P5. `init(nonretainedObject:)` with an instance of a class the probe declares (a subclass of
   `NSObject`), kept alive by the probe: `nonretainedObjectValue` cast to that class is the
   same object (`===`); `String(cString: objCType)` (D21 gives the encoding of `void *`; open:
   `^v` or `@`).
-  Answer (`p5_nonretained_*`): the same object, also from a copy of the value; `^v`.
 - P6. `init(nonretainedObject: nil)`: whether `nonretainedObjectValue` is `nil`.
-  Answer (`p6_nonretained_nil`): `nil`.
 - P7. Two values from the same object, and from two objects: `isEqual(to:)`; and a value from
   an object against `init(pointer:)` with `Unmanaged.passUnretained(object).toOpaque()`
   (D20 and D21 give both the same encoding and the same bits): `isEqual(to:)`.
-  Answer (`p7_nonretained_equality`): equal for one object, not for two, and equal to the pointer
-  value of the same address.
 - P8. `init(range:)` and `rangeValue` (D22): `NSRange(location: 4, length: 10)` gives back
   location 4 and length 10. Boundaries: location 0 and length 0; location `NSNotFound` and
   length 0; location `Int.max` and length `Int.max`.
-  Answer (`p8_range_round_trip_*`): every range comes back.
 - P9. `String(cString: objCType)` of a range value. Open: `{_NSRange=QQ}` (the structure's tag
   and two `unsigned long long` codes, by D25), the same with `L` codes, or the tag without the
   underscore.
-  Answer (`p9_range_objCType`): `{_NSRange=QQ}`.
 - P10. A range value as raw bytes: `getValue(_:size:)` with the size of `NSRange` gives the two
   words; a value created with `init(bytes:objCType:)` from an `NSRange` and the `objCType`
   pointer of a living range value is `isEqual(to:)` the one from `init(range:)` and gives the
   same `rangeValue` (D22, [Val]); `value(of: NSRange.self)` gives the range.
-  Answer (`p10_range_*`): 16 bytes that are the two words; the value made from the bytes is
-  equal; `value(of:)` gives the range.
 - P11. Equality of range values: equal ranges are equal with equal hashes; `{4, 10}` against
   `{4, 11}` is not; a range value against a pointer value is not.
-  Answer (`p11_range_equality`): equal ranges are equal with one hash; another length and a
-  pointer value are not equal.
 - P12. `description` of the range value `{4, 10}`.
-  Answer (`p12_range_description`): `NSRange: {4, 10}`.
 
 ### X: together
 
 - X1. A number as a format argument (`CVarArg`): `String(format: "%@", NSNumber(value:
   Int(42)))`, the same with `NSNumber(value: Double(0.1) + 0.2)` and with `NSNumber(value:
   true)`, against `stringValue` of each.
-  Answer (`x1_format_object_*`): the `stringValue` of each.
 - X2. Sorting with `compare`: the array of numbers created from `Double(2.5)`, `Int(1)`,
   `true`, `UInt64(3)`, `Float(-1.5)`, `Int(0)`, sorted with `sorted { $0.compare($1) ==
   .orderedAscending }`; record the `stringValue` of each in order. `Int(1)` and `true` compare
   as equal (C6), and both print as `1`, so the golden shows the order of the other four inputs
   around that tie but not which of the two tied numbers comes first.
-  Answer (`x2_sort_by_compare`): -1.5, 0, 1, 1, 2.5, 3.
 - X3. A number inside `AnyHashable` (D33): whether `AnyHashable(NSNumber(value: Int(1))) ==
   AnyHashable(Int(1))`, the same against `AnyHashable(Int64(1))`, `AnyHashable(Double(1.0))`,
   `AnyHashable(true)`, `AnyHashable(UInt8(1))`; for `NSNumber(value: true)` against
@@ -1092,23 +885,17 @@ Record `compare` in both directions for every pair, as the strings of "Means of 
   `AnyHashable(Double(1.5))` and `AnyHashable(Float(1.5))`; and whether a `[AnyHashable:
   String]` dictionary filled under the key `Int(7)` answers for the key `NSNumber(value:
   Int(7))` and the reverse.
-  Answer (`x3_anyhashable_*`): as D33: the number 1 equals the `Int`, `Int64`, `Double`, and
-  `UInt8` and not the `Bool`; the Boolean number equals `true` and not the `Int` 1; 1.5 equals
-  the `Double` and the `Float`; the dictionary answers both ways.
 - X4. The accessors after a cast: `(Double(3.99) as NSNumber).intValue`, `(Int(300) as
   NSNumber).int8Value`, `(true as NSNumber).stringValue` with the operand a `Bool` variable,
   each against the same accessor of `NSNumber(value:)` (D27).
-  Answer (`x4_accessors_after_cast`): the same as from `NSNumber(value:)`.
 - X5. A number through `NSValue`'s interface: for `n = NSNumber(value: Int(5))` held in a
   constant of type `NSValue`, `String(cString: objCType)` against the number's own, and
   `isEqual(to:)` with a second number of the same value created as a `Double`
   (through the `NSValue` method, which D23 says compares type and contents, while D13 compares
   values).
-  Answer (`x5_number_as_nsvalue`): `q` both ways, and not equal through the method of `NSValue`.
 - X6. Numbers of one value and different kinds as dictionary keys and in equality with the
   literal forms: `(5 as NSNumber) == NSNumber(value: Int(5))` with the literal form,
   `(5.0 as NSNumber) == (5 as NSNumber)`, `(true as NSNumber) == (1 as NSNumber)`.
-  Answer (`x6_literal_forms_equality`): all `true`.
 
 ## Boundaries and interactions of each symbol
 
@@ -1152,13 +939,10 @@ R62).
   Nothing else can be recorded from it.
 - N2. `pointerValue` and `nonretainedObjectValue` of a value that does not hold an item of
   pointer size (a range value, a value from an `Int32` with `"i"`), and of a number: D20 and
-  D21 call the result undefined. Nashi takes the size of a pointer as the precondition the two
-  pages state: it reads an item of that size, whatever its encoding, and ends the process on
-  any other. Inputs that would settle it: `pointerValue` of a number created from an `Int`.
+  D21 call the result undefined.
 - N3. `rangeValue` of a value that was not created from a range (a number, a pointer value, a
   16-byte structure with another encoding): the pages do not say, and the first two would read
-  more bytes than the value holds. Nashi reads an item of the size of a range, whatever its
-  encoding, and ends the process on any other size.
+  more bytes than the value holds.
 - N4. Whether `init(nonretainedObject:)` really does not retain: it would be seen by a `weak`
   reference to an object whose only other reference is dropped while the value lives. When the
   object is released depends on autorelease pools the probe does not control, so the answer is
@@ -1167,21 +951,17 @@ R62).
   passed as `Any`): the value would be boxed in a temporary object that nothing keeps alive.
 - N6. `init(bytes:objCType:)` and `init(_:withObjCType:)` with an encoding that is not one: an
   empty string, an unknown code, an unterminated structure, a C string (`*`), a bit field, a
-  variable-length type. D16 and [Val] make a valid, constant-length encoding a precondition;
-  Nashi ends the process in the initializer when the string is not one type made of the codes
-  of [Enc] with a constant length (`v`, a bit field, a structure named without its fields, and
-  a code [Enc] does not list, `D` among them, have none).
+  variable-length type. D16 and [Val] make a valid, constant-length encoding a precondition.
 - N7. Whether the value copies the encoding string or keeps the caller's pointer: it would be
   seen by reading `objCType` after the memory of the string given has been overwritten, which
-  reads freed or changed memory if the pointer was kept. Nashi copies the string, which
-  assumes the least of the caller.
+  reads freed or changed memory if the pointer was kept.
 - N8. `getValue` into a buffer smaller than the value: D18 makes the size a precondition.
   (`getValue(_:size:)` with a size other than the stored size was probed and ended the process:
   see "Ended the process".)
 - N9. `description(withLocale:)` with an object that holds no locale information (a string, a
   number, a dictionary): D11 names the parameter as locale information; inputs that would
   settle it are `"fr_FR" as NSString` and a `[String: Any]` dictionary with a decimal-separator
-  key. Nashi reads a `Locale` and an `NSLocale` and treats every other object as `nil`.
+  key.
 - N10. The initializers of `NSValue` called on `NSNumber` (`NSNumber(bytes:objCType:)`,
   `NSNumber(pointer:)`, `NSNumber(range:)`), and `NSValue()` and `NSNumber()`: the pages say
   nothing of them (see "Decisions taken from the pages"). Nashi's declarations do not let Swift
@@ -1200,50 +980,6 @@ R62).
 - N13. Use of one number or value from several threads (`Sendable` of `NSNumber`): the
   conformance is a compile-time fact (K9).
 - N14. The members and conformances listed under "Not in this area".
-- N16. Where `objCType` of a number created from a `UInt` or a `UInt64` changes from `q` to `Q`
-  (T2 shows 1 and `UInt64.max`), and the type of a `Float` that is a NaN or infinite. Nashi
-  follows [CFN]: an unsigned value is `Q` only above `Int64.max`, and a `Float` that is not
-  finite becomes the `double` constant for it (`d`). Inputs that would settle it: `objCType` of
-  `NSNumber(value: UInt64(Int64.max))`, of that value plus 1, and of
-  `NSNumber(value: Float.nan)`.
-- N17. `compare(_:)` of a NaN against a negative number, a negative infinity, and a negative
-  integer. C8 shows a NaN below 1.0, 1, and infinity; Nashi puts it below every number, the one
-  rule that covers what C8 shows ([CFN] puts it above the negative ones, and C3 and C7 show that
-  the simulator does not compare as [CFN] does). Inputs: a NaN against `Double(-1.0)`,
-  `-Double.infinity`, and `Int(-5)`, in both directions.
-- N18. The accessors of the unsigned types narrower than 64 bits for a floating-point value
-  that is negative or above `Int64.max`. A7 shows `int32Value` and `int8Value` as the low bits
-  of `int64Value`; Nashi takes all six narrow accessors from it. Inputs: `uint8Value`,
-  `uint16Value`, and `uint32Value` of `NSNumber(value: -3.99)` (253 if taken from `int64Value`,
-  255 if taken from `uint64Value`) and of `NSNumber(value: 1e19)`.
-- N19. `description(withLocale:)` with a locale for a number created from an `Int8` (S7 shows
-  that a Boolean number, which has the same `objCType`, is not localized), and for a
-  floating-point value that `stringValue` prints with an exponent or that is not finite. Nashi
-  writes every integer but the Boolean numbers as the locale does, gives a floating-point value
-  the fraction digits `stringValue` has, and leaves a value with an exponent, a NaN, and an
-  infinity as `stringValue` has them. Inputs: `NSNumber(value: Int8(5))`, `NSNumber(value:
-  1e20)`, `NSNumber(value: Double.nan)`, and `NSNumber(value: 1.0 / 3.0)` with `ar_EG` and
-  `de_DE`.
-- N20. The value of `hash` of an `NSValue` that is no number (V8 and P3 show only that equal
-  values have one hash, and V10 that it is not the number's), `description` of an item longer
-  than 8 bytes or of a pointer, and `hash` of numbers beyond C13. Nashi makes the hash of a
-  value of its bytes, prints every item that is no range as its length and all of its bytes,
-  and computes the hash of a number as [CFN] does. Inputs: `description` of a value of 32
-  bytes; `hash` of `NSNumber(value: 0.75)`, of `NSNumber(value: -0.25)`, and of
-  `NSNumber(value: Int32.min)`.
-- N21. `decimalValue` of a floating-point value outside what `Decimal` holds
-  (`Double.greatestFiniteMagnitude`, `Double.leastNonzeroMagnitude`): A11 shows that the
-  digits are those of `stringValue`; Nashi gives what `Decimal` reads from that string, and
-  its NaN where it reads nothing.
-- N22. `value(of:)` with a type that is not plain data (a class reference, a `String`, an
-  array) of the stored size: the bytes of an item are not a valid instance of such a type.
-  Nashi answers `nil`. And `getValue(_:size:)` of a number with a size that is not the size of
-  the type `objCType` names: Nashi ends the process as for any value ("Ended the process"
-  holds the precondition for a value that is no number).
-- N23. The bridge of the numeric types other than `Int`, `Double`, and `Bool`, beyond the
-  casts B10 holds, and the unconditional bridge of D32: written from [Ovl] for all thirteen
-  types. Inputs: `NSNumber(value: Int(300)) as? Int8`, `NSNumber(value: Double(0.1)) as?
-  Float`, `NSNumber(value: Int(-1)) as? UInt`.
 
 ## Ended the process
 
