@@ -190,38 +190,6 @@ do {
     timer.invalidate()
 }
 
-// A message scheduled while a run goes on is sent at the start of its next iteration.
-do {
-    final class Taker: NSObject {
-        var calls = 0
-        var firingsBefore = -1
-        var firings = 0
-        @objc func take(_ argument: Any?) {
-            calls += 1
-            firingsBefore = firings
-        }
-    }
-    let taker = Taker()
-    let mode = RunLoop.Mode("test.Loops.message")
-    let timer = Timer(timeInterval: 0.05, repeats: true) { _ in
-        taker.firings += 1
-        if taker.firings == 1 {
-            RunLoop.current.perform(#selector(Taker.take(_:)), target: taker, argument: nil, order: 0, modes: [mode])
-        }
-    }
-    loop.add(timer, forMode: mode)
-    loop.run(mode: mode, before: Date(timeIntervalSinceNow: 0.4))
-    check(taker.calls == 1, "a message scheduled from a timer's block is sent in the run that goes on: \(taker.calls)")
-    check(taker.firingsBefore == 1, "and at the start of the iteration that follows the firing, before the timer fires again: \(taker.firingsBefore)")
-    loop.perform(inModes: [mode]) { loop.perform(#selector(Taker.take(_:)), target: taker, argument: nil, order: 0, modes: [mode]) }
-    loop.run(mode: mode, before: Date(timeIntervalSinceNow: 0.2))
-    check(taker.calls == 2, "one scheduled from a queued block likewise: \(taker.calls)")
-    timer.invalidate()
-    loop.perform(#selector(Taker.take(_:)), target: taker, argument: nil, order: 0, modes: [mode])
-    check(!loop.run(mode: mode, before: Date(timeIntervalSinceNow: 0.05)) && taker.calls == 2, "a message alone starts no run")
-    loop.cancelPerformSelectors(withTarget: taker)
-}
-
 // Times that are no number or are infinite stop no run.
 do {
     let shared = Shared()

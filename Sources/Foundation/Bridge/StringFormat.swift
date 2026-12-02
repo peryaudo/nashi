@@ -25,12 +25,6 @@ extension String {
     /// The printf conversions that the C library formats, each from one argument.
     private static let conversionsOfC = Set("diouxXcsfFeEgGaAp".utf8)
 
-    /// The conversions the specifiers page lists under a second, capital name, which the C
-    /// library does not format.
-    private static let olderNames: [UInt8: UInt8] = [
-        UInt8(ascii: "D"): UInt8(ascii: "d"), UInt8(ascii: "U"): UInt8(ascii: "u"), UInt8(ascii: "O"): UInt8(ascii: "o"),
-    ]
-
     private static func filled(_ format: String, from arguments: [any CVarArg]) -> String {
         let bytes = Array(format.utf8)
         var result: [UInt8] = []
@@ -108,8 +102,7 @@ extension String {
             guard cursor < bytes.count else {
                 break
             }
-            // `%D`, `%U` and `%O` are `%d`, `%u` and `%o` under their older names.
-            let conversion = String.olderNames[bytes[cursor]] ?? bytes[cursor]
+            let conversion = bytes[cursor]
             cursor += 1
             func argument() -> any CVarArg {
                 if let position {

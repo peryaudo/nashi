@@ -6,9 +6,9 @@
 // an Objective-C class. A result may be discarded, as the result of every method that Swift
 // imports from Objective-C may.
 //
-// A run is one call of `pass(in:before:)`. Each iteration of it sends the messages scheduled
-// for the mode, runs the queued blocks, waits, fires the timers that are due and runs the blocks
-// again, until the limit is reached or the mode holds nothing. Nothing can signal a
+// A run is one call of `pass(in:before:)`: the messages scheduled for the mode are sent on
+// entry, and then the loop runs its queued blocks, waits, fires the timers that are due and runs
+// the blocks again, until the limit is reached or the mode holds nothing. Nothing can signal a
 // port yet (Port has no member), so no run ends because an input source was handled.
 
 import ObjectiveC
@@ -276,10 +276,8 @@ open class RunLoop: NSObject {
         let outerMode = currentModeName
         currentModeName = name
         defer { currentModeName = outerMode }
-        // A wake from before the run is for nothing the first iteration does not do anyway.
-        wakePending = false
+        sendMessages(in: name)
         while true {
-            sendMessages(in: name)
             runBlocks(in: name)
             var limitReached = false
             while true {
@@ -311,8 +309,7 @@ open class RunLoop: NSObject {
     }
 
     /// Sends the messages that are scheduled for the mode now, lowest order first. One that is
-    /// cancelled before its turn is not sent; one that is scheduled meanwhile waits for the next
-    /// iteration, which scheduling it does not bring about.
+    /// cancelled before its turn is not sent; one that is scheduled meanwhile waits for the next run.
     private func sendMessages(in name: String) {
         let scheduled = messages.filter { applies($0.modes, to: name) }.map(\.id)
         for id in scheduled {

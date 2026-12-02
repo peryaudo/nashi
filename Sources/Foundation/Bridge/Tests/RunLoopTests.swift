@@ -15,7 +15,7 @@ final class RunLoopTests: XCTestCase {
     /// The loops of two threads, waking a loop from another thread, the schedule of a repeating
     /// timer, times that are no number, and the descriptions.
     func testLoopsOfThreadsSchedulesOddTimesAndDescriptions() throws {
-        try expectChecks(38, of: try FrameworkBuild.made().program("Loops", in: loopPrograms))
+        try expectChecks(34, of: try FrameworkBuild.made().program("Loops", in: loopPrograms))
     }
 
     /// `getCFRunLoop()` is declared and unimplemented.
