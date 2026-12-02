@@ -9,15 +9,12 @@ type, `stringValue` and `description(withLocale:)`, `compare(_:)`, `isEqual(to:)
 Every statement under "Documented behavior" is an own-words summary of the cited source; nothing
 is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
 make the open answers differ and the value that tells them apart. Two statements rest on the
-oracle's first run of this area: the build diagnostics that answer K3 and the cases of "Ended the
-process"; no other statement rests on an observation.
+oracle's first run of this area: the build diagnostics that answer K3 (and with it T3) and the
+cases of "Ended the process"; no other statement rests on an observation.
 
-The area was first written as a baseline area (PROMPT_AMENDMENTS item 24; cycle 44): this memo,
-the `api-docs` entries, the probes, and their goldens. It is now implemented under
-`Sources/Foundation/Number/` for the Nashi target (PROMPT_AMENDMENTS item 31). This revision adds
-the declarations ("What Nashi declares"), records the labelled initializers as unavailable (K3),
-and states as items of their own the cases of five symbols that the first version held only as
-keys of one item (A13, B12 to B17, V14 to V19).
+This is a baseline area (PROMPT_AMENDMENTS item 24, RULEBOOK R61): `Foundation` has no target in
+`Package.swift`, so the unit is this memo, the `api-docs` entries, the probes, and their goldens,
+and nothing under `Sources/`.
 
 The pages say little. For `NSNumber` they give: one initializer per C type, one accessor per C
 type that converts "as necessary", a table of four small conversions, the `printf` format that
@@ -83,8 +80,7 @@ the simulator disagrees the simulator decides (RULEBOOK R2).
   `CustomStringConvertible`, `Equatable`, `Hashable`, `NSCoding`, `NSCopying`,
   `NSObjectProtocol`, `NSSecureCoding`.
 - 47 members of `NSNumber`: the 13 `init(value:)` [Ninit], the 13 labelled initializers
-  [Ninit2] (recorded as unavailable on every platform, K3), the three literal initializers
-  [Nlit], the 14 accessors [Nacc],
+  [Ninit2], the three literal initializers [Nlit], the 14 accessors [Nacc],
   `description(withLocale:)`, `stringValue`, `compare(_:)`, `isEqual(to:)`; and 14 conformances
   [N] lists: `CVarArg`, `CustomDebugStringConvertible`, `CustomStringConvertible`, `Equatable`,
   `ExpressibleByBooleanLiteral`, `ExpressibleByFloatLiteral`, `ExpressibleByIntegerLiteral`,
@@ -98,79 +94,6 @@ The entry of the class `NSNumber` itself is not among them: `Foundation/NumberFo
 by type only (`"membersTranscribed": false`, with that area's compile probe), and this unit
 leaves that entry as it is. Its members are the entries above; `init(coder:)` is still not
 transcribed (below).
-
-### What Nashi declares
-
-`Sources/Foundation/Number/NSValue.swift` and `NSNumber.swift` declare the two classes as Swift
-classes under their Objective-C names, `open` with `open` members as an imported Objective-C
-class is, and the nine initializers of `Int`, `Double`, and `Bool` in extensions. Every body is
-an unimplemented trap named as `api-docs` names the symbol. The conformances `CVarArg`,
-`CustomStringConvertible`, `CustomDebugStringConvertible`, `Equatable`, `Hashable`, and
-`NSObjectProtocol` come by inheritance from `NSObject`; `NSCopying` is stated on `NSValue`,
-`Sendable` (unchecked) and the three literal protocols on `NSNumber`.
-
-- **Selectors.** The Objective-C side of [N] and [V] gives the name of each member there:
-
-  | Swift | Objective-C | Carried now |
-  |---|---|---|
-  | `NSValue.init(bytes:objCType:)` | `initWithBytes:objCType:` | yes |
-  | `NSValue.init(_:withObjCType:)` | `value:withObjCType:` (class method) | no (an initializer cannot carry it) |
-  | `init(pointer:)`, `init(nonretainedObject:)`, `init(range:)` | `valueWithPointer:`, `valueWithNonretainedObject:`, `valueWithRange:` (class methods) | no (the same) |
-  | `getValue(_:)`, `getValue(_:size:)` | `getValue:`, `getValue:size:` | yes |
-  | `objCType`, `pointerValue`, `nonretainedObjectValue`, `rangeValue` | the same names | yes |
-  | `NSValue.isEqual(to:)` | `isEqualToValue:` | yes |
-  | `value(of:)` | none: the page has no Objective-C side | no |
-  | `NSNumber.init(value:)` | `initWithBool:`, `initWithChar:`, `initWithUnsignedChar:`, `initWithShort:`, `initWithUnsignedShort:`, `initWithInt:`, `initWithUnsignedInt:`, `initWithInteger:`, `initWithUnsignedInteger:`, `initWithLongLong:`, `initWithUnsignedLongLong:`, `initWithFloat:`, `initWithDouble:`, by the C type of D2 | yes |
-  | `boolValue`, `floatValue`, `doubleValue`, `stringValue` | the same names | yes |
-  | `int8Value`, `uint8Value` | `charValue`, `unsignedCharValue` | yes |
-  | `int16Value`, `uint16Value` | `shortValue`, `unsignedShortValue` | yes |
-  | `int32Value`, `uint32Value` | `intValue`, `unsignedIntValue` | yes |
-  | `intValue`, `uintValue` | `integerValue`, `unsignedIntegerValue` | yes |
-  | `int64Value`, `uint64Value` | `longLongValue`, `unsignedLongLongValue` | yes |
-  | `decimalValue` | `decimalValue` | no (`Decimal` is a Swift structure here) |
-  | `description(withLocale:)` | `descriptionWithLocale:` | yes |
-  | `compare(_:)` | `compare:` | no (`ComparisonResult` is a Swift enumeration here) |
-  | `NSNumber.isEqual(to:)` | `isEqualToNumber:` | yes |
-
-  The Swift name `intValue` is the Objective-C `integerValue`, and the Objective-C `intValue`
-  is the Swift `int32Value`; an implementation that answers selectors must not confuse the two.
-  The literal initializers are `@nonobjc`, as [Nlit] declares them.
-- **Initializers.** `NSValue.init(bytes:objCType:)` is the designated initializer ([Vraw]); the
-  other four of `NSValue` are class methods of Objective-C that Swift shows as initializers,
-  which a Swift class can only write as convenience initializers. The 13 `init(value:)` are
-  designated, as [Ninit] shows them without `convenience`; the three literal initializers are
-  `required convenience`, as [Nlit] shows them. Because both classes state designated
-  initializers of their own, Swift source cannot write `NSValue()`, `NSNumber()`, or an
-  initializer of `NSValue` on `NSNumber` (`NSNumber(range:)`); whether iOS accepts those is N10.
-- **`CChar`.** [Ninit] and [Nacc] spell the type of `init(value:)` for `signed char` and of
-  `int8Value` as `CChar`. On iOS that alias names `Int8`; the declarations say `Int8`, so that
-  the overload set is the same wherever `CChar` names another type. The `api-docs` entries keep
-  the page's spelling.
-- **Discardable results.** `isEqual(to:)` of both classes, `compare(_:)`, and
-  `description(withLocale:)` are `@discardableResult`: the compiler lets the result of a method
-  it imports from Objective-C go unused, and a Swift declaration needs the attribute to behave
-  the same. `value(of:)` has no Objective-C side and does not carry it.
-- **`copy(with:)`.** `NSValue` states `NSCopying`, so it declares the requirement, with a trap
-  named `NSValue.copy(with:)`. That name is no entry of this area (the requirement is
-  `NSCopying.copy(with:)` of `Foundation/Root`); the trap goes with the implementation (V12).
-- **What is inherited and not yet overridden.** `isEqual(_:)`, `hash`, `description`,
-  `debugDescription`, and the operator `==` are members of `NSObject` and have no entry in this
-  area; they are not overridden by a trap. While every initializer traps no instance exists
-  that could answer them with the root class's behavior. The implementation overrides them
-  (C10 to C14, S9, V8, V13, P12).
-
-Not declared, though `api-docs` records them:
-
-- The 13 labelled initializers: the compiler of the oracle refuses each (K3), so Nashi has no
-  declaration and source that calls one does not build here either.
-- The conformances of both classes to `NSCoding` and `NSSecureCoding`: neither protocol exists
-  on the target. They stay uncovered until `Foundation/NSCoding` declares the protocols.
-- `Sendable` needs no statement beyond the class's; `SendableMetatype` holds for every class
-  that is not isolated and has no declaration of its own.
-
-Not declared, and no entry of `api-docs`: the conformances of `Int`, `Double`, and `Bool` to
-`_ObjectiveCBridgeable` (see "Not in this area"). Until the implementation adds them, known from
-[Ovl] (PROMPT_AMENDMENTS item 28), the casts of K5 do not build for the target.
 
 ### Decisions taken from the pages
 
@@ -189,14 +112,6 @@ Not declared, and no entry of `api-docs`: the conformances of `Int`, `Double`, a
   with the result type `CChar`; the entries keep that spelling. Which integer type `CChar` names
   is not stated on those pages (K2).
 - `Sendable` and `SendableMetatype` are listed for `NSNumber` and not for `NSValue`.
-- The pages of the 13 labelled initializers [Ninit2] state the availability of the class and no
-  deprecation, and the oracle's compiler refuses every one of them as removed from the language
-  (K3). Where the two disagree the compiler decides what source can use (RULEBOOK R2, R28): the
-  entries carry `null` availability for every platform and `"deprecated": false`, the form
-  `api-docs` uses for a symbol a page lists and no platform has, and name no compile probe.
-- [N] lists the three literal conformances without a version of their own. Their entries carry
-  the availability of the one requirement each has, the literal initializer [Nlit] (iOS 8.0),
-  since a conformance cannot be older than its requirement.
 - [V] lists no `init()`; its subclassing notes say that a subclass calls the `init()` of the
   superclass and that the class has no designated initializer, while [Vraw] calls
   `init(bytes:objCType:)` the designated initializer. Creating an `NSValue` with `NSValue()` is
@@ -243,12 +158,10 @@ Not declared, and no entry of `api-docs`: the conformances of `Int`, `Double`, a
   `NSInteger`, `UInt` as `NSUInteger`, `Int64` as `long long`, `UInt64` as
   `unsigned long long`, `Float` as `float`, `Double` as `double` [Ninit].
 - D3. The 13 labelled initializers ([Ninit2]: `init(bool:)` to `init(unsignedShort:)`) have a
-  page with a declaration and no description. Each page shows the Swift type of one
-  `init(value:)`: `bool` Bool, `char` CChar, `unsignedChar` UInt8, `short` Int16,
-  `unsignedShort` UInt16, `int` Int32, `unsignedInt` UInt32, `integer` Int, `unsignedInteger`
-  UInt, `longLong` Int64, `unsignedLongLong` UInt64, `float` Float, `double` Double. No Swift
-  source can call them (K3), so they have no behavior to observe; this item records only what
-  the pages show.
+  declaration and no description. Each takes the same Swift type as one `init(value:)`: `bool`
+  Bool, `char` CChar, `unsignedChar` UInt8, `short` Int16, `unsignedShort` UInt16, `int` Int32,
+  `unsignedInt` UInt32, `integer` Int, `unsignedInteger` UInt, `longLong` Int64,
+  `unsignedLongLong` UInt64, `float` Float, `double` Double. None is failable.
 - D4. The three literal initializers create an instance from the literal's value: an integer
   literal as `Int`, a floating-point literal as `Double`, a Boolean literal as `Bool` [Nlit].
   [Ovl] writes each as a call of `init(value:)` with that type.
@@ -412,26 +325,18 @@ statement about Apple's behavior.
   value's `objCType` returned (of a number, of a range value) while that value is alive.
 - The buffer given to `getValue` is the probe's own memory of exactly the stored size
   (`withUnsafeMutableBytes(of:)` on a variable of the stored type), except where an item says
-  otherwise. `getValue(_:size:)` is always given the stored size: any other size ended the
-  process ("Ended the process").
-- Where an item means the `signed char` initializer or `int8Value`, write the type as `Int8`,
-  not `CChar`: the alias is the compiling platform's, and with another meaning the same source
-  would pick another `init(value:)` ("What Nashi declares"). K2 alone asks about the alias.
-- `getValue(_:)` is deprecated only from version 27.3 [Vraw]; at the oracle's 26.2 a call
-  builds without a warning. The three `init(_:)` of [Conv] build with a deprecation warning,
-  which is not an error.
+  otherwise.
 - For the casts, the operand must be a variable or a constant of the stated type, not a literal:
   `5 as NSNumber` goes through the literal initializer (D4), `x as NSNumber` with `x: Int`
   through the bridge (D27).
 - Identity is observed with `===`; the items that use it say so.
 - Hash values are recorded as equalities between two hashes unless an item asks for the value.
-- On Linux the probes of this area are built against the toolchain's Foundation until the
-  area is listed in `conformance/TARGET_AREAS.txt`, and against Nashi's from then on. Three
-  kinds of statement may not build against the toolchain's: the coercion `x as NSNumber` of a
-  value, a member this area lists that the toolchain's module lacks, and a deprecated one it
-  has removed. Whether each builds is found with `harness/build-request`, not from this memo;
-  the forms `x as Any as? NSNumber` and `x as AnyObject as? NSNumber` reach the same bridge
-  through a dynamic cast and are separate items (B9) for that reason.
+- Three kinds of statement may not build on Linux against the toolchain's Foundation, which is
+  what a baseline probe sees there: the coercion `x as NSNumber` of a value, a member this area
+  lists that the toolchain's module lacks, and a deprecated one it has removed. Whether each
+  builds is found with `harness/build-request`, not from this memo; the forms `x as Any as?
+  NSNumber` and `x as AnyObject as? NSNumber` reach the same bridge through a dynamic cast and
+  are separate items (B9) for that reason.
 - Items marked "may end the process" can raise an Objective-C exception or trap on iOS: each is
   alone in its probe, records every other value before the call in question, and is handled by
   RULEBOOK R64 if it does end the process.
@@ -450,10 +355,9 @@ statement about Apple's behavior.
 - K3. Whether each of the 13 labelled initializers of D3 builds, with its label and type, as a
   non-failable initializer whose result is assigned to a constant of type `NSNumber`. Answered
   by the oracle's build (first run of this area, R28): none builds; Xcode's compiler rejects
-  each of the 13 as obsoleted in Swift 3 and renamed to `init(value:)`. They are unavailable,
-  not deprecated: a deprecated member builds with a warning and these do not build. Their
-  `api-docs` entries therefore carry `null` availability ("Decisions taken from the pages") and
-  name no compile probe, Nashi does not declare them, and no probe calls them.
+  each of the 13 as obsoleted in Swift 3 and renamed to `init(value:)`. Their `api-docs` entries
+  therefore carry `"deprecated": true` with `"deprecatedAt": {"Swift": "3.0"}` and name no
+  compile probe, and no probe calls them.
 - K4. Whether `let a: NSNumber = 5`, `let b: NSNumber = 5.5`, `let c: NSNumber = true` build,
   and whether `NSNumber(integerLiteral: 5)`, `NSNumber(floatLiteral: 5.5)`,
   `NSNumber(booleanLiteral: true)` build as direct calls.
@@ -487,9 +391,10 @@ statement about Apple's behavior.
   `NSNumber(value: UInt64.max)` (a value above `Int64.max`), of `NSNumber(value: UInt32.max)`,
   of `NSNumber(value: Double(1))`, and of `NSNumber(value: Float(1.5))`. Open: one code per
   initializer, or a code chosen by the magnitude of the value.
-- T3. Withdrawn: it asked whether a labelled initializer of D3 gives the same number as the
-  `init(value:)` of its type. By K3 no labelled initializer builds, so nothing is open; the
-  number is kept so that the items after it keep theirs.
+- T3. Whether each labelled initializer of D3 gives the same number as the `init(value:)` of its
+  type: for each of the 13, with a value that is not 0 or 1, record `objCType`, `stringValue`,
+  and `isEqual(to:)` against the `init(value:)` result. Cannot be observed from Swift: by K3 no
+  labelled initializer builds, so the item has no probe.
 - T4. `objCType` and `stringValue` of the three literal forms of K4 against `NSNumber(value:)`
   of `Int`, `Double`, and `Bool` (D4 says they are the same).
 - T5. Whether two numbers created from the same `Bool` are one object
@@ -559,15 +464,6 @@ For every item, record each named accessor of the one number; values per "Means 
   `UInt64.max` (D2 says the number contains the value; record as strings), and
   `Float.greatestFiniteMagnitude` with `floatValue`, `Double.greatestFiniteMagnitude` and
   `Double.leastNonzeroMagnitude` with `doubleValue` (record the `bitPattern`).
-
-- A13. `decimalValue` beside `stringValue` of the same number: for each of `NSNumber(value:
-  Int(42))`, `NSNumber(value: Int(-7))`, `NSNumber(value: UInt64.max)`, `NSNumber(value:
-  true)`, `NSNumber(value: Double(0.5))`, `NSNumber(value: Double(0.1))`, `NSNumber(value:
-  Double(1e20))`, and `NSNumber(value: Float(0.1))`, record `decimalValue.description`,
-  `stringValue`, and whether the two strings are equal. Open: equal for every integer and for
-  0.5 and different where S3, S5, and A11 leave the digits open (0.1 as a `double` and as a
-  `float`, 1e20, where the two may differ in digits or in the exponent form); `true` gives 1
-  from one and may give a word from the other (S1). Each number is a case of its own.
 
 ### S: strings
 
@@ -711,40 +607,6 @@ Record `compare` in both directions for every pair, as the strings of "Means of 
 - B11. An optional operand: for `o: NSNumber? = nil` and for `o = NSNumber(value: Int(3))`,
   `o as? Int`; for `oi: Int? = 3`, whether `oi as NSNumber?` builds and what it holds.
 
-- B12. `init(truncating:)`, each type on values it holds (D29): `Int(truncating:)` of numbers
-  created from `Int(42)`, `Int64(-7)`, `UInt8(200)`; `Double(truncating:)` of numbers created
-  from `Double(1.5)`, `Int(42)`, `Float(2.5)`; `Bool(truncating:)` of numbers created from
-  `true`, `false`, `Int(1)`, `Int(0)`. Record the value and whether it equals the accessor
-  (`intValue`, `doubleValue`, `boolValue`) of the same number. The three types are three cases.
-- B13. `init(truncating:)` at the edges, each type a case of its own. `Int(truncating:)` of
-  numbers created from `UInt64.max`, `Double(1e30)`, `Double(-3.99)`, `Double.nan`
-  (open as in A4, A5, A7; record as strings). `Double(truncating:)` of numbers created from
-  `Int64(9_007_199_254_740_993)`, `UInt64.max`, `Int64.min`, `Float(0.1)` (open as in A9 and
-  A10; record `String(value)`). `Bool(truncating:)` of numbers created from `Double(0.5)`,
-  `Int(256)`, `Int64(1) << 32`, `Double(-0.0)`, `Double.nan` (open as in A5 and A6). For each,
-  also whether it equals the accessor of the same number.
-- B14. `init(truncating:)` together with the other ways to and from a number, each type a case
-  of its own: for `i: Int = 42`, `Int(truncating: i as NSNumber)`; for `n: NSNumber = 5.5` (the
-  literal form), `Int(truncating: n)`, `Double(truncating: n)`, `Bool(truncating: n)`; for a
-  number `n` created from `Double(3.99)`, whether `NSNumber(value: Int(truncating: n))` is
-  `isEqual(to:)` `n` (expected `false`: the value was cut) and the same for a number created
-  from `Double(42.0)` (expected `true` if C2 finds integer and floating numbers of one value
-  equal); for a number created from `Double(3.99)`, `Int(truncating: n)` beside `n as? Int` and
-  `Int(exactly: n)` (a value beside two `nil`, by D29 and D30); the same for `Bool` with a
-  number created from `Int(2)`, and for `Double` with one created from
-  `Int64(9_007_199_254_740_993)`.
-- B15. The deprecated `init(_:)` on values each type holds (D29): `Int(n)`, `Double(n)`,
-  `Bool(n)` with the inputs of B12, type by type. Record the value and whether it equals
-  `init(truncating:)` of the same number. Each use builds with a deprecation warning (K6).
-- B16. The deprecated `init(_:)` at the edges, with the inputs of B13, type by type. The result
-  is not optional (K6). Open: the truncating value, as D29 has it from [Ovl], or another value;
-  the one example of [SE170] that shows `nil` cannot hold for a result that is not optional.
-  Record as in B13, and whether each equals `init(truncating:)` of the same number.
-- B17. The deprecated `init(_:)` together with the other ways, type by type: `Int(i as
-  NSNumber)` for `i: Int = 42`; `Int(n)`, `Double(n)`, `Bool(n)` for `n: NSNumber = 5.5`;
-  and, for the three numbers of B14 whose conditional cast fails, `Int(n)` beside `n as? Int`,
-  `Bool(n)` beside `n as? Bool`, `Double(n)` beside `n as? Double`.
-
 ### V: raw values
 
 - V1. Round trip of scalars: a value created with `init(bytes:objCType:)` from an `Int32`
@@ -802,37 +664,6 @@ Record `compare` in both directions for every pair, as the strings of "Means of 
 - V13. `description` and `debugDescription` of a value created from an `Int32` 7 with `"i"`,
   and of the structure of V2. Record the strings (neither holds an address by construction;
   if a string turns out to hold one, the item is "Not probed").
-
-- V14. `init(_:withObjCType:)` alone, on scalars (D17): a value created with it from an `Int32`
-  -123456 with `"i"`, from an `Int64.min` with `"q"`, from a `Double` 1.5 with `"d"`, from a
-  `UInt8` 200 with `"C"`; read back with `getValue(_:size:)` into a variable of the same type,
-  and `String(cString: objCType)`. D17 expects what V1 finds for the other initializer.
-- V15. `init(_:withObjCType:)` at the edges: the two structures of V2 (`"{P=ii}"`, and
-  `"{Q=id}"` with its padding), read back field by field, with `objCType`; a one-byte value
-  (an `Int8` -1 with `"c"`); and the copy of V3 (change the source variable after creating the
-  value, then read).
-- V16. `init(_:withObjCType:)` together with the other members: created from the address of a
-  variable that holds a pointer `p`, with `"^v"`: whether `pointerValue` equals `p` and whether
-  it is `isEqual(to:)` `NSValue(pointer: p)` (D20); created from an `NSRange` with the
-  `objCType` pointer of a living range value: `rangeValue`, and `isEqual(to:)` the value of
-  `init(range:)`; created from an `Int32` 7 with `"i"`: `value(of: Int32.self)`, `isEqual(to:)`
-  and equality of `hash` with the value `init(bytes:objCType:)` makes of the same variable, and
-  the questions of V10 against `NSNumber(value: Int32(7))`.
-- V17. `getValue(_:)` alone, on scalars (D18): the four values of V1, each read with
-  `getValue(_:)` into a variable of exactly the stored type; record the value read.
-- V18. `getValue(_:)` at the edges: a one-byte value (a `UInt8` 200 with `"C"`, an `Int8` -1
-  with `"c"`); the 16-byte structure `"{Q=id}"` of V2, all 16 bytes recorded after the buffer
-  was pre-filled with 0xFF (open: whether the four padding bytes are copied from the source,
-  left as they were, or zero; the source's padding is set to 0 by creating the structure in
-  memory the probe zeroed first); a value from an `Int32` 0x01020304 with `"i"` read into an
-  8-byte buffer pre-filled with 0xFF (D18 asks only that the buffer be large enough; open:
-  whether the four bytes beyond the value stay 0xFF).
-- V19. `getValue(_:)` on values the other initializers made: a range value `{4, 10}` read into
-  an `NSRange`; a value of `init(pointer:)` read into a pointer variable (equality with the
-  pointer, never the address); a value of `init(nonretainedObject:)` read into a pointer-sized
-  variable, compared with `Unmanaged.passUnretained(object).toOpaque()`; a number created from
-  `Double(2.5)` read into a `Double`; and, for each, whether `getValue(_:size:)` with the
-  stored size gives the same bytes.
 
 ### P: pointers, objects, ranges
 
@@ -904,23 +735,23 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | Symbols | Normal | Boundary | Interaction |
 |---|---|---|---|
 | `NSNumber.init(value:)` (13) | D2, A2, T1 | A12 (extremes of each type), T2 | T3, C1 to C6, B1 |
-| labelled initializers (13) | K3 (unavailable: they do not build, and nothing can call them) | none | none |
+| labelled initializers (13) | K3 (they do not build; no probe can call them) | none | none |
 | literal initializers (3) | K4, T4 | T5 (`true` literal against the Boolean object) | X6 |
 | integer accessors (10) | A1, A2 | A3, A4, A5, A7, A12 | B7, X4 |
 | `boolValue` | D7, A1 | A5, A6, A7 | B7, C6 |
 | `floatValue`, `doubleValue` | A1, A2 | A8, A9, A10, A12 | B7, C5 |
-| `decimalValue` | A11 (integers) | A11 (floating, NaN, extremes) | A13 |
+| `decimalValue` | A11 (integers) | A11 (floating, NaN, extremes) | A11 against `stringValue` of the same number |
 | `stringValue` | D11, S2 | S1, S3, S4, S5 | S6, S9, X1 |
 | `description(withLocale:)` | S6 | S7 | S8, S9 |
 | `NSNumber.compare(_:)` | C1, C2 | C3, C4, C7, C8 | C5, C6, X2 |
 | `NSNumber.isEqual(to:)` | C9 over C2 | C9 over C3, C4, C8 | C10, C11, C12, C14 |
-| `Int`, `Double`, `Bool` `init(truncating:)`, each of the three | B7, B12 | B13 | B14, X4 |
+| `Int`, `Double`, `Bool` `init(truncating:)` | B7 | B7 (`UInt64.max`, 1e30) | X4 |
 | `Int`, `Double`, `Bool` `init(exactly:)` | B6 | B6 (NaN, 2^53 + 1, `UInt64.max`) | B6 against `as?` |
-| `Int`, `Double`, `Bool` `init(_:)`, each of the three | B8, B15 | B16 | B17 |
+| `Int`, `Double`, `Bool` `init(_:)` | B8 | B8 (`UInt64.max`) | B8 against `init(truncating:)` |
 | casts with `as`, `as?`, `is` | B1, B2, B3, B4 | the failing inputs of B2 to B4, B11 | B5, B9, B10, X3 |
 | `NSValue.init(bytes:objCType:)` | V1 | V2, V3 | V7, V10, P4, P10 |
-| `NSValue.init(_:withObjCType:)` | V4, V14 | V15 | V16 |
-| `getValue(_:)` | V5, V17 | V18 | V19 |
+| `NSValue.init(_:withObjCType:)` | V4 | V4 with the structure of V2 | V4 (`isEqual(to:)` with the other initializer) |
+| `getValue(_:)` | V5 | V5 with a one-byte value | V5 against `getValue(_:size:)` |
 | `getValue(_:size:)` | V1 | V6 (the stored size into a larger buffer) | V9, P10 |
 | `objCType` | V1, T1 | V2, P9 | T2, X5, P10 |
 | `init(pointer:)`, `pointerValue` | P1 | P2 | P3, P4, P7 |
@@ -963,13 +794,8 @@ R62).
   settle it are `"fr_FR" as NSString` and a `[String: Any]` dictionary with a decimal-separator
   key.
 - N10. The initializers of `NSValue` called on `NSNumber` (`NSNumber(bytes:objCType:)`,
-  `NSNumber(pointer:)`, `NSNumber(range:)`), and `NSValue()` and `NSNumber()`: the pages say
-  nothing of them (see "Decisions taken from the pages"). Nashi's declarations do not let Swift
-  source write them ("What Nashi declares"), which assumes the least; whether each builds on
-  the Mac, and what it returns, would settle it.
-- N15. What a labelled initializer of D3 returns (the withdrawn T3): no Swift source can call
-  one (K3). Only Objective-C source could, through the selectors `initWithBool:` to
-  `initWithDouble:`, which the 13 `init(value:)` already carry.
+  `NSNumber(pointer:)`, `NSNumber(range:)`), and `NSValue()`: the pages say nothing of them
+  (see "Decisions taken from the pages").
 - N11. Identity of two numbers of one small integer value (`NSNumber(value: 1) ===
   NSNumber(value: 1)`), and of a number and its `copy()` beyond V12: no page promises either
   answer for integers, and the answer may depend on the value and the architecture. Inputs that
