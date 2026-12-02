@@ -603,10 +603,8 @@ against Nashi's `Foundation` as it is, the core of ProbeKit (`../README.md`, "So
 that holds the self-probes of `SelfProbes/` and their table, and `Host/main.swift`, into
 `.build/nashi-target/ProbeKit/`, and then runs that host as "Self-check" says: a plan of another
 stage must be refused, and `ok`, `environment`, `modules`, `trap`, `crash` and `timeout` must each
-end as written. ProbeKit's run-loop set is built too, so the host starts each probe from the main
-run loop as on Linux. The self-probe `run_loop` also puts a block on the main queue and needs
-`DispatchQueue`, `Thread` and `NSLock`, which the target lacks (the set `main-queue` of
-`target.py`, which holds no file), and is not staged. A step
+end as written. `run_loop` needs ProbeKit's run-loop set, which is not built for the target until
+`Foundation/RunLoop` is there, and is not staged; the host then calls each probe directly. A step
 that fails fails the build (`probekit_ok` of the daemon's answer), and what the compiler said is in
 the build log. `.build/nashi-target/ProbeKit/flags.json` is the flags of the second step with the
 search paths of that ProbeKit added: what a stage of probes for the target will be compiled with.
@@ -621,10 +619,10 @@ library, since the target has none of `FileHandle`, `NSLock`, `Thread`, `Dispatc
   PROMPT_AMENDMENTS item 31): every result of a run is one of the build daemon's first step, and
   the third step runs the self-probes only. The areas of `conformance/TARGET_AREAS.txt` are
   `M4/probe-stage-on-target`.
-- ProbeKit's sets beside the core and the run-loop set (`../README.md`, "Source sets") are not
-  built for the target: geometry and objects wait for the types they convert, the UIKit set for
-  UIKit, and the self-probe `run_loop` for `Dispatch`, `Thread` and `NSLock`. `target.py` names
-  each in the build log; moving a set into `TARGET_SETS` there is all that building it takes.
+- ProbeKit's sets beside the core (`../README.md`, "Source sets") are not built for the target:
+  geometry and objects wait for the types they convert, the run-loop set and the self-probe
+  `run_loop` for `Foundation/RunLoop`, the UIKit set for UIKit. `target.py` names each in the
+  build log; moving a set into `TARGET_SETS` there is all that building it takes.
 - Screenshots (`r.screenshot`, PROMPT.md §7.8) exist only where UIKit does; the host writes none.
 - The self-check is the only test of `Host/main.swift`; its refusals of a malformed plan other
   than a plan of another stage have no test, because `runner.py` writes no such plan.

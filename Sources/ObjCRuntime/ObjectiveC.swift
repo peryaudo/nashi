@@ -9,7 +9,6 @@
 // https://developer.apple.com/documentation/objectivec/nsobject-swift.class.
 
 @_exported import ObjectiveC
-@_spi(Foundation) import Swift
 internal import NashiRuntime
 
 // MARK: - ObjCBool
@@ -144,26 +143,16 @@ extension NSObject: CVarArg {
     }
 }
 
-// Printing an NSObject goes through these two, as the class page lists the conformances. Each
-// sends the Objective-C message of its name, so that a class answers with its own method, and
-// reads the string that comes back with the standard library's own reader of an NSString
-// (swiftlang/swift, stdlib/public/core/StringBridge.swift). The root class's methods need
-// Foundation (NSObject.m).
+// Printing an NSObject goes through these two, as the class page lists the conformances.
+// Both need the bridge from NSString to String, which is not implemented.
 extension NSObject: CustomStringConvertible, CustomDebugStringConvertible {
     @nonobjc
     public var description: String {
-        NSObject.text(answeredTo: "description", by: self)
+        nashiUnimplemented("NSObject.description")
     }
 
     @nonobjc
     public var debugDescription: String {
-        NSObject.text(answeredTo: "debugDescription", by: self)
-    }
-
-    private static func text(answeredTo name: String, by object: NSObject) -> String {
-        guard let answer = object.perform(Selector(name)) else {
-            return ""
-        }
-        return String(_cocoaString: answer.takeUnretainedValue())
+        nashiUnimplemented("NSObject.debugDescription")
     }
 }
