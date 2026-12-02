@@ -1055,7 +1055,9 @@ class ExitCodeAndOutput(Case):
     def ratchet_of_the_real_tree(self, selftest, stop=None):
         """`tools/conform --ratchet --json` as `make check` runs it on the tree it belongs to,
         with the tests, the runner, the judge, and the verification replaced by stand-ins that
-        note what they were asked. Returns the exit status, both outputs, and the notes."""
+        note what they were asked. Returns the exit status, both outputs, and the notes. The
+        tree lists areas for the Nashi target (conformance/TARGET_AREAS.txt), so its run is that
+        of two runners, one for each build; the stand-in is put in the place of both kinds."""
         import contextlib
         import io
         command = self.command()
@@ -1064,11 +1066,15 @@ class ExitCodeAndOutput(Case):
 
         class Session:
             results = os.path.join(self.directory.name, "results of the run")
+            left_out = frozenset()
 
             def close(self):
                 calls.append(("close",))
 
         class Runner:
+            other = None
+            wrote = frozenset()
+
             def __init__(self, *arguments, **options):
                 calls.append(("runner", arguments, options))
 
@@ -1099,6 +1105,7 @@ class ExitCodeAndOutput(Case):
 
         saved = judge.run, command.runner.Runner, command.verify.run, sys.argv
         judge.run, command.runner.Runner, command.verify.run, command.selftest = judging, Runner, verifying, testing
+        command.AreaRunner = Runner
         sys.argv = ["conform", "--ratchet", "--json"]
         out, errors = io.StringIO(), io.StringIO()
         try:
@@ -1127,15 +1134,16 @@ class ExitCodeAndOutput(Case):
         the real gateway, for the ratchet and the verification of the judges together."""
         status, out, errors, calls, repository, results = self.ratchet_of_the_real_tree(0)
         self.assertEqual((status, errors), (0, ""))
-        self.assertEqual(calls, [
-            ("selftest",),
-            # No stand-in is handed over: this is the runner that asks harness/build-request.
-            ("runner", (repository,), {}),
-            ("run", {"prefix": None, "kinds": (judge.PUBLIC, judge.HOLDOUT), "timeout": 10.0}),
+        listed = self.command().read_target_areas(repository)
+        run = ("run", {"prefix": None, "kinds": (judge.PUBLIC, judge.HOLDOUT), "timeout": 10.0})
+        # No stand-in is handed over: these are the runners that ask harness/build-request. A
+        # tree that lists areas has one for each build, the toolchain's first, and each runs once.
+        runs = [("runner", (repository, listed, False), {}), ("runner", (repository, listed, True), {}), run, run] if listed \
+            else [("runner", (repository,), {}), run]
+        self.assertEqual(calls, [("selftest",)] + runs + [
             ("judge", repository, "ratchet", results),
             ("verify", repository, results, False),
-            ("close",),
-        ])
+        ] + [("close",)] * (2 if listed else 1))
         document = json.loads(out)
         self.assertEqual((document["ok"], document["mode"], document["verification"]), (True, "ratchet", {"ok": True}))
 
@@ -1146,7 +1154,9 @@ class ExitCodeAndOutput(Case):
         reason = "the build daemon did not answer"
         status, out, errors, calls, repository, _ = self.ratchet_of_the_real_tree(0, stop=(3, reason))
         self.assertEqual((status, out, errors), (3, "", "conform: %s\n" % reason))
-        self.assertEqual([call[0] for call in calls], ["selftest", "runner", "run"])
+        # The first run stops: with two runners, the second is made and never runs.
+        self.assertIn([call[0] for call in calls], (["selftest", "runner", "run"], ["selftest", "runner", "runner", "run"]))
+        self.assertEqual(len([call for call in calls if call[0] == "runner"]), 2 if self.command().read_target_areas(repository) else 1)
 
 
 class Holdout(Case):
