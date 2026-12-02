@@ -1,0 +1,85 @@
+// SPDX-License-Identifier: Apache-2.0
+// The one place where the run loop reads the time and waits for it (DECISIONS.md, ADR-0045).
+// The reading is the clock `Date()` reads, taken the way `Date()` takes it, so that a date a
+// caller builds from `Date()` and a limit the loop waits for are on one scale. Everything of
+// RunLoop and Timer that depends on time goes through this file.
+
+import FoundationEssentials
+import Glibc
+
+@_silgen_name("_NashiRunLoopOnMainThread")
+internal func runLoopOnMainThread() -> Int32
+
+/// One reading of the clock.
+internal struct RunLoopInstant {
+    /// Whole nanoseconds since the reference date: the scale timers are ordered and waited for on.
+    var nanoseconds: Int64
+    /// The same reading as the `timeIntervalSinceReferenceDate` of `Date()`.
+    var seconds: TimeInterval
+}
+
+internal enum RunLoopClock {
+    /// The latest fire date a timer keeps and the longest time ahead a timer is waited for,
+    /// in seconds: TIMER_DATE_LIMIT and TIMER_INTERVAL_LIMIT of CFRunLoop.c
+    /// (swiftlang/swift-corelibs-foundation, Sources/CoreFoundation).
+    static let dateLimit: TimeInterval = 4_039_289_856
+    static let intervalLimit: TimeInterval = 504_911_232
+    static let intervalLimitNanoseconds: Int64 = 504_911_232_000_000_000
+
+    private static let secondsBeforeReferenceDate: Int64 = 978_307_200
+
+    static func now() -> RunLoopInstant {
+        var time = timespec()
+        clock_gettime(CLOCK_REALTIME, &time)
+        var seconds = TimeInterval(time.tv_sec) - TimeInterval(secondsBeforeReferenceDate)
+        seconds += 1.0e-9 * TimeInterval(time.tv_nsec)
+        return RunLoopInstant(nanoseconds: (Int64(time.tv_sec) - secondsBeforeReferenceDate) * 1_000_000_000 + Int64(time.tv_nsec),
+                              seconds: seconds)
+    }
+
+    /// `seconds` after `now` on the nanosecond scale, rounded up. A time that is no number or
+    /// lies further ahead than `intervalLimit` is that limit; a time that has passed is `now`.
+    static func nanoseconds(_ seconds: TimeInterval, after now: RunLoopInstant) -> Int64 {
+        if seconds <= 0 {
+            return now.nanoseconds
+        }
+        guard seconds < intervalLimit else {
+            return now.nanoseconds + intervalLimitNanoseconds
+        }
+        return now.nanoseconds + Int64((seconds * 1.0e9).rounded(.up))
+    }
+
+    /// Waits on `condition`, with the lock of the run loops held, until it is signalled or the
+    /// clock reads `deadline`, whichever is first; it may also return early for no reason.
+    static func wait(on condition: UnsafeMutablePointer<pthread_cond_t>, until deadline: Int64) {
+        let (seconds, rest) = deadline.quotientAndRemainder(dividingBy: 1_000_000_000)
+        var time = timespec(tv_sec: Int(seconds + secondsBeforeReferenceDate), tv_nsec: Int(rest))
+        if time.tv_nsec < 0 {
+            time.tv_sec -= 1
+            time.tv_nsec += 1_000_000_000
+        }
+        pthread_cond_timedwait(condition, RunLoopLock.mutex, &time)
+    }
+}
+
+/// The one lock of every run loop and timer of the process. It may be taken again by the
+/// thread that holds it; no callout is made with it held.
+internal enum RunLoopLock {
+    static let mutex: UnsafeMutablePointer<pthread_mutex_t> = {
+        let mutex = UnsafeMutablePointer<pthread_mutex_t>.allocate(capacity: 1)
+        var attributes = pthread_mutexattr_t()
+        pthread_mutexattr_init(&attributes)
+        pthread_mutexattr_settype(&attributes, CInt(PTHREAD_MUTEX_RECURSIVE))
+        pthread_mutex_init(mutex, &attributes)
+        pthread_mutexattr_destroy(&attributes)
+        return mutex
+    }()
+
+    static func lock() {
+        pthread_mutex_lock(mutex)
+    }
+
+    static func unlock() {
+        pthread_mutex_unlock(mutex)
+    }
+}
