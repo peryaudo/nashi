@@ -585,7 +585,7 @@ class MakeCheck(unittest.TestCase):
     commands `make check` runs for each scope, as make itself lists them (`make -n`)."""
 
     ALWAYS = ["tools/check-scope", "tools/claudemd-check", "tools/lint-integrity", "tools/license-check", "tools/gen-registry --check",
-              "tools/clone-apps --self-test", "tools/clone-apps --check", "tools/usage-log --verify", "tools/readme-check"]
+              "tools/conform --target-areas", "tools/clone-apps --self-test", "tools/clone-apps --check", "tools/usage-log --verify", "tools/readme-check"]
     # Tests that read what any unit may change (the api-docs files, the package): run by
     # themselves whenever the group that runs them among its tests is not reached.
     APART = {"harness": "python3 harness/tests/test_api_docs_merge.py", "judges": "python3 -B conformance/ProbeKit/Linux/test_runner.py Package"}
@@ -654,7 +654,7 @@ class MakeCheck(unittest.TestCase):
         suites = [line for line in self.full if line.startswith("conformance/ProbeKit/check-suites ") and "--self-test" not in line]
         self.assertEqual(len(suites), 1)
         lines = ["tools/check-scope ", "tools/claudemd-check", "tools/lint-integrity", "tools/license-check", step("tools/hook-test", None),
-                 step("tools/gen-registry --self-test", None), "tools/gen-registry --check", "tools/clone-apps --self-test", "tools/clone-apps --check",
+                 step("tools/gen-registry --self-test", None), "tools/gen-registry --check", "tools/conform --target-areas", "tools/clone-apps --self-test", "tools/clone-apps --check",
                  step("tools/api-usage/run --check docs/api-usage.md", "apps"), step("conformance/ProbeKit/check-suites --self-test", None),
                  "tools/usage-log --verify", "tools/readme-check", apart("harness"), apart("judges")]
         lines += [step(command, "harness") for command in self.BY_GROUP["harness"]]
@@ -816,6 +816,9 @@ class MakeCheck(unittest.TestCase):
 
 
 SHELL_STEP = "#!/bin/sh\necho \"$0 $*\" >> \"$STEP_LOG\"\ntest ! -e \"FAIL_$(basename \"$0\")\"\n"
+# tools/conform is two steps of the check, each of which a test fails by a name of its own.
+CONFORM_STEP = ("#!/bin/sh\necho \"$0 $*\" >> \"$STEP_LOG\"\n"
+                "if [ \"$1\" = --target-areas ]; then test ! -e FAIL_target-areas; else test ! -e FAIL_conform; fi\n")
 PYTHON_STEP = ("import os, sys\nwith open(os.environ['STEP_LOG'], 'a') as log:\n    log.write(' '.join(['python3'] + [a for a in sys.argv if a != '-B']) + '\\n')\n"
                "sys.exit(1 if os.path.exists('FAIL_' + os.path.basename(sys.argv[0])) else 0)\n")
 
@@ -845,6 +848,7 @@ class RealCheck(unittest.TestCase):
                 self.write([word for word in words[1:] if word != "-B"][0], PYTHON_STEP)
             else:
                 write_executable(os.path.join(self.top, words[0]), SHELL_STEP)
+        write_executable(os.path.join(self.top, "tools", "conform"), CONFORM_STEP)
         self.write("harness/env.sh", "# nothing\n")
         self.write(".gitignore", "__pycache__/\n*.pyc\n.build/\nFAIL_*\n")
         self.write("docs/known-gaps.md", "gaps\n")
@@ -950,6 +954,7 @@ class RealCheck(unittest.TestCase):
                              ("test_runner.py", "python3 conformance/ProbeKit/Linux/test_runner.py Package"),  # the runner's reading of the package
                              ("lint-integrity", "tools/lint-integrity"),                                        # the public symbols against api-docs
                              ("gen-registry", "tools/gen-registry --check"),                                    # the table of probes
+                             ("target-areas", "tools/conform --target-areas"),                                  # the list of the areas judged on the target
                              ("check-suites", "conformance/ProbeKit/check-suites " + SUITES),                   # the tests of every target
                              ("conform", "tools/conform --ratchet --modules Mid,Top")):                         # the probes of Top, built on Mid
             with self.subTest(broken=broken):

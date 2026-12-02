@@ -66,16 +66,14 @@ Usage:
       verification of the judges.
   tools/conform --target-areas [--root <tree>]
       The check of conformance/TARGET_AREAS.txt by itself (PROMPT_AMENDMENTS item 31; "Target
-      areas" below): the file is there and in its format, every area it lists has a public
-      probe, and it holds every line that the file held in any commit of the history the
-      tree is based on ("The history of the list" below), since a line is never removed.
-      Prints the areas. Exits 0 when all of that holds, 1 when a line was removed, 2 when the
-      file or the tree cannot be used or git cannot read the history of a work tree. Builds
-      and judges nothing and writes nothing. The comparator's own tests make the same check
-      of the list of the repository (test_target_areas.py), so --ratchet without --modules,
-      and a `make check` that runs it, makes it; no step of the Makefile runs the command by
-      itself. --ratchet and --gate hold the list to its history too: a line that was removed
-      is a problem of the ratchet and a reason the gate is closed.
+      areas" below), which `make check` runs whatever the change reaches: the file is there
+      and in its format, every area it lists has a public probe, and it holds every line that
+      the file held in any commit of the history the tree is based on ("The history of the
+      list" below), since a line is never removed. Prints the areas. Exits 0 when all of that
+      holds, 1 when a line was removed, 2 when the file or the tree cannot be used or git
+      cannot read the history of a work tree. Builds and judges nothing and writes nothing.
+      --ratchet and --gate hold the list to its history too: a line that was removed is a
+      problem of the ratchet and a reason the gate is closed.
   tools/conform --fuzz <Module> --check
       The self-check of the module's fuzzer, which --ratchet runs for every module that has a
       fuzz/<Module>/check.py unless it is given --modules: one build, then the tasks
@@ -109,7 +107,7 @@ the probes of every other area are built with the official toolchain as before
 (PROMPT_AMENDMENTS item 31, ADR-0042). A missing list is not a list of no area (RULEBOOK R44):
 a tree without the file, of which a commit of its history holds the file ("The history of the
 list" below), is exit code 2 in every mode that judges, before anything is built, and
---target-areas requires the file of every tree. Only a tree whose
+--target-areas, which `make check` runs, requires the file of every tree. Only a tree whose
 history never held the file, or that has no history, lists no area without it. While the file
 lists no area every run is what it was. Otherwise a run is made by two runners (AreaRunner
 below), each
