@@ -66,12 +66,13 @@ Usage:
       verification of the judges.
   tools/conform --target-areas [--root <tree>]
       The check of conformance/TARGET_AREAS.txt by itself (PROMPT_AMENDMENTS item 31; "Target
-      areas" below): the file is there and in its format, every area it lists has a public
-      probe, and it holds every line that the file held in any commit of the history of main
-      (of HEAD where there is no branch main), since a line is never removed. Prints the
-      areas. Exits 0 when all of that holds, 1 when a line was removed, 2 when the file or the
-      tree cannot be used. Builds and judges nothing and writes nothing. --ratchet, and so
-      `make check`, and --gate hold the list to its history too: a line that was removed is a
+      areas" below), which `make check` runs whatever the change reaches: the file is there
+      and in its format, every area it lists has a public probe, and it holds every line that
+      the file held in any commit of the history the tree is based on ("The history of the
+      list" below), since a line is never removed. Prints the areas. Exits 0 when all of that
+      holds, 1 when a line was removed, 2 when the file or the tree cannot be used or git
+      cannot read the history of a work tree. Builds and judges nothing and writes nothing.
+      --ratchet and --gate hold the list to its history too: a line that was removed is a
       problem of the ratchet and a reason the gate is closed.
   tools/conform --fuzz <Module> --check
       The self-check of the module's fuzzer, which --ratchet runs for every module that has a
@@ -103,8 +104,13 @@ on none of them, and leave a ratchet or a gate that the probes had already faile
 Target areas. conformance/TARGET_AREAS.txt, whose head states its format, lists the areas whose
 probes are built for the Nashi target (`<arch>-nashi-linux-gnu`) and judged against that build;
 the probes of every other area are built with the official toolchain as before
-(PROMPT_AMENDMENTS item 31, ADR-0042). While the file lists no area, and in a tree without the
-file, every run is what it was. Otherwise a run is made by two runners (AreaRunner below), each
+(PROMPT_AMENDMENTS item 31, ADR-0042). A missing list is not a list of no area (RULEBOOK R44):
+a tree without the file, of which a commit of its history holds the file ("The history of the
+list" below), is exit code 2 in every mode that judges, before anything is built, and
+--target-areas, which `make check` runs, requires the file of every tree. Only a tree whose
+history never held the file, or that has no history, lists no area without it. While the file
+lists no area every run is what it was. Otherwise a run is made by two runners (AreaRunner
+below), each
 of which knows only the probes of its build: the first stages the unlisted probes in the package,
 as before; the second stages the listed ones in .build/nashi-target/stage, which the fourth step
 of the build daemon compiles with Nashi's compilers into .build/nashi-target/probes, and runs
@@ -112,10 +118,26 @@ them in the host built there. Both write into the one directory that is judged, 
 is of the build of its probe's area. A probe of a listed area that does not compile for the
 target is `build_error`, and so FAIL, as on the other build; none is skipped, and the goldens,
 the tolerances, and the ratchet are the same. Under a filter only the runner that has a probe
-under it runs. A run that judged an area on the target says so after the areas (`target_areas`
-of --json). --baseline is refused for a listed area, before anything is built. A list that is
+under it runs. A run says after the areas which of them it judged on the target
+(`target_areas` of --json): those of its report whose results the runner of the target wrote
+in this very run, so none under --root or --results, where no runner ran and nothing says
+which build wrote the results. A run that writes records the same in STATUS.json: each area it
+judged in full gets the mark of the target build when the runner of the target wrote its
+results in this run, and loses it otherwise (tools/comparator/README.md, "STATUS.json").
+--baseline is refused for a listed area, before anything is built. A list that is
 not in its format, lists an area twice, or lists an area without a public probe is exit code 2
 in every mode that judges.
+
+The history of the list. The list must hold every area that the file held in any commit of the
+history the tree is based on: the commits of the branch main that HEAD holds too (those
+reachable from the merge bases of HEAD and main), or the whole history of HEAD where there is
+no branch main or it shares no commit with HEAD. A line is listed once its unit has merged, so
+the commits a shard holds beside main (a unit that listed an area, was sent back, and was
+reverted there) list nothing, and neither does a commit of main that the tree has not been
+based on yet: a shard that is behind main is not missing the lines main has gained since. A
+tree that is not the top of a git work tree with a commit has no history to be held to. A tree
+that is one (it holds an entry .git) and whose history git cannot read, because git is missing,
+fails, or does not take the tree for a work tree, is exit code 2 and never a list that passed.
 
 Unless --root or --results says that the results come from somewhere else, every mode first has
 the Linux probe runner (conformance/ProbeKit/Linux/README.md) build the probes through the build
@@ -310,9 +332,10 @@ def reached_lists(reached, left_out):
         judge.read_id_list = real
 
 
-def judge_modules(root, modules, holdout, results, write):
+def judge_modules(root, modules, holdout, results, write, target_areas=frozenset()):
     """A plain run over the probes of each module in turn, as one report; None when none of
-    the modules has a probe to judge."""
+    the modules has a probe to judge. `target_areas` are the areas whose results the runner of
+    the target wrote in this run."""
     present = {probe_id.split("/")[0] for kind in ((judge.PUBLIC, judge.HOLDOUT) if holdout else (judge.PUBLIC,))
                for probe_id in judge.discover(root, kind, required=False)}
     merged = None
@@ -320,7 +343,7 @@ def judge_modules(root, modules, holdout, results, write):
         if module not in present:
             print("conform: the module %s has no probe; nothing of it was judged" % module, file=sys.stderr)
             continue
-        report = judge.run(root, prefix=module, holdout=holdout, results_dir=results, mode="plain", write=write)
+        report = judge.run(root, prefix=module, holdout=holdout, results_dir=results, mode="plain", write=write, target_areas=target_areas)
         if merged is None:
             merged = report
             continue
@@ -431,10 +454,12 @@ def parse_target_areas(text):
 
 def read_target_areas(root, required=False):
     """The areas conformance/TARGET_AREAS.txt of the tree lists, as a frozenset. A tree without
-    the file lists none, unless the file is `required`, and so does a tree whose conformance
-    directory is missing or is no real directory, which the judge refuses. A file that is not a
-    regular file of UTF-8 text in the format, or that lies beside another spelling of its name,
-    is a ConformError."""
+    the file is a ConformError where the file is `required`, and where a commit of the history
+    the tree is based on holds it (history_of_list): the file was removed then, and a missing
+    list is not a list of no area. Only a tree whose history never held the file, or that has
+    no history, lists none without it; a conformance directory that is missing or is no real
+    directory is then the judge's to refuse. A file that is not a regular file of UTF-8 text in
+    the format, or that lies beside another spelling of its name, is a ConformError."""
     home = os.path.join(root, *TARGET_AREAS_FILE[:-1])
     try:
         # What is wrong with a tree whose conformance directory is no real directory is the
@@ -453,6 +478,10 @@ def read_target_areas(root, required=False):
     if text is None:
         if required:
             raise judge.ConformError("%s is missing; a list of no area is the file with its comments alone" % TARGET_AREAS)
+        history = history_of_list(root)
+        if history is not None and history[1] is not None:
+            raise judge.ConformError("%s is missing, and commit %s of the history the tree is based on holds it; the file is never removed, "
+                                     "and a list of no area is the file with its comments alone" % (TARGET_AREAS, history[1][:12]))
         return frozenset()
     return frozenset(parse_target_areas(text))
 
@@ -471,41 +500,73 @@ GIT_TIMEOUT = 300
 
 
 def lines_of_history(root):
-    """The areas that conformance/TARGET_AREAS.txt held in any commit of the history of main,
-    each with the first commit found that holds it; None when the tree is not the top of a git
-    work tree with a commit, which has no history to hold the list to. The history is main's
-    because a line is listed once its unit has merged: a shard also holds the commits of units
-    that were sent back and reverted there, which never listed anything on main. A repository
-    without a branch main is held to the history of HEAD. Git failing on a work tree it has
-    found is a ConformError."""
+    """The areas that conformance/TARGET_AREAS.txt held in any commit of the history the tree
+    is based on, each with the first commit found that holds it; None when the tree has no
+    history (history_of_list)."""
+    history = history_of_list(root)
+    return None if history is None else history[0]
+
+
+def history_of_list(root):
+    """What the history the tree is based on (the docstring of this file, "The history of the
+    list") says of conformance/TARGET_AREAS.txt: (the areas the file held in any commit, each
+    with the first commit found that holds it; the first commit found that holds the file, or
+    None when none does). None when the tree is not the top of a git work tree with a
+    commit, which has no history to hold the list to. A tree that holds an entry .git is the
+    top of a work tree: git missing, failing, or not taking it for one is then a ConformError,
+    as is git failing on any work tree it has found."""
+    claimed = os.path.lexists(os.path.join(root, ".git"))
+
+    def unreadable(why):
+        return judge.ConformError("%s, so the history of %s cannot be read and nothing says that no line of it was removed" % (why, TARGET_AREAS))
+
     def git(*arguments, ok=(0,)):
         try:
             done = subprocess.run(["git", "-C", root] + list(arguments), stdin=subprocess.DEVNULL, capture_output=True, timeout=GIT_TIMEOUT)
         except FileNotFoundError:
+            if claimed:
+                raise unreadable("the tree holds an entry .git and there is no git to read it")
             return None
         except (OSError, subprocess.TimeoutExpired) as error:
-            raise judge.ConformError("git %s gave no answer (%s), so the history of %s cannot be read" % (arguments[0], type(error).__name__, TARGET_AREAS))
+            raise unreadable("git %s gave no answer (%s)" % (arguments[0], type(error).__name__))
         if done.returncode not in ok:
-            raise judge.ConformError("git %s exited with status %d, so the history of %s cannot be read: %s"
-                                     % (arguments[0], done.returncode, TARGET_AREAS, done.stderr.decode("utf-8", "replace").strip()[-300:]))
+            raise unreadable("git %s exited with status %d (%s)" % (arguments[0], done.returncode, done.stderr.decode("utf-8", "replace").strip()[-300:]))
         return done
 
-    top = git("rev-parse", "--show-toplevel", ok=(0, 128))
-    if top is None or top.returncode != 0 or os.path.realpath(top.stdout.decode("utf-8", "surrogateescape").rstrip("\n")) != os.path.realpath(root):
+    # Outside every work tree git exits with 128, as it does when it fails on one: which of the
+    # two it was is told by the entry .git, never by what git printed.
+    top = git("rev-parse", "--show-toplevel", ok=(0,) if claimed else (0, 128))
+    if top is None or top.returncode != 0:
         return None
-    if git("rev-parse", "--verify", "--quiet", "HEAD^{commit}", ok=(0, 1)).returncode != 0:
+    if os.path.realpath(top.stdout.decode("utf-8", "surrogateescape").rstrip("\n")) != os.path.realpath(root):
+        if claimed:
+            raise unreadable("the tree holds an entry .git and git takes it for a part of the work tree above it")
         return None
-    base = "main" if git("rev-parse", "--verify", "--quiet", "refs/heads/main^{commit}", ok=(0, 1)).returncode == 0 else "HEAD"
-    held = {}
-    for commit in git("log", "--full-history", "--format=%H", base, "--", TARGET_AREAS).stdout.decode("ascii").split():
+    # A name that resolves to nothing is git's exit status 1: a branch without a commit yet, and
+    # no branch main. A name that resolves must then be a commit git can read.
+    if git("rev-parse", "--verify", "--quiet", "HEAD", ok=(0, 1)).returncode != 0:
+        return None
+    git("rev-parse", "--verify", "--quiet", "HEAD^{commit}")
+    based = ["HEAD"]
+    if git("rev-parse", "--verify", "--quiet", "refs/heads/main", ok=(0, 1)).returncode == 0:
+        git("rev-parse", "--verify", "--quiet", "refs/heads/main^{commit}")
+        # Exit status 1 is git's answer that the two share no commit.
+        bases = git("merge-base", "--all", "HEAD", "refs/heads/main", ok=(0, 1))
+        if bases.returncode == 0:
+            based = bases.stdout.decode("ascii").split()
+            if not based:
+                raise unreadable("git merge-base named no commit that HEAD and main share")
+    held, holder = {}, None
+    for commit in git("log", "--full-history", "--format=%H", *based, "--", TARGET_AREAS).stdout.decode("ascii").split():
         if not git("ls-tree", "--name-only", commit, "--", TARGET_AREAS).stdout.strip():
             continue  # the commit took the file away; what it held before is in an earlier one
+        holder = holder or commit
         text = git("show", "%s:%s" % (commit, TARGET_AREAS)).stdout.decode("utf-8", "replace")
         # Whatever a commit held that reads as an area was listed, whatever else was wrong with the file then.
         for line in text.split("\n"):
             if judge.AREA.match(line):
                 held.setdefault(line, commit)
-    return held
+    return held, holder
 
 
 def removed_lines(held, listed):
@@ -551,6 +612,9 @@ class AreaRunner(runner.Runner):
         super().__init__(root, **options)
         self.listed = frozenset(listed)
         self.on_target = on_target
+        # The areas this runner wrote results for in its last run that ended as one (`settle`).
+        self.wrote = frozenset()
+        self.found = []
         # The runner of the other build, whose stage must be empty while this one builds: every
         # build of the daemon compiles what lies in both.
         self.other = None
@@ -566,7 +630,8 @@ class AreaRunner(runner.Runner):
             self.sealed = os.path.join(self.root, *self.sealed_parts)
 
     def discover(self):
-        return [probe for probe in super().discover() if (judge.area_of(probe.id) in self.listed) == self.on_target]
+        self.found = [probe for probe in super().discover() if (judge.area_of(probe.id) in self.listed) == self.on_target]
+        return list(self.found)
 
     def own_probes(self, without=()):
         return super().own_probes(TARGET_WITHOUT if self.on_target else without)
@@ -603,15 +668,23 @@ class AreaRunner(runner.Runner):
             self.other.unstage()
         for parts in self.results_parts:
             self.own(parts)
-        return super().settle(prefix, kinds, timeout, modules)
+        self.wrote = frozenset()
+        settled = super().settle(prefix, kinds, timeout, modules)
+        # As the runner selects what it runs: every probe of its build under the filter, of the sets and the modules asked for.
+        self.wrote = frozenset(judge.area_of(probe.id) for probe in self.found
+                               if runner.matches(probe.id, prefix) and (runner.HOLDOUT if probe.holdout else runner.PUBLIC) in kinds
+                               and (modules is None or runner.module_of(probe.id) in modules))
+        return settled
 
 
 class Sessions:
     """The runs of both builds as the one session that is judged: the results lie in one
-    directory, and the locks are held until `close`."""
+    directory, and the locks are held until `close`. `target_areas` are the areas whose
+    results the runner of the target wrote in this run."""
 
-    def __init__(self, sessions, lock=None):
+    def __init__(self, sessions, lock=None, target_areas=frozenset()):
         self.results = sessions[0].results
+        self.target_areas = frozenset(target_areas)
         self.left_out = frozenset().union(*(session.left_out for session in sessions))
         self._sessions = sessions
         self._lock = lock
@@ -649,9 +722,11 @@ def run_areas(runners, listed, prefix, options):
             toolchain.own(toolchain.work_parts)
             lock = os.open(os.path.join(toolchain.root, *toolchain.work_parts, "runner.lock"), os.O_RDWR | os.O_CREAT | os.O_CLOEXEC | os.O_NOFOLLOW, 0o644)
             fcntl.flock(lock, fcntl.LOCK_EX)
+        wrote = frozenset()
         if wanted[1]:
             sessions.append(on_target.run(prefix=prefix, **options))
-        return Sessions(sessions, lock)
+            wrote = on_target.wrote
+        return Sessions(sessions, lock, wrote)
     except BaseException:
         for session in sessions:
             session.close()
@@ -1026,7 +1101,8 @@ def main(argv=None):
     results = args.results and os.path.abspath(args.results)
     session = refused = report = verification = modules = None
     kept = False
-    listed = frozenset()
+    # The areas whose results the runner of the target wrote in this run: none where no runner ran.
+    listed = on_target = frozenset()
     try:
         listed = read_target_areas(root)
         check_listed(root, listed)
@@ -1048,6 +1124,7 @@ def main(argv=None):
         if args.root is None and args.results is None:
             session, refused = run_probes(root, args, mode, modules, listed)
             results = session and session.results
+            on_target = getattr(session, "target_areas", on_target)
         if mode == "verify":
             # The judges are verified on what the probes recorded; a tree that gave no table ran none.
             if refused is None:
@@ -1058,14 +1135,15 @@ def main(argv=None):
             if write and mode == "plain" and not args.record and record_is_tracked(root):
                 write, kept = False, True
             if modules is None or mode == "ratchet":
-                report = judge.run(root, prefix=args.filter, holdout=args.holdout, results_dir=results, mode=mode, baseline=args.baseline, write=write)
+                report = judge.run(root, prefix=args.filter, holdout=args.holdout, results_dir=results, mode=mode, baseline=args.baseline, write=write,
+                                   target_areas=on_target)
             elif mode == "plain":
-                report = judge_modules(root, modules, args.holdout, results, write)
+                report = judge_modules(root, modules, args.holdout, results, write, on_target)
             else:
                 with reached_lists(lambda probe_id: probe_id.split("/")[0] in modules, session.left_out if session is not None else frozenset()):
                     report = judge.run(root, prefix=args.filter, holdout=args.holdout, results_dir=results, mode=mode, baseline=args.baseline, write=False)
             if report is not None:
-                report.target_areas = sorted(listed if mode == "ratchet" else listed & set(report.areas))
+                report.target_areas = sorted(on_target if mode == "ratchet" else on_target & set(report.areas))
                 if mode in ("ratchet", "gate"):
                     (report.gate if mode == "gate" else report.problems).extend(removed_lines(lines_of_history(root), listed))
             if mode == "ratchet" and session is not None:

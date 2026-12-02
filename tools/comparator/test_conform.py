@@ -693,6 +693,7 @@ class Status(Case):
         self.tree.write(self.path, json.dumps(json.loads(self.good), indent=4))
         self.assertEqual(self.tree.conform("--ratchet")[0], 0)
 
+
     def test_counts(self):
         with tempfile.TemporaryDirectory() as directory:
             tree = Tree(directory)
@@ -726,6 +727,171 @@ class Status(Case):
         proc = subprocess.run([sys.executable, "-B", self.tree.path("tools", "readme-status")], text=True, capture_output=True)
         self.assertEqual((proc.returncode, proc.stderr), (0, ""))
         self.assertIn("| M | 2 | 1 | 50.0% |", self.tree.read("README.md"))
+
+
+class BuildMark(Case):
+    """The mark of the build an area's counts were obtained on (README.md, "STATUS.json"): written
+    for exactly the areas a writing run judged in full on the build for the Nashi target, read
+    back by every run, and absent for the official toolchain's build."""
+
+    def setUp(self):
+        super().setUp()
+        for area in ("M/A", "M/B", "N/A"):
+            self.tree.probe(area + "/p")
+            self.tree.probe(area + "/q", actual=2)
+            self.tree.probe(area + "/h", HOLDOUT)
+
+    def run_on(self, *target_areas, **options):
+        options.setdefault("holdout", True)
+        return judge.run(self.tree.root, target_areas=target_areas, **options)
+
+    def marks(self):
+        """area -> the members of the area in the file that are no set."""
+        return {"%s/%s" % (module, name): {key: value for key, value in area.items() if key not in (PUBLIC, HOLDOUT)}
+                for module, entry in self.tree.status()["modules"].items() for name, area in entry["areas"].items()}
+
+    def sets(self, area):
+        module, name = area.split("/")
+        return sorted(set(self.tree.status()["modules"][module]["areas"][name]) & {PUBLIC, HOLDOUT})
+
+    def test_a_run_with_no_area_of_the_target_writes_the_file_it_wrote_before_the_mark_existed(self):
+        self.run_on()
+        written = self.tree.read(*judge.STATUS_FILE)
+        self.assertNotIn("build", written)
+        self.assertEqual(self.marks(), {"M/A": {}, "M/B": {}, "N/A": {}})
+        # Byte for byte what the areas and their counts alone render to.
+        counts = {area: {kind: dict(ZERO, total=total, **{"pass": passing, "fail": total - passing})
+                         for kind, total, passing in ((PUBLIC, 2, 1), (HOLDOUT, 1, 1))} for area in ("M/A", "M/B", "N/A")}
+        self.assertEqual(written, json.dumps(judge.render_status(counts), indent=1, sort_keys=True) + "\n")
+
+    def test_exactly_the_areas_judged_in_full_on_the_target_are_marked(self):
+        self.run_on("M/B")
+        self.assertEqual(self.marks(), {"M/A": {}, "M/B": {"build": "target"}, "N/A": {}})
+        self.assertEqual((judge.BUILD, judge.TARGET_BUILD), ("build", "target"))
+        document = self.tree.status()
+        # The mark is the area's alone, and the counts are what they are without it.
+        self.assertEqual(sorted(document), ["holdout_total", "modules", "total"])
+        self.assertNotIn("build", document["modules"]["M"])
+        self.assertEqual((document["total"]["total"], document["modules"]["M"]["total"], document["modules"]["M"]["holdout"]["total"]), (6, 4, 2))
+        self.assertEqual(document["modules"]["M"]["areas"]["B"]["public"], document["modules"]["M"]["areas"]["A"]["public"])
+
+    def test_a_file_with_marks_is_read_back_by_every_run_and_written_again_as_it_was(self):
+        self.run_on("M/B", "N/A")
+        good = self.tree.read(*judge.STATUS_FILE)
+        self.assertEqual(sorted(area for area, by_set in judge.read_status(self.tree.root).items() if by_set.get(judge.BUILD) == judge.TARGET_BUILD), ["M/B", "N/A"])
+        for args in (("--ratchet",), GATE, ("--no-write", "--holdout")):
+            self.assertIn(self.tree.conform(*args)[0], (0, 1), args)
+            self.assertEqual(self.tree.read(*judge.STATUS_FILE), good)
+        self.run_on("M/B", "N/A")
+        self.assertEqual(self.tree.read(*judge.STATUS_FILE), good)
+
+    def test_a_mark_that_the_comparator_does_not_write_is_an_error(self):
+        self.run_on("M/B")
+        good = self.tree.read(*judge.STATUS_FILE)
+        path = self.tree.path(*judge.STATUS_FILE)
+
+        def changed(change):
+            document = json.loads(good)
+            change(document, document["modules"]["M"]["areas"])
+            return json.dumps(document, indent=1, sort_keys=True) + "\n"
+
+        texts = [changed(lambda d, areas: areas["B"].update(build=value)) for value in ("toolchain", "Target", "", None, True, 1, ["target"], {"target": 1})]
+        texts += [changed(lambda d, areas: areas["A"].update(build=value)) for value in ("toolchain", None, False)]
+        texts += [changed(lambda d, areas: areas.update(B={"build": "target"})), changed(lambda d, areas: areas["B"].update(Build="target")),
+                  changed(lambda d, areas: d["modules"]["M"].update(build="target")), changed(lambda d, areas: d.update(build="target")),
+                  changed(lambda d, areas: d["total"].update(build="target")), changed(lambda d, areas: areas["B"]["public"].update(build="target"))]
+        for text in texts:
+            self.assertNotEqual(text, good)
+            self.tree.write(path, text)
+            self.unusable("conformance/STATUS.json is not what the comparator writes")
+        self.tree.write(path, good)
+        self.assertEqual(self.tree.conform("--ratchet")[0], 0)
+        # The mark on another area is a file the comparator writes too: only its form is checked.
+        self.tree.write(path, changed(lambda d, areas: areas["A"].update(build="target")))
+        self.assertEqual(self.tree.conform("--ratchet")[0], 0)
+
+    def test_an_area_that_a_run_did_not_judge_in_full_keeps_its_mark(self):
+        self.run_on("M/B", "N/A")
+        marked = {"M/A": {}, "M/B": {"build": "target"}, "N/A": {"build": "target"}}
+        # Another area, another module, and one probe of the area itself: none of them judges M/B in full.
+        for prefix in ("M/A", "N", "N/A", "M/B/p", "M/A/p"):
+            with self.subTest(prefix=prefix):
+                self.run_on(*(["N/A"] if prefix.startswith("N") else []), prefix=prefix)
+                self.assertEqual(self.marks(), marked)
+
+    def test_an_area_judged_in_full_on_the_other_build_loses_its_mark(self):
+        for prefix in (None, "M", "M/B"):
+            with self.subTest(prefix=prefix):
+                self.run_on("M/B", "N/A")
+                self.run_on(*([] if prefix is None else ["N/A"]), prefix=prefix)
+                self.assertEqual(self.marks(), {"M/A": {}, "M/B": {}, "N/A": {} if prefix is None else {"build": "target"}})
+        # An area of the target that the run names and did not judge is not marked by it.
+        self.run_on("M/B", prefix="M/A")
+        self.assertEqual(self.marks()["M/B"], {})
+        self.run_on("M/C")
+        self.assertEqual(self.marks(), {"M/A": {}, "M/B": {}, "N/A": {}})
+
+    def test_a_run_through_the_command_for_which_no_runner_ran_marks_nothing_and_takes_the_mark_away(self):
+        self.run_on("M/B", "N/A")
+        self.assertEqual(self.tree.conform("--holdout", "--filter", "M")[0], 1)
+        self.assertEqual(self.marks(), {"M/A": {}, "M/B": {}, "N/A": {"build": "target"}})
+        self.tree.conform("--holdout")
+        self.assertEqual(self.marks(), {"M/A": {}, "M/B": {}, "N/A": {}})
+
+    def test_the_holdout_counts_of_the_other_build_do_not_outlive_a_change_of_the_mark(self):
+        self.run_on()
+        self.assertEqual(self.sets("M/B"), ["holdout", "public"])
+        # Judged again without its holdout on the same build: the holdout counts are kept, as before.
+        self.run_on(holdout=False)
+        self.assertEqual(self.sets("M/B"), ["holdout", "public"])
+        # On the target without its holdout: the counts that are kept would be the toolchain's.
+        self.run_on("M/B", holdout=False)
+        self.assertEqual((self.sets("M/B"), self.sets("M/A"), self.marks()["M/B"]), (["public"], ["holdout", "public"], {"build": "target"}))
+        self.assertEqual(self.tree.status()["holdout_total"]["total"], 2)
+        self.run_on("M/B")
+        self.assertEqual(self.sets("M/B"), ["holdout", "public"])
+        self.run_on("M/B", holdout=False)
+        self.assertEqual(self.sets("M/B"), ["holdout", "public"])
+        # And back: the holdout counts of the target do not stand under an area without the mark.
+        self.run_on(holdout=False)
+        self.assertEqual((self.sets("M/B"), self.marks()["M/B"]), (["public"], {}))
+
+    def test_an_area_whose_probes_are_gone_leaves_no_mark_behind(self):
+        self.run_on("M/B")
+        for name, kind in (("p", PUBLIC), ("q", PUBLIC), ("h", HOLDOUT)):
+            os.remove(self.tree.source("M/B/" + name, kind))
+        self.run_on("M/B")
+        self.assertEqual(self.marks(), {"M/A": {}, "N/A": {}})
+        self.assertEqual(self.tree.conform("--ratchet")[0], 1)
+
+    def test_a_run_that_writes_nothing_marks_nothing(self):
+        self.run_on()
+        good = self.tree.read(*judge.STATUS_FILE)
+        self.run_on("M/B", write=False)
+        for mode in ("ratchet", "gate"):
+            self.run_on("M/B", mode=mode, prefix="M/B" if mode == "gate" else None)
+        self.assertEqual(self.tree.read(*judge.STATUS_FILE), good)
+
+    def test_the_real_readme_status_tool_reads_a_file_with_marks_as_it_reads_one_without(self):
+        os.makedirs(self.tree.path("tools"))
+        shutil.copy(os.path.join(os.path.dirname(HERE), "readme-status"), self.tree.path("tools", "readme-status"))
+        self.tree.write(self.tree.path("PROGRESS.md"), "Current milestone: M4\nCompleted milestones: M0\n")
+        blocks = []
+        for target_areas in ((), ("M/B", "N/A")):
+            self.run_on(*target_areas)
+            self.assertEqual("build" in self.tree.read(*judge.STATUS_FILE), bool(target_areas))
+            self.tree.write(self.tree.path("README.md"), "<!-- status:begin (generated by tools/readme-status) -->\n<!-- status:end -->\n")
+            proc = subprocess.run([sys.executable, "-B", self.tree.path("tools", "readme-status")], text=True, capture_output=True)
+            self.assertEqual((proc.returncode, proc.stdout, proc.stderr), (0, "", ""))
+            blocks.append(self.tree.read("README.md"))
+        self.assertIn("| M | 4 | 2 | 50.0% |\n| N | 2 | 1 | 50.0% |\n", blocks[0])
+        self.assertEqual(blocks[1], blocks[0])
+
+    def test_areas_of_the_target_that_are_no_areas_are_refused(self):
+        for wrong in ("M/B", ["M"], ["M/B/p"], ["M/B", ""], [None], [b"M/B"], ["M/B\n"], [7]):
+            with self.subTest(wrong=wrong):
+                with self.assertRaises(judge.ConformError):
+                    judge.run(self.tree.root, target_areas=wrong, write=False)
 
 
 class Filter(Case):

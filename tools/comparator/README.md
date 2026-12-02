@@ -7,7 +7,8 @@ judging in `judge.py`, and the tests in `test_*.py` (`tools/conform --selftest`;
 `make check`, runs them before it trusts a verdict): `test_compare.py` for the rules,
 `test_conform.py` for the judging, `test_entries.py` for the kinds of file-system entry,
 `test_baseline.py` for the gate of a baseline area, `test_discard.py` for `--discard` and the
-oracle daemon's `--forget`, `test_reading.py` for the one reading of a tree, and `test_contract.py` for the text of this file. The tests run with their address space capped
+oracle daemon's `--forget`, `test_reading.py` for the one reading of a tree, `test_target_areas.py`
+for the areas judged on the build for the Nashi target, and `test_contract.py` for the text of this file. The tests run with their address space capped
 at 2 GiB, so a test that allocates without limit fails alone (RULEBOOK R47).
 
 This file is the contract for whatever shares a format or a convention with the comparator
@@ -27,13 +28,15 @@ the same unit of work as the code that follows it.
 |---|---|---|
 | Result document | "Documents", "Record kinds", "Text measurement", "Snapshots" | `schema` 1 |
 | Probe files and lists | "Where things are", "A tree that cannot be judged", "Entries that are not regular files" | `layout` 1 |
-| Counts | "STATUS.json" | `status` 1 |
+| Counts | "STATUS.json" | `status` 2 |
 
 `schema` is written in every result document. `layout` and `status` are written nowhere but here
 and in `judge.py`; a tree and a `STATUS.json` are always of the current version. `layout` 1 is the
 first numbered statement of that convention: it adds the rules on letter case, on the first
 character of a module and an area, on entries that are not regular files, and on other spellings of a
-golden's or a result's path to what was written here before it had a number.
+golden's or a result's path to what was written here before it had a number. `status` 2 adds the
+member `build` of an area; a file of `status` 1 is the file of `status` 2 in which no area was
+judged on the build for the Nashi target, so no file had to be written again.
 
 ## Where things are
 
@@ -236,8 +239,9 @@ even then); `FAIL` (the run did not finish, or there is a difference); `PASS`.
   probe fails. It adds passing probes to the lists, removes quarantined ones, and never removes a
   probe that fails. It replaces the `STATUS.json` counts of the areas and sets it judged in full; the
   holdout counts of an area judged without its holdout stay as the last holdout run left them, unless
-  the number of its holdout probes has changed since. `--no-write` suppresses both, and so does
-  `--results`: results from another directory are not a record of this tree.
+  the number of its holdout probes has changed since or that run was on the other build. Each area
+  it judged in full also gets or loses its mark of the build ("STATUS.json"). `--no-write` suppresses
+  all of it, and so does `--results`: results from another directory are not a record of this tree.
 
   Where the record is written. The record of a tree is three files: `conformance/STATUS.json`,
   `conformance/PASSING.txt`, and the list of passing holdout probes, `PASSING.txt` under the
@@ -330,6 +334,27 @@ holdout probe in `Combine/Operators`:
  "total": {"fail": 0, "no_golden": 0, "pass": 1, "quarantined": 0, "total": 1, "trap": 0}
 }
 ```
+
+The build of an area. An area whose counts were obtained on the build for the Nashi target
+(`conformance/TARGET_AREAS.txt`, PROMPT_AMENDMENTS item 31; the docstring of `tools/conform`,
+"Target areas") has, beside its sets, the member `"build": "target"`. An area whose counts were
+obtained on the official toolchain's build has no such member, and that is the only way it is
+written: `"build"` with any other value is not what the comparator writes. No module and no total
+has the member; their counts add up areas of both builds. In the example above, had the run judged
+`Combine/Operators` on the target, the area would be
+
+```
+"Operators": {"build": "target", "holdout": {...}, "public": {...}}
+```
+
+A run that writes sets the mark for exactly the areas it judged in full whose results the runner
+of the target wrote in that very run, and takes it from every other area it judged in full; an
+area it did not judge in full (one outside the filter, or under a filter that names a probe) keeps
+its counts and its mark. A run for which no runner ran (`--root`) has no area of the target, so
+the areas it judges in full lose the mark: nothing says which build wrote the results it read.
+The holdout counts that an area keeps from its last holdout run are dropped when the mark of the
+area changes, since they were obtained on the other build. A reader that takes the counts alone
+(`tools/readme-status`) reads the file as before.
 
 Exit codes: 0 everything judged passes, 1 something does not, 2 the request or the tree is unusable.
 `--discard` exits 0 when the probe is discarded, 2 when it is refused, and 5 when it stopped half-way.

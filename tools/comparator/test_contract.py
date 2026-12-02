@@ -416,6 +416,71 @@ class StatusDocument(Contract):
         self.assertEqual(sorted(document["modules"]["Combine"]), sorted(counts + ["areas", "holdout"]))
         self.assertEqual(sorted(document["modules"]["Combine"]["areas"]["Operators"]), ["holdout", "public"])
 
+    def test_an_area_judged_on_the_build_for_the_target_has_the_member_the_text_names_and_no_other_does(self):
+        text = section(self.readme, "## STATUS.json")
+        self.stated("An area whose counts were obtained on the build for the Nashi target", text)
+        self.stated('has, beside its sets, the member `"build": "target"`.', text)
+        self.stated("An area whose counts were obtained on the official toolchain's build has no such member, and that is the only way it is written: "
+                    '`"build"` with any other value is not what the comparator writes.', text)
+        self.stated("No module and no total has the member; their counts add up areas of both builds.", text)
+        self.stated('"Operators": {"build": "target", "holdout": {...}, "public": {...}}', text)
+        (block,) = json_blocks(text)
+        self.tree.probe("Combine/Operators/map_basic")
+        self.tree.probe("Combine/Operators/held", HOLDOUT)
+        self.tree.probe("Combine/Subjects/send")
+        judge.run(self.tree.root, holdout=True, target_areas=["Combine/Operators"])
+        written = self.tree.status()
+        example = json.loads(block)["modules"]["Combine"]["areas"]["Operators"]
+        self.assertEqual(written["modules"]["Combine"]["areas"], {"Operators": dict(example, build="target"), "Subjects": {"public": example["public"]}})
+        self.assertEqual(self.tree.read("conformance", "STATUS.json"), json.dumps(written, indent=1, sort_keys=True) + "\n")
+        self.assertEqual((written["total"]["total"], written["modules"]["Combine"]["total"], written["holdout_total"]["total"]), (2, 2, 1))
+        self.assertNotIn("build", list(written) + list(written["modules"]["Combine"]))
+        # The file is the record of a run, and the same member with another value is not.
+        self.assertEqual(self.tree.conform("--ratchet")[0], 0)
+        good = self.tree.read("conformance", "STATUS.json")
+        for other in ('"build": "toolchain"', '"build": "nashi"', '"build": null', '"build": true'):
+            self.tree.write(self.tree.path("conformance", "STATUS.json"), good.replace('"build": "target"', other))
+            self.assertEqual(self.tree.conform("--ratchet")[0], 2, other)
+
+    def test_a_run_sets_the_mark_for_the_areas_it_judged_in_full_on_the_target_and_keeps_it_otherwise(self):
+        text = section(self.readme, "## STATUS.json")
+        self.stated("A run that writes sets the mark for exactly the areas it judged in full whose results the runner of the target wrote in that very "
+                    "run, and takes it from every other area it judged in full; an area it did not judge in full (one outside the filter, or under a "
+                    "filter that names a probe) keeps its counts and its mark.", text)
+        self.stated("A run for which no runner ran (`--root`) has no area of the target, so the areas it judges in full lose the mark", text)
+        self.stated("The holdout counts that an area keeps from its last holdout run are dropped when the mark of the area changes", text)
+        for area in ("M/A", "M/B"):
+            self.tree.probe(area + "/p")
+            self.tree.probe(area + "/h", HOLDOUT)
+        build = lambda: {name: area.get("build") for name, area in self.tree.status()["modules"]["M"]["areas"].items()}
+        judge.run(self.tree.root, holdout=True, target_areas=["M/A", "M/B"])
+        self.assertEqual(build(), {"A": "target", "B": "target"})
+        judge.run(self.tree.root, holdout=True, prefix="M/B/p")
+        judge.run(self.tree.root, holdout=True, prefix="M/A", target_areas=["M/A"])
+        self.assertEqual(build(), {"A": "target", "B": "target"})
+        self.assertEqual(self.tree.conform("--filter", "M/B")[0], 0)
+        self.assertEqual(build(), {"A": "target", "B": None})
+        self.assertEqual(sorted(self.tree.status()["modules"]["M"]["areas"]["B"]), ["public"])
+        self.assertEqual(self.tree.conform("--holdout")[0], 0)
+        self.assertEqual(build(), {"A": None, "B": None})
+
+    def test_the_file_of_the_version_before_is_a_file_of_this_one(self):
+        self.stated("`status` 2 adds the member `build` of an area; a file of `status` 1 is the file of `status` 2 in which no area was judged on the "
+                    "build for the Nashi target, so no file had to be written again.")
+        self.assertEqual(judge.STATUS_VERSION, 2)
+        self.tree.probe("M/A/p")
+        self.tree.probe("M/A/h", HOLDOUT)
+        self.tree.listing(PUBLIC, ["M/A/p"])
+        self.tree.listing(HOLDOUT, ["M/A/h"])
+        counts = {"fail": 0, "no_golden": 0, "pass": 1, "quarantined": 0, "total": 1, "trap": 0}
+        # Written here member by member as the text of `status` 1 had it.
+        before = json.dumps({"holdout_total": counts, "total": counts,
+                             "modules": {"M": dict(counts, holdout=counts, areas={"A": {"holdout": counts, "public": counts}})}}, indent=1, sort_keys=True) + "\n"
+        self.tree.write(self.tree.path("conformance", "STATUS.json"), before)
+        self.assertEqual(self.tree.conform("--ratchet")[0], 0)
+        self.assertEqual(self.tree.conform("--holdout")[0], 0)
+        self.assertEqual(self.tree.read("conformance", "STATUS.json"), before)
+
     def test_a_set_without_probes_in_an_area_has_no_member(self):
         self.stated("an area has `public`, `holdout`, or both, and a set without probes in an area has no member")
         self.tree.probe("M/A/p")

@@ -31,7 +31,11 @@ STATUS_FILE = ("conformance", "STATUS.json")
 DEFAULT_RESULTS = (".build", "conform", "results")
 # The versions of the conventions tools/comparator/README.md states ("Versions").
 LAYOUT_VERSION = 1
-STATUS_VERSION = 1
+STATUS_VERSION = 2
+# The mark of the build an area's counts were obtained on (README.md, "STATUS.json"): absent for
+# the official toolchain's build.
+BUILD = "build"
+TARGET_BUILD = "target"
 SUFFIX = ".swift"
 # \Z, never $: a name that ends in a newline is not a component.
 COMPONENT = r"[A-Za-z0-9_]+"
@@ -579,11 +583,17 @@ class Report:
         return not (not_passing or self.ratchet or self.overfit or self.gate or self.problems)
 
 
-def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=True, baseline=False):
+def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=True, baseline=False, target_areas=()):
     """Judge the probes under `prefix`. mode is "plain", "ratchet" (only the listed probes, all of
     them) or "gate" (PROMPT_AMENDMENTS item 14; with `baseline`, the gate of item 24 for an area
     whose module has no target in Package.swift). Only a plain run writes STATUS.json and the
-    lists of passing probes; the judging modes leave the tree untouched."""
+    lists of passing probes; the judging modes leave the tree untouched. `target_areas` are the
+    areas whose results were written, in the run that is judged, by the build for the Nashi
+    target (PROMPT_AMENDMENTS item 31): a run that writes marks exactly those of them it judged
+    in full, and nothing else is done with them."""
+    if isinstance(target_areas, (str, bytes)) or not all(type(area) is str and AREA.match(area) for area in target_areas):
+        raise ConformError("the areas judged on the build for the Nashi target are given as <Module>/<Area>, each one an area")
+    target_areas = frozenset(target_areas)
     if baseline is not False and (baseline is not True or mode != "gate"):
         raise ConformError("--baseline belongs to the gate only: --gate --holdout --baseline --filter <Module>/<Area>")
     if prefix is not None:
@@ -695,7 +705,7 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
             report.gate.append("the ratchet is violated in: %s" % ", ".join(sorted({area_of(v["id"]) for v in report.ratchet})))
 
     if mode == "plain" and write:
-        record(root, report, prefix, sets, quarantine, probes)
+        record(root, report, prefix, sets, quarantine, probes, target_areas)
     return report
 
 
@@ -717,8 +727,9 @@ def write_atomically(path, text):
         raise
 
 
-def record(root, report, prefix, sets, quarantine, probes):
-    """Bring the lists of passing probes and STATUS.json up to date with a plain run.
+def record(root, report, prefix, sets, quarantine, probes, target_areas=frozenset()):
+    """Bring the lists of passing probes and STATUS.json up to date with a plain run, whose
+    results of the areas `target_areas` were written by the build for the Nashi target.
 
     A list only grows by probes that pass; a listed probe that fails stays listed (that is the
     ratchet), and only a quarantined probe leaves it. Every run writes the list of each set it
@@ -734,7 +745,7 @@ def record(root, report, prefix, sets, quarantine, probes):
             write_atomically(os.path.join(root, *PASSING_FILES[kind]), "".join(i + "\n" for i in sorted(after)))
         areas = read_status(root) or {}
         if prefix is None or len(prefix.split("/")) <= 2:
-            update_status(areas, report, prefix, sets, probes)
+            update_status(areas, report, prefix, sets, probes, target_areas)
         write_atomically(os.path.join(root, *STATUS_FILE), json.dumps(render_status(areas), indent=1, sort_keys=True) + "\n")
     finally:
         os.close(lock)
@@ -749,8 +760,10 @@ def is_counts(value):
 
 
 def read_status(root):
-    """The counts of STATUS.json as area -> {set: counts}, or None if there is no STATUS.json.
-    A file that is not exactly what `render_status` writes for those counts is an error."""
+    """The counts of STATUS.json as area -> {set: counts}, or None if there is no STATUS.json; an
+    area whose counts were obtained on the build for the Nashi target has the member BUILD
+    beside its sets. A file that is not exactly what `render_status` writes for those counts
+    and marks is an error."""
     label = "/".join(STATUS_FILE)
     try:
         text = read_text(root, STATUS_FILE)
@@ -769,8 +782,9 @@ def read_status(root):
             break
         for name, by_set in by_area.items():
             area = "%s/%s" % (module, name)
-            if (not AREA.match(area) or type(by_set) is not dict or not by_set or set(by_set) - {PUBLIC, HOLDOUT}
-                    or not all(is_counts(counts) for counts in by_set.values())):
+            if (not AREA.match(area) or type(by_set) is not dict or not set(by_set) & {PUBLIC, HOLDOUT} or set(by_set) - {PUBLIC, HOLDOUT, BUILD}
+                    or not all(is_counts(by_set[kind]) for kind in (PUBLIC, HOLDOUT) if kind in by_set)
+                    or (BUILD in by_set and (type(by_set[BUILD]) is not str or by_set[BUILD] != TARGET_BUILD))):
                 usable = False
             areas[area] = by_set
     canonical = lambda value: json.dumps(value, sort_keys=True, default=str)
@@ -779,14 +793,24 @@ def read_status(root):
     return areas
 
 
-def update_status(areas, report, prefix, sets, probes):
-    """Replace the counts of exactly the areas and sets a run judged in full. The holdout counts
-    of an area judged without its holdout are kept as the record of the last holdout run, unless
-    the number of holdout probes has changed since, which makes that record wrong."""
+def update_status(areas, report, prefix, sets, probes, target_areas=frozenset()):
+    """Replace the counts of exactly the areas and sets a run judged in full, and mark each of
+    those areas with the build its results were written by: BUILD for one of `target_areas`,
+    no mark for any other. The holdout counts of an area judged without its holdout are kept as
+    the record of the last holdout run, unless the number of holdout probes has changed since or
+    that run was on the other build, either of which makes that record wrong. An area the run
+    did not judge in full keeps its counts and its mark."""
     for area in set(areas) | set(report.areas):
         if not matches(area, prefix):
             continue
         by_set = areas.setdefault(area, {})
+        build = TARGET_BUILD if area in target_areas else None
+        if by_set.get(BUILD) != build:
+            if HOLDOUT not in sets:
+                by_set.pop(HOLDOUT, None)
+            by_set.pop(BUILD, None)
+            if build is not None:
+                by_set[BUILD] = build
         for kind in sets:
             counts = report.areas.get(area, {}).get(kind)
             if counts and counts["total"]:
@@ -796,20 +820,24 @@ def update_status(areas, report, prefix, sets, probes):
         if HOLDOUT not in sets and HOLDOUT in by_set:
             if by_set[HOLDOUT]["total"] != sum(1 for probe_id in probes[HOLDOUT] if area_of(probe_id) == area):
                 del by_set[HOLDOUT]
-        if not by_set:
+        if not set(by_set) & {PUBLIC, HOLDOUT}:
             del areas[area]
 
 
 def render_status(areas):
     """The STATUS.json document: "total" and the counts of a module are the public probes, which
-    is what tools/readme-status shows; the holdout is counted apart."""
+    is what tools/readme-status shows; the holdout is counted apart. An area carries its mark
+    of the build (BUILD) as `areas` holds it, and no module and no total has one."""
     modules = {}
     totals = {PUBLIC: empty_counts(), HOLDOUT: empty_counts()}
     for area in sorted(areas):
         module, name = area.split("/")
         entry = modules.setdefault(module, dict(empty_counts(), holdout=empty_counts(), areas={}))
         entry["areas"][name] = areas[area]
-        for kind, counts in areas[area].items():
+        for kind in (PUBLIC, HOLDOUT):
+            if kind not in areas[area]:
+                continue
+            counts = areas[area][kind]
             for key in totals[kind]:
                 (entry if kind == PUBLIC else entry["holdout"])[key] += counts[key]
                 totals[kind][key] += counts[key]

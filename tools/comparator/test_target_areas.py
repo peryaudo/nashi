@@ -3,13 +3,17 @@
 the docstring of tools/conform, "Target areas"; the head of conformance/TARGET_AREAS.txt, which
 states the format of the list; the docstring of harness/merge-request):
 
-- the list: what it may hold, every kind of entry in its place, an area without a probe, and that
-  a line of main's history is never removed (`--target-areas`, the ratchet, the gate);
+- the list: what it may hold, every kind of entry in its place, an area without a probe, that a
+  line of the history the tree is based on is never removed (`--target-areas`, the ratchet, the
+  gate) and neither is the file, that git failing on a work tree is no list that passed, and that
+  `make check` runs the check of the list;
 - `--baseline` is refused for a listed area, before anything is built;
 - a run of a tree that lists an area: the probes of each area are staged for, built by, and run in
   the build of that area alone, with stand-ins for the build daemon's gateway and the two hosts;
   a listed probe that does not compile is FAIL and none is skipped; with no area listed the run
-  is the one runner's, as before;
+  is the one runner's, as before; a run names as judged on the target, and a run that writes
+  marks in STATUS.json, the areas whose results the runner of the target wrote in that run, and
+  no run of results from elsewhere (--root, --results) names or marks any;
 - harness/merge-request: a unit that adds an area's line is judged by the ordinary gate of that
   area, and a unit that removes a line is sent back.
 
@@ -22,6 +26,7 @@ import importlib.util
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import unittest
@@ -43,6 +48,9 @@ LIST = "conformance/TARGET_AREAS.txt"
 HEAD = "# SPDX-License-Identifier: Apache-2.0\n# a comment\n\n"
 JUDGED = "conform: judged against the build for the Nashi target: "
 NEVER = "a line is never removed (PROMPT_AMENDMENTS item 31)"
+MISSING = "conform: %s is missing; a list of no area is the file with its comments alone\n" % LIST
+UNREADABLE = "so the history of %s cannot be read and nothing says that no line of it was removed" % LIST
+JUDGING = ((), ("--no-write", "--holdout"), ("--filter", "M/A"), ("--ratchet",), GATE)
 
 
 def apart(root):
@@ -71,11 +79,21 @@ class Listed(Case):
             with open(path, "wb") as f:
                 f.write(text if isinstance(text, bytes) else text.encode())
 
-    def conform(self, *args):
-        done = subprocess.run([sys.executable, "-B", CONFORM, "--root", self.tree.root] + list(args), env=apart(self.tree.root),
+    def conform(self, *args, **environment):
+        done = subprocess.run([sys.executable, "-B", CONFORM, "--root", self.tree.root] + list(args), env=dict(apart(self.tree.root), **environment),
                               stdin=subprocess.DEVNULL, text=True, capture_output=True, timeout=120)
         self.assertNotIn("Traceback", done.stderr)
         return done.returncode, done.stdout + done.stderr
+
+    def assertMissing(self, holder):
+        """The file is gone from a tree whose history holds it, in the commit `holder`: no mode takes that for a list of no area."""
+        self.assertEqual(self.conform("--target-areas"), (2, MISSING))
+        for mode in JUDGING:
+            with self.subTest(mode=mode):
+                before = self.tree.files()
+                self.assertEqual(self.conform(*mode), (2, "conform: %s is missing, and commit %s of the history the tree is based on holds it; the file is "
+                                                          "never removed, and a list of no area is the file with its comments alone\n" % (LIST, holder)))
+                self.assertEqual(self.tree.files(), before)
 
     def git(self, *args):
         done = subprocess.run(["git", "-C", self.tree.root] + list(args), env=apart(self.tree.root), text=True, capture_output=True)
@@ -104,21 +122,27 @@ class TheList(Listed):
         self.assertEqual([code for code, _ in before], [0, 0, 0, 0])
         self.assertNotIn(JUDGED, "".join(out for _, out in before))
 
-    def test_the_areas_listed_are_printed_and_named_by_the_runs_that_judge_them(self):
+    def test_the_areas_listed_are_printed_and_no_run_of_results_from_elsewhere_names_one_as_judged_on_the_target(self):
         self.list(HEAD + "M/B\n# M/A is not listed\n")
         self.assertEqual(self.conform("--target-areas")[1].splitlines()[:2], ["M/B", "conform: %s lists 1 area whose probes are built and judged on the Nashi "
                                                                                     "target; the tree is not the top of a git work tree with a commit, so no "
                                                                                     "history holds the list to its lines" % LIST])
-        for mode, shown in (((), "M/B"), (("--filter", "M/B"), "M/B"), (("--filter", "M/A"), None), (("--ratchet",), "M/B"),
-                            (("--gate", "--holdout", "--filter", "M/B"), "M/B"), (GATE, None)):
+        # Nothing was built for --root, and nothing says which build wrote the results that are read.
+        for mode in ((), ("--filter", "M/B"), ("--filter", "M/A"), ("--ratchet",), ("--gate", "--holdout", "--filter", "M/B"), GATE,
+                     ("--results", self.tree.results), ("--results", self.tree.results, "--filter", "M/B")):
             with self.subTest(mode=mode):
-                code, out = self.conform("--no-write", *mode) if not mode or mode[0] == "--filter" else self.conform(*mode)
+                code, out = self.conform("--no-write", *mode) if not mode or mode[0] in ("--filter", "--results") else self.conform(*mode)
                 self.assertEqual(code, 0, out)
-                self.assertEqual([line for line in out.splitlines() if line.startswith(JUDGED)], [JUDGED + shown] if shown else [])
-        code, out = self.conform("--json", "--no-write")
-        self.assertEqual((code, json.loads(out)["target_areas"]), (0, ["M/B"]))
-        self.list(HEAD)
-        self.assertEqual(json.loads(self.conform("--json", "--no-write")[1])["target_areas"], [])
+                self.assertNotIn("Nashi target", out)
+                code, out = self.conform("--json", *(("--no-write",) if not mode or mode[0] in ("--filter", "--results") else ()), *mode)
+                self.assertEqual((code, json.loads(out)["target_areas"]), (0, []))
+
+    def test_a_run_of_results_from_elsewhere_that_writes_marks_no_area_as_judged_on_the_target(self):
+        self.list(HEAD + "M/B\n")
+        self.assertEqual(self.conform("--holdout")[0], 0)
+        areas = self.tree.status()["modules"]["M"]["areas"]
+        self.assertEqual((sorted(areas["A"]), sorted(areas["B"])), (["holdout", "public"], ["holdout", "public"]))
+        self.assertNotIn("build", self.tree.read(*judge.STATUS_FILE))
 
     def test_a_tree_without_the_file_lists_no_area_and_the_check_of_the_list_requires_it(self):
         code, out = self.conform("--target-areas")
@@ -217,34 +241,33 @@ class TheList(Listed):
 
 
 class NeverRemoved(Listed):
-    """The list against the history of main, in a repository of the test's own."""
+    """The list against the history the tree is based on, in a repository of the test's own."""
 
     def setUp(self):
         super().setUp()
         self.git("init", "-q", "-b", "main")
         self.commit(HEAD + "M/A\n", "list M/A")
 
-    def held(self):
-        return self.git("log", "--format=%H", "-1", "--grep=list M/A").strip()[:12]
+    def held(self, area="M/A"):
+        return self.git("log", "--all", "--format=%H", "-1", "--grep=list " + area).strip()[:12]
 
     def removed(self, area="M/A"):
-        return "%s no longer lists %s, which it held in commit %s; %s" % (LIST, area, self.held(), NEVER)
+        return "%s no longer lists %s, which it held in commit %s; %s" % (LIST, area, self.held(area), NEVER)
 
-    def assertRemoved(self, missing=False):
+    def assertRemoved(self, area="M/A"):
         code, out = self.conform("--target-areas")
-        self.assertEqual(code, 2 if missing else 1, out)
-        self.assertIn("conform: %s is missing; a list of no area is the file with its comments alone" % LIST if missing else "conform: " + self.removed(),
-                      out.splitlines())
+        self.assertEqual(code, 1, out)
+        self.assertIn("conform: " + self.removed(area), out.splitlines())
         code, out = self.conform("--ratchet")
         self.assertEqual(code, 1, out)
-        self.assertIn("conform: %s\n" % self.removed(), out)
+        self.assertIn("conform: %s\n" % self.removed(area), out)
         self.assertIn("conform: ratchet violated", out)
         code, out = self.conform(*GATE)
         self.assertEqual(code, 1, out)
-        self.assertIn("GATE %s\n" % self.removed(), out)
+        self.assertIn("GATE %s\n" % self.removed(area), out)
         self.assertIn("conform: gate closed", out)
         code, document = self.conform("--json", *GATE)
-        self.assertEqual((code, json.loads(document)["gate"]), (1, [self.removed()]))
+        self.assertEqual((code, json.loads(document)["gate"]), (1, [self.removed(area)]))
 
     def assertHeld(self):
         code, out = self.conform("--target-areas")
@@ -274,11 +297,15 @@ class NeverRemoved(Listed):
         self.commit(HEAD + "M/B\nM/A\n", "put it back")
         self.assertHeld()
 
-    def test_the_file_taken_away_is_missing_its_lines(self):
+    def test_the_file_taken_away_is_missing_and_is_no_list_of_no_area(self):
+        holder = self.held()
         self.list(None)
-        self.assertRemoved(missing=True)
+        self.assertMissing(holder)
         self.commit(None, "remove the file")
-        self.assertRemoved(missing=True)
+        self.assertMissing(holder)
+        # Put back without its line, it is a list again, which lacks the line.
+        self.list(HEAD)
+        self.assertRemoved()
 
     def test_a_line_that_only_a_branch_beside_main_held_is_no_line_of_the_list(self):
         # A shard holds the commits of a unit that listed its area, was sent back, and was reverted there.
@@ -288,6 +315,37 @@ class NeverRemoved(Listed):
         self.assertHeld()
         self.list(HEAD)
         self.assertRemoved()
+
+    def test_a_line_that_main_gained_after_the_tree_was_based_on_it_is_not_missing_from_the_tree(self):
+        self.git("checkout", "-q", "-b", "shard-0")
+        self.git("checkout", "-q", "main")
+        self.commit(HEAD + "M/A\nM/B\n", "list M/B on main")
+        self.git("checkout", "-q", "shard-0")
+        self.assertEqual(self.tree.read(*LIST.split("/")), HEAD + "M/A\n")
+        # Behind main, and then beside it with a commit of its own: nothing was removed.
+        self.assertHeld()
+        self.tree.write(self.tree.path("other.txt"), "work of the shard\n")
+        self.git("add", "--", "other.txt")
+        self.git("commit", "-q", "-m", "work")
+        self.assertHeld()
+        # What main held when the tree was based on it is still held to.
+        self.list(HEAD)
+        self.assertRemoved()
+        self.list(HEAD + "M/A\n")
+        # Once main is merged in, its line is one of the tree's.
+        self.git("merge", "-q", "--no-edit", "main")
+        self.assertEqual(self.tree.read(*LIST.split("/")), HEAD + "M/A\nM/B\n")
+        self.assertHeld()
+        self.list(HEAD + "M/A\n")
+        self.assertRemoved("M/B")
+
+    def test_a_main_that_shares_no_commit_with_the_tree_leaves_the_history_of_head(self):
+        self.git("checkout", "-q", "--orphan", "apart")
+        self.commit(HEAD + "M/B\n", "list M/B apart")
+        self.assertEqual(subprocess.run(["git", "-C", self.tree.root, "merge-base", "HEAD", "main"], env=apart(self.tree.root), capture_output=True).returncode, 1)
+        self.assertHeld()
+        self.list(HEAD + "M/A\n")
+        self.assertRemoved("M/B")
 
     def test_without_a_branch_main_the_history_is_that_of_head(self):
         self.git("branch", "-m", "main", "trunk")
@@ -304,6 +362,151 @@ class NeverRemoved(Listed):
         done = subprocess.run([sys.executable, "-B", CONFORM, "--root", inner, "--target-areas"], env=apart(self.tree.root), text=True, capture_output=True)
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertIn("the tree is not the top of a git work tree with a commit", done.stdout)
+
+
+class TheFileIsNeverRemoved(Listed):
+    """A list that never held a line, in a repository of the test's own."""
+
+    def setUp(self):
+        super().setUp()
+        self.git("init", "-q", "-b", "main")
+        self.commit(HEAD, "the list of no area")
+        self.holder = self.git("rev-parse", "HEAD").strip()[:12]
+
+    def test_the_list_of_no_area_taken_away_is_missing_in_every_mode(self):
+        for mode in (("--target-areas",),) + JUDGING:
+            self.assertEqual(self.conform(*mode)[0], 0, mode)
+        self.list(None)
+        self.assertMissing(self.holder)
+        self.commit(None, "remove the file")
+        self.assertMissing(self.holder)
+        self.git("checkout", "-q", "-b", "shard-0")
+        self.assertMissing(self.holder)
+
+    def test_a_tree_based_on_a_main_that_had_no_list_yet_is_without_one(self):
+        self.git("checkout", "-q", "--orphan", "apart")
+        self.git("rm", "-q", "--cached", "--", LIST)
+        self.list(None)
+        self.git("commit", "-q", "--allow-empty", "-m", "a tree of its own")
+        self.assertEqual(self.conform("--target-areas"), (2, MISSING))
+        for mode in JUDGING:
+            code, out = self.conform(*mode)
+            self.assertEqual(code, 0, out)
+
+
+class GitFails(Listed):
+    """A tree that is the top of a work tree (it holds an entry .git) and whose history git does
+    not give: never a list that passed (RULEBOOK R54)."""
+
+    HELD_TO = (("--target-areas",), ("--ratchet",), GATE)
+
+    def setUp(self):
+        super().setUp()
+        self.list(HEAD + "M/A\n")
+        self.empty = self.tree.path("no-commands")
+        os.mkdir(self.empty)
+
+    def assertUnreadable(self, said, modes=None, **environment):
+        for mode in modes or self.HELD_TO:
+            with self.subTest(mode=mode):
+                code, out = self.conform(*mode, **environment)
+                self.assertEqual(code, 2, out)
+                self.assertTrue(out.startswith("conform: " + said), out)
+                self.assertIn(UNREADABLE, out)
+                self.assertEqual(out.count("\n"), 1, out)
+                self.assertNotIn("ratchet ok", out)
+                self.assertNotIn("gate open", out)
+
+    def test_a_work_tree_that_git_fails_on_is_no_list_that_passed(self):
+        self.tree.write(self.tree.path(".git"), "gitdir: %s\n" % self.tree.path("nowhere"))
+        self.assertUnreadable("git rev-parse exited with status 128 (")
+        # A run that holds the list to no history asks git nothing about it.
+        self.assertEqual(self.conform("--no-write")[0], 0)
+        # Without the file, every run asks whether the history holds it.
+        self.list(None)
+        self.assertEqual(self.conform("--target-areas"), (2, MISSING))
+        self.assertUnreadable("git rev-parse exited with status 128 (", JUDGING)
+
+    def test_a_repository_git_can_no_longer_read_is_no_list_that_passed(self):
+        self.git("init", "-q", "-b", "main")
+        self.commit(HEAD + "M/A\n", "list M/A")
+        self.assertEqual(self.conform("--ratchet")[0], 0)
+        shutil.rmtree(self.tree.path(".git", "objects"))
+        os.mkdir(self.tree.path(".git", "objects"))
+        for mode in self.HELD_TO:
+            with self.subTest(mode=mode):
+                code, out = self.conform(*mode)
+                self.assertEqual(code, 2, out)
+                self.assertIn(UNREADABLE, out)
+
+    def test_a_work_tree_without_git_to_read_it_is_no_list_that_passed(self):
+        os.mkdir(self.tree.path(".git"))
+        self.assertUnreadable("the tree holds an entry .git and there is no git to read it", PATH=self.empty)
+
+    def test_a_tree_that_is_no_work_tree_needs_no_git(self):
+        code, out = self.conform("--target-areas", PATH=self.empty)
+        self.assertEqual(code, 0, out)
+        self.assertIn("the tree is not the top of a git work tree with a commit", out)
+        for mode in (("--ratchet",), GATE):
+            self.assertEqual(self.conform(*mode, PATH=self.empty)[0], 0, mode)
+
+    def test_an_entry_git_that_git_does_not_take_for_a_work_tree_is_no_list_that_passed(self):
+        # The tree lies in a work tree of something else and holds an entry .git of its own.
+        outer = self.tree.path("outer")
+        inner = os.path.join(outer, "inner")
+        os.makedirs(os.path.join(inner, "conformance", "probes"))
+        os.makedirs(os.path.join(inner, "conformance", HOLDOUT))
+        os.mkdir(os.path.join(inner, ".git"))
+        with open(os.path.join(inner, *LIST.split("/")), "w") as f:
+            f.write(HEAD)
+        subprocess.run(["git", "-C", outer, "init", "-q", "-b", "main"], env=apart(self.tree.root), check=True)
+        subprocess.run(["git", "-C", outer, "commit", "-q", "--allow-empty", "-m", "outer"], env=apart(self.tree.root), check=True)
+        for mode in (("--target-areas",), ("--ratchet",)):
+            done = subprocess.run([sys.executable, "-B", CONFORM, "--root", inner] + list(mode), env=apart(self.tree.root), text=True, capture_output=True)
+            self.assertEqual((done.returncode, done.stdout), (2, ""), done.stderr)
+            self.assertEqual(done.stderr, "conform: the tree holds an entry .git and git takes it for a part of the work tree above it, %s\n" % UNREADABLE)
+
+    def test_a_work_tree_without_a_commit_has_no_history(self):
+        self.git("init", "-q", "-b", "main")
+        code, out = self.conform("--target-areas")
+        self.assertEqual(code, 0, out)
+        self.assertIn("the tree is not the top of a git work tree with a commit", out)
+
+
+class MakeCheck(unittest.TestCase):
+    """`make check` runs the check of the list, whatever the change reaches (the head of conformance/TARGET_AREAS.txt)."""
+
+    COMMAND = "tools/conform --target-areas"
+
+    def make(self, *arguments):
+        environment = {name: value for name, value in os.environ.items() if name not in ("MAKEFLAGS", "MFLAGS", "MAKELEVEL", "NASHI_CHECK_FULL", "FULL")}
+        done = subprocess.run(["make", "-n", "--no-print-directory", "-C", REPO] + list(arguments), env=environment, stdin=subprocess.DEVNULL,
+                              text=True, capture_output=True, timeout=120)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        return done.stdout.splitlines()
+
+    def test_the_recipe_of_the_lint_runs_it_and_no_scope_leaves_it_out(self):
+        with open(os.path.join(REPO, "Makefile"), encoding="utf-8") as f:
+            text = f.read()
+        recipe = text[text.index("\nlint:\n"):text.index("\n\n", text.index("\nlint:\n"))].split("\n")
+        # The command alone: no `reached` or `apart` before it turns it into a line that only names it.
+        self.assertEqual([line for line in recipe if "--target-areas" in line], ["\t" + self.COMMAND])
+        self.assertIn("check: scope lint test", text.split("\n"))
+        for arguments in (("lint",), ("check", "FULL=1"), ("check",)):
+            with self.subTest(arguments=arguments):
+                self.assertEqual(self.make(*arguments).count(self.COMMAND), 1)
+
+    def test_the_head_of_the_list_says_so(self):
+        with open(os.path.join(REPO, *LIST.split("/")), encoding="utf-8") as f:
+            head = " ".join(line.lstrip("# ") for line in f.read().split("\n"))
+        self.assertIn("(`tools/conform --target-areas`, run by `make check`)", head)
+
+    def test_the_list_of_the_repository_passes_the_check(self):
+        made = command()
+        root = REPO
+        listed = made.read_target_areas(root, required=True)
+        made.check_listed(root, listed)
+        self.assertEqual(made.removed_lines(made.lines_of_history(root), listed), [])
 
 
 class Baseline(Listed):
@@ -332,7 +535,7 @@ class Baseline(Listed):
         code, out = self.conform("--gate", "--holdout", "--filter", "M/B")
         self.assertEqual(code, 1, out)
         self.assertIn("GATE M/B: 1 public and 1 holdout probes do not pass", out)
-        self.assertIn(JUDGED + "M/B\n", out)
+        self.assertNotIn("Nashi target", out)
         # An area that is not listed is a baseline area as before.
         code, out = self.conform(*self.BASELINE, "M/A")
         self.assertEqual(code, 0, out)
@@ -661,6 +864,110 @@ class Runs(unittest.TestCase):
         status, out, _ = self.main("--filter", "Mod/Area", "--no-write")
         self.assertEqual((len(self.lines("gateway.calls")), len(self.lines("target.calls"))), (1, 1))
         self.assertNotIn(JUDGED, out)
+
+    def test_the_session_names_the_areas_whose_results_the_runner_of_the_target_wrote(self):
+        both = (runner.PUBLIC, runner.HOLDOUT)
+        for prefix, options, wrote in ((None, {}, {"Tgt/Area"}), ("Tgt", {}, {"Tgt/Area"}), ("Tgt/Area", {}, {"Tgt/Area"}), ("Tgt/Area/one", {}, {"Tgt/Area"}),
+                                       ("Tgt/Area/kept", {"kinds": (runner.PUBLIC,)}, set()), ("Tgt/Area/none", {}, set()),
+                                       ("Tgt/Other", {}, set()), ("Mod", {}, set()), (None, {"modules": {"Mod"}}, set()), (None, {"modules": {"Tgt"}}, {"Tgt/Area"}),
+                                       (None, {"kinds": (runner.PUBLIC,)}, {"Tgt/Area"})):
+            with self.subTest(prefix=prefix, options=options):
+                session = self.run_areas(prefix, **dict({"kinds": both}, **options))
+                self.assertEqual(session.target_areas, frozenset(wrote))
+        # A run of the target that ended as none wrote nothing that a later reader may take for its own.
+        runners = self.runners()
+        session = self.command.run_areas(runners, self.LISTED, None, dict(kinds=both, timeout=runner.DEFAULT_TIMEOUT))
+        session.close()
+        self.assertEqual((runners[0].wrote, runners[1].wrote), (frozenset({"Mod/Area", "Tgt/Other"}), frozenset({"Tgt/Area"})))
+        self.tree.mode("target", "stray")
+        with self.assertRaises(runner.Stop):
+            self.command.run_areas(runners, self.LISTED, None, dict(kinds=both, timeout=runner.DEFAULT_TIMEOUT))
+        self.assertEqual(runners[1].wrote, frozenset())
+
+    def marks(self):
+        """area -> (the sets the file has counts of, the mark of the build or None)."""
+        with open(self.tree.path("conformance", "STATUS.json")) as f:
+            document = json.load(f)
+        return {"%s/%s" % (module, name): (sorted(set(area) - {"build"}), area.get("build"))
+                for module, entry in document["modules"].items() for name, area in entry["areas"].items()}
+
+    def test_a_run_that_writes_records_in_the_status_the_build_of_each_area_it_judged_in_full(self):
+        sets = ["holdout", "public"]
+        status, out, made = self.main("--" + stand.HELD)
+        self.assertEqual((status, made), (1, [(self.LISTED, False), (self.LISTED, True)]), out)
+        self.assertIn(JUDGED + "Tgt/Area\n", out)
+        self.assertEqual(self.marks(), {"Mod/Area": (sets, None), "Tgt/Other": (sets, None), "Tgt/Area": (sets, "target")})
+        with open(self.tree.path("conformance", "STATUS.json")) as f:
+            first = f.read()
+        self.assertEqual(first.count('"build": "target"'), 1)
+        # The same run again writes the same file, and the file is one every mode reads back.
+        self.assertEqual(self.main("--" + stand.HELD)[0], 1)
+        with open(self.tree.path("conformance", "STATUS.json")) as f:
+            self.assertEqual(f.read(), first)
+        # A run of another area, or of one probe of the area, leaves the mark; so does one of the area on the target.
+        for prefix in ("Mod/Area", "Tgt/Other", "Tgt/Area/one", "Tgt/Area", "Tgt"):
+            with self.subTest(prefix=prefix):
+                self.main("--filter", prefix)
+                self.assertEqual(self.marks(), {"Mod/Area": (sets, None), "Tgt/Other": (sets, None), "Tgt/Area": (sets, "target")})
+
+    def test_a_run_of_the_modules_named_records_the_build_as_a_run_of_all_does(self):
+        status, out, made = self.main("--record", "--" + stand.HELD, "--modules", "Tgt")
+        self.assertEqual(made, [(self.LISTED, False), (self.LISTED, True)], out)
+        self.assertIn(JUDGED + "Tgt/Area\n", out)
+        self.assertEqual(self.marks(), {"Tgt/Other": (["holdout", "public"], None), "Tgt/Area": (["holdout", "public"], "target")})
+        status, out, _ = self.main("--record", "--" + stand.HELD, "--modules", "Mod")
+        self.assertNotIn("Nashi target", out)
+        self.assertEqual(self.marks(), {"Mod/Area": (["holdout", "public"], None), "Tgt/Other": (["holdout", "public"], None), "Tgt/Area": (["holdout", "public"], "target")})
+        self.assertEqual(json.loads(self.main("--json", "--no-write", "--modules", "Tgt")[1])["target_areas"], ["Tgt/Area"])
+        self.assertEqual(json.loads(self.main("--json", "--no-write", "--modules", "Mod")[1])["target_areas"], [])
+
+    def test_an_area_judged_in_full_on_the_toolchains_build_loses_the_mark_and_the_counts_of_the_other_build(self):
+        self.main("--" + stand.HELD)
+        self.assertEqual(self.marks()["Tgt/Area"], (["holdout", "public"], "target"))
+        # The tree as it was before the area was listed: the one runner runs it, without its holdout.
+        status, out, made = self.main("--filter", "Tgt", listed=False)
+        self.assertEqual(made, [], out)
+        self.assertNotIn("Nashi target", out)
+        self.assertEqual(self.marks(), {"Mod/Area": (["holdout", "public"], None), "Tgt/Other": (["holdout", "public"], None), "Tgt/Area": (["public"], None)})
+
+    def test_a_run_of_results_from_elsewhere_runs_nothing_and_claims_and_records_no_build(self):
+        self.main("--" + stand.HELD)
+        with open(self.tree.path("conformance", "STATUS.json")) as f:
+            first = f.read()
+        results = self.tree.path(".build", "conform", "conformance", stand.HELD, "results")
+        for name in ("gateway.calls", "target.calls"):
+            os.remove(self.tree.path(name))
+        for arguments in (("--results", results), ("--results", results, "--" + stand.HELD, "--filter", "Tgt/Area"),
+                          ("--results", results, "--gate", "--" + stand.HELD, "--filter", "Tgt/Area")):
+            with self.subTest(arguments=arguments):
+                status, out, made = self.main(*arguments)
+                self.assertEqual(made, [], out)
+                self.assertIn(status, (0, 1), out)
+                self.assertNotIn("Nashi target", out)
+                self.assertIn("Tgt/Area: public 0/2 PASS (2 NO_GOLDEN)", out)
+        self.assertEqual(json.loads(self.main("--json", "--results", results)[1])["target_areas"], [])
+        self.assertEqual((self.lines("gateway.calls"), self.lines("target.calls")), ([], []))
+        with open(self.tree.path("conformance", "STATUS.json")) as f:
+            self.assertEqual(f.read(), first)
+
+    def test_the_tree_of_the_command_without_the_list_its_history_holds_is_refused_before_anything_is_built(self):
+        def git(*arguments):
+            subprocess.run(["git", "-C", self.tree.root] + list(arguments), env=apart(self.tree.root), check=True, capture_output=True)
+
+        git("init", "-q", "-b", "main")
+        git("add", "--", LIST)
+        git("commit", "-q", "-m", "the list")
+        os.remove(self.tree.path(*LIST.split("/")))
+        for arguments in (("--no-write",), ("--filter", "Tgt/Area"), ("--gate", "--" + stand.HELD, "--filter", "Tgt/Area"), ("--verify-judges",)):
+            with self.subTest(arguments=arguments):
+                status, out, made = self.main(*arguments, plain=self.never)
+                self.assertEqual((status, made), (2, []), out)
+                self.assertTrue(out.startswith("conform: %s is missing, and commit " % LIST), out)
+        self.assertEqual((self.lines("gateway.calls"), self.lines("target.calls")), ([], []))
+        self.assertFalse(os.path.exists(self.tree.path("conformance", "STATUS.json")))
+
+    def never(self, root):
+        raise AssertionError("the one runner was made for a tree whose list is missing")
 
     def test_baseline_for_a_listed_area_is_refused_before_anything_is_built(self):
         status, out, made = self.main("--gate", "--" + stand.HELD, "--baseline", "--filter", "Tgt/Area")

@@ -10,4 +10,6 @@
 #
 # Only the unit that implements an area under Sources/ adds its line, and that unit is merged
 # through the ordinary gate of the area (`harness/merge-request --area <Module>/<Area>`, never
-# --baseline), which judges it on the target. A line is never removed.
+# --baseline), which judges it on the target. A line is never removed, and neither is the file:
+# a list of no area is this file with its comments alone. A run that writes conformance/STATUS.json
+# marks there the areas it judged on the target (tools/comparator/README.md, "STATUS.json").
