@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/a13_decimal_beside_string_int42",
+  "records": [
+    {
+      "key": "decimalValue",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17b7203ec9ed65ff2501f909bef9372bd15e4535ecb931a69824afacbc634a61"
+}

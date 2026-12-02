@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/NSNumber/v16_withObjCType_int32_against_bytes_and_number",
+  "records": [
+    {
+      "key": "valueOfInt32",
+      "kind": "value",
+      "value": "7"
+    },
+    {
+      "key": "isEqualToBytesValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqualToBytesValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "valueIsNumber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "valueIsEqualToNumber",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "numberIsEqualToValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "valueIsEqualRoot",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "numberIsEqualRoot",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqualToNumber",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d24fc9d6de30865ee69002ca666a65335293ef4f4e059972e741ae522417e13"
+}

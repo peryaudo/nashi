@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/v18_getValue_one_byte_int8",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5651bb26945b64b8f1a93b7090cbc98edf8aa9690004acddaab10afc0b3614b"
+}

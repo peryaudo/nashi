@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/v17_getValue_round_trip_uint64_max",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "18446744073709551615"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81cb8c9d6ce2959281b3620843d4e96352dfd80602e45df62bbe3db44aee2924"
+}

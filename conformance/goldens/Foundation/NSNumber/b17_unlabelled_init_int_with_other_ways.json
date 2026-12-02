@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/b17_unlabelled_init_int_with_other_ways",
+  "records": [
+    {
+      "key": "fromCast",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "fromLiteral5_5",
+      "kind": "value",
+      "value": "5"
+    },
+    {
+      "key": "unlabelled3_99",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "cast3_99",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b17586ac8933c631804400f093de5c1651088e323c41a8509399a818208727f1"
+}
