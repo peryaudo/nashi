@@ -107,6 +107,10 @@
   "fails": 0,
   "moved": 0
  },
+ "Combine/fuzz-7": {
+  "fails": 0,
+  "moved": 0
+ },
  "Combine/fuzz-exclusions": {
   "fails": 0,
   "moved": 0
@@ -177,6 +181,10 @@
  },
  "Foundation/PropertyListEncoder": {
   "fails": 0,
+  "moved": 0
+ },
+ "Foundation/RunLoop": {
+  "fails": 2,
   "moved": 0
  },
  "Foundation/String": {
@@ -444,6 +452,14 @@
   "moved": 0
  },
  "M4/baseline-holdout-gap": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M4/build-daemon-run-loop-test": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M4/build-daemon-target-sets-test": {
   "fails": 0,
   "moved": 0
  },
