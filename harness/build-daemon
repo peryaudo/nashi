@@ -490,6 +490,7 @@ final class Thing {}
 """
     KIT_CLIENT_RECORDS = [{"key": "values", "kind": "value", "value": [1, 2]}, {"key": "half", "kind": "value", "value": 0.5},
                           {"key": "none", "kind": "value", "value": None}, {"key": "pair", "kind": "value", "value": {"a": True}}]
+    CORE_SET = "core"  # the set of target.py that every build for the target holds
     RUN_LOOP_SET = "run-loop"  # the set of target.py whose ProbeRunLoop.swift makes ProbeStart start from the main run loop
 
     def the_trees_target():
@@ -502,19 +503,30 @@ final class Thing {}
 
     def kit_for_the_target(target):
         """What a build of ProbeKit for the target shows, by the sets `target` (target.py, or what stands for it) builds:
-        the lines target.py says, the lines it does not say (regular expressions), and what the client's first line is."""
-        if RUN_LOOP_SET not in target.SETS or not set(target.TARGET_SETS) <= set(target.SETS) \
-                or not set(target.PROBE_SETS) <= set(target.runner.SELF_PROBES) or RUN_LOOP_SET not in target.PROBE_SETS.values():
-            raise ValueError("the sets of target.py are not what the tests of harness/build-daemon know: %r, %r, %r"
-                             % (target.SETS, target.TARGET_SETS, target.PROBE_SETS))
-        run = sorted(name for name in target.runner.SELF_PROBES if name not in target.PROBE_SETS or target.PROBE_SETS[name] in target.TARGET_SETS)
+        the lines target.py says, the lines it does not say (regular expressions), and what the client's first line is.
+        ValueError for sets that target.py itself does not build from, or that lack the two sets named here."""
+        sets, built, needs = target.SETS, tuple(target.TARGET_SETS), target.PROBE_SETS
+        left_out = sorted(name for name in sets if name not in built)
+        if CORE_SET not in built or RUN_LOOP_SET not in sets or not set(built) <= set(sets) or len(set(built)) != len(built) \
+                or set(target.WAITS) != set(left_out) or not set(needs) <= set(target.runner.SELF_PROBES) or not set(needs.values()) <= set(sets):
+            raise ValueError("the sets of target.py do not fit each other or lack %s or %s: %r, %r, %r, %r"
+                             % (CORE_SET, RUN_LOOP_SET, sets, built, target.WAITS, needs))
+        run = sorted(name for name in target.runner.SELF_PROBES if name not in needs or needs[name] in built)
         said = [r"(?m)^target\.py: OK [a-z0-9_]+-nashi-linux-gnu: ProbeKit \(%s\) and the probe host are built, and %d self-probes ended as written: %s$"
-                % (re.escape(", ".join(target.TARGET_SETS)), len(run), re.escape(", ".join(run)))]
+                % (re.escape(", ".join(built)), len(run), re.escape(", ".join(run)))]
         unsaid = []
-        for name, group in sorted(target.PROBE_SETS.items()):
-            line = r"(?m)^target\.py: the self-probe %s is not run: it needs the source set %s$" % (re.escape(name), re.escape(group))
-            (unsaid if name in run else said).append(line)
-        return said, unsaid, "from the main run loop: %s" % ("true" if RUN_LOOP_SET in target.TARGET_SETS else "false")
+        for name in sorted(sets):
+            if name in built:
+                unsaid.append(r"(?m)^target\.py: the source set %s \(" % re.escape(name))
+            else:
+                said.append(r"(?m)^target\.py: the source set %s \(%s\) is not built for [a-z0-9_]+-nashi-linux-gnu: it waits for %s$"
+                            % (re.escape(name), re.escape(", ".join(sets[name])), re.escape(target.WAITS[name])))
+        for name in sorted(target.runner.SELF_PROBES):
+            if name in run:
+                unsaid.append(r"(?m)^target\.py: the self-probe %s is not run" % re.escape(name))
+            else:
+                said.append(r"(?m)^target\.py: the self-probe %s is not run: it needs the source set %s$" % (re.escape(name), re.escape(needs[name])))
+        return said, unsaid, "from the main run loop: %s" % ("true" if RUN_LOOP_SET in built else "false")
 
     ON_TARGET_ONLY = "#if os(iOS) && _runtime(_ObjC)\nlet onlyOnTheTarget: Int = \"text\"\n#endif\n"
     NOT_ON_TARGET = "#if !os(iOS) || !_runtime(_ObjC)\nlet neverOnTheTarget: Int = \"text\"\n#endif\n"
@@ -1224,54 +1236,159 @@ final class Thing {}
                     self.assertEqual((done.returncode, done.stdout, done.stderr), (2, "", REFUSED + "\n"))
 
     class KitForTheTarget(unittest.TestCase):
-        """What the test that builds ProbeKit expects, on a tree without the run-loop set for the target and on one with it."""
-        OK = "target.py: OK x86_64-nashi-linux-gnu: ProbeKit (%s) and the probe host are built, and %d self-probes ended as written: %s\n"
-        NOT_RUN = "target.py: the self-probe run_loop is not run: it needs the source set run-loop\n"
-        WITHOUT = NOT_RUN + OK % ("core", 6, "crash, environment, modules, ok, timeout, trap")
-        WITH = OK % ("core, run-loop", 7, "crash, environment, modules, ok, run_loop, timeout, trap")
+        """What the test that builds ProbeKit expects, by the sets of target.py: of this tree as it is, and of trees
+        that build other sets of it. No set is named but the core and the run-loop set; the others are whatever
+        target.py holds, and one more that it does not hold."""
+        TRIPLE = "x86_64-nashi-linux-gnu"
+        OK = "target.py: OK %s: ProbeKit (%s) and the probe host are built, and %d self-probes ended as written: %s\n"
+        SET = "target.py: the source set %s (%s) is not built for %s: it waits for %s\n"
+        NOT_RUN = "target.py: the self-probe %s is not run: it needs the source set %s\n"
+        PROBE = "run_loop"  # a self-probe of the runner that a set can be needed for
 
-        def sets(self, *built):
-            target = the_trees_target()
-            return type("Sets", (), {"SETS": target.SETS, "PROBE_SETS": target.PROBE_SETS, "TARGET_SETS": built, "runner": target.runner})
+        def setUp(self):
+            self.target = the_trees_target()
+            self.probes = sorted(self.target.runner.SELF_PROBES)
+            self.assertIn(self.PROBE, self.probes)
+            self.assertGreater(len(self.probes), 2)
+            self.added = "a-set-of-the-test"
+            self.assertNotIn(self.added, self.target.SETS)
+            self.sets = dict(self.target.SETS, **{self.added: ()})
+            self.others = sorted(set(self.sets) - {CORE_SET, RUN_LOOP_SET})
+
+        def stand_in(self, built, needs, sets=None):
+            """What stands for a target.py that builds the sets `built` and whose self-probes need the sets `needs`."""
+            sets = self.sets if sets is None else sets
+            waits = {name: "what %s waits for (.*)" % name for name in sets if name not in built}
+            return type("Sets", (), {"SETS": sets, "TARGET_SETS": built, "WAITS": waits, "PROBE_SETS": needs, "runner": self.target.runner})
+
+        def log(self, target, built=None, run=None, not_run=None, left_out=None):
+            """What target.py says of a build of `target`, written here from the arguments alone when they are given."""
+            built = target.TARGET_SETS if built is None else built
+            left_out = [name for name in sorted(target.SETS) if name not in built] if left_out is None else left_out
+            not_run = sorted(name for name, group in target.PROBE_SETS.items() if group not in built) if not_run is None else not_run
+            run = [name for name in self.probes if name not in not_run] if run is None else run
+            return "".join(self.SET % (name, ", ".join(target.SETS[name]), self.TRIPLE, target.WAITS.get(name, "something")) for name in left_out) \
+                + "".join(self.NOT_RUN % (name, target.PROBE_SETS[name]) for name in not_run) \
+                + "$ swiftc -target %s\n" % self.TRIPLE + self.OK % (self.TRIPLE, ", ".join(built), len(run), ", ".join(run))
+
+        def longer(self, log, start):
+            """`log` with more at the end of each line that starts with `start`."""
+            self.assertIn("\n" + start, "\n" + log)
+            return "".join(line + (" and more" if line.startswith(start) else "") + "\n" for line in log.splitlines())
 
         def holds(self, log, expected):
             said, unsaid, _ = expected
             return all(re.search(line, log) for line in said) and not any(re.search(line, log) for line in unsaid)
 
-        def test_the_tree_is_on_one_of_the_two_sides_and_the_sets_are_those_the_test_names(self):
-            target = the_trees_target()
-            self.assertEqual(target.PROBE_SETS, {"run_loop": RUN_LOOP_SET})
+        def check(self, target, first_line, run, not_run):
+            """`target` is expected to start as `first_line` says, to run the self-probes `run`, and to say of each of
+            `not_run` (a name and the set it needs) that it is not run; a log that differs in one of these is not taken."""
+            expected = kit_for_the_target(target)
+            built, left_out = target.TARGET_SETS, [name for name in sorted(target.SETS) if name not in target.TARGET_SETS]
+            self.assertEqual(expected[2], "from the main run loop: %s" % first_line)
+            self.assertEqual(sorted(run + [name for name, _ in not_run]), self.probes)
+            good = "".join(self.SET % (name, ", ".join(target.SETS[name]), self.TRIPLE, target.WAITS[name]) for name in left_out) \
+                + "".join(self.NOT_RUN % pair for pair in not_run) + self.OK % (self.TRIPLE, ", ".join(built), len(run), ", ".join(run))
+            self.assertEqual(self.log(target), good.replace("target.py: OK", "$ swiftc -target %s\ntarget.py: OK" % self.TRIPLE))
+            self.assertTrue(self.holds(good, expected), (good, expected))
+            names = [name for name, _ in not_run]
+            wrong = {
+                "nothing is said": "",
+                "no line says that all ended as written": self.log(target).rpartition("target.py: OK")[0],
+                "a self-probe that is run is missing": self.log(target, run=run[:-1]),
+                "another self-probe is among as many that ended": self.log(target, run=run[:-1] + ["other"]),
+                "the line that all ended as written goes on": self.longer(self.log(target), "target.py: OK"),
+                "a self-probe that is run is said not to be": self.log(self.stand_in(built, dict(target.PROBE_SETS, **{run[0]: CORE_SET}), target.SETS), not_run=names + [run[0]], run=run),
+                "a set is said to be built that is not": self.log(target, built=tuple(built) + (self.added + "-too",)),
+                "a set that is built is said to be left out": self.log(target, left_out=left_out + [built[-1]]),
+                "the lines are not lines of their own": self.log(target).replace("\n", " "),
+            }
+            if tuple(built) != (CORE_SET,):
+                wrong["the core alone is said to be built"] = self.log(target, built=(CORE_SET,), left_out=left_out, not_run=names, run=run)
+            if left_out:
+                wrong["a set that is left out is not said to be"] = self.log(target, left_out=left_out[1:])
+                other = self.stand_in(built, target.PROBE_SETS, target.SETS)
+                other.WAITS = dict(target.WAITS, **{left_out[0]: "something else"})
+                wrong["a set waits for something else"] = self.log(other)
+                other = self.stand_in(built, target.PROBE_SETS, dict(target.SETS, **{left_out[0]: tuple(target.SETS[left_out[0]]) + ("Other.swift",)}))
+                other.WAITS = target.WAITS
+                wrong["a set that is left out holds another file"] = self.log(other)
+                wrong["the line of a set that is left out goes on"] = self.longer(self.log(target), "target.py: the source set")
+            if not_run:
+                wrong["a self-probe that is not run is not said to be"] = self.log(target, not_run=names[1:], run=run)
+                wrong["a self-probe that is not run is among those that ended"] = self.log(target, run=self.probes)
+                wrong["the line of a self-probe that is not run goes on"] = self.longer(self.log(target), "target.py: the self-probe")
+                wrong["a self-probe needs another set"] = self.log(self.stand_in(built, dict(target.PROBE_SETS, **{names[0]: CORE_SET}), target.SETS), not_run=names)
+            for what, log in wrong.items():
+                with self.subTest(what=what, built=built):
+                    self.assertFalse(self.holds(log, expected), log)
+            return expected
+
+        def test_the_tree_builds_sets_the_test_takes_and_is_expected_to_say_what_its_own_target_py_says(self):
+            target = self.target
             self.assertIn("ProbeRunLoop.swift", target.SETS[RUN_LOOP_SET])
-            self.assertIn(target.TARGET_SETS, (("core",), ("core", RUN_LOOP_SET)))
-            self.assertEqual(kit_for_the_target(target), kit_for_the_target(self.sets(*target.TARGET_SETS)))
+            self.assertIn(CORE_SET, target.TARGET_SETS)
+            # What target.py itself asks of its sets before it builds (set_sources).
+            self.assertTrue(set(target.TARGET_SETS) <= set(target.SETS) and set(target.WAITS) == set(target.left_out()) and set(target.PROBE_SETS.values()) <= set(target.SETS))
+            not_run = sorted((name, group) for name, group in target.PROBE_SETS.items() if group not in target.TARGET_SETS)
+            run = [name for name in self.probes if name not in dict(not_run)]
+            self.check(target, "true" if RUN_LOOP_SET in target.TARGET_SETS else "false", run, not_run)
 
-        def test_without_the_run_loop_set_the_self_probe_is_not_run_and_the_start_is_not_from_the_main_run_loop(self):
-            expected = kit_for_the_target(self.sets("core"))
-            self.assertEqual(expected[2], "from the main run loop: false")
-            self.assertEqual((len(expected[0]), expected[1]), (2, []))
-            self.assertTrue(self.holds(self.WITHOUT, expected))
-            self.assertFalse(self.holds(self.WITH, expected))
-            self.assertFalse(self.holds(self.OK % ("core", 6, "crash, environment, modules, ok, timeout, trap"), expected))
-            self.assertFalse(self.holds(self.NOT_RUN + self.OK % ("core", 5, "crash, environment, modules, ok, timeout"), expected))
+        def test_the_core_alone_does_not_start_from_the_main_run_loop_and_leaves_out_the_self_probe_of_the_run_loop_set(self):
+            target = self.stand_in((CORE_SET,), {self.PROBE: RUN_LOOP_SET})
+            said, unsaid, _ = self.check(target, "false", [name for name in self.probes if name != self.PROBE], [(self.PROBE, RUN_LOOP_SET)])
+            self.assertEqual((len(said), len(unsaid)), (1 + len(self.sets) - 1 + 1, 1 + len(self.probes) - 1))
 
-        def test_with_the_run_loop_set_the_self_probe_is_run_and_the_start_is_from_the_main_run_loop(self):
-            expected = kit_for_the_target(self.sets("core", RUN_LOOP_SET))
-            self.assertEqual(expected[2], "from the main run loop: true")
-            self.assertEqual((len(expected[0]), len(expected[1])), (1, 1))
-            self.assertTrue(self.holds(self.WITH, expected))
-            self.assertFalse(self.holds(self.WITHOUT, expected))
-            self.assertFalse(self.holds(self.NOT_RUN + self.WITH, expected))
-            self.assertFalse(self.holds(self.OK % ("core, run-loop", 6, "crash, environment, modules, ok, timeout, trap"), expected))
-            self.assertFalse(self.holds(self.OK % ("core", 7, "crash, environment, modules, ok, run_loop, timeout, trap"), expected))
+        def test_the_run_loop_set_starts_from_the_main_run_loop_while_its_self_probe_waits_for_a_set_that_holds_no_file(self):
+            target = self.stand_in((CORE_SET, RUN_LOOP_SET), {self.PROBE: self.added})
+            self.assertEqual(target.SETS[self.added], ())
+            self.assertIn(self.SET % (self.added, "", self.TRIPLE, target.WAITS[self.added]), self.log(target))
+            self.check(target, "true", [name for name in self.probes if name != self.PROBE], [(self.PROBE, self.added)])
 
-        def test_sets_the_test_does_not_know_are_an_error_and_not_one_of_the_two_sides(self):
-            target = the_trees_target()
-            for change in ({"SETS": {"core": target.SETS["core"]}}, {"PROBE_SETS": {}}, {"PROBE_SETS": {"run_loop": "core"}},
-                           {"PROBE_SETS": {"run_loop": RUN_LOOP_SET, "unknown": RUN_LOOP_SET}}, {"TARGET_SETS": ("core", "unknown")}):
+        def test_the_run_loop_set_with_the_set_its_self_probe_needs_runs_every_self_probe(self):
+            said, unsaid, _ = self.check(self.stand_in((CORE_SET, RUN_LOOP_SET), {self.PROBE: RUN_LOOP_SET}), "true", self.probes, [])
+            self.assertEqual((len(said), len(unsaid)), (1 + len(self.sets) - 2, 2 + len(self.probes)))
+            self.check(self.stand_in((CORE_SET, RUN_LOOP_SET, self.added), {self.PROBE: self.added}), "true", self.probes, [])
+
+        def test_any_other_set_of_target_py_may_be_built_with_or_without_the_run_loop_set(self):
+            self.assertGreaterEqual(len(self.others), 1)
+            rest = [name for name in self.probes if name != self.PROBE]
+            for other in self.others:
+                with self.subTest(other=other):
+                    self.check(self.stand_in((CORE_SET, other), {self.PROBE: RUN_LOOP_SET}), "false", rest, [(self.PROBE, RUN_LOOP_SET)])
+                    self.check(self.stand_in((CORE_SET, other), {self.PROBE: other}), "false", self.probes, [])
+                    self.check(self.stand_in((CORE_SET, other, RUN_LOOP_SET), {self.PROBE: RUN_LOOP_SET}), "true", self.probes, [])
+                    self.check(self.stand_in((CORE_SET, RUN_LOOP_SET, other), {self.PROBE: self.others[-1] if other != self.others[-1] else RUN_LOOP_SET}),
+                               "true", self.probes if other == self.others[-1] else rest, [] if other == self.others[-1] else [(self.PROBE, self.others[-1])])
+            self.check(self.stand_in(tuple([CORE_SET, RUN_LOOP_SET] + self.others), {self.PROBE: RUN_LOOP_SET}), "true", self.probes, [])
+
+        def test_any_self_probes_may_need_sets_and_none_need_not(self):
+            first, second = [name for name in self.probes if name != self.PROBE][:2]
+            rest = [name for name in self.probes if name not in (first, second, self.PROBE)]
+            self.check(self.stand_in((CORE_SET,), {}), "false", self.probes, [])
+            self.check(self.stand_in((CORE_SET,), {self.PROBE: CORE_SET}), "false", self.probes, [])
+            self.check(self.stand_in((CORE_SET, RUN_LOOP_SET), {first: RUN_LOOP_SET, second: self.added, self.PROBE: self.others[0]}), "true",
+                       sorted(rest + [first]), sorted([(second, self.added), (self.PROBE, self.others[0])]))
+
+        def test_sets_that_target_py_does_not_build_from_and_sets_without_those_named_here_are_an_error(self):
+            good = {"SETS": self.sets, "TARGET_SETS": (CORE_SET, RUN_LOOP_SET), "PROBE_SETS": {self.PROBE: self.added}}
+            kit_for_the_target(self.stand_in(good["TARGET_SETS"], good["PROBE_SETS"]))
+            waits = self.stand_in(good["TARGET_SETS"], good["PROBE_SETS"]).WAITS
+            for change in ({"TARGET_SETS": (CORE_SET, "unknown")}, {"TARGET_SETS": (RUN_LOOP_SET,)}, {"TARGET_SETS": ()}, {"TARGET_SETS": (CORE_SET, CORE_SET)},
+                           {"PROBE_SETS": {self.PROBE: "unknown"}}, {"PROBE_SETS": {self.PROBE: self.added, "unknown": self.added}},
+                           {"PROBE_SETS": {self.PROBE: self.added, "unknown": CORE_SET}},
+                           {"SETS": {name: files for name, files in self.sets.items() if name != RUN_LOOP_SET}, "TARGET_SETS": (CORE_SET,)},
+                           {"SETS": {name: files for name, files in self.sets.items() if name != CORE_SET}, "TARGET_SETS": (RUN_LOOP_SET,)},
+                           {"SETS": {name: files for name, files in self.sets.items() if name != self.added}},
+                           {"WAITS": dict(waits, **{RUN_LOOP_SET: "something"})}, {"WAITS": {name: text for name, text in waits.items() if name != self.added}},
+                           {"WAITS": dict(waits, unknown="something")}, {"WAITS": {}}):
                 with self.subTest(change=change):
-                    sets = self.sets("core")
-                    for name, value in change.items():
-                        setattr(sets, name, value)
+                    sets = self.stand_in(good["TARGET_SETS"], good["PROBE_SETS"])
+                    if "SETS" in change or "TARGET_SETS" in change:
+                        sets = self.stand_in(change.get("TARGET_SETS", good["TARGET_SETS"]), good["PROBE_SETS"], change.get("SETS"))
+                    for name in ("PROBE_SETS", "WAITS"):
+                        if name in change:
+                            setattr(sets, name, change[name])
                     with self.assertRaises(ValueError):
                         kit_for_the_target(sets)
 
