@@ -3,9 +3,10 @@
 """Regenerates the status block of README.md from PROGRESS.md and conformance/STATUS.json
 (PROMPT.md §8.2 item 7). With --check, exits 1 if the block is out of date.
 
-STATUS.json is read as tools/comparator/README.md ("STATUS.json", `status` 1) describes it: per
-module, `total` and `pass` count the public probes. Without the file no probe has been judged; a
-file that is there and is not that document fails the tool (RULEBOOK R44)."""
+STATUS.json is read as tools/comparator/README.md ("STATUS.json", `status` 2) describes it: per
+module, `total` and `pass` count the public probes, on whichever build each area was judged (an
+area's mark `build` is not shown). Without the file no probe has been judged; a file that is
+there and is not that document fails the tool (RULEBOOK R44)."""
 import json
 import os
 import re
