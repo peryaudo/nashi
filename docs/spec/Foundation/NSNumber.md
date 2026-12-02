@@ -1220,10 +1220,12 @@ R62).
   that a Boolean number, which has the same `objCType`, is not localized), and for a
   floating-point value that `stringValue` prints with an exponent or that is not finite. Nashi
   writes every integer but the Boolean numbers as the locale does, gives a floating-point value
-  the fraction digits `stringValue` has, and leaves a value with an exponent, a NaN, and an
-  infinity as `stringValue` has them. Inputs: `NSNumber(value: Int8(5))`, `NSNumber(value:
-  1e20)`, `NSNumber(value: Double.nan)`, and `NSNumber(value: 1.0 / 3.0)` with `ar_EG` and
-  `de_DE`.
+  the digits `stringValue` has (the result of the format of D11, never the value rounded a
+  second time), and leaves a value with an exponent, a NaN, and an infinity as `stringValue`
+  has them. Inputs: `NSNumber(value: Int8(5))`, `NSNumber(value: 1e20)`, `NSNumber(value:
+  Double.nan)`, and `NSNumber(value: 1.0 / 3.0)` with `ar_EG` and `de_DE`; and, for the digits,
+  a `double` whose shortest decimal form has 17 significant digits and ends in 5, such as
+  `NSNumber(value: 3.2956212316547955)` with `en_US`, beside its `stringValue`.
 - N20. The value of `hash` of an `NSValue` that is no number (V8 and P3 show only that equal
   values have one hash, and V10 that it is not the number's), `description` of an item longer
   than 8 bytes or of a pointer, and `hash` of numbers beyond C13. Nashi makes the hash of a
@@ -1244,6 +1246,14 @@ R62).
   casts B10 holds, and the unconditional bridge of D32: written from [Ovl] for all thirteen
   types. Inputs: `NSNumber(value: Int(300)) as? Int8`, `NSNumber(value: Double(0.1)) as?
   Float`, `NSNumber(value: Int(-1)) as? UInt`.
+- N24. `uint64Value` and `uintValue` of a negative floating-point value that has no fraction,
+  other than -1.0. A1 shows `UInt.max` for -1.0, which is both the bits of the integer -1 and
+  what [CFN]'s conversion leaves of a `double` that has rounded to 2^64 (A5); the two differ
+  for every other such value below 2^53 in magnitude. Nashi reads a value without a fraction
+  that `Int64` holds as the bits of that integer, and every other value as A5 and A7 show.
+  Inputs: `uint64Value` of `NSNumber(value: Double(-5.0))`, of `NSNumber(value:
+  Float(-1000))`, and of `NSNumber(value: Double(-9007199254740991.0))` (2^64 minus the
+  magnitude, or `UInt.max`).
 
 ## Ended the process
 

@@ -287,7 +287,11 @@ open class NSNumber: NSValue, SharedInstanceInitializable, @unchecked Sendable {
                 return plain
             }
             let fraction = digits.firstIndex(of: UInt8(ascii: ".")).map { digits.distance(from: $0, to: digits.endIndex) - 1 } ?? 0
-            return FloatingPointFormatStyle<Double>(locale: locale).precision(.fractionLength(fraction)).format(doubleValue)
+            // A decimal number holds those digits exactly but has no negative zero.
+            guard doubleValue != 0, let decimal = Decimal(string: plain) else {
+                return FloatingPointFormatStyle<Double>(locale: locale).precision(.fractionLength(fraction)).format(doubleValue)
+            }
+            return Decimal.FormatStyle(locale: locale).precision(.fractionLength(fraction)).format(decimal)
         }
     }
 
@@ -380,8 +384,12 @@ open class NSNumber: NSValue, SharedInstanceInitializable, @unchecked Sendable {
     }
 
     /// The low 64 bits of `value` as CoreFoundation makes a signed integer of 128 bits of it:
-    /// the high word is the floor of the value over 2^64, and the low word what is left.
+    /// the high word is the floor of the value over 2^64, and the low word what is left. A
+    /// value without a fraction that the signed integer of 64 bits holds is those bits exactly.
     private static func lowWord(_ value: Double) -> UInt64 {
+        if let whole = Int64(exactly: value) {
+            return UInt64(bitPattern: whole)
+        }
         let limit = 170_141_183_460_469_231_731_687_303_715_884_105_728.0
         if value < -limit {
             return 0
