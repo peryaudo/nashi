@@ -9,7 +9,8 @@ tolerance, the user info), with the class `Port` as far as two members of `RunLo
 (PROMPT.md §7.6 steps 2 and 3). Every statement under "Documented behavior" is an own-words
 summary of the cited source; nothing is quoted. "Unspecified" marks what the sources do not say;
 each such item states the inputs that make the open answers differ and the value that tells them
-apart. No statement of this memo rests on an observation.
+apart. No statement of this memo rests on an observation, except the two that "Observed by the
+oracle" gives (K2 and B5), each marked as such.
 
 The area is not a baseline area: its declarations lie under `Sources/Foundation/RunLoop/`, a
 critical path, and their bodies are `nashiUnimplemented("<name>")` with the name `api-docs` gives
@@ -87,7 +88,8 @@ says that the Foundation method behaves as the function it is presumed to call.
 
 ### The declarations
 
-62 entries of `api-docs/Foundation.json` carry `"area": "Foundation/RunLoop"`:
+60 entries of `api-docs/Foundation.json` carry `"area": "Foundation/RunLoop"` (62 until the
+oracle's build rejected the two of [Tsyn], K2):
 
 - `RunLoop`, kind `class` [R]; 17 entries for its members: `current`, `main`, `currentMode`,
   `limitDate(forMode:)`, `getCFRunLoop()`, `add(_:forMode:)` twice (a timer, a port),
@@ -102,8 +104,8 @@ says that the Foundation method behaves as the function it is presumed to call.
   of the protocols the type conforms to (`requirementOf`): `rawValue`, `==(_:_:)`,
   `hash(into:)`; and the 5 conformances [M] lists: `Equatable`, `Hashable`, `RawRepresentable`,
   `Sendable`, `SendableMetatype`.
-- `Timer`, kind `class` [T]; 17 entries for its members: the three `scheduledTimer` methods, the
-  five initializers of [Tnew], the two of [Tsyn], `fire()`, `invalidate()`, `isValid`,
+- `Timer`, kind `class` [T]; 15 entries for its members: the three `scheduledTimer` methods, the
+  five initializers of [Tnew], `fire()`, `invalidate()`, `isValid`,
   `fireDate`, `timeInterval`, `userInfo`, `tolerance`; and the 6 conformances [T] lists (the
   same six as `RunLoop`).
 - `Port`, kind `class` [P], with `"membersTranscribed": false`: the type of the parameter of two
@@ -190,11 +192,9 @@ exist on the target; each stays uncovered until that type does:
   nothing of the two can be probed (X1).
 - `Timer.init(fireDate:interval:repeats:block:)` and
   `Timer.init(fireDate:interval:target:selector:userInfo:repeats:)` [Tsyn]: the pages hold a
-  declaration and nothing else, name no Objective-C counterpart, and their page data identifies
-  each as synthesized from the same Objective-C initializer as `init(fire:…)` and
-  `init(fireAt:…)`. Whether the compiler accepts these two spellings is K2. If the Mac accepts
-  them, the implementer declares them as initializers that do what `init(fire:…)` and
-  `init(fireAt:…)` do; if it rejects them, the two entries leave `api-docs` (RULEBOOK R28).
+  declaration and nothing else. The oracle's build rejected both spellings (K2, "Observed by
+  the oracle"), so the two entries left `api-docs` (RULEBOOK R28) and Nashi declares neither;
+  the implementer removes the two declarations that `Timer.swift` holds for them.
 
 ### Not in this area
 
@@ -436,9 +436,9 @@ statement about Apple's behavior.
   `Timer` does not. If `Timer()` builds on the Mac, record `isValid` and `timeInterval` of the
   result and whether `fire()` on it returns; if `RunLoop()` builds, record
   `RunLoop() === RunLoop.current`.
-- K2. Whether `Timer(fireDate:interval:repeats:block:)` and
-  `Timer(fireDate:interval:target:selector:userInfo:repeats:)` build [Tsyn]. If they do: the
-  same records as F1 and F3 for a timer made with each.
+- K2. Settled by the oracle's build, not by a golden: neither `fireDate:` spelling of [Tsyn]
+  builds ("Observed by the oracle"). What a timer of `init(fire:…)` and `init(fireAt:…)` holds
+  is F1 and F3.
 - K3. Whether the two initializers of `RunLoop.Mode` build without unwrapping, whether
   `.default` and `.common` are accepted where a parameter is declared `RunLoop.Mode`, and
   whether a `static let` declared in an extension of `RunLoop.Mode` is accepted the same way:
@@ -672,8 +672,12 @@ Every item uses a mode of the probe's own; "the limit" is the date given to the 
   runs once in all, in whichever is run first; the count after a run of each.
 - B4. `perform(inModes:block:)` with `[.common]`: whether the block runs in a run of the
   default mode, and whether in a run of a mode of the probe's own.
-- B5. `perform(inModes:block:)` with an empty array: whether the block ever runs (a run of the
-  default mode and of an own mode); if the process ends, R64.
+- B5. `perform(inModes:block:)` with an empty array ends the process ("Ended the process"
+  under "Observed by the oracle"). The public probes that take its place: the state one step
+  short of the call (`b5_inModes_empty_short`), and the nearest input with an element, a block
+  queued with `[.default]` (`b5_inModes_one_default`: the count before a run, after a run of
+  the default mode, and after a second one); B3 gives the same for one mode of the probe's
+  own.
 - B6. Whether a queued block alone makes a mode runnable: a mode of the probe's own that holds
   nothing, one block queued for it; the result of `run(mode:before:)` with a limit 0.05
   seconds ahead and whether the block ran during the call (D9 speaks of sources and timers
@@ -757,6 +761,30 @@ cannot do without those members; a probe keeps every port it made referenced unt
   whether it equals `Date.distantFuture`.
 - P7. A timer in a mode that also holds a port fires as in a mode without one.
 
+## Observed by the oracle
+
+These statements rest on what the oracle reported for probes it rejected, not on a page.
+
+- K2. The Mac's compiler rejects `Timer(fireDate:interval:repeats:block:)` and
+  `Timer(fireDate:interval:target:selector:userInfo:repeats:)`: each diagnostic says the name
+  was renamed, to `init(fire:interval:repeats:block:)` and to
+  `init(fireAt:interval:target:selector:userInfo:repeats:)` respectively. The two spellings
+  are therefore not part of the API a Swift source can call.
+
+### Ended the process
+
+- B5. The call: `perform(inModes:block:)` on `RunLoop.current` (the main thread's loop, the
+  probe running on it, nothing of the probe queued or scheduled before), with `modes` an empty
+  array and a block that only counts. The process ended with an uncaught
+  `NSInvalidArgumentException` raised by the call itself, before any run of the loop; its
+  reason says that the modes given to a block performer may be neither `nil` nor without
+  elements. The precondition, as a property of the inputs: `modes` has at least one element.
+  The implementation traps when `modes` is empty, whatever the receiver and the block, and on
+  nothing else; a block queued with one mode or more is queued as D22 says. The goldens that
+  bound the case: `b5_inModes_empty_short` (the receiver and the empty array, one step short
+  of the call), `b5_inModes_one_default` and B3 (one element: the default mode, and a mode of
+  the probe's own), B3's two-mode case, and B4 (`[.common]`).
+
 ## Boundaries and interactions of each symbol
 
 Where the three kinds of case of §7.6 step 4 lie for each symbol; the item names are those
@@ -791,7 +819,6 @@ above.
 | `init(timeInterval:target:selector:userInfo:repeats:)` | F1, V9 | F4 | V8, F13 |
 | `init(fire:interval:repeats:block:)` | F3, T7 | F3 (distant dates), F4 | F9, T2 |
 | `init(fireAt:interval:target:selector:userInfo:repeats:)` | F3, V9 | F3, F4 | V8, T2 |
-| `init(fireDate:…)` twice | K2 | K2 | K2 |
 | the two members with an invocation | none probed (X1) | none probed (X1) | none probed (X1) |
 | `fire()` | V1 | V4, V5 | V2, V3, C6 |
 | `invalidate()` | V6 | V6 (twice), V7 | T9, V8, E7 |
@@ -848,10 +875,12 @@ R62).
 
 ## Probes
 
-283 probes: 225 public and 58 holdout (20.5%). None has been run by the oracle yet.
+280 probes: 222 public and 58 holdout (20.7%). The oracle rejected five of an earlier set: the
+four of K2 (build errors, the probes discarded) and the one of B5 (it ended the process, R64;
+two public probes took its place).
 
 - Compile probes (PROMPT.md §7.5 item 2; `api-docs` names each under `compileProbe`): one per
-  entry of the area, 62 in all, named `compile_class_<type>`, `compile_struct_Mode`,
+  entry of the area, 60 in all, named `compile_class_<type>`, `compile_struct_Mode`,
   `compile_runloop_<member>`, `compile_mode_<member>`, `compile_timer_<member>`, and
   `compile_<type>_conforms_<protocol>`. A method or initializer is bound to a constant of its
   function type (the two `add(_:forMode:)` are told apart by that type), a property to a
@@ -860,14 +889,12 @@ R62).
   that requires the protocol. The entries the declarations leave out are probed too, so that
   the Mac's build answers for them (R28): `compile_runloop_getCFRunLoop` names `CFRunLoop`;
   `compile_timer_scheduledTimer_invocation` and `compile_timer_init_invocation` bind the
-  member without a type, since `NSInvocation` cannot be written (X1); and
-  `compile_timer_init_fireDate_block` and `compile_timer_init_fireDate_selector` are K2's
-  question for the build.
+  member without a type, since `NSInvocation` cannot be written (X1). The two compile probes
+  of [Tsyn] were discarded with their entries once the oracle's build rejected them (K2).
 - Behavior probes: each name starts with the item it answers (`k2_`, `l4_`, `c5_`, `e7_`,
   `t2_`, `f10_`, `v8_`, `b6_`, `s8_`, `p4_`, ...), and every item of "Unspecified" has at least
   one public probe with the inputs the item names that records the value telling its open
-  answers apart (R59). Items with separate cases have a probe each: K1 for each class, K2 for
-  each initializer, C1 for each loop, C3 for a timer, a block and a message, C5 for two modes
+  answers apart (R59). Items with separate cases have a probe each: K1 for each class, C1 for each loop, C3 for a timer, a block and a message, C5 for two modes
   and for one, E1, E4 and P1 for the result and for the margin, E10 for the block, the timer
   and the margin, E12 for each of E3 to E6, T2 for each of its seven cases, T6 for the default
   mode and for a mode of the probe's own, F1 for each of the four initializers and for the two

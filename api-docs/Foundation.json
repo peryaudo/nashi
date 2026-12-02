@@ -26570,42 +26570,6 @@
       "compileProbe": "Foundation/RunLoop/compile_timer_init_fireAt_selector"
     },
     {
-      "name": "Timer.init(fireDate:interval:repeats:block:)",
-      "kind": "init",
-      "declaration": "convenience init(fireDate date: Date, interval: TimeInterval, repeats: Bool, block: @escaping @Sendable (Timer) -> Void)",
-      "availability": {
-        "iOS": "10.0",
-        "iPadOS": "10.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.12",
-        "tvOS": "10.0",
-        "visionOS": "1.0",
-        "watchOS": "3.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/timer/init(firedate:interval:repeats:block:)",
-      "area": "Foundation/RunLoop",
-      "compileProbe": "Foundation/RunLoop/compile_timer_init_fireDate_block"
-    },
-    {
-      "name": "Timer.init(fireDate:interval:target:selector:userInfo:repeats:)",
-      "kind": "init",
-      "declaration": "init(fireDate date: Date, interval ti: TimeInterval, target t: Any, selector s: Selector, userInfo ui: Any?, repeats rep: Bool)",
-      "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/timer/init(firedate:interval:target:selector:userinfo:repeats:)",
-      "area": "Foundation/RunLoop",
-      "compileProbe": "Foundation/RunLoop/compile_timer_init_fireDate_selector"
-    },
-    {
       "name": "Timer.fire()",
       "kind": "method",
       "declaration": "func fire()",
