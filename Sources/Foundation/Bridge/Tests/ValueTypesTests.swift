@@ -302,7 +302,12 @@ private final class StandIn {
             (shimHeader, "static inline int shim_three(void) { return 3; }\n"),
             (foundation.appendingPathComponent("_FoundationCShims/include/module.modulemap"), "module _FoundationCShims {\n    header \"three.h\"\n    export *\n}\n"),
             (essentials, StandIn.imports + "public func essential() -> Int { Int(shim_three()) + 3 + collected() }\n"),
-            (foundation.appendingPathComponent("FoundationEssentials/Other.swift"), "public func other() -> Int { essential() }\n"),
+            // With what Foundation's own sources name of the module (Sources/Foundation/RunLoop).
+            (foundation.appendingPathComponent("FoundationEssentials/Other.swift"),
+             "public func other() -> Int { essential() }\npublic typealias TimeInterval = Double\n"
+             + "public struct Date: Sendable {\n    public var timeIntervalSinceReferenceDate: TimeInterval\n"
+             + "    public init(timeIntervalSinceReferenceDate: TimeInterval) { self.timeIntervalSinceReferenceDate = timeIntervalSinceReferenceDate }\n"
+             + "    public static var distantFuture: Date { Date(timeIntervalSinceReferenceDate: 63_113_904_000) }\n}\n"),
             (foundation.appendingPathComponent("FoundationInternationalization/International.swift"),
              "import FoundationEssentials\nimport _FoundationICU\npublic func international() -> Int { essential() * 2 }\n"
              + "public func unicodeVersion() -> Int { var version = UVersionInfo(0, 0, 0, 0); withUnsafeMutablePointer(to: &version.0) { u_getVersion($0) }; return Int(version.0) }\n"),
