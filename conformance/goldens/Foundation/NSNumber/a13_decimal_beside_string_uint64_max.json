@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/a13_decimal_beside_string_uint64_max",
+  "records": [
+    {
+      "key": "decimalValue",
+      "kind": "value",
+      "value": "18446744073709551615"
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "18446744073709551615"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a8e7245ad35bf33b0943a6903bd6586248e58cb63efe76a02e5eed32c595aef"
+}

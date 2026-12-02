@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/NSNumber/b16_unlabelled_init_bool_edges",
+  "records": [
+    {
+      "key": "double0_5",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "double0_5SameAsTruncating",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "int256",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "int256SameAsTruncating",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "int64TwoPow32",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "int64TwoPow32SameAsTruncating",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "doubleMinusZero",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "doubleMinusZeroSameAsTruncating",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "doubleNaN",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "doubleNaNSameAsTruncating",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee5016d3c7ccecb5158478c8d23b104e22c370db41a5f46c29ce93982aeabcdd"
+}

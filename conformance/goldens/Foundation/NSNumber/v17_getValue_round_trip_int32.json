@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/v17_getValue_round_trip_int32",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "-123456"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61e9bf98d9b7ce76a39320d845a9c621265a252430f4989dc8fdad8698e39be6"
+}

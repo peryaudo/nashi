@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/v19_getValue_range",
+  "records": [
+    {
+      "key": "location",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "sameAsSized",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20516b47efc9bb07c64371ca034c862c632491635cc9fcacbf5d4ba4cc949a8c"
+}

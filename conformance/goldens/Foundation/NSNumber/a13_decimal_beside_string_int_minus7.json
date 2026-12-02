@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/a13_decimal_beside_string_int_minus7",
+  "records": [
+    {
+      "key": "decimalValue",
+      "kind": "value",
+      "value": "-7"
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "-7"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f45c26296245b3d65fd5def88ea5f1fe46175f21533da853567113ad8117051a"
+}

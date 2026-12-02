@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSNumber/b15_unlabelled_init_bool_held",
+  "records": [
+    {
+      "key": "true",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "trueSameAsTruncating",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "false",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "falseSameAsTruncating",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "int1",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "int1SameAsTruncating",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "int0",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "int0SameAsTruncating",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42e01638953510a575298e1562474800608ed578bc1d7eeaa7484134972d5e2a"
+}

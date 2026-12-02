@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSNumber/b13_truncating_int_edges",
+  "records": [
+    {
+      "key": "uint64Max",
+      "kind": "value",
+      "value": "-1"
+    },
+    {
+      "key": "uint64MaxSameAsAccessor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "double1e30",
+      "kind": "value",
+      "value": "9223372036854775807"
+    },
+    {
+      "key": "double1e30SameAsAccessor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "doubleMinus3_99",
+      "kind": "value",
+      "value": "-3"
+    },
+    {
+      "key": "doubleMinus3_99SameAsAccessor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "doubleNaN",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "doubleNaNSameAsAccessor",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c5e5cc9cc6d5b06b92b8d4089488afaa3d80457a29e1d862c2d690f6ebfe0b5"
+}
