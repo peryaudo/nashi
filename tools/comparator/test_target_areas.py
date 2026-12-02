@@ -5,8 +5,8 @@ states the format of the list; the docstring of harness/merge-request):
 
 - the list: what it may hold, every kind of entry in its place, an area without a probe, that a
   line of the history the tree is based on is never removed (`--target-areas`, the ratchet, the
-  gate) and neither is the file, that git failing on a work tree is no list that passed, and that
-  `make check` runs the check of the list;
+  gate) and neither is the file, that git failing on a work tree is no list that passed, and the
+  check of the list of the repository itself;
 - `--baseline` is refused for a listed area, before anything is built;
 - a run of a tree that lists an area: the probes of each area are staged for, built by, and run in
   the build of that area alone, with stand-ins for the build daemon's gateway and the two hosts;
@@ -473,40 +473,24 @@ class GitFails(Listed):
         self.assertIn("the tree is not the top of a git work tree with a commit", out)
 
 
-class MakeCheck(unittest.TestCase):
-    """`make check` runs the check of the list, whatever the change reaches (the head of conformance/TARGET_AREAS.txt)."""
+class TheListOfTheRepository(unittest.TestCase):
+    """The check of `--target-areas` on the list of the repository itself, which the ratchet makes by running these tests."""
 
-    COMMAND = "tools/conform --target-areas"
-
-    def make(self, *arguments):
-        environment = {name: value for name, value in os.environ.items() if name not in ("MAKEFLAGS", "MFLAGS", "MAKELEVEL", "NASHI_CHECK_FULL", "FULL")}
-        done = subprocess.run(["make", "-n", "--no-print-directory", "-C", REPO] + list(arguments), env=environment, stdin=subprocess.DEVNULL,
-                              text=True, capture_output=True, timeout=120)
-        self.assertEqual(done.returncode, 0, done.stderr)
-        return done.stdout.splitlines()
-
-    def test_the_recipe_of_the_lint_runs_it_and_no_scope_leaves_it_out(self):
-        with open(os.path.join(REPO, "Makefile"), encoding="utf-8") as f:
-            text = f.read()
-        recipe = text[text.index("\nlint:\n"):text.index("\n\n", text.index("\nlint:\n"))].split("\n")
-        # The command alone: no `reached` or `apart` before it turns it into a line that only names it.
-        self.assertEqual([line for line in recipe if "--target-areas" in line], ["\t" + self.COMMAND])
-        self.assertIn("check: scope lint test", text.split("\n"))
-        for arguments in (("lint",), ("check", "FULL=1"), ("check",)):
-            with self.subTest(arguments=arguments):
-                self.assertEqual(self.make(*arguments).count(self.COMMAND), 1)
-
-    def test_the_head_of_the_list_says_so(self):
-        with open(os.path.join(REPO, *LIST.split("/")), encoding="utf-8") as f:
-            head = " ".join(line.lstrip("# ") for line in f.read().split("\n"))
-        self.assertIn("(`tools/conform --target-areas`, run by `make check`)", head)
-
-    def test_the_list_of_the_repository_passes_the_check(self):
+    def test_it_is_there_in_its_format_names_areas_that_have_probes_and_holds_every_line_of_its_history(self):
         made = command()
-        root = REPO
-        listed = made.read_target_areas(root, required=True)
-        made.check_listed(root, listed)
-        self.assertEqual(made.removed_lines(made.lines_of_history(root), listed), [])
+        listed = made.read_target_areas(REPO, required=True)
+        made.check_listed(REPO, listed)
+        self.assertEqual(made.removed_lines(made.lines_of_history(REPO), listed), [])
+
+    def test_the_command_makes_that_check_and_nothing_weaker(self):
+        # What the test above calls is what the command runs: a tree without the file fails both.
+        made = command()
+        tree = stand.Tree(self)
+        with self.assertRaises(judge.ConformError) as caught:
+            made.read_target_areas(tree.root, required=True)
+        self.assertEqual("conform: %s\n" % caught.exception, MISSING)
+        done = subprocess.run([sys.executable, "-B", CONFORM, "--root", tree.root, "--target-areas"], env=apart(tree.root), text=True, capture_output=True)
+        self.assertEqual((done.returncode, done.stdout, done.stderr), (2, "", MISSING))
 
 
 class Baseline(Listed):

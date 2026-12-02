@@ -66,7 +66,6 @@ lint:
 	$(call reached,judges)tools/hook-test
 	$(call reached,judges)tools/gen-registry --self-test
 	tools/gen-registry --check
-	tools/conform --target-areas
 	tools/clone-apps --self-test
 	tools/clone-apps --check
 	$(call reached,apps)tools/api-usage/run --check docs/api-usage.md
