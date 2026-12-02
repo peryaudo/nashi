@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/t9_mutual_invalidate",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14fd1f764e13ff08e45d0a2035efe30f00cfcd24b2fac835794974306c4406a6"
+}

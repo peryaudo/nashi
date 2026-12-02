@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/b2_perform_modes",
+  "records": [
+    {
+      "key": "after_own_mode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after_default_mode",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52e604d3e1aec03a8161056feabae59d9e25ad294ac89e6cf108377c0e8478b6"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/s7_cancel_two_modes",
+  "records": [
+    {
+      "key": "after_first_mode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after_second_mode",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7eeb3e74c497ff2376b8af1a3a01891e0afcb40f2c41419bce52c6feaa72df98"
+}

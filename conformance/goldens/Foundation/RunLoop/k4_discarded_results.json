@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/k4_discarded_results",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4762d44efbc8d6e28e6d99e967e654a51cf11662b2eaeab946c535be76408f84"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/RunLoop/s10_cancel_all_nothing",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other_target_calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "idle_calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81f9b5d77423b88a633ddde1de0158924a8c167821aedcdfe82de7592a905890"
+}

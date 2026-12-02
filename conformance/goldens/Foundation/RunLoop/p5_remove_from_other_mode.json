@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/p5_remove_from_other_mode",
+  "records": [
+    {
+      "key": "added_mode",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other_mode",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36a6cee62dedca34b6088bc39802e6a5bf55f348775051d2906257efa342fc5f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/s10_cancel_all_for_target",
+  "records": [
+    {
+      "key": "cancelled_target",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "other_target",
+      "kind": "value",
+      "value": ["take"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b618d98b9b6007db879c2b4679407519086b3697364492a58d456c3a646c213b"
+}

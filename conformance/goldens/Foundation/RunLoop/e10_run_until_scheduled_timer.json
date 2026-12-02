@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/e10_run_until_scheduled_timer",
+  "records": [
+    {
+      "key": "scheduled_fired",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "own_mode_fired",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b6a745de3b630c758c5e6f8e3a6ef537e1a17a8585e1b71e689e32173c6a92c"
+}

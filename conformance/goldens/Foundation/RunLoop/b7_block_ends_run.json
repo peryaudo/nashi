@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/RunLoop/b7_block_ends_run",
+  "records": [
+    {
+      "key": "returned_before_limit",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9f4620aa0f94995c17a518f26a87f75b8f3137a183ac3dfc14818fc1bddb62b"
+}

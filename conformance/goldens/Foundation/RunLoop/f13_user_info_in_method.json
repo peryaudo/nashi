@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/f13_user_info_in_method",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebe86c260a59e1294bf2993545d5a0c4025c1f4c3985dac6d3ae8f1b62b0183f"
+}

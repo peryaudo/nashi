@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/l1_raw_strings",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": "kCFRunLoopDefaultMode"
+    },
+    {
+      "key": "common",
+      "kind": "value",
+      "value": "kCFRunLoopCommonModes"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a4bc273d1ec8249046cfee1cb36b074cf1503c7584a2ca975d7017921e07859"
+}

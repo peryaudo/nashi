@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/e11_run_until_past_limit",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ran",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65af9e7c975c5f6c4a81a728a8ff1611f41b329aeceb4eb60f920ba745798b40"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/compile_mode_conforms_hashable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a75bc70d21e3ae926772eba24b6025a65a997519a9b3c31448a7f1db940feb4"
+}

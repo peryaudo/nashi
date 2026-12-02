@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/compile_mode_conforms_sendablemetatype",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c6c5cf4b80f95386bb270089cc854011a26610d0e4892dda984bed2d0898ba6"
+}

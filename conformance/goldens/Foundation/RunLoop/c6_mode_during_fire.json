@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/c6_mode_during_fire",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "same_as_before",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8ba8c1b75913a84db0455842f9236efbd6e1a42df0f7fc4286ab3ddd3569042"
+}
