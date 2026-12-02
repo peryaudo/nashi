@@ -1,16 +1,21 @@
 // SPDX-License-Identifier: Apache-2.0
 // The members of the root class that the Objective-C runtime library cannot provide by
-// itself, because each needs a class of Foundation that is not implemented yet (NSString,
-// NSMethodSignature). The library's own stand-ins answer nil or end the process with a
-// message of the library; here each is an unimplemented member instead. They are part of the
-// module's own library, since <objc/NSObject.h> declares them: a client of ObjectiveC that
-// does not load Foundation reaches them as well. Every other member of <objc/NSObject.h> is
-// the runtime library's.
+// itself, because each needs a class of Foundation (NSString, NSMethodSignature). The
+// library's own stand-ins answer nil or end the process with a message of the library; here
+// each is an unimplemented member instead, but for the two that print an instance, which
+// Foundation answers when it is loaded. They are part of the module's own library, since
+// <objc/NSObject.h> declares them: a client of ObjectiveC that does not load Foundation
+// reaches them as well. Every other member of <objc/NSObject.h> is the runtime library's.
 
 #import <objc/NSObject.h>
 #import "NashiUnimplemented.h"
 
 #pragma clang diagnostic ignored "-Wobjc-protocol-method-implementation"
+
+// The description of an instance, which Foundation makes because it is an NSString
+// (Sources/Foundation/Root/Description.m). A process that has not loaded Foundation has no such
+// function, and the two members that need it are unimplemented there.
+OBJC_EXTERN NSString *_NashiFoundationObjectDescription(id object) __attribute__((weak, visibility("default")));
 
 @implementation NSObject (NashiRoot)
 
@@ -19,7 +24,10 @@
 }
 
 - (NSString *)description {
-    NASHI_UNIMPLEMENTED("NSObject.description");
+    if (_NashiFoundationObjectDescription == NULL) {
+        NASHI_UNIMPLEMENTED("NSObject.description");
+    }
+    return _NashiFoundationObjectDescription(self);
 }
 
 + (NSString *)debugDescription {
@@ -27,7 +35,10 @@
 }
 
 - (NSString *)debugDescription {
-    NASHI_UNIMPLEMENTED("NSObject.debugDescription");
+    if (_NashiFoundationObjectDescription == NULL) {
+        NASHI_UNIMPLEMENTED("NSObject.debugDescription");
+    }
+    return [self description];
 }
 
 - (NSMethodSignature *)methodSignatureForSelector:(SEL)aSelector {
