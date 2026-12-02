@@ -318,6 +318,11 @@ do {
     let truth: NSNumber = false
     check(code(literal) == "q" && code(fraction) == "d" && truth === NSNumber(value: false) && Int(exactly: fraction) == nil && Int(exactly: literal) == 7
         && Double(exactly: NSNumber(value: Int64.max)) == nil && Bool(exactly: fraction) == nil && Bool(exactly: NSNumber(value: Float(1))) == true, "literals and the exact initializers")
+    var word: Int32 = 1
+    let plain = NSValue(bytes: &word, objCType: "i")
+    check(fraction.conforms(to: NSCoding.self) && fraction.conforms(to: NSSecureCoding.self) && plain.conforms(to: NSCoding.self) && plain.conforms(to: NSSecureCoding.self)
+        && NSNumber.conforms(to: NSSecureCoding.self) && protocol_conformsToProtocol(NSSecureCoding.self, NSCoding.self) && !NSObject.conforms(to: NSCoding.self),
+          "the runtime knows the two coding protocols and which classes conform")
 }
 
 print("checks:", checks)

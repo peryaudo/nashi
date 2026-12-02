@@ -16,7 +16,7 @@ final class NumberTests: XCTestCase {
     /// The selectors, the stored types, the conversions, comparison and hash, the layout of
     /// type encodings, the description with a locale, and the bridge of every numeric type.
     func testSelectorsStoredTypesConversionsEncodingsLocalesAndTheBridge() throws {
-        try expectChecks(139, of: try FrameworkBuild.made().program("Numbers", in: numberPrograms))
+        try expectChecks(140, of: try FrameworkBuild.made().program("Numbers", in: numberPrograms))
     }
 
     /// A call that breaks a stated precondition ends the process in that call, with a message
@@ -87,7 +87,10 @@ final class NumberTests: XCTestCase {
             sendable(number)
             coded(NSNumber.self)
             coded(NSValue.self)
-            _ = (other, made, type, pointer, object, range, stored, read, text, order, equal, converted, bridged, back, optional, copy)
+            func same(_ one: NSCoding, _ other: NSSecureCoding) -> Bool { one === other }
+            final class Holder { weak var coding: NSCoding?; weak var secure: NSSecureCoding? }
+            let codings: (AnyObject, Bool, Protocol, Protocol) = (number as NSCoding, same(number, value), NSCoding.self, NSSecureCoding.self)
+            _ = (other, made, type, pointer, object, range, stored, read, text, order, equal, converted, bridged, back, optional, copy, codings, Holder().coding, Holder().secure)
 
             """, name: "number-accepted")
         XCTAssertEqual(accepted.status, 0, accepted.everything)
@@ -103,6 +106,12 @@ final class NumberTests: XCTestCase {
         for label in ["bool: true", "char: 1", "unsignedChar: 1", "short: 1", "unsignedShort: 1", "int: 1", "unsignedInt: 1", "integer: 1", "unsignedInteger: 1", "longLong: 1",
                       "unsignedLongLong: 1", "float: 1", "double: 1"] {
             refused.append("NSNumber(\(label))")
+        }
+        // The two coding protocols are Objective-C protocols, which only a class conforms to.
+        for declaration in ["struct S: NSCoding {}", "struct S: NSSecureCoding {}", "enum E: NSCoding {}"] {
+            let ended = try frameworks.typeCheck("import Foundation\n\(declaration)\n", name: "number-refused")
+            XCTAssertEqual(ended.status, 1, "\(declaration)\n\(ended.everything)")
+            XCTAssertTrue(ended.errors.contains("error:"), "\(declaration)\n\(ended.errors)")
         }
         for line in refused {
             let ended = try frameworks.typeCheck("import Foundation\n_ = \(line)\n", name: "number-refused")
