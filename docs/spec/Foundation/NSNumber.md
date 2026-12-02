@@ -197,7 +197,9 @@ protocols on `NSNumber`.
 - **Names of other areas the probes need.** Each is declared here because a public probe of
   this area does not build without it, with an entry in `api-docs` ([Sup]):
   - `NSCoding` and `NSSecureCoding` (`NSCoding.swift`): the two protocols as names, without
-    their requirements, which name the coder class; `"membersTranscribed": false`. The
+    their requirements, which name the coder class; `"membersTranscribed": false`. Both are
+    Objective-C protocols, as the documentation pages of the two show: only a class conforms,
+    a value of the protocol type is an object, and `conforms(to:)` answers for them. The
     conformances of both classes are stated against them (`compile_conforms_nscoding`,
     `compile_conforms_nssecurecoding`, and the two of `NSValue`). `Foundation/NSCoding` adds
     the requirements and, with them, `init(coder:)` and `encode(with:)` of both classes.

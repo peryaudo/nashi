@@ -319,7 +319,9 @@ private final class StandIn {
              + "public struct NumberFormatStyleConfiguration {\n    public struct Precision {\n        public static func fractionLength(_ length: Int) -> Precision { Precision() }\n    }\n}\n"
              + "public struct IntegerFormatStyle<Value: BinaryInteger> {\n    public init(locale: Locale) {}\n    public func format(_ value: Value) -> String { \"\" }\n}\n"
              + "public struct FloatingPointFormatStyle<Value: BinaryFloatingPoint> {\n    public init(locale: Locale) {}\n"
-             + "    public func precision(_ precision: NumberFormatStyleConfiguration.Precision) -> Self { self }\n    public func format(_ value: Value) -> String { \"\" }\n}\n"),
+             + "    public func precision(_ precision: NumberFormatStyleConfiguration.Precision) -> Self { self }\n    public func format(_ value: Value) -> String { \"\" }\n}\n"
+             + "extension Decimal {\n    public struct FormatStyle {\n        public init(locale: Locale) {}\n"
+             + "        public func precision(_ precision: NumberFormatStyleConfiguration.Precision) -> Self { self }\n        public func format(_ value: Decimal) -> String { \"\" }\n    }\n}\n"),
         ]
         for (file, text) in files {
             try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
