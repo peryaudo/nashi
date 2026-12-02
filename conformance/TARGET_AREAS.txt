@@ -14,3 +14,4 @@
 # a list of no area is this file with its comments alone. A run that writes conformance/STATUS.json
 # marks there the areas it judged on the target (tools/comparator/README.md, "STATUS.json").
 Foundation/RunLoop
+Foundation/NSNumber
