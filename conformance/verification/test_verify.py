@@ -754,8 +754,8 @@ class Command(Case):
 
     def call(self, arguments, outcome="session", verified=None):
         """Exit status, output, and calls of tools/conform as `make check` runs it, with a runner
-        that only hands over the tree's results, and the judge, the verification and the list of
-        target areas sent to the tree made here in place of the repository."""
+        that only hands over the tree's results, and the judge and the verification sent to
+        the tree made here in place of the repository."""
         command = self.load()
         calls = []
         tree = self.tree
@@ -783,11 +783,6 @@ class Command(Case):
             return real_verify(tree.root, results, strict, command=verified)
 
         runner.Runner, judge.run, verify.run, command.selftest = Stand, judging, verifying, lambda: 0
-        # The list of the areas built for the Nashi target and its history are the made tree's
-        # too, which lists none: the repository's own list would send the run to its two runners.
-        real_listed, real_history = command.read_target_areas, command.lines_of_history
-        command.read_target_areas = lambda root, required=False: real_listed(tree.root if root == verify.REPO else root, required)
-        command.lines_of_history = lambda root: real_history(tree.root if root == verify.REPO else root)
         old = sys.argv
         sys.argv = ["conform"] + arguments
         out, errors = io.StringIO(), io.StringIO()

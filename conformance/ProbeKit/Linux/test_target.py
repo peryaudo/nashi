@@ -114,7 +114,7 @@ class Scratch(unittest.TestCase):
 
 
 class Step(Scratch):
-    def test_the_core_and_the_run_loop_set_are_compiled_as_probekit_and_the_host_runs_the_self_probes_it_can(self):
+    def test_the_core_alone_is_compiled_as_probekit_and_the_host_runs_the_self_probes_it_can(self):
         self.build()
         kit, stage, host = self.calls()
         self.assertEqual([call[call.index("-module-name") + 1] for call in (kit, stage, host)], ["ProbeKit", "ProbeStage", "ProbeHost"])
@@ -122,10 +122,8 @@ class Step(Scratch):
             self.assertEqual(call[:4], ["-target", "aarch64-nashi-linux-gnu", "-swift-version", "6"])
             self.assertIn("/modules/include", call)
             self.assertIn("/modules/lib", call)
-        self.assertEqual([word for word in kit if word.endswith(".swift")],
-                         [os.path.join(KIT, "Sources", name) for name in target.SETS["core"] + target.SETS["run-loop"]])
-        self.assertEqual(self.sources(kit), ["JSONValue.swift", "Lock.swift", "Parts.swift", "ProbeRunLoop.swift", "Recorder.swift", "Registry.swift",
-                                             "Snapshot.swift", "VirtualClock.swift"])
+        self.assertEqual([word for word in kit if word.endswith(".swift")], [os.path.join(KIT, "Sources", name) for name in target.SETS["core"]])
+        self.assertEqual(self.sources(kit), ["JSONValue.swift", "Lock.swift", "Parts.swift", "Recorder.swift", "Registry.swift", "Snapshot.swift"])
         probes = ["probe_ProbeKitSelfTest_Host_%s.swift" % name for name in ("crash", "environment", "modules", "ok", "timeout", "trap")]
         self.assertEqual(self.sources(stage), sorted(["RegisteredProbes.swift", "Stage.swift", "Staged.swift"] + probes))
         self.assertEqual([word for word in host if word.endswith(".swift")], [os.path.join(KIT, "Linux", "Host", "main.swift")])
@@ -152,8 +150,8 @@ class Step(Scratch):
         for name in ("crash", "environment", "modules", "ok", "timeout", "trap"):
             self.assertIn('"ProbeKitSelfTest/Host/%s"' % name, table)
         self.assertNotIn("run_loop", table)
-        self.assertEqual(target.PROBE_SETS, {"run_loop": "main-queue"})
-        self.assertNotIn("main-queue", target.TARGET_SETS)
+        self.assertEqual(target.PROBE_SETS, {"run_loop": "run-loop"})
+        self.assertNotIn("run-loop", target.TARGET_SETS)
 
     def test_a_self_probe_that_does_not_end_as_written_fails_the_step_and_leaves_no_flags(self):
         for mode, name in (("break-self-ok", "ok"), ("break-self-modules", "modules"), ("break-self-trap", "trap"), ("drop-self-print", "crash")):
@@ -204,11 +202,10 @@ class Step(Scratch):
                               stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=120)
         self.assertEqual((done.returncode, done.stderr), (0, ""))
         lines = done.stdout.splitlines()
-        self.assertEqual([line for line in lines if line.startswith("target.py: the source set run-loop")], [])
-        for name in ("geometry", "objects", "main-queue", "uikit"):
+        for name in ("geometry", "objects", "run-loop", "uikit"):
             self.assertEqual(len([line for line in lines if line.startswith("target.py: the source set %s (" % name) and " waits for " in line]), 1, name)
-        self.assertIn("target.py: the self-probe run_loop is not run: it needs the source set main-queue", lines)
-        self.assertEqual(lines[-1], "target.py: OK aarch64-nashi-linux-gnu: ProbeKit (core, run-loop) and the probe host are built, and 6 self-probes ended as written: "
+        self.assertIn("target.py: the self-probe run_loop is not run: it needs the source set run-loop", lines)
+        self.assertEqual(lines[-1], "target.py: OK aarch64-nashi-linux-gnu: ProbeKit (core) and the probe host are built, and 6 self-probes ended as written: "
                                     "crash, environment, modules, ok, timeout, trap")
 
     def test_a_wrong_command_line_is_status_2(self):
@@ -255,16 +252,13 @@ class Sets(Scratch):
         named = [name for files in target.SETS.values() for name in files]
         self.assertEqual(sorted(named), sorted(os.listdir(os.path.join(KIT, "Sources"))))
         self.assertEqual(len(named), len(set(named)))
-        self.assertEqual(target.TARGET_SETS, ("core", "run-loop"))
-        self.assertEqual(sorted(target.WAITS), sorted(set(target.SETS) - {"core", "run-loop"}))
-        self.assertEqual(target.set_sources(KIT), [os.path.join(KIT, "Sources", name) for name in target.SETS["core"] + target.SETS["run-loop"]])
+        self.assertEqual(target.TARGET_SETS, ("core",))
+        self.assertEqual(sorted(target.WAITS), sorted(set(target.SETS) - {"core"}))
+        self.assertEqual(target.set_sources(KIT), [os.path.join(KIT, "Sources", name) for name in target.SETS["core"]])
 
-    def test_the_run_loop_set_is_two_files_and_is_built_and_its_self_probe_waits_for_the_main_queue(self):
+    def test_the_run_loop_set_is_the_two_files_that_wait_for_the_run_loop(self):
         self.assertEqual(target.SETS["run-loop"], ("ProbeRunLoop.swift", "VirtualClock.swift"))
-        self.assertIn("run-loop", target.TARGET_SETS)
-        self.assertNotIn("run-loop", target.WAITS)
-        self.assertEqual(target.SETS["main-queue"], ())
-        self.assertIn("Dispatch", target.WAITS["main-queue"])
+        self.assertIn("Foundation/RunLoop", target.WAITS["run-loop"])
 
     def test_a_source_that_no_set_names_fails_the_step_before_anything_is_built(self):
         kit = self.kit()

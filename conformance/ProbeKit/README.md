@@ -37,12 +37,7 @@ carry, so every file belongs to one set:
 | geometry | `JSONGeometry.swift` | `CGFloat`, `CGPoint`, `CGSize`, `CGRect` |
 | objects | `JSONObjects.swift` | `NSNull`, `NSNumber`, `NSString`, `NSArray`, `NSDictionary` |
 | run-loop | `ProbeRunLoop.swift`, `VirtualClock.swift` | `RunLoop`, `Timer` for `ProbeRunLoop` and the start of a probe; the clock, which a probe uses beside them, goes with them (ADR-0042) |
-| main-queue | no file | `DispatchQueue.main`, `Thread`, `NSLock`: what the self-probe `run_loop` uses |
 | uikit | `UIKitSnapshot.swift` | the classes of UIKit |
-
-The core and the run-loop set are built for the target (`TARGET_SETS` of `Linux/target.py`, the
-second since `Foundation/RunLoop` is implemented there); each other set waits for what its row
-names.
 
 The core names nothing of another set. A set adds what it has by extending a type of the core
 (`Recorder.clock`, `Recorder.snapshot`) or by a conformance that the core looks for at run time
