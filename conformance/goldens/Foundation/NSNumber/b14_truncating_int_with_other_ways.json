@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSNumber/b14_truncating_int_with_other_ways",
+  "records": [
+    {
+      "key": "fromCast",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "fromLiteral5_5",
+      "kind": "value",
+      "value": "5"
+    },
+    {
+      "key": "rebuilt3_99IsEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rebuilt42_0IsEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "truncating3_99",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "cast3_99",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "exactly3_99",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75acce4d9b6ce74724c9461a83b37895f20e114be83b18c697c9ec4d92aa442a"
+}

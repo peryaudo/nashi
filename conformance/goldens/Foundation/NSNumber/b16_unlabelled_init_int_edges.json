@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSNumber/b16_unlabelled_init_int_edges",
+  "records": [
+    {
+      "key": "uint64Max",
+      "kind": "value",
+      "value": "-1"
+    },
+    {
+      "key": "uint64MaxSameAsTruncating",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "double1e30",
+      "kind": "value",
+      "value": "9223372036854775807"
+    },
+    {
+      "key": "double1e30SameAsTruncating",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "doubleMinus3_99",
+      "kind": "value",
+      "value": "-3"
+    },
+    {
+      "key": "doubleMinus3_99SameAsTruncating",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "doubleNaN",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "doubleNaNSameAsTruncating",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c386b04120d1cca07dad1c13ef386716cc2df5142717d79090c004a54c08ef4"
+}

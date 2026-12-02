@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/a13_decimal_beside_string_double_0_1",
+  "records": [
+    {
+      "key": "decimalValue",
+      "kind": "value",
+      "value": "0.1"
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "0.1"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a997c7b8d43b2674ab3e40d728c9f3b6da0a9245112b8f283aa4c178a4be764"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/a13_decimal_beside_string_bool_true",
+  "records": [
+    {
+      "key": "decimalValue",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5db698aa5eb74d53cd70e39249c5bc2d6cfacf6dfb7c73b14636932de1d74df6"
+}

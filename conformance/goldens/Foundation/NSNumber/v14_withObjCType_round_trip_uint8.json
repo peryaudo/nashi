@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSNumber/v14_withObjCType_round_trip_uint8",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "200"
+    },
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "C"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb74ec0d8bb811baafcedf409540eda6591631c9a57dc152d136374169109b61"
+}

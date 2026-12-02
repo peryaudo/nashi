@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSNumber/b15_unlabelled_init_double_held_other",
+  "records": [
+    {
+      "key": "doubleMinus2_25",
+      "kind": "value",
+      "value": "-2.25"
+    },
+    {
+      "key": "doubleMinus2_25SameAsTruncating",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "int16_300",
+      "kind": "value",
+      "value": "300.0"
+    },
+    {
+      "key": "int16_300SameAsTruncating",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "float0_5",
+      "kind": "value",
+      "value": "0.5"
+    },
+    {
+      "key": "float0_5SameAsTruncating",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b9fb0408e2e91422bad67ecb29e6125433e4682c5d9e736a12065555d84c6d8"
+}

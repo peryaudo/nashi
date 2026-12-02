@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/v18_getValue_struct_padding",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": "07000000000000000000000000000440"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "881c413bc369204975a4becf40287cf41e4c855e32eb3cfe6686d3a46c4b1a57"
+}

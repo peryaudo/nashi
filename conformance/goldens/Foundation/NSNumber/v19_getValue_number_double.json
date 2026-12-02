@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/v19_getValue_number_double",
+  "records": [
+    {
+      "key": "objCType",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "2.5"
+    },
+    {
+      "key": "sameAsSized",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd065646f8908210b9aa126f1bff28195d755150a3b00103558bfc86329acf6e"
+}

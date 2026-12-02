@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSNumber/b12_truncating_double_held",
+  "records": [
+    {
+      "key": "double1_5",
+      "kind": "value",
+      "value": "1.5"
+    },
+    {
+      "key": "double1_5SameAsAccessor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "int42",
+      "kind": "value",
+      "value": "42.0"
+    },
+    {
+      "key": "int42SameAsAccessor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "float2_5",
+      "kind": "value",
+      "value": "2.5"
+    },
+    {
+      "key": "float2_5SameAsAccessor",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "902d4ccdc38c97457bb6e25b2de256040fca89f4c6ffb1545c27015468edc5e4"
+}
