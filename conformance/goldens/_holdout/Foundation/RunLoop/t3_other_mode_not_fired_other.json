@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/t3_other_mode_not_fired_other",
+  "records": [
+    {
+      "key": "after_run_of_Y",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after_run_of_X",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "030a9f7eefd0ee1b3e8c6ce121d7f11422aa7aeb3cc771e316a5274a5e5e6003"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/b10_block_and_timer",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["block", "timer"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "017cc3501142d94b4e2e59d42bbcaa28d2165a83068ce198bb8e58e4e74ef6e1"
+}

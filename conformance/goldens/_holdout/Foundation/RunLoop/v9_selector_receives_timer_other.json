@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/RunLoop/v9_selector_receives_timer_other",
+  "records": [
+    {
+      "key": "loop_calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "loop_identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fire_calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "fire_identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c7f9b7d77ef98f09bc558db077c5bbb3d0bdb0e4104729033bf2e9b5659e523"
+}

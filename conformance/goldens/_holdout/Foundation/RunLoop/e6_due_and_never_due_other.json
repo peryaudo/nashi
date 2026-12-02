@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/RunLoop/e6_due_and_never_due_other",
+  "records": [
+    {
+      "key": "returned_before_limit",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fired",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c33c646fd53254ac83e1149df26beba1b1a3b1a67ed5f20fd6f61511c6597c6a"
+}

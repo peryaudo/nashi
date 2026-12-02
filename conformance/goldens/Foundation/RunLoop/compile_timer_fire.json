@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/compile_timer_fire",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc788bf38f804a4b614d84525da699eadaa2a77a9e011565ccaf5be7e4758ea5"
+}

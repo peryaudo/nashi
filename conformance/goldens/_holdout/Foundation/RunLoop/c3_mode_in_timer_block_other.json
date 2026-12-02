@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/c3_mode_in_timer_block_other",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["probe.RunLoop.c3_mode_in_timer_block_other.Z"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdd832389f9c23e3a1c7e1f896b46d53ba2e6df30a7375b1678437d572891a3e"
+}

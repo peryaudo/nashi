@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/compile_mode_conforms_equatable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a986d609cd8f92aa3697c436c6e155874ac062fb2a9fefc4dde15e2eb2628b9"
+}

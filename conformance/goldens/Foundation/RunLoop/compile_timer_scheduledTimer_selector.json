@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/compile_timer_scheduledTimer_selector",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3cbbfa1d675b8f8995529dd6b302244cf5517044541d75791096a78d0c8974b"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/f2_fire_date_from_interval",
+  "records": [
+    {
+      "key": "after_lower_bound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before_upper_bound",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d44f90686f6ef18b41cccb027eb6be16c5617c82a2e35dde3400e1f24175cd14"
+}

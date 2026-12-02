@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/f5_nonpositive_interval_fires",
+  "records": [
+    {
+      "key": "zero_fired",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "negative_fired",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f6a6800e88c62e3caa76353a2ea6fd5cf8a3512656582326ce958af6ced15d3"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/s13_from_block_iterating",
+  "records": [
+    {
+      "key": "scheduled_in_first_call",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls_after_first_call",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9f8813e029377c76f5c89991ab381d6e007c2784235807b985b64f9ae238d19"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/RunLoop/e5_due_timer_only_other",
+  "records": [
+    {
+      "key": "returned_before_limit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fired",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cc4a4eefeef66a244905529cf7c5cd2448bac71359d65c65300ee738a1d0522"
+}

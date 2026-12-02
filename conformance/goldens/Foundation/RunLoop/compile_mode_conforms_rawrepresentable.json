@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/compile_mode_conforms_rawrepresentable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8af54a03d311afa54fc3818c5b213db4b246f6a165750d127632614058f35ac5"
+}

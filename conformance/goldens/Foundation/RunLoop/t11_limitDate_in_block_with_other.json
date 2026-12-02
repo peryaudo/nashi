@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/RunLoop/t11_limitDate_in_block_with_other",
+  "records": [
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equals_far",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "later_than_now",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "within_interval_of_now",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fired",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd2af04c8dce016fbedcaf96617285b1e1ab35ae99ed594f352910b0333d704e"
+}

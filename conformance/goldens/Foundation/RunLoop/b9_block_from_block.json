@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/b9_block_from_block",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["outer", "inner", "returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "835aa6b8aba14ee05b1f8fe94ed6d422395b55e94b49aab578265e119dbf52dc"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/e2_empty_mode_again",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "285f628f5257f856298995551b10f3cb95e1e91400a56a27df03d500cf592efb"
+}

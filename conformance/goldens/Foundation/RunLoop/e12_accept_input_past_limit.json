@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/e12_accept_input_past_limit",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d7fa01dc0c14cdbb2556d261fdaef7ece7c290d24d5a802a1b5be7cdf3e783f"
+}

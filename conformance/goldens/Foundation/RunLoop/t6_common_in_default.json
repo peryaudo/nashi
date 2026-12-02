@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/t6_common_in_default",
+  "records": [
+    {
+      "key": "fired",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee7d83b4e952a9d5b36ca804ee1f5239dbb48c753d9d7ea8e3f9da1de3d7d041"
+}

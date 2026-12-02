@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/e1_empty_accept_input",
+  "records": [
+    {
+      "key": "returned_before_limit",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cad5e74ebbf917109c89f6397e016d057cdf11431fd1f5abc521cd22790abb47"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/e10_run_until_waits",
+  "records": [
+    {
+      "key": "returned_before_limit",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fired",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c23eb1e1f57c43222c34cd8b5191a6335ba0ba6ef70b7bad0882695e82c35b03"
+}

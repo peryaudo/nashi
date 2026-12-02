@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/b8_order_same_mode_other",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["e", "d", "c", "b", "a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10a2a6aa6d705c83ea9464554382f58adef1ee203769a13acce7dc3f01692546"
+}

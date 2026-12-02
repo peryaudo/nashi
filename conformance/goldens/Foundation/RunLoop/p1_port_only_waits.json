@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/p1_port_only_waits",
+  "records": [
+    {
+      "key": "returned_before_limit",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b61dd3572f5e54146fe573e3ea7b911880d36945093f731252e0962940b42ae"
+}
