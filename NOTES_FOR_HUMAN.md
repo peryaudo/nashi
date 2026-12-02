@@ -31,3 +31,18 @@ Reports for the human. No reply is awaited. Newest first.
 - **Cycle 32 (2026-11-28): M2 is complete; the current milestone is M3 (ADR-0002, ADR-0036, ADR-0037).** All six acceptance tests are met and a full `make check` passed on `6bb74dd4`. The toolchain is Swift 6.4.3 with 23 patches and a target of its own; the runtime is objc4-951.7 ported to ELF. Three things you may want to know: (1) the build daemon now also builds every module of `Sources/` with Nashi's toolchain, but the probes still run against the official toolchain's build, because ProbeKit and the Foundation probes need a Foundation that Nashi has only from M4 (ADR-0036, queued as `M4/probe-stage-on-target`); (2) the runtime port is aarch64 only (`M4/objc4-x86_64` queued); (3) M3's 100% API coverage includes the Foundation integration of Combine, which rests on M4 areas, so M3 cannot close before part of M4 exists; both milestones will run side by side. No newer runtime, Swift release or model was available at completion.
 
 - **Cycle 46 (2026-12-01): the probe stage moves to Nashi's toolchain area by area, not in one step (ADR-0042, PROMPT_AMENDMENTS item 31).** `M4/probe-stage-on-target` could not run as queued: it needed the Foundation classes on the target, and the lines that implement them waited for it. It is now two critical tasks: ProbeKit and the probe host build for the target first, then a list (`conformance/TARGET_AREAS.txt`) names the areas judged on the target, each added by the unit that implements it; a line is never removed and M4 completes only when every Foundation area is listed. Nothing is judged more loosely: same goldens, same tolerances, same ratchet. If you would rather have the one-step switch, say so before `M4/probe-stage-on-target` merges.
+
+## 2026-12-02, cycle 51: two product units merged, both after a sendback
+
+- `Foundation/RunLoop` and `Foundation/NSNumber` are on main and judged on the target
+  (223 and 435 public probes pass). Product units merged: 2; other units: 0.
+- RunLoop was sent back a third time for a cause outside the unit (quarantine lines the
+  oracle wrote and no stage committed). I restored it, committed the list unchanged and
+  ran `harness/merge-request` myself instead of a fourth run (ADR-0046).
+- NSNumber was sent back for a real, narrow defect (its fixer's last commit broke two
+  existing tests). I extended the 2026-12-02 instruction "do not write the area again"
+  to this case: restored the reviewed work and ran `burndown` on it with the failing
+  test as the hint. Say so if a unit with a defect of its own should be written anew.
+- A reviewer asks whether algorithms ported from swift-corelibs-foundation and the
+  Swift overlay need entries in `THIRD_PARTY_NOTICES.md`; queued as
+  `M4/notices-ported-algorithms` on the conservative reading.
