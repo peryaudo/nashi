@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/RunLoop/s13_from_timer_still",
+  "records": [
+    {
+      "key": "scheduled_in_first_call",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls_after_first_call",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "calls_after_second_call",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "959df47bc34281020ac57768d157998df8e6bc5ec8a66c486499623baf20e61e"
+}

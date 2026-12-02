@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/v8_target_kept_unscheduled",
+  "records": [
+    {
+      "key": "alive_while_valid",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alive_after_invalidate",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb15b3c1d243bd8f169ba7992dc974a5909fed26f22c192a06167e53463053ba"
+}

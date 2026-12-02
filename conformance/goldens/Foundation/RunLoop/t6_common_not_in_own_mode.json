@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/t6_common_not_in_own_mode",
+  "records": [
+    {
+      "key": "fired",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "272ab94ba0b87bffdca49aa921ee87929c7499f23caeb17c1aeb24cc75d8afa3"
+}

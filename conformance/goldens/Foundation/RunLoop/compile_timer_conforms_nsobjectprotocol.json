@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/compile_timer_conforms_nsobjectprotocol",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85d395d1e728ae926bff2dcb1e3251a8c8b6f2879185f3f77826ca56a63eb870"
+}

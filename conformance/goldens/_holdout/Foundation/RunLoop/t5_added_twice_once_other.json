@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/t5_added_twice_once_other",
+  "records": [
+    {
+      "key": "fired",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a87c66c1299c9a07e0f254d9854a07bb5d69a4a2ae3bfc3ff0544a82fc326219"
+}

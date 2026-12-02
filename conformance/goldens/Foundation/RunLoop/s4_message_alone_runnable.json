@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/s4_message_alone_runnable",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d5c0aa3dd03fa4a9e9fa1e75442e740e27b26336c881c1a3ce778a2c435d3f1"
+}

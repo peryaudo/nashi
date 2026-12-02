@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/RunLoop/l4_description",
+  "records": [
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": "NSRunLoopMode(_rawValue: probe.x)"
+    },
+    {
+      "key": "reflecting",
+      "kind": "value",
+      "value": "__C.NSRunLoopMode(_rawValue: probe.x)"
+    },
+    {
+      "key": "mirror_children",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "582f1b5cdb301b25882f41a348d673c032a50037d96c289a1fcce70c46ebb33d"
+}

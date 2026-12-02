@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/compile_class_Timer",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2eda464e67e2415a7e1e94ffd6d0cf4edec1753c7832a0a26324c5f4b6250fbf"
+}

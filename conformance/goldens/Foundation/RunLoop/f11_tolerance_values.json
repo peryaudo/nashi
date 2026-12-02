@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/f11_tolerance_values",
+  "records": [
+    {
+      "key": "tolerance",
+      "kind": "value",
+      "value": [0.5, 0.0, 2.5, -1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21916ef0d06e74970091bff03905118bce5f4ee0abb6b9bab87532a9fa706670"
+}

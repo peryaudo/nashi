@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/t7_order_past_dates_other",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["F2", "F3", "F1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1aa13d9f4b3af7d3cca728aba1d493b59ed756ca3ed99b231fd99b3e9b7aa3da"
+}

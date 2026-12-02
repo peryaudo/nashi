@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/f4_interval_init_fireAt",
+  "records": [
+    {
+      "key": "timeInterval",
+      "kind": "value",
+      "value": [0.0001, 0.0001, 0.00001, 0.0001, 0.5, 10000000000.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f67386ceb34be8f00ac59f8ec84680334dad944f445954c9c62e2315e7b01e69"
+}

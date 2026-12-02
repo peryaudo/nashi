@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/RunLoop/d41_runloop_object_protocols",
+  "records": [
+    {
+      "key": "isEqual_self",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hash_matches_hashValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "set_of_same_twice",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "main_equals_main",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "describing_is_description",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reflecting_is_debugDescription",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "format_object_is_description",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "description_empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af9f8a751c717ccbf1ef259edc53f71986d65eaf10d4ebcda7895a1ac8a81787"
+}

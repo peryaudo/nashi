@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/RunLoop/f1_state_init_block",
+  "records": [
+    {
+      "key": "isValid",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "timeInterval",
+      "kind": "value",
+      "value": [5.0, 0.0]
+    },
+    {
+      "key": "tolerance",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "userInfo_is_nil",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1efeb104cc0e88064f6e0267c845ee787e3d428083e424729d783aabc0db26b2"
+}

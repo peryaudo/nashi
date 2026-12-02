@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/s2_one_mode_other",
+  "records": [
+    {
+      "key": "after_other_mode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after_its_mode",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b604902b7962c2910bd3994db544c199bb7652ed0dfe61b0a95ab835fe6bb353"
+}

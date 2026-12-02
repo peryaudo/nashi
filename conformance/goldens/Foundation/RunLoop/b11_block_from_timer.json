@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/b11_block_from_timer",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["timer", "block", "returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff6c230204d08ed5ae62712e6d252824fcc0732f0897a2c03b7ede07058b87d8"
+}

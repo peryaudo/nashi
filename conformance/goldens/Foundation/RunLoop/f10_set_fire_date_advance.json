@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/f10_set_fire_date_advance",
+  "records": [
+    {
+      "key": "distant_past_fired",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "past_constant_fired",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63caaaede28003560914df3e00fcbaaf127cb79d1fa82b33763f785b208a3858"
+}

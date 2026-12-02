@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/s11_schedule_from_method_iterating",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["first", "second", "returned"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2f4b417b3f9812c5d1a0e6d8826eb4a1e71a80796de8dfe1cbac3f4531e807f"
+}

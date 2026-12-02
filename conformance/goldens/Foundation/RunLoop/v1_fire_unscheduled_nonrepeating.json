@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/RunLoop/v1_fire_unscheduled_nonrepeating",
+  "records": [
+    {
+      "key": "calls_after_first",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "isValid_after_first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls_after_second",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "calls_after_third",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c3775cd715aa1cc5d434cc334e84d8507dd343c3ee5b3825f481b96d97882a0"
+}
