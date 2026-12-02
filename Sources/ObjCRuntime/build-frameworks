@@ -482,9 +482,7 @@ def build(out, swiftc, timeout, third_party, cache, official):
     for part in parts("Foundation"):
         foundation_swift += regular_files(part, ".swift")
         foundation_objects += compiled(part, "Foundation-%s" % os.path.basename(part))
-    # Foundation's Swift classes take closures from Objective-C as blocks (RunLoop, Timer), and the
-    # driver does not name the Blocks runtime itself (toolchain/README.md, "Left open").
-    swift_library("Foundation", "Foundation", foundation_swift + foundation_objects, ["-import-underlying-module", "-lBlocksRuntime"])
+    swift_library("Foundation", "Foundation", foundation_swift + foundation_objects, ["-import-underlying-module"])
 
     os.makedirs(os.path.join(out, "toolchain"))
     os.symlink(os.path.dirname(os.path.dirname(swiftc)), os.path.join(out, "toolchain", "usr"))
