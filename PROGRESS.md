@@ -3,35 +3,34 @@
 Current milestone: M3 (Combine)
 Completed milestones: M0, M1, M2
 Last preflight: 2026-12-01
-Last updated: 2026-12-01 (cycle 48, closed)
+Last updated: 2026-12-01 (cycle 49, closed)
 
 ## In progress
 
 - The build daemon builds the package with the official toolchain, every module of
   `Sources/` for `<arch>-nashi-linux-gnu`, ProbeKit's core and the probe host for the
-  target, and (fourth step, `M4/probe-stage-on-target`, merged in cycle 48) the probes of
-  the areas listed in `conformance/TARGET_AREAS.txt` for the target. The list is empty:
-  the unit that implements an area adds its line (PROMPT_AMENDMENTS item 31).
+  target, and the probes of the areas listed in `conformance/TARGET_AREAS.txt` for the
+  target. The list is empty: the unit that implements an area adds its line
+  (PROMPT_AMENDMENTS item 31). `STATUS.json` (`status` 2) marks the build an area was
+  judged on, and `make check` runs `tools/conform --target-areas` (cycle 49).
 - The shared toolchain tree is built from main's 23 patches (Swift 6.4.3). Do not start
   two jobs of `toolchain/build` during one `make check`. Runtime: objc4-951.7, aarch64 only.
 - The 20 target-app clones (1.9 GB, gitignored) exist only under `shard-0/apps/`.
-- The full check: from cycle 49 every fourth cycle, at a milestone completion, and in the
-  cycle after a commit that changes a judge (item 32, `harness/CYCLE.md` step 4). The last
-  line of `harness/full-check.jsonl` is a pass of cycle 48 on `5b030a4e`
-  (`harness/state/full-check-pass`). `M4/probe-stage-on-target` changed `tools/conform`
-  and `harness/merge-request` before that pass, so the pass covers it. A full run on main
-  collides with any merge that lands under it (ADR-0040, ADR-0044): start it only when
-  nothing is at the merge queue.
+- The full check is every fourth cycle, at a milestone completion, and in the cycle after
+  a commit that changes a judge (item 32, `harness/CYCLE.md` step 4). Cycle 49 ran none
+  and changed judges (`tools/conform`, `tools/comparator/**`, `Makefile`; main at
+  `c000d1b2`, each merge judged by the queue's full `make check`): cycle 50 runs it. The
+  last line of `harness/full-check.jsonl` is the pass of cycle 48 on `5b030a4e`. A full
+  run on main collides with any merge that lands under it (ADR-0040, ADR-0044): start it
+  only when nothing is at the merge queue.
 - A commit on main while the merge queue judges makes its fast-forward fail and the unit
   comes back `refused`: commit state only when no unit is at the queue.
-- `make check` in the shard takes over an hour (`tools/conform --ratchet` reads the
-  19,457 probes again and again); an agent that waits for it can end without an answer
-  (`Foundation/NSAttributedString`, fixer, cycle 48: `lost`, resumed with
-  `resumeFromRunId`). `M4/conform-reads-probes-once` is queued for it.
-- No baseline area is launched until `M4/baseline-holdout-gap` has merged (ADR-0043, the
-  human's instruction of 2026-12-01): `Foundation/NSString` (first run) and
-  `Foundation/NSAttributedString` (cycle 48: public 351 of 559, holdout 105 of 141) were
-  sent back only because the holdout was not a sample of the public set.
+- `M4/conform-reads-probes-once` merged (cycle 49): the ratchet reads the tree once in a
+  run; the times before and after are in `tools/comparator/README.md`. A critical
+  `task-loop` unit still took 3 to 4.5 hours in cycle 49: two runs fill a cycle.
+- `M4/baseline-holdout-gap` merged (cycle 49): `area-loop` measures the holdout gap of a
+  baseline area after the oracle stage and has the holdout drawn again, at most twice
+  (results carry `holdoutRedraws`). Baseline areas may be launched again.
   `Foundation/NSAttributedString` has one failure and the flag `sendback`; its unit was
   reverted in the shard (`reverted: true`).
 - M3: nineteen areas merged, API coverage 100.0%. `Combine/fuzz-6` (seeds 0 to 99999)
@@ -40,7 +39,7 @@ Last updated: 2026-12-01 (cycle 48, closed)
 - M4 runs beside M3 and first (item 30): the supervisor takes the lines of `## M4` top to
   bottom itself; `tools/next-work --record <id> ok` ticks a line of `## M4` as well.
   Four baseline areas are merged (NSNumber, NSError, NotificationCenter, NSString); each
-  has its implementing line, which can run now that the probe stage is area by area.
+  has its implementing line, which can run now.
 - A job that stops with simctl's "Unable to establish FIFO" has spent three launches:
   read the job's log before launching the item again.
 - `BACKLOG.md`, `NOTES_FOR_HUMAN.md`, `harness/review-findings.jsonl`,
@@ -51,24 +50,20 @@ Last updated: 2026-12-01 (cycle 48, closed)
 
 ## Next three things
 
-1. M4 first, the three critical tasks at the head of `## M4`, one at a time where they
-   meet in `tools/conform`: `M4/conform-reads-probes-once` (`task-loop`; the human's
-   instruction, launch it first and early in the cycle), then `M4/status-records-build`
-   (out-of-scope must-fix of `M4/probe-stage-on-target`, before any area is listed).
-   Beside the first, `M4/baseline-holdout-gap` (`task-loop`, `.claude/workflows/area-loop.js`;
-   no `area-loop` run in flight while it is in the shard).
-2. Then `Foundation/RunLoop` as the first implementing line (after
-   `M4/status-records-build`), the implementing lines of NSNumber, NSError,
-   NotificationCenter and NSString, and, once `M4/baseline-holdout-gap` has merged,
-   `Foundation/NSAttributedString` again (baseline, sendback) and the collections.
-3. `Combine/fuzz-7` (`fuzz-loop`, seeds 0 to 99999 from the BACKLOG line) when no unit in
-   the shard edits the build daemon or `tools/conform`. Rework takes at most one slot in
-   three: the R64 regenerations (`Combine/Filtering`, `Protocols`, `Buffering`; never two
-   Combine areas together, none beside a fuzz unit), `M2/quarantine-holdout-path`, the
-   three `M1/*` tasks. A run cut off by a usage limit or an agent without an answer is
-   `lost`: resume with `resumeFromRunId`. A Bash command that names a judge output
-   (`STATUS.json`, `PASSING.txt`) and opens or writes a file is rejected by the hook:
-   read those with `jq` or `wc` alone.
+1. Step 4 first: the full `make check` on main in the background, before any unit is at
+   the merge queue. Then M4: `Foundation/RunLoop` (`area-loop`, critical by
+   `Sources/Foundation/RunLoop/`, not baseline; the first implementing line, it adds its
+   line to `conformance/TARGET_AREAS.txt`). One Foundation area at a time.
+2. Beside it, `Combine/fuzz-7` (`fuzz-loop`, seeds 0 to 99999 from the BACKLOG line): no
+   unit in the shard edits the build daemon or `tools/conform` now.
+3. Then the implementing lines of NSNumber, NSError, NotificationCenter and NSString,
+   `Foundation/NSAttributedString` again (baseline, sendback) and the collections. Rework
+   takes at most one slot in three: the R64 regenerations (`Combine/Filtering`,
+   `Protocols`, `Buffering`; never two Combine areas together, none beside a fuzz unit),
+   `M2/quarantine-holdout-path`, the `M1/*` tasks. A run cut off by a usage limit or an
+   agent without an answer is `lost`: resume with `resumeFromRunId`. A Bash command that
+   names a judge output (`STATUS.json`, `PASSING.txt`) and opens or writes a file is
+   rejected by the hook: read those with `jq` or `wc` alone.
 
 ## How to resume
 
@@ -79,19 +74,20 @@ kill the `nashi-supervisor` window.
 
 ## Tokens per role
 
-Tokens per role, cycle 48, record not final (input / cache creation / cache read / output):
-- supervisor, claude-fable-5-2: 174 / 411.0k / 9.28M / 33.6k
-- nashi-fixer, claude-opus-5-5: 168 / 180.7k / 4.90M / 22.1k
-- nashi-fixer-critical, claude-fable-5-2: 52 / 103.1k / 2.00M / 13.0k
-- nashi-helper, claude-opus-5-5: 272 / 583.8k / 5.13M / 46.4k
-- nashi-helper-critical, claude-opus-5-5: 74 / 118.5k / 1.41M / 10.0k
-- nashi-implementer, claude-opus-5-5: 40 / 73.0k / 1.03M / 6.7k
-- nashi-implementer-critical, claude-fable-5-2: 254 / 395.5k / 38.38M / 150.3k
-- nashi-probe-author, claude-opus-5-5: 246 / 494.2k / 13.76M / 141.8k
-- nashi-reviewer, claude-fable-5-2: 70 / 403.0k / 2.80M / 57.1k
-- nashi-spec-author, claude-fable-5-2: 84 / 473.0k / 3.99M / 83.6k
+Tokens per role, cycle 49, record not final (input / cache creation / cache read / output):
+- supervisor, claude-fable-5-2: 76 / 535.8k / 3.08M / 10.8k
+- nashi-fixer-critical, claude-fable-5-2: 110 / 561.3k / 2.85M / 21.3k
+- nashi-helper-critical, claude-opus-5-5: 170 / 364.0k / 3.11M / 22.3k
+- nashi-implementer-critical, claude-fable-5-2: 426 / 2.20M / 39.80M / 249.1k
+- nashi-reviewer, claude-fable-5-2: 64 / 301.5k / 1.98M / 50.7k
 
 ## Recently completed
+- 2026-12-01 (cycle 49, no stop at a usage limit, about 8 hours): two `task-loop` runs,
+  three critical units merged with one reviewer each, no full check due.
+  `M4/conform-reads-probes-once` (9 findings) and `M4/baseline-holdout-gap` (8 findings),
+  none must-fix; `M4/status-records-build` (6 findings, 2 must-fix, both fixed in the
+  unit: `make check` runs `tools/conform --target-areas`). Open points are in
+  `docs/known-gaps.md` under "Harness".
 - 2026-12-01 (cycle 48, no stop at a usage limit, about 5 hours): three workflow runs
   and one resumed, two units merged with one reviewer each. `M4/probe-stage-on-target`
   (`task-loop`, critical): the probes of listed areas are built and judged on the target,
@@ -112,6 +108,3 @@ Tokens per role, cycle 48, record not final (input / cache creation / cache read
 - 2026-12-01 (cycle 45): four units merged. `Combine/fuzz-5` (one diff, s12049, fixed),
   `Foundation/NSError` (baseline, 209 public and 52 holdout probes, 80 fail on Linux),
   `M4/oracle-launch-retry`.
-
-- 2026-12-01 (cycle 44): two units merged. `Combine/fuzz-4` clean, `Foundation/NSNumber`
-  (baseline, 386 public and 105 holdout probes, 95 fail on Linux), `Combine/fuzz-exclusions`.

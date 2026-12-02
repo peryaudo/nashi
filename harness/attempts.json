@@ -443,6 +443,14 @@
   "fails": 0,
   "moved": 0
  },
+ "M4/baseline-holdout-gap": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M4/conform-reads-probes-once": {
+  "fails": 0,
+  "moved": 0
+ },
  "M4/foundation-value-types": {
   "fails": 0,
   "moved": 0
@@ -460,6 +468,10 @@
   "moved": 0
  },
  "M4/probekit-on-target": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M4/status-records-build": {
   "fails": 0,
   "moved": 0
  }
