@@ -1207,18 +1207,10 @@ Not a statement about Apple's behavior.
 
 - **State on 2026-12-02.** With the area listed in `conformance/TARGET_AREAS.txt` and ProbeKit's
   run-loop set built for the target, `make conform FILTER=Foundation/RunLoop` printed
-  `public 223/229 PASS (6 QUARANTINED)`. The implementation is committed without that wiring,
-  so the area is not listed and `make conform` still judges its probes against the official
-  toolchain's Foundation. The wiring cannot be committed: the self-probe `run_loop` of ProbeKit also uses `DispatchQueue.main`, `Thread` and
-  `NSLock`, which the target lacks, so `conformance/ProbeKit/Linux/target.py` has to build the
-  run-loop set without staging that self-probe (a set `main-queue` of no file that the
-  self-probe waits for), and the tests of `harness/build-daemon` (`KitForTheTarget`, and the
-  test that builds ProbeKit) accept only a tree whose `PROBE_SETS` is
-  `{"run_loop": "run-loop"}`: they fail on that arrangement, and a daemon that starts on such a
-  tree fails every build. The harness has to learn the arrangement first, in a task of its
-  own. The wiring that passed is that of commit 54ea2e09 for the five files
-  `conformance/ProbeKit/Linux/target.py`, `test_target.py`, `README.md`,
-  `conformance/ProbeKit/README.md` and `conformance/TARGET_AREAS.txt`.
+  `public 223/229 PASS (6 QUARANTINED)`. The unit commits that wiring: the area is listed, and
+  `conformance/ProbeKit/Linux/target.py` builds the run-loop set without staging ProbeKit's
+  self-probe `run_loop`, which also uses `DispatchQueue.main`, `Thread` and `NSLock` and waits
+  for a set `main-queue` of no file.
 - The loop keeps its timers and its limits by the time `Date()` gives on the target and waits
   by it, in one file (`RunLoopClock.swift`), so that a date a probe builds from `Date()` and a
   limit the loop waits for are on one scale; RULEBOOK R17's virtual clock replaces that one
