@@ -846,6 +846,63 @@ R62).
 - X12. `RunLoop.Mode.common` given to a method that runs the loop (D6 forbids it for Core
   Foundation's function).
 
+## Probes
+
+283 probes: 225 public and 58 holdout (20.5%). None has been run by the oracle yet.
+
+- Compile probes (PROMPT.md §7.5 item 2; `api-docs` names each under `compileProbe`): one per
+  entry of the area, 62 in all, named `compile_class_<type>`, `compile_struct_Mode`,
+  `compile_runloop_<member>`, `compile_mode_<member>`, `compile_timer_<member>`, and
+  `compile_<type>_conforms_<protocol>`. A method or initializer is bound to a constant of its
+  function type (the two `add(_:forMode:)` are told apart by that type), a property to a
+  `KeyPath` of its type (`ReferenceWritableKeyPath` for `fireDate` and `tolerance`), a protocol
+  requirement to a generic function over the protocol, and a conformance to a generic function
+  that requires the protocol. The entries the declarations leave out are probed too, so that
+  the Mac's build answers for them (R28): `compile_runloop_getCFRunLoop` names `CFRunLoop`;
+  `compile_timer_scheduledTimer_invocation` and `compile_timer_init_invocation` bind the
+  member without a type, since `NSInvocation` cannot be written (X1); and
+  `compile_timer_init_fireDate_block` and `compile_timer_init_fireDate_selector` are K2's
+  question for the build.
+- Behavior probes: each name starts with the item it answers (`k2_`, `l4_`, `c5_`, `e7_`,
+  `t2_`, `f10_`, `v8_`, `b6_`, `s8_`, `p4_`, ...), and every item of "Unspecified" has at least
+  one public probe with the inputs the item names that records the value telling its open
+  answers apart (R59). Items with separate cases have a probe each: K1 for each class, K2 for
+  each initializer, C1 for each loop, C3 for a timer, a block and a message, C5 for two modes
+  and for one, E1, E4 and P1 for the result and for the margin, E10 for the block, the timer
+  and the margin, E12 for each of E3 to E6, T2 for each of its seven cases, T6 for the default
+  mode and for a mode of the probe's own, F1 for each of the four initializers and for the two
+  `scheduledTimer` methods, F3 for exact and for distant dates, F4 for each way of making a
+  timer and for nonrepeating timers, F6 for each kind, F10 for each of its six cases, F11 for
+  the values, an invalid timer, the date, and a new scheduled timer, V1 and V2 for each kind,
+  V6 for the state, a due timer and the third call, V8 for the target, the user info, the
+  target after a firing, a block's capture, a scheduled timer, and a fired one, B3, B7, S2, S4,
+  S6, S7, S8, S10 and P5 for each case they name. `d41_runloop_object_protocols`,
+  `d41_timer_object_protocols`, and `d41_port_object_protocols` give the conformances of D41
+  their behavior probes; they record only Booleans and counts, since the descriptions hold
+  addresses (X6).
+- Means of observation as applied: every probe that schedules anything uses modes named
+  `"probe.RunLoop.<probe>.<letter>"`, except K3 (a constant declared in an extension), L5
+  (the empty name), and the probes that ask about the default mode or the common modes (C2,
+  E10, E11, T6, F13, B1, B2, B4, B5, B8, B12, S2); those drive the default mode through
+  ProbeKit's `ProbeRunLoop` or `run(until:)`. A mode that must not be empty during a wait holds a
+  nonrepeating timer at a far-future constant; every timer is invalidated, every message
+  cancelled, and every port removed before the probe returns, and a block that may never run is
+  made a no-op through a flag (E11, T2, B5, B6). Dates handed to timers are constants, except
+  V3, whose date is 0.02 or 0.03 seconds ahead of the clock by its item; the clock is otherwise
+  read only for the limits of runs, for the margins, and for the comparisons F2, F7, F9 and T2
+  name, and is never recorded. The probes that ask about lifetimes drain an autorelease pool of
+  their own before reading a weak reference (R67). K4 leaves its two `scheduledTimer` results
+  unused by its item; they are due in about 31 years and call nothing.
+- The holdout repeats, with other mode names, dates, intervals, counts, orders, limits, or kinds
+  of timer (a target and a selector in place of a block), the items K3, L2, L3, C1, C3, C5, C6,
+  E1, E4 to E7, E9, E10, E12, E13, T2 (one timer and several timers), T3 to T7, F1, F3, F4, F6
+  to F12, V1 to V3, V6, V8, V9, B1, B3, B7, B8, B10, B12, S1 to S3, S7, S10, P1, and P3. Each
+  holdout probe was checked against the public probe of its item: it observes the same behavior
+  with other inputs and records nothing that no public probe records (R60). No compile probe is
+  in the holdout.
+- Nothing under `Sources/` was written or read for the probes. Whether a probe builds on Linux
+  was not checked and did not shape any probe; the oracle's build decides the names and types.
+
 ## For the implementer
 
 Not a statement about Apple's behavior.
