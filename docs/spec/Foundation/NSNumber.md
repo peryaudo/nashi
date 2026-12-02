@@ -1001,7 +1001,7 @@ case bound it (RULEBOOK R64).
 
 ## Probes
 
-553 probes: 435 public and 118 holdout (21.3%). Of the probes first written, those that call a
+491 probes: 386 public and 105 holdout (21.4%). Of the probes first written, those that call a
 labelled initializer did not build in the oracle's first run (K3) and were removed: in the
 public set the 13 `compile_init_<label>`, the 13 `t3_labelled_*`, and
 `c1_compare_labelled_and_init_value`, and in the holdout the probes that called them. The two
@@ -1015,7 +1015,7 @@ public set the 13 `compile_init_<label>`, the 13 `t3_labelled_*`, and
   among the 13 `init(value:)`; a property is bound to a `KeyPath` of its type; a conformance is
   a generic function that requires the protocol; `value(of:)` is bound with `Int32` and also
   called with `NSRange` (K8).
-- Behavior probes: each name starts with the item it answers (`k1_`, `t1_`, `a7_`, `s3_`,
+- Behavior probes: each name starts with the item it answers (`k1_`, `t3_`, `a7_`, `s3_`,
   `c9_`, `b6_`, `v11_`, `p10_`, `x3_`, ...), and every item of "Unspecified" has at least one
   public probe with the inputs the item names (R59). Where an item names several inputs that
   are one behavior they share a probe, each under its own key; inputs that are separate cases
@@ -1027,24 +1027,6 @@ public set the 13 `compile_init_<label>`, the 13 `t3_labelled_*`, and
 - The items marked "may end the process" have their own probes: `v11_value_of_int64_from_int32`, `v11_value_of_int8_from_int32`,
   and `v11_value_of_number_int32`; each records `objCType` before the call. The two of V6 ended
   the process and were replaced (see "Ended the process").
-- The items added by the revision that declared the area (A13, B12 to B17, V14 to V19) have 49
-  public probes and 13 holdout probes. In the public set: A13 one probe per number it names
-  (`a13_decimal_beside_string_<number>`, 8); each of B12 to B17 one probe per type
-  (`b12_truncating_<type>_held`, `b13_truncating_<type>_edges`,
-  `b14_truncating_<type>_with_other_ways`, `b15_unlabelled_init_<type>_held`,
-  `b16_unlabelled_init_<type>_edges`, `b17_unlabelled_init_<type>_with_other_ways`, 18); V14
-  and V17 one probe per scalar of V1 (`v14_withObjCType_round_trip_<scalar>`,
-  `v17_getValue_round_trip_<scalar>`, 4 each); V15 the two structures, the one-byte value and
-  the copy (4); V16 the pointer, the range and the `Int32` cases (3); V18 the two one-byte
-  values, the padded structure and the `Int32` read into 8 bytes (4); V19 the range, the
-  pointer, the object and the number (4). B14 and B17 split the interactions by the type of
-  the initializer: the `Int` probe holds the cast of `i: Int` and the rebuilt numbers, and
-  each probe holds the literal `5.5` and the number of its type whose conditional cast fails.
-  Each B probe records, beside each value, whether it equals the accessor (B12, B13) or
-  `init(truncating:)` (B15, B16) of the same number, `Double` results compared by
-  `bitPattern`. The 13 holdout probes repeat A13, B12, B13, B15, B16, and V14 to V19 with
-  other inputs, each beside a public probe of the same item (and, for B, of the same type)
-  that observes the same behavior; B14 and B17 have none in the holdout.
 - Means of observation as applied: every number passed to `init(value:)` has its Swift type
   written out (`Double(3.99)` for the `3.99` of A5), except in K1, which asks about untyped
   literals; V9 passes the `MemoryLayout` size of the Swift type of its input and always
