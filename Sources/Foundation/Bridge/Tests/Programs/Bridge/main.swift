@@ -273,6 +273,8 @@ do {
     check(String(format: "%d|%5d|%-5d|%05d|%+d", 42, 42, 42, 42, 42) == "42|   42|42   |00042|+42", "integers with widths and flags")
     check(String(format: "%ld %lld %x %X %o %u", 5_000_000_000, -5_000_000_000 as Int64, 255, 255, 8, 7 as UInt32) == "5000000000 -5000000000 ff FF 10 7"
           && String(format: "%d", 4_294_967_298) == "2", "length modifiers and bases, and %d reads 32 bits of a 64-bit integer")
+    check(String(format: "%D %d", 5, 7) == "5 7" && String(format: "%U|%O|%5D|%lD", 7 as UInt32, 8, -42, -5_000_000_000) == "7|10|  -42|-5000000000"
+          && String(format: "%2$D %1$U", 3, -4) == "-4 3", "%D, %U and %O print as %d, %u and %o and take their argument")
     check(String(format: "%.2f %e %g %5.1f", 3.14159, 1500.0, 0.5, 2.25 as Float) == "3.14 1.500000e+03 0.5   2.2"
           && String(format: "%*d|%.*f", 4, 7, 1, 2.75) == "   7|2.8", "floating-point numbers, and a width and a precision from the arguments")
     check("abc".withCString { String(format: "[%s][%5s][%.2s]", $0, $0, $0) } == "[abc][  abc][ab]" && String(format: "%c%C%%", 65, 0x3042) == "A\u{3042}%",

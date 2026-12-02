@@ -869,7 +869,7 @@ What the oracle run answered, item by item, each with the public probes whose go
 | S8 | Target and argument are matched by `isEqual`; `nil` matches only `nil`. | `s8_cancel_equal_target`, `s8_cancel_equal_argument`, `s8_cancel_nil_vs_object` |
 | S9 | One cancel removes every matching message. | `s9_scheduled_twice_cancel_once` |
 | S10 | `cancelPerformSelectors(withTarget:)` cancels every message of that target and of no other. | `s10_cancel_all_for_target`, `s10_cancel_all_nothing` |
-| S11, S12 | The messages of a run are those scheduled when it starts: one scheduled from a performed method waits for the next run, and one cancelled from a performed method is not sent. | `s11_schedule_from_method`, `s12_cancel_from_method` |
+| S11, S12 | A message scheduled from a performed method is not sent with the messages being sent, and scheduling it does not make the run go round again: in a run that only waits for its limit it stays until the next run. One cancelled from a performed method is not sent. | `s11_schedule_from_method`, `s12_cancel_from_method` |
 | P1, P6 | A port makes a mode runnable: a run waits for its limit and returns `true`, and `limitDate(forMode:)` is the distant future. | `p1_port_only_result`, `p1_port_only_waits`, `p6_limitDate_port_only` |
 | P2, P3, P5 | A port is removed from the mode named and from no other; removing one that was not added does nothing. | `p2_removed_port_empty`, `p3_two_modes_remove_one`, `p5_remove_from_other_mode`, `p5_remove_never_added` |
 | P4 | A port added twice to a mode is removed by the second removal. | `p4_added_twice_removed_once` |
@@ -1002,6 +1002,16 @@ R62).
   at a time; it would be settled by a second thread's loop. Nashi adds it to no other loop.
 - X14. What `fire()` does to a repeating timer's place in its loop, and `fire()` called while
   the loop is firing that timer from another thread: durations and a second thread.
+- X15. A message scheduled while a run still has iterations ahead of it: from a timer's block
+  or a queued block, in a mode whose timers wake the run again before its limit. S11's golden
+  is of a run that never goes round again, so it does not tell "at the start of a run" from
+  "at the start of an iteration". Nashi does what D23 says: the messages for the mode are sent
+  at the start of every iteration, so such a message is sent in the same run when the loop
+  next goes round (after a timer fired or a block was queued); scheduling one wakes no loop,
+  from the loop's thread (S11) or from another (X7). A wake that was asked for before a run
+  started is dropped when the run starts, since S11's run, entered after a block was queued
+  on the loop, does not go round a second time.
+  `Sources/Foundation/RunLoop/Tests/Programs/Loops/main.swift` holds this.
 
 ## Probes
 
@@ -1065,10 +1075,10 @@ two public probes took its place).
 Not a statement about Apple's behavior; where a choice is not settled by a golden it follows
 [CFsrc] and is named under "Not probed".
 
-- One run is one pass: the messages scheduled for the mode when the run starts are sent; then,
-  until the limit is reached or the mode holds nothing, the queued blocks run, the loop waits
-  for the limit, the next timer, or a wake, the due timers fire in the order of their times,
-  and the blocks run again. A mode holds something when it has a valid timer, a port, or a
+- One run is one pass: until the limit is reached or the mode holds nothing, the messages
+  scheduled for the mode are sent (D23, X15), the queued blocks run, the loop waits for the
+  limit, the next timer, or a wake, the due timers fire in the order of their times, and the
+  blocks run again. A mode holds something when it has a valid timer, a port, or a
   queued block; the main thread's default mode always does (C4's probe shows that the main
   loop is in no run of a mode while a probe runs, and E1 that a mode of the probe's own can be
   empty on it).
