@@ -164,7 +164,7 @@
   "moved": 0
  },
  "Foundation/NSNumber": {
-  "fails": 0,
+  "fails": 1,
   "moved": 0
  },
  "Foundation/NSString": {
