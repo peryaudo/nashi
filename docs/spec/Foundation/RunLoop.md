@@ -9,12 +9,13 @@ tolerance, the user info), with the class `Port` as far as two members of `RunLo
 (PROMPT.md §7.6 steps 2 and 3). Every statement under "Documented behavior" is an own-words
 summary of the cited source; nothing is quoted. "Unspecified" marks what the sources do not say;
 each such item states the inputs that make the open answers differ and the value that tells them
-apart. No statement of this memo rests on an observation, except the two that "Observed by the
-oracle" gives (K2 and B5), each marked as such.
+apart. No statement under "Documented behavior" rests on an observation; what the oracle run
+answered is under "Observed by the oracle" (K2, B5, and the answer to every Unspecified item
+with the public probe whose golden shows it).
 
 The area is not a baseline area: its declarations lie under `Sources/Foundation/RunLoop/`, a
-critical path, and their bodies are `nashiUnimplemented("<name>")` with the name `api-docs` gives
-the symbol.
+critical path, and are implemented there for the Nashi target ("What Nashi declares", "The
+implementation").
 
 The reference pages say what each method is for, when a run method returns at once, that a
 timer is no input source, how a repeating timer keeps to its schedule, and what `invalidate()`
@@ -77,6 +78,8 @@ pages named. The exact URL of each symbol is in `api-docs/Foundation.json` under
 | [CFpb] | https://developer.apple.com/documentation/corefoundation/cfrunloopperformblock(_:_:_:) |
 | [CFT] | https://developer.apple.com/documentation/corefoundation/cfrunlooptimer (overview) and the pages of six of its functions: `cfrunlooptimercreate(_:_:_:_:_:_:_:)`, `cfrunlooptimergetnextfiredate(_:)`, `cfrunlooptimersetnextfiredate(_:_:)`, `cfrunlooptimergetinterval(_:)`, `cfrunlooptimerisvalid(_:)`, `cfrunlooptimerinvalidate(_:)` |
 
+| [CFsrc] | https://github.com/swiftlang/swift-corelibs-foundation/blob/main/Sources/CoreFoundation/CFRunLoop.c (Apple's open source of Core Foundation's run loop, PROMPT.md §2.1.4; read 2026-12-01 for what "The implementation" names) |
+
 [CF], [CFrun], [CFcm], [CFadd], [CFpb] and [CFT] describe Core Foundation's functions, not the
 members of this area. They are used because [G-RL] says the two objects are one run loop seen
 through two interfaces, and [T] and [CFT] say a `Timer` is interchangeable with Core
@@ -118,10 +121,10 @@ the page: iOS 2.0 for all but `perform(_:)`, `perform(inModes:block:)`, and the 
 
 ### What Nashi declares
 
-`Sources/Foundation/RunLoop/RunLoop.swift` and `Timer.swift` declare 57 of the 62 entries
-(the conformances by inheritance from `NSObject`). They are Swift classes that carry the
-Objective-C names of the pages (`NSRunLoop`, `NSTimer`, `NSPort`), `open` with `open` members as
-an imported Objective-C class is.
+`Sources/Foundation/RunLoop/RunLoop.swift` and `Timer.swift` declare all 60 entries (the
+conformances by inheritance from `NSObject`). `RunLoop`, `Timer` and `Port` are Swift classes
+that carry the Objective-C names of the pages (`NSRunLoop`, `NSTimer`, `NSPort`), `open` with
+`open` members as an imported Objective-C class is.
 
 - **Selectors.** The Objective-C side of each page gives the selector. A member whose types
   Objective-C can express carries it now; a member whose signature names `Date` or
@@ -172,29 +175,50 @@ an imported Objective-C class is.
   `init(fire:interval:repeats:block:)` as `convenience`; the two `init(timeInterval:…)` are
   class methods of Objective-C that Swift shows as initializers, which a Swift class can only
   write as convenience initializers. A caller cannot see the difference.
-- **The mode type.** `RunLoop.Mode` is a structure declared in an extension of the class, with
-  `RawRepresentable`, `Equatable`, `Hashable` and `Sendable` stated, and `==` and `hash(into:)`
-  written out so that their bodies can be unimplemented traps like the rest. `default` and
-  `common` are `static let`, as their pages show.
-- **`Port`.** The class alone, with its inherited `init()` overridden by a trap named
-  `Port.init()`: [P] says that creating a `Port` yields an instance of the concrete class
-  `NSMachPort`, which the inherited initializer would not do. The name is no entry of
-  `api-docs`, since no page of `Port` documents an initializer without arguments; the trap goes
-  when the area of `Port` is written.
+- **The mode type.** L4 shows what the type is on iOS: a value of it prints as
+  `NSRunLoopMode(_rawValue: …)`, with the module `__C` when reflected and one child in its
+  mirror, which is how Swift prints the structure it imports for an Objective-C string type
+  declared as one. Nashi declares it the same way: `NSRunLoopMode` is such a string type in
+  `Sources/Foundation/RunLoop/include/Foundation/NSRunLoop.h`, `RunLoop.Mode` is a type alias
+  of it in an extension of the class, and `default` and `common` are `static let` in an
+  extension of the structure. The compiler gives the structure its two initializers,
+  `rawValue`, `==`, `hash(into:)` and the conformances, so none of them has a body in Nashi.
+- **`Port`.** The class alone, with the initializer it inherits from `NSObject`: the probes of
+  P make ports with `Port()`. [P] says that creating a `Port` yields an instance of the
+  concrete class `NSMachPort`; Nashi's is an instance of `Port` itself (X5), which has no
+  member, so nothing can signal it.
+- **`Timer()`.** K1: the initializer inherited from `NSObject` builds on the Mac and gives a
+  timer that is not valid. `Timer.swift` overrides it to make that timer.
+- **`getCFRunLoop()`** is declared and is an unimplemented trap. Its result type, `CFRunLoop`,
+  is declared in `NSRunLoop.h` as Core Foundation declares a type of its own (the reference
+  alone, no function), until that module exists.
+- **The two members that take an `NSInvocation`** are declared and are unimplemented traps.
+  The class is declared in `Sources/Foundation/RunLoop/include/Foundation/NSInvocation.h`
+  with no member. As on the Mac, the Swift compiler lets no Swift source name the class
+  [Inv], so nothing can call the two members; a Swift source can refer to them, which is what
+  their compile probes do. `Timer.swift` names the class through a second name of that
+  header, `_NashiInvocation`, which is Nashi's own and no part of the API.
 
-Not declared, though `api-docs` records them, because a type their signature names does not
-exist on the target; each stays uncovered until that type does:
+Not declared:
 
-- `RunLoop.getCFRunLoop()` returns `CFRunLoop`, a type of Core Foundation, which has no module.
-- `Timer.scheduledTimer(timeInterval:invocation:repeats:)` and
-  `Timer.init(timeInterval:invocation:repeats:)` take an `NSInvocation`. [Inv] has an
-  Objective-C declaration only, so no Swift source can form the argument on either platform;
-  nothing of the two can be probed (X1).
 - `Timer.init(fireDate:interval:repeats:block:)` and
   `Timer.init(fireDate:interval:target:selector:userInfo:repeats:)` [Tsyn]: the pages hold a
   declaration and nothing else. The oracle's build rejected both spellings (K2, "Observed by
-  the oracle"), so the two entries left `api-docs` (RULEBOOK R28) and Nashi declares neither;
-  the implementer removes the two declarations that `Timer.swift` holds for them.
+  the oracle"), so the two entries left `api-docs` (RULEBOOK R28) and Nashi declares neither.
+
+### What this area added outside itself
+
+The probes of D41 and the start of a probe on the target need three things that belong to
+other areas; each is the least that those uses take, and the area named completes it:
+
+- `NSObject.description` and `debugDescription` of an instance, with Foundation loaded: the
+  name of the class and the address, `<NSTimer: 0x…>` (`Sources/Foundation/Root/Description.swift`;
+  the area of `NSObject`). The class methods of the same names stay unimplemented traps.
+  `NSString.description` is the string itself.
+- `String(format:_:)` and `String(format:arguments:)`
+  (`Sources/Foundation/Bridge/StringFormat.swift`; `docs/spec/Foundation/String.md`, whose
+  probes judge it when that area moves to the target).
+- ProbeKit's run-loop set is built for the target (`conformance/ProbeKit/README.md`).
 
 ### Not in this area
 
@@ -432,8 +456,7 @@ statement about Apple's behavior.
 ### K: what the compiler decides
 
 - K1. Whether `RunLoop()` and `Timer()` build, the two classes inheriting `init()` from
-  `NSObject` (D41) and no page listing it for either. Nashi's `RunLoop` inherits it and its
-  `Timer` does not. If `Timer()` builds on the Mac, record `isValid` and `timeInterval` of the
+  `NSObject` (D41) and no page listing it for either. If `Timer()` builds on the Mac, record `isValid` and `timeInterval` of the
   result and whether `fire()` on it returns; if `RunLoop()` builds, record
   `RunLoop() === RunLoop.current`.
 - K2. Settled by the oracle's build, not by a golden: neither `fireDate:` spelling of [Tsyn]
@@ -771,6 +794,95 @@ These statements rest on what the oracle reported for probes it rejected, not on
   `init(fireAt:interval:target:selector:userInfo:repeats:)` respectively. The two spellings
   are therefore not part of the API a Swift source can call.
 
+### Answers to the Unspecified items
+
+What the oracle run answered, item by item, each with the public probes whose goldens show it
+(all of `conformance/probes/Foundation/RunLoop/`). The implementation uses every one of them.
+
+| Item | Answer | Probes |
+|---|---|---|
+| K1 | `RunLoop()` and `Timer()` build. `RunLoop()` is neither the current nor the main loop. `Timer()` is not valid, its interval and tolerance are 0, `fire()` and `invalidate()` on it return. | `k1_runloop_init`, `k1_timer_init` |
+| K3 | Both initializers of the mode type build without unwrapping and give equal modes; `.default`, `.common` and a constant of an extension are accepted as a mode. | `k3_mode_constants` |
+| K4 | The four calls build as statements. | `k4_discarded_results` |
+| L1 | `kCFRunLoopDefaultMode` and `kCFRunLoopCommonModes`. | `l1_raw_strings` |
+| L2 | Two modes are equal exactly when their raw strings are, by case too; equal modes hash equally. | `l2_equality`, `l2_hash_and_set` |
+| L3 | `rawValue` is the string given, unchanged. | `l3_raw_value_unchanged` |
+| L4 | `NSRunLoopMode(_rawValue: probe.x)`, reflected `__C.NSRunLoopMode(_rawValue: probe.x)`, one child. | `l4_description` |
+| L5 | The empty string names a mode like any other. | `l5_empty_name_mode` |
+| C1 | `RunLoop.current` and `RunLoop.main` are each one object, equal to itself with equal hashes. | `c1_current_identity`, `c1_main_identity` |
+| C2 | Inside a block queued on the main loop, `RunLoop.current` is `RunLoop.main`. | `c2_main_inside_block` |
+| C3 | Inside a timer's block, a queued block and a performed message, `currentMode` is the mode of the run. | `c3_mode_in_timer_block`, `c3_mode_in_queued_block`, `c3_mode_in_performed_message` |
+| C4 | After a run `currentMode` is what it was before it. | `c4_mode_around_run` |
+| C5 | A nested run sets `currentMode` to its own mode and the outer mode is back when it returns. | `c5_nested_modes`, `c5_nested_same_mode` |
+| C6 | `fire()` called by the probe leaves `currentMode` as it is. | `c6_mode_during_fire` |
+| C7 | Not answered: the three runs disagreed (quarantined, `c7_mode_during_limitDate`). Nashi sets `currentMode` during the pass of `limitDate(forMode:)` as during any pass. | none |
+| E1, E2 | A run of an empty mode returns `false` at once whatever the limit, and again the second time; `acceptInput` returns at once. | `e1_empty_mode_results`, `e1_empty_accept_input`, `e2_empty_mode_again` |
+| E3, E4 | A mode with a timer that is not due: a run returns `true`, at once when the limit has passed and at the limit otherwise. | `e3_past_limit_with_timer`, `e4_limit_reached_result`, `e4_waits_for_limit` |
+| E5, E6 | A firing does not end a run. With only a nonrepeating timer due at once, the run returns `true` before its limit because the mode holds nothing after the firing; with a second timer that is never due it lasts to the limit. | `e5_due_timer_only`, `e6_due_timer_with_other` |
+| E7, E8 | An invalid timer is not in a mode: invalidated after it was added, or added when invalid, the mode is empty. | `e7_invalidated_timer_mode`, `e8_invalid_before_add` |
+| E9 | A nonrepeating timer that has fired is gone from its mode. | `e9_after_fired_timer` |
+| E10, E11 | `run(until:)` runs the default mode, with the timers scheduled there and the blocks queued, until the date; with a date in the past it makes one pass. | `e10_run_until_waits`, `e10_run_until_scheduled_timer`, `e10_run_until_queued_block`, `e11_run_until_past_limit` |
+| E12 | `acceptInput(forMode:before:)` returns as `run(mode:before:)` does. | `e12_accept_input_due_timer`, `e12_accept_input_due_with_other`, `e12_accept_input_past_limit`, `e12_accept_input_waits` |
+| E13 | A run started inside a callout of a run of the same mode runs and returns `true`, and the outer run goes on. | `e13_nested_same_mode_run` |
+| T1 | Not answered: the three runs disagreed (quarantined, with two cases of T2). Nashi's `limitDate(forMode:)` makes the same pass as a run with a limit that has passed, so a due timer fires in it. | none |
+| T2 | `nil` for an empty mode, for a mode whose timer was invalidated, and for a mode that held only a queued block, which runs in the call. Otherwise the date of the timer that is due first: with two timers the earlier date in either order of adding. | `t2_limitDate_empty`, `t2_limitDate_invalidated_timer`, `t2_limitDate_queued_block`, `t2_limitDate_one_timer`, `t2_limitDate_two_timers` |
+| T3, T4, T5 | A timer fires only in runs of a mode it was added to, once for a date however many modes hold it, and once when added twice to one mode. | `t3_other_mode_not_fired`, `t4_two_modes_once`, `t5_added_twice_once` |
+| T6 | A timer added under `.common` fires in the default mode and not in a mode of the probe's own. | `t6_common_in_default`, `t6_common_not_in_own_mode` |
+| T7 | A date in the past counts as the moment the timer was made: of two timers with past dates the one made first fires first, whatever the two dates and whichever was added first. Nashi fires timers of exactly one time in the order they were added. | `t7_order_same_date`, `t7_order_past_dates` |
+| T8 | A timer added by a timer's block, due at once, fires in the same run. | `t8_added_in_block` |
+| T9 | Of two timers due at once that invalidate each other, one fires. | `t9_mutual_invalidate` |
+| T10 | A repeating timer does not fire again while its own block is running, in a nested run either. | `t10_reentrant_repeat` |
+| F1 | A new timer is valid, its tolerance 0, its `userInfo` the object given or `nil`; the interval of a timer that does not repeat reads 0. | `f1_state_init_block`, `f1_state_init_fire`, `f1_state_init_fireAt`, `f1_state_init_selector`, `f1_state_scheduled`, `f4_interval_nonrepeating` |
+| F2 | The fire date of a timer made from an interval is that interval after the moment of the call. | `f2_fire_date_from_interval` |
+| F3 | The fire date reads back exactly as given, in the past too; `Date.distantFuture` does not (Nashi keeps no date later than 4039289856 seconds after the reference date, the limit of [CFsrc]). | `f3_fire_date_exact`, `f3_fire_date_distant` |
+| F4, F5 | A repeating timer made with an interval of 0 or less has the interval 0.0001; a smaller positive interval and 1e10 are kept; such a timer fires. | `f4_interval_init_block`, `f4_interval_init_fire`, `f4_interval_init_fireAt`, `f4_interval_init_selector`, `f4_interval_scheduled`, `f5_nonpositive_interval_fires` |
+| F6 | Inside its own block a timer is valid; after it a nonrepeating timer is not. | `f6_isValid_in_block_nonrepeating`, `f6_isValid_in_block_repeating` |
+| F7, F8 | Inside the block of a nonrepeating timer `fireDate` is still the date given; once the timer is invalid, fired or not, it is neither that date nor later than the clock. Nashi reads the reference date then, as [CFsrc] returns 0 for an invalid timer. | `f7_fire_date_after_fired`, `f8_fire_date_invalidated_unfired` |
+| F9 | Not answered: the three runs disagreed (quarantined). Nashi keeps a repeating timer on the schedule of its first date and interval, as D36 says. | none |
+| F10 | A fire date set on a timer in no loop reads back; set to the past it makes a scheduled timer due; set later it postpones the firing; set inside the block of a repeating timer it stands; set on an invalid timer it does nothing. | `f10_set_fire_date_unscheduled`, `f10_set_fire_date_advance`, `f10_set_fire_date_postpone`, `f10_set_fire_date_in_block`, `f10_set_fire_date_invalidated` |
+| F11 | The tolerance of a repeating timer reads back as set but never above half the interval; below zero is kept; it can be set on an invalid timer; it leaves date and interval alone. | `f11_tolerance_values`, `f11_tolerance_new_scheduled`, `f11_tolerance_leaves_date`, `f11_tolerance_invalidated` |
+| F12 | `timeInterval` and `tolerance` keep their values after `invalidate()`. | `f12_state_after_invalidate` |
+| F13 | `userInfo` is readable in the timer's own method. | `f13_user_info_in_method` |
+| V1 | `fire()` on a timer in no loop calls it; a nonrepeating one is invalid afterwards and fires no more, a repeating one stays valid and fires at every call. | `v1_fire_unscheduled_nonrepeating`, `v1_fire_unscheduled_repeating` |
+| V2 | `fire()` leaves the fire date of a repeating timer as it was. | `v2_fire_keeps_schedule_scheduled`, `v2_fire_keeps_schedule_unscheduled` |
+| V3 | `fire()` on a scheduled nonrepeating timer that is not due calls it and takes it out of the loop. | `v3_fire_scheduled_not_due` |
+| V4 | `fire()` on an invalid timer does nothing. | `v4_fire_invalidated` |
+| V5 | `fire()` inside the timer's own block calls the block again, nested. | `v5_fire_inside_own_block` |
+| V6 | An invalidated timer that was due never fires; `invalidate()` twice is as once; a repeating timer invalidated in its third call has fired three times. | `v6_invalidate_due_never_fires`, `v6_invalidate_state`, `v6_invalidate_in_block_third` |
+| V8 | A loop keeps a scheduled timer and lets go of it when it is invalid; a valid timer keeps its block's captures, its target and its user info, and lets go of them when it is invalidated or has fired without repeating. | `v8_scheduled_timer_kept`, `v8_fired_timer_released`, `v8_block_capture`, `v8_target_kept_unscheduled`, `v8_target_after_fired`, `v8_user_info_kept` |
+| V9 | The method of the selector form receives the timer itself, from the loop and from `fire()`. | `v9_selector_receives_timer` |
+| B1 | `perform(_:)` returns before the block runs; the block runs once. | `b1_perform_returns_first` |
+| B2, B4 | A block of `perform(_:)` and one queued for `.common` run in the default mode and not in a mode of the probe's own. | `b2_perform_modes`, `b4_inModes_common` |
+| B3 | A block queued for modes runs in a run of one of them, once in all. | `b3_inModes_one_mode`, `b3_inModes_two_modes_once`, `b5_inModes_one_default` |
+| B6, B7 | A queued block alone makes a mode runnable: the run returns `true`. Running a block does not end a run that has something else to wait for. | `b6_block_alone_runnable`, `b7_block_ends_run`, `b7_block_ends_accept_input` |
+| B8 | Blocks run in the order they were queued, whichever of the two methods queued them. | `b8_order_same_mode`, `b8_order_mixed` |
+| B9, B11 | A block queued from a block or from a timer's block runs in the same run. | `b9_block_from_block`, `b11_block_from_timer` |
+| B10 | Of a block and a timer ready at the start of a run the block runs first. | `b10_block_and_timer` |
+| B12 | The loop lets go of a block once it has run. | `b12_block_capture_released` |
+| S1 | The method returns before the message is sent; the message is sent once, with the argument given, `nil` too. | `s1_returns_before_send`, `s1_nil_argument` |
+| S2 | A message is sent in a run of one of its modes, once in all; `.common` stands for the default mode; with no mode it is never sent. | `s2_one_mode`, `s2_two_modes_once`, `s2_common_in_default`, `s2_empty_modes` |
+| S3 | Messages are sent by rising order and, of one order, as scheduled; the order compares as an unsigned number capped at `Int.max`, so every negative order sorts with `Int.max`, behind it only by being scheduled later. | `s3_order_sorted`, `s3_same_order`, `s3_negative_and_extremes` |
+| S4 | A scheduled message alone does not make a mode runnable and is not sent then; sending one does not end a run. | `s4_message_alone_runnable`, `s4_message_ends_run` |
+| S5 | Ready together, the message is sent first, then the block runs, then the timer fires. | `s5_mixed_order` |
+| S6 | The loop keeps target and argument until the message is sent or cancelled. | `s6_refs_kept_until_sent`, `s6_refs_released_on_cancel` |
+| S7 | `cancelPerform` cancels the messages of that selector, target and argument in every mode, and nothing when one of the three differs. | `s7_cancel_before_run`, `s7_cancel_two_modes`, `s7_cancel_mismatch`, `s7_cancel_nothing` |
+| S8 | Target and argument are matched by `isEqual`; `nil` matches only `nil`. | `s8_cancel_equal_target`, `s8_cancel_equal_argument`, `s8_cancel_nil_vs_object` |
+| S9 | One cancel removes every matching message. | `s9_scheduled_twice_cancel_once` |
+| S10 | `cancelPerformSelectors(withTarget:)` cancels every message of that target and of no other. | `s10_cancel_all_for_target`, `s10_cancel_all_nothing` |
+| S11, S12 | The messages of a run are those scheduled when it starts: one scheduled from a performed method waits for the next run, and one cancelled from a performed method is not sent. | `s11_schedule_from_method`, `s12_cancel_from_method` |
+| P1, P6 | A port makes a mode runnable: a run waits for its limit and returns `true`, and `limitDate(forMode:)` is the distant future. | `p1_port_only_result`, `p1_port_only_waits`, `p6_limitDate_port_only` |
+| P2, P3, P5 | A port is removed from the mode named and from no other; removing one that was not added does nothing. | `p2_removed_port_empty`, `p3_two_modes_remove_one`, `p5_remove_from_other_mode`, `p5_remove_never_added` |
+| P4 | A port added twice to a mode is removed by the second removal. | `p4_added_twice_removed_once` |
+| P7 | A timer fires in a mode that also holds a port. | `p7_timer_with_port` |
+
+V7 is E8. One case of F10 (a fire date set on a repeating timer restarting its schedule) was
+quarantined with F9; Nashi's repeating timer goes on from the date set by its interval.
+
+A documented statement the simulator contradicts: D41's reading that an object prints as its
+`description` does not hold for a run loop, whose description is not the same text twice
+(`d41_runloop_object_protocols`): it holds a reading of the clock [CFsrc]. Nashi's holds the
+time of the call for the same reason.
+
 ### Ended the process
 
 - B5. The call: `perform(inModes:block:)` on `RunLoop.current` (the main thread's loop, the
@@ -845,19 +957,31 @@ R62).
   at once (does it return after the firing?), and with a block that ends the thread. That
   needs `Thread` on the target (the BACKLOG line `Foundation/Threading`). Until then Nashi's
   `run()` is what D13 says: `run(mode:before:)` in the default mode with a limit in the distant
-  future, again and again while it returns `true`.
-- X3. `getCFRunLoop()`: its result is a type of Core Foundation, which has no module.
+  future, again and again while it returns `true`. Nashi's main loop is never without
+  something in its default mode, as the simulator's is not, so `run()` on the main thread does
+  not return.
+- X3. `getCFRunLoop()`: its result is a type of Core Foundation, which has no module. Nashi's
+  is an unimplemented trap.
 - X4. `userInfo` of an invalid timer: the page forbids reading it (D39). It would be settled by
   reading it after `invalidate()` and after a nonrepeating timer fired, as `nil` or `===`.
+  Nashi's is `nil` then, since the timer has let go of the object (V8).
 - X5. The class of a `Timer`, a `RunLoop`, or a `Port` that the API hands out
   (`type(of:) == Timer.self`, the name of the class): [T] says a timer is interchangeable with
   Core Foundation's and [P] that a new port is an `NSMachPort`, so the instances may be of
   classes that have no page. It would be settled by recording `type(of: t) == Timer.self` for a
   timer of each of the four ways of D27, and the same for `RunLoop.current` and `Port()`.
-- X6. Descriptions and mirrors of the three classes: they hold addresses (D41).
+- X6. Descriptions and mirrors of the three classes: they hold addresses (D41). Nashi's timer
+  and port print as the root class prints an object, `<NSTimer: 0x…>`; its run loop prints
+  that, its current mode, its common modes, the count of timers and ports of each mode, and
+  the time of the call. The text of the simulator would be settled only by recording it, which its
+  addresses forbid.
 - X7. Everything about a second thread: `RunLoop.current` on another thread being another
   object, a timer added to the loop of a thread that is not running, `invalidate()` and
-  `perform` called from a thread other than the loop's (D3, D35). Needs `Thread`.
+  `perform` called from a thread other than the loop's (D3, D35). Needs `Thread`. Nashi does
+  what D1 to D3 say: every thread but the first has a loop of its own that holds nothing until
+  something is added, and a block queued or a timer added from another thread wakes a loop
+  that waits (`Sources/Foundation/Bridge/Tests/RunLoopTests.swift` holds this with threads of
+  the C library).
 - X8. The effect of `tolerance` on when a timer fires (D40): only a duration would show it.
 - X9. How many times a repeating timer fires in a stretch of time, how late a timer fires, and
   whether a timer ever fires before its date: durations.
@@ -865,13 +989,19 @@ R62).
   far out that it is no finite time: no page says what they do, and R45 does not let a
   framework value hang a run. They would be settled by `timeInterval`, `tolerance` and
   `fireDate` read back for `.nan` and `.infinity`, and by that a run with such a timer in its
-  mode returns at its limit.
+  mode returns at its limit. Nashi keeps such an interval and tolerance as given, treats a time
+  that is no number as never due, waits for no timer longer than 504911232 seconds (the limit
+  of [CFsrc]), and returns from every such run at its limit.
 - X11. The members of the common set on the simulator beyond the default mode (D6): adding a
   mode to the set needs Core Foundation, and the one other mode the system may put there is
   UIKit's. It would be settled by a timer added under `.common` and a run of
   `RunLoop.Mode.tracking`.
 - X12. `RunLoop.Mode.common` given to a method that runs the loop (D6 forbids it for Core
-  Foundation's function).
+  Foundation's function). Nashi treats it as a mode that holds nothing: the run returns `false`.
+- X13. A timer added to a second loop while it is in one. [CFadd] says a timer is in one loop
+  at a time; it would be settled by a second thread's loop. Nashi adds it to no other loop.
+- X14. What `fire()` does to a repeating timer's place in its loop, and `fire()` called while
+  the loop is firing that timer from another thread: durations and a second thread.
 
 ## Probes
 
@@ -929,6 +1059,25 @@ two public probes took its place).
   in the holdout.
 - Nothing under `Sources/` was written or read for the probes. Whether a probe builds on Linux
   was not checked and did not shape any probe; the oracle's build decides the names and types.
+
+## The implementation
+
+Not a statement about Apple's behavior; where a choice is not settled by a golden it follows
+[CFsrc] and is named under "Not probed".
+
+- One run is one pass: the messages scheduled for the mode when the run starts are sent; then,
+  until the limit is reached or the mode holds nothing, the queued blocks run, the loop waits
+  for the limit, the next timer, or a wake, the due timers fire in the order of their times,
+  and the blocks run again. A mode holds something when it has a valid timer, a port, or a
+  queued block; the main thread's default mode always does (C4's probe shows that the main
+  loop is in no run of a mode while a probe runs, and E1 that a mode of the probe's own can be
+  empty on it).
+- A timer's time on the loop is never earlier than the moment its date was given (T7) and
+  never further ahead than the longest wait; the date it reads back is the date given (F3).
+  A repeating timer that fired moves to the next point of its schedule that lies ahead, unless
+  its block set another date (F10).
+- Time is read in one file, `RunLoopClock.swift`, from the clock `Date()` reads (ADR-0045).
+- All state is behind one lock; a callout is made without it.
 
 ## For the implementer
 

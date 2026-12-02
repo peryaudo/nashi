@@ -659,14 +659,15 @@ final class ObjectiveCModuleTests: FrameworkTestCase {
 // MARK: - Foundation: the root class
 
 final class FoundationRootTests: FrameworkTestCase {
-    func testCopyingAndForwarding() throws {
-        try expectChecks(23, of: try frameworks().program("Root", in: rootPrograms))
+    /// With Foundation loaded an instance of the root class is printed (six of the checks);
+    /// without it the same two members are unimplemented (ObjectiveCModuleTests above).
+    func testCopyingForwardingAndPrinting() throws {
+        try expectChecks(29, of: try frameworks().program("Root", in: rootPrograms))
     }
 
     func testMembersThatNeedMoreOfFoundationAreUnimplemented() throws {
         let program = try frameworks().program("Root", in: rootPrograms)
-        for (argument, api) in [("description", "NSObject.description"), ("class-description", "NSObject.description()"),
-                                ("debugDescription", "NSObject.debugDescription"), ("class-debugDescription", "NSObject.debugDescription()"),
+        for (argument, api) in [("class-description", "NSObject.description()"), ("class-debugDescription", "NSObject.debugDescription()"),
                                 ("methodSignature", "NSObject.methodSignatureForSelector:"), ("instanceMethodSignature", "NSObject.instanceMethodSignatureForSelector:"),
                                 ("forwardInvocation", "NSObject.forwardInvocation:")] {
             try expectUnimplemented(api, of: program, reaching: argument)

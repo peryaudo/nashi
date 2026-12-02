@@ -18,9 +18,10 @@ private let bridgePrograms = repository.appendingPathComponent("Sources/Foundati
 
 final class BridgeTests: XCTestCase {
     /// String and Array as NSString and NSArray and back, from Swift and from Objective-C with
-    /// and without automatic reference counting.
+    /// and without automatic reference counting, and the format initializers of String (the
+    /// last seven checks).
     func testStringsAndArraysCrossInBothDirections() throws {
-        try expectChecks(128, of: try FrameworkBuild.made().program("Bridge", in: bridgePrograms))
+        try expectChecks(135, of: try FrameworkBuild.made().program("Bridge", in: bridgePrograms))
     }
 
     /// Where the documentation states an exception, and where the implementation covers only

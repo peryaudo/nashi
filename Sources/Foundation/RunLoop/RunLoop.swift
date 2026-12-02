@@ -1,108 +1,450 @@
 // SPDX-License-Identifier: Apache-2.0
-// The run loop class, its mode type, and the port class as far as a run loop names it, declared
-// from https://developer.apple.com/documentation/foundation/runloop and the pages of its members
-// (docs/spec/Foundation/RunLoop.md). The selectors are those of the Objective-C side of the same
-// pages; a member whose signature names Date or RunLoop.Mode has none yet, since neither type
-// converts to an Objective-C class. A result may be discarded, as the result of every method that
-// Swift imports from Objective-C may.
+// The run loop class, its mode type, and the port class as far as a run loop names it, from
+// https://developer.apple.com/documentation/foundation/runloop and the pages of its members;
+// docs/spec/Foundation/RunLoop.md states every behavior and where it is taken from. A member
+// whose signature names Date or RunLoop.Mode has no selector yet, since neither type converts to
+// an Objective-C class. A result may be discarded, as the result of every method that Swift
+// imports from Objective-C may.
+//
+// A run is one call of `pass(in:before:)`: the messages scheduled for the mode are sent on
+// entry, and then the loop runs its queued blocks, waits, fires the timers that are due and runs
+// the blocks again, until the limit is reached or the mode holds nothing. Nothing can signal a
+// port yet (Port has no member), so no run ends because an input source was handled.
 
 import ObjectiveC
 import FoundationEssentials
+import Glibc
 internal import NashiRuntime
+
+/// What one mode of a loop holds. The timers are in the order they fire in.
+internal struct RunLoopModeItems {
+    var timers: [Timer] = []
+    var ports: [(port: Port, count: Int)] = []
+}
+
+internal struct RunLoopBlock {
+    var modes: [String]
+    var body: @Sendable () -> Void
+}
+
+internal struct RunLoopMessage {
+    var id: UInt64
+    var selector: Selector
+    var target: Any
+    var argument: Any?
+    /// The order as Objective-C's unsigned integer, and no more than `Int.max`.
+    var order: UInt
+    var modes: [String]
+
+    func send() {
+        _ = (target as AnyObject).perform(selector, with: argument)
+    }
+}
+
+internal enum RunLoopPassEnd {
+    /// The mode held nothing, so the loop was not run.
+    case notStarted
+    /// The mode held nothing any more after something was handled.
+    case finished
+    case limitReached
+}
 
 @objc(NSRunLoop)
 open class RunLoop: NSObject {
+    // All of it is read and written with RunLoopLock held.
+    internal let isMain: Bool
+    internal var modes: [String: RunLoopModeItems] = [:]
+    internal var commonModes: Set<String> = [RunLoop.Mode.default.rawValue]
+    internal var blocks: [RunLoopBlock] = []
+    internal var messages: [RunLoopMessage] = []
+    internal var currentModeName: String?
+    internal var wakePending = false
+    internal var lastMessageID: UInt64 = 0
+    internal let condition: UnsafeMutablePointer<pthread_cond_t>
+
+    private static let mainLoop = RunLoop(isMain: true)
+
+    private static let threadKey: pthread_key_t = {
+        var key = pthread_key_t()
+        pthread_key_create(&key) { loop in
+            if let loop {
+                Unmanaged<RunLoop>.fromOpaque(loop).release()
+            }
+        }
+        return key
+    }()
+
+    /// A loop that belongs to no thread, as the initializer inherited from NSObject makes one.
+    public override convenience init() {
+        self.init(isMain: false)
+    }
+
+    internal init(isMain: Bool) {
+        self.isMain = isMain
+        condition = UnsafeMutablePointer<pthread_cond_t>.allocate(capacity: 1)
+        pthread_cond_init(condition, nil)
+        super.init()
+    }
+
+    deinit {
+        pthread_cond_destroy(condition)
+        condition.deallocate()
+    }
+
     @objc(currentRunLoop)
-    open class var current: RunLoop { nashiUnimplemented("RunLoop.current") }
+    open class var current: RunLoop {
+        if runLoopOnMainThread() != 0 {
+            return mainLoop
+        }
+        if let made = pthread_getspecific(threadKey) {
+            return Unmanaged<RunLoop>.fromOpaque(made).takeUnretainedValue()
+        }
+        let loop = RunLoop(isMain: false)
+        pthread_setspecific(threadKey, Unmanaged.passRetained(loop).toOpaque())
+        return loop
+    }
 
     @objc(mainRunLoop)
-    open class var main: RunLoop { nashiUnimplemented("RunLoop.main") }
+    open class var main: RunLoop { mainLoop }
 
-    open var currentMode: RunLoop.Mode? { nashiUnimplemented("RunLoop.currentMode") }
+    open var currentMode: RunLoop.Mode? {
+        RunLoopLock.lock()
+        defer { RunLoopLock.unlock() }
+        return currentModeName.map { RunLoop.Mode(rawValue: $0) }
+    }
+
+    @objc
+    open func getCFRunLoop() -> CFRunLoop {
+        nashiUnimplemented("RunLoop.getCFRunLoop()")
+    }
 
     @discardableResult
     open func limitDate(forMode mode: RunLoop.Mode) -> Date? {
-        nashiUnimplemented("RunLoop.limitDate(forMode:)")
+        let name = mode.rawValue
+        _ = pass(in: name, before: -.infinity)
+        RunLoopLock.lock()
+        defer { RunLoopLock.unlock() }
+        if isEmpty(name) {
+            return nil
+        }
+        guard let next = modes[name]?.timers.first else {
+            return Date.distantFuture
+        }
+        return Date(timeIntervalSinceReferenceDate: next.nextFireDate)
     }
 
     open func add(_ timer: Timer, forMode mode: RunLoop.Mode) {
-        nashiUnimplemented("RunLoop.add(_:forMode:)")
+        RunLoopLock.lock()
+        defer { RunLoopLock.unlock() }
+        guard timer.valid, timer.loop == nil || timer.loop === self else {
+            return
+        }
+        timer.loop = self
+        for name in members(of: mode.rawValue) where !timer.modeNames.contains(name) {
+            timer.modeNames.append(name)
+            insert(timer, into: name)
+        }
+        pthread_cond_broadcast(condition)
     }
 
     open func add(_ aPort: Port, forMode mode: RunLoop.Mode) {
-        nashiUnimplemented("RunLoop.add(_:forMode:)")
+        RunLoopLock.lock()
+        defer { RunLoopLock.unlock() }
+        for name in members(of: mode.rawValue) {
+            if let index = modes[name]?.ports.firstIndex(where: { $0.port === aPort }) {
+                modes[name]?.ports[index].count += 1
+            } else {
+                modes[name, default: RunLoopModeItems()].ports.append((aPort, 1))
+            }
+        }
     }
 
     open func remove(_ aPort: Port, forMode mode: RunLoop.Mode) {
-        nashiUnimplemented("RunLoop.remove(_:forMode:)")
+        RunLoopLock.lock()
+        defer { RunLoopLock.unlock() }
+        for name in members(of: mode.rawValue) {
+            guard let index = modes[name]?.ports.firstIndex(where: { $0.port === aPort }) else {
+                continue
+            }
+            modes[name]?.ports[index].count -= 1
+            if modes[name]?.ports[index].count == 0 {
+                modes[name]?.ports.remove(at: index)
+            }
+        }
     }
 
     @objc
     open func run() {
-        nashiUnimplemented("RunLoop.run()")
+        while run(mode: .default, before: Date.distantFuture) {}
     }
 
     @discardableResult
     open func run(mode: RunLoop.Mode, before limitDate: Date) -> Bool {
-        nashiUnimplemented("RunLoop.run(mode:before:)")
+        pass(in: mode.rawValue, before: limitDate.timeIntervalSinceReferenceDate) != .notStarted
     }
 
     open func run(until limitDate: Date) {
-        nashiUnimplemented("RunLoop.run(until:)")
+        let limit = limitDate.timeIntervalSinceReferenceDate
+        while run(mode: .default, before: limitDate), RunLoopClock.now().seconds < limit {}
     }
 
     open func acceptInput(forMode mode: RunLoop.Mode, before limitDate: Date) {
-        nashiUnimplemented("RunLoop.acceptInput(forMode:before:)")
+        _ = pass(in: mode.rawValue, before: limitDate.timeIntervalSinceReferenceDate)
     }
 
     @objc(performBlock:)
     open func perform(_ block: @escaping @Sendable () -> Void) {
-        nashiUnimplemented("RunLoop.perform(_:)")
+        queue(block, for: [RunLoop.Mode.common.rawValue])
     }
 
     open func perform(inModes modes: [RunLoop.Mode], block: @escaping @Sendable () -> Void) {
-        nashiUnimplemented("RunLoop.perform(inModes:block:)")
+        if modes.isEmpty {
+            fatalError("RunLoop.perform(inModes:block:): the modes of a block must have at least one element")
+        }
+        queue(block, for: modes.map(\.rawValue))
     }
 
     open func perform(_ aSelector: Selector, target: Any, argument arg: Any?, order: Int, modes: [RunLoop.Mode]) {
-        nashiUnimplemented("RunLoop.perform(_:target:argument:order:modes:)")
+        RunLoopLock.lock()
+        defer { RunLoopLock.unlock() }
+        lastMessageID += 1
+        let message = RunLoopMessage(id: lastMessageID, selector: aSelector, target: target, argument: arg,
+                                     order: min(UInt(bitPattern: order), UInt(Int.max)), modes: modes.map(\.rawValue))
+        let index = messages.firstIndex { $0.order > message.order } ?? messages.count
+        messages.insert(message, at: index)
     }
 
     @objc(cancelPerformSelector:target:argument:)
     open func cancelPerform(_ aSelector: Selector, target: Any, argument arg: Any?) {
-        nashiUnimplemented("RunLoop.cancelPerform(_:target:argument:)")
+        let argument = arg.map { $0 as AnyObject }
+        cancelMessages { scheduled in
+            guard scheduled.selector == aSelector, RunLoop.equal(scheduled.target as AnyObject, target as AnyObject) else {
+                return false
+            }
+            switch (scheduled.argument, argument) {
+            case (nil, nil): return true
+            case (let mine?, let given?): return RunLoop.equal(mine as AnyObject, given)
+            default: return false
+            }
+        }
     }
 
     @objc(cancelPerformSelectorsWithTarget:)
     open func cancelPerformSelectors(withTarget target: Any) {
-        nashiUnimplemented("RunLoop.cancelPerformSelectors(withTarget:)")
+        cancelMessages { RunLoop.equal($0.target as AnyObject, target as AnyObject) }
+    }
+
+    // MARK: - The loop
+
+    /// Queues a block and wakes the loop, so that a run that is waiting goes round for it.
+    private func queue(_ block: @escaping @Sendable () -> Void, for modes: [String]) {
+        RunLoopLock.lock()
+        blocks.append(RunLoopBlock(modes: modes, body: block))
+        wakePending = true
+        pthread_cond_broadcast(condition)
+        RunLoopLock.unlock()
+    }
+
+    /// Whether a block or a message for `modes` is one for a run in the mode `name`.
+    private func applies(_ modes: [String], to name: String) -> Bool {
+        modes.contains(name) || (commonModes.contains(name) && modes.contains(RunLoop.Mode.common.rawValue))
+    }
+
+    /// The modes an item added under `name` goes into: every common mode for the common name.
+    private func members(of name: String) -> [String] {
+        name == RunLoop.Mode.common.rawValue ? commonModes.sorted() : [name]
+    }
+
+    /// Whether a run in the mode would have nothing to wait for. The main thread's loop always
+    /// has something in its common modes: what the system puts on the main thread.
+    private func isEmpty(_ name: String) -> Bool {
+        if isMain && commonModes.contains(name) {
+            return false
+        }
+        if let items = modes[name], !items.timers.isEmpty || !items.ports.isEmpty {
+            return false
+        }
+        return !blocks.contains { applies($0.modes, to: name) }
+    }
+
+    private func pass(in name: String, before limit: TimeInterval) -> RunLoopPassEnd {
+        RunLoopLock.lock()
+        defer { RunLoopLock.unlock() }
+        if name == RunLoop.Mode.common.rawValue || isEmpty(name) {
+            return .notStarted
+        }
+        let outerMode = currentModeName
+        currentModeName = name
+        defer { currentModeName = outerMode }
+        sendMessages(in: name)
+        while true {
+            runBlocks(in: name)
+            var limitReached = false
+            while true {
+                let now = RunLoopClock.now()
+                if wakePending {
+                    wakePending = false
+                    break
+                }
+                let next = nextFire(in: name)
+                if let next, next <= now.nanoseconds {
+                    break
+                }
+                guard now.seconds < limit else {
+                    limitReached = true
+                    break
+                }
+                let deadline = RunLoopClock.nanoseconds(limit - now.seconds, after: now)
+                RunLoopClock.wait(on: condition, until: min(deadline, next ?? deadline))
+            }
+            fireTimers(in: name)
+            runBlocks(in: name)
+            if limitReached || !(RunLoopClock.now().seconds < limit) {
+                return .limitReached
+            }
+            if isEmpty(name) {
+                return .finished
+            }
+        }
+    }
+
+    /// Sends the messages that are scheduled for the mode now, lowest order first. One that is
+    /// cancelled before its turn is not sent; one that is scheduled meanwhile waits for the next run.
+    private func sendMessages(in name: String) {
+        let scheduled = messages.filter { applies($0.modes, to: name) }.map(\.id)
+        for id in scheduled {
+            guard let index = messages.firstIndex(where: { $0.id == id }) else {
+                continue
+            }
+            var message: RunLoopMessage? = messages.remove(at: index)
+            RunLoopLock.unlock()
+            message?.send()
+            message = nil
+            RunLoopLock.lock()
+        }
+    }
+
+    /// Runs the blocks that are queued for the mode now, in the order they were queued. A block
+    /// queued meanwhile waits for the next time.
+    private func runBlocks(in name: String) {
+        var queued = blocks
+        blocks = []
+        var kept: [RunLoopBlock] = []
+        for index in queued.indices {
+            guard applies(queued[index].modes, to: name) else {
+                kept.append(queued[index])
+                continue
+            }
+            var body: (@Sendable () -> Void)? = queued[index].body
+            queued[index].body = {}
+            RunLoopLock.unlock()
+            body?()
+            body = nil
+            RunLoopLock.lock()
+        }
+        blocks = kept + blocks
+    }
+
+    /// When the first timer of the mode that is not firing is due.
+    private func nextFire(in name: String) -> Int64? {
+        modes[name]?.timers.first { !$0.firing }?.fireNanoseconds
+    }
+
+    private func fireTimers(in name: String) {
+        let now = RunLoopClock.now().nanoseconds
+        var due = modes[name]?.timers.filter { $0.fireNanoseconds <= now } ?? []
+        for index in due.indices {
+            let timer = due[index]
+            guard timer.valid, !timer.firing, timer.fireNanoseconds <= now, timer.loop === self else {
+                continue
+            }
+            timer.firing = true
+            let scheduled = timer.fireNanoseconds
+            RunLoopLock.unlock()
+            timer.callOut()
+            RunLoopLock.lock()
+            timer.firing = false
+            if !timer.repeats {
+                timer.invalidateNow()
+            } else if timer.valid, timer.fireNanoseconds <= scheduled {
+                timer.schedule(after: scheduled)
+                reposition(timer)
+            }
+        }
+        RunLoopLock.unlock()
+        due.removeAll()
+        RunLoopLock.lock()
+    }
+
+    private func insert(_ timer: Timer, into name: String) {
+        var items = modes[name] ?? RunLoopModeItems()
+        let index = items.timers.firstIndex { $0.fireNanoseconds > timer.fireNanoseconds } ?? items.timers.count
+        items.timers.insert(timer, at: index)
+        modes[name] = items
+    }
+
+    /// Puts a timer whose fire time has changed where it belongs in each of its modes.
+    internal func reposition(_ timer: Timer) {
+        for name in timer.modeNames {
+            modes[name]?.timers.removeAll { $0 === timer }
+            insert(timer, into: name)
+        }
+        pthread_cond_broadcast(condition)
+    }
+
+    /// Takes a timer out of every mode it is in.
+    internal func remove(_ timer: Timer) {
+        for name in timer.modeNames {
+            modes[name]?.timers.removeAll { $0 === timer }
+        }
+    }
+
+    private static func equal(_ one: AnyObject, _ other: AnyObject) -> Bool {
+        one === other || one.isEqual(other)
+    }
+
+    /// Takes the scheduled messages for which `matches` holds off the loop. `matches` may call
+    /// out (`isEqual(_:)`), so it is asked without the lock.
+    private func cancelMessages(where matches: (RunLoopMessage) -> Bool) {
+        RunLoopLock.lock()
+        let scheduled = messages
+        RunLoopLock.unlock()
+        let cancelled = Set(scheduled.filter(matches).map(\.id))
+        RunLoopLock.lock()
+        var dropped = messages.filter { cancelled.contains($0.id) }
+        messages.removeAll { cancelled.contains($0.id) }
+        RunLoopLock.unlock()
+        dropped.removeAll()
+    }
+
+    /// The text of `description`: the loop, its modes and what each holds, and the reading of
+    /// the clock it was made at.
+    fileprivate func describe() -> String {
+        RunLoopLock.lock()
+        defer { RunLoopLock.unlock() }
+        let now = RunLoopClock.now()
+        let address = String(UInt(bitPattern: Unmanaged.passUnretained(self).toOpaque()), radix: 16)
+        let held = modes.keys.sorted().map { name in
+            "\(name): \(modes[name]?.timers.count ?? 0) timers, \(modes[name]?.ports.count ?? 0) ports"
+        }
+        return "<NSRunLoop: 0x\(address)>{current mode = \(currentModeName ?? "(none)"), common modes = \(commonModes.sorted()), "
+            + "modes = [\(held.joined(separator: "; "))], currently \(now.seconds) (\(now.nanoseconds))}"
     }
 }
 
+@_cdecl("_NashiRunLoopDescription")
+internal func runLoopDescription(_ loop: RunLoop) -> NSString {
+    loop.describe()._bridgeToObjectiveC()
+}
+
 extension RunLoop {
-    public struct Mode: RawRepresentable, Equatable, Hashable, Sendable {
-        public var rawValue: String { nashiUnimplemented("RunLoop.Mode.rawValue") }
+    public typealias Mode = NSRunLoopMode
+}
 
-        public init(_ rawValue: String) {
-            nashiUnimplemented("RunLoop.Mode.init(_:)")
-        }
+extension NSRunLoopMode {
+    public static let `default` = NSRunLoopMode(rawValue: "kCFRunLoopDefaultMode")
 
-        public init(rawValue: String) {
-            nashiUnimplemented("RunLoop.Mode.init(rawValue:)")
-        }
-
-        public static func == (lhs: RunLoop.Mode, rhs: RunLoop.Mode) -> Bool {
-            nashiUnimplemented("RunLoop.Mode.==(_:_:)")
-        }
-
-        public func hash(into hasher: inout Hasher) {
-            nashiUnimplemented("RunLoop.Mode.hash(into:)")
-        }
-
-        public static let `default`: RunLoop.Mode = { nashiUnimplemented("RunLoop.Mode.default") }()
-
-        public static let common: RunLoop.Mode = { nashiUnimplemented("RunLoop.Mode.common") }()
-    }
+    public static let common = NSRunLoopMode(rawValue: "kCFRunLoopCommonModes")
 }
 
 // https://developer.apple.com/documentation/foundation/port: the class alone, as the type of the
@@ -110,6 +452,6 @@ extension RunLoop {
 @objc(NSPort)
 open class Port: NSObject {
     public override init() {
-        nashiUnimplemented("Port.init()")
+        super.init()
     }
 }

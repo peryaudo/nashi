@@ -58,6 +58,18 @@ do {
     check(String(cString: class_getName(NSObject.self)) == "NSObject", "the functions of the runtime")
 }
 
+// Printing: the description of an instance is the name of its class and its address, for
+// Objective-C's message and for every way Swift prints a value.
+do {
+    let object = NSObject()
+    let address = String(UInt(bitPattern: Unmanaged.passUnretained(object).toOpaque()), radix: 16)
+    check(object.description == "<NSObject: 0x\(address)>" && object.debugDescription == object.description, "description and debugDescription of the root class")
+    check("\(object)" == object.description && String(describing: object) == object.description && String(reflecting: object) == object.description
+        && (object as any CustomStringConvertible).description == object.description, "interpolation, String(describing:), String(reflecting:) and the protocol")
+    check(Page().description.hasPrefix("<Root.Page: 0x") && FRNote().description.hasPrefix("<FRNote: 0x"), "a class written in Swift is named with its module")
+    check(("text" as NSString).description == "text" && String(describing: "text" as NSString) == "text", "a string describes itself as its contents")
+}
+
 // Copying.
 do {
     let page = Page()

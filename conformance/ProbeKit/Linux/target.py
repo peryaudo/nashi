@@ -61,17 +61,19 @@ SETS = {
     "objects": ("JSONObjects.swift",),
     "run-loop": ("ProbeRunLoop.swift", "VirtualClock.swift"),
     "uikit": ("UIKitSnapshot.swift",),
+    # No file of ProbeKit: what the self-probe run_loop needs beside the run-loop set.
+    "main-queue": (),
 }
-TARGET_SETS = ("core",)
+TARGET_SETS = ("core", "run-loop")
 # What each set that is left out waits for in Nashi's Foundation and UIKit for the target.
 WAITS = {
     "geometry": "the types CGFloat, CGPoint, CGSize and CGRect",
     "objects": "the classes NSNull, NSNumber and NSDictionary",
-    "run-loop": "Foundation/RunLoop (RunLoop, Timer)",
     "uikit": "the classes of UIKit",
+    "main-queue": "the module Dispatch and the classes Thread and NSLock",
 }
 # The self-probes that need a set beside the core.
-PROBE_SETS = {"run_loop": "run-loop"}
+PROBE_SETS = {"run_loop": "main-queue"}
 SWIFT_VERSION = "6"  # the language mode of the package, as in harness/build-daemon
 MARKER = ".nashi-probekit-target"
 FLAGS_KEYS = {"version": int, "triple": str, "swiftc": str, "clang": str, "swiftc_flags": list, "clang_flags": list, "link_flags": list}

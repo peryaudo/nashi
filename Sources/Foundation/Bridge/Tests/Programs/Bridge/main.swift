@@ -265,4 +265,22 @@ do {
     check(([["a"], ["b", "c"]] as NSArray) == ([["a"], ["b", "c"]] as NSArray) && ([["a"], ["b", "c"]] as NSArray) != ([["a"], ["b", "d"]] as NSArray), "Arrays of Arrays compare their inner arrays")
 }
 
+// Format strings: the specifiers of printf, `%@` for the description of an object, `%C` for a
+// UTF-16 code unit, and an argument by its position (docs/spec/Foundation/String.md).
+do {
+    let name = "world" as NSString
+    check(String(format: "hello %@!", name) == "hello world!" && String(format: "%@", arguments: [name]) == "world", "%@ prints the description of an object")
+    check(String(format: "%d|%5d|%-5d|%05d|%+d", 42, 42, 42, 42, 42) == "42|   42|42   |00042|+42", "integers with widths and flags")
+    check(String(format: "%ld %lld %x %X %o %u", 5_000_000_000, -5_000_000_000 as Int64, 255, 255, 8, 7 as UInt32) == "5000000000 -5000000000 ff FF 10 7"
+          && String(format: "%d", 4_294_967_298) == "2", "length modifiers and bases, and %d reads 32 bits of a 64-bit integer")
+    check(String(format: "%.2f %e %g %5.1f", 3.14159, 1500.0, 0.5, 2.25 as Float) == "3.14 1.500000e+03 0.5   2.2"
+          && String(format: "%*d|%.*f", 4, 7, 1, 2.75) == "   7|2.8", "floating-point numbers, and a width and a precision from the arguments")
+    check("abc".withCString { String(format: "[%s][%5s][%.2s]", $0, $0, $0) } == "[abc][  abc][ab]" && String(format: "%c%C%%", 65, 0x3042) == "A\u{3042}%",
+          "C strings, an 8-bit character, a UTF-16 code unit and the percent sign")
+    check(String(format: "%2$@ %1$@", "a" as NSString, "b" as NSString) == "b a" && String(format: "[%6@][%-6@]", "ab" as NSString, "cd" as NSString) == "[ab][cd]"
+          && String(format: "50%") == "50", "arguments by position, no width on %@, and a specifier the format ends in")
+    check(String(format: "%@", NSObject()).hasPrefix("<NSObject: 0x") && String(format: "plain \u{e9}") == "plain \u{e9}" && String(format: "") == "",
+          "the description of the root class, and a format without a specifier")
+}
+
 print("checks:", FBChecks())
