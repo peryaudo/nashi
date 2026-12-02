@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/RunLoop/s6_refs_kept_until_sent",
+  "records": [
+    {
+      "key": "target_alive_before_send",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "argument_alive_before_send",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "target_alive_after_send",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "argument_alive_after_send",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a0fdf843e12b3e595c948e0cbe2d89d86c97b0a2e15b1ef0f24ccd7b6865374"
+}

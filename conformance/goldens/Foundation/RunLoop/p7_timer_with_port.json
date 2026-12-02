@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/p7_timer_with_port",
+  "records": [
+    {
+      "key": "fired",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0faaa42b32a4abc001a60d50660c6aac5e0a45243a45a0327cacd96edfa9e90"
+}

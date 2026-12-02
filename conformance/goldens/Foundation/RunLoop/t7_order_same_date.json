@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/t7_order_same_date",
+  "records": [
+    {
+      "key": "added_x_then_y",
+      "kind": "value",
+      "value": ["X", "Y"]
+    },
+    {
+      "key": "added_y_then_x",
+      "kind": "value",
+      "value": ["X", "Y"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55718e3a4c332e409d8491749dcb3e450f2a18b299a09d2370bc0976f1cfad7a"
+}

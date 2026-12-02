@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/s8_cancel_equal_argument",
+  "records": [
+    {
+      "key": "distinct_but_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4753c704d763f53e9c200e300327d032f0c20fd559f29d34b35af8ccfe5de155"
+}

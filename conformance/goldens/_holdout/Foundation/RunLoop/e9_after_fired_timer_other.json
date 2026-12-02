@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/e9_after_fired_timer_other",
+  "records": [
+    {
+      "key": "fired",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "second_run",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6d7876d6333f534b99853581a21c8db211f2b57c9986e3b97b7f3ed5e5d2a7a"
+}

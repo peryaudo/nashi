@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/v8_user_info_kept",
+  "records": [
+    {
+      "key": "alive_while_valid",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alive_after_invalidate",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4388b53a819d5a3fddb35bc881b78bc1f62742fbfeaf6967fd1c20d5da8dfc5c"
+}

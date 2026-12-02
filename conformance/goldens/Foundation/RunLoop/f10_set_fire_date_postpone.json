@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/f10_set_fire_date_postpone",
+  "records": [
+    {
+      "key": "fired",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "isValid",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba026b9257d3b03bd17a694d6b6a31ec12008bd6c45e87f9d1456f7e3d0bd461"
+}

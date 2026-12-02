@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/l5_empty_name_mode",
+  "records": [
+    {
+      "key": "fired",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "other_mode_fired",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3888cad2b10bb3a2e17156553bd58134a14ca3f299ae37b7f9aafb9b9425d639"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/t4_two_modes_once_other",
+  "records": [
+    {
+      "key": "after_run_of_Y",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after_run_of_X",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21cc7e717eb171cdc0fff8cafc72675cb2fcd5947f9ed6002817324b41e87283"
+}

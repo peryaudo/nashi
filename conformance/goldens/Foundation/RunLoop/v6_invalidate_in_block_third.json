@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/v6_invalidate_in_block_third",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "isValid",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db50b53f92bf75ef68593e33c4786deac74d2b7a082a8681552fe1688e41cabc"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/RunLoop/f12_state_after_invalidate",
+  "records": [
+    {
+      "key": "timeInterval",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "tolerance",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "isValid",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78c1bebd9d7f38d50e56afe9bfaea72b9a444484bf30dfbd276677c7b56080f5"
+}

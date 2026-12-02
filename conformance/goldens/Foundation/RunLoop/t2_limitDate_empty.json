@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/t2_limitDate_empty",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_distant_future",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "117e87c7d3e5d957f075a43b0df5f244623f118855fd0c3fa8d4edfc3bd33c0b"
+}

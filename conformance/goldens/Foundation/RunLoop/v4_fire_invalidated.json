@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/RunLoop/v4_fire_invalidated",
+  "records": [
+    {
+      "key": "repeating_block",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nonrepeating_block",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "repeating_selector",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nonrepeating_selector",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f638bd7799c05253985ef9984a75537f72180eabdab0b1795af8c298b565c00"
+}

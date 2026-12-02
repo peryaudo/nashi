@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/s7_cancel_before_run",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05830a17982696b54c047ddd2101dca05b3f8d38ce12fc333d13c9fa05a4fa01"
+}

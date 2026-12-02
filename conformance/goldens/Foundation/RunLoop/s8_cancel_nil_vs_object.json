@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/s8_cancel_nil_vs_object",
+  "records": [
+    {
+      "key": "nil_cancelled_with_object",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "object_cancelled_with_nil",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9f468f9526095e98a49a1ffe54ddd2e0e105b1a8b864eb92f034df16b32abb0"
+}

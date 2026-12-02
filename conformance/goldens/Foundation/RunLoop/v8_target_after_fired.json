@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/v8_target_after_fired",
+  "records": [
+    {
+      "key": "timer_valid",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "target_alive",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b73882edbe9547b301e344dd609a45658090b77c60d20d86264a6cd9abeea37"
+}

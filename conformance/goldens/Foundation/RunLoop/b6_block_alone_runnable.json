@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/b6_block_alone_runnable",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f26458c7f7c78892191768381ca6728ec30b2f30a69fe1f68ca0139832f96eab"
+}

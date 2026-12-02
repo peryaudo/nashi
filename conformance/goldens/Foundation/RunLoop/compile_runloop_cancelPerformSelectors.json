@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/compile_runloop_cancelPerformSelectors",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc5fccdfdda7cb99ee3faaf0b2367ca9681d76e16db6b3fed340749c1d5037f3"
+}

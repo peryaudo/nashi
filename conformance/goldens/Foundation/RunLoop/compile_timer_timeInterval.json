@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/compile_timer_timeInterval",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8588dfda49f96dc0b574c8da3a504d7a81b764d84b6847c803bae6a8095a99b3"
+}

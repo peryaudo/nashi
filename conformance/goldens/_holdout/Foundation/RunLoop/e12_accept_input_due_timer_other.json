@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/e12_accept_input_due_timer_other",
+  "records": [
+    {
+      "key": "returned_before_limit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fired",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5641c0ff7160c4af2eff0ace59c974982a9916db50db6c27874d3c1d8dfb14d1"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/RunLoop/b3_inModes_one_mode_other",
+  "records": [
+    {
+      "key": "after_other_own_modes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after_default",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after_its_mode",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48bae52c197b1c87d78816f37c7c0164b91bcb569aff14b9f46752846a186847"
+}

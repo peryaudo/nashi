@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/compile_timer_conforms_customstringconvertible",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2136b8c2ce6634e6c6d8fef2851fdcec8c9502dc72c8fd071c1dc8279f5a3dc6"
+}

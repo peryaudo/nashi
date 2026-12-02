@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/k3_mode_constants_other",
+  "records": [
+    {
+      "key": "extension_constant_fired",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e088c7b48b44cdef5926c7ff80270dd9fe53d96ea86454ef7e6d78467efec429"
+}

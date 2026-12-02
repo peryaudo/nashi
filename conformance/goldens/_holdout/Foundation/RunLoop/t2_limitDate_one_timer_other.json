@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/RunLoop/t2_limitDate_one_timer_other",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equals_fire_date",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "seconds",
+      "kind": "value",
+      "value": 3500000000.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffc04565aa06f608f35c03a1a6bf01b4743456b51d1f5bb1e5b53e907511db59"
+}
