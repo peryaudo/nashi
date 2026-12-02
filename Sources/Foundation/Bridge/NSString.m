@@ -249,9 +249,4 @@ static NSUInteger encodeUTF8(uint32_t scalar, uint8_t bytes[4]) {
     return range.length == otherLength ? 0 : (range.length < otherLength ? -1 : 1);
 }
 
-// https://developer.apple.com/documentation/foundation/nsstring/description: the string itself.
-- (NSString *)description {
-    return self;
-}
-
 @end

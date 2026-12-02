@@ -74,27 +74,7 @@ FRBox FRSendBox(id receiver) {
     return [(id<FRArithmetic>)receiver boxWithTag:77 scale:1.25];
 }
 
-// Whether a string holds exactly the characters of a C string of ASCII.
-static BOOL FRSame(NSString *string, const char *expected) {
-    if (string == nil || [string length] != strlen(expected)) {
-        return NO;
-    }
-    for (NSUInteger index = 0; index < [string length]; index++) {
-        if ([string characterAtIndex:index] != (unichar)expected[index]) {
-            return NO;
-        }
-    }
-    return YES;
-}
-
 void FRObjectiveCChecks(void) {
-    NSObject *plain = [[NSObject alloc] init];
-    FRNote *described = [[FRNote alloc] init];
-    char expected[2][64];
-    snprintf(expected[0], sizeof expected[0], "<NSObject: %p>", (__bridge void *)plain);
-    snprintf(expected[1], sizeof expected[1], "<FRNote: %p>", (__bridge void *)described);
-    CHECK(FRSame([plain description], expected[0]) && FRSame([described description], expected[1]), "an instance is described by the name of its class and its address");
-    CHECK(FRSame([plain debugDescription], expected[0]) && FRSame([described debugDescription], expected[1]), "and its debugDescription is the same");
     FRNote *note = [[FRNote alloc] init];
     note.number = 12;
     FRNote *copy = [note copy];
@@ -124,8 +104,12 @@ void FRObjectiveCChecks(void) {
 void FRReach(const char *what) {
     NSObject *object = [[NSObject alloc] init];
     fflush(stdout);
-    if (strcmp(what, "class-description") == 0) {
+    if (strcmp(what, "description") == 0) {
+        (void)[object description];
+    } else if (strcmp(what, "class-description") == 0) {
         (void)[NSObject description];
+    } else if (strcmp(what, "debugDescription") == 0) {
+        (void)[object debugDescription];
     } else if (strcmp(what, "class-debugDescription") == 0) {
         (void)[NSObject debugDescription];
     } else if (strcmp(what, "methodSignature") == 0) {
