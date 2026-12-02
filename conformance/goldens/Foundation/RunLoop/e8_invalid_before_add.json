@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/e8_invalid_before_add",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fired",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "494d3c455f9bb08bbbefc20f0eec414f075d2da68b1688e02142aa41dd8e6d63"
+}

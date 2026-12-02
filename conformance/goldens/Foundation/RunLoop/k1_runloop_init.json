@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/k1_runloop_init",
+  "records": [
+    {
+      "key": "same_as_current",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "same_as_main",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9106331baa9d274a1220f1591487823f5010453138d1bf9424ca0dee8ca273d4"
+}

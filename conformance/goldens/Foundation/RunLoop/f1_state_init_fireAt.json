@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/RunLoop/f1_state_init_fireAt",
+  "records": [
+    {
+      "key": "isValid",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "timeInterval",
+      "kind": "value",
+      "value": [5.0, 0.0]
+    },
+    {
+      "key": "tolerance",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "userInfo_identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userInfo_nil_given_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48442983bd5689089b7cf56d595c3bee5231a45baa31ce5d5aeef191ad439d2a"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/RunLoop/f7_fire_date_after_fired",
+  "records": [
+    {
+      "key": "fired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inside_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inside_later_than_date",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inside_later_than_clock",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after_equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after_later_than_date",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after_later_than_clock",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "851430fcd0b285e17ef0a6692959f42e53e4babc62e9cdd02dc769df0255ef53"
+}

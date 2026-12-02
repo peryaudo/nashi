@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/e1_empty_mode_results",
+  "records": [
+    {
+      "key": "distant_future",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "distant_past",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f1a4a73885976ef77fbaf7c6f4fd66bed4fc978bc98ff79f56530bfd4abdcdb"
+}

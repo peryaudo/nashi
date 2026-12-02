@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/v5_fire_inside_own_block",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["enter1", "enter2", "exit2", "exit1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "205a4b19ff37be3975046b0bffb9bdc85f822ebe15a6579b3b3f508ed81bd24b"
+}

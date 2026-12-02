@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/e4_limit_reached_result",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f95c3d0085d5946b7a4bfa0e6cec2d8bee347cd66f05d04a064863141d215833"
+}

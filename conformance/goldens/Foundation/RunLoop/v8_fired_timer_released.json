@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/v8_fired_timer_released",
+  "records": [
+    {
+      "key": "fired",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "alive",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8bb9c3eb125d5f5d0bc9a4009f140be7558e0491c397d4027d0117ef909ec33"
+}

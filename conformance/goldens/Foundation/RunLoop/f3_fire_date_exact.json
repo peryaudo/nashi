@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/RunLoop/f3_fire_date_exact",
+  "records": [
+    {
+      "key": "whole_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "whole_within_1ms",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fraction_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fraction_within_1ms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7204199fa8eb7ef5f4a7610f130acfd8ffec6e18ab03fdbac9569baa3d3a221d"
+}

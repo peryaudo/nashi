@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/c3_mode_in_queued_block",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["probe.RunLoop.c3_mode_in_queued_block.A"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7aa21236e0738f354df854048a41a07f7994bda382cfc6b024b62961cf6e1cf"
+}

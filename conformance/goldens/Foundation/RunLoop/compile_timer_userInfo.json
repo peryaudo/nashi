@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/compile_timer_userInfo",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2905e5d4114565d2a31e6bb272689eddf44e97d244bff127b20ad1e61c95d19"
+}

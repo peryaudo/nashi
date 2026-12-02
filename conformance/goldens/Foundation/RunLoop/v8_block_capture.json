@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/RunLoop/v8_block_capture",
+  "records": [
+    {
+      "key": "after_invalidate_alive",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after_fired_alive",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fired_timer_valid",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c77b82b0f8f64dc36ed5b620ab7d9ba34ee18ef6ca7e708e393370b25eb50dd2"
+}

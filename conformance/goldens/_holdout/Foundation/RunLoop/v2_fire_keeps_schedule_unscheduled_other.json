@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/v2_fire_keeps_schedule_unscheduled_other",
+  "records": [
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals_made_with",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b4f6b34ba36c447f5de93301661d779874812c81be9bc47e268299d9b826fc2"
+}

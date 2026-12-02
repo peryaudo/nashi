@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/RunLoop/s1_returns_before_send_other",
+  "records": [
+    {
+      "key": "calls_after_perform",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "calls_after_run",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "argument_identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls_after_second_run",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5b8b13e6f174e13e6664e7e8c2145df8f0bc497e6caa280dc35e241a4d2dfdd"
+}

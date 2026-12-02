@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/RunLoop/f3_fire_date_distant",
+  "records": [
+    {
+      "key": "distant_future_equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "distant_future_within_1ms",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "distant_past_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distant_past_within_1ms",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "past_constant_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "past_constant_within_1ms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de37e337cc3f68cd8c6a4468b4a9bc7f9dd2bd595abbd3057bc8a5bf379f9a6e"
+}

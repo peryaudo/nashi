@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/c5_nested_modes_other",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["outer:probe.RunLoop.c5_nested_modes_other.P", "inner:probe.RunLoop.c5_nested_modes_other.Q", "outer_after:probe.RunLoop.c5_nested_modes_other.P"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f423e575149da50ac846c10b8fb3a0f619961ff234ac263e8649ef9cef11281"
+}

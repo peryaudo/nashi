@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/RunLoop/compile_mode_common",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e50ce8d1b3f50f3077b2b0c4978a0249feffa2cc477ea854913eb6f1a3fa8280"
+}

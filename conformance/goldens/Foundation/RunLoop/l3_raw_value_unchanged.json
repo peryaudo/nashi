@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/RunLoop/l3_raw_value_unchanged",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "space",
+      "kind": "value",
+      "value": "a b"
+    },
+    {
+      "key": "non_ascii",
+      "kind": "value",
+      "value": "モード"
+    },
+    {
+      "key": "combining",
+      "kind": "value",
+      "value": "é"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d611fdee5c715e0de5d8384db79368e49666ae8d4a505082eed6cd63e4f2ef5"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/RunLoop/f6_isValid_in_block_nonrepeating",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ff4b9046d485395268d057ca9b687619ab89effbd54ac4f4a90c99766183d7d"
+}
