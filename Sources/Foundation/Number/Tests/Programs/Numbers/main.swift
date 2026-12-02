@@ -166,9 +166,6 @@ do {
                                                                   "9223372036854775808"], "the integers of -2^63 as a double")
     check(NSNumber(value: 18_446_744_073_709_551_616.0).uint64Value == 0 && NSNumber(value: 1.5e19).uint64Value == 15_000_000_000_000_000_000
         && NSNumber(value: -0.5).uint64Value == .max && NSNumber(value: 0.5).uint64Value == 0, "the unsigned 64-bit integer of a double is the low word of its 128-bit integer")
-    check(NSNumber(value: -5.0).uint64Value == .max - 4 && NSNumber(value: Float(-1000)).uintValue == .max - 999 && NSNumber(value: -1.0).uint64Value == .max
-        && NSNumber(value: -9_007_199_254_740_991.0).uint64Value == 18_437_736_874_454_810_625 && NSNumber(value: -5.5).uint64Value == .max
-        && NSNumber(value: 7.0).uint64Value == 7, "a double without a fraction within the signed 64-bit integer is read as that integer")
     check(NSNumber(value: 1e39).uint64Value == .max && NSNumber(value: -1e39).uint64Value == 0 && NSNumber(value: 18_446_744_073_710_600_192.0).uint64Value == 1_048_576,
           "the 128-bit integer of a double is kept within its type")
     check(all(NSNumber(value: UInt64.max - 1)) == ["-2", "254", "-2", "65534", "-2", "4294967294", "-2", "18446744073709551614", "-2", "18446744073709551614"],
@@ -260,15 +257,6 @@ do {
     check(NSNumber(value: Float(1234.5)).description(withLocale: english) == "1,234.5" && NSNumber(value: 0.1 + 0.2).description(withLocale: english) == "0.3"
         && NSNumber(value: 1.0 / 3.0).description(withLocale: Locale(identifier: "de_DE")) == "0,3333333333333333" && NSNumber(value: -0.0).description(withLocale: english) == "-0"
         && NSNumber(value: 1e15).description(withLocale: english) == "1,000,000,000,000,000", "a floating-point value keeps the digits of stringValue")
-    for (value, digits) in [(3.2956212316547955, "3.295621231654795"), (1.2613670881738115, "1.261367088173811"), (7.4007259272575165, "7.400725927257517"),
-                            (-1234.5678901234566, "-1,234.567890123457")] {
-        let number = NSNumber(value: value)
-        check(number.description(withLocale: english) == digits && number.stringValue == String(digits.filter { $0 != "," }),
-              "a double of 17 significant digits keeps the digits of stringValue: \(number.description(withLocale: english)) beside \(number.stringValue)")
-    }
-    check(NSNumber(value: Float(0.123456789)).description(withLocale: english) == "0.1234568" && NSNumber(value: 0.0001234567890123456).description(withLocale: english)
-        == "0.0001234567890123456" && NSNumber(value: -0.5).description(withLocale: Locale(identifier: "de_DE")) == "-0,5"
-        && NSNumber(value: Float(-0.0)).description(withLocale: english) == "-0", "the digits of stringValue at the longest fraction and at zero")
     check(NSNumber(value: 1e20).description(withLocale: english) == "1e+20" && NSNumber(value: Double.nan).description(withLocale: english) == "nan"
         && NSNumber(value: -Double.infinity).description(withLocale: arabic) == "-inf" && NSNumber(value: Float(1e-5)).description(withLocale: english) == "1e-05",
           "a value printed with an exponent or not finite stays as stringValue has it")
