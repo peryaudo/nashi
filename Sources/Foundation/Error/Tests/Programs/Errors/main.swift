@@ -1,0 +1,302 @@
+// SPDX-License-Identifier: Apache-2.0
+// The program Errors: what the probes of Foundation/NSError do not observe of NSError and the
+// bridge of a Swift Error on the Nashi target (docs/spec/Foundation/NSError.md, "Not probed",
+// "Ended the process" and "What Nashi declares"): the selectors of the Objective-C names, on
+// a plain error and on the object the runtime makes of a Swift error; the choices recorded as
+// unobserved; the second method of the recovery attempter; the two functions the compiler
+// calls; and the string members the probes are written with. Without an argument it prints one
+// line for every check that fails and, last, the number of checks made, which the test states.
+// With an argument it reaches the call the argument names and must not come back.
+
+import Foundation
+
+nonisolated(unsafe) var checks = 0
+
+func check(_ holds: Bool, _ what: String, line: Int = #line) {
+    checks += 1
+    if !holds {
+        print("main.swift:\(line): \(what)")
+    }
+}
+
+func same<T: Equatable>(_ got: T, _ expected: T, _ what: String, line: Int = #line) {
+    checks += 1
+    if got != expected {
+        print("main.swift:\(line): \(what): got \(got), expected \(expected)")
+    }
+}
+
+let notCompleted = "The operation couldn\u{2019}t be completed."
+
+enum Plain: Error {
+    case first, second
+}
+
+struct Described: LocalizedError, CustomNSError {
+    static var errorDomain: String { "tests.Errors.Described" }
+    var errorCode: Int { 9 }
+    var errorDescription: String? { "DESCRIBED" }
+    var failureReason: String? { "REASON" }
+}
+
+struct InCocoa: LocalizedError, CustomNSError, RecoverableError {
+    static var errorDomain: String { NSCocoaErrorDomain }
+    var errorCode: Int { 123_456_789 }
+    var errorDescription: String? { "IN-COCOA" }
+    var recoveryOptions: [String] { ["One"] }
+    func attemptRecovery(optionIndex recoveryOptionIndex: Int) -> Bool { true }
+}
+
+final class Log: @unchecked Sendable {
+    var indexes: [Int] = []
+}
+
+struct Recoverable: RecoverableError {
+    let log: Log
+    var recoveryOptions: [String] { ["Retry", "Cancel"] }
+    func attemptRecovery(optionIndex recoveryOptionIndex: Int) -> Bool {
+        log.indexes.append(recoveryOptionIndex)
+        return recoveryOptionIndex == 0
+    }
+}
+
+final class Attempter: NSObject {}
+
+func made(_ userInfo: [String: Any]?, code: Int = 3, domain: String = "tests.Errors") -> NSError {
+    NSError(domain: domain, code: code, userInfo: userInfo)
+}
+
+if CommandLine.arguments.count > 1 {
+    let argument = CommandLine.arguments[1]
+    let providerDomain = "tests.Errors.wrong-provider"
+    switch argument {
+    case "description-int": _ = made([NSLocalizedDescriptionKey: 5]).localizedDescription
+    case "description-array": _ = made([NSLocalizedDescriptionKey: ["a", "b"]]).localizedDescription
+    case "description-selector": _ = ErrorsLocalizedDescription(made([NSLocalizedDescriptionKey: 5]))
+    case "failure-int": _ = made([NSLocalizedFailureErrorKey: 5]).localizedDescription
+    case "reason-int": _ = made([NSLocalizedFailureReasonErrorKey: 5]).localizedFailureReason
+    case "suggestion-int": _ = made([NSLocalizedRecoverySuggestionErrorKey: 5]).localizedRecoverySuggestion
+    case "help-int": _ = made([NSHelpAnchorErrorKey: 5]).helpAnchor
+    case "options-string": _ = made([NSLocalizedRecoveryOptionsErrorKey: "Retry"]).localizedRecoveryOptions
+    case "options-mixed": _ = made([NSLocalizedRecoveryOptionsErrorKey: ["Retry", 5] as [Any]]).localizedRecoveryOptions
+    case "provider-description-int":
+        NSError.setUserInfoValueProvider(forDomain: providerDomain) { _, key in key == NSLocalizedDescriptionKey ? 5 : nil }
+        _ = made(nil, domain: providerDomain).localizedDescription
+    case "provider-options-string":
+        NSError.setUserInfoValueProvider(forDomain: providerDomain) { _, key in key == NSLocalizedRecoveryOptionsErrorKey ? "Retry" : nil }
+        _ = made(nil, domain: providerDomain).localizedRecoveryOptions
+    case "init-description": _ = NSError().localizedDescription
+    case "init-reason": _ = NSError().localizedFailureReason
+    case "init-description-selector": _ = ErrorsLocalizedDescription(NSError())
+    case "attempter-plain":
+        let attempter = (Recoverable(log: Log()) as NSError).recoveryAttempter as AnyObject
+        _ = ErrorsAttempt(attempter, made(nil), 0)
+    case "attempter-plain-delegate":
+        let attempter = (Recoverable(log: Log()) as NSError).recoveryAttempter as AnyObject
+        ErrorsAttemptWithDelegate(attempter, made(nil), 0, nil, false, nil)
+    case "replace-options": _ = "abc".replacingOccurrences(of: "B", with: "x", options: .caseInsensitive)
+    default: fatalError("no such call: \(argument)")
+    }
+    print("returned")
+    exit(0)
+}
+
+// The selectors of a plain error.
+do {
+    let attempter = Attempter()
+    let error = made([NSLocalizedDescriptionKey: "D", NSLocalizedFailureReasonErrorKey: "R", NSLocalizedRecoverySuggestionErrorKey: "S",
+                      NSLocalizedRecoveryOptionsErrorKey: ["A", "B"], NSRecoveryAttempterErrorKey: attempter, NSHelpAnchorErrorKey: "H"])
+    same(ErrorsDomain(error), "tests.Errors", "domain")
+    same(ErrorsCode(error), 3, "code")
+    same(ErrorsLocalizedDescription(error), "D", "localizedDescription")
+    same(ErrorsLocalizedFailureReason(error), "R", "localizedFailureReason")
+    same(ErrorsLocalizedRecoverySuggestion(error), "S", "localizedRecoverySuggestion")
+    same(ErrorsLocalizedRecoveryOptions(error) as? [String], ["A", "B"], "localizedRecoveryOptions")
+    check(ErrorsRecoveryAttempter(error) as AnyObject? === attempter, "recoveryAttempter")
+    same(ErrorsHelpAnchor(error), "H", "helpAnchor")
+    same(ErrorsDescription(error), error.description, "description")
+    same(ErrorsDebugDescription(error), error.description, "debugDescription")
+    check(ErrorsUserInfo(error) != nil, "userInfo answers an object")
+    let copy = ErrorsCopy(error) as AnyObject
+    check(copy !== error && ErrorsIsEqual(error, copy) && ErrorsIsEqual(copy, error), "copyWithZone: gives another, equal error")
+    check(type(of: copy) == NSError.self, "the copy is an NSError")
+    same(ErrorsHash(copy), ErrorsHash(error), "equal errors have one hash")
+    same(Int(bitPattern: ErrorsHash(error)), error.hash, "hash is the Swift hash")
+    check(!ErrorsIsEqual(error, nil) && !ErrorsIsEqual(error, "tests.Errors" as NSString), "isEqual: with nil and with a string")
+    let bare = made(nil)
+    check(ErrorsLocalizedFailureReason(bare) == nil && ErrorsLocalizedRecoverySuggestion(bare) == nil && ErrorsLocalizedRecoveryOptions(bare) == nil
+          && ErrorsRecoveryAttempter(bare) == nil && ErrorsHelpAnchor(bare) == nil, "the optional members are nil without their keys")
+    for selector in ["attemptRecoveryFromError:optionIndex:", "attemptRecoveryFromError:optionIndex:delegate:didRecoverSelector:contextInfo:"] {
+        check(!ErrorsResponds(attempter, selector), "an object of another class does not answer \(selector)")
+    }
+}
+
+// The selectors of the object the runtime makes of a Swift error.
+do {
+    let bridged = Described() as NSError
+    same(ErrorsDomain(bridged), "tests.Errors.Described", "bridged domain")
+    same(ErrorsCode(bridged), 9, "bridged code")
+    same(ErrorsLocalizedDescription(bridged), "DESCRIBED", "bridged localizedDescription")
+    same(ErrorsLocalizedFailureReason(bridged), "REASON", "bridged localizedFailureReason")
+    check(ErrorsLocalizedRecoverySuggestion(bridged) == nil && ErrorsRecoveryAttempter(bridged) == nil, "bridged members without a value")
+    same(ErrorsDescription(bridged), String(reflecting: Described()), "bridged description")
+    check(ErrorsCopy(bridged) as AnyObject === bridged, "the copy of a bridged error is the error")
+    let plain = made(nil, code: 9, domain: "tests.Errors.Described")
+    check(ErrorsIsEqual(bridged, plain) && ErrorsIsEqual(plain, bridged), "a bridged error equals the plain error of its domain and code")
+    same(ErrorsHash(bridged), ErrorsHash(plain), "and has its hash")
+    same(plain.localizedDescription, notCompleted + " (tests.Errors.Described error 9.)", "the plain error of a bridged domain has the default description")
+}
+
+// An error made by init(): what does not end the process.
+do {
+    let none = NSError()
+    check(ErrorsDomain(none) == nil, "the domain selector of an error made by init() answers nil")
+    same(none.domain, "", "which Swift reads as the empty string")
+    same(none.code, 0, "code of an error made by init()")
+    same(none.userInfo.count, 0, "userInfo of an error made by init()")
+    check(none.localizedRecoverySuggestion == nil && none.helpAnchor == nil && none.localizedRecoveryOptions == nil && none.recoveryAttempter == nil,
+          "the members that need no domain")
+    same(none.description, "Error Domain= Code=0 \"(null)\"", "description of an error made by init()")
+    let copy = none.copy() as! NSError
+    check(copy !== none && copy != none && ErrorsDomain(copy) == nil, "its copy is another error without a domain")
+    check(none == none && none != NSError() && none != made(nil, code: 0, domain: ""), "it equals itself alone")
+    same(none.hash, made(nil, code: 0, domain: "").hash, "its hash is that of the empty domain")
+    check((none as any Error) as NSError === none, "it is its own NSError")
+}
+
+// The two functions the compiler calls.
+do {
+    let error = made(nil)
+    check(_convertNSErrorToError(error) as NSError === error, "_convertNSErrorToError keeps the object")
+    let missing = _convertNSErrorToError(nil) as NSError
+    check(!missing.isMember(of: NSError.self) && missing.code == 0, "_convertNSErrorToError(nil) is a Swift error")
+    check(_convertErrorToNSError(error) === error, "_convertErrorToNSError keeps an NSError")
+    let converted = _convertErrorToNSError(Plain.second)
+    check(converted.code == 1 && converted.domain == String(reflecting: Plain.self) && !converted.isMember(of: NSError.self), "_convertErrorToNSError bridges")
+    check((converted as any Error) as? Plain == .second, "and the value comes back")
+}
+
+// The bridge provider and the Cocoa domain.
+do {
+    check(NSError.userInfoValueProvider(forDomain: NSCocoaErrorDomain) == nil, "the Cocoa domain has no provider")
+    let cocoa = InCocoa() as NSError
+    check(NSError.userInfoValueProvider(forDomain: NSCocoaErrorDomain) == nil, "and bridging into it sets none")
+    same(cocoa.userInfo.keys.sorted(), [NSLocalizedDescriptionKey, NSLocalizedRecoveryOptionsErrorKey, NSRecoveryAttempterErrorKey], "the values are in the user info")
+    same(cocoa.localizedDescription, "IN-COCOA", "and read from it")
+    same(cocoa.localizedRecoveryOptions, ["One"], "the options too")
+    check(cocoa.recoveryAttempter != nil && (cocoa.recoveryAttempter as AnyObject) === (cocoa.recoveryAttempter as AnyObject), "the attempter of the user info is one object")
+    _ = Described() as NSError
+    guard let provider = NSError.userInfoValueProvider(forDomain: Described.errorDomain) else {
+        fatalError("no provider for a bridged domain")
+    }
+    same(provider(Described(), NSLocalizedDescriptionKey) as? String, "DESCRIBED", "the provider of a bridged domain reads the value")
+    check(provider(Described(), NSDebugDescriptionErrorKey) == nil && provider(Described(), "NSDescription") == nil && provider(made(nil), NSLocalizedDescriptionKey) == nil,
+          "and answers nothing for another key or for a plain error")
+}
+
+// The recovery attempter: both methods.
+do {
+    let log = Log()
+    let error = Recoverable(log: log) as NSError
+    let attempter = error.recoveryAttempter as AnyObject
+    for selector in ["attemptRecoveryFromError:optionIndex:", "attemptRecoveryFromError:optionIndex:delegate:didRecoverSelector:contextInfo:"] {
+        check(ErrorsResponds(attempter, selector), "the attempter answers \(selector)")
+    }
+    check(ErrorsAttempt(attempter, error, 0) && !ErrorsAttempt(attempter, error, 1), "attemptRecoveryFromError:optionIndex:")
+    let delegate = ErrorsDelegate()
+    let context = UnsafeMutableRawPointer.allocate(byteCount: 1, alignment: 1)
+    defer { context.deallocate() }
+    ErrorsAttemptWithDelegate(attempter, error, 0, delegate, true, context)
+    check(delegate.calls == 1 && delegate.recovered && delegate.context == context, "the delegate is told of a recovery, with the context")
+    ErrorsAttemptWithDelegate(attempter, error, 7, delegate, true, nil)
+    check(delegate.calls == 2 && !delegate.recovered && delegate.context == nil, "and of a failure")
+    ErrorsAttemptWithDelegate(attempter, error, 2, nil, true, nil)
+    ErrorsAttemptWithDelegate(attempter, error, 3, delegate, false, nil)
+    same(delegate.calls, 2, "no delegate or no selector: nobody is told")
+    same(log.indexes, [0, 1, 0, 7, 2, 3], "every attempt reached the value")
+}
+
+// description: the choices recorded as unobserved.
+do {
+    same(made(["b": 1, "a": true, "c": "x y", "d": 1.5]).description, "Error Domain=tests.Errors Code=3 \"(null)\" UserInfo={a=1, b=1, c=x y, d=1.5}",
+         "the entries in the order of their keys, a number by its digits")
+    let inner = made([NSLocalizedDescriptionKey: "IN"], code: 2, domain: "tests.Errors.inner")
+    let outer = made([NSUnderlyingErrorKey: inner])
+    let address = "0x" + String(UInt(bitPattern: Unmanaged.passUnretained(inner).toOpaque()), radix: 16)
+    same(outer.description, "Error Domain=tests.Errors Code=3 \"(null)\" UserInfo={NSUnderlyingError=\(address) {\(inner.description)}}", "an underlying error inside its outer one")
+    var chain = made(["k": "v"], code: 0)
+    for level in 1...4 {
+        chain = made([NSUnderlyingErrorKey: chain], code: level)
+    }
+    let text = chain.description
+    check(text.contains("Code=1 \"(null)\" UserInfo=0x") && text.hasSuffix(" (not displayed)}}}}}}") && !text.contains("Code=0"), "the fourth level is not displayed: \(text)")
+    same(made([NSDebugDescriptionErrorKey: "DEBUG", "NSDescription": "PLAIN"]).description,
+         "Error Domain=tests.Errors Code=3 \"PLAIN\" (DEBUG) UserInfo={NSDebugDescription=DEBUG, NSDescription=PLAIN}", "the debug description beside another text")
+    same(made([NSDebugDescriptionErrorKey: "SAME", "NSDescription": "SAME"]).description,
+         "Error Domain=tests.Errors Code=3 \"SAME\" UserInfo={NSDebugDescription=SAME, NSDescription=SAME}", "and not beside the same text")
+    same(made(nil, code: 4, domain: NSCocoaErrorDomain).description, "Error Domain=NSCocoaErrorDomain Code=4 \"The file doesn\u{2019}t exist.\"", "the text of a system domain")
+}
+
+// The system domains beyond the recorded codes.
+do {
+    let posix = made(nil, code: 13, domain: NSPOSIXErrorDomain)
+    let reason = String(cString: strerror(13))
+    same(posix.localizedFailureReason, reason, "a POSIX code the C library knows has its text as the reason")
+    same(posix.localizedDescription, notCompleted + " " + reason, "and in the description")
+    for code in [0, -1, 100_000, Int.max] {
+        let unknown = made(nil, code: code, domain: NSPOSIXErrorDomain)
+        check(unknown.localizedFailureReason == nil, "POSIX \(code) has no reason")
+        same(unknown.localizedDescription, notCompleted + " (POSIX error \(code) - Unknown error: \(code))", "POSIX \(code)")
+    }
+    same(made(nil, code: 256, domain: NSCocoaErrorDomain).localizedDescription, notCompleted + " (Cocoa error 256.)", "a Cocoa code without a recorded text")
+    let denied = made(nil, code: 257, domain: NSCocoaErrorDomain)
+    check(denied.localizedRecoverySuggestion != nil && denied.localizedFailureReason == nil && denied.localizedDescription == notCompleted + " (Cocoa error 257.)",
+          "a Cocoa code with a recorded suggestion alone")
+    same(made(nil, code: 6, domain: NSMachErrorDomain).localizedDescription, notCompleted + " (Mach error 6.)", "a Mach code without a recorded text")
+    same(made([NSLocalizedDescriptionKey: "OWN"], code: 4, domain: NSCocoaErrorDomain).localizedDescription, "OWN", "the user info wins over the system's text")
+    let domain = NSPOSIXErrorDomain + ".tests"
+    NSError.setUserInfoValueProvider(forDomain: domain) { _, key in key == NSLocalizedFailureReasonErrorKey ? "PROVIDED" : nil }
+    same(made(nil, code: 2, domain: domain).localizedDescription, notCompleted + " PROVIDED", "a provider's reason in the description")
+    NSError.setUserInfoValueProvider(forDomain: domain, provider: nil)
+}
+
+// Equality of the user info.
+do {
+    let one: [String: Any] = ["a": [1, 2], "d": ["k": "v"], "s": "x", "e": made(nil, code: 1)]
+    check(made(one) == made(one), "collections and errors compare by their contents")
+    check(made(one) != made(one.merging(["a": [1, 3]]) { $1 }) && made(one) != made(one.merging(["d": ["k": "w"]]) { $1 }) && made(one) != made(one.merging(["x": 1]) { $1 }),
+          "and differ where the contents do")
+    let object = Attempter()
+    check(made(["o": object]) == made(["o": object]) && made(["o": object]) != made(["o": Attempter()]), "objects compare as isEqual says")
+    same(made(one).hash, made(nil).hash, "the hash leaves the user info out")
+    check(made(nil).hash != made(nil, code: 4).hash, "and holds the code")
+}
+
+// underlyingErrors keeps only errors.
+do {
+    let inner = made(nil, code: 1)
+    let error = made([NSUnderlyingErrorKey: Plain.second, NSMultipleUnderlyingErrorsKey: [inner, "text", 5, Plain.first] as [Any]])
+    let found = error.underlyingErrors
+    same(found.count, 3, "the values that are no errors are left out")
+    check(found.first as? Plain == .second && (found[1] as NSError) === inner && found[2] as? Plain == .first, "the single one first, then the array in its order")
+    same(made([NSMultipleUnderlyingErrorsKey: "text"]).underlyingErrors.count, 0, "a value that is no array")
+}
+
+// The string members the probes are written with.
+do {
+    let literal: NSString = "h\u{E9}llo"
+    same(literal as String, "h\u{E9}llo", "an NSString from a literal")
+    same(NSString(string: "a\u{1F600}b") as String, "a\u{1F600}b", "NSString.init(string:)")
+    same(NSString(string: "").length, 0, "of an empty string")
+    check(NSString(string: "x").isEqual("x" as NSString) && NSString(string: literal as String) !== literal, "it is another, equal string")
+    same("a.b.a".replacingOccurrences(of: "a", with: "xy"), "xy.b.xy", "replacingOccurrences")
+    same("aaa".replacingOccurrences(of: "aa", with: "X"), "Xa", "occurrences do not overlap")
+    same("abc".replacingOccurrences(of: "", with: "X"), "abc", "an empty target occurs nowhere")
+    same("abc".replacingOccurrences(of: "abcd", with: "X"), "abc", "a target longer than the string")
+    same("abc".replacingOccurrences(of: "b", with: ""), "ac", "an empty replacement")
+    let text = "a-a-a"
+    same(text.replacingOccurrences(of: "a", with: "b", range: text.index(after: text.startIndex)..<text.endIndex), "a-b-b", "inside a range")
+    same(text.dropFirst(2).replacingOccurrences(of: "a", with: "b"), "b-b", "of a Substring")
+}
+
+print("checks: \(checks)")
