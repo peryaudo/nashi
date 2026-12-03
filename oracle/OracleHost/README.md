@@ -161,8 +161,8 @@ A run names the holdout when one of these holds:
   in letter case, an option it does not have, the path of `--ids-file`) contains the id of a
   holdout probe of the root, that id with `_` for `/`, or the word `holdout`, in any letter case;
 - `tools/gen-registry` refuses the tree with a message about the holdout, whatever was asked for;
-- a golden under `conformance/goldens/_holdout/` is in the way of a public probe's outcome
-  ("What is written").
+- a golden under `conformance/goldens/_holdout/` is in the way of a public probe's outcome, or is
+  replaced by its golden ("What is written").
 
 Such a run keeps everything that names or quotes a holdout probe below `<work>/conformance/holdout/`,
 a path the hooks keep implementers from reading (PROMPT.md §7.4, RULEBOOK R56): the whole report,
@@ -241,14 +241,23 @@ The `detail` of a public probe differs between the two files in these ways and n
   the host;
 - in `<work>/report.json`, the first line of an `error` that names a golden under
   `conformance/goldens/_holdout/` is
-  `what an earlier run left for this id says the opposite of this run's outcome (<outcome>); the whole report names it`.
+  `what an earlier run left for this id says the opposite of this run's outcome (<outcome>); the whole report names it`,
+  except when the error is that this run's golden was written and the holdout golden it replaces
+  could not be removed: then the first line, in both files, is
+  `this run's golden was written, and the golden of an earlier run for the same id in the other set of probes could not be removed`,
+  and `<work>/report.json` has that line alone;
+- the `detail` of a `golden` whose golden replaced the holdout golden of the same id has, in both
+  files, the first line
+  `the golden of an earlier run for the same id in the other set of probes was replaced by this run's golden`,
+  and in the whole report a second line that names the file removed; `<work>/report.json` has the
+  first line alone.
 
 A `detail` longer than 16000 characters is cut to its end, from the start of a line on, after a
 line `[...]`; the first line of an `error` that names what an earlier run left is never cut.
 
 | `status` | Meaning | `detail` |
 |---|---|---|
-| `golden` | three runs recorded the same; the golden was written | |
+| `golden` | three runs recorded the same; the golden was written | empty, or the lines that say it replaced the holdout golden of the same id ("What is written") |
 | `quarantined` | the three runs did not record the same; a line was appended to `quarantine.txt` | |
 | `build_error` | the probe does not compile, or the host does not build with it; an API name or type in it is wrong | the compiler's diagnostics about the probe, or all it printed after a line that says no error is placed in the probe ("What the run does", step 3) |
 | `crash` | the host died while the probe ran | what the host printed from the probe's start on |
@@ -291,12 +300,31 @@ What an earlier run left (RULEBOOK R57):
   is `error` with a `detail` that names the list. A probe is in one set, so the golden of the same
   id in the other set (`conformance/goldens/<id>.json` for a holdout probe,
   `conformance/goldens/_holdout/<id>.json` for a public one), left from when the probe was there,
-  counts in both cases as a golden of an earlier run, and it also stands in the way of a new
-  golden: when the three runs agreed and it is there, no golden is written and the probe is
-  `error` with a `detail` that names it. Each of these makes that one probe `error`; the other
-  probes of the run get their goldens and quarantine lines. No golden and no line of the list is
-  removed by the run (PROMPT.md §2.3 items 3 and 4, §7.2). `write_golden` and `quarantine` of
-  `run.py`, which the daemon also calls, refuse the same cases with an error that names the file.
+  counts in both cases as a golden of an earlier run. For a holdout probe it also stands in the
+  way of a new golden, since a probe that is or was public never moves into the holdout: when the
+  three runs agreed and it is there, no golden is written and the probe is `error` with a
+  `detail` that names it. A public probe is one that was moved out of the holdout when its holdout
+  was drawn again (ADR-0043), with its source unchanged: when its three runs agreed and the
+  quarantine list does not name it, the run writes its public golden from this run's document
+  and then removes the holdout golden of that id, so that the id has one golden, in the set the
+  probe is in, and the probe is `golden` with the `detail` that "Report" gives. Nothing is
+  removed before the new golden is written: when the write fails, the holdout golden stays and
+  the probe is `error`; when the removal fails, the new golden stays and the probe is `error`
+  with a `detail` that names the file. The holdout golden is removed only through real
+  directories spelled exactly so (`conformance`, `goldens`, `_holdout`, the module, the area) and
+  only when it is a regular file spelled exactly so; a link, a file that is no directory, an
+  entry that is not a regular file, or another letter case on that path stands in the way: the
+  probe is `error`, and nothing is written or removed; such an entry on the path of a module's or
+  an area's directory may hide the holdout golden of any probe below it, so it makes every public
+  probe below it that is asked for `error` in the same way. Each of these makes that one probe
+  `error`; the other probes of the run get their goldens and quarantine lines. Apart from that
+  holdout golden, no golden and no line of the list is removed by the run, and no golden at all
+  for a probe that this run did not run with three runs that agreed (PROMPT.md §2.3 items 3 and 4,
+  §7.2). `write_golden` and `quarantine` of `run.py`, which the daemon also calls, do the same:
+  they refuse the same cases with an error that names the file, and `write_golden` removes the
+  holdout golden as the run does, returning the golden written and the golden removed. The daemon
+  calls it for every probe of status `golden`, whether its outcome is new or replayed from the
+  cache, which holds only outcomes whose three runs agreed for that source in that environment.
 
 Nothing is written through an entry that is not what it should be. A component of a golden's path
 that is a symbolic link or not a directory, a golden's name taken by something that is not a

@@ -1085,6 +1085,19 @@ def enter(directory, name, create):
 
 
 OTHER_SET = "a probe is in one set, and a golden changes only by an oracle run that makes one (PROMPT.md §2.3)"
+# What a run says of a public probe whose golden took the place of the holdout golden of the same id
+# (README.md, "What is written" and "Report"): the first line of the detail, and all of it outside the holdout.
+REPLACED = "the golden of an earlier run for the same id in the other set of probes was replaced by this run's golden"
+NOT_REMOVED = "this run's golden was written, and the golden of an earlier run for the same id in the other set of probes could not be removed"
+
+
+class OtherSet(ValueError):
+    """An error of write_golden about the golden of the same id in the other set. `written` is the
+    golden that this run wrote before the error, relative to --out, or None when it wrote none."""
+
+    def __init__(self, message, written=None):
+        ValueError.__init__(self, message)
+        self.written = written
 
 
 def golden_file(out, identifier, holdout):
@@ -1115,18 +1128,56 @@ def quarantined(out):
     return existing, listed
 
 
+def earlier_holdout_golden(out, identifier):
+    """The holdout golden of this id that a public probe's golden replaces, or None when there is
+    none. Every directory on its path must be a real directory spelled exactly so, and the golden a
+    regular file spelled exactly so: anything else may hide a golden and is never removed through,
+    so it raises OtherSet naming the entry."""
+    parts = identifier.split("/")
+    directory = out
+    for name in ["conformance", "goldens", "_holdout"] + parts[:2]:
+        try:
+            directory = enter(directory, name, False)
+        except ValueError as error:
+            raise OtherSet("%s; it stands where the golden of the same id in the other set of probes would be, and nothing "
+                           "is removed through it" % error)
+        if directory is None:
+            return None
+    name = parts[2] + ".json"
+    twins = [entry for entry in os.listdir(directory) if entry.lower() == name.lower() and entry != name]
+    if twins:
+        raise OtherSet("%s: %s is there in another letter case, where the golden of the same id in the other set of probes "
+                       "would be; it is not removed" % (os.path.join(directory, twins[0]), name))
+    path = os.path.join(directory, name)
+    if not os.path.lexists(path):
+        return None
+    if not stat.S_ISREG(os.lstat(path).st_mode):
+        raise OtherSet("%s: in the place of the golden of the same id in the other set of probes and not a regular file; "
+                       "it is not removed" % path)
+    return path
+
+
 def write_golden(out, probe, data):
     """Writes the golden of a probe whose runs agreed, in place of the one an earlier oracle run
-    wrote. A quarantine line for the probe says the opposite of this outcome, and so does a golden
-    of the same id in the other set; no tool may drop either: the golden is then not written, and
-    the error names the list or that golden."""
+    wrote, and returns its path and the path of the golden it removed (or None), each relative to
+    `out`. A quarantine line for the probe says the opposite of this outcome, and no tool may drop
+    it: the golden is then not written, and the error names the list. A probe is in one set. For a
+    holdout probe a public golden of the same id stands in the way, since a probe that is or was
+    public never moves into the holdout: nothing is written, and the error names it. For a public
+    probe the holdout golden of the same id, left from when the probe was in the holdout, is
+    removed once the new golden is written, so that the id has one golden, in the set the probe
+    is in; when it cannot be removed, the error says so and carries the golden written."""
     if probe.id in quarantined(out)[1]:
         raise ValueError("%s lists %s as quarantined, and this run would give it a golden; the list changes only by the "
                          "quarantine rules of PROMPT.md §7.2" % (os.path.join(out, "conformance", "quarantine.txt"), probe.id))
-    other = golden_file(out, probe.id, not probe.holdout)
-    if os.path.lexists(other):
-        raise ValueError("%s: a golden of an earlier run is there for the same id in the other set of probes; %s"
-                         % (other, OTHER_SET))
+    earlier = None
+    if probe.holdout:
+        other = golden_file(out, probe.id, False)
+        if os.path.lexists(other):
+            raise OtherSet("%s: a golden of an earlier run is there for the same id in the other set of probes; %s"
+                           % (other, OTHER_SET))
+    else:
+        earlier = earlier_holdout_golden(out, probe.id)
     parts = probe.id.split("/")
     directory = out
     for name in ["conformance", "goldens"] + (["_holdout"] if probe.holdout else []) + parts[:2]:
@@ -1142,7 +1193,15 @@ def write_golden(out, probe, data):
     with open(temporary, "wb") as f:
         f.write(data)
     os.replace(temporary, path)
-    return os.path.relpath(path, out)
+    written = os.path.relpath(path, out)
+    if earlier is None:
+        return written, None
+    try:
+        os.remove(earlier)
+    except OSError as error:
+        raise OtherSet("%s: the golden of an earlier run for the same id in the other set of probes cannot be removed (%s)"
+                       % (earlier, type(error).__name__), written)
+    return written, os.path.relpath(earlier, out)
 
 
 def quarantine(out, identifiers):
@@ -1353,6 +1412,7 @@ def execute(args, probes_out, held):
     for probe in probes:
         # What an earlier run left and this outcome contradicts is named, never changed: a
         # golden of the probe, or one of the same id in the other set, which the probe has left.
+        # The holdout golden of a public probe whose runs agreed is replaced by write_golden below.
         places = [golden_file(args.out, probe.id, kind) for kind in (probe.holdout, not probe.holdout)]
         found = [place for place in places if os.path.lexists(place)]
         outcome, said = probe.status, None
@@ -1364,7 +1424,7 @@ def execute(args, probes_out, held):
             found = []
             said = "the %d runs agreed, and %s lists the probe as quarantined; the list changes only by the quarantine rules " \
                    "of PROMPT.md §7.2" % (RUNS, os.path.join(args.out, "conformance", "quarantine.txt"))
-        elif probe in agreed and places[1] in found:
+        elif probe in agreed and probe.holdout and places[1] in found:
             outcome = "the %d runs agreed" % RUNS
             found = [places[1]]
             said = "the %d runs agreed, and %s holds a golden of an earlier run for the same id in the other set of probes; %s" \
@@ -1384,8 +1444,20 @@ def execute(args, probes_out, held):
     for probe in agreed:
         if probe.status is None:
             try:
-                probe.golden = write_golden(args.out, probe, probe.documents[0])
+                probe.golden, removed = write_golden(args.out, probe, probe.documents[0])
                 probe.settle("golden")
+                if removed is not None:
+                    held.seal()  # the place named is one of the holdout's goldens
+                    probe.head, probe.public_head = "%s\n%s was removed" % (REPLACED, os.path.join(args.out, removed)), REPLACED
+            except OtherSet as error:
+                probe.settle("error")
+                if error.written is None:
+                    probe.head, public = "the golden cannot be written: %s" % error, WITHHELD_EARLIER % ("the %d runs agreed" % RUNS)
+                else:
+                    probe.head, public = "%s\n%s" % (NOT_REMOVED, error), NOT_REMOVED
+                if not probe.holdout:
+                    held.seal()  # the error names a place of the holdout's goldens
+                    probe.public_head = public
             except (ValueError, OSError) as error:
                 probe.settle("error", "the golden cannot be written: %s" % error)
     return pin_digest
