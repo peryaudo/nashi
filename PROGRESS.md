@@ -114,7 +114,7 @@ Tokens per role, cycle 53, record not final (input / cache creation / cache read
 - nashi-spec-author, claude-fable-5-2: 174 / 411.1k / 8.99M / 86.1k
 
 ## Recently completed
-- 2026-12-03 (cycle 53, no stop at a usage limit, about 10.5 hours): product units
+- 2026-12-03 (cycle 53, no stop at a usage limit, about 6.5 hours): product units
   merged: 0; other units merged: 2. Five workflow runs, no full check due.
   `Foundation/NSError` (`area-loop`, critical) twice from restored commits, sent back
   twice by the gate: holdout probes read Mach codes no public probe reads (public 236
