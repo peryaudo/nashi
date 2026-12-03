@@ -1051,7 +1051,7 @@ take the nearest other state, under its own name, and those rewritten probes bou
 
 ## Probes
 
-391 probes: 308 public and 83 holdout (21.2%), under `conformance/probes/Foundation/Threading/`
+427 probes: 348 public and 79 holdout (18.5%), under `conformance/probes/Foundation/Threading/`
 and `conformance/holdout/Foundation/Threading/`.
 
 - Compile probes (PROMPT.md §7.5 item 2): one per entry of the area, 174 in all, each named in
@@ -1065,7 +1065,12 @@ and `conformance/holdout/Foundation/Threading/`.
   protocol, and a conformance to a generic function that requires it. `try()` is bound with the
   name in backquotes, as the declaration spells it (K2). `compile_*_rawValue` check K4's reading
   of `rawValue` as `Int`, and `compile_OperationQueue_underlyingQueue` the type `DispatchQueue?`
-  (K3). No compile probe is in the holdout.
+  (K3). Beside them, 35 compile probes are in the holdout (one in six of the 209), spread over the
+  types in the proportion of their entries (9 of the protocol and the three lock classes, 7 of
+  `Thread`, 1 of the notification names, 3 of each enumeration, 5 of `Operation`, 2 of
+  `BlockOperation`, 5 of `OperationQueue`); each reaches the declaration of one entry whose public
+  compile probe exists, through another form (a member of an instance, an assignment and a read,
+  a closure, a key path from a contextual root, a generic requirement met by a value).
 - Behavior probes: each name starts with the item it answers, and every item of "Unspecified"
   has at least one public probe with the inputs the item names that records the value telling
   its open answers apart (R59), except T4, which the item itself says is never recorded. Items
@@ -1097,93 +1102,15 @@ and `conformance/holdout/Foundation/Threading/`.
   question; none is in the holdout. Those whose call ended the process
   in the oracle run of cycle 55 now stop one step short of it or take the nearest other state, as
   "Ended the process" says; B1 likewise no longer calls an element of `executionBlocks`.
-- The holdout, each probe beside the public probe that observes the same behavior with other
-  inputs (other limits, names, counts, orders of priorities, values, a second instance, a
-  detached thread for one started with `start()`), and recording nothing that no public probe
-  records (R60):
-  `b1_execution_blocks_count_call_other` beside `b1_execution_blocks_count_call`;
-  `b4_three_blocks_at_return_other` beside `b4_three_blocks_at_return`;
-  `b5_blocks_after_finish_other` beside `b5_blocks_after_finish`;
-  `b7_queue_with_completion_other` beside `b7_queue_with_completion`;
-  `c1_wait_past_returns_false_other` beside `c1_wait_past_returns_false`;
-  `c2_signal_not_kept_other` beside `c2_signal_not_kept`;
-  `c3_signal_before_limit_other` beside `c3_signal_before_limit`;
-  `c4_wait_signal_loop_other` beside `c4_wait_signal_loop`;
-  `c6_broadcast_two_other` beside `c6_broadcast_two`;
-  `c7_wait_limit_elapsed_other` beside `c7_wait_limit_elapsed`;
-  `e2_qos_init_rawvalue_other` beside `e2_qos_init_rawvalue`;
-  `e2_queuepriority_init_rawvalue_other` beside `e2_queuepriority_init_rawvalue`;
-  `e3_queuepriority_adjust_other` beside `e3_queuepriority_adjust`;
-  `e4_hashable_other` beside `e4_hashable`;
-  `g1_equality_identity_other` beside `g1_equality_identity`;
-  `g2_lock_description_name_other` beside `g2_lock_description_name`;
-  `l1_name_nslock_other` beside `l1_name_nslock`;
-  `l2_try_free_held_other` beside `l2_try_free_held`;
-  `l3_before_past_nslock_other` beside `l3_before_past_nslock`;
-  `l4_before_self_held_other` beside `l4_before_self_held`;
-  `l5_held_by_other_other` beside `l5_held_by_other`;
-  `l6_waiter_released_other` beside `l6_waiter_released`;
-  `l7_recursive_one_thread_other` beside `l7_recursive_one_thread`;
-  `l8_recursive_count_other` beside `l8_recursive_count`;
-  `m4_main_block_other` beside `m4_main_block`;
-  `m5_main_order_other` beside `m5_main_order`;
-  `m6_main_from_thread_other` beside `m6_main_from_thread`;
-  `o10_dependency_lifecycle_other` beside `o10_dependency_lifecycle`;
-  `o11_remove_unfinished_dependency_other` beside `o11_remove_unfinished_dependency`;
-  `o12_add_finished_dependency_other` beside `o12_add_finished_dependency`;
-  `o13_two_dependencies_other` beside `o13_two_dependencies`;
-  `o14_cancel_with_dependency_other` beside `o14_cancel_with_dependency`;
-  `o15_cancelled_dependency_other` beside `o15_cancelled_dependency`;
-  `o16_completion_by_hand_other` beside `o16_completion_by_hand`;
-  `o17_completion_cancelled_other` beside `o17_completion_cancelled`;
-  `o1_defaults_other` beside `o1_defaults`;
-  `o20_wait_finished_returns_other` beside `o20_wait_finished_returns`;
-  `o21_properties_roundtrip_other` beside `o21_properties_roundtrip`;
-  `o22_thread_priority_other` beside `o22_thread_priority`;
-  `o3_subclass_start_other` beside `o3_subclass_start`;
-  `o4_cancel_unqueued_other` beside `o4_cancel_unqueued`;
-  `q10_cancel_all_other` beside `q10_cancel_all`;
-  `q11_cancel_one_other` beside `q11_cancel_one`;
-  `q12_add_operations_nowait_other` beside `q12_add_operations_nowait`;
-  `q12_add_operations_wait_other` beside `q12_add_operations_wait`;
-  `q13_barrier_other` beside `q13_barrier`;
-  `q15_max_count_roundtrip_other` beside `q15_max_count_roundtrip`;
-  `q17_concurrency_two_other` beside `q17_concurrency_two`;
-  `q18_name_roundtrip_other` beside `q18_name_roundtrip`;
-  `q19_qos_queue_other` beside `q19_qos_queue`;
-  `q1_defaults_other` beside `q1_defaults`;
-  `q20_underlying_queue_other` beside `q20_underlying_queue`;
-  `q23_current_on_thread_other` beside `q23_current_on_thread`;
-  `q24_wait_until_finished_other` beside `q24_wait_until_finished`;
-  `q2_block_runs_other` beside `q2_block_runs`;
-  `q3_operation_runs_other` beside `q3_operation_runs`;
-  `q4_serial_order_other` beside `q4_serial_order`;
-  `q5_priority_order_other` beside `q5_priority_order`;
-  `q6_readiness_first_other` beside `q6_readiness_first`;
-  `q7_cross_queue_dependency_other` beside `q7_cross_queue_dependency`;
-  `q8_suspension_other` beside `q8_suspension`;
-  `q9_operations_list_other` beside `q9_operations_list`;
-  `t10_stacksize_set_other` beside `t10_stacksize_set`;
-  `t12_qos_set_other` beside `t12_qos_set`;
-  `t13_priority_set_other` beside `t13_priority_set`;
-  `t14_set_priority_other` beside `t14_set_priority`;
-  `t15_detach_other` beside `t15_detach`;
-  `t17_target_selector_other` beside `t17_target_selector`;
-  `t18_subclass_main_other` beside `t18_subclass_main`;
-  `t1_identity_main_other` beside `t1_identity_main`;
-  `t20_exit_notification_other` beside `t20_exit_notification`;
-  `t21_normal_return_notification_other` beside `t21_normal_return_notification`;
-  `t22_sleep_returns_other` beside `t22_sleep_returns`;
-  `t24_from_other_thread_other` beside `t24_from_other_thread`;
-  `t2_unstarted_block_other` beside `t2_unstarted_block`;
-  `t3_start_block_other` beside `t3_start_block`;
-  `t5_cancel_before_start_other` beside `t5_cancel_before_start`;
-  `t6_cancel_while_running_other` beside `t6_cancel_while_running`;
-  `t8_dictionary_per_thread_other` beside `t8_dictionary_per_thread`;
-  `t9_name_thread_other` beside `t9_name_thread`;
-  `w1_withlock_result_other` beside `w1_withlock_result`;
-  `w2_withlock_throws_other` beside `w2_withlock_throws`;
-  `w3_withlock_recursive_held_other` beside `w3_withlock_recursive_held`.
+- The holdout: 44 behavior probes of the 218 (20.2%), drawn group by group in about a fifth of
+  each group's probes: B 2 of 11, C 3 of 13, E 2 of 10, G 1 of 4, K 1 of 7, L 4 of 21, M 2 of 10,
+  O 8 of 38, Q 10 of 48, T 10 of 48, W 1 of 7, and none of N's one probe or of the items that may
+  end the process. Each holdout probe observes the behavior of one public probe of the same item
+  with other inputs (other limits, names, counts, orders of priorities, values, a second instance,
+  a detached thread for one started with `start()`) and records nothing that no public probe
+  records (R60); their names are kept out of this memo (R56). The draw of cycle 55 moved 40
+  probes of the earlier holdout to `conformance/probes/Foundation/Threading/` with their source
+  unchanged and moved none the other way.
 - Nothing is written under `Sources/` (R61). Whether a probe builds on Linux against the
   toolchain's Foundation was not checked and did not shape any probe; the oracle's build decides
   the names and types, and the simulator the values.
