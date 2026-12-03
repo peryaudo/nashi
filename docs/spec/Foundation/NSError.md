@@ -1207,6 +1207,35 @@ case bound it (RULEBOOK R64).
   nearest other state, where an error with the domain `""` gives a non-empty
   `localizedDescription`. `domain` of an `NSError` made by `init()` is item X8.
 
+Source: the oracle's run of the items P16 and X8 (cycle 52). Each probe below ended the oracle
+host's process; it was removed and the probes named beside the case bound it (RULEBOOK R64).
+
+- Reading a member of a plain `NSError` with no provider whose `userInfo` holds `5`, a number,
+  under a failure key that the member reads (P16): `localizedFailureReason` with only
+  `NSLocalizedFailureReasonErrorKey` = `5` (probe `p16_reason_int_failureReason`, removed), and
+  `localizedDescription` with only `NSLocalizedFailureErrorKey` = `5`
+  (`p16_failure_int_description`, removed). Precondition: the value under
+  `NSLocalizedFailureReasonErrorKey`, when `localizedFailureReason` reads it, and the value
+  under `NSLocalizedFailureErrorKey`, when `localizedDescription` reads it, is a string. This is
+  the precondition of the first case above carried to the two failure keys; both recorded cases
+  break it and no golden contradicts it. Bounded by `p16_failure_keys_int_stored`, which stops
+  one step short with the same inputs (the stored value, whether it is a string, the other
+  members); by the two reads of the same errors that did not end the process, the nearest other
+  inputs: `p16_reason_int_description` (`localizedDescription` with `5` under the reason key
+  gives a text that contains `5` and differs from the default) and
+  `p16_failure_int_failureReason` (`localizedFailureReason` with `5` under the failure key is
+  `nil`); and on the other side by the string values of `p7_failure_keys_facts` and
+  `p8_failure_reason_without_key`.
+- `NSError()` followed by reading `localizedFailureReason` (X8; probe `x8_init_failureReason`,
+  removed). Precondition: the error was not made by `init()`; the recorded case breaks it, and
+  no golden contradicts it: no golden reads `localizedFailureReason` or `localizedDescription`
+  of such an error. Bounded by the probes that read other members of such an error without
+  ending the process: `x5_init_only`, `x5_init_code`, `x5_init_userInfo_count`,
+  `x8_init_domain` (the domain is `""`), `x8_init_underlyingErrors`, and `x8_init_equality`; and
+  by the nearest other states: `p4_domain_empty`, an error made with the domain `""`, which
+  ends nothing when read, and `p8_failure_reason_without_key`, where `localizedFailureReason`
+  of an error made with a domain and no failure key is `nil`.
+
 ## Probes
 
 Of the baseline unit (cycle 45), before the items this revision adds.
@@ -1271,13 +1300,14 @@ was removed.
 
 ### Probes of the items this revision adds
 
-26 probes, 21 public and 5 holdout; with those of the baseline unit the area has 287 probe
-files, 230 public and 57 holdout (19.9%). Each item has public probes with the inputs it names
+23 probes, 18 public and 5 holdout; with those of the baseline unit the area has 284 probe
+files, 227 public and 57 holdout (20.1%). Three probes of these items ended the process and
+were removed (see "Ended the process"). Each item has public probes with the inputs it names
 (R59):
 
 - P16: `p16_failure_keys_int_stored`, one step short for both errors; then each read alone, with
-  `domain` and `code` recorded first: `p16_reason_int_failureReason`,
-  `p16_reason_int_description`, `p16_failure_int_description`, `p16_failure_int_failureReason`.
+  `domain` and `code` recorded first, of the reads that did not end the process:
+  `p16_reason_int_description`, `p16_failure_int_failureReason`.
   A description read records the text, whether it equals the default of the same domain and
   code, and whether it contains `5`.
 - P17: `p17_nsdescription_key_text` (the three texts) and `p17_nsdescription_key_facts`.
@@ -1294,8 +1324,8 @@ files, 230 public and 57 holdout (19.9%). Each item has public probes with the i
   interpolation: equality with `String(reflecting:)` and with `String(describing:)` of the
   value; `debugDescription` against `description`) and `b16_description_text` (the texts with
   the module removed).
-- X8: each alone, with a value recorded first: `x8_init_domain`, `x8_init_failureReason`,
-  `x8_init_underlyingErrors`, `x8_init_equality`.
+- X8: each alone, with a value recorded first, of the reads that did not end the process:
+  `x8_init_domain`, `x8_init_underlyingErrors`, `x8_init_equality`.
 
 The holdout repeats, with other inputs, the step one short of P16 (another integer), the facts
 of P17 (another value), the facts of Q5 (other values under the four keys), R14 for
