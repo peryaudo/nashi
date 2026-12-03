@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_BlockOperation_conforms_nsobjectprotocol_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6af0a0038feee8bf05722b141eebb77ed588c0696423b2e30ece5f4dadce535c"
+}

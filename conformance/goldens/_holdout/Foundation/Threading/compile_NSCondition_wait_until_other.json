@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_NSCondition_wait_until_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b12cac40d170450a86f22002cae06b09c3e91d6d722da4a2b408acfdf38172cb"
+}

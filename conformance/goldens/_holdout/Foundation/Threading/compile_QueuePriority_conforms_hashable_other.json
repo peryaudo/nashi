@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_QueuePriority_conforms_hashable_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76db7cd6eefd9d64ba43271eb5f07c19f6207dfb6c62fc42268b14f3fbf50583"
+}

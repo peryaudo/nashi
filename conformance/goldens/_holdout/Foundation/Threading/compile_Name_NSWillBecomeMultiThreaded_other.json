@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_Name_NSWillBecomeMultiThreaded_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37ff1d8116a0cdffcd28df34ebe582b94f8eb03cc1148f80a4556886be7d1990"
+}
