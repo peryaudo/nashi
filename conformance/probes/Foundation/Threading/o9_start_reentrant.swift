@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
-// O9: start() from inside main() of the same operation, which is executing (may end the process).
+// O9: inside main() of an operation started by hand, one step short of calling start() on it
+// again, which ends the process while it executes (memo, "Ended the process"): isExecuting and
+// isFinished read inside, and the run count once start() returned.
 import Foundation
 import ProbeKit
 
@@ -42,10 +44,11 @@ private final class ReentrantOp: Operation {
         super.init()
     }
     override func main() {
-        box.change { box.runs += 1 }
-        if box.read({ box.runs }) == 1 {
-            start()
-            box.change { box.flag = true }
+        let executing = isExecuting
+        let finished = isFinished
+        box.change {
+            box.runs += 1
+            box.inside = [executing, finished]
         }
     }
 }
@@ -56,5 +59,5 @@ func probe_Foundation_Threading_o9_start_reentrant(_ r: Recorder) {
     r.record("runs_before", box.read { box.runs })
     op.start()
     r.record("runs", box.read { box.runs })
-    r.record("inner_start_returned", box.read { box.flag })
+    r.record("inside_executing_finished", box.read { box.inside })
 }

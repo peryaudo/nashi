@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
-// B6: addExecutionBlock(_:) on a BlockOperation that has finished (may end the process):
-// isFinished is recorded first.
+// B6: a BlockOperation of one block started by hand, one step short of addExecutionBlock(_:)
+// on it, which ends the process once the operation has finished (memo, "Ended the process"):
+// isFinished and the count of executionBlocks at that point.
 import Foundation
 import ProbeKit
 
@@ -41,8 +42,6 @@ func probe_Foundation_Threading_b6_add_after_finish(_ r: Recorder) {
     let op = BlockOperation { box.change { box.counts[0] += 1 } }
     op.start()
     r.record("finished_before", op.isFinished)
-    op.addExecutionBlock { box.change { box.counts[1] += 1 } }
-    r.record("count_after_add", op.executionBlocks.count)
-    _ = box.waitFor(0.1) { box.counts[1] > 0 }
-    r.record("added_block_runs", box.read { box.counts[1] })
+    r.record("count_before_add", op.executionBlocks.count)
+    r.record("runs", box.read { box.counts[0] })
 }

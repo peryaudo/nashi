@@ -146,8 +146,8 @@ repeated as an item where a value depends on it.
 - The declarations are kept as the pages spell them: `try()` is declared with the keyword in
   backquotes (K2); the blocks of `Thread.init(block:)`, `detachNewThread(_:)`,
   `BlockOperation.init(block:)`, `addExecutionBlock(_:)`, both block-taking methods of the
-  queue and `completionBlock` are `@Sendable`; `executionBlocks` is an array of `@Sendable`
-  blocks; `underlyingQueue` is declared `unowned(unsafe) var underlyingQueue:
+  queue and `completionBlock` are `@Sendable`; `executionBlocks` is an array of `@Sendable
+  @convention(block)` blocks (the oracle's build diagnostic of cycle 55 gave that element type); `underlyingQueue` is declared `unowned(unsafe) var underlyingQueue:
   dispatch_queue_t? { get set }`, the C name of the dispatch queue type (K3); `Thread.main`,
   `current`, `isMainThread` (the class property), `callStackReturnAddresses`,
   `callStackSymbols`, `OperationQueue.main`, `current` and
@@ -994,9 +994,63 @@ R62).
 - X18. What each class's `description` and `debugDescription` give beyond G2: they hold
   addresses.
 
+## Ended the process
+
+Source: the oracle run of cycle 55 of this area. Each public probe named below ended the oracle
+host's process in every run, at the call named, so it has no golden for that call; the fault is
+not in the probes' own code. Each probe was rewritten to stop one step short of the call or to
+take the nearest other state, under its own name, and those rewritten probes bound the case
+(R64). Nashi traps on the stated precondition and on nothing narrower or wider.
+
+- P1. `executionBlocks[1]` of a `BlockOperation` made with one block and given a second with
+  `addExecutionBlock(_:)`, neither started nor finished (B1, `b1_execution_blocks_count_call`).
+  The read of the element ended the process before the block could be called; `count` of the
+  same array had been read twice before it without harm. Precondition: reading an element of
+  `executionBlocks` through the Swift array, for any operation that holds at least one block;
+  the recorded case meets it and no golden contradicts it (no probe reads an element). Bounded
+  by: `b1_execution_blocks_count_call` (the counts, one step short), `b2_no_block` (an operation
+  with no block, which has no element to read), and `b5_blocks_after_finish` (the count of a
+  finished operation).
+- P2. `addExecutionBlock(_:)` on a `BlockOperation` of one block that was started by hand and has
+  finished (B6, `b6_add_after_finish`). Precondition: the receiver executes or has finished, as
+  D37 states. Bounded by: `b6_add_after_finish` (the finished operation and its count, one step
+  short) and B1 (adding to an operation not yet started).
+- P3. `start()` on an `Operation` subclass whose one dependency, a plain `Operation()`, had not
+  finished, so that `isReady` was `false` (O8, `o8_start_unready`). Precondition: `isReady` is
+  `false`, as D29 states. Bounded by: `o8_start_unready` (the same operation after its dependency
+  finished: ready, and `start()` runs `main()` once), O10 and O11.
+- P4. `start()` called from inside `main()` of the same operation, which a first `start()` by hand
+  was running (O9, `o9_start_reentrant`). Precondition: the receiver executes, as D29 states.
+  Bounded by: `o9_start_reentrant` (inside `main()`, `isExecuting` and `isFinished`, one step
+  short) and O6 (a second `start()` once it has finished).
+- P5. `maxConcurrentOperationCount = -5` on a new queue (Q16, `q16_max_count_negative`).
+  Precondition: a value below 0 other than `defaultMaxConcurrentOperationCount` (-1 in the golden
+  of `q1_defaults`); the recorded case meets it, and no golden contradicts it. Bounded by:
+  `q16_max_count_negative` (the default itself set after 1), and Q15 (0, the least other value).
+- P6. `underlyingQueue` set to a dispatch queue of the probe's own on a suspended queue holding
+  one block operation (Q21, `q21_underlying_nonempty`). Precondition: `operationCount` is not 0,
+  as D51 states. Bounded by: `q21_underlying_nonempty` (the same queue once drained, then set)
+  and Q20 (set on a new empty queue).
+- P7. `addOperation(_:)` of a `BlockOperation` that was started by hand and has finished
+  (`q22_add_finished`), of one waiting in another suspended queue (`q22_add_in_other_queue`),
+  and of one waiting in the same suspended queue (`q22_add_same_queue`). Precondition: the
+  operation is in a queue (this one or another) or executes or has finished, as D42 states for
+  another queue and the recorded same-queue case meets. Bounded by: the three probes, each one
+  step short (the operation's state and the counts of the queues), and Q3 (a new operation).
+- P8. `stackSize = 1000` on a new unstarted `Thread(block:)` (T10, `t10_stacksize_set`; the later
+  values of that probe were never reached). Precondition: a value below 16384 or not a multiple
+  of 4096, the least and the granularity that D21 and [G-TM] give; the recorded case meets both.
+  Bounded by: `t10_stacksize_set` (1048576, 524288 and 16384, the least that may be asked for),
+  `t10_stacksize_running`, and `t10_stacksize_zero` (0, a probe of its own that records the value
+  before the set first).
+- P9. `start()` a second time on a `Thread(block:)` that had finished (`t7_start_finished`), and
+  on one whose block still waited (`t7_start_twice_running`). Precondition: the thread was started
+  before, whatever its state since. Bounded by: the two probes, each one step short (finished and
+  run once; begun, released, run once), and T3.
+
 ## Probes
 
-391 probes: 308 public and 83 holdout (21.2%), under `conformance/probes/Foundation/Threading/`
+392 probes: 309 public and 83 holdout (21.2%), under `conformance/probes/Foundation/Threading/`
 and `conformance/holdout/Foundation/Threading/`.
 
 - Compile probes (PROMPT.md §7.5 item 2): one per entry of the area, 174 in all, each named in
@@ -1037,9 +1091,11 @@ and `conformance/holdout/Foundation/Threading/`.
   returns. T8 uses the probe's thread's dictionary under a key made from the probe's id, and
   T20 and T21 the default center for a thread of the probe's own; each removes what it added. Names of a lock, a thread, an operation or a queue that
   hold `0x` are recorded only as the marker `<contains 0x>` or as `Bool`s.
-- The items that may end the process (L9, L10, T7, O6 to O9, O19, B6, Q16, Q21, Q22) are alone in
-  their probes, each case of T7 and Q22 in its own, and each records a value before the call in
-  question; none is in the holdout.
+- The items that may end the process (L9, L10, T7, O6 to O9, O19, B6, Q16, Q21, Q22, and T10 for
+  the value 0) are alone in their probes, each case of T7 and Q22 in its own, and each records a
+  value before the call in question; none is in the holdout. Those whose call ended the process
+  in the oracle run of cycle 55 now stop one step short of it or take the nearest other state, as
+  "Ended the process" says; B1 likewise no longer calls an element of `executionBlocks`.
 - The holdout, each probe beside the public probe that observes the same behavior with other
   inputs (other limits, names, counts, orders of priorities, values, a second instance, a
   detached thread for one started with `start()`), and recording nothing that no public probe
