@@ -1527,37 +1527,3 @@ of P17 (another value), the facts of Q5 (other values under the four keys), R14 
 structure of two properties). Each holdout probe records the same keys as the public probe named
 above for its item, which observes the same behavior with the inputs of the item (R60). No
 probe of X8 is in the holdout.
-
-### Probes of the cycle 53 revision
-
-13 new probe files, 10 public and 3 holdout, and one public probe rewritten; with the earlier
-ones the area has 297 probe files, 237 public and 60 holdout (20.2%). Each widened item has
-public probes with the inputs it names (R59):
-
-- P11 (a) to (d): one probe of the texts and one of the facts per list, `p11_cocoa_named_text`
-  and `_facts` (a), `p11_cocoa_unnamed_text` and `_facts` (b), `p11_posix_codes_text` and
-  `_facts` (c), `p11_mach_codes_text` and `_facts` (d), with every code the list names. Every
-  key starts with the code in decimal. A text probe records, per code, `localizedDescription`
-  and `localizedFailureReason` and `localizedRecoverySuggestion` as a one-element or empty
-  array. A facts probe records, per code, whether the description equals that of the code
-  `987654321` of the same domain with each `987654321` replaced by the code, whether the
-  failure reason, the suggestion, `helpAnchor`, `localizedRecoveryOptions`, and
-  `recoveryAttempter` are `nil`, and the count of `userInfo` after those reads.
-- Q5 (a), (c), (d), (f), (g): `q5_description_one_entry_text`, the whole `description` of each
-  and whether it equals `debugDescription`.
-- Q5 (e): `q5_description_several_entries`, rewritten so that it no longer records the whole
-  text. It keeps its four earlier facts, none of which the order decides, and adds the facts
-  the item names: starts with `Error Domain=<domain> Code=7 "(null)" UserInfo={`, ends with
-  `}`, contains `b=two words`, contains `, `, the count of characters, and equals one of the
-  two orderings.
-- Q5 (b): `q5_description_debug_and_desc_facts`, which values the text contains, whether it has
-  a quoted part and which value the first one equals, equality with `debugDescription`, and the
-  count of characters. `q5_description_text`, which records the whole text of (b) among others,
-  is left as it was and stays quarantined.
-
-The holdout repeats, with other inputs, the facts of P11 for POSIX numbers above the range of
-(c) and below it, the texts of P11 for Mach numbers that (d) does not name, and the one-entry
-texts of Q5 with other values under the same three keys and another number and string under
-keys of the probe's own. Each holdout probe records the same keys as the public probe of its
-list or item named above, which observes the same behavior with the inputs the item names
-(R60).
