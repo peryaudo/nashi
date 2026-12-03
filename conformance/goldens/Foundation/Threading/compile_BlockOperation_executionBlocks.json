@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_BlockOperation_executionBlocks",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8485bcac9e9d1969afc0af64a0f2e45ce00aa314ced67b35f6bba6eba5e80b7e"
+}

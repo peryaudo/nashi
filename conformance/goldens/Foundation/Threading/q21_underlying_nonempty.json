@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/q21_underlying_nonempty",
+  "records": [
+    {
+      "key": "operationCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "operationCount_drained",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "read_back_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "246d4a5d8dfa5f9a7d6f0d452c9893d7220e880639baa1335e9ac7e8ca7b149f"
+}

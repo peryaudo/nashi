@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/b1_execution_blocks_count_call_other",
+  "records": [
+    {
+      "key": "counts_after_each_add",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "runs_per_block",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "executing_finished",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f553a63f37e6e71afb84ce9bb73d1526551c2a463c47a4cb13556db5dd93f304"
+}

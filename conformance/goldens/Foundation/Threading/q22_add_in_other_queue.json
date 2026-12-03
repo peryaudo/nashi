@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/q22_add_in_other_queue",
+  "records": [
+    {
+      "key": "state_executing_finished",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "operationCount",
+      "kind": "value",
+      "value": [1, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff9ea622a537703e16b4f3e087c9944106d0e28b1be50244cdf267478af5c0a8"
+}

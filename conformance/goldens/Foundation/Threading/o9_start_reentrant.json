@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/o9_start_reentrant",
+  "records": [
+    {
+      "key": "runs_before",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "inside_executing_finished",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56f0c5e07d295f4913a38d0ac7562e6dbed371656d594dc5dcd320b073aa220f"
+}

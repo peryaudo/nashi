@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/q16_max_count_negative",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df92a88f040eb56bfb2b79900f9d6667277a103da533fbfc78cb033b6dec9144"
+}
