@@ -1641,7 +1641,7 @@ class WorkflowBaselineTest(unittest.TestCase):
         _, calls = self.launch([])
         spec = self.one(calls, "spec ")
         self.assertEqual((spec["agentType"], spec["phase"]), ("nashi-spec-author", "Spec and probes"))
-        self.assertEqual(spec["model"], "claude-fable-5-2")
+        self.assertEqual(spec["model"], "claude-opus-5-5")
         for phrase in ("steps 2–3 of PROMPT.md §7.6 for the baseline API area Foundation/IndexSet (PROMPT_AMENDMENTS item 24)",
                        "The module Foundation has no target in Package.swift", "write no declarations and nothing under Sources/",
                        "Write no probe and no compile probe", 'trailer "Item: Foundation/IndexSet"'):
@@ -3170,7 +3170,7 @@ class SpecAuthorRulesTest(NodeTest):
         # The spec author writes no probes, so the two rules of probes are not said to it.
         for calls in (self.baseline(review)[1], self.plain([])[1]):
             memo = self.one(calls, "spec ")
-            self.assertEqual((memo["agentType"], memo["model"]), ("nashi-spec-author", "claude-fable-5-2"))
+            self.assertEqual((memo["agentType"], memo["model"]), ("nashi-spec-author", "claude-opus-5-5"))
             self.assertNotIn("R59", memo["prompt"])
             self.assertNotIn("R60", memo["prompt"])
             self.assertIn("Write no probe and no compile probe", memo["prompt"])
@@ -4108,7 +4108,7 @@ class FuzzLoopTest(NodeTest):
     def test_the_grouping_stage_is_asked_for_the_area_of_each_group(self):
         _, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", MERGED]])
         group = self.one(calls, "group ")
-        self.assertEqual((group["agentType"], group["model"], group["phase"]), ("nashi-spec-author", "claude-fable-5-2", "Group"))
+        self.assertEqual((group["agentType"], group["model"], group["phase"]), ("nashi-spec-author", "claude-opus-5-5", "Group"))
         item = group["schema"]["properties"]["groups"]["items"]
         self.assertEqual(sorted(item["required"]), ["area", "cases", "hint", "slug"])
         self.assertEqual(sorted(item["properties"]), ["area", "cases", "hint", "slug"])
@@ -4606,18 +4606,41 @@ class FuzzLoopTest(NodeTest):
 
 
 FABLE, OPUS = "claude-fable-5-2", "claude-opus-5-5"
-# PROMPT.md §4.4.1 as PROMPT_AMENDMENTS items 8, 27, and 29 (b) read it: the model of every agent type.
+# PROMPT.md §4.4.1 as PROMPT_AMENDMENTS items 8, 27, 29 (b), and 34 read it: the model of every agent
+# type. Review and adjudication stay on Fable 5.2; every other role runs on Opus 5.5, critical or not.
 MODEL_OF = {
-    "nashi-spec-author": FABLE, "nashi-probe-author": OPUS, "nashi-reviewer": FABLE, "nashi-adjudicator": FABLE, "nashi-rule-amend": FABLE,
-    "nashi-implementer": OPUS, "nashi-implementer-critical": FABLE, "nashi-fixer": OPUS, "nashi-fixer-critical": FABLE,
+    "nashi-spec-author": OPUS, "nashi-probe-author": OPUS, "nashi-reviewer": FABLE, "nashi-adjudicator": FABLE, "nashi-rule-amend": OPUS,
+    "nashi-implementer": OPUS, "nashi-implementer-critical": OPUS, "nashi-fixer": OPUS, "nashi-fixer-critical": OPUS,
     "nashi-helper": OPUS, "nashi-helper-critical": OPUS,
 }
+# The roles that stay on Fable 5.2 (PROMPT_AMENDMENTS item 34).
+ON_FABLE = {"nashi-reviewer", "nashi-adjudicator"}
 # The workflows whose ROLES hold the helper of critical paths.
 WITH_CRITICAL_HELPER = ["area-loop", "burndown", "compile-fix", "fuzz-loop", "rule-amend", "task-loop"]
 # The cycle in which the helper's row changed (item 29 (b) merged), and the role.
 CHANGED_IN = 43
 CHANGED = "nashi-helper-critical"
+# PROMPT_AMENDMENTS item 34: the rows it changed from Fable 5.2 to Opus 5.5, and the cycles that accept
+# either model (launched in cycle 54, with leave to be the first launch of cycle 55); the supervisor
+# changes from the cycle after the merge.
+CHANGED_34 = ["nashi-fixer-critical", "nashi-implementer-critical", "nashi-rule-amend", "nashi-spec-author"]
+FIRST_34, LAST_34 = 54, 55
+SUPERVISOR_34 = 55
 USAGE_LOG = os.path.join(ROOT, "tools", "usage-log")
+
+
+def accepted_in(role, cycle):
+    """The models a record of that cycle may show for the role, written out from items 29 (b) and 34
+    apart from the tool: the table before item 34 (the supervisor and the -critical implementer and
+    fixer, the spec author, and rule-amend on Fable), its changed rows by their cycles, and the
+    helper of critical paths by the cycle of item 29 (b)."""
+    if role == CHANGED:
+        return {FABLE} if cycle < CHANGED_IN else {FABLE, OPUS} if cycle == CHANGED_IN else {OPUS}
+    if role in CHANGED_34:
+        return {FABLE} if cycle < FIRST_34 else {FABLE, OPUS} if cycle <= LAST_34 else {OPUS}
+    if role == "supervisor":
+        return {FABLE} if cycle < SUPERVISOR_34 else {FABLE, OPUS} if cycle == SUPERVISOR_34 else {OPUS}
+    return {MODEL_OF[role]}
 
 
 def load_usage_log():
@@ -4634,8 +4657,9 @@ def load_usage_log():
 
 
 class HelperModelTest(NodeTest):
-    """PROMPT_AMENDMENTS item 29 (b): the helper of critical paths runs on Opus 5.5 in its agent
-    definition and in every workflow that launches it, and no other role changed model."""
+    """PROMPT_AMENDMENTS items 29 (b) and 34: the helper of critical paths, and every other role but
+    review and adjudication, runs on Opus 5.5 in its agent definition and in every workflow that
+    launches it; review and adjudication stay on Fable 5.2."""
 
     def roles_of(self, name):
         """The ROLES of a workflow as {key: (model, agent type)}, read from the constants the script itself declares."""
@@ -4679,9 +4703,15 @@ class HelperModelTest(NodeTest):
                              ["helperCritical"] if "helperCritical" in roles else [], name)
         self.assertEqual(with_helper, WITH_CRITICAL_HELPER)
 
+    def test_the_table_itself(self):
+        """Item 34 in the table the other tests read: only review and adjudication are on Fable."""
+        self.assertEqual({role for role, model in MODEL_OF.items() if model == FABLE}, ON_FABLE)
+        self.assertEqual({role for role, model in MODEL_OF.items() if model != OPUS}, ON_FABLE)
+
     def test_the_helper_of_a_critical_unit_is_launched_on_opus(self):
         """Each workflow run on a critical unit: the helpers it launches are those of critical paths, on
-        Opus, and the agents that write and judge beside them are on Fable."""
+        Opus, the reviewers and adjudicators beside them are on Fable, and every other agent, the
+        implementer and the fixer of critical paths among them, is on Opus (item 34)."""
         self.assertEqual(sorted(CASES), WITH_CRITICAL_HELPER)
         for name in WITH_CRITICAL_HELPER:
             with self.subTest(workflow=name):
@@ -4699,20 +4729,37 @@ class HelperModelTest(NodeTest):
                 for call in calls:
                     self.assertEqual(call["model"], MODEL_OF[call["agentType"]], "%s: %s" % (name, call["label"]))
                 for call in others:
-                    if call["agentType"] != "nashi-probe-author":
-                        self.assertEqual(call["model"], FABLE, "%s: %s" % (name, call["label"]))
+                    self.assertEqual(call["model"], FABLE if call["agentType"] in ON_FABLE else OPUS, "%s: %s" % (name, call["label"]))
+                roles = self.roles_of(name)
+                self.assertEqual(any(c["agentType"] == "nashi-reviewer" and c["model"] == FABLE for c in calls), "reviewer" in roles, name)
+                for plain, critical in (("implementer", "implementerCritical"), ("fixer", "fixerCritical")):
+                    if critical not in roles:
+                        continue
+                    # The -critical roles stay roles of their own: a critical unit launches them, never the ordinary ones.
+                    self.assertNotIn(roles[plain][1], {c["agentType"] for c in calls}, name)
+                    if plain == "implementer":
+                        self.assertIn((roles[critical][1], OPUS), {(c["agentType"], c["model"]) for c in calls}, name)
 
     def test_the_table_of_usage_log_is_the_same_table(self):
         usage_log = load_usage_log()
-        self.assertEqual(usage_log.ROLE_MODEL, dict(MODEL_OF, supervisor=FABLE))
-        self.assertEqual(usage_log.ROLE_MODEL_BEFORE, {CHANGED: (CHANGED_IN, FABLE)})
+        self.assertEqual(usage_log.ROLE_MODEL, dict(MODEL_OF, supervisor=OPUS))
+        self.assertEqual(usage_log.ROLE_MODEL_BEFORE, dict({CHANGED: (CHANGED_IN, CHANGED_IN, FABLE), "supervisor": (SUPERVISOR_34, SUPERVISOR_34, FABLE)},
+                                                           **{role: (FIRST_34, LAST_34, FABLE) for role in CHANGED_34}))
+
+    def test_the_supervisor_session_is_launched_on_opus(self):
+        """harness/supervisor launches each cycle's session with --model on Opus 5.5 (item 34 (b))."""
+        with open(os.path.join(ROOT, "harness", "supervisor")) as f:
+            source = f.read()
+        self.assertEqual(re.findall(r"^MODEL=(.*)$", source, re.M), [OPUS])
+        launches = re.findall(r"(?<=\s)claude\s[^\n]*", source)
+        self.assertEqual(len(launches), 2, launches)
+        for launch in launches:
+            self.assertIn('--model "$MODEL"' if launch.startswith("claude -p") else "--model $MODEL", launch)
+        self.assertNotIn(FABLE, source)
 
 
-class UsageLogVerifyTest(unittest.TestCase):
-    """tools/usage-log --verify (PROMPT.md §4.4.1) after PROMPT_AMENDMENTS item 29 (b): the helper of
-    critical paths is checked by the cycle of the record (Fable 5.2 before the cycle of the merge,
-    either model in it, Opus 5.5 after it), and every other mismatch fails as before. Each test runs
-    a copy of the tool over a harness/usage.jsonl of its own."""
+class UsageLogCase(unittest.TestCase):
+    """Runs a copy of tools/usage-log --verify over a harness/usage.jsonl of each test's own."""
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -4745,6 +4792,12 @@ class UsageLogVerifyTest(unittest.TestCase):
     def assert_rejected(self, record, *lines):
         self.assertEqual(self.verify(record), (1, ["usage-log: " + line for line in lines]))
 
+
+class UsageLogVerifyTest(UsageLogCase):
+    """tools/usage-log --verify (PROMPT.md §4.4.1) after PROMPT_AMENDMENTS item 29 (b): the helper of
+    critical paths is checked by the cycle of the record (Fable 5.2 before the cycle of the merge,
+    either model in it, Opus 5.5 after it), and every other mismatch fails as before."""
+
     def test_before_the_cycle_of_the_merge_the_helper_is_checked_by_the_old_row(self):
         for cycle in (0, 2, CHANGED_IN - 1):
             with self.subTest(cycle=cycle):
@@ -4767,10 +4820,9 @@ class UsageLogVerifyTest(unittest.TestCase):
                 self.assert_rejected(self.record(cycle, {CHANGED: [OPUS, FABLE]}), wrong)
 
     def test_no_other_role_is_accepted_on_the_other_model_in_any_cycle(self):
-        others = dict(MODEL_OF, supervisor=FABLE)
-        del others[CHANGED]
-        self.assertEqual(len(others), 11)
         for cycle in (CHANGED_IN - 1, CHANGED_IN, CHANGED_IN + 1):
+            others = {role: next(iter(accepted_in(role, cycle))) for role in list(MODEL_OF) + ["supervisor"] if role != CHANGED}
+            self.assertEqual(len(others), 11)
             self.assert_accepted(self.record(cycle, {role: [model] for role, model in others.items()}))
             for role, model in sorted(others.items()):
                 with self.subTest(cycle=cycle, role=role):
@@ -4823,10 +4875,77 @@ class UsageLogVerifyTest(unittest.TestCase):
         old = [r for r in records if r["cycle"] < CHANGED_IN and r.get("roles", {}).get(CHANGED) == [FABLE] and not r.get("output_discarded")]
         self.assertTrue(old)
         self.assertEqual(self.verify_text(text), (0, []))
-        status, lines = self.verify(*[dict(r, cycle=CHANGED_IN + 1 + i) for i, r in enumerate(old)])
+        status, lines = self.verify(*[dict(r, cycle=CHANGED_IN + 1) for r in old])
         self.assertEqual((status, len(lines)), (1, len(old)))
         proc = subprocess.run([sys.executable, "-B", USAGE_LOG, "--verify"], text=True, capture_output=True, timeout=60)
         self.assertEqual((proc.returncode, proc.stdout, proc.stderr), (0, "", ""))
+
+
+class RolesOnOpusVerifyTest(UsageLogCase):
+    """tools/usage-log --verify after PROMPT_AMENDMENTS item 34: the spec author, rule-amend, and the
+    implementer and fixer of critical paths are on Fable 5.2 before cycle 54, on either model in
+    cycles 54 and 55, and on Opus 5.5 after them; the supervisor is on Fable 5.2 through cycle 54,
+    on either in cycle 55, and on Opus 5.5 after it; review and adjudication stay on Fable 5.2."""
+    CYCLES = (0, CHANGED_IN - 1, CHANGED_IN, CHANGED_IN + 1, FIRST_34 - 1, FIRST_34, LAST_34, LAST_34 + 1, LAST_34 + 2, 1000)
+    ROLES = sorted(list(MODEL_OF) + ["supervisor"])
+
+    def wrong(self, cycle, role, model, fixed):
+        return "cycle %d: role %s ran on %s; §4.4.1 fixes it to %s in that cycle" % (cycle, role, model, fixed)
+
+    def test_every_role_in_every_cycle_is_checked_by_the_table_of_its_cycle(self):
+        self.assertEqual(len(self.ROLES), 12)
+        for cycle in self.CYCLES:
+            self.assert_accepted(self.record(cycle, {role: sorted(accepted_in(role, cycle)) for role in self.ROLES}))
+            for role in self.ROLES:
+                accepted = accepted_in(role, cycle)
+                for model in (FABLE, OPUS):
+                    with self.subTest(cycle=cycle, role=role, model=model):
+                        if model in accepted:
+                            self.assert_accepted(self.record(cycle, {role: [model]}))
+                        else:
+                            self.assert_rejected(self.record(cycle, {role: [model]}), self.wrong(cycle, role, model, next(iter(accepted))))
+                            self.assert_rejected(self.record(cycle, {role: [OPUS, FABLE]}), self.wrong(cycle, role, model, next(iter(accepted))))
+
+    def test_the_rows_item_34_changed(self):
+        for role in CHANGED_34:
+            with self.subTest(role=role):
+                self.assert_rejected(self.record(FIRST_34 - 1, {role: [OPUS]}), self.wrong(FIRST_34 - 1, role, OPUS, FABLE))
+                self.assert_accepted(self.record(FIRST_34, {role: [FABLE, OPUS]}), self.record(LAST_34, {role: [OPUS, FABLE]}))
+                self.assert_rejected(self.record(LAST_34 + 1, {role: [FABLE]}), self.wrong(LAST_34 + 1, role, FABLE, OPUS))
+                self.assert_accepted(self.record(LAST_34 + 1, {role: [OPUS]}))
+        self.assert_accepted(self.record(FIRST_34, {"supervisor": [FABLE]}))
+        self.assert_rejected(self.record(FIRST_34, {"supervisor": [OPUS]}), self.wrong(FIRST_34, "supervisor", OPUS, FABLE))
+        self.assert_accepted(self.record(SUPERVISOR_34, {"supervisor": [FABLE, OPUS]}))
+        self.assert_rejected(self.record(SUPERVISOR_34 + 1, {"supervisor": [FABLE]}), self.wrong(SUPERVISOR_34 + 1, "supervisor", FABLE, OPUS))
+        self.assert_accepted(self.record(SUPERVISOR_34 + 1, {"supervisor": [OPUS]}))
+        for role in sorted(ON_FABLE):
+            for cycle in self.CYCLES:
+                with self.subTest(role=role, cycle=cycle):
+                    self.assert_rejected(self.record(cycle, {role: [OPUS]}), self.wrong(cycle, role, OPUS, FABLE))
+        for role in ("nashi-implementer", "nashi-fixer", "nashi-helper", "nashi-probe-author"):
+            for cycle in self.CYCLES:
+                with self.subTest(role=role, cycle=cycle):
+                    self.assert_rejected(self.record(cycle, {role: [FABLE]}), self.wrong(cycle, role, FABLE, OPUS))
+
+    def test_a_record_whose_cycle_is_no_whole_number_fails_for_every_changed_row(self):
+        for role in CHANGED_34 + ["supervisor"]:
+            for text, shown in (('"55"', "'55'"), ("55.0", "55.0"), ("true", "True"), ("null", "None")):
+                with self.subTest(role=role, cycle=text):
+                    self.assertEqual(self.verify_text('{"cycle": %s, "roles": {"%s": ["%s"]}}\n' % (text, role, OPUS)), (1, [
+                        "usage-log: cycle %s: role %s is fixed to a model by the cycle, and the record's cycle is not a whole number" % (shown, role)]))
+
+    def test_the_records_of_cycles_50_to_53_pass_and_would_fail_after_the_change(self):
+        with open(os.path.join(ROOT, "harness", "usage.jsonl")) as f:
+            text = f.read()
+        self.assertEqual(self.verify_text(text), (0, []))
+        old = [json.loads(line) for line in text.splitlines()]
+        old = [r for r in old if 50 <= r["cycle"] <= 53]
+        self.assertEqual(sorted(r["cycle"] for r in old), [50, 51, 52, 53])
+        moved = [dict(r, cycle=LAST_34 + 1 + i) for i, r in enumerate(old)]
+        expected = ["usage-log: " + self.wrong(r["cycle"], role, model, OPUS)
+                    for r in moved for role, models in r["roles"].items() for model in models if model not in accepted_in(role, r["cycle"])]
+        self.assertGreaterEqual(len(expected), 4 * 4)
+        self.assertEqual(self.verify(*moved), (1, expected))
 
 
 # ---- The way back from the review to the probe author in an implementing area (ADR-0049) ----
@@ -5380,8 +5499,8 @@ class ProbeReturnTest(NodeTest):
                    ["fix ", verdict(1, [PROBE_REQUEST]), "Fix"], ["probe-return1 ", changed_probes("x", fixed=1)]] + AGAIN_HAS_DIFF + HAS_DIFF
         result, calls = self.workflow("area-loop", {"milestone": "M1", "shardDir": SHARD, "items": [dict(item, critical=True)]}, answers)
         self.assertEqual(result[0]["status"], "merged")
-        self.assertEqual((self.one(calls, "impl-again1 ")["agentType"], self.one(calls, "impl-again1 ")["model"]), ("nashi-implementer-critical", "claude-fable-5-2"))
-        self.assertEqual((self.one(calls, "fix-again1 ")["agentType"], self.one(calls, "fix-again1 ")["model"]), ("nashi-fixer-critical", "claude-fable-5-2"))
+        self.assertEqual((self.one(calls, "impl-again1 ")["agentType"], self.one(calls, "impl-again1 ")["model"]), ("nashi-implementer-critical", "claude-opus-5-5"))
+        self.assertEqual((self.one(calls, "fix-again1 ")["agentType"], self.one(calls, "fix-again1 ")["model"]), ("nashi-fixer-critical", "claude-opus-5-5"))
         self.assertEqual((self.one(calls, "probe-return1 ")["agentType"], self.one(calls, "probe-return1 ")["model"]), ("nashi-probe-author", "claude-opus-5-5"))
         self.assertEqual((self.one(calls, "review1-again1 ")["agentType"], self.one(calls, "review1-again1 ")["model"]), ("nashi-reviewer", "claude-fable-5-2"))
         self.assertEqual(self.one(calls, "oracle-return1 ")["agentType"], "nashi-helper-critical")

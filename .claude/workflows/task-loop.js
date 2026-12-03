@@ -8,19 +8,19 @@ export const meta = {
 const FABLE = 'claude-fable-5-2'
 const OPUS = 'claude-opus-5-5'
 const ROLES = {
-  spec: { model: FABLE, agentType: 'nashi-spec-author' },
+  spec: { model: OPUS, agentType: 'nashi-spec-author' },
   implementer: { model: OPUS, agentType: 'nashi-implementer' },
-  implementerCritical: { model: FABLE, agentType: 'nashi-implementer-critical' },
+  implementerCritical: { model: OPUS, agentType: 'nashi-implementer-critical' },
   reviewer: { model: FABLE, agentType: 'nashi-reviewer' },
   adjudicator: { model: FABLE, agentType: 'nashi-adjudicator' },
   fixer: { model: OPUS, agentType: 'nashi-fixer' },
-  fixerCritical: { model: FABLE, agentType: 'nashi-fixer-critical' },
+  fixerCritical: { model: OPUS, agentType: 'nashi-fixer-critical' },
   helper: { model: OPUS, agentType: 'nashi-helper' },
   helperCritical: { model: OPUS, agentType: 'nashi-helper-critical' },
-  ruleAmend: { model: FABLE, agentType: 'nashi-rule-amend' },
+  ruleAmend: { model: OPUS, agentType: 'nashi-rule-amend' },
 }
-// On a critical path the roles that write and judge run on Fable (PROMPT.md 4.4.1); the helper, which
-// only runs commands and relays what they print, runs on Opus there too (PROMPT_AMENDMENTS item 29).
+// Every role but review and adjudication runs on Opus, critical path or not; the -critical roles stay
+// roles of their own so that the record tells the two kinds of unit apart (PROMPT_AMENDMENTS item 34).
 const implementerFor = critical => (critical ? ROLES.implementerCritical : ROLES.implementer)
 const fixerFor = critical => (critical ? ROLES.fixerCritical : ROLES.fixer)
 const helperFor = critical => (critical ? ROLES.helperCritical : ROLES.helper)

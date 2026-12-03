@@ -5,15 +5,14 @@ export const meta = {
   phases: [{ title: 'Fuzz' }, { title: 'Minimize' }, { title: 'Group' }, { title: 'Implement' }, { title: 'Review' }, { title: 'Fix' }, { title: 'Judge' }],
 }
 
-const FABLE = 'claude-fable-5-2'
 const OPUS = 'claude-opus-5-5'
 const ROLES = {
   helper: { model: OPUS, agentType: 'nashi-helper' },
   helperCritical: { model: OPUS, agentType: 'nashi-helper-critical' },
-  spec: { model: FABLE, agentType: 'nashi-spec-author' },
+  spec: { model: OPUS, agentType: 'nashi-spec-author' },
 }
-// On a critical path the roles that write and judge run on Fable (PROMPT.md 4.4.1); the helper, which
-// only runs commands and relays what they print, runs on Opus there too (PROMPT_AMENDMENTS item 29).
+// Every role but review and adjudication runs on Opus, critical path or not; the -critical roles stay
+// roles of their own so that the record tells the two kinds of unit apart (PROMPT_AMENDMENTS item 34).
 const helperFor = critical => (critical ? ROLES.helperCritical : ROLES.helper)
 // No unit has more than one reviewer (PROMPT_AMENDMENTS item 23).
 const REVIEWERS = 1

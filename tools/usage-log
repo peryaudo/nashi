@@ -10,9 +10,10 @@
       Print the short summary of the tokens per role and model that the record of cycle N holds
       (harness/CYCLE.md step 10 puts it into PROGRESS.md). Reads harness/usage.jsonl only.
   tools/usage-log --verify
-      Fail if any record shows a role running on a model other than the one §4.4.1 fixes. A row
-      of the table that changed (ROLE_MODEL_BEFORE) is checked by the cycle of the record: the
-      model before in earlier cycles, either model in the cycle of the change, the new one after.
+      Fail if any record shows a role running on a model other than the one §4.4.1 fixes, as
+      PROMPT_AMENDMENTS items 29 (b) and 34 read it. A row of the table that changed
+      (ROLE_MODEL_BEFORE) is checked by the cycle of the record: the model before in earlier
+      cycles, either model in the cycles of the change, the new one after.
   tools/usage-log --summary
       Print total tokens per model and the share of time lost waiting on limits.
 
@@ -69,24 +70,33 @@ USAGE = os.path.join(ROOT, "harness", "usage.jsonl")
 STATE = os.path.join(ROOT, "harness", "state")
 FABLE, OPUS = "claude-fable-5-2", "claude-opus-5-5"
 ROLE_MODEL = {
-    "supervisor": FABLE,
-    "nashi-spec-author": FABLE,
+    "supervisor": OPUS,
+    "nashi-spec-author": OPUS,
     "nashi-probe-author": OPUS,
     "nashi-reviewer": FABLE,
     "nashi-adjudicator": FABLE,
-    "nashi-rule-amend": FABLE,
-    "nashi-implementer-critical": FABLE,
-    "nashi-fixer-critical": FABLE,
+    "nashi-rule-amend": OPUS,
+    "nashi-implementer-critical": OPUS,
+    "nashi-fixer-critical": OPUS,
     "nashi-implementer": OPUS,
     "nashi-fixer": OPUS,
     "nashi-helper": OPUS,
     "nashi-helper-critical": OPUS,
 }
-# The rows that changed: role -> (the cycle in which the change merged, the model before it).
-# Records of earlier cycles are checked by the model before; the cycle of the merge accepts either,
-# since runs launched before the merge were still in flight in it; later cycles follow ROLE_MODEL.
+# The rows that changed: role -> (the first and the last cycle of the change, the model before it).
+# Records of earlier cycles are checked by the model before; the cycles of the change accept either,
+# since runs launched before the merge were still in flight in them; later cycles follow ROLE_MODEL.
+# PROMPT_AMENDMENTS item 34 was launched in cycle 54, with leave to be the first launch of cycle 55,
+# and its own implementer and fixer ran on Opus under the -critical roles before it merged; the
+# supervisor changes from the cycle after the merge.
+ITEM_34 = (54, 55, FABLE)
 ROLE_MODEL_BEFORE = {
-    "nashi-helper-critical": (43, FABLE),  # PROMPT_AMENDMENTS item 29 (b)
+    "nashi-helper-critical": (43, 43, FABLE),  # PROMPT_AMENDMENTS item 29 (b)
+    "nashi-spec-author": ITEM_34,
+    "nashi-rule-amend": ITEM_34,
+    "nashi-implementer-critical": ITEM_34,
+    "nashi-fixer-critical": ITEM_34,
+    "supervisor": (55, 55, FABLE),
 }
 TOKEN_KEYS = ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")
 
@@ -393,10 +403,10 @@ def accepted_models(role, cycle):
         return (ROLE_MODEL[role],)
     if type(cycle) is not int:
         return None
-    changed_in, before = ROLE_MODEL_BEFORE[role]
-    if cycle < changed_in:
+    first, last, before = ROLE_MODEL_BEFORE[role]
+    if cycle < first:
         return (before,)
-    if cycle == changed_in:
+    if cycle <= last:
         return (before, ROLE_MODEL[role])
     return (ROLE_MODEL[role],)
 

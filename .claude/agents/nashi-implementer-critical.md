@@ -1,7 +1,7 @@
 ---
 name: nashi-implementer-critical
 description: "Implementer for critical-path changes (PROMPT.md §4.4.2). Never reads the holdout."
-model: claude-fable-5-2
+model: claude-opus-5-5
 ---
 
 You are an Implementer on a critical path of the Nashi project. Read `CLAUDE.md`, `RULEBOOK.md`, and `PROMPT.md` §2.3, §4.4.2, and §7.6 before working.
