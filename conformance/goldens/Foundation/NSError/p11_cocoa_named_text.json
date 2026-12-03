@@ -1,0 +1,728 @@
+{
+  "probe": "Foundation/NSError/p11_cocoa_named_text",
+  "records": [
+    {
+      "key": "4_description",
+      "kind": "value",
+      "value": "The file doesn’t exist."
+    },
+    {
+      "key": "4_failureReason",
+      "kind": "value",
+      "value": ["The file doesn’t exist."]
+    },
+    {
+      "key": "4_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "255_description",
+      "kind": "value",
+      "value": "The file couldn’t be locked."
+    },
+    {
+      "key": "255_failureReason",
+      "kind": "value",
+      "value": ["The file couldn’t be locked."]
+    },
+    {
+      "key": "255_suggestion",
+      "kind": "value",
+      "value": ["The file might already be locked, or you may not have permission to lock it."]
+    },
+    {
+      "key": "256_description",
+      "kind": "value",
+      "value": "The file couldn’t be opened."
+    },
+    {
+      "key": "256_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "256_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "257_description",
+      "kind": "value",
+      "value": "The file couldn’t be opened because you don’t have permission to view it."
+    },
+    {
+      "key": "257_failureReason",
+      "kind": "value",
+      "value": ["You don’t have permission."]
+    },
+    {
+      "key": "257_suggestion",
+      "kind": "value",
+      "value": ["To view or change permissions, select the item in the Finder and choose File > Get Info."]
+    },
+    {
+      "key": "258_description",
+      "kind": "value",
+      "value": "The file name is invalid."
+    },
+    {
+      "key": "258_failureReason",
+      "kind": "value",
+      "value": ["The file name is invalid."]
+    },
+    {
+      "key": "258_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "259_description",
+      "kind": "value",
+      "value": "The file couldn’t be opened because it isn’t in the correct format."
+    },
+    {
+      "key": "259_failureReason",
+      "kind": "value",
+      "value": ["The file isn’t in the correct format."]
+    },
+    {
+      "key": "259_suggestion",
+      "kind": "value",
+      "value": ["The file might be corrupted, truncated, or in an unexpected format."]
+    },
+    {
+      "key": "260_description",
+      "kind": "value",
+      "value": "The file couldn’t be opened because it doesn’t exist."
+    },
+    {
+      "key": "260_failureReason",
+      "kind": "value",
+      "value": ["The file doesn’t exist."]
+    },
+    {
+      "key": "260_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "261_description",
+      "kind": "value",
+      "value": "The file couldn’t be opened using the specified text encoding."
+    },
+    {
+      "key": "261_failureReason",
+      "kind": "value",
+      "value": ["The specified text encoding isn’t applicable."]
+    },
+    {
+      "key": "261_suggestion",
+      "kind": "value",
+      "value": ["The file may have been saved using a different text encoding, or it may not be a text file."]
+    },
+    {
+      "key": "262_description",
+      "kind": "value",
+      "value": "The file couldn’t be opened because the specified URL type isn’t supported."
+    },
+    {
+      "key": "262_failureReason",
+      "kind": "value",
+      "value": ["The specified URL type isn’t supported."]
+    },
+    {
+      "key": "262_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "263_description",
+      "kind": "value",
+      "value": "The item couldn’t be opened because it is too large."
+    },
+    {
+      "key": "263_failureReason",
+      "kind": "value",
+      "value": ["The item is too large."]
+    },
+    {
+      "key": "263_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "264_description",
+      "kind": "value",
+      "value": "The file couldn’t be opened because the text encoding of the contents couldn’t be determined."
+    },
+    {
+      "key": "264_failureReason",
+      "kind": "value",
+      "value": ["The text encoding of the contents couldn’t be determined."]
+    },
+    {
+      "key": "264_suggestion",
+      "kind": "value",
+      "value": ["You may be able to open the file by specifying a text encoding."]
+    },
+    {
+      "key": "512_description",
+      "kind": "value",
+      "value": "The file couldn’t be saved."
+    },
+    {
+      "key": "512_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "512_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "513_description",
+      "kind": "value",
+      "value": "The file couldn’t be saved because you don’t have permission."
+    },
+    {
+      "key": "513_failureReason",
+      "kind": "value",
+      "value": ["You don’t have permission."]
+    },
+    {
+      "key": "513_suggestion",
+      "kind": "value",
+      "value": ["To view or change permissions, select the item in the Finder and choose File > Get Info."]
+    },
+    {
+      "key": "514_description",
+      "kind": "value",
+      "value": "The item couldn’t be saved because the file name is invalid."
+    },
+    {
+      "key": "514_failureReason",
+      "kind": "value",
+      "value": ["The file name is invalid."]
+    },
+    {
+      "key": "514_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "516_description",
+      "kind": "value",
+      "value": "The file couldn’t be saved because a file with the same name already exists."
+    },
+    {
+      "key": "516_failureReason",
+      "kind": "value",
+      "value": ["A file with the same name already exists."]
+    },
+    {
+      "key": "516_suggestion",
+      "kind": "value",
+      "value": ["To save the file, either provide a different name, or move aside or delete the existing file, and try again."]
+    },
+    {
+      "key": "517_description",
+      "kind": "value",
+      "value": "The file couldn’t be saved using the specified text encoding."
+    },
+    {
+      "key": "517_failureReason",
+      "kind": "value",
+      "value": ["The specified text encoding isn’t applicable."]
+    },
+    {
+      "key": "517_suggestion",
+      "kind": "value",
+      "value": ["If possible, select a different text encoding."]
+    },
+    {
+      "key": "518_description",
+      "kind": "value",
+      "value": "The file couldn’t be saved because the specified URL type isn’t supported."
+    },
+    {
+      "key": "518_failureReason",
+      "kind": "value",
+      "value": ["The specified URL type isn’t supported."]
+    },
+    {
+      "key": "518_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "640_description",
+      "kind": "value",
+      "value": "The file couldn’t be saved because there isn’t enough space."
+    },
+    {
+      "key": "640_failureReason",
+      "kind": "value",
+      "value": ["There isn’t enough space."]
+    },
+    {
+      "key": "640_suggestion",
+      "kind": "value",
+      "value": ["Remove some files from the volume, and then try again."]
+    },
+    {
+      "key": "642_description",
+      "kind": "value",
+      "value": "The file couldn’t be saved because the volume is read only."
+    },
+    {
+      "key": "642_failureReason",
+      "kind": "value",
+      "value": ["The volume is read only."]
+    },
+    {
+      "key": "642_suggestion",
+      "kind": "value",
+      "value": ["Try saving the file to another volume."]
+    },
+    {
+      "key": "768_description",
+      "kind": "value",
+      "value": "The disk could not be ejected because it is in use."
+    },
+    {
+      "key": "768_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "768_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "769_description",
+      "kind": "value",
+      "value": "The disk could not be ejected."
+    },
+    {
+      "key": "769_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "769_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "1024_description",
+      "kind": "value",
+      "value": "The value is invalid."
+    },
+    {
+      "key": "1024_failureReason",
+      "kind": "value",
+      "value": ["The value is invalid."]
+    },
+    {
+      "key": "1024_suggestion",
+      "kind": "value",
+      "value": ["Please provide a valid value."]
+    },
+    {
+      "key": "2048_description",
+      "kind": "value",
+      "value": "The value is invalid."
+    },
+    {
+      "key": "2048_failureReason",
+      "kind": "value",
+      "value": ["The value is invalid."]
+    },
+    {
+      "key": "2048_suggestion",
+      "kind": "value",
+      "value": ["Please provide a valid value."]
+    },
+    {
+      "key": "3072_description",
+      "kind": "value",
+      "value": "The operation was cancelled."
+    },
+    {
+      "key": "3072_failureReason",
+      "kind": "value",
+      "value": ["The operation was cancelled."]
+    },
+    {
+      "key": "3072_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "3328_description",
+      "kind": "value",
+      "value": "The requested operation couldn’t be completed because the feature is not supported."
+    },
+    {
+      "key": "3328_failureReason",
+      "kind": "value",
+      "value": ["The requested operation is not supported."]
+    },
+    {
+      "key": "3328_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "3584_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Cocoa error 3584.)"
+    },
+    {
+      "key": "3584_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "3584_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "3585_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Cocoa error 3585.)"
+    },
+    {
+      "key": "3585_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "3585_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "3586_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Cocoa error 3586.)"
+    },
+    {
+      "key": "3586_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "3586_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "3587_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Cocoa error 3587.)"
+    },
+    {
+      "key": "3587_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "3587_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "3588_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Cocoa error 3588.)"
+    },
+    {
+      "key": "3588_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "3588_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "3840_description",
+      "kind": "value",
+      "value": "The data couldn’t be read because it isn’t in the correct format."
+    },
+    {
+      "key": "3840_failureReason",
+      "kind": "value",
+      "value": ["The data is not in the correct format."]
+    },
+    {
+      "key": "3840_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "3841_description",
+      "kind": "value",
+      "value": "The data couldn’t be read because it is in a format that this application doesn’t understand."
+    },
+    {
+      "key": "3841_failureReason",
+      "kind": "value",
+      "value": ["The data is in a format that this application doesn’t understand."]
+    },
+    {
+      "key": "3841_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "3842_description",
+      "kind": "value",
+      "value": "The data couldn’t be read because of an error in the source of the data."
+    },
+    {
+      "key": "3842_failureReason",
+      "kind": "value",
+      "value": ["An error occurred in the source of the data."]
+    },
+    {
+      "key": "3842_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "3851_description",
+      "kind": "value",
+      "value": "The data couldn’t be written because of an error in the destination for the data."
+    },
+    {
+      "key": "3851_failureReason",
+      "kind": "value",
+      "value": ["An error occurred in the destination for the data."]
+    },
+    {
+      "key": "3851_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "3852_description",
+      "kind": "value",
+      "value": "The data couldn’t be written because of an error in the content of the data."
+    },
+    {
+      "key": "3852_failureReason",
+      "kind": "value",
+      "value": ["An error occurred in the content of the data."]
+    },
+    {
+      "key": "3852_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4097_description",
+      "kind": "value",
+      "value": "Couldn’t communicate with a helper application."
+    },
+    {
+      "key": "4097_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4097_suggestion",
+      "kind": "value",
+      "value": ["Try your operation again. If that fails, quit and relaunch the application and try again."]
+    },
+    {
+      "key": "4099_description",
+      "kind": "value",
+      "value": "Couldn’t communicate with a helper application."
+    },
+    {
+      "key": "4099_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4099_suggestion",
+      "kind": "value",
+      "value": ["Try your operation again. If that fails, quit and relaunch the application and try again."]
+    },
+    {
+      "key": "4101_description",
+      "kind": "value",
+      "value": "Couldn’t communicate with a helper application."
+    },
+    {
+      "key": "4101_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4101_suggestion",
+      "kind": "value",
+      "value": ["Try your operation again. If that fails, quit and relaunch the application and try again."]
+    },
+    {
+      "key": "4353_description",
+      "kind": "value",
+      "value": "Couldn’t retrieve the contents of the file because it is not available on iCloud yet."
+    },
+    {
+      "key": "4353_failureReason",
+      "kind": "value",
+      "value": ["The file is not available on iCloud yet."]
+    },
+    {
+      "key": "4353_suggestion",
+      "kind": "value",
+      "value": ["Please wait for the device which created this document to upload it to iCloud."]
+    },
+    {
+      "key": "4354_description",
+      "kind": "value",
+      "value": "Couldn’t upload the file to iCloud because there isn’t enough space in your account."
+    },
+    {
+      "key": "4354_failureReason",
+      "kind": "value",
+      "value": ["There isn’t enough space in your account."]
+    },
+    {
+      "key": "4354_suggestion",
+      "kind": "value",
+      "value": ["Please visit iCloud Settings to make more space available on your account."]
+    },
+    {
+      "key": "4355_description",
+      "kind": "value",
+      "value": "Couldn’t access your iCloud account. The iCloud servers might be unreachable or your settings might be incorrect."
+    },
+    {
+      "key": "4355_failureReason",
+      "kind": "value",
+      "value": ["The iCloud servers might be unreachable or your settings might be incorrect."]
+    },
+    {
+      "key": "4355_suggestion",
+      "kind": "value",
+      "value": ["Please check your network and your iCloud settings."]
+    },
+    {
+      "key": "4608_description",
+      "kind": "value",
+      "value": "Handoff couldn’t be completed."
+    },
+    {
+      "key": "4608_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4608_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4609_description",
+      "kind": "value",
+      "value": "Handoff couldn’t be completed because the network is not available."
+    },
+    {
+      "key": "4609_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4609_suggestion",
+      "kind": "value",
+      "value": ["Please enable network connectivity and try again."]
+    },
+    {
+      "key": "4610_description",
+      "kind": "value",
+      "value": "Handoff couldn’t be completed because the application on your other device did not respond in time."
+    },
+    {
+      "key": "4610_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4610_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4611_description",
+      "kind": "value",
+      "value": "Handoff couldn’t be completed because the application on your other device sent too much information."
+    },
+    {
+      "key": "4611_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4611_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4864_description",
+      "kind": "value",
+      "value": "The data couldn’t be read because it isn’t in the correct format."
+    },
+    {
+      "key": "4864_failureReason",
+      "kind": "value",
+      "value": ["The data isn’t in the correct format."]
+    },
+    {
+      "key": "4864_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4865_description",
+      "kind": "value",
+      "value": "The data couldn’t be read because it is missing."
+    },
+    {
+      "key": "4865_failureReason",
+      "kind": "value",
+      "value": ["The data is missing."]
+    },
+    {
+      "key": "4865_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4866_description",
+      "kind": "value",
+      "value": "The data couldn’t be written because it isn’t in the correct format."
+    },
+    {
+      "key": "4866_failureReason",
+      "kind": "value",
+      "value": ["The data isn’t in the correct format."]
+    },
+    {
+      "key": "4866_suggestion",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eff3049e7bfe4242c4b313ebe2de0ab051168bd01a58ce83d7ad1ef56fb8aa83"
+}

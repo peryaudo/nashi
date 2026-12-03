@@ -1,0 +1,218 @@
+{
+  "probe": "Foundation/NSError/p11_cocoa_unnamed_text",
+  "records": [
+    {
+      "key": "0_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Cocoa error 0.)"
+    },
+    {
+      "key": "0_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "0_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "1_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Cocoa error 1.)"
+    },
+    {
+      "key": "1_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "1_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "3_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Cocoa error 3.)"
+    },
+    {
+      "key": "3_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "3_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "5_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Cocoa error 5.)"
+    },
+    {
+      "key": "5_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "5_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "254_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Cocoa error 254.)"
+    },
+    {
+      "key": "254_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "254_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "265_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Cocoa error 265.)"
+    },
+    {
+      "key": "265_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "265_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "515_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Cocoa error 515.)"
+    },
+    {
+      "key": "515_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "515_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "519_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Cocoa error 519.)"
+    },
+    {
+      "key": "519_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "519_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "641_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Cocoa error 641.)"
+    },
+    {
+      "key": "641_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "641_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "643_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Cocoa error 643.)"
+    },
+    {
+      "key": "643_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "643_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4098_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Cocoa error 4098.)"
+    },
+    {
+      "key": "4098_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4098_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4100_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Cocoa error 4100.)"
+    },
+    {
+      "key": "4100_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4100_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4867_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Cocoa error 4867.)"
+    },
+    {
+      "key": "4867_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4867_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "-1_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Cocoa error -1.)"
+    },
+    {
+      "key": "-1_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "-1_suggestion",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37d5b50ac51478fb67913f9f459586813c643d17e483bde13c4d23338353db8c"
+}

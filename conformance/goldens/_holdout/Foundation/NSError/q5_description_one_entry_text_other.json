@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/NSError/q5_description_one_entry_text_other",
+  "records": [
+    {
+      "key": "a_description",
+      "kind": "value",
+      "value": "Error Domain=probe.NSError.q5_description_one_entry_text_other Code=7 \"OTHERDEBUG\" UserInfo={NSDebugDescription=OTHERDEBUG}"
+    },
+    {
+      "key": "a_equals_debugDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "c_description",
+      "kind": "value",
+      "value": "Error Domain=probe.NSError.q5_description_one_entry_text_other Code=7 \"WHY-SO.\" UserInfo={NSLocalizedFailureReason=WHY-SO.}"
+    },
+    {
+      "key": "c_equals_debugDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "d_description",
+      "kind": "value",
+      "value": "Error Domain=probe.NSError.q5_description_one_entry_text_other Code=7 \"OTHERNSDESC\" UserInfo={NSDescription=OTHERNSDESC}"
+    },
+    {
+      "key": "d_equals_debugDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "f_description",
+      "kind": "value",
+      "value": "Error Domain=probe.NSError.q5_description_one_entry_text_other Code=7 \"(null)\" UserInfo={n=42}"
+    },
+    {
+      "key": "f_equals_debugDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "g_description",
+      "kind": "value",
+      "value": "Error Domain=probe.NSError.q5_description_one_entry_text_other Code=7 \"(null)\" UserInfo={s=three short words}"
+    },
+    {
+      "key": "g_equals_debugDescription",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b79827dcbb6df9c757ba18bb3978c9ec493e56896e2e3b2700b3f3c7de7335da"
+}

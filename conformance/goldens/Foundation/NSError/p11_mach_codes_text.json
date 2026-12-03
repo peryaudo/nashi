@@ -1,0 +1,983 @@
+{
+  "probe": "Foundation/NSError/p11_mach_codes_text",
+  "records": [
+    {
+      "key": "0_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 0 - (os/kern) successful)"
+    },
+    {
+      "key": "0_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "0_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "1_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 1 - (os/kern) invalid address)"
+    },
+    {
+      "key": "1_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "1_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "2_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 2 - (os/kern) protection failure)"
+    },
+    {
+      "key": "2_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "2_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "3_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3 - (os/kern) no space available)"
+    },
+    {
+      "key": "3_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "3_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 4 - (os/kern) invalid argument)"
+    },
+    {
+      "key": "4_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "5_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 5 - (os/kern) failure)"
+    },
+    {
+      "key": "5_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "5_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "6_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 6 - (os/kern) resource shortage)"
+    },
+    {
+      "key": "6_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "6_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "7_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 7 - (os/kern) not receiver)"
+    },
+    {
+      "key": "7_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "7_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "8_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 8 - (os/kern) no access)"
+    },
+    {
+      "key": "8_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "8_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "9_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 9 - (os/kern) memory failure)"
+    },
+    {
+      "key": "9_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "9_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "10_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 10 - (os/kern) memory error)"
+    },
+    {
+      "key": "10_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "10_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "11_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 11 - (os/kern) already in set)"
+    },
+    {
+      "key": "11_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "11_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "12_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 12 - (os/kern) not in set)"
+    },
+    {
+      "key": "12_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "12_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "13_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 13 - (os/kern) name exists)"
+    },
+    {
+      "key": "13_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "13_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "14_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 14 - (os/kern) aborted)"
+    },
+    {
+      "key": "14_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "14_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "15_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 15 - (os/kern) invalid name)"
+    },
+    {
+      "key": "15_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "15_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "16_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 16 - (os/kern) invalid task)"
+    },
+    {
+      "key": "16_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "16_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "17_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 17 - (os/kern) invalid right)"
+    },
+    {
+      "key": "17_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "17_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "18_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 18 - (os/kern) invalid value)"
+    },
+    {
+      "key": "18_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "18_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "19_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 19 - (os/kern) urefs overflow)"
+    },
+    {
+      "key": "19_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "19_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "20_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 20 - (os/kern) invalid capability)"
+    },
+    {
+      "key": "20_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "20_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "21_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 21 - (os/kern) right exists)"
+    },
+    {
+      "key": "21_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "21_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "22_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 22 - (os/kern) invalid host)"
+    },
+    {
+      "key": "22_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "22_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "23_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 23 - (os/kern) memory present)"
+    },
+    {
+      "key": "23_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "23_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "24_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 24 - (os/kern) memory data moved)"
+    },
+    {
+      "key": "24_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "24_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "25_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 25 - (os/kern) memory restart copy)"
+    },
+    {
+      "key": "25_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "25_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "26_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 26 - (os/kern) invalid processor set)"
+    },
+    {
+      "key": "26_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "26_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "27_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 27 - (os/kern) policy limit)"
+    },
+    {
+      "key": "27_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "27_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "28_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 28 - (os/kern) invalid policy)"
+    },
+    {
+      "key": "28_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "28_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "29_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 29 - (os/kern) invalid object)"
+    },
+    {
+      "key": "29_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "29_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "30_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 30 - (os/kern) already waiting)"
+    },
+    {
+      "key": "30_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "30_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "31_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 31 - (os/kern) default set)"
+    },
+    {
+      "key": "31_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "31_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "32_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 32 - (os/kern) exception protected)"
+    },
+    {
+      "key": "32_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "32_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "33_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 33 - (os/kern) invalid ledger)"
+    },
+    {
+      "key": "33_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "33_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "34_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 34 - (os/kern) invalid memory control)"
+    },
+    {
+      "key": "34_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "34_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "35_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 35 - (os/kern) invalid security)"
+    },
+    {
+      "key": "35_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "35_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "36_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 36 - (os/kern) not depressed)"
+    },
+    {
+      "key": "36_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "36_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "37_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 37 - (os/kern) object terminated)"
+    },
+    {
+      "key": "37_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "37_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "38_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 38 - (os/kern) lock set destroyed)"
+    },
+    {
+      "key": "38_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "38_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "39_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 39 - (os/kern) lock unstable)"
+    },
+    {
+      "key": "39_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "39_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "40_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 40 - (os/kern) lock owned by another)"
+    },
+    {
+      "key": "40_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "40_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "41_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 41 - (os/kern) lock owned by self)"
+    },
+    {
+      "key": "41_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "41_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "42_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 42 - (os/kern) semaphore destroyed)"
+    },
+    {
+      "key": "42_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "42_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "43_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 43 - (os/kern) RPC terminated)"
+    },
+    {
+      "key": "43_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "43_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "44_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 44 - (os/kern) terminate orphan)"
+    },
+    {
+      "key": "44_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "44_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "45_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 45 - (os/kern) let orphan continue)"
+    },
+    {
+      "key": "45_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "45_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "46_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 46 - (os/kern) service not supported)"
+    },
+    {
+      "key": "46_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "46_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "47_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 47 - (os/kern) remote node down)"
+    },
+    {
+      "key": "47_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "47_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "48_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 48 - (os/kern) thread not waiting)"
+    },
+    {
+      "key": "48_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "48_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "49_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49 - (os/kern) operation timed out)"
+    },
+    {
+      "key": "49_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "49_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "50_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 50 - (os/kern) code signing error)"
+    },
+    {
+      "key": "50_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "50_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "51_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 51 - (os/kern) policy is static)"
+    },
+    {
+      "key": "51_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "51_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "52_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 52 - (os/kern) insufficient input buffer size)"
+    },
+    {
+      "key": "52_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "52_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "53_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 53 - (os/kern) denied by security policy)"
+    },
+    {
+      "key": "53_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "53_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "54_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 54 - (os/kern) missing kernel collection)"
+    },
+    {
+      "key": "54_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "54_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "55_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 55 - (os/kern) invalid kernel collection)"
+    },
+    {
+      "key": "55_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "55_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "56_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 56 - (os/kern) result not found)"
+    },
+    {
+      "key": "56_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "56_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "57_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 57 - unknown error code)"
+    },
+    {
+      "key": "57_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "57_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "58_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 58 - unknown error code)"
+    },
+    {
+      "key": "58_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "58_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "59_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 59 - unknown error code)"
+    },
+    {
+      "key": "59_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "59_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "60_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 60 - unknown error code)"
+    },
+    {
+      "key": "60_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "60_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "255_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 255 - unknown error code)"
+    },
+    {
+      "key": "255_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "255_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "256_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 256 - unknown error code)"
+    },
+    {
+      "key": "256_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "256_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "-1_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -1.)"
+    },
+    {
+      "key": "-1_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "-1_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "987654321_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 987654321.)"
+    },
+    {
+      "key": "987654321_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "987654321_suggestion",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70512b56d990d2628653a2283c641e29b9565c4bb0d2c6d14c52d473694f0731"
+}
