@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a25_lone_surrogate_lengthOfBytes_utf8",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f76fdd7d9547c24706239b4de7073730add2016e21aeb1bfdec6943b975c18e"
+}

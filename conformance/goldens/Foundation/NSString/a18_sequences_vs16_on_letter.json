@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/NSString/a18_sequences_vs16_on_letter",
+  "records": [
+    {
+      "key": "sequences",
+      "kind": "value",
+      "value": [
+        [0, 2],
+        [0, 2],
+        [2, 1]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "996f2a0ab81303d3edab9926e6e6c71da6a888376e000cee18da89a1cad10d18"
+}

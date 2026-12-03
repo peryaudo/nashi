@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a7_ci_compare_dotless_i_vs_I",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fa21ff3e4f622c51d4ebd532c1dfdf468ce1a7fe45c1756f246ef5d0a19fa66"
+}

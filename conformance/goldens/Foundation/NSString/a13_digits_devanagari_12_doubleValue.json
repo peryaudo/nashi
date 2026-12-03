@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a13_digits_devanagari_12_doubleValue",
+  "records": [
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "12.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b98932e1886367dd27126b648a7067a28bf3150cb5252395f728ca1d3647a70b"
+}

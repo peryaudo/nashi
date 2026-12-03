@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a13_digits_arabic_0_y_boolValue",
+  "records": [
+    {
+      "key": "boolValue",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5bfa84eb0790516b9631eccaf2588c629d7a7ab80d356cfc92ac39c2a7aea76"
+}

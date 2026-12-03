@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a29_lowercased_sigma_space_sigma",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [963, 32, 963]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b97b0994a5d90cd44f12843b216c7ceda0b8713b5da1053f840f26890a4b6b02"
+}

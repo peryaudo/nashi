@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a19_charactersIn_empty",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [true, "NSNotFound", 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcdf75ac8971d29b8afe0b3fc077ce4dc6cbf212fa101f53c7b9a21cb2aafc52"
+}

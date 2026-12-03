@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a27_search_base_in_range_before_mark",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 3, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "841f07b6bebf9df96a0ce4646c531187fb81ad8d17368e93b36963fb1accb316"
+}

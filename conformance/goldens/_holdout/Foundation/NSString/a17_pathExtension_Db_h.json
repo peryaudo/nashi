@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a17_pathExtension_Db_h",
+  "records": [
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f16ddae6620d20fe337c18cb9540e69c0c092838fcaf168a566b53fc9dfe0822"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a15_notation_point_one_long_doubleValue",
+  "records": [
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "0.1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b40e240497c77b7937a05d0ee39786591e881205fbe2339057c4a8229d67907"
+}

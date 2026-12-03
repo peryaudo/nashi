@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a15_notation_1e_minus_2_doubleValue",
+  "records": [
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "0.01"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c5038442a11f77eb350e8efdf1f9533e3e26aba26a40178c2caed5f234abe07"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a28_replacing_precomposed_in_decomposed",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [99, 97, 102, 69, 115]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ab33003a5a0f1e545a6376caa87d0fe0073d62650b28bafb5b1a7f945be552c"
+}

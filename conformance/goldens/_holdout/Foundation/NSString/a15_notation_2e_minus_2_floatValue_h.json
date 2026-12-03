@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a15_notation_2e_minus_2_floatValue_h",
+  "records": [
+    {
+      "key": "floatValue",
+      "kind": "value",
+      "value": "0.02"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7015d365fac23307d3c2c91a6fcf05438ccde68f71c89e834cd9d7bdad2b4c91"
+}

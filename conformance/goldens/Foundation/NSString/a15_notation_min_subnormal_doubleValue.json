@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a15_notation_min_subnormal_doubleValue",
+  "records": [
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "5e-324"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22b1b356e420e44c10a2b3064f28719c341e106d2dd1c4cf99e464280b585136"
+}

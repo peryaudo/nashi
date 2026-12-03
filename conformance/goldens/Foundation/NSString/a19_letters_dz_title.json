@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a19_letters_dz_title",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e815c1894b98d41d88746e5a835d9dfc65c4907e06a1c5c0b5312251a54c1ed"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a17_pathExtension_SxSDDa",
+  "records": [
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90392efa89d84deaac0d579c0b432570463b5cb174e85ca3e7861707eaa70be8"
+}

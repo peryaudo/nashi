@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_CharacterSet_letters",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "252386b4669f6e464f015bfff597f218f80b0b4cbcc97ddd81dc352ac6f2dd69"
+}

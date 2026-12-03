@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a9_width_search_longer_match_gi_h",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [true, "NSNotFound", 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca0d1fac8a2819f2d6f52df19c0b546d6661f71d55348f2879b7203df39d5f3b"
+}

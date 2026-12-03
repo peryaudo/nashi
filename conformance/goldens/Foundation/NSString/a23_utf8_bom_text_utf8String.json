@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/a23_utf8_bom_text_utf8String",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [97]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "728b7f1ca0d293b70347796bbc4bf3d126c405a1983bb4f9005f36bc5a9d4b13"
+}

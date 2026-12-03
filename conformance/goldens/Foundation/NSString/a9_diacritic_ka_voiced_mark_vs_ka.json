@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a9_diacritic_ka_voiced_mark_vs_ka",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "143f58788e35518bf4d783ca4db36acd03399093aba12c22d98d5f8e7c2af6d7"
+}

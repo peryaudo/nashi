@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/a5_lossy_ascii_planes_mid_h",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "bytes": [63, 63, 63],
+        "nil": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55116f649c11d0955ea054e6b42ff039ab4a9af9335f581750d6d4bf558724e6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a3_macroman_canBeConverted_latin_range",
+  "records": [
+    {
+      "key": "convertible",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, true, true, true, false, true, false, true, true, true, true, true, true, false, true, true, true, true, false, false, true, true, true, true, true, false, true, true, false, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false, true, true, true, true, true, true, false, true, true, true, true, true, false, false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false, true, true, true, true, true, true, true, true, true, true, true, true, false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "009cab4e0aab1883b29224817188a1821eb7e6be84106346cd7b6ac7e23d10ca"
+}

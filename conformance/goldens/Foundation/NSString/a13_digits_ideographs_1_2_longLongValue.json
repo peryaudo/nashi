@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a13_digits_ideographs_1_2_longLongValue",
+  "records": [
+    {
+      "key": "longLongValue",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01e40284dedab8e2c5213a0c18a582d0d093f86162e8d47196ff7a3ef52d0c2a"
+}

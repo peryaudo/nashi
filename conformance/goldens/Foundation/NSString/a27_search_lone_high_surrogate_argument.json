@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/a27_search_lone_high_surrogate_argument",
+  "records": [
+    {
+      "key": "argument",
+      "kind": "value",
+      "value": [65533]
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6c07fb8dfc8806b9c20d219772ed375c3542498eb232b32ecc35d0b42eb639f"
+}

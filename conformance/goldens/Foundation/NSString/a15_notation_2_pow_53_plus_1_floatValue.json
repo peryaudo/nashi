@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a15_notation_2_pow_53_plus_1_floatValue",
+  "records": [
+    {
+      "key": "floatValue",
+      "kind": "value",
+      "value": "9.007199e+15"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "318682263016fc7c365ddaf3cdeb817f9f91d51458930525eb8741da3f76fc84"
+}

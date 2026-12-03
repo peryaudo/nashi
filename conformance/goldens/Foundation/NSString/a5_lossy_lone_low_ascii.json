@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/a5_lossy_lone_low_ascii",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "bytes": [97, 63, 98],
+        "nil": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca783dc45fcf0ac1011bf27853fe0ad0a3a6a28e36b0afa4f7e262ba54420710"
+}

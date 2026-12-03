@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a7_ci_compare_capital_sharp_s_vs_ss",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f752f645cc89e362f3bcee2bc62cbffbbadc573e10fa1f1973a5d38c29b5944"
+}

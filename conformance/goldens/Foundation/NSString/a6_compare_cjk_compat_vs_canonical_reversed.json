@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a6_compare_cjk_compat_vs_canonical_reversed",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77d7a4c97f730ef894c7f7468acb3fd7ad4b627d7a13100d77515268de00ad6c"
+}

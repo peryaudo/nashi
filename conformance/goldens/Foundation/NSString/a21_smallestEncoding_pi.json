@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a21_smallestEncoding_pi",
+  "records": [
+    {
+      "key": "smallestEncoding",
+      "kind": "value",
+      "value": 30
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "967e69ac5a157bdee5450fb4cbced900eda391b675b1402331d9904ece7f907d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a13_digits_arabic_decimal_separator_doubleValue",
+  "records": [
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "1.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ef2ec952e6ff34fb87417bd154406b8df62d5fccc68dc595b9a4c77fd3cc593"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a13_digits_one_fullwidth_2_integerValue",
+  "records": [
+    {
+      "key": "integerValue",
+      "kind": "value",
+      "value": 12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6a1e04703069d07c3ba2489458e13caeb90a4b454ccf09711bcd2bdb524b299"
+}

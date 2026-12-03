@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a15_notation_hex_float_floatValue",
+  "records": [
+    {
+      "key": "floatValue",
+      "kind": "value",
+      "value": "0.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf65cefcbef994096b85166026729d789bcd84b61d099b1590ee19be62a56c3b"
+}

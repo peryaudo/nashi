@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a10_hash_mutable_equal_300_h",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ed93d9bd753d3b1d90f39e3d342e3dac6675c2e444a62a65a728f18ce3d62fb"
+}

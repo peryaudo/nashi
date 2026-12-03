@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a22_mutable_init_string_japanese",
+  "records": [
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7257640ebb5069dfcf5af186dd0e8053e45e4c54e98d8a0f9fb7992872123319"
+}

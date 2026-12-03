@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/NSString/a18_sequences_three_regional_indicators_jpu_h",
+  "records": [
+    {
+      "key": "sequences",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [0, 4],
+        [0, 4],
+        [0, 4],
+        [4, 2],
+        [4, 2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6f08614cf866f0f8fce7ddc09379894c231e71d24fd1a726942c5497316bee7"
+}

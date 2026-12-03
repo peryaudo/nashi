@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/NSString/a18_sequences_two_joiners_between_emoji",
+  "records": [
+    {
+      "key": "sequences",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [0, 4],
+        [0, 4],
+        [0, 4],
+        [4, 2],
+        [4, 2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46c6941f70c6afe843d2ace42971d35cb40f38255970ca435160b3e20beefcaf"
+}

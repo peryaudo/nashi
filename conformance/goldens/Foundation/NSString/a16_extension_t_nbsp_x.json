@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/a16_extension_t_nbsp_x",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [97, 46, 116, 160, 120]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b85a0fdbf7128c5f4a21d0e454947b6f0ce5e354b8f697645e68b2f5abd288a4"
+}

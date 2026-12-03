@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a12_sign_minus_nbsp_5_longLongValue",
+  "records": [
+    {
+      "key": "longLongValue",
+      "kind": "value",
+      "value": -5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d31b7a0b3579e28d6fe9ede3d8c954fea6bac6d6d735ea12f90a27f2cb06ec6"
+}

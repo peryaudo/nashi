@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/a18_sequences_lone_low_then_mark",
+  "records": [
+    {
+      "key": "sequences",
+      "kind": "value",
+      "value": [
+        [0, 2],
+        [0, 2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b994685cb9363bdeaf19a71b273c847d8e230d5d624fec8daba2c5bd9d223d12"
+}

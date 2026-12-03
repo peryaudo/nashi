@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a27_search_backwards_decomposed_in_precomposed",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 3, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74adbc4dd354edfbb1489174699992de8c83fb8de105c04586a85d3d9fbdbb85"
+}

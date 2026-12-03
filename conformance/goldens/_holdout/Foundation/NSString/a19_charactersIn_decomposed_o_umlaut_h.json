@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a19_charactersIn_decomposed_o_umlaut_h",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d42276b8f96ca010aafee84b4628a8ff71ad9793cdf7be7fa4a0394ebcef48b"
+}

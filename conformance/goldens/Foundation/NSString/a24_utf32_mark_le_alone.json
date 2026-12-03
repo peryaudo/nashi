@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/a24_utf32_mark_le_alone",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": []
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f11ffa8ccb5eddcd1ff3569dd1656bc4b6644d2f15c6e4f90ba42b45a8e75c8"
+}

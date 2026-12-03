@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/e1_raw_value_init_utf32le_h",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2da70b104cdb14eda50993fe3e9bad6f56fc527547a984f9c969c51add268740"
+}

@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/a5_lossy_macroman_block_0_text_h",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "bytes": [225, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63, 63],
+        "nil": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e39c77c4150fa3af68f1f7b4f34ce7b811951f08979fdbcd4f4f8123083e040"
+}

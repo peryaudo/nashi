@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/a16_receiver_dot_a",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [46, 97, 46, 116, 120, 116]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebf04cde0439fba40f0e96ffca8a84e4cf288d69fb154b359838801c9155c9ac"
+}

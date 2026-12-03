@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a8_numeric_a007b_vs_a7a",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec7b7d2353a5129942c18c661ade565921e83e04e84421179604161d8aa1649b"
+}

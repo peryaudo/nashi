@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a19_decimalDigits_thai_2_h",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7881fb7b60008d2814449f856d65182cc935547d0ac1345322a445474447397"
+}

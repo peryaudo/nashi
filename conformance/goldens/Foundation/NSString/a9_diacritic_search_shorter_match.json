@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a9_diacritic_search_shorter_match",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a3d668b8f154af39e5246a4089c0fef0b420e11f8b715c90e9e9eb27ac74b63"
+}

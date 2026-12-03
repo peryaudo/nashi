@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a12_sign_plus_space_7_intValue_h",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f572e9e7e302d44abedef647326851011ea5b647e5602fcc57ac004debb75c3"
+}

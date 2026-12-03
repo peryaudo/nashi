@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a19_decimalDigits_5",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bed9307e0bc7c754bf48615da3459a5af741be539c829e24a671dd9cc26f4363"
+}

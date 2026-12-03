@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/a19_whitespaces_membership",
+  "records": [
+    {
+      "key": "points",
+      "kind": "value",
+      "value": [32, 160, 5760, 8192, 8193, 8194, 8195, 8196, 8197, 8198, 8199, 8200, 8201, 8202, 8239, 8287, 12288, 9, 11, 12, 28, 29, 30, 31, 133, 6158, 8232, 8233, 8203, 65279]
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false, false, false, false, false, false, false, false, false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4aa773699639ae5b8b2c01d1301356e2aeb6ed0d4048664ef467fd979dac0678"
+}

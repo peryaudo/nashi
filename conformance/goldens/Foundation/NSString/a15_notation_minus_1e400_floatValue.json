@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a15_notation_minus_1e400_floatValue",
+  "records": [
+    {
+      "key": "floatValue",
+      "kind": "value",
+      "value": "-inf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbd8d657288645afce00890a263585229f6966c31af49417417aee1485ef642c"
+}

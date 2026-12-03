@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a12_skip_integerValue_sweep_7_h",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81588dab8fd899387d957a46c1f06ceaf5009a6c6316c3cbae45d326157e53f6"
+}

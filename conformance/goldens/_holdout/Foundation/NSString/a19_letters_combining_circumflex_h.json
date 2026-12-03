@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a19_letters_combining_circumflex_h",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b420e9d48a36369a4ebe1b1187157fccd27bc4118bd5bad3c674e831ba73b515"
+}

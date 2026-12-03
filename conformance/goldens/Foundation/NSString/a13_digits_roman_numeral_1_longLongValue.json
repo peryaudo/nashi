@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a13_digits_roman_numeral_1_longLongValue",
+  "records": [
+    {
+      "key": "longLongValue",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fabb7335e6ca1bf70e720f7b316291be1770c8baedc5d830876fb80ddb3dc7a"
+}

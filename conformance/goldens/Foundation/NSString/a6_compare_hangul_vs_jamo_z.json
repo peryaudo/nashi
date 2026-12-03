@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a6_compare_hangul_vs_jamo_z",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1240198028f15cd0d45e8803a9b6dbacabb6e611d093f491da802167742b6d2"
+}

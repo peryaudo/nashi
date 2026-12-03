@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a9_width_halfwidth_ga_vs_ga",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e8cc1eb17aa87a568c69c064769dbec62eb7b8d23459be12e1d039a3b3631fb"
+}

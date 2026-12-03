@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a13_digits_ideographs_1_2_intValue",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b14a8819c396aa21336b8d2e4f95c70c6b0c4b2013393f66751bc60ed2f473ec"
+}

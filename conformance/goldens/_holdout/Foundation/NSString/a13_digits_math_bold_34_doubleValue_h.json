@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a13_digits_math_bold_34_doubleValue_h",
+  "records": [
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "0.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1527642420dfd803716a147f2a69759ebe426102f3bb71947a16652cffe5eb75"
+}

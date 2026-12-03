@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a16_pathExtension_ascii_sweep_b_h",
+  "records": [
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": ["", "q!z", "q\"z", "q#z", "q$z", "q%z", "q&z", "q'z", "q(z", "q)z", "q*z", "q+z", "q,z", "q-z", "z", "", "q0z", "q1z", "q2z", "q3z", "q4z", "q5z", "q6z", "q7z", "q8z", "q9z", "q:z", "q;z", "q<z", "q=z", "q>z", "q?z", "q@z", "qAz", "qBz", "qCz", "qDz", "qEz", "qFz", "qGz", "qHz", "qIz", "qJz", "qKz", "qLz", "qMz", "qNz", "qOz", "qPz", "qQz", "qRz", "qSz", "qTz", "qUz", "qVz", "qWz", "qXz", "qYz", "qZz", "q[z", "q\\z", "q]z", "q^z", "q_z", "q`z", "qaz", "qbz", "qcz", "qdz", "qez", "qfz", "qgz", "qhz", "qiz", "qjz", "qkz", "qlz", "qmz", "qnz", "qoz", "qpz", "qqz", "qrz", "qsz", "qtz", "quz", "qvz", "qwz", "qxz", "qyz", "qzz", "q{z", "q|z", "q}z", "q~z"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb11983d125e5904ee8a09abbdf8c8badfb0db8288ef299445d14d21ea8aec64"
+}

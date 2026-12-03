@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a29_lowercased_I",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [105]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "933364de18f7b42a1c434142d57d7f0ebf8ecef2cafec127b2bf7f64e9104074"
+}

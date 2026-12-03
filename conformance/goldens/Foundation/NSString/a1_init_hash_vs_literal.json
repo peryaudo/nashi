@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a1_init_hash_vs_literal",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "010afd56bdb0cb9aa3fa1a8636cbefac3d68ea52116dfd91ffae72931e5081f8"
+}

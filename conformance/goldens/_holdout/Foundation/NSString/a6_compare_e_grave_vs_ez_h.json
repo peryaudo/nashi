@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a6_compare_e_grave_vs_ez_h",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f95a3c66465a0f70e08c9e9f9f8ff97fb3fb2b68712cb65d24604c44a53c0ef0"
+}

@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/a25_lone_surrogate_data_utf16be",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "bytes": [0, 97, 216, 0, 0, 98],
+        "nil": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68177f2a8c9fd5cf50840aa73e112e9fd87d92dff6bec06634c2765155da4594"
+}

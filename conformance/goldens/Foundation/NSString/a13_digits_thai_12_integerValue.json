@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a13_digits_thai_12_integerValue",
+  "records": [
+    {
+      "key": "integerValue",
+      "kind": "value",
+      "value": 12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78f895467d026e20c2db5f0df54848743210a074fd04dc60aeee2b9c6759eb11"
+}

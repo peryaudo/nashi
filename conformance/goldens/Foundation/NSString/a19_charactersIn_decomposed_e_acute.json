@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a19_charactersIn_decomposed_e_acute",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "789572021a3d1a3eae8f52b7357125c2cea8ea4d61d03e5f98f7bf77cf8315db"
+}

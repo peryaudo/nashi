@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a19_decimalDigits_fullwidth_5",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bcddb081b909f58572cc958c36fdcfcee6d18056ac51c1fd8ec1e4465ab52a1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a13_digits_roman_numeral_1_doubleValue",
+  "records": [
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "0.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45e16f91e470b02377a3f228b7e763bc228744d10b13b25c15f0781cd495e949"
+}

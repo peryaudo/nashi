@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a21_smallestEncoding_thorn_h",
+  "records": [
+    {
+      "key": "smallestEncoding",
+      "kind": "value",
+      "value": 10
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c714f4af9f562adff06521e5ad4ab6ea6d4d9d2ffa700ca69ca16f49c5db9c4"
+}

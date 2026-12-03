@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a7_ci_search_ss_for_sharp_s_anchored",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "533bb1b8eb3145206fca1b8faa910bbf9a391343f2863bfb028a52d02cfc35a4"
+}

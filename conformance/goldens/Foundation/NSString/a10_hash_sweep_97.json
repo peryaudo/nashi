@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a10_hash_sweep_97",
+  "records": [
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "143f6b8ffb5d289897dfedc423639759cd3a5cb6ab9215cd49024959048f6bb9"
+}

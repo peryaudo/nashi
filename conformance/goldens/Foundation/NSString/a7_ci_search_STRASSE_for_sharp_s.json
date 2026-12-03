@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a7_ci_search_STRASSE_for_sharp_s",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 4, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9f1119123fb8b2fa1768081e3707b57b6a5d5be51597ad810411786996113db"
+}

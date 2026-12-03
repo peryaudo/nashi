@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a9_width_ideographic_space_vs_space",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a49b7ca8a6363bc0e1df994660988732eb09d2dfc6ce761093e2e593bc8675a"
+}

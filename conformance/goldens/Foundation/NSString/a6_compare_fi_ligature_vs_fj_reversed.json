@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a6_compare_fi_ligature_vs_fj_reversed",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4e076fbce6a9b5ede38c9101d982a2b4a5888873324b7486d0c2492747d1066"
+}

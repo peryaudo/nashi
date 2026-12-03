@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a11_capitalized_a_U200B_b",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [65, 8203, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08b0bac3498cff50928d523ce76ca7e2a57b91aaf0eec26e11f01cbc1f13b762"
+}

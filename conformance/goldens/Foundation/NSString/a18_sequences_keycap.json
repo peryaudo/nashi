@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/NSString/a18_sequences_keycap",
+  "records": [
+    {
+      "key": "sequences",
+      "kind": "value",
+      "value": [
+        [0, 3],
+        [0, 3],
+        [0, 3]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9a40fc1b90dc425af8373775102cbfe0179d602ffb3d5a60552e4811e60b707"
+}

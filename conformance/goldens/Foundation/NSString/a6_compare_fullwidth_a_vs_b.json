@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a6_compare_fullwidth_a_vs_b",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e254b5510ea3f9dad6bce8d6f9fee81276ba0c46ae2ea7683ddb191c5d9bb85"
+}

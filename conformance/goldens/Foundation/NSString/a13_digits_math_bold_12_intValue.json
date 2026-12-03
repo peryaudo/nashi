@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a13_digits_math_bold_12_intValue",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0c59ab46d7d5be4d78fe5ce4ea53964ada9aa90859fa5f15a5f2ed8e9ba289b"
+}

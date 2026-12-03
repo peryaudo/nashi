@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a13_digits_ideographs_1_2_doubleValue",
+  "records": [
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "0.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4fc4f861a20539cb805533fc8b3399321567b70dc06cb2b55f44f5bf734da24"
+}

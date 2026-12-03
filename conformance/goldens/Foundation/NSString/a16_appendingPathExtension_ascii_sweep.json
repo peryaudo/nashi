@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a16_appendingPathExtension_ascii_sweep",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": [true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d828425ebfe9d34060b600d138f147f88026ae46a0ed4d91366b701244cc435a"
+}

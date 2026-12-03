@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a11_capitalized_fi_ligature_x",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [70, 105, 120]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f1de4ec94c4318bcf1b316d5dd2bb5ceb93616b3a50ba1eb63a96de95a77d10"
+}

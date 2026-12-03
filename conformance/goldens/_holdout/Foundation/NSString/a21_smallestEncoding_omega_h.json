@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a21_smallestEncoding_omega_h",
+  "records": [
+    {
+      "key": "smallestEncoding",
+      "kind": "value",
+      "value": 30
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4b9dc49622835ca3bfb247753f3f78c1d6068e7119669f738f4b0b35364d563"
+}

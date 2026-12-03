@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/a16_extension_emoji",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [97, 46, 55357, 56832]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "947b78aa3ed8769af62d58c1884f51e9f6d6e5893d0fecb7dfd1713bd79930de"
+}

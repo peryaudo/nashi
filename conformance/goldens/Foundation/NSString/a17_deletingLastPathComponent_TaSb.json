@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a17_deletingLastPathComponent_TaSb",
+  "records": [
+    {
+      "key": "deletingLastPathComponent",
+      "kind": "value",
+      "value": "~a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01e2e28e938dcff1ab924db4bc64d9aecb8629c9e7e7445c7811d535694aff77"
+}

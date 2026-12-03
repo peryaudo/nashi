@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a13_digits_superscript_2_doubleValue",
+  "records": [
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "0.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a94e8517d62b847228354cc7f465cde9b29d5d35b323e8b413d0af064b278934"
+}

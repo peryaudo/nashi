@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/a24_utf32le_value_dfff_h",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1427e1d2b5670a545dc4df48ba6b10c9408c94896cbe1be43799ba835a325f96"
+}

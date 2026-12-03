@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a9_diacritic_ae_vs_ae",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "450869326fef7e5313633636ea062995a9454649f4e483487d6f5d1c1107478f"
+}

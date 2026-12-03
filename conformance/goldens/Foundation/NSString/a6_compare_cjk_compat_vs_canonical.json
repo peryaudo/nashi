@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a6_compare_cjk_compat_vs_canonical",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec244b49a7ec74f988de47349a8adf38f4747099627c4b0d7dac52a2dfa00001"
+}

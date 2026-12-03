@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a15_float_above_max_floatValue",
+  "records": [
+    {
+      "key": "floatValue",
+      "kind": "value",
+      "value": "inf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30bf082a30b9013049a83eac28e7a77c80067cea4535d88d3d6c4d9e5ad92f83"
+}

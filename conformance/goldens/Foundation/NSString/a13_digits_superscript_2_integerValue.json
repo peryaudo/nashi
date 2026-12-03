@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a13_digits_superscript_2_integerValue",
+  "records": [
+    {
+      "key": "integerValue",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6c66444beb9796eb65e0c0c7b79a24f54990b657093ed0967b14ce944584e7e"
+}

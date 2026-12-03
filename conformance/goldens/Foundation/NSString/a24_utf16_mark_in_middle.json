@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/a24_utf16_mark_in_middle",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [97, 65279, 98]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41d10c1c7dd61489a9dc5b21871c435a7d873af861be7d59e9c41e4f3709a9be"
+}

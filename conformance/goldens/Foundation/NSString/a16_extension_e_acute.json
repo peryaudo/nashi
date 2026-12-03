@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/a16_extension_e_acute",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [97, 46, 233]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90799808f134de68db285706f35c71040f1ff0f6cd4a0e280f90c7a67dd89c4d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a19_letters_5",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [true, "NSNotFound", 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09323d55bfcc0e5ffa115a105d1a549be00b2a788d353a0b0e9724a328d54781"
+}

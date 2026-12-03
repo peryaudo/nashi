@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/a12_skip_boolValue_sweep",
+  "records": [
+    {
+      "key": "points",
+      "kind": "value",
+      "value": [32, 160, 5760, 8192, 8193, 8194, 8195, 8196, 8197, 8198, 8199, 8200, 8201, 8202, 8239, 8287, 12288, 9, 11, 12, 28, 29, 30, 31, 133, 6158, 8232, 8233, 8203, 65279]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, false, false, false, false, false, false, false, false, false, false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0aad010bedc9f58f19f7ab71efd5a4885a5e732c3105b7d7d8113ed9abc26495"
+}

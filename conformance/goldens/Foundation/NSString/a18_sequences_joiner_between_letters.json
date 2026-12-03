@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/NSString/a18_sequences_joiner_between_letters",
+  "records": [
+    {
+      "key": "sequences",
+      "kind": "value",
+      "value": [
+        [0, 3],
+        [0, 3],
+        [2, 1]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a3400ba263b6667110acb2c6c8a83062039f654b605855e8dee074a840aa4f3"
+}

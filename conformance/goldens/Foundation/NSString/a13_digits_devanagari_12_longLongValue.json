@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a13_digits_devanagari_12_longLongValue",
+  "records": [
+    {
+      "key": "longLongValue",
+      "kind": "value",
+      "value": 12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "242cd9796578870c92613b713f644855316092e51adc1c242c83f25d28968403"
+}

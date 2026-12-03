@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a14_bool_y1",
+  "records": [
+    {
+      "key": "boolValue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fc0076c3c16a1ca26e8b4419f8b10e96352b661dba7e7629a5fc8a8426760b5"
+}

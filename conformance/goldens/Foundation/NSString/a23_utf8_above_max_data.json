@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/a23_utf8_above_max_data",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cec49b860ca8995bee57116dc785446e2e0c4e1f56793988238d1d1712811ccb"
+}

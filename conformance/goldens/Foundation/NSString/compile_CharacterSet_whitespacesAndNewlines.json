@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_CharacterSet_whitespacesAndNewlines",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0be4942ca9bb805db081de9c16cc5008743d50c63e286b285ce779dfe17a35b2"
+}
