@@ -213,7 +213,8 @@ here (D1 to D6, D60) and is probed in this area like that of the 148. The types
   `paragraphRange(for:)` and the two `get...Start` members, and the percent-encoding members:
   `Foundation/String` describes their behavior through the `String` members that forward to
   them; their `NSString` declarations are left for a later run of this area.
-- The option `regularExpression` of [CO]: the area of regular expressions.
+- The option `regularExpression` of [CO]: the area of regular expressions. Every member of
+  this area that is given it is unimplemented and says so, naming the option.
 - Files and URLs (`init(contentsOfFile:...)`, `init(contentsOf:...)`, `write(...)`), the
   path members that read the file system or the user's home directory (`expandingTildeInPath`,
   `abbreviatingWithTildeInPath`, `standardizingPath`, `resolvingSymlinksInPath`,
@@ -256,7 +257,11 @@ without a selector is not reachable from Objective-C and a subclass cannot overr
   `initWithCharacters:length:`), the conformance to `NSCopying`, `hash` (A10), `isEqual(_:)`
   and `description`. The class holds short text itself: one to seven ASCII code units, eight
   or nine of a set of 64 ASCII characters, ten or eleven of a set of 32 (A22, O-S). Its
-  `init(string:)` drops a U+FEFF from the start of a bridged `String` (O-S).
+  `init(string:)` drops a U+FEFF from the start of a bridged `String` (O-S): of the object the
+  standard library makes of one, which it tells by the class that library derives from
+  `NSString` (`__SwiftNativeNSStringBase`, `stdlib/public/core/StringBridge.swift` and
+  `stdlib/public/stubs/SwiftNativeNSXXXBase.mm.gyb` of swiftlang/swift), and of no other
+  string, an application's own subclass among them.
 - `Sources/Foundation/String/include/Foundation/NSMutableString.h` and `NSMutableString.m`: the
   class `NSMutableString` with `init` and `initWithCapacity:` as designated initializers and
   the selectors `appendString:`, `insertString:atIndex:`, `deleteCharactersInRange:`,
@@ -269,8 +274,8 @@ without a selector is not reachable from Objective-C and a subclass cannot overr
   that take or return a Swift type; `NSMutableString.replaceOccurrences(of:with:options:range:)`;
   `String.init(_:)`; and the representation of a string object inside `AnyHashable` (D72).
   The work of the members is in the files beside it: `StringEncodings.swift` with
-  `StringEncodingTables.swift` (the bytes of Mac OS Roman from L7 and A2, the lossy ASCII
-  spellings from A3), `StringComparison.swift` with `StringWidthTable.swift`,
+  `StringEncodingTables.swift` (the bytes of Mac OS Roman from A3, the lossy ASCII
+  spellings from A5), `StringComparison.swift` with `StringWidthTable.swift`,
   `StringClusters.swift`, `StringCase.swift` with `StringCaseTables.swift` (the characters
   that are passed over and the cased letters, from A11 and A29), `StringNumbers.swift`,
   `StringPaths.swift`.
@@ -1627,10 +1632,11 @@ the item names unless stated.
   unit above U+007F gives `nil`. A3: the 128 bytes above 0x7F of Mac OS Roman give the units
   held in `StringEncodingTables.swift`; writing is the inverse, and U+2126 is also written as
   0xBD. A4: ISO Latin 1 is the identity below U+0100 in both directions and `nil` above. A5:
-  lossy ASCII writes the spellings held in `StringEncodingTables.swift` for 601 characters of
-  the basic plane (some of them empty, U+FEFF among those), `?` for every other unit and one
+  lossy ASCII writes the spellings held in `StringEncodingTables.swift` for 600 characters of
+  the basic plane (some of them empty), `?` for every other unit and one
   `?` for a surrogate pair; lossy ISO Latin 1 and Mac OS Roman write `?` for each code unit
-  they cannot write, so two for a pair, and nothing for U+FEFF. A6 to A9, A27 and A28: every
+  they cannot write, so two for a pair. U+FEFF is the one point of the range without an
+  answer: the sweeps made it with `init(string:)`, which had dropped it (O-S, N26). A6 to A9, A27 and A28: every
   recorded comparison, search and replacement is the answer of the algorithm of `CFString.c`
   (`CFStringCompareWithOptionsAndLocale`, `CFStringFindWithOptionsAndLocale`) with the
   standard library's decompositions, case foldings and combining classes; of A6, rule (a).
@@ -1696,8 +1702,11 @@ the item names unless stated.
     answers as one behavior: `init(string:)`, sent to the class itself with a bridged
     `String`, drops a U+FEFF that begins the text, and the empty text that is left of the mark
     alone is an object of the short class. With the mark dropped the text of the second case
-    is U+03A3 alone, which is not final (A29). No golden holds the length or the code units of
-    such an object: N26. The earlier readings of U+FEFF first in a `String` (A5: nothing
+    is U+03A3 alone, which is not final (A29). By `StringBridge.swift` a `String` that is not
+    ASCII reaches Objective-C as an object of the standard library's own class at every
+    length, so the reading holds for every length and for that class alone; the copy of any
+    other string and `init(string:)` of it keep the mark. No golden holds the length or the
+    code units of such an object: N26. The earlier readings of U+FEFF first in a `String` (A5: nothing
     written for it in a lossy conversion; A12: skipped by the numeric members) are answered by
     the same behavior and do not show what those members do with the character: the whole
     sweeps of A12 show that the numeric members do not skip it, and A5 is open under N26.
@@ -1850,7 +1859,23 @@ R62).
   string `init(bytes:length:encoding:)` makes of the three bytes of the mark. Every
   earlier reading of U+FEFF had it first in such a `String`. The sweeps of A12 and A19, made
   with `init(characters:length:)`, have since settled two of them: the numeric members do not
-  skip U+FEFF and neither whitespace set holds it. The third is open and Nashi keeps what it
-  did: a lossy conversion to ASCII, ISO Latin 1 or Mac OS Roman writes nothing for U+FEFF
-  (A5). Inputs that settle it: the members of A5 on `"a\u{FEFF}"` and on U+FEFF alone made
-  with `init(characters:length:)`.
+  skip U+FEFF and neither whitespace set holds it. The third is open: no golden shows what a
+  lossy conversion to ASCII, ISO Latin 1 or Mac OS Roman writes for U+FEFF (A5), and Nashi
+  writes `?` as for every other unit the encoding lacks. Inputs that settle it: the members
+  of A5 on `"a\u{FEFF}"` and on U+FEFF alone made with `init(characters:length:)`.
+- N27. The value of `hash`. Every probe records an equality of two hashes (D23). Nashi
+  computes the value as `__CFStrHashCharacters` of `CFString.c` at the pinned release writes
+  it: each group of four code units is joined in unsigned 32-bit arithmetic before it is
+  added to the word-sized result. Inputs that settle whether the simulator's value is that
+  one: `hash` of ASCII text, of text whose group of four overflows 32 bits (four CJK
+  characters) and of text with a unit from U+00FD upward first in a group, below and above
+  96 units.
+- N28. Case mappings, case folding, decompositions and the sets `letters` and `decimalDigits`
+  for the scalars by which the recorded case sets (O-S) are newer than the standard library's
+  data: U+1C89 and U+1C8A, U+A7CB to U+A7CD, U+A7DA to U+A7DC, U+10D50 to U+10D65, U+10D70
+  to U+10D85. The tables of A11 and A29 hold them as cased letters; the mappings and the two
+  character sets are the standard library's, for which they are unassigned, so Nashi leaves
+  their case unchanged and counts them in neither set. No golden records a mapping or a
+  membership for them. Inputs: `lowercased`, `uppercased` and `capitalized` of each of those
+  scalars, and `rangeOfCharacter(from:)` with `.letters` and
+  `.decimalDigits` over the scalars the standard library leaves unassigned.

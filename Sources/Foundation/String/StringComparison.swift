@@ -13,6 +13,7 @@
 // Library Exception; the record is in THIRD_PARTY_NOTICES.md.
 
 @_spi(_Unicode) import Swift
+internal import NashiRuntime
 
 /// Code units read by index; an index outside the text reads as zero.
 struct StringUnits {
@@ -88,7 +89,12 @@ struct ComparisonFlags {
     var backwards = false
     var anchored = false
 
+    /// `regularExpression` belongs to the area of regular expressions
+    /// (https://developer.apple.com/documentation/foundation/nsstring/compareoptions/regularexpression).
     init(_ options: String.CompareOptions) {
+        if options.contains(.regularExpression) {
+            nashiUnimplemented("NSString.CompareOptions.regularExpression")
+        }
         caseInsensitive = options.contains(.caseInsensitive)
         nonliteral = !options.contains(.literal)
         diacriticInsensitive = options.contains(.diacriticInsensitive)

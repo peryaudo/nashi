@@ -66,6 +66,10 @@ if CommandLine.arguments.count > 1 {
     case "mutable-delete": NSMutableString(string: "abc").deleteCharacters(in: NSRange(location: 2, length: 2))
     case "mutable-replace": NSMutableString(string: "abc").replaceCharacters(in: NSRange(location: 4, length: 0), with: "x")
     case "mutable-occurrences": _ = NSMutableString(string: "abc").replaceOccurrences(of: "a", with: "b", options: [], range: NSRange(location: 0, length: 4))
+    case "regex-find": _ = long.range(of: "a.s", options: .regularExpression)
+    case "regex-replace": _ = long.replacingOccurrences(of: "[a-c]", with: "x", options: .regularExpression, range: NSRange(location: 0, length: 3))
+    case "regex-compare": _ = long.compare("a", options: .regularExpression)
+    case "regex-mutable": _ = NSMutableString(string: "abc").replaceOccurrences(of: "a.c", with: "x", options: [.regularExpression, .caseInsensitive], range: NSRange(location: 0, length: 3))
     case "encoding-data": _ = long.data(using: 12345)
     case "encoding-init": _ = NSString(data: Data([0x61]), encoding: 2)
     case "encoding-length": _ = long.lengthOfBytes(using: 0)
@@ -235,11 +239,15 @@ for (number, content) in blocks.enumerated() {
     }
     for encoding in [NSISOLatin1StringEncoding, NSMacOSRomanStringEncoding] {
         let lossy = text.data(using: encoding, allowLossyConversion: true)
-        check(lossy?.count == content.filter { $0 != 0xFEFF }.count, "lossy length of block \(number) in \(encoding)")
+        check(lossy?.count == content.count, "lossy length of block \(number) in \(encoding)")
         let strict = text.data(using: encoding)
         check((strict != nil) == text.canBeConverted(to: encoding) && (strict == nil) == (text.lengthOfBytes(using: encoding) == 0), "strict block \(number) in \(encoding)")
     }
 }
+// What a lossy conversion writes for U+FEFF is not observed (N26): it is written as every
+// other unit the encoding lacks.
+check([NSASCIIStringEncoding, NSISOLatin1StringEncoding, NSMacOSRomanStringEncoding].allSatisfy { ns([0x61, 0xFEFF]).data(using: $0, allowLossyConversion: true).map { [UInt8]($0) } == [0x61, 0x3F] },
+      "U+FEFF in a lossy conversion")
 let bytes = (0...255).map { UInt8($0) }
 for encoding in [NSASCIIStringEncoding, NSISOLatin1StringEncoding, NSMacOSRomanStringEncoding] {
     guard let text = NSString(data: Data(bytes), encoding: encoding) else {

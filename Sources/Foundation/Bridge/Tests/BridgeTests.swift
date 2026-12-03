@@ -21,7 +21,7 @@ final class BridgeTests: XCTestCase {
     /// and without automatic reference counting, and the format initializers of String (the
     /// last nine checks).
     func testStringsAndArraysCrossInBothDirections() throws {
-        try expectChecks(150, of: try FrameworkBuild.made().program("Bridge", in: bridgePrograms))
+        try expectChecks(154, of: try FrameworkBuild.made().program("Bridge", in: bridgePrograms))
     }
 
     /// Where the documentation states an exception, and where the implementation covers only

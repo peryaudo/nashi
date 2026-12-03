@@ -14,6 +14,7 @@
 #import <Foundation/NSString.h>
 #import "../Root/NashiUnimplemented.h"
 #import "../String/StringStorage.h"
+#include <objc/runtime.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
@@ -161,10 +162,13 @@ NSString *_NashiShortStringCreate(const unichar *characters, NSUInteger length) 
 }
 
 // https://developer.apple.com/documentation/foundation/nsstring/init(string:)-210xa
-// The class itself reads a string that is none of Foundation's own objects, which is what a
-// bridged String is, as the initializers that take UTF-8 read their bytes: a U+FEFF that begins
-// the text is dropped, and what is left of a text that was the mark alone is an empty instance
-// of the short class (docs/spec/Foundation/NSString.md, O-S).
+// The class itself reads the object the standard library makes of a String as the initializers
+// that take UTF-8 read their bytes: a U+FEFF that begins the text is dropped, and what is left
+// of a text that was the mark alone is an empty instance of the short class
+// (docs/spec/Foundation/NSString.md, O-S). Those objects are the instances of the class the
+// library derives from NSString under this name (stdlib/public/core/StringBridge.swift and
+// stdlib/public/stubs/SwiftNativeNSXXXBase.mm.gyb of swiftlang/swift); every other string,
+// an application's own subclass among them, is taken code unit by code unit.
 - (instancetype)initWithString:(NSString *)aString {
     NSUInteger length = [aString length];
     unichar *characters = NULL;
@@ -174,8 +178,9 @@ NSString *_NashiShortStringCreate(const unichar *characters, NSUInteger length) 
         }
         [aString getCharacters:characters range:(NSRange){0, length}];
     }
-    BOOL foreign = ![aString isKindOfClass:[_NashiUTF16String class]] && ![aString isKindOfClass:[NSMutableString class]];
-    if (length > 0 && characters[0] == 0xFEFF && foreign && [self isMemberOfClass:[_NashiUTF16String class]]) {
+    Class bridged = objc_lookUpClass("__SwiftNativeNSStringBase");
+    BOOL ofString = bridged != Nil && [aString isKindOfClass:bridged];
+    if (length > 0 && characters[0] == 0xFEFF && ofString && [self isMemberOfClass:[_NashiUTF16String class]]) {
         [self release];
         self = (id)(length == 1 ? _NashiShortStringCreate(NULL, 0) : _NashiStringCreate(characters + 1, length - 1));
     } else {
