@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// Two members of the string types that the probes of other areas are written with, ahead of
+// Three members of the string types that the probes of other areas are written with, ahead of
 // the areas Foundation/NSString and Foundation/String, which own them:
-// https://developer.apple.com/documentation/foundation/nsstring/init(stringliteral:) and
-// https://developer.apple.com/documentation/swift/stringprotocol/replacingoccurrences(of:with:options:range:).
+// https://developer.apple.com/documentation/foundation/nsstring/init(stringliteral:),
+// https://developer.apple.com/documentation/swift/stringprotocol/replacingoccurrences(of:with:options:range:), and
+// https://developer.apple.com/documentation/swift/stringprotocol/range(of:options:range:locale:).
 
 import FoundationEssentials
 internal import NashiRuntime
@@ -38,5 +39,33 @@ extension StringProtocol {
             }
         }
         return result + self[range.upperBound...]
+    }
+
+    /// The first occurrence of `aString` inside the range, or nil. A character matches a
+    /// character as `==` of Character says; an empty string occurs nowhere. A search with
+    /// options or with a locale is not implemented.
+    public func range<T>(of aString: T, options mask: String.CompareOptions = [], range searchRange: Range<Self.Index>? = nil,
+                         locale: Locale? = nil) -> Range<Self.Index>? where T: StringProtocol {
+        guard mask.isEmpty, locale == nil else {
+            nashiUnimplemented("StringProtocol.range(of:options:range:locale:)")
+        }
+        let range = searchRange ?? startIndex..<endIndex
+        guard !aString.isEmpty else {
+            return nil
+        }
+        var start = range.lowerBound
+        while start < range.upperBound {
+            var end = start
+            var wanted = aString.startIndex
+            while wanted < aString.endIndex, end < range.upperBound, self[end] == aString[wanted] {
+                formIndex(after: &end)
+                aString.formIndex(after: &wanted)
+            }
+            if wanted == aString.endIndex {
+                return start..<end
+            }
+            formIndex(after: &start)
+        }
+        return nil
     }
 }

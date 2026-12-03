@@ -43,9 +43,9 @@ over the sample or by a trap; (h) reads each field whole where a whole field can
 that what is answered is a table of what was recorded. And Q5 goes back to recording the whole
 `description` of its error with two entries, as the oracle first recorded it, with the facts
 that no order decides in a record of their own: whether a text differs between runs is for the
-oracle's repeated runs to show, and this memo no longer infers it. The oracle has not answered
-(h) yet: until it has, N16 says how its goldens are to be read, and nothing under "Observed"
-speaks of them.
+oracle's repeated runs to show, and this memo no longer infers it. The oracle answered (h) and
+recorded the text of Q5 again in cycle 54; the answers are under "Observed" (P11 (h), Q5), and
+what they leave open is under "Not probed" (N16, N18).
 
 The reference pages say little. For `NSError` they give: the initializer, that each localized
 member is the value of one key of `userInfo`, that `localizedDescription` falls back to a string
@@ -220,12 +220,17 @@ documentation page were added for the last point below.
   (`_convertErrorToNSError`, `_convertNSErrorToError`, [Ovl]); and the function the runtime
   looks up in `Foundation` by name for the default `userInfo` of a bridged error
   (`_getErrorDefaultUserInfo`, [Ovl], [RT]), which is where the registration of D33 happens.
-- **Members of other areas.** The public probes of this area are written with three members
+- **Members of other areas.** The public probes of this area are written with four members
   that `Foundation/NSString` and `Foundation/String` own, and the target had none of them:
-  `NSString.init(string:)`, `NSString.init(stringLiteral:)`, and
-  `StringProtocol.replacingOccurrences(of:with:options:range:)`. They are implemented in
-  `Sources/Foundation/Bridge/` as far as these probes use them (the last one without options;
-  with options it is unimplemented), and those areas judge and complete them.
+  `NSString.init(string:)`, `NSString.init(stringLiteral:)`,
+  `StringProtocol.replacingOccurrences(of:with:options:range:)`, and
+  `StringProtocol.range(of:options:range:locale:)` (the probes of P11 (h) find with it where
+  a description holds the code). They are implemented in `Sources/Foundation/Bridge/` as far
+  as these probes use them (the last two without options, the last one without a locale;
+  with either it is unimplemented), and those areas judge and complete them. What the
+  probes of this area do not show of `range(of:)` is of the implementation's own choosing
+  and unobserved: the first occurrence is returned, characters match as `==` of `Character`
+  says, and an empty string occurs nowhere; the probes of `Foundation/String` settle it.
 
 ### Decisions taken from the pages
 
@@ -1118,7 +1123,7 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 
 ## Observed
 
-Source: the oracle's runs of this area in cycles 44, 45, 52, and 53 (iOS 26.2 simulator), as the goldens
+Source: the oracle's runs of this area in cycles 44, 45, 52, 53, and 54 (iOS 26.2 simulator), as the goldens
 of the area's public probes under `conformance/goldens/Foundation/NSError/` hold them. Each line
 names the item whose inputs were recorded; the inputs are those the item states. A text in
 quotation marks is the recorded value; the apostrophe in the default texts is U+2019. The texts
@@ -1271,6 +1276,36 @@ are those of the language the oracle's process ran in (N4).
     subsystems, though by their fields they are numbers of the subsystems 0 and 1 of the
     system 0; every other code of the three ranges above zero has the text that says the code
     is unknown, as 16383 has in those two subsystems.
+  - (h) (cycle 54). No code of these lists has a failure reason or a suggestion, and every
+    description starts with `P` and the code, so every code has a rest. No golden of (h)
+    differs from one of (d), (e), or (g) for a code that both hold.
+  - (h1) Mach, every subsystem of the eight systems with a text (the sixteen
+    `p11_mach_h1_s<NN>_<half>` probes, `_text` and `_facts`). The systems read are 0, 1, 2,
+    3, 4, 7, 55, and 56. Each has one other rest, the text of an unknown subsystem that
+    names the system as (g2) gives the names. The subsystems of the class `1` are 0 to 3 of
+    the system 0; 0 of 1; 0 to 15 of 2; 0 to 2 of 3 and of 4; 0 and 1 of 7; 0 to 2 of 55;
+    and 0 to 9, 4094, and 4095 of 56. Every other subsystem of the eight is of the class
+    `2`, and none is of the class `0`. So the subsystems 17 to 4093 of the system 56 are as
+    its subsystem 16 is, and its subsystem 4094 is as its last. The subsystems in which a
+    number from 0 to 3 does not have the text of its pair are all of the class `1`.
+  - (h2) Mach, every subsystem of the 56 other systems (the 28 `p11_mach_h2_s<NN>` probes).
+    No code read has a text.
+  - (h3) Mach, the numbers 0 to 255 of the 44 pairs of the class `1`
+    (`p11_mach_h3_s<NN>_<half>`). No code has no text; the codes with a text of their own
+    are those (g1) and (g2) recorded, and the two pairs 4094 and 4095 of the system 56 have none.
+  - (h4) Mach, the numbers 256 to 16382 of the 43 pairs of (h3) other than the subsystem
+    4094 of the system 56, which (h4) does not read by its rule (the `p11_mach_h4_s<SS>_b<BB>`
+    probes; the `p11_mach_h4_others` probes found no pair). No code has no text. Four pairs
+    have numbers with a text of their own, and every other number read has the unknown-code
+    text: in the subsystem 0 of the system 0 the numbers 1000 to 1003 and 1601 to 1607, and
+    in its subsystem 1 the numbers 11217 to 11219, which are the codes (g3) recorded; in
+    the subsystem 0 of the system 56 the numbers 700 to 752, with texts that start with
+    `(iokit/common) `; and in its subsystem 2 the numbers 257 to 260 and 2000 to 2002, with
+    texts that start with `(iokit/firewire) `.
+  - (h5) Mach, the codes -16384 to -1 (`p11_mach_h5_text`, `p11_mach_h5_facts`). The 31
+    codes of (g3) have a text of their own, the other codes from -399 to -100 the
+    unknown-code text, and every code from -16384 to -400 and from -99 to -1 has neither,
+    which with a rest for every code is the form without a text, the text of their pair.
   What a code outside these lists gives is under "Not probed" (N16).
 - P12. `underlyingErrors` is empty with neither key and with an empty array; with both keys it
   is the single error first and then the array in its order, the stored objects themselves. A
@@ -1313,18 +1348,18 @@ are those of the language the oracle's process ran in (N4).
   (`q5_description_one_entry_text`, cycle 53, whose golden holds the whole text of five
   errors with one entry each: `UserInfo={a=1}`, `UserInfo={b=two words}`, and the three keys
   above, each quoted and written again among the entries).
-  With two entries (cycle 53): the text is the part up to `UserInfo={`, the two entries
-  joined by `, `, and `}`, in one of the two orders and with nothing else, 101 characters for
-  the error of (e) (`q5_description_several_entries`); for (b) it holds both values, quotes the
-  debug description, and has 150 characters, which is the same form with no text in
-  parentheses after the quoted one (`q5_description_debug_and_desc_facts`).
-  The order of the entries: the oracle's first record of (e) (cycle 52, three runs that
-  agreed) held the whole text with `a=1` before `b=two words`; the revision of cycle 53
-  replaced that record by one without the text, and the ADR-0049 revision asks for it again
-  as it was (Q5). The record of the whole texts of (a) to (d) is quarantined because three
-  runs of the oracle did not agree on it; the runs' values are not on record, so which of
-  its texts differed is not known, and this memo concludes nothing from it about the order
-  (N18).
+  With two entries: the text is the part up to `UserInfo={`, the two entries joined by `, `,
+  and `}`, in one of the two orders and with nothing else, 107 characters for the error of
+  `q5_description_several_entries_facts` (the inputs of (e) under that probe's own domain);
+  for (b) it holds both values, quotes the debug description, and has 150 characters, which
+  is the same form with no text in parentheses after the quoted one
+  (`q5_description_debug_and_desc_facts`).
+  The order of the entries: the whole text of (e) is on record again (cycle 54,
+  `q5_description_several_entries`, the probe of cycle 52 and the golden its runs agreed
+  on): it ends with `UserInfo={a=1, b=two words}`, `a=1` before `b=two words`. The record
+  of the whole texts of (a) to (d) is quarantined because three runs of the oracle did not
+  agree on it; the runs' values are not on record, so which of its texts differed is not
+  known, and this memo concludes nothing from it about the order (N18).
 - Q3 (D21). `copy()` of a plain error is another object, an `NSError`, equal to the receiver,
   with the same domain, code, and keys.
 - Q4. Equal errors are one element of a `Set` and equal as `AnyHashable`; errors that differ in
@@ -1539,7 +1574,8 @@ R62).
   traps. For a code that no golden answers, each domain below says what is answered and from
   which recorded codes that is taken; where the goldens around such a code do not agree with
   each other, the member is unimplemented for it and traps, naming the member that was read
-  (RULEBOOK R8).
+  (RULEBOOK R8). With the goldens of P11 (h) no code of any of the four domains is in that
+  case, and none traps.
   - Cocoa. The 43 codes of P11 (a) with a text answer as recorded. Every other number gets
     the default description and `nil`, as recorded for 987654321, for the 14 numbers of (b),
     and for 3584 to 3588. The 52 names of [CEC] without a number in a source this memo may
@@ -1571,21 +1607,11 @@ R62).
     - a negative code or one past 32 bits: by its low 32 bits where the two codes of (e)
       past 32 bits and the codes of (g3) below zero agree with that reading, and a trap for
       the codes not recorded where they do not.
-    The goldens exist (Observed, P11 (e) to (g)), and read so they give:
-    - the 56 systems without a text: the form without a text for every subsystem and number,
-      unobserved beyond the subsystems 0 to 16 and 4095 and the numbers 0 to 3, except for
-      the codes -399 to -100, which answer as (g3) recorded;
-    - the seven systems 0, 1, 2, 3, 4, 7, and 55: the subsystems 17 to 4094 answer the text
-      that says the subsystem is unknown, as 16 and 4095 do, unobserved;
-    - the system 56: its subsystems 16 and 4095 differ, so `localizedDescription` and
-      `description` are unimplemented for a code of its subsystems 17 to 4094 and trap;
-    - the numbers 256 to 16382 of a pair: the text 16383 has in that pair, unobserved, except
-      the codes of (g3) and (e) with a text of their own;
-    - a code below zero or past 32 bits: by its low 32 bits, with which the two codes of (e)
-      past 32 bits and every code of (g3) and (d) below zero agree once the 300 codes of
-      (g3) with a text are answered as recorded; unobserved for the codes not recorded.
-    Settled further by the record of (g2) for a pair of a subsystem between 17 and 4094, and
-    by numbers between 256 and 16382 of a pair with a text.
+    The goldens of (e) to (g) were read so until (h) was recorded; what they gave beyond
+    their own codes (a rule over the subsystems 16 and 4095 for those between, and a trap
+    where the two differed, in the system 56) is replaced by the reading of (h) below, and
+    was settled by the record of a pair of a subsystem between 17 and 4094 and by numbers
+    between 256 and 16382 of a pair with a text.
     P11 (h) asks exactly that (the ADR-0049 revision), and once its goldens exist they
     replace the five readings above wherever they speak of the same code. They are a table,
     and are read as one: what is answered for a code that a golden of (h) covers is what
@@ -1612,6 +1638,26 @@ R62).
     If a golden of (h) contradicts one of (d), (e), or (g) for the same code, neither is
     answered by choice: that is a finding for the probe author and the oracle (PROMPT.md
     §7.2), not something the implementation settles.
+    The goldens of (h) exist (Observed, P11 (h); cycle 54), none contradicts an earlier one,
+    and read so they give, which is what `Sources/Foundation/Error/MachErrorTexts.swift`
+    holds:
+    - the 56 systems of (h2): no text for any subsystem and number, unobserved beyond the
+      numbers `0` and `16383` of each subsystem and the subsystems 0 to 16 and 4095 at the
+      numbers 1 to 3, except the codes -399 to -100, which answer as (h5) recorded;
+    - the eight systems of (h1): a subsystem of the class `2` answers the text of an
+      unknown subsystem that names its system, for every number; recorded for the numbers
+      0 to 3 and 16383 of each and for 4 to 255 of the subsystems up to 16 that (g2) read,
+      unobserved for the others;
+    - the 43 pairs of the class `1` that (h4) read: every number as recorded, a text of its
+      own or the unknown-code text, nothing unobserved;
+    - the subsystem 4094 of the system 56, of the class `1` and not read by (h4): the
+      unknown-code text for every number, recorded for 0 to 255 and 16383 and unobserved
+      for 256 to 16382;
+    - a code below zero or past 32 bits: by its low 32 bits. Every code recorded so agrees
+      with that reading (the two codes of (e) past 32 bits, and the codes of (h5), of which
+      those from -399 to -100 are held as recorded and the others have no text, as the
+      system 63 has none), so no such code traps; unobserved for the codes below `-16384`
+      and past 32 bits beyond those of (e).
     What (h) leaves unread, and what would settle it: the numbers `1` to `16382` of the
     subsystems of a class other than `1` beyond the numbers (g) and (h1) read (settled by
     the record of (h4) for such a pair); the numbers `256` to `16382` of a pair of (h3) that

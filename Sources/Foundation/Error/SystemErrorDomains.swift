@@ -2,16 +2,14 @@
 // What the four domains of the system (https://developer.apple.com/documentation/foundation/nserrordomain)
 // answer for an error that holds no value of its own: the name the default description gives
 // the domain, and the texts of its codes. Every text is one the oracle recorded
-// (docs/spec/Foundation/NSError.md, "Observed", P11); a code for which the records around it
-// disagree is unimplemented and traps ("Not probed", N16).
+// (docs/spec/Foundation/NSError.md, "Observed", P11); what a code that no record holds answers
+// is stated there under "Not probed", N16.
 //
 // How a code is read: a POSIX and a Mach code by its low 32 bits, as the oracle recorded for
 // codes past them (P11 (e) and (f)) and as Apple's published source hands the code to the C
 // library (swiftlang/swift-corelibs-foundation, Sources/CoreFoundation/CFError.c); a Mach code
 // as a system, a subsystem, and a number (apple-oss-distributions/xnu, osfmk/mach/error.h).
 // Which of them have a text is the oracle's record alone (MachErrorTexts.swift).
-
-internal import NashiRuntime
 
 internal enum SystemErrorDomains {
     /// The name the default description writes for a domain: a short one for the four of the
@@ -316,35 +314,25 @@ internal enum SystemErrorDomains {
 
     /// The text of a code as the description that is not localized, or nil. The low 32 bits of
     /// a code are a system (6 bits), a subsystem (12 bits), and a number (14 bits). A system
-    /// recorded without a text answers nil. In one recorded with texts, a subsystem whose
-    /// numbers are read answers the text of the number or that the code is unknown, and any
-    /// other subsystem one text that names the system. A subsystem between those recorded
-    /// answers as the two around it where they agree, and is unimplemented where they do not.
+    /// recorded without a text answers nil, but for the codes below zero recorded with one.
+    /// In a system recorded with texts, a subsystem recorded with numbered texts answers the
+    /// text of the number or that the code is unknown, and any other subsystem one text that
+    /// names the system.
     private static func machText(_ code: Int) -> String? {
         let error = Int32(truncatingIfNeeded: code)
-        if let text = MachErrorTexts.codes[error] {
+        if let text = MachErrorTexts.codesBelowZero[error] {
             return text
         }
-        if MachErrorTexts.codesBelowZero.contains(error) {
+        if MachErrorTexts.unknownCodesBelowZero.contains(error) {
             return MachErrorTexts.unknownCode
         }
-        let subsystem = (error >> 14) & 0xfff
-        let number = error & 0x3fff
         guard let system = MachErrorTexts.systems[(error >> 26) & 0x3f] else {
             return nil
         }
-        let numbersAreRead: Bool
-        if MachErrorTexts.recordedSubsystems.contains(subsystem) || subsystem == MachErrorTexts.lastSubsystem {
-            numbersAreRead = system.subsystems[subsystem] != nil
-        } else {
-            numbersAreRead = system.subsystems[MachErrorTexts.recordedSubsystems.upperBound] != nil
-            guard numbersAreRead == (system.subsystems[MachErrorTexts.lastSubsystem] != nil) else {
-                nashiUnimplemented("NSError.localizedDescription")
-            }
-        }
-        guard numbersAreRead else {
+        let subsystem = (error >> 14) & 0xfff
+        guard system.numbered.contains(where: { $0.contains(subsystem) }) else {
             return "(\(system.name)/?) unknown subsystem error"
         }
-        return system.subsystems[subsystem]?[number] ?? MachErrorTexts.unknownCode
+        return system.subsystems[subsystem]?[error & 0x3fff] ?? MachErrorTexts.unknownCode
     }
 }
