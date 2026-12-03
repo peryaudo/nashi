@@ -544,8 +544,16 @@ def run_probes(run, job, scratch, seen):
         if blocked is not None and probe.status in ("golden", "quarantined"):
             probe.fail(blocked)
         elif probe.status == "golden":
+            # A public probe's golden replaces the holdout golden of the same id, also when its outcome is
+            # replayed from the cache (oracle/OracleHost/README.md); an error that names that place is held back.
             try:
-                probe.golden = run.write_golden(worktree, probe, probe.document)
+                probe.golden, removed = run.write_golden(worktree, probe, probe.document)
+                if removed is not None:
+                    probe.detail = "\n".join(part for part in (run.REPLACED, probe.detail) if part)
+            except run.OtherSet as error:
+                if not probe.holdout:
+                    seen["holdout"] = True
+                probe.fail("%s: %s" % (run.NOT_REMOVED, error) if error.written is not None else "the golden cannot be written: %s" % error)
             except (ValueError, OSError) as error:
                 probe.fail("the golden cannot be written: %s" % error)
 

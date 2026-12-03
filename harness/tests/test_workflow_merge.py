@@ -2490,6 +2490,20 @@ CLEAN = {"exitStatus": 0, "uncommitted": 0}
 COMMITTED = {"committed": True, "summary": 'exit=0'}
 GOLDEN_STATUS = ('git status --porcelain --untracked-files=all -- conformance/goldens/Foundation/IndexSet '
                  'conformance/goldens/_holdout/Foundation/IndexSet; echo "exit=$?"')
+# The paths a helper commits: every golden of the area that is new or changed, and a deleted golden
+# only when it is a holdout golden whose public golden of the same id the daemon wrote beside it
+# (oracle/OracleHost/README.md, "What is written"); any other deletion is counted under kept.
+GOLDEN_COMMITS = ('status=0; listed=$(git status --porcelain --untracked-files=all -- conformance/goldens/Foundation/IndexSet '
+                  'conformance/goldens/_holdout/Foundation/IndexSet) || status=$?; kept=0; while IFS= read -r line; do '
+                  'test -n "$line" || continue; code=${line:0:2}; path=${line:3}; case "$code" in *D*) public=; case "$path" in '
+                  'conformance/goldens/_holdout/Foundation/IndexSet/*) public=conformance/goldens/${path#conformance/goldens/_holdout/};; esac; '
+                  'if test -n "$public" && test -f "$public" && ! test -L "$public" && printf \'%s\\n\' "$listed" | grep -q -x -F '
+                  '-e "?? $public" -e "A  $public" -e "AM $public" -e " M $public" -e "M  $public" -e "MM $public"; then echo "$path"; '
+                  'else kept=$((kept + 1)); fi;; *) echo "$path";; esac; done <<< "$listed"; echo "kept=$kept"; echo "exit=$status"')
+COMMIT_RULE = ("It prints the paths of the goldens to commit, one per line, then a line kept= and a line exit=. When the number after exit= "
+               "is not 0, commit nothing of it. Otherwise commit every path it prints before the line kept=, and no other, in one commit, "
+               "by explicit path and exactly as it is in the shard")
+KEPT_RULE = "a golden it counts under kept is deleted, and not by the daemon, so never commit it and never restore, edit, move, or delete it"
 
 
 class WorkflowGoldenCheckTest(NodeTest):
@@ -2563,8 +2577,9 @@ class WorkflowGoldenCheckTest(NodeTest):
         self.assertEqual(result["status"], "merged")
         helper = self.one(calls, "golden-commit ")
         self.assertEqual((helper["agentType"], helper["phase"]), ("nashi-helper", "Oracle"))
-        for phrase in ("Run: %s. Commit every file it lists, by explicit path and exactly as it is in the shard" % GOLDEN_STATUS,
-                       "Never edit, move, or delete a golden, and commit nothing else", 'the trailer "Item: %s"' % AREA,
+        for phrase in ("Then run: %s. %s" % (GOLDEN_COMMITS, COMMIT_RULE), KEPT_RULE, "the two go in the same commit",
+                       "Never edit, move, or delete a golden yourself, and commit nothing else",
+                       "Then run %s again and say in summary only how many lines" % GOLDEN_STATUS, 'the trailer "Item: %s"' % AREA,
                        "Work only inside the shard worktree %s" % SHARD):
             self.assertIn(phrase, helper["prompt"])
         again = self.one(calls, "goldens review again ")
@@ -2615,14 +2630,17 @@ class WorkflowGoldenCheckTest(NodeTest):
         _, calls = self.baseline([["oracle ", rejected], ["probe-fix ", ORACLE_DONE]])
         for prefix in ("oracle ", "probe-fix "):
             prompt = self.one(calls, prefix)["prompt"]
-            self.assertIn("Before you answer, run in the shard: %s. It must print nothing before its last line: commit every file it lists, unchanged and by explicit path"
-                          % GOLDEN_STATUS, prompt, prefix)
+            self.assertIn("Before you answer, run in the shard: %s. It must print nothing before its last line: when it prints anything, run: %s. %s"
+                          % (GOLDEN_STATUS, GOLDEN_COMMITS, COMMIT_RULE), prompt, prefix)
+            self.assertIn(KEPT_RULE, prompt, prefix)
+            self.assertIn("Then run that first command again: it must now print nothing before its last line.", prompt, prefix)
 
     def test_the_hooks_let_a_helper_run_the_check(self):
         shard = os.path.join(ROOT, ".worktrees", "shard-9")
         for role in ("nashi-helper", "nashi-helper-critical"):
-            allowed, why = hook_allows("cd %s && %s" % (shard, GOLDEN_STATUS), role, shard)
-            self.assertTrue(allowed, why)
+            for command in (GOLDEN_STATUS, GOLDEN_COMMITS):
+                allowed, why = hook_allows("cd %s && %s" % (shard, command), role, shard)
+                self.assertTrue(allowed, why)
 
     # The command run for real
 
@@ -2677,6 +2695,79 @@ class WorkflowGoldenCheckTest(NodeTest):
         self.assertRegex(proc.stdout.splitlines()[-1], r"^exit=[1-9][0-9]*$")
         result, _ = self.baseline([["goldens review ", {"exitStatus": int(proc.stdout.splitlines()[-1][5:]), "uncommitted": 0}]])
         self.assertEqual((result["status"], result["stage"]), ("lost", "golden-check"))
+
+    def commits(self, repo, env=None):
+        """What the command of the paths to commit prints in repo: the paths, kept, and the exit status."""
+        proc = subprocess.run(["bash", "-c", GOLDEN_COMMITS], cwd=repo, env=env or GIT_ENV, text=True, capture_output=True, timeout=60)
+        lines = proc.stdout.splitlines()
+        self.assertGreaterEqual(len(lines), 2, proc.stdout + proc.stderr)
+        self.assertRegex(lines[-2], r"^kept=[0-9]+$")
+        self.assertRegex(lines[-1], r"^exit=[0-9]+$")
+        return sorted(lines[:-2]), int(lines[-2][5:]), int(lines[-1][5:])
+
+    def test_a_deleted_golden_is_committed_only_as_the_holdout_golden_the_daemon_replaced(self):
+        repo = os.path.join(self.tmp.name, "replaced")
+        os.makedirs(repo)
+        self.git(repo, "init", "-q", "-b", "main")
+        public, held = "conformance/goldens/Foundation/IndexSet/", "conformance/goldens/_holdout/Foundation/IndexSet/"
+        committed = [held + "moved.json", held + "gone.json", held + "kept.json", public + "steady.json", held + "linked.json",
+                     held + "dir.json", "conformance/goldens/_holdout/Foundation/Data/elsewhere.json"]
+        for path in committed:
+            self.write(repo, path, "{}\n")
+        self.git(repo, "add", "--", *committed)
+        self.git(repo, "commit", "-q", "-m", "[M1][Foundation] Goldens", "--", *committed)
+        self.assertEqual(self.commits(repo), ([], 0, 0))
+        # The daemon wrote the public golden of a moved probe and removed its holdout golden: both are listed.
+        self.write(repo, public + "moved.json", '{"v": 1}\n')
+        os.remove(os.path.join(repo, held + "moved.json"))
+        self.assertEqual(self.commits(repo), (sorted([public + "moved.json", held + "moved.json"]), 0, 0))
+        # Staged, the public golden still counts as written beside the removal.
+        self.git(repo, "add", "--", public + "moved.json")
+        self.assertEqual(self.commits(repo), (sorted([public + "moved.json", held + "moved.json"]), 0, 0))
+        # A holdout golden deleted without a public golden of its id beside it is kept.
+        os.remove(os.path.join(repo, held + "gone.json"))
+        self.assertEqual(self.commits(repo), (sorted([public + "moved.json", held + "moved.json"]), 1, 0))
+        # So is one whose public golden is committed and unchanged, and a deleted public golden.
+        os.remove(os.path.join(repo, public + "steady.json"))
+        self.write(repo, public + "kept.json", "{}\n")
+        self.git(repo, "add", "--", public + "kept.json")
+        self.git(repo, "commit", "-q", "-m", "[M1][Foundation] Kept", "--", public + "kept.json")
+        os.remove(os.path.join(repo, held + "kept.json"))
+        self.assertEqual(self.commits(repo), (sorted([public + "moved.json", held + "moved.json"]), 3, 0))
+        # A public name that is a link or a directory is no golden the daemon wrote.
+        os.symlink(os.path.join(repo, "README"), os.path.join(repo, public + "linked.json"))
+        os.remove(os.path.join(repo, held + "linked.json"))
+        os.makedirs(os.path.join(repo, public + "dir.json"))
+        self.write(repo, public + "dir.json/inner.json", "{}\n")
+        os.remove(os.path.join(repo, held + "dir.json"))
+        paths, kept, status = self.commits(repo)
+        self.assertEqual((kept, status), (5, 0))
+        self.assertNotIn(held + "linked.json", paths)
+        self.assertNotIn(held + "dir.json", paths)
+        # A deletion of another area is not this area's to list or count.
+        os.remove(os.path.join(repo, "conformance/goldens/_holdout/Foundation/Data/elsewhere.json"))
+        self.write(repo, "conformance/goldens/Foundation/Data/elsewhere.json", "{}\n")
+        self.assertEqual(self.commits(repo)[1], 5)
+        # What the helper is told to do commits the replacement in one commit and leaves the rest.
+        for path in (public + "linked.json", public + "dir.json/inner.json"):
+            os.remove(os.path.join(repo, path))
+        os.rmdir(os.path.join(repo, public + "dir.json"))
+        paths, kept, _ = self.commits(repo)
+        self.assertEqual(paths, sorted([public + "moved.json", held + "moved.json"]))
+        self.git(repo, "add", "--", *paths)
+        self.git(repo, "commit", "-q", "-m", "[M1][Foundation] Replace", "--", *paths)
+        self.assertEqual(sorted(line for line in self.git(repo, "show", "--name-status", "--format=", "HEAD").split("\n") if line),
+                         ["A\t" + public + "moved.json", "D\t" + held + "moved.json"])
+        self.assertEqual(self.commits(repo), ([], 5, 0))
+        self.assertEqual(self.relayed(repo)["uncommitted"], 5)
+        # Outside a repository git fails, which is not an empty list.
+        self.assertNotEqual(self.commits(repo, dict(GIT_ENV, GIT_DIR=os.path.join(repo, "no-such-git-dir")))[2], 0)
+
+    def test_goldens_still_uncommitted_because_one_is_deleted_name_the_rule(self):
+        result, _ = self.baseline([["goldens review again ", {"exitStatus": 0, "uncommitted": 1}], ["goldens review ", UNCOMMITTED], ["golden-commit ", COMMITTED]])
+        self.assertEqual((result["status"], result["stage"]), ("lost", "golden-check"))
+        self.assertIn("except a deleted golden, which is committed only as the holdout golden that the oracle daemon removed together with "
+                      "the public golden of the same id that it wrote", result["reason"])
 
 
 QUARANTINE_STATUS = ('status=0; tracked=$(git ls-tree --name-only HEAD -- conformance/quarantine.txt) || status=$?; missing=0; '

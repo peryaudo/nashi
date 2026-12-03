@@ -15,6 +15,7 @@ import os
 import plistlib
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -1689,8 +1690,13 @@ class LeftOver(OracleRunCase):
                     self.assertEqual(self.written(), sorted([self.golden(a, held), self.golden(b)]))
 
     def test_a_golden_of_the_same_id_in_the_other_set_is_named_and_spares_the_other_probes(self):
+        # Every outcome of a holdout probe beside a public golden, and every outcome that gives a public
+        # probe no golden beside a holdout golden; the public probe whose runs agree is the next test's.
         for held in (False, True):
-            for outcome, behavior in (("quarantined", {"values": [1, 2, 3]}), ("crash", {"crash_on": [2]}), ("the 3 runs agreed", {})):
+            for outcome, behavior in (("quarantined", {"values": [1, 2, 3]}), ("crash", {"crash_on": [2]}), ("timeout", {"timeout_on": [1]}),
+                                      ("the 3 runs agreed", {})):
+                if not held and outcome == "the 3 runs agreed":
+                    continue
                 with self.subTest(outcome=outcome, held=held):
                     self.reset()
                     shutil.rmtree(os.path.join(self.root, "conformance"))
@@ -1717,6 +1723,168 @@ class LeftOver(OracleRunCase):
                         self.assertRegex(said, WITHHELD_EARLIER)
                         self.assertIn(outcome, said)
                         self.assertNotIn("_" + HELD, json.dumps(self.elsewhere))
+
+    def moved(self, extra=()):
+        """A public probe with a holdout golden of an earlier run, and a probe beside it."""
+        self.reset()
+        shutil.rmtree(os.path.join(self.root, "conformance"))
+        self.setUp_tree()
+        self.machine = copy.deepcopy(MACHINE)
+        a = self.probe("Foundation/Data/moved")  # it was a holdout probe when its golden was made
+        b = self.probe("Foundation/Data/steady")
+        stale = os.path.join(self.out, self.golden(a, True))
+        os.makedirs(os.path.dirname(stale))
+        with open(stale, "w") as f:
+            f.write("of an earlier run")
+        return a, b, stale
+
+    def test_a_public_probe_whose_runs_agree_replaces_the_holdout_golden_of_its_id(self):
+        a, b, stale = self.moved()
+        self.assertEqual(self.run_oracle(a, b), 0, self.stderr)
+        self.assertIsNone(self.report["error"])
+        self.assertEqual(self.statuses(), {a: "golden", b: "golden"})
+        self.assertEqual(self.entry(a)["golden"], self.golden(a))
+        with open(os.path.join(self.out, self.golden(a)), "rb") as f:
+            self.assertEqual(f.read(), document(a, self.sources[a], 1))
+        self.assertFalse(os.path.lexists(stale))
+        self.assertEqual(self.written(), sorted([self.golden(a), self.golden(b)]))
+        replaced = "the golden of an earlier run for the same id in the other set of probes was replaced by this run's golden"
+        self.assertEqual(self.entry(a)["detail"].split("\n"), [replaced, "%s was removed" % stale])
+        self.assertEqual(self.entry(b)["detail"], "")
+        self.assertEqual(self.stderr, "")
+        # The whole report names the file removed; report.json says only that the golden was replaced.
+        said = {p["id"]: p for p in self.elsewhere["probes"]}[a]
+        self.assertEqual((said["status"], said["detail"]), ("golden", replaced))
+        self.assertNotIn("_" + HELD, json.dumps(self.elsewhere))
+        self.assertEqual(self.elsewhere[HELD + "_failed_areas"], [])
+        # Run again, the id has one golden: nothing more is removed and nothing is said of the other set.
+        self.assertEqual(self.run_oracle(a), 0, self.stderr)
+        self.assertEqual(self.entry(a)["detail"], "")
+        self.assertEqual(self.written(), sorted([self.golden(a), self.golden(b)]))
+
+    def test_a_quarantine_line_still_keeps_the_holdout_golden_of_a_moved_probe(self):
+        a, b, stale = self.moved()
+        listing = os.path.join(self.out, "conformance", "quarantine.txt")
+        with open(listing, "w") as f:
+            f.write("%s oracle: 3 runs did not agree\n" % a)
+        self.assertEqual(self.run_oracle(a, b), 4, self.stderr)
+        self.assertEqual(self.statuses(), {a: "error", b: "golden"})
+        self.assertIn("lists the probe as quarantined", self.entry(a)["detail"])
+        with open(stale) as f:
+            self.assertEqual(f.read(), "of an earlier run")
+        self.assertEqual(self.written(), sorted([self.golden(a, True), self.golden(b), "conformance/quarantine.txt"]))
+
+    def test_no_holdout_golden_is_removed_for_a_probe_this_run_did_not_agree_on(self):
+        a, b, stale = self.moved()
+        # Not asked for: the run of the other probe leaves it.
+        self.assertEqual(self.run_oracle(b), 0, self.stderr)
+        self.assertTrue(os.path.isfile(stale))
+        # Asked for and given no golden: named, and kept (the outcomes of the test above, here for a moved probe).
+        for outcome, behavior in (("quarantined", {"values": [1, 2, 3]}), ("crash", {"crash_on": [1]}), ("timeout", {"timeout_on": [2]})):
+            with self.subTest(outcome=outcome):
+                a, b, stale = self.moved()
+                self.machine["probes"] = {a: behavior}
+                self.assertEqual(self.run_oracle(a, b), 4, self.stderr)
+                self.assertIn("this run gives the probe no golden (%s), and %s holds the golden of an earlier run" % (outcome, stale),
+                              self.entry(a)["detail"])
+                with open(stale) as f:
+                    self.assertEqual(f.read(), "of an earlier run")
+                self.assertEqual(self.written(), sorted([self.golden(a, True), self.golden(b)]))
+        with self.subTest(outcome="build_error"):
+            a, b, stale = self.moved()
+            self.machine["build_errors"] = {a: "cannot find 'y' in scope"}
+            self.assertEqual(self.run_oracle(a, b), 4, self.stderr)
+            self.assertIn("this run gives the probe no golden (build_error), and %s holds" % stale, self.entry(a)["detail"])
+            self.assertEqual(self.written(), sorted([self.golden(a, True), self.golden(b)]))
+
+    def holdout_tree(self):
+        """Every entry below the holdout's goldens in --out, with its kind, links not followed."""
+        found = []
+        for base, dirs, names in os.walk(os.path.join(self.out, "conformance", "goldens", "_" + HELD)):
+            for name in dirs + names:
+                path = os.path.join(base, name)
+                found.append((os.path.relpath(path, self.out), stat.S_IFMT(os.lstat(path).st_mode)))
+        return sorted(found)
+
+    def test_nothing_is_removed_through_an_entry_that_is_not_what_it_should_be(self):
+        elsewhere = os.path.join(self.tmp, "elsewhere")
+
+        def directory_link(stale):  # the area's directory of the holdout's goldens is a link
+            area = os.path.dirname(stale)
+            os.rename(area, elsewhere)
+            os.symlink(elsewhere, area)
+
+        def golden_link(stale):
+            os.rename(stale, os.path.join(elsewhere, "moved.json"))
+            os.symlink(os.path.join(elsewhere, "moved.json"), stale)
+
+        def golden_directory(stale):
+            os.remove(stale)
+            os.makedirs(os.path.join(stale, "inside"))
+
+        def golden_fifo(stale):
+            os.remove(stale)
+            os.mkfifo(stale)
+
+        def golden_case(stale):
+            os.rename(stale, os.path.join(os.path.dirname(stale), "Moved.json"))
+
+        def area_case(stale):
+            area = os.path.dirname(stale)
+            os.rename(area, os.path.join(os.path.dirname(area), "data"))
+
+        def module_file(stale):
+            module = os.path.dirname(os.path.dirname(stale))
+            shutil.rmtree(module)
+            with open(module, "w") as f:
+                f.write("not a directory")
+
+        # An entry on the path of the area's directory may hide the holdout golden of every probe of the
+        # area, so each public probe of the area is refused; a probe of another module is not.
+        for make, area_wide in ((directory_link, True), (golden_link, False), (golden_directory, False), (golden_fifo, False),
+                                (golden_case, False), (area_case, True), (module_file, True)):
+            with self.subTest(entry=make.__name__):
+                a, b, stale = self.moved()
+                c = self.probe("UIKit/Other/apart")
+                shutil.rmtree(elsewhere, True)
+                os.makedirs(elsewhere)
+                make(stale)
+                before = sorted(os.listdir(elsewhere))
+                tree = self.holdout_tree()
+                self.assertEqual(self.run_oracle(a, b, c), 4, self.stderr)
+                self.assertIsNone(self.report["error"])
+                refused = [a, b] if area_wide else [a]
+                self.assertEqual(self.statuses(), {a: "error", b: "error" if area_wide else "golden", c: "golden"})
+                for identifier in refused:
+                    first = self.entry(identifier)["detail"].split("\n")[0]
+                    self.assertIn("the golden cannot be written: ", first)
+                    self.assertIn(os.path.join(self.out, "conformance", "goldens", "_" + HELD), first)
+                    self.assertFalse(os.path.lexists(os.path.join(self.out, self.golden(identifier))))
+                    said = {p["id"]: p for p in self.elsewhere["probes"]}[identifier]["detail"].split("\n")[0]
+                    self.assertRegex(said, WITHHELD_EARLIER)
+                self.assertEqual(sorted(os.listdir(elsewhere)), before)
+                self.assertEqual(self.holdout_tree(), tree)
+                for identifier in {b, c} - set(refused):
+                    self.assertTrue(os.path.isfile(os.path.join(self.out, self.golden(identifier))))
+                self.assertNotIn("_" + HELD, json.dumps(self.elsewhere))
+
+    def test_a_holdout_golden_that_cannot_be_removed_leaves_the_new_golden_and_names_it(self):
+        if os.geteuid() == 0:
+            self.skipTest("root removes a file from a directory it may not write")
+        a, b, stale = self.moved()
+        area = os.path.dirname(stale)
+        os.chmod(area, 0o555)
+        self.addCleanup(os.chmod, area, 0o755)
+        self.assertEqual(self.run_oracle(a, b), 4, self.stderr)
+        self.assertEqual(self.statuses(), {a: "error", b: "golden"})
+        lines = self.entry(a)["detail"].split("\n")
+        self.assertEqual(lines[0], "this run's golden was written, and the golden of an earlier run for the same id in the other set of probes could not be removed")
+        self.assertIn("%s: the golden of an earlier run for the same id in the other set of probes cannot be removed" % stale, lines[1])
+        self.assertTrue(os.path.isfile(stale))
+        with open(os.path.join(self.out, self.golden(a)), "rb") as f:
+            self.assertEqual(f.read(), document(a, self.sources[a], 1))
+        said = {p["id"]: p for p in self.elsewhere["probes"]}[a]["detail"]
+        self.assertEqual(said, lines[0])
 
     def test_a_golden_in_both_sets_is_named_twice(self):
         a = self.probe("Foundation/Data/moved")
@@ -1778,7 +1946,7 @@ class LeftOver(OracleRunCase):
                 self.reset()
                 probe = run.Probe("Foundation/Data/count", held, b"source")
                 place = os.path.join(self.out, self.golden(probe.id, held))
-                self.assertEqual(run.write_golden(self.out, probe, b"first\n"), self.golden(probe.id, held))
+                self.assertEqual(run.write_golden(self.out, probe, b"first\n"), (self.golden(probe.id, held), None))
                 with self.assertRaisesRegex(ValueError, re.escape(place) + ": a golden of an earlier run is there"):
                     run.quarantine(self.out, ["Foundation/Data/other", probe.id])
                 self.assertEqual(self.written(), [self.golden(probe.id, held)])
@@ -1792,13 +1960,30 @@ class LeftOver(OracleRunCase):
                 run.write_golden(self.out, probe, b"later\n")
                 with open(place, "rb") as f:
                     self.assertEqual(f.read(), b"later\n")
-                # The same id in the other set gets no golden beside it: a probe is in one set.
                 moved = run.Probe(probe.id, not held, b"source")
-                with self.assertRaisesRegex(ValueError, re.escape(place) + ": a golden of an earlier run is there for the same id in the other set"):
-                    run.write_golden(self.out, moved, b"moved\n")
-                self.assertFalse(os.path.lexists(os.path.join(self.out, self.golden(probe.id, not held))))
-                with open(place, "rb") as f:
-                    self.assertEqual(f.read(), b"later\n")
+                if not held:
+                    # A holdout probe gets no golden beside a public one: a probe that is or was public never moves into the holdout.
+                    with self.assertRaisesRegex(run.OtherSet, re.escape(place) + ": a golden of an earlier run is there for the same id in the other set"):
+                        run.write_golden(self.out, moved, b"moved\n")
+                    self.assertFalse(os.path.lexists(os.path.join(self.out, self.golden(probe.id, not held))))
+                    with open(place, "rb") as f:
+                        self.assertEqual(f.read(), b"later\n")
+                    continue
+                # A public probe's golden replaces the holdout golden of its id, written first and removed after.
+                self.assertEqual(run.write_golden(self.out, moved, b"moved\n"), (self.golden(probe.id), self.golden(probe.id, True)))
+                self.assertFalse(os.path.lexists(place))
+                with open(os.path.join(self.out, self.golden(probe.id)), "rb") as f:
+                    self.assertEqual(f.read(), b"moved\n")
+                self.assertEqual(self.written(), sorted([self.golden(probe.id), "conformance/quarantine.txt"]))
+                # A write that fails removes nothing.
+                again = run.Probe("Foundation/Data/again", True, b"source")
+                held_place = os.path.join(self.out, self.golden(again.id, True))
+                run.write_golden(self.out, again, b"held\n")
+                os.makedirs(os.path.join(self.out, self.golden(again.id)))  # the public golden's name is taken by a directory
+                with self.assertRaisesRegex(ValueError, "in the way of the golden and not a regular file"):
+                    run.write_golden(self.out, run.Probe(again.id, False, b"source"), b"public\n")
+                with open(held_place, "rb") as f:
+                    self.assertEqual(f.read(), b"held\n")
 
     def test_the_container_keeps_neither_plan_nor_output_and_what_is_not_the_runs_stays(self):
         a = self.probe("Foundation/Data/count")
@@ -1841,6 +2026,13 @@ class Contract(unittest.TestCase):
         self.assertEqual(set(re.findall(r'"([a-z_]+)"', found.group(1))), STATUSES)
         exits = self.readme.split("## Exit statuses")[1].split("\n## ")[0]
         self.assertEqual(re.findall(r"(?m)^\| (\d) \|", exits), ["0", "1", "2", "3", "4"])
+
+    def test_what_a_replaced_holdout_golden_is_called_is_documented(self):
+        report = " ".join(self.readme.split("## Report")[1].split("\n## ")[0].split())
+        for name in ("REPLACED", "NOT_REMOVED"):
+            sentence = re.search(r'(?m)^%s = "([^"]+)"$' % name, self.program)
+            self.assertIsNotNone(sentence, name)
+            self.assertIn("`%s`" % sentence.group(1), report)
 
     def test_what_stands_in_for_the_holdout_is_documented(self):
         report = " ".join(self.readme.split("## Report")[1].split("\n## ")[0].split())

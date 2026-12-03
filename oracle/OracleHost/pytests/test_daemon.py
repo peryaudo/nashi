@@ -497,6 +497,94 @@ class Cache(DaemonCase):
         self.assertEqual(self.read(elsewhere), b"")
 
 
+class OtherSet(DaemonCase):
+    """oracle/OracleHost/README.md, "What is written": the daemon writes through run.write_golden, so
+    a public probe moved out of the holdout gets its golden in place of the holdout golden of its id,
+    and a holdout probe still gets none beside a public golden."""
+
+    REPLACED = "the golden of an earlier run for the same id in the other set of probes was replaced by this run's golden"
+
+    def leave(self, path, body=b"of an earlier run\n"):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "wb") as f:
+            f.write(body)
+
+    def test_a_moved_public_probe_replaces_the_holdout_golden_of_its_id_also_from_the_cache(self):
+        a = self.probe("Foundation/Data/moved")
+        b = self.probe("Foundation/Data/steady")
+        stale = self.golden_file(a, True)
+        self.leave(stale)
+        self.assertEqual(self.ask(a, b), 0, self.stderr + self.daemon_log())
+        self.assertNotIn("holdout_result", self.public)
+        self.assertEqual({p["id"]: p["status"] for p in self.result["probes"]}, {a: "golden", b: "golden"})
+        self.assertEqual(self.probe_entry(a)["detail"], self.REPLACED)
+        self.assertEqual(self.probe_entry(b)["detail"], "")
+        self.assertEqual(self.probe_entry(a)["golden"], self.golden(a))
+        self.assertEqual(self.read(self.golden_file(a)), document(a, self.sources[a], 1))
+        self.assertFalse(os.path.lexists(stale))
+        self.assertNotIn("_" + HELD, self.stdout)
+        # Replayed from the cache, the outcome of three runs that agreed for this source, it does the same.
+        os.remove(self.golden_file(a))
+        self.leave(stale)
+        self.assertEqual(self.ask(a), 0, self.stderr + self.daemon_log())
+        self.assertEqual((self.probe_entry(a)["cached"], self.probe_entry(a)["detail"]), (True, self.REPLACED))
+        self.assertFalse(os.path.lexists(stale))
+        self.assertEqual(self.read(self.golden_file(a)), document(a, self.sources[a], 1))
+        self.assertEqual(len(self.launches()), 3)
+
+    def test_what_stays_as_it_was(self):
+        with self.subTest("a holdout probe beside a public golden of its id"):
+            h = self.probe("Foundation/Data/held_now", held=True)
+            public = self.golden_file(h)
+            self.leave(public)
+            self.assertEqual(self.ask(h), 4, self.stderr + self.daemon_log())
+            self.assertEqual(self.probe_entry(h)["status"], "error")
+            self.assertIn("%s: a golden of an earlier run is there for the same id in the other set" % public, self.probe_entry(h)["detail"])
+            self.assertEqual(self.read(public), b"of an earlier run\n")
+            self.assertFalse(os.path.lexists(self.golden_file(h, True)))
+        with self.subTest("a moved probe the oracle quarantines"):
+            q = self.probe("Foundation/Data/moved_unstable")
+            stale = self.golden_file(q, True)
+            self.leave(stale)
+            self.machine["probes"] = {q: {"values": [1, 2, 1]}}
+            self.assertEqual(self.ask(q), 4, self.stderr + self.daemon_log())
+            self.assertEqual(self.probe_entry(q)["status"], "error")
+            self.assertEqual(self.read(stale), b"of an earlier run\n")
+            self.assertFalse(os.path.lexists(self.golden_file(q)))
+        with self.subTest("a moved probe that crashes"):
+            c = self.probe("Foundation/Data/moved_crash")
+            stale = self.golden_file(c, True)
+            self.leave(stale)
+            self.machine["probes"] = {c: {"crash_on": [1]}}
+            self.assertEqual(self.ask(c), 1, self.stderr + self.daemon_log())
+            self.assertEqual(self.probe_entry(c)["status"], "crash")
+            self.assertEqual(self.read(stale), b"of an earlier run\n")
+        with self.subTest("a probe not asked for"):
+            n = self.probe("Foundation/Data/moved_not_asked")
+            stale = self.golden_file(n, True)
+            self.leave(stale)
+            s = self.probe("Foundation/Data/asked")
+            self.assertEqual(self.ask(s), 0, self.stderr + self.daemon_log())
+            self.assertEqual(self.read(stale), b"of an earlier run\n")
+
+    def test_a_holdout_golden_behind_a_link_is_not_removed_and_the_result_is_held_back(self):
+        a = self.probe("Foundation/Data/moved")
+        elsewhere = os.path.join(self.tmp, "elsewhere.json")
+        self.leave(elsewhere)
+        stale = self.golden_file(a, True)
+        os.makedirs(os.path.dirname(stale))
+        os.symlink(elsewhere, stale)
+        self.assertEqual(self.ask(a), 4, self.stderr + self.daemon_log())
+        self.assertIn("holdout_result", self.public)
+        self.assertNotIn("_" + HELD, self.stdout)
+        self.assertEqual(self.probe_entry(a)["status"], "error")
+        self.assertIn("%s: in the place of the golden of the same id in the other set of probes and not a regular file" % stale,
+                      self.probe_entry(a)["detail"])
+        self.assertTrue(os.path.islink(stale))
+        self.assertEqual(self.read(elsewhere), b"of an earlier run\n")
+        self.assertFalse(os.path.lexists(self.golden_file(a)))
+
+
 class Screenshots(DaemonCase):
     def setUp(self):
         super().setUp()
