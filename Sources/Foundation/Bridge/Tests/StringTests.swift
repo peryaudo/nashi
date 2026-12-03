@@ -17,7 +17,7 @@ final class StringTests: XCTestCase {
     /// The objects of the cluster, the encodings, searching and replacing, comparing, case,
     /// numeric values, paths, composed character sequences and character sets.
     func testMembersAgreeWithTheirRulesAndWithOneAnother() throws {
-        try expectChecks(7690, of: try FrameworkBuild.made().program("Strings", in: stringPrograms))
+        try expectChecks(7691, of: try FrameworkBuild.made().program("Strings", in: stringPrograms))
     }
 
     /// A call the documentation answers with an exception, and an encoding that is none of
@@ -34,6 +34,8 @@ final class StringTests: XCTestCase {
                                 ("mutable-insert", "NSMutableString.insert(_:at:)"), ("mutable-delete", "NSMutableString.deleteCharacters(in:)"),
                                 ("mutable-replace", "NSMutableString.replaceCharacters(in:with:)"),
                                 ("mutable-occurrences", "NSMutableString.replaceOccurrences(of:with:options:range:)"),
+                                ("regex-find", "NSString.CompareOptions.regularExpression"), ("regex-replace", "NSString.CompareOptions.regularExpression"),
+                                ("regex-compare", "NSString.CompareOptions.regularExpression"), ("regex-mutable", "NSString.CompareOptions.regularExpression"),
                                 ("encoding-data", "NSString.data(using:allowLossyConversion:)"), ("encoding-init", "NSString.init(data:encoding:)"),
                                 ("encoding-length", "NSString.lengthOfBytes(using:)"), ("encoding-maximum", "NSString.maximumLengthOfBytes(using:)"),
                                 ("encoding-convert", "NSString.canBeConverted(to:)"), ("encoding-cstring", "NSString.cString(using:)")] {

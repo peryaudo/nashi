@@ -327,6 +327,14 @@ static void stringChecks(void) {
     // sum with itself shifted by the length (docs/spec/Foundation/NSString.md, A10).
     CHECK([text hash] == 0x1D1045A94094UL, "the hash of a subclass's string is made of its code units");
     CHECK([copy hash] == [text hash] && [[copy copy] hash] == [text hash], "the copy hashes like the original");
+    // A U+FEFF that begins the text of a subclass's string is a code unit like any other.
+    static const unichar marked[2] = { 0xFEFF, 'x' };
+    for (NSUInteger count = 1; count <= 2; count++) {
+        FBText *withMark = [[FBText alloc] initWithUnits:marked count:count];
+        NSString *markCopy = [withMark copy], *madeOfIt = [[NSString alloc] initWithString:withMark];
+        CHECK(sameUnits(markCopy, marked, count) && [withMark isEqual:markCopy] && [markCopy hash] == [withMark hash], "the copy of a subclass's string keeps a mark at its start");
+        CHECK(sameUnits(madeOfIt, marked, count) && [madeOfIt isEqual:withMark], "a string made of a subclass's string keeps a mark at its start");
+    }
     unichar whole[5] = { 0 };
     [copy getCharacters:whole range:R(0, 5)];
     CHECK(memcmp(whole, pear, sizeof pear) == 0, "getCharacters:range: of the copy");

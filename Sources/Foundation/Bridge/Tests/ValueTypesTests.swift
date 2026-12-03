@@ -321,7 +321,8 @@ private final class StandIn {
              + "        public static let caseInsensitive = CompareOptions(rawValue: 1)\n        public static let literal = CompareOptions(rawValue: 2)\n"
              + "        public static let backwards = CompareOptions(rawValue: 4)\n        public static let anchored = CompareOptions(rawValue: 8)\n"
              + "        public static let numeric = CompareOptions(rawValue: 64)\n        public static let diacriticInsensitive = CompareOptions(rawValue: 128)\n"
-             + "        public static let widthInsensitive = CompareOptions(rawValue: 256)\n        public static let forcedOrdering = CompareOptions(rawValue: 512)\n    }\n}\n"
+             + "        public static let widthInsensitive = CompareOptions(rawValue: 256)\n        public static let forcedOrdering = CompareOptions(rawValue: 512)\n"
+             + "        public static let regularExpression = CompareOptions(rawValue: 1024)\n    }\n}\n"
              + "public struct Data: Sendable {\n    var bytes: [UInt8]\n    public init(_ bytes: [UInt8]) { self.bytes = bytes }\n"
              + "    public func withUnsafeBytes<R>(_ body: (UnsafeRawBufferPointer) throws -> R) rethrows -> R { try bytes.withUnsafeBytes(body) }\n}\n"),
             (foundation.appendingPathComponent("FoundationInternationalization/International.swift"),

@@ -135,7 +135,7 @@ func encodeText(_ units: [UInt16], _ encoding: StringEncoding, lossy: Bool, exte
                 let current = scalar(in: units, at: index)
                 step = current.count
                 bytes.append(contentsOf: current.count == 2 ? [0x3F] : lossyASCIIBytes[unit] ?? [0x3F])
-            } else if unit != 0xFEFF {
+            } else {
                 bytes.append(0x3F)
             }
             index += step
