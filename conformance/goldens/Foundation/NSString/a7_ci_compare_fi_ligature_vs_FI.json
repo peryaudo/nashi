@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a7_ci_compare_fi_ligature_vs_FI",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90ff0b71d20d2b34434e7acfc01a192ae191d19a66eed6db6589301dbeef55b8"
+}

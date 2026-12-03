@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/a16_extension_t_tab_x",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [97, 46, 116, 9, 120]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9f7d423353cdd9ab47e38346dfeaae2785e731c225d5fbac299aa9ca28e6cba"
+}

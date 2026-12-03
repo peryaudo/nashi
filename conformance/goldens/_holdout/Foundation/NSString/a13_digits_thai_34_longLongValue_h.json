@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a13_digits_thai_34_longLongValue_h",
+  "records": [
+    {
+      "key": "longLongValue",
+      "kind": "value",
+      "value": 34
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5414d7ace3b20450d2fb2833ddf51d9da659597965de54ddcc19011e010abcfd"
+}

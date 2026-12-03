@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/a28_replaceOccurrences_anchored_same",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 97, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e20238b1b1baa6a2ee452f295f11ef99f3f6e5f07b562ffe5fed59adb9ce50d"
+}

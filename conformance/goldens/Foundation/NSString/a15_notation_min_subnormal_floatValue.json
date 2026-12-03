@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a15_notation_min_subnormal_floatValue",
+  "records": [
+    {
+      "key": "floatValue",
+      "kind": "value",
+      "value": "0.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "041ee85bdcba4c53cf84aac8b35921793a941a03b6efff0e46d6050aada83b29"
+}

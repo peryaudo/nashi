@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a21_fastestEncoding_mutable_reset",
+  "records": [
+    {
+      "key": "fastestEncoding",
+      "kind": "value",
+      "value": 10
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81ae7aae5e67cc1de5bd6c57915d1cf4d3e7c8d6eb36a6980f2dabb7dad0c734"
+}

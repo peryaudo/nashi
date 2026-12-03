@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a6_compare_a_ring_vs_B_reversed",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9398b45302974208d10602622901f9deee1ec980ad999176c3df1c92460ab82"
+}

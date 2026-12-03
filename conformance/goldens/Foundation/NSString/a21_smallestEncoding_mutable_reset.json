@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a21_smallestEncoding_mutable_reset",
+  "records": [
+    {
+      "key": "smallestEncoding",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f5b09024427fb6c05574744780c01e10560e74dabd8a40cb8b30d4bd72e561f"
+}

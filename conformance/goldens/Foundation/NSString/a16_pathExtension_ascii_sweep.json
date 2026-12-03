@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a16_pathExtension_ascii_sweep",
+  "records": [
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": ["", "t!x", "t\"x", "t#x", "t$x", "t%x", "t&x", "t'x", "t(x", "t)x", "t*x", "t+x", "t,x", "t-x", "x", "", "t0x", "t1x", "t2x", "t3x", "t4x", "t5x", "t6x", "t7x", "t8x", "t9x", "t:x", "t;x", "t<x", "t=x", "t>x", "t?x", "t@x", "tAx", "tBx", "tCx", "tDx", "tEx", "tFx", "tGx", "tHx", "tIx", "tJx", "tKx", "tLx", "tMx", "tNx", "tOx", "tPx", "tQx", "tRx", "tSx", "tTx", "tUx", "tVx", "tWx", "tXx", "tYx", "tZx", "t[x", "t\\x", "t]x", "t^x", "t_x", "t`x", "tax", "tbx", "tcx", "tdx", "tex", "tfx", "tgx", "thx", "tix", "tjx", "tkx", "tlx", "tmx", "tnx", "tox", "tpx", "tqx", "trx", "tsx", "ttx", "tux", "tvx", "twx", "txx", "tyx", "tzx", "t{x", "t|x", "t}x", "t~x"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10aede577f40f2a8cd85d2935f621af970bd141d6746bb9ed263b146dfdb8804"
+}

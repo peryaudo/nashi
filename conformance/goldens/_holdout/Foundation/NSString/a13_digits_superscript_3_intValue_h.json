@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a13_digits_superscript_3_intValue_h",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc2980bd250ca61f706ac9a58ab8df1332e7386fd42755d1956c19340dea0137"
+}

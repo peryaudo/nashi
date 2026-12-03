@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSString/a18_sequences_tag_flag",
+  "records": [
+    {
+      "key": "sequences",
+      "kind": "value",
+      "value": [
+        [0, 14],
+        [0, 14],
+        [0, 14],
+        [0, 14],
+        [0, 14],
+        [0, 14],
+        [0, 14],
+        [0, 14],
+        [0, 14],
+        [0, 14],
+        [0, 14],
+        [0, 14],
+        [0, 14],
+        [0, 14]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a6a68f15812b2a75af5ff48b555f28ba40b621e8c41ba3477b89356388ebd05"
+}

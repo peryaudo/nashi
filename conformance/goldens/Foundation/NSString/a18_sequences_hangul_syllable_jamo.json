@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/a18_sequences_hangul_syllable_jamo",
+  "records": [
+    {
+      "key": "sequences",
+      "kind": "value",
+      "value": [
+        [0, 2],
+        [0, 2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07ba204cfa0f17f3132c08420862507cb916ab0d9963a23a4ec47849292fb207"
+}

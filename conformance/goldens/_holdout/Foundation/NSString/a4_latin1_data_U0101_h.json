@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/a4_latin1_data_U0101_h",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "823d4e6aec0ddd72ab06dbcb7b8904bf3a7d9ce77973fcb323daea33d9e59145"
+}

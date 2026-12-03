@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/NSString/a18_sequences_three_regional_indicators",
+  "records": [
+    {
+      "key": "sequences",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [0, 4],
+        [0, 4],
+        [0, 4],
+        [4, 2],
+        [4, 2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "257c7a4013987c6c844b2d57f8894614b8d87fdd22502313c60068266151db0d"
+}

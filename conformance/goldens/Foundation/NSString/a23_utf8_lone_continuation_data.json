@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/a23_utf8_lone_continuation_data",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd4a185a74c78064680afed3ade4fa1e20c08b5fab29b46b6de6622b3aaad364"
+}

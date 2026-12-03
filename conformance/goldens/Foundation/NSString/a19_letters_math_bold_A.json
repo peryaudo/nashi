@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a19_letters_math_bold_A",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48feead68721bd041cc49bf077677485fcf7d792e52ee473dcc3bc8eab8b048d"
+}

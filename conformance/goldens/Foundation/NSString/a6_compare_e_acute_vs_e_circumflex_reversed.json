@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a6_compare_e_acute_vs_e_circumflex_reversed",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "123ba5cfeeda0bed09ec6abf33449128ef94f43c3cbc2125946c5e534da541f0"
+}

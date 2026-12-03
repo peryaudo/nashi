@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a6_compare_literal_fffe_vs_10001_h",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6386c2114cf65ce1f3c6b8612c5690761c101907e3e0ca7cad5812764979c72d"
+}

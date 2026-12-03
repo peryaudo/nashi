@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a12_sign_minus_tab_7_integerValue_h",
+  "records": [
+    {
+      "key": "integerValue",
+      "kind": "value",
+      "value": -7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a633fb322d807427f0e1badd134bdad92cc8a804e304835c246f551eb5aa89da"
+}

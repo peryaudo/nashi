@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a17_deletingPathExtension_dot_long",
+  "records": [
+    {
+      "key": "deletingPathExtension",
+      "kind": "value",
+      "value": ".aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b2bdd1806c41536536189c0747df1f5ceef4b8b3fed27787c4102a46f6594b8"
+}

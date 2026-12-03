@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a21_fastestEncoding_eth",
+  "records": [
+    {
+      "key": "fastestEncoding",
+      "kind": "value",
+      "value": 10
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5d61c3d6015bca20942a7c791eade69b2767cae5404ac84360a0259975d584e"
+}

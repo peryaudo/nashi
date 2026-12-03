@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a29_uppercased_lone_surrogate",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [65, 65533, 66]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f6d1de6d0f9534bb03bf79e8c644ed7f2f79ed8dc0531dcab0f2fbe933c1adc"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a7_ci_compare_kelvin_vs_k",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38de128b717ffe0f5e97d6c9a9971997cf471aacdb785a53936d097e42a3743a"
+}

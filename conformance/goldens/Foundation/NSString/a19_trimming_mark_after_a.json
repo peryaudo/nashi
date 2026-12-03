@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a19_trimming_mark_after_a",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d271fd3cb8b66c77aec6d0a56e271fd85a4c73dfaefe3df8629e1779fe5c1cf1"
+}

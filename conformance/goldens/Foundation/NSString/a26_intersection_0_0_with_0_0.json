@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a26_intersection_0_0_with_0_0",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f2d66b1f30ac0c74c0f476f8be6eb2c922127fe1f9a30f70112ce3f150635f7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a7_ci_compare_dz_title_vs_upper",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aedb2e9caf4bad69096c286550c742bef9b6ebe686725babd0c957fb2e0c639e"
+}

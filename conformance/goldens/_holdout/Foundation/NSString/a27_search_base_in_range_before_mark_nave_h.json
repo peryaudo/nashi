@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a27_search_base_in_range_before_mark_nave_h",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 3, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ef0d1f6a81b336c283bf08c99549f5a6789b007b0a624d8e9c38840c05cd749"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a13_digits_fullwidth_2_dot_6_doubleValue_h",
+  "records": [
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "2.6"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebba4d01cc04bd1860abc54dfaf8eb21ddb1bc5c9a17e7ede0abeefb88623ee5"
+}

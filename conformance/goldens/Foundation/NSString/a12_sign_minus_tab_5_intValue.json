@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a12_sign_minus_tab_5_intValue",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": -5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d53ddd9233698073540a19ef0491325462245dc1885b2f0e5e894ca2975f402"
+}

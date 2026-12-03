@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a13_digits_roman_numeral_1_integerValue",
+  "records": [
+    {
+      "key": "integerValue",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b31cedeee0c450d8bb7ccbd16613075c06376c1988fd2301d7842db8e622e93"
+}

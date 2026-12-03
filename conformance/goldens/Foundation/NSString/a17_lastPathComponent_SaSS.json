@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a17_lastPathComponent_SaSS",
+  "records": [
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": "a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ce6c7c6408051d80b2597fc7ca367be1a8c7895a58ccaa7cbb54207643edeb6"
+}

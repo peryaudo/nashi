@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a19_letters_ideograph",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c9fde15fe5dba89065a291f090767ee2d471690e6f5b1ee0c5c23711999c24a"
+}

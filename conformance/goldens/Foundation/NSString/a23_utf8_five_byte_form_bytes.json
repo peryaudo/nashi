@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/a23_utf8_five_byte_form_bytes",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69117659575416a724d1f1f4e7e869cc1bedf92741085bc7a06a41f2089a6533"
+}

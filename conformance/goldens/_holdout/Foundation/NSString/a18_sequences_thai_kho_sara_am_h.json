@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/a18_sequences_thai_kho_sara_am_h",
+  "records": [
+    {
+      "key": "sequences",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [1, 1]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "882c7421967c3d356081e4a7705fd646b1d6ff7e354f90fbb7b729ce9ffd0cac"
+}

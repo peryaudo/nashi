@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a9_diacritic_e_two_marks_vs_e",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a4dd34e0c022dd2ab033da96e1adbba60da89475c02d6c23e167055629b115b"
+}

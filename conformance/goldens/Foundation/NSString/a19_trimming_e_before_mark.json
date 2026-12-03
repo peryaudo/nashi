@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a19_trimming_e_before_mark",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [769, 120]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "498f8664551ac92534e9ffa933cfb6feb93150e89c044366ed7d0a02873fadbe"
+}

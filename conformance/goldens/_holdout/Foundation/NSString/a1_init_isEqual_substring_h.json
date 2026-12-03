@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a1_init_isEqual_substring_h",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adb9bca2837ea9cf348aa20b95663f9583d2071e5ac2c47b5f3c25d0b9e5b633"
+}

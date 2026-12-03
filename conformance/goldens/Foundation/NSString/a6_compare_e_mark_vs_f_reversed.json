@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a6_compare_e_mark_vs_f_reversed",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6430ae3c57212e2e35d3c7175ea9eda2128666272433eeaa48e53d57bbc05f31"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a29_uppercased_i",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [73]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efec1d6281a3c71b2932f52b4287eed4a47068474d5f9258e73fc3b14163299c"
+}

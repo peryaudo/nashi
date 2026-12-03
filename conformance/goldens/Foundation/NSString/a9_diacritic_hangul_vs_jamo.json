@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a9_diacritic_hangul_vs_jamo",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc24a1d90fa8a3d62503aa0188d06a1d9df62b7b63929e03ad483cb98d8f2ee6"
+}

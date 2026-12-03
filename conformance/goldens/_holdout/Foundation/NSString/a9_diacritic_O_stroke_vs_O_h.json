@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a9_diacritic_O_stroke_vs_O_h",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "descending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f1102072503cfd3ea1595bb52d9b66dc13a6b97c6719692109124bf271d3fac"
+}

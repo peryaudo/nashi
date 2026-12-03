@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a19_decimalDigits_math_bold_1",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b082b55386b54ba4490cde5dcbe9e1f81d0f006382d23189100a74c261a105da"
+}

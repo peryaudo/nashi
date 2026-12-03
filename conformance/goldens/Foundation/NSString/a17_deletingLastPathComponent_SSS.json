@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a17_deletingLastPathComponent_SSS",
+  "records": [
+    {
+      "key": "deletingLastPathComponent",
+      "kind": "value",
+      "value": "/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ecc08a3c4225832731134735e873adde65c48b8b5e941e4b491ba06df745ba6"
+}

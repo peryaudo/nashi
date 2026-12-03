@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a8_numeric_a1_vs_a01_forced",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d322394a9360af17dd236d0ebaf61aaaf962b1ab9dc97593db3c8f218d60183"
+}

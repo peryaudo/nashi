@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a17_pathComponents_SSSS_h",
+  "records": [
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "/"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c57dd4e43ff1c5086f370f7a548f974ac34693e5c8ed3445812cd9daf2d5dc7"
+}

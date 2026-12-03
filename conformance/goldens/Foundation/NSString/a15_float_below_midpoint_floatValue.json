@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a15_float_below_midpoint_floatValue",
+  "records": [
+    {
+      "key": "floatValue",
+      "kind": "value",
+      "value": "1.0000002"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e841fddcded054c12eef754c69b1dc908ce1bb9d835bd75d5f58149d76314e3c"
+}

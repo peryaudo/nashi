@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a13_digits_roman_numeral_1_intValue",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbce306cd6d4e2ca1e8c48cd60be7f66d6fd48cf192e16cf5441708e3b5988dd"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a1_init_length",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7eccafd7ffa67a69f93bc31e281465ab460e9eac3a98b5e15618077e0a52fdf3"
+}

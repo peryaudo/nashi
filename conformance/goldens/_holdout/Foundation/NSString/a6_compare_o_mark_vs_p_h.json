@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a6_compare_o_mark_vs_p_h",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "776c83d1d50bd0cbcbc0de5776fa28d3f2ab5a9c0457c33d2396c245ed39001a"
+}

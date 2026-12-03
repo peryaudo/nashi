@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a20_maximumLength_emoji_utf32",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "990b6af080dc7a2fa5814733644b6915197582ecc7fc1e0d3469b39a4ef32f39"
+}

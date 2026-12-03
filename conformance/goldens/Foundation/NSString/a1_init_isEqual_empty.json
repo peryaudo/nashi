@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a1_init_isEqual_empty",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "133371de4fe1297afe2851da9da89544b988454e2273e2de383741a64f16c62f"
+}

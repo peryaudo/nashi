@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/a16_extension_t_ideographic_space_x",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [97, 46, 116, 12288, 120]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c7b12dbdfcf7550267bb499e44636d930885017a2c8d34cd2a6655744a5829e"
+}

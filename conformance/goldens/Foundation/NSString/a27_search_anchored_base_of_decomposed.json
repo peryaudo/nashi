@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a27_search_anchored_base_of_decomposed",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [true, "NSNotFound", 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6613af0298c2d108743dd892c468b7dcb86853a53604c732524a6f3ff7910b92"
+}

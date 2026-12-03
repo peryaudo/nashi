@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/a23_utf8_overlong_nul_bytes",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7adcb478ec254779fd80aee73cfaca7a9ad1befaf77d985a97930e956e060192"
+}

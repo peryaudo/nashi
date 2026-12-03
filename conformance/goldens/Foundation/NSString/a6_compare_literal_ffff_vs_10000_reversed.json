@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a6_compare_literal_ffff_vs_10000_reversed",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf8ce55f30da587f5d7c177a1024a6768add7a871acc96f85455eb1a49abf224"
+}

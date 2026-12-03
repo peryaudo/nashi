@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a6_compare_a_acute_vs_a_grave_reversed",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddc60434e98fb84daff4698208a1ea5f399ddef4533da5609d339a8cdbd908d0"
+}

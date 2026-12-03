@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/a16_extension_dot_dot",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1f07eb3c7cc53cca81889fe952314d140be6ad3d33e2ad952b342f527951513"
+}

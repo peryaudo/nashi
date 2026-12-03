@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/a23_utf8_noncharacter_fffe_bytes",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [65534]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6272cd9e9267fad9246369fbd876d3ac0adb55696477ad84a81569796e781174"
+}

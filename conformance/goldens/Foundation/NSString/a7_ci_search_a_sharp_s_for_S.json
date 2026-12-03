@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a7_ci_search_a_sharp_s_for_S",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [true, "NSNotFound", 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5a5b0f92c52d691b0ac77d85aa9890da02efb2ba6b23647b751524f1b09456b"
+}

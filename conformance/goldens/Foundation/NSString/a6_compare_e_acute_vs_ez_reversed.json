@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a6_compare_e_acute_vs_ez_reversed",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30b1c16c165c243214c8f4f875c975044d6a4669e03419f44df7d6b5aaf71540"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a21_fastestEncoding_bridged_ascii",
+  "records": [
+    {
+      "key": "fastestEncoding",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76f8c72442f6a2ca07b1fce7e3a1bafe5024ca456ed602a200925ec9c8ced7c3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a19_letters_combining_acute",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ee2392c3715840550a5bc09e802c582b6308c4cc492cf97c30ce14c03ad1a58"
+}

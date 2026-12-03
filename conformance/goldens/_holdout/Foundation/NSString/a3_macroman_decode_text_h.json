@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/a3_macroman_decode_text_h",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [233, 97, 8226, 711]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "822e9dd16bba208945f72626f8fff632d2467a085e70fb1ef092dd2a5fe9f9f3"
+}

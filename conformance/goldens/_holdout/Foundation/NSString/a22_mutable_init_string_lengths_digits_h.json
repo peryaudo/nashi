@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a22_mutable_init_string_lengths_digits_h",
+  "records": [
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": [true, false, false, false, false, false, false, false, false, false, true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "522783cc25370fbf0090c70160b433de484965ebd1a1115c49cf91d03b939de9"
+}

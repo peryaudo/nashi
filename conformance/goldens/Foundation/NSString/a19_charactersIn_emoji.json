@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a19_charactersIn_emoji",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f471da733175078fb3060e96a7038867b127816071576609f2f1398f723049ac"
+}

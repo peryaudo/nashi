@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/a28_replaceOccurrences_precomposed_in_decomposed",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [99, 97, 102, 69, 115]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9135fa155a687655008b2c7113e1c8337bd68acd85f556a5131a4108bdaef7c"
+}

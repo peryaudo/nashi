@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/NSString/a2_ascii_data_high_bytes_in_text_h",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [
+        {
+          "nil": false,
+          "units": [97, 128, 122]
+        },
+        {
+          "nil": false,
+          "units": [97, 160, 122]
+        },
+        {
+          "nil": false,
+          "units": [97, 191, 122]
+        },
+        {
+          "nil": false,
+          "units": [97, 255, 122]
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5d8cf4d96510ac1205b32830f8f613c49711e5c8607488bf15623e02184c0cd"
+}

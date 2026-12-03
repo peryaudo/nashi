@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a26_union_2_0_with_0_5",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5650936a70e4026fc01bf644ae9ae43c7d6cf60831ad7ee73f8f193e5eead86"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a15_notation_1e401_doubleValue_h",
+  "records": [
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "inf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "893ef411feb0707565b7531b9898b525ad940c7a99ecc6e72e1469f123b221fa"
+}

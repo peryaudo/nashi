@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a11_capitalized_dz_title_alone",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [453]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5b63458d73d592402f07f3986c96f823b11983ff70ea1fa77cdd2dd0b48eea7"
+}

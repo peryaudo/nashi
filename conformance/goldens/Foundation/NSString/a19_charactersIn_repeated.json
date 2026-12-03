@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a19_charactersIn_repeated",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc218e497e644fef98b91ea3ed707136a3391fa972896b78047118a5eb7e3904"
+}

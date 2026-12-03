@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a9_diacritic_ku_voiced_mark_vs_ku_h",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12476a2c49d13a87683a1f88bc4ab24301698c62fac27b30b9dd3169478d40af"
+}

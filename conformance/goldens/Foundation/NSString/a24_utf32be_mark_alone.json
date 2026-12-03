@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/a24_utf32be_mark_alone",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [65279]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0be97c4e0eee9895ce14e8a3d0498e072616d1559d9090b931ea9539e6133542"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a6_compare_cjk_compat_vs_9000",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b5f4a16e97cb0d819f0dd50cc7a5a83690442f945d95231b8177e7ab440f39a"
+}

@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/a24_utf16_one_byte",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e0c40ec72e64c723ff39b5449c631eafa271314c9c925fa8d9e6cf9015ac96d"
+}

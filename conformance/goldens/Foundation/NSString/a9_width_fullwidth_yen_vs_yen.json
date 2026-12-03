@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a9_width_fullwidth_yen_vs_yen",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "same"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55cdba9c27280a346669611ef1a719f2d5ff3543247b54a879dce7c027339859"
+}

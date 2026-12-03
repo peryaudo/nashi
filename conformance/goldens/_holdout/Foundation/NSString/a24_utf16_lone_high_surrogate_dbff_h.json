@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/a24_utf16_lone_high_surrogate_dbff_h",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [56319]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12db6685c22e2a1600fb3c5220c0915902b4931e07855288e0f5b6245c7e6bcc"
+}

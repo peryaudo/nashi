@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a7_ci_search_GROSS_for_sharp_s_h",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 3, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "380a75cf89018716d8ca88fe15c0f2d2af6632df1180cb30b4f88f772e093b90"
+}

@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSString/a16_receiver_a_slash_dot",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "nil": false,
+        "units": [97, 47, 46, 46, 116, 120, 116]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9624a234226ede47a115372011303c1d6940ff8591888b435ae5a1178ea30bea"
+}

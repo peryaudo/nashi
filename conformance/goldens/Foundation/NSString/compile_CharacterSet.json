@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_CharacterSet",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "712fa2fa553358d92d705911f6875714c7879de0a4945d8e29072c623a1ce523"
+}

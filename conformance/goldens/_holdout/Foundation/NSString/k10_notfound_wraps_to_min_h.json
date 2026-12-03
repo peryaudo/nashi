@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/k10_notfound_wraps_to_min_h",
+  "records": [
+    {
+      "key": "wraps",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_max",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5933323757e9dfe831a75c3a516194c2e312d9e5a3be8ab88ebb64eaa6eabaa"
+}

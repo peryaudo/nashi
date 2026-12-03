@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a15_notation_above_max_doubleValue",
+  "records": [
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": "inf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24a1098839cb7d1bfcafb88e7d65923ae9f8b6ecc92e1365d7820f803c206648"
+}

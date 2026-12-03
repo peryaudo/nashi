@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_CharacterSet_decimalDigits",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4771b912500d7ffb0e9c55a4da861a9be0514c064224faaeed33d7d23e030b2c"
+}

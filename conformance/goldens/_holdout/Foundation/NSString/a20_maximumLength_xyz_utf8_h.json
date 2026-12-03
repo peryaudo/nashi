@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a20_maximumLength_xyz_utf8_h",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85a0d25e26b0ce34a25177c7ad18c9b1a4299a8ec436f9e3a89a6a01230655dc"
+}

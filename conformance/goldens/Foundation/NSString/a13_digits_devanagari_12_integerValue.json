@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a13_digits_devanagari_12_integerValue",
+  "records": [
+    {
+      "key": "integerValue",
+      "kind": "value",
+      "value": 12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30186701f1c069b42439a6f5708e1be880b1cdac82c3b68dff185ea6043047e2"
+}

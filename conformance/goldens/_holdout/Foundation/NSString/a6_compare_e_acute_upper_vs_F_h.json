@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a6_compare_e_acute_upper_vs_F_h",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "ascending"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7efe30143107915c6a0ff316e5762341c44d802ca3edd2fcf6ca3b0fa654274"
+}

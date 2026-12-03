@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a13_digits_ext_arabic_indic_34_intValue_h",
+  "records": [
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": 34
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7245ec8317896e10f36f8946a12a99a4806729e8a97ce7f0c817a9e8c1432df"
+}
