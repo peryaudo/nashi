@@ -247,49 +247,63 @@ here (D1 to D6, D60) and is probed in this area like that of the 148. The types
 
 ## What Nashi declares
 
-The declarations of the area for the Nashi target, each body a trap that names the symbol as
-`api-docs` does (PROMPT.md §2.3 item 2). Four files under `Sources/Foundation/String/`:
+The declarations of the area for the Nashi target and where each is implemented. A member
+without a selector is not reachable from Objective-C and a subclass cannot override it.
 
-- `include/Foundation/NSMutableString.h` and `NSMutableString.m`: the class `NSMutableString`
-  in Objective-C, a subclass of `NSString`, with `init` and `initWithCapacity:` as its
-  designated initializers and five members. The selectors are those the Objective-C side of
-  [M] gives: `initWithCapacity:`, `appendString:`, `insertString:atIndex:`,
-  `deleteCharactersInRange:`, `replaceCharactersInRange:withString:`, `setString:`; the
-  compiler derives the Swift names of the entries from them. The header also states that
-  `NSString` conforms to `NSMutableCopying`, whose one member `mutableCopyWithZone:` traps.
-- `NSString.swift`: the eleven encoding constants; the conformance of `NSString` to
-  `NSSecureCoding`, and through it to `NSCoding` (both protocols are names without members
-  until `Foundation/NSCoding`); the alias `NSString.CompareOptions` for `String.CompareOptions`;
-  in one extension of `NSString` the 59 members that take or return a Swift type, without
-  selectors; `NSMutableString.replaceOccurrences(of:with:options:range:)`; and
-  `String.init(_:)`. A member here is not reachable from Objective-C and a subclass cannot
-  override it; whoever implements one may give it the selector of its page.
-- `NSRange.swift`: the six functions, and the conformances of `NSRange` to `Equatable`,
-  `Hashable`, `CustomStringConvertible`, `CustomDebugStringConvertible`, `CustomReflectable`,
-  `Decodable` and `Encodable`, each requirement a trap named after the conformance entry.
-- `CharacterSet.swift`: the structure `CharacterSet` with the six members of D74 and no
-  storage.
-
-Not declared in this run, because the target already has them:
-
-- the class `NSString`, `length`, `character(at:)`, `init()`, the `init(string:)` that takes a
-  `String`, `getCharacters(_:range:)` and the conformance to `NSCopying`
-  (`Sources/Foundation/Bridge/include/Foundation/NSString.h`), and `init(stringLiteral:)` with
-  the three literal conformances (`Sources/Foundation/Bridge/StringMembers.swift`);
-- `hash`, `description` and `isEqual(_:)`, which the class defines over the root class's
-  declarations, and the conformances `Equatable`, `Hashable`, `CustomStringConvertible`,
-  `CustomDebugStringConvertible`, `CVarArg` and `NSObjectProtocol`, which every `NSObject` has;
-- `NSRange` with `init()`, `init(location:length:)` and its two fields, and `NSNotFound`
+- `Sources/Foundation/Bridge/include/Foundation/NSString.h` and `Bridge/NSString.m`: the class
+  `NSString`, `length`, `character(at:)`, `getCharacters(_:range:)`, `init()`, the
+  `init(string:)` that takes a `String`, `init(characters:length:)` (selector
+  `initWithCharacters:length:`), the conformance to `NSCopying`, `hash` (A10), `isEqual(_:)`
+  and `description`. The class holds short text itself: one to eleven code units, all ASCII
+  (A22).
+- `Sources/Foundation/String/include/Foundation/NSMutableString.h` and `NSMutableString.m`: the
+  class `NSMutableString` with `init` and `initWithCapacity:` as designated initializers and
+  the selectors `appendString:`, `insertString:atIndex:`, `deleteCharactersInRange:`,
+  `replaceCharactersInRange:withString:`, `setString:`; `mutableCopyWithZone:` of `NSString`.
+  An immutable string that is not short is an instance of this class that refuses every
+  change, because the oracle answers `is NSMutableString` with true for it (O-M, A1, A22).
+- `Sources/Foundation/String/NSString.swift`: the eleven encoding constants; the conformance
+  of `NSString` to `NSSecureCoding` and through it to `NSCoding` (names without members until
+  `Foundation/NSCoding`); the alias `NSString.CompareOptions`; the 58 members of `NSString`
+  that take or return a Swift type; `NSMutableString.replaceOccurrences(of:with:options:range:)`;
+  `String.init(_:)`; and the representation of a string object inside `AnyHashable` (D72).
+  The work of the members is in the files beside it: `StringEncodings.swift` with
+  `StringEncodingTables.swift` (the bytes of Mac OS Roman from L7 and A2, the lossy ASCII
+  spellings from A3), `StringComparison.swift` with `StringWidthTable.swift`,
+  `StringClusters.swift`, `StringCase.swift`, `StringNumbers.swift`, `StringPaths.swift`.
+- `Sources/Foundation/String/NSRange.swift`: the six functions and the conformances of
+  `NSRange` to `Equatable`, `Hashable`, `CustomStringConvertible`,
+  `CustomDebugStringConvertible`, `CustomReflectable`, `Decodable` and `Encodable`.
+- `Sources/Foundation/String/CharacterSet.swift`: the structure `CharacterSet` with the six
+  members of D74; a set is a set of scalar values or one of the four named sets.
+- `Sources/Foundation/Bridge/Bridging.swift`: the bridge of `Substring`, by way of `String`
+  (D71, K11); `Sources/Foundation/Bridge/StringMembers.swift`: `init(stringLiteral:)` with the
+  three literal conformances.
+- `NSRange` with `init()`, `init(location:length:)`, its two fields and `NSNotFound`
   (`Sources/Foundation/Bridge/include/Foundation/NSRange.h`); `BitwiseCopyable`, `Sendable`
-  and `SendableMetatype` come with a C structure of two integers;
-- `String.CompareOptions`, its eight constants, `init(rawValue:)` and its conformances, which
-  are swift-foundation's (`FoundationEssentials`, exported by the target's Foundation);
-- the conformances of `NSMutableString`, all inherited from `NSString`, and none to `Sendable`
+  and `SendableMetatype` come with a C structure of two integers.
+- `String.CompareOptions`, its eight constants, `init(rawValue:)` and its conformances are
+  swift-foundation's (`FoundationEssentials`, exported by the target's Foundation); the
+  vendored declaration is changed to state `BitwiseCopyable` and `@frozen`, which upstream
+  leaves out where the type is not the system's (`ThirdParty/swift-foundation/README.md`).
+- The conformances of `NSMutableString` are all inherited from `NSString`; none to `Sendable`
   (K8).
 
-What exists was written for the bridge before this area had goldens. The public goldens of
-the area judge it like every declaration above: nothing in this list is a statement that the
-existing behavior is right.
+What is not implemented and says so (PROMPT.md §2.3 item 2): every call the pages answer with
+an exception (N1, N15), named after the member that was called; an encoding that is none of the
+eleven constants, in every member that takes one; and what `Bridge/NSString.m` leaves of
+`getBytes` and of the comparison with a locale.
+
+Where the rules come from. The oracle's answers decide every case it recorded. Between and
+beyond them the implementation follows Apple's open sources, which is recorded in each file:
+comparing, searching, the hash, capitalizing and the range of a composed character sequence
+follow `Sources/CoreFoundation/CFString.c` of swiftlang/swift-corelibs-foundation, the path
+members follow `Sources/FoundationEssentials/String/String+Path.swift` of
+swiftlang/swift-foundation, and the properties of characters (categories, case mappings,
+canonical decompositions, combining classes, grapheme breaking) are the standard library's.
+CoreFoundation reads its own tables of character properties, which are data files of the
+system; where one of them differs from the standard library's property the goldens show it
+only for the characters they hold (N18, N19).
 
 ## Documented behavior
 
@@ -1585,6 +1599,53 @@ the item names unless stated.
   `"usr/local/bin"`. X7: the same. X12: `"/a/b/"` comes back as `"/a/b"`. The rest as their
   items state.
 
+- O-A. What the second run recorded for the items A1 to A29, as far as the implementation
+  uses it; the probes of an item begin with its number in lower case (`a1_`, `a2_`, ...).
+  A1: `NSString()` has length 0, equals `""`, hashes like the literal `""` and answers
+  `is NSMutableString` with true. A2: read as ASCII, every byte from 0x80 to 0xFF gives the
+  code unit of its value, through all three initializers; written as ASCII without loss, a
+  unit above U+007F gives `nil`. A3: the 128 bytes above 0x7F of Mac OS Roman give the units
+  held in `StringEncodingTables.swift`; writing is the inverse, and U+2126 is also written as
+  0xBD. A4: ISO Latin 1 is the identity below U+0100 in both directions and `nil` above. A5:
+  lossy ASCII writes the spellings held in `StringEncodingTables.swift` for 601 characters of
+  the basic plane (some of them empty, U+FEFF among those), `?` for every other unit and one
+  `?` for a surrogate pair; lossy ISO Latin 1 and Mac OS Roman write `?` for each code unit
+  they cannot write, so two for a pair, and nothing for U+FEFF. A6 to A9, A27 and A28: every
+  recorded comparison, search and replacement is the answer of the algorithm of `CFString.c`
+  (`CFStringCompareWithOptionsAndLocale`, `CFStringFindWithOptionsAndLocale`) with the
+  standard library's decompositions, case foldings and combining classes; of A6, rule (a).
+  A10: the hash reads every unit of a string of at most 96 units, and of a longer one the
+  first 32, the 32 that begin at half the length less 16, and the last 32. A11: of the ASCII
+  characters only the apostrophe, `^` and the grave accent do not end a word. A12: the
+  numeric members skip the category Zs, U+0009, U+200B and U+FEFF and none of the other
+  characters asked; the integer members skip the same again after a sign. A13: the decimal
+  digits of the basic plane count, those beyond it and the other numeric characters asked do
+  not. A14: `boolValue` is true for `Y`, `y`, `T`, `t` as the first character after what is
+  skipped, or for an optional sign, any ASCII zeros and an ASCII digit from 1 to 9. A15: an
+  exponent counts only where a digit follows its letter and optional sign, the period is the
+  ASCII one, and the result is the nearest value, an infinity beyond the range. A16: over
+  ASCII only a space and a separator make an extension invalid. A17: as the rule of
+  swift-foundation's `String+Path.swift`. A18: as Q2, and three regional indicators are a
+  pair and one alone; `"\n\r"` is two sequences; U+FE0F and the keycap belong to their base;
+  a joiner between two letters joins them for the first two indexes and not for the third
+  (N18); U+0E33 is a sequence of its own. A19: `whitespaces` holds the category Zs, U+0009
+  and U+200B; `whitespacesAndNewlines` also U+000A to U+000D, U+0085, U+2028 and U+2029;
+  neither holds U+001C to U+001F, U+180E or U+FEFF. A20: one byte a code unit for the three
+  byte encodings, three for UTF-8, two for the UTF-16 constants and four for the UTF-32
+  constants. A21: `fastestEncoding` is 1 for text that is all ASCII and 10 otherwise, and a
+  mutable string that has held a unit outside ASCII keeps 10; `smallestEncoding` is 1, 30 for
+  text Mac OS Roman can write, and 10. A22: with `init(string:)`, a typed literal and the copy
+  of a mutable string, ASCII text of 1 to 11 units is no `NSMutableString` and the empty
+  string, longer text and text outside ASCII are (N23). A23: malformed UTF-8 of every kind
+  asked gives `nil`, a noncharacter is kept. A24: one byte of UTF-16 gives `nil`, a mark alone
+  the empty string, a lone surrogate and a mark in the middle are kept; UTF-32 values that
+  are surrogates or above U+10FFFF give `nil`. A25: a lone surrogate is written as it is in
+  the UTF-16 encodings, gives `nil` in the UTF-32 encodings without loss and the value 63
+  with it. A26: the intersection of ranges that touch only at an empty range's location is
+  that empty range where it lies inside the other, and `{0, 0}` otherwise. A29: the final
+  sigma needs a cased letter before it and none after it, characters that are passed over
+  not counting; a lone surrogate is U+FFFD in the result.
+
 ## Ended the process
 
 Source: [Or47]. Recorded as RULEBOOK R64 and R66 require: the call, its receiver, the inputs,
@@ -1669,3 +1730,39 @@ R62).
 - N16. Everything of `CharacterSet` beyond the six members of D74: the other initializers,
   `contains(_:)`, the set operations, `inverted`, the conformances, and the bridge to
   `NSCharacterSet`. They belong to the area that will own the type.
+- N17. Text that a byte encoding could only write after composing it: `e` with U+0301 written
+  as ISO Latin 1 or Mac OS Roman, lossless and lossy. Nashi converts code unit by code unit,
+  so the lossless call gives `nil` and the lossy one `e?`. Input: `"e\u{301}"` with
+  `data(using:allowLossyConversion:)` and both constants.
+- N18. The characters that belong to the one before them, beyond those the probes of Q2 and
+  A18 hold. Nashi takes the categories Mn, Mc and Me of the standard library and U+200D for a
+  composed character sequence (A18: of `a`, U+200D, `b` the first two indexes answer `{0, 3}`
+  and the third `{2, 1}`), and the property Grapheme_Extend
+  without U+200D for the clusters a search respects. Inputs: `rangeOfComposedCharacterSequence(at:)`
+  over one base followed by each character of those categories and by U+200C; `range(of:)`
+  of `"a"` in `"a\u{200D}b"`.
+- N19. The characters that capitalizing and the final sigma pass over, beyond the ASCII
+  characters of A11. Nashi takes the categories Mn, Me, Cf, Lm and Sk with U+0027 and U+2019.
+  Inputs: `capitalized` of `"a"`, the character and `"b"`, for every character of those
+  categories and for U+00B7, U+2018, U+2024, U+2027, U+FE13, U+FF07, U+FF0E, U+FF1A.
+- N20. Input of one to three bytes with one of the three UTF-32 constants. Nashi gives `nil`,
+  as it does for one byte of UTF-16 (L8); A24 holds five bytes. Input: `Data([0x61])` and
+  `Data([0, 0, 0])`.
+- N21. `init(bytes:length:encoding:)` with a negative length ends the process in Nashi (N2).
+- N22. A width form of U+FF00 to U+FFEF beyond those of C7 and F6: Nashi maps each to the
+  character of its `<wide>` or `<narrow>` decomposition in the Unicode Character Database.
+  Input: `compare(_:options:)` with `widthInsensitive` over the whole block.
+- N23. A string of one to eleven ASCII code units other than a repeated `a` and the words of
+  M10 as an instance of the short class (A22 samples the length with one letter): Nashi takes
+  the bound from the length and from every unit being ASCII. Inputs: `is NSMutableString` for
+  texts of 1 to 12 units over the whole ASCII range, with a NUL, and with one unit above
+  U+007F at each length.
+- N24. `deletingLastPathComponent` of a path with doubled separators above its last two
+  components (P3 and P9 hold them only beside the last component): Nashi returns what stands
+  before the last component as it is written. Inputs: `"//a/b"`, `"a//b/c"`.
+- N25. Equivalence between two characters beyond the basic plane whose first code units are
+  equal: U+10400 against U+10428 with `caseInsensitive`, U+1D15E against U+1D157 U+1D165
+  without options. `CFString.c` compares code unit by code unit and joins a pair only where
+  the first units differ, so by it these are not the same, and Nashi answers so (T2 holds
+  U+10428 only for `uppercased`). Inputs: `compare(_:options:)` and `range(of:options:)` of
+  those two pairs.

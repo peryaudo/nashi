@@ -23,8 +23,8 @@ tests, benchmarks and proposals.
 ## What was changed
 
 The target answers `os(iOS)` with true and `os(Linux)` with false, and its availability platform
-is iOS, on glibc and the Linux kernel (`toolchain/README.md`). Two kinds of change follow, in the
-eight files below, and every other file is as upstream has it.
+is iOS, on glibc and the Linux kernel (`toolchain/README.md`). Three kinds of change follow, in the
+nine files below, and every other file is as upstream has it.
 
 1. Every `os(Linux)` of a Swift source reads `(os(Linux) || (os(iOS) && canImport(Glibc)))`, the
    condition the standard library of the target uses for the same question (patch 0020 of
@@ -39,6 +39,12 @@ eight files below, and every other file is as upstream has it.
    `String.homeDirectoryPath()` or of `String.homeDirectoryPath(forUser:)`.
    `FoundationEssentials/URL/URL.swift` (two), `FileManager/SearchPaths/FileManager+XDGSearchPaths.swift`
    (three).
+3. `String.CompareOptions` is `@frozen` and states its conformance to `BitwiseCopyable`. On iOS
+   the type is the system's set of options, a C type, which has the conformance
+   (https://developer.apple.com/documentation/foundation/nsstring/compareoptions); upstream's
+   own declaration, used where the framework is not built, leaves it out, and no other module
+   can add it.
+   `FoundationEssentials/String/String+Essentials.swift`.
 
 Conditions that ask `targetEnvironment(simulator)` or `os(macOS) || os(iOS)` are as upstream has
 them and take the branch of the iOS simulator on the target.

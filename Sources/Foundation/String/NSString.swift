@@ -6,23 +6,23 @@
 // members (docs/spec/Foundation/NSString.md, "What Nashi declares"). The class, its primitive
 // members and init(string:) come from <Foundation/NSString.h>, the mutable class from
 // <Foundation/NSMutableString.h>, init(stringLiteral:) from Bridge/StringMembers.swift. None of
-// the members here carries a selector yet.
+// the members here carries a selector yet. The work is in the files beside this one.
 
 import ObjectiveC
 import FoundationEssentials
 internal import NashiRuntime
 
-public var NSASCIIStringEncoding: UInt { nashiUnimplemented("NSASCIIStringEncoding") }
-public var NSUTF8StringEncoding: UInt { nashiUnimplemented("NSUTF8StringEncoding") }
-public var NSISOLatin1StringEncoding: UInt { nashiUnimplemented("NSISOLatin1StringEncoding") }
-public var NSMacOSRomanStringEncoding: UInt { nashiUnimplemented("NSMacOSRomanStringEncoding") }
-public var NSUnicodeStringEncoding: UInt { nashiUnimplemented("NSUnicodeStringEncoding") }
-public var NSUTF16StringEncoding: UInt { nashiUnimplemented("NSUTF16StringEncoding") }
-public var NSUTF16BigEndianStringEncoding: UInt { nashiUnimplemented("NSUTF16BigEndianStringEncoding") }
-public var NSUTF16LittleEndianStringEncoding: UInt { nashiUnimplemented("NSUTF16LittleEndianStringEncoding") }
-public var NSUTF32StringEncoding: UInt { nashiUnimplemented("NSUTF32StringEncoding") }
-public var NSUTF32BigEndianStringEncoding: UInt { nashiUnimplemented("NSUTF32BigEndianStringEncoding") }
-public var NSUTF32LittleEndianStringEncoding: UInt { nashiUnimplemented("NSUTF32LittleEndianStringEncoding") }
+public var NSASCIIStringEncoding: UInt { 1 }
+public var NSUTF8StringEncoding: UInt { 4 }
+public var NSISOLatin1StringEncoding: UInt { 5 }
+public var NSMacOSRomanStringEncoding: UInt { 30 }
+public var NSUnicodeStringEncoding: UInt { 10 }
+public var NSUTF16StringEncoding: UInt { 10 }
+public var NSUTF16BigEndianStringEncoding: UInt { 0x9000_0100 }
+public var NSUTF16LittleEndianStringEncoding: UInt { 0x9400_0100 }
+public var NSUTF32StringEncoding: UInt { 0x8C00_0100 }
+public var NSUTF32BigEndianStringEncoding: UInt { 0x9800_0100 }
+public var NSUTF32LittleEndianStringEncoding: UInt { 0x9C00_0100 }
 
 extension NSString: NSSecureCoding {}
 
@@ -31,256 +31,467 @@ extension NSString {
 
     @nonobjc
     public convenience init(string aString: NSString) {
-        nashiUnimplemented("NSString.init(string:)")
-    }
-
-    @nonobjc
-    public convenience init(characters: UnsafePointer<unichar>, length: Int) {
-        nashiUnimplemented("NSString.init(characters:length:)")
+        let units = aString.units
+        self.init(characters: units, length: units.count)
     }
 
     @nonobjc
     public convenience init?(utf8String nullTerminatedCString: UnsafePointer<CChar>) {
-        nashiUnimplemented("NSString.init(utf8String:)")
+        var count = 0
+        while nullTerminatedCString[count] != 0 {
+            count += 1
+        }
+        guard let units = decodeText(UnsafeRawBufferPointer(start: nullTerminatedCString, count: count), .utf8) else {
+            return nil
+        }
+        self.init(characters: units, length: units.count)
     }
 
     @nonobjc
     public convenience init?(bytes: UnsafeRawPointer, length len: Int, encoding: UInt) {
-        nashiUnimplemented("NSString.init(bytes:length:encoding:)")
+        let encoding = StringEncoding(encoding, for: "NSString.init(bytes:length:encoding:)")
+        guard len >= 0 else {
+            fatalError("NSString.init(bytes:length:encoding:): the length must not be negative")
+        }
+        guard let units = decodeText(UnsafeRawBufferPointer(start: bytes, count: len), encoding) else {
+            return nil
+        }
+        self.init(characters: units, length: units.count)
     }
 
     @nonobjc
     public convenience init?(data: Data, encoding: UInt) {
-        nashiUnimplemented("NSString.init(data:encoding:)")
+        let encoding = StringEncoding(encoding, for: "NSString.init(data:encoding:)")
+        guard let units = data.withUnsafeBytes({ decodeText($0, encoding) }) else {
+            return nil
+        }
+        self.init(characters: units, length: units.count)
     }
 
     @nonobjc
     public convenience init?(cString nullTerminatedCString: UnsafePointer<CChar>, encoding: UInt) {
-        nashiUnimplemented("NSString.init(cString:encoding:)")
+        let encoding = StringEncoding(encoding, for: "NSString.init(cString:encoding:)")
+        var count = 0
+        while nullTerminatedCString[count] != 0 {
+            count += 1
+        }
+        guard let units = decodeText(UnsafeRawBufferPointer(start: nullTerminatedCString, count: count), encoding) else {
+            return nil
+        }
+        self.init(characters: units, length: units.count)
     }
 
     @discardableResult
     public func lengthOfBytes(using enc: UInt) -> Int {
-        nashiUnimplemented("NSString.lengthOfBytes(using:)")
+        encodeText(units, StringEncoding(enc, for: "NSString.lengthOfBytes(using:)"), lossy: false, external: false)?.count ?? 0
     }
 
     @discardableResult
     public func maximumLengthOfBytes(using enc: UInt) -> Int {
-        nashiUnimplemented("NSString.maximumLengthOfBytes(using:)")
+        switch StringEncoding(enc, for: "NSString.maximumLengthOfBytes(using:)") {
+        case .ascii, .latin1, .macRoman: return length
+        case .utf8: return length * 3
+        case .utf16: return length * 2
+        case .utf32: return length * 4
+        }
     }
 
     @discardableResult
     public func compare(_ string: String) -> ComparisonResult {
-        nashiUnimplemented("NSString.compare(_:)")
+        compare(string, options: [], range: NSRange(location: 0, length: length))
     }
 
     @discardableResult
     public func compare(_ string: String, options mask: NSString.CompareOptions = []) -> ComparisonResult {
-        nashiUnimplemented("NSString.compare(_:options:)")
+        compare(string, options: mask, range: NSRange(location: 0, length: length))
     }
 
     @discardableResult
     public func compare(_ string: String, options mask: NSString.CompareOptions = [], range rangeOfReceiverToCompare: NSRange) -> ComparisonResult {
-        nashiUnimplemented("NSString.compare(_:options:range:)")
+        let units = units
+        let range = checkedRange(rangeOfReceiverToCompare, in: units.count, "NSString.compare(_:options:range:)")
+        let order = compareText(StringUnits(units, start: range.lowerBound, count: range.count), StringUnits(unitsOf(string)), ComparisonFlags(mask))
+        return order < 0 ? .orderedAscending : order > 0 ? .orderedDescending : .orderedSame
     }
 
     @discardableResult
     public func caseInsensitiveCompare(_ string: String) -> ComparisonResult {
-        nashiUnimplemented("NSString.caseInsensitiveCompare(_:)")
+        compare(string, options: .caseInsensitive, range: NSRange(location: 0, length: length))
     }
 
     @discardableResult
     public func hasPrefix(_ str: String) -> Bool {
-        nashiUnimplemented("NSString.hasPrefix(_:)")
+        let units = units, wanted = unitsOf(str)
+        return !wanted.isEmpty && wanted.count <= units.count && units[..<wanted.count].elementsEqual(wanted)
     }
 
     @discardableResult
     public func hasSuffix(_ str: String) -> Bool {
-        nashiUnimplemented("NSString.hasSuffix(_:)")
+        let units = units, wanted = unitsOf(str)
+        return !wanted.isEmpty && wanted.count <= units.count && units[(units.count - wanted.count)...].elementsEqual(wanted)
     }
 
     @discardableResult
     public func isEqual(to aString: String) -> Bool {
-        nashiUnimplemented("NSString.isEqual(to:)")
+        units == unitsOf(aString)
     }
 
     @discardableResult
     public func appending(_ aString: String) -> String {
-        nashiUnimplemented("NSString.appending(_:)")
+        string(of: units + unitsOf(aString))
     }
 
-    public var lowercased: String { nashiUnimplemented("NSString.lowercased") }
+    public var lowercased: String { string(of: lowercasedUnits(units)) }
 
-    public var uppercased: String { nashiUnimplemented("NSString.uppercased") }
+    public var uppercased: String { string(of: uppercasedUnits(units)) }
 
-    public var capitalized: String { nashiUnimplemented("NSString.capitalized") }
+    public var capitalized: String { string(of: capitalizedUnits(units)) }
 
     @discardableResult
     public func components(separatedBy separator: String) -> [String] {
-        nashiUnimplemented("NSString.components(separatedBy:)")
+        let units = units
+        var pieces: [String] = []
+        var start = 0
+        for found in occurrences(of: unitsOf(separator), in: units, [], 0..<units.count) {
+            pieces.append(string(of: units[start..<found.lowerBound]))
+            start = found.upperBound
+        }
+        pieces.append(string(of: units[start...]))
+        return pieces
     }
 
     @discardableResult
     public func components(separatedBy separator: CharacterSet) -> [String] {
-        nashiUnimplemented("NSString.components(separatedBy:)")
+        let units = units
+        var pieces: [String] = []
+        var start = 0
+        var index = 0
+        while index < units.count {
+            let current = scalar(in: units, at: index)
+            if separator.holds(current.value) {
+                pieces.append(string(of: units[start..<index]))
+                start = index + current.count
+            }
+            index += current.count
+        }
+        pieces.append(string(of: units[start...]))
+        return pieces
     }
 
     @discardableResult
     public func trimmingCharacters(in set: CharacterSet) -> String {
-        nashiUnimplemented("NSString.trimmingCharacters(in:)")
+        let units = units
+        var start = 0
+        var end = units.count
+        while start < end {
+            let current = scalar(in: units, at: start)
+            guard set.holds(current.value) else {
+                break
+            }
+            start += current.count
+        }
+        while end > start {
+            let last = scalar(in: Array(units[start..<end]), before: end - start)
+            guard set.holds(last.value) else {
+                break
+            }
+            end -= last.count
+        }
+        return string(of: units[start..<end])
     }
 
     @discardableResult
     public func substring(from: Int) -> String {
-        nashiUnimplemented("NSString.substring(from:)")
+        let units = units
+        guard from >= 0 && from <= units.count else {
+            nashiUnimplemented("NSString.substring(from:)")
+        }
+        return string(of: units[from...])
     }
 
     @discardableResult
     public func substring(to: Int) -> String {
-        nashiUnimplemented("NSString.substring(to:)")
+        let units = units
+        guard to >= 0 && to <= units.count else {
+            nashiUnimplemented("NSString.substring(to:)")
+        }
+        return string(of: units[..<to])
     }
 
     @discardableResult
     public func substring(with range: NSRange) -> String {
-        nashiUnimplemented("NSString.substring(with:)")
+        let units = units
+        return string(of: units[checkedRange(range, in: units.count, "NSString.substring(with:)")])
     }
 
     @discardableResult
     public func contains(_ str: String) -> Bool {
-        nashiUnimplemented("NSString.contains(_:)")
+        range(of: str).location != NSNotFound
     }
 
     @discardableResult
     public func range(of searchString: String) -> NSRange {
-        nashiUnimplemented("NSString.range(of:)")
+        range(of: searchString, options: [], range: NSRange(location: 0, length: length))
     }
 
     @discardableResult
     public func range(of searchString: String, options mask: NSString.CompareOptions = []) -> NSRange {
-        nashiUnimplemented("NSString.range(of:options:)")
+        range(of: searchString, options: mask, range: NSRange(location: 0, length: length))
     }
 
     @discardableResult
     public func range(of searchString: String, options mask: NSString.CompareOptions = [], range rangeOfReceiverToSearch: NSRange) -> NSRange {
-        nashiUnimplemented("NSString.range(of:options:range:)")
+        let units = units
+        let range = checkedRange(rangeOfReceiverToSearch, in: units.count, "NSString.range(of:options:range:)")
+        guard let found = findText(units, unitsOf(searchString), in: range, ComparisonFlags(mask)) else {
+            return NSRange(location: NSNotFound, length: 0)
+        }
+        return NSRange(location: found.lowerBound, length: found.count)
     }
 
     @discardableResult
     public func rangeOfCharacter(from searchSet: CharacterSet) -> NSRange {
-        nashiUnimplemented("NSString.rangeOfCharacter(from:)")
+        rangeOfCharacter(from: searchSet, options: [], range: NSRange(location: 0, length: length))
     }
 
     @discardableResult
     public func rangeOfCharacter(from searchSet: CharacterSet, options mask: NSString.CompareOptions = []) -> NSRange {
-        nashiUnimplemented("NSString.rangeOfCharacter(from:options:)")
+        rangeOfCharacter(from: searchSet, options: mask, range: NSRange(location: 0, length: length))
     }
 
     @discardableResult
     public func rangeOfCharacter(from searchSet: CharacterSet, options mask: NSString.CompareOptions = [], range rangeOfReceiverToSearch: NSRange) -> NSRange {
-        nashiUnimplemented("NSString.rangeOfCharacter(from:options:range:)")
+        let all = units
+        let range = checkedRange(rangeOfReceiverToSearch, in: all.count, "NSString.rangeOfCharacter(from:options:range:)")
+        let units = Array(all[range])
+        let backwards = mask.contains(.backwards), anchored = mask.contains(.anchored)
+        var index = backwards ? units.count : 0
+        while backwards ? index > 0 : index < units.count {
+            let current = backwards ? scalar(in: units, before: index) : scalar(in: units, at: index)
+            let start = backwards ? index - current.count : index
+            if searchSet.holds(current.value) {
+                return NSRange(location: range.lowerBound + start, length: current.count)
+            }
+            if anchored {
+                break
+            }
+            index = backwards ? start : start + current.count
+        }
+        return NSRange(location: NSNotFound, length: 0)
     }
 
     @discardableResult
     public func replacingOccurrences(of target: String, with replacement: String) -> String {
-        nashiUnimplemented("NSString.replacingOccurrences(of:with:)")
+        replacingOccurrences(of: target, with: replacement, options: [], range: NSRange(location: 0, length: length))
     }
 
     @discardableResult
     public func replacingOccurrences(of target: String, with replacement: String, options: NSString.CompareOptions = [], range searchRange: NSRange) -> String {
-        nashiUnimplemented("NSString.replacingOccurrences(of:with:options:range:)")
+        let units = units
+        let range = checkedRange(searchRange, in: units.count, "NSString.replacingOccurrences(of:with:options:range:)")
+        let found = occurrences(of: unitsOf(target), in: units, options, range).sorted { $0.lowerBound < $1.lowerBound }
+        let inserted = unitsOf(replacement)
+        var result: [UInt16] = []
+        var start = 0
+        for match in found {
+            result.append(contentsOf: units[start..<match.lowerBound])
+            result.append(contentsOf: inserted)
+            start = match.upperBound
+        }
+        result.append(contentsOf: units[start...])
+        return string(of: result)
     }
 
     @discardableResult
     public func replacingCharacters(in range: NSRange, with replacement: String) -> String {
-        nashiUnimplemented("NSString.replacingCharacters(in:with:)")
+        let units = units
+        let range = checkedRange(range, in: units.count, "NSString.replacingCharacters(in:with:)")
+        return string(of: units[..<range.lowerBound] + unitsOf(replacement) + units[range.upperBound...])
     }
 
     @discardableResult
     public func rangeOfComposedCharacterSequence(at index: Int) -> NSRange {
-        nashiUnimplemented("NSString.rangeOfComposedCharacterSequence(at:)")
+        let units = units
+        guard index >= 0 && index < units.count else {
+            fatalError("NSString.rangeOfComposedCharacterSequence(at:): the index must be less than the length")
+        }
+        let range = composedRange(of: StringUnits(units), at: index, grapheme: false)
+        return NSRange(location: range.lowerBound, length: range.count)
     }
 
     @discardableResult
     public func rangeOfComposedCharacterSequences(for range: NSRange) -> NSRange {
-        nashiUnimplemented("NSString.rangeOfComposedCharacterSequences(for:)")
+        let units = units
+        let range = checkedRange(range, in: units.count, "NSString.rangeOfComposedCharacterSequences(for:)")
+        guard range.lowerBound < units.count else {
+            return NSRange(location: range.lowerBound, length: 0)
+        }
+        let text = StringUnits(units)
+        let first = composedRange(of: text, at: range.lowerBound, grapheme: false)
+        let last = range.count > 1 ? composedRange(of: text, at: range.upperBound - 1, grapheme: false) : first
+        return NSRange(location: first.lowerBound, length: last.upperBound - first.lowerBound)
     }
 
-    public var doubleValue: Double { nashiUnimplemented("NSString.doubleValue") }
+    public var doubleValue: Double { Foundation.doubleValue(of: units) }
 
-    public var floatValue: Float { nashiUnimplemented("NSString.floatValue") }
+    public var floatValue: Float { Float(Foundation.doubleValue(of: units)) }
 
-    public var intValue: Int32 { nashiUnimplemented("NSString.intValue") }
+    public var intValue: Int32 { Int32(clamping: Foundation.integerValue(of: units)) }
 
-    public var integerValue: Int { nashiUnimplemented("NSString.integerValue") }
+    public var integerValue: Int { Int(Foundation.integerValue(of: units)) }
 
-    public var longLongValue: Int64 { nashiUnimplemented("NSString.longLongValue") }
+    public var longLongValue: Int64 { Foundation.integerValue(of: units) }
 
-    public var boolValue: Bool { nashiUnimplemented("NSString.boolValue") }
+    public var boolValue: Bool { Foundation.boolValue(of: units) }
 
     @discardableResult
     public func canBeConverted(to encoding: UInt) -> Bool {
-        nashiUnimplemented("NSString.canBeConverted(to:)")
+        let encoding = StringEncoding(encoding, for: "NSString.canBeConverted(to:)")
+        if case .utf8 = encoding {
+            return true
+        }
+        return encodeText(units, encoding, lossy: false, external: false) != nil
     }
 
     @discardableResult
     public func data(using encoding: UInt) -> Data? {
-        nashiUnimplemented("NSString.data(using:)")
+        data(using: encoding, allowLossyConversion: false)
     }
 
     @discardableResult
     public func data(using encoding: UInt, allowLossyConversion lossy: Bool) -> Data? {
-        nashiUnimplemented("NSString.data(using:allowLossyConversion:)")
+        encodeText(units, StringEncoding(encoding, for: "NSString.data(using:allowLossyConversion:)"), lossy: lossy, external: true).map { Data($0) }
     }
 
-    public var fastestEncoding: UInt { nashiUnimplemented("NSString.fastestEncoding") }
+    public var fastestEncoding: UInt { stringEverWide(self) != 0 || units.contains { $0 > 0x7F } ? 10 : 1 }
 
-    public var smallestEncoding: UInt { nashiUnimplemented("NSString.smallestEncoding") }
+    public var smallestEncoding: UInt { smallestEncodingValue(of: units) }
 
-    public var utf8String: UnsafePointer<CChar>? { nashiUnimplemented("NSString.utf8String") }
+    public var utf8String: UnsafePointer<CChar>? { encodeText(units, .utf8, lossy: false, external: false).map(heldBytes) }
 
     @discardableResult
     public func cString(using encoding: UInt) -> UnsafePointer<CChar>? {
-        nashiUnimplemented("NSString.cString(using:)")
+        encodeText(units, StringEncoding(encoding, for: "NSString.cString(using:)"), lossy: false, external: false).map(heldBytes)
     }
 
     @discardableResult
     public class func path(withComponents components: [String]) -> String {
-        nashiUnimplemented("NSString.path(withComponents:)")
+        Foundation.path(withComponents: components)
     }
 
-    public var pathComponents: [String] { nashiUnimplemented("NSString.pathComponents") }
+    public var pathComponents: [String] { Foundation.pathComponents(of: string(of: units)) }
 
-    public var isAbsolutePath: Bool { nashiUnimplemented("NSString.isAbsolutePath") }
+    public var isAbsolutePath: Bool { Foundation.isAbsolutePath(string(of: units)) }
 
-    public var lastPathComponent: String { nashiUnimplemented("NSString.lastPathComponent") }
+    public var lastPathComponent: String { Foundation.lastPathComponent(of: string(of: units)) }
 
-    public var pathExtension: String { nashiUnimplemented("NSString.pathExtension") }
+    public var pathExtension: String { Foundation.pathExtension(of: string(of: units)) }
 
     @discardableResult
     public func appendingPathComponent(_ str: String) -> String {
-        nashiUnimplemented("NSString.appendingPathComponent(_:)")
+        Foundation.appendingPathComponent(str, to: string(of: units))
     }
 
     @discardableResult
     public func appendingPathExtension(_ str: String) -> String? {
-        nashiUnimplemented("NSString.appendingPathExtension(_:)")
+        Foundation.appendingPathExtension(str, to: string(of: units))
     }
 
-    public var deletingLastPathComponent: String { nashiUnimplemented("NSString.deletingLastPathComponent") }
+    public var deletingLastPathComponent: String { Foundation.deletingLastPathComponent(of: string(of: units)) }
 
-    public var deletingPathExtension: String { nashiUnimplemented("NSString.deletingPathExtension") }
+    public var deletingPathExtension: String { Foundation.deletingPathExtension(of: string(of: units)) }
 
 }
 
 extension NSMutableString {
     @discardableResult
     public func replaceOccurrences(of target: String, with replacement: String, options: NSString.CompareOptions = [], range searchRange: NSRange) -> Int {
-        nashiUnimplemented("NSMutableString.replaceOccurrences(of:with:options:range:)")
+        let units = units
+        let range = checkedRange(searchRange, in: units.count, "NSMutableString.replaceOccurrences(of:with:options:range:)")
+        let found = occurrences(of: unitsOf(target), in: units, options, range).sorted { $0.lowerBound > $1.lowerBound }
+        for match in found {
+            replaceCharacters(in: NSRange(location: match.lowerBound, length: match.count), with: replacement)
+        }
+        return found.count
+    }
+}
+
+extension NSString: _HasCustomAnyHashableRepresentation {
+    /// The String of the same value, so that a string object and the String are one key
+    /// (stdlib/public/Darwin/Foundation/NSStringAPI.swift of swiftlang/swift, release 5.4).
+    @nonobjc
+    public func _toCustomAnyHashable() -> AnyHashable? {
+        AnyHashable(String._unconditionallyBridgeFromObjectiveC(self))
     }
 }
 
 extension String {
     public init(_ cocoaString: NSString) {
-        nashiUnimplemented("String.init(_:)")
+        self = String._unconditionallyBridgeFromObjectiveC(cocoaString)
+    }
+}
+
+@_silgen_name("_NashiStringEverWide")
+private func stringEverWide(_ string: NSString) -> CInt
+
+@_silgen_name("_NashiStringAutoreleasedBytes")
+private func autoreleasedBytes(_ bytes: UnsafeRawPointer, _ length: UInt) -> UnsafePointer<CChar>
+
+/// A copy of the bytes with a terminator after them, which lives as long as an autoreleased
+/// object does.
+private func heldBytes(_ bytes: [UInt8]) -> UnsafePointer<CChar> {
+    (bytes + [0]).withUnsafeBytes { autoreleasedBytes($0.baseAddress!, UInt(bytes.count)) }
+}
+
+/// The code units of the object a String bridges to, which are those of the object it was made
+/// from where it was made from one.
+private func unitsOf(_ string: String) -> [UInt16] {
+    string._bridgeToObjectiveC().units
+}
+
+func string(of units: some Sequence<UInt16>) -> String {
+    String(decoding: Array(units), as: UTF16.self)
+}
+
+/// The range as indexes of text of `count` code units. A range that reaches outside the text
+/// raises an exception by the page of each member, which is not implemented.
+private func checkedRange(_ range: NSRange, in count: Int, _ api: String) -> Range<Int> {
+    guard range.location >= 0 && range.length >= 0 && range.location <= count && range.length <= count - range.location else {
+        nashiUnimplemented(api)
+    }
+    return range.location..<(range.location + range.length)
+}
+
+/// Every match of `target` in `range`, each search beginning where the match before it ended
+/// (with `backwards`, ending where it began).
+private func occurrences(of target: [UInt16], in units: [UInt16], _ options: String.CompareOptions, _ range: Range<Int>) -> [Range<Int>] {
+    let flags = ComparisonFlags(options)
+    var found: [Range<Int>] = []
+    var remaining = range
+    while let match = findText(units, target, in: remaining, flags), !match.isEmpty {
+        found.append(match)
+        remaining = flags.backwards ? remaining.lowerBound..<match.lowerBound : match.upperBound..<remaining.upperBound
+    }
+    return found
+}
+
+private func smallestEncodingValue(of units: [UInt16]) -> UInt {
+    if !units.contains(where: { $0 > 0x7F }) {
+        return 1
+    }
+    return encodeText(units, .macRoman, lossy: false, external: false) != nil ? 30 : 10
+}
+
+extension NSString {
+    /// The code units of the string, read through its primitive members.
+    var units: [UInt16] {
+        let count = length
+        guard count > 0 else {
+            return []
+        }
+        return [UInt16](unsafeUninitializedCapacity: count) { buffer, used in
+            getCharacters(buffer.baseAddress!, range: NSRange(location: 0, length: count))
+            used = count
+        }
     }
 }

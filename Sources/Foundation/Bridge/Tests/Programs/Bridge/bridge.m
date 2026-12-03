@@ -323,6 +323,10 @@ static void stringChecks(void) {
     NSString *copy = [text copy];
     CHECK(copy != text && object_getClass(copy) != [FBText class] && [copy isKindOfClass:[NSString class]], "the copy of a subclass's string is a string of Foundation's own");
     CHECK(sameUnits(copy, pear, 5), "the copy has the code units of the original");
+    // The length, then four units joined in 32 bits and one more, each step times 257, and the
+    // sum with itself shifted by the length (docs/spec/Foundation/NSString.md, A10).
+    CHECK([text hash] == 0x1D1045A94094UL, "the hash of a subclass's string is made of its code units");
+    CHECK([copy hash] == [text hash] && [[copy copy] hash] == [text hash], "the copy hashes like the original");
     unichar whole[5] = { 0 };
     [copy getCharacters:whole range:R(0, 5)];
     CHECK(memcmp(whole, pear, sizeof pear) == 0, "getCharacters:range: of the copy");
@@ -554,10 +558,6 @@ void FBReach(const char *what) {
         [list getObjects:objects range:R(2, 2)];
     } else if (strcmp(what, "array-range-wrapping") == 0) {
         [list getObjects:objects range:R(1, ~(NSUInteger)0)];
-    } else if (strcmp(what, "string-hash") == 0) {
-        (void)[text hash];
-    } else if (strcmp(what, "string-copy-hash") == 0) {
-        (void)[copy hash];
     } else if (strcmp(what, "array-hash") == 0) {
         (void)[list hash];
     } else if (strcmp(what, "array-copy-hash") == 0) {

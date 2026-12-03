@@ -1,0 +1,542 @@
+// SPDX-License-Identifier: Apache-2.0
+// The program Strings: what the probes of Foundation/NSString do not observe of the string
+// classes on the Nashi target (docs/spec/Foundation/NSString.md, "Not probed" and "What Nashi
+// declares"): the members at inputs the oracle did not record, checked against a plain model
+// of each rule or against the standard library, and the agreement of members with one another.
+// Without an argument it prints one line for every check that fails and, last, the number of
+// checks made, which the test states. With an argument it reaches the call the argument names
+// and must not come back.
+
+import Foundation
+
+nonisolated(unsafe) var checks = 0
+
+func check(_ holds: Bool, _ what: @autoclosure () -> String, line: Int = #line) {
+    checks += 1
+    if !holds {
+        print("main.swift:\(line): \(what())")
+    }
+}
+
+func ns(_ units: [UInt16]) -> NSString {
+    NSString(characters: units, length: units.count)
+}
+
+func ns(_ text: String) -> NSString {
+    NSString(string: text)
+}
+
+func units(_ string: NSString) -> [UInt16] {
+    (0..<string.length).map { string.character(at: $0) }
+}
+
+func pair(_ range: NSRange) -> [Int] {
+    [range.location, range.length]
+}
+
+/// A sequence of numbers that is the same in every run.
+struct Numbers {
+    var state: UInt64 = 0x9E37_79B9_7F4A_7C15
+    mutating func next(_ bound: Int) -> Int {
+        state = state &* 6364136223846793005 &+ 1442695040888963407
+        return Int((state >> 33) % UInt64(bound))
+    }
+}
+
+if CommandLine.arguments.count > 1 {
+    let argument = CommandLine.arguments[1]
+    let long = ns("a string of more than eleven units")
+    switch argument {
+    case "substring-range": _ = ns("abc").substring(with: NSRange(location: 2, length: 5))
+    case "substring-from": _ = ns("abc").substring(from: 4)
+    case "substring-to": _ = long.substring(to: -1)
+    case "compare-range": _ = long.compare("a", options: [], range: NSRange(location: 40, length: 1))
+    case "find-range": _ = long.range(of: "a", options: [], range: NSRange(location: 2, length: Int.max))
+    case "set-range": _ = long.rangeOfCharacter(from: .letters, options: [], range: NSRange(location: 1, length: -1))
+    case "replace-range": _ = long.replacingOccurrences(of: "a", with: "b", options: [], range: NSRange(location: 0, length: 99))
+    case "replace-characters-range": _ = long.replacingCharacters(in: NSRange(location: 99, length: 0), with: "b")
+    case "sequences-range": _ = long.rangeOfComposedCharacterSequences(for: NSRange(location: 0, length: 99))
+    case "long-index": _ = long.character(at: long.length)
+    case "long-characters":
+        var buffer = [UInt16](repeating: 0, count: 64)
+        long.getCharacters(&buffer, range: NSRange(location: 30, length: 30))
+    case "immutable-append": (long as! NSMutableString).append("x")
+    case "immutable-delete": (long as! NSMutableString).deleteCharacters(in: NSRange(location: 0, length: 1))
+    case "mutable-insert": NSMutableString(string: "abc").insert("x", at: 4)
+    case "mutable-delete": NSMutableString(string: "abc").deleteCharacters(in: NSRange(location: 2, length: 2))
+    case "mutable-replace": NSMutableString(string: "abc").replaceCharacters(in: NSRange(location: 4, length: 0), with: "x")
+    case "mutable-occurrences": _ = NSMutableString(string: "abc").replaceOccurrences(of: "a", with: "b", options: [], range: NSRange(location: 0, length: 4))
+    case "encoding-data": _ = long.data(using: 12345)
+    case "encoding-init": _ = NSString(data: Data([0x61]), encoding: 2)
+    case "encoding-length": _ = long.lengthOfBytes(using: 0)
+    case "encoding-maximum": _ = long.maximumLengthOfBytes(using: 3)
+    case "encoding-convert": _ = long.canBeConverted(to: 8)
+    case "encoding-cstring": _ = long.cString(using: 21)
+    case "sequence-index": _ = ns("abc").rangeOfComposedCharacterSequence(at: 3)
+    case "sequence-index-long": _ = long.rangeOfComposedCharacterSequence(at: long.length + 1)
+    case "sequence-index-negative": _ = long.rangeOfComposedCharacterSequence(at: -1)
+    case "sequence-index-mutable": _ = NSMutableString(string: "é").rangeOfComposedCharacterSequence(at: 1)
+    default: break
+    }
+    print("returned from \(argument)")
+    exit(0)
+}
+
+// The objects of the cluster: content, copies and the hash, at lengths around the bound
+// between the two immutable classes and with text that is not one repeated letter.
+func modelHash(_ units: [UInt16]) -> UInt {
+    let count = units.count
+    var sampled = units
+    if count > 96 {
+        sampled = Array(units[..<32]) + Array(units[((count >> 1) - 16)..<((count >> 1) + 16)]) + Array(units[(count - 32)...])
+    }
+    // Four units at a time are first joined in 32 bits (HashNextFourUniChars of CFString.c).
+    var result = UInt(count)
+    var index = 0
+    while index + 4 <= sampled.count {
+        let four = sampled[index..<(index + 4)].reduce(UInt32(0)) { $0 &* 257 &+ UInt32($1) }
+        result = result &* 67_503_105 &+ UInt(four)
+        index += 4
+    }
+    for unit in sampled[index...] {
+        result = result &* 257 &+ UInt(unit)
+    }
+    return result &+ (result << UInt(count & 31))
+}
+
+for length in Array(0...20) + [31, 32, 33, 95, 96, 97, 98, 127, 128, 129, 200, 1000] {
+    let text = (0..<length).map { UInt16(0x30 + ($0 * 7 + length) % 75) }
+    let wide = text.map { $0 == 0x40 ? UInt16(0x3042) : $0 }
+    for content in [text, wide] {
+        let made = ns(content)
+        let mutable = NSMutableString(string: String(decoding: content, as: UTF16.self))
+        let copy = made.copy() as! NSString
+        let mutableCopy = made.mutableCopy() as! NSMutableString
+        check(made.length == length && units(made) == content, "content at \(length)")
+        check(units(mutable) == content && units(copy) == content && units(mutableCopy) == content, "copies at \(length)")
+        check(made.hash == Int(bitPattern: modelHash(content)), "hash at \(length)")
+        check(mutable.hash == made.hash && copy.hash == made.hash && mutableCopy.hash == made.hash, "equal hashes at \(length)")
+        check(made.isEqual(mutable) && mutable.isEqual(made) && made.isEqual(to: String(decoding: content, as: UTF16.self)), "equality at \(length)")
+        mutableCopy.append("x")
+        mutable.insert("y", at: 0)
+        check(units(made) == content && units(copy) == content, "a copy changed at \(length)")
+        check(units(mutableCopy) == content + [0x78] && units(mutable) == [0x79] + content, "changes at \(length)")
+        let frozen = mutable.copy() as! NSString
+        mutable.setString("")
+        check(units(frozen) == [0x79] + content && mutable.length == 0, "the copy of a mutable string at \(length)")
+        var part = [UInt16](repeating: 0xFFFF, count: length + 2)
+        made.getCharacters(&part[1], range: NSRange(location: 0, length: length))
+        check(part == [0xFFFF] + content + [0xFFFF], "getCharacters at \(length)")
+    }
+}
+check(NSString().length == 0 && NSString().isEqual(to: "") && NSString(string: NSString()).length == 0, "the empty string")
+check(units(NSString(string: ns([0xD800, 0x61]))) == [0xD800, 0x61], "init(string:) of an object keeps the units")
+check(String(ns("héllo")) == "héllo" && ("substring" as Substring).dropFirst(3) as NSString == ns("string"), "String.init and the bridge of Substring")
+check(AnyHashable(NSMutableString(string: "key")) == AnyHashable("key") && Set([AnyHashable(ns("k")), AnyHashable("k")]).count == 1, "AnyHashable")
+
+// Encodings: every scalar value through the Unicode encodings, every byte through the three
+// byte encodings, and UTF-8 input against the standard library's validation.
+let unicode: [UInt] = [NSUTF8StringEncoding, NSUTF16StringEncoding, NSUTF16BigEndianStringEncoding, NSUTF16LittleEndianStringEncoding,
+                       NSUTF32StringEncoding, NSUTF32BigEndianStringEncoding, NSUTF32LittleEndianStringEncoding]
+var block: [UInt16] = []
+var blocks: [[UInt16]] = []
+for value in (UInt32(0)...0x10FFFF) where !(0xD800...0xDFFF).contains(value) && (value < 0x10000 || value % 97 == 0) {
+    if value < 0x10000 {
+        block.append(UInt16(value))
+    } else {
+        block.append(UInt16(0xD800 + ((value - 0x10000) >> 10)))
+        block.append(UInt16(0xDC00 + ((value - 0x10000) & 0x3FF)))
+    }
+    if block.count >= 4096 {
+        blocks.append(block)
+        block = []
+    }
+}
+blocks.append(block)
+for (number, content) in blocks.enumerated() {
+    let text = ns(content)
+    let scalars = content.filter { !(0xDC00...0xDFFF).contains($0) }.count
+    for encoding in unicode {
+        guard let data = text.data(using: encoding) else {
+            check(false, "block \(number) has no data in \(encoding)")
+            continue
+        }
+        let mark = encoding == NSUTF16StringEncoding ? 2 : encoding == NSUTF32StringEncoding ? 4 : 0
+        // A string that begins with U+FEFF loses it when read back with an encoding that looks for a mark.
+        let back = NSString(data: data, encoding: encoding).map(units)
+        let expected = (encoding == NSUTF8StringEncoding && content.first == 0xFEFF) ? Array(content.dropFirst()) : content
+        check(back == expected, "round trip of block \(number) in \(encoding)")
+        check(data.count - mark == text.lengthOfBytes(using: encoding), "length of block \(number) in \(encoding)")
+        check(text.canBeConverted(to: encoding) && data.count - mark <= text.maximumLengthOfBytes(using: encoding), "bounds of block \(number) in \(encoding)")
+        let size = encoding == NSUTF8StringEncoding ? nil : (mark == 2 || encoding == NSUTF16BigEndianStringEncoding || encoding == NSUTF16LittleEndianStringEncoding) ? content.count * 2 : scalars * 4
+        check(size == nil || data.count - mark == size, "size of block \(number) in \(encoding)")
+    }
+    check(text.data(using: NSUTF8StringEncoding).map { [UInt8]($0) } == Array(String(decoding: content, as: UTF16.self).utf8), "UTF-8 of block \(number)")
+    if let lossy = text.data(using: NSASCIIStringEncoding, allowLossyConversion: true) {
+        check(lossy.allSatisfy { $0 < 0x80 }, "lossy ASCII of block \(number)")
+    } else {
+        check(false, "no lossy ASCII of block \(number)")
+    }
+    for encoding in [NSISOLatin1StringEncoding, NSMacOSRomanStringEncoding] {
+        let lossy = text.data(using: encoding, allowLossyConversion: true)
+        check(lossy?.count == content.filter { $0 != 0xFEFF }.count, "lossy length of block \(number) in \(encoding)")
+        let strict = text.data(using: encoding)
+        check((strict != nil) == text.canBeConverted(to: encoding) && (strict == nil) == (text.lengthOfBytes(using: encoding) == 0), "strict block \(number) in \(encoding)")
+    }
+}
+let bytes = (0...255).map { UInt8($0) }
+for encoding in [NSASCIIStringEncoding, NSISOLatin1StringEncoding, NSMacOSRomanStringEncoding] {
+    guard let text = NSString(data: Data(bytes), encoding: encoding) else {
+        check(false, "the bytes in \(encoding)")
+        continue
+    }
+    check(text.length == 256 && Set(units(text)).count == 256, "256 different units in \(encoding)")
+    check(units(text.substring(to: 128) as NSString) == bytes[..<128].map { UInt16($0) }, "ASCII in \(encoding)")
+    let back = text.data(using: encoding).map { [UInt8]($0) }
+    check(back == (encoding == NSASCIIStringEncoding ? nil : bytes), "bytes back in \(encoding)")
+    check(text.smallestEncoding == (encoding == NSMacOSRomanStringEncoding ? 30 : 10) && text.fastestEncoding == 10, "encodings of the bytes in \(encoding)")
+}
+for first in 0...255 {
+    var agree = true
+    for second in stride(from: 0, through: 255, by: 3) {
+        for sequence in [[UInt8(first), UInt8(second)], [UInt8(first), UInt8(second), 0xBF], [UInt8(first), UInt8(second), 0x80, 0x80]] {
+            let valid = String(validating: sequence, as: UTF8.self)
+            let made = sequence.withUnsafeBytes { NSString(bytes: $0.baseAddress!, length: sequence.count, encoding: NSUTF8StringEncoding) }
+            agree = agree && made.map(units) == valid.map { Array($0.utf16) }
+        }
+    }
+    check(agree, "UTF-8 sequences that begin with \(first)")
+}
+for (text, encoding, expected) in [("a\u{E9}", NSUTF8StringEncoding, [0x61, 0xC3, 0xA9, 0]), ("a\u{E9}", NSISOLatin1StringEncoding, [0x61, 0xE9, 0]),
+                                   ("", NSASCIIStringEncoding, [0]), ("a\u{E9}", NSMacOSRomanStringEncoding, [0x61, 0x8E, 0])] as [(String, UInt, [UInt8])] {
+    let pointer = ns(text).cString(using: encoding)
+    check(pointer.map { p in (0..<expected.count).map { UInt8(truncatingIfNeeded: p[$0]) } } == expected, "cString of \(text) in \(encoding)")
+}
+check(ns("a\u{E9}").cString(using: NSASCIIStringEncoding) == nil && ns([0x61, 0xD800]).utf8String == nil, "no C string of what cannot be written")
+check(ns("日本語 text").utf8String.map { String(cString: $0) } == "日本語 text", "utf8String")
+check(NSString(utf8String: "caf\u{E9} \u{1F600}").map(units) == Array("caf\u{E9} \u{1F600}".utf16), "init(utf8String:)")
+check(NSString(cString: [0x61, 0xE9, 0].map { CChar(truncatingIfNeeded: $0 as Int) }, encoding: NSISOLatin1StringEncoding).map(units) == [0x61, 0xE9], "init(cString:encoding:)")
+let sticky = NSMutableString(string: "abc")
+check(sticky.fastestEncoding == 1, "a mutable ASCII string")
+sticky.append("\u{E9}")
+sticky.deleteCharacters(in: NSRange(location: 3, length: 1))
+check(sticky.fastestEncoding == 10 && sticky.smallestEncoding == 1 && (sticky.copy() as! NSString).fastestEncoding == 1, "a mutable string that held a wide unit")
+
+// Searching without equivalences against a plain search, over strings of a small alphabet.
+func plainFind(_ text: [UInt16], _ wanted: [UInt16], _ range: Range<Int>, backwards: Bool, anchored: Bool) -> [Int] {
+    guard !wanted.isEmpty, wanted.count <= range.count else {
+        return [NSNotFound, 0]
+    }
+    var starts = Array(range.lowerBound...(range.upperBound - wanted.count))
+    if backwards {
+        starts.reverse()
+    }
+    if anchored {
+        starts = [starts[0]]
+    }
+    for start in starts where Array(text[start..<(start + wanted.count)]) == wanted {
+        return [start, wanted.count]
+    }
+    return [NSNotFound, 0]
+}
+
+var numbers = Numbers()
+let alphabet: [UInt16] = [0x61, 0x62, 0x3042, 0xD83D, 0xDE00]
+var findAgrees = true, replaceAgrees = true, splitAgrees = true, prefixAgrees = true
+for _ in 0..<3000 {
+    let text = (0..<numbers.next(14)).map { _ in alphabet[numbers.next(alphabet.count)] }
+    let wanted = (0..<numbers.next(4)).map { _ in alphabet[numbers.next(3)] }
+    let lower = numbers.next(text.count + 1)
+    let range = lower..<(lower + numbers.next(text.count - lower + 1))
+    let object = ns(text), wantedText = String(decoding: wanted, as: UTF16.self)
+    let searched = NSRange(location: range.lowerBound, length: range.count)
+    for (backwards, anchored) in [(false, false), (true, false), (false, true), (true, true)] {
+        var options: NSString.CompareOptions = .literal
+        if backwards {
+            options.insert(.backwards)
+        }
+        if anchored {
+            options.insert(.anchored)
+        }
+        let found = pair(object.range(of: wantedText, options: options, range: searched))
+        if found != plainFind(text, wanted, range, backwards: backwards, anchored: anchored) {
+            findAgrees = false
+            print("find \(text) \(wanted) \(range) \(backwards) \(anchored): \(found)")
+        }
+    }
+    // Replacing from the front; the immutable member answers with a Swift string, in which
+    // half a surrogate pair is U+FFFD, each search beginning after the match before it.
+    var replaced: [UInt16] = Array(text[..<range.lowerBound])
+    var pieces: [[UInt16]] = [[]]
+    var index = range.lowerBound, count = 0
+    while index < range.upperBound {
+        if !wanted.isEmpty && index + wanted.count <= range.upperBound && Array(text[index..<(index + wanted.count)]) == wanted {
+            replaced += [0x5F, 0x5F]
+            index += wanted.count
+            count += 1
+        } else {
+            replaced.append(text[index])
+            index += 1
+        }
+    }
+    replaced += text[range.upperBound...]
+    let mutable = NSMutableString(string: object)
+    let made = mutable.replaceOccurrences(of: wantedText, with: "__", options: .literal, range: searched)
+    if made != count || units(mutable) != replaced || object.replacingOccurrences(of: wantedText, with: "__", options: .literal, range: searched) != String(decoding: replaced, as: UTF16.self) {
+        replaceAgrees = false
+        print("replace \(text) \(wanted) \(range): \(made) \(units(mutable))")
+    }
+    index = 0
+    while index < text.count {
+        if !wanted.isEmpty && index + wanted.count <= text.count && Array(text[index..<(index + wanted.count)]) == wanted {
+            pieces.append([])
+            index += wanted.count
+        } else {
+            pieces[pieces.count - 1].append(text[index])
+            index += 1
+        }
+    }
+    // The pieces are Swift strings, in which half a surrogate pair is U+FFFD.
+    let expected = pieces.map { String(decoding: $0, as: UTF16.self) }
+    if wanted != [0x3042], object.components(separatedBy: wantedText) != expected {
+        splitAgrees = false
+        print("split \(text) \(wanted): \(object.components(separatedBy: wantedText))")
+    }
+    let isPrefix = !wanted.isEmpty && text.starts(with: wanted), isSuffix = !wanted.isEmpty && text.reversed().starts(with: wanted.reversed())
+    if object.hasPrefix(wantedText) != isPrefix || object.hasSuffix(wantedText) != isSuffix {
+        prefixAgrees = false
+    }
+}
+check(findAgrees, "literal searches")
+check(replaceAgrees, "literal replacements")
+check(splitAgrees, "components")
+check(prefixAgrees, "prefixes and suffixes")
+
+// Comparing: the order is one order, equivalent spellings are the same, and what compares the
+// same is found whole.
+let spellings: [[String]] = [["\u{E9}", "e\u{301}"], ["\u{212B}", "\u{C5}", "A\u{30A}"], ["\u{1D6}", "\u{FC}\u{304}", "u\u{308}\u{304}"],
+                             ["\u{1E69}", "s\u{323}\u{307}", "s\u{307}\u{323}", "\u{1E63}\u{307}"], ["\u{AC01}", "\u{1100}\u{1161}\u{11A8}", "\u{AC00}\u{11A8}"],
+                             ["\u{1F85}", "\u{3B1}\u{314}\u{301}\u{345}"]]
+for group in spellings {
+    for a in group {
+        for b in group {
+            check(ns(a).compare(b) == .orderedSame, "\(Array(a.utf16)) and \(Array(b.utf16)) are one text")
+            check(a == b || ns(a).compare(b, options: .literal) != .orderedSame, "\(Array(a.utf16)) and \(Array(b.utf16)) differ literally")
+            check(pair(ns("x" + a + "y").range(of: b)) == [1, a.utf16.count], "\(Array(b.utf16)) found as \(Array(a.utf16))")
+            check(a == b || ns("x" + a + "y").range(of: b, options: .literal).location == NSNotFound || a.utf16.starts(with: b.utf16), "\(Array(b.utf16)) not found literally in \(Array(a.utf16))")
+            check(ns("x" + a).compare("x" + b + "z") == .orderedAscending && ns(a + "z").compare(b) == .orderedDescending, "a longer text is after")
+        }
+    }
+}
+for value in UInt16(0xFF01)...0xFF5E {
+    let wide = ns([0x78, value]), narrow = String(decoding: [0x78, value - 0xFEE0], as: UTF16.self)
+    check(wide.compare(narrow, options: .widthInsensitive) == .orderedSame && wide.compare(narrow) != .orderedSame, "the wide form \(value)")
+}
+check(ns("\u{FF76}\u{FF76}").compare("\u{30AB}\u{30AB}", options: .widthInsensitive) == .orderedSame && ns("\u{FFE6}").compare("\u{20A9}", options: .widthInsensitive) == .orderedSame, "halfwidth forms")
+for (a, b) in [("ǅ", "ǆ"), ("Ǆ", "ǆ"), ("ΟΔΟΣ", "οδος"), ("ΟΔΟΣ", "οδοσ"), ("ﬁ", "FI"), ("ŉ", "ʼN"), ("İ", "i\u{307}"), ("\u{1F0}", "J\u{30C}")] {
+    check(ns(a).caseInsensitiveCompare(b) == .orderedSame && ns(b).caseInsensitiveCompare(a) == .orderedSame, "\(a) and \(b) without case")
+    check(ns(a).compare(b) != .orderedSame, "\(a) and \(b) with case")
+    check(pair(ns("-" + a + "-").range(of: b, options: .caseInsensitive)) == [1, a.utf16.count], "\(b) found as \(a) without case")
+}
+for (a, b) in [("résumé", "resume"), ("Ångström", "Angstrom"), ("ǖ", "u"), ("a\u{301}\u{302}b", "ab"), ("\u{1E69}", "s")] {
+    check(ns(a).compare(b, options: .diacriticInsensitive) == .orderedSame && ns(b).compare(a, options: .diacriticInsensitive) == .orderedSame, "\(a) without marks")
+    check(ns(a).compare(b) == .orderedDescending && ns(b).compare(a) == .orderedAscending, "\(a) with marks")
+    check(pair(ns(a).range(of: b, options: .diacriticInsensitive)) == [0, a.utf16.count], "\(b) found as \(a) without marks")
+}
+for (a, b, order) in [("a9", "a10", -1), ("a10", "a9z", 1), ("x007y", "x7y", 0), ("x007y", "x7z", -1), ("1", "a", -1), ("a2b10", "a2b9", 1), ("0", "", 1), ("a01", "a1b", -1)] {
+    check(ns(a).compare(b, options: .numeric).rawValue == order && ns(b).compare(a, options: .numeric).rawValue == -order, "\(a) and \(b) by number")
+}
+let corpus = ["", "a", "A", "b", "B", "ab", "aB", "Ab", "a1", "a01", "a10", "a2", "é", "e\u{301}", "E", "e", "f", "ｅ", "ﬁ", "fi", "ss", "ß", "z", "Z", "_", "日本", "\u{1F600}", "\u{E000}", "か", "が", "か\u{3099}"]
+let optionSets: [NSString.CompareOptions] = [[], .literal, .caseInsensitive, .numeric, .diacriticInsensitive, .widthInsensitive, [.caseInsensitive, .diacriticInsensitive, .widthInsensitive],
+                                             [.caseInsensitive, .forcedOrdering], [.numeric, .forcedOrdering], [.caseInsensitive, .numeric], [.literal, .caseInsensitive]]
+for options in optionSets {
+    var antisymmetric = true, transitive = true, found = true
+    for a in corpus {
+        for b in corpus {
+            let order = ns(a).compare(b, options: options).rawValue
+            antisymmetric = antisymmetric && order == -ns(b).compare(a, options: options).rawValue && (!a.utf16.elementsEqual(b.utf16) || order == 0)
+            if order == 0 && !options.contains(.numeric) && !options.contains(.diacriticInsensitive) && !b.isEmpty {
+                var anchored = options
+                anchored.insert(.anchored)
+                anchored.remove(.forcedOrdering)
+                found = found && pair(ns(a).range(of: b, options: anchored)) == [0, a.utf16.count]
+            }
+            // Marks that one side has and the other lacks are passed over, which is no order.
+            for c in corpus where order <= 0 && !options.contains(.diacriticInsensitive) {
+                let next = ns(b).compare(c, options: options).rawValue
+                if next <= 0 && (order < 0 || next < 0) {
+                    transitive = transitive && ns(a).compare(c, options: options).rawValue < 0
+                } else if next == 0 && order == 0 {
+                    transitive = transitive && ns(a).compare(c, options: options).rawValue == 0
+                }
+            }
+        }
+    }
+    check(antisymmetric, "the order with \(options.rawValue) has two directions")
+    check(transitive, "the order with \(options.rawValue) is one order")
+    check(found, "what is the same with \(options.rawValue) is found whole")
+}
+
+// Case: every scalar value against the standard library, and the rules of words.
+var upper = true, lower = true
+for value in (UInt32(0)...0x1FFFF) {
+    guard let scalar = Unicode.Scalar(value) else {
+        continue
+    }
+    let text = "x" + String(scalar)
+    if ns(text).uppercased != text.uppercased() {
+        upper = false
+        print("uppercased \(value)")
+    }
+    if ns(text).lowercased != "x" + scalar.properties.lowercaseMapping && value != 0x3A3 {
+        lower = false
+        print("lowercased \(value)")
+    }
+}
+check(upper, "uppercased")
+check(lower, "lowercased")
+for (text, expected) in [("ΟΔΟΣ ΟΔΟΣ.", "οδος οδος."), ("Σ", "σ"), ("ΑΣ\u{301}", "ας\u{301}"), ("ΑΣ\u{301}Α", "ασ\u{301}α"), ("Α'Σ", "α'ς"), ("1Σ", "1σ"), ("ΑΣ1", "ας1"), ("A\u{1F600}Σ", "a\u{1F600}σ")] {
+    check(ns(text).lowercased == expected, "lowercased \(text): \(ns(text).lowercased)")
+}
+for (text, expected) in [("hello wORLD", "Hello World"), ("o'neil mcDONALD", "O'neil Mcdonald"), ("ǆemal ǄEMAL", "ǅemal ǅemal"), ("a-b_c.d", "A-B_C.D"), ("3rd x2y", "3Rd X2Y"),
+                         ("ﬁsh ßa", "Fish Ssa"), ("ΟΔΟΣ ΣΟΣ", "Οδος Σος"), ("e\u{301}cole a\u{300}b", "E\u{301}cole A\u{300}b"), ("日本go", "日本Go"), ("\u{10428}\u{10428}", "\u{10400}\u{10428}")] {
+    check(ns(text).capitalized == expected, "capitalized \(text): \(ns(text).capitalized)")
+}
+
+// Numeric values at the ends of the integer types and against the standard library's parser.
+for (text, expected) in [("9223372036854775807", Int64.max), ("9223372036854775808", Int64.max), ("-9223372036854775808", Int64.min), ("-9223372036854775809", Int64.min),
+                         ("99999999999999999999999999", Int64.max), ("-99999999999999999999999999", Int64.min), ("18446744073709551617", Int64.max), ("  +00042abc", 42),
+                         ("\u{A0}\t -\u{3000}17", -17), ("١٢٣", 123), ("१२३", 123), ("1\u{FF12}3", 123), ("12.9", 12), ("", 0), ("+", 0), ("x1", 0)] as [(String, Int64)] {
+    check(ns(text).longLongValue == expected && ns(text).integerValue == Int(expected), "integer of \(text): \(ns(text).longLongValue)")
+    check(ns(text).intValue == Int32(clamping: expected), "intValue of \(text): \(ns(text).intValue)")
+}
+for text in ["0", "1", "-1", "3.14159", "1e10", "1E-10", "2.5e+3", "123456789012345678901234567890", "0.1", "4.9e-324", "1.7976931348623157e308", "2e308", "-2e308", "0.000001", "9007199254740993", "5e-325"] {
+    let expected = Double(text)!
+    check(ns(text).doubleValue == expected && ns("  " + text + "x").doubleValue == expected, "doubleValue of \(text): \(ns(text).doubleValue)")
+    check(ns(text).floatValue == Float(expected), "floatValue of \(text): \(ns(text).floatValue)")
+}
+for (text, expected) in [(".5", 0.5), ("5.", 5), ("-.5e1", -5), ("1e", 1), ("1e+", 1), ("1.e2", 100), ("1.2.3", 1.2), ("1e2e3", 100), ("١٫٥", 1), ("\u{FF11}.\u{FF15}", 1.5), ("e5", 0), ("-", 0), ("+.e1", 0)] as [(String, Double)] {
+    check(ns(text).doubleValue == expected, "doubleValue of \(text): \(ns(text).doubleValue)")
+}
+check(ns("-0").doubleValue.sign == .minus && ns("-0").integerValue == 0, "negative zero")
+for (text, expected) in [("YES", true), ("true", true), (" \tTrue", true), ("no", false), ("0", false), ("-0009", true), ("+0", false), ("000", false), ("７", false), ("x", false), ("", false), ("y", true), ("t", true), ("1e0", true)] {
+    check(ns(text).boolValue == expected, "boolValue of \(text)")
+}
+
+// Paths: the members agree with one another over paths made of a few pieces.
+let pieces = ["", "/", "a", "b.txt", ".", "..", ".hidden", "c.tar.gz", "~", "d e.f", "g.", "//"]
+var paths: Set<String> = []
+for a in pieces {
+    for b in pieces {
+        for c in pieces {
+            paths.insert(a + b + c)
+            paths.insert(a + "/" + b + "/" + c)
+        }
+    }
+}
+var pathsAgree = true
+func expect(_ holds: Bool, _ path: String, _ what: String) {
+    if !holds {
+        pathsAgree = false
+        print("path \(path.debugDescription): \(what)")
+    }
+}
+for path in paths.sorted() {
+    let object = ns(path)
+    let components = object.pathComponents
+    let names = path.split(separator: "/").map(String.init)
+    expect(components.filter { $0 != "/" } == names, path, "components \(components)")
+    expect(components.first == "/" || !path.hasPrefix("/"), path, "the root")
+    expect((components.count > 1 && components.last == "/") == (path.count > 1 && path.hasSuffix("/")), path, "the trailing separator")
+    expect(object.isAbsolutePath == (path.hasPrefix("/") || path.hasPrefix("~")), path, "isAbsolutePath")
+    let last = object.lastPathComponent
+    expect(last == (names.last ?? (path.isEmpty ? "" : "/")), path, "lastPathComponent \(last)")
+    let parent = object.deletingLastPathComponent
+    // What stands before the last name, without the separators that end it; separators that
+    // are doubled further up stay as they are written.
+    var before = Array(path)
+    while before.last == "/" {
+        before.removeLast()
+    }
+    while let end = before.last, end != "/" {
+        before.removeLast()
+    }
+    while before.last == "/" {
+        before.removeLast()
+    }
+    let expectedParent = before.isEmpty && path.hasPrefix("/") ? "/" : String(before)
+    expect(parent == expectedParent, path, "deletingLastPathComponent \(parent)")
+    let joined = NSString.path(withComponents: components)
+    let standard = (path.hasPrefix("/") ? "/" : "") + names.joined(separator: "/")
+    expect(joined == standard, path, "path(withComponents:) \(joined)")
+    expect(object.appendingPathComponent("") == standard && object.appendingPathComponent("x/") == (standard.isEmpty || standard == "/" ? standard + "x" : standard + "/x"), path, "appendingPathComponent")
+    let ext = object.pathExtension
+    expect(ext == ns(last).pathExtension && !ext.contains("/") && !ext.contains(" ") && !ext.contains("."), path, "pathExtension \(ext)")
+    let bare = object.deletingPathExtension
+    let trimmed = names.isEmpty ? standard : String(path[...path.lastIndex(where: { $0 != "/" })!])
+    expect(ext.isEmpty ? bare == trimmed : bare + "." + ext == trimmed, path, "deletingPathExtension \(bare)")
+    let added = object.appendingPathExtension("png")
+    expect(added == (names.isEmpty ? nil : trimmed + ".png"), path, "appendingPathExtension \(added ?? "nil")")
+    expect(object.appendingPathExtension("") == (names.isEmpty ? nil : path), path, "appendingPathExtension of nothing")
+}
+check(pathsAgree, "\(paths.count) paths")
+check(ns("a").appendingPathExtension("b c") == nil && ns("a").appendingPathExtension("b/c") == nil && ns("a").appendingPathExtension("b\u{202E}c") == nil, "extensions that are refused")
+check(ns("a.b\u{200F}c").pathExtension == "" && ns("a.b\u{200B}c").pathExtension == "b\u{200B}c", "extensions with characters of direction")
+
+// Composed character sequences: every index of a sequence answers with the same range, the
+// ranges tile the text, and a range of text grows to whole sequences.
+let sequences: [([UInt16], [Int])] = [
+    (Array("ab".utf16), [1, 1]), (Array("e\u{301}\u{302}x".utf16), [3, 1]), ([0x301, 0x61], [1, 1]), (Array("\u{1F1EF}\u{1F1F5}\u{1F1FA}\u{1F1F8}\u{1F1EB}".utf16), [4, 4, 2]),
+    (Array("\u{1F44D}\u{1F3FD}!".utf16), [4, 1]), (Array("\u{1F468}\u{200D}\u{1F469}\u{200D}\u{1F467}\u{200D}\u{1F466}a".utf16), [11, 1]), (Array("\u{1100}\u{1161}\u{11A8}\u{1100}".utf16), [3, 1]),
+    (Array("\u{AC00}\u{11A8}\u{AC01}\u{11A8}\u{1161}".utf16), [2, 2, 1]), (Array("\r\n\n".utf16), [1, 1, 1]), (Array("\u{915}\u{94D}\u{937}\u{93F}a".utf16), [4, 1]),
+    ([0xD83D, 0x61, 0xDE00], [1, 1, 1]), (Array("a\u{20DD}\u{FE0F}b".utf16), [3, 1]), (Array("\u{2764}\u{FE0F}\u{200D}\u{1F525}x".utf16), [5, 1]), (Array("\u{1D15E}\u{1D165}".utf16), [4]),
+    (Array("\u{30AB}\u{FF9E}\u{30AB}\u{3099}".utf16), [2, 2]), (Array("a\u{200D}".utf16), [2]), (Array("\u{E01}\u{E33}\u{E01}\u{E34}".utf16), [1, 1, 2])]
+for (content, lengths) in sequences {
+    let text = ns(content)
+    var start = 0
+    var whole = lengths.reduce(0, +) == content.count
+    for length in lengths {
+        for index in start..<(start + length) {
+            whole = whole && pair(text.rangeOfComposedCharacterSequence(at: index)) == [start, length]
+            whole = whole && pair(text.rangeOfComposedCharacterSequences(for: NSRange(location: index, length: 0))) == [start, length]
+            whole = whole && pair(text.rangeOfComposedCharacterSequences(for: NSRange(location: index, length: start + length - index))) == [start, length]
+            whole = whole && pair(text.rangeOfComposedCharacterSequences(for: NSRange(location: index, length: content.count - index))) == [start, content.count - start]
+        }
+        start += length
+    }
+    check(whole, "the sequences of \(content): \((0..<content.count).map { pair(text.rangeOfComposedCharacterSequence(at: $0)) })")
+    check(pair(text.rangeOfComposedCharacterSequences(for: NSRange(location: content.count, length: 0))) == [content.count, 0], "the empty range at the end of \(content)")
+}
+
+// Character sets: the members of the four sets by the categories of the standard library, and
+// searching, splitting and trimming by a set.
+var members = true
+for value in UInt32(0)...0x2FFFF {
+    guard let scalar = Unicode.Scalar(value) else {
+        continue
+    }
+    let text = ns(String(scalar))
+    let category = scalar.properties.generalCategory
+    let space = category == .spaceSeparator || value == 9 || value == 0x200B
+    let line = (0xA...0xD).contains(value) || value == 0x85 || value == 0x2028 || value == 0x2029
+    let letter = [.uppercaseLetter, .lowercaseLetter, .titlecaseLetter, .modifierLetter, .otherLetter, .nonspacingMark, .spacingMark, .enclosingMark].contains(category)
+    for (set, expected) in [(CharacterSet.whitespaces, space), (.whitespacesAndNewlines, space || line), (.decimalDigits, category == .decimalNumber), (.letters, letter),
+                            (CharacterSet(charactersIn: "-"), value == 0x2D), (CharacterSet(charactersIn: String(scalar)), true), (CharacterSet(), false)] {
+        let found = text.rangeOfCharacter(from: set, options: .backwards)
+        if pair(found) != (expected ? [0, text.length] : [NSNotFound, 0]) {
+            members = false
+            print("set member \(value): \(pair(found))")
+        }
+    }
+}
+check(members, "the members of the sets")
+let spaced = ns(" \t a b\u{3000}\u{1F600} c \n")
+check(spaced.trimmingCharacters(in: .whitespaces) == "a b\u{3000}\u{1F600} c \n" && spaced.trimmingCharacters(in: .whitespacesAndNewlines) == "a b\u{3000}\u{1F600} c", "trimming")
+check(spaced.trimmingCharacters(in: CharacterSet()) == spaced as String && ns("  ").trimmingCharacters(in: .whitespaces) == "" && ns("").trimmingCharacters(in: .letters) == "", "trimming nothing and everything")
+check(spaced.components(separatedBy: CharacterSet(charactersIn: " \u{1F600}")) == ["", "\t", "a", "b\u{3000}", "", "c", "\n"], "components by a set")
+check(pair(spaced.rangeOfCharacter(from: CharacterSet(charactersIn: "\u{1F600}c"), options: [], range: NSRange(location: 4, length: 5))) == [7, 2], "a set in a range")
+check(pair(spaced.rangeOfCharacter(from: .letters, options: [.anchored, .backwards], range: NSRange(location: 0, length: 4))) == [3, 1], "a set at the end of a range")
+check(spaced.rangeOfCharacter(from: .letters, options: .anchored).location == NSNotFound, "a set at the start")
+check(pair(spaced.rangeOfCharacter(from: CharacterSet(charactersIn: "\u{1F600}"), options: [], range: NSRange(location: 8, length: 3))) == [NSNotFound, 0], "half a pair is not its character")
+
+print("checks: \(checks)")
