@@ -109,14 +109,9 @@ if CommandLine.arguments.count > 1 {
     case "attempter-plain-delegate":
         let attempter = (Recoverable(log: Log()) as NSError).recoveryAttempter as AnyObject
         ErrorsAttemptWithDelegate(attempter, made(nil), 0, nil, false, nil)
-    case "mach-between-subsystems-first": _ = made(nil, code: (56 << 26) | (17 << 14), domain: NSMachErrorDomain).localizedDescription
-    case "mach-between-subsystems-last": _ = made(nil, code: (56 << 26) | (4094 << 14) | 16383, domain: NSMachErrorDomain).localizedDescription
-    case "mach-between-subsystems-negative":
-        _ = made(nil, code: Int(Int32(truncatingIfNeeded: (56 << 26) | (2000 << 14) | 1)), domain: NSMachErrorDomain).localizedDescription
-    case "mach-between-subsystems-beyond-32-bits":
-        _ = made(nil, code: (1 << 32) | (56 << 26) | (17 << 14), domain: NSMachErrorDomain).localizedDescription
-    case "mach-text": _ = made(nil, code: (56 << 26) | (17 << 14), domain: NSMachErrorDomain).description
     case "replace-options": _ = "abc".replacingOccurrences(of: "B", with: "x", options: .caseInsensitive)
+    case "range-options": _ = "abc".range(of: "B", options: .caseInsensitive)
+    case "range-locale": _ = "abc".range(of: "b", locale: Locale(identifier: "en_US"))
     default: fatalError("no such call: \(argument)")
     }
     print("returned")
@@ -330,7 +325,7 @@ do {
     }
     func code(_ system: Int, _ subsystem: Int, _ number: Int) -> Int { (system << 26) | (subsystem << 14) | number }
     let unknownCode = "unknown error code"
-    // Recorded by the oracle (P11 (e) to (g)).
+    // Recorded by the oracle (P11 (e) to (h)).
     same(machText(code(0, 1, 0)), unknownCode, "a subsystem whose numbers are read and have no text")
     same(machText(code(0, 4095, 16383)), "(operating system/?) unknown subsystem error", "a subsystem whose numbers are not read")
     same(machText(code(4, 0, 3)), "(ipc/send) invalid destination port", "a number of another system")
@@ -354,7 +349,33 @@ do {
     let server = made(nil, code: code(2, 6, 17), domain: NSMachErrorDomain)
     same(server.localizedDescription, notCompleted + " (Mach error \(code(2, 6, 17)) - (server/ns) entry not reserved)", "a code of a server")
     check(server.localizedFailureReason == nil && server.localizedRecoverySuggestion == nil && server.userInfo.isEmpty, "has no reason and no suggestion")
-    // Not recorded: what the spec memo states under N16.
+    // Every subsystem of the system 56 answers by the class recorded for it (P11 (h1)): none is
+    // unimplemented, read as a code below zero, beyond 32 bits, or through `description`.
+    let unknownSubsystem = "(iokit/?) unknown subsystem error"
+    for subsystem in [10, 17, 2000, 2047, 2048, 4093] {
+        for number in [0, 1, 3, 16383] {
+            same(machText(code(56, subsystem, number)), unknownSubsystem, "a subsystem of the system 56 whose numbers have one text")
+        }
+    }
+    for number in [0, 1, 3, 255, 256, 16382, 16383] {
+        same(machText(code(56, 4094, number)), unknownCode, "the subsystem before its last has numbered texts and none of its own")
+        same(machText(code(56, 4095, number)), unknownCode, "and so has its last")
+        same(machText(code(56, 9, number)), unknownCode, "and its subsystem 9")
+    }
+    same(machText(Int(Int32(truncatingIfNeeded: code(56, 2000, 1)))), unknownSubsystem, "such a subsystem as a code below zero")
+    same(machText((1 << 32) | code(56, 17, 0)), unknownSubsystem, "and beyond 32 bits")
+    same(machText((1 << 32) | code(56, 4094, 7)), unknownCode, "the subsystem before the last beyond 32 bits")
+    same(made(nil, code: code(56, 17, 0), domain: NSMachErrorDomain).description,
+         "Error Domain=NSMachErrorDomain Code=\(code(56, 17, 0)) \"\(unknownSubsystem)\"", "and through description")
+    same(machText(code(56, 0, 700)), "(iokit/common) general error", "a number past 255 with a text of its own")
+    same(machText(code(56, 0, 699)), unknownCode, "the number before the first of them")
+    same(machText(code(56, 2, 2000)), "(iokit/firewire) device offline, please close device object", "a number far from the others of its subsystem")
+    same(machText(code(0, 1, 11217)), "(server/execd) could not find file to run", "a number of the subsystem 1 of the kernel")
+    for number in [-16384, -401, -400, -99, -1] {
+        check(machText(number) == nil, "a code below zero recorded without a text")
+    }
+    same(machText(-310), unknownCode, "a code below zero between two with a text of their own")
+    // Recorded by (h) for the pairs it read, and otherwise what the spec memo states under N16.
     for number in [256, 300, 16382] {
         same(machText(code(0, 0, number)), unknownCode, "a number of a subsystem with texts past those recorded")
         same(machText(code(2, 0, number)), unknownCode, "of another system")
@@ -425,6 +446,21 @@ do {
     let text = "a-a-a"
     same(text.replacingOccurrences(of: "a", with: "b", range: text.index(after: text.startIndex)..<text.endIndex), "a-b-b", "inside a range")
     same(text.dropFirst(2).replacingOccurrences(of: "a", with: "b"), "b-b", "of a Substring")
+    func place(_ found: Range<String.Index>?, in string: String) -> [Int]? {
+        found.map { [string.distance(from: string.startIndex, to: $0.lowerBound), string.distance(from: string.startIndex, to: $0.upperBound)] }
+    }
+    same(place("abcabc".range(of: "bc"), in: "abcabc"), [1, 3], "range(of:) is the first occurrence")
+    same(place("abc".range(of: "abc"), in: "abc"), [0, 3], "the whole string")
+    same(place("abc".range(of: "c"), in: "abc"), [2, 3], "at the end")
+    check("abc".range(of: "") == nil && "".range(of: "") == nil, "an empty string occurs nowhere")
+    check("abc".range(of: "abcd") == nil && "abc".range(of: "x") == nil && "".range(of: "a") == nil, "a string that does not occur")
+    same(place("aab".range(of: "ab"), in: "aab"), [1, 3], "an occurrence that starts inside a failed one")
+    same(place("h\u{E9}llo-9".range(of: "9"), in: "h\u{E9}llo-9"), [6, 7], "after a character of two code units")
+    same(place(text.range(of: "a", range: text.index(after: text.startIndex)..<text.endIndex), in: text), [2, 3], "inside a range")
+    check(text.range(of: "a-a", range: text.index(after: text.startIndex)..<text.index(before: text.endIndex)) == nil, "an occurrence that passes the end of the range")
+    let part = text.dropFirst(2)
+    check(part.range(of: "a-a") == part.startIndex..<part.endIndex && part.range(of: "a" as Substring) == part.startIndex..<part.index(after: part.startIndex),
+          "of a Substring, and with one")
 }
 
 print("checks: \(checks)")

@@ -2,27 +2,29 @@
 // The texts of the codes of NSMachErrorDomain
 // (https://developer.apple.com/documentation/foundation/nsmacherrordomain). Every text, and which
 // system, subsystem, and number has one, is what the oracle recorded
-// (docs/spec/Foundation/NSError.md, "Observed", P11 (d) to (g)); nothing here is from another source.
+// (docs/spec/Foundation/NSError.md, "Observed", P11 (d) to (h)); nothing here is from another source.
 
 internal enum MachErrorTexts {
     /// A system some of whose codes were recorded with a text.
     struct System {
-        /// The name the system has in the text of a subsystem whose numbers are not read.
+        /// The name the system has in the text of a subsystem that is not in `numbered`.
         var name: String
-        /// The subsystems whose numbers are read, each with the numbers that have a text of
-        /// their own. Any other number of such a subsystem is `unknownCode`.
+        /// The subsystems in which a number has a text of its own or `unknownCode`.
+        var numbered: [ClosedRange<Int32>]
+        /// The numbers of those subsystems that were recorded with a text of their own.
         var subsystems: [Int32: [Int32: String]]
     }
 
     /// The text of a number without one of its own, in a subsystem whose numbers are read.
     static let unknownCode = "unknown error code"
 
-    /// The subsystems recorded for every system: these, and `lastSubsystem`.
-    static let recordedSubsystems: ClosedRange<Int32> = 0 ... 16
-    static let lastSubsystem: Int32 = 4095
+    /// The codes below zero that were recorded with `unknownCode` or with a text of
+    /// `codesBelowZero`. Every other code from -16384 to -1 was recorded without a text.
+    static let unknownCodesBelowZero: ClosedRange<Int32> = -399 ... -100
 
-    /// Codes recorded with a text that their system, subsystem, and number do not give.
-    static let codes: [Int32: String] = [
+    /// The codes below zero recorded with a text of their own, which their system, subsystem,
+    /// and number do not give.
+    static let codesBelowZero: [Int32: String] = [
         -309: "(ipc/mig) unknown trailer format",
         -308: "(ipc/mig) server died",
         -307: "(ipc/mig) array not large enough",
@@ -54,28 +56,11 @@ internal enum MachErrorTexts {
         -102: "(ipc/send) invalid port",
         -101: "(ipc/send) invalid memory",
         -100: "(ipc/send) unknown error",
-        1000: "(server/netname) name is not yours",
-        1001: "(server/netname) name not checked in",
-        1002: "(server/netname) no such host",
-        1003: "(server/netname) host not found",
-        1601: "(server/env_mgr) variable not found",
-        1602: "(server/env_mgr) wrong type of variable",
-        1603: "(server/env_mgr) unknown port",
-        1604: "(server/env_mgr) read only environment",
-        1605: "(server/env_mgr) no more connections available",
-        1606: "(server/env_mgr) port table full",
-        1607: "(server/env_mgr) attempting to enter a null port ",
-        27601: "(server/execd) could not find file to run",
-        27602: "(server/execd) userid or password incorrect",
-        27603: "(server/execd) fork failed",
     ]
-
-    /// Every code of this range was recorded with a text: the one in `codes`, or `unknownCode`.
-    static let codesBelowZero: ClosedRange<Int32> = -399 ... -100
 
     /// The systems recorded with a text, by their number. A system that is not here has none.
     static let systems: [Int32: System] = [
-        0: System(name: "operating system", subsystems: [
+        0: System(name: "operating system", numbered: [0 ... 3], subsystems: [
             0: [
                 0: "(os/kern) successful",
                 1: "(os/kern) invalid address",
@@ -134,9 +119,23 @@ internal enum MachErrorTexts {
                 54: "(os/kern) missing kernel collection",
                 55: "(os/kern) invalid kernel collection",
                 56: "(os/kern) result not found",
+                1000: "(server/netname) name is not yours",
+                1001: "(server/netname) name not checked in",
+                1002: "(server/netname) no such host",
+                1003: "(server/netname) host not found",
+                1601: "(server/env_mgr) variable not found",
+                1602: "(server/env_mgr) wrong type of variable",
+                1603: "(server/env_mgr) unknown port",
+                1604: "(server/env_mgr) read only environment",
+                1605: "(server/env_mgr) no more connections available",
+                1606: "(server/env_mgr) port table full",
+                1607: "(server/env_mgr) attempting to enter a null port ",
             ],
-            1: [:],
-            2: [:],
+            1: [
+                11217: "(server/execd) could not find file to run",
+                11218: "(server/execd) userid or password incorrect",
+                11219: "(server/execd) fork failed",
+            ],
             3: [
                 1: "(os/unix) no rights to object",
                 2: "(os/unix) file or directory does not exist",
@@ -209,10 +208,8 @@ internal enum MachErrorTexts {
                 69: "(os/unix) quota on available disk space exceeded",
             ],
         ]),
-        1: System(name: "user space", subsystems: [
-            0: [:],
-        ]),
-        2: System(name: "server", subsystems: [
+        1: System(name: "user space", numbered: [0 ... 0], subsystems: [:]),
+        2: System(name: "server", numbered: [0 ... 15], subsystems: [
             0: [
                 0: "(server/netname) name is not yours",
                 1: "(server/netname) name not checked in",
@@ -238,7 +235,6 @@ internal enum MachErrorTexts {
                 1: "(server/netmemory) invalid argument",
                 2: "(server/netmemory) resource shortage",
             ],
-            4: [:],
             5: [
                 0: "(server/task_master) GENERIC ERROR",
                 1: "(server/task_master) invalid tm_task port",
@@ -405,7 +401,7 @@ internal enum MachErrorTexts {
                 12: "(server/xkernel) bad addr",
             ],
         ]),
-        3: System(name: "ipc", subsystems: [
+        3: System(name: "ipc", numbered: [0 ... 2], subsystems: [
             0: [
                 0: "(ipc/send) unknown error",
                 1: "(ipc/send) invalid memory",
@@ -442,7 +438,7 @@ internal enum MachErrorTexts {
                 7: "(ipc/mig) user specified array not large enough for return info",
             ],
         ]),
-        4: System(name: "ipc", subsystems: [
+        4: System(name: "ipc", numbered: [0 ... 2], subsystems: [
             0: [
                 0: "(ipc/send) no error",
                 1: "(ipc/send) send in progress",
@@ -500,7 +496,7 @@ internal enum MachErrorTexts {
                 9: "(ipc/mig) unknown trailer format",
             ],
         ]),
-        7: System(name: "vm", subsystems: [
+        7: System(name: "vm", numbered: [0 ... 1], subsystems: [
             0: [
                 0: "(ipc/send) no error",
                 1: "(ipc/send) send in progress",
@@ -516,7 +512,7 @@ internal enum MachErrorTexts {
                 7: "(vm/reclaim) invalid ring",
             ],
         ]),
-        55: System(name: "libkern", subsystems: [
+        55: System(name: "libkern", numbered: [0 ... 2], subsystems: [
             0: [
                 1: "(libkern/common) general/unspecified error",
             ],
@@ -567,9 +563,62 @@ internal enum MachErrorTexts {
                 31: "(libkern/kext) loading of both Auxiliary and System KCs failed",
             ],
         ]),
-        56: System(name: "iokit", subsystems: [
+        56: System(name: "iokit", numbered: [0 ... 9, 4094 ... 4095], subsystems: [
             0: [
                 1: "(iokit/common) invalid - should never be seen",
+                700: "(iokit/common) general error",
+                701: "(iokit/common) can't allocate memory",
+                702: "(iokit/common) resource shortage",
+                703: "(iokit/common) error during IPC",
+                704: "(iokit/common) no such device",
+                705: "(iokit/common) privilege violation",
+                706: "(iokit/common) invalid argument",
+                707: "(iokit/common) device read locked",
+                708: "(iokit/common) device write locked",
+                709: "(iokit/common) exclusive access and device already open",
+                710: "(iokit/common) sent/received messages had different msg_id",
+                711: "(iokit/common) unsupported function",
+                712: "(iokit/common) misc. VM failure",
+                713: "(iokit/common) internal error",
+                714: "(iokit/common) General I/O error",
+                715: "(iokit/common) ???",
+                716: "(iokit/common) can't acquire lock",
+                717: "(iokit/common) device not open",
+                718: "(iokit/common) read not supported",
+                719: "(iokit/common) write not supported",
+                720: "(iokit/common) alignment error",
+                721: "(iokit/common) Media Error",
+                722: "(iokit/common) device(s) still open",
+                723: "(iokit/common) rld failure",
+                724: "(iokit/common) DMA failure",
+                725: "(iokit/common) Device Busy",
+                726: "(iokit/common) I/O Timeout",
+                727: "(iokit/common) device offline",
+                728: "(iokit/common) not ready",
+                729: "(iokit/common) device not attached",
+                730: "(iokit/common) no DMA channels left",
+                731: "(iokit/common) no space for data",
+                732: "(iokit/common) ???",
+                733: "(iokit/common) port already exists",
+                734: "(iokit/common) can't wire down physical memory",
+                735: "(iokit/common) no interrupt attached",
+                736: "(iokit/common) no DMA frames enqueued",
+                737: "(iokit/common) oversized msg received on interrupt port",
+                738: "(iokit/common) not permitted",
+                739: "(iokit/common) no power to device",
+                740: "(iokit/common) media not present",
+                741: "(iokit/common) media not formatted",
+                742: "(iokit/common) no such mode",
+                743: "(iokit/common) data underrun",
+                744: "(iokit/common) data overrun",
+                745: "(iokit/common) the device is not working properly!",
+                746: "(iokit/common) a completion routine is required",
+                747: "(iokit/common) operation aborted",
+                748: "(iokit/common) bus bandwidth would be exceeded",
+                749: "(iokit/common) device not responding",
+                750: "(iokit/common) isochronous I/O request for distant past!",
+                751: "(iokit/common) isochronous I/O request for distant future",
+                752: "(iokit/common) data was not found",
             ],
             1: [
                 1: "(iokit/usb) USB Controller Error: bad CRC received",
@@ -634,12 +683,14 @@ internal enum MachErrorTexts {
                 30: "(iokit/firewire) rcode 14, reserved",
                 31: "(iokit/firewire) rcode 15, reserved",
                 32: "(iokit/firewire) bus reset occurred, generation does not match",
+                257: "(iokit/firewire) DCL program contains an illegal DCL",
+                258: "(iokit/firewire) kIOFireWireTalkingAndListening",
+                259: "(iokit/firewire) system sleep, DCL program stopped",
+                260: "(iokit/firewire) command is actively completing (internal)",
+                2000: "(iokit/firewire) device offline, please close device object",
+                2001: "(iokit/firewire) more power may be available",
+                2002: "(iokit/firewire) IOFireWire plane in registry updated",
             ],
-            3: [:],
-            4: [:],
-            5: [:],
-            6: [:],
-            7: [:],
             8: [
                 0: "(iokit/bluetooth) unknown error",
                 1: "(iokit/bluetooth) interrupted operation, hardware reset",
@@ -647,8 +698,6 @@ internal enum MachErrorTexts {
                 3: "(iokit/bluetooth) no HCI controller",
                 4: "(iokit/bluetooth) changing power states is unsupported",
             ],
-            9: [:],
-            4095: [:],
         ]),
     ]
 }
