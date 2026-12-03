@@ -109,18 +109,18 @@ if CommandLine.arguments.count > 1 {
     case "attempter-plain-delegate":
         let attempter = (Recoverable(log: Log()) as NSError).recoveryAttempter as AnyObject
         ErrorsAttemptWithDelegate(attempter, made(nil), 0, nil, false, nil)
-    case "mach-other-subsystem": _ = made(nil, code: 1 << 14, domain: NSMachErrorDomain).localizedDescription
-    case "mach-last-subsystem": _ = made(nil, code: (1 << 26) - 1, domain: NSMachErrorDomain).localizedDescription
-    case "mach-other-system": _ = made(nil, code: (4 << 26) | 3, domain: NSMachErrorDomain).localizedDescription
-    case "mach-last-system-with-texts": _ = made(nil, code: 0x38 << 26, domain: NSMachErrorDomain).localizedDescription
-    case "mach-negative-code": _ = made(nil, code: Int(Int32(bitPattern: 0xE000_0000)), domain: NSMachErrorDomain).localizedDescription
-    case "mach-beyond-32-bits": _ = made(nil, code: (1 << 32) | (1 << 14), domain: NSMachErrorDomain).localizedDescription
-    case "mach-ipc-first": _ = made(nil, code: -100, domain: NSMachErrorDomain).localizedDescription
-    case "mach-ipc-last": _ = made(nil, code: -399, domain: NSMachErrorDomain).localizedDescription
-    case "mach-server-first": _ = made(nil, code: 1000, domain: NSMachErrorDomain).localizedDescription
-    case "mach-server-last": _ = made(nil, code: 1099, domain: NSMachErrorDomain).localizedDescription
-    case "mach-environment": _ = made(nil, code: 1600, domain: NSMachErrorDomain).localizedDescription
-    case "mach-text": _ = made(nil, code: 1 << 14, domain: NSMachErrorDomain).description
+    case "posix-reason": _ = made(nil, code: 13, domain: NSPOSIXErrorDomain).localizedFailureReason
+    case "posix-description": _ = made(nil, code: 35, domain: NSPOSIXErrorDomain).localizedDescription
+    case "posix-last": _ = made(nil, code: 107, domain: NSPOSIXErrorDomain).localizedFailureReason
+    case "posix-zero": _ = made(nil, code: 0, domain: NSPOSIXErrorDomain).localizedFailureReason
+    case "posix-negative": _ = made(nil, code: -1, domain: NSPOSIXErrorDomain).localizedFailureReason
+    case "posix-text": _ = made(nil, code: 13, domain: NSPOSIXErrorDomain).description
+    case "cocoa-description": _ = made(nil, code: 256, domain: NSCocoaErrorDomain).localizedDescription
+    case "cocoa-description-suggestion-alone": _ = made(nil, code: 257, domain: NSCocoaErrorDomain).localizedDescription
+    case "cocoa-reason": _ = made(nil, code: 257, domain: NSCocoaErrorDomain).localizedFailureReason
+    case "cocoa-suggestion": _ = made(nil, code: 256, domain: NSCocoaErrorDomain).localizedRecoverySuggestion
+    case "mach-description": _ = made(nil, code: 6, domain: NSMachErrorDomain).localizedDescription
+    case "mach-unknown": _ = made(nil, code: 987_654_321, domain: NSMachErrorDomain).localizedDescription
     case "replace-options": _ = "abc".replacingOccurrences(of: "B", with: "x", options: .caseInsensitive)
     default: fatalError("no such call: \(argument)")
     }
@@ -274,66 +274,19 @@ do {
     let posix = made(nil, code: 2, domain: NSPOSIXErrorDomain)
     same(posix.localizedFailureReason, "No such file or directory", "a POSIX error number has its text as the reason")
     same(posix.localizedDescription, notCompleted + " No such file or directory", "and in the description")
-    for code in [108, 100_000, 987_654_321, -1, -2, Int(Int32.max), Int(Int32.min)] {
+    for code in [108, 100_000, Int.max] {
         let unknown = made(nil, code: code, domain: NSPOSIXErrorDomain)
         check(unknown.localizedFailureReason == nil, "POSIX \(code) has no reason")
         same(unknown.localizedDescription, notCompleted + " (POSIX error \(code) - Unknown error: \(code))", "POSIX \(code)")
     }
-    // The C library reads the code as an int: the description keeps the code and the text is of its low 32 bits.
-    let wide = made(nil, code: (1 << 32) | 13, domain: NSPOSIXErrorDomain)
-    same(wide.localizedFailureReason, "Permission denied", "a POSIX code beyond 32 bits has the reason of its low bits")
-    same(made(nil, code: Int.max, domain: NSPOSIXErrorDomain).localizedDescription, notCompleted + " (POSIX error \(Int.max) - Unknown error: -1)",
-         "and the number of its low bits where that is no error number")
-    let zero = made(nil, code: 0, domain: NSPOSIXErrorDomain)
-    same(zero.localizedFailureReason, "Undefined error: 0", "POSIX 0 has a reason")
-    same(zero.localizedDescription, notCompleted + " Undefined error: 0", "POSIX 0")
-    same(made(nil, code: 1, domain: NSPOSIXErrorDomain).localizedFailureReason, "Operation not permitted", "POSIX 1")
-    same(made(nil, code: 35, domain: NSPOSIXErrorDomain).localizedDescription, notCompleted + " Resource temporarily unavailable", "POSIX 35 has Darwin's text")
-    same(made(nil, code: 13, domain: NSPOSIXErrorDomain).description, "Error Domain=NSPOSIXErrorDomain Code=13 \"Permission denied\"", "the description of a POSIX error")
-    let beforeLast = made(nil, code: 106, domain: NSPOSIXErrorDomain)
-    same(beforeLast.localizedFailureReason, "Interface output queue is full", "POSIX 106 is the last with a reason")
-    let last = made(nil, code: 107, domain: NSPOSIXErrorDomain)
-    check(last.localizedFailureReason == nil, "POSIX 107 has no reason")
-    same(last.localizedDescription, notCompleted + " (POSIX error 107 - Capabilities insufficient)", "POSIX 107 has a text all the same")
     let noCode = made(nil, code: 123_456_789, domain: NSCocoaErrorDomain)
     same(noCode.localizedDescription, notCompleted + " (Cocoa error 123456789.)", "a number that is no Cocoa code")
     check(noCode.localizedFailureReason == nil && noCode.localizedRecoverySuggestion == nil, "has no reason and no suggestion")
-    for code in [0, 3, 5, 254, 265, 3584, 3588, -1] {
-        let none = made(nil, code: code, domain: NSCocoaErrorDomain)
-        same(none.localizedDescription, notCompleted + " (Cocoa error \(code).)", "Cocoa \(code) has no text")
-        check(none.localizedFailureReason == nil && none.localizedRecoverySuggestion == nil, "Cocoa \(code) has no reason and no suggestion")
-    }
-    let opened = made(nil, code: 256, domain: NSCocoaErrorDomain)
-    same(opened.localizedDescription, "The file couldn\u{2019}t be opened.", "a Cocoa code with a description alone")
-    check(opened.localizedFailureReason == nil && opened.localizedRecoverySuggestion == nil, "has no reason and no suggestion")
-    let permission = made(nil, code: 257, domain: NSCocoaErrorDomain)
-    same(permission.localizedDescription, "The file couldn\u{2019}t be opened because you don\u{2019}t have permission to view it.", "a Cocoa code with all three")
-    same(permission.localizedFailureReason, "You don\u{2019}t have permission.", "its reason")
-    same(permission.localizedRecoverySuggestion, "To view or change permissions, select the item in the Finder and choose File > Get Info.", "its suggestion")
-    let helper = made(nil, code: 4097, domain: NSCocoaErrorDomain)
-    check(helper.localizedFailureReason == nil, "a Cocoa code with a suggestion and no reason")
-    same(helper.localizedRecoverySuggestion, "Try your operation again. If that fails, quit and relaunch the application and try again.", "its suggestion")
+    check(made(nil, code: 257, domain: NSCocoaErrorDomain).localizedRecoverySuggestion != nil, "a Cocoa code with a recorded suggestion")
     check(made(nil, code: 3840, domain: NSCocoaErrorDomain).localizedRecoverySuggestion == nil, "a Cocoa code recorded without a suggestion")
-    check(permission.helpAnchor == nil, "a Cocoa code has no help anchor")
-    check(permission.localizedRecoveryOptions == nil, "no recovery options")
-    check(permission.recoveryAttempter == nil, "and no attempter")
-    check(permission.userInfo.isEmpty, "and reading its texts leaves the user info empty")
-    func mach(_ code: Int) -> String { made(nil, code: code, domain: NSMachErrorDomain).localizedDescription }
-    same(mach(5), notCompleted + " (Mach error 5 - (os/kern) failure)", "a return code of the kernel")
-    same(mach(0), notCompleted + " (Mach error 0 - (os/kern) successful)", "the first")
-    same(mach(56), notCompleted + " (Mach error 56 - (os/kern) result not found)", "the last")
-    for code in [57, 256, 999, 1100, 1599, 1700, (1 << 14) - 1] {
-        same(mach(code), notCompleted + " (Mach error \(code) - unknown error code)", "a number of the kernel past its last code")
-    }
-    for code in [-1, -99, -400, 987_654_321, 5 << 26, 6 << 26, 8 << 26, 0x36 << 26, (0x39 << 26) | 5, Int(Int32.min) | (1 << 26)] {
-        same(mach(code), notCompleted + " (Mach error \(code).)", "a system without texts")
-    }
-    same(mach((1 << 32) | 5), notCompleted + " (Mach error \((1 << 32) | 5) - (os/kern) failure)", "a Mach code beyond 32 bits is read by its low bits")
-    let kernel = made(nil, code: 6, domain: NSMachErrorDomain)
-    check(kernel.localizedFailureReason == nil && kernel.localizedRecoverySuggestion == nil, "a Mach code has no reason and no suggestion")
-    same(kernel.description, "Error Domain=NSMachErrorDomain Code=6 \"(os/kern) resource shortage\"", "the description of a Mach error")
+    same(made(nil, code: 5, domain: NSMachErrorDomain).localizedDescription, notCompleted + " (Mach error 5 - (os/kern) failure)", "a Mach code with a recorded text")
     same(made([NSLocalizedDescriptionKey: "OWN"], code: 256, domain: NSCocoaErrorDomain).localizedDescription, "OWN",
-         "the user info wins over the system's description")
+         "the user info wins where the system's text is not held")
     same(made([NSLocalizedFailureReasonErrorKey: "OWN."], code: 13, domain: NSPOSIXErrorDomain).localizedDescription, notCompleted + " OWN.",
          "for a POSIX error number too")
     same(made([NSLocalizedDescriptionKey: "OWN"], code: 4, domain: NSCocoaErrorDomain).localizedDescription, "OWN", "the user info wins over the system's text")

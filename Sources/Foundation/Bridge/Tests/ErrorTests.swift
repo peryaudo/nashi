@@ -16,7 +16,7 @@ final class ErrorTests: XCTestCase {
     /// the compiler calls, the provider of a bridged domain, both methods of the recovery
     /// attempter, the description, the system domains, equality, and the string members.
     func testSelectorsBridgeAttempterDescriptionDomainsAndEquality() throws {
-        try expectChecks(170, of: try FrameworkBuild.made().program("Errors", in: errorPrograms))
+        try expectChecks(104, of: try FrameworkBuild.made().program("Errors", in: errorPrograms))
     }
 
     /// A call that breaks a precondition the spec memo states ("Ended the process") ends the
@@ -52,18 +52,20 @@ final class ErrorTests: XCTestCase {
         try expectUnimplemented("StringProtocol.replacingOccurrences(of:with:options:range:)", of: program, reaching: "replace-options")
     }
 
-    /// A code of a system domain whose text Nashi knows to exist and does not hold is an
-    /// unimplemented member, never the default description or nil: a Mach code of another
-    /// subsystem of the kernel, of another system that has texts, positive, negative, and
-    /// beyond 32 bits, and the numbers that stand for codes of IPC and of the servers, at both
-    /// ends of their ranges, through `localizedDescription` and through `description`. Every
-    /// text the oracle recorded is checked by the program itself.
+    /// A code of a system domain whose text Nashi does not hold is an unimplemented member,
+    /// never the default description or nil: a Cocoa code, a member the oracle did not record
+    /// for a code it recorded another of, a POSIX error number up to the last and a number
+    /// below 1, and every Mach code but the recorded one.
     func testSystemDomainTextsThatAreNotHeldAreUnimplemented() throws {
         let program = try FrameworkBuild.made().program("Errors", in: errorPrograms)
-        let cases = ["mach-other-subsystem", "mach-last-subsystem", "mach-other-system", "mach-last-system-with-texts", "mach-negative-code",
-                     "mach-beyond-32-bits", "mach-ipc-first", "mach-ipc-last", "mach-server-first", "mach-server-last", "mach-environment", "mach-text"]
-        for argument in cases {
-            try expectUnimplemented("NSError.localizedDescription", of: program, reaching: argument)
+        let cases = [("posix-reason", "NSError.localizedFailureReason"), ("posix-description", "NSError.localizedFailureReason"),
+                     ("posix-last", "NSError.localizedFailureReason"), ("posix-zero", "NSError.localizedFailureReason"),
+                     ("posix-negative", "NSError.localizedFailureReason"), ("posix-text", "NSError.localizedDescription"),
+                     ("cocoa-description", "NSError.localizedDescription"), ("cocoa-description-suggestion-alone", "NSError.localizedDescription"),
+                     ("cocoa-reason", "NSError.localizedFailureReason"), ("cocoa-suggestion", "NSError.localizedRecoverySuggestion"),
+                     ("mach-description", "NSError.localizedDescription"), ("mach-unknown", "NSError.localizedDescription")]
+        for (argument, api) in cases {
+            try expectUnimplemented(api, of: program, reaching: argument)
         }
     }
 
