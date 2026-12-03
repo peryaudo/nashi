@@ -994,6 +994,143 @@ R62).
 - X18. What each class's `description` and `debugDescription` give beyond G2: they hold
   addresses.
 
+## Probes
+
+391 probes: 308 public and 83 holdout (21.2%), under `conformance/probes/Foundation/Threading/`
+and `conformance/holdout/Foundation/Threading/`.
+
+- Compile probes (PROMPT.md §7.5 item 2): one per entry of the area, 174 in all, each named in
+  `api-docs` under `compileProbe`. A method or initializer is bound to a constant of its
+  function type (the two `addOperation(_:)` are told apart by that type, as are the method
+  `Thread.main()` and the class property `main`, and the class method `threadPriority()` and the
+  instance property), an instance property to a `KeyPath` of its type (a
+  `ReferenceWritableKeyPath` where the declaration has a setter, so that the setter is checked
+  too), a class property to a constant of its type, an enumeration case to a constant of the
+  enumeration, a requirement of `NSLocking` and `withLock(_:)` to a generic function over the
+  protocol, and a conformance to a generic function that requires it. `try()` is bound with the
+  name in backquotes, as the declaration spells it (K2). `compile_*_rawValue` check K4's reading
+  of `rawValue` as `Int`, and `compile_OperationQueue_underlyingQueue` the type `DispatchQueue?`
+  (K3). No compile probe is in the holdout.
+- Behavior probes: each name starts with the item it answers, and every item of "Unspecified"
+  has at least one public probe with the inputs the item names that records the value telling
+  its open answers apart (R59), except T4, which the item itself says is never recorded. Items
+  with separate cases have a probe each: K2 for the bare and the backquoted spelling (the build
+  of each settles the item), L1 per lock class, L3 for `NSLock` and `NSRecursiveLock`, T2 for
+  `Thread(block:)` and `Thread()`, T7 for a finished and for a running thread, T8 for identity
+  and for what each thread's dictionary holds, T9 for a thread of the probe and for
+  `Thread.main`, T10 for an unstarted and a running thread, T12 for `Thread.main` and for a
+  thread of the probe, T17 with an object and with `nil`, E1 and E2 per enumeration, O3 for the
+  run and for `OperationQueue.current` inside `main()`, O20 for a finished operation and for the
+  wait across two queues, Q12 for `true` and for `false`, and Q22 for an operation of another
+  queue, a finished operation, and one already in the same queue. E2 and E3 compute their
+  values that are no case's from the raw values read at run time and record them under a key of
+  their own.
+- Means of observation as applied: every probe that waits for another thread does so through a
+  file-private class that holds its fields under an `NSCondition` of its own and waits on it at
+  most 0.5 seconds (0.8 where the item's limit is longer) in steps of 0.02 seconds, the dates
+  read from the clock serving only as limits, except C7, whose item records the one comparison
+  with the clock. Group C keeps that condition apart from the condition under test. Threads,
+  operations, queues and dates are never recorded; threads are compared with `===` inside the
+  class and recorded as `Bool`s. The items marked "(main)" (T1, T11, T12 for `Thread.main`, O3
+  for `OperationQueue.current`, M3, M4, M7) record `on_main` first and nothing more when it is
+  `false`. Every block put on `OperationQueue.main` checks a flag the probe clears before it
+  returns. T8 uses the probe's thread's dictionary under a key made from the probe's id, and
+  T20 and T21 the default center for a thread of the probe's own; each removes what it added. Names of a lock, a thread, an operation or a queue that
+  hold `0x` are recorded only as the marker `<contains 0x>` or as `Bool`s.
+- The items that may end the process (L9, L10, T7, O6 to O9, O19, B6, Q16, Q21, Q22) are alone in
+  their probes, each case of T7 and Q22 in its own, and each records a value before the call in
+  question; none is in the holdout.
+- The holdout, each probe beside the public probe that observes the same behavior with other
+  inputs (other limits, names, counts, orders of priorities, values, a second instance, a
+  detached thread for one started with `start()`), and recording nothing that no public probe
+  records (R60):
+  `b1_execution_blocks_count_call_other` beside `b1_execution_blocks_count_call`;
+  `b4_three_blocks_at_return_other` beside `b4_three_blocks_at_return`;
+  `b5_blocks_after_finish_other` beside `b5_blocks_after_finish`;
+  `b7_queue_with_completion_other` beside `b7_queue_with_completion`;
+  `c1_wait_past_returns_false_other` beside `c1_wait_past_returns_false`;
+  `c2_signal_not_kept_other` beside `c2_signal_not_kept`;
+  `c3_signal_before_limit_other` beside `c3_signal_before_limit`;
+  `c4_wait_signal_loop_other` beside `c4_wait_signal_loop`;
+  `c6_broadcast_two_other` beside `c6_broadcast_two`;
+  `c7_wait_limit_elapsed_other` beside `c7_wait_limit_elapsed`;
+  `e2_qos_init_rawvalue_other` beside `e2_qos_init_rawvalue`;
+  `e2_queuepriority_init_rawvalue_other` beside `e2_queuepriority_init_rawvalue`;
+  `e3_queuepriority_adjust_other` beside `e3_queuepriority_adjust`;
+  `e4_hashable_other` beside `e4_hashable`;
+  `g1_equality_identity_other` beside `g1_equality_identity`;
+  `g2_lock_description_name_other` beside `g2_lock_description_name`;
+  `l1_name_nslock_other` beside `l1_name_nslock`;
+  `l2_try_free_held_other` beside `l2_try_free_held`;
+  `l3_before_past_nslock_other` beside `l3_before_past_nslock`;
+  `l4_before_self_held_other` beside `l4_before_self_held`;
+  `l5_held_by_other_other` beside `l5_held_by_other`;
+  `l6_waiter_released_other` beside `l6_waiter_released`;
+  `l7_recursive_one_thread_other` beside `l7_recursive_one_thread`;
+  `l8_recursive_count_other` beside `l8_recursive_count`;
+  `m4_main_block_other` beside `m4_main_block`;
+  `m5_main_order_other` beside `m5_main_order`;
+  `m6_main_from_thread_other` beside `m6_main_from_thread`;
+  `o10_dependency_lifecycle_other` beside `o10_dependency_lifecycle`;
+  `o11_remove_unfinished_dependency_other` beside `o11_remove_unfinished_dependency`;
+  `o12_add_finished_dependency_other` beside `o12_add_finished_dependency`;
+  `o13_two_dependencies_other` beside `o13_two_dependencies`;
+  `o14_cancel_with_dependency_other` beside `o14_cancel_with_dependency`;
+  `o15_cancelled_dependency_other` beside `o15_cancelled_dependency`;
+  `o16_completion_by_hand_other` beside `o16_completion_by_hand`;
+  `o17_completion_cancelled_other` beside `o17_completion_cancelled`;
+  `o1_defaults_other` beside `o1_defaults`;
+  `o20_wait_finished_returns_other` beside `o20_wait_finished_returns`;
+  `o21_properties_roundtrip_other` beside `o21_properties_roundtrip`;
+  `o22_thread_priority_other` beside `o22_thread_priority`;
+  `o3_subclass_start_other` beside `o3_subclass_start`;
+  `o4_cancel_unqueued_other` beside `o4_cancel_unqueued`;
+  `q10_cancel_all_other` beside `q10_cancel_all`;
+  `q11_cancel_one_other` beside `q11_cancel_one`;
+  `q12_add_operations_nowait_other` beside `q12_add_operations_nowait`;
+  `q12_add_operations_wait_other` beside `q12_add_operations_wait`;
+  `q13_barrier_other` beside `q13_barrier`;
+  `q15_max_count_roundtrip_other` beside `q15_max_count_roundtrip`;
+  `q17_concurrency_two_other` beside `q17_concurrency_two`;
+  `q18_name_roundtrip_other` beside `q18_name_roundtrip`;
+  `q19_qos_queue_other` beside `q19_qos_queue`;
+  `q1_defaults_other` beside `q1_defaults`;
+  `q20_underlying_queue_other` beside `q20_underlying_queue`;
+  `q23_current_on_thread_other` beside `q23_current_on_thread`;
+  `q24_wait_until_finished_other` beside `q24_wait_until_finished`;
+  `q2_block_runs_other` beside `q2_block_runs`;
+  `q3_operation_runs_other` beside `q3_operation_runs`;
+  `q4_serial_order_other` beside `q4_serial_order`;
+  `q5_priority_order_other` beside `q5_priority_order`;
+  `q6_readiness_first_other` beside `q6_readiness_first`;
+  `q7_cross_queue_dependency_other` beside `q7_cross_queue_dependency`;
+  `q8_suspension_other` beside `q8_suspension`;
+  `q9_operations_list_other` beside `q9_operations_list`;
+  `t10_stacksize_set_other` beside `t10_stacksize_set`;
+  `t12_qos_set_other` beside `t12_qos_set`;
+  `t13_priority_set_other` beside `t13_priority_set`;
+  `t14_set_priority_other` beside `t14_set_priority`;
+  `t15_detach_other` beside `t15_detach`;
+  `t17_target_selector_other` beside `t17_target_selector`;
+  `t18_subclass_main_other` beside `t18_subclass_main`;
+  `t1_identity_main_other` beside `t1_identity_main`;
+  `t20_exit_notification_other` beside `t20_exit_notification`;
+  `t21_normal_return_notification_other` beside `t21_normal_return_notification`;
+  `t22_sleep_returns_other` beside `t22_sleep_returns`;
+  `t24_from_other_thread_other` beside `t24_from_other_thread`;
+  `t2_unstarted_block_other` beside `t2_unstarted_block`;
+  `t3_start_block_other` beside `t3_start_block`;
+  `t5_cancel_before_start_other` beside `t5_cancel_before_start`;
+  `t6_cancel_while_running_other` beside `t6_cancel_while_running`;
+  `t8_dictionary_per_thread_other` beside `t8_dictionary_per_thread`;
+  `t9_name_thread_other` beside `t9_name_thread`;
+  `w1_withlock_result_other` beside `w1_withlock_result`;
+  `w2_withlock_throws_other` beside `w2_withlock_throws`;
+  `w3_withlock_recursive_held_other` beside `w3_withlock_recursive_held`.
+- Nothing is written under `Sources/` (R61). Whether a probe builds on Linux against the
+  toolchain's Foundation was not checked and did not shape any probe; the oracle's build decides
+  the names and types, and the simulator the values.
+
 ## For the implementer
 
 Not a statement about Apple's behavior.
