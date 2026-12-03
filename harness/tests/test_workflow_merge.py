@@ -4757,6 +4757,18 @@ class HelperModelTest(NodeTest):
             self.assertIn('--model "$MODEL"' if launch.startswith("claude -p") else "--model $MODEL", launch)
         self.assertNotIn(FABLE, source)
 
+    def test_the_supervisor_loop_starts_again_from_a_changed_script_before_each_cycle(self):
+        """A running loop does not keep launching on the model it started with (item 34 (b)): before
+        each cycle it compares harness/supervisor with the file it started from and execs the new one."""
+        with open(os.path.join(ROOT, "harness", "supervisor")) as f:
+            source = f.read()
+        loop = source[source.index("\nwhile true; do"):]
+        check = loop.index('!= "$self_sum" ]')
+        self.assertIn("self_sum=$(sha256sum harness/supervisor", source[:source.index("\nwhile true; do")])
+        self.assertLess(check, loop.index("exec harness/supervisor"))
+        self.assertLess(loop.index("exec harness/supervisor"), loop.index('echo "$n" > "$NASHI_STATE/cycle"'))
+        self.assertLess(loop.index("exec 9>&-"), loop.index("exec harness/supervisor"))
+
 
 class UsageLogCase(unittest.TestCase):
     """Runs a copy of tools/usage-log --verify over a harness/usage.jsonl of each test's own."""
