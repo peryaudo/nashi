@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/p16_failure_int_failureReason",
+  "records": [
+    {
+      "key": "domain_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "failureReason",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fea936152074da63e4924cb277a83b431cfb7ed7a7d0325a67349b86c3884434"
+}
