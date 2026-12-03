@@ -5,8 +5,9 @@
 # Each cycle is one fresh Claude Code session on Opus 5.5 (PROMPT_AMENDMENTS item 34). In
 # subscription mode the session is interactive (its own tmux window) so that a workflow can wait
 # out a usage limit; the session ends its cycle by running harness/cycle-done, which writes the
-# marker this loop waits for. MODEL is read once when the loop starts: a running loop launches
-# its sessions on the model it started with until it is started again.
+# marker this loop waits for. Before each cycle the loop starts again from this file when it has
+# changed since the loop started, so a merged change of MODEL or of the launch holds from the next
+# cycle.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 . harness/env.sh
@@ -17,12 +18,18 @@ log() { echo "$(date -u +%FT%TZ) $*" | tee -a "$NASHI_STATE/supervisor.log"; }
 exec 9>"$NASHI_STATE/supervisor.lock"
 flock -n 9 || { echo "supervisor: already running" >&2; exit 1; }
 [ -f harness/started_at ] || date -u +%FT%TZ > harness/started_at
-failures=0
+failures=${NASHI_SUPERVISOR_FAILURES:-0}
+self_sum=$(sha256sum harness/supervisor | cut -d' ' -f1)
 
 while true; do
   if [ -f "$NASHI_STATE/stopped" ]; then
     log "stop procedure complete; supervisor exits"
     exit 0
+  fi
+  if [ "$(sha256sum harness/supervisor | cut -d' ' -f1)" != "$self_sum" ]; then
+    log "harness/supervisor changed; the loop starts again from it"
+    exec 9>&-
+    NASHI_SUPERVISOR_FAILURES=$failures exec harness/supervisor
   fi
   free_pct=$(df --output=pcent . | tail -1 | tr -dc 0-9)
   if [ "$free_pct" -gt 90 ]; then
