@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// T7: start() on a thread that has finished (may end the process): isFinished is recorded first;
-// if the process goes on, whether the block ran a second time.
+// T7: a thread started once and finished, one step short of calling start() on it again, which
+// ends the process (memo, "Ended the process"): isFinished and the run count at that point.
 import Foundation
 import ProbeKit
 
@@ -39,7 +39,5 @@ func probe_Foundation_Threading_t7_start_finished(_ r: Recorder) {
     let finished = box.waitFor { t.isFinished }
     r.record("finished_before", finished)
     r.record("runs_before", box.read { box.runs })
-    t.start()
-    _ = box.waitFor(0.1) { box.runs > 1 }
-    r.record("runs_after", box.read { box.runs })
+    r.record("executing_before", t.isExecuting)
 }

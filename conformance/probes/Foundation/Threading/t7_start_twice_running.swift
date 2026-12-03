@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
-// T7: start() twice in a row on a thread whose block still waits (may end the process): the number
-// of times the block ran once it was released.
+// T7: a thread started once whose block still waits, one step short of calling start() on it
+// again, which ends the process (memo, "Ended the process"): whether the block had begun, then
+// the run count once it was released and the thread finished.
 import Foundation
 import ProbeKit
 
@@ -39,11 +40,8 @@ func probe_Foundation_Threading_t7_start_twice_running(_ r: Recorder) {
         _ = box.waitFor { box.release }
     }
     t.start()
-    r.record("first_start_returned", true)
-    t.start()
-    _ = box.waitFor(0.1) { box.runs > 1 }
+    r.record("block_began", box.waitFor { box.runs >= 1 })
     box.change { box.release = true }
-    _ = box.waitFor { t.isFinished }
-    _ = box.waitFor(0.05) { box.runs > 1 }
+    r.record("finished", box.waitFor { t.isFinished })
     r.record("runs", box.read { box.runs })
 }

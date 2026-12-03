@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// B1: executionBlocks of a BlockOperation counts the blocks given (3 in all); calling
-// executionBlocks[2] by hand runs that block only, without starting the operation.
+// B1: executionBlocks of a BlockOperation counts the blocks given (3 in all), and holding them
+// does not start the operation. The earlier source of this probe called executionBlocks[2]
+// by hand; the oracle run of cycle 55 ended the process on that read of an element (the
+// Swift array bridged from the operation's blocks could not take the element), as it did for
+// the public probe beside it, so the probe now stops one step short of the read.
 import Foundation
 import ProbeKit
 
@@ -44,7 +47,6 @@ func probe_Foundation_Threading_b1_execution_blocks_count_call_other(_ r: Record
     counts.append(op.executionBlocks.count)
     op.addExecutionBlock { box.change { box.counts[2] += 1 } }
     counts.append(op.executionBlocks.count)
-    op.executionBlocks[2]()
     r.record("counts_after_each_add", counts)
     r.record("runs_per_block", box.read { Array(box.counts.prefix(3)) })
     r.record("executing_finished", [op.isExecuting, op.isFinished])

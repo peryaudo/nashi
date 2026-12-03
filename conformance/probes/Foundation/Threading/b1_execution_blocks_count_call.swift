@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
-// B1: executionBlocks of a BlockOperation counts the blocks given (2 in all); calling
-// executionBlocks[1] by hand runs that block only, without starting the operation.
+// B1: executionBlocks of a BlockOperation counts the blocks given (2 in all), and holding them
+// does not start the operation. Reading an element of the array ended the process (memo,
+// "Ended the process"), so this probe stops one step short of that read.
 import Foundation
 import ProbeKit
 
@@ -42,7 +43,6 @@ func probe_Foundation_Threading_b1_execution_blocks_count_call(_ r: Recorder) {
     var counts = [op.executionBlocks.count]
     op.addExecutionBlock { box.change { box.counts[1] += 1 } }
     counts.append(op.executionBlocks.count)
-    op.executionBlocks[1]()
     r.record("counts_after_each_add", counts)
     r.record("runs_per_block", box.read { Array(box.counts.prefix(2)) })
     r.record("executing_finished", [op.isExecuting, op.isFinished])

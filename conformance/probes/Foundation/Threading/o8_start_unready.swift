@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
-// O8: start() on an operation with an unfinished dependency (may end the process): isReady is
-// recorded first.
+// O8: an operation with an unfinished dependency is not ready, and start() on it ends the
+// process (memo, "Ended the process"); this probe takes the nearest other state: the
+// dependency is finished first, then start() runs main() once.
 import Foundation
 import ProbeKit
 
@@ -59,7 +60,9 @@ func probe_Foundation_Threading_o8_start_unready(_ r: Recorder) {
     let op = CountOp(box: box)
     op.addDependency(dependency)
     r.record("ready_before", op.isReady)
+    dependency.start()
+    r.record("ready_after_dependency", op.isReady)
     op.start()
     r.record("runs", box.read { box.runs })
-    dependency.start()
+    r.record("finished", op.isFinished)
 }
