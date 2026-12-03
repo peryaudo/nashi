@@ -1810,7 +1810,8 @@ were removed (see "Ended the process"). Each item has public probes with the inp
 - Q5: `q5_description_text` ((a) to (d)), `q5_description_facts` ((a) to (d): equality with
   `debugDescription`, which of the values the text contains, whether it has a quoted part, and
   which value the first quoted part equals, `null` standing for `(null)`), and
-  `q5_description_several_entries` ((e), facts only since cycle 53, as listed below).
+  `q5_description_several_entries` ((e): the whole text and four facts; rewritten in cycle 53
+  and restored by the ADR-0049 revision, see below).
 - R14: one probe per key, recording whether `description` contains the answer, the keys asked
   in order, and the sorted keys of `userInfo`: `r14_provider_debug_description`,
   `r14_provider_nsdescription`, `r14_provider_localized_description`,
@@ -1847,11 +1848,9 @@ public probes with the inputs it names (R59):
   `recoveryAttempter` are `nil`, and the count of `userInfo` after those reads.
 - Q5 (a), (c), (d), (f), (g): `q5_description_one_entry_text`, the whole `description` of each
   and whether it equals `debugDescription`.
-- Q5 (e): `q5_description_several_entries`, rewritten so that it no longer records the whole
-  text. It keeps its four earlier facts, none of which the order decides, and adds the facts
-  the item names: starts with `Error Domain=<domain> Code=7 "(null)" UserInfo={`, ends with
-  `}`, contains `b=two words`, contains `, `, the count of characters, and equals one of the
-  two orderings.
+- Q5 (e): `q5_description_several_entries` was rewritten in this revision so that it no
+  longer recorded the whole text; the ADR-0049 revision restored it as it was (below), and
+  the order-free facts that the rewrite added are now `q5_description_several_entries_facts`.
 - Q5 (b): `q5_description_debug_and_desc_facts`, which values the text contains, whether it has
   a quoted part and which value the first one equals, equality with `debugDescription`, and the
   count of characters. `q5_description_text`, which records the whole text of (b) among others,
@@ -1910,3 +1909,68 @@ and above `16`, in two halves of the systems; (g2) with other numbers above `255
 of the first sixteen systems; (g3) with four other ranges. Each holdout probe was checked
 against the public probes of its list, which observe the same behavior with the inputs the item
 names (R60). No compile probe is added: the revision adds no declaration.
+
+### Probes of the ADR-0049 revision
+
+303 new probe files, 241 public and 62 holdout (20.5%), and one public probe restored; with the
+earlier ones the area has 658 probe files, 524 public and 134 holdout (20.4%). No compile probe
+is added: the revision adds no declaration.
+
+- Q5 (e): `q5_description_several_entries` is again the probe of cycle 52, byte for byte, with
+  its inputs and keys (`contains_a_1`, `contains_two_words`, `contains_quoted_two_words`,
+  `equals_debugDescription`, `description`). `q5_description_several_entries_facts` holds the
+  order-free facts and no text: `starts_with_prefix` (the text of the same error up to and
+  including `UserInfo={`, written as `Error Domain=<domain> Code=7 "(null)" UserInfo={`),
+  `ends_with_brace`, `contains_a_1`, `contains_b_two_words`, `contains_separator`,
+  `character_count`, `equals_either_ordering`, and `equals_debugDescription`; its domain is
+  made from its own name, so its count of characters is not that of the first probe.
+- Q5 (b): unchanged. Its whole text is in `q5_description_text`, its facts and its count of
+  characters in `q5_description_debug_and_desc_facts`.
+- P11 (h): every list has public probes that read every code it names (R59), each list in a
+  `_facts` and a `_text` probe of the same inputs, so that each code is in one record of the
+  facts and one of the texts. All of them compute the terms of P11 in the probe: `P` and `S`
+  from the description of `987654321`, the rest of a code `c` after `P` and `String(c)`, and
+  the unknown-code text as the rest of `16383`. Every code is read for the three members.
+  Every facts probe records `codes_read`, `with_failureReason_or_suggestion`, and
+  `without_rest` (the codes with no rest, ascending); every text probe records `codes_read`
+  and `<code>_description` for each code with no rest and for each code its list names
+  among the texts. The reads that find which systems and pairs a list reads (the code
+  `s << 26`, the numbers `0` to `3` and `16383` of a pair) are not counted in `codes_read`
+  unless the list itself reads those codes. The division into probes was chosen from the
+  goldens of (g1) and (g2) so that each probe is expected to read about one system half or
+  one pair; which systems and pairs a probe reads is still decided as it runs, so a division
+  that the goldens of (h) contradict changes the time of a probe and not what it records.
+  - (h1): `p11_mach_h1_s<NN>_<half>`, `<half>` `lo` for the subsystems `0` to `2047` and `hi`
+    for `2048` to `4095`, `NN` naming the first system of the probe: the systems `00` to `03`
+    and `55` each alone, and the ranges `04` to `06`, `07` to `54`, and `56` to `63`. Facts: `systems_read`, and per system read
+    `s<s>_classes`, `s<s>_other_rests_count`, `s<s>_low_numbers_differ`; the classes are
+    numbered within the probe's half, and a subsystem whose number `16383` has no rest has
+    the class `-1`. Texts: `systems_read` and `s<s>_other_rests`.
+  - (h2): `p11_mach_h2_s<NN>`, 28 ranges of systems that each hold two systems that (g1)
+    shows without a text. Facts: `systems_read` and
+    `with_text`; texts: `systems_read` and the descriptions of those codes.
+  - (h3): `p11_mach_h3_s<NN>_<half>`, the ranges and halves of (h1). Facts: `systems_read`,
+    `pairs`, `with_own_text`, `with_no_text`; texts: `systems_read`, `pairs`, and the
+    descriptions of the codes with a text of their own.
+  - (h4), the subsystems `0` to `16` and `4095`: `p11_mach_h4_s<SS>_b<BB>`, one probe for each
+    pair that (g2) shows of its first kind, which considers that pair and, in the last probe
+    of each system, the other subsystems of that system and the systems up to the next
+    system that (g1) shows with a text. Facts: `systems_read`, `pairs`, `with_own_text`,
+    `no_text_runs`; texts: `systems_read`, `pairs`, and the descriptions of the codes with
+    a text of their own.
+  - (h4), the subsystems `17` to `4094`: `p11_mach_h4_others_s<NN>_<half>`, the ranges of
+    (h1), `lo` for `17` to `2047` and `hi` for `2048` to `4094`. Each finds the pairs of
+    (h3) in its half, reads their numbers `0` to `255` to find a code with a text of its
+    own or with no rest, and reads the numbers `256` to `16382` of those pairs; the keys are
+    those of the other (h4) probes.
+  - (h5): `p11_mach_h5_facts` (`with_own_text`, `unknown_code_text_runs`) and
+    `p11_mach_h5_text`. The text of the pair of these codes is taken as the rest of `-1`,
+    the code of the list whose number field is `16383`.
+
+The holdout repeats the lists (h1) to (h4) with `1 << 32` added to every code a probe reads,
+the codes that find systems and pairs included, for systems below 32 only, and records the
+keys of the public probe of the same name that reads the codes without it; the reference codes
+`987654321` and `16383` are not shifted. Each holdout probe was checked against that public
+probe, which observes the same subsystems and numbers, and against `p11_mach_single_text` and
+`_facts`, which observe that a Mach code past 32 bits answers as its low word does (R60). No
+probe of (h5) or of Q5 is added to the holdout.
