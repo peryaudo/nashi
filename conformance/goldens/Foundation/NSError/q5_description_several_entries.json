@@ -22,12 +22,37 @@
       "value": true
     },
     {
-      "key": "description",
+      "key": "starts_with_prefix",
       "kind": "value",
-      "value": "Error Domain=probe.NSError.q5_description_several_entries Code=7 \"(null)\" UserInfo={a=1, b=two words}"
+      "value": true
+    },
+    {
+      "key": "ends_with_brace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains_b_two_words",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains_separator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "character_count",
+      "kind": "value",
+      "value": 101
+    },
+    {
+      "key": "equals_either_ordering",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "707eff46b8b57e681acd7865bff3c8e45d0c338c34a6dd0c96c38268f146f4e3"
+  "source_sha256": "bc081272e65809bf9889c9030f201fb35f51c00294bc39e4281034102091ab51"
 }

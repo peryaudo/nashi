@@ -1,0 +1,498 @@
+{
+  "probe": "Foundation/NSError/p11_cocoa_unnamed_facts",
+  "records": [
+    {
+      "key": "0_matches_unknown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0_failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0_suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0_helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0_recoveryOptions_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0_recoveryAttempter_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0_userInfo_count_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "1_matches_unknown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1_failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1_suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1_helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1_recoveryOptions_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1_recoveryAttempter_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1_userInfo_count_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "3_matches_unknown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3_failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3_suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3_helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3_recoveryOptions_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3_recoveryAttempter_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3_userInfo_count_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "5_matches_unknown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5_failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5_suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5_helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5_recoveryOptions_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5_recoveryAttempter_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5_userInfo_count_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "254_matches_unknown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "254_failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "254_suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "254_helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "254_recoveryOptions_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "254_recoveryAttempter_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "254_userInfo_count_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "265_matches_unknown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "265_failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "265_suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "265_helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "265_recoveryOptions_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "265_recoveryAttempter_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "265_userInfo_count_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "515_matches_unknown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "515_failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "515_suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "515_helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "515_recoveryOptions_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "515_recoveryAttempter_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "515_userInfo_count_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "519_matches_unknown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "519_failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "519_suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "519_helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "519_recoveryOptions_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "519_recoveryAttempter_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "519_userInfo_count_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "641_matches_unknown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "641_failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "641_suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "641_helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "641_recoveryOptions_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "641_recoveryAttempter_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "641_userInfo_count_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "643_matches_unknown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "643_failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "643_suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "643_helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "643_recoveryOptions_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "643_recoveryAttempter_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "643_userInfo_count_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "4098_matches_unknown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4098_failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4098_suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4098_helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4098_recoveryOptions_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4098_recoveryAttempter_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4098_userInfo_count_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "4100_matches_unknown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4100_failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4100_suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4100_helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4100_recoveryOptions_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4100_recoveryAttempter_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4100_userInfo_count_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "4867_matches_unknown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4867_failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4867_suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4867_helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4867_recoveryOptions_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4867_recoveryAttempter_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4867_userInfo_count_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-1_matches_unknown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "-1_failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "-1_suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "-1_helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "-1_recoveryOptions_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "-1_recoveryAttempter_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "-1_userInfo_count_after",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1999a6417e9d7f732ac6faf38b23e79b17725c8da5a9d6d07e2d0c37075c3857"
+}
