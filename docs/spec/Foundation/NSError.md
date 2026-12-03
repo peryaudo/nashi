@@ -1015,13 +1015,20 @@ are those of the language the oracle's process ran in (N4).
   is not empty, by a space and `UserInfo={<key>=<value>}`. `<text>` is the value of
   `NSLocalizedDescriptionKey` and `(null)` without it: not the default description of P5.
   `debugDescription`, `String(describing:)`, and `String(reflecting:)` give the same text.
-- Q5 (cycle 52). The text between the quotation marks of `description` is the first there is
-  of: the value of `NSDebugDescriptionErrorKey`, also beside `NSLocalizedDescriptionKey`; the
-  value of `"NSDescription"`; the value of `NSLocalizedDescriptionKey`; the failure reason; and
-  `(null)` (`q5_description_facts`; the texts themselves are in `q5_description_text`, which is
-  quarantined because the oracle's runs did not agree). Several entries are written as
-  `UserInfo={a=1, b=two words}`: `<key>=<value>` joined by a comma and a space, a number by its
-  digits, a string without quotation marks (`q5_description_several_entries`).
+- Q5 (cycle 52). The text between the quotation marks of `description`, as far as
+  `q5_description_facts` shows it: the value of `NSDebugDescriptionErrorKey` alone and also
+  beside `NSLocalizedDescriptionKey` (the localized description is then not the quoted text);
+  the failure reason alone; the value of `"NSDescription"` alone. Which of
+  `NSDebugDescriptionErrorKey` and `"NSDescription"` is quoted when both are there is not
+  recorded (N18). An entry is written as `<key>=<value>`, entries are joined by a comma and a
+  space, a number is written by its digits and a string without quotation marks
+  (`q5_description_several_entries`, whose golden reads `UserInfo={a=1, b=two words}`).
+  The order of the entries is not established. `q5_description_text` records the whole text
+  of four errors and is quarantined because three runs of the oracle did not agree; the runs'
+  values are not on record, and the only part of its output that holds no fixed text is the
+  order of the two entries of its second error, so the order is taken to vary between
+  processes. The golden of `q5_description_several_entries` then shows the order of the runs
+  that made it and not a rule (N18).
 - Q3 (D21). `copy()` of a plain error is another object, an `NSError`, equal to the receiver,
   with the same domain, code, and keys.
 - Q4. Equal errors are one element of a `Set` and equal as `AnyHashable`; errors that differ in
@@ -1230,19 +1237,32 @@ R62).
   value into the description as `p16_reason_int_description` shows for a number (a number by
   its digits, any other value by its Swift description). Settled by the inputs of P16 with an
   array and with a provider.
-- N16. The system domains beyond the codes of P11. The implementation holds the texts the
-  oracle recorded and no others. Cocoa: description and failure reason of 4 and 260, the
-  suggestion of 257, 513, and 642; every other code, and the description and failure reason of
-  257, 513, and 642, get the default description and `nil`. Mach: the text of code 5 alone;
-  every other code gets the default description without a text. POSIX: a code that the C
-  library of the host names has that library's text as its failure reason and in its
-  description, and any other code the text `Unknown error: <code>`; the host's numbers and
-  texts are those of Linux, which agree with iOS for the recorded code 2 and differ for others
-  (a number above 34, some texts below). OSStatus: no text for any code, as recorded. Settled
-  by the inputs of P11 with other codes: for POSIX 1, 13, 35, and 0; for Mach 1 and an unknown
-  code; for Cocoa the description and failure reason of 257, 513, 642, and of 256. Whether
-  `userInfoValueProvider(forDomain:)` is `nil` for the four system domains is unobserved too
-  (N3); the implementation answers `nil`.
+- N16. The system domains beyond the codes of P11. Nashi holds a text only where the oracle
+  recorded one, and a member whose text it does not hold is unimplemented and traps; it never
+  answers the default description or `nil` for a code it knows to be one.
+  - Cocoa. The codes are those swift-foundation gives a constant
+    (`ThirdParty/swift-foundation/Sources/FoundationEssentials/Error/ErrorCodes.swift`). For
+    such a code each of description, failure reason, and suggestion is answered only as
+    recorded: all three of 4 and 260, the suggestion of 257, 513, 642, 3840, and 4865. Every
+    other member of every such code traps. A number that source gives no constant gets the
+    default description and `nil`, as recorded for 987654321; the documentation names codes
+    that source does not hold, and for those this answer is unobserved. The other keys
+    (help anchor, recovery options, attempter, debug description) are answered `nil` for
+    every code, unobserved. The texts have no source but the oracle: settled by the inputs
+    of P11 for every documented code, each member recorded.
+  - POSIX. The error numbers are 1 to `ELAST` (107) of Apple's published
+    `xnu/bsd/sys/errno.h`. Only the text of 2 is held; every other error number traps, and
+    so does a number below 1. A number above the last has no failure reason and the
+    description `Unknown error: <code>`, as recorded for 987654321. The texts are those of
+    Darwin's C library, not of the host's, whose numbers above 34 and some texts differ.
+    Settled by the inputs of P11 with every number from 0 to 108 and with -1.
+  - Mach. Only the text of 5 is held; every other code traps, a number that is no code
+    included, since no unknown code was recorded. Apple publishes the texts under the APSL,
+    which keeps them out of this library's files (PROMPT_AMENDMENTS item 28 (e)). Settled by
+    the inputs of P11 with the other codes and with a number that is none.
+  - OSStatus: no text for any code, as recorded for -50 and 987654321.
+  Whether `userInfoValueProvider(forDomain:)` is `nil` for the four system domains is
+  unobserved too (N3); the implementation answers `nil`.
 - N17. What differs from an imported class in the members declared in Swift alone ("What Nashi
   declares"): a subclass that overrides `userInfo` or `underlyingErrors`, and a subclass with a
   designated initializer of its own that calls `super.init(domain:code:userInfo:)`. Both build
@@ -1252,11 +1272,14 @@ R62).
   `NSError.swift` names) and unobserved: a debug description beside another text between the
   quotation marks follows it in parentheses; an error under `NSUnderlyingErrorKey` is written
   as its address and its own description in braces, and from the fourth level the user info is
-  named by its address and not displayed. Of the implementation's own choosing: the entries of
-  `userInfo` are written in the order of their keys (the oracle's order for two keys, `a` then
-  `b`, agrees; the order of a dictionary of Objective-C is not stated anywhere), and a value
-  that is neither a string nor a number is written as its Swift description (an array as
-  `["a", "b"]`). Settled by the inputs of Q5 with both `NSDebugDescriptionErrorKey` and
+  named by its address and not displayed. Also from that source and unobserved: where both
+  `"NSDescription"` and `NSDebugDescriptionErrorKey` are there, the first is the quoted text
+  and the second follows in parentheses. Of the implementation's own choosing: the entries of
+  `userInfo` are written in the order of their keys. No source states an order and the oracle
+  shows none (Observed, Q5): the one golden with two keys, `a` then `b`, is matched by this
+  choice, and a later run of the oracle may record the other order, which no fixed order can
+  match. A value that is neither a string nor a number is written as its Swift description
+  (an array as `["a", "b"]`). Settled by the inputs of Q5 with both `NSDebugDescriptionErrorKey` and
   `"NSDescription"`, with an underlying error four levels deep, with five or more keys, and
   with an array and a nested dictionary as values, each recorded with the address replaced.
 - N19. Equality of `userInfo` beyond Q1 and X6: the implementation compares arrays and
