@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/r14_provider_failure_reason",
+  "records": [
+    {
+      "key": "contains_answer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "keys_asked",
+      "kind": "value",
+      "value": ["NSDebugDescription", "NSDescription", "NSLocalizedDescription", "NSLocalizedFailureReason"]
+    },
+    {
+      "key": "userInfo_keys",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a873b1320b5c9638526354b6514872a0a46af83c6d916fef29b380f6d5f4dfb"
+}

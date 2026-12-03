@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/r14_provider_localized_description_other",
+  "records": [
+    {
+      "key": "contains_answer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "keys_asked",
+      "kind": "value",
+      "value": ["NSDebugDescription", "NSDescription", "NSLocalizedDescription"]
+    },
+    {
+      "key": "userInfo_keys",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "400fb959c8ab0ae017d372909c044c72a18f9039c3ea6fd2ed85a1124f8eb72e"
+}

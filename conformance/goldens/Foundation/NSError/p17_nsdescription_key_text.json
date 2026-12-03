@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/p17_nsdescription_key_text",
+  "records": [
+    {
+      "key": "only",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (probe.NSError.p17_nsdescription_key_text error 17 - DESC4)"
+    },
+    {
+      "key": "with_reason",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. REASON."
+    },
+    {
+      "key": "none",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (probe.NSError.p17_nsdescription_key_text error 17.)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6864d42d4889ae64ea5e87a300fc35e4b03d7ce05163b2b66ff4bbb547eadd3"
+}

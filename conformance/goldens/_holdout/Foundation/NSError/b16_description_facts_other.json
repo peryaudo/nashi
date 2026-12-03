@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/NSError/b16_description_facts_other",
+  "records": [
+    {
+      "key": "payload_equals_reflecting",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "payload_equals_describing",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "payload_debugDescription_equals_description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "payload_reflecting_equals_describing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "no_payload_equals_reflecting",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "no_payload_equals_describing",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "no_payload_debugDescription_equals_description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "no_payload_reflecting_equals_describing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "struct_equals_reflecting",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "struct_equals_describing",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "struct_debugDescription_equals_description",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "struct_reflecting_equals_describing",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dc600dd25596137d755b4e19cc31473bad7a8f901a063d56bccc14303ee211a"
+}
