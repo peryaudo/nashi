@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSError/p11_mach_numbers_s24_facts",
+  "records": [
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "with_text",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "with_failureReason_or_suggestion",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed3b1b103fcedcc41da8d968fa4cfcf3a45f8694a2cc297a20d835643f88d81a"
+}

@@ -1,0 +1,273 @@
+{
+  "probe": "Foundation/NSError/p11_mach_single_facts_other",
+  "records": [
+    {
+      "key": "2000_matches_unknown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2000_failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2000_suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2000_helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2000_recoveryOptions_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2000_recoveryAttempter_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2000_userInfo_count_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-300_matches_unknown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "-300_failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "-300_suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "-300_helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "-300_recoveryOptions_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "-300_recoveryAttempter_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "-300_userInfo_count_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "32768_matches_unknown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "32768_failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "32768_suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "32768_helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "32768_recoveryOptions_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "32768_recoveryAttempter_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "32768_userInfo_count_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "16385_matches_unknown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "16385_failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "16385_suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "16385_helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "16385_recoveryOptions_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "16385_recoveryAttempter_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "16385_userInfo_count_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "134217731_matches_unknown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "134217731_failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "134217731_suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "134217731_helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "134217731_recoveryOptions_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "134217731_recoveryAttempter_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "134217731_userInfo_count_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "4294967298_matches_unknown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4294967298_failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4294967298_suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4294967298_helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4294967298_recoveryOptions_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4294967298_recoveryAttempter_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4294967298_userInfo_count_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "4294967596_matches_unknown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4294967596_failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4294967596_suggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4294967596_helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4294967596_recoveryOptions_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4294967596_recoveryAttempter_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4294967596_userInfo_count_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "4294967298_contains_code",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4294967596_contains_code",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4294967298_low_word_description_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4294967596_low_word_description_matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "289b1b53fc4b4de6896ecd5261ce760b0e2efaa68a0607e0297ce20ac7ec5373"
+}
