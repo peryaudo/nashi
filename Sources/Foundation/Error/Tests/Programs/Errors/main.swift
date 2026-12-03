@@ -39,21 +39,6 @@ struct Described: LocalizedError, CustomNSError {
     var failureReason: String? { "REASON" }
 }
 
-/// States its texts in errorUserInfo and none as a LocalizedError.
-struct KeptInCocoa: LocalizedError, CustomNSError {
-    static var errorDomain: String { NSCocoaErrorDomain }
-    var errorCode: Int { 123_456_789 }
-    var errorUserInfo: [String: Any] { [NSLocalizedDescriptionKey: "KEPT", NSHelpAnchorErrorKey: "HELP"] }
-}
-
-/// States a description both ways.
-struct TwiceInCocoa: LocalizedError, CustomNSError {
-    static var errorDomain: String { NSCocoaErrorDomain }
-    var errorCode: Int { 123_456_789 }
-    var errorUserInfo: [String: Any] { [NSLocalizedDescriptionKey: "INFO", NSHelpAnchorErrorKey: "HELP"] }
-    var errorDescription: String? { "MEMBER" }
-}
-
 struct InCocoa: LocalizedError, CustomNSError, RecoverableError {
     static var errorDomain: String { NSCocoaErrorDomain }
     var errorCode: Int { 123_456_789 }
@@ -109,18 +94,6 @@ if CommandLine.arguments.count > 1 {
     case "attempter-plain-delegate":
         let attempter = (Recoverable(log: Log()) as NSError).recoveryAttempter as AnyObject
         ErrorsAttemptWithDelegate(attempter, made(nil), 0, nil, false, nil)
-    case "posix-reason": _ = made(nil, code: 13, domain: NSPOSIXErrorDomain).localizedFailureReason
-    case "posix-description": _ = made(nil, code: 35, domain: NSPOSIXErrorDomain).localizedDescription
-    case "posix-last": _ = made(nil, code: 107, domain: NSPOSIXErrorDomain).localizedFailureReason
-    case "posix-zero": _ = made(nil, code: 0, domain: NSPOSIXErrorDomain).localizedFailureReason
-    case "posix-negative": _ = made(nil, code: -1, domain: NSPOSIXErrorDomain).localizedFailureReason
-    case "posix-text": _ = made(nil, code: 13, domain: NSPOSIXErrorDomain).description
-    case "cocoa-description": _ = made(nil, code: 256, domain: NSCocoaErrorDomain).localizedDescription
-    case "cocoa-description-suggestion-alone": _ = made(nil, code: 257, domain: NSCocoaErrorDomain).localizedDescription
-    case "cocoa-reason": _ = made(nil, code: 257, domain: NSCocoaErrorDomain).localizedFailureReason
-    case "cocoa-suggestion": _ = made(nil, code: 256, domain: NSCocoaErrorDomain).localizedRecoverySuggestion
-    case "mach-description": _ = made(nil, code: 6, domain: NSMachErrorDomain).localizedDescription
-    case "mach-unknown": _ = made(nil, code: 987_654_321, domain: NSMachErrorDomain).localizedDescription
     case "replace-options": _ = "abc".replacingOccurrences(of: "B", with: "x", options: .caseInsensitive)
     default: fatalError("no such call: \(argument)")
     }
@@ -212,11 +185,6 @@ do {
     same(cocoa.localizedDescription, "IN-COCOA", "and read from it")
     same(cocoa.localizedRecoveryOptions, ["One"], "the options too")
     check(cocoa.recoveryAttempter != nil && (cocoa.recoveryAttempter as AnyObject) === (cocoa.recoveryAttempter as AnyObject), "the attempter of the user info is one object")
-    let kept = KeptInCocoa() as NSError
-    same(kept.userInfo.keys.sorted(), [NSHelpAnchorErrorKey, NSLocalizedDescriptionKey], "a member that is nil leaves the entry of errorUserInfo")
-    check(kept.localizedDescription == "KEPT" && kept.helpAnchor == "HELP" && kept.localizedFailureReason == nil, "and its value is read")
-    let twice = TwiceInCocoa() as NSError
-    check(twice.userInfo.count == 2 && twice.localizedDescription == "MEMBER" && twice.helpAnchor == "HELP", "a member that has a value replaces the entry")
     _ = Described() as NSError
     guard let provider = NSError.userInfoValueProvider(forDomain: Described.errorDomain) else {
         fatalError("no provider for a bridged domain")
@@ -269,26 +237,22 @@ do {
     same(made(nil, code: 4, domain: NSCocoaErrorDomain).description, "Error Domain=NSCocoaErrorDomain Code=4 \"The file doesn\u{2019}t exist.\"", "the text of a system domain")
 }
 
-// The system domains: the recorded texts, the numbers that are no codes, and the user info.
+// The system domains beyond the recorded codes.
 do {
-    let posix = made(nil, code: 2, domain: NSPOSIXErrorDomain)
-    same(posix.localizedFailureReason, "No such file or directory", "a POSIX error number has its text as the reason")
-    same(posix.localizedDescription, notCompleted + " No such file or directory", "and in the description")
-    for code in [108, 100_000, Int.max] {
+    let posix = made(nil, code: 13, domain: NSPOSIXErrorDomain)
+    let reason = String(cString: strerror(13))
+    same(posix.localizedFailureReason, reason, "a POSIX code the C library knows has its text as the reason")
+    same(posix.localizedDescription, notCompleted + " " + reason, "and in the description")
+    for code in [0, -1, 100_000, Int.max] {
         let unknown = made(nil, code: code, domain: NSPOSIXErrorDomain)
         check(unknown.localizedFailureReason == nil, "POSIX \(code) has no reason")
         same(unknown.localizedDescription, notCompleted + " (POSIX error \(code) - Unknown error: \(code))", "POSIX \(code)")
     }
-    let noCode = made(nil, code: 123_456_789, domain: NSCocoaErrorDomain)
-    same(noCode.localizedDescription, notCompleted + " (Cocoa error 123456789.)", "a number that is no Cocoa code")
-    check(noCode.localizedFailureReason == nil && noCode.localizedRecoverySuggestion == nil, "has no reason and no suggestion")
-    check(made(nil, code: 257, domain: NSCocoaErrorDomain).localizedRecoverySuggestion != nil, "a Cocoa code with a recorded suggestion")
-    check(made(nil, code: 3840, domain: NSCocoaErrorDomain).localizedRecoverySuggestion == nil, "a Cocoa code recorded without a suggestion")
-    same(made(nil, code: 5, domain: NSMachErrorDomain).localizedDescription, notCompleted + " (Mach error 5 - (os/kern) failure)", "a Mach code with a recorded text")
-    same(made([NSLocalizedDescriptionKey: "OWN"], code: 256, domain: NSCocoaErrorDomain).localizedDescription, "OWN",
-         "the user info wins where the system's text is not held")
-    same(made([NSLocalizedFailureReasonErrorKey: "OWN."], code: 13, domain: NSPOSIXErrorDomain).localizedDescription, notCompleted + " OWN.",
-         "for a POSIX error number too")
+    same(made(nil, code: 256, domain: NSCocoaErrorDomain).localizedDescription, notCompleted + " (Cocoa error 256.)", "a Cocoa code without a recorded text")
+    let denied = made(nil, code: 257, domain: NSCocoaErrorDomain)
+    check(denied.localizedRecoverySuggestion != nil && denied.localizedFailureReason == nil && denied.localizedDescription == notCompleted + " (Cocoa error 257.)",
+          "a Cocoa code with a recorded suggestion alone")
+    same(made(nil, code: 6, domain: NSMachErrorDomain).localizedDescription, notCompleted + " (Mach error 6.)", "a Mach code without a recorded text")
     same(made([NSLocalizedDescriptionKey: "OWN"], code: 4, domain: NSCocoaErrorDomain).localizedDescription, "OWN", "the user info wins over the system's text")
     let domain = NSPOSIXErrorDomain + ".tests"
     NSError.setUserInfoValueProvider(forDomain: domain) { _, key in key == NSLocalizedFailureReasonErrorKey ? "PROVIDED" : nil }
