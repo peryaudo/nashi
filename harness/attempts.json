@@ -160,7 +160,7 @@
   "moved": 0
  },
  "Foundation/NSError": {
-  "fails": 1,
+  "fails": 2,
   "moved": 0
  },
  "Foundation/NSNumber": {
