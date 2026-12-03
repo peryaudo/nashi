@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_NSRecursiveLock_conforms_nslocking",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab4f288c35b1e7fd016caac1dbf327f5a4799eec2dfcc4eb392f77f900a6e1e8"
+}

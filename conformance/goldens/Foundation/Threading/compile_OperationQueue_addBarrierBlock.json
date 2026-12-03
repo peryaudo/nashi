@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_OperationQueue_addBarrierBlock",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fdf751993ef4bd233de1ef44daf6a9f0aa9a7ebb2750e4469260c0b2761bd8b"
+}

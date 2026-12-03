@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/Threading/q23_current_on_thread",
+  "records": [
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "current_is_nil",
+      "kind": "value",
+      "value": [
+        [true]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe9a8e9757340d9a6b11ee893ef8374ad6ea28ef9b3ed6b19aa896bd93307aa2"
+}

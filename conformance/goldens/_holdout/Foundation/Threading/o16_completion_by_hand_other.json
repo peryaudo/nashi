@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/o16_completion_by_hand_other",
+  "records": [
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "saw_finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "property_nil_after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b7b13a4184408ec1fa4aa82e4015bf0f31025da1a27f748abdf5feb20eb9f24"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Threading/l1_name_condition",
+  "records": [
+    {
+      "key": "default_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "default",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "after_set",
+      "kind": "value",
+      "value": "probe.lock"
+    },
+    {
+      "key": "after_nil_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_nil",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c614c41318d327046854750571b90583f79273b9ac4c3b7e0a3c23d1f1573b5b"
+}

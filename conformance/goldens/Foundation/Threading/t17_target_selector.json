@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/t17_target_selector",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "not_probe_is_thread_same_argument",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "argument_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "853c3e47a4bcabd081533119c1c93581a34c9bfe89048e87ee2b173036ff42e0"
+}

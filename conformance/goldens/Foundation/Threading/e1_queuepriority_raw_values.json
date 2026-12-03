@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Threading/e1_queuepriority_raw_values",
+  "records": [
+    {
+      "key": "veryLow",
+      "kind": "value",
+      "value": -8
+    },
+    {
+      "key": "low",
+      "kind": "value",
+      "value": -4
+    },
+    {
+      "key": "normal",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "high",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "veryHigh",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c7abc485eafd57836ff203ab00feec9ba725ce8a772c648aabecc191a7f29ff"
+}

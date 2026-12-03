@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/o22_thread_priority",
+  "records": [
+    {
+      "key": "threadPriority",
+      "kind": "value",
+      "value": 0.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "195163fb2ffff184d6a33cc845f7260a206a87d18f7a29d8378f5892f92c9345"
+}

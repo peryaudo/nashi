@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Threading/q1_defaults_other",
+  "records": [
+    {
+      "key": "max_is_default",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "defaultMaxConcurrentOperationCount",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "suspended",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "operationCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "operations_empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "underlying_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "qualityOfService",
+      "kind": "value",
+      "value": "default"
+    },
+    {
+      "key": "name_not_nil_contains_0x_prefix",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fa9d5dd100e33e3af18d18974450c24aafa2dceb345f90478f760d8193f7600"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/t10_stacksize_running",
+  "records": [
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "read_back_inside",
+      "kind": "value",
+      "value": 1048576
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f7be84e2b507454bb8a5f2b2dd7798af0ecdd168ff7decaf0f4d6d9d1559745"
+}

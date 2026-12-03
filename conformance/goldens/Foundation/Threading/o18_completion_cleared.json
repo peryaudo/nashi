@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/o18_completion_cleared",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b6e2d07f9c046f774195e25014947083254fcbc454b54b81d479edb33a35b9d"
+}

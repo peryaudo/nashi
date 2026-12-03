@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/c2_signal_not_kept_other",
+  "records": [
+    {
+      "key": "after_signal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after_broadcast",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c1ae5fd8e6a044435067941458a1fdd63d9ac0b2c1c50ea23310bd8e31c75b8"
+}

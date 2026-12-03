@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Threading/t3_start_block_other",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "inside_first",
+      "kind": "value",
+      "value": [true, false, true, false]
+    },
+    {
+      "key": "inside_second",
+      "kind": "value",
+      "value": [true, false, true, false]
+    },
+    {
+      "key": "after_finished_executing",
+      "kind": "value",
+      "value": [true, false, true, false]
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adb77fa433dc42e33e420205ee3db7d1efa700c2c2f9bec459f1d8ff0ae3fc96"
+}

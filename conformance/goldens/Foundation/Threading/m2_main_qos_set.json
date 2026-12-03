@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/m2_main_qos_set",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": "userInteractive"
+    },
+    {
+      "key": "after_set",
+      "kind": "value",
+      "value": "userInteractive"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85d58f959de387cd3dcfd4815e3a3119517ec5393610e52be1f5184fd241493d"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/o3_queue_current_inside",
+  "records": [
+    {
+      "key": "on_main",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ran",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "current_nil_current_is_main",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3883a247c8fd8e49f80bd775d259594f8a09e9b328673ab9d283734660e778c"
+}

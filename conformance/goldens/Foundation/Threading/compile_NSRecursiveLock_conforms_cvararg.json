@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_NSRecursiveLock_conforms_cvararg",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4135ec8abe6a1e5ce802ef9e4934e44069ab512aec74c08f5b9b6ba67a754ca8"
+}

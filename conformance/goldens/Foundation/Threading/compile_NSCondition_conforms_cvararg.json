@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_NSCondition_conforms_cvararg",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e8a58988027525ff76694984f2b8410a0a178a76f9002de7e6d6ede58f0cbe3"
+}

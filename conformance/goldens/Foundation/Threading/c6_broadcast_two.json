@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/c6_broadcast_two",
+  "records": [
+    {
+      "key": "all_waiting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "924ad990912d0e248c0eb40abfee0487a67688df86f783c6ad26dead708ae571"
+}

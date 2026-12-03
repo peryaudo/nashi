@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/l7_recursive_one_thread",
+  "records": [
+    {
+      "key": "try_while_held",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before_past_while_held",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "caf5dc301b2ac94f48fa3722a66e589c9d41e11c71ba0bde15fecd5864423a81"
+}

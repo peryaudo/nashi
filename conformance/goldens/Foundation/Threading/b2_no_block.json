@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/b2_no_block",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5f880e8128d3c2795f93ee5404c4d15ec650a85ac1162421c35015d4c3797d7"
+}

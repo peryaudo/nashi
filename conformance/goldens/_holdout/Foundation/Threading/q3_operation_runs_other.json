@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/q3_operation_runs_other",
+  "records": [
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "cancelled",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a58043941df84072bf78cd4d9a0748c430dac7e4d9f5b872cf4c494578e9611"
+}

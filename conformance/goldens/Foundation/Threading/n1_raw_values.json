@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/n1_raw_values",
+  "records": [
+    {
+      "key": "NSThreadWillExit",
+      "kind": "value",
+      "value": "NSThreadWillExitNotification"
+    },
+    {
+      "key": "NSWillBecomeMultiThreaded",
+      "kind": "value",
+      "value": "NSWillBecomeMultiThreadedNotification"
+    },
+    {
+      "key": "NSDidBecomeSingleThreaded",
+      "kind": "value",
+      "value": "NSDidBecomeSingleThreadedNotification"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61f4c2b845758c01b5fb5180fb27afd139a7570113d021244ccd78e7104bb87f"
+}

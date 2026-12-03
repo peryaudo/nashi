@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/g2_lock_description_name_other",
+  "records": [
+    {
+      "key": "NSLock",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "NSRecursiveLock",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "NSCondition",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdccac4f095c1a069920cf86bee8ccabe1659f79342beae7e3d01180a0495fd5"
+}

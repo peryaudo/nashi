@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/w2_withlock_throws",
+  "records": [
+    {
+      "key": "caught",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "try_after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dec229fe7e961f6d646297f28de44eb5b8fc6dd0579951bce567bea96055c252"
+}

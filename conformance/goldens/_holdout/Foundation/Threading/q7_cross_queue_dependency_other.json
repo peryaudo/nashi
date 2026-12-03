@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/q7_cross_queue_dependency_other",
+  "records": [
+    {
+      "key": "b_runs_while_suspended",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["a", "c", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5526a6d8fa4cb6a513200c7e33b8a039f3307e7987a22c54fa94d123513eb13d"
+}

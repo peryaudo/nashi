@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/e2_queuepriority_init_rawvalue",
+  "records": [
+    {
+      "key": "round_trip",
+      "kind": "value",
+      "value": ["veryLow", "low", "normal", "high", "veryHigh"]
+    },
+    {
+      "key": "non_case_inputs",
+      "kind": "value",
+      "value": [-9, -7, 9]
+    },
+    {
+      "key": "non_case_is_nil",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "non_case_raw",
+      "kind": "value",
+      "value": [-9, -7, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd9e6891dc0066f04bd18657d02caa609e3ddd1b0153e6f9c8be9446c54de056"
+}

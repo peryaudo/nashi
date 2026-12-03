@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/o17_completion_cancelled",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cd37cbefa7ab4e8d39fb59b0fce0948701c4e833b9cc74640a9c40b48200770"
+}

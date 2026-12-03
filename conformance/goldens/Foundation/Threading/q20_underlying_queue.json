@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/q20_underlying_queue",
+  "records": [
+    {
+      "key": "read_back_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "specific_seen",
+      "kind": "value",
+      "value": [7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db745e1e4aa590aa3589d5327167c67b7a33679da1921a12c88bfcb57cb5854b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/k4_rawvalue_int",
+  "records": [
+    {
+      "key": "ints",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79b8e959499919275051f43057ffc3b061b32f34ce05cf8d11833c4dcae70a2c"
+}

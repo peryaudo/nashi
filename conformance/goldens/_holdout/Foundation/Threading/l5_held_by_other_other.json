@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/l5_held_by_other_other",
+  "records": [
+    {
+      "key": "holder_locked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "while_held",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "holder_unlocked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_release",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4735803ccf7edfe1af5daf6ab34ebad9b974a6e7f502356f9c79c80422bf1f17"
+}

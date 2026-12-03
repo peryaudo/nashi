@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/e3_queuepriority_adjust_other",
+  "records": [
+    {
+      "key": "inputs",
+      "kind": "value",
+      "value": [-18, 1, 18]
+    },
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": ["veryLow", "normal", "veryHigh"]
+    },
+    {
+      "key": "read_back_raw",
+      "kind": "value",
+      "value": [-8, 0, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39cf4bf22698e66a1df6dceb5856545edb8e2403174edfa0419f114eac86e699"
+}

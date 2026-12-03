@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/Threading/m4_main_block_other",
+  "records": [
+    {
+      "key": "on_main",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ran_at_return",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ran_after_loop",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "main_thread_main_object_current_main",
+      "kind": "value",
+      "value": [
+        [true, true, true]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbc401696dc77c017a74a96f7aea227851e6db6f3ecfb427389bbf7a3c2e44fd"
+}

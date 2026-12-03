@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/k5_deprecated_members",
+  "records": [
+    {
+      "key": "names",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "priority_read",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81af947986122ab04919f7c9c7cb468de61da981cd1b1981a1a4e0b24265bb71"
+}

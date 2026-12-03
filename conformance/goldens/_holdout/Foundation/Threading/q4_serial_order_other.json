@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/q4_serial_order_other",
+  "records": [
+    {
+      "key": "max_read_back",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["0", "1", "2", "3", "4", "5", "6"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cabce42dc0bde25f64435dc3b158ce09fc37bd0260c2172ab669a39cf83d5a42"
+}

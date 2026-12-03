@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/e2_qos_init_rawvalue",
+  "records": [
+    {
+      "key": "round_trip",
+      "kind": "value",
+      "value": ["userInteractive", "userInitiated", "utility", "background", "default"]
+    },
+    {
+      "key": "non_case_inputs",
+      "kind": "value",
+      "value": [-2, 0, 34]
+    },
+    {
+      "key": "non_case_is_nil",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "non_case_raw",
+      "kind": "value",
+      "value": [-2, 0, 34]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02b61c5eace86ae765867594efc9742c7fa2f353abddbbf551474797d405845b"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/q12_add_operations_nowait",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "operationCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "runs_while_suspended",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "runs_after",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6b2315780d7f4249d5af96ae276f27d8d507468ce439d46e605868c552e71c0"
+}

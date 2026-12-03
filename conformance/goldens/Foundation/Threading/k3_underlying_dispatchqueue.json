@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/k3_underlying_dispatchqueue",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8faf61f340c41d5bd95536ddd95182498f7ddeb125d6be8b7fa896efdeac1cbc"
+}

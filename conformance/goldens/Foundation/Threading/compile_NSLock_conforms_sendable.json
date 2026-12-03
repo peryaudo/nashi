@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_NSLock_conforms_sendable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae6d25d2c27de619e1d4c5a721a8eb8132178c09c465ea1cceaf18a8c6210140"
+}

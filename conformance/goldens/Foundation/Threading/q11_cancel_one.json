@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/q11_cancel_one",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": [1, 0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "840ec1877bf668439e320949f2f876f79aabfe3cc4c37b343840e8645391962e"
+}

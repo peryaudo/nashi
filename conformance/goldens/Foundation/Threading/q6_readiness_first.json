@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/q6_readiness_first",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["low", "veryHigh"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54aac66f800224d5136b8370aa10fed3842981ee1f5bdd8f3b653a305681fdf7"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/q12_add_operations_wait_other",
+  "records": [
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    },
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57e71fba3599e42ebbc5bac56c00f3eecf413f2ea8604a4f7cd6d0b2b15798a5"
+}

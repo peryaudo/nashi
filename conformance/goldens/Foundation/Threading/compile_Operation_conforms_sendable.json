@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_Operation_conforms_sendable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "517486364b1e52d9392ef9a8f3bfcc148049409914bfabd403076ce8d702c2f3"
+}

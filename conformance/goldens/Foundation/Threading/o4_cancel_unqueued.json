@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/o4_cancel_unqueued",
+  "records": [
+    {
+      "key": "cancelled_finished_ready",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "finished_after_start",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95763ec35f3e1e95d63c5c84032615d494591020d7f1f15a0b69bbc9bd24c3bc"
+}

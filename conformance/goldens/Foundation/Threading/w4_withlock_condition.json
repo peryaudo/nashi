@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/w4_withlock_condition",
+  "records": [
+    {
+      "key": "worker_got_it_during_body",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "worker_got_it_after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b69b5488ed2c630719d7e9b80ba5e3b28b7d658116e0fcd5d9ad117f7c604047"
+}

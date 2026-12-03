@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/t11_stacksize_main",
+  "records": [
+    {
+      "key": "on_main",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stackSize",
+      "kind": "value",
+      "value": 524288
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d55ec0661d5aeb4c106f01875da6d19f855b390a29a690efe2328941cf55384"
+}

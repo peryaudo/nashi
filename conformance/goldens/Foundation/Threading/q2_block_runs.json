@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/Threading/q2_block_runs",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "not_main_not_probe_current_is_queue",
+      "kind": "value",
+      "value": [
+        [true, true, true]
+      ]
+    },
+    {
+      "key": "operationCount_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "operations_empty_after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e1b55eeb0a04a908c392054ce50af43acbf9f260d7ba1da735c21486daa6cd6"
+}

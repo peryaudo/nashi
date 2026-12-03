@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_Thread_stackSize",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ed83e1ec6f7ad3634da1f9c8c85cdb88730306b9e03c17cccf940496ca9795d"
+}

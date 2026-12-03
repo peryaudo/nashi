@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/c1_wait_past_returns_false_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "worker_got_it_while_held",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "worker_got_it_after_unlock",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c587bf0d5457145c14bd8603f92bf62c8326b507d8c6d91684dcd167fee0a711"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Threading/q8_suspension",
+  "records": [
+    {
+      "key": "suspended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "operationCount_while_suspended",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "runs_while_suspended",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "runs_after",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "operationCount_after",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ce39ecd31ffe9054ff1cc4770bc698a06574dca47c0510bd7d3bed8ba90f1aa"
+}

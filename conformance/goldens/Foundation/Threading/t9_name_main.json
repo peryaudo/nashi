@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/t9_name_main",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91fabeae960df4c7ec1eb21fffdbbfc9ad1ec2bae5556fe5927f1c67039b6c85"
+}

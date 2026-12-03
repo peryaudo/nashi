@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_Operation_isAsynchronous",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2aa31009e9597bc8ed05896850ec5f3f8b904a12dba8db05931dbc724a1c1e3d"
+}

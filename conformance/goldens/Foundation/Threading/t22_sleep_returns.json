@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/t22_sleep_returns",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b387e4042a3c0a9cc7982f1a5a4951a3e9af00c585e47c73bf43b96642aa25b5"
+}

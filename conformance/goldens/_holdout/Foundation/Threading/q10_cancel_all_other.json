@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Threading/q10_cancel_all_other",
+  "records": [
+    {
+      "key": "cancelled",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "operationCount_after_cancel",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "operationCount_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd4ae42c578526111098ced03e4c44ff7bd8b58b675441687efb4354608be0ea"
+}

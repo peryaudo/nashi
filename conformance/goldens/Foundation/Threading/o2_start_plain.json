@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/o2_start_plain",
+  "records": [
+    {
+      "key": "finished_executing_cancelled",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "ready",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3218f338c1b551d946cb6b44223fa546392b53d40284de3eb82f79f52a5db5d3"
+}

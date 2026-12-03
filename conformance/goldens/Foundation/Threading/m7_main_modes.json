@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/m7_main_modes",
+  "records": [
+    {
+      "key": "on_main",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ran_in_own_mode",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ran_in_default_mode",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75c7e193335408d3fb96930b11a8a97d8cc55b6425d07713138b320096de1e7e"
+}

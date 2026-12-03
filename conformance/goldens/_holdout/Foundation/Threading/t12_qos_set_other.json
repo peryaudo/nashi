@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/t12_qos_set_other",
+  "records": [
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "at_once",
+      "kind": "value",
+      "value": "userInitiated"
+    },
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": "userInitiated"
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": "default"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c244538633c9fd6615912eef8aa7b0f8c6e5e7d74bb98640166f252d9c6478b"
+}

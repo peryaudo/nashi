@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_Name_NSDidBecomeSingleThreaded",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c8c1349682a417b15cd75a167dc034525293970d35a7361d7789a78b7e66a5c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/c7_wait_limit_elapsed",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_not_before_limit",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b25c3f3903b320d3c76067d77f882872fc691c28bb134b0efa619c9b782fc77"
+}

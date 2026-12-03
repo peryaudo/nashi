@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_Operation_cancel",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8eed459af9f53207db050b86b5aa8dd0865906ff37250ad36b6b58486d97769"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/q24_wait_until_finished_other",
+  "records": [
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecda9f8426a6a8316a30a75cf0e29a3ec2c1f74df85fd7405f6a9c10af0a3626"
+}

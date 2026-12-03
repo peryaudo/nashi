@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Threading/t20_exit_notification",
+  "records": [
+    {
+      "key": "steps_before_exit",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ran_after_exit",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deliveries",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "on_thread_object_no_user_info",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecebfe716d94eda86c779fbab35ddc5813bef51f8eb05e865179a66009c2461c"
+}

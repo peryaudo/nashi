@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/t8_dictionary_per_thread_other",
+  "records": [
+    {
+      "key": "done",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "outside_key_absent_inside",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inside_value_read_after",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "outside_key_absent_in_thread_after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54ec671265019466977e182c67d9da0852fbf387c5d63b77a8b7ac8b1b71d596"
+}

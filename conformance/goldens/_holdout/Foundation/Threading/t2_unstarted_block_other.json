@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Threading/t2_unstarted_block_other",
+  "records": [
+    {
+      "key": "states",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "name_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "stackSize",
+      "kind": "value",
+      "value": 524288
+    },
+    {
+      "key": "qualityOfService",
+      "kind": "value",
+      "value": "default"
+    },
+    {
+      "key": "threadPriority",
+      "kind": "value",
+      "value": 0.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb55a4f056b99e1c6a0b27b8ef1134d92a36e3535351e640fb7a7dcc2a6fb00a"
+}

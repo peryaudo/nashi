@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/t12_qos_main",
+  "records": [
+    {
+      "key": "on_main",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "qualityOfService",
+      "kind": "value",
+      "value": "userInteractive"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4625f9c24f53fd73f44fc0e7b1ee233980520ce989853106e1ac67718a70a411"
+}

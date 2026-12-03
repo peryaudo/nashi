@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/c3_signal_before_limit_other",
+  "records": [
+    {
+      "key": "worker_waiting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "worker_done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "predicate_seen",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99a410a8c4184b6a6fdca2db8ffbd30e605006e5b5cf51e9d6177fab47664341"
+}

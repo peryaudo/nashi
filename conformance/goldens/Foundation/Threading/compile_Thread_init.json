@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_Thread_init",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90c16ea9e02927fe5257777133727605dacbc7c86d14ee8b5d4cc80718f71c60"
+}

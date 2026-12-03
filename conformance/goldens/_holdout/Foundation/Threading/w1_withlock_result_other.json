@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/w1_withlock_result_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "probe.Threading.w1"
+    },
+    {
+      "key": "try_inside",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "try_after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f474885b96e528cd0d8381653f0c8a593a864452b9c1a476b6a61e2b9e25a53"
+}

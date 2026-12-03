@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/b5_blocks_after_finish_other",
+  "records": [
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count_after",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0eb1aa0f855231819b1cc6eb137164e4bf4e6e704c11c5f0305ef5117a57462"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/o5_cancel_finished",
+  "records": [
+    {
+      "key": "finished_before_cancel",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancelled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_after_cancel",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29fd8fdf221d472abba1c57ab159ddb6b5425fb2982352489cbf569ad72dc85a"
+}

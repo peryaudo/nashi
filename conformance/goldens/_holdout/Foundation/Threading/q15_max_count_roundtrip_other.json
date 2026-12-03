@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/q15_max_count_roundtrip_other",
+  "records": [
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": [2, 0]
+    },
+    {
+      "key": "default_read_back",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6c074cb3352071cfe2d0509f944d589ca863a8f1ef8dad290298aabd54d7c68"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/l6_waiter_released_other",
+  "records": [
+    {
+      "key": "worker_waiting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "worker_done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "worker_result",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09e0ea68addc6acd3a595a3db3e1ac506ffec9371441eaafa9ca822a6aee3607"
+}

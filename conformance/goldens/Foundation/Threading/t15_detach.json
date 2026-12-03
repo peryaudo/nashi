@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/t15_detach",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "not_main_not_probe",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "isMultiThreaded",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fbf328471f17ef42dc295f427ec4afd623c42904828baf79462d7a56d554810"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/t24_from_other_thread_other",
+  "records": [
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "main_is_main_main_not_current_class_is_main",
+      "kind": "value",
+      "value": [true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12bba247ceff081bd64018b499a6c95bb551a696135f63935e33c200ecb1e760"
+}

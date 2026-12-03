@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/o10_dependency_lifecycle",
+  "records": [
+    {
+      "key": "added_count_same_ready",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "after_run_ready_count_same",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "removed_empty_ready",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30a7207b6f00364e504604abd8f3f9bb7d145e796415adb9a787c9feaab3145f"
+}

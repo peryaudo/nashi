@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/b3_one_block_thread",
+  "records": [
+    {
+      "key": "runs_at_return",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "on_probe_thread",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8293eb8a1159d369df6e8192768ca23ecf45310e0a45cffed8c8bf9cf9456028"
+}

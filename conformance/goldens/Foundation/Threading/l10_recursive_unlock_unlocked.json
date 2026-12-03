@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/l10_recursive_unlock_unlocked",
+  "records": [
+    {
+      "key": "free_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "try_after_extra_unlock",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c03c1f9c4a55997a3226b05f4ca90284b1460b782a3cbb828f43a59f772ce3c"
+}

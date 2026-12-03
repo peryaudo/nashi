@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/l8_recursive_count",
+  "records": [
+    {
+      "key": "taken",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "workers_done",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "worker_try",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2d8c6c6f03b66ecce815e1610f168fd814318797f84c8ca5d024c03f0c624ca"
+}
