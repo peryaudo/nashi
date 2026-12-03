@@ -46,3 +46,12 @@ Reports for the human. No reply is awaited. Newest first.
 - A reviewer asks whether algorithms ported from swift-corelibs-foundation and the
   Swift overlay need entries in `THIRD_PARTY_NOTICES.md`; queued as
   `M4/notices-ported-algorithms` on the conservative reading.
+
+## 2026-12-02 (cycle 52): agents stopped by "Output blocked by content filtering policy"
+
+Twice in one `area-loop` run of `Foundation/NSError` an agent ended with the API error
+"Output blocked by content filtering policy": the implementer, and later the fixer just
+after it had read the Cocoa error codes of swift-foundation. Both were about to write
+tables of system error texts. The run came back `lost` each time and went on when
+resumed, so nothing was judged on a partial answer; about 40 minutes of agent work were
+repeated. No model was replaced. If this recurs on other text tables it will cost more.
