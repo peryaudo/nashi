@@ -27772,6 +27772,126 @@
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSError.swift",
       "area": "Foundation/NSError"
+    },
+    {
+      "name": "CharacterSet",
+      "kind": "struct",
+      "declaration": "struct CharacterSet",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset",
+      "area": "Foundation/NSString",
+      "membersTranscribed": false
+    },
+    {
+      "name": "CharacterSet.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/init()",
+      "area": "Foundation/NSString"
+    },
+    {
+      "name": "CharacterSet.init(charactersIn:)",
+      "kind": "init",
+      "declaration": "init(charactersIn string: String)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/init(charactersin:)-87m2b",
+      "area": "Foundation/NSString"
+    },
+    {
+      "name": "CharacterSet.whitespaces",
+      "kind": "property",
+      "declaration": "static var whitespaces: CharacterSet { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/whitespaces",
+      "area": "Foundation/NSString"
+    },
+    {
+      "name": "CharacterSet.whitespacesAndNewlines",
+      "kind": "property",
+      "declaration": "static var whitespacesAndNewlines: CharacterSet { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/whitespacesandnewlines",
+      "area": "Foundation/NSString"
+    },
+    {
+      "name": "CharacterSet.decimalDigits",
+      "kind": "property",
+      "declaration": "static var decimalDigits: CharacterSet { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/decimaldigits",
+      "area": "Foundation/NSString"
+    },
+    {
+      "name": "CharacterSet.letters",
+      "kind": "property",
+      "declaration": "static var letters: CharacterSet { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/letters",
+      "area": "Foundation/NSString"
     }
   ]
 }
