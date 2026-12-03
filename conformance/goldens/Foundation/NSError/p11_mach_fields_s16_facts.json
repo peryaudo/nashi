@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/p11_mach_fields_s16_facts",
+  "records": [
+    {
+      "key": "with_text",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 1152
+    },
+    {
+      "key": "with_failureReason_or_suggestion",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd1b4b6319066515965cb8f906f5b82b87c190616e782ee98b3cbaa264056b57"
+}

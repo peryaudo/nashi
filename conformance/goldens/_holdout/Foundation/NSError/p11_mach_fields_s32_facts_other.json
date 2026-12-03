@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/p11_mach_fields_s32_facts_other",
+  "records": [
+    {
+      "key": "with_text",
+      "kind": "value",
+      "value": [3691266048, 3691266049, 3691282432, 3691282433, 3691298816, 3691298817, 3691315200, 3691315201, 3758063616, 3758063617, 3758374912, 3758374913, 3758391296, 3758391297, 3758407680, 3758407681, 3758424064, 3758424065, 3825172480, 3825172481]
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 320
+    },
+    {
+      "key": "with_failureReason_or_suggestion",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08c4f243240e073fd5e6455575cab882b0bdc9d5f73bb1f1668acd1362f3c1b2"
+}

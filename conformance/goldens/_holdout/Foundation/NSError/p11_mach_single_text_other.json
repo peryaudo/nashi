@@ -1,0 +1,113 @@
+{
+  "probe": "Foundation/NSError/p11_mach_single_text_other",
+  "records": [
+    {
+      "key": "2000_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 2000 - unknown error code)"
+    },
+    {
+      "key": "2000_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "2000_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "-300_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -300 - (ipc/mig) client type check failure)"
+    },
+    {
+      "key": "-300_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "-300_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "32768_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 32768 - unknown error code)"
+    },
+    {
+      "key": "32768_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "32768_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "16385_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 16385 - unknown error code)"
+    },
+    {
+      "key": "16385_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "16385_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "134217731_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134217731 - (server/netname) host not found)"
+    },
+    {
+      "key": "134217731_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "134217731_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4294967298_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 4294967298 - (os/kern) protection failure)"
+    },
+    {
+      "key": "4294967298_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4294967298_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4294967596_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 4294967596 - unknown error code)"
+    },
+    {
+      "key": "4294967596_failureReason",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "4294967596_suggestion",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3975455fa25d7262f3753994cde9a30c82e493ac473eedc5348e5960ea2ba7a7"
+}
