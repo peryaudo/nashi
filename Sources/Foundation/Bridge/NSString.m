@@ -12,6 +12,7 @@
 
 #import <Foundation/NSString.h>
 #import "../Root/NashiUnimplemented.h"
+#import "../String/StringStorage.h"
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
@@ -109,6 +110,19 @@ static NSUInteger encodeUTF8(uint32_t scalar, uint8_t bytes[4]) {
     return 4;
 }
 
+NSString *_NashiShortStringCreate(const unichar *characters, NSUInteger length) {
+    // Not sent -init, which gives the empty string of the cluster in place of its receiver.
+    _NashiUTF16String *string = [_NashiUTF16String alloc];
+    if (length > 0) {
+        if (length > SIZE_MAX / sizeof(unichar) || (string->_characters = malloc(length * sizeof(unichar))) == NULL) {
+            abort();
+        }
+        memcpy(string->_characters, characters, length * sizeof(unichar));
+        string->_length = length;
+    }
+    return string;
+}
+
 @implementation NSString
 
 + (instancetype)allocWithZone:(struct _NSZone *)zone {
@@ -118,27 +132,44 @@ static NSUInteger encodeUTF8(uint32_t scalar, uint8_t bytes[4]) {
     return [super allocWithZone:zone];
 }
 
+// https://developer.apple.com/documentation/foundation/nsstring/init(): the class itself gives
+// the empty string, which is no instance of the short class (docs/spec/Foundation/NSString.md,
+// A1).
 - (instancetype)init {
+    if ([self isMemberOfClass:[_NashiUTF16String class]]) {
+        [self release];
+        return (id)_NashiStringCreate(NULL, 0);
+    }
     return [super init];
 }
 
-// The concrete class takes the code units of the other string; another subclass of the
-// cluster has no storage this class could fill.
-- (instancetype)initWithString:(NSString *)aString {
+// https://developer.apple.com/documentation/foundation/nsstring/init(characters:length:)
+// The class itself gives the object that holds the text, which is another object than the
+// receiver where the text is not short; a mutable string takes the text as its content; another
+// subclass of the cluster has no storage this class could fill.
+- (instancetype)initWithCharacters:(const unichar *)characters length:(NSUInteger)length {
+    if ([self isMemberOfClass:[_NashiUTF16String class]]) {
+        [self release];
+        return (id)_NashiStringCreate(characters, length);
+    }
     self = [self init];
-    NSUInteger length = [aString length];
-    if (self == nil || length == 0) {
+    if (self == nil || _NashiStringFill(self, characters, length) || length == 0) {
         return self;
     }
-    if (![self isMemberOfClass:[_NashiUTF16String class]]) {
-        NASHI_UNIMPLEMENTED("NSString.init(string:)");
+    NASHI_UNIMPLEMENTED("NSString.init(characters:length:)");
+}
+
+- (instancetype)initWithString:(NSString *)aString {
+    NSUInteger length = [aString length];
+    unichar *characters = NULL;
+    if (length > 0) {
+        if (length > SIZE_MAX / sizeof(unichar) || (characters = malloc(length * sizeof(unichar))) == NULL) {
+            abort();
+        }
+        [aString getCharacters:characters range:(NSRange){0, length}];
     }
-    _NashiUTF16String *string = (_NashiUTF16String *)self;
-    if (length > SIZE_MAX / sizeof(unichar) || (string->_characters = malloc(length * sizeof(unichar))) == NULL) {
-        abort();
-    }
-    [aString getCharacters:string->_characters range:(NSRange){0, length}];
-    string->_length = length;
+    self = [self initWithCharacters:characters length:length];
+    free(characters);
     return self;
 }
 
@@ -161,7 +192,7 @@ static NSUInteger encodeUTF8(uint32_t scalar, uint8_t bytes[4]) {
 
 // The copy is immutable whatever the receiver is, so it takes the code units as they are now.
 - (id)copyWithZone:(NSZone *)zone {
-    return [[_NashiUTF16String alloc] initWithString:self];
+    return [[NSString alloc] initWithString:self];
 }
 
 // https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:), which a
@@ -190,10 +221,31 @@ static NSUInteger encodeUTF8(uint32_t scalar, uint8_t bytes[4]) {
 }
 
 // https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash
-// Equal strings have equal hashes, and a bridged String answers with CoreFoundation's hash of
-// its text, which is not implemented yet (CFStringGetTypeID in StandardLibrary.m).
+// Equal strings have equal hashes. The value is the one CoreFoundation computes for the code
+// units of a string (__CFStrHashCharacters and CFStringHashNSString in
+// Sources/CoreFoundation/CFString.c of swiftlang/swift-corelibs-foundation): of a string of
+// more than 96 units only the first, the middle and the last 32 are read, which is what the
+// oracle shows (docs/spec/Foundation/NSString.md, A10).
 - (NSUInteger)hash {
-    NASHI_UNIMPLEMENTED("NSString.hash");
+    enum { Everything = 96, Part = 32 };
+    unichar units[Everything];
+    NSUInteger length = [self length], count = length;
+    if (length <= Everything) {
+        [self getCharacters:units range:(NSRange){0, length}];
+    } else {
+        [self getCharacters:units range:(NSRange){0, Part}];
+        [self getCharacters:units + Part range:(NSRange){(length >> 1) - Part / 2, Part}];
+        [self getCharacters:units + 2 * Part range:(NSRange){length - Part, Part}];
+        count = Everything;
+    }
+    NSUInteger result = length, index = 0;
+    for (; index + 4 <= count; index += 4) {
+        result = result * 67503105U + ((units[index] * 257U + units[index + 1]) * 257U + units[index + 2]) * 257U + units[index + 3];
+    }
+    for (; index < count; index++) {
+        result = result * 257U + units[index];
+    }
+    return result + (result << (length & 31));
 }
 
 #pragma mark - Members the Swift standard library sends that the header does not declare yet

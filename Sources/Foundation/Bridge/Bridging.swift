@@ -37,6 +37,30 @@ extension String: _ObjectiveCBridgeable {
     }
 }
 
+/// A Substring bridges by way of the String of its text, as the overlay has it
+/// (stdlib/public/Darwin/Foundation/String.swift of swiftlang/swift, release 5.4).
+extension Substring: _ObjectiveCBridgeable {
+    public typealias _ObjectiveCType = NSString
+
+    public func _bridgeToObjectiveC() -> NSString {
+        String(self)._bridgeToObjectiveC()
+    }
+
+    public static func _forceBridgeFromObjectiveC(_ source: NSString, result: inout Substring?) {
+        result = String(_cocoaString: source)[...]
+    }
+
+    @discardableResult
+    public static func _conditionallyBridgeFromObjectiveC(_ source: NSString, result: inout Substring?) -> Bool {
+        result = String(_cocoaString: source)[...]
+        return true
+    }
+
+    public static func _unconditionallyBridgeFromObjectiveC(_ source: NSString?) -> Substring {
+        String._unconditionallyBridgeFromObjectiveC(source)[...]
+    }
+}
+
 extension Array: _ObjectiveCBridgeable {
     public typealias _ObjectiveCType = NSArray
 

@@ -30,6 +30,7 @@ __attribute__((swift_bridge("Swift.String")))
 - (nonnull instancetype)init NS_DESIGNATED_INITIALIZER;
 // https://developer.apple.com/documentation/foundation/nsstring/init(string:)-210xa
 - (nonnull instancetype)initWithString:(nonnull NSString *)aString;
+- (nonnull instancetype)initWithCharacters:(nonnull const unichar *)characters length:(NSUInteger)length;
 
 - (void)getCharacters:(nonnull unichar *)buffer range:(NSRange)range;
 

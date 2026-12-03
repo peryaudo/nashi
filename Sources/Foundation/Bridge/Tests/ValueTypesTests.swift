@@ -303,7 +303,8 @@ private final class StandIn {
             (foundation.appendingPathComponent("_FoundationCShims/include/module.modulemap"), "module _FoundationCShims {\n    header \"three.h\"\n    export *\n}\n"),
             (essentials, StandIn.imports + "public func essential() -> Int { Int(shim_three()) + 3 + collected() }\n"),
             // With what Foundation's own sources name of the two modules (Sources/Foundation/RunLoop,
-            // Sources/Foundation/Number, Sources/Foundation/Error, Sources/Foundation/Bridge).
+            // Sources/Foundation/Number, Sources/Foundation/Error, Sources/Foundation/Bridge,
+            // Sources/Foundation/String).
             (foundation.appendingPathComponent("FoundationEssentials/Other.swift"),
              "public func other() -> Int { essential() }\npublic typealias TimeInterval = Double\n"
              + "public struct Date: Sendable {\n    public var timeIntervalSinceReferenceDate: TimeInterval\n"
@@ -316,7 +317,13 @@ private final class StandIn {
              + "public protocol LocalizedError: Error {\n    var errorDescription: String? { get }\n    var failureReason: String? { get }\n"
              + "    var recoverySuggestion: String? { get }\n    var helpAnchor: String? { get }\n}\n"
              + "extension String {\n    public struct CompareOptions: OptionSet, Sendable {\n        public let rawValue: UInt\n"
-             + "        public init(rawValue: UInt) { self.rawValue = rawValue }\n    }\n}\n"),
+             + "        public init(rawValue: UInt) { self.rawValue = rawValue }\n"
+             + "        public static let caseInsensitive = CompareOptions(rawValue: 1)\n        public static let literal = CompareOptions(rawValue: 2)\n"
+             + "        public static let backwards = CompareOptions(rawValue: 4)\n        public static let anchored = CompareOptions(rawValue: 8)\n"
+             + "        public static let numeric = CompareOptions(rawValue: 64)\n        public static let diacriticInsensitive = CompareOptions(rawValue: 128)\n"
+             + "        public static let widthInsensitive = CompareOptions(rawValue: 256)\n        public static let forcedOrdering = CompareOptions(rawValue: 512)\n    }\n}\n"
+             + "public struct Data: Sendable {\n    var bytes: [UInt8]\n    public init(_ bytes: [UInt8]) { self.bytes = bytes }\n"
+             + "    public func withUnsafeBytes<R>(_ body: (UnsafeRawBufferPointer) throws -> R) rethrows -> R { try bytes.withUnsafeBytes(body) }\n}\n"),
             (foundation.appendingPathComponent("FoundationInternationalization/International.swift"),
              "import FoundationEssentials\nimport _FoundationICU\npublic func international() -> Int { essential() * 2 }\n"
              + "public func unicodeVersion() -> Int { var version = UVersionInfo(0, 0, 0, 0); withUnsafeMutablePointer(to: &version.0) { u_getVersion($0) }; return Int(version.0) }\n"

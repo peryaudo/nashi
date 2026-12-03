@@ -17,7 +17,7 @@ extension String {
     public typealias CompareOptions = NSString.CompareOptions
 #else
     /// These options apply to the various search/find and comparison methods (except where noted).
-    public struct CompareOptions : OptionSet, Sendable {
+    @frozen public struct CompareOptions : OptionSet, Sendable, BitwiseCopyable {
         public let rawValue: UInt
 
         public init(rawValue: UInt) {
