@@ -22,8 +22,8 @@ the target.
 The revision of cycle 53 widens two items and changes no statement of behavior: P11 names the
 codes of the Cocoa, POSIX, and Mach domains whose default texts no golden holds yet (N16), and
 Q5 says how `description` is recorded for a `userInfo` of several entries so that the record
-does not depend on their order (N18). The oracle has not answered either yet; "Observed" and
-"Not probed" stand as they were until it has.
+does not depend on their order (N18). The oracle answered both in cycle 53; the answers are
+under "Observed" (P11, Q5), and what they still leave open is under "Not probed" (N16, N18).
 
 The reference pages say little. For `NSError` they give: the initializer, that each localized
 member is the value of one key of `userInfo`, that `localizedDescription` falls back to a string
@@ -75,10 +75,13 @@ of each symbol is in `api-docs/Foundation.json` under `url`.
 | [SFC] | https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Error/ErrorCodes.swift (the numbers of 48 of the names of [CEC]; the copy in `ThirdParty/swift-foundation/` was read) |
 | [Errno] | https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/errno.h (fetched 2026-12-02; read only for the range of the error numbers, 1 to 107) |
 | [Kern] | https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/kern_return.h (fetched 2026-12-02; read only for the range of the kernel's return codes, 0 to 56, and their bound, 256) |
+| [CFErr] | https://github.com/swiftlang/swift-corelibs-foundation/blob/main/Sources/CoreFoundation/CFError.c (fetched 2026-12-02 for the two functions that answer for the POSIX and the Mach domain: which keys each answers, that the code reaches the C library as an `int`, and that a text that is absent or empty is no answer) |
+| [MErr] | https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/error.h, and `libsyscall/mach/mach_error_string.c` and `libsyscall/mach/error_codes.c` of the same repository (fetched 2026-12-02; read only for how a Mach code is split into a system, a subsystem, and a number, in which order the three are looked up, which systems have a table of texts, and which numbers are read as codes of other subsystems) |
 
-[CEC] is a reference page; [SFC], [Errno], and [Kern] are Apple's official open-source
-repositories and are used for numbers only: which numbers are codes. No text of an error comes
-from them; the texts have no source but the oracle (P11, N16).
+[CEC] is a reference page; [SFC], [Errno], [Kern], [CFErr], and [MErr] are Apple's official
+open-source repositories and are used for numbers and for the order of a lookup only: which
+numbers are codes and how a code is read. No text of an error comes from them; the texts have
+no source but the oracle (P11, N16).
 
 [SE112], [Ovl], [Std], and [RT] are Apple's official open-source repositories (PROMPT.md §2.1
 item 4). [SE112] describes a design, partly as code "for exposition". [Ovl] is the last published
@@ -971,7 +974,7 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 
 ## Observed
 
-Source: the oracle's runs of this area in cycles 44 and 45 (iOS 26.2 simulator), as the goldens
+Source: the oracle's runs of this area in cycles 44, 45, 52, and 53 (iOS 26.2 simulator), as the goldens
 of the area's public probes under `conformance/goldens/Foundation/NSError/` hold them. Each line
 names the item whose inputs were recorded; the inputs are those the item states. A text in
 quotation marks is the recorded value; the apostrophe in the default texts is U+2019. The texts
@@ -1045,9 +1048,36 @@ are those of the language the oracle's process ran in (N4).
   - Mach, code 5: `"The operation couldn’t be completed. (Mach error 5 - (os/kern) failure)"`,
     no failure reason.
   So the default text names the system domains `Cocoa`, `POSIX`, `OSStatus`, and `Mach` and not
-  by their domain strings. Only the codes above are observed; what any other code of a system
-  domain gives is Not probed beyond the unknown code of each (the Cocoa codes belong to the
-  area of `CocoaError`).
+  by their domain strings.
+- P11 (a) to (d) (cycle 53). For every code of the four lists `helpAnchor`,
+  `localizedRecoveryOptions`, and `recoveryAttempter` are `nil` and `userInfo` is empty after
+  the reads (`p11_cocoa_named_facts`, `p11_cocoa_unnamed_facts`, `p11_posix_codes_facts`,
+  `p11_mach_codes_facts`). The texts are in the goldens of the four `_text` probes, by code.
+  - (a) Cocoa, the 48 codes with a name. 43 have a description of their own, which is the
+    whole `localizedDescription`; of those, 32 have a failure reason and 19 a suggestion, in
+    every combination (256 has a description alone, 4097 a description and a suggestion, 258
+    a description and a reason, 255 all three). The five codes 3584 to 3588 answer as a number
+    that is no code does: the default description of P5 with the name `Cocoa`, no reason, no
+    suggestion (`p11_cocoa_named_text`).
+  - (b) Cocoa, the 14 numbers without a name: each answers as 987654321 does
+    (`p11_cocoa_unnamed_text`).
+  - (c) POSIX. Each number from 0 to 106 has a text, which is its failure reason, and its
+    description is the first sentence of the default, a space, and that text; 0 is among them
+    (its text says that the error is undefined and ends with the number). 107 has a text and
+    no failure reason: its description is the default with ` - ` and the text after the code,
+    as P17 shows for a value under `"NSDescription"`. 108 and -1 answer as 987654321 does, a
+    text that says the error is unknown and ends with the number, and no failure reason. No
+    number has a suggestion (`p11_posix_codes_text`). This is what [CFErr] describes: the
+    text of the C library is the description that is not localized, and the failure reason
+    is that text only where a table of the system translates it.
+  - (d) Mach. Each code from 0 to 56 has a text that starts with `(os/kern) `, written into
+    the default after the code and ` - `; 57 to 60, 255, and 256 have one text in its place
+    that says the code is unknown and names no subsystem; -1 and 987654321 have the default
+    description with nothing after the code. No code has a failure reason or a suggestion
+    (`p11_mach_codes_text`). Read with [MErr]: 57 to 256 are numbers of the kernel's first
+    subsystem past its last code, and -1 and 987654321 lie in the systems 63 and 14, which
+    have no table of texts and so no text at all.
+  What a code outside these lists gives is under "Not probed" (N16).
 - P12. `underlyingErrors` is empty with neither key and with an empty array; with both keys it
   is the single error first and then the array in its order, the stored objects themselves. A
   `String` under `NSUnderlyingErrorKey` is left out (count 0); of an array that holds an error
@@ -1086,13 +1116,19 @@ are those of the language the oracle's process ran in (N4).
   `NSDebugDescriptionErrorKey` and `"NSDescription"` is quoted when both are there is not
   recorded (N18). An entry is written as `<key>=<value>`, entries are joined by a comma and a
   space, a number is written by its digits and a string without quotation marks
-  (`q5_description_several_entries`, whose golden reads `UserInfo={a=1, b=two words}`).
-  The order of the entries is not established. `q5_description_text` records the whole text
-  of four errors and is quarantined because three runs of the oracle did not agree; the runs'
-  values are not on record, and the only part of its output that holds no fixed text is the
-  order of the two entries of its second error, so the order is taken to vary between
-  processes. The golden of `q5_description_several_entries` then shows the order of the runs
-  that made it and not a rule (N18).
+  (`q5_description_one_entry_text`, cycle 53, whose golden holds the whole text of five
+  errors with one entry each: `UserInfo={a=1}`, `UserInfo={b=two words}`, and the three keys
+  above, each quoted and written again among the entries).
+  With two entries (cycle 53): the text is the part up to `UserInfo={`, the two entries
+  joined by `, `, and `}`, in one of the two orders and with nothing else, 101 characters for
+  the error of (e) (`q5_description_several_entries`); for (b) it holds both values, quotes the
+  debug description, and has 150 characters, which is the same form with no text in
+  parentheses after the quoted one (`q5_description_debug_and_desc_facts`).
+  The order of the entries is not established: no golden records it any more.
+  `q5_description_text` records the whole text of four errors and is quarantined because
+  three runs of the oracle did not agree; the runs' values are not on record, and the only
+  part of its output that holds no fixed text is the order of the two entries of its second
+  error, so the order is taken to vary between processes (N18).
 - Q3 (D21). `copy()` of a plain error is another object, an `NSError`, equal to the receiver,
   with the same domain, code, and keys.
 - Q4. Equal errors are one element of a `Set` and equal as `AnyHashable`; errors that differ in
@@ -1301,29 +1337,36 @@ R62).
   value into the description as `p16_reason_int_description` shows for a number (a number by
   its digits, any other value by its Swift description). Settled by the inputs of P16 with an
   array and with a provider.
-- N16. The system domains beyond the codes of P11. Nashi holds a text only where the oracle
-  recorded one, and a member whose text it does not hold is unimplemented and traps; it never
-  answers the default description or `nil` for a code it knows to be one.
-  - Cocoa. The codes are those swift-foundation gives a constant
-    (`ThirdParty/swift-foundation/Sources/FoundationEssentials/Error/ErrorCodes.swift`). For
-    such a code each of description, failure reason, and suggestion is answered only as
-    recorded: all three of 4 and 260, the suggestion of 257, 513, 642, 3840, and 4865. Every
-    other member of every such code traps. A number that source gives no constant gets the
-    default description and `nil`, as recorded for 987654321; the documentation names codes
-    that source does not hold, and for those this answer is unobserved. The other keys
-    (help anchor, recovery options, attempter, debug description) are answered `nil` for
-    every code, unobserved. The texts have no source but the oracle: settled by the inputs
-    of P11 for every documented code, each member recorded.
-  - POSIX. The error numbers are 1 to `ELAST` (107) of Apple's published
-    `xnu/bsd/sys/errno.h`. Only the text of 2 is held; every other error number traps, and
-    so does a number below 1. A number above the last has no failure reason and the
-    description `Unknown error: <code>`, as recorded for 987654321. The texts are those of
-    Darwin's C library, not of the host's, whose numbers above 34 and some texts differ.
-    Settled by the inputs of P11 with every number from 0 to 108 and with -1.
-  - Mach. Only the text of 5 is held; every other code traps, a number that is no code
-    included, since no unknown code was recorded. Apple publishes the texts under the APSL,
-    which keeps them out of this library's files (PROMPT_AMENDMENTS item 28 (e)). Settled by
-    the inputs of P11 with the other codes and with a number that is none.
+- N16. The system domains beyond the codes of P11. Every text Nashi holds is one the oracle
+  recorded. Where a source says that a code has a text and Nashi does not hold it, the member
+  is unimplemented and traps; where no source and no golden gives a number a text, it
+  answers as the unknown number of its domain was recorded to.
+  - Cocoa. The 43 codes of P11 (a) with a text answer as recorded. Every other number gets
+    the default description and `nil`, as recorded for 987654321, for the 14 numbers of (b),
+    and for 3584 to 3588. The 52 names of [CEC] without a number in a source this memo may
+    use are among those other numbers, and for them this answer is unobserved; they would
+    be settled by the inputs of P11 once a source gives their numbers. The debug description
+    of a code is answered `nil`, unobserved: settled by `description` of an error of (a).
+  - POSIX. The numbers 0 to 107 answer as recorded, and every other number as 108, -1, and
+    987654321 were recorded to: the text that names the number, and no failure reason. By
+    [CFErr] the code reaches the C library as an `int`, so a code outside 32 bits is read by
+    its low 32 bits (the text names that number, the default description around it the whole
+    code). Unobserved: a code outside 32 bits. Settled by the inputs of P11 with `1 << 32`
+    added to 13 and to 108.
+  - Mach. By [MErr] a code is a system (the 6 bits from bit 26), a subsystem (the 12 bits
+    from bit 14), and a number (the low 14 bits), read from the low 32 bits of the code
+    ([CFErr]), and the text is looked up in that order; the systems 0 to 4, 7, 55, and 56
+    have a table of texts and the others none; and the numbers -399 to -100, 1000 to 1099,
+    1600 to 1699, and 27600 to 27699 are read as codes of IPC and of three servers. Nashi
+    answers: for a system without a table, no text, as recorded for -1 and 987654321; for
+    the system 0 and the subsystem 0, the recorded text of 0 to 56 and the recorded "unknown"
+    text for every greater number; and for everything else (another subsystem of the system
+    0, another system with a table, and the four ranges) it traps, because those have texts
+    and no golden holds one. Apple publishes them under the APSL, which keeps them out of
+    this library's files (PROMPT_AMENDMENTS item 28 (e)). Unobserved: every code outside the
+    list of (d); that the simulator's tables are those of [MErr], which is one release of
+    the source; a code outside 32 bits. Settled by the inputs of P11 with `1 << 14`,
+    `(1 << 26) - 1`, `1 << 26`, `5 << 26`, -100, -400, 1000, 16383, and `(1 << 32) + 5`.
   - OSStatus: no text for any code, as recorded for -50 and 987654321.
   Whether `userInfoValueProvider(forDomain:)` is `nil` for the four system domains is
   unobserved too (N3); the implementation answers `nil`.
@@ -1340,9 +1383,8 @@ R62).
   `"NSDescription"` and `NSDebugDescriptionErrorKey` are there, the first is the quoted text
   and the second follows in parentheses. Of the implementation's own choosing: the entries of
   `userInfo` are written in the order of their keys. No source states an order and the oracle
-  shows none (Observed, Q5): the one golden with two keys, `a` then `b`, is matched by this
-  choice, and a later run of the oracle may record the other order, which no fixed order can
-  match. A value that is neither a string nor a number is written as its Swift description
+  shows none (Observed, Q5): since cycle 53 no golden of a public probe outside the
+  quarantine holds a text with two entries, so either order matches them. A value that is neither a string nor a number is written as its Swift description
   (an array as `["a", "b"]`). Settled by the inputs of Q5 with both `NSDebugDescriptionErrorKey` and
   `"NSDescription"`, with an underlying error four levels deep, with five or more keys, and
   with an array and a nested dictionary as values, each recorded with the address replaced.
