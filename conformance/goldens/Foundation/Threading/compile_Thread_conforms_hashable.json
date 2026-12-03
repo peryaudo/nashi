@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_Thread_conforms_hashable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2af1b437b8744712d139ac4d0a825c46d1a303890a1b15645c54e2b82cdabaa1"
+}

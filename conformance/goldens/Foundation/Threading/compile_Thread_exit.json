@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_Thread_exit",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15834a42e7e0c04c82540e28df5e02022d09ac8a5e05bb066bae99cce00503b7"
+}

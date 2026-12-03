@@ -1,0 +1,27 @@
+{
+  "probe": "Foundation/Threading/o3_subclass_start",
+  "records": [
+    {
+      "key": "runs_at_return",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "inside_on_probe_executing_finished",
+      "kind": "value",
+      "value": [
+        [true, true, false]
+      ]
+    },
+    {
+      "key": "after_executing_finished",
+      "kind": "value",
+      "value": [
+        [false, true]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce50fd7079b30bfc27969123002e41b6f6e2072b815a64937b617b186c73d0c3"
+}

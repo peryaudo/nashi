@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/o4_cancel_unqueued_other",
+  "records": [
+    {
+      "key": "cancelled_finished_ready",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "finished_after_start",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f22a654c3f3c6a21255cba8815f5a52c63738df65b6d183084f573c3f2f78018"
+}

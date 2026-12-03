@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/o6_start_twice_finished",
+  "records": [
+    {
+      "key": "runs_after_first",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "finished_after_first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "runs_after_second",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffcb278e0441fb688ee457150c937fef0641e35db0805f140f7a07d8029e57f3"
+}

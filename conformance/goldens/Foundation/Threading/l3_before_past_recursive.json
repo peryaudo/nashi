@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/l3_before_past_recursive",
+  "records": [
+    {
+      "key": "taken",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "worker_done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "worker_try",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4ae56855c34a87c3897ab165ea74be0f3840eb12263a7829b32e4162c91f516"
+}

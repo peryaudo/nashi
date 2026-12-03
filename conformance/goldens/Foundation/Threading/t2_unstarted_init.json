@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Threading/t2_unstarted_init",
+  "records": [
+    {
+      "key": "states",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "name_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "stackSize",
+      "kind": "value",
+      "value": 524288
+    },
+    {
+      "key": "qualityOfService",
+      "kind": "value",
+      "value": "default"
+    },
+    {
+      "key": "threadPriority",
+      "kind": "value",
+      "value": 0.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28708fe3ebb9e8e5c22b27d3ebe298147581e08014329f941f04977d9d230e8a"
+}

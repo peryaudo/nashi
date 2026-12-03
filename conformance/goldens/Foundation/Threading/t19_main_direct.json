@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/t19_main_direct",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "on_probe_thread",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "executing_finished",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59b92abfd823485d462d366f4a38602514feb865f275c53f629cf1430dff324a"
+}

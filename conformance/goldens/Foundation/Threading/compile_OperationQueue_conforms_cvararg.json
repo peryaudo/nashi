@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_OperationQueue_conforms_cvararg",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55b40b4008a682d47000235e555099bfd7de42c8f6bf4d7d4e26e128215270bf"
+}

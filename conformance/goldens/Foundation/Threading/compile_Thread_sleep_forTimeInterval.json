@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_Thread_sleep_forTimeInterval",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be7487dd5771c36bd46dd2ce200440d5ed2b782c48135ad232d4c35e6f6e5acb"
+}

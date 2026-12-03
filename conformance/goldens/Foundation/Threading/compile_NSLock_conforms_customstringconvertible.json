@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_NSLock_conforms_customstringconvertible",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7aa701f9d6562f985bde5d4f67cafc60225f6551f8bf6f7a4657da799df30af6"
+}

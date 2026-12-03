@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_NSLocking_unlock",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9444fa8abc7d3a5e1b9f5e8997e37b25ffdaffb88577e170c56867dcb6d132a1"
+}

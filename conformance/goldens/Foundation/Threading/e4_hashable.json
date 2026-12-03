@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/e4_hashable",
+  "records": [
+    {
+      "key": "qos_different_differ",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "qos_same_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "priority_different_differ",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "priority_same_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48a0fbcff08ddb9afa0862a208c0eb40dac133067377e39e1972707f090702f8"
+}

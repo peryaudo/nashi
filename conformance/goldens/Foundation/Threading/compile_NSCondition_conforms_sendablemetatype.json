@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_NSCondition_conforms_sendablemetatype",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60a89213c714f704a6d988ac1360dc9d6c4a3fd947217552c0406df46daf54e9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_class_NSCondition",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0e94631037688b475c474a035e2d3b04018cadc7bd961fe07ce691e0526488d"
+}

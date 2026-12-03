@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_QueuePriority_conforms_sendablemetatype",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "021914bff595f77312a9888688e2533966438a27be6d7c291c1c531582782b3a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_QualityOfService_init_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36ef6f2fdc9d8a0128806f67106a0e947de5225d5e86abcaced1f053178090f5"
+}

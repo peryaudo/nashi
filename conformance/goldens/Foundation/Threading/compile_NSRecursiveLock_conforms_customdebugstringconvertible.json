@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_NSRecursiveLock_conforms_customdebugstringconvertible",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "272d43e036029fcf259fd9dbc28d4a53a50e86b60f1065e6e8b7bd5a0eb7a042"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/l3_before_past_nslock",
+  "records": [
+    {
+      "key": "taken",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "worker_done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "worker_try",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e1ae970dafa5779b5c762dcf89e6bbce279ee61f7d8bcb5a4c641a62833ee35"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_QueuePriority_conforms_bitwisecopyable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "872fa8367ffdd9ac080ce5ea26f95b44a87a0bbc5e091556a49decba554d8cec"
+}

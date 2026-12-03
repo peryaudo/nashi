@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_Thread_threadPriority_instance",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03b37ef1459c330b79fd11bab95c5e0ffbd3099a5f0cebbbada798cf9f57efff"
+}

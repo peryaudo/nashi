@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/Threading/t18_subclass_main_other",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "is_object_is_subclass_not_probe",
+      "kind": "value",
+      "value": [
+        [true, true, true],
+        [true, true, true]
+      ]
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4be6fc15e11239980d1e432c6abc6b3e9279abfe9fcc70a330ff5127f4689ccf"
+}

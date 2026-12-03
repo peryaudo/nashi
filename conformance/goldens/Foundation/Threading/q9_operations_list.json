@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/q9_operations_list",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "same_in_order",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty_after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fce7f24e2614ed40ee13c8e8886c28db645985af7960bca485c63f8002e9207"
+}

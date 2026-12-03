@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/o21_properties_roundtrip_other",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "probe.Threading.o21.other"
+    },
+    {
+      "key": "name_after_nil_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "queuePriority",
+      "kind": "value",
+      "value": "veryLow"
+    },
+    {
+      "key": "qualityOfService",
+      "kind": "value",
+      "value": "userInitiated"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea5e17aa7faf9fbc10baf9d2a492a401c5d4e3b9c8e0db9642e6ee273138c47d"
+}

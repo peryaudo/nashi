@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Threading/l1_name_nslock_other",
+  "records": [
+    {
+      "key": "default_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "default",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "after_set",
+      "kind": "value",
+      "value": "probe.Threading.l1.other"
+    },
+    {
+      "key": "after_nil_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_nil",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8bc8dc9f06f22e5fb969d4eb25df229cc4516ea1aaf3b187e0706beff0230d3"
+}

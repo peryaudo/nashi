@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/w3_withlock_recursive_held",
+  "records": [
+    {
+      "key": "ran",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "worker_done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "worker_try",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ccb519249b7f8cd84374868a712bec18a7b5b6ba45a21e2e14ff44df19d0c4b"
+}

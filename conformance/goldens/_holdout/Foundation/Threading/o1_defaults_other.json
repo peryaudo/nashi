@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/Threading/o1_defaults_other",
+  "records": [
+    {
+      "key": "states_ready_executing_finished_cancelled",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "asynchronous_concurrent",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "dependencies_empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "completion_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "queuePriority",
+      "kind": "value",
+      "value": "normal"
+    },
+    {
+      "key": "qualityOfService",
+      "kind": "value",
+      "value": "default"
+    },
+    {
+      "key": "name_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "threadPriority",
+      "kind": "value",
+      "value": 0.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ac2a076ce615522833033b8ae1db21815e67a769540d92fcde253a48f9fba3c"
+}

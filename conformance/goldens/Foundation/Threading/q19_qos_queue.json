@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/q19_qos_queue",
+  "records": [
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": "utility"
+    },
+    {
+      "key": "inside_operation",
+      "kind": "value",
+      "value": ["default"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9a97e7ad8e9b988af96c60db76beb4f1c9152e4f82f43906190fac19672353d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/b4_three_blocks_at_return",
+  "records": [
+    {
+      "key": "blocks_run_at_return",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "finished_at_return",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8479a538ad92a5a6de8171ee23fedc1b77008f65b2269a9ae4e3e0abf9dacf7f"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/t3_start_block",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "inside_current_main_executing_finished",
+      "kind": "value",
+      "value": [true, false, true, false]
+    },
+    {
+      "key": "after_finished_executing",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "not_probe_thread",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fea444e6821dd5ac2ffe2a8c98b6860eaa888c44167d7fae5765222322fbb3e"
+}

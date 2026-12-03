@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/t8_dictionary_identity",
+  "records": [
+    {
+      "key": "read_twice_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count_before_start",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "current_dictionary_is_threads",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c493abbaf957cfd68c2f6c5a915090920b6c2c8fa1db7d0529f61d24f0da45fa"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/o15_cancelled_dependency_other",
+  "records": [
+    {
+      "key": "ready_after_cancel",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ready_after_start",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "395d02e806273c151703c8bdd90836810e391841769efc7dff422c6e0d88e7ba"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/t23_callstack",
+  "records": [
+    {
+      "key": "non_empty",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "counts_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deeper_has_more",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85dee7ae87c686946b208c82ac4ddcc3b91fcb22481c695411ccc4842114fa5a"
+}

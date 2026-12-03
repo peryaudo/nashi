@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_NSLock_conforms_nslocking",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "809318ff2b99c4b281b63ca24fed03997623ae8b3d8184a5865672daee271003"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/l9_nslock_unlock_unlocked",
+  "records": [
+    {
+      "key": "free_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "try_after_extra_unlock",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34586d8d4654c79018f954184f86ff333ba4d096e05d4ef55bca97964562a4e0"
+}

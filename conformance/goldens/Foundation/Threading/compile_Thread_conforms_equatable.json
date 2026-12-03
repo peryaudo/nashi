@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_Thread_conforms_equatable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10496f66c37b0937d5534be087287ba720551b57d5cef6e4d9bf13906b130ee1"
+}

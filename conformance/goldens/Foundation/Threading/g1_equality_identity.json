@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Threading/g1_equality_identity",
+  "records": [
+    {
+      "key": "NSLock",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "NSRecursiveLock",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "NSCondition",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "Thread",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "Operation",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "BlockOperation",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "OperationQueue",
+      "kind": "value",
+      "value": [true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83503e650c69bf3697e85bd071973c25c25f62830a857e4868a9a7449043c957"
+}

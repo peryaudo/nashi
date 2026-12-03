@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/q18_name_roundtrip",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "probe.queue"
+    },
+    {
+      "key": "after_nil_is_nil_contains_0x",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62121e2c1672f46e28210197fbad27e793d2173eccffb2038ceddf5651737948"
+}

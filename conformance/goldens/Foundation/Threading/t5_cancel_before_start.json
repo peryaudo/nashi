@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/t5_cancel_before_start",
+  "records": [
+    {
+      "key": "cancelled_at_once",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancelled_after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca927bce86471795f6a24271d9d97690a056a36587295d99cc8aad82d2395656"
+}

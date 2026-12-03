@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_NSLock_conforms_hashable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a07ee12fe5c03afeb4fd84dd78e43a691bc5ba09e9f8cf83c57ae2ceef6f658"
+}

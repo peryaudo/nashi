@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_Operation_removeDependency",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c90d7ebe99a02302edd1385879a3f28c563e8cc9951687f8ff84ea1df956cce1"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Threading/t1_identity_main",
+  "records": [
+    {
+      "key": "on_main",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "current_twice",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "main_twice",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "current_is_main",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isMainThread",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc5f749bd7ad5beb5ae6ba559d34b13a0213156d4239c49f9493a7276d0cb185"
+}

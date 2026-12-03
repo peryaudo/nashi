@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/o19_completion_after_finish",
+  "records": [
+    {
+      "key": "finished_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "property_set",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45607c42438bc09b4f0a9227accde460c2bbf450008e58d6a521c7df74a96bef"
+}

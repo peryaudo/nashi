@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_Thread_conforms_customdebugstringconvertible",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8db4f7d5452cd8bd02d90a4aa364bf796d128b580fbb33084505298fa1bab215"
+}

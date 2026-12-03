@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/c4_wait_signal_loop",
+  "records": [
+    {
+      "key": "worker_waiting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "worker_returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "wait_returned_at_least_once",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4284c1b33fc6ffaea253fadc034b51d7b83e465705827bbc7db9e5f08ee9e6e9"
+}

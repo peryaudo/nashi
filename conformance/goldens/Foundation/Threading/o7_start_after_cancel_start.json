@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/o7_start_after_cancel_start",
+  "records": [
+    {
+      "key": "runs_after_first",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "finished_after_first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "runs_after_second",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9593bb71b506e36b1494728c19f71d7334f29ffda3800ecbe22e8dbce9eead41"
+}

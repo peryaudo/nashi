@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_QueuePriority_conforms_rawrepresentable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c093ff58f2afcd46df2a29470ff51b88cf12be32c4dff0d5844312d7b2e1c78a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_Thread_isMultiThreaded",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d767ae6d9de0ed15b0e84eeece887b67e7931b3c0252429ae2660df4698bbcbb"
+}

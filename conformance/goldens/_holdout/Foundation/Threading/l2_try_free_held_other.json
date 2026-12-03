@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/l2_try_free_held_other",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [true, false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08aafa850a11b3764dd4abf07c270010b2751a3cd4974010dbc1d72801f74e4c"
+}

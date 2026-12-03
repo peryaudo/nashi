@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/t16_multithreaded_after_thread",
+  "records": [
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isMultiThreaded",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "721995e6126e53de8a1c45500360cf77fad9b13f9266e1a760605013ca99f968"
+}

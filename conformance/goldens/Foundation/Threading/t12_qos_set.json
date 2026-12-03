@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/t12_qos_set",
+  "records": [
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "at_once",
+      "kind": "value",
+      "value": "utility"
+    },
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": "utility"
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": "background"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67cde484cdd4851101973119d1c3f1c5e51493badc97e82a73fb243148055d8f"
+}

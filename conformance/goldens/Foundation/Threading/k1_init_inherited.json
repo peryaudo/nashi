@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/k1_init_inherited",
+  "records": [
+    {
+      "key": "made",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4407f520f8c54409ea8e907d71424516715328fa9b73bd06a11dcf31eb3da2c"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/o20_wait_cross_queue",
+  "records": [
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "waiter_saw_flag",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd2cb9a87cb5c204c788bb34873aace6a1fcc752c25d7cb8135cd12a2eb1eac6"
+}

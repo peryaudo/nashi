@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/q13_barrier_other",
+  "records": [
+    {
+      "key": "operationCount_after_barrier",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "barrier_saw_earlier_done_later_started",
+      "kind": "value",
+      "value": [2, 0]
+    },
+    {
+      "key": "later_saw_barrier",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98a25c2927633c93b21fc59e7e99e7bb7aaf9092f2d18c14e79a321eec02eade"
+}

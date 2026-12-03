@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/q14_wait_empty",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12bad3d1520ecc34979ae4e8985a93ea0b8a095c96080e05390338b76d591481"
+}

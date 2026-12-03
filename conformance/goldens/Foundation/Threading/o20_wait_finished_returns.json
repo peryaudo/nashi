@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/o20_wait_finished_returns",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5608ef50c85525f511a4bd31612dc0642233159a4758dbd07ce20a481247368d"
+}

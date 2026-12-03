@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/t13_priority_set_other",
+  "records": [
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": 0.75
+    },
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": 0.758065
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75edca36fc1d4b61171595c302e3a3b3c80c8a576de1acfa7af43a3ad4273b18"
+}

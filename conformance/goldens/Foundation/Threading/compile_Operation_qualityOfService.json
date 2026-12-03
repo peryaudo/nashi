@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_Operation_qualityOfService",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4105bee0b6bd6b9f31ef2340276cd5a3cf85e8ff446a9ad9766dd20344dfb48b"
+}

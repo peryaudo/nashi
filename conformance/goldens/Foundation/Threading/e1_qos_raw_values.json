@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Threading/e1_qos_raw_values",
+  "records": [
+    {
+      "key": "userInteractive",
+      "kind": "value",
+      "value": 33
+    },
+    {
+      "key": "userInitiated",
+      "kind": "value",
+      "value": 25
+    },
+    {
+      "key": "utility",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "background",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "default",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8850649ccd97397ceecb3f04d58c0bb950dcbf993337cbc9a21fafa104f49aa1"
+}

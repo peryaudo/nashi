@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_Name_NSThreadWillExit",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "190a8b21cd1a2fc94440b3d464050518861ecc38cd89a7c823c3678abb4af2a1"
+}

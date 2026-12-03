@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/t9_name_thread",
+  "records": [
+    {
+      "key": "done",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "seen_inside",
+      "kind": "value",
+      "value": "probe.thread"
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": "probe.thread.inside"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf09aa814b8170c20e0e77cbf724c1f958bfa73a57fb99f3538802ffe76cca1f"
+}

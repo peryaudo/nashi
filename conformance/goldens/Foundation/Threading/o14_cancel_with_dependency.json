@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/o14_cancel_with_dependency",
+  "records": [
+    {
+      "key": "ready_after_cancel",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dependencies_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91cb7d77e793b0cd7b94525390967bd64a1b026cbdb03b1ff1fe3bc5ca6a2faa"
+}

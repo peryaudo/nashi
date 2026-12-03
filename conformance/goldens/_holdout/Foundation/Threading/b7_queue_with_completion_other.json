@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/b7_queue_with_completion_other",
+  "records": [
+    {
+      "key": "log_sorted",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "blocks_run_at_completion",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3a7fd0f7b11a7c7f86ea87402b093a0cb1fae56718ed7cd0f382d9a7b42cef4"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/t21_normal_return_notification_other",
+  "records": [
+    {
+      "key": "ran",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "deliveries",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88223aba53a85dd40e93c7e6365f10311101ad75d631dbf6294e69f5a18ddb34"
+}

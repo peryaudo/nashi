@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/o13_two_dependencies",
+  "records": [
+    {
+      "key": "order_of_adding",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ready_after_each",
+      "kind": "value",
+      "value": [false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6a84cb65afb2223afec3ef81d7d2164e001f2930ef0fe9385c5728f9a104877"
+}

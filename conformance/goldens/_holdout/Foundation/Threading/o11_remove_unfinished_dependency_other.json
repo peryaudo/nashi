@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/o11_remove_unfinished_dependency_other",
+  "records": [
+    {
+      "key": "ready_before_middle_after",
+      "kind": "value",
+      "value": [false, false, true]
+    },
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99debcce1a6bfea2299b29cf4706663751318e6fa94584053c9724e27fad5e10"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/c5_signal_one_of_two",
+  "records": [
+    {
+      "key": "both_waiting",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "one_returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_after_one_signal",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "returned_after_two_signals",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58f575ea7c123f6d803cf49062caaad03fef914d8bcf66042b58d00f3d5e8d7e"
+}

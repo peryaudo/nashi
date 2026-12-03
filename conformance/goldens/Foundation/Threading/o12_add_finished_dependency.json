@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/o12_add_finished_dependency",
+  "records": [
+    {
+      "key": "dependency_finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ready",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "773640ee6b6b69736a47e7687daa07e8799d570fc538f7479270db2950257027"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/l4_before_self_held_other",
+  "records": [
+    {
+      "key": "past",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "soon",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "worker_done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "worker_try",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9ac548ec6757f4a508d87d42f4d112d36ddd1765bc4162518dde4594a4acc83"
+}

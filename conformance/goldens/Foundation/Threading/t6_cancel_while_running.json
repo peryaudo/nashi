@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Threading/t6_cancel_while_running",
+  "records": [
+    {
+      "key": "started",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancelled_inside_before_and_after",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "cancelled_property",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "865b595995f96054f1e2626340afd6e60c76c51f492564771607653ec084f98c"
+}

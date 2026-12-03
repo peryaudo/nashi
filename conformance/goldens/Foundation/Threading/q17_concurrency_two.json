@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/q17_concurrency_two",
+  "records": [
+    {
+      "key": "running_seen",
+      "kind": "value",
+      "value": [2, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16266234820ce7b6a429d9a6b2e16c0d18013511599198905bd04457c5818b25"
+}

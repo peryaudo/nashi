@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_Thread_callStackReturnAddresses",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9e559f4768640398149d9efc428efbe3fa89a54ebf0682de0d2c9f39e0e23c5"
+}

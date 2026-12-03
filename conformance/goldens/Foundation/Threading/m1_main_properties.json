@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Threading/m1_main_properties",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "maxConcurrentOperationCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "qualityOfService",
+      "kind": "value",
+      "value": "userInteractive"
+    },
+    {
+      "key": "name_nil_contains_0x",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSOperationQueue Main Queue"
+    },
+    {
+      "key": "underlying_is_main",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68308770c45e84b1a60be661faf389afb5ea64b8647e367c57b7dc4990e9c2d6"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/l8_recursive_count_other",
+  "records": [
+    {
+      "key": "taken",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "workers_done",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "worker_try",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6cca2ae479b6b8776af299ffe79fe2c27e6e3b3607462f2a8e31bd77e3763ee"
+}

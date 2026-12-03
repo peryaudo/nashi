@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/m6_main_from_thread_other",
+  "records": [
+    {
+      "key": "added",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ran",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "on_main_thread",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57ead9f92ec4bc8a76a5edfe67c9bb3f02f28745042b772864a1348c34b630a7"
+}

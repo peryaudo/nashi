@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/k2_try_bare",
+  "records": [
+    {
+      "key": "taken",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbbe95252f048b1c5c3cc588b4da05ac51093a13e3d0af87afeaf549a62560c9"
+}

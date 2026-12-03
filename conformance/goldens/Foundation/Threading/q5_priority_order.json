@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/q5_priority_order",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["2", "3", "1", "0", "4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1692069299629cd44921ba0da525edcd65fa1dcb67fd17aa080132736d6bbf57"
+}

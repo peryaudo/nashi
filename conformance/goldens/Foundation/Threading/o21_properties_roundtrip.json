@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/o21_properties_roundtrip",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "probe.op"
+    },
+    {
+      "key": "name_after_nil_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "queuePriority",
+      "kind": "value",
+      "value": "high"
+    },
+    {
+      "key": "qualityOfService",
+      "kind": "value",
+      "value": "utility"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e8f8c2ab6eb83735f38baa1d96e2a01258b70d8913ecc9607f1371e9d8f7e02"
+}

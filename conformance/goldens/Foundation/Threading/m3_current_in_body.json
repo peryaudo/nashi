@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/m3_current_in_body",
+  "records": [
+    {
+      "key": "on_main",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil_is_main",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d592bf19d6cfa64b202a5d694b51f9368b63fcd297a2a7a7e7caba18ac1a1566"
+}
