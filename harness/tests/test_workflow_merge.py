@@ -275,6 +275,8 @@ def listed(*names):
 
 # The unit held no commit before its implementer ran and holds one after it.
 HAS_DIFF = [["commits before ", listed()], ["commits after ", listed(NEW)]]
+# The same around an implementer that area-loop runs again after probes changed: one more commit.
+AGAIN_HAS_DIFF = [["commits before-again", listed(NEW)], ["commits after-again", listed(NEW, "c" * 40)]]
 
 
 def per_workflow(test):
@@ -2066,7 +2068,7 @@ class WorkflowBaselineTest(unittest.TestCase):
 # ---- Judges that outlast a foreground command, goldens left uncommitted, the spec author's rules ----
 STEP_HEADS = ("Step 1, start it in the background:", "Step 2, wait for its exit:",
               'Step 3, once step 2 has printed "state=exited", read what the command printed:')
-LONG_COMMAND = re.compile(r"and run: ((?:harness/merge-request|harness/oracle-request|tools/conform|make) [^\n]*?; echo \"exit=\$\?\")\. Set exitStatus")
+LONG_COMMAND = re.compile(r"and run: ((?:harness/merge-request|harness/oracle-request|tools/conform|make) [^\n]*?; echo \"exit=\$\?\")\. Set (?:exitStatus|judgeExitStatus)")
 HOOK = os.path.join(ROOT, ".claude", "hooks", "pretool.py")
 
 
@@ -2121,7 +2123,7 @@ class NodeTest(unittest.TestCase):
     def plain(self, extra, shard=SHARD):
         """area-loop on the same area as an ordinary one; returns (its result, the calls)."""
         item = {key: value for key, value in BASELINE_ITEM.items() if key != "baseline"}
-        answers = extra + [["spec ", SPEC_DONE], ["probes ", PROBES_DONE], ["oracle ", ORACLE_DONE], ["merge ", MERGED], ["revert ", REVERTED]] + HAS_DIFF
+        answers = extra + [["spec ", SPEC_DONE], ["probes ", PROBES_DONE], ["oracle ", ORACLE_DONE], ["merge ", MERGED], ["revert ", REVERTED]] + AGAIN_HAS_DIFF + HAS_DIFF
         result, calls = self.workflow("area-loop", {"milestone": "M1", "shardDir": shard, "items": [item]}, answers)
         self.assertEqual(len(result), 1)
         return result[0], calls
@@ -2178,10 +2180,14 @@ class WorkflowLongCommandTest(NodeTest):
             self.assertEqual(call["prompt"].count('It prints "start=merged" when a run of this command that an earlier helper started has merged the unit'),
                              1 if is_merge else 0, call["label"])
             self.assertIn("If step 1 prints none of these lines, answer as for a command that printed nothing.", call["prompt"], call["label"])
-            self.assertIn(call["agentType"], ("nashi-helper", "nashi-helper-critical"), call["label"])
+            # The one agent besides the helpers that is given a judge is the fixer of an implementing
+            # area, which runs the comparator with the holdout and relays its exit status (ADR-0049).
+            is_fixer = name == "area-loop" and call["label"].startswith("fix ")
+            self.assertEqual(commands[0].startswith("tools/conform --filter ") and commands[0].endswith(' --holdout; echo "exit=$?"'), is_fixer, call["label"])
+            self.assertIn(call["agentType"], FIXERS if is_fixer else ("nashi-helper", "nashi-helper-critical"), call["label"])
             judges.setdefault(call["label"].split(" ")[0], set()).add(name)
         self.assertEqual(judges, {"merge": set(CASES), "state": {"area-loop"}, "gap1": {"area-loop"}, "failing": {"area-loop"}, "oracle": {"area-loop"},
-                                  "regressions": {"fuzz-loop"}})
+                                  "fix": {"area-loop"}, "regressions": {"fuzz-loop"}})
 
     def test_the_runs_of_one_shard_do_not_share_their_files(self):
         # The state, the holdout gap, the failing probes, and the merge of one area each have a directory of their own under .harness/long/.
@@ -2212,9 +2218,9 @@ class WorkflowLongCommandTest(NodeTest):
                 allowed, why = hook_allows(command, call["agentType"], shard)
                 self.assertTrue(allowed, "%s: %s: %s" % (call["label"], command, why))
                 checked += 1
-        # Besides the merges: the oracle of the ordinary area, the state, the holdout gap, the failing probes, and the
-        # merge of the retry, and the regression cases of the fuzz run.
-        self.assertEqual(checked, 3 * (len(CASES) + 6))
+        # Besides the merges: the oracle and the fixer's judge of the ordinary area, the state, the holdout gap, the
+        # failing probes, and the merge of the retry, and the regression cases of the fuzz run.
+        self.assertEqual(checked, 3 * (len(CASES) + 7))
         allowed, why = hook_allows("git push", "nashi-helper", shard)
         self.assertFalse(allowed, "the hook was not asked: it lets everything through")
 
@@ -4825,11 +4831,22 @@ class UsageLogVerifyTest(unittest.TestCase):
 
 # ---- The way back from the review to the probe author in an implementing area (ADR-0049) ----
 SOURCE = finding("Sources/Foundation/IndexSet.swift", "PROBLEM-IN-THE-IMPLEMENTATION")
+TABLE = finding("Sources/Foundation/IndexSet.swift", "PROBLEM-OF-A-TABLE-OF-PROBE-INPUTS")
 PROBE_REQUEST = {"file": "conformance/probes/Foundation/IndexSet/", "problem": "REQUEST-FOR-A-PUBLIC-PROBE", "needed": "NEEDED-OBSERVATION"}
 HELD_REQUEST = {"file": "conformance/holdout/Foundation/IndexSet/held.swift", "problem": "REQUEST-ABOUT-A-HELD-PROBE"}
+GOLDEN_REQUEST = {"file": "conformance/goldens/Foundation/IndexSet/shift_basic.json", "problem": "REQUEST-ABOUT-A-GOLDEN"}
 OTHER_REQUEST = {"file": "harness/item", "problem": "POINT-OUTSIDE-THE-UNIT"}
-JUDGE_COMMAND = 'make conform HOLDOUT=1 FILTER=Foundation/IndexSet; echo "exit=$?"'
-RETURN_STAGE = ["probe-return%d " + AREA, "oracle-return%d " + AREA, "quarantine oracle-return%d " + AREA, "goldens return%d " + AREA, "impl-again%d " + AREA]
+# Points in probes and goldens that are not of the area: another area, an area whose name only starts
+# the same, and a file below the area's goldens that is the golden of no probe.
+ELSEWHERE = [{"file": "conformance/probes/Foundation/Other/x.swift", "problem": "POINT-IN-ANOTHER-AREA"},
+             {"file": "conformance/holdout/Foundation/IndexSetAlgebra/y.swift", "problem": "POINT-IN-A-LONGER-NAME"},
+             {"file": "conformance/goldens/Foundation/Other/x.json", "problem": "POINT-IN-ANOTHER-GOLDEN"},
+             {"file": "conformance/goldens/Foundation/IndexSet/sub/x.json", "problem": "POINT-IN-NO-GOLDEN-OF-A-PROBE"}]
+# What make conform HOLDOUT=1 FILTER=<area> runs, without make, whose exit status is 2 for every failure.
+JUDGE_COMMAND = 'tools/conform --filter Foundation/IndexSet --holdout; echo "exit=$?"'
+JUDGE_NAME = "tools/conform --filter Foundation/IndexSet --holdout"
+RETURN_STAGE = ["probe-return%d " + AREA, "oracle-return%d " + AREA, "quarantine oracle-return%d " + AREA, "goldens return%d " + AREA,
+                "commits before-again%d " + AREA, "impl-again%d " + AREA, "commits after-again%d " + AREA, "review1-again%d " + AREA]
 
 
 def verdict(judge=0, out_of_scope=(), **changed):
@@ -4842,10 +4859,19 @@ def changed_probes(*names, **changed):
     return dict({"fixed": 4, "declined": [], "changedProbes": [AREA + "/" + name for name in names], "committed": True}, **changed)
 
 
+def usage_entries():
+    """The whenToUse text of area-loop and its entry of every result status, by the name of the status."""
+    with open(os.path.join(WORKFLOWS, "area-loop.js")) as f:
+        usage = [line for line in f.read().splitlines() if line.startswith("  whenToUse: ")][0]
+    entries = re.search(r"Result statuses: (.*)\.',$", usage).group(1).split("; ")
+    return usage, {re.match(r"[a-z-]+", entry).group(0): entry for entry in entries}
+
+
 class ProbeReturnTest(NodeTest):
     """In an implementing area the findings that only a probe can answer go to the probe author, the
-    changed probes to the oracle, and the implementer and the fixer run again, at most twice in one
-    run. A unit whose fixer relays a failing judge is not submitted (cycle 53, Foundation/NSError)."""
+    changed probes to the oracle, the implementer runs again, the unit is reviewed again, and the fixer
+    judges, at most twice in one run. A unit whose fixer relays a judge that judged and failed is not
+    submitted (cycle 53, Foundation/NSError)."""
 
     def after_review(self, calls):
         labels = [c["label"] for c in calls]
@@ -4881,16 +4907,157 @@ class ProbeReturnTest(NodeTest):
         for problem in ("PROBLEM-IN-THE-IMPLEMENTATION", "PROBLEM-IN-API-DOCS", "PROBLEM-IN-THE-MEMO"):
             self.assertIn(problem, fixer["prompt"])
 
+    def test_a_must_fix_finding_in_the_memo_alone_is_the_fixer_s_and_uses_no_return(self):
+        result, calls = self.plain([["review1 ", {"findings": [MEMO, SOURCE]}], ["fix ", verdict(), "Fix"]])
+        self.assertEqual(self.after_review(calls), ["fix " + AREA, "merge " + AREA])
+        self.assertEqual((result["status"], result["probeReturns"]), ("merged", 0))
+        self.assertIn("PROBLEM-IN-THE-MEMO", self.one(calls, "fix ")["prompt"])
+
+    def test_a_finding_in_a_probe_of_another_area_goes_to_the_fixer_and_to_no_probe_author(self):
+        found = [finding(point["file"], point["problem"]) for point in ELSEWHERE[:2]]
+        result, calls = self.plain([["review1 ", {"findings": found}], ["fix ", verdict(0, ELSEWHERE[:2]), "Fix"]])
+        self.assertEqual(self.after_review(calls), ["fix " + AREA, "merge " + AREA])
+        self.assertEqual((result["status"], result["probeReturns"], result["outOfScope"]), ("merged", 0, ELSEWHERE[:2]))
+        for point in ELSEWHERE[:2]:
+            self.assertIn(point["problem"], self.one(calls, "fix ")["prompt"])
+
+    # The judge of the fixer
+
     def test_the_fixer_is_given_the_judge_with_its_exit_status_and_reports_it(self):
         _, calls = self.plain([])
         fixer = self.one(calls, "fix ")
-        self.assertIn("Then run, in the shard: %s. Set judgeExitStatus to the number after" % JUDGE_COMMAND, fixer["prompt"])
-        self.assertIn("a unit whose judge does not exit with status 0 is not submitted", fixer["prompt"])
+        prompt = fixer["prompt"]
+        self.assertIn("and run: %s. Set judgeExitStatus to the number after" % JUDGE_COMMAND, prompt)
+        self.assertIn("a unit whose judge does not exit with status 0 is not submitted", prompt)
+        self.assertIn("never through make", prompt)
         self.assertIn("judgeExitStatus", fixer["schema"]["required"])
         self.assertEqual(fixer["schema"]["properties"]["judgeExitStatus"]["type"], "integer")
-        self.assertIn("conformance/probes/%s/ for a probe that is missing" % AREA, fixer["prompt"])
-        self.assertIn("you may not edit a probe", fixer["prompt"])
+        self.assertIn("conformance/probes/%s/ for a probe that is missing" % AREA, prompt)
+        self.assertIn("you may not edit a probe", prompt)
         self.assertIn(fixer["agentType"], FIXERS)
+        # The status is of the tree the fixer leaves: the fuzz cases and the commit come first.
+        order = [prompt.index(text) for text in ("10,000 fuzz cases", "Commit. Then, after your last commit, run the judge", STEP_HEADS[0],
+                                                 "and run: " + JUDGE_COMMAND, "which must be of the tree as you leave it")]
+        self.assertEqual(order, sorted(order))
+        # A judge that is cut off at the limit of a foreground command prints no exit line, so it runs detached.
+        start, wait, show = steps_of(prompt)
+        self.assertIn("; %s' > %s/.harness/long/judge-Foundation_IndexSet/out" % (JUDGE_COMMAND, SHARD), start)
+        self.assertRegex(wait, r"^timeout 100 tail --pid=")
+
+    def test_the_hooks_let_a_fixer_run_the_steps_of_its_judge(self):
+        shard = os.path.join(ROOT, ".worktrees", "shard-9")
+        for critical, role in ((False, "nashi-fixer"), (True, "nashi-fixer-critical")):
+            item = dict({key: value for key, value in BASELINE_ITEM.items() if key != "baseline"}, critical=critical)
+            answers = [["spec ", SPEC_DONE], ["probes ", PROBES_DONE], ["oracle ", ORACLE_DONE], ["merge ", MERGED]] + HAS_DIFF
+            _, calls = self.workflow("area-loop", {"milestone": "M1", "shardDir": shard, "items": [item]}, answers)
+            fixer = self.one(calls, "fix ")
+            self.assertEqual(fixer["agentType"], role)
+            for command in steps_of(fixer["prompt"]):
+                allowed, why = hook_allows(command, role, shard)
+                self.assertTrue(allowed, "%s: %s: %s" % (role, command, why))
+
+    def test_the_steps_of_the_judge_relay_the_exit_status_of_the_comparator_itself(self):
+        """Through make every failure is exit status 2: the steps run the comparator, whose 1 is a verdict."""
+        for status in (0, 1, 3):
+            with self.subTest(status=status):
+                shard = os.path.join(self.tmp.name, "judge-%d" % status)
+                os.makedirs(os.path.join(shard, "tools"))
+                with open(os.path.join(shard, "tools", "conform"), "w") as f:
+                    f.write('#!/bin/bash\necho "$*" > "%s/ran"\nexit %d\n' % (shard, status))
+                os.chmod(os.path.join(shard, "tools", "conform"), 0o755)
+                _, calls = self.plain([], shard=shard)
+                start, wait, show = steps_of(self.one(calls, "fix ")["prompt"])
+                env = dict(GIT_ENV, PYTHONDONTWRITEBYTECODE="1")
+                run = lambda command: subprocess.run(["bash", "-c", command], cwd=self.tmp.name, env=env, text=True, capture_output=True, timeout=60)
+                self.assertEqual(run(start).stdout, "start=ok\n")
+                self.assertEqual(run(wait).stdout, "state=exited\n")
+                self.assertEqual(run(show).stdout.splitlines()[-1], "exit=%d" % status)
+                with open(os.path.join(shard, "ran")) as f:
+                    self.assertEqual(f.read(), "--filter Foundation/IndexSet --holdout\n")
+
+    def test_a_unit_whose_fixer_relays_a_judge_that_judged_and_failed_is_not_submitted_and_not_reverted(self):
+        result, calls = self.plain([["review1 ", {"findings": [SOURCE]}], ["fix ", verdict(1, [OTHER_REQUEST]), "Fix"]])
+        self.assertEqual(self.after_review(calls), ["fix " + AREA])
+        self.assert_judge_failing(result, calls, 0)
+        self.assertEqual((result["judgeExitStatus"], result["findings"], result["outOfScope"]), (1, [SOURCE], [OTHER_REQUEST]))
+        self.assertIn("exit status 1 of %s," % JUDGE_NAME, result["reason"])
+        result, calls = self.plain([["fix ", verdict(0), "Fix"]])
+        self.assertEqual(result["status"], "merged")
+        self.assertNotIn("judgeExitStatus", result)
+
+    def test_a_judge_that_did_not_judge_is_lost_and_never_the_status_of_a_failed_judge(self):
+        """Only 0 and 1 are the comparator's verdicts; anything else is the machinery (RULEBOOK R54)."""
+        silent = verdict()
+        del silent["judgeExitStatus"]
+        cases = {"no exit line": verdict(-1), "the request failed": verdict(2), "the run failed": verdict(3), "killed": verdict(130), "not reported": silent,
+                 "a string": verdict("1"), "a fraction": verdict(0.5), "null": verdict(None), "true": verdict(True)}
+        for name, answer in cases.items():
+            with self.subTest(judge=name):
+                result, calls = self.plain([["review1 ", {"findings": [SOURCE]}], ["fix ", answer, "Fix"]])
+                self.assertEqual((result["status"], result["stage"]), ("lost", "fix"), result)
+                self.assertIn("it is not known whether the area passes with its holdout", result["reason"])
+                self.assertIn("no exit status" if name == "not reported" else "exit status %s;" % json.dumps(answer["judgeExitStatus"]), result["reason"])
+                self.assertNotIn("could only send the unit back", result["reason"])
+                self.assertNotIn("judgeExitStatus", result)
+                self.assertNotIn("reverted", result)
+                self.assertEqual(self.after_review(calls), ["fix " + AREA])
+                self.assert_not_submitted(calls)
+
+    def test_a_failing_judge_is_not_a_judged_failure(self):
+        """Only a sendback counts as a failure (PROMPT_AMENDMENTS item 17), and a sendback is reverted."""
+        result, _ = self.plain([["fix ", verdict(1), "Fix"]])
+        self.assertNotIn(result["status"], ("sendback", "merged", "lost", "refused"))
+        usage, entries = usage_entries()
+        self.assertEqual(usage.count("; judge-failing ("), 1)
+        for phrase in ("an implementing area only", "Not judged, not a failure, and nothing is recorded", "the commits of the unit stay in the shard and are not reverted",
+                       "harness/merge-request could only send the unit back and was not run", "judgeExitStatus", "probeReturns",
+                       "judged the area and exited with status 1", "is lost at the stage fix and not this status"):
+            self.assertIn(phrase, entries["judge-failing"])
+        for phrase in ("go to the probe author", "the implementer runs once more on the new goldens, told nothing but that probes of the area changed",
+                       "the reviewer reads the unit again", "at most twice in one run (every result from then on carries probeReturns",
+                       "still open when one run has handed the unit back twice is listed in outOfScope and the gate judges the unit",
+                       "a point of the fixer in a probe or a golden that is not of the area is listed there and goes to no probe author"):
+            self.assertIn(phrase, usage)
+
+    def test_the_usage_text_cites_the_cycle_procedure_only_for_a_status_that_procedure_names(self):
+        """A status that is not a failure and not counted needs its procedure and its bound where the
+        supervisor reads them: in harness/CYCLE.md step 7 when the entry cites it, in the entry otherwise."""
+        with open(os.path.join(ROOT, "harness", "CYCLE.md")) as f:
+            step = re.search(r"^7\. .*?(?=^8\. )", f.read(), re.M | re.S).group(0)
+        usage, entries = usage_entries()
+        citing = {name for name, entry in entries.items() if "harness/CYCLE.md" in entry}
+        named = {name for name in entries if "`%s`" % name in step}
+        self.assertLessEqual({"holdout-gap", "refused"}, citing)
+        self.assertEqual(citing - named, set(), "the entry cites a procedure that harness/CYCLE.md step 7 does not hold")
+        entry = entries["judge-failing"]
+        for phrase in ("harness/merge-request is not run for the unit by hand", "The item is launched again in a later cycle, each run continuing from those commits",
+                       "Bound: two such results in a row for one item are not followed by a third run", "docs/stuck/<id>.md", "NOTES_FOR_HUMAN.md",
+                       "decided by PROMPT.md §3 with an ADR", "harness/item revert <id> is run in the shard"):
+            self.assertIn(phrase, entry)
+        # The reason of the result sends the supervisor nowhere the procedure is not written either.
+        result, _ = self.plain([["fix ", verdict(1), "Fix"]])
+        self.assertEqual("harness/CYCLE.md" in result["reason"], "judge-failing" in named)
+        self.assertIn("after two such results in a row for one item it is not launched a third time", result["reason"])
+
+    def test_a_run_on_what_a_judge_failing_run_left_continues_from_its_commits(self):
+        """RULEBOOK R53: the unit's commits are in the shard, the authors and the implementer have
+        nothing to add, and the run goes on to the review, the fixer, and the judge."""
+        left = [["spec ", dict(SPEC_DONE, committed=False)], ["commits spec ", listed(EARLIER, NEW)], ["commits before ", listed(EARLIER, NEW)],
+                ["impl ", NOT_COMMITTED], ["commits after ", listed(EARLIER, NEW)]]
+        for judge in (1, 0):
+            with self.subTest(judge=judge):
+                result, calls = self.plain(left + [["review1 ", {"findings": [SOURCE]}], ["fix ", verdict(judge), "Fix"]])
+                labels = [c["label"] for c in calls]
+                self.assertEqual(labels[labels.index("commits before " + AREA):],
+                                 ["commits before " + AREA, "impl " + AREA, "commits after " + AREA, "review1 " + AREA, "fix " + AREA] + (["merge " + AREA] if judge == 0 else []))
+                self.assertEqual([c["label"] for c in calls if "harness/item revert" in c["prompt"]], [], "the earlier run's commits were reverted")
+                if judge == 0:
+                    self.assertEqual(result["status"], "merged")
+                else:
+                    self.assert_judge_failing(result, calls, 0)
+                implementer = self.one(calls, "impl ")
+                for told in ("judge-failing", "judgeExitStatus", "exit status", "PROBLEM", "--holdout", "HOLDOUT=1"):
+                    self.assertNotIn(told, implementer["prompt"])
 
     # Findings of the review
 
@@ -4898,7 +5065,7 @@ class ProbeReturnTest(NodeTest):
         found = [PUBLIC_PROBE, HELD_PROBE, MISSING_PROBE, MEMO, SOURCE, API_DOCS]
         declined = [{"problem": "p", "why": "w"}]
         result, calls = self.plain([["review1 ", {"findings": found}],
-                                    ["probe-return1 ", changed_probes("shift_basic", "held", fixed=2, declined=declined)],
+                                    ["probe-return1 ", changed_probes("shift_basic", "held", fixed=3, declined=declined)],
                                     ["fix ", verdict(), "Fix"]])
         self.assertEqual(self.after_review(calls), self.stage(1) + ["fix " + AREA, "merge " + AREA])
         self.assertEqual((result["status"], result["probeReturns"], result["probeDeclined"]), ("merged", 1, declined))
@@ -4911,7 +5078,7 @@ class ProbeReturnTest(NodeTest):
         for problem in ("PROBLEM-IN-THE-IMPLEMENTATION", "PROBLEM-IN-API-DOCS"):
             self.assertNotIn(problem, author["prompt"])
         for phrase in ("delete no probe", "Never edit, add, or delete a golden", "never so that the implementation passes it", "RULEBOOK R60",
-                       "Do not read implementation bodies"):
+                       "Do not read implementation bodies", "a finding in the memo like one in a probe"):
             self.assertIn(phrase, author["prompt"])
 
         oracle = self.one(calls, "oracle-return1 ")
@@ -4925,6 +5092,99 @@ class ProbeReturnTest(NodeTest):
         for problem in ("PROBLEM-IN-A-PUBLIC-PROBE", "PROBLEM-IN-A-HOLDOUT-PROBE", "PROBLEM-OF-A-MISSING-PROBE"):
             self.assertNotIn(problem, fixer["prompt"])
         self.assertIn("the probe author answered them", fixer["prompt"])
+
+    def test_a_finding_of_less_weight_in_a_probe_of_the_area_goes_along_to_the_probe_author(self):
+        minor = dict(HELD_PROBE, mustFix=False)
+        _, calls = self.plain([["review1 ", {"findings": [PUBLIC_PROBE, minor]}], ["probe-return1 ", changed_probes(fixed=1)]])
+        self.assertIn("PROBLEM-IN-A-HOLDOUT-PROBE", self.one(calls, "probe-return1 ")["prompt"])
+        self.assertNotIn("PROBLEM-IN-A-HOLDOUT-PROBE", self.one(calls, "fix ")["prompt"])
+
+    # The review after the implementer ran again
+
+    def test_what_is_committed_after_the_review_is_reviewed_before_the_fixer_and_the_merge(self):
+        """PROMPT.md 4.4: the probes the author changed and what the implementer wrote for them reach
+        the merge queue only after a reviewer has read them."""
+        result, calls = self.plain([["review1 ", {"findings": [PUBLIC_PROBE]}], ["probe-return1 ", changed_probes("shift_basic", fixed=1)],
+                                    ["review1-again1 ", {"findings": [TABLE]}], ["fix ", verdict(), "Fix"]])
+        after = self.after_review(calls)
+        self.assertEqual(after, self.stage(1) + ["fix " + AREA, "merge " + AREA])
+        self.assertLess(after.index("impl-again1 " + AREA), after.index("review1-again1 " + AREA))
+        self.assertLess(after.index("review1-again1 " + AREA), after.index("fix " + AREA))
+        self.assertEqual((result["status"], result["findings"]), ("merged", [PUBLIC_PROBE, TABLE]))
+        reviewer = self.one(calls, "review1-again1 ")
+        self.assertEqual((reviewer["agentType"], reviewer["model"], reviewer["phase"]), ("nashi-reviewer", "claude-fable-5-2", "Review"))
+        self.assertEqual(reviewer["schema"], self.one(calls, "review1 ")["schema"])
+        for phrase in ("harness/item diff " + AREA, "nobody has reviewed those commits", "Review the whole diff as it is now",
+                       "a table of their inputs or a branch on them is a must-fix finding", "Do not fix anything"):
+            self.assertIn(phrase, reviewer["prompt"])
+        self.assertNotIn("nobody has reviewed those commits", self.one(calls, "review1 ")["prompt"])
+        # The fixer is given what that review found.
+        self.assertIn("PROBLEM-OF-A-TABLE-OF-PROBE-INPUTS", self.one(calls, "fix ")["prompt"])
+
+    def test_the_review_after_a_request_of_the_fixer_is_read_by_the_fixer_that_judges_again(self):
+        result, calls = self.plain([["review1 ", {"findings": [SOURCE]}], ["fix ", verdict(1, [PROBE_REQUEST]), "Fix"],
+                                    ["probe-return1 ", changed_probes("new_public", fixed=1)], ["review1-again1 ", {"findings": [TABLE]}],
+                                    ["fix-again1 ", verdict(), "Fix"]])
+        self.assertEqual(self.after_review(calls), ["fix " + AREA] + self.stage(1) + ["fix-again1 " + AREA, "merge " + AREA])
+        self.assertEqual((result["status"], result["findings"]), ("merged", [SOURCE, TABLE]))
+        self.assertNotIn("PROBLEM-OF-A-TABLE-OF-PROBE-INPUTS", self.one(calls, "fix ")["prompt"])
+        again = self.one(calls, "fix-again1 ")
+        for text in ("PROBLEM-OF-A-TABLE-OF-PROBE-INPUTS", "PROBLEM-IN-THE-IMPLEMENTATION", "the unit was reviewed again"):
+            self.assertIn(text, again["prompt"])
+
+    def test_the_findings_of_the_review_that_ran_again_go_the_same_ways_within_the_same_bound(self):
+        open_request = dict(MISSING_PROBE)
+        result, calls = self.plain([["review1 ", {"findings": [PUBLIC_PROBE]}], ["probe-return", changed_probes("shift_basic", fixed=1)],
+                                    ["review1-again1 ", {"findings": [HELD_PROBE, TABLE]}], ["review1-again2 ", {"findings": [MISSING_PROBE]}],
+                                    ["fix ", verdict(0, [open_request]), "Fix"]])
+        self.assertEqual(self.after_review(calls), self.stage(1) + self.stage(2) + ["fix " + AREA, "merge " + AREA])
+        self.assertEqual(result["findings"], [PUBLIC_PROBE, HELD_PROBE, TABLE, MISSING_PROBE])
+        second = self.one(calls, "probe-return2 ")
+        self.assertIn("PROBLEM-IN-A-HOLDOUT-PROBE", second["prompt"])
+        for problem in ("PROBLEM-IN-A-PUBLIC-PROBE", "PROBLEM-OF-A-TABLE-OF-PROBE-INPUTS"):
+            self.assertNotIn(problem, second["prompt"])
+        # The run hands the unit back twice. What the last review found in a probe is not dropped: the
+        # fixer is given it to report, and the result lists it for the supervisor to queue.
+        fixer = self.one(calls, "fix ")
+        for text in ("PROBLEM-OF-A-MISSING-PROBE", "PROBLEM-OF-A-TABLE-OF-PROBE-INPUTS", "is one the probe author could not be given", "at most 2 times"):
+            self.assertIn(text, fixer["prompt"])
+        for problem in ("PROBLEM-IN-A-PUBLIC-PROBE", "PROBLEM-IN-A-HOLDOUT-PROBE"):
+            self.assertNotIn(problem, fixer["prompt"])
+        self.assertEqual((result["status"], result["probeReturns"], result["outOfScope"]), ("merged", 2, [open_request]))
+        # Without such a finding the fixer is told of none.
+        _, calls = self.plain([["review1 ", {"findings": [PUBLIC_PROBE]}], ["probe-return1 ", changed_probes("shift_basic", fixed=1)]])
+        self.assertNotIn("could not be given", self.one(calls, "fix ")["prompt"])
+
+    def test_a_review_that_ran_again_and_was_lost_or_found_a_stray_golden_ends_the_run(self):
+        found = [["review1 ", {"findings": [PUBLIC_PROBE]}], ["probe-return1 ", changed_probes("shift_basic", fixed=1)]]
+        result, calls = self.plain(found + [["review1-again1 ", None]])
+        self.assertEqual((result["status"], result["stage"]), ("lost", "review"), result)
+        self.assertEqual(self.after_review(calls), self.stage(1))
+        self.assert_not_submitted(calls)
+        other = finding("conformance/goldens/Foundation/Other/x.json", "PROBLEM-IN-ANOTHER-GOLDEN")
+        result, calls = self.plain(found + [["review1-again1 ", {"findings": [other]}]])
+        self.assertEqual((result["status"], result["reverted"], result["findings"]), ("sendback", True, [PUBLIC_PROBE, other]))
+        self.assertEqual(self.after_review(calls), self.stage(1) + ["revert " + AREA])
+
+    def test_a_commit_the_implementer_that_ran_again_reports_is_checked(self):
+        found = [["review1 ", {"findings": [PUBLIC_PROBE]}], ["probe-return1 ", changed_probes("shift_basic", fixed=1)]]
+        with self.subTest(case="nothing to commit"):
+            result, calls = self.plain(found + [["impl-again1 ", NOT_COMMITTED]])
+            # Every public probe may pass already: the changed probes are still reviewed.
+            self.assertEqual(self.after_review(calls), [label for label in self.stage(1) if not label.startswith("commits after-again")] + ["fix " + AREA, "merge " + AREA])
+            self.assertEqual(result["status"], "merged")
+        with self.subTest(case="a reported commit that is not listed"):
+            result, calls = self.plain(found + [["commits after-again1 ", listed(NEW)]])
+            self.assertEqual((result["status"], result["stage"]), ("lost", "commit-check"), result)
+            self.assertIn("lists none that was not there before it ran", result["reason"])
+            self.assertEqual(self.after_review(calls), self.stage(1)[:-1])
+            self.assert_not_submitted(calls)
+        for when, launched in (("before", 5), ("after", 7)):
+            with self.subTest(case="harness/item failed " + when):
+                result, calls = self.plain(found + [["commits %s-again1 " % when, {"exitStatus": 1, "commits": []}]])
+                self.assertEqual((result["status"], result["stage"]), ("lost", "commit-check"), result)
+                self.assertEqual(self.after_review(calls), self.stage(1)[:launched])
+                self.assert_not_submitted(calls)
 
     def test_the_implementer_that_runs_again_is_told_nothing_of_a_finding_or_a_probe(self):
         found = [PUBLIC_PROBE, HELD_PROBE, MISSING_PROBE, MEMO, SOURCE, WorkflowBaselineTest.HELD_GOLDEN]
@@ -4992,7 +5252,39 @@ class ProbeReturnTest(NodeTest):
         self.assertEqual(again["schema"], self.one(calls, "fix ")["schema"])
         self.assertIn("PROBLEM-IN-THE-IMPLEMENTATION", again["prompt"])
         self.assertIn("Go through the findings again in the tree as it is now", again["prompt"])
-        self.assertIn("Then run, in the shard: %s." % JUDGE_COMMAND, again["prompt"])
+        self.assertIn("and run: %s. Set judgeExitStatus" % JUDGE_COMMAND, again["prompt"])
+        self.assertIsNotNone(steps_of(again["prompt"]))
+
+    def test_a_request_of_the_fixer_about_a_golden_of_the_area_is_answered_by_the_oracle(self):
+        """The author may not touch a golden and owes no answer for one: the oracle writes it again."""
+        nothing = {"fixed": 0, "declined": [], "changedProbes": [], "committed": True}
+        held = {"file": WorkflowBaselineTest.HELD_GOLDEN["file"], "problem": "REQUEST-ABOUT-A-HELD-GOLDEN"}
+        result, calls = self.plain([["fix ", verdict(1, [GOLDEN_REQUEST, held, GOLDEN_REQUEST]), "Fix"], ["probe-return1 ", nothing], ["fix-again1 ", verdict(), "Fix"]])
+        self.assertEqual(self.after_review(calls), ["fix " + AREA] + self.stage(1) + ["fix-again1 " + AREA, "merge " + AREA])
+        self.assertEqual((result["status"], result["probeReturns"]), ("merged", 1))
+        self.assertIn(json.dumps([AREA + "/shift_basic", AREA + "/held"], separators=(",", ":")), self.one(calls, "oracle-return1 ")["prompt"])
+        self.assertIn("neither counted under fixed nor listed under declined", self.one(calls, "probe-return1 ")["prompt"])
+        # Beside a request for a probe the golden is not owed, and the probe is.
+        answers = [["fix ", verdict(1, [GOLDEN_REQUEST, PROBE_REQUEST]), "Fix"], ["fix-again1 ", verdict(), "Fix"]]
+        result, _ = self.plain(answers + [["probe-return1 ", changed_probes("new_public", fixed=1)]])
+        self.assertEqual(result["status"], "merged")
+        result, calls = self.plain(answers + [["probe-return1 ", nothing]])
+        self.assertEqual((result["status"], result["stage"]), ("lost", "probe-return"), result)
+        self.assert_not_submitted(calls)
+
+    def test_a_point_of_the_fixer_in_a_probe_or_golden_that_is_not_of_the_area_goes_to_no_probe_author(self):
+        for judge, status in ((0, "merged"), (1, "judge-failing")):
+            with self.subTest(judge=judge):
+                result, calls = self.plain([["fix ", verdict(judge, ELSEWHERE), "Fix"]])
+                self.assertEqual(self.after_review(calls), ["fix " + AREA] + (["merge " + AREA] if judge == 0 else []))
+                self.assertEqual((result["status"], result["probeReturns"], result["outOfScope"]), (status, 0, ELSEWHERE))
+                self.assertEqual([c["label"] for c in calls if c["label"].startswith(("probe-return", "oracle-return"))], [])
+        # Beside a request of the area they are not handed to its author.
+        _, calls = self.plain([["fix ", verdict(1, ELSEWHERE + [PROBE_REQUEST, None, "a string"]), "Fix"], ["probe-return1 ", changed_probes(fixed=1)]])
+        author = self.one(calls, "probe-return1 ")
+        self.assertIn("REQUEST-FOR-A-PUBLIC-PROBE", author["prompt"])
+        for point in ELSEWHERE:
+            self.assertNotIn(point["problem"], author["prompt"])
 
     def test_a_request_the_probe_author_answers_without_a_change_ends_the_returns_and_the_judge_decides(self):
         declined = [{"problem": "REQUEST-FOR-A-PUBLIC-PROBE", "why": "w"}]
@@ -5022,42 +5314,8 @@ class ProbeReturnTest(NodeTest):
         with self.subTest(judge="passes at the bound"):
             result, calls = self.plain([["review1 ", {"findings": [PUBLIC_PROBE]}], answers[0], answers[1], ["fix-again", verdict(0, [PROBE_REQUEST]), "Fix"]])
             self.assertEqual(self.after_review(calls), self.stage(1) + ["fix " + AREA] + self.stage(2) + ["fix-again2 " + AREA, "merge " + AREA])
+            # The gate judges the unit, and the request that is still open is in the result (the usage text says so).
             self.assertEqual((result["status"], result["probeReturns"], result["outOfScope"]), ("merged", 2, [PROBE_REQUEST]))
-
-    # The judge of the fixer
-
-    def test_a_unit_whose_fixer_relays_a_failing_judge_is_not_submitted_and_not_reverted(self):
-        for judge in (1, 2, -1, 130):
-            with self.subTest(judge=judge):
-                result, calls = self.plain([["review1 ", {"findings": [SOURCE]}], ["fix ", verdict(judge, [OTHER_REQUEST]), "Fix"]])
-                self.assertEqual(self.after_review(calls), ["fix " + AREA])
-                self.assert_judge_failing(result, calls, 0)
-                self.assertEqual((result["judgeExitStatus"], result["findings"], result["outOfScope"]), (judge, [SOURCE], [OTHER_REQUEST]))
-                self.assertIn("exit status %d of make conform HOLDOUT=1 FILTER=%s," % (judge, AREA), result["reason"])
-        with self.subTest(judge="not reported"):
-            silent = verdict()
-            del silent["judgeExitStatus"]
-            result, calls = self.plain([["fix ", silent, "Fix"]])
-            self.assert_judge_failing(result, calls, 0)
-        with self.subTest(judge=0):
-            result, calls = self.plain([["fix ", verdict(0), "Fix"]])
-            self.assertEqual(result["status"], "merged")
-            self.assertNotIn("judgeExitStatus", result)
-
-    def test_a_failing_judge_is_not_a_judged_failure(self):
-        """Only a sendback counts as a failure (PROMPT_AMENDMENTS item 17), and a sendback is reverted."""
-        result, _ = self.plain([["fix ", verdict(1), "Fix"]])
-        self.assertNotIn(result["status"], ("sendback", "merged", "lost", "refused"))
-        with open(os.path.join(WORKFLOWS, "area-loop.js")) as f:
-            usage = [line for line in f.read().splitlines() if line.startswith("  whenToUse: ")][0]
-        entry = [e for e in re.search(r"Result statuses: (.*)\.',$", usage).group(1).split("; ") if e.startswith("judge-failing ")]
-        self.assertEqual(len(entry), 1)
-        for phrase in ("an implementing area only", "Not judged, not a failure, and nothing is recorded", "the commits of the unit stay in the shard and are not reverted",
-                       "harness/merge-request could only send the unit back and was not run", "judgeExitStatus", "probeReturns", "harness/CYCLE.md step 7"):
-            self.assertIn(phrase, entry[0])
-        for phrase in ("go to the probe author", "the implementer runs once more on the new goldens, told nothing but that probes of the area changed",
-                       "at most twice in one run (every result from then on carries probeReturns"):
-            self.assertIn(phrase, usage)
 
     # Agents that give no usable answer
 
@@ -5079,13 +5337,26 @@ class ProbeReturnTest(NodeTest):
                                 ["probe-return1 ", changed_probes("shift_basic", fixed=1, declined=[{"problem": "p", "why": "w"}])]])
         self.assertEqual(result["status"], "merged")
 
+    def test_a_finding_in_the_memo_is_owed_an_answer_of_its_own(self):
+        """A correction of the memo counted under fixed does not stand for a probe finding left unanswered."""
+        found = [["review1 ", {"findings": [PUBLIC_PROBE, MISSING_PROBE, MEMO]}]]
+        result, calls = self.plain(found + [["probe-return1 ", changed_probes("shift_basic", fixed=2)]])
+        self.assertEqual((result["status"], result["stage"]), ("lost", "probe-return"), result)
+        self.assertIn("fewer than the 3 points", result["reason"])
+        self.assert_not_submitted(calls)
+        result, _ = self.plain(found + [["probe-return1 ", changed_probes("shift_basic", fixed=3)]])
+        self.assertEqual(result["status"], "merged")
+
     def test_the_oracle_and_the_agents_after_it_end_the_run_with_their_own_status(self):
         found = [["review1 ", {"findings": [PUBLIC_PROBE]}], ["probe-return1 ", changed_probes("shift_basic", fixed=1)]]
         cases = [("oracle-return1 ", ORACLE_UNREACHABLE, "waiting-for-oracle", None, 1),
                  ("oracle-return1 ", None, "lost", "oracle-return1", 1),
                  ("goldens return1 ", None, "lost", "golden-check", 3),
-                 ("impl-again1 ", None, "lost", "implement", 4),
-                 ("fix ", None, "lost", "fix", 5)]
+                 ("commits before-again1 ", None, "lost", "commit-check", 4),
+                 ("impl-again1 ", None, "lost", "implement", 5),
+                 ("commits after-again1 ", None, "lost", "commit-check", 6),
+                 ("review1-again1 ", None, "lost", "review", 7),
+                 ("fix ", None, "lost", "fix", 8)]
         for prefix, answer, status, stage, launched in cases:
             with self.subTest(agent=prefix):
                 result, calls = self.plain(found + [[prefix, answer]])
@@ -5106,19 +5377,23 @@ class ProbeReturnTest(NodeTest):
     def test_on_a_critical_path_the_implementer_and_the_fixer_that_run_again_are_the_critical_roles(self):
         item = {key: value for key, value in BASELINE_ITEM.items() if key != "baseline"}
         answers = [["spec ", SPEC_DONE], ["probes ", PROBES_DONE], ["oracle ", ORACLE_DONE], ["merge ", MERGED],
-                   ["fix ", verdict(1, [PROBE_REQUEST]), "Fix"], ["probe-return1 ", changed_probes("x", fixed=1)]] + HAS_DIFF
+                   ["fix ", verdict(1, [PROBE_REQUEST]), "Fix"], ["probe-return1 ", changed_probes("x", fixed=1)]] + AGAIN_HAS_DIFF + HAS_DIFF
         result, calls = self.workflow("area-loop", {"milestone": "M1", "shardDir": SHARD, "items": [dict(item, critical=True)]}, answers)
         self.assertEqual(result[0]["status"], "merged")
         self.assertEqual((self.one(calls, "impl-again1 ")["agentType"], self.one(calls, "impl-again1 ")["model"]), ("nashi-implementer-critical", "claude-fable-5-2"))
         self.assertEqual((self.one(calls, "fix-again1 ")["agentType"], self.one(calls, "fix-again1 ")["model"]), ("nashi-fixer-critical", "claude-fable-5-2"))
         self.assertEqual((self.one(calls, "probe-return1 ")["agentType"], self.one(calls, "probe-return1 ")["model"]), ("nashi-probe-author", "claude-opus-5-5"))
+        self.assertEqual((self.one(calls, "review1-again1 ")["agentType"], self.one(calls, "review1-again1 ")["model"]), ("nashi-reviewer", "claude-fable-5-2"))
         self.assertEqual(self.one(calls, "oracle-return1 ")["agentType"], "nashi-helper-critical")
+        for prefix in ("commits before-again1 ", "commits after-again1 "):
+            self.assertEqual(self.one(calls, prefix)["agentType"], "nashi-helper-critical")
 
     def test_a_baseline_area_has_no_status_of_the_fixer_s_judge(self):
         result, calls = self.baseline([["review1 ", {"findings": [MEMO]}], ["fix ", FIXED, "Fix"]])
         self.assertEqual(result["status"], "merged")
         self.assertNotIn("probeReturns", result)
         self.assertNotIn("judgeExitStatus", self.one(calls, "fix ")["schema"]["properties"])
+        self.assertIsNone(steps_of(self.one(calls, "fix ")["prompt"]))
 
 
 if __name__ == "__main__":
