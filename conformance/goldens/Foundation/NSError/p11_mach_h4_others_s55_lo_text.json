@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h4_others_s55_lo_text",
+  "records": [
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [55]
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf824b32cdf5d2800df42721e5a6f48503d12a33fe180cb54042fb60647916b3"
+}

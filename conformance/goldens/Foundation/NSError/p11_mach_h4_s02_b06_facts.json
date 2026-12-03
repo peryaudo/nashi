@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h4_s02_b06_facts",
+  "records": [
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": [134316032]
+    },
+    {
+      "key": "with_own_text",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "no_text_runs",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 16127
+    },
+    {
+      "key": "with_failureReason_or_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "without_rest",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8bd0ef01641b89c79865c7de7a35f6ba61fb11395d183e9494d51ab5a6d7545"
+}

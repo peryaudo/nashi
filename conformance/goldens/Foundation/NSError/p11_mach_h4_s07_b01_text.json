@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h4_s07_b01_text",
+  "records": [
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [7]
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": [469778432]
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 16127
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb76b67eff3d0f1c20d4534b22eb1669e95e63a5329557f9dd2ffbc9229383c9"
+}

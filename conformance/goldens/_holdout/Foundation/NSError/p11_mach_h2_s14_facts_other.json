@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h2_s14_facts_other",
+  "records": [
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [14, 15]
+    },
+    {
+      "key": "with_text",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 16384
+    },
+    {
+      "key": "with_failureReason_or_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "without_rest",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7664d4843cb0b80d0b2d4d7da9655ea3a6e107083db43a5ed837c83089c3bbfc"
+}

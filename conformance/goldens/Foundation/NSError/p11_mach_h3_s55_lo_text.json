@@ -1,0 +1,238 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h3_s55_lo_text",
+  "records": [
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [55]
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": [3690987520, 3691003904, 3691020288]
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 768
+    },
+    {
+      "key": "3690987521_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3690987521 - (libkern/common) general/unspecified error)"
+    },
+    {
+      "key": "3691003905_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691003905 - (libkern/metaclass) runtime internal error)"
+    },
+    {
+      "key": "3691003906_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691003906 - (libkern/metaclass) class has instances)"
+    },
+    {
+      "key": "3691003907_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691003907 - (libkern/metaclass) OSMetaClass::preModLoad() not called, runtime internal error)"
+    },
+    {
+      "key": "3691003908_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691003908 - (libkern/metaclass) allocation failure, internal data)"
+    },
+    {
+      "key": "3691003909_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691003909 - (libkern/metaclass) allocation failure, class tracking dictionaries)"
+    },
+    {
+      "key": "3691003910_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691003910 - (libkern/metaclass) allocation failure, no kext/class set)"
+    },
+    {
+      "key": "3691003911_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691003911 - (libkern/metaclass) failed to insert class into class dictionary)"
+    },
+    {
+      "key": "3691003912_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691003912 - (libkern/metaclass) can't associate class with its superclass)"
+    },
+    {
+      "key": "3691003913_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691003913 - (libkern/metaclass) can't find superclass during instance creation)"
+    },
+    {
+      "key": "3691003914_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691003914 - (libkern/metaclass) duplicate class name encountered)"
+    },
+    {
+      "key": "3691003915_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691003915 - (libkern/metaclass) no kext for metaclass)"
+    },
+    {
+      "key": "3691020289_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020289 - (libkern/kext) internal error)"
+    },
+    {
+      "key": "3691020290_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020290 - (libkern/kext) allocation failure)"
+    },
+    {
+      "key": "3691020291_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020291 - (libkern/kext) resource shortage)"
+    },
+    {
+      "key": "3691020292_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020292 - (libkern/kext) not privileged)"
+    },
+    {
+      "key": "3691020293_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020293 - (libkern/kext) invalid argument)"
+    },
+    {
+      "key": "3691020294_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020294 - (libkern/kext) not found)"
+    },
+    {
+      "key": "3691020295_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020295 - (libkern/kext) bad data (mkext/other))"
+    },
+    {
+      "key": "3691020296_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020296 - (libkern/kext) XML (un)serialization error)"
+    },
+    {
+      "key": "3691020297_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020297 - (libkern/kext) function/version unsupported)"
+    },
+    {
+      "key": "3691020298_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020298 - (libkern/kext) function disabled)"
+    },
+    {
+      "key": "3691020299_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020299 - (libkern/kext) malformed kext (bundle layout/missing plist))"
+    },
+    {
+      "key": "3691020300_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020300 - (libkern/kext) validation failure (plist/executable))"
+    },
+    {
+      "key": "3691020301_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020301 - (libkern/kext) authentication failure (file ownership/permissions))"
+    },
+    {
+      "key": "3691020302_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020302 - (libkern/kext) dependency resolution failure)"
+    },
+    {
+      "key": "3691020303_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020303 - (libkern/kext) requested architecture/executable not found)"
+    },
+    {
+      "key": "3691020304_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020304 - (libkern/kext) cache error)"
+    },
+    {
+      "key": "3691020305_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020305 - (libkern/kext) operation deferred (queued to user space))"
+    },
+    {
+      "key": "3691020306_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020306 - (libkern/kext) operation/kext not allowed at current boot level)"
+    },
+    {
+      "key": "3691020307_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020307 - (libkern/kext) not loadable (reason unspecified))"
+    },
+    {
+      "key": "3691020308_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020308 - (libkern/kext) different version/uuid already loaded)"
+    },
+    {
+      "key": "3691020309_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020309 - (libkern/kext) dependency load failed)"
+    },
+    {
+      "key": "3691020310_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020310 - (libkern/kext) link error)"
+    },
+    {
+      "key": "3691020311_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020311 - (libkern/kext) kext (kmod) start/stop routine failed)"
+    },
+    {
+      "key": "3691020312_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020312 - (libkern/kext) kext is in use or retained (cannot unload))"
+    },
+    {
+      "key": "3691020313_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020313 - (libkern/kext) kext request timed out)"
+    },
+    {
+      "key": "3691020314_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020314 - (libkern/kext) kext is stopping and cannot issue requests)"
+    },
+    {
+      "key": "3691020315_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020315 - (libkern/kext) system policy prevents loading)"
+    },
+    {
+      "key": "3691020316_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020316 - (libkern/kext) loading/mapping of a kext collection failed)"
+    },
+    {
+      "key": "3691020317_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020317 - (libkern/kext) mapping of the SystemKC failed)"
+    },
+    {
+      "key": "3691020318_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020318 - (libkern/kext) loading/mapping of the AuxiliaryKC failed)"
+    },
+    {
+      "key": "3691020319_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3691020319 - (libkern/kext) loading of both Auxiliary and System KCs failed)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac3483261b458b0feefdd356fc9b722315ded29d1aeb666782f11f5d9f8db83e"
+}

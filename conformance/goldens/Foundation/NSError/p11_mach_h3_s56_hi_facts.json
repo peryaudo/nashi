@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h3_s56_hi_facts",
+  "records": [
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [56]
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": [3825172480, 3825188864]
+    },
+    {
+      "key": "with_own_text",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "with_no_text",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 512
+    },
+    {
+      "key": "with_failureReason_or_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "without_rest",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66461f330bcdd225aea73ddf6ca5bc87dcec396c3a2ff131597e3b9a8ef0bd82"
+}

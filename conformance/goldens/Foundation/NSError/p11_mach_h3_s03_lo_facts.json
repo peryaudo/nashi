@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h3_s03_lo_facts",
+  "records": [
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": [201326592, 201342976, 201359360]
+    },
+    {
+      "key": "with_own_text",
+      "kind": "value",
+      "value": [201326592, 201326593, 201326594, 201326595, 201326596, 201326597, 201326598, 201326599, 201326600, 201326601, 201326602, 201326603, 201342976, 201342977, 201342978, 201342979, 201342980, 201342981, 201342982, 201342983, 201342984, 201359360, 201359361, 201359362, 201359363, 201359364, 201359365, 201359366, 201359367]
+    },
+    {
+      "key": "with_no_text",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 768
+    },
+    {
+      "key": "with_failureReason_or_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "without_rest",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "887e9ec0fd5eac3cc189862917ce379245666e0b2cf509c2f07bdf35b5420ea7"
+}

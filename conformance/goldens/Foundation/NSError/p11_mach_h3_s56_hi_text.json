@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h3_s56_hi_text",
+  "records": [
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [56]
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": [3825172480, 3825188864]
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 512
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c663f1f18b51d920234f56f77cfc2321ca86da493452da48c336c3bf7719c2a3"
+}

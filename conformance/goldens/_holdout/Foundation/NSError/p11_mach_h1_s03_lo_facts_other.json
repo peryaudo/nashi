@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h1_s03_lo_facts_other",
+  "records": [
+    {
+      "key": "s3_classes",
+      "kind": "value",
+      "value": [0, 2, 1, 3, 2047, 2]
+    },
+    {
+      "key": "s3_other_rests_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "s3_low_numbers_differ",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 10240
+    },
+    {
+      "key": "with_failureReason_or_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "without_rest",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c13c6410e7aa7e768c964f89eddb7c1812b6ff523c8da3829d07b55abdfe0910"
+}

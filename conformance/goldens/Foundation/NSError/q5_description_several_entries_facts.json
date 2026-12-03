@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSError/q5_description_several_entries_facts",
+  "records": [
+    {
+      "key": "starts_with_prefix",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ends_with_brace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains_a_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains_b_two_words",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains_separator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "character_count",
+      "kind": "value",
+      "value": 107
+    },
+    {
+      "key": "equals_either_ordering",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals_debugDescription",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66e8bef3e547c39742423fe94135e340882b956c0903464eb604eda235db3433"
+}

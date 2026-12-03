@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h1_s55_lo_text",
+  "records": [
+    {
+      "key": "s55_other_rests",
+      "kind": "value",
+      "value": [" - (libkern/?) unknown subsystem error)"]
+    },
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [55]
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 10240
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5377af3758903b67ed5b65f7128c6fb9073300b17dcf84dc043e7c878945b732"
+}

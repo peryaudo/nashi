@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h1_s03_lo_text_other",
+  "records": [
+    {
+      "key": "s3_other_rests",
+      "kind": "value",
+      "value": [" - (ipc/?) unknown subsystem error)"]
+    },
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 10240
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4920a0c08594944b0c4ccf5d433c6f71e3798237b90bf7137ee620bc42c7ff14"
+}

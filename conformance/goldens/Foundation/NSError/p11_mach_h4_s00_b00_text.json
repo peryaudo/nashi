@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h4_s00_b00_text",
+  "records": [
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 16127
+    },
+    {
+      "key": "1000_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 1000 - (server/netname) name is not yours)"
+    },
+    {
+      "key": "1001_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 1001 - (server/netname) name not checked in)"
+    },
+    {
+      "key": "1002_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 1002 - (server/netname) no such host)"
+    },
+    {
+      "key": "1003_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 1003 - (server/netname) host not found)"
+    },
+    {
+      "key": "1601_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 1601 - (server/env_mgr) variable not found)"
+    },
+    {
+      "key": "1602_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 1602 - (server/env_mgr) wrong type of variable)"
+    },
+    {
+      "key": "1603_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 1603 - (server/env_mgr) unknown port)"
+    },
+    {
+      "key": "1604_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 1604 - (server/env_mgr) read only environment)"
+    },
+    {
+      "key": "1605_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 1605 - (server/env_mgr) no more connections available)"
+    },
+    {
+      "key": "1606_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 1606 - (server/env_mgr) port table full)"
+    },
+    {
+      "key": "1607_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 1607 - (server/env_mgr) attempting to enter a null port )"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8373ad4b96537f66739859d6978acefbf91823bfb7012b51662341264c6c82e"
+}

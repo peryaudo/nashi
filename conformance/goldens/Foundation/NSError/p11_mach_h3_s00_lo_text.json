@@ -1,0 +1,653 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h3_s00_lo_text",
+  "records": [
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": [0, 16384, 32768, 49152]
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 1024
+    },
+    {
+      "key": "0_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 0 - (os/kern) successful)"
+    },
+    {
+      "key": "1_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 1 - (os/kern) invalid address)"
+    },
+    {
+      "key": "2_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 2 - (os/kern) protection failure)"
+    },
+    {
+      "key": "3_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3 - (os/kern) no space available)"
+    },
+    {
+      "key": "4_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 4 - (os/kern) invalid argument)"
+    },
+    {
+      "key": "5_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 5 - (os/kern) failure)"
+    },
+    {
+      "key": "6_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 6 - (os/kern) resource shortage)"
+    },
+    {
+      "key": "7_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 7 - (os/kern) not receiver)"
+    },
+    {
+      "key": "8_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 8 - (os/kern) no access)"
+    },
+    {
+      "key": "9_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 9 - (os/kern) memory failure)"
+    },
+    {
+      "key": "10_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 10 - (os/kern) memory error)"
+    },
+    {
+      "key": "11_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 11 - (os/kern) already in set)"
+    },
+    {
+      "key": "12_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 12 - (os/kern) not in set)"
+    },
+    {
+      "key": "13_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 13 - (os/kern) name exists)"
+    },
+    {
+      "key": "14_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 14 - (os/kern) aborted)"
+    },
+    {
+      "key": "15_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 15 - (os/kern) invalid name)"
+    },
+    {
+      "key": "16_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 16 - (os/kern) invalid task)"
+    },
+    {
+      "key": "17_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 17 - (os/kern) invalid right)"
+    },
+    {
+      "key": "18_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 18 - (os/kern) invalid value)"
+    },
+    {
+      "key": "19_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 19 - (os/kern) urefs overflow)"
+    },
+    {
+      "key": "20_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 20 - (os/kern) invalid capability)"
+    },
+    {
+      "key": "21_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 21 - (os/kern) right exists)"
+    },
+    {
+      "key": "22_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 22 - (os/kern) invalid host)"
+    },
+    {
+      "key": "23_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 23 - (os/kern) memory present)"
+    },
+    {
+      "key": "24_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 24 - (os/kern) memory data moved)"
+    },
+    {
+      "key": "25_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 25 - (os/kern) memory restart copy)"
+    },
+    {
+      "key": "26_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 26 - (os/kern) invalid processor set)"
+    },
+    {
+      "key": "27_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 27 - (os/kern) policy limit)"
+    },
+    {
+      "key": "28_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 28 - (os/kern) invalid policy)"
+    },
+    {
+      "key": "29_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 29 - (os/kern) invalid object)"
+    },
+    {
+      "key": "30_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 30 - (os/kern) already waiting)"
+    },
+    {
+      "key": "31_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 31 - (os/kern) default set)"
+    },
+    {
+      "key": "32_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 32 - (os/kern) exception protected)"
+    },
+    {
+      "key": "33_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 33 - (os/kern) invalid ledger)"
+    },
+    {
+      "key": "34_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 34 - (os/kern) invalid memory control)"
+    },
+    {
+      "key": "35_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 35 - (os/kern) invalid security)"
+    },
+    {
+      "key": "36_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 36 - (os/kern) not depressed)"
+    },
+    {
+      "key": "37_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 37 - (os/kern) object terminated)"
+    },
+    {
+      "key": "38_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 38 - (os/kern) lock set destroyed)"
+    },
+    {
+      "key": "39_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 39 - (os/kern) lock unstable)"
+    },
+    {
+      "key": "40_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 40 - (os/kern) lock owned by another)"
+    },
+    {
+      "key": "41_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 41 - (os/kern) lock owned by self)"
+    },
+    {
+      "key": "42_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 42 - (os/kern) semaphore destroyed)"
+    },
+    {
+      "key": "43_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 43 - (os/kern) RPC terminated)"
+    },
+    {
+      "key": "44_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 44 - (os/kern) terminate orphan)"
+    },
+    {
+      "key": "45_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 45 - (os/kern) let orphan continue)"
+    },
+    {
+      "key": "46_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 46 - (os/kern) service not supported)"
+    },
+    {
+      "key": "47_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 47 - (os/kern) remote node down)"
+    },
+    {
+      "key": "48_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 48 - (os/kern) thread not waiting)"
+    },
+    {
+      "key": "49_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49 - (os/kern) operation timed out)"
+    },
+    {
+      "key": "50_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 50 - (os/kern) code signing error)"
+    },
+    {
+      "key": "51_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 51 - (os/kern) policy is static)"
+    },
+    {
+      "key": "52_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 52 - (os/kern) insufficient input buffer size)"
+    },
+    {
+      "key": "53_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 53 - (os/kern) denied by security policy)"
+    },
+    {
+      "key": "54_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 54 - (os/kern) missing kernel collection)"
+    },
+    {
+      "key": "55_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 55 - (os/kern) invalid kernel collection)"
+    },
+    {
+      "key": "56_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 56 - (os/kern) result not found)"
+    },
+    {
+      "key": "49153_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49153 - (os/unix) no rights to object)"
+    },
+    {
+      "key": "49154_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49154 - (os/unix) file or directory does not exist)"
+    },
+    {
+      "key": "49155_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49155 - (os/unix) no such process)"
+    },
+    {
+      "key": "49156_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49156 - (os/unix) interrupted system call)"
+    },
+    {
+      "key": "49157_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49157 - (os/unix) i/o error)"
+    },
+    {
+      "key": "49158_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49158 - (os/unix) device does not exist)"
+    },
+    {
+      "key": "49159_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49159 - (os/unix) argument list is too long)"
+    },
+    {
+      "key": "49160_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49160 - (os/unix) invalid executable object format)"
+    },
+    {
+      "key": "49161_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49161 - (os/unix) bad file descriptor number)"
+    },
+    {
+      "key": "49162_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49162 - (os/unix) no child processes are present)"
+    },
+    {
+      "key": "49163_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49163 - (os/unix) no more processes are available)"
+    },
+    {
+      "key": "49164_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49164 - (os/unix) insufficient memory)"
+    },
+    {
+      "key": "49165_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49165 - (os/unix) access denied)"
+    },
+    {
+      "key": "49166_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49166 - (os/unix) memory access fault)"
+    },
+    {
+      "key": "49167_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49167 - (os/unix) block device required for operation)"
+    },
+    {
+      "key": "49168_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49168 - (os/unix) mount device busy)"
+    },
+    {
+      "key": "49169_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49169 - (os/unix) file already exists)"
+    },
+    {
+      "key": "49170_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49170 - (os/unix) cross device link)"
+    },
+    {
+      "key": "49171_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49171 - (os/unix) device does not exist)"
+    },
+    {
+      "key": "49172_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49172 - (os/unix) object is not a directory)"
+    },
+    {
+      "key": "49173_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49173 - (os/unix) object is a directory)"
+    },
+    {
+      "key": "49174_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49174 - (os/unix) invalid argument)"
+    },
+    {
+      "key": "49175_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49175 - (os/unix) internal file table overflow)"
+    },
+    {
+      "key": "49176_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49176 - (os/unix) maximum number of open files reached)"
+    },
+    {
+      "key": "49177_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49177 - (os/unix) object is not a tty-like device)"
+    },
+    {
+      "key": "49178_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49178 - (os/unix) executable object is in use)"
+    },
+    {
+      "key": "49179_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49179 - (os/unix) file is too large)"
+    },
+    {
+      "key": "49180_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49180 - (os/unix) no space is left on device)"
+    },
+    {
+      "key": "49181_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49181 - (os/unix) illegal seek attempt)"
+    },
+    {
+      "key": "49182_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49182 - (os/unix) read-only file system)"
+    },
+    {
+      "key": "49183_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49183 - (os/unix) too many links)"
+    },
+    {
+      "key": "49184_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49184 - (os/unix) broken pipe)"
+    },
+    {
+      "key": "49185_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49185 - (os/unix) argument is too large)"
+    },
+    {
+      "key": "49186_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49186 - (os/unix) result is out of range)"
+    },
+    {
+      "key": "49187_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49187 - (os/unix) operation on device would block)"
+    },
+    {
+      "key": "49188_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49188 - (os/unix) operation is now in progress)"
+    },
+    {
+      "key": "49189_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49189 - (os/unix) operation is already in progress)"
+    },
+    {
+      "key": "49190_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49190 - (os/unix) socket operation attempted on non-socket object)"
+    },
+    {
+      "key": "49191_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49191 - (os/unix) destination address is required)"
+    },
+    {
+      "key": "49192_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49192 - (os/unix) message is too long)"
+    },
+    {
+      "key": "49193_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49193 - (os/unix) protocol type is incorrect for socket)"
+    },
+    {
+      "key": "49194_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49194 - (os/unix) protocol type is not availaible)"
+    },
+    {
+      "key": "49195_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49195 - (os/unix) protocol type is not supported)"
+    },
+    {
+      "key": "49196_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49196 - (os/unix) socket type is not supported)"
+    },
+    {
+      "key": "49197_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49197 - (os/unix) operation is not supported on sockets)"
+    },
+    {
+      "key": "49198_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49198 - (os/unix) protocol family is not supported)"
+    },
+    {
+      "key": "49199_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49199 - (os/unix) address family is not supported by protocol family)"
+    },
+    {
+      "key": "49200_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49200 - (os/unix) address is already in use)"
+    },
+    {
+      "key": "49201_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49201 - (os/unix) can't assign requested address)"
+    },
+    {
+      "key": "49202_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49202 - (os/unix) network is down)"
+    },
+    {
+      "key": "49203_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49203 - (os/unix) network is unreachable)"
+    },
+    {
+      "key": "49204_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49204 - (os/unix) network dropped connection on reset)"
+    },
+    {
+      "key": "49205_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49205 - (os/unix) software aborted connection)"
+    },
+    {
+      "key": "49206_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49206 - (os/unix) connection reset by peer)"
+    },
+    {
+      "key": "49207_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49207 - (os/unix) no buffer space is available)"
+    },
+    {
+      "key": "49208_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49208 - (os/unix) socket is already connected)"
+    },
+    {
+      "key": "49209_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49209 - (os/unix) socket is not connected)"
+    },
+    {
+      "key": "49210_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49210 - (os/unix) can't send after socket shutdown)"
+    },
+    {
+      "key": "49211_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49211 - (os/unix) too many references; can't splice)"
+    },
+    {
+      "key": "49212_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49212 - (os/unix) connection timed out)"
+    },
+    {
+      "key": "49213_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49213 - (os/unix) connection was refused)"
+    },
+    {
+      "key": "49214_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49214 - (os/unix) too many levels of symbolic links)"
+    },
+    {
+      "key": "49215_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49215 - (os/unix) file name exceeds system maximum limit)"
+    },
+    {
+      "key": "49216_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49216 - (os/unix) host is down)"
+    },
+    {
+      "key": "49217_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49217 - (os/unix) there is no route to host)"
+    },
+    {
+      "key": "49218_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49218 - (os/unix) directory is not empty)"
+    },
+    {
+      "key": "49219_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49219 - (os/unix) quota on number of processes exceeded)"
+    },
+    {
+      "key": "49220_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49220 - (os/unix) quota on number of users exceeded)"
+    },
+    {
+      "key": "49221_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 49221 - (os/unix) quota on available disk space exceeded)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74b8b3ca03c37a334b32917a2002df0eb449e98cb2502c06fe7317a9adec3c32"
+}

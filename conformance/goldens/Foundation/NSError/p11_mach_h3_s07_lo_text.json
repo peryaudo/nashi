@@ -1,0 +1,73 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h3_s07_lo_text",
+  "records": [
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [7]
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": [469762048, 469778432]
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 512
+    },
+    {
+      "key": "469762048_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 469762048 - (ipc/send) no error)"
+    },
+    {
+      "key": "469762049_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 469762049 - (ipc/send) send in progress)"
+    },
+    {
+      "key": "469778432_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 469778432 - (vm/reclaim) no error)"
+    },
+    {
+      "key": "469778433_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 469778433 - (vm/reclaim) invalid argument)"
+    },
+    {
+      "key": "469778434_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 469778434 - (vm/reclaim) operation not supported)"
+    },
+    {
+      "key": "469778435_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 469778435 - (vm/reclaim) invalid region size)"
+    },
+    {
+      "key": "469778436_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 469778436 - (vm/reclaim) invalid ring capacity)"
+    },
+    {
+      "key": "469778437_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 469778437 - (vm/reclaim) invalid reclaim ID)"
+    },
+    {
+      "key": "469778438_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 469778438 - (vm/reclaim) ring already instantiated)"
+    },
+    {
+      "key": "469778439_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 469778439 - (vm/reclaim) invalid ring)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3af60a4e51e02c761a1b381919deb1a47dbe6ae2a8fde8c5a8f395724c09818f"
+}

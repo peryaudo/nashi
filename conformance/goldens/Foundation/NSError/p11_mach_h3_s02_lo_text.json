@@ -1,0 +1,823 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h3_s02_lo_text",
+  "records": [
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": [134217728, 134234112, 134250496, 134266880, 134283264, 134299648, 134316032, 134332416, 134348800, 134365184, 134381568, 134397952, 134414336, 134430720, 134447104, 134463488]
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 4096
+    },
+    {
+      "key": "134217728_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134217728 - (server/netname) name is not yours)"
+    },
+    {
+      "key": "134217729_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134217729 - (server/netname) name not checked in)"
+    },
+    {
+      "key": "134217730_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134217730 - (server/netname) no such host)"
+    },
+    {
+      "key": "134217731_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134217731 - (server/netname) host not found)"
+    },
+    {
+      "key": "134234113_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134234113 - (server/env_mgr) variable not found)"
+    },
+    {
+      "key": "134234114_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134234114 - (server/env_mgr) wrong type of variable)"
+    },
+    {
+      "key": "134234115_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134234115 - (server/env_mgr) unknown port)"
+    },
+    {
+      "key": "134234116_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134234116 - (server/env_mgr) read only environment)"
+    },
+    {
+      "key": "134234117_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134234117 - (server/env_mgr) no more connections available)"
+    },
+    {
+      "key": "134234118_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134234118 - (server/env_mgr) port table full)"
+    },
+    {
+      "key": "134234119_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134234119 - (server/env_mgr) attempting to enter a null port )"
+    },
+    {
+      "key": "134250497_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134250497 - (server/execd) could not find file to run)"
+    },
+    {
+      "key": "134250498_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134250498 - (server/execd) userid or password incorrect)"
+    },
+    {
+      "key": "134250499_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134250499 - (server/execd) fork failed)"
+    },
+    {
+      "key": "134266880_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134266880 - (server/netmemory) successful)"
+    },
+    {
+      "key": "134266881_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134266881 - (server/netmemory) invalid argument)"
+    },
+    {
+      "key": "134266882_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134266882 - (server/netmemory) resource shortage)"
+    },
+    {
+      "key": "134299648_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134299648 - (server/task_master) GENERIC ERROR)"
+    },
+    {
+      "key": "134299649_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134299649 - (server/task_master) invalid tm_task port)"
+    },
+    {
+      "key": "134299650_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134299650 - (server/task_master) invalid task id)"
+    },
+    {
+      "key": "134299651_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134299651 - (server/task_master) invalid kernel port)"
+    },
+    {
+      "key": "134299652_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134299652 - (server/task_master) invalid job group)"
+    },
+    {
+      "key": "134299653_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134299653 - (server/task_master) invalid action)"
+    },
+    {
+      "key": "134316032_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134316032 - (server/ns) GENERIC ERROR)"
+    },
+    {
+      "key": "134316033_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134316033 - (server/ns) invalid handle)"
+    },
+    {
+      "key": "134316034_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134316034 - (server/ns) name not found)"
+    },
+    {
+      "key": "134316035_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134316035 - (server/ns) name already exists)"
+    },
+    {
+      "key": "134316036_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134316036 - (server/ns) name too long)"
+    },
+    {
+      "key": "134316037_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134316037 - (server/ns) path too long)"
+    },
+    {
+      "key": "134316038_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134316038 - (server/ns) invalid name)"
+    },
+    {
+      "key": "134316039_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134316039 - (server/ns) not a directory)"
+    },
+    {
+      "key": "134316040_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134316040 - (server/ns) is a directory)"
+    },
+    {
+      "key": "134316041_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134316041 - (server/ns) directory not empty)"
+    },
+    {
+      "key": "134316042_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134316042 - (server/ns) infinite retry loop in resolver)"
+    },
+    {
+      "key": "134316043_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134316043 - (server/ns) infinite forwarding loop in resolver)"
+    },
+    {
+      "key": "134316044_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134316044 - (server/ns) invalid prefix)"
+    },
+    {
+      "key": "134316045_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134316045 - (server/ns) prefix table overflow)"
+    },
+    {
+      "key": "134316046_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134316046 - (server/ns) bad format for directory)"
+    },
+    {
+      "key": "134316047_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134316047 - (server/ns) unknown entry type)"
+    },
+    {
+      "key": "134316048_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134316048 - (server/ns) invalid generation)"
+    },
+    {
+      "key": "134316049_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134316049 - (server/ns) entry not reserved)"
+    },
+    {
+      "key": "134332416_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134332416 - (server/io) GENERIC ERROR)"
+    },
+    {
+      "key": "134332417_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134332417 - (server/io) invalid offset)"
+    },
+    {
+      "key": "134332418_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134332418 - (server/io) invalid size)"
+    },
+    {
+      "key": "134332419_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134332419 - (server/io) invalid mode)"
+    },
+    {
+      "key": "134332420_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134332420 - (server/io) invalid strategy)"
+    },
+    {
+      "key": "134332421_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134332421 - (server/io) operation rejected under current I/O strategy)"
+    },
+    {
+      "key": "134348800_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134348800 - (server/auth) GENERIC ERROR)"
+    },
+    {
+      "key": "134348801_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134348801 - (server/auth) bad private port)"
+    },
+    {
+      "key": "134348802_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134348802 - (server/auth) bad name)"
+    },
+    {
+      "key": "134348803_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134348803 - (server/auth) not primary)"
+    },
+    {
+      "key": "134348804_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134348804 - (server/auth) bad pauthsword)"
+    },
+    {
+      "key": "134348805_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134348805 - (server/auth) bad group)"
+    },
+    {
+      "key": "134348806_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134348806 - (server/auth) duplicate id)"
+    },
+    {
+      "key": "134348807_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134348807 - (server/auth) duplicate name)"
+    },
+    {
+      "key": "134348808_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134348808 - (server/auth) not secondary)"
+    },
+    {
+      "key": "134365184_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134365184 - (server/us) GENERIC ERROR)"
+    },
+    {
+      "key": "134365185_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134365185 - (server/us) unknown error)"
+    },
+    {
+      "key": "134365186_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134365186 - (server/us) object not found)"
+    },
+    {
+      "key": "134365187_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134365187 - (server/us) object exists)"
+    },
+    {
+      "key": "134365188_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134365188 - (server/us) object busy)"
+    },
+    {
+      "key": "134365189_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134365189 - (server/us) object not started)"
+    },
+    {
+      "key": "134365190_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134365190 - (server/us) object dead)"
+    },
+    {
+      "key": "134365191_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134365191 - (server/us) invalid args)"
+    },
+    {
+      "key": "134365192_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134365192 - (server/us) invalid access)"
+    },
+    {
+      "key": "134365193_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134365193 - (server/us) invalid format)"
+    },
+    {
+      "key": "134365194_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134365194 - (server/us) invalid buffer size)"
+    },
+    {
+      "key": "134365195_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134365195 - (server/us) access denied)"
+    },
+    {
+      "key": "134365196_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134365196 - (server/us) resource exhausted)"
+    },
+    {
+      "key": "134365197_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134365197 - (server/us) quota exceeded)"
+    },
+    {
+      "key": "134365198_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134365198 - (server/us) limit exceeded)"
+    },
+    {
+      "key": "134365199_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134365199 - (server/us) not implemented)"
+    },
+    {
+      "key": "134365200_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134365200 - (server/us) not supported)"
+    },
+    {
+      "key": "134365201_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134365201 - (server/us) hardware error)"
+    },
+    {
+      "key": "134365202_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134365202 - (server/us) retry required)"
+    },
+    {
+      "key": "134365203_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134365203 - (server/us) not authenticated)"
+    },
+    {
+      "key": "134365204_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134365204 - (server/us) exclusive access)"
+    },
+    {
+      "key": "134365205_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134365205 - (server/us) timeout)"
+    },
+    {
+      "key": "134365206_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134365206 - (server/us) bad reference count)"
+    },
+    {
+      "key": "134365207_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134365207 - (server/us) internal error)"
+    },
+    {
+      "key": "134381568_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134381568 - (server/sunrpc) GENERIC ERROR)"
+    },
+    {
+      "key": "134381569_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134381569 - (server/sunrpc) cannot encode arguments)"
+    },
+    {
+      "key": "134381570_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134381570 - (server/sunrpc) cannot decode results)"
+    },
+    {
+      "key": "134381571_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134381571 - (server/sunrpc) failure in sending call)"
+    },
+    {
+      "key": "134381572_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134381572 - (server/sunrpc) failure in receiving result)"
+    },
+    {
+      "key": "134381573_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134381573 - (server/sunrpc) call timed out)"
+    },
+    {
+      "key": "134381574_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134381574 - (server/sunrpc) rpc versions not compatible)"
+    },
+    {
+      "key": "134381575_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134381575 - (server/sunrpc) authentication error)"
+    },
+    {
+      "key": "134381576_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134381576 - (server/sunrpc) program not available)"
+    },
+    {
+      "key": "134381577_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134381577 - (server/sunrpc) program version mismatched)"
+    },
+    {
+      "key": "134381578_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134381578 - (server/sunrpc) procedure unavailable)"
+    },
+    {
+      "key": "134381579_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134381579 - (server/sunrpc) decode arguments error)"
+    },
+    {
+      "key": "134381580_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134381580 - (server/sunrpc) generic other problem)"
+    },
+    {
+      "key": "134381581_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134381581 - (server/sunrpc) unknown host name)"
+    },
+    {
+      "key": "134381582_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134381582 - (server/sunrpc) portmapper failed)"
+    },
+    {
+      "key": "134381583_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134381583 - (server/sunrpc) remote program not registered)"
+    },
+    {
+      "key": "134381584_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134381584 - (server/sunrpc) unspecified error)"
+    },
+    {
+      "key": "134381585_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134381585 - (server/sunrpc) unknown protocol)"
+    },
+    {
+      "key": "134397952_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134397952 - (server/object system) GENERIC ERROR)"
+    },
+    {
+      "key": "134397953_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134397953 - (server/object system) object not found)"
+    },
+    {
+      "key": "134397954_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134397954 - (server/object system) no such operation)"
+    },
+    {
+      "key": "134397955_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134397955 - (server/object system) undefined ipc method arguments)"
+    },
+    {
+      "key": "134397956_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134397956 - (server/object system) too many arguments to method)"
+    },
+    {
+      "key": "134397957_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134397957 - (server/object system) bad ipc message format)"
+    },
+    {
+      "key": "134414336_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134414336 - (server/loader) GENERIC ERROR)"
+    },
+    {
+      "key": "134414337_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134414337 - (server/loader) object file not relocated)"
+    },
+    {
+      "key": "134414338_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134414338 - (server/loader) unknown file type)"
+    },
+    {
+      "key": "134414339_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134414339 - (server/loader) symbol not found)"
+    },
+    {
+      "key": "134414340_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134414340 - (server/loader) symbol multiply defined)"
+    },
+    {
+      "key": "134414341_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134414341 - (server/loader) memory region overlap)"
+    },
+    {
+      "key": "134430720_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134430720 - (server/exception) GENERIC ERROR)"
+    },
+    {
+      "key": "134430721_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134430721 - (server/exception) invalid access)"
+    },
+    {
+      "key": "134430722_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134430722 - (server/exception) invalid instruction)"
+    },
+    {
+      "key": "134430723_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134430723 - (server/exception) arithmetic exception)"
+    },
+    {
+      "key": "134430724_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134430724 - (server/exception) emulation exception)"
+    },
+    {
+      "key": "134430725_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134430725 - (server/exception) software exception)"
+    },
+    {
+      "key": "134430726_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134430726 - (server/exception) breakpoint exception)"
+    },
+    {
+      "key": "134447104_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447104 - (server/unix-signal) GENERIC ERROR)"
+    },
+    {
+      "key": "134447105_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447105 - (server/unix-signal) hangup)"
+    },
+    {
+      "key": "134447106_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447106 - (server/unix-signal) interrupt)"
+    },
+    {
+      "key": "134447107_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447107 - (server/unix-signal) quit)"
+    },
+    {
+      "key": "134447108_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447108 - (server/unix-signal) undefined)"
+    },
+    {
+      "key": "134447109_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447109 - (server/unix-signal) undefined)"
+    },
+    {
+      "key": "134447110_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447110 - (server/unix-signal) undefined)"
+    },
+    {
+      "key": "134447111_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447111 - (server/unix-signal) undefined)"
+    },
+    {
+      "key": "134447112_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447112 - (server/unix-signal) kill)"
+    },
+    {
+      "key": "134447113_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447113 - (server/unix-signal) undefined)"
+    },
+    {
+      "key": "134447114_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447114 - (server/unix-signal) undefined)"
+    },
+    {
+      "key": "134447115_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447115 - (server/unix-signal) system error)"
+    },
+    {
+      "key": "134447116_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447116 - (server/unix-signal) pipe signal)"
+    },
+    {
+      "key": "134447117_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447117 - (server/unix-signal) alarm)"
+    },
+    {
+      "key": "134447118_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447118 - (server/unix-signal) terminate)"
+    },
+    {
+      "key": "134447119_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447119 - (server/unix-signal) urgent i/o)"
+    },
+    {
+      "key": "134447120_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447120 - (server/unix-signal) stop)"
+    },
+    {
+      "key": "134447121_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447121 - (server/unix-signal) terminal stop)"
+    },
+    {
+      "key": "134447122_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447122 - (server/unix-signal) continue)"
+    },
+    {
+      "key": "134447123_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447123 - (server/unix-signal) child death)"
+    },
+    {
+      "key": "134447124_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447124 - (server/unix-signal) tty input)"
+    },
+    {
+      "key": "134447125_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447125 - (server/unix-signal) tty output)"
+    },
+    {
+      "key": "134447126_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447126 - (server/unix-signal) i/o signal)"
+    },
+    {
+      "key": "134447127_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447127 - (server/unix-signal) cpu time limit exceeded)"
+    },
+    {
+      "key": "134447128_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447128 - (server/unix-signal) file size exceeded)"
+    },
+    {
+      "key": "134447129_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447129 - (server/unix-signal) virtual alarm)"
+    },
+    {
+      "key": "134447130_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447130 - (server/unix-signal) profile signal)"
+    },
+    {
+      "key": "134447131_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447131 - (server/unix-signal) window size change)"
+    },
+    {
+      "key": "134447132_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447132 - (server/unix-signal) user-defined signal 1)"
+    },
+    {
+      "key": "134447133_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134447133 - (server/unix-signal) user-defined signal 2)"
+    },
+    {
+      "key": "134463488_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134463488 - (server/xkernel) GENERIC ERROR)"
+    },
+    {
+      "key": "134463489_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134463489 - (server/xkernel) map full)"
+    },
+    {
+      "key": "134463490_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134463490 - (server/xkernel) inconsistent bind)"
+    },
+    {
+      "key": "134463491_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134463491 - (server/xkernel) cannot resolve)"
+    },
+    {
+      "key": "134463492_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134463492 - (server/xkernel) cannot unbind)"
+    },
+    {
+      "key": "134463493_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134463493 - (server/xkernel) invalid type)"
+    },
+    {
+      "key": "134463494_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134463494 - (server/xkernel) invalid opcode)"
+    },
+    {
+      "key": "134463495_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134463495 - (server/xkernel) buffer too small)"
+    },
+    {
+      "key": "134463496_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134463496 - (server/xkernel) invalid ev code)"
+    },
+    {
+      "key": "134463497_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134463497 - (server/xkernel) event not registered)"
+    },
+    {
+      "key": "134463498_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134463498 - (server/xkernel) invalid open)"
+    },
+    {
+      "key": "134463499_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134463499 - (server/xkernel) already open)"
+    },
+    {
+      "key": "134463500_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 134463500 - (server/xkernel) bad addr)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84229afa474f015ae6299f8cbb7270d67d5fb55184720283d3fe8f128655fcd2"
+}

@@ -1,0 +1,353 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h3_s56_lo_text",
+  "records": [
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [56]
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": [3758096384, 3758112768, 3758129152, 3758145536, 3758161920, 3758178304, 3758194688, 3758211072, 3758227456, 3758243840]
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 2560
+    },
+    {
+      "key": "3758096385_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758096385 - (iokit/common) invalid - should never be seen)"
+    },
+    {
+      "key": "3758112769_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112769 - (iokit/usb) USB Controller Error: bad CRC received)"
+    },
+    {
+      "key": "3758112770_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112770 - (iokit/usb) USB Controller Error:  bitstuffing)"
+    },
+    {
+      "key": "3758112771_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112771 - (iokit/usb) USB Controller Error: Bad data toggle)"
+    },
+    {
+      "key": "3758112774_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112774 - (iokit/usb) USB Controller Error: PID CRC error)"
+    },
+    {
+      "key": "3758112775_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112775 - (iokit/usb) USB Controller Error: Bad or wrong PID)"
+    },
+    {
+      "key": "3758112778_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112778 - (iokit/usb) Reserved)"
+    },
+    {
+      "key": "3758112779_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112779 - (iokit/usb) Reserved)"
+    },
+    {
+      "key": "3758112780_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112780 - (iokit/usb) USB Controller: Buffer Overrun)"
+    },
+    {
+      "key": "3758112781_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112781 - (iokit/usb) USB Controller: Buffer Underrun )"
+    },
+    {
+      "key": "3758112782_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112782 - (iokit/usb) Transaction was not sent on the bus)"
+    },
+    {
+      "key": "3758112783_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112783 - (iokit/usb) Transaction was not sent on the bus)"
+    },
+    {
+      "key": "3758112784_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112784 - (iokit/usb) USB Controller: Link Error)"
+    },
+    {
+      "key": "3758112841_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112841 - (iokit/usb) device is not high speed, ehci driver returns error)"
+    },
+    {
+      "key": "3758112842_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112842 - (iokit/usb) synchronous usb request on the workloop thread)"
+    },
+    {
+      "key": "3758112843_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112843 - (iokit/usb) high speed hub error during split transaction)"
+    },
+    {
+      "key": "3758112844_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112844 - (iokit/usb) user land isoch call with unprepared frame-list)"
+    },
+    {
+      "key": "3758112845_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112845 - (iokit/usb) user land isoch call with unprepared data buffer)"
+    },
+    {
+      "key": "3758112846_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112846 - (iokit/usb) interface ref not recognized)"
+    },
+    {
+      "key": "3758112847_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112847 - (iokit/usb) pipe has stalled, error needs to be cleared)"
+    },
+    {
+      "key": "3758112848_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112848 - (iokit/usb) transaction has been returned to the caller)"
+    },
+    {
+      "key": "3758112849_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112849 - (iokit/usb) transaction timed out)"
+    },
+    {
+      "key": "3758112854_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112854 - (iokit/usb) configuration not found)"
+    },
+    {
+      "key": "3758112855_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112855 - (iokit/usb) endpoint not found)"
+    },
+    {
+      "key": "3758112861_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112861 - (iokit/usb) not enough power for selected configuration)"
+    },
+    {
+      "key": "3758112862_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112862 - (iokit/usb) not enough pipes in interface)"
+    },
+    {
+      "key": "3758112863_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112863 - (iokit/usb) no async port)"
+    },
+    {
+      "key": "3758112864_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112864 - (iokit/usb) too many pipes)"
+    },
+    {
+      "key": "3758112865_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758112865 - (iokit/usb) pipe ref not recognized)"
+    },
+    {
+      "key": "3758129153_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129153 - (iokit/firewire) can't find requested entry in config ROM)"
+    },
+    {
+      "key": "3758129154_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129154 - (iokit/firewire) command pending (internal))"
+    },
+    {
+      "key": "3758129155_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129155 - (iokit/firewire) DCL callback is final callback (internal))"
+    },
+    {
+      "key": "3758129156_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129156 - (iokit/firewire) device rom changed, ref is no longer valid)"
+    },
+    {
+      "key": "3758129157_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129157 - (iokit/firewire) kIOFireWireAlreadyRegistered)"
+    },
+    {
+      "key": "3758129158_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129158 - (iokit/firewire) kIOFireWireMultipleTalkers)"
+    },
+    {
+      "key": "3758129159_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129159 - (iokit/firewire) kIOFireWireChannelActive)"
+    },
+    {
+      "key": "3758129160_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129160 - (iokit/firewire) kIOFireWireNoListenerOrTalker)"
+    },
+    {
+      "key": "3758129161_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129161 - (iokit/firewire) kIOFireWireNoChannels)"
+    },
+    {
+      "key": "3758129162_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129162 - (iokit/firewire) requested isoch channel is in use)"
+    },
+    {
+      "key": "3758129163_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129163 - (iokit/firewire) kIOFireWireSeparateBus)"
+    },
+    {
+      "key": "3758129164_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129164 - (iokit/firewire) kIOFireWireBadSelfIDs)"
+    },
+    {
+      "key": "3758129165_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129165 - (iokit/firewire) kIOFireWireLowCableVoltage)"
+    },
+    {
+      "key": "3758129166_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129166 - (iokit/firewire) kIOFireWireInsufficientPower)"
+    },
+    {
+      "key": "3758129167_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129167 - (iokit/firewire) all transaction labels are in use)"
+    },
+    {
+      "key": "3758129168_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129168 - (iokit/firewire) rcode 0, resp_complete)"
+    },
+    {
+      "key": "3758129169_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129169 - (iokit/firewire) rcode 1, reserved)"
+    },
+    {
+      "key": "3758129170_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129170 - (iokit/firewire) rcode 2, reserved)"
+    },
+    {
+      "key": "3758129171_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129171 - (iokit/firewire) rcode 3, reserved)"
+    },
+    {
+      "key": "3758129172_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129172 - (iokit/firewire) rcode 4, resp_conflict_error)"
+    },
+    {
+      "key": "3758129173_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129173 - (iokit/firewire) rcode 5, resp_data_error)"
+    },
+    {
+      "key": "3758129174_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129174 - (iokit/firewire) rcode 6, resp_type_error)"
+    },
+    {
+      "key": "3758129175_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129175 - (iokit/firewire) rcode 7, resp_address_error)"
+    },
+    {
+      "key": "3758129176_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129176 - (iokit/firewire) rcode 8, reserved)"
+    },
+    {
+      "key": "3758129177_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129177 - (iokit/firewire) rcode 9, reserved)"
+    },
+    {
+      "key": "3758129178_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129178 - (iokit/firewire) rcode 10, reserved)"
+    },
+    {
+      "key": "3758129179_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129179 - (iokit/firewire) rcode 11, reserved)"
+    },
+    {
+      "key": "3758129180_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129180 - (iokit/firewire) rcode 12, reserved)"
+    },
+    {
+      "key": "3758129181_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129181 - (iokit/firewire) rcode 13, reserved)"
+    },
+    {
+      "key": "3758129182_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129182 - (iokit/firewire) rcode 14, reserved)"
+    },
+    {
+      "key": "3758129183_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129183 - (iokit/firewire) rcode 15, reserved)"
+    },
+    {
+      "key": "3758129184_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129184 - (iokit/firewire) bus reset occurred, generation does not match)"
+    },
+    {
+      "key": "3758227456_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758227456 - (iokit/bluetooth) unknown error)"
+    },
+    {
+      "key": "3758227457_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758227457 - (iokit/bluetooth) interrupted operation, hardware reset)"
+    },
+    {
+      "key": "3758227458_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758227458 - (iokit/bluetooth) connection to device already exists)"
+    },
+    {
+      "key": "3758227459_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758227459 - (iokit/bluetooth) no HCI controller)"
+    },
+    {
+      "key": "3758227460_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758227460 - (iokit/bluetooth) changing power states is unsupported)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a590c1521e5ee94c27e6cfaf82475357a5c4d665384b8957db394501ab5d8614"
+}

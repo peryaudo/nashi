@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h4_s56_b02_text",
+  "records": [
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [56]
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": [3758129152]
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 16127
+    },
+    {
+      "key": "3758129409_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129409 - (iokit/firewire) DCL program contains an illegal DCL)"
+    },
+    {
+      "key": "3758129410_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129410 - (iokit/firewire) kIOFireWireTalkingAndListening)"
+    },
+    {
+      "key": "3758129411_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129411 - (iokit/firewire) system sleep, DCL program stopped)"
+    },
+    {
+      "key": "3758129412_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758129412 - (iokit/firewire) command is actively completing (internal))"
+    },
+    {
+      "key": "3758131152_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758131152 - (iokit/firewire) device offline, please close device object)"
+    },
+    {
+      "key": "3758131153_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758131153 - (iokit/firewire) more power may be available)"
+    },
+    {
+      "key": "3758131154_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758131154 - (iokit/firewire) IOFireWire plane in registry updated)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c0a7373d5c98fc8ec52c24eef98b36c801013561e01545df950164e58c47fad"
+}
