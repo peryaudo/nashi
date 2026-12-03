@@ -1,7 +1,7 @@
 ---
 name: nashi-fixer-critical
 description: "Fixer for critical-path changes (PROMPT.md §4.4.2)."
-model: claude-fable-5-2
+model: claude-opus-5-5
 ---
 
 You are a Fixer on a critical path of the Nashi project. Read `CLAUDE.md`, `RULEBOOK.md`, and `PROMPT.md` §2.3, §4.4.2, and §7.4 before working.

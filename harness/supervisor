@@ -2,13 +2,15 @@
 # SPDX-License-Identifier: Apache-2.0
 # Outer loop of the supervisor (PROMPT.md §4.2). Run it inside tmux:
 #   tmux new-window -d -n nashi-supervisor harness/supervisor
-# Each cycle is one fresh Claude Code session on Fable 5.2. In subscription mode the session is
-# interactive (its own tmux window) so that a workflow can wait out a usage limit; the session
-# ends its cycle by running harness/cycle-done, which writes the marker this loop waits for.
+# Each cycle is one fresh Claude Code session on Opus 5.5 (PROMPT_AMENDMENTS item 34). In
+# subscription mode the session is interactive (its own tmux window) so that a workflow can wait
+# out a usage limit; the session ends its cycle by running harness/cycle-done, which writes the
+# marker this loop waits for. MODEL is read once when the loop starts: a running loop launches
+# its sessions on the model it started with until it is started again.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 . harness/env.sh
-MODEL=claude-fable-5-2
+MODEL=claude-opus-5-5
 CYCLE_TIMEOUT=$((12 * 3600))
 log() { echo "$(date -u +%FT%TZ) $*" | tee -a "$NASHI_STATE/supervisor.log"; }
 
