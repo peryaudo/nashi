@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSError/p11_mach_numbers_s48_facts",
+  "records": [
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "with_text",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "with_failureReason_or_suggestion",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc929d369c31a8db5ea61ecbc64ab0666481172eda8058c246983ebdaa1d1d70"
+}

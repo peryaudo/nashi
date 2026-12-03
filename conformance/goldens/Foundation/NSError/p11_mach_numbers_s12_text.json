@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/p11_mach_numbers_s12_text",
+  "records": [
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbacade2d5251fb8b9c1ac325ade3db941447baea87b96e123899a5d65e3d8e9"
+}
