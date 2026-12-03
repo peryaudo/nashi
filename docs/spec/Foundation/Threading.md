@@ -1038,11 +1038,12 @@ take the nearest other state, under its own name, and those rewritten probes bou
   another queue and the recorded same-queue case meets. Bounded by: the three probes, each one
   step short (the operation's state and the counts of the queues), and Q3 (a new operation).
 - P8. `stackSize = 1000` on a new unstarted `Thread(block:)` (T10, `t10_stacksize_set`; the later
-  values of that probe were never reached). Precondition: a value below 16384 or not a multiple
-  of 4096, the least and the granularity that D21 and [G-TM] give; the recorded case meets both.
-  Bounded by: `t10_stacksize_set` (1048576, 524288 and 16384, the least that may be asked for),
-  `t10_stacksize_running`, and `t10_stacksize_zero` (0, a probe of its own that records the value
-  before the set first).
+  values of that probe were never reached), and `stackSize = 0` on another (a probe of its own,
+  `t10_stacksize_zero`, written in cycle 55 to settle the value 0, which ended the process too
+  and was removed). Precondition: a value below 16384 or not a multiple of 4096, the least and
+  the granularity that D21 and [G-TM] give; the two recorded cases meet it. Bounded by:
+  `t10_stacksize_set` (1048576, 524288 and 16384, the least that may be asked for),
+  `t10_stacksize_running`, and T2 (the value of an unstarted thread, 524288).
 - P9. `start()` a second time on a `Thread(block:)` that had finished (`t7_start_finished`), and
   on one whose block still waited (`t7_start_twice_running`). Precondition: the thread was started
   before, whatever its state since. Bounded by: the two probes, each one step short (finished and
@@ -1050,7 +1051,7 @@ take the nearest other state, under its own name, and those rewritten probes bou
 
 ## Probes
 
-392 probes: 309 public and 83 holdout (21.2%), under `conformance/probes/Foundation/Threading/`
+391 probes: 308 public and 83 holdout (21.2%), under `conformance/probes/Foundation/Threading/`
 and `conformance/holdout/Foundation/Threading/`.
 
 - Compile probes (PROMPT.md §7.5 item 2): one per entry of the area, 174 in all, each named in
@@ -1091,9 +1092,9 @@ and `conformance/holdout/Foundation/Threading/`.
   returns. T8 uses the probe's thread's dictionary under a key made from the probe's id, and
   T20 and T21 the default center for a thread of the probe's own; each removes what it added. Names of a lock, a thread, an operation or a queue that
   hold `0x` are recorded only as the marker `<contains 0x>` or as `Bool`s.
-- The items that may end the process (L9, L10, T7, O6 to O9, O19, B6, Q16, Q21, Q22, and T10 for
-  the value 0) are alone in their probes, each case of T7 and Q22 in its own, and each records a
-  value before the call in question; none is in the holdout. Those whose call ended the process
+- The items that may end the process (L9, L10, T7, O6 to O9, O19, B6, Q16, Q21, Q22) are alone in
+  their probes, each case of T7 and Q22 in its own, and each records a value before the call in
+  question; none is in the holdout. Those whose call ended the process
   in the oracle run of cycle 55 now stop one step short of it or take the nearest other state, as
   "Ended the process" says; B1 likewise no longer calls an element of `executionBlocks`.
 - The holdout, each probe beside the public probe that observes the same behavior with other
