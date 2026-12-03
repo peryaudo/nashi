@@ -7,12 +7,16 @@ equality, description, copying), for the three protocols `CustomNSError`, `Local
 `RecoverableError`, and for the bridging of a Swift `Error` to `NSError` and back (PROMPT.md §7.6
 step 2). Every statement under "Documented behavior" is an own-words summary of the cited source;
 nothing is quoted. "Unspecified" marks what the sources do not say; each such item states the
-inputs that make the open answers differ and the value that tells them apart. No statement of
-this memo rests on an observation, except the cases of "Ended the process".
+inputs that make the open answers differ and the value that tells them apart. What the oracle
+has answered so far is under "Observed" and "Ended the process", and nowhere else: the
+statements under "Documented behavior" stay what the sources say, and where "Observed" differs
+from one of them the observation decides (RULEBOOK R2).
 
-This is a baseline area (PROMPT_AMENDMENTS item 24, RULEBOOK R61): `Foundation` has no target in
-`Package.swift`, so the unit is this memo, the `api-docs` entries, the probes, and their goldens,
-and nothing under `Sources/`.
+The area was a baseline unit (cycle 45: this memo, the `api-docs` entries, the probes, and their
+goldens). This revision is the first step of the unit that implements it under
+`Sources/Foundation/`: it adds the declarations ("What Nashi declares"), states what the goldens
+of the baseline unit answered ("Observed"), and adds the items the review of that unit and those
+answers left open (P16, P17, Q5, R14, B16, X8).
 
 The reference pages say little. For `NSError` they give: the initializer, that each localized
 member is the value of one key of `userInfo`, that `localizedDescription` falls back to a string
@@ -103,6 +107,60 @@ in the oracle's simulator. Every statement taken from these four is therefore re
 - `Error.localizedDescription` [SLoc]: the page is under the Swift module, with availability
   from iOS 8.0; [Ovl] shows that Foundation declares it as an extension of `Error`, so the entry
   is in `api-docs/Foundation.json` and the member exists only where Foundation is imported.
+
+### What Nashi declares
+
+`Sources/Foundation/Error/NSError.swift` holds the declarations, every body an unimplemented
+trap named as `api-docs` names the symbol. The `api-docs` entries are unchanged: the oracle's
+compiler accepted the compile probe of each.
+
+- **The class.** `NSError` is a Swift class under its Objective-C name, a subclass of
+  `NSObject`, `open` with `open` members as an imported Objective-C class is. `NSCopying`,
+  `NSCoding` (through `NSSecureCoding`), and `Sendable` (unchecked, which `Error` requires) are
+  stated on the class and `Error` in an extension; `CVarArg`, `CustomStringConvertible`,
+  `CustomDebugStringConvertible`, `Equatable`, `Hashable`, and `NSObjectProtocol` come by
+  inheritance from `NSObject`. `init()` is the override of the root class's initializer, a
+  convenience initializer as [Einit0] declares it, and carries no deprecation attribute, since
+  the oracle's runtime is older than the version the page names.
+- **Selectors.** The Objective-C side of [E] gives each member the selector of its own name.
+  Carried: `domain`, `code`, `localizedDescription`, `localizedFailureReason`,
+  `localizedRecoverySuggestion`, `localizedRecoveryOptions`, `recoveryAttempter`, `helpAnchor`,
+  and `copyWithZone:`. Not carried, because the target has no class for the Objective-C type
+  the member would need (a dictionary, an array of errors, a block that takes an error):
+  `init(domain:code:userInfo:)` (`initWithDomain:code:userInfo:`), `userInfo`,
+  `underlyingErrors`, and the two provider methods (`setUserInfoValueProviderForDomain:provider:`,
+  `userInfoValueProviderForDomain:`). The unit that implements the area gives them their
+  selectors where the bridging of D36 needs them.
+- **Members of the root class.** `copy(with:)`, `isEqual(_:)`, and `hash` are declared on the
+  class as traps, so that equality, hashing, and copying of an error stop at the trap instead of
+  answering with the root class's identity rule. `description` and `debugDescription` are not
+  declared: the root class of the target answers them through the Objective-C selector and does
+  not let a Swift subclass override the Swift property, so the implementing unit supplies the
+  method of that selector.
+- **The constants.** The 13 keys and the four domains are global `let` constants of type
+  `String` whose initial value is a trap, reached at the first read. `NSErrorDomain` is a global
+  alias and `NSError.UserInfoKey` a member alias, both of `NSString`.
+- **`LocalizedError` is not declared.** The value types of the target are Apple's
+  swift-foundation (ADR-0041), whose module `FoundationEssentials` declares the protocol with its
+  four members and gives each a default that returns `nil` (`ThirdParty/swift-foundation`,
+  `Sources/FoundationEssentials/Error/CocoaError.swift`), and `Foundation` exports that module
+  again. A second protocol of that name in `Foundation` would make the name ambiguous for every
+  client, so `import Foundation` gives the one of swift-foundation. In the same file
+  `CustomNSError`, its defaults, and `Error.localizedDescription` exist only in the build for
+  Apple's own framework, which the target's build is not; they are declared here, with
+  `RecoverableError`, which swift-foundation does not have.
+- **The protocols.** `CustomNSError` and `RecoverableError` refine `Error`. The defaults of the
+  Scope list are extensions whose bodies are traps: the three members of `CustomNSError`, the
+  second `errorCode` under the `where` clause of its `api-docs` entry, and
+  `attemptRecovery(optionIndex:resultHandler:)`. `Error.localizedDescription` is an extension of
+  `Error`.
+- **Left to the implementing unit, without a documentation page** (PROMPT_AMENDMENTS item 28;
+  nothing of it is declared here): the requirements of `Error` that [Std] shows (`_domain`,
+  `_code`, `_userInfo`, `_getEmbeddedNSError()`) as `NSError` and a `CustomNSError` answer them;
+  the two functions the compiler calls for `as NSError` and for an `NSError` used as an `Error`
+  (`_convertErrorToNSError`, `_convertNSErrorToError`, [Ovl]); and the function the runtime
+  looks up in `Foundation` by name for the default `userInfo` of a bridged error
+  (`_getErrorDefaultUserInfo`, [Ovl], [RT]), which is where the registration of D33 happens.
 
 ### Decisions taken from the pages
 
@@ -295,7 +353,10 @@ in the oracle's simulator. Every statement taken from these four is therefore re
 - D36. The bridged object is an instance of a subclass of `NSError` that only the runtime
   creates [RT]. By [RT]: its domain, code, and `userInfo` are computed once, the first time the
   box is used as an `NSError`, and kept; its `description` is the description of the Swift
-  value; copying it returns the same instance; it archives as an `NSError`.
+  value; copying it returns the same instance; it archives as an `NSError`. The description is
+  made by the standard library's `_getDescription`, which is `String(reflecting:)` of the value
+  (`stdlib/public/core/StringBridge.swift` of the same repository, read in the release
+  `toolchain/SWIFT_VERSION` names), not `String(describing:)` (B8, B16).
 - D37. Equality of bridged errors by [RT]: an object equals itself; compared with an `NSError`
   that holds no Swift value, the rule of `NSError` decides; two bridged errors whose Swift types
   share one `Hashable` conformance compare by that conformance (`==` of the Swift values);
@@ -365,10 +426,11 @@ statement about Apple's behavior.
 - The method of [RA] is called on the recovery attempter through `AnyObject` (`let o =
   attempter as AnyObject`, then `o.attemptRecovery?(fromError:optionIndex:)`); whether that
   spelling builds is decided by the oracle's build, not by this memo.
-- Statements that may not build on Linux against the toolchain's Foundation, which is what a
-  baseline probe sees there: a member this area lists that the toolchain's module lacks, a
-  deprecated one it has removed, and the call through `AnyObject` above. Whether each builds is
-  found with `harness/build-request`, not from this memo.
+- Statements that may not build on Linux: until the implementing unit lists the area in
+  `conformance/TARGET_AREAS.txt` a probe is built there against the toolchain's Foundation,
+  which lacks members this area lists, and afterwards against Nashi's, where the call through
+  `AnyObject` above needs the method of [RA] to be declared. Whether each builds is found by
+  building, not from this memo.
 - Items marked "may end the process" can raise an Objective-C exception or trap on iOS: each is
   alone in its probe, records every other value before the call in question, and is handled by
   RULEBOOK R64 if it does end the process.
@@ -477,6 +539,23 @@ no provider set for it.
   strings and numbers, add a key to the variable afterwards, and record the sorted keys of the
   error's `userInfo`.
 
+- P16. A value that is not a string under the two failure keys (P7, "Ended the process"). Two
+  errors of one domain and code, one with only `NSLocalizedFailureReasonErrorKey` = `5`, one
+  with only `NSLocalizedFailureErrorKey` = `5`. One step short of the reads in question, for
+  each: `domain`, `code`, the count of `userInfo`, the stored value after `as? Int`, whether it
+  is a `String`, and the members of the other keys (`localizedRecoverySuggestion`, `helpAnchor`:
+  `nil` or not). Then, each alone in a probe of its own with a value recorded before it,
+  because it may end the process: `localizedFailureReason` of the first; `localizedDescription`
+  of the first; `localizedDescription` of the second; `localizedFailureReason` of the second
+  (which the key of the second may not concern at all: `nil` is the other answer).
+- P17. The fourth key `localizedDescription` asks a provider for (Observed, R2), whose string is
+  `"NSDescription"` and for which no constant is documented. Three errors of one domain and
+  code with no provider: `userInfo` holding only `"NSDescription"` = `"DESC4"`; holding it and
+  `NSLocalizedFailureReasonErrorKey` = `"REASON."`; holding none. Record each
+  `localizedDescription`, whether it contains `DESC4`, whether it equals `DESC4`, whether it
+  equals the text of the third; and of the first, `localizedFailureReason` (as a one-element or
+  empty array) and whether `description` contains `DESC4`.
+
 ### Q: equality, hash, description, copying
 
 - Q1. When two plain errors are equal (D20). Pairs: same domain, code, and `userInfo`
@@ -495,6 +574,17 @@ no provider set for it.
 - Q3. `copy()` of a plain error (D21): `===` with the receiver, and `==`; its domain, code, and
   `userInfo` keys, for an error without `userInfo` and for one with three keys
   (`q3_copy_userInfo_keys`).
+- Q5. The text of `description` when `userInfo` holds the keys that `description` asks a
+  provider for (Observed, R11; Q2 has only `NSLocalizedDescriptionKey`). Errors of domain
+  `"probe.NSError.<name>"` and code `7` with no provider, whose `userInfo` is: (a) only
+  `NSDebugDescriptionErrorKey` = `"DEBUGTEXT"`; (b) that and `NSLocalizedDescriptionKey` =
+  `"DESC"`; (c) only `NSLocalizedFailureReasonErrorKey` = `"REASON."`; (d) only
+  `"NSDescription"` = `"DESC4"`; (e) two keys of the probe's own, `"a"` = `1` and `"b"` =
+  `"two words"` (how several entries and a value with a space are written; the order of the two
+  entries may vary, so the text is recorded with the facts beside it: contains `a=1`, contains
+  `two words`). Record each `description`, whether it equals `debugDescription`, and for (a) to
+  (d) which of the texts it contains and where the text between the first pair of quotation
+  marks comes from (equal to `DEBUGTEXT`, `DESC`, `REASON.`, `DESC4`, or `(null)`).
 - Q4. Errors as hashed values: two equal errors by Q1 inserted into a `Set<NSError>` (count),
   and `AnyHashable` of each compared; the same for two that differ in code.
 
@@ -544,6 +634,15 @@ Each item sets a provider for a domain of the probe's own and sets it to `nil` a
   `code` inside the provider (record them); reading `localizedFailureReason` from inside the
   call for `NSLocalizedDescriptionKey` (record the log of keys). Reading the same property from
   inside its own call would recurse and is not probed (N8).
+
+- R14. What `description` does with a provider's answers (Observed, R11). A provider that
+  answers exactly one of the four keys `description` asks for, one error per key:
+  `NSDebugDescriptionErrorKey` with `"P-DEBUG"`, `"NSDescription"` with `"P-DESC4"`,
+  `NSLocalizedDescriptionKey` with `"P-DESC"`, `NSLocalizedFailureReasonErrorKey` with
+  `"P-REASON"`; each error in a domain of its own with its own provider. Record `description`
+  with the domain replaced by the text after its last `.`, whether it contains the answer,
+  the keys the provider was asked for in order (whether an answer ends the asking, as it does
+  for `localizedDescription` in R13), and the sorted keys of `userInfo` afterwards.
 
 ### L: LocalizedError
 
@@ -682,6 +781,16 @@ Each item sets a provider for a domain of the probe's own and sets it to `nil` a
 - B15. An optional or a `Result`: `Result<Int, any Error>.failure(v)` taken apart and cast to
   `NSError` gives the same `domain` and `code` as `v as NSError`.
 
+- B16. The text of `description` of a bridged error that has no text of its own (D36;
+  Observed, B8: it is not `String(describing:)` of the value). For an enumeration case with a
+  payload `p(1)`, a case without payload, and a structure with one stored property, none of
+  them `CustomStringConvertible`: whether `(v as NSError).description` equals
+  `String(reflecting: v)`, whether it equals `String(describing: v)`, whether
+  `debugDescription` equals `description`, and the text with the module name removed (the text
+  after the first `.` when the text starts with the module's name, found as the prefix of
+  `String(reflecting:)` of the type up to its first `.`). The same equalities for
+  `String(describing: v as NSError)` and for `"\(v as NSError)"`.
+
 ### A: RecoverableError
 
 - A1. The default handler form (D25), called on the value directly: a type whose
@@ -734,6 +843,12 @@ Each item sets a provider for a domain of the probe's own and sets it to `nil` a
   indexes 1 and 2 and equality by domain and code alone gives 0 for both; record also that the
   codes are equal.
 
+- X8. `domain` of an error made by `NSError()` (X5, "Ended the process"): a probe that
+  records a value, makes the error, and records `domain` (the string, and whether it is
+  empty). May end the process: alone in its probe. Beside it, each alone in a probe as well
+  and with a value recorded first: whether `localizedFailureReason` is `nil`; the count of
+  `underlyingErrors`; and `==` of two such errors with the equality of their hashes.
+
 ## Boundaries and interactions of each symbol
 
 Where the three kinds of case of §7.6 step 4 lie for each symbol; the item names are those above.
@@ -741,11 +856,11 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | Symbols | Normal | Boundary | Interaction |
 |---|---|---|---|
 | `NSError.init(domain:code:userInfo:)` | D1, K1, P2 | P1, P3, P4 | P15, Q1, B1 |
-| `NSError.init()` | X5 | X5 (the only call) | K2 |
+| `NSError.init()` | X5, X8 | X5 (the only call) | K2, X8 (equality) |
 | `domain`, `code` | D2, P2 | P3, P4 | C4, C6, B2 |
 | `userInfo` | D3, P2 | P1, P15 | P14, R7, L4, C4, B10 |
-| `localizedDescription` | D5, P5, P6 | P6 (empty, wrong type), P11 | P7, R3 to R6, L2, C5, B12 |
-| `localizedFailureReason` | D6, P7 | P8, P9 | R2, R3, L3, L6 |
+| `localizedDescription` | D5, P5, P6 | P6 (empty, wrong type), P11, P16 | P7, P17, R3 to R6, L2, C5, B12 |
+| `localizedFailureReason` | D6, P7 | P8, P9, P16 | R2, R3, L3, L6 |
 | `localizedRecoverySuggestion`, `helpAnchor` | D7, D10, P9 | P9 (empty, wrong type) | R3, L3 |
 | `localizedRecoveryOptions` | D8, P9 | P9 (empty array, wrong type) | R3, A4, A7 |
 | `recoveryAttempter` | D9, P13 | P13 (a value that is no object) | R3, A4, A5 |
@@ -756,7 +871,7 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | the 4 domains | V2 | P11 (unknown codes) | C9 |
 | `NSError.UserInfoKey`, `NSErrorDomain` | K4 | none (aliases) | K4 |
 | conformances `Equatable`, `Hashable`, `NSObjectProtocol` | Q1 | Q1 (`nil` against `[:]`, another class) | Q4, B7, X6, X7 |
-| conformances `CustomStringConvertible`, `CustomDebugStringConvertible` | Q2 | Q2 (no `userInfo`) | P10, B8, B14 |
+| conformances `CustomStringConvertible`, `CustomDebugStringConvertible` | Q2, Q5 | Q2 (no `userInfo`) | P10, R14, B8, B14, B16 |
 | conformance `NSCopying` | Q3 | none | B9 |
 | conformance `Error` | B1, B2 | B4 | B12, B13, B15 |
 | conformances `CVarArg`, `NSCoding`, `NSSecureCoding`, `Sendable`, `SendableMetatype` | the conformance builds | none | none (N5, N6) |
@@ -765,6 +880,238 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | `LocalizedError` and its members | D23, L2, L3 | L1, L5, L8 | L4, L6, L7, L9, C5 |
 | `RecoverableError` and its members | D24, A1, A4 | A3, A4 (no options) | A2, A5, A7 |
 | `Error.localizedDescription` | D35, L2 | L5, L8 | K6, B12, B13 |
+
+## Observed
+
+Source: the oracle's runs of this area in cycles 44 and 45 (iOS 26.2 simulator), as the goldens
+of the area's public probes under `conformance/goldens/Foundation/NSError/` hold them. Each line
+names the item whose inputs were recorded; the inputs are those the item states. A text in
+quotation marks is the recorded value; the apostrophe in the default texts is U+2019. The texts
+are those of the language the oracle's process ran in (N4).
+
+### What the compiler accepted (K)
+
+- K1 to K6: every form built. The call with two arguments gives an error equal to the one with
+  `userInfo: nil`, both with an empty `userInfo`. `setUserInfoValueProvider(forDomain:)` without
+  the second argument builds and removes the provider (R8). `localizedDescription` of a concrete
+  enumeration value and of the same value as `any Error` are the same text.
+
+### The constants (V)
+
+- V1. `NSLocalizedDescriptionKey` = `"NSLocalizedDescription"`,
+  `NSLocalizedFailureReasonErrorKey` = `"NSLocalizedFailureReason"`,
+  `NSLocalizedRecoverySuggestionErrorKey` = `"NSLocalizedRecoverySuggestion"`,
+  `NSLocalizedRecoveryOptionsErrorKey` = `"NSLocalizedRecoveryOptions"`,
+  `NSRecoveryAttempterErrorKey` = `"NSRecoveryAttempter"`, `NSHelpAnchorErrorKey` =
+  `"NSHelpAnchor"`, `NSLocalizedFailureErrorKey` = `"NSLocalizedFailure"`,
+  `NSDebugDescriptionErrorKey` = `"NSDebugDescription"`, `NSUnderlyingErrorKey` =
+  `"NSUnderlyingError"`, `NSMultipleUnderlyingErrorsKey` = `"NSMultipleUnderlyingErrorsKey"`
+  (this one alone keeps the suffix), `NSStringEncodingErrorKey` = `"NSStringEncoding"`,
+  `NSURLErrorKey` = `"NSURL"`, `NSFilePathErrorKey` = `"NSFilePath"`.
+- V2. Each of the four domains holds its own name: `"NSCocoaErrorDomain"`,
+  `"NSPOSIXErrorDomain"`, `"NSOSStatusErrorDomain"`, `"NSMachErrorDomain"`.
+- V3. A literal with the same text is the key. Keys are case-sensitive: the key in another
+  letter case is ignored and the default description comes back.
+
+### A plain error (P)
+
+- P1. `userInfo` of an error created with `nil` is empty, never absent (D3 for iOS); that error
+  equals one created with `[:]`.
+- P2, P15. `userInfo` gives back every key and value put in, a stored error as the same object;
+  an `Int` comes back as an `Int` and a `Bool` as a `Bool`. The dictionary is copied at creation:
+  a key added to the caller's variable afterwards is not in the error.
+- P3, P4. Every code, `Int.max` and `Int.min` included, and every domain (empty, with spaces
+  and non-ASCII characters, 1,000 characters) reads back unchanged. The empty domain does not
+  end the process and still gives a non-empty `localizedDescription`.
+- P5. The default description is `"The operation couldn’t be completed. (<domain> error
+  <code>.)"`, the code in decimal with its sign.
+- P6. A string under `NSLocalizedDescriptionKey` is returned unchanged, the empty string
+  included (no default for `""`).
+- P7. Without `NSLocalizedDescriptionKey`: with only the failure reason, `"The operation
+  couldn’t be completed. REASON."` (the first sentence of the default, a space, the reason);
+  with only `NSLocalizedFailureErrorKey`, that value alone, `"FAILURE."`; with both, `"FAILURE.
+  REASON."` (the failure, a space, the reason); with neither, the default of P5.
+  `localizedFailureReason` is the value of its own key only: `nil` when only
+  `NSLocalizedFailureErrorKey` is present.
+- P8. `localizedFailureReason` of an error of an own domain without the key is `nil`, with or
+  without `NSLocalizedDescriptionKey`.
+- P9. The four members D7 to D10 are `nil` without their keys and the stored value with them.
+  An empty string and an empty array come back as they are, not as `nil`.
+- P10. `NSDebugDescriptionErrorKey` does not change `localizedDescription` or
+  `localizedFailureReason`; `description` and `debugDescription` contain its value (Q5).
+- P11. The system domains, without `userInfo`; `userInfo` stays empty after every read, and
+  `localizedRecoverySuggestion` is `nil` except where given:
+  - Cocoa, code 4: description `"The file doesn’t exist."`, failure reason the same text.
+  - Cocoa, code 260: description `"The file couldn’t be opened because it doesn’t exist."`,
+    failure reason `"The file doesn’t exist."`.
+  - Cocoa, code 987654321: `"The operation couldn’t be completed. (Cocoa error 987654321.)"`,
+    no failure reason.
+  - Cocoa, codes 257 and 513: suggestion `"To view or change permissions, select the item in
+    the Finder and choose File > Get Info."`; code 642: `"Try saving the file to another
+    volume."`; codes 3840 and 4865: `nil`.
+  - POSIX, code 2: `"The operation couldn’t be completed. No such file or directory"`, failure
+    reason `"No such file or directory"`; code 987654321: `"The operation couldn’t be
+    completed. (POSIX error 987654321 - Unknown error: 987654321)"`, no failure reason.
+  - OSStatus, codes -50 and 987654321: `"The operation couldn’t be completed. (OSStatus error
+    <code>.)"`, no failure reason.
+  - Mach, code 5: `"The operation couldn’t be completed. (Mach error 5 - (os/kern) failure)"`,
+    no failure reason.
+  So the default text names the system domains `Cocoa`, `POSIX`, `OSStatus`, and `Mach` and not
+  by their domain strings. Only the codes above are observed; what any other code of a system
+  domain gives is Not probed beyond the unknown code of each (the Cocoa codes belong to the
+  area of `CocoaError`).
+- P12. `underlyingErrors` is empty with neither key and with an empty array; with both keys it
+  is the single error first and then the array in its order, the stored objects themselves. A
+  `String` under `NSUnderlyingErrorKey` is left out (count 0); an array that holds a `String`
+  under `NSMultipleUnderlyingErrorsKey` is returned with that element (count 1). Neither ends
+  the process.
+- P13. `recoveryAttempter` returns the stored object itself, and a stored `String` as a string.
+- P14. Reading the localized members and `underlyingErrors` leaves `userInfo` unchanged.
+
+### Equality, hash, description, copying (Q)
+
+- Q1. Two plain errors are equal exactly when domain, code, and `userInfo` are equal; `==` and
+  `isEqual(_:)` in both directions agree. `nil` and `[:]` as `userInfo` are equal. The hashes
+  are equal whenever domain and code agree, whatever the `userInfo`, and differed where only
+  the code or only the domain differed. `isEqual(_:)` is `false` for `nil`, a string, and a
+  number.
+- X6. The comparison of `userInfo` compares stored errors by equality, not identity.
+- Q2. `description` is `Error Domain=<domain> Code=<code> "<text>"`, followed, when `userInfo`
+  is not empty, by a space and `UserInfo={<key>=<value>}`. `<text>` is the value of
+  `NSLocalizedDescriptionKey` and `(null)` without it: not the default description of P5.
+  `debugDescription`, `String(describing:)`, and `String(reflecting:)` give the same text.
+- Q3 (D21). `copy()` of a plain error is another object, an `NSError`, equal to the receiver,
+  with the same domain, code, and keys.
+- Q4. Equal errors are one element of a `Set` and equal as `AnyHashable`; errors that differ in
+  code are two.
+
+### Providers (R)
+
+- R1. `userInfoValueProvider(forDomain:)` is `nil` for an unused domain and, after a provider
+  is set, a closure that answers as the provider does when called directly.
+- R2. With a provider that answers `nil`, one read of `localizedDescription` asks, in this
+  order, for `"NSLocalizedDescription"`, `"NSLocalizedFailure"`, `"NSLocalizedFailureReason"`,
+  and `"NSDescription"`; the last has no documented constant (P17). Each of the other five
+  properties asks once, for its own key. The error passed is the receiver itself.
+- R3, R7. Each of the six properties returns the provider's answer for its key (the attempter
+  as the same object); the answers do not enter `userInfo`.
+- R4. A value in `userInfo` wins and the provider is not called for that key, for all six.
+- R5. Nothing is cached: two reads call the provider twice and return its two answers.
+- R6. A provider that answers `nil` gives what no provider gives: the default description and
+  `nil` for the other five.
+- R8. A second provider for a domain replaces the first, which is not called again. Setting
+  `nil` removes it: `userInfoValueProvider(forDomain:)` is `nil` and the default description
+  returns.
+- R9. Domains match exactly: another letter case, a suffix, and an unrelated domain do not
+  reach the provider.
+- R10. An error created before the provider was set uses it from then on.
+- R11. With a provider that answers `nil`, `description` and `debugDescription` each ask it
+  once for each of four keys, in this order: `"NSDebugDescription"`, `"NSDescription"`,
+  `"NSLocalizedDescription"`, `"NSLocalizedFailureReason"`. What an answer changes in the text
+  is R14. `underlyingErrors`, `userInfo`, `domain`, `code`, `hash`, and `==` ask for nothing.
+- R13. A provider may read `domain`, `code`, and another localized member of the error it is
+  given; the read of `localizedFailureReason` from inside the call for the description arrives
+  as a second call, for `"NSLocalizedFailureReason"`.
+
+### LocalizedError (L)
+
+- L1. Each of the four defaults is `nil`.
+- L2, L3. The bridged error's `localizedDescription`, `localizedFailureReason`,
+  `localizedRecoverySuggestion`, and `helpAnchor` are the four members of the value;
+  `Error.localizedDescription` on the value and on the existential give the same text.
+- L4 (D33). `userInfo` of the bridged error is empty before and after the localized members
+  are read: the strings come through a provider, as [Ovl] does it, not from the dictionary.
+- L5. A bridged error without a description gives the default of P5 with the bridged domain
+  and code, equal to the description of a plain `NSError` of that domain and code.
+- L6. A `failureReason` without `errorDescription` gives `"The operation couldn’t be
+  completed. E-REASON"`, as P7.
+- L7. `errorDescription` is not read by the cast; each read of `localizedDescription` reads it
+  once.
+- L8. An empty `errorDescription` gives `""`, not the default.
+- L9. A class instance is read at each read: a change of its stored text after the cast shows.
+
+### CustomNSError and the defaults (C)
+
+- C1, C6. The default domain equals `String(reflecting:)` of the type, with and without
+  `CustomNSError`. The default code is the case's number for an enumeration without payloads
+  (0, 1, 2 in the order declared) and 1 for a structure and for a class. The default
+  `errorUserInfo` is empty.
+- C2. In an enumeration with payloads the cases that carry a value are numbered first, in the
+  order declared, and the cases without after them: for `a`, `b(Int)`, `c`, `d(String)`, `e`
+  the codes are `b` 0, `d` 1, `a` 2, `c` 3, `e` 4, whatever the payload.
+- C3. An integer raw value is the code, read from the member and from the bridged error alike:
+  10, -20, `UInt8` 255 as 255, `Int8` -128, and `UInt.max` as -1 without ending the process. A
+  `String` raw value gives the numbers of the cases.
+- C4, B10. A type that declares the three members gives exactly them; `userInfo` of a bridged
+  error that has none is empty.
+- C5, A7 (D33). A value in `errorUserInfo` wins over the protocol member for the same key, for
+  the description and for the recovery options.
+- C7. A nested type's domain holds the outer type's name; two instantiations of a generic
+  type have different domains.
+- C8 (D36). Casting a concrete value reads `errorDomain` twice and `errorCode` and
+  `errorUserInfo` once each, at the cast; reading `code` and `userInfo` of the result reads
+  nothing more. A second cast of the concrete value makes another object and reads all three
+  again. A value held as `any Error` and cast twice gives one object, and the members are read
+  once.
+- C9 (D33). For `errorDomain` equal to `NSCocoaErrorDomain` the four strings of a
+  `LocalizedError` are in `userInfo` under their keys.
+- C10. A provider the caller set before the first bridging stays and answers.
+- C11 (D33). Bridging registers a provider for the domain: `userInfoValueProvider(forDomain:)`
+  is `nil` before the first cast and not `nil` right after the cast alone, for a
+  `LocalizedError` with its own domain and for a type that conforms to `Error` only.
+- C12. A plain `NSError` created in the domain of a bridged `LocalizedError` type gives the
+  default description, not the protocol's text.
+
+### Bridging there and back (B)
+
+- B1, B2, B5. An `NSError` as an `Error` and back is the same object, also when thrown and
+  caught. A Swift value held as `any Error` is an `NSError` to `is`, to `as?` through `Any`,
+  and through `AnyObject`, with the same domain and code.
+- B3, B11. A bridged value casts back to its own type with its payload (a class instance as
+  the same object), directly and through `Any`, and to no other error type.
+- B4. A plain `NSError` with the domain and a code of a Swift enumeration does not cast to it.
+- B6 (D36). A bridged error is a kind of `NSError` but not a member of that class; a plain
+  error is a member.
+- B7 (D37). As D37 says: equal values of a `Hashable` type are equal and others of it are not,
+  whatever domain, code, and `userInfo` say (a type whose `==` is always true makes errors of
+  different codes equal with different hashes; one whose `==` is always false makes errors
+  unequal that agree in all three, with equal hashes); values of a type that is not `Equatable`
+  compare by domain, code, and `userInfo`; a bridged value equals a plain error of its domain
+  and code in both directions, with equal hashes.
+- B8 (D36). `description` of a bridged enumeration case with a payload is not
+  `String(describing:)` of the value (B16); for a type with its own `description` it is that
+  text, and for a type with its own `debugDescription` the bridged `debugDescription` is that
+  text.
+- B9 (D36). `copy()` of a bridged error is the same object.
+- B12. A Swift subclass's override of `localizedDescription` answers
+  `Error.localizedDescription`, and the round trip keeps the object.
+- B13, B14, B15. `Error.localizedDescription`, `String(describing:)`, and interpolation of an
+  `NSError` held as `any Error` give the `NSError`'s own texts; an error taken out of a
+  `Result` bridges as the value does.
+
+### RecoverableError (A)
+
+- A1 to A3. The default handler form calls the `Bool` form with the same index and then the
+  handler with its result, once, before it returns. A type's own handler form is used instead.
+  Indexes outside the options (-1, 99) are passed through.
+- A4. The bridged error gives `recoveryOptions` as `localizedRecoveryOptions` (an empty array
+  as an empty array, not `nil`) and a `recoveryAttempter` that is not `nil` in both cases, with
+  an empty `userInfo`. The attempter answers `attemptRecovery(fromError:optionIndex:)` with
+  the type's own result for the index.
+- A5. Each read of `recoveryAttempter` gives another object.
+- A6. A bridged error that is not recoverable has neither options nor attempter.
+
+### Together (X)
+
+- X1. `underlyingErrors` of a plain error gives the Swift value back from under
+  `NSUnderlyingErrorKey`, stored as an `NSError` or as the bare value.
+- X2, X3. `errorUserInfo` may carry the underlying error; `underlyingErrors` holds one level
+  only.
+- X4. A reason from `errorUserInfo` and a description from the caller's provider of the same
+  domain are both returned, the provider called once.
+- X5. An error made by `NSError()` has the code 0 and an empty `userInfo`; making it and
+  reading those two does not end the process.
+- X7. `firstIndex(of:)` over bridged errors uses the equality of B7.
 
 ## Not probed
 
@@ -807,9 +1154,13 @@ R62).
   default domain may hold a context that differs between runs, so no golden can hold it. It
   would be settled by recording only whether `domain` equals `String(reflecting:)` of the type
   for such a type.
-- N14. `domain` and `localizedDescription` of an `NSError` made by `init()` (X5): the second
-  ended the process ("Ended the process"); the first would be settled by a probe that records a
-  value, makes the error, and records `domain`.
+- N14. `localizedDescription` of an `NSError` made by `init()` (X5): it ended the process
+  ("Ended the process"), and no precondition can be given until X8 has recorded the `domain` of
+  such an error. Until then the implementation gives the error no domain of its own invention
+  for that read: the case stays unobserved.
+- N15. `localizedFailureReason` and `localizedDescription` with a value that is not a string
+  under one of the two failure keys: reached only by analogy with the members of "Ended the
+  process" until P16 has run.
 
 ## Ended the process
 
@@ -854,10 +1205,11 @@ case bound it (RULEBOOK R64).
   the documentation says nothing of the domain of such an error, and no probe records it.
   Bounded by the three probes above, which stop one step short, and by `p4_domain_empty`, the
   nearest other state, where an error with the domain `""` gives a non-empty
-  `localizedDescription`. `domain` of an `NSError` made by `init()` is Not probed; it would be
-  settled by a probe that records a value, makes the error, and records `domain`.
+  `localizedDescription`. `domain` of an `NSError` made by `init()` is item X8.
 
 ## Probes
+
+Of the baseline unit (cycle 45), before the items this revision adds.
 
 258 probes: 206 public and 52 holdout (20.2%). Of the probes first written, the eight public
 probes of "Ended the process" ended the oracle host's process in its first run and were replaced
