@@ -108,4 +108,6 @@ https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt, described by
 https://www.unicode.org/reports/tr44/. `Sources/Foundation/String/StringWidthTable.swift` holds
 the `<wide>` and `<narrow>` decomposition mappings of U+FF00 to U+FFEF, 240 entries, equal to
 those of version 15.0.0 of the database; it serves the option `widthInsensitive` of comparing
-and searching.
+and searching. The copyright and permission notice of Unicode License V3, which the license
+requires to appear with copies of the data or in associated documentation, is reproduced in
+full in `NOTICE`.
