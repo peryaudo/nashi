@@ -13,12 +13,15 @@ that tells them apart. An earlier run of this area reached the oracle in cycle 4
 reverted, probes and goldens with it. What that run observed is cited as [Or47] and only where
 it decides something the pages cannot: the build of K8, the two calls under "Ended the process",
 and the documented statements the simulator contradicted, each marked "Contradicted" in place
-(D24, D28, D33, D41 to D44, D52; RULEBOOK R2, R63). Every contradicted statement is still an
-item to observe again: the goldens of the next run decide, not this memo.
+(D24, D28, D33, D41 to D44, D52; RULEBOOK R2, R63). The second run of the area recorded the
+public goldens that are on main; it is cited as [Or]. It gave every statement marked
+"Contradicted [Or47]" the same answer again, and "Observed" below states by item what it
+recorded. Where [Or] and a page disagree, [Or] decides (R2).
 
-This is a baseline area (PROMPT_AMENDMENTS item 24, RULEBOOK R61): its line of `BACKLOG.md`
-carries the flag `baseline`, so the unit is this memo, the `api-docs` entries, the probes,
-and their goldens, and nothing under `Sources/`.
+The area was a baseline unit (PROMPT_AMENDMENTS item 24) until this run. It is now implemented
+under `Sources/Foundation/`: "What Nashi declares" lists the declarations, "Observed" the
+answers of [Or], and "A: asked after the run" the items that those answers leave open or that
+RULEBOOK R68 asks to be recorded whole before the implementation can hold them.
 
 The reference pages are uneven. The path members come with tables of examples; the searching and
 comparing members name their options and say which shorter member forwards to which longer one;
@@ -88,6 +91,8 @@ for `https://developer.apple.com/documentation/foundation/nsstring/`, `MS/` for
 | [OvlS] | https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSString.swift (the Foundation overlay for `NSString` as Apple published it in the Swift repository) |
 | [OvlR] | https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSRange.swift (the overlay for `NSRange`) |
 | [OvlB] | https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/String.swift (the overlay that bridges `String` and `Substring` to `NSString`) |
+| [CS] | https://developer.apple.com/documentation/foundation/characterset and its pages `init()`, `init(charactersin:)-87m2b` (the one that takes a `String`), `whitespaces`, `whitespacesandnewlines`, `decimaldigits`, `letters` (fetched 2026-12-03) |
+| [Or] | Oracle observation: the public goldens of this area on main, recorded by the second run of cycle 47 (the commits `b5521107`, `b38171cb` and `355bc12e`) |
 | [Or47] | Oracle observation: the run of this area in cycle 47, whose public goldens the commits `be7c39f8` and `8d51a40a` recorded and whose rejected probes the commit `2531faa5` names; all were reverted with the unit and are read from the history only |
 
 [OvlS], [OvlR] and [OvlB] are Apple's official open-source repository (PROMPT.md §2.1 item 4).
@@ -101,7 +106,7 @@ guides date from 2014 and are treated the same way wherever a reference page say
 
 ### The declarations
 
-148 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSString"`:
+155 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSString"`:
 
 - 63 members of `NSString`: eight initializers ([Sinit] without `init()`, and `init(stringLiteral:)`
   [Slit]); `lengthOfBytes(using:)`, `maximumLengthOfBytes(using:)`; `compare(_:)`,
@@ -132,6 +137,15 @@ guides date from 2014 and are treated the same way wherever a reference page say
   `CustomStringConvertible`, `Decodable`, `Encodable`, `Equatable`, `Hashable`, `Sendable`,
   `SendableMetatype`; the six functions [Rf], kind `function`; and `NSNotFound` [NF].
 - `String.init(_:)` taking an `NSString` [StrInit].
+- `CharacterSet`, kind `struct` and marked `"membersTranscribed": false`, with six of its
+  members: `init()`, the `init(charactersIn:)` that takes a `String`, and the four read-only
+  static properties `whitespaces`, `whitespacesAndNewlines`, `decimalDigits`, `letters` [CS].
+  They were added in the run that implements the area: five members of `NSString` take a
+  `CharacterSet`, the target's Foundation has no such type and no other area has transcribed
+  it. Only what "Means of observation" lets a probe of this area write is transcribed; the
+  rest of the type ([CS] lists two more `init(charactersIn:)`, the set operations and 13
+  conformances) belongs to the area that will own it, and nothing here states its behavior
+  beyond D74.
 
 Eleven entries that this memo also describes were added earlier with
 `"area": "Foundation/Bridge"` and no compile probe, and this unit leaves them as they are: the
@@ -231,6 +245,52 @@ here (D1 to D6, D60) and is probed in this area like that of the 148. The types
   `Substring`: its four members are entries of `Foundation/Bridge`; probes reach it only through
   `as`, `as?`, `as!` and `is`.
 
+## What Nashi declares
+
+The declarations of the area for the Nashi target, each body a trap that names the symbol as
+`api-docs` does (PROMPT.md §2.3 item 2). Four files under `Sources/Foundation/String/`:
+
+- `include/Foundation/NSMutableString.h` and `NSMutableString.m`: the class `NSMutableString`
+  in Objective-C, a subclass of `NSString`, with `init` and `initWithCapacity:` as its
+  designated initializers and five members. The selectors are those the Objective-C side of
+  [M] gives: `initWithCapacity:`, `appendString:`, `insertString:atIndex:`,
+  `deleteCharactersInRange:`, `replaceCharactersInRange:withString:`, `setString:`; the
+  compiler derives the Swift names of the entries from them. The header also states that
+  `NSString` conforms to `NSMutableCopying`, whose one member `mutableCopyWithZone:` traps.
+- `NSString.swift`: the eleven encoding constants; the conformance of `NSString` to
+  `NSSecureCoding`, and through it to `NSCoding` (both protocols are names without members
+  until `Foundation/NSCoding`); the alias `NSString.CompareOptions` for `String.CompareOptions`;
+  in one extension of `NSString` the 59 members that take or return a Swift type, without
+  selectors; `NSMutableString.replaceOccurrences(of:with:options:range:)`; and
+  `String.init(_:)`. A member here is not reachable from Objective-C and a subclass cannot
+  override it; whoever implements one may give it the selector of its page.
+- `NSRange.swift`: the six functions, and the conformances of `NSRange` to `Equatable`,
+  `Hashable`, `CustomStringConvertible`, `CustomDebugStringConvertible`, `CustomReflectable`,
+  `Decodable` and `Encodable`, each requirement a trap named after the conformance entry.
+- `CharacterSet.swift`: the structure `CharacterSet` with the six members of D74 and no
+  storage.
+
+Not declared in this run, because the target already has them:
+
+- the class `NSString`, `length`, `character(at:)`, `init()`, the `init(string:)` that takes a
+  `String`, `getCharacters(_:range:)` and the conformance to `NSCopying`
+  (`Sources/Foundation/Bridge/include/Foundation/NSString.h`), and `init(stringLiteral:)` with
+  the three literal conformances (`Sources/Foundation/Bridge/StringMembers.swift`);
+- `hash`, `description` and `isEqual(_:)`, which the class defines over the root class's
+  declarations, and the conformances `Equatable`, `Hashable`, `CustomStringConvertible`,
+  `CustomDebugStringConvertible`, `CVarArg` and `NSObjectProtocol`, which every `NSObject` has;
+- `NSRange` with `init()`, `init(location:length:)` and its two fields, and `NSNotFound`
+  (`Sources/Foundation/Bridge/include/Foundation/NSRange.h`); `BitwiseCopyable`, `Sendable`
+  and `SendableMetatype` come with a C structure of two integers;
+- `String.CompareOptions`, its eight constants, `init(rawValue:)` and its conformances, which
+  are swift-foundation's (`FoundationEssentials`, exported by the target's Foundation);
+- the conformances of `NSMutableString`, all inherited from `NSString`, and none to `Sendable`
+  (K8).
+
+What exists was written for the bridge before this area had goldens. The public goldens of
+the area judge it like every declaration above: nothing in this list is a statement that the
+existing behavior is right.
+
 ## Documented behavior
 
 ### Characters, length, creation
@@ -253,7 +313,8 @@ here (D1 to D6, D60) and is probed in this area like that of the 148. The types
 - D8. `init(bytes:length:encoding:)` reads exactly `length` bytes in the encoding named; the
   bytes need no terminator [Sinit].
 - D9. `init(data:encoding:)` converts the bytes of the data, read in the encoding named, to
-  UTF-16, and returns `nil` when they are not valid in that encoding [Sinit].
+  UTF-16, and returns `nil` when they are not valid in that encoding [Sinit]. Contradicted for
+  ASCII [Or]: a byte above 0x7F read as ASCII gave a string, not `nil` (O-L, A2).
 - D10. Bytes read as UTF-16 with no byte order named are taken as big-endian unless they start
   with a byte-order mark, which then decides [S].
 - D11. `init(stringLiteral:)` creates a string with the value of the literal [Slit]. [OvlS]
@@ -374,7 +435,8 @@ here (D1 to D6, D60) and is probed in this area like that of the 148. The types
   whitespace at the start and read a decimal integer; text that does not start with one gives
   0. On overflow `intValue` gives the largest or smallest `Int32` and `longLongValue` the
   largest or smallest `Int64`; the page of `integerValue` says nothing of overflow [Snum].
-  Contradicted in part [Or47]: a line feed at the start was not skipped (V2).
+  Contradicted in part [Or47]: a line feed at the start was not skipped (V2). [Or]: a carriage
+  return was not skipped either, and `integerValue` gave the extremes of `Int` on overflow.
 - D43. `boolValue` skips whitespace at the start, then an optional `+` or `-`, then zeros, and
   is true when the next character is `Y`, `y`, `T`, `t`, or a digit from 1 to 9, whatever
   follows; otherwise false [Snum]. Contradicted in part [Or47]: after a sign, a letter gave
@@ -390,7 +452,9 @@ here (D1 to D6, D60) and is probed in this area like that of the 148. The types
   receiver in the encoding as an external representation: with a byte-order mark where the
   encoding needs one to state its byte order. Without leave to lose information the result is
   `nil` when the receiver cannot be converted; with it, characters may be removed or changed,
-  as `Á` becomes `A` in ASCII [Senc].
+  as `Á` becomes `A` in ASCII [Senc]. [Or]: the mark is written for `NSUTF16StringEncoding` and
+  `NSUTF32StringEncoding` only, as FF FE and FF FE 00 00 before little-endian units, and not
+  for the constants that name a byte order (O-E).
 - D46. `lengthOfBytes(using:)` is the exact number of bytes the receiver takes in the encoding,
   without a terminator and not as an external representation, and 0 when the receiver cannot be
   converted. `maximumLengthOfBytes(using:)` is an upper estimate found without reading the
@@ -498,6 +562,15 @@ here (D1 to D6, D60) and is probed in this area like that of the 148. The types
 - D73. The page of `description` for a string object has a declaration and no text [Sdesc];
   [ODesc] says only that the property is a textual representation of the receiver.
 
+### Character sets
+
+- D74. A `CharacterSet` is a set of Unicode scalars. `init()` makes the empty set;
+  `init(charactersIn:)` with a `String` makes the set of the characters in that string;
+  `whitespaces` holds the characters of the general category Zs and U+0009;
+  `whitespacesAndNewlines` those of the categories Z*, U+000A to U+000D and U+0085;
+  `decimalDigits` those of the category of decimal numbers; `letters` those of the categories
+  L* and M* [CS]. The pages do not say which version of Unicode decides a category (A19).
+
 ## Means of observation
 
 What a probe needs in order to record these behaviors on both platforms; nothing here is a
@@ -539,13 +612,17 @@ statement about Apple's behavior.
   itself fixes the spelling (precomposed or decomposed).
 - Nothing in this area reads the user's locale, the time zone, the file system, or the home
   directory. The path members get only literal text.
-- Some statements may not build on Linux against the toolchain's Foundation, which is what a
-  baseline probe sees there: the coercion `x as NSString` of a `String`, a member this area
-  lists that the toolchain's module lacks or declares with other types (an encoding as `UInt`,
-  an option set under another name), a conformance. Whether each builds is found with
-  `harness/build-request`, not from this memo; the forms `x as Any as? NSString` and
+- On Linux the probes of the area are built for the Nashi target against the declarations
+  under "What Nashi declares" once the area is listed (PROMPT_AMENDMENTS item 31). A probe may
+  use of `CharacterSet` only the six members D74 names, and of other areas only what the
+  target's Foundation already declares; whether a statement builds is found with
+  `harness/build-request`, not from this memo. The forms `x as Any as? NSString` and
   `x as AnyObject as? NSString` reach the bridge through a dynamic cast and are separate items
   (B7) for that reason.
+- A domain that R68 asks to be recorded whole (the items of A that say "whole") is recorded as
+  arrays in the order of the domain, one element for each point with none left out, cut into
+  as many records as the time limit of a probe needs; an element that would be `nil` is
+  recorded as -1 or as an empty array, as the item says.
 - Items marked "may end the process" can raise an Objective-C exception or trap on iOS: such a
   call is observed alone, after every other value of its case has been recorded, and is
   handled by RULEBOOK R64 if it does end the process. The calls under "Ended the process" are
@@ -1091,6 +1168,185 @@ statement about Apple's behavior.
 - X16. `canBeConverted(to:)` with the receiver's own `smallestEncoding` and with its
   `fastestEncoding` (true by D47), for the receivers of E10.
 
+### A: asked after the run
+
+Items that the answers of [Or] ("Observed") leave open, or whose answer is one datum for each
+point of a domain that no rule known to this memo generates. For the second kind RULEBOOK R68
+applies: the domain is recorded whole in public probes, and until it is, the implementation
+of that member is not finished. Such items say "whole" and name the domain. A hypothesis
+stated here is a way to choose inputs, not a statement about Apple's behavior.
+
+- A1. `NSString()` (D5): its length (0), `isEqual(to: "")`, its `hash` against that of a
+  literal `""`, and `NSString() is NSMutableString` (A22).
+- A2. Bytes above 0x7F read as ASCII (D9 is contradicted for them, O-L). Whole: each byte from
+  0x80 to 0xFF, alone, through `init(data:encoding:)` with `NSASCIIStringEncoding`, recorded
+  as the one code unit of the result, or -1 for `nil`. [Or] has two points, 0xC8 and 0xE9,
+  both the code unit of the same value. The same 128 bytes through
+  `init(bytes:length:encoding:)` and `init(cString:encoding:)` (open: whether the three
+  initializers agree). The other direction: `data(using: NSASCIIStringEncoding)` of each of
+  U+0080 to U+00FF, as a `Bool` for `nil`, whole.
+- A3. Mac OS Roman. Whole: each byte from 0x00 to 0xFF, alone, through `init(data:encoding:)`
+  with `NSMacOSRomanStringEncoding`, recorded as the code units of the result (an array, since
+  a byte may give more than one unit, and empty for `nil`); and for each of those 256
+  strings, the bytes `data(using:)` gives back. [Or] has one point, U+00E9 and the byte 0x8E.
+  Then, whole over U+0080 to U+00FF and over the code points the first record produced:
+  whether `canBeConverted(to:)` is true.
+- A4. ISO Latin 1. [Or] has the bytes 0x80 to 0xFF, each read as the code unit of its value.
+  Whole: the bytes 0x00 to 0x7F the same way, and `data(using: NSISOLatin1StringEncoding)` of
+  each of U+0080 to U+00FF as the byte, or -1. U+0100 and U+20AC (open: `nil`).
+- A5. Lossy conversion (D45, O-E). The byte or bytes a character becomes when it cannot be
+  written in the encoding is a table: [Or] has `Á` to `A`, `é` to `e`, `ß` to `s`, `日` to `?`,
+  U+0301 after `a` to `?`, U+1F600 to one `?`. Whole, for each of `NSASCIIStringEncoding`,
+  `NSISOLatin1StringEncoding` and `NSMacOSRomanStringEncoding`: for every scalar from U+0080
+  to U+FFFF outside U+D800 to U+DFFF, the bytes of `data(using:allowLossyConversion:)` with
+  `true` for the string of that one scalar. Beyond the basic plane the first and the last
+  scalar of each plane from 1 to 16 (open: one `?` each, as U+1F600). A lone high and a lone
+  low surrogate with each of the three encodings and with UTF-16 and UTF-32 (open: `nil`, as
+  UTF-8 gave, or bytes). Hypothesis that fits the six points, for choosing where a table could
+  give way to a rule: the first ASCII letter of a decomposition, otherwise `?`; `ß` to `s`
+  fits no decomposition, so the records decide.
+- A6. The order without options (C1 to C3, O-C). Two rules fit [Or]: (a) both sides are
+  decomposed canonically and compared scalar by scalar by code point; (b) letters are compared
+  first and marks only to break a tie. Pairs on which they differ, each also reversed:
+  `"\u{E9}a"` against `"eb"` ((a) descending, (b) ascending); `"\u{E9}"` against `"ez"`;
+  `"e\u{301}"` against `"f"`; `"\u{E9}"` against `"e\u{302}"`; `"a\u{301}"` against
+  `"a\u{300}"`; U+FF41 against `"b"`; U+00C5 against `"B"`; U+FB01 against `"fi"` and against
+  `"fj"` (a compatibility form, not a canonical one); U+F900 against U+8C48, its canonical
+  equivalent (open: same) and against U+9000; U+AC00 against U+1100 followed by `"z"`. With
+  `literal`: U+FFFF against U+10000 and U+E000 against U+1F600 (open: by code unit, descending
+  for both, or by code point as without the option).
+- A7. `caseInsensitive` beyond C4 (O-C: `ß` equals `SS`, final sigma equals sigma, U+0130 is
+  after `i`). Comparison of: U+0130 against `"i\u{307}"`; U+FB01 against `"FI"`; U+01C5 against
+  U+01C6 and against U+01C4; U+212A (Kelvin) against `"k"`; U+0131 against `"I"`; U+1E9E
+  against `"ss"`. Search with the option: `"STRASSE"` for `"ß"` (open:
+  `{4, 2}` or not found); `"ss"` for `"ß"` with `anchored`; `"aß"` for `"S"` (open: found
+  inside the folded letter or not).
+- A8. `numeric` beyond C5 (O-C). `"a\u{FF12}"` against `"a10"` (ascending if the full-width
+  digit counts as the number 2, descending if it is a plain character); `"a007b"` against
+  `"a7a"`; `"a1"` against `"a01"` and the reverse with `[.numeric, .forcedOrdering]` (O-C has
+  one direction: the longer run is after); `"a2b10"` against `"a2b9"`; a run of digits against
+  a longer run of zeros (`"a0"` against `"a000"`); `"1.5"` against `"1.10"` at the start of a
+  string.
+- A9. `diacriticInsensitive` and `widthInsensitive` beyond C7. Comparison with the first
+  option of: `"ø"` against `"o"`, `"ł"` against `"l"`, `"æ"` against `"ae"` (letters without a
+  canonical decomposition; open: ordered); `"e\u{301}\u{302}"` against `"e"`; U+3099 after
+  U+304B against U+304B (a Japanese voicing mark; open); U+AC00 against U+1100. With the
+  second: half-width U+FF76 U+FF9E against U+30AC; U+3000 against a space; U+FF11 against
+  `"1"`; U+FFE5 against U+00A5. A search with each option whose match is longer or shorter
+  than the argument, recorded as the range.
+- A10. Where `hash` reads (C12, O-C). Whole, for a string of one repeated letter of each of
+  the lengths 32, 64, 96, 97, 128, 200 and 1000: for every index, whether replacing the unit
+  at that index by another letter changes the hash (an array of `Bool` in index order). And
+  for the same lengths, that an `NSMutableString` and an object made with
+  `init(characters:length:)` of equal content hash like the one made with `init(string:)`.
+- A11. Which characters end a word for `capitalized` (D33 contradicted, O-T: a hyphen, a
+  digit and a no-break space do, an apostrophe does not). Whole over ASCII: for every
+  character `c` from U+0020 to U+007E, `capitalized` of `"a"`, `c`, `"b"`, recorded as the
+  code units of the result. Beyond ASCII, the same three-character form with U+2019, U+00B7,
+  U+00AD, U+0301, U+200B, U+200D, U+2014, U+3000, U+0660, U+65E5, U+1F600 and U+00DF. Hypothesis
+  for choosing more inputs: a cased letter starts a word unless the nearest character before
+  it that Unicode does not call case-ignorable is a cased letter. Also: `"ǆ"` in the middle of
+  a word after uppercase letters (`"AǄB"`), `"ﬁx"` (open: `"Fix"`, or the ligature kept), and
+  a word of one titlecase letter U+01C5.
+- A12. What the numeric members skip at the start (V2, O-V). Whole over the category Zs
+  (U+0020, U+00A0, U+1680, U+2000 to U+200A, U+202F, U+205F, U+3000) and beside it U+0009,
+  U+000B, U+000C, U+001C to U+001F, U+0085, U+180E, U+2028, U+2029, U+200B and U+FEFF: each
+  before `"5"` for `integerValue` and `doubleValue`, and before `"y"` for `boolValue`. After a
+  sign (O-V: `"- 5"` is -5 for the integer members only): `"+ 5"`, `"-\t5"`, `"-\u{A0}5"`,
+  `"- - 5"`, `"-\n5"` for `intValue`, `integerValue` and `longLongValue`.
+- A13. Which digits count (V4, O-V: full-width and Arabic-Indic digits do). For the three
+  integer members and `doubleValue`: U+0967 U+0968 (Devanagari), U+06F1 U+06F2, U+0E51 U+0E52
+  (Thai), U+1D7CF U+1D7D0 (beyond the basic plane), `"1"` followed by U+FF12 (mixed), U+00B2
+  (a superscript, not a decimal digit), U+2160 (a Roman numeral), U+4E00 U+4E8C (ideographs).
+  For `doubleValue` also: U+FF11 `"."` U+FF15; U+FF11 U+FF0E U+FF15 (a full-width period);
+  `"1"` U+066B `"5"`; `"1e"` U+FF12; U+FF0D `"5"` and U+2212 `"5"` (other minus signs). For
+  `boolValue`: U+FF11 alone, and U+0660 followed by `"y"`.
+- A14. `boolValue` after zeros and signs (D43 contradicted, O-V). `"0y"`, `"00t"`, `"0Y"`
+  (zeros without a sign: true by D43; false if a letter counts only as the first character
+  after the whitespace), `"+0y"`, `" +1"`, `"+ 1"`, `"--1"`, `"+-1"`, `"-0"`, `"-00"`, `"1y"`,
+  `"2"`, `".1"`, `"+.1"`, `"0x1"`, `"y1"`, `"Yes"`, `"tRUE"`.
+- A15. The notation of `doubleValue` and `floatValue` beyond V3 and V4. `"1E3"`, `"1e-2"`,
+  `"1e+2"`, `"1e 2"`, `"1.5.2"`, `"1_000"`, `"0x1p3"`, `"1d3"`, `"1e400"` and `"-1e400"`
+  (the infinities by D41), `"4.9e-324"`, `"2e-324"` (open: 0 or the smallest subnormal),
+  `"1.7976931348623159e308"` (open: infinity or the largest finite value),
+  `"9007199254740993"` (the nearest `Double`), `"0.1000000000000000055511151231257827"`; each
+  recorded with `String(x)`. For `floatValue`: `"1.000000178813934316171875"`, which is just
+  below the middle of two neighbouring `Float` values and whose nearest `Double` is that
+  middle (open: the lower `Float` if the text is read as a `Float`, the upper if a `Double`
+  is read and then narrowed); `"1e-46"`; `"3.4028235e38"` and `"3.4028236e38"`.
+- A16. Which characters an extension may hold (P5, P8, O-P: a separator and a space make
+  `appendingPathExtension` answer `nil`, and `"a.t xt"` has no extension). Whole over ASCII:
+  for every character `c` from U+0020 to U+007E, whether
+  `("a" as NSString).appendingPathExtension("t" + c + "x")` is `nil`, and the `pathExtension`
+  of `"a.t"`, `c`, `"x"`. Beyond: the extensions `"t."`, `"."`, `".."`, `"t\u{A0}x"`, `"é"`,
+  U+1F600, U+3000 inside, and a tab; the receivers `"a."`, `".a"`, `"a/."`.
+- A17. Leading periods and separators (P5, P3, O-P: `"..a"` and `".tiff"` have no extension,
+  `".scratch.tiff"` has one). `pathExtension` and `deletingPathExtension` of `".a"`, `"...a"`,
+  `"..a.b"`, `".a."`, `"a..b"`, `"/x/..a"`, `"a.b."`, `"."` followed by 300 letters.
+  `pathComponents`, `lastPathComponent` and `deletingLastPathComponent` of `"///"`, `"/a//"`,
+  `"a///b"`, `"~"`, `"~/"`, `"~a/b"`.
+- A18. Composed character sequences beyond Q2 (O-Q). At each index of: three regional
+  indicators (open: how the odd one is grouped); `"\n\r"`; a base with U+FE0F; the keycap
+  sequence `"1\u{FE0F}\u{20E3}"`; `"a\u{200D}b"` (a joiner between letters; open: one
+  sequence or three); a flag made of tag characters (U+1F3F4 and six tags with U+E007F);
+  U+0915 U+094D U+0937 (N13); U+0E01 U+0E33 (Thai with SARA AM); a Hangul syllable U+AC00
+  followed by the jamo U+11A8; a lone low surrogate followed by a mark; two U+200D in a row
+  between emoji.
+- A19. `CharacterSet` as this area needs it (D74), observed through the string members that
+  take a set. Whole over the two documented lists: for each of the characters A12 names,
+  whether `rangeOfCharacter(from:)` of the one-character string finds it with `.whitespaces`,
+  and with `.whitespacesAndNewlines`. `.decimalDigits` with `"5"`, U+FF15, U+0665, U+00B2,
+  U+2160 and U+1D7CF; `.letters` with `"a"`, U+0301, `"5"`, U+65E5, U+01C5 and U+1D400.
+  `init(charactersIn:)` with a string that repeats a character, with a decomposed `é` (two
+  members, O-F), with U+1F600 (one member, O-F), and with the empty string (the same as
+  `init()`, which finds nothing: O-F has the empty set through one of the two only).
+  `trimmingCharacters(in:)` of `"a\u{301}"` with a set that holds U+0301, and of `"e\u{301}x"`
+  with a set that holds `e`.
+- A20. `maximumLengthOfBytes(using:)` with the other constants (E9, O-E: one byte a code unit
+  for ASCII, three for UTF-8, two for UTF-16, four for UTF-32): `"abc"` and U+1F600 with each
+  of the eleven constants.
+- A21. `fastestEncoding` and `smallestEncoding` beyond E10 (N11, O-E). U+00D0 (in ISO Latin 1,
+  not in Mac OS Roman); U+03C0 (in Mac OS Roman, not in ISO Latin 1); `"é"` with U+03C0; 300
+  ASCII letters; `"abc"` made with `init(data:encoding:)` from UTF-16 data; a mutable string
+  that held `"é"` and was set to `"abc"`; a `String` of ASCII bridged with `as`.
+- A22. Where the answer of M10 changes (O-M). For `init(string:)` and for a typed literal:
+  ASCII text of every length from 0 to 16, and of 20 and 30, each recorded as
+  `x is NSMutableString`; three characters outside ASCII (`"日本語"`); for the copy of a
+  mutable string the lengths 0, 7, 8, 12 and 16. No mutating member is called on an object
+  that was made as immutable: what such a call does is "Not probed" (N15).
+- A23. Malformed UTF-8 beyond L5, through `init(bytes:length:encoding:)` and
+  `init(data:encoding:)`: a lone continuation byte; F4 90 80 80 (above U+10FFFF); a five-byte
+  form; C0 80; EF BF BE (U+FFFE, a noncharacter; open: kept); the mark EF BB BF through
+  `init(bytes:length:encoding:)` and `init(utf8String:)` (dropped by `init(data:encoding:)`,
+  O-L; open for the other two) and the mark alone.
+- A24. UTF-16 and UTF-32 input beyond L8 (O-L). `NSUTF16StringEncoding`: the two bytes of a
+  mark alone; one byte; a lone high surrogate; the mark in the middle of the data (open: kept
+  as U+FEFF). `NSUTF32StringEncoding` and the two constants that name an order: the value
+  0x110000, the value 0xD800, five and seven bytes, the mark alone.
+- A25. A lone surrogate written out (E5, E7, O-E: `canBeConverted(to:)` is true for UTF-8 and
+  UTF-16; the UTF-8 data is `nil`): the bytes of `data(using:)` with `NSUTF16StringEncoding`,
+  the two UTF-16 constants that name an order, and `NSUTF32StringEncoding` (open: `nil`, the
+  unit as it is, or U+FFFD), and `lengthOfBytes(using:)` of the same receiver with UTF-8.
+- A26. `NSIntersectionRange` with an empty range (G6, O-G: `{2, 0}` with `{0, 5}` gave
+  `{2, 0}`, adjacent ranges `{0, 0}`). `{0, 5}` with `{2, 0}` (the other order); `{3, 0}`
+  with `{3, 4}` and the reverse; `{5, 0}` with `{0, 5}` and the reverse; `{2, 0}` with
+  `{2, 0}`; `{0, 0}` with `{0, 0}`. `NSUnionRange` of `{2, 0}` with `{0, 5}`.
+- A27. Searching and equivalence beyond F1 (O-F). `"cafe\u{301}"` searched for `"e"` in the
+  range `{0, 4}`, which ends between the base and its mark (open: `{3, 1}` or not found);
+  the same receiver for `"e"` with `anchored` in the range `{3, 2}` (C13 found the base as a
+  prefix; open); `"caf\u{E9}"` for `"e\u{301}"` with `backwards`, and with `[.literal,
+  .caseInsensitive]` for `"CAF"`; `"x\u{1F600}y"` for the high surrogate alone, made with
+  `init(characters:length:)` and passed as a `String` (open: what reaches the search).
+- A28. Replacing and dividing across spellings (O-T). `"cafe\u{301}s"` with `"\u{E9}"`
+  replaced by `"E"`, without options: the code units of the result (open: both units of the
+  receiver's spelling are replaced), and the count from `replaceOccurrences` with the content.
+  `replaceOccurrences` with `anchored` and a replacement that is the target (`"aab"`, `"a"` by
+  `"a"`: the count).
+- A29. Case mapping beyond T2 (O-T). `lowercased` of `"Σ"`, `"ΑΣ."`, `"ΑΣΑ"`, `"Σ Σ"`;
+  `uppercased` of U+0149, U+01F0, U+0390, U+1F80; both of a string that holds a lone
+  surrogate, recorded as the `utf16` code units of the result; `uppercased` of `"i"` and
+  `lowercased` of `"I"` (no locale: `"I"` and `"i"`).
+
 
 ## Boundaries and interactions of each symbol
 
@@ -1164,6 +1420,170 @@ above. A conformance without behavior of its own is covered when it builds.
 | `NSNotFound` | D68, K10 | G2, G3 | F5 (what a failed search returns) |
 | the conformances of `NSRange` | D69, G4, G7 to G10 | G7 (`NSNotFound`), G10 (bad input) | G8 (set and dictionary) |
 | `String.init(_:)` and the casts | D70, D71, B1, B2 | B4, B1 (empty, NUL) | B3, B5 to B9, X2, X3 |
+| `CharacterSet`, `init()`, `init(charactersIn:)` | D74, F8, T5 | F8 and T5 (empty set), A19 (repeated, decomposed, beyond the basic plane) | F9, T5, T6, A19 (trimming) |
+| `CharacterSet.whitespaces`, `whitespacesAndNewlines` | D74, T6 | A19 (each documented member, the newline characters) | T6, X9 |
+| `CharacterSet.decimalDigits`, `letters` | D74, A19 | A19 (digits and letters that are not of the category, beyond the basic plane) | A19 (through `rangeOfCharacter(from:)`) |
+
+The items of A extend the rows of the members they name: A1 `init()`; A2 to A5, A23 to A25 the
+initializers from bytes and data, `data(using:allowLossyConversion:)` and
+`canBeConverted(to:)`; A6 to A9 the `compare` members and the searches with options; A10
+`hash`; A11 and A29 the case members; A12 to A15 the six numeric properties; A16 and A17 the
+path members; A18 the two composed-sequence members; A20 and A21 the four encoding
+properties and estimates; A22 the two classes; A26 the two range functions; A27 and A28 the
+searching and replacing members.
+
+## Observed
+
+What [Or] recorded, by the items above; every sentence is an oracle observation (R1). An
+answer the pages already gave is repeated only where an item called it open. Inputs are those
+the item names unless stated.
+
+- O-K. K1 and K2 built and gave the stated types and equal results with and without
+  `options:`. K3: the raw values are `caseInsensitive` 1, `literal` 2, `backwards` 4,
+  `anchored` 8, `numeric` 64, `diacriticInsensitive` 128, `widthInsensitive` 256,
+  `forcedOrdering` 512; the two option types are one; `init(rawValue: 1 << 20)` keeps the bit.
+  K5: the three typed literals and the generic cluster literal gave the code units of the
+  literal as written (`e` with U+0301 stays two units). K6: a literal typed `NSMutableString`
+  builds and `append(_:)` changes it. K7: the three inherited initializers give objects that
+  `append(_:)` changes. K10 is true. K11: a `Substring` bridges with `as` to its own code
+  units. K12: `hashValue` equals `hash`, and `==` compares content.
+- O-L. L4: `init(characters:length:)` keeps lone and reversed surrogates as given. L5: all
+  four malformed inputs of `init(utf8String:)` gave `nil`. L6: valid UTF-8 gave its text; a
+  length that cuts a sequence gave `nil`; length 0 the empty string; an embedded NUL is a
+  character; the byte 0xE9 read as ASCII gave U+00E9. L7: empty data gave the empty string;
+  invalid UTF-8 `nil`; a leading EF BB BF is dropped; the Latin 1 bytes 0x80 to 0xFF gave the
+  code units 0x80 to 0xFF; the byte 0xC8 read as ASCII gave U+00C8. L8, `NSUTF16StringEncoding`:
+  no mark reads big-endian (so little-endian bytes without a mark gave 0x6800 0x6900), either
+  mark decides and is dropped, and of five bytes the last is dropped. With the big-endian or
+  little-endian constant nothing is detected: a mark of the same order stays as U+FEFF, one
+  of the other order as U+FFFE, and the units are read in the named order. L8,
+  `NSUTF32StringEncoding`: no mark reads big-endian, either mark decides and is dropped,
+  little-endian bytes without a mark gave `nil`, and of six bytes the last two are dropped;
+  with a constant that names the order a mark of that order stays as U+FEFF and bytes of the
+  other order gave `nil`, with or without a mark. L9: the byte 0xE9 in an ASCII C string gave
+  U+00E9. L10: no normalization.
+- O-C. C1 and C2: `"a"` is after `"B"`, `"Z"` before `"a"`, `"a"` after `"_"`, U+00E9 before
+  `"f"`, a prefix before the longer string, U+FFFF before U+10000, U+E000 before U+1F600; each
+  reversed pair gave the reverse. So the order is not by UTF-16 code unit (the last pair) and
+  not alphabetical (the first); A6 names the rules that fit. C3: without options the
+  precomposed and decomposed spellings of `é`, U+212B and U+00C5, and U+AC00 and its jamo are
+  the same; with `literal` each precomposed form is after its decomposition. C4:
+  `"straße"` equals `"STRASSE"`, final sigma equals sigma, U+0130 is after `"i"`. C5:
+  `"a007"` equals `"a7"`; the 30-digit runs order by their last digit; `"a"` followed by
+  U+FF12 is after `"a2"`; `"a"` is after `"1"`. C6: with `[.numeric, .forcedOrdering]` `"a007"`
+  is after `"a7"`; `forcedOrdering` alone leaves equal strings the same. C7: each option makes
+  its pair the same, and without it the accented and the full-width string come after. C8:
+  the range of one decomposed character equals the precomposed argument; an empty range equals
+  `""` and is before `"a"`. C9: equal throughout. C11: `isEqual(_:)` is false for a number and
+  for `nil`; `==` follows `isEqual(_:)` and calls the two spellings of `é` unequal. C12: the
+  four ways of making equal content hash alike; of a string of 200 equal letters a change at
+  index 100 changes the hash and a change at index 50 does not, so the hash does not read
+  every unit (A10). C13: literal matching throughout, as [Or47].
+- O-F. F1: without options each spelling of `é` finds the other, with the length of what the
+  receiver holds; with `literal` neither does; `"e"` is not found inside a decomposed `é`.
+  F2: `"aaaa"` searched backwards for `"aa"` gave `{2, 2}`. F4: nothing is found in an empty
+  range; the anchors are the ends of the range. F5: not found and `false` in all eight cases.
+  F6: `"straße"` searched for `"SS"` case-insensitively gave `{4, 1}`; the other options find
+  their text; `numeric` changes nothing. F7 follows F1. F9: a set that holds U+1F600 finds
+  `{1, 2}` forwards and backwards; the mark alone is found at `{1, 1}`. F10: `caseInsensitive`
+  has no effect on a character search (not found).
+- O-T. T1: a lone high surrogate before the appended text is U+FFFD in the returned `String`.
+  T2: U+FB01 uppercases to `FI`, U+0130 lowercases to `i` and U+0307, the last sigma of
+  `"ΟΔΟΣ"` becomes the final form, U+01C6 uppercases to U+01C4, U+10428 to U+10400. T3:
+  as [Or47], and U+01C6 at the start of a word becomes the titlecase U+01C5, `"ßa"` becomes
+  `"Ssa"`, a no-break space ends a word, runs of spaces are kept. T4: the empty receiver
+  gave one empty piece; the empty separator gave the receiver as one piece; `"aaa"` by
+  `"aa"` gave `""` and `"a"`; each spelling of `é` as separator splits at the other. T5: the
+  empty set and the empty receiver gave one piece; a set that holds U+1F600 splits at the
+  pair. T7: the empty range at the end is accepted; a cut inside a surrogate pair gives U+FFFD
+  for the lone half in the returned `String`; a cut between base and mark keeps both sides as
+  cut. T8: the result is not scanned again; `"aaa"` gave `"ba"`; the empty target changes
+  nothing. T9: `anchored` replaces every occurrence that follows the anchor without a gap
+  (`"aaab"` gave `"xxxb"`, and backwards `"baaa"` gave `"bxxx"`); `backwards` on `"aaa"` gave
+  `"ab"`; an occurrence that crosses the end of the range stays; an empty range changes
+  nothing; with `literal` the other spelling is not replaced.
+- O-Q. Q1 as stated. Q2: two marks belong to their base; a flag is one sequence of four
+  units, and of four regional indicators the first two are one sequence; the modifier
+  belongs to its emoji; the family joined with U+200D is one sequence of eight units; the
+  three jamo are one sequence; the carriage return of `"\r\n"` is a sequence of its own. Q3:
+  a mark at index 0 is a sequence of one unit. Q4: an empty range between a base and its mark
+  grows to the pair, an empty range at 0 grows to the first character, and an empty range at
+  the length stays empty.
+- O-V. V2: spaces, a tab, U+00A0, U+2002, U+2007 and U+3000 are skipped by all six members; a
+  line feed, a carriage return and the two together are not. `"+5"` is 5; `"--5"` and `"+-5"`
+  are 0. `"- 5"` is -5 for the three integer members, 0 for the two floating-point members
+  and `false`. V3: `"1e3"` is 1000 for `doubleValue` and 1 for the integer members; `"1e"` and
+  `"1e+"` are 1; `".5"`, `"5."` and `"-.5"` are read; `"."` is 0. V4: hexadecimal, binary and
+  octal prefixes give 0, `"010"` is 10; every spelling of infinity and NaN gives 0; full-width
+  and Arabic-Indic digits are read as 12 by the integer members and by `doubleValue`; 400
+  digits give infinity, `"1e-400"` 0, and `"-0"` and `"-0.0"` give negative zero. V5:
+  `integerValue` gives the extremes of `Int` like `longLongValue`. V6: `floatValue`
+  overflows to the infinity of the sign; `"16777217"` gave 16777216. V7: as [Or47]; also
+  `"+1"` and `"+01"` are true, `"-y"` and `"+0t"` false, `"- 1"` false, a full-width `Ｙ`
+  false, `"0.5"` false.
+- O-E. E1: ASCII 1, UTF-8 4, ISO Latin 1 5, Unicode and UTF-16 10, Mac OS Roman 30, UTF-16
+  big-endian 0x90000100, UTF-16 little-endian 0x94000100, UTF-32 0x8C000100, UTF-32
+  big-endian 0x98000100, UTF-32 little-endian 0x9C000100; each equals the raw value of the
+  `String.Encoding` constant of the same name. E2: no mark for UTF-8; the empty string gave
+  empty data. E3: `NSUTF16StringEncoding` writes FF FE and little-endian units,
+  `NSUTF32StringEncoding` FF FE 00 00 and little-endian units, and the empty string gave the
+  mark alone; the four constants that name an order write no mark, and empty data for the
+  empty string. E4: every round trip that had data gave the code units back without a
+  U+FEFF. E5: `é` is the byte 0xE9 in Latin 1 and 0x8E in Mac OS Roman; a lone surrogate gave
+  `nil` for UTF-8. E6, lossy ASCII: `Á` gave `A`, `é` gave `e`, `ß` gave the one byte `s`,
+  `日` gave `?`, `a` with U+0301 gave `a?`, U+1F600 gave one `?`; a lone surrogate with UTF-8
+  gave `nil` even with the leave. E7: the answer equals "the lossless data is not `nil`"
+  except for the lone surrogate with UTF-8 (true, data `nil`). E8: UTF-16 counts two bytes a
+  code unit and UTF-32 four a scalar, without a mark. E9: for `"abc"` 3 with ASCII, 9 with
+  UTF-8, 6 with UTF-16, 12 with UTF-32; 0 for the empty string. E10: `fastestEncoding` is 1
+  for `"abc"` and for the empty string and 10 for the three other receivers;
+  `smallestEncoding` is 1, 1, 30 for `"é"`, and 10 for `"日本"` and U+1F600. E11: the empty
+  string gave a pointer to a NUL; a lone surrogate `nil`. E12 as D48.
+- O-P. P1: every example but the trailing separator of D52. P2: the empty string has no
+  components, an empty last component, extension and parent, is not absolute, and
+  `appendingPathExtension` gave `nil`. P3: a trailing separator gives a last component `"/"`
+  (`"//"` gave `"/"` twice, `"a//b/"` gave `"a"`, `"b"`, `"/"`); `deletingLastPathComponent`
+  drops doubled separators with the component (`"/tmp//scratch"` gave `"/tmp"`, `"a//b/"`
+  gave `"a"`, `"a/"` gave `""`). P4: `"."` and `".."` are ordinary components without an
+  extension, and nothing is resolved. P5: no extension for `".tiff"`, `"a."`, `"..a"`,
+  `"a.b/.c"`, `"/a.b/c"` and `"a.t xt"`; `"a .txt"` gave `"txt"` and `"a "`; `"/a.b/"` gave
+  `"b"` and `"/a"`; `"a.tar.gz"` gave `"gz"` and `"a.tar"`; `"a.txt/"` gave `"txt"` and `"a"`;
+  an extension of 300 characters is one. P6: true for `"/"`, `"/a"`, `"//a"`, `"~"`, `"~/a"`
+  and `"~user/a"`, false for the rest. P7: one separator joins whatever the two sides carry
+  (`"/tmp"` with `"/x"` or `"x/"` gave `"/tmp/x"`, `"/tmp//"` with `"x"` the same); the empty
+  component gave `"/tmp"`; `".."` is appended as it is. P8: `nil` for an extension that holds a
+  separator or a space and for the receivers `"/"` and `""`; the empty extension gave the
+  receiver; `".txt"` gave `"a..txt"`; `"a/"` and `"a//"` gave `"a.txt"`; `"~"` gave `"~.txt"`.
+  P9: `"//a"` gave `"/"`, `"a/b//"` gave `"a"`, `"~/a"` gave `"~"`, `"~"` and `"a"` gave `""`.
+  P10: empty components are dropped wherever they stand (`[""]` and `[]` gave `""`,
+  `["", "a"]` gave `"a"`); `["a", "/", "b"]` and `["a/", "b"]` gave `"a/b"`; `["/", "/"]` gave
+  `"/"`. P11: the spelling given is kept.
+- O-M. M2: appending the string's own content doubles it. M3 and M4: a surrogate pair can be
+  split by an insertion or a deletion, and the halves stay. M6: the counts are 3, 0, 2, 3,
+  1 for `backwards` on `"aaa"` (content `"ab"`), 3 for `anchored` on `"aaab"`, 2 with the
+  longer replacement, and 0 for the empty target. M9: `copy()` of an immutable string of 40
+  characters is the same object. M10: `is NSMutableString` and the conditional cast are
+  false for a literal of 3 characters, for `init(string:)` from 3 characters, for the copy of
+  a mutable string of 7 characters and for a `String` of 41 characters bridged with `as`,
+  and true for a literal of 40 characters, for `init(string:)` from 40 characters and for the
+  copy of a mutable string of 40 characters; `is NSString` is true for all. Both the way the
+  object is made and its length decide (A22).
+- O-G. G1: `NSRange()` is `{0, 0}`. G2: `NSMaxRange` of `{NSNotFound, 1}` wraps to the
+  smallest `Int` and does not trap. G5: the union of `{0, 0}` and `{5, 2}` is `{0, 7}` and of
+  `{1, 0}` and `{4, 0}` is `{1, 3}`: an empty range counts with its location. G6: ranges that
+  are apart or adjacent gave `{0, 0}`; `{2, 0}` with `{0, 5}` gave `{2, 0}`. G7:
+  `description` writes `NSNotFound` as its digits and `debugDescription` as the word. G9 and
+  G10 as D69: two children, and the text `[[3,4]]`; a short array throws. G11: negative
+  fields read back.
+- O-B. B4: a lone surrogate is U+FFFD in the `String`, and the object made from that `String`
+  again has the original code units. B5: identical in both cases. B6 and B9: the `String`
+  keeps the content it had; the bridge copies a mutable string. B7: every cast succeeds. B8:
+  the two spellings are unequal as objects and equal as `String` values. B10: all five forms
+  give the content itself, without quotes or escapes.
+- O-X. X3: all equal, one member, and the two spellings of `é` are equal inside `AnyHashable`
+  (the rule of `String`). X4: the pieces `""`, `"usr"`, `"local"`, `"bin"` join to
+  `"usr/local/bin"`. X7: the same. X12: `"/a/b/"` comes back as `"/a/b"`. The rest as their
+  items state.
 
 ## Ended the process
 
@@ -1227,10 +1647,9 @@ R62).
   with the same text, between a literal and its `copy()`): it depends on how the system
   stores small strings and decides nothing an application can rely on. M9 and B5 ask for
   identity only with 40 characters of text made at run time.
-- N11. `fastestEncoding` and `smallestEncoding` of strings longer than a few characters or made
-  in other ways than a literal (from data in a given encoding, a mutable string after edits):
-  D47 allows the answer to depend on how the object stores its text. Input: the string of E10
-  made with `init(data:encoding:)` from UTF-16 data.
+- N11. `fastestEncoding` and `smallestEncoding`: answered for the five receivers of E10 (O-E),
+  and asked for other texts and ways of making the object in A21. Still not probed: strings
+  of thousands of characters, and a receiver that is a subclass of the application's own.
 - N12. Whether `NSString` is `Sendable` (K8): not listed by [S]. The oracle's build of K8
   reported the conformance of `NSString` to `Sendable` as unavailable [Or47]; source that does
   not build records nothing.
@@ -1243,3 +1662,10 @@ R62).
   negative index (N2), the index equal to the length on an `NSMutableString` (`"abc"` at 3)
   and on a string made by a literal or by `as`. R64 allows a trap on the stated precondition
   and no observation says the other receivers behave alike.
+- N15. A mutating member called on an object that was made as immutable and answers `true`
+  to `is NSMutableString` (O-M, A22): `(NSString(string: s) as! NSMutableString).append("x")`
+  for 40 characters of text. The pages give such an object no mutating members, and the call
+  may end the process.
+- N16. Everything of `CharacterSet` beyond the six members of D74: the other initializers,
+  `contains(_:)`, the set operations, `inverted`, the conformances, and the bridge to
+  `NSCharacterSet`. They belong to the area that will own the type.
