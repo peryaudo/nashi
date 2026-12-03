@@ -27709,6 +27709,69 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/replaceobject(at:with:)",
       "area": "Foundation/Bridge"
+    },
+    {
+      "name": "Error._domain",
+      "kind": "property",
+      "declaration": "var _domain: String { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.2-RELEASE/stdlib/public/core/ErrorType.swift",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "Error._code",
+      "kind": "property",
+      "declaration": "var _code: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.2-RELEASE/stdlib/public/core/ErrorType.swift",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "Error._userInfo",
+      "kind": "property",
+      "declaration": "var _userInfo: AnyObject? { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.2-RELEASE/stdlib/public/core/ErrorType.swift",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "Error._getEmbeddedNSError()",
+      "kind": "method",
+      "declaration": "func _getEmbeddedNSError() -> AnyObject?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.2-RELEASE/stdlib/public/core/ErrorType.swift",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "_convertNSErrorToError(_:)",
+      "kind": "function",
+      "declaration": "func _convertNSErrorToError(_ error: NSError?) -> any Error",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSError.swift",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "_convertErrorToNSError(_:)",
+      "kind": "function",
+      "declaration": "func _convertErrorToNSError(_ error: any Error) -> NSError",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSError.swift",
+      "area": "Foundation/NSError"
+    },
+    {
+      "name": "_getErrorDefaultUserInfo(_:)",
+      "kind": "function",
+      "declaration": "func _getErrorDefaultUserInfo<T>(_ error: T) -> AnyObject? where T : Error",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSError.swift",
+      "area": "Foundation/NSError"
     }
   ]
 }

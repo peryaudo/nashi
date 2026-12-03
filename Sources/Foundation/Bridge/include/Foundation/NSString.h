@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // The string class as far as the bridge between it and Swift's String needs it, declared from
 // https://developer.apple.com/documentation/foundation/nsstring: the two primitive methods of
-// the class cluster, the initializer of an empty string, copying, and the method that reads a
+// the class cluster, the initializers of an empty string and of a copy of a string, copying, and the method that reads a
 // range of UTF-16 code units. A subclass overrides `length` and `characterAtIndex:`; every
 // other member here works through those two. The other members of the class are not declared.
 //
@@ -28,6 +28,8 @@ __attribute__((swift_bridge("Swift.String")))
 - (unichar)characterAtIndex:(NSUInteger)index;
 
 - (nonnull instancetype)init NS_DESIGNATED_INITIALIZER;
+// https://developer.apple.com/documentation/foundation/nsstring/init(string:)-210xa
+- (nonnull instancetype)initWithString:(nonnull NSString *)aString;
 
 - (void)getCharacters:(nonnull unichar *)buffer range:(NSRange)range;
 
