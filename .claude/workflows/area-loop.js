@@ -387,7 +387,13 @@ function oracleStop(oracle, base, stage) {
 // replayed onto main and only commits are in harness/item diff, so a golden left uncommitted is
 // missing for the reviewer and for the gate, which then answers NO_GOLDEN (cycle 14).
 const goldenStatus = area => `git status --porcelain --untracked-files=all -- conformance/goldens/${area} conformance/goldens/_holdout/${area}; echo "exit=$?"`
-const leftover = area => ` Before you answer, run in the shard: ${goldenStatus(area)}. It must print nothing before its last line: commit every file it lists, unchanged and by explicit path, and run it again.`
+// The quarantine list is the daemon's file too (PROMPT.md 7.2 item 4, PROMPT_AMENDMENTS item 15), and
+// one list for all areas. A request answered from the oracle's cache writes no golden and still
+// leaves the lines of the probes it quarantined, and main judges a probe whose line was never
+// committed NO_GOLDEN (cycle 51, ADR-0046: the third sendback of Foundation/RunLoop).
+const QUARANTINE_LIST = 'conformance/quarantine.txt'
+const quarantineStatus = `git status --porcelain --untracked-files=all -- ${QUARANTINE_LIST}; echo "exit=$?"`
+const leftover = area => ` Before you answer, run in the shard: ${goldenStatus(area)}. It must print nothing before its last line: commit every file it lists, unchanged and by explicit path, and run it again. Then run: ${quarantineStatus}. It must print nothing before its last line either: when it lists ${QUARANTINE_LIST}, the oracle daemon changed the quarantine list, so commit that file by explicit path, exactly as the daemon left it and under the same trailer, whether or not there was a golden to commit (a probe answered from the oracle's cache as quarantined has a line there and no golden), and run it again. Never edit the list.`
 const GOLDENS = {
   type: 'object',
   properties: {
@@ -398,36 +404,78 @@ const GOLDENS = {
   required: ['exitStatus', 'uncommitted'],
 }
 
-// Checks with git status that no golden of the area is uncommitted: null, or the result of a lost
-// unit. What it finds uncommitted a helper commits once, and the check runs again. The result holds
-// the count and never what git status listed, because the paths name holdout probes (RULEBOOK R56).
-async function goldensCommitted(area, base, critical, when) {
-  const command = goldenStatus(area)
-  const stage = 'golden-check'
-  const lost = reason => ({ ...base, status: 'lost', stage, ...reason })
+// Checks with git status that nothing the command lists is uncommitted: {commits}, the number of
+// commits a helper made for it (0 or 1), or {stop} with the result of a lost unit. What it finds
+// uncommitted a helper commits once, and the check runs again. The result holds the count and never
+// what git status listed, because the paths name holdout probes (RULEBOOK R56).
+async function leftCommitted(files, area, base, critical, when) {
+  const { command, stage } = files
+  const lost = reason => ({ stop: { ...base, status: 'lost', stage, ...reason } })
   const ask = round => agent(
     `${read('PROMPT.md §4.5')}
-cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. Set uncommitted to the number of lines it printed before that line on standard output: each is one golden of the area ${area} that is modified, deleted, or untracked. Report no path and no name of a file. Put anything it printed on standard error in detail. Do not edit anything, do not commit, and do not retry.`,
-    { label: `goldens ${when}${round} ${area}`, phase: 'Oracle', schema: GOLDENS, ...helperFor(critical) })
+cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. Set uncommitted to the number of lines it printed before that line on standard output: each is ${files.each}. Report no path and no name of a file. Put anything it printed on standard error in detail. Do not edit anything, do not commit, and do not retry.`,
+    { label: `${files.check} ${when}${round} ${area}`, phase: 'Oracle', schema: GOLDENS, ...helperFor(critical) })
   const usable = answer => {
-    if (!answer) return { problem: { reason: `the helper that runs ${command} (${when}) gave no answer, so it is not known whether every golden of ${area} is committed` } }
+    if (!answer) return { problem: { reason: `the helper that runs ${command} (${when}) gave no answer, so it is not known ${files.known}` } }
     const detail = typeof answer.detail === 'string' && answer.detail ? { detail: answer.detail } : {}
-    if (answer.exitStatus !== 0) return { problem: { reason: `${command} (${when}) did not exit with status 0 (relayed: ${JSON.stringify(answer.exitStatus)}), so it is not known whether every golden of ${area} is committed`, ...detail } }
-    if (!Number.isInteger(answer.uncommitted) || answer.uncommitted < 0) return { problem: { reason: `the number of uncommitted goldens of ${area} (${when}) was relayed as something other than a count`, ...detail } }
+    if (answer.exitStatus !== 0) return { problem: { reason: `${command} (${when}) did not exit with status 0 (relayed: ${JSON.stringify(answer.exitStatus)}), so it is not known ${files.known}`, ...detail } }
+    if (!Number.isInteger(answer.uncommitted) || answer.uncommitted < 0) return { problem: { reason: `${files.number} (${when}) was relayed as something other than a count`, ...detail } }
     return { uncommitted: answer.uncommitted }
   }
   const first = usable(await ask(''))
   if (first.problem) return lost(first.problem)
-  if (first.uncommitted === 0) return null
+  if (first.uncommitted === 0) return { commits: 0 }
   const committed = await agent(
     `${read('PROMPT.md §2.3 and §4.5')}${where(area)}
-The oracle daemon wrote goldens of the area ${area} that nobody committed, so the reviewer and the merge queue would not see them. Run: ${command}. Commit every file it lists, by explicit path and exactly as it is in the shard: add each path with \`git add -- <paths>\` (a deleted one too) and commit those paths. Never edit, move, or delete a golden, and commit nothing else. Then run the command again and say in summary only how many lines it printed before its last line: no path and no name of a file.`,
-    { label: `golden-commit ${when} ${area}`, phase: 'Oracle', schema: WORK, ...helperFor(critical) })
-  if (!committed) return lost({ reason: `${first.uncommitted} goldens of ${area} are uncommitted in the shard (${when}) and the helper that commits them gave no answer` })
+${files.task}`,
+    { label: `${files.commit} ${when} ${area}`, phase: 'Oracle', schema: WORK, ...helperFor(critical) })
+  if (!committed) return lost({ reason: `${files.left(first.uncommitted, when)} and the helper that commits ${files.them} gave no answer` })
   const second = usable(await ask(' again'))
   if (second.problem) return lost(second.problem)
-  if (second.uncommitted === 0) return null
-  return lost({ reason: `${second.uncommitted} goldens of ${area} are still uncommitted in the shard (${when}) after a helper was told to commit them, so the reviewer and the gate would judge the unit without them; commit what ${command.split(';')[0]} lists there, unchanged, before the item runs again` })
+  if (second.uncommitted === 0) return { commits: 1 }
+  return lost({ reason: files.still(second.uncommitted, when) })
+}
+
+// No golden of the area is uncommitted: null, or the result of a lost unit.
+async function goldensCommitted(area, base, critical, when) {
+  const command = goldenStatus(area)
+  const checked = await leftCommitted({
+    command,
+    stage: 'golden-check',
+    check: 'goldens',
+    commit: 'golden-commit',
+    each: `one golden of the area ${area} that is modified, deleted, or untracked`,
+    known: `whether every golden of ${area} is committed`,
+    number: `the number of uncommitted goldens of ${area}`,
+    them: 'them',
+    task: `The oracle daemon wrote goldens of the area ${area} that nobody committed, so the reviewer and the merge queue would not see them. Run: ${command}. Commit every file it lists, by explicit path and exactly as it is in the shard: add each path with \`git add -- <paths>\` (a deleted one too) and commit those paths. Never edit, move, or delete a golden, and commit nothing else. Then run the command again and say in summary only how many lines it printed before its last line: no path and no name of a file.`,
+    left: (n, at) => `${n} goldens of ${area} are uncommitted in the shard (${at})`,
+    still: (n, at) => `${n} goldens of ${area} are still uncommitted in the shard (${at}) after a helper was told to commit them, so the reviewer and the gate would judge the unit without them; commit what ${command.split(';')[0]} lists there, unchanged, before the item runs again`,
+  }, area, base, critical, when)
+  return checked.stop || null
+}
+
+// The quarantine list is committed as the daemon left it, under the trailer of the unit that is
+// running: {commits} or {stop}, as leftCommitted. It is checked when a run starts, because an earlier
+// run may have stopped between the daemon's write and its commit (RULEBOOK R53), and after every
+// oracle stage, whatever the agent of the stage answered about its commits (R33). The whole file is
+// committed: no agent takes lines out of the daemon's output, those of another area included. A list
+// that is missing is not the daemon's doing, so nobody commits its removal and the unit is lost.
+function quarantineCommitted(area, base, critical, when) {
+  const lines = `the gate on main would judge every probe the oracle daemon quarantined since the last commit of the list NO_GOLDEN`
+  return leftCommitted({
+    command: quarantineStatus,
+    stage: 'quarantine-check',
+    check: 'quarantine',
+    commit: 'quarantine-commit',
+    each: `the quarantine list ${QUARANTINE_LIST}, changed and not committed, so the count is 0 or 1`,
+    known: `whether ${QUARANTINE_LIST} is committed as the oracle daemon left it`,
+    number: `whether ${QUARANTINE_LIST} is uncommitted`,
+    them: 'it',
+    task: `The oracle daemon changed the quarantine list ${QUARANTINE_LIST} in the shard and nobody committed it, so ${lines} (PROMPT.md §7.2 item 4). Run: ${quarantineStatus}. When it lists that file and the file exists, commit it by explicit path and exactly as it is in the shard, every line of it, those of other areas included: \`git add -- ${QUARANTINE_LIST}\` and commit that one path. Never edit the list (PROMPT_AMENDMENTS item 15), and commit nothing else. When the file does not exist in the shard, that is not the daemon's doing: commit nothing and say in summary that it is missing. Then run the command again and say in summary only how many lines it printed before its last line: no line of the list and no name of a probe.`,
+    left: (n, at) => `${QUARANTINE_LIST} is changed and uncommitted in the shard (${at})`,
+    still: (n, at) => `${QUARANTINE_LIST} is still changed and uncommitted in the shard (${at}) after a helper was told to commit it, so ${lines}; commit it there, exactly as the daemon left it and under the trailer "Item: ${area}", or restore it when it is missing, before the item runs again`,
+  }, area, base, critical, when)
 }
 
 // The oracle stage: {oracle} with the final counts, or {stop} with the result that ends the unit.
@@ -441,7 +489,7 @@ async function oracleStage(area, base, critical, which, labels) {
   let oracle = await agent(
     `${read('PROMPT.md §7.2')}${where(area)}
 Register ${which} with harness/oracle-request and wait until the goldens are available, however long that takes.
-${oraclePrompt(area)} Commit the goldens the oracle daemon wrote, without changing them.${leftover(area)} Report how many goldens were produced, which probes were quarantined, and which were rejected (build error, crash, timeout) with the diagnostic for each.`,
+${oraclePrompt(area)} Commit the goldens the oracle daemon wrote, without changing them, and ${QUARANTINE_LIST} whenever the daemon changed it.${leftover(area)} Report how many goldens were produced, which probes were quarantined, and which were rejected (build error, crash, timeout) with the diagnostic for each.`,
     { label: `${labels.oracle} ${area}`, phase: 'Oracle', schema: ORACLE, ...helperFor(critical) })
   if (!oracle) return { stop: lost(labels.oracle) }
   let stop = oracleStop(oracle, base, labels.oracle)
@@ -456,12 +504,14 @@ ${oraclePrompt(area)} Commit the goldens the oracle daemon wrote, without changi
     oracle = await agent(
       `${read('PROMPT.md §7.1, §7.2, and §7.5–7.6')}${where(area)}
 ${task}
-${oraclePrompt(area, unusable ? AGAIN_AFTER_REPAIR : AGAIN)} Commit the probes and the goldens the oracle daemon wrote, never changing a golden.${leftover(area)} Report the final counts and the exit status of the last run; list under rejected only probes you could not repair and therefore deleted.`,
+${oraclePrompt(area, unusable ? AGAIN_AFTER_REPAIR : AGAIN)} Commit the probes and the goldens the oracle daemon wrote, never changing a golden, and ${QUARANTINE_LIST} whenever the daemon changed it.${leftover(area)} Report the final counts and the exit status of the last run; list under rejected only probes you could not repair and therefore deleted.`,
       { label: `${labels.fix} ${area}`, phase: 'Oracle', schema: ORACLE, ...ROLES.probes })
     if (!oracle) return { stop: lost(labels.fix) }
     stop = oracleStop(oracle, base, labels.fix)
     if (stop) return { stop }
   }
+  const list = await quarantineCommitted(area, base, critical, labels.oracle)
+  if (list.stop) return { stop: list.stop }
   return { oracle }
 }
 
@@ -671,6 +721,9 @@ async function baselineArea(item) {
     if (found.problem) return { ...lost('state'), ...found.problem }
     state = found.state
   }
+  // After the unit's commits were listed, so that the commit of the list is not taken for earlier work.
+  const list = await quarantineCommitted(area, base, item.critical, 'start')
+  if (list.stop) return list.stop
   const specDone = state.publicProbes >= 1 && state.holdoutProbes >= 1
   let memo = `the spec memo of the area under docs/spec/${item.module}/`
 
@@ -820,6 +873,8 @@ const results = await pipeline(args.items, async item => {
   const base = { id: area, module: item.module, reviewers: item.reviewers }
   const lost = stage => ({ ...base, status: 'lost', stage })
 
+  const list = await quarantineCommitted(area, base, item.critical, 'start')
+  if (list.stop) return list.stop
   const spec = await agent(
     `${read('PROMPT.md §7.1 and §7.5–7.6')}${where(area)}
 Carry out steps 2–3 of PROMPT.md §7.6 for the API area ${area}: the spec memo in docs/spec/, the api-docs entries, and the public declarations with nashiUnimplemented("<Type.member>") bodies.${NO_PROBES} Do not read implementation bodies. Check that the declarations build with harness/build-request. Commit.`,
@@ -827,11 +882,11 @@ Carry out steps 2–3 of PROMPT.md §7.6 for the API area ${area}: the spec memo
   if (!spec) return lost('spec')
   if (spec.committed !== true) {
     // On a retry the spec of an earlier run is already committed; only a unit without any commit has
-    // nothing for the oracle and the implementer.
+    // nothing for the oracle and the implementer. The commit of the quarantine list is no memo.
     const held = await commitsOf(area, 'spec', 'Spec and probes', item.critical)
     if (held.problem) return { ...lost('spec'), ...held.problem }
-    if (held.commits.length === 0) {
-      return { ...lost('spec'), reason: 'the spec author reported that it committed nothing and the unit holds no commit, so the probe author would have no memo' }
+    if (held.commits.length <= list.commits) {
+      return { ...lost('spec'), reason: `the spec author reported that it committed nothing and the unit holds no commit${list.commits > 0 ? ' but that of the quarantine list' : ''}, so the probe author would have no memo` }
     }
   }
   const probes = await agent(

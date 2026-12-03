@@ -52,6 +52,15 @@ WorkflowGoldenCheckTest covers the check that no golden of the area is uncommitt
 with its `git status` command run in a real repository. SpecAuthorRulesTest covers RULEBOOK R59 to
 R61 in the probe author's prompts.
 
+WorkflowQuarantineListTest covers conformance/quarantine.txt, which the oracle daemon appends to in
+the shard (PROMPT.md §7.2 item 4). In cycle 51 a run answered from the oracle's cache wrote no golden,
+its helper committed goldens only, and the gate on main judged the quarantined probes NO_GOLDEN
+(ADR-0046). The agents of the oracle stage are told to commit the list whenever the daemon changed
+it, a helper checks it with git status after every oracle stage and at the start of every run, and a
+list found changed is committed whole under the unit's trailer before anything is reviewed or
+submitted. Its command runs in a real repository, and OracleStageForRealTest runs it after the real
+request and daemon have answered a quarantined probe from the cache.
+
 WorkflowOracleStageTest and OracleStageForRealTest cover the oracle stage of area-loop. In cycles 25
 to 27 its helper ran harness/oracle-request as a background task of its own session and answered,
 before the request had ended, that the oracle could not be reached; the task ended with that answer,
@@ -1268,8 +1277,8 @@ class WorkflowCommitCheckTest(unittest.TestCase):
         result, calls = self.launch("area-loop", [["spec ", spec], ["commits spec ", listed()]] + HAS_DIFF)
         self.assertEqual((result["status"], result["stage"]), ("lost", "spec"))
         self.assertIn("committed nothing", result["reason"])
-        self.assertEqual([c["label"] for c in calls], ["spec M1/unit", "commits spec M1/unit"])
-        self.assertIn("cd %s and run: %s." % (SHARD, COMMITS_COMMAND), calls[1]["prompt"])
+        self.assertEqual([c["label"] for c in calls], ["quarantine start M1/unit", "spec M1/unit", "commits spec M1/unit"])
+        self.assertIn("cd %s and run: %s." % (SHARD, COMMITS_COMMAND), calls[2]["prompt"])
 
     def test_area_loop_goes_on_when_the_spec_of_an_earlier_run_is_committed(self):
         # After waiting-for-oracle or a lost later stage the spec author has nothing left to commit.
@@ -1277,7 +1286,8 @@ class WorkflowCommitCheckTest(unittest.TestCase):
         result, calls = self.launch("area-loop", [["spec ", spec], ["commits spec ", listed(EARLIER)]] + self.lists(listed(EARLIER), listed(EARLIER, NEW)))
         self.assertEqual(result["status"], "merged")
         labels = [c["label"] for c in calls]
-        self.assertEqual(labels[:4], ["spec M1/unit", "commits spec M1/unit", "probes M1/unit", "oracle M1/unit"])
+        self.assertEqual(labels[:6], ["quarantine start M1/unit", "spec M1/unit", "commits spec M1/unit", "probes M1/unit", "oracle M1/unit",
+                                      "quarantine oracle M1/unit"])
 
     def test_area_loop_is_lost_at_the_spec_stage_when_the_commits_cannot_be_listed(self):
         spec = dict(CASES["area-loop"][1][0][1], committed=False)
@@ -1286,14 +1296,14 @@ class WorkflowCommitCheckTest(unittest.TestCase):
                 result, calls = self.launch("area-loop", [["spec ", spec], ["commits spec ", answer]] + HAS_DIFF)
                 self.assertEqual((result["status"], result["stage"]), ("lost", "spec"))
                 self.assertTrue(result["reason"])
-                self.assertEqual([c["label"] for c in calls], ["spec M1/unit", "commits spec M1/unit"])
+                self.assertEqual([c["label"] for c in calls], ["quarantine start M1/unit", "spec M1/unit", "commits spec M1/unit"])
 
     # ---- A unit of area-loop whose implementer has nothing to commit (cycle 43, Combine/Sink) ----
     # The simulator ended the process in every state the probes observe and the code already trapped
     # there, so the unit was a memo, probes, and goldens, and the run ended lost with them unreviewed.
 
     FIVE = ["%x" % n * 40 for n in range(1, 6)]
-    STAGES = ["spec M1/unit", "probes M1/unit", "oracle M1/unit", "goldens implement M1/unit", "commits before M1/unit", "impl M1/unit",
+    STAGES = ["quarantine start M1/unit", "spec M1/unit", "probes M1/unit", "oracle M1/unit", "quarantine oracle M1/unit", "goldens implement M1/unit", "commits before M1/unit", "impl M1/unit",
               "commits after M1/unit", "review1 M1/unit", "fix M1/unit", "merge M1/unit"]
 
     def test_area_loop_reviews_and_submits_the_earlier_stages_when_the_implementer_has_nothing_to_commit(self):
@@ -1371,9 +1381,9 @@ class WorkflowCommitCheckTest(unittest.TestCase):
                                                           self.implementer("area-loop", NOT_COMMITTED)] + self.lists(held, held))
                 self.assertEqual(result["status"], status)
                 labels = [c["label"] for c in calls]
-                expected = self.STAGES[:1] + ["commits spec M1/unit"] + self.STAGES[1:]
+                expected = self.STAGES[:2] + ["commits spec M1/unit"] + self.STAGES[2:]
                 self.assertEqual(labels[:len(expected)], expected)
-                self.assertIn("from the spec memo docs/spec/x.md", calls[2]["prompt"])
+                self.assertIn("from the spec memo docs/spec/x.md", calls[3]["prompt"])
 
     def test_a_spec_author_without_a_commit_in_a_unit_without_one_ends_the_run_before_the_probes(self):
         spec = dict(CASES["area-loop"][1][0][1], committed=False)
@@ -1381,11 +1391,11 @@ class WorkflowCommitCheckTest(unittest.TestCase):
                                                   self.implementer("area-loop", NOT_COMMITTED)] + self.lists(listed(*self.FIVE), listed(*self.FIVE)))
         self.assertEqual((result["status"], result["stage"]), ("lost", "spec"))
         self.assertIn("the unit holds no commit", result["reason"])
-        self.assertEqual([c["label"] for c in calls], ["spec M1/unit", "commits spec M1/unit"])
+        self.assertEqual([c["label"] for c in calls], ["quarantine start M1/unit", "spec M1/unit", "commits spec M1/unit"])
 
     def test_area_loop_does_not_list_the_commits_of_a_spec_author_that_committed(self):
         _, calls = self.launch("area-loop", HAS_DIFF)
-        self.assertEqual([c["label"] for c in calls][:3], ["spec M1/unit", "probes M1/unit", "oracle M1/unit"])
+        self.assertEqual([c["label"] for c in calls][:4], ["quarantine start M1/unit", "spec M1/unit", "probes M1/unit", "oracle M1/unit"])
 
     def fixer(self, calls):
         fixers = [c for c in calls if c["phase"] == "Fix"]
@@ -1561,7 +1571,8 @@ class WorkflowBaselineTest(unittest.TestCase):
 
     def test_a_baseline_area_runs_no_implementer_and_merges_through_the_baseline_gate(self):
         result, calls = self.launch([])
-        self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "probes " + AREA, "oracle " + AREA, "gap1 " + AREA, "goldens review " + AREA,
+        self.assertEqual(self.labels(calls), ["commits held " + AREA, "quarantine start " + AREA, "spec " + AREA, "probes " + AREA, "oracle " + AREA, "quarantine oracle " + AREA,
+                                              "gap1 " + AREA, "goldens review " + AREA,
                                               "commits review " + AREA, "review1 " + AREA, "failing " + AREA, "merge " + AREA])
         self.assert_no_implementer(calls)
         self.assertEqual((result["status"], result["baseline"], result["module"], result["reviewers"]), ("merged", True, "Foundation", 1))
@@ -1585,7 +1596,8 @@ class WorkflowBaselineTest(unittest.TestCase):
                 self.assertEqual(proc.returncode, 0, proc.stderr)
                 out = json.loads(proc.stdout)
                 result, calls = out["result"][0], out["calls"]
-                self.assertEqual(self.labels(calls), ["spec " + AREA, "probes " + AREA, "oracle " + AREA, "goldens implement " + AREA, "commits before " + AREA, "impl " + AREA,
+                self.assertEqual(self.labels(calls), ["quarantine start " + AREA, "spec " + AREA, "probes " + AREA, "oracle " + AREA, "quarantine oracle " + AREA,
+                                                      "goldens implement " + AREA, "commits before " + AREA, "impl " + AREA,
                                                       "commits after " + AREA,
                                                       "review1 " + AREA, "fix " + AREA, "merge " + AREA])
                 self.assertEqual(result["status"], "merged")
@@ -1634,7 +1646,7 @@ class WorkflowBaselineTest(unittest.TestCase):
         result, calls = self.launch([["probes ", dict(PROBES_DONE, committed=False)]])
         self.assert_not_merged(result, calls, "lost", "probes")
         self.assertIn("every probe of the area is committed", result["reason"])
-        self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "probes " + AREA])
+        self.assertEqual(self.labels(calls), ["commits held " + AREA, "quarantine start " + AREA, "spec " + AREA, "probes " + AREA])
 
     def test_an_area_without_probes_in_both_sets_is_sendback_and_reverted(self):
         for counts in ({"publicProbeCount": 0}, {"holdoutProbeCount": 0}):
@@ -1642,7 +1654,7 @@ class WorkflowBaselineTest(unittest.TestCase):
                 result, calls = self.launch([["probes ", dict(PROBES_DONE, **counts)]])
                 self.assert_not_merged(result, calls, "sendback")
                 self.assertIs(result["reverted"], True)
-                self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "probes " + AREA, "revert " + AREA])
+                self.assertEqual(self.labels(calls), ["commits held " + AREA, "quarantine start " + AREA, "spec " + AREA, "probes " + AREA, "revert " + AREA])
 
     def test_a_spec_author_without_an_answer_or_a_commit_loses_the_unit(self):
         result, calls = self.launch([["spec ", None]])
@@ -1651,7 +1663,7 @@ class WorkflowBaselineTest(unittest.TestCase):
         result, calls = self.launch([["spec ", dict(SPEC_DONE, committed=False)]])
         self.assert_not_merged(result, calls, "lost", "spec")
         self.assertIn("committed nothing", result["reason"])
-        self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA])
+        self.assertEqual(self.labels(calls), ["commits held " + AREA, "quarantine start " + AREA, "spec " + AREA])
 
     def test_an_oracle_that_cannot_be_reached_leaves_the_item_waiting(self):
         result, calls = self.launch([["oracle ", ORACLE_UNREACHABLE]])
@@ -1665,7 +1677,7 @@ class WorkflowBaselineTest(unittest.TestCase):
         self.assertEqual(result["status"], "merged")
         repair = self.one(calls, "probe-fix ")
         self.assertEqual((repair["agentType"], repair["model"]), ("nashi-probe-author", "claude-opus-5-5"))
-        self.assertEqual(self.labels(calls)[3:5], ["oracle " + AREA, "probe-fix " + AREA])
+        self.assertEqual(self.labels(calls)[4:7], ["oracle " + AREA, "probe-fix " + AREA, "quarantine oracle " + AREA])
 
     # The review
 
@@ -1705,9 +1717,10 @@ class WorkflowBaselineTest(unittest.TestCase):
     def test_probe_findings_go_to_the_probe_author_and_the_rest_to_the_fixer(self):
         found = [PUBLIC_PROBE, MEMO, HELD_PROBE, GOLDEN, API_DOCS, MISSING_PROBE]
         result, calls = self.launch([["review1 ", {"findings": found}], ["probe-review ", PROBE_FIXED], ["oracle-again ", ORACLE_DONE], ["fix ", FIXED, "Fix"]])
-        self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "probes " + AREA, "oracle " + AREA, "gap1 " + AREA, "goldens review " + AREA,
+        self.assertEqual(self.labels(calls), ["commits held " + AREA, "quarantine start " + AREA, "spec " + AREA, "probes " + AREA, "oracle " + AREA, "quarantine oracle " + AREA,
+                                              "gap1 " + AREA, "goldens review " + AREA,
                                               "commits review " + AREA, "review1 " + AREA, "probe-review " + AREA, "oracle-again " + AREA,
-                                              "goldens merge " + AREA, "fix " + AREA, "failing " + AREA, "merge " + AREA])
+                                              "quarantine oracle-again " + AREA, "goldens merge " + AREA, "fix " + AREA, "failing " + AREA, "merge " + AREA])
         author, fixer = self.one(calls, "probe-review "), self.one(calls, "fix ")
         self.assertEqual((author["agentType"], author["phase"]), ("nashi-probe-author", "Fix"))
         self.assertEqual((fixer["agentType"], fixer["phase"]), ("nashi-fixer", "Fix"))
@@ -1781,7 +1794,7 @@ class WorkflowBaselineTest(unittest.TestCase):
                 with self.subTest(answer=answer, found=found):
                     result, calls = self.launch([["review1 ", {"findings": found}], ["probe-review ", answer], ["oracle-again ", ORACLE_DONE]])
                     labels = self.labels(calls)
-                    self.assertEqual(labels[-5:], ["probe-review " + AREA, "oracle-again " + AREA, "goldens merge " + AREA, "failing " + AREA,
+                    self.assertEqual(labels[-6:], ["probe-review " + AREA, "oracle-again " + AREA, "quarantine oracle-again " + AREA, "goldens merge " + AREA, "failing " + AREA,
                                                    "merge " + AREA])
                     again = self.one(calls, "oracle-again ")
                     self.assertEqual((again["agentType"], again["phase"]), ("nashi-helper", "Oracle"))
@@ -1936,7 +1949,8 @@ class WorkflowBaselineTest(unittest.TestCase):
 
     def test_a_retry_whose_spec_and_goldens_are_committed_writes_neither_again(self):
         result, calls = self.launch([], base=self.RETRY)
-        self.assertEqual(self.labels(calls), ["commits held " + AREA, "state " + AREA, "gap1 " + AREA, "goldens review " + AREA, "commits review " + AREA,
+        self.assertEqual(self.labels(calls), ["commits held " + AREA, "state " + AREA, "quarantine start " + AREA, "gap1 " + AREA, "goldens review " + AREA,
+                                              "commits review " + AREA,
                                               "review1 " + AREA, "failing " + AREA, "merge " + AREA])
         for call in calls:
             self.assertNotIn(call["agentType"], ("nashi-spec-author", "nashi-probe-author"), call["label"])
@@ -1966,7 +1980,8 @@ class WorkflowBaselineTest(unittest.TestCase):
         for counts in (dict(public_without=2), dict(holdout_without=1), dict(public_without=4, holdout_without=1)):
             with self.subTest(counts=counts):
                 result, calls = self.launch([["state ", state(**counts)], ["oracle ", ORACLE_DONE]], base=self.RETRY)
-                self.assertEqual(self.labels(calls), ["commits held " + AREA, "state " + AREA, "oracle " + AREA, "gap1 " + AREA, "goldens review " + AREA,
+                self.assertEqual(self.labels(calls), ["commits held " + AREA, "state " + AREA, "quarantine start " + AREA, "oracle " + AREA, "quarantine oracle " + AREA,
+                                                      "gap1 " + AREA, "goldens review " + AREA,
                                                       "commits review " + AREA, "review1 " + AREA, "failing " + AREA, "merge " + AREA])
                 self.assertEqual(result["status"], "merged")
                 oracle = self.one(calls, "oracle ")
@@ -1977,7 +1992,8 @@ class WorkflowBaselineTest(unittest.TestCase):
         for counts in (dict(public=0, holdout=0), dict(public=3, holdout=0), dict(public=0, holdout=2)):
             with self.subTest(counts=counts):
                 result, calls = self.launch([["state ", state(**counts)], ["spec ", SPEC_DONE], ["probes ", PROBES_DONE], ["oracle ", ORACLE_DONE]], base=self.RETRY)
-                self.assertEqual(self.labels(calls)[:5], ["commits held " + AREA, "state " + AREA, "spec " + AREA, "probes " + AREA, "oracle " + AREA])
+                self.assertEqual(self.labels(calls)[:7], ["commits held " + AREA, "state " + AREA, "quarantine start " + AREA, "spec " + AREA, "probes " + AREA,
+                                                          "oracle " + AREA, "quarantine oracle " + AREA])
                 self.assertEqual(result["status"], "merged")
                 for prefix in ("spec ", "probes "):
                     for phrase in ("An earlier run of this unit left 2 commits in the shard under the same trailer", "write only what is missing",
@@ -2476,13 +2492,13 @@ class WorkflowGoldenCheckTest(NodeTest):
         self.assertEqual(self.one(critical, "goldens review ")["agentType"], "nashi-helper-critical")
 
     def test_it_comes_after_the_oracle_and_before_the_reviewer_also_on_a_retry_that_asks_no_oracle(self):
-        for base, before in ((None, "oracle "), (WorkflowBaselineTest.RETRY, "state ")):
+        for base, before, list_check in ((None, "oracle ", "quarantine oracle "), (WorkflowBaselineTest.RETRY, "state ", "quarantine start ")):
             with self.subTest(retry=base is not None):
                 result, calls = self.baseline([], base=base)
                 labels = self.labels(calls)
                 at = labels.index("goldens review " + AREA)
-                # Between them only the measure of the holdout gap, which changes no file.
-                self.assertEqual(labels[at - 2:at], [before + AREA, "gap1 " + AREA])
+                # Between them only the check of the quarantine list and the measure of the holdout gap, which changes no file.
+                self.assertEqual(labels[at - 3:at], [before + AREA, list_check + AREA, "gap1 " + AREA])
                 self.assertEqual(labels[at + 1:at + 3], ["commits review " + AREA, "review1 " + AREA])
                 self.assertEqual(result["status"], "merged")
                 self.assertEqual([l for l in labels if l.startswith("golden-commit ")], [])
@@ -2491,7 +2507,8 @@ class WorkflowGoldenCheckTest(NodeTest):
         result, calls = self.plain([])
         labels = self.labels(calls)
         at = labels.index("goldens implement " + AREA)
-        self.assertEqual((labels[at - 1], labels[at + 1], labels[at + 2]), ("oracle " + AREA, "commits before " + AREA, "impl " + AREA))
+        self.assertEqual((labels[at - 2], labels[at - 1], labels[at + 1], labels[at + 2]),
+                         ("oracle " + AREA, "quarantine oracle " + AREA, "commits before " + AREA, "impl " + AREA))
         self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, GOLDEN_STATUS), calls[at]["prompt"])
         self.assertEqual(result["status"], "merged")
         result, calls = self.plain([["goldens implement again ", UNCOMMITTED], ["goldens implement ", UNCOMMITTED], ["golden-commit ", COMMITTED]])
@@ -2503,7 +2520,8 @@ class WorkflowGoldenCheckTest(NodeTest):
         review = [["review1 ", {"findings": [PUBLIC_PROBE]}], ["probe-review ", PROBE_FIXED], ["oracle-again ", ORACLE_DONE]]
         result, calls = self.baseline(review)
         labels = self.labels(calls)
-        self.assertEqual(labels[labels.index("oracle-again " + AREA) + 1], "goldens merge " + AREA)
+        at = labels.index("oracle-again " + AREA)
+        self.assertEqual(labels[at + 1:at + 3], ["quarantine oracle-again " + AREA, "goldens merge " + AREA])
         self.assertEqual(result["status"], "merged")
         result, calls = self.baseline(review + [["goldens merge again ", UNCOMMITTED], ["goldens merge ", UNCOMMITTED], ["golden-commit ", COMMITTED]])
         self.assertEqual((result["status"], result["stage"]), ("lost", "golden-check"))
@@ -2596,10 +2614,7 @@ class WorkflowGoldenCheckTest(NodeTest):
 
     def relayed(self, repo):
         """What a helper that follows the prompt relays after running the command in repo."""
-        proc = subprocess.run(["bash", "-c", GOLDEN_STATUS], cwd=repo, env=GIT_ENV, text=True, capture_output=True, timeout=60)
-        lines = proc.stdout.splitlines()
-        status = re.fullmatch(r"exit=(-?[0-9]+)", lines[-1]) if lines else None
-        return {"exitStatus": int(status.group(1)) if status else -1, "uncommitted": len(lines) - 1}
+        return relayed_status(GOLDEN_STATUS, repo, GIT_ENV)
 
     def test_the_command_counts_every_golden_of_the_area_that_is_not_committed_and_no_other_file(self):
         repo = os.path.join(self.tmp.name, "goldens")
@@ -2638,6 +2653,273 @@ class WorkflowGoldenCheckTest(NodeTest):
         self.assertRegex(proc.stdout.splitlines()[-1], r"^exit=[1-9][0-9]*$")
         result, _ = self.baseline([["goldens review ", {"exitStatus": int(proc.stdout.splitlines()[-1][5:]), "uncommitted": 0}]])
         self.assertEqual((result["status"], result["stage"]), ("lost", "golden-check"))
+
+
+QUARANTINE_STATUS = 'git status --porcelain --untracked-files=all -- conformance/quarantine.txt; echo "exit=$?"'
+LIST_CHANGED = {"exitStatus": 0, "uncommitted": 1}
+# A request answered from the oracle's cache: no golden is new, and one probe has none because it is quarantined.
+ORACLE_CACHED = dict(ORACLE_DONE, exitStatus=1, goldens=0, quarantined=["Foundation/IndexSet/unstable"])
+
+
+def relayed_status(command, repo, env):
+    """What a helper that follows the prompt of a git status check relays after running the command in repo."""
+    proc = subprocess.run(["bash", "-c", command], cwd=repo, env=env, text=True, capture_output=True, timeout=60)
+    lines = proc.stdout.splitlines()
+    status = re.fullmatch(r"exit=(-?[0-9]+)", lines[-1]) if lines else None
+    return {"exitStatus": int(status.group(1)) if status else -1, "uncommitted": len(lines) - 1}
+
+
+class WorkflowQuarantineListTest(NodeTest):
+    """area-loop commits conformance/quarantine.txt as the oracle daemon left it, with or without new
+    goldens (cycle 51, ADR-0046: the gate on main judged the probes of an uncommitted list NO_GOLDEN)."""
+
+    COMMITS_IT = [["quarantine-commit ", COMMITTED]]
+
+    def labels(self, calls):
+        return [c["label"] for c in calls]
+
+    def changed(self, when, after=CLEAN):
+        """The answers of a list that is changed at that check and, after the helper's commit, as after says."""
+        return [["quarantine %s again " % when, after], ["quarantine %s " % when, LIST_CHANGED]] + self.COMMITS_IT
+
+    def assert_not_submitted(self, calls):
+        self.assertEqual([c for c in calls if c["agentType"] == "nashi-reviewer"], [])
+        self.assertEqual([c for c in calls if "harness/merge-request" in c["prompt"] or "harness/item revert" in c["prompt"]], [])
+
+    # What the agents of the oracle stage are told
+
+    def test_every_agent_that_asks_the_oracle_is_told_to_commit_the_list_with_or_without_goldens(self):
+        for prefix, before in ORACLE_AGENTS:
+            with self.subTest(agent=prefix):
+                _, calls = self.baseline(before + [[prefix, ORACLE_DONE]])
+                prompt = self.one(calls, prefix)["prompt"]
+                for phrase in ("and conformance/quarantine.txt whenever the daemon changed it.",
+                               "Then run: %s. It must print nothing before its last line either" % QUARANTINE_STATUS,
+                               "commit that file by explicit path, exactly as the daemon left it and under the same trailer, whether or not there was a golden to commit",
+                               "Never edit the list.", 'the trailer "Item: %s"' % AREA):
+                    self.assertIn(phrase, prompt)
+                # The goldens come first and are still asked for.
+                self.assertLess(prompt.index(GOLDEN_STATUS), prompt.index(QUARANTINE_STATUS))
+        _, calls = self.plain([])
+        self.assertIn("Then run: %s." % QUARANTINE_STATUS, self.one(calls, "oracle ")["prompt"])
+
+    # The check after every oracle stage
+
+    def test_a_helper_checks_the_list_after_every_oracle_stage_whatever_its_agent_answered(self):
+        for prefix, before in ORACLE_AGENTS:
+            stage = "oracle-again" if "again" in prefix or "refix" in prefix else "oracle"
+            with self.subTest(agent=prefix):
+                result, calls = self.baseline(before + [[prefix, ORACLE_DONE]])
+                labels = self.labels(calls)
+                self.assertEqual(labels[labels.index(prefix + AREA) + 1], "quarantine %s %s" % (stage, AREA))
+                self.assertEqual(len([l for l in labels if l.startswith("quarantine %s " % stage)]), 1)
+                self.assertEqual(result["status"], "merged")
+                helper = calls[labels.index("quarantine %s %s" % (stage, AREA))]
+                self.assertEqual((helper["agentType"], helper["phase"]), ("nashi-helper", "Oracle"))
+                self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, QUARANTINE_STATUS), helper["prompt"])
+                for phrase in ("Set uncommitted to the number of lines it printed before that line", "Report no path and no name of a file",
+                               "Do not edit anything, do not commit, and do not retry"):
+                    self.assertIn(phrase, helper["prompt"])
+                self.assertEqual(sorted(helper["schema"]["required"]), ["exitStatus", "uncommitted"])
+                self.assertEqual([l for l in labels if l.startswith("quarantine-commit ")], [], "a list that is committed was committed again")
+        _, calls = self.baseline([], item={"critical": True})
+        for check in [c for c in calls if c["label"].startswith("quarantine ")]:
+            self.assertEqual(check["agentType"], "nashi-helper-critical", check["label"])
+
+    def test_the_passes_of_a_redraw_are_checked_too(self):
+        result, calls = self.baseline([["gap1 ", GAP_OVER], ["redraw1 ", REDRAWN], ["oracle-redraw1 ", ORACLE_DONE], ["gap2 ", GAP_UNDER]]
+                                      + self.changed("oracle-redraw1"))
+        labels = self.labels(calls)
+        at = labels.index("oracle-redraw1 " + AREA)
+        self.assertEqual(labels[at + 1:at + 5], ["quarantine oracle-redraw1 " + AREA, "quarantine-commit oracle-redraw1 " + AREA,
+                                                 "quarantine oracle-redraw1 again " + AREA, "gap2 " + AREA])
+        self.assertEqual(result["status"], "merged")
+
+    def test_a_list_the_daemon_changed_is_committed_although_the_run_produced_no_golden(self):
+        # Cycle 51: every probe was answered from the cache, so the helper had no golden to commit and committed nothing.
+        for launch, after in ((self.baseline, "gap1 "), (self.plain, "goldens implement ")):
+            with self.subTest(after=after):
+                result, calls = launch([["oracle ", ORACLE_CACHED]] + self.changed("oracle"))
+                labels = self.labels(calls)
+                at = labels.index("oracle " + AREA)
+                self.assertEqual(labels[at + 1:at + 5], ["quarantine oracle " + AREA, "quarantine-commit oracle " + AREA, "quarantine oracle again " + AREA,
+                                                         after + AREA])
+                self.assertEqual(result["status"], "merged")
+                helper = self.one(calls, "quarantine-commit ")
+                self.assertEqual((helper["agentType"], helper["phase"]), ("nashi-helper", "Oracle"))
+                for phrase in ("Run: %s. When it lists that file and the file exists, commit it by explicit path and exactly as it is in the shard, every line of it"
+                               % QUARANTINE_STATUS, "`git add -- conformance/quarantine.txt` and commit that one path",
+                               "Never edit the list (PROMPT_AMENDMENTS item 15), and commit nothing else",
+                               "When the file does not exist in the shard, that is not the daemon's doing: commit nothing",
+                               'the trailer "Item: %s"' % AREA, "Work only inside the shard worktree %s" % SHARD,
+                               "no line of the list and no name of a probe"):
+                    self.assertIn(phrase, helper["prompt"])
+                self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, QUARANTINE_STATUS), self.one(calls, "quarantine oracle again ")["prompt"])
+                # The commit comes before the unit's commits are listed for the reviewers and before the merge.
+                self.assertLess(labels.index("quarantine-commit oracle " + AREA), labels.index("review1 " + AREA))
+                self.assertLess(labels.index("quarantine-commit oracle " + AREA), labels.index("merge " + AREA))
+
+    def test_an_oracle_stage_that_stops_is_followed_by_no_check_and_the_next_run_commits_at_its_start(self):
+        result, calls = self.baseline([["oracle ", ORACLE_UNREACHABLE]])
+        self.assertEqual(result["status"], "waiting-for-oracle")
+        self.assertEqual([l for l in self.labels(calls) if l.startswith("quarantine")], ["quarantine start " + AREA])
+        result, calls = self.baseline(self.changed("start"), base=WorkflowBaselineTest.RETRY)
+        self.assertEqual(result["status"], "merged")
+        self.assertEqual(len([l for l in self.labels(calls) if l.startswith("quarantine-commit start ")]), 1)
+
+    # The check at the start of a run
+
+    def test_a_run_checks_the_list_at_its_start_before_any_author_and_commits_what_it_finds(self):
+        runs = (("baseline", lambda extra: self.baseline(extra), ["commits held "], "spec "),
+                ("baseline retry without an oracle", lambda extra: self.baseline(extra, base=WorkflowBaselineTest.RETRY), ["commits held ", "state "], "gap1 "),
+                ("ordinary", self.plain, [], "spec "))
+        for what, launch, before, after in runs:
+            with self.subTest(run=what):
+                result, calls = launch([])
+                labels = self.labels(calls)
+                at = len(before)
+                self.assertEqual(labels[:at + 2], [b + AREA for b in before] + ["quarantine start " + AREA, after + AREA])
+                self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, QUARANTINE_STATUS), calls[at]["prompt"])
+                self.assertEqual(result["status"], "merged")
+                result, calls = launch(self.changed("start"))
+                labels = self.labels(calls)
+                self.assertEqual(labels[:at + 4], [b + AREA for b in before] + ["quarantine start " + AREA, "quarantine-commit start " + AREA,
+                                                                                 "quarantine start again " + AREA, after + AREA])
+                self.assertEqual(result["status"], "merged")
+                self.assertIn('the trailer "Item: %s"' % AREA, self.one(calls, "quarantine-commit ")["prompt"])
+                self.assertLess(labels.index("quarantine-commit start " + AREA), labels.index("review1 " + AREA))
+
+    def test_the_commit_of_the_list_is_not_taken_for_a_memo_of_an_earlier_run(self):
+        uncommitted_spec = [["spec ", dict(SPEC_DONE, committed=False)]]
+        # The unit holds the commit of the list alone: the spec author left nothing.
+        result, calls = self.plain(self.changed("start") + uncommitted_spec + [["commits spec ", listed(NEW)]])
+        self.assertEqual((result["status"], result["stage"]), ("lost", "spec"))
+        self.assertIn("the unit holds no commit but that of the quarantine list", result["reason"])
+        self.assertEqual(self.labels(calls)[-1], "commits spec " + AREA)
+        # A commit beside it is an earlier run's, and one commit without a commit of the list is too.
+        for answers in (self.changed("start") + uncommitted_spec + [["commits spec ", listed(EARLIER, NEW)]],
+                        uncommitted_spec + [["commits spec ", listed(NEW)]]):
+            result, calls = self.plain(answers)
+            self.assertEqual(result["status"], "merged")
+        # In a baseline area the unit's commits are listed before the list is committed.
+        result, calls = self.baseline(self.changed("start"))
+        labels = self.labels(calls)
+        self.assertLess(labels.index("commits held " + AREA), labels.index("quarantine-commit start " + AREA))
+        self.assertEqual([l for l in labels if l.startswith("state ")], [], "a first run was taken for a retry")
+        self.assertNotIn("An earlier run of this unit left", self.one(calls, "spec ")["prompt"])
+
+    # A list that stays uncommitted, and a check without an answer
+
+    def test_a_list_still_uncommitted_loses_the_unit_before_any_reviewer_and_any_merge(self):
+        cases = [
+            ("still changed", lambda when: self.changed(when, after=LIST_CHANGED), "conformance/quarantine.txt is still changed and uncommitted in the shard (%s)"),
+            ("nobody committed", lambda when: [["quarantine %s " % when, LIST_CHANGED], ["quarantine-commit ", None]],
+             "conformance/quarantine.txt is changed and uncommitted in the shard (%s) and the helper that commits it gave no answer"),
+            ("second check unknown", lambda when: self.changed(when, after=None), "gave no answer, so it is not known whether conformance/quarantine.txt is committed"),
+        ]
+        for when in ("start", "oracle"):
+            for launch in (self.baseline, self.plain):
+                for what, answers, reason in cases:
+                    with self.subTest(when=when, launch=launch.__name__, what=what):
+                        result, calls = launch(answers(when))
+                        self.assertEqual((result["status"], result["stage"]), ("lost", "quarantine-check"), result)
+                        self.assertIn(reason % when if "%s" in reason else reason, result["reason"])
+                        self.assert_not_submitted(calls)
+                        self.assertEqual([c for c in calls if c["agentType"] in IMPLEMENTERS], [])
+                        self.assertTrue(self.labels(calls)[-1].startswith("quarantine"), self.labels(calls)[-1])
+        result, _ = self.baseline(self.changed("oracle", after=LIST_CHANGED))
+        for phrase in ("NO_GOLDEN", 'under the trailer "Item: %s"' % AREA, "before the item runs again"):
+            self.assertIn(phrase, result["reason"])
+
+    def test_a_check_that_gave_no_usable_count_loses_the_unit_and_commits_nothing(self):
+        unusable = [None, {"exitStatus": 128, "uncommitted": 0}, {"exitStatus": -1, "uncommitted": 0}, {"exitStatus": "0", "uncommitted": 0},
+                    {"exitStatus": 0, "uncommitted": -1}, {"exitStatus": 0, "uncommitted": 1.5}, {"exitStatus": 0, "uncommitted": "0"}, {"exitStatus": 0}]
+        for when in ("start", "oracle"):
+            for answer in unusable:
+                with self.subTest(when=when, answer=answer):
+                    result, calls = self.baseline([["quarantine %s " % when, answer]])
+                    self.assertEqual((result["status"], result["stage"]), ("lost", "quarantine-check"), result)
+                    self.assertTrue(result["reason"])
+                    self.assertEqual(self.labels(calls)[-1], "quarantine %s %s" % (when, AREA))
+                    self.assert_not_submitted(calls)
+
+    def test_the_result_of_a_lost_unit_holds_no_line_of_the_list(self):
+        # The list names probes, a holdout probe among them; what the helper says of it must not reach the result (RULEBOOK R56).
+        printed = " M conformance/quarantine.txt\nFoundation/IndexSet/held_shift_basic oracle: 3 runs did not agree\nexit=0"
+        for committed in (True, False):
+            with self.subTest(committed=committed):
+                result, _ = self.baseline([["quarantine oracle again ", LIST_CHANGED], ["quarantine oracle ", LIST_CHANGED],
+                                           ["quarantine-commit ", {"committed": committed, "summary": printed, "rootCause": printed}]])
+                self.assertEqual((result["status"], result["stage"]), ("lost", "quarantine-check"))
+                self.assertNotRegex(json.dumps(result), r"held|shift_basic|did not agree")
+
+    def test_the_hooks_let_a_helper_run_the_check_and_commit_the_list_in_its_shard(self):
+        shard = os.path.join(ROOT, ".worktrees", "shard-9")
+        commit = ("git commit -F - -- conformance/quarantine.txt <<'EOF'\n[M1][conformance] Commit the quarantine list of the oracle daemon\n\n"
+                  "The daemon appended lines that nobody had committed.\n\nItem: %s\nEOF" % AREA)
+        for role in ("nashi-helper", "nashi-helper-critical"):
+            for command in (QUARANTINE_STATUS, "git add -- conformance/quarantine.txt", commit):
+                allowed, why = hook_allows("cd %s && %s" % (shard, command), role, shard)
+                self.assertTrue(allowed, "%s: %s: %s" % (role, command, why))
+        self.assertFalse(hook_allows("cd %s && git add -A" % shard, "nashi-helper", shard)[0], "the hook was not asked: it lets everything through")
+
+    # The command run for real
+
+    def git(self, repo, *args):
+        proc = subprocess.run(GIT + list(args), cwd=repo, env=GIT_ENV, text=True, capture_output=True, timeout=60)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        return proc.stdout
+
+    def write(self, repo, path, content):
+        os.makedirs(os.path.dirname(os.path.join(repo, path)), exist_ok=True)
+        with open(os.path.join(repo, path), "w") as f:
+            f.write(content)
+
+    def test_the_command_counts_the_list_when_it_is_not_committed_and_no_other_file(self):
+        repo = os.path.join(self.tmp.name, "quarantine")
+        os.makedirs(repo)
+        self.git(repo, "init", "-q", "-b", "main")
+        path = "conformance/quarantine.txt"
+        self.write(repo, path, "# header\n")
+        self.git(repo, "add", "--", path)
+        self.git(repo, "commit", "-q", "-m", "[M1][harness] Start", "--", path)
+        relayed = lambda: relayed_status(QUARANTINE_STATUS, repo, GIT_ENV)
+        self.assertEqual(relayed(), CLEAN)
+        # A golden, a probe, and a file beside the list are not the list.
+        self.write(repo, "conformance/goldens/Foundation/IndexSet/a.json", "{}\n")
+        self.write(repo, "conformance/quarantine.txt.bak", "x\n")
+        self.write(repo, "conformance/PASSING.txt", "x\n")
+        self.assertEqual(relayed(), CLEAN)
+        self.assertEqual(relayed_status(GOLDEN_STATUS, repo, GIT_ENV), LIST_CHANGED, "the check of the goldens sees the golden")
+        # What the daemon appends is one line of git status, however many lines of the list, and the check of the goldens does not see it.
+        self.git(repo, "add", "--", "conformance/goldens/Foundation/IndexSet/a.json")
+        self.git(repo, "commit", "-q", "-m", "[M1][Foundation] Goldens", "--", "conformance/goldens/Foundation/IndexSet/a.json")
+        self.write(repo, path, "# header\nFoundation/IndexSet/a oracle: 3 runs did not agree\nFoundation/Data/b oracle: 3 runs did not agree\n")
+        self.assertEqual(relayed(), LIST_CHANGED)
+        self.assertEqual(relayed_status(GOLDEN_STATUS, repo, GIT_ENV), CLEAN)
+        # Staged is not committed.
+        self.git(repo, "add", "--", path)
+        self.assertEqual(relayed(), LIST_CHANGED)
+        # What the helper is told to do clears it, and the commit holds the list as it was in the shard.
+        self.git(repo, "commit", "-q", "-m", "[M1][conformance] List", "--", path)
+        self.assertEqual(relayed(), CLEAN)
+        self.assertEqual(self.git(repo, "show", "HEAD:" + path).count("did not agree"), 2)
+        self.assertEqual(self.git(repo, "show", "--name-only", "--format=", "HEAD").split(), [path])
+        # A list that is gone is counted, so that the unit is lost and not merged without it.
+        os.remove(os.path.join(repo, path))
+        self.assertEqual(relayed(), LIST_CHANGED)
+        # A shard that never had a list and gets one from the daemon.
+        self.git(repo, "rm", "-q", "--cached", "--", path)
+        self.git(repo, "commit", "-q", "-m", "[M1][conformance] No list", "--", path)
+        self.assertEqual(relayed(), CLEAN)
+        self.write(repo, path, "Foundation/IndexSet/a oracle: 3 runs did not agree\n")
+        self.assertEqual(relayed(), LIST_CHANGED)
+        # Outside a repository git fails, which is not a count of 0.
+        broken = dict(GIT_ENV, GIT_DIR=os.path.join(repo, "no-such-git-dir"))
+        answer = relayed_status(QUARANTINE_STATUS, repo, broken)
+        self.assertGreater(answer["exitStatus"], 0)
+        result, _ = self.baseline([["quarantine start ", answer]])
+        self.assertEqual((result["status"], result["stage"]), ("lost", "quarantine-check"))
 
 
 class SpecAuthorRulesTest(NodeTest):
@@ -2749,7 +3031,8 @@ class HoldoutGapTest(NodeTest):
     def test_a_gap_under_the_limit_is_measured_once_and_changes_nothing_else(self):
         result, calls = self.baseline([])
         labels = self.labels(calls)
-        self.assertEqual(labels, ["commits held " + AREA, "spec " + AREA, "probes " + AREA, "oracle " + AREA, "gap1 " + AREA, "goldens review " + AREA,
+        self.assertEqual(labels, ["commits held " + AREA, "quarantine start " + AREA, "spec " + AREA, "probes " + AREA, "oracle " + AREA, "quarantine oracle " + AREA,
+                                              "gap1 " + AREA, "goldens review " + AREA,
                                   "commits review " + AREA, "review1 " + AREA, "failing " + AREA, "merge " + AREA])
         self.assertEqual((result["status"], result["holdoutRedraws"]), ("merged", 0))
 
@@ -2796,8 +3079,9 @@ class HoldoutGapTest(NodeTest):
 
     def test_a_gap_over_the_limit_hands_the_holdout_back_and_measures_again_before_the_review(self):
         result, calls = self.baseline([["gap1 ", GAP_OVER], ["redraw1 ", REDRAWN], ["oracle-redraw1 ", ORACLE_DONE], ["gap2 ", GAP_UNDER]])
-        self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "probes " + AREA, "oracle " + AREA, "gap1 " + AREA, "redraw1 " + AREA,
-                                              "oracle-redraw1 " + AREA, "gap2 " + AREA, "goldens review " + AREA, "commits review " + AREA, "review1 " + AREA,
+        self.assertEqual(self.labels(calls), ["commits held " + AREA, "quarantine start " + AREA, "spec " + AREA, "probes " + AREA, "oracle " + AREA, "quarantine oracle " + AREA,
+                                              "gap1 " + AREA, "redraw1 " + AREA,
+                                              "oracle-redraw1 " + AREA, "quarantine oracle-redraw1 " + AREA, "gap2 " + AREA, "goldens review " + AREA, "commits review " + AREA, "review1 " + AREA,
                                               "failing " + AREA, "merge " + AREA])
         self.assertEqual((result["status"], result["holdoutRedraws"], result["failingPublicProbes"]), ("merged", 1, FAILING_IDS))
         author = self.one(calls, "redraw1 ")
@@ -2827,8 +3111,8 @@ class HoldoutGapTest(NodeTest):
     def test_a_retry_that_asks_no_oracle_is_measured_and_repaired_too(self):
         result, calls = self.baseline([["gap1 ", GAP_OVER], ["redraw1 ", REDRAWN], ["oracle-redraw1 ", ORACLE_DONE], ["gap2 ", GAP_UNDER]],
                                       base=WorkflowBaselineTest.RETRY)
-        self.assertEqual(self.labels(calls)[:7], ["commits held " + AREA, "state " + AREA, "gap1 " + AREA, "redraw1 " + AREA, "oracle-redraw1 " + AREA,
-                                                  "gap2 " + AREA, "goldens review " + AREA])
+        self.assertEqual(self.labels(calls)[:9], ["commits held " + AREA, "state " + AREA, "quarantine start " + AREA, "gap1 " + AREA, "redraw1 " + AREA,
+                                                  "oracle-redraw1 " + AREA, "quarantine oracle-redraw1 " + AREA, "gap2 " + AREA, "goldens review " + AREA])
         self.assertEqual((result["status"], result["holdoutRedraws"]), ("merged", 1))
 
     # What the probe author is told
@@ -2882,8 +3166,10 @@ class HoldoutGapTest(NodeTest):
         bound = self.bound()
         self.assertEqual(bound, 2)
         result, calls = self.baseline([["gap", GAP_TELLING], ["redraw", REDRAWN]])
-        self.assertEqual(self.labels(calls), ["commits held " + AREA, "spec " + AREA, "probes " + AREA, "oracle " + AREA, "gap1 " + AREA, "redraw1 " + AREA,
-                                              "oracle-redraw1 " + AREA, "gap2 " + AREA, "redraw2 " + AREA, "oracle-redraw2 " + AREA, "gap3 " + AREA])
+        self.assertEqual(self.labels(calls), ["commits held " + AREA, "quarantine start " + AREA, "spec " + AREA, "probes " + AREA, "oracle " + AREA, "quarantine oracle " + AREA,
+                                              "gap1 " + AREA, "redraw1 " + AREA,
+                                              "oracle-redraw1 " + AREA, "quarantine oracle-redraw1 " + AREA, "gap2 " + AREA, "redraw2 " + AREA, "oracle-redraw2 " + AREA,
+                                              "quarantine oracle-redraw2 " + AREA, "gap3 " + AREA])
         self.assertEqual(len([l for l in self.labels(calls) if l.startswith("redraw")]), bound)
         self.assert_stopped(result, calls, "holdout-gap", GAP_STAGE)
         self.assertEqual((result["holdoutRedraws"], result["baseline"], result["id"]), (bound, True, AREA))
@@ -2897,7 +3183,7 @@ class HoldoutGapTest(NodeTest):
 
     def test_an_author_that_changes_no_probe_stops_the_unit_without_another_oracle_run(self):
         result, calls = self.baseline([["gap", GAP_OVER], ["redraw1 ", dict(REDRAWN, changedProbes=[])]])
-        self.assertEqual(self.labels(calls)[4:], ["gap1 " + AREA, "redraw1 " + AREA])
+        self.assertEqual(self.labels(calls)[6:], ["gap1 " + AREA, "redraw1 " + AREA])
         self.assert_stopped(result, calls, "holdout-gap", GAP_STAGE)
         self.assertEqual(result["holdoutRedraws"], 1)
         self.assertIn("changed no probe", result["reason"])
@@ -2989,7 +3275,7 @@ class HoldoutGapTest(NodeTest):
         result, calls = self.baseline(over + [["oracle-redraw1 ", REJECTED], ["probe-redraw-fix1 ", ORACLE_DONE], ["gap2 ", GAP_UNDER]])
         labels = self.labels(calls)
         at = labels.index("oracle-redraw1 " + AREA)
-        self.assertEqual(labels[at:at + 3], ["oracle-redraw1 " + AREA, "probe-redraw-fix1 " + AREA, "gap2 " + AREA])
+        self.assertEqual(labels[at:at + 4], ["oracle-redraw1 " + AREA, "probe-redraw-fix1 " + AREA, "quarantine oracle-redraw1 " + AREA, "gap2 " + AREA])
         self.assertEqual(self.one(calls, "probe-redraw-fix1 ")["agentType"], "nashi-probe-author")
         self.assertEqual(result["status"], "merged")
 
@@ -3337,6 +3623,50 @@ class OracleStageForRealTest(test_daemon.DaemonCase, NodeTest):
         self.assertEqual(self.queued(), [])
         # What the helper relays of it takes the unit past the oracle stage.
         result, calls = self.baseline([["oracle ", dict(ORACLE_DONE, exitStatus=status, goldens=2)]])
+        self.assertEqual(result["status"], "merged")
+
+    def test_a_quarantined_probe_answered_from_the_cache_leaves_the_list_changed_and_no_golden_to_commit(self):
+        unstable = self.probe(AREA + "/unstable")
+        self.machine["probes"] = {unstable: {"values": [1, 2, 1]}}
+        environment = {k: v for k, v in self.environment.items() if not k.startswith("GIT_")}
+        commit = ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "core.hooksPath=/dev/null", "commit", "-q", "-m"]
+        relayed = lambda command: relayed_status(command, self.root, environment)
+        self.assertEqual(relayed(QUARANTINE_STATUS), CLEAN)
+        # The first run: the Mac runs the probes, and the daemon writes two goldens and one line of the list.
+        self.assertEqual(self.ask("--area", AREA), 1, self.stderr + self.daemon_log())
+        self.assertEqual(self.probe_entry(unstable)["status"], "quarantined")
+        self.assertEqual((relayed(GOLDEN_STATUS), relayed(QUARANTINE_STATUS)), ({"exitStatus": 0, "uncommitted": 2}, LIST_CHANGED))
+        # Its helper commits the goldens, as the helper of cycle 51 did, and nothing lists the quarantine list.
+        goldens = [self.golden(self.visible, False), self.golden(self.held, True)]
+        self.git(self.root, "add", "--", *goldens)
+        self.git(self.root, *commit, "goldens", "--", *goldens)
+        self.assertEqual((relayed(GOLDEN_STATUS), relayed(QUARANTINE_STATUS)), (CLEAN, LIST_CHANGED))
+        # The next run is answered from the cache: nothing runs on the Mac, no golden is new, and the list is still uncommitted.
+        sent = self.sent()
+        self.assertEqual(self.ask("--area", AREA), 1, self.stderr + self.daemon_log())
+        self.assertEqual({p["id"]: (p["status"], p["cached"]) for p in self.result["probes"]},
+                         {self.visible: ("golden", True), self.held: ("golden", True), unstable: ("quarantined", True)})
+        self.assertEqual(self.sent(), sent)
+        before = (relayed(GOLDEN_STATUS), relayed(QUARANTINE_STATUS))
+        self.assertEqual(before, (CLEAN, LIST_CHANGED))
+        # What the helper of the workflow is told to do commits it as the daemon left it.
+        path = "conformance/quarantine.txt"
+        written = self.read(os.path.join(self.root, path))
+        self.assertIn(unstable.encode(), written)
+        self.git(self.root, "add", "--", path)
+        self.git(self.root, *commit, "list", "--", path)
+        after = relayed(QUARANTINE_STATUS)
+        self.assertEqual(after, CLEAN)
+        shown = subprocess.run(["git", "-C", self.root, "show", "HEAD:" + path], env=environment, capture_output=True)
+        self.assertEqual((shown.returncode, shown.stdout), (0, written))
+        # With what was relayed of that run, the workflow has the list committed after its oracle stage and goes on.
+        result, calls = self.baseline([["oracle ", dict(ORACLE_DONE, exitStatus=1, goldens=0, quarantined=[unstable])],
+                                       ["quarantine oracle again ", after], ["quarantine oracle ", before[1]], ["quarantine-commit ", COMMITTED]],
+                                      shard=self.root)
+        labels = [c["label"] for c in calls]
+        at = labels.index("oracle " + AREA)
+        self.assertEqual(labels[at + 1:at + 4], ["quarantine oracle " + AREA, "quarantine-commit oracle " + AREA, "quarantine oracle again " + AREA])
+        self.assertIn("Run: %s." % QUARANTINE_STATUS, calls[at + 2]["prompt"])
         self.assertEqual(result["status"], "merged")
 
     def test_a_daemon_that_is_killed_fails_the_request_with_its_own_status_and_the_unit_is_lost(self):
