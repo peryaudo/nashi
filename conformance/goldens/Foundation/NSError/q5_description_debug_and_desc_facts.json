@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSError/q5_description_debug_and_desc_facts",
+  "records": [
+    {
+      "key": "equals_debugDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": ["debug", "desc"]
+    },
+    {
+      "key": "has_quoted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "quoted_source",
+      "kind": "value",
+      "value": ["debug"]
+    },
+    {
+      "key": "character_count",
+      "kind": "value",
+      "value": 150
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a83a44870d18c7fb43c33e3d772eb08e74f5270616d539829735a891ebdcc6a8"
+}
