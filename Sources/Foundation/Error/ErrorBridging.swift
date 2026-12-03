@@ -98,20 +98,10 @@ public func _getErrorDefaultUserInfo<T: Error>(_ error: T) -> AnyObject? {
         ErrorProviders.setUnlessPresent(bridgedValue, for: domain)
     } else {
         if let localized = error as? any LocalizedError {
-            // Only a member that has a value is written: an entry of errorUserInfo stays
-            // where the member is nil.
-            if let description = localized.errorDescription {
-                entries[NSLocalizedDescriptionKey] = description
-            }
-            if let reason = localized.failureReason {
-                entries[NSLocalizedFailureReasonErrorKey] = reason
-            }
-            if let suggestion = localized.recoverySuggestion {
-                entries[NSLocalizedRecoverySuggestionErrorKey] = suggestion
-            }
-            if let anchor = localized.helpAnchor {
-                entries[NSHelpAnchorErrorKey] = anchor
-            }
+            entries[NSLocalizedDescriptionKey] = localized.errorDescription
+            entries[NSLocalizedFailureReasonErrorKey] = localized.failureReason
+            entries[NSLocalizedRecoverySuggestionErrorKey] = localized.recoverySuggestion
+            entries[NSHelpAnchorErrorKey] = localized.helpAnchor
         }
         if let recoverable = error as? any RecoverableError {
             entries[NSLocalizedRecoveryOptionsErrorKey] = recoverable.recoveryOptions
