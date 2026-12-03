@@ -7,6 +7,9 @@
 // letters joined by a virama, pairs of regional indicators, and emoji joined into one
 // pictograph, for which the standard library's grapheme breaking is asked. The oracle's
 // answers are in docs/spec/Foundation/NSString.md (O-Q).
+// Parts of this file are adapted from those functions of swift-corelibs-foundation,
+// Copyright Apple Inc. and the Swift project authors, Apache License v2.0 with Runtime
+// Library Exception; the record is in THIRD_PARTY_NOTICES.md.
 
 private func category(_ scalar: UInt32) -> Unicode.GeneralCategory? {
     Unicode.Scalar(scalar)?.properties.generalCategory

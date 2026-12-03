@@ -6,6 +6,9 @@
 // Sources/CoreFoundation/CFString.c and CFUniCharGetConditionalCaseMappingFlags in
 // Sources/CoreFoundation/CFUniChar.c of swiftlang/swift-corelibs-foundation; the oracle's
 // answers are in docs/spec/Foundation/NSString.md (O-T, A11).
+// Parts of this file are adapted from those functions of swift-corelibs-foundation,
+// Copyright Apple Inc. and the Swift project authors, Apache License v2.0 with Runtime
+// Library Exception; the record is in THIRD_PARTY_NOTICES.md.
 
 /// A character that neither begins nor ends a word: a mark, a format character, a modifier
 /// letter or symbol, or an apostrophe.
