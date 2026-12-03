@@ -27789,7 +27789,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset",
       "area": "Foundation/NSString",
-      "membersTranscribed": false
+      "membersTranscribed": false,
+      "compileProbe": "Foundation/NSString/compile_CharacterSet"
     },
     {
       "name": "CharacterSet.init()",
@@ -27806,7 +27807,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/init()",
-      "area": "Foundation/NSString"
+      "area": "Foundation/NSString",
+      "compileProbe": "Foundation/NSString/compile_CharacterSet_init"
     },
     {
       "name": "CharacterSet.init(charactersIn:)",
@@ -27823,7 +27825,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/init(charactersin:)-87m2b",
-      "area": "Foundation/NSString"
+      "area": "Foundation/NSString",
+      "compileProbe": "Foundation/NSString/compile_CharacterSet_init_charactersIn"
     },
     {
       "name": "CharacterSet.whitespaces",
@@ -27840,7 +27843,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/whitespaces",
-      "area": "Foundation/NSString"
+      "area": "Foundation/NSString",
+      "compileProbe": "Foundation/NSString/compile_CharacterSet_whitespaces"
     },
     {
       "name": "CharacterSet.whitespacesAndNewlines",
@@ -27857,7 +27861,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/whitespacesandnewlines",
-      "area": "Foundation/NSString"
+      "area": "Foundation/NSString",
+      "compileProbe": "Foundation/NSString/compile_CharacterSet_whitespacesAndNewlines"
     },
     {
       "name": "CharacterSet.decimalDigits",
@@ -27874,7 +27879,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/decimaldigits",
-      "area": "Foundation/NSString"
+      "area": "Foundation/NSString",
+      "compileProbe": "Foundation/NSString/compile_CharacterSet_decimalDigits"
     },
     {
       "name": "CharacterSet.letters",
@@ -27891,7 +27897,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/letters",
-      "area": "Foundation/NSString"
+      "area": "Foundation/NSString",
+      "compileProbe": "Foundation/NSString/compile_CharacterSet_letters"
     }
   ]
 }

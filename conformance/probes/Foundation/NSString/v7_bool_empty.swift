@@ -3,6 +3,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_NSString_v7_bool_empty(_ r: Recorder) {
-    func ns(_ s: String) -> NSString { NSString(string: s) }
-    r.record("boolValue", ns("").boolValue)
+    let text: String = ""
+    let bridged = text as NSString
+    r.record("boolValue", bridged.boolValue)
 }

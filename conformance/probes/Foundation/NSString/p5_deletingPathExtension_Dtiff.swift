@@ -3,6 +3,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_NSString_p5_deletingPathExtension_Dtiff(_ r: Recorder) {
-    func ns(_ s: String) -> NSString { NSString(string: s) }
-    r.record("deletingPathExtension", ns(".tiff").deletingPathExtension)
+    let text: String = ".tiff"
+    let bridged = text as NSString
+    r.record("deletingPathExtension", bridged.deletingPathExtension)
 }

@@ -3,6 +3,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_NSString_p3_lastPathComponent_StmpS(_ r: Recorder) {
-    func ns(_ s: String) -> NSString { NSString(string: s) }
-    r.record("lastPathComponent", ns("/tmp/").lastPathComponent)
+    let text: String = "/tmp/"
+    let bridged = text as NSString
+    r.record("lastPathComponent", bridged.lastPathComponent)
 }
