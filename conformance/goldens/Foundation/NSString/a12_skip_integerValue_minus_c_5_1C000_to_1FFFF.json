@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/a12_skip_integerValue_minus_c_5_1C000_to_1FFFF",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": [
+        [114688, 131071, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e91b2bbfae53569e9b02109e8360d03380cb19cd8f51c2029c5a2b358ba09bfc"
+}

@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/a19_whitespaces_c_1C000_to_1FFFF",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": [
+        [114688, 131071, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edc6b2ed6d687a25e2646c5aec4edef8f9922e0e52d6dcbae883340f1c9fa5f9"
+}

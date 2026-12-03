@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/a12_skip_boolValue_c_T_10000_to_13FFF_h",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": [
+        [65536, 81919, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac34a76d1d0c1805566bfe202326f10ad22c8b7129c0cc4c7412a4244a1702fc"
+}
