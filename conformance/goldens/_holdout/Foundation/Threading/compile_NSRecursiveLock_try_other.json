@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_NSRecursiveLock_try_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d383ce1275575bf9f8f8a409712efaef6dbf3de97eaaad3a28e12acd761810c"
+}

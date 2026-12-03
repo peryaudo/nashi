@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_OperationQueue_current_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e4402fd9f7e401e59e81b92e33a7fbaa433404a864c838d7b8b04303660fe89"
+}

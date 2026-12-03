@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_Thread_init_target_selector_object_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10b7879dbc82e9ba380d713531e333b3e30ab78d96305f4e9ea9d1fb84860c26"
+}

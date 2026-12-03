@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_Thread_callStackSymbols_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1dcffed29b6dc0a8cdc7166e2649e4b9faa5e85efb8420926f77af9c1b5758b"
+}

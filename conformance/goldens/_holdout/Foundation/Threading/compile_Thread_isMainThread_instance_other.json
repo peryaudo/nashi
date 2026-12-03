@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_Thread_isMainThread_instance_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "270d8079101f714a374904a20bc88e1a963f9a410fc6b8759092aa014c699f1e"
+}

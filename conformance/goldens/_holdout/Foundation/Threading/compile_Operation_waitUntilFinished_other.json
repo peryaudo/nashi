@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_Operation_waitUntilFinished_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c45e81b9f660b41fc86fe00ab0e36a519a24e8bd757fdc1c8056ba43dea5c04a"
+}
