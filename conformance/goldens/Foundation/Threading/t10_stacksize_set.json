@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/t10_stacksize_set",
+  "records": [
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": [1048576, 524288, 16384]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eadb1eb0d703b6edda2d6c5a24ce91065efb9256eff4b6446240cebc88ec33cb"
+}

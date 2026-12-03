@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/b6_add_after_finish",
+  "records": [
+    {
+      "key": "finished_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count_before_add",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84530d69403938a85f0311269d70fb0f44413de97bd629d361a72d316fa19a91"
+}

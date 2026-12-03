@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/o8_start_unready",
+  "records": [
+    {
+      "key": "ready_before",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ready_after_dependency",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f073a07ba5e665bad68ea56a3c67d5ff285a2894ecc9d1eb94010746e626d717"
+}

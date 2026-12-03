@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/t7_start_finished",
+  "records": [
+    {
+      "key": "finished_before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "runs_before",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "executing_before",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79a36e7245fb19028f1b2ccf04cb4d7b289481d27b883692ae6f35c3f020d3e8"
+}

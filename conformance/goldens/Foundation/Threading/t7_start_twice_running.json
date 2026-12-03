@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/t7_start_twice_running",
+  "records": [
+    {
+      "key": "block_began",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eea88c3d656c05a79584ddd7693296314ebcf574a09a32748b1debbaa19d4e33"
+}

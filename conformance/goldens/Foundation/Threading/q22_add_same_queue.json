@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/q22_add_same_queue",
+  "records": [
+    {
+      "key": "state_executing_finished",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "operationCount_before",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3f8d3e2407b4ea4e58645a3814fb070f0c1799112b20b127e5b13e82467b393"
+}

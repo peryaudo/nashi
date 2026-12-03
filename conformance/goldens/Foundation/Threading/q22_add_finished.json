@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/q22_add_finished",
+  "records": [
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "operationCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1153e3cc56e3e6e7bcbe24db4e116ae492ba6ce5a56558b03173d99d387d0112"
+}
