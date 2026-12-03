@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/NSString/a22_literal_one_unit_outside_ascii",
+  "records": [
+    {
+      "key": "kinds",
+      "kind": "value",
+      "value": ["e_acute_last", "u_80_last", "u_FF_last", "u_100_last", "u_FFFD_last"]
+    },
+    {
+      "key": "lengths",
+      "kind": "value",
+      "value": [
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      ]
+    },
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": [
+        [true, true, true, true, true, true, true, true, true, true, true, true],
+        [true, true, true, true, true, true, true, true, true, true, true, true],
+        [true, true, true, true, true, true, true, true, true, true, true, true],
+        [true, true, true, true, true, true, true, true, true, true, true, true],
+        [true, true, true, true, true, true, true, true, true, true, true, true]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "640982f3afc66c20dec622fb8a52e63e16cdcae7410eadb75b848322a5edae0f"
+}

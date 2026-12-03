@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/a22_init_string_scalar_alone_10000_to_4FFFF",
+  "records": [
+    {
+      "key": "short_scalars",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mutable_count",
+      "kind": "value",
+      "value": 262144
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55b82fedb421c505999df43b3df2a5b32476bc875ba57175c9bbaf48bac31aaa"
+}
