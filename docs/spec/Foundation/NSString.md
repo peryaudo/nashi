@@ -625,7 +625,7 @@ statement about Apple's behavior.
 - A character set is built in the probe from the characters the item names
   (`CharacterSet(charactersIn:)`) or is one of `.whitespaces`, `.whitespacesAndNewlines`,
   `.decimalDigits`, `.letters`; an item never depends on the full membership of a predefined
-  set.
+  set, but for A19, which records the two whitespace sets whole over the domain it names.
 - Text outside ASCII is written in the probe with `\u{...}` escapes, so that the source file
   itself fixes the spelling (precomposed or decomposed).
 - Nothing in this area reads the user's locale, the time zone, the file system, or the home
@@ -1269,10 +1269,13 @@ stated here is a way to choose inputs, not a statement about Apple's behavior.
   the basic plane, of U+10000 to U+1FFFF and of U+E0000 to U+E0FFF, the last code unit of
   `capitalized` of `"a"`, `c`, `"b"` (whether `c` ends the word) and of `c`, `"b"` (whether
   `c` counts as a cased letter before `"b"`), recorded as runs of equal answers.
-- A12. What the numeric members skip at the start (V2, O-V). Whole over the category Zs
-  (U+0020, U+00A0, U+1680, U+2000 to U+200A, U+202F, U+205F, U+3000) and beside it U+0009,
-  U+000B, U+000C, U+001C to U+001F, U+0085, U+180E, U+2028, U+2029, U+200B and U+FEFF: each
-  before `"5"` for `integerValue` and `doubleValue`, and before `"y"` for `boolValue`. After a
+- A12. What the numeric members skip at the start (V2, O-V). Whole: every code unit from
+  U+0000 to U+FFFF (the surrogates alone among them) and every scalar from U+10000 to U+1FFFF
+  and from U+E0000 to U+E0FFF, each before `"5"` for `integerValue` and `doubleValue`, before
+  `"y"` for `boolValue`, and between `"-"` and `"5"` for `integerValue`, the string made with
+  `init(characters:length:)` so that nothing is taken from its start first (N26); the
+  category Zs, U+0009, U+000B, U+000C, U+001C to U+001F, U+0085, U+180E, U+2028, U+2029,
+  U+200B and U+FEFF are points of that domain and not its extent. After a
   sign (O-V: `"- 5"` is -5 for the integer members only): `"+ 5"`, `"-\t5"`, `"-\u{A0}5"`,
   `"- - 5"`, `"-\n5"` for `intValue`, `integerValue` and `longLongValue`.
 - A13. Which digits count (V4, O-V: full-width and Arabic-Indic digits do). For the three
@@ -1314,9 +1317,10 @@ stated here is a way to choose inputs, not a statement about Apple's behavior.
   followed by the jamo U+11A8; a lone low surrogate followed by a mark; two U+200D in a row
   between emoji.
 - A19. `CharacterSet` as this area needs it (D74), observed through the string members that
-  take a set. Whole over the two documented lists: for each of the characters A12 names,
-  whether `rangeOfCharacter(from:)` of the one-character string finds it with `.whitespaces`,
-  and with `.whitespacesAndNewlines`. `.decimalDigits` with `"5"`, U+FF15, U+0665, U+00B2,
+  take a set. Whole over the domain of A12 (every code unit of the basic plane, the scalars
+  from U+10000 to U+1FFFF and from U+E0000 to U+E0FFF): whether `rangeOfCharacter(from:)` of
+  the string of that unit or scalar alone, made with `init(characters:length:)`, finds it with
+  `.whitespaces`, and with `.whitespacesAndNewlines`. `.decimalDigits` with `"5"`, U+FF15, U+0665, U+00B2,
   U+2160 and U+1D7CF; `.letters` with `"a"`, U+0301, `"5"`, U+65E5, U+01C5 and U+1D400.
   `init(charactersIn:)` with a string that repeats a character, with a decomposed `é` (two
   members, O-F), with U+1F600 (one member, O-F), and with the empty string (the same as
