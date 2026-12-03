@@ -303,7 +303,7 @@ private final class StandIn {
             (foundation.appendingPathComponent("_FoundationCShims/include/module.modulemap"), "module _FoundationCShims {\n    header \"three.h\"\n    export *\n}\n"),
             (essentials, StandIn.imports + "public func essential() -> Int { Int(shim_three()) + 3 + collected() }\n"),
             // With what Foundation's own sources name of the two modules (Sources/Foundation/RunLoop,
-            // Sources/Foundation/Number).
+            // Sources/Foundation/Number, Sources/Foundation/Error, Sources/Foundation/Bridge).
             (foundation.appendingPathComponent("FoundationEssentials/Other.swift"),
              "public func other() -> Int { essential() }\npublic typealias TimeInterval = Double\n"
              + "public struct Date: Sendable {\n    public var timeIntervalSinceReferenceDate: TimeInterval\n"
@@ -312,7 +312,11 @@ private final class StandIn {
              + "public enum ComparisonResult: Int, Sendable {\n    case orderedAscending = -1\n    case orderedSame\n    case orderedDescending\n}\n"
              + "public struct Locale: Sendable {\n    public init(identifier: String) {}\n}\n"
              + "public struct Decimal: Sendable {\n    public init(_ value: Int64) {}\n    public init(_ value: UInt64) {}\n"
-             + "    public init?(string: String, locale: Locale? = nil) { return nil }\n    public static var nan: Decimal { Decimal(0 as Int64) }\n}\n"),
+             + "    public init?(string: String, locale: Locale? = nil) { return nil }\n    public static var nan: Decimal { Decimal(0 as Int64) }\n}\n"
+             + "public protocol LocalizedError: Error {\n    var errorDescription: String? { get }\n    var failureReason: String? { get }\n"
+             + "    var recoverySuggestion: String? { get }\n    var helpAnchor: String? { get }\n}\n"
+             + "extension String {\n    public struct CompareOptions: OptionSet, Sendable {\n        public let rawValue: UInt\n"
+             + "        public init(rawValue: UInt) { self.rawValue = rawValue }\n    }\n}\n"),
             (foundation.appendingPathComponent("FoundationInternationalization/International.swift"),
              "import FoundationEssentials\nimport _FoundationICU\npublic func international() -> Int { essential() * 2 }\n"
              + "public func unicodeVersion() -> Int { var version = UVersionInfo(0, 0, 0, 0); withUnsafeMutablePointer(to: &version.0) { u_getVersion($0) }; return Int(version.0) }\n"
