@@ -27899,6 +27899,3194 @@
       "url": "https://developer.apple.com/documentation/foundation/characterset/letters",
       "area": "Foundation/NSString",
       "compileProbe": "Foundation/NSString/compile_CharacterSet_letters"
+    },
+    {
+      "name": "NSLocking",
+      "kind": "protocol",
+      "declaration": "protocol NSLocking",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslocking",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_protocol_NSLocking"
+    },
+    {
+      "name": "NSLocking.lock()",
+      "kind": "method",
+      "declaration": "func lock()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslocking/lock()",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSLocking_lock"
+    },
+    {
+      "name": "NSLocking.unlock()",
+      "kind": "method",
+      "declaration": "func unlock()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslocking/unlock()",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSLocking_unlock"
+    },
+    {
+      "name": "NSLocking.withLock(_:)",
+      "kind": "method",
+      "declaration": "func withLock<R>(_ body: () throws -> R) rethrows -> R",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslocking/withlock(_:)",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSLocking_withLock"
+    },
+    {
+      "name": "NSLock",
+      "kind": "class",
+      "declaration": "class NSLock",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslock",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_class_NSLock"
+    },
+    {
+      "name": "NSLock.lock(before:)",
+      "kind": "method",
+      "declaration": "func lock(before limit: Date) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslock/lock(before:)",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSLock_lock_before"
+    },
+    {
+      "name": "NSLock.try()",
+      "kind": "method",
+      "declaration": "func `try`() -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslock/try()",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSLock_try"
+    },
+    {
+      "name": "NSLock.name",
+      "kind": "property",
+      "declaration": "var name: String? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslock/name",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSLock_name"
+    },
+    {
+      "name": "NSLock:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSLock : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslock",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSLock_conforms_cvararg"
+    },
+    {
+      "name": "NSLock:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSLock : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslock",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSLock_conforms_customdebugstringconvertible"
+    },
+    {
+      "name": "NSLock:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSLock : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslock",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSLock_conforms_customstringconvertible"
+    },
+    {
+      "name": "NSLock:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSLock : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslock",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSLock_conforms_equatable"
+    },
+    {
+      "name": "NSLock:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSLock : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslock",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSLock_conforms_hashable"
+    },
+    {
+      "name": "NSLock:NSLocking",
+      "kind": "conformance",
+      "declaration": "extension NSLock : NSLocking",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslock",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSLock_conforms_nslocking"
+    },
+    {
+      "name": "NSLock:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSLock : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslock",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSLock_conforms_nsobjectprotocol"
+    },
+    {
+      "name": "NSLock:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSLock : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslock",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSLock_conforms_sendable"
+    },
+    {
+      "name": "NSLock:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSLock : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslock",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSLock_conforms_sendablemetatype"
+    },
+    {
+      "name": "NSRecursiveLock",
+      "kind": "class",
+      "declaration": "class NSRecursiveLock",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsrecursivelock",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_class_NSRecursiveLock"
+    },
+    {
+      "name": "NSRecursiveLock.lock(before:)",
+      "kind": "method",
+      "declaration": "func lock(before limit: Date) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsrecursivelock/lock(before:)",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSRecursiveLock_lock_before"
+    },
+    {
+      "name": "NSRecursiveLock.try()",
+      "kind": "method",
+      "declaration": "func `try`() -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsrecursivelock/try()",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSRecursiveLock_try"
+    },
+    {
+      "name": "NSRecursiveLock.name",
+      "kind": "property",
+      "declaration": "var name: String? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsrecursivelock/name",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSRecursiveLock_name"
+    },
+    {
+      "name": "NSRecursiveLock:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSRecursiveLock : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsrecursivelock",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSRecursiveLock_conforms_cvararg"
+    },
+    {
+      "name": "NSRecursiveLock:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSRecursiveLock : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsrecursivelock",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSRecursiveLock_conforms_customdebugstringconvertible"
+    },
+    {
+      "name": "NSRecursiveLock:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSRecursiveLock : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsrecursivelock",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSRecursiveLock_conforms_customstringconvertible"
+    },
+    {
+      "name": "NSRecursiveLock:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSRecursiveLock : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsrecursivelock",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSRecursiveLock_conforms_equatable"
+    },
+    {
+      "name": "NSRecursiveLock:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSRecursiveLock : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsrecursivelock",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSRecursiveLock_conforms_hashable"
+    },
+    {
+      "name": "NSRecursiveLock:NSLocking",
+      "kind": "conformance",
+      "declaration": "extension NSRecursiveLock : NSLocking",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsrecursivelock",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSRecursiveLock_conforms_nslocking"
+    },
+    {
+      "name": "NSRecursiveLock:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSRecursiveLock : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsrecursivelock",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSRecursiveLock_conforms_nsobjectprotocol"
+    },
+    {
+      "name": "NSRecursiveLock:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSRecursiveLock : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsrecursivelock",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSRecursiveLock_conforms_sendable"
+    },
+    {
+      "name": "NSRecursiveLock:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSRecursiveLock : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsrecursivelock",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSRecursiveLock_conforms_sendablemetatype"
+    },
+    {
+      "name": "NSCondition",
+      "kind": "class",
+      "declaration": "class NSCondition",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscondition",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_class_NSCondition"
+    },
+    {
+      "name": "NSCondition.wait()",
+      "kind": "method",
+      "declaration": "func wait()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscondition/wait()",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSCondition_wait"
+    },
+    {
+      "name": "NSCondition.wait(until:)",
+      "kind": "method",
+      "declaration": "func wait(until limit: Date) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscondition/wait(until:)",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSCondition_wait_until"
+    },
+    {
+      "name": "NSCondition.signal()",
+      "kind": "method",
+      "declaration": "func signal()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscondition/signal()",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSCondition_signal"
+    },
+    {
+      "name": "NSCondition.broadcast()",
+      "kind": "method",
+      "declaration": "func broadcast()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscondition/broadcast()",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSCondition_broadcast"
+    },
+    {
+      "name": "NSCondition.name",
+      "kind": "property",
+      "declaration": "var name: String? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscondition/name",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSCondition_name"
+    },
+    {
+      "name": "NSCondition:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSCondition : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscondition",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSCondition_conforms_cvararg"
+    },
+    {
+      "name": "NSCondition:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSCondition : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscondition",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSCondition_conforms_customdebugstringconvertible"
+    },
+    {
+      "name": "NSCondition:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSCondition : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscondition",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSCondition_conforms_customstringconvertible"
+    },
+    {
+      "name": "NSCondition:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSCondition : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscondition",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSCondition_conforms_equatable"
+    },
+    {
+      "name": "NSCondition:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSCondition : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscondition",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSCondition_conforms_hashable"
+    },
+    {
+      "name": "NSCondition:NSLocking",
+      "kind": "conformance",
+      "declaration": "extension NSCondition : NSLocking",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscondition",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSCondition_conforms_nslocking"
+    },
+    {
+      "name": "NSCondition:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSCondition : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscondition",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSCondition_conforms_nsobjectprotocol"
+    },
+    {
+      "name": "NSCondition:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSCondition : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscondition",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSCondition_conforms_sendable"
+    },
+    {
+      "name": "NSCondition:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSCondition : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscondition",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_NSCondition_conforms_sendablemetatype"
+    },
+    {
+      "name": "Thread",
+      "kind": "class",
+      "declaration": "class Thread",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_class_Thread"
+    },
+    {
+      "name": "Thread.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/init()",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_init"
+    },
+    {
+      "name": "Thread.init(block:)",
+      "kind": "init",
+      "declaration": "convenience init(block: @escaping @Sendable () -> Void)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/init(block:)",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_init_block"
+    },
+    {
+      "name": "Thread.init(target:selector:object:)",
+      "kind": "init",
+      "declaration": "convenience init(target: Any, selector: Selector, object argument: Any?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/init(target:selector:object:)",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_init_target_selector_object"
+    },
+    {
+      "name": "Thread.detachNewThread(_:)",
+      "kind": "method",
+      "declaration": "class func detachNewThread(_ block: @escaping @Sendable () -> Void)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/detachnewthread(_:)",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_detachNewThread"
+    },
+    {
+      "name": "Thread.start()",
+      "kind": "method",
+      "declaration": "func start()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/start()",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_start"
+    },
+    {
+      "name": "Thread.main()",
+      "kind": "method",
+      "declaration": "func main()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/main()",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_main_method"
+    },
+    {
+      "name": "Thread.sleep(until:)",
+      "kind": "method",
+      "declaration": "class func sleep(until date: Date)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/sleep(until:)",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_sleep_until"
+    },
+    {
+      "name": "Thread.sleep(forTimeInterval:)",
+      "kind": "method",
+      "declaration": "class func sleep(forTimeInterval ti: TimeInterval)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/sleep(fortimeinterval:)",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_sleep_forTimeInterval"
+    },
+    {
+      "name": "Thread.exit()",
+      "kind": "method",
+      "declaration": "class func exit()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/exit()",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_exit"
+    },
+    {
+      "name": "Thread.cancel()",
+      "kind": "method",
+      "declaration": "func cancel()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/cancel()",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_cancel"
+    },
+    {
+      "name": "Thread.isExecuting",
+      "kind": "property",
+      "declaration": "var isExecuting: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/isexecuting",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_isExecuting"
+    },
+    {
+      "name": "Thread.isFinished",
+      "kind": "property",
+      "declaration": "var isFinished: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/isfinished",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_isFinished"
+    },
+    {
+      "name": "Thread.isCancelled",
+      "kind": "property",
+      "declaration": "var isCancelled: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/iscancelled",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_isCancelled"
+    },
+    {
+      "name": "Thread.isMainThread",
+      "kind": "property",
+      "declaration": "class var isMainThread: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/ismainthread-swift.type.property",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_isMainThread_class"
+    },
+    {
+      "name": "Thread.isMainThread",
+      "kind": "property",
+      "declaration": "var isMainThread: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/ismainthread-swift.property",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_isMainThread_instance"
+    },
+    {
+      "name": "Thread.main",
+      "kind": "property",
+      "declaration": "class var main: Thread { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/main",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_main_class"
+    },
+    {
+      "name": "Thread.isMultiThreaded()",
+      "kind": "method",
+      "declaration": "class func isMultiThreaded() -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/ismultithreaded()",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_isMultiThreaded"
+    },
+    {
+      "name": "Thread.current",
+      "kind": "property",
+      "declaration": "class var current: Thread { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/current",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_current"
+    },
+    {
+      "name": "Thread.callStackReturnAddresses",
+      "kind": "property",
+      "declaration": "class var callStackReturnAddresses: [NSNumber] { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/callstackreturnaddresses",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_callStackReturnAddresses"
+    },
+    {
+      "name": "Thread.callStackSymbols",
+      "kind": "property",
+      "declaration": "class var callStackSymbols: [String] { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/callstacksymbols",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_callStackSymbols"
+    },
+    {
+      "name": "Thread.threadDictionary",
+      "kind": "property",
+      "declaration": "var threadDictionary: NSMutableDictionary { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/threaddictionary",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_threadDictionary"
+    },
+    {
+      "name": "Thread.name",
+      "kind": "property",
+      "declaration": "var name: String? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/name",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_name"
+    },
+    {
+      "name": "Thread.stackSize",
+      "kind": "property",
+      "declaration": "var stackSize: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/stacksize",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_stackSize"
+    },
+    {
+      "name": "Thread.qualityOfService",
+      "kind": "property",
+      "declaration": "var qualityOfService: QualityOfService { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/qualityofservice",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_qualityOfService"
+    },
+    {
+      "name": "Thread.threadPriority()",
+      "kind": "method",
+      "declaration": "class func threadPriority() -> Double",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/threadpriority()",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_threadPriority_class"
+    },
+    {
+      "name": "Thread.threadPriority",
+      "kind": "property",
+      "declaration": "var threadPriority: Double { get set }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/threadpriority",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_threadPriority_instance"
+    },
+    {
+      "name": "Thread.setThreadPriority(_:)",
+      "kind": "method",
+      "declaration": "class func setThreadPriority(_ p: Double) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/setthreadpriority(_:)",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_setThreadPriority"
+    },
+    {
+      "name": "Thread:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension Thread : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_conforms_cvararg"
+    },
+    {
+      "name": "Thread:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Thread : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_conforms_customdebugstringconvertible"
+    },
+    {
+      "name": "Thread:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Thread : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_conforms_customstringconvertible"
+    },
+    {
+      "name": "Thread:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Thread : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_conforms_equatable"
+    },
+    {
+      "name": "Thread:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Thread : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_conforms_hashable"
+    },
+    {
+      "name": "Thread:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension Thread : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_conforms_nsobjectprotocol"
+    },
+    {
+      "name": "NSNotification.Name.NSDidBecomeSingleThreaded",
+      "kind": "property",
+      "declaration": "static let NSDidBecomeSingleThreaded: NSNotification.Name",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/nsdidbecomesinglethreaded",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Name_NSDidBecomeSingleThreaded"
+    },
+    {
+      "name": "NSNotification.Name.NSThreadWillExit",
+      "kind": "property",
+      "declaration": "static let NSThreadWillExit: NSNotification.Name",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/nsthreadwillexit",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Name_NSThreadWillExit"
+    },
+    {
+      "name": "NSNotification.Name.NSWillBecomeMultiThreaded",
+      "kind": "property",
+      "declaration": "static let NSWillBecomeMultiThreaded: NSNotification.Name",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/nswillbecomemultithreaded",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Name_NSWillBecomeMultiThreaded"
+    },
+    {
+      "name": "QualityOfService",
+      "kind": "enum",
+      "declaration": "enum QualityOfService",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/qualityofservice",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_enum_QualityOfService"
+    },
+    {
+      "name": "QualityOfService.userInteractive",
+      "kind": "case",
+      "declaration": "case userInteractive",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/qualityofservice/userinteractive",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QualityOfService_userInteractive"
+    },
+    {
+      "name": "QualityOfService.userInitiated",
+      "kind": "case",
+      "declaration": "case userInitiated",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/qualityofservice/userinitiated",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QualityOfService_userInitiated"
+    },
+    {
+      "name": "QualityOfService.utility",
+      "kind": "case",
+      "declaration": "case utility",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/qualityofservice/utility",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QualityOfService_utility"
+    },
+    {
+      "name": "QualityOfService.background",
+      "kind": "case",
+      "declaration": "case background",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/qualityofservice/background",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QualityOfService_background"
+    },
+    {
+      "name": "QualityOfService.default",
+      "kind": "case",
+      "declaration": "case `default`",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/qualityofservice/default",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QualityOfService_default"
+    },
+    {
+      "name": "QualityOfService.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/qualityofservice/init(rawvalue:)",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QualityOfService_init_rawValue"
+    },
+    {
+      "name": "QualityOfService.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QualityOfService_rawValue"
+    },
+    {
+      "name": "QualityOfService:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension QualityOfService : BitwiseCopyable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/qualityofservice",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QualityOfService_conforms_bitwisecopyable"
+    },
+    {
+      "name": "QualityOfService:Equatable",
+      "kind": "conformance",
+      "declaration": "extension QualityOfService : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/qualityofservice",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QualityOfService_conforms_equatable"
+    },
+    {
+      "name": "QualityOfService:Hashable",
+      "kind": "conformance",
+      "declaration": "extension QualityOfService : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/qualityofservice",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QualityOfService_conforms_hashable"
+    },
+    {
+      "name": "QualityOfService:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension QualityOfService : RawRepresentable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/qualityofservice",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QualityOfService_conforms_rawrepresentable"
+    },
+    {
+      "name": "QualityOfService:Sendable",
+      "kind": "conformance",
+      "declaration": "extension QualityOfService : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/qualityofservice",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QualityOfService_conforms_sendable"
+    },
+    {
+      "name": "QualityOfService:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension QualityOfService : SendableMetatype",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/qualityofservice",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QualityOfService_conforms_sendablemetatype"
+    },
+    {
+      "name": "Operation",
+      "kind": "class",
+      "declaration": "class Operation",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_class_Operation"
+    },
+    {
+      "name": "Operation.start()",
+      "kind": "method",
+      "declaration": "func start()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/start()",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_start"
+    },
+    {
+      "name": "Operation.main()",
+      "kind": "method",
+      "declaration": "func main()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/main()",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_main"
+    },
+    {
+      "name": "Operation.completionBlock",
+      "kind": "property",
+      "declaration": "var completionBlock: (@Sendable () -> Void)? { get set }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/completionblock",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_completionBlock"
+    },
+    {
+      "name": "Operation.cancel()",
+      "kind": "method",
+      "declaration": "func cancel()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/cancel()",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_cancel"
+    },
+    {
+      "name": "Operation.isCancelled",
+      "kind": "property",
+      "declaration": "var isCancelled: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/iscancelled",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_isCancelled"
+    },
+    {
+      "name": "Operation.isExecuting",
+      "kind": "property",
+      "declaration": "var isExecuting: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/isexecuting",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_isExecuting"
+    },
+    {
+      "name": "Operation.isFinished",
+      "kind": "property",
+      "declaration": "var isFinished: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/isfinished",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_isFinished"
+    },
+    {
+      "name": "Operation.isConcurrent",
+      "kind": "property",
+      "declaration": "var isConcurrent: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/isconcurrent",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_isConcurrent"
+    },
+    {
+      "name": "Operation.isAsynchronous",
+      "kind": "property",
+      "declaration": "var isAsynchronous: Bool { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/isasynchronous",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_isAsynchronous"
+    },
+    {
+      "name": "Operation.isReady",
+      "kind": "property",
+      "declaration": "var isReady: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/isready",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_isReady"
+    },
+    {
+      "name": "Operation.name",
+      "kind": "property",
+      "declaration": "var name: String? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/name",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_name"
+    },
+    {
+      "name": "Operation.addDependency(_:)",
+      "kind": "method",
+      "declaration": "func addDependency(_ op: Operation)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/adddependency(_:)",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_addDependency"
+    },
+    {
+      "name": "Operation.removeDependency(_:)",
+      "kind": "method",
+      "declaration": "func removeDependency(_ op: Operation)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/removedependency(_:)",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_removeDependency"
+    },
+    {
+      "name": "Operation.dependencies",
+      "kind": "property",
+      "declaration": "var dependencies: [Operation] { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/dependencies",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_dependencies"
+    },
+    {
+      "name": "Operation.qualityOfService",
+      "kind": "property",
+      "declaration": "var qualityOfService: QualityOfService { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/qualityofservice",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_qualityOfService"
+    },
+    {
+      "name": "Operation.threadPriority",
+      "kind": "property",
+      "declaration": "var threadPriority: Double { get set }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/operation/threadpriority",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_threadPriority"
+    },
+    {
+      "name": "Operation.queuePriority",
+      "kind": "property",
+      "declaration": "var queuePriority: Operation.QueuePriority { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/queuepriority-swift.property",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_queuePriority"
+    },
+    {
+      "name": "Operation.waitUntilFinished()",
+      "kind": "method",
+      "declaration": "func waitUntilFinished()",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/waituntilfinished()",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_waitUntilFinished"
+    },
+    {
+      "name": "Operation:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension Operation : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_conforms_cvararg"
+    },
+    {
+      "name": "Operation:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Operation : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_conforms_customdebugstringconvertible"
+    },
+    {
+      "name": "Operation:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Operation : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_conforms_customstringconvertible"
+    },
+    {
+      "name": "Operation:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Operation : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_conforms_equatable"
+    },
+    {
+      "name": "Operation:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Operation : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_conforms_hashable"
+    },
+    {
+      "name": "Operation:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension Operation : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_conforms_nsobjectprotocol"
+    },
+    {
+      "name": "Operation:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Operation : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_conforms_sendable"
+    },
+    {
+      "name": "Operation:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Operation : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Operation_conforms_sendablemetatype"
+    },
+    {
+      "name": "Operation.QueuePriority",
+      "kind": "enum",
+      "declaration": "enum QueuePriority",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/queuepriority-swift.enum",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_enum_QueuePriority"
+    },
+    {
+      "name": "Operation.QueuePriority.veryLow",
+      "kind": "case",
+      "declaration": "case veryLow",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/queuepriority-swift.enum/verylow",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QueuePriority_veryLow"
+    },
+    {
+      "name": "Operation.QueuePriority.low",
+      "kind": "case",
+      "declaration": "case low",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/queuepriority-swift.enum/low",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QueuePriority_low"
+    },
+    {
+      "name": "Operation.QueuePriority.normal",
+      "kind": "case",
+      "declaration": "case normal",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/queuepriority-swift.enum/normal",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QueuePriority_normal"
+    },
+    {
+      "name": "Operation.QueuePriority.high",
+      "kind": "case",
+      "declaration": "case high",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/queuepriority-swift.enum/high",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QueuePriority_high"
+    },
+    {
+      "name": "Operation.QueuePriority.veryHigh",
+      "kind": "case",
+      "declaration": "case veryHigh",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/queuepriority-swift.enum/veryhigh",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QueuePriority_veryHigh"
+    },
+    {
+      "name": "Operation.QueuePriority.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/queuepriority-swift.enum/init(rawvalue:)",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QueuePriority_init_rawValue"
+    },
+    {
+      "name": "Operation.QueuePriority.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QueuePriority_rawValue"
+    },
+    {
+      "name": "Operation.QueuePriority:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension Operation.QueuePriority : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/queuepriority-swift.enum",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QueuePriority_conforms_bitwisecopyable"
+    },
+    {
+      "name": "Operation.QueuePriority:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Operation.QueuePriority : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/queuepriority-swift.enum",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QueuePriority_conforms_equatable"
+    },
+    {
+      "name": "Operation.QueuePriority:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Operation.QueuePriority : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/queuepriority-swift.enum",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QueuePriority_conforms_hashable"
+    },
+    {
+      "name": "Operation.QueuePriority:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension Operation.QueuePriority : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/queuepriority-swift.enum",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QueuePriority_conforms_rawrepresentable"
+    },
+    {
+      "name": "Operation.QueuePriority:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Operation.QueuePriority : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/queuepriority-swift.enum",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QueuePriority_conforms_sendable"
+    },
+    {
+      "name": "Operation.QueuePriority:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Operation.QueuePriority : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operation/queuepriority-swift.enum",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_QueuePriority_conforms_sendablemetatype"
+    },
+    {
+      "name": "BlockOperation",
+      "kind": "class",
+      "declaration": "class BlockOperation",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/blockoperation",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_class_BlockOperation"
+    },
+    {
+      "name": "BlockOperation.init(block:)",
+      "kind": "init",
+      "declaration": "convenience init(block: @escaping @Sendable () -> Void)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/blockoperation/init(block:)",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_BlockOperation_init_block"
+    },
+    {
+      "name": "BlockOperation.addExecutionBlock(_:)",
+      "kind": "method",
+      "declaration": "func addExecutionBlock(_ block: @escaping @Sendable () -> Void)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/blockoperation/addexecutionblock(_:)",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_BlockOperation_addExecutionBlock"
+    },
+    {
+      "name": "BlockOperation.executionBlocks",
+      "kind": "property",
+      "declaration": "var executionBlocks: [@Sendable () -> Void] { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/blockoperation/executionblocks",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_BlockOperation_executionBlocks"
+    },
+    {
+      "name": "BlockOperation:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension BlockOperation : CVarArg",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/blockoperation",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_BlockOperation_conforms_cvararg"
+    },
+    {
+      "name": "BlockOperation:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension BlockOperation : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/blockoperation",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_BlockOperation_conforms_customdebugstringconvertible"
+    },
+    {
+      "name": "BlockOperation:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension BlockOperation : CustomStringConvertible",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/blockoperation",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_BlockOperation_conforms_customstringconvertible"
+    },
+    {
+      "name": "BlockOperation:Equatable",
+      "kind": "conformance",
+      "declaration": "extension BlockOperation : Equatable",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/blockoperation",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_BlockOperation_conforms_equatable"
+    },
+    {
+      "name": "BlockOperation:Hashable",
+      "kind": "conformance",
+      "declaration": "extension BlockOperation : Hashable",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/blockoperation",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_BlockOperation_conforms_hashable"
+    },
+    {
+      "name": "BlockOperation:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension BlockOperation : NSObjectProtocol",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/blockoperation",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_BlockOperation_conforms_nsobjectprotocol"
+    },
+    {
+      "name": "BlockOperation:Sendable",
+      "kind": "conformance",
+      "declaration": "extension BlockOperation : Sendable",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/blockoperation",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_BlockOperation_conforms_sendable"
+    },
+    {
+      "name": "BlockOperation:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension BlockOperation : SendableMetatype",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/blockoperation",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_BlockOperation_conforms_sendablemetatype"
+    },
+    {
+      "name": "OperationQueue",
+      "kind": "class",
+      "declaration": "class OperationQueue",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_class_OperationQueue"
+    },
+    {
+      "name": "OperationQueue.main",
+      "kind": "property",
+      "declaration": "class var main: OperationQueue { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/main",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_main"
+    },
+    {
+      "name": "OperationQueue.current",
+      "kind": "property",
+      "declaration": "class var current: OperationQueue? { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/current",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_current"
+    },
+    {
+      "name": "OperationQueue.addOperation(_:)",
+      "kind": "method",
+      "declaration": "func addOperation(_ op: Operation)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/addoperation(_:)-64o8a",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_addOperation_operation"
+    },
+    {
+      "name": "OperationQueue.addOperations(_:waitUntilFinished:)",
+      "kind": "method",
+      "declaration": "func addOperations(_ ops: [Operation], waitUntilFinished wait: Bool)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/addoperations(_:waituntilfinished:)",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_addOperations"
+    },
+    {
+      "name": "OperationQueue.addOperation(_:)",
+      "kind": "method",
+      "declaration": "func addOperation(_ block: @escaping @Sendable () -> Void)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/addoperation(_:)-5s294",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_addOperation_block"
+    },
+    {
+      "name": "OperationQueue.addBarrierBlock(_:)",
+      "kind": "method",
+      "declaration": "func addBarrierBlock(_ barrier: @escaping @Sendable () -> Void)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/addbarrierblock(_:)",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_addBarrierBlock"
+    },
+    {
+      "name": "OperationQueue.cancelAllOperations()",
+      "kind": "method",
+      "declaration": "func cancelAllOperations()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/cancelalloperations()",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_cancelAllOperations"
+    },
+    {
+      "name": "OperationQueue.waitUntilAllOperationsAreFinished()",
+      "kind": "method",
+      "declaration": "func waitUntilAllOperationsAreFinished()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/waituntilalloperationsarefinished()",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_waitUntilAllOperationsAreFinished"
+    },
+    {
+      "name": "OperationQueue.operations",
+      "kind": "property",
+      "declaration": "var operations: [Operation] { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/operations",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_operations"
+    },
+    {
+      "name": "OperationQueue.operationCount",
+      "kind": "property",
+      "declaration": "var operationCount: Int { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/operationcount",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_operationCount"
+    },
+    {
+      "name": "OperationQueue.qualityOfService",
+      "kind": "property",
+      "declaration": "var qualityOfService: QualityOfService { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/qualityofservice",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_qualityOfService"
+    },
+    {
+      "name": "OperationQueue.maxConcurrentOperationCount",
+      "kind": "property",
+      "declaration": "var maxConcurrentOperationCount: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/maxconcurrentoperationcount",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_maxConcurrentOperationCount"
+    },
+    {
+      "name": "OperationQueue.defaultMaxConcurrentOperationCount",
+      "kind": "property",
+      "declaration": "class var defaultMaxConcurrentOperationCount: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/defaultmaxconcurrentoperationcount",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_defaultMaxConcurrentOperationCount"
+    },
+    {
+      "name": "OperationQueue.isSuspended",
+      "kind": "property",
+      "declaration": "var isSuspended: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/issuspended",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_isSuspended"
+    },
+    {
+      "name": "OperationQueue.name",
+      "kind": "property",
+      "declaration": "var name: String? { get set }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/name",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_name"
+    },
+    {
+      "name": "OperationQueue.underlyingQueue",
+      "kind": "property",
+      "declaration": "unowned(unsafe) var underlyingQueue: dispatch_queue_t? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/underlyingqueue",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_underlyingQueue"
+    },
+    {
+      "name": "OperationQueue:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_conforms_cvararg"
+    },
+    {
+      "name": "OperationQueue:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_conforms_customdebugstringconvertible"
+    },
+    {
+      "name": "OperationQueue:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_conforms_customstringconvertible"
+    },
+    {
+      "name": "OperationQueue:Equatable",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_conforms_equatable"
+    },
+    {
+      "name": "OperationQueue:Hashable",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_conforms_hashable"
+    },
+    {
+      "name": "OperationQueue:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_conforms_nsobjectprotocol"
+    },
+    {
+      "name": "OperationQueue:Sendable",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_conforms_sendable"
+    },
+    {
+      "name": "OperationQueue:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension OperationQueue : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_conforms_sendablemetatype"
     }
   ]
 }
