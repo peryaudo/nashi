@@ -30,7 +30,8 @@ statement of behavior. P11 gains the lists (e) to (g): the Mach and POSIX codes 
 as settling its items and that nothing had read, and for the Mach domain the codes that show,
 field by field, which of them have a text. N16 no longer says which Mach systems and ranges have
 a text: that was taken from published source files under the APSL and is now left to the
-goldens of those lists. Until the oracle has answered them, "Observed" says so.
+goldens of those lists. The oracle answered them in cycle 54; the answers are under "Observed"
+(P11 (e) to (g)), and what they leave open is under "Not probed" (N16).
 
 The reference pages say little. For `NSError` they give: the initializer, that each localized
 member is the value of one key of `userInfo`, that `localizedDescription` falls back to a string
@@ -1131,8 +1132,53 @@ are those of the language the oracle's process ran in (N4).
     that is unknown where others are known, and the form without a text. Which systems
     and subsystems give which form is not concluded from these goldens and is taken from no
     source (ADR-0048): it is what P11 (g) asks.
-  - (e) to (g) (cycle 54): not answered yet. The oracle's answers are entered here by the
-    unit that implements them (RULEBOOK R63).
+  - (e) to (g) (cycle 54). No code of these lists has a failure reason or a suggestion, and
+    `helpAnchor`, `localizedRecoveryOptions`, and `recoveryAttempter` are `nil` and `userInfo`
+    is empty after the reads, except that the POSIX codes of (f) whose low word is an error
+    number with a reason have that reason.
+  - (f) POSIX, the seven codes (`p11_posix_wide_text`, `p11_posix_wide_facts`). Each answers
+    as its low 32 bits do, read as a signed number, and the default description around the
+    text names the whole code: `(1 << 32) + 13` has the description and the failure reason of
+    13, with no code in the description; `1 << 32` and `Int.min` answer as 0 does;
+    `(1 << 32) + 108` has the text that says the error is unknown and ends with `108`;
+    `(1 << 31) - 1` has it ending with that number, `1 << 31` with `-2147483648`, and
+    `Int.max` with `-1`. One rule of the low word fits all seven, which is what [CFErr]
+    describes.
+  - (e) Mach, the twelve codes (`p11_mach_single_text`, `p11_mach_single_facts`). The two
+    codes past 32 bits answer as their low words 5 and 61 do, the description naming the whole
+    code. `1 << 14`, `16383`, `1 << 26`, `1650`, and `27650` have the text that says the code is
+    unknown; `(1 << 26) - 1` has the text of an unknown subsystem ((g2) below); `5 << 26` and
+    `-400` have the form without a text; `1000` and `-100` have a text of their own that names a subsystem
+    other than the one their fields give ((g3) below).
+  - (g1) Mach, the fields (`p11_mach_fields_s00`, `_s16`, `_s32`, `_s48`, each `_text` and
+    `_facts`). Eight systems have a text: 0, 1, 2, 3, 4, 7, 55, and 56, each in every one of
+    the eighteen subsystems read and in all four numbers. The 56 other systems have the form
+    without a text in every subsystem and number read.
+  - (g2) Mach, the numbers 4 to 255 and 16383 of every pair of those eight systems (the
+    sixteen `p11_mach_numbers_s<NN>` probes, `_text` and `_facts`). Every code read has a
+    text. A pair is of one of two kinds. In the first, a number has a text of its own, which
+    starts with a name in parentheses, or the one text of (d) that says the code is unknown;
+    16383 has that one text in every such pair, and so has every number of a pair in which
+    no number has a text of its own. In the second, every number has one text, which names
+    the system, puts `?` for the subsystem, and says the subsystem is unknown; the name is
+    `operating system` for the system 0, `user space` for 1, `server` for 2, `ipc` for 3 and
+    for 4, `vm` for 7, `libkern` for 55, and `iokit` for 56. The pairs of the first kind are
+    the subsystems 0 to 3 of the system 0; 0 of 1; 0 to 15 of 2; 0 to 2 of 3 and of 4; 0 and
+    1 of 7; 0 to 2 of 55; and 0 to 9 and 4095 of 56. Every other subsystem read, up to 16
+    and 4095, is of the second kind: so the subsystems 16 and 4095 are of one kind in seven
+    of the systems and of two kinds in the system 56. The numbers with a text of their own
+    are not always a range from 0 (the subsystem 1 of the system 56 has them between 1 and
+    97 with gaps), a text may be that of two numbers, and the name in parentheses is not
+    always of the system the code is in (the subsystem 0 of the system 7 names `ipc/send`).
+  - (g3) Mach, the four ranges (`p11_mach_ranges_text`, `p11_mach_ranges_facts`). Each code
+    from -399 to -100 has a text, though the system 63 and the subsystem 4095 that its low 32
+    bits give have none in (g1): 31 of them a text of their own (-111 to -100, -208 to -200,
+    -309 to -300, naming `ipc/send`, `ipc/rcv`, and `ipc/mig`) and the others the text that
+    says the code is unknown. -400 and -99 have the form without a text, as -1 has (d). 1000
+    to 1003, 1601 to 1607, and 27601 to 27603 have texts of their own that name `server/...`
+    subsystems, though by their fields they are numbers of the subsystems 0 and 1 of the
+    system 0; every other code of the three ranges above zero has the text that says the code
+    is unknown, as 16383 has in those two subsystems.
   What a code outside these lists gives is under "Not probed" (N16).
 - P12. `underlyingErrors` is empty with neither key and with an empty array; with both keys it
   is the single error first and then the array in its order, the stored objects themselves. A
@@ -1411,10 +1457,9 @@ R62).
     [CFErr] the code reaches the C library as an `int`, which would make a code outside 32
     bits be read by its low 32 bits (the text names that number, the default description
     around it the whole code). That is a published source of another platform's library and
-    not an observation: P11 (f) asks it, and until its goldens exist a code outside 32 bits
-    is unobserved. Once they exist the codes of (f) answer as recorded, and every other code
-    outside 32 bits as the rule that fits all seven of them says; if no one rule of the low
-    word fits them, the member traps for the codes outside 32 bits that (f) does not name.
+    not an observation; P11 (f) asked it, and its seven codes agree with that reading
+    (Observed). They answer as recorded, and every other code outside 32 bits by its low 32
+    bits read as a signed number, unobserved. Settled further by other codes of (f).
   - Mach. [MErr] gives the three fields of a code (P11). That the fields are taken from the
     low 32 bits is [CFErr]'s and is asked by P11 (e) with the two codes past 32 bits. Which
     systems, subsystems, numbers, and ranges have a text was stated here in cycle 53 from
@@ -1432,9 +1477,21 @@ R62).
     - a negative code or one past 32 bits: by its low 32 bits where the two codes of (e)
       past 32 bits and the codes of (g3) below zero agree with that reading, and a trap for
       the codes not recorded where they do not.
-    Until those goldens exist every Mach code outside (d) is unobserved. Settled further by
-    the record of (g2) for a pair of a subsystem between 17 and 4094, and by numbers between
-    256 and 16382 of a pair with a text.
+    The goldens exist (Observed, P11 (e) to (g)), and read so they give:
+    - the 56 systems without a text: the form without a text for every subsystem and number,
+      unobserved beyond the subsystems 0 to 16 and 4095 and the numbers 0 to 3, except for
+      the codes -399 to -100, which answer as (g3) recorded;
+    - the seven systems 0, 1, 2, 3, 4, 7, and 55: the subsystems 17 to 4094 answer the text
+      that says the subsystem is unknown, as 16 and 4095 do, unobserved;
+    - the system 56: its subsystems 16 and 4095 differ, so `localizedDescription` and
+      `description` are unimplemented for a code of its subsystems 17 to 4094 and trap;
+    - the numbers 256 to 16382 of a pair: the text 16383 has in that pair, unobserved, except
+      the codes of (g3) and (e) with a text of their own;
+    - a code below zero or past 32 bits: by its low 32 bits, with which the two codes of (e)
+      past 32 bits and every code of (g3) and (d) below zero agree once the 300 codes of
+      (g3) with a text are answered as recorded; unobserved for the codes not recorded.
+    Settled further by the record of (g2) for a pair of a subsystem between 17 and 4094, and
+    by numbers between 256 and 16382 of a pair with a text.
   - OSStatus: no text for any code, as recorded for -50 and 987654321.
   Whether `userInfoValueProvider(forDomain:)` is `nil` for the four system domains is
   unobserved too (N3); the implementation answers `nil`.
