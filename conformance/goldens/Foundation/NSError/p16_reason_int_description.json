@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSError/p16_reason_int_description",
+  "records": [
+    {
+      "key": "domain_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "localizedDescription",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. 5"
+    },
+    {
+      "key": "equals_default",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "contains_5",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f16d1c807f6beb35e2a0bb8ad8bdbdd894c4e0721d2c1ff6e3754ac13a3af75b"
+}

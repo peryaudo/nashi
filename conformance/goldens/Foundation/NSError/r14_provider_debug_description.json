@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/r14_provider_debug_description",
+  "records": [
+    {
+      "key": "contains_answer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "keys_asked",
+      "kind": "value",
+      "value": ["NSDebugDescription", "NSDescription"]
+    },
+    {
+      "key": "userInfo_keys",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e217520daa2e1ef15b6a5e0c2abd2e8559e1fa420ef1e1502895dc4457bd488"
+}

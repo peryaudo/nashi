@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/NSError/p16_failure_keys_int_stored_other",
+  "records": [
+    {
+      "key": "reason_domain_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reason_code",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "reason_userInfo_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "reason_stored",
+      "kind": "value",
+      "value": [9]
+    },
+    {
+      "key": "reason_stored_is_string",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reason_recoverySuggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reason_helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failure_domain_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failure_code",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "failure_userInfo_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "failure_stored",
+      "kind": "value",
+      "value": [9]
+    },
+    {
+      "key": "failure_stored_is_string",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "failure_recoverySuggestion_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failure_helpAnchor_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b872b1f9db7d43fb4d9fd6e78af1ca6b0e724e4e3902e02052e1e7a0ed078847"
+}
