@@ -172,7 +172,7 @@
   "moved": 0
  },
  "Foundation/NotificationCenter": {
-  "fails": 0,
+  "fails": 1,
   "moved": 0
  },
  "Foundation/NumberFormatter": {
@@ -448,6 +448,10 @@
   "moved": 0
  },
  "M3/usage-per-role": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M4/area-loop-probe-findings-return": {
   "fails": 0,
   "moved": 0
  },
