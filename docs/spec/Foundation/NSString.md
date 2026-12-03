@@ -1636,9 +1636,11 @@ the item names unless stated.
   standard library's decompositions, case foldings and combining classes; of A6, rule (a).
   A10: the hash reads every unit of a string of at most 96 units, and of a longer one the
   first 32, the 32 that begin at half the length less 16, and the last 32. A11: of the ASCII
-  characters only the apostrophe, `^` and the grave accent do not end a word. A12: the
-  numeric members skip the category Zs, U+0009, U+200B and U+FEFF and none of the other
-  characters asked; the integer members skip the same again after a sign. A13: the decimal
+  characters only the apostrophe, `^` and the grave accent do not end a word. A12: over the
+  whole domain the numeric members skip the code units of the category Zs, U+0009 and U+200B
+  and no other, which is what `whitespaces` holds of the basic plane (A19); U+FEFF made with
+  `init(characters:length:)` is not skipped, and nothing beyond the basic plane is skipped or
+  counted as a digit; the integer members skip the same again after a sign. A13: the decimal
   digits of the basic plane count, those beyond it and the other numeric characters asked do
   not. A14: `boolValue` is true for `Y`, `y`, `T`, `t` as the first character after what is
   skipped, or for an optional sign, any ASCII zeros and an ASCII digit from 1 to 9. A15: an
@@ -1697,7 +1699,8 @@ the item names unless stated.
     is U+03A3 alone, which is not final (A29). No golden holds the length or the code units of
     such an object: N26. The earlier readings of U+FEFF first in a `String` (A5: nothing
     written for it in a lossy conversion; A12: skipped by the numeric members) are answered by
-    the same behavior and no longer show what those members do with the character: N26.
+    the same behavior and do not show what those members do with the character: the whole
+    sweeps of A12 show that the numeric members do not skip it, and A5 is open under N26.
   - The characters of case. For every scalar `c` of the three ranges, `a`, `c`, `b` keeps the
     small `b` exactly where U+0391, `c`, U+03A3 gives the final sigma, and `c`, `b` keeps it
     exactly where U+0391, U+03A3, `c` gives U+03C3; `c`, U+03A3 gives the final sigma exactly
@@ -1844,9 +1847,10 @@ R62).
   `length` and `character(at:)`; the same for `NSMutableString(string:)`, for a typed literal
   that begins with the mark, for `init(string:)` given an `NSString` or an `NSMutableString`
   that begins with it, and for `"\u{FEFF}a" as NSString`; and `is NSMutableString` of the
-  string `init(bytes:length:encoding:)` makes of the three bytes of the mark. Since every
-  earlier reading of U+FEFF had it first in such a `String`, these are open again and Nashi
-  keeps what it did: a lossy conversion to ASCII, ISO Latin 1 or Mac OS Roman writes nothing
-  for U+FEFF (A5), the numeric members skip it (A12), and neither whitespace set holds it
-  (A19). Inputs that settle them: the members of A5, A12 and A19 on `"a\u{FEFF}"` and
-  `"\u{FEFF}5"` made with `init(characters:length:)`.
+  string `init(bytes:length:encoding:)` makes of the three bytes of the mark. Every
+  earlier reading of U+FEFF had it first in such a `String`. The sweeps of A12 and A19, made
+  with `init(characters:length:)`, have since settled two of them: the numeric members do not
+  skip U+FEFF and neither whitespace set holds it. The third is open and Nashi keeps what it
+  did: a lossy conversion to ASCII, ISO Latin 1 or Mac OS Roman writes nothing for U+FEFF
+  (A5). Inputs that settle it: the members of A5 on `"a\u{FEFF}"` and on U+FEFF alone made
+  with `init(characters:length:)`.

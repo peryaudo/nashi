@@ -5,9 +5,10 @@
 // digits count and where a number ends are the oracle's answers
 // (docs/spec/Foundation/NSString.md, O-V and A12 to A15).
 
-/// A space or a tab, U+200B, or U+FEFF: what every numeric member skips at the start.
+/// A tab, U+200B, or a space separator: what every numeric member skips at the start, the
+/// members of `CharacterSet.whitespaces` that take one code unit.
 private func isSkipped(_ unit: UInt16) -> Bool {
-    unit == 0x09 || unit == 0x200B || unit == 0xFEFF || isSpaceSeparator(UInt32(unit))
+    unit == 0x09 || unit == 0x200B || isSpaceSeparator(UInt32(unit))
 }
 
 func isSpaceSeparator(_ scalar: UInt32) -> Bool {

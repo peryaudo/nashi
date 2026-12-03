@@ -17,7 +17,7 @@ final class StringTests: XCTestCase {
     /// The objects of the cluster, the encodings, searching and replacing, comparing, case,
     /// numeric values, paths, composed character sequences and character sets.
     func testMembersAgreeWithTheirRulesAndWithOneAnother() throws {
-        try expectChecks(7684, of: try FrameworkBuild.made().program("Strings", in: stringPrograms))
+        try expectChecks(7690, of: try FrameworkBuild.made().program("Strings", in: stringPrograms))
     }
 
     /// A call the documentation answers with an exception, and an encoding that is none of

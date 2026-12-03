@@ -490,6 +490,35 @@ for (text, expected) in [("YES", true), ("true", true), (" \tTrue", true), ("no"
     check(ns(text).boolValue == expected, "boolValue of \(text)")
 }
 
+// What the numeric members skip, over every code unit made into a string as it is (A12): the
+// units of the whitespace set and no other, U+FEFF among the others, and the same after a sign
+// for the integer members only.
+var skipped = true
+for value in UInt16.min...UInt16.max {
+    let scalar = Unicode.Scalar(value)
+    let category = scalar?.properties.generalCategory
+    let space = category == .spaceSeparator || value == 9 || value == 0x200B
+    let digit = category == .decimalNumber ? Int(scalar!.properties.numericValue!) : nil
+    let sign = value == 0x2B ? 1 : value == 0x2D ? -1 : nil
+    let first = space ? 5 : digit.map { $0 * 10 + 5 } ?? sign.map { $0 * 5 } ?? 0
+    let afterSign = space ? -5 : digit.map { -($0 * 10 + 5) } ?? 0
+    let fraction = value == 0x2E ? 0.5 : nil
+    let truth = space || (0x31...0x39).contains(value) || [0x59, 0x79, 0x54, 0x74].contains(value)
+    let text = ns([value, 0x35])
+    let signed = ns([0x2D, value, 0x35])
+    let integers = text.integerValue == first && text.longLongValue == Int64(first) && text.intValue == Int32(first) && signed.integerValue == afterSign
+    let doubles = text.doubleValue == fraction ?? Double(first) && signed.doubleValue == (digit.map { -Double($0 * 10 + 5) } ?? fraction.map { -$0 } ?? 0)
+    if !integers || !doubles || ns([value, 0x79]).boolValue != truth {
+        skipped = false
+        print("skipped unit \(value): \(text.integerValue) \(signed.integerValue) \(text.doubleValue) \(signed.doubleValue) \(ns([value, 0x79]).boolValue)")
+    }
+}
+check(skipped, "what the numeric members skip")
+check(ns([0xFEFF, 0x35]).integerValue == 0 && ns([0xFEFF, 0x35]).doubleValue == 0 && !ns([0xFEFF, 0x79]).boolValue && ns([0x20, 0xFEFF, 0x35]).integerValue == 0, "the mark is not skipped")
+for scalar in ["\u{1D7CF}", "\u{1D7D0}", "\u{E0020}", "\u{1F600}"] {
+    check(ns(Array((scalar + "5").utf16)).integerValue == 0 && !ns(Array((scalar + "y").utf16)).boolValue, "nothing beyond the basic plane is skipped or counted: \(scalar.unicodeScalars.first!.value)")
+}
+
 // Paths: the members agree with one another over paths made of a few pieces.
 let pieces = ["", "/", "a", "b.txt", ".", "..", ".hidden", "c.tar.gz", "~", "d e.f", "g.", "//"]
 var paths: Set<String> = []
