@@ -225,7 +225,9 @@ NSString *_NashiShortStringCreate(const unichar *characters, NSUInteger length) 
 // units of a string (__CFStrHashCharacters and CFStringHashNSString in
 // Sources/CoreFoundation/CFString.c of swiftlang/swift-corelibs-foundation): of a string of
 // more than 96 units only the first, the middle and the last 32 are read, which is what the
-// oracle shows (docs/spec/Foundation/NSString.md, A10).
+// oracle shows (docs/spec/Foundation/NSString.md, A10). The method is adapted from those
+// functions, Copyright Apple Inc. and the Swift project authors, Apache License v2.0 with Runtime
+// Library Exception; the record is in THIRD_PARTY_NOTICES.md.
 - (NSUInteger)hash {
     enum { Everything = 96, Part = 32 };
     unichar units[Everything];

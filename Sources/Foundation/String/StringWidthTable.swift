@@ -2,6 +2,8 @@
 // The compatibility decompositions of the halfwidth and fullwidth forms U+FF00 to U+FFEF, from
 // the Unicode Character Database (UnicodeData.txt, the mappings tagged <wide> and <narrow>;
 // https://www.unicode.org/reports/tr44/). Zero stands for a character without one.
+// The data is Unicode's, Copyright Unicode, Inc., under the Unicode License V3; the record is
+// in THIRD_PARTY_NOTICES.md.
 
 private let narrowForms: [UInt16] = [
     0x0000, 0x0021, 0x0022, 0x0023, 0x0024, 0x0025, 0x0026, 0x0027, 0x0028, 0x0029, 0x002A, 0x002B,

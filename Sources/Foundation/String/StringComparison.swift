@@ -8,6 +8,9 @@
 // swiftlang/swift-corelibs-foundation; the oracle's answers are in
 // docs/spec/Foundation/NSString.md (O-C, O-F). The properties of characters are the standard
 // library's.
+// Parts of this file are adapted from those functions of swift-corelibs-foundation,
+// Copyright Apple Inc. and the Swift project authors, Apache License v2.0 with Runtime
+// Library Exception; the record is in THIRD_PARTY_NOTICES.md.
 
 @_spi(_Unicode) import Swift
 

@@ -50,3 +50,39 @@ their headers.
 
 - `ThirdParty/swift-foundation/Sources/_FoundationCShims/uuid.c`: BSD-3-Clause
 - `ThirdParty/swift-foundation/Sources/_FoundationCShims/include/uuid.h`: BSD-3-Clause
+
+## Code and data adapted into Nashi's own files
+
+What follows is not a dependency that is built or linked, so it has no row above: it is source
+of Apple's official OSS and data of the Unicode Character Database that files under `Sources/`
+were written from (PROMPT.md §2.2 items 7 and 8, PROMPT_AMENDMENTS item 28 (e)). Each entry
+gives name, version, license, origin, the files of Nashi that hold the adaptation, and purpose.
+
+swift-corelibs-foundation, tag swift-6.4.3-RELEASE (commit
+8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`), Apache-2.0 WITH
+Swift-exception, Copyright Apple Inc. and the Swift project authors, with the years its files
+state; https://github.com/swiftlang/swift-corelibs-foundation, the files
+`Sources/CoreFoundation/CFString.c` and `Sources/CoreFoundation/CFUniChar.c`. Nothing of it is
+vendored or linked. Adapted from it, rewritten in Swift and Objective-C:
+
+* `Sources/Foundation/String/StringComparison.swift`: comparing and searching with options and
+  the folding of a cluster of characters, from `CFStringCompareWithOptionsAndLocale`,
+  `CFStringFindWithOptionsAndLocale` and `__CFStringFoldCharacterClusterAtIndex`.
+* `Sources/Foundation/String/StringClusters.swift`: the range of a composed character sequence,
+  from `CFStringGetRangeOfCharacterClusterAtIndex` and `_CFStringInlineBufferGetComposedRange`.
+* `Sources/Foundation/String/StringCase.swift`: where a word begins when capitalizing and the
+  condition of the final sigma, from `CFStringCapitalize` and
+  `CFUniCharGetConditionalCaseMappingFlags`.
+* `Sources/Foundation/Bridge/NSString.m`, the method `hash`: from `__CFStrHashCharacters` and
+  `CFStringHashNSString`.
+
+swift-foundation, the row above: `Sources/Foundation/String/StringPaths.swift` takes the list
+of characters a path extension may not hold from
+`Sources/FoundationEssentials/String/String+Path.swift` of the vendored release.
+
+Unicode Character Database, `UnicodeData.txt`, Unicode-3.0, Copyright Unicode, Inc.;
+https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt, described by
+https://www.unicode.org/reports/tr44/. `Sources/Foundation/String/StringWidthTable.swift` holds
+the `<wide>` and `<narrow>` decomposition mappings of U+FF00 to U+FFEF, 240 entries, equal to
+those of version 15.0.0 of the database; it serves the option `widthInsensitive` of comparing
+and searching.
