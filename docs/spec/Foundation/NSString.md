@@ -1261,7 +1261,10 @@ stated here is a way to choose inputs, not a statement about Apple's behavior.
   for choosing more inputs: a cased letter starts a word unless the nearest character before
   it that Unicode does not call case-ignorable is a cased letter. Also: `"ǆ"` in the middle of
   a word after uppercase letters (`"AǄB"`), `"ﬁx"` (open: `"Fix"`, or the ligature kept), and
-  a word of one titlecase letter U+01C5.
+  a word of one titlecase letter U+01C5. Whole beyond ASCII (N19): for every scalar `c` of
+  the basic plane, of U+10000 to U+1FFFF and of U+E0000 to U+E0FFF, the last code unit of
+  `capitalized` of `"a"`, `c`, `"b"` (whether `c` ends the word) and of `c`, `"b"` (whether
+  `c` counts as a cased letter before `"b"`), recorded as runs of equal answers.
 - A12. What the numeric members skip at the start (V2, O-V). Whole over the category Zs
   (U+0020, U+00A0, U+1680, U+2000 to U+200A, U+202F, U+205F, U+3000) and beside it U+0009,
   U+000B, U+000C, U+001C to U+001F, U+0085, U+180E, U+2028, U+2029, U+200B and U+FEFF: each
@@ -1326,7 +1329,14 @@ stated here is a way to choose inputs, not a statement about Apple's behavior.
 - A22. Where the answer of M10 changes (O-M). For `init(string:)` and for a typed literal:
   ASCII text of every length from 0 to 16, and of 20 and 30, each recorded as
   `x is NSMutableString`; three characters outside ASCII (`"日本語"`); for the copy of a
-  mutable string the lengths 0, 7, 8, 12 and 16. No mutating member is called on an object
+  mutable string the lengths 0, 7, 8, 12 and 16. A repeated `a` samples the length with one
+  letter only, so the domain is recorded whole (N23): for `init(string:)` and the copy of a
+  mutable string, every text of 1 to 16 units that is `a` but for one code unit from U+0000
+  to U+007F at any index, every text of 1 to 16 copies of one such unit, for `init(string:)`
+  every text of 2 to 12 units that is `a` but for any two such units last, and every text of
+  1 to 12 units that is `a` but for one unit from U+0080 to U+FFFF last, with each scalar
+  beyond the basic plane alone; for a typed literal, texts of 1 to 12 units of sixteen kinds
+  of ASCII text (a NUL among them) and with one unit outside ASCII last. No mutating member is called on an object
   that was made as immutable: what such a call does is "Not probed" (N15).
 - A23. Malformed UTF-8 beyond L5, through `init(bytes:length:encoding:)` and
   `init(data:encoding:)`: a lone continuation byte; F4 90 80 80 (above U+10FFFF); a five-byte
@@ -1359,7 +1369,9 @@ stated here is a way to choose inputs, not a statement about Apple's behavior.
 - A29. Case mapping beyond T2 (O-T). `lowercased` of `"Σ"`, `"ΑΣ."`, `"ΑΣΑ"`, `"Σ Σ"`;
   `uppercased` of U+0149, U+01F0, U+0390, U+1F80; both of a string that holds a lone
   surrogate, recorded as the `utf16` code units of the result; `uppercased` of `"i"` and
-  `lowercased` of `"I"` (no locale: `"I"` and `"i"`).
+  `lowercased` of `"I"` (no locale: `"I"` and `"i"`). Whole for the final sigma (N19): for
+  every scalar `c` of the ranges of A11, the code unit that U+03A3 becomes in `lowercased` of
+  `c`, U+03A3; of U+0391, `c`, U+03A3; and of U+0391, U+03A3, `c`, recorded as runs.
 
 
 ## Boundaries and interactions of each symbol
@@ -1635,8 +1647,9 @@ the item names unless stated.
   constants. A21: `fastestEncoding` is 1 for text that is all ASCII and 10 otherwise, and a
   mutable string that has held a unit outside ASCII keeps 10; `smallestEncoding` is 1, 30 for
   text Mac OS Roman can write, and 10. A22: with `init(string:)`, a typed literal and the copy
-  of a mutable string, ASCII text of 1 to 11 units is no `NSMutableString` and the empty
-  string, longer text and text outside ASCII are (N23). A23: malformed UTF-8 of every kind
+  of a mutable string, a repeated `a` of 1 to 11 units is no `NSMutableString`, and the empty
+  string, 12 or more copies of `a` and the three characters outside ASCII are; what other
+  ASCII text of 1 to 11 units gives is recorded by the sweeps of A22 (N23). A23: malformed UTF-8 of every kind
   asked gives `nil`, a noncharacter is kept. A24: one byte of UTF-16 gives `nil`, a mark alone
   the empty string, a lone surrogate and a mark in the middle are kept; UTF-32 values that
   are surrogates or above U+10FFFF give `nil`. A25: a lone surrogate is written as it is in
@@ -1743,8 +1756,8 @@ R62).
   of `"a"` in `"a\u{200D}b"`.
 - N19. The characters that capitalizing and the final sigma pass over, beyond the ASCII
   characters of A11. Nashi takes the categories Mn, Me, Cf, Lm and Sk with U+0027 and U+2019.
-  Inputs: `capitalized` of `"a"`, the character and `"b"`, for every character of those
-  categories and for U+00B7, U+2018, U+2024, U+2027, U+FE13, U+FF07, U+FF0E, U+FF1A.
+  The sweeps of A11 and A29 record these sets over the basic plane, U+10000 to U+1FFFF and
+  U+E0000 to U+E0FFF; still not probed: the other supplementary planes.
 - N20. Input of one to three bytes with one of the three UTF-32 constants. Nashi gives `nil`,
   as it does for one byte of UTF-16 (L8); A24 holds five bytes. Input: `Data([0x61])` and
   `Data([0, 0, 0])`.
@@ -1754,9 +1767,9 @@ R62).
   Input: `compare(_:options:)` with `widthInsensitive` over the whole block.
 - N23. A string of one to eleven ASCII code units other than a repeated `a` and the words of
   M10 as an instance of the short class (A22 samples the length with one letter): Nashi takes
-  the bound from the length and from every unit being ASCII. Inputs: `is NSMutableString` for
-  texts of 1 to 12 units over the whole ASCII range, with a NUL, and with one unit above
-  U+007F at each length.
+  the bound from the length and from every unit being ASCII. The sweeps of A22 record the
+  domain; still not probed: three or more units other than `a` in one text, and a scalar
+  beyond the basic plane after other text.
 - N24. `deletingLastPathComponent` of a path with doubled separators above its last two
   components (P3 and P9 hold them only beside the last component): Nashi returns what stands
   before the last component as it is written. Inputs: `"//a/b"`, `"a//b/c"`.
