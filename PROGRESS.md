@@ -8,8 +8,13 @@ Last updated: 2026-12-03 (cycle 54, closed)
 ## In progress
 
 - Item 34 holds: every role but `nashi-reviewer` and `nashi-adjudicator` runs on Opus 5.5
-  since `M4/roles-on-opus` merged (main `49eb1a8e`), the supervisor from cycle 55. The loop
-  was started again from the new script at the close of cycle 54. The supervisor on Opus
+  since `M4/roles-on-opus` merged (main `49eb1a8e`), the supervisor from cycle 55. NOT DONE: the
+  loop that is running (pid 218646) was started from the old script and launches every
+  cycle on Fable 5.2 until it is stopped between two cycles and started again
+  (`tmux new-window -d -n nashi-supervisor harness/supervisor`); the supervisor's attempt
+  at the close of cycle 54 was denied by the permission classifier, so the human or the
+  supervising session does it. `tools/usage-log` accepts a Fable supervisor through
+  cycle 55 only: from cycle 56 `make check` fails on it. The supervisor on Opus
   does not decide alone a question of §2, a row of §3 that changes a rule, or an ADR that
   reads a rule in a new way (item 34 (c)): `NOTES_FOR_HUMAN.md`, or `nashi-adjudicator`.
 - Item 34 (d), cycles 55 to 59: the record of each cycle reports sendbacks, must-fix
