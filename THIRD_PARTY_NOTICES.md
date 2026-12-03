@@ -76,6 +76,29 @@ vendored or linked. Adapted from it, rewritten in Swift and Objective-C:
 * `Sources/Foundation/Bridge/NSString.m`, the method `hash`: from `__CFStrHashCharacters` and
   `CFStringHashNSString`.
 
+swift-corelibs-foundation, branch `main` as fetched on 2026-12-02 (the source `[CFN]` of
+`docs/spec/Foundation/NSNumber.md`), Apache-2.0 WITH Swift-exception, Copyright Apple Inc. and
+the Swift project authors, with the years its files state;
+https://github.com/swiftlang/swift-corelibs-foundation, the files
+`Sources/CoreFoundation/CFNumber.c` and `Sources/CoreFoundation/include/ForFoundationOnly.h`.
+Nothing of it is vendored or linked. Adapted from it, rewritten in Swift:
+
+* `Sources/Foundation/Number/NSNumber.swift`: the type a number is stored as (an unsigned
+  integer above the largest signed one, a float that is not finite held as a double), the low
+  word of the signed integer of 128 bits a floating-point value converts to, and the property
+  `hash`, from CoreFoundation's hash of an integer and of a double.
+
+swift (the Swift compiler and standard library), tag swift-5.4-RELEASE, Apache-2.0 WITH
+Swift-exception, Copyright Apple Inc. and the Swift project authors, with the years its files
+state; https://github.com/swiftlang/swift, the file
+`stdlib/public/Darwin/Foundation/NSNumber.swift`, the Foundation overlay as Apple published it
+then. Nothing of it is vendored or linked. Adapted from it, rewritten in Swift:
+
+* `Sources/Foundation/Bridge/NumberBridging.swift`: the conformances of the Swift numeric types
+  to `_ObjectiveCBridgeable` and what a number is inside `AnyHashable`.
+* `Sources/Foundation/Number/NSNumber.swift`, the members `exact(_:_:)` and `exactDouble`:
+  whether a type holds the value of a number exactly.
+
 swift-foundation, the row above: `Sources/Foundation/String/StringPaths.swift` takes the list
 of characters a path extension may not hold from
 `Sources/FoundationEssentials/String/String+Path.swift` of the vendored release.
