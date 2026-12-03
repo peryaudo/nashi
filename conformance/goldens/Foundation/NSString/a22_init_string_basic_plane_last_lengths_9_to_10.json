@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/NSString/a22_init_string_basic_plane_last_lengths_9_to_10",
+  "records": [
+    {
+      "key": "lengths",
+      "kind": "value",
+      "value": [9, 10]
+    },
+    {
+      "key": "short_units",
+      "kind": "value",
+      "value": [
+        [],
+        []
+      ]
+    },
+    {
+      "key": "mutable_counts",
+      "kind": "value",
+      "value": [63360, 63360]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16c31902331e996a3e27e47d3315c4fbd2a8d5e7ca4d00c3d388ca782d15fe0c"
+}

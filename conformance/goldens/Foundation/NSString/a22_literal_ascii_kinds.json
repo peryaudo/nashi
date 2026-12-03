@@ -1,0 +1,57 @@
+{
+  "probe": "Foundation/NSString/a22_literal_ascii_kinds",
+  "records": [
+    {
+      "key": "kinds",
+      "kind": "value",
+      "value": ["Z", "tilde", "nine", "space", "del", "upper_A", "period", "underscore", "quote", "backslash", "tab", "descending_lower", "descending_upper", "digits_desc", "punctuation", "a_nul_a"]
+    },
+    {
+      "key": "lengths",
+      "kind": "value",
+      "value": [
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      ]
+    },
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": [
+        [false, false, false, false, false, false, false, true, true, true, true, true],
+        [false, false, false, false, false, false, false, true, true, true, true, true],
+        [false, false, false, false, false, false, false, false, false, true, true, true],
+        [false, false, false, false, false, false, false, false, false, false, false, true],
+        [false, false, false, false, false, false, false, true, true, true, true, true],
+        [false, false, false, false, false, false, false, false, false, true, true, true],
+        [false, false, false, false, false, false, false, false, false, false, false, true],
+        [false, false, false, false, false, false, false, false, false, true, true, true],
+        [false, false, false, false, false, false, false, true, true, true, true, true],
+        [false, false, false, false, false, false, false, true, true, true, true, true],
+        [false, false, false, false, false, false, false, true, true, true, true, true],
+        [false, false, false, false, false, false, false, false, false, true, true, true],
+        [false, false, false, false, false, false, false, true, true, true, true, true],
+        [false, false, false, false, false, false, false, false, false, true, true, true],
+        [false, false, false, false, false, false, false, true, true, true, true, true],
+        [false, false, false, false, false, false, false, true, true, true, true, true]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b02c11b8d23248aaac1933ddea7e14a8479f8cd3f33b94c6dfa028616f01aa11"
+}

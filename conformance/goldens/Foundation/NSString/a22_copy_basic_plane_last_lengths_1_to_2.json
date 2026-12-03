@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/NSString/a22_copy_basic_plane_last_lengths_1_to_2",
+  "records": [
+    {
+      "key": "lengths",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "short_units",
+      "kind": "value",
+      "value": [
+        [],
+        []
+      ]
+    },
+    {
+      "key": "mutable_counts",
+      "kind": "value",
+      "value": [63360, 63360]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90ad54129075019bdeae7e09e22e2074b6ee41a4cc81665904274c4f5d142f9a"
+}

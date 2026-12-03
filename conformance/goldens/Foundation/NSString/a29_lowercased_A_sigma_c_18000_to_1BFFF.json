@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/a29_lowercased_A_sigma_c_18000_to_1BFFF",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": [
+        [98304, 114687, 962]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcf753674ca667024efb404481985364759f17aa960a2a6754dcb14a7aa6fdf9"
+}

@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/a11_capitalized_c_b_E0000_to_E0FFF",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": [
+        [917504, 921599, 66]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dca128f5b0b8cf337ac65dd51127d515566ce8a495676bcf8a62dcc44c5e69cc"
+}
