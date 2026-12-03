@@ -5,34 +5,11 @@
 // begins and when a capital sigma becomes the final form follow CFStringCapitalize in
 // Sources/CoreFoundation/CFString.c and CFUniCharGetConditionalCaseMappingFlags in
 // Sources/CoreFoundation/CFUniChar.c of swiftlang/swift-corelibs-foundation; the oracle's
-// answers are in docs/spec/Foundation/NSString.md (O-T, A11).
+// answers are in docs/spec/Foundation/NSString.md (O-T, A11, A29), and the two sets of
+// characters those functions ask for are the ones it recorded (StringCaseTables.swift).
 // Parts of this file are adapted from those functions of swift-corelibs-foundation,
 // Copyright Apple Inc. and the Swift project authors, Apache License v2.0 with Runtime
 // Library Exception; the record is in THIRD_PARTY_NOTICES.md.
-
-/// A character that neither begins nor ends a word: a mark, a format character, a modifier
-/// letter or symbol, or an apostrophe.
-private func isCaseIgnorable(_ scalar: UInt32) -> Bool {
-    if scalar == 0x27 || scalar == 0x2019 {
-        return true
-    }
-    guard let category = Unicode.Scalar(scalar)?.properties.generalCategory else {
-        return false
-    }
-    switch category {
-    case .nonspacingMark, .enclosingMark, .format, .modifierLetter, .modifierSymbol:
-        return true
-    default:
-        return false
-    }
-}
-
-private func isCasedLetter(_ scalar: UInt32) -> Bool {
-    guard let category = Unicode.Scalar(scalar)?.properties.generalCategory else {
-        return false
-    }
-    return category == .uppercaseLetter || category == .lowercaseLetter || category == .titlecaseLetter
-}
 
 /// The scalar that begins at `index` and the number of code units it takes; a surrogate
 /// without its partner is taken as it is.
@@ -52,8 +29,9 @@ func scalar(in units: [UInt16], before index: Int) -> (value: UInt32, count: Int
     return (unit, 1)
 }
 
-/// Whether the capital sigma at `index` ends a word: a cased letter stands before it and none
-/// after it, characters that are ignored for case not counting.
+/// Whether the capital sigma at `index` ends a word: it is not the first character, the nearest
+/// character before it that is not passed over is a cased letter or there is none, and the
+/// nearest such character after it is no cased letter.
 private func isFinalSigma(_ units: [UInt16], at index: Int) -> Bool {
     guard index > 0 else {
         return false
@@ -62,7 +40,7 @@ private func isFinalSigma(_ units: [UInt16], at index: Int) -> Bool {
     while before > 0 {
         let previous = scalar(in: units, before: before)
         before -= previous.count
-        if !isCaseIgnorable(previous.value) {
+        if !isPassedOverForCase(previous.value) {
             if !isCasedLetter(previous.value) {
                 return false
             }
@@ -73,7 +51,7 @@ private func isFinalSigma(_ units: [UInt16], at index: Int) -> Bool {
     while after < units.count {
         let next = scalar(in: units, at: after)
         after += next.count
-        if !isCaseIgnorable(next.value) {
+        if !isPassedOverForCase(next.value) {
             return !isCasedLetter(next.value)
         }
     }
@@ -136,7 +114,7 @@ func capitalizedUnits(_ units: [UInt16]) -> [UInt16] {
         } else {
             append(current.value, mapped: lastCased ? .lower : .title, to: &result)
         }
-        if !isCaseIgnorable(current.value) {
+        if !isPassedOverForCase(current.value) {
             lastCased = isCasedLetter(current.value)
         }
         index += current.count

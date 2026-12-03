@@ -156,14 +156,20 @@ BOOL _NashiStringFill(NSString *string, const unichar *characters, NSUInteger le
     return YES;
 }
 
-// Whether text is held by the short class: one to eleven code units, all of them ASCII
-// (docs/spec/Foundation/NSString.md, A22 and N23).
+// Whether text is held by the short class, as the oracle recorded it for every length and
+// every ASCII code unit (docs/spec/Foundation/NSString.md, A22): one to seven code units below
+// U+0080, eight or nine of the 64 characters of the first set, ten or eleven of the 32 of the
+// second.
 static BOOL isShort(const unichar *characters, NSUInteger length) {
+    static const char sixtyFour[] = " -./0123456789ABCDEFGHIJKLMNOPRSTUVWXY_abcdefghijklmnoprstuvwxyz";
+    static const char thirtyTwo[] = " .0134CIMRSTacdefghijklmnoprstux";
     if (length == 0 || length > 11) {
         return NO;
     }
+    const char *set = length <= 7 ? NULL : (length <= 9 ? sixtyFour : thirtyTwo);
+    size_t members = length <= 9 ? sizeof sixtyFour - 1 : sizeof thirtyTwo - 1;
     for (NSUInteger index = 0; index < length; index++) {
-        if (characters[index] > 0x7F) {
+        if (characters[index] > 0x7F || (set != NULL && memchr(set, (int)characters[index], members) == NULL)) {
             return NO;
         }
     }

@@ -254,8 +254,9 @@ without a selector is not reachable from Objective-C and a subclass cannot overr
   `NSString`, `length`, `character(at:)`, `getCharacters(_:range:)`, `init()`, the
   `init(string:)` that takes a `String`, `init(characters:length:)` (selector
   `initWithCharacters:length:`), the conformance to `NSCopying`, `hash` (A10), `isEqual(_:)`
-  and `description`. The class holds short text itself: one to eleven code units, all ASCII
-  (A22).
+  and `description`. The class holds short text itself: one to seven ASCII code units, eight
+  or nine of a set of 64 ASCII characters, ten or eleven of a set of 32 (A22, O-S). Its
+  `init(string:)` drops a U+FEFF from the start of a bridged `String` (O-S).
 - `Sources/Foundation/String/include/Foundation/NSMutableString.h` and `NSMutableString.m`: the
   class `NSMutableString` with `init` and `initWithCapacity:` as designated initializers and
   the selectors `appendString:`, `insertString:atIndex:`, `deleteCharactersInRange:`,
@@ -270,7 +271,9 @@ without a selector is not reachable from Objective-C and a subclass cannot overr
   The work of the members is in the files beside it: `StringEncodings.swift` with
   `StringEncodingTables.swift` (the bytes of Mac OS Roman from L7 and A2, the lossy ASCII
   spellings from A3), `StringComparison.swift` with `StringWidthTable.swift`,
-  `StringClusters.swift`, `StringCase.swift`, `StringNumbers.swift`, `StringPaths.swift`.
+  `StringClusters.swift`, `StringCase.swift` with `StringCaseTables.swift` (the characters
+  that are passed over and the cased letters, from A11 and A29), `StringNumbers.swift`,
+  `StringPaths.swift`.
 - `Sources/Foundation/String/NSRange.swift`: the six functions and the conformances of
   `NSRange` to `Equatable`, `Hashable`, `CustomStringConvertible`,
   `CustomDebugStringConvertible`, `CustomReflectable`, `Decodable` and `Encodable`.
@@ -303,7 +306,8 @@ swiftlang/swift-foundation, and the properties of characters (categories, case m
 canonical decompositions, combining classes, grapheme breaking) are the standard library's.
 CoreFoundation reads its own tables of character properties, which are data files of the
 system; where one of them differs from the standard library's property the goldens show it
-only for the characters they hold (N18, N19).
+only for the characters they hold (N18). The two sets that capitalizing and the final sigma
+ask for are held as the oracle recorded them and not taken from the standard library (O-S).
 
 ## Documented behavior
 
@@ -1649,7 +1653,7 @@ the item names unless stated.
   text Mac OS Roman can write, and 10. A22: with `init(string:)`, a typed literal and the copy
   of a mutable string, a repeated `a` of 1 to 11 units is no `NSMutableString`, and the empty
   string, 12 or more copies of `a` and the three characters outside ASCII are; what other
-  ASCII text of 1 to 11 units gives is recorded by the sweeps of A22 (N23). A23: malformed UTF-8 of every kind
+  text of 1 to 11 units gives is in O-S. A23: malformed UTF-8 of every kind
   asked gives `nil`, a noncharacter is kept. A24: one byte of UTF-16 gives `nil`, a mark alone
   the empty string, a lone surrogate and a mark in the middle are kept; UTF-32 values that
   are surrogates or above U+10FFFF give `nil`. A25: a lone surrogate is written as it is in
@@ -1657,7 +1661,51 @@ the item names unless stated.
   with it. A26: the intersection of ranges that touch only at an empty range's location is
   that empty range where it lies inside the other, and `{0, 0}` otherwise. A29: the final
   sigma needs a cased letter before it and none after it, characters that are passed over
-  not counting; a lone surrogate is U+FFFD in the result.
+  not counting (and nothing but such characters before it will do as well, O-S); a lone
+  surrogate is U+FFFD in the result.
+
+- O-S. What the sweeps of A22, A11 and A29 recorded (third run).
+  - The short class. With `init(string:)` and with the copy of a mutable string, a text of 1
+    to 7 units that is `a` but for one unit is no `NSMutableString` for every unit from U+0000
+    to U+007F at every index (U+0000 and U+007F among them); a text of 8 or 9 units only where
+    that unit is one of the 64 characters space, `-`, `.`, `/`, the ten digits, the capital
+    letters but `Q` and `Z`, `_`, and the small letters but `q`; a text of 10 or 11 units only
+    where it is one of the 32 characters space, `.`, `0`, `1`, `3`, `4`, `C`, `I`, `M`, `R`,
+    `S`, `T`, `a`, `c` to `p`, `r`, `s`, `t`, `u`, `x`; a text of 12 to 16 units never. Texts
+    of one repeated unit answer by the same sets, and so do texts with two units other than
+    `a` last: both units have to be of the set of the length. The typed literals agree, a NUL
+    inside the text included. One unit from U+0080 to U+FFFF last makes an `NSMutableString`
+    at every length from 1 to 12, with one exception (the mark, below), and so does every
+    scalar beyond the basic plane alone. The implementation takes this as: the text is of the
+    short class when every unit is of the set of its length.
+  - The mark. `init(string:)` of the `String` that is U+FEFF alone is no `NSMutableString`,
+    where every other single unit outside ASCII is one, and where `a` followed by U+FEFF is
+    one at every length. The copy of a mutable string made of the same `String` is an
+    `NSMutableString`. In the sweep of A29, U+FEFF between U+0391 and U+03A3 leaves the sigma
+    final, as every character that is passed over does, but U+FEFF first and U+03A3 after it
+    gives U+03C3, where every other character that is passed over gives U+03C2 there. The
+    initializers that read UTF-8 drop a mark at the start (A23), and a comment in
+    `stdlib/public/core/StringBridge.swift` of swiftlang/swift says that CoreFoundation
+    deletes a mark when it makes a string of such bytes. The implementation reads the two
+    answers as one behavior: `init(string:)`, sent to the class itself with a bridged
+    `String`, drops a U+FEFF that begins the text, and the empty text that is left of the mark
+    alone is an object of the short class. With the mark dropped the text of the second case
+    is U+03A3 alone, which is not final (A29). No golden holds the length or the code units of
+    such an object: N26. The earlier readings of U+FEFF first in a `String` (A5: nothing
+    written for it in a lossy conversion; A12: skipped by the numeric members) are answered by
+    the same behavior and no longer show what those members do with the character: N26.
+  - The characters of case. For every scalar `c` of the three ranges, `a`, `c`, `b` keeps the
+    small `b` exactly where U+0391, `c`, U+03A3 gives the final sigma, and `c`, `b` keeps it
+    exactly where U+0391, U+03A3, `c` gives U+03C3; `c`, U+03A3 gives the final sigma exactly
+    where the first form does, but for U+FEFF. So there are two sets: the cased letters (4147
+    scalars: the second answer), and the characters that are passed over (2734 scalars: the
+    first answer without the second). A character that is passed over and stands first, before
+    the sigma, leaves it final: the search backwards that meets nothing else does not refuse,
+    which is what `CFUniCharGetConditionalCaseMappingFlags` does. `StringCaseTables.swift`
+    holds both sets as recorded. Against the general categories of version 15.0 of the Unicode
+    Character Database (Lu, Ll, Lt for the first; Mn, Me, Cf, Lm, Sk with U+0027 and U+2019
+    for the second) they differ only in scalars that version leaves unassigned and in U+1171E,
+    which is Mn there and is not passed over.
 
 ## Ended the process
 
@@ -1754,10 +1802,13 @@ R62).
   without U+200D for the clusters a search respects. Inputs: `rangeOfComposedCharacterSequence(at:)`
   over one base followed by each character of those categories and by U+200C; `range(of:)`
   of `"a"` in `"a\u{200D}b"`.
-- N19. The characters that capitalizing and the final sigma pass over, beyond the ASCII
-  characters of A11. Nashi takes the categories Mn, Me, Cf, Lm and Sk with U+0027 and U+2019.
-  The sweeps of A11 and A29 record these sets over the basic plane, U+10000 to U+1FFFF and
-  U+E0000 to U+E0FFF; still not probed: the other supplementary planes.
+- N19. The characters that capitalizing and the final sigma pass over, and the cased letters,
+  outside the ranges the sweeps of A11 and A29 hold (O-S): the planes from U+20000 to U+DFFFF,
+  U+E1000 to U+10FFFF, and a surrogate without its partner. Nashi takes them as in neither
+  set. Inputs: the five forms of A11 and A29 over those ranges, and with U+D800 and U+DC00
+  as `c` through `init(characters:length:)`. Whether a character can be in both sets is not
+  observable through the two members: the functions ask for the second set only where the
+  first has refused.
 - N20. Input of one to three bytes with one of the three UTF-32 constants. Nashi gives `nil`,
   as it does for one byte of UTF-16 (L8); A24 holds five bytes. Input: `Data([0x61])` and
   `Data([0, 0, 0])`.
@@ -1765,11 +1816,13 @@ R62).
 - N22. A width form of U+FF00 to U+FFEF beyond those of C7 and F6: Nashi maps each to the
   character of its `<wide>` or `<narrow>` decomposition in the Unicode Character Database.
   Input: `compare(_:options:)` with `widthInsensitive` over the whole block.
-- N23. A string of one to eleven ASCII code units other than a repeated `a` and the words of
-  M10 as an instance of the short class (A22 samples the length with one letter): Nashi takes
-  the bound from the length and from every unit being ASCII. The sweeps of A22 record the
-  domain; still not probed: three or more units other than `a` in one text, and a scalar
-  beyond the basic plane after other text.
+- N23. The short class beyond the sweeps of A22 (O-S). Nashi asks every unit of the text for
+  the set of its length, which the sweeps show for one and for two units that are not `a`
+  (the two last). Still not probed: three or more such units in one text, two that are not
+  adjacent or not last, a unit outside ASCII that is not last, and a scalar beyond the basic
+  plane after other text. Also not probed: which of the other ways to make an immutable
+  string (`init(characters:length:)`, the initializers that take bytes or data, the members
+  that return an `NSString`) give the short class; Nashi answers alike for all of them.
 - N24. `deletingLastPathComponent` of a path with doubled separators above its last two
   components (P3 and P9 hold them only beside the last component): Nashi returns what stands
   before the last component as it is written. Inputs: `"//a/b"`, `"a//b/c"`.
@@ -1779,3 +1832,17 @@ R62).
   the first units differ, so by it these are not the same, and Nashi answers so (T2 holds
   U+10428 only for `uppercased`). Inputs: `compare(_:options:)` and `range(of:options:)` of
   those two pairs.
+- N26. What `init(string:)` makes of a `String` that begins with U+FEFF, beyond the two
+  answers of O-S. Nashi drops one mark from the start of a bridged `String` of any length and
+  keeps the mark of every other argument and of every other way to make a string. Not
+  observed: the length and the code units of the object (`NSString(string: "\u{FEFF}")`,
+  `"\u{FEFF}a"`, `"\u{FEFF}\u{FEFF}a"`, the mark before 40 units of text), read with
+  `length` and `character(at:)`; the same for `NSMutableString(string:)`, for a typed literal
+  that begins with the mark, for `init(string:)` given an `NSString` or an `NSMutableString`
+  that begins with it, and for `"\u{FEFF}a" as NSString`; and `is NSMutableString` of the
+  string `init(bytes:length:encoding:)` makes of the three bytes of the mark. Since every
+  earlier reading of U+FEFF had it first in such a `String`, these are open again and Nashi
+  keeps what it did: a lossy conversion to ASCII, ISO Latin 1 or Mac OS Roman writes nothing
+  for U+FEFF (A5), the numeric members skip it (A12), and neither whitespace set holds it
+  (A19). Inputs that settle them: the members of A5, A12 and A19 on `"a\u{FEFF}"` and
+  `"\u{FEFF}5"` made with `init(characters:length:)`.

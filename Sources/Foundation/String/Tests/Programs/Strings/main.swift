@@ -131,6 +131,62 @@ for length in Array(0...20) + [31, 32, 33, 95, 96, 97, 98, 127, 128, 129, 200, 1
 }
 check(NSString().length == 0 && NSString().isEqual(to: "") && NSString(string: NSString()).length == 0, "the empty string")
 check(units(NSString(string: ns([0xD800, 0x61]))) == [0xD800, 0x61], "init(string:) of an object keeps the units")
+
+// The two immutable classes (A22): text with several units that are not one letter, at every
+// length around the three bounds, made in each of the ways that give an immutable string.
+func modelShort(_ units: [UInt16]) -> Bool {
+    let sixtyFour = Array(" -./0123456789ABCDEFGHIJKLMNOPRSTUVWXY_abcdefghijklmnoprstuvwxyz".utf16)
+    let thirtyTwo = Array(" .0134CIMRSTacdefghijklmnoprstux".utf16)
+    switch units.count {
+    case 1...7: return units.allSatisfy { $0 < 0x80 }
+    case 8...9: return units.allSatisfy(sixtyFour.contains)
+    case 10...11: return units.allSatisfy(thirtyTwo.contains)
+    default: return false
+    }
+}
+var classNumbers = Numbers()
+let alphabets: [[UInt16]] = [Array(" .0134CIMRSTacdefghijklmnoprstux".utf16), Array(" -./0123456789ABCDEFGHIJKLMNOPRSTUVWXY_abcdefghijklmnoprstuvwxyz".utf16),
+                             Array(0...0x7F), Array(0...0x7F) + [0xE9, 0x3042]]
+var shortTexts = 0, longTexts = 0
+for length in 0...16 {
+    for alphabet in alphabets {
+        for _ in 0..<40 {
+            var content = (0..<length).map { _ in alphabet[classNumbers.next(alphabet.count)] }
+            if length > 0 && classNumbers.next(4) == 0 {
+                // One unit of a larger alphabet among those of a smaller one, at any index.
+                content[classNumbers.next(length)] = UInt16(classNumbers.next(0x80))
+            }
+            let expected = !modelShort(content)
+            shortTexts += expected ? 0 : 1
+            longTexts += expected ? 1 : 0
+            let text = String(decoding: content, as: UTF16.self)
+            let made: [NSString] = [ns(content), ns(text), NSMutableString(string: text).copy() as! NSString, (ns(content).mutableCopy() as! NSMutableString).copy() as! NSString]
+            check(made.allSatisfy { ($0 is NSMutableString) == expected }, "the class of \(content): \(made.map { $0 is NSMutableString })")
+            check(made.allSatisfy { units($0) == content && $0.hash == made[0].hash && $0.isEqual(made[0]) }, "the content of \(content)")
+        }
+    }
+}
+check(shortTexts > 400 && longTexts > 400, "texts of both classes: \(shortTexts), \(longTexts)")
+
+// init(string:) of a String that begins with U+FEFF (O-S): the mark is dropped once, only at
+// the start, only by the class itself, and never from one of Foundation's own objects.
+let mark = "\u{FEFF}"
+let onlyMark = ns(mark)
+check(onlyMark.length == 0 && !(onlyMark is NSMutableString) && onlyMark.isEqual(NSString()) && onlyMark.hash == NSString().hash, "the mark alone: \(units(onlyMark))")
+check(NSString() is NSMutableString && ns("") is NSMutableString, "the empty string of the class")
+for rest in ["a", "5", "Σ", "abcdefgh", "日本語", mark + "a", String(repeating: "long text ", count: 5)] {
+    let made = ns(mark + rest)
+    check(units(made) == Array(rest.utf16), "the mark before \(rest): \(units(made))")
+    check((made is NSMutableString) == !modelShort(Array(rest.utf16)), "the class of what follows the mark: \(rest)")
+    check(units(ns("x" + rest + mark)) == Array(("x" + rest + mark).utf16) && units(ns("a" + mark + rest)) == Array(("a" + mark + rest).utf16), "a mark that is not first stays: \(rest)")
+    let content = Array((mark + rest).utf16)
+    let mutable = NSMutableString(string: mark + rest)
+    check(units(mutable) == content && units(mutable.copy() as! NSString) == content && units(mutable.mutableCopy() as! NSMutableString) == content, "a mutable string keeps the mark: \(rest)")
+    check(units(ns(content)) == content && units(NSString(string: ns(content))) == content && units(NSString(string: mutable)) == content && units(ns(content).copy() as! NSString) == content,
+          "an object keeps the mark: \(rest)")
+    check(units((mark + rest) as NSString) == content, "the bridge keeps the mark: \(rest)")
+}
+check(ns(mark + "Σ").lowercased == "σ" && ns("Α" + mark + "Σ").lowercased == "α" + mark + "ς" && ns(mark + "5").integerValue == 5, "members after the mark was dropped")
 check(String(ns("héllo")) == "héllo" && ("substring" as Substring).dropFirst(3) as NSString == ns("string"), "String.init and the bridge of Substring")
 check(AnyHashable(NSMutableString(string: "key")) == AnyHashable("key") && Set([AnyHashable(ns("k")), AnyHashable("k")]).count == 1, "AnyHashable")
 
@@ -402,6 +458,17 @@ for (text, expected) in [("hello wORLD", "Hello World"), ("o'neil mcDONALD", "O'
                          ("ﬁsh ßa", "Fish Ssa"), ("ΟΔΟΣ ΣΟΣ", "Οδος Σος"), ("e\u{301}cole a\u{300}b", "E\u{301}cole A\u{300}b"), ("日本go", "日本Go"), ("\u{10428}\u{10428}", "\u{10400}\u{10428}")] {
     check(ns(text).capitalized == expected, "capitalized \(text): \(ns(text).capitalized)")
 }
+// Characters that are passed over (A11, A29): several in a row, at the start, beyond the basic
+// plane, and a character outside the ranges the tables hold.
+for (text, expected) in [("'Σ", "'ς"), ("\u{301}'\u{AD}Σ", "\u{301}'\u{AD}ς"), ("Σ'", "σ'"), ("Α'\u{301}Σ\u{301}'", "α'\u{301}ς\u{301}'"), ("Α'Σ'Α", "α'σ'α"), ("ΑΣ'1Α", "ας'1α"),
+                         ("Α\u{E0101}Σ", "α\u{E0101}ς"), ("Α\u{1171E}Σ", "α\u{1171E}σ"), ("Α\u{20000}Σ", "α\u{20000}σ"), ("Α\u{897}Σ", "α\u{897}ς")] {
+    check(ns(text).lowercased == expected, "lowercased \(text): \(ns(text).lowercased)")
+}
+check(ns("ΑΣ\u{10D50}").lowercased.hasPrefix("ασ") && ns("ΑΣ\u{1C89}").lowercased.hasPrefix("ασ"), "a cased letter after the sigma")
+for (text, expected) in [("a'\u{301}\u{AD}b", "A'\u{301}\u{AD}b"), ("'ab 'ab", "'Ab 'Ab"), ("a\u{E0101}b a\u{1171E}b", "A\u{E0101}b A\u{1171E}B"), ("a\u{20000}b", "A\u{20000}B"),
+                         ("a\u{897}b a\u{2019}b a\u{2018}b", "A\u{897}b A\u{2019}b A\u{2018}B"), ("\u{1C89}b ^b", "\u{1C89}b ^B")] {
+    check(ns(text).capitalized == expected, "capitalized \(text): \(ns(text).capitalized)")
+}
 
 // Numeric values at the ends of the integer types and against the standard library's parser.
 for (text, expected) in [("9223372036854775807", Int64.max), ("9223372036854775808", Int64.max), ("-9223372036854775808", Int64.min), ("-9223372036854775809", Int64.min),
@@ -515,7 +582,8 @@ for value in UInt32(0)...0x2FFFF {
     guard let scalar = Unicode.Scalar(value) else {
         continue
     }
-    let text = ns(String(scalar))
+    // Made of its code units: init(string:) would drop U+FEFF from the start of a String.
+    let text = ns(Array(String(scalar).utf16))
     let category = scalar.properties.generalCategory
     let space = category == .spaceSeparator || value == 9 || value == 0x200B
     let line = (0xA...0xD).contains(value) || value == 0x85 || value == 0x2028 || value == 0x2029
