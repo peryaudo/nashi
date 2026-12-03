@@ -122,26 +122,6 @@ static NSUInteger encodeUTF8(uint32_t scalar, uint8_t bytes[4]) {
     return [super init];
 }
 
-// The concrete class takes the code units of the other string; another subclass of the
-// cluster has no storage this class could fill.
-- (instancetype)initWithString:(NSString *)aString {
-    self = [self init];
-    NSUInteger length = [aString length];
-    if (self == nil || length == 0) {
-        return self;
-    }
-    if (![self isMemberOfClass:[_NashiUTF16String class]]) {
-        NASHI_UNIMPLEMENTED("NSString.init(string:)");
-    }
-    _NashiUTF16String *string = (_NashiUTF16String *)self;
-    if (length > SIZE_MAX / sizeof(unichar) || (string->_characters = malloc(length * sizeof(unichar))) == NULL) {
-        abort();
-    }
-    [aString getCharacters:string->_characters range:(NSRange){0, length}];
-    string->_length = length;
-    return self;
-}
-
 - (NSUInteger)length {
     NASHI_UNIMPLEMENTED("NSString.length");
 }
@@ -161,7 +141,16 @@ static NSUInteger encodeUTF8(uint32_t scalar, uint8_t bytes[4]) {
 
 // The copy is immutable whatever the receiver is, so it takes the code units as they are now.
 - (id)copyWithZone:(NSZone *)zone {
-    return [[_NashiUTF16String alloc] initWithString:self];
+    NSUInteger length = [self length];
+    _NashiUTF16String *copy = [[_NashiUTF16String alloc] init];
+    if (length > 0) {
+        if (length > SIZE_MAX / sizeof(unichar) || (copy->_characters = malloc(length * sizeof(unichar))) == NULL) {
+            abort();
+        }
+        [self getCharacters:copy->_characters range:(NSRange){0, length}];
+        copy->_length = length;
+    }
+    return copy;
 }
 
 // https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:), which a
