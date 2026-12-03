@@ -30,6 +30,13 @@ long FBChecks(void);
 @end
 @interface FBBareList : NSArray
 @end
+@interface FBBareMutableList : NSMutableArray
+@end
+
+// A mutable array that is known to Foundation by the two primitive methods of NSArray alone:
+// two objects of its own.
+@interface FBMutablePair : NSMutableArray
+@end
 
 // Strings and arrays made in Objective-C, as Swift imports them: String, [String], [Any].
 NSString * _Nonnull FBMakeText(const unichar * _Nonnull units, long count);

@@ -123,6 +123,34 @@ long FBChecks(void) {
 @implementation FBBareList
 @end
 
+@implementation FBBareMutableList
+@end
+
+@implementation FBMutablePair {
+    id _items[2];
+}
+
+- (instancetype)init {
+    if ((self = [super init])) {
+        _items[0] = [[NSObject alloc] init];
+        _items[1] = [[NSObject alloc] init];
+    }
+    return self;
+}
+
+- (NSUInteger)count {
+    return 2;
+}
+
+- (id)objectAtIndex:(NSUInteger)index {
+    if (index >= 2) {
+        abort();
+    }
+    return _items[index];
+}
+
+@end
+
 // "w0", "w1", ...: the word of an index, as a string of its own class.
 static FBText *word(long index) {
     char digits[32];
@@ -430,9 +458,47 @@ static void arrayChecks(void) {
           && class_getSuperclass(objc_lookUpClass("NSEnumerator")) == [NSObject class], "the classes NSDictionary, NSSet and NSEnumerator exist");
 }
 
+static void mutableArrayChecks(void) {
+    NSMutableArray *made = [[NSMutableArray alloc] init], *another = [NSMutableArray new];
+    NSArray *empty = [[NSArray alloc] init];
+    CHECK(made != nil && made.count == 0 && [made count] == 0 && another.count == 0, "an NSMutableArray made by init is empty");
+    CHECK([made isKindOfClass:[NSMutableArray class]] && [made isKindOfClass:[NSArray class]] && [made isKindOfClass:[NSObject class]] && ![made isKindOfClass:[NSString class]]
+          && ![empty isKindOfClass:[NSMutableArray class]] && [NSMutableArray class] != [NSArray class] && FBIsArray(made) && !FBIsString(made),
+          "it is of a kind of NSMutableArray and of NSArray, and an NSArray is of no kind of NSMutableArray");
+    CHECK(made != another && [made isEqual:made] && [made isEqual:another] && [another isEqual:made] && [made isEqual:empty] && [empty isEqual:made] && [made isEqual:words(0)],
+          "two of them are two objects, equal to each other and to every empty array");
+    CHECK(![made isEqual:nil] && ![made isEqual:[[NSObject alloc] init]] && ![made isEqual:words(1)] && ![words(1) isEqual:made] && ![made isEqual:[[NSString alloc] init]]
+          && ![made isEqual:[NSMutableArray class]], "and to nothing else");
+    CHECK([made hash] == 0 && [another hash] == [made hash], "the hash of an empty NSMutableArray is its count");
+    int seen = 0;
+    for (id object in made) {
+        (void)object;
+        seen += 1;
+    }
+    __unsafe_unretained id got[2] = { nil, nil };
+    [made getObjects:got range:R(0, 0)];
+    NSArray *copy = [made copy];
+    CHECK(seen == 0 && got[0] == nil && copy != made && copy.count == 0 && [copy isKindOfClass:[NSArray class]] && ![copy isKindOfClass:[NSMutableArray class]] && [copy isEqual:made],
+          "for-in over it sees nothing, and its copy is an empty array that is not mutable");
+
+    FBMutablePair *pair = [[FBMutablePair alloc] init];
+    NSMutableArray<NSObject *> *typed = pair;
+    NSArray<NSObject *> *wider = typed;
+    NSArray *pairCopy = [pair copy];
+    seen = 0;
+    for (NSObject *object in typed) {
+        seen += object == [pair objectAtIndex:(NSUInteger)seen];
+    }
+    CHECK([pair class] == [FBMutablePair class] && [pair isKindOfClass:[NSMutableArray class]] && wider.count == 2 && seen == 2 && [pair hash] == 2
+          && [pair isEqual:pairCopy] && [pairCopy isEqual:pair] && ![pair isEqual:made] && ![made isEqual:pair] && pairCopy != pair && ![pairCopy isKindOfClass:[NSMutableArray class]]
+          && [pairCopy objectAtIndex:1] == [pair objectAtIndex:1] && [[[FBBareMutableList alloc] init] class] == [FBBareMutableList class],
+          "a subclass of NSMutableArray stays of its own class and is an array through the two primitive methods");
+}
+
 void FBObjectiveCChecks(void) {
     stringChecks();
     arrayChecks();
+    mutableArrayChecks();
 }
 
 void FBReach(const char *what) {
@@ -496,6 +562,28 @@ void FBReach(const char *what) {
         (void)[list hash];
     } else if (strcmp(what, "array-copy-hash") == 0) {
         (void)[listCopy hash];
+    } else if (strcmp(what, "mutable-array-index") == 0) {
+        (void)[[[NSMutableArray alloc] init] objectAtIndex:0];
+    } else if (strcmp(what, "mutable-array-bare-count") == 0) {
+        (void)[[[FBBareMutableList alloc] init] count];
+    } else if (strcmp(what, "mutable-array-bare-hash") == 0) {
+        (void)[[[FBBareMutableList alloc] init] hash];
+    } else if (strcmp(what, "mutable-array-capacity") == 0) {
+        (void)[[NSMutableArray alloc] initWithCapacity:4];
+    } else if (strcmp(what, "mutable-array-capacity-zero") == 0) {
+        (void)[[NSMutableArray alloc] initWithCapacity:0];
+    } else if (strcmp(what, "mutable-array-add") == 0) {
+        [[[NSMutableArray alloc] init] addObject:text];
+    } else if (strcmp(what, "mutable-array-insert") == 0) {
+        [[[NSMutableArray alloc] init] insertObject:text atIndex:0];
+    } else if (strcmp(what, "mutable-array-remove-last") == 0) {
+        [[[NSMutableArray alloc] init] removeLastObject];
+    } else if (strcmp(what, "mutable-array-remove") == 0) {
+        [[[NSMutableArray alloc] init] removeObjectAtIndex:0];
+    } else if (strcmp(what, "mutable-array-replace") == 0) {
+        [[[NSMutableArray alloc] init] replaceObjectAtIndex:0 withObject:text];
+    } else if (strcmp(what, "mutable-array-subclass-add") == 0) {
+        [[[FBMutablePair alloc] init] addObject:text];
     }
     printf("returned from %s\n", what);
     fflush(stdout);

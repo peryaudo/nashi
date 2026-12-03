@@ -10,14 +10,9 @@
 
 // stubs/SwiftNativeNSXXXBase.mm.gyb: the library makes the classes of these six names the
 // superclasses of its own string, array, dictionary, set and enumerator classes, the first
-// time a value is bridged, and bridges nothing unless all six exist. NSString and NSArray are
-// declared in their headers. The other four are only the classes: no header declares them and
-// they add no method to their superclass, until each is implemented.
-@interface NSMutableArray : NSArray
-@end
-@implementation NSMutableArray
-@end
-
+// time a value is bridged, and bridges nothing unless all six exist. NSString, NSArray and
+// NSMutableArray are declared in their headers. The other three are only the classes: no
+// header declares them and they add no method to their superclass, until each is implemented.
 @interface NSDictionary : NSObject
 @end
 @implementation NSDictionary

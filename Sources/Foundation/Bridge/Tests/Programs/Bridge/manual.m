@@ -51,6 +51,13 @@ void FBManualChecks(void) {
     CHECK([first retainCount] == held && [second retainCount] == held, "the array releases its elements when it is deallocated");
     [list release];
 
+    NSMutableArray *mutable = [[NSMutableArray alloc] init];
+    NSArray *emptied = [mutable copy];
+    CHECK([mutable retainCount] == 1 && emptied != (NSArray *)mutable && [emptied retainCount] == 1 && [emptied count] == 0,
+          "the caller owns an NSMutableArray once, and its copy is another object owned once");
+    [emptied release];
+    [mutable release];
+
     static const unichar units[3] = { 'o', 'n', 'e' };
     FBText *text = [[FBText alloc] initWithUnits:units count:3];
     NSString *string = [text copy];

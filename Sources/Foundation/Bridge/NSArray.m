@@ -6,6 +6,11 @@
 // an instance of the one concrete class of this file, an immutable array that retains its
 // elements; a copy of any other array is such an instance too.
 //
+// NSMutableArray (https://developer.apple.com/documentation/foundation/nsmutablearray) is
+// the abstract head of the mutable half of the cluster. Allocating the class itself gives an
+// instance of the concrete mutable class of this file, which `init` leaves empty; nothing can
+// be put into one yet, because the primitive methods that change an array are unimplemented.
+//
 // Where the documentation says a method raises an exception (an index or a range beyond the
 // end, a primitive method that no subclass overrides), the member is unimplemented: there is
 // no NSException yet.
@@ -159,6 +164,90 @@ static BOOL holds(NSUInteger count, NSRange range) {
     for (NSUInteger offset = 0; offset < range.length; offset++) {
         objects[offset] = [self objectAtIndex:range.location + offset];
     }
+}
+
+@end
+
+#pragma mark - NSMutableArray
+
+@interface _NashiMutableObjectArray : NSMutableArray {
+  @package
+    NSUInteger _count;
+    id *_objects;
+}
+@end
+
+@implementation _NashiMutableObjectArray
+
+- (NSUInteger)count {
+    return _count;
+}
+
+- (id)objectAtIndex:(NSUInteger)index {
+    if (index >= _count) {
+        NASHI_UNIMPLEMENTED("NSArray.object(at:)");
+    }
+    return _objects[index];
+}
+
+- (void)dealloc {
+    for (NSUInteger index = 0; index < _count; index++) {
+        [_objects[index] release];
+    }
+    free(_objects);
+    [super dealloc];
+}
+
+@end
+
+@implementation NSMutableArray
+
++ (instancetype)allocWithZone:(struct _NSZone *)zone {
+    if (self == [NSMutableArray class]) {
+        return [_NashiMutableObjectArray allocWithZone:zone];
+    }
+    return [super allocWithZone:zone];
+}
+
+- (instancetype)init {
+    return [super init];
+}
+
+// Unimplemented, so it never reaches the initializer of the superclass.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wobjc-designated-initializers"
+- (instancetype)initWithCapacity:(NSUInteger)numItems {
+    NASHI_UNIMPLEMENTED("NSMutableArray.init(capacity:)");
+}
+#pragma clang diagnostic pop
+
+// https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash
+// The class is the one CFMutableArray is bridged to without cost
+// (https://developer.apple.com/documentation/corefoundation/cfmutablearray), and the hash of
+// a CFArray is its count: swiftlang/swift-corelibs-foundation,
+// Sources/CoreFoundation/CFArray.c (__CFArrayHash).
+- (NSUInteger)hash {
+    return [self count];
+}
+
+- (void)addObject:(id)anObject {
+    NASHI_UNIMPLEMENTED("NSMutableArray.add(_:)");
+}
+
+- (void)insertObject:(id)anObject atIndex:(NSUInteger)index {
+    NASHI_UNIMPLEMENTED("NSMutableArray.insert(_:at:)");
+}
+
+- (void)removeLastObject {
+    NASHI_UNIMPLEMENTED("NSMutableArray.removeLastObject()");
+}
+
+- (void)removeObjectAtIndex:(NSUInteger)index {
+    NASHI_UNIMPLEMENTED("NSMutableArray.removeObject(at:)");
+}
+
+- (void)replaceObjectAtIndex:(NSUInteger)index withObject:(id)anObject {
+    NASHI_UNIMPLEMENTED("NSMutableArray.replaceObject(at:with:)");
 }
 
 @end

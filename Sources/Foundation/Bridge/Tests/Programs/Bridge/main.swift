@@ -18,6 +18,12 @@ if CommandLine.arguments.count > 1 {
     if CommandLine.arguments[1] == "swift-array-hash" {
         _ = ([CommandLine.arguments[1]] as NSArray).hash
     }
+    if CommandLine.arguments[1] == "swift-mutable-array-add" {
+        NSMutableArray().add(CommandLine.arguments[1])
+    }
+    if CommandLine.arguments[1] == "swift-mutable-array-capacity" {
+        _ = NSMutableArray(capacity: CommandLine.arguments.count)
+    }
     FBReach(CommandLine.arguments[1])
 }
 
@@ -231,6 +237,19 @@ do {
     let copy = shelf.copy() as AnyObject
     check(copy !== shelf && !(copy is Shelf) && (copy as? [String]) == ["on", "the", "shelf"] && (copy as? NSArray)?.object(at: 0) as AnyObject === shelf.items[0], "its copy is an array of Foundation's own with the same objects")
     check((NSArray() as [AnyObject]).isEmpty && NSArray().count == 0 && (NSArray() as? [String]) == [], "NSArray() is the empty array")
+}
+
+// NSMutableArray() from Swift: an empty array that is an object of its own class.
+do {
+    let made = NSMutableArray()
+    let other = NSMutableArray()
+    check(made.count == 0 && made.isKind(of: NSMutableArray.self) && made.isKind(of: NSArray.self) && (made as AnyObject) is NSArray && (made as AnyObject) is NSMutableArray
+          && !((NSArray() as AnyObject) is NSMutableArray) && FBIsArray(made) && FBCount(made as NSArray as [AnyObject]) == 0, "NSMutableArray() is empty and of a kind of NSArray")
+    check(made !== other && made === (made as NSArray) && made == other && made.isEqual(NSArray()) && NSArray().isEqual(made) && made == made && !made.isEqual(nil)
+          && !made.isEqual(NSObject()) && made != (["a"] as NSArray) && made.hash == 0 && made.hashValue == other.hashValue, "two are two objects that are equal, with the hash of an empty array")
+    let object: AnyObject = made
+    check((made as NSArray as [AnyObject]).isEmpty && (made as NSArray as? [String]) == [] && (object as? [Any])?.count == 0 && (made.copy() as? NSArray)?.count == 0
+          && !(made.copy() is NSMutableArray) && FBClassName(made) != FBClassName(NSArray()), "it becomes the empty Array, and its copy is no mutable array")
 }
 
 FBObjectiveCChecks()

@@ -27573,6 +27573,142 @@
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSNumber.swift",
       "area": "Foundation/NSNumber"
+    },
+    {
+      "name": "NSMutableArray",
+      "kind": "class",
+      "declaration": "class NSMutableArray",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablearray",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSMutableArray.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/init()",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSMutableArray.init(capacity:)",
+      "kind": "init",
+      "declaration": "init(capacity numItems: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/init(capacity:)",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSMutableArray.add(_:)",
+      "kind": "method",
+      "declaration": "func add(_ anObject: Any)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/add(_:)",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSMutableArray.insert(_:at:)",
+      "kind": "method",
+      "declaration": "func insert(_ anObject: Any, at index: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/insert(_:at:)-5dbx5",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSMutableArray.removeLastObject()",
+      "kind": "method",
+      "declaration": "func removeLastObject()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/removelastobject()",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSMutableArray.removeObject(at:)",
+      "kind": "method",
+      "declaration": "func removeObject(at index: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/removeobject(at:)",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "NSMutableArray.replaceObject(at:with:)",
+      "kind": "method",
+      "declaration": "func replaceObject(at index: Int, with anObject: Any)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/replaceobject(at:with:)",
+      "area": "Foundation/Bridge"
     }
   ]
 }

@@ -21,7 +21,7 @@ final class BridgeTests: XCTestCase {
     /// and without automatic reference counting, and the format initializers of String (the
     /// last nine checks).
     func testStringsAndArraysCrossInBothDirections() throws {
-        try expectChecks(137, of: try FrameworkBuild.made().program("Bridge", in: bridgePrograms))
+        try expectChecks(148, of: try FrameworkBuild.made().program("Bridge", in: bridgePrograms))
     }
 
     /// Where the documentation states an exception, and where the implementation covers only
@@ -43,7 +43,14 @@ final class BridgeTests: XCTestCase {
                                 ("array-range-wrapping", "NSArray.getObjects:range:"),
                                 ("string-hash", "NSString.hash"), ("string-copy-hash", "NSString.hash"),
                                 ("array-hash", "NSArray.hash"), ("array-copy-hash", "NSArray.hash"), ("swift-array-hash", "NSArray.hash"),
-                                ("swift-hash", "CFStringGetTypeID()")] {
+                                ("swift-hash", "CFStringGetTypeID()"),
+                                ("mutable-array-index", "NSArray.object(at:)"), ("mutable-array-bare-count", "NSArray.count"), ("mutable-array-bare-hash", "NSArray.count"),
+                                ("mutable-array-capacity", "NSMutableArray.init(capacity:)"), ("mutable-array-capacity-zero", "NSMutableArray.init(capacity:)"),
+                                ("swift-mutable-array-capacity", "NSMutableArray.init(capacity:)"),
+                                ("mutable-array-add", "NSMutableArray.add(_:)"), ("swift-mutable-array-add", "NSMutableArray.add(_:)"),
+                                ("mutable-array-subclass-add", "NSMutableArray.add(_:)"), ("mutable-array-insert", "NSMutableArray.insert(_:at:)"),
+                                ("mutable-array-remove-last", "NSMutableArray.removeLastObject()"), ("mutable-array-remove", "NSMutableArray.removeObject(at:)"),
+                                ("mutable-array-replace", "NSMutableArray.replaceObject(at:with:)")] {
             try expectUnimplemented(api, of: program, reaching: argument)
         }
         let ended = try execute([program.path, "nothing"], seconds: 120)
@@ -74,6 +81,19 @@ final class BridgeTests: XCTestCase {
             same(type(of: state.extra), (UInt, UInt, UInt, UInt, UInt).self)
             same(type(of: NSArray.countByEnumerating(with:objects:count:)),
                  ((NSArray) -> (UnsafeMutablePointer<NSFastEnumerationState>, AutoreleasingUnsafeMutablePointer<AnyObject?>, Int) -> Int).self)
+            _ = NSMutableArray()
+            same(type(of: NSMutableArray().count), Int.self)
+            same(type(of: NSMutableArray.init as () -> NSMutableArray), (() -> NSMutableArray).self)
+            same(type(of: NSMutableArray.init(capacity:)), ((Int) -> NSMutableArray).self)
+            same(type(of: NSMutableArray.add(_:)), ((NSMutableArray) -> (Any) -> Void).self)
+            same(type(of: NSMutableArray.insert(_:at:)), ((NSMutableArray) -> (Any, Int) -> Void).self)
+            same(type(of: NSMutableArray.removeLastObject), ((NSMutableArray) -> () -> Void).self)
+            same(type(of: NSMutableArray.removeObject(at:)), ((NSMutableArray) -> (Int) -> Void).self)
+            same(type(of: NSMutableArray.replaceObject(at:with:)), ((NSMutableArray) -> (Int, Any) -> Void).self)
+            same(type(of: NSMutableArray.object(at:)), ((NSMutableArray) -> (Int) -> Any).self)
+            let mutable: NSArray & NSCopying & NSFastEnumeration = NSMutableArray()
+            let emptied: [AnyObject] = NSMutableArray() as NSArray as [AnyObject]
+            _ = (mutable, emptied)
             let string: any NSCopying & NSObjectProtocol = NSString()
             let array: any NSCopying & NSFastEnumeration & NSObjectProtocol = NSArray()
             func bridged<T: _ObjectiveCBridgeable, C>(_: T.Type, to: C.Type) where T._ObjectiveCType == C {}
@@ -95,8 +115,13 @@ final class BridgeTests: XCTestCase {
                                     ("implicit-string", "let text: String = NSString()", "'NSString' is not implicitly convertible to 'String'"),
                                     ("implicit-array", "let list: [Any] = NSArray()", "'NSArray' is not convertible to '[Any]'"),
                                     ("bridged-class", "func bridged<T: _ObjectiveCBridgeable>(_: T.Type) where T._ObjectiveCType == NSString {}\nbridged([Int].self)", "error:"),
+                                    ("mutable-index", "same(type(of: NSMutableArray.removeObject(at:)), ((NSMutableArray) -> (UInt) -> Void).self)", "cannot convert value of type"),
+                                    ("mutable-element", "same(type(of: NSMutableArray.add(_:)), ((NSMutableArray) -> (AnyObject) -> Void).self)", "cannot convert value of type"),
+                                    ("mutable-capacity", "let made: NSMutableArray? = nil\nsame(type(of: NSMutableArray(capacity: 1)), type(of: made))", "value of optional type 'NSMutableArray?' must be unwrapped"),
+                                    ("implicit-mutable-array", "let list: [Any] = NSMutableArray()", "error:"),
+                                    ("mutable-from-array", "let list: NSMutableArray = NSArray()", "cannot convert value of type"),
+                                    ("mutable-bridged", "func bridged<T: _ObjectiveCBridgeable>(_: T.Type) where T._ObjectiveCType == NSMutableArray {}\nbridged([Int].self)", "error:"),
                                     // The classes that exist only as superclasses for the standard library are not declared.
-                                    ("mutable-array", "_ = NSMutableArray()", "cannot find 'NSMutableArray' in scope"),
                                     ("dictionary", "_ = NSDictionary()", "cannot find 'NSDictionary' in scope"),
                                     ("set", "_ = NSSet()", "cannot find 'NSSet' in scope"),
                                     ("enumerator", "_ = NSEnumerator()", "cannot find 'NSEnumerator' in scope")] {
@@ -106,7 +131,7 @@ final class BridgeTests: XCTestCase {
         }
     }
 
-    /// Objective-C sees the two classes with their protocols: `for ... in` over an NSArray, the
+    /// Objective-C sees the classes with their protocols: `for ... in` over an NSArray, the
     /// element type of a parameterized NSArray, with and without automatic reference counting.
     func testObjectiveCClientsOfTheHeaders() throws {
         let frameworks = try FrameworkBuild.made()
@@ -121,6 +146,15 @@ final class BridgeTests: XCTestCase {
                     sum += object != nil;
                 }
                 NSArray<NSObject *> *wider = words;
+                NSMutableArray<NSString *> *made = [[NSMutableArray alloc] init];
+                NSArray<NSString *> *read = made;
+                sum += [NSMutableArray class] != [NSArray class];
+                sum += made.count + [read objectAtIndex:0].length + [made objectAtIndex:0].length + [[NSMutableArray<NSString *> new] count];
+                for (NSString *word in made) {
+                    sum += word.length;
+                }
+                id<NSCopying, NSFastEnumeration> mutable = made;
+                sum += mutable != nil;
                 id<NSCopying, NSFastEnumeration> array = anything;
                 id<NSCopying> string = text;
                 unichar unit = 0;
@@ -140,7 +174,12 @@ final class BridgeTests: XCTestCase {
             for (name, wrong, said) in [("element", "NSUInteger f(NSArray<NSString *> *words) { return [words objectAtIndex:0].count; }", "error:"),
                                         ("narrower", "void f(NSArray<NSObject *> *objects) { NSArray<NSString *> *words = objects; (void)words; }", "incompatible pointer types"),
                                         ("not-enumerable", "void f(NSString *text) { for (id unit in text) { (void)unit; } }", "error:"),
-                                        ("undeclared-class", "void f(void) { (void)[NSMutableArray class]; }", "error:")] {
+                                        ("mutable-element", "void f(NSMutableArray<NSString *> *words, NSObject *object) { [words addObject:object]; }", "incompatible pointer types"),
+                                        ("mutable-narrower", "void f(NSArray *array) { NSMutableArray *made = array; (void)made; }", "incompatible pointer types"),
+                                        ("mutable-nil", "void f(NSMutableArray *array) { [array addObject:nil]; }", "error:"),
+                                        ("undeclared-dictionary", "void f(void) { (void)[NSDictionary class]; }", "error:"),
+                                        ("undeclared-set", "void f(void) { (void)[NSSet class]; }", "error:"),
+                                        ("undeclared-enumerator", "void f(void) { (void)[NSEnumerator class]; }", "error:")] {
                 let ended = try frameworks.checkObjectiveC(include + wrong + "\n", name: "bridge-headers-\(name)-\(mode)", counted: counted)
                 XCTAssertEqual(ended.status, 1, "\(wrong)\n\(ended.everything)")
                 XCTAssertTrue(ended.errors.contains(said), "\(wrong)\n\(ended.errors)")
