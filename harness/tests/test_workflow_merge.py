@@ -56,10 +56,14 @@ WorkflowQuarantineListTest covers conformance/quarantine.txt, which the oracle d
 the shard (PROMPT.md §7.2 item 4). In cycle 51 a run answered from the oracle's cache wrote no golden,
 its helper committed goldens only, and the gate on main judged the quarantined probes NO_GOLDEN
 (ADR-0046). The agents of the oracle stage are told to commit the list whenever the daemon changed
-it, a helper checks it with git status after every oracle stage and at the start of every run, and a
-list found changed is committed whole under the unit's trailer before anything is reviewed or
-submitted. Its command runs in a real repository, and OracleStageForRealTest runs it after the real
-request and daemon have answered a quarantined probe from the cache.
+lines of their area to it, a helper counts its uncommitted lines after every oracle stage and at the
+start of every run, and a list whose uncommitted lines are all of the area is committed under the
+unit's trailer before anything is reviewed or submitted. The list is one file for all areas and
+several items run in one shard: lines of another area are left to their own unit, which is replayed
+and reverted by its own commits alone, and a list that holds uncommitted lines of both loses the
+unit with nothing committed. A commit of the list alone is not an earlier run's memo, whichever run
+made it. The commands run in a real repository, and OracleStageForRealTest runs the count after the
+real request and daemon have answered a quarantined probe from the cache.
 
 WorkflowOracleStageTest and OracleStageForRealTest cover the oracle stage of area-loop. In cycles 25
 to 27 its helper ran harness/oracle-request as a background task of its own session and answered,
@@ -997,6 +1001,9 @@ NO_COMMIT_USAGE = {"task-loop": "or the implementer left no commit for the revie
 WORK_DONE = {"committed": True, "summary": "done"}
 NOT_COMMITTED = {"committed": False, "summary": "wrote the files and left them uncommitted"}
 COMMITS_COMMAND = 'harness/item commits M1/unit; echo "exit=$?"'
+# The same list without the commits that change conformance/quarantine.txt and nothing else.
+WORK_COMMITS = ('names=$(harness/item commits %s); status=$?; for name in $names; do git diff-tree --root --no-commit-id --name-only -r "$name" '
+                '| grep -q -v -x -F conformance/quarantine.txt && echo "$name"; done; echo "exit=$status"')
 GIT = ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null"]
 # A test started from a git hook must act on its temporary repository, never on the one of the hook.
 GIT_ENV = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
@@ -1278,7 +1285,7 @@ class WorkflowCommitCheckTest(unittest.TestCase):
         self.assertEqual((result["status"], result["stage"]), ("lost", "spec"))
         self.assertIn("committed nothing", result["reason"])
         self.assertEqual([c["label"] for c in calls], ["quarantine start M1/unit", "spec M1/unit", "commits spec M1/unit"])
-        self.assertIn("cd %s and run: %s." % (SHARD, COMMITS_COMMAND), calls[2]["prompt"])
+        self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, WORK_COMMITS % "M1/unit"), calls[2]["prompt"])
 
     def test_area_loop_goes_on_when_the_spec_of_an_earlier_run_is_committed(self):
         # After waiting-for-oracle or a lost later stage the spec author has nothing left to commit.
@@ -2655,8 +2662,25 @@ class WorkflowGoldenCheckTest(NodeTest):
         self.assertEqual((result["status"], result["stage"]), ("lost", "golden-check"))
 
 
-QUARANTINE_STATUS = 'git status --porcelain --untracked-files=all -- conformance/quarantine.txt; echo "exit=$?"'
-LIST_CHANGED = {"exitStatus": 0, "uncommitted": 1}
+QUARANTINE_STATUS = ('status=0; tracked=$(git ls-tree --name-only HEAD -- conformance/quarantine.txt) || status=$?; missing=0; '
+                     'if test -n "$tracked" && ! test -f conformance/quarantine.txt; then missing=1; fi; '
+                     'changed=$({ test -z "$tracked" || git show HEAD:conformance/quarantine.txt; } | diff - conformance/quarantine.txt 2>/dev/null '
+                     "| grep '^[<>] '); "
+                     """echo "own=$(printf '%s\\n' "$changed" | grep -c '^[<>] Foundation/IndexSet/')"; """
+                     """echo "other=$(printf '%s\\n' "$changed" | grep '^[<>] ' | grep -c -v '^[<>] Foundation/IndexSet/')"; """
+                     'echo "missing=$missing"; echo "exit=$status"')
+
+
+def lines(own=0, other=0, missing=0, status=0):
+    """What a helper relays of the uncommitted lines of the quarantine list."""
+    return {"exitStatus": status, "own": own, "other": other, "missing": missing}
+
+
+LIST_CLEAN = lines()
+LIST_CHANGED = lines(own=1)
+# Lines the daemon wrote for another area: another item of the same shard, or a run of one that stopped.
+LIST_OF_OTHERS = lines(other=2)
+LIST_OF_BOTH = lines(own=1, other=2)
 # A request answered from the oracle's cache: no golden is new, and one probe has none because it is quarantined.
 ORACLE_CACHED = dict(ORACLE_DONE, exitStatus=1, goldens=0, quarantined=["Foundation/IndexSet/unstable"])
 
@@ -2669,6 +2693,14 @@ def relayed_status(command, repo, env):
     return {"exitStatus": int(status.group(1)) if status else -1, "uncommitted": len(lines) - 1}
 
 
+def relayed_lines(command, repo, env):
+    """What a helper that follows the prompt of the check of the quarantine list relays after running the command in repo."""
+    proc = subprocess.run(["bash", "-c", command], cwd=repo, env=env, text=True, capture_output=True, timeout=60)
+    printed = dict(line.split("=", 1) for line in proc.stdout.splitlines() if "=" in line)
+    number = lambda name: int(printed[name]) if re.fullmatch(r"-?[0-9]+", printed.get(name, "")) else -1
+    return {"exitStatus": number("exit"), "own": number("own"), "other": number("other"), "missing": number("missing")}
+
+
 class WorkflowQuarantineListTest(NodeTest):
     """area-loop commits conformance/quarantine.txt as the oracle daemon left it, with or without new
     goldens (cycle 51, ADR-0046: the gate on main judged the probes of an uncommitted list NO_GOLDEN)."""
@@ -2678,7 +2710,7 @@ class WorkflowQuarantineListTest(NodeTest):
     def labels(self, calls):
         return [c["label"] for c in calls]
 
-    def changed(self, when, after=CLEAN):
+    def changed(self, when, after=LIST_CLEAN):
         """The answers of a list that is changed at that check and, after the helper's commit, as after says."""
         return [["quarantine %s again " % when, after], ["quarantine %s " % when, LIST_CHANGED]] + self.COMMITS_IT
 
@@ -2693,9 +2725,12 @@ class WorkflowQuarantineListTest(NodeTest):
             with self.subTest(agent=prefix):
                 _, calls = self.baseline(before + [[prefix, ORACLE_DONE]])
                 prompt = self.one(calls, prefix)["prompt"]
-                for phrase in ("and conformance/quarantine.txt whenever the daemon changed it.",
-                               "Then run: %s. It must print nothing before its last line either" % QUARANTINE_STATUS,
-                               "commit that file by explicit path, exactly as the daemon left it and under the same trailer, whether or not there was a golden to commit",
+                for phrase in ("and conformance/quarantine.txt when the daemon appended lines of this area to it, as told below.",
+                               "Then run: %s. It counts the lines of conformance/quarantine.txt that are not committed" % QUARANTINE_STATUS,
+                               "When own is above 0 and other and missing are 0, the oracle daemon appended lines for probes of this area, so commit that file by "
+                               "explicit path, exactly as the daemon left it and under the same trailer, whether or not there was a golden to commit",
+                               "When other is above 0, the list holds uncommitted lines of another area, which are another unit's: do not commit the list",
+                               "When missing is 1, the list is gone, which is not the daemon's doing: commit nothing of it.",
                                "Never edit the list.", 'the trailer "Item: %s"' % AREA):
                     self.assertIn(phrase, prompt)
                 # The goldens come first and are still asked for.
@@ -2716,11 +2751,11 @@ class WorkflowQuarantineListTest(NodeTest):
                 self.assertEqual(result["status"], "merged")
                 helper = calls[labels.index("quarantine %s %s" % (stage, AREA))]
                 self.assertEqual((helper["agentType"], helper["phase"]), ("nashi-helper", "Oracle"))
-                self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, QUARANTINE_STATUS), helper["prompt"])
-                for phrase in ("Set uncommitted to the number of lines it printed before that line", "Report no path and no name of a file",
-                               "Do not edit anything, do not commit, and do not retry"):
+                self.assertIn("cd %s and run: %s. It prints four lines" % (SHARD, QUARANTINE_STATUS), helper["prompt"])
+                for phrase in ('own to the number after "own=", other to the number after "other=", and missing to the number after "missing="',
+                               "Report no line of the list and no name of a probe", "Do not edit anything, do not commit, and do not retry"):
                     self.assertIn(phrase, helper["prompt"])
-                self.assertEqual(sorted(helper["schema"]["required"]), ["exitStatus", "uncommitted"])
+                self.assertEqual(sorted(helper["schema"]["required"]), ["exitStatus", "missing", "other", "own"])
                 self.assertEqual([l for l in labels if l.startswith("quarantine-commit ")], [], "a list that is committed was committed again")
         _, calls = self.baseline([], item={"critical": True})
         for check in [c for c in calls if c["label"].startswith("quarantine ")]:
@@ -2747,14 +2782,16 @@ class WorkflowQuarantineListTest(NodeTest):
                 self.assertEqual(result["status"], "merged")
                 helper = self.one(calls, "quarantine-commit ")
                 self.assertEqual((helper["agentType"], helper["phase"]), ("nashi-helper", "Oracle"))
-                for phrase in ("Run: %s. When it lists that file and the file exists, commit it by explicit path and exactly as it is in the shard, every line of it"
-                               % QUARANTINE_STATUS, "`git add -- conformance/quarantine.txt` and commit that one path",
+                for phrase in ('Run: %s. Only when it prints "missing=0", "other=0", and a number above 0 after "own=", commit the file by explicit path and '
+                               "exactly as it is in the shard" % QUARANTINE_STATUS, "`git add -- conformance/quarantine.txt` and commit that one path",
                                "Never edit the list (PROMPT_AMENDMENTS item 15), and commit nothing else",
-                               "When the file does not exist in the shard, that is not the daemon's doing: commit nothing",
+                               'When it prints a number above 0 after "other=", the list also holds uncommitted lines that are not of this area, which belong '
+                               "to another unit: commit nothing",
+                               'When it prints "missing=1", the list is gone, which is not the daemon\'s doing: commit nothing',
                                'the trailer "Item: %s"' % AREA, "Work only inside the shard worktree %s" % SHARD,
                                "no line of the list and no name of a probe"):
                     self.assertIn(phrase, helper["prompt"])
-                self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, QUARANTINE_STATUS), self.one(calls, "quarantine oracle again ")["prompt"])
+                self.assertIn("cd %s and run: %s. It prints four lines" % (SHARD, QUARANTINE_STATUS), self.one(calls, "quarantine oracle again ")["prompt"])
                 # The commit comes before the unit's commits are listed for the reviewers and before the merge.
                 self.assertLess(labels.index("quarantine-commit oracle " + AREA), labels.index("review1 " + AREA))
                 self.assertLess(labels.index("quarantine-commit oracle " + AREA), labels.index("merge " + AREA))
@@ -2779,7 +2816,7 @@ class WorkflowQuarantineListTest(NodeTest):
                 labels = self.labels(calls)
                 at = len(before)
                 self.assertEqual(labels[:at + 2], [b + AREA for b in before] + ["quarantine start " + AREA, after + AREA])
-                self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, QUARANTINE_STATUS), calls[at]["prompt"])
+                self.assertIn("cd %s and run: %s. It prints four lines" % (SHARD, QUARANTINE_STATUS), calls[at]["prompt"])
                 self.assertEqual(result["status"], "merged")
                 result, calls = launch(self.changed("start"))
                 labels = self.labels(calls)
@@ -2789,33 +2826,156 @@ class WorkflowQuarantineListTest(NodeTest):
                 self.assertIn('the trailer "Item: %s"' % AREA, self.one(calls, "quarantine-commit ")["prompt"])
                 self.assertLess(labels.index("quarantine-commit start " + AREA), labels.index("review1 " + AREA))
 
-    def test_the_commit_of_the_list_is_not_taken_for_a_memo_of_an_earlier_run(self):
+    def test_a_commit_of_the_list_alone_is_not_taken_for_a_memo_whichever_run_made_it(self):
         uncommitted_spec = [["spec ", dict(SPEC_DONE, committed=False)]]
-        # The unit holds the commit of the list alone: the spec author left nothing.
-        result, calls = self.plain(self.changed("start") + uncommitted_spec + [["commits spec ", listed(NEW)]])
+        work = WORK_COMMITS % AREA
+        # The unit holds commits of the list alone, this run's or an earlier run's: the command lists none of them.
+        for start in (self.changed("start"), []):
+            with self.subTest(committed_in_this_run=bool(start)):
+                result, calls = self.plain(start + uncommitted_spec + [["commits spec ", listed()]])
+                self.assertEqual((result["status"], result["stage"]), ("lost", "spec"))
+                self.assertIn("the unit holds no commit but those of conformance/quarantine.txt alone", result["reason"])
+                self.assertEqual(self.labels(calls)[-1], "commits spec " + AREA)
+                self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, work), calls[-1]["prompt"])
+                # A commit of an author is an earlier run's work.
+                result, calls = self.plain(start + uncommitted_spec + [["commits spec ", listed(EARLIER)]])
+                self.assertEqual(result["status"], "merged")
+        # In a baseline area the same list decides whether the run is a retry, what the authors are told, and whether there is a memo.
+        result, calls = self.baseline(uncommitted_spec)
         self.assertEqual((result["status"], result["stage"]), ("lost", "spec"))
-        self.assertIn("the unit holds no commit but that of the quarantine list", result["reason"])
-        self.assertEqual(self.labels(calls)[-1], "commits spec " + AREA)
-        # A commit beside it is an earlier run's, and one commit without a commit of the list is too.
-        for answers in (self.changed("start") + uncommitted_spec + [["commits spec ", listed(EARLIER, NEW)]],
-                        uncommitted_spec + [["commits spec ", listed(NEW)]]):
-            result, calls = self.plain(answers)
-            self.assertEqual(result["status"], "merged")
-        # In a baseline area the unit's commits are listed before the list is committed.
-        result, calls = self.baseline(self.changed("start"))
-        labels = self.labels(calls)
-        self.assertLess(labels.index("commits held " + AREA), labels.index("quarantine-commit start " + AREA))
-        self.assertEqual([l for l in labels if l.startswith("state ")], [], "a first run was taken for a retry")
+        self.assertIn("the unit holds no commit but those of conformance/quarantine.txt alone", result["reason"])
+        self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, work), self.one(calls, "commits held ")["prompt"])
+        self.assertEqual([l for l in self.labels(calls) if l.startswith("state ")], [], "a unit without an author's commit was taken for a retry")
         self.assertNotIn("An earlier run of this unit left", self.one(calls, "spec ")["prompt"])
+        self.assertEqual(self.labels(calls)[-1], "spec " + AREA)
+        # The reviewers and the implementer's check still read every commit of the unit, that of the list among them.
+        _, calls = self.baseline([])
+        self.assertIn('run: harness/item commits %s; echo "exit=$?". Set exitStatus' % AREA, self.one(calls, "commits review ")["prompt"])
+        _, calls = self.plain([])
+        for label in ("commits before ", "commits after "):
+            self.assertIn('run: harness/item commits %s; echo "exit=$?". Set exitStatus' % AREA, self.one(calls, label)["prompt"])
+
+    def test_the_command_of_an_authors_commits_leaves_out_the_commits_of_the_list_alone(self):
+        repo = os.path.join(self.tmp.name, "work")
+        os.makedirs(os.path.join(repo, "harness"))
+        shutil.copy(os.path.join(ROOT, "harness", "item"), os.path.join(repo, "harness", "item"))
+        self.git(repo, "init", "-q", "-b", "main")
+        path = "conformance/quarantine.txt"
+        self.write(repo, path, "# header\n")
+        self.git(repo, "add", "--", "harness/item", path)
+        self.git(repo, "commit", "-q", "-m", "[M1][harness] Start", "--", "harness/item", path)
+        self.git(repo, "checkout", "-q", "-b", "shard-9")
+
+        def commit(paths, unit):
+            self.git(repo, "add", "--", *paths)
+            self.git(repo, "commit", "-q", "-m", "[M1][x] Commit\n\nBody.\n\nItem: %s" % unit, "--", *paths)
+            return self.git(repo, "rev-parse", "HEAD").strip()
+
+        def relayed(command):
+            proc = subprocess.run(["bash", "-c", command], cwd=repo, env=GIT_ENV, text=True, capture_output=True, timeout=60)
+            printed = proc.stdout.splitlines()
+            status = re.fullmatch(r"exit=(-?[0-9]+)", printed[-1]) if printed else None
+            return {"exitStatus": int(status.group(1)) if status else -1, "commits": [line for line in printed[:-1] if line]}
+
+        work, every = WORK_COMMITS % AREA, 'harness/item commits %s; echo "exit=$?"' % AREA
+        self.assertEqual(relayed(work), listed())
+        # The list alone, as a helper of an earlier run committed it.
+        self.write(repo, path, "# header\n%s/a oracle: 3 runs did not agree\n" % AREA)
+        only_list = commit([path], AREA)
+        self.assertEqual((relayed(every), relayed(work)), (listed(only_list), listed()))
+        # With that answer a spec author without a commit ends the run, where the list of every commit let it go on.
+        spec = [["spec ", dict(SPEC_DONE, committed=False)]]
+        result, _ = self.plain(spec + [["commits spec ", relayed(work)]])
+        self.assertEqual((result["status"], result["stage"]), ("lost", "spec"))
+        result, _ = self.baseline(spec, base=[["commits held ", relayed(work)]] + WorkflowBaselineTest.FRESH)
+        self.assertEqual((result["status"], result["stage"]), ("lost", "spec"))
+        # A memo is work, a commit of the list beside another file is, and another unit's commit is not this unit's.
+        self.write(repo, "docs/spec/memo.md", "memo\n")
+        memo = commit(["docs/spec/memo.md"], AREA)
+        self.write(repo, "other.txt", "x\n")
+        commit(["other.txt"], "Foundation/Data")
+        self.write(repo, path, "# header\n%s/a oracle: 3 runs did not agree\n%s/b oracle: 3 runs did not agree\n" % (AREA, AREA))
+        self.write(repo, "conformance/goldens/a.json", "{}\n")
+        beside = commit([path, "conformance/goldens/a.json"], AREA)
+        self.assertEqual(relayed(every), listed(only_list, memo, beside))
+        self.assertEqual(relayed(work), listed(memo, beside))
+        result, _ = self.plain(spec + [["commits spec ", relayed(work)]])
+        self.assertEqual(result["status"], "merged")
+        # A failure of harness/item is not a unit without work.
+        self.git(repo, "branch", "-m", "main", "trunk")
+        broken = relayed(work)
+        self.assertNotEqual(broken["exitStatus"], 0)
+        result, _ = self.plain(spec + [["commits spec ", broken]])
+        self.assertEqual((result["status"], result["stage"]), ("lost", "spec"))
+        self.assertIn("did not exit with status 0", result["reason"])
+
+    # Lines of another area: the list is one file for every item of the shard
+
+    def test_lines_of_another_area_alone_are_left_to_their_unit_and_the_run_goes_on(self):
+        for when in ("start", "oracle"):
+            for launch in (self.baseline, self.plain):
+                with self.subTest(when=when, launch=launch.__name__):
+                    result, calls = launch([["quarantine %s " % when, LIST_OF_OTHERS]])
+                    labels = self.labels(calls)
+                    self.assertEqual([l for l in labels if l.startswith("quarantine-commit")], [], "another unit's lines were committed under this unit's trailer")
+                    self.assertEqual([l for l in labels if l.startswith("quarantine %s again" % when)], [])
+                    self.assertEqual(result["status"], "merged")
+
+    def test_lines_of_this_area_beside_lines_of_another_lose_the_unit_and_nothing_is_committed(self):
+        for when in ("start", "oracle"):
+            for launch in (self.baseline, self.plain):
+                with self.subTest(when=when, launch=launch.__name__):
+                    result, calls = launch([["quarantine %s " % when, LIST_OF_BOTH]])
+                    self.assertEqual((result["status"], result["stage"]), ("lost", "quarantine-check"), result)
+                    for phrase in ("holds 1 uncommitted lines of %s and 2 uncommitted lines that are not of %s in the shard (%s)" % (AREA, AREA, when),
+                                   "nothing was committed", "NO_GOLDEN", "each area's under its own unit's trailer"):
+                        self.assertIn(phrase, result["reason"])
+                    self.assertEqual(self.labels(calls)[-1], "quarantine %s %s" % (when, AREA))
+                    self.assert_not_submitted(calls)
+        # Lines of another area that arrive between the count and the commit: the helper is told to commit nothing, and the unit is lost.
+        result, calls = self.baseline(self.changed("oracle", after=LIST_OF_BOTH))
+        self.assertEqual((result["status"], result["stage"]), ("lost", "quarantine-check"))
+        self.assertIn("2 uncommitted lines that are not of %s" % AREA, result["reason"])
+        self.assert_not_submitted(calls)
+
+    def test_two_items_of_one_shard_each_commit_the_lines_of_their_own_area_only(self):
+        # Foundation/Data's oracle stage has left its lines; Foundation/IndexSet's daemon lines come while they are there, then alone.
+        other = "Foundation/Data"
+        items = [dict(BASELINE_ITEM), dict(BASELINE_ITEM, id=other)]
+        answers = [["failing " + other, ALL_PASS], ["quarantine start " + AREA, LIST_OF_OTHERS], ["quarantine oracle " + other, LIST_CHANGED], ["quarantine oracle again " + other, LIST_CLEAN],
+                   ["quarantine-commit ", COMMITTED]] + WorkflowBaselineTest.FRESH
+        result, calls = self.workflow("area-loop", {"milestone": "M1", "shardDir": SHARD, "items": items}, answers)
+        self.assertEqual([(r["id"], r["status"]) for r in result], [(AREA, "merged"), (other, "merged")], result)
+        commits = [c for c in calls if c["label"].startswith("quarantine-commit")]
+        self.assertEqual([c["label"] for c in commits], ["quarantine-commit oracle " + other])
+        self.assertIn('the trailer "Item: %s"' % other, commits[0]["prompt"])
+        self.assertNotIn('"Item: %s"' % AREA, commits[0]["prompt"])
+        # Each check counts the lines of its own area.
+        for area in (AREA, other):
+            for check in [c for c in calls if c["label"].startswith("quarantine ") and c["label"].endswith(" " + area)]:
+                self.assertIn("grep -c '^[<>] %s/'" % area, check["prompt"], check["label"])
+                self.assertIn("grep -c -v '^[<>] %s/'" % area, check["prompt"], check["label"])
+
+    def test_a_list_that_is_gone_loses_the_unit_and_nobody_is_told_to_commit_it(self):
+        for when in ("start", "oracle"):
+            for answer in (lines(missing=1), lines(own=3, missing=1)):
+                with self.subTest(when=when, answer=answer):
+                    result, calls = self.baseline([["quarantine %s " % when, answer]])
+                    self.assertEqual((result["status"], result["stage"]), ("lost", "quarantine-check"), result)
+                    self.assertIn("is committed and missing in the shard (%s), which is not the oracle daemon's doing" % when, result["reason"])
+                    self.assertEqual([l for l in self.labels(calls) if l.startswith("quarantine-commit")], [])
+                    self.assert_not_submitted(calls)
 
     # A list that stays uncommitted, and a check without an answer
 
     def test_a_list_still_uncommitted_loses_the_unit_before_any_reviewer_and_any_merge(self):
         cases = [
-            ("still changed", lambda when: self.changed(when, after=LIST_CHANGED), "conformance/quarantine.txt is still changed and uncommitted in the shard (%s)"),
+            ("still changed", lambda when: self.changed(when, after=LIST_CHANGED),
+             "conformance/quarantine.txt still holds 1 uncommitted lines of %s in the shard (%%s)" % AREA),
             ("nobody committed", lambda when: [["quarantine %s " % when, LIST_CHANGED], ["quarantine-commit ", None]],
-             "conformance/quarantine.txt is changed and uncommitted in the shard (%s) and the helper that commits it gave no answer"),
-            ("second check unknown", lambda when: self.changed(when, after=None), "gave no answer, so it is not known whether conformance/quarantine.txt is committed"),
+             "conformance/quarantine.txt holds 1 uncommitted lines of %s in the shard (%%s) and the helper that commits it gave no answer" % AREA),
+            ("second check unknown", lambda when: self.changed(when, after=None),
+             "gave no answer, so it is not known whether the lines of %s in conformance/quarantine.txt are committed" % AREA),
         ]
         for when in ("start", "oracle"):
             for launch in (self.baseline, self.plain):
@@ -2832,8 +2992,9 @@ class WorkflowQuarantineListTest(NodeTest):
             self.assertIn(phrase, result["reason"])
 
     def test_a_check_that_gave_no_usable_count_loses_the_unit_and_commits_nothing(self):
-        unusable = [None, {"exitStatus": 128, "uncommitted": 0}, {"exitStatus": -1, "uncommitted": 0}, {"exitStatus": "0", "uncommitted": 0},
-                    {"exitStatus": 0, "uncommitted": -1}, {"exitStatus": 0, "uncommitted": 1.5}, {"exitStatus": 0, "uncommitted": "0"}, {"exitStatus": 0}]
+        unusable = [None, lines(status=128), lines(status=-1), dict(LIST_CLEAN, exitStatus="0"), lines(own=-1), lines(other=-1), lines(missing=-1),
+                    lines(missing=2), lines(own=1.5), dict(LIST_CLEAN, other="0"), {"exitStatus": 0}, {"exitStatus": 0, "own": 0, "other": 0},
+                    {"exitStatus": 0, "own": 0, "missing": 0}, {"exitStatus": 0, "uncommitted": 0}]
         for when in ("start", "oracle"):
             for answer in unusable:
                 with self.subTest(when=when, answer=answer):
@@ -2858,7 +3019,7 @@ class WorkflowQuarantineListTest(NodeTest):
         commit = ("git commit -F - -- conformance/quarantine.txt <<'EOF'\n[M1][conformance] Commit the quarantine list of the oracle daemon\n\n"
                   "The daemon appended lines that nobody had committed.\n\nItem: %s\nEOF" % AREA)
         for role in ("nashi-helper", "nashi-helper-critical"):
-            for command in (QUARANTINE_STATUS, "git add -- conformance/quarantine.txt", commit):
+            for command in (QUARANTINE_STATUS, WORK_COMMITS % AREA, "git add -- conformance/quarantine.txt", commit):
                 allowed, why = hook_allows("cd %s && %s" % (shard, command), role, shard)
                 self.assertTrue(allowed, "%s: %s: %s" % (role, command, why))
         self.assertFalse(hook_allows("cd %s && git add -A" % shard, "nashi-helper", shard)[0], "the hook was not asked: it lets everything through")
@@ -2875,48 +3036,73 @@ class WorkflowQuarantineListTest(NodeTest):
         with open(os.path.join(repo, path), "w") as f:
             f.write(content)
 
-    def test_the_command_counts_the_list_when_it_is_not_committed_and_no_other_file(self):
+    def test_the_command_counts_the_uncommitted_lines_of_the_area_and_those_of_others_apart(self):
         repo = os.path.join(self.tmp.name, "quarantine")
         os.makedirs(repo)
         self.git(repo, "init", "-q", "-b", "main")
         path = "conformance/quarantine.txt"
-        self.write(repo, path, "# header\n")
-        self.git(repo, "add", "--", path)
-        self.git(repo, "commit", "-q", "-m", "[M1][harness] Start", "--", path)
-        relayed = lambda: relayed_status(QUARANTINE_STATUS, repo, GIT_ENV)
-        self.assertEqual(relayed(), CLEAN)
-        # A golden, a probe, and a file beside the list are not the list.
-        self.write(repo, "conformance/goldens/Foundation/IndexSet/a.json", "{}\n")
-        self.write(repo, "conformance/quarantine.txt.bak", "x\n")
-        self.write(repo, "conformance/PASSING.txt", "x\n")
-        self.assertEqual(relayed(), CLEAN)
-        self.assertEqual(relayed_status(GOLDEN_STATUS, repo, GIT_ENV), LIST_CHANGED, "the check of the goldens sees the golden")
-        # What the daemon appends is one line of git status, however many lines of the list, and the check of the goldens does not see it.
-        self.git(repo, "add", "--", "conformance/goldens/Foundation/IndexSet/a.json")
-        self.git(repo, "commit", "-q", "-m", "[M1][Foundation] Goldens", "--", "conformance/goldens/Foundation/IndexSet/a.json")
-        self.write(repo, path, "# header\nFoundation/IndexSet/a oracle: 3 runs did not agree\nFoundation/Data/b oracle: 3 runs did not agree\n")
-        self.assertEqual(relayed(), LIST_CHANGED)
-        self.assertEqual(relayed_status(GOLDEN_STATUS, repo, GIT_ENV), CLEAN)
+        line = lambda area, name: "%s/%s oracle: 3 runs did not agree\n" % (area, name)
+        self.write(repo, "README", "x\n")
+        self.git(repo, "add", "--", "README")
+        self.git(repo, "commit", "-q", "-m", "[M1][harness] Start", "--", "README")
+        relayed = lambda: relayed_lines(QUARANTINE_STATUS, repo, GIT_ENV)
+        printed = subprocess.run(["bash", "-c", QUARANTINE_STATUS], cwd=repo, env=GIT_ENV, text=True, capture_output=True, timeout=60).stdout
+        self.assertEqual(printed, "own=0\nother=0\nmissing=0\nexit=0\n", "a shard that never had a list is clean")
+        # A shard that never had a list and gets one from the daemon.
+        self.write(repo, path, line(AREA, "a"))
+        self.assertEqual(relayed(), lines(own=1))
         # Staged is not committed.
         self.git(repo, "add", "--", path)
-        self.assertEqual(relayed(), LIST_CHANGED)
+        self.assertEqual(relayed(), lines(own=1))
         # What the helper is told to do clears it, and the commit holds the list as it was in the shard.
         self.git(repo, "commit", "-q", "-m", "[M1][conformance] List", "--", path)
-        self.assertEqual(relayed(), CLEAN)
-        self.assertEqual(self.git(repo, "show", "HEAD:" + path).count("did not agree"), 2)
+        self.assertEqual(relayed(), LIST_CLEAN)
         self.assertEqual(self.git(repo, "show", "--name-only", "--format=", "HEAD").split(), [path])
-        # A list that is gone is counted, so that the unit is lost and not merged without it.
+        # A golden, a probe, and a file beside the list are not the list, and the check of the goldens does not see the list.
+        self.write(repo, "conformance/goldens/Foundation/IndexSet/a.json", "{}\n")
+        self.write(repo, "conformance/quarantine.txt.bak", line(AREA, "z"))
+        self.write(repo, "conformance/PASSING.txt", "x\n")
+        self.assertEqual(relayed(), LIST_CLEAN)
+        self.assertEqual(relayed_status(GOLDEN_STATUS, repo, GIT_ENV), {"exitStatus": 0, "uncommitted": 1}, "the check of the goldens sees the golden")
+        self.git(repo, "add", "--", "conformance/goldens/Foundation/IndexSet/a.json")
+        self.git(repo, "commit", "-q", "-m", "[M1][Foundation] Goldens", "--", "conformance/goldens/Foundation/IndexSet/a.json")
+        # Lines of another area alone: none of this area's, however like its name theirs is.
+        committed = line(AREA, "a")
+        others = line("Foundation/Data", "b") + line("Foundation/IndexSetView", "c") + line("UIKit/IndexSet", "d") + "# " + line(AREA, "e")
+        self.write(repo, path, committed + others)
+        self.assertEqual(relayed(), lines(other=4))
+        self.assertEqual(relayed_status(GOLDEN_STATUS, repo, GIT_ENV), CLEAN)
+        # Lines of both, in the order the daemon appended them; the command prints numbers and no line.
+        self.write(repo, path, committed + line(AREA, "held_b") + others + line(AREA, "c"))
+        self.assertEqual(relayed(), lines(own=2, other=4))
+        printed = subprocess.run(["bash", "-c", QUARANTINE_STATUS], cwd=repo, env=GIT_ENV, text=True, capture_output=True, timeout=60)
+        self.assertEqual((printed.stdout, printed.stderr), ("own=2\nother=4\nmissing=0\nexit=0\n", ""))
+        # With these counts the workflow commits nothing and the unit is lost.
+        result, calls = self.baseline([["quarantine oracle ", relayed()]])
+        self.assertEqual((result["status"], result["stage"]), ("lost", "quarantine-check"))
+        self.assertEqual([c for c in calls if c["label"].startswith("quarantine-commit")], [])
+        # Once the other unit has committed its lines, this unit's are alone and its commit holds them.
+        self.write(repo, path, committed + others)
+        self.git(repo, "add", "--", path)
+        self.git(repo, "commit", "-q", "-m", "[M1][conformance] Lines of others", "--", path)
+        self.write(repo, path, committed + others + line(AREA, "held_b") + line(AREA, "c"))
+        self.assertEqual(relayed(), lines(own=2))
+        self.git(repo, "add", "--", path)
+        self.git(repo, "commit", "-q", "-m", "[M1][conformance] List", "--", path)
+        self.assertEqual(relayed(), LIST_CLEAN)
+        self.assertEqual(self.git(repo, "show", "HEAD:" + path).count("did not agree"), 7)
+        # A line of the area that is taken out is a change of the list too.
+        self.write(repo, path, others + line(AREA, "held_b") + line(AREA, "c"))
+        self.assertEqual(relayed(), lines(own=1))
+        # A list that is gone is told apart, so that the unit is lost and nobody commits its removal.
         os.remove(os.path.join(repo, path))
-        self.assertEqual(relayed(), LIST_CHANGED)
-        # A shard that never had a list and gets one from the daemon.
-        self.git(repo, "rm", "-q", "--cached", "--", path)
-        self.git(repo, "commit", "-q", "-m", "[M1][conformance] No list", "--", path)
-        self.assertEqual(relayed(), CLEAN)
-        self.write(repo, path, "Foundation/IndexSet/a oracle: 3 runs did not agree\n")
-        self.assertEqual(relayed(), LIST_CHANGED)
+        self.assertEqual(relayed(), lines(missing=1))
+        result, calls = self.baseline([["quarantine start ", relayed()]])
+        self.assertEqual((result["status"], result["stage"]), ("lost", "quarantine-check"))
+        self.assertEqual([c for c in calls if c["label"].startswith("quarantine-commit")], [])
         # Outside a repository git fails, which is not a count of 0.
         broken = dict(GIT_ENV, GIT_DIR=os.path.join(repo, "no-such-git-dir"))
-        answer = relayed_status(QUARANTINE_STATUS, repo, broken)
+        answer = relayed_lines(QUARANTINE_STATUS, repo, broken)
         self.assertGreater(answer["exitStatus"], 0)
         result, _ = self.baseline([["quarantine start ", answer]])
         self.assertEqual((result["status"], result["stage"]), ("lost", "quarantine-check"))
@@ -3630,8 +3816,8 @@ class OracleStageForRealTest(test_daemon.DaemonCase, NodeTest):
         self.machine["probes"] = {unstable: {"values": [1, 2, 1]}}
         environment = {k: v for k, v in self.environment.items() if not k.startswith("GIT_")}
         commit = ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "core.hooksPath=/dev/null", "commit", "-q", "-m"]
-        relayed = lambda command: relayed_status(command, self.root, environment)
-        self.assertEqual(relayed(QUARANTINE_STATUS), CLEAN)
+        relayed = lambda command: (relayed_lines if command == QUARANTINE_STATUS else relayed_status)(command, self.root, environment)
+        self.assertEqual(relayed(QUARANTINE_STATUS), LIST_CLEAN)
         # The first run: the Mac runs the probes, and the daemon writes two goldens and one line of the list.
         self.assertEqual(self.ask("--area", AREA), 1, self.stderr + self.daemon_log())
         self.assertEqual(self.probe_entry(unstable)["status"], "quarantined")
@@ -3656,7 +3842,7 @@ class OracleStageForRealTest(test_daemon.DaemonCase, NodeTest):
         self.git(self.root, "add", "--", path)
         self.git(self.root, *commit, "list", "--", path)
         after = relayed(QUARANTINE_STATUS)
-        self.assertEqual(after, CLEAN)
+        self.assertEqual(after, LIST_CLEAN)
         shown = subprocess.run(["git", "-C", self.root, "show", "HEAD:" + path], env=environment, capture_output=True)
         self.assertEqual((shown.returncode, shown.stdout), (0, written))
         # With what was relayed of that run, the workflow has the list committed after its oracle stage and goes on.
