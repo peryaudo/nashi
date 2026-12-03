@@ -1268,38 +1268,3 @@ was removed.
   B9 to B13, and A6. Each holdout probe was checked against the public probes of its item, and
   each behavior it observes is observed by a public probe of the same item with other inputs
   (R60). No compile probe is in the holdout.
-
-### Probes of the items this revision adds
-
-26 probes, 21 public and 5 holdout; with those of the baseline unit the area has 287 probe
-files, 230 public and 57 holdout (19.9%). Each item has public probes with the inputs it names
-(R59):
-
-- P16: `p16_failure_keys_int_stored`, one step short for both errors; then each read alone, with
-  `domain` and `code` recorded first: `p16_reason_int_failureReason`,
-  `p16_reason_int_description`, `p16_failure_int_description`, `p16_failure_int_failureReason`.
-  A description read records the text, whether it equals the default of the same domain and
-  code, and whether it contains `5`.
-- P17: `p17_nsdescription_key_text` (the three texts) and `p17_nsdescription_key_facts`.
-- Q5: `q5_description_text` ((a) to (d)), `q5_description_facts` ((a) to (d): equality with
-  `debugDescription`, which of the values the text contains, whether it has a quoted part, and
-  which value the first quoted part equals, `null` standing for `(null)`), and
-  `q5_description_several_entries` ((e), the text beside the facts).
-- R14: one probe per key, recording whether `description` contains the answer, the keys asked
-  in order, and the sorted keys of `userInfo`: `r14_provider_debug_description`,
-  `r14_provider_nsdescription`, `r14_provider_localized_description`,
-  `r14_provider_failure_reason`; the four texts, each domain replaced by the text after its last
-  `.`, in `r14_provider_text`.
-- B16: `b16_description_facts` (for `description`, `String(describing:)` of the `NSError`, and
-  interpolation: equality with `String(reflecting:)` and with `String(describing:)` of the
-  value; `debugDescription` against `description`) and `b16_description_text` (the texts with
-  the module removed).
-- X8: each alone, with a value recorded first: `x8_init_domain`, `x8_init_failureReason`,
-  `x8_init_underlyingErrors`, `x8_init_equality`.
-
-The holdout repeats, with other inputs, the step one short of P16 (another integer), the facts
-of P17 (another value), the facts of Q5 (other values under the four keys), R14 for
-`NSLocalizedDescriptionKey` (another answer), and the facts of B16 (another payload type, a
-structure of two properties). Each holdout probe records the same keys as the public probe named
-above for its item, which observes the same behavior with the inputs of the item (R60). No
-probe of X8 is in the holdout.
