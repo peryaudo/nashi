@@ -19,6 +19,12 @@ items the review of that unit and those answers left open (P16, P17, Q5, R14, B1
 oracle answered in cycle 52. The area is listed in `conformance/TARGET_AREAS.txt` and judged on
 the target.
 
+The revision of cycle 53 widens two items and changes no statement of behavior: P11 names the
+codes of the Cocoa, POSIX, and Mach domains whose default texts no golden holds yet (N16), and
+Q5 says how `description` is recorded for a `userInfo` of several entries so that the record
+does not depend on their order (N18). The oracle has not answered either yet; "Observed" and
+"Not probed" stand as they were until it has.
+
 The reference pages say little. For `NSError` they give: the initializer, that each localized
 member is the value of one key of `userInfo`, that `localizedDescription` falls back to a string
 made from the domain and the code, and when a user info value provider is called. For the three
@@ -65,6 +71,14 @@ of each symbol is in `api-docs/Foundation.json` under `url`.
 | [Ovl] | https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSError.swift (the Foundation overlay for `NSError` as Apple published it in the Swift repository; read up to the declaration of the protocols for imported error types) |
 | [Std] | https://github.com/swiftlang/swift/blob/swift-6.2-RELEASE/stdlib/public/core/ErrorType.swift (the standard library's `Error` protocol) |
 | [RT] | https://github.com/swiftlang/swift/blob/swift-6.2-RELEASE/stdlib/public/runtime/ErrorObject.mm and https://github.com/swiftlang/swift/blob/swift-6.2-RELEASE/stdlib/public/runtime/ErrorDefaultImpls.cpp (the Swift runtime's error box on platforms with Objective-C, and the default error code) |
+| [CEC] | https://developer.apple.com/documentation/foundation/cocoaerror/code (fetched 2026-12-02; read only for the list of the names of the codes of the Cocoa domain and which are deprecated: 100 names that are not, 103 that are; the page and the member page `foundation/cocoaerror/code/filenosuchfile` give no numbers; the type itself is not in this area) |
+| [SFC] | https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Error/ErrorCodes.swift (the numbers of 48 of the names of [CEC]; the copy in `ThirdParty/swift-foundation/` was read) |
+| [Errno] | https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/errno.h (fetched 2026-12-02; read only for the range of the error numbers, 1 to 107) |
+| [Kern] | https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/kern_return.h (fetched 2026-12-02; read only for the range of the kernel's return codes, 0 to 56, and their bound, 256) |
+
+[CEC] is a reference page; [SFC], [Errno], and [Kern] are Apple's official open-source
+repositories and are used for numbers only: which numbers are codes. No text of an error comes
+from them; the texts have no source but the oracle (P11, N16).
 
 [SE112], [Ovl], [Std], and [RT] are Apple's official open-source repositories (PROMPT.md §2.1
 item 4). [SE112] describes a design, partly as code "for exposition". [Ovl] is the last published
@@ -547,6 +561,38 @@ no provider set for it.
   recovery suggestion at all: `NSCocoaErrorDomain` with the codes `257`, `513`, `642`, `3840`,
   and `4865`, recording `localizedRecoverySuggestion` and the count of `userInfo` before and
   after (`p11_cocoa_suggestion_text` and `_facts`).
+  The inputs above left most codes of three of the domains without an answer (N16), so the
+  item also has the inputs that follow. Each is an `NSError` of the system domain named, with
+  the code named and no `userInfo`. For every such error record, under a key that holds the
+  code in decimal (so that the answer of each code can be read from the record by its number):
+  `localizedDescription`; `localizedFailureReason` and `localizedRecoverySuggestion`, each so
+  that `nil` and `""` differ (Means of observation); whether `helpAnchor`,
+  `localizedRecoveryOptions`, and `recoveryAttempter` are `nil`, one `Bool` each; and the count
+  of `userInfo` after those reads. These are texts in the language of the process (N4): they
+  are recorded as texts, and beside them, apart from the texts, the facts that hold in any
+  language: whether the description equals that of the code `987654321` of the same domain
+  with the one number replaced, and whether the failure reason and the suggestion are `nil`.
+  An error that ends the process on one of these reads is handled by RULEBOOK R64, the code
+  being the input.
+  - (a) `NSCocoaErrorDomain`, every code to which [CEC] gives a name and [SFC] a number. [CEC]
+    lists the names and no numbers; [SFC] gives a number to 48 of the names that are not
+    deprecated, and these are the 48 inputs: `4`; `255` to `264`, each; `512`, `513`, `514`,
+    `516`, `517`, `518`; `640`, `642`; `768`, `769`; `1024`; `2048`; `3072`; `3328`; `3584` to
+    `3588`, each; `3840`, `3841`, `3842`, `3851`, `3852`; `4097`, `4099`, `4101`; `4353`,
+    `4354`, `4355`; `4608` to `4611`, each; `4864`, `4865`, `4866`. The 52 other names of
+    [CEC] that are not deprecated (those of Core Data, of services, of text documents, of
+    sharing, and of font download) have no number in a source this memo may use and are not
+    inputs.
+  - (b) `NSCocoaErrorDomain`, numbers to which [SFC] gives no name, next to those of (a): `0`,
+    `1`, `3`, `5`, `254`, `265`, `515`, `519`, `641`, `643`, `4098`, `4100`, `4867`, and `-1`.
+    Whether each answers as the code `987654321` does is the fact recorded.
+  - (c) `NSPOSIXErrorDomain`, every integer from `0` to `108`, and `-1`. [Errno] numbers the
+    errors from 1 to 107 and names 107 as the last; 0, 108, and -1 are the numbers on either
+    side of that range.
+  - (d) `NSMachErrorDomain`, every integer from `0` to `60`, and `255`, `256`, `-1`, and
+    `987654321`. [Kern] names the codes 0 to 56 and gives 256 as the bound of the codes of the
+    kernel; 57 to 60, 255, -1, and 987654321 are numbers it names no code for. One code of
+    another subsystem of Mach is not an input: [Kern] holds none.
 - P12. `underlyingErrors` (D11): with neither key (count); with only `NSUnderlyingErrorKey`;
   with only `NSMultipleUnderlyingErrorsKey` holding two errors; with both, where the single one
   has code 1 and the array holds codes 2 and 3: record the codes in the order returned, and
@@ -609,6 +655,24 @@ no provider set for it.
   `two words`). Record each `description`, whether it equals `debugDescription`, and for (a) to
   (d) which of the texts it contains and where the text between the first pair of quotation
   marks comes from (equal to `DEBUGTEXT`, `DESC`, `REASON.`, `DESC4`, or `(null)`).
+  The oracle's runs did not agree on a text that holds two entries (Observed, Q5), so the
+  order of the entries of `userInfo` in `description` is taken to differ from one process to
+  the next, and the item is observed as follows, in place of the whole texts of (b) and (e).
+  The whole `description` is recorded only of an error whose `userInfo` holds exactly one
+  entry: (a), (c), (d), and two more, (f) only `"a"` = `1` and (g) only `"b"` =
+  `"two words"`, which show how a number and a string with a space are written without any
+  order entering the record. Of an error with two entries, (b) and (e), no text is recorded
+  and nothing that the order decides: not the whole description, not the part after
+  `UserInfo=`, not which entry comes first, not a position of one entry in the text. What is
+  recorded of (e), each as a `Bool` or an `Int`: whether the text starts with the text of the
+  same error up to and including `UserInfo={` (the domain, the code, and `"(null)"`, as Q2
+  gives them), whether it ends with `}`, whether it contains `a=1`, whether it contains
+  `b=two words`, whether it contains the separator `, `, the count of characters of the text,
+  whether the text equals one of the two texts that differ only in the order of the two
+  entries (one `Bool` for "either of them", never which), and whether it equals
+  `debugDescription`. Of (b), in the same way: the facts the item already names (which values
+  it contains, what the first quoted part equals) and the count of characters. Every value of
+  such a record is the same whichever entry is written first.
 - Q4. Errors as hashed values: two equal errors by Q1 inserted into a `Set<NSError>` (count),
   and `AnyHashable` of each compared; the same for two that differ in code.
 
