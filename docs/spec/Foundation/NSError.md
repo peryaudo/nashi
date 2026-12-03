@@ -33,6 +33,20 @@ a text: that was taken from published source files under the APSL and is now lef
 goldens of those lists. The oracle answered them in cycle 54; the answers are under "Observed"
 (P11 (e) to (g)), and what they leave open is under "Not probed" (N16).
 
+The revision after the third sendback of the unit (ADR-0049) changes no statement of behavior
+either. (The revision above that this memo calls "of cycle 54" was written and run in the
+supervisor's cycle 53; this one is written in its cycle 54 and is called "the ADR-0049
+revision" wherever the memo names it.) It does two things. P11 gains the list (h): the lists
+(e) to (g) read a sample of each field of a Mach code (eighteen of the 4096 subsystems, 257 of
+the 16384 numbers), and what the sample left between its points had to be answered by a rule
+over the sample or by a trap; (h) reads each field whole where a whole field can be read, so
+that what is answered is a table of what was recorded. And Q5 goes back to recording the whole
+`description` of its error with two entries, as the oracle first recorded it, with the facts
+that no order decides in a record of their own: whether a text differs between runs is for the
+oracle's repeated runs to show, and this memo no longer infers it. The oracle has not answered
+(h) yet: until it has, N16 says how its goldens are to be read, and nothing under "Observed"
+speaks of them.
+
 The reference pages say little. For `NSError` they give: the initializer, that each localized
 member is the value of one key of `userInfo`, that `localizedDescription` falls back to a string
 made from the domain and the code, and when a user info value provider is called. For the three
@@ -648,6 +662,74 @@ no provider set for it.
     be divided among several records (by ranges of `s` for (g1) and (g2), by range for
     (g3)) so that each is made within the time a probe has; each record then holds the
     values above for its own codes.
+  The lists (e) to (g) read a sample of the subsystems and of the numbers, and N16 had to say
+  what a code between two points of the sample gives. The list (h) (the ADR-0049 revision)
+  reads each field whole wherever that is a number of codes a set of records can hold, so
+  that the answer for such a code is a recorded one. It is built on the same three fields
+  and claims nothing of what a code denotes. Its terms:
+  - *The rest* of a description. Let `P` and `S` be the parts of the `localizedDescription`
+    of the Mach code `987654321` before and after the one place where it holds `987654321`.
+    For a code `c` whose description starts with `P` followed by `String(c)`, the rest is
+    everything after that. A description that does not start so has no rest, and such a code
+    is recorded by itself in every list below (its code among the facts, its whole
+    description among the texts); none is expected.
+  - A code has *no text* when its rest is `S` (the form without a text of (e)); it has *the
+    unknown-code text* when its rest equals the rest of the Mach code `16383` (which (e)
+    recorded as a text that says the code is unknown); it has *the text of its pair* when its
+    rest equals the rest of the number `16383` of its own system and subsystem; otherwise it
+    has *a text of its own*. The four are told apart by comparing strings read in the same
+    process, so the facts hold in any language.
+  - *Runs.* Where a list records which codes, subsystems, or numbers have a property and
+    most of them may have it, they are recorded as runs: a flat array of integers, two per
+    run, the first and the last of each maximal stretch of consecutive values that have the
+    property, ascending. Where few are expected they are an ascending array, as in (g).
+  Every code of (h) is an `NSError` of `NSMachErrorDomain` with no `userInfo`, and of every
+  code `localizedDescription`, `localizedFailureReason`, and `localizedRecoverySuggestion`
+  are read. Every record of the facts of (h) holds, besides what its list names: the count
+  of the codes it read, and the codes whose failure reason or suggestion is not `nil`, as an
+  ascending array (none is expected). As for (g), the codes of one list may be divided among
+  as many records as the time of a probe requires (by system, by ranges of the subsystem, by
+  ranges of the number); a record then holds the values of its list for its own codes, and
+  the division is such that every code of the list is in exactly one record of the facts and
+  one of the texts.
+  - (h1) The subsystem field of the systems that have a text. A system `s` from `0` to `63`
+    is read when the code `s << 26` does not have no text (found by the probe as it runs;
+    (g1) shows eight). For each such system, every subsystem `b` from `0` to `4095`, with the
+    numbers `0`, `1`, `2`, `3`, and `16383`: 20480 codes a system. The facts, for each
+    system read: the class of every subsystem, as a flat array of three integers per maximal
+    stretch of consecutive subsystems of one class (first subsystem, last subsystem, class),
+    where the class of a subsystem is decided by the rest of its number `16383`: `0` for no
+    text, `1` for the unknown-code text, and `2`, `3`, and so on for each other rest, numbered
+    in the order in which the ascending subsystems of that system first show it; the count of
+    those other rests; and the subsystems in which one of the numbers `0` to `3` does not
+    have the text of its pair, as an ascending array. Also the systems read, as an ascending
+    array. The texts, for each system read: the other rests, in the order of their classes.
+  - (h2) The subsystem field of the systems that have no text: every system from `0` to `63`
+    that (h1) does not read, every subsystem from `0` to `4095`, with the numbers `0` and
+    `16383`: 8192 codes a system. The facts: the codes that do not have no text, as an
+    ascending array (none is expected from (g1)). The texts: the description of each such
+    code, under the code in decimal.
+  - (h3) The low numbers of every pair that can have texts of its own. The pairs are, of
+    every system of (h1): each subsystem of the class `1`, and each subsystem of the array
+    of (h1) in which a number from `0` to `3` does not have the text of its pair. For each
+    pair, every number from `0` to `255`. The facts: the pairs, each as the code of its
+    number `0`, ascending; the codes that have a text of their own, ascending; the codes that
+    have no text, ascending. The texts: under the code in decimal, the description of every
+    code that has a text of its own, and of no other.
+  - (h4) The rest of the number field. For every pair of (h3) whose subsystem is at most
+    `16` or is `4095`, and for every other pair of (h3) in which (h3) found a code with a
+    text of its own: every number from `256` to `16382`. The facts and the texts as in (h3),
+    except that the codes that have no text are recorded as runs.
+  - (h5) The codes just below zero: every integer from `-16384` to `-1`. In their low 32 bits
+    these are all the numbers of the system 63 and the subsystem 4095, a pair that (g1)
+    shows without a text and in which (g3) found 300 codes with one. The facts: the codes
+    that have a text of their own, ascending; the codes that have the unknown-code text, as
+    runs. The texts: under the code in decimal, the description of every code that has a
+    text of its own, and of no other.
+  With (h) every subsystem of every system is read at its number `0` and its number `16383`,
+  and, if the subsystems `0` and `1` of the system `0` are of the class `1` as (g2) lets one
+  expect, so is every code from `-16384` to `32767`. What (h) still does not read is under
+  N16.
 - P12. `underlyingErrors` (D11): with neither key (count); with only `NSUnderlyingErrorKey`;
   with only `NSMultipleUnderlyingErrorsKey` holding two errors; with both, where the single one
   has code 1 and the array holds codes 2 and 3: record the codes in the order returned, and
@@ -710,24 +792,34 @@ no provider set for it.
   `two words`). Record each `description`, whether it equals `debugDescription`, and for (a) to
   (d) which of the texts it contains and where the text between the first pair of quotation
   marks comes from (equal to `DEBUGTEXT`, `DESC`, `REASON.`, `DESC4`, or `(null)`).
-  The oracle's runs did not agree on a text that holds two entries (Observed, Q5), so the
-  order of the entries of `userInfo` in `description` is taken to differ from one process to
-  the next, and the item is observed as follows, in place of the whole texts of (b) and (e).
-  The whole `description` is recorded only of an error whose `userInfo` holds exactly one
-  entry: (a), (c), (d), and two more, (f) only `"a"` = `1` and (g) only `"b"` =
-  `"two words"`, which show how a number and a string with a space are written without any
-  order entering the record. Of an error with two entries, (b) and (e), no text is recorded
-  and nothing that the order decides: not the whole description, not the part after
-  `UserInfo=`, not which entry comes first, not a position of one entry in the text. What is
-  recorded of (e), each as a `Bool` or an `Int`: whether the text starts with the text of the
-  same error up to and including `UserInfo={` (the domain, the code, and `"(null)"`, as Q2
-  gives them), whether it ends with `}`, whether it contains `a=1`, whether it contains
-  `b=two words`, whether it contains the separator `, `, the count of characters of the text,
-  whether the text equals one of the two texts that differ only in the order of the two
-  entries (one `Bool` for "either of them", never which), and whether it equals
-  `debugDescription`. Of (b), in the same way: the facts the item already names (which values
-  it contains, what the first quoted part equals) and the count of characters. Every value of
-  such a record is the same whichever entry is written first.
+  How the two errors with two entries, (b) and (e), are recorded (the ADR-0049 revision,
+  which withdraws what the revision of cycle 53 said here: that the order of the entries is
+  taken to differ from one process to the next and that no text with two entries is
+  recorded). Whether a text is the same in every run is not for this memo to infer: the
+  oracle runs every probe several times and quarantines the one whose runs disagree
+  (PROMPT.md §7.2). So the whole text is recorded, and the facts that no order decides are
+  recorded apart from it, in a record that holds no whole text, so that they have a golden
+  whatever becomes of the text:
+  - of (e), the whole `description`, with the four facts first recorded beside it (contains
+    `a=1`, contains `two words`, contains `"two words"` in quotation marks, equals
+    `debugDescription`): this is the record of cycle 52, which the oracle's runs agreed on,
+    and it is kept as it was, inputs and keys;
+  - of (e), in a record of its own, each as a `Bool` or an `Int`: whether the text starts
+    with the text of the same error up to and including `UserInfo={` (the domain, the code,
+    and `"(null)"`, as Q2 gives them), whether it ends with `}`, whether it contains `a=1`,
+    whether it contains `b=two words`, whether it contains the separator `, `, the count of
+    characters of the text, whether the text equals one of the two texts that differ only in
+    the order of the two entries (one `Bool` for "either of them", never which), and whether
+    it equals `debugDescription`. Every value of this record is the same whichever entry is
+    written first; it holds no text, not the part after `UserInfo=`, not which entry comes
+    first, and no position of an entry;
+  - of (b), the whole text in the record of the whole texts of (a) to (d), as first written;
+    and in a record of its own the facts the item already names (which values the text
+    contains, what the first quoted part equals, whether it equals `debugDescription`) and
+    the count of characters.
+  The whole `description` of the errors with exactly one entry is recorded as well: (a),
+  (c), (d), and two more, (f) only `"a"` = `1` and (g) only `"b"` = `"two words"`, which show
+  how a number and a string with a space are written without any order entering the record.
 - Q4. Errors as hashed values: two equal errors by Q1 inserted into a `Set<NSError>` (count),
   and `AnyHashable` of each compared; the same for two that differ in code.
 
@@ -1226,11 +1318,13 @@ are those of the language the oracle's process ran in (N4).
   the error of (e) (`q5_description_several_entries`); for (b) it holds both values, quotes the
   debug description, and has 150 characters, which is the same form with no text in
   parentheses after the quoted one (`q5_description_debug_and_desc_facts`).
-  The order of the entries is not established: no golden records it any more.
-  `q5_description_text` records the whole text of four errors and is quarantined because
-  three runs of the oracle did not agree; the runs' values are not on record, and the only
-  part of its output that holds no fixed text is the order of the two entries of its second
-  error, so the order is taken to vary between processes (N18).
+  The order of the entries: the oracle's first record of (e) (cycle 52, three runs that
+  agreed) held the whole text with `a=1` before `b=two words`; the revision of cycle 53
+  replaced that record by one without the text, and the ADR-0049 revision asks for it again
+  as it was (Q5). The record of the whole texts of (a) to (d) is quarantined because three
+  runs of the oracle did not agree on it; the runs' values are not on record, so which of
+  its texts differed is not known, and this memo concludes nothing from it about the order
+  (N18).
 - Q3 (D21). `copy()` of a plain error is another object, an `NSError`, equal to the receiver,
   with the same domain, code, and keys.
 - Q4. Equal errors are one element of a `Set` and equal as `AnyHashable`; errors that differ in
@@ -1492,6 +1586,41 @@ R62).
       (g3) with a text are answered as recorded; unobserved for the codes not recorded.
     Settled further by the record of (g2) for a pair of a subsystem between 17 and 4094, and
     by numbers between 256 and 16382 of a pair with a text.
+    P11 (h) asks exactly that (the ADR-0049 revision), and once its goldens exist they
+    replace the five readings above wherever they speak of the same code. They are a table,
+    and are read as one: what is answered for a code that a golden of (h) covers is what
+    that golden holds for it, and no rule drawn from the eighteen subsystems of (g1) or
+    the 257 numbers of (g2) decides a code that (h) read. In particular the subsystems 17
+    to 4094 of each system answer by the class (h1) recorded for each of them, so the trap
+    on the subsystems 17 to 4094 of the system 56 ends, and nothing of it remains once
+    (h1) has a golden. Read so:
+    - a subsystem of the class `0` in (h1), or any subsystem of a system of (h2) with no
+      code recorded: no text, for its numbers `0` and `16383` as recorded and for the
+      numbers between unobserved, except the codes (h5), (g1), and (g3) recorded;
+    - a subsystem of a class from `2` on: the rest (h1) recorded for that class, for the
+      five numbers read as recorded, for the numbers `4` to `255` as (g2) recorded where it
+      read the pair, and for every other number unobserved;
+    - a pair of (h3) that (h4) read: every number as recorded;
+    - a pair of (h3) that (h4) did not read: the numbers `0` to `255` and `16383` as
+      recorded, the numbers between as the number `16383` of the pair, unobserved;
+    - a code from `-16384` to `-1`: as (h5) recorded;
+    - a code below `-16384` or past 32 bits: by its low 32 bits, unobserved except for the
+      codes of (e), where every recorded code below zero and past 32 bits agrees with that
+      reading once the codes of (h5) with a text are answered as recorded; if a code of
+      (h5) or (e) does not agree with it, a trap for the codes below `-16384` or past 32
+      bits that are not recorded.
+    If a golden of (h) contradicts one of (d), (e), or (g) for the same code, neither is
+    answered by choice: that is a finding for the probe author and the oracle (PROMPT.md
+    §7.2), not something the implementation settles.
+    What (h) leaves unread, and what would settle it: the numbers `1` to `16382` of the
+    subsystems of a class other than `1` beyond the numbers (g) and (h1) read (settled by
+    the record of (h4) for such a pair); the numbers `256` to `16382` of a pair of (h3) that
+    (h4) did not read (settled by (h4) for it); the numbers `1` to `16382` of the
+    subsystems of the systems of (h2) other than the pair of (h5) (settled by the record of
+    (h5) for another such pair, taken as the 16384 codes of its system and subsystem); and
+    the codes below `-16384` and past 32 bits beyond those of (e) (settled by the lists of
+    (h) with `1 << 32` added to each code, and with each code of the systems 32 to 63
+    written as the negative number of the same low 32 bits).
   - OSStatus: no text for any code, as recorded for -50 and 987654321.
   Whether `userInfoValueProvider(forDomain:)` is `nil` for the four system domains is
   unobserved too (N3); the implementation answers `nil`.
@@ -1506,13 +1635,19 @@ R62).
   as its address and its own description in braces, and from the fourth level the user info is
   named by its address and not displayed. Also from that source and unobserved: where both
   `"NSDescription"` and `NSDebugDescriptionErrorKey` are there, the first is the quoted text
-  and the second follows in parentheses. Of the implementation's own choosing: the entries of
-  `userInfo` are written in the order of their keys. No source states an order and the oracle
-  shows none (Observed, Q5): since cycle 53 no golden of a public probe outside the
-  quarantine holds a text with two entries, so either order matches them. A value that is neither a string nor a number is written as its Swift description
-  (an array as `["a", "b"]`). Settled by the inputs of Q5 with both `NSDebugDescriptionErrorKey` and
-  `"NSDescription"`, with an underlying error four levels deep, with five or more keys, and
-  with an array and a nested dictionary as values, each recorded with the address replaced.
+  and the second follows in parentheses. The order of the entries of `userInfo`: no source
+  states one. The one whole text with two entries that the oracle's runs agreed on (Observed,
+  Q5) has the key `a` before the key `b`, which is the order of the keys and also the order
+  in which the literal names them, so it does not tell those two apart, nor either from an
+  order that the storage of the dictionary decides. Of the implementation's own choosing,
+  and matching that text: the entries are written in the order of their keys. A value that
+  is neither a string nor a number is written as its Swift description (an array as
+  `["a", "b"]`). Settled by the inputs of Q5 with both `NSDebugDescriptionErrorKey` and
+  `"NSDescription"`, with an underlying error four levels deep, with an array and a nested
+  dictionary as values, each recorded with the address replaced; and, for the order, by
+  errors of two, three, and five or more entries whose keys are named in the literal in an
+  order that is not that of the keys, each whole text in a record of its own, so that a text
+  the oracle's runs disagree on is quarantined alone.
 - N19. Equality of `userInfo` beyond Q1 and X6: the implementation compares arrays and
   dictionaries by their elements, hashable values by `==`, and any other two objects by
   `isEqual(_:)`. Unobserved: values of different types that are equal as numbers (`1` and
