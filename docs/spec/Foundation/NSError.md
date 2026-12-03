@@ -25,13 +25,6 @@ Q5 says how `description` is recorded for a `userInfo` of several entries so tha
 does not depend on their order (N18). The oracle answered both in cycle 53; the answers are
 under "Observed" (P11, Q5), and what they still leave open is under "Not probed" (N16, N18).
 
-The revision of cycle 54 follows the second sendback of the unit (ADR-0048) and changes no
-statement of behavior. P11 gains the lists (e) to (g): the Mach and POSIX codes that N16 named
-as settling its items and that nothing had read, and for the Mach domain the codes that show,
-field by field, which of them have a text. N16 no longer says which Mach systems and ranges have
-a text: that was taken from published source files under the APSL and is now left to the
-goldens of those lists. Until the oracle has answered them, "Observed" says so.
-
 The reference pages say little. For `NSError` they give: the initializer, that each localized
 member is the value of one key of `userInfo`, that `localizedDescription` falls back to a string
 made from the domain and the code, and when a user info value provider is called. For the three
@@ -88,9 +81,7 @@ of each symbol is in `api-docs/Foundation.json` under `url`.
 [CEC] is a reference page; [SFC], [Errno], [Kern], [CFErr], and [MErr] are Apple's official
 open-source repositories and are used for numbers and for the order of a lookup only: which
 numbers are codes and how a code is read. No text of an error comes from them; the texts have
-no source but the oracle (P11, N16). Of [MErr] only the three fields of a Mach code are used,
-to build the inputs of P11 (e) and (g); which systems, subsystems, and numbers have a text is
-not taken from it (ADR-0048) but from the goldens of those inputs.
+no source but the oracle (P11, N16).
 
 [SE112], [Ovl], [Std], and [RT] are Apple's official open-source repositories (PROMPT.md §2.1
 item 4). [SE112] describes a design, partly as code "for exposition". [Ovl] is the last published
@@ -603,50 +594,8 @@ no provider set for it.
     side of that range.
   - (d) `NSMachErrorDomain`, every integer from `0` to `60`, and `255`, `256`, `-1`, and
     `987654321`. [Kern] names the codes 0 to 56 and gives 256 as the bound of the codes of the
-    kernel; 57 to 60, 255, -1, and 987654321 are numbers it names no code for. Codes of the
-    other subsystems are the inputs of (e) and (g).
-  The lists (a) to (d) left the items of N16 open, so the item also has the lists (e) to (g)
-  (cycle 54). They are recorded as (a) to (d) are, the texts apart from the facts, with what
-  each list adds. The numbers are written here as Swift expressions of type `Int` and are
-  the codes as given to `init(domain:code:userInfo:)`; a key holds the code in decimal as
-  `String(code)` gives it. This memo does not claim what any of these numbers denotes: [MErr]
-  says only that a Mach code is read as three fields, the system (6 bits from bit 26), the
-  subsystem (12 bits from bit 14), and the number (the low 14 bits), and the lists are built
-  on those fields so that the goldens show which of them have a text. "The form without a
-  text" below is the `localizedDescription` of the code `987654321` of the same domain with
-  each `987654321` replaced by the code in decimal.
-  - (e) `NSMachErrorDomain`, single codes: `1000`, `-100`, `-400`, `1 << 14`, `16383`,
-    `(1 << 26) - 1`, `1 << 26`, `5 << 26`, `1650`, `27650`, `(1 << 32) + 5`, and
-    `(1 << 32) + 61`. Besides the record of (a) to (d), the facts: whether the description is
-    the form without a text; and for the two codes past 32 bits whether the description
-    contains the whole code in decimal and whether, with the whole code replaced by the low
-    word (`5`, `61`), it equals the description of that low word.
-  - (f) `NSPOSIXErrorDomain`, codes outside 32 bits and at their edge: `(1 << 32) + 13`,
-    `(1 << 32) + 108`, `1 << 32`, `(1 << 31) - 1`, `1 << 31`, `Int.max`, and `Int.min`.
-    Besides the record of (a) to (d), the facts: whether the description contains the whole
-    code in decimal; whether the failure reason is `nil`; and for `(1 << 32) + 13` whether
-    its failure reason equals that of the code `13`, for `(1 << 32) + 108` and `1 << 32`
-    whether the description, with the whole code replaced by the low word (`108`, `0`),
-    equals the description of that low word.
-  - (g) `NSMachErrorDomain`, the fields one by one, to find which have a text. The code of
-    the system `s`, the subsystem `b`, and the number `n` is `(s << 26) | (b << 14) | n`.
-    - (g1) For every `s` from `0` to `63`, every `b` of `0` to `16` and `4095`, and every
-      `n` from `0` to `3`: 4608 codes.
-    - (g2) For every pair of `s` and `b` of (g1) in which at least one of the four codes has
-      a description that is not the form without a text (found by the probe as it runs):
-      every `n` from `4` to `255`, and `16383`.
-    - (g3) Every integer from `-400` to `-99`, from `999` to `1100`, from `1599` to `1700`,
-      and from `27599` to `27700`: 608 codes.
-    Recorded for (g1) to (g3), since most of these codes are expected to have no text. The
-    texts: under the code in decimal, the `localizedDescription` of every code whose
-    description is not the form without a text, and of no other. The facts: the codes whose
-    description is not the form without a text, as an array of integers in ascending order;
-    the count of the codes read; and the codes whose `localizedFailureReason` or
-    `localizedRecoverySuggestion` is not `nil`, as such an array. For (g2) also the pairs
-    found, each as the code of its `n` = 0, in ascending order. The codes of one list may
-    be divided among several records (by ranges of `s` for (g1) and (g2), by range for
-    (g3)) so that each is made within the time a probe has; each record then holds the
-    values above for its own codes.
+    kernel; 57 to 60, 255, -1, and 987654321 are numbers it names no code for. One code of
+    another subsystem of Mach is not an input: [Kern] holds none.
 - P12. `underlyingErrors` (D11): with neither key (count); with only `NSUnderlyingErrorKey`;
   with only `NSMultipleUnderlyingErrorsKey` holding two errors; with both, where the single one
   has code 1 and the array holds codes 2 and 3: record the codes in the order returned, and
@@ -1125,14 +1074,9 @@ are those of the language the oracle's process ran in (N4).
     the default after the code and ` - `; 57 to 60, 255, and 256 have one text in its place
     that says the code is unknown and names no subsystem; -1 and 987654321 have the default
     description with nothing after the code. No code has a failure reason or a suggestion
-    (`p11_mach_codes_text`). By the fields of [MErr], 0 to 256 are numbers of the system 0
-    and the subsystem 0, and -1 and 987654321 have the systems 63 and 14 in their low 32
-    bits. So three forms are on record: a text of the code's own, one text for a number
-    that is unknown where others are known, and the form without a text. Which systems
-    and subsystems give which form is not concluded from these goldens and is taken from no
-    source (ADR-0048): it is what P11 (g) asks.
-  - (e) to (g) (cycle 54): not answered yet. The oracle's answers are entered here by the
-    unit that implements them (RULEBOOK R63).
+    (`p11_mach_codes_text`). Read with [MErr]: 57 to 256 are numbers of the kernel's first
+    subsystem past its last code, and -1 and 987654321 lie in the systems 63 and 14, which
+    have no table of texts and so no text at all.
   What a code outside these lists gives is under "Not probed" (N16).
 - P12. `underlyingErrors` is empty with neither key and with an empty array; with both keys it
   is the single error first and then the array in its order, the stored objects themselves. A
@@ -1394,12 +1338,9 @@ R62).
   its digits, any other value by its Swift description). Settled by the inputs of P16 with an
   array and with a provider.
 - N16. The system domains beyond the codes of P11. Every text Nashi holds is one the oracle
-  recorded, and which codes have a text is read from the goldens of P11 and from no other
-  source (ADR-0048). A code that a public golden answers is answered as recorded and never
-  traps. For a code that no golden answers, each domain below says what is answered and from
-  which recorded codes that is taken; where the goldens around such a code do not agree with
-  each other, the member is unimplemented for it and traps, naming the member that was read
-  (RULEBOOK R8).
+  recorded. Where a source says that a code has a text and Nashi does not hold it, the member
+  is unimplemented and traps; where no source and no golden gives a number a text, it
+  answers as the unknown number of its domain was recorded to.
   - Cocoa. The 43 codes of P11 (a) with a text answer as recorded. Every other number gets
     the default description and `nil`, as recorded for 987654321, for the 14 numbers of (b),
     and for 3584 to 3588. The 52 names of [CEC] without a number in a source this memo may
@@ -1408,33 +1349,24 @@ R62).
     of a code is answered `nil`, unobserved: settled by `description` of an error of (a).
   - POSIX. The numbers 0 to 107 answer as recorded, and every other number as 108, -1, and
     987654321 were recorded to: the text that names the number, and no failure reason. By
-    [CFErr] the code reaches the C library as an `int`, which would make a code outside 32
-    bits be read by its low 32 bits (the text names that number, the default description
-    around it the whole code). That is a published source of another platform's library and
-    not an observation: P11 (f) asks it, and until its goldens exist a code outside 32 bits
-    is unobserved. Once they exist the codes of (f) answer as recorded, and every other code
-    outside 32 bits as the rule that fits all seven of them says; if no one rule of the low
-    word fits them, the member traps for the codes outside 32 bits that (f) does not name.
-  - Mach. [MErr] gives the three fields of a code (P11). That the fields are taken from the
-    low 32 bits is [CFErr]'s and is asked by P11 (e) with the two codes past 32 bits. Which
-    systems, subsystems, numbers, and ranges have a text was stated here in cycle 53 from
-    the files of [MErr] that hold the tables; those statements are withdrawn (ADR-0048), and
-    nothing of them may decide what the implementation answers. What decides is the goldens
-    of P11 (d), (e), and (g), read as follows once they exist:
-    - a code of (d), (e), or (g): as recorded;
-    - a pair of system and subsystem that (g1) shows without a text in all four numbers: the
-      form without a text for every number of the pair, unobserved beyond those four;
-    - a pair that (g1) shows with a text: the numbers 0 to 255 and 16383 as (g2) recorded,
-      and the numbers between as 16383 was recorded with the number replaced, unobserved,
-      except where (g3) or (e) recorded one of them;
-    - the subsystems 17 to 4094 of a system: as its subsystems 16 and 4095 were recorded,
-      where those two give the same form, unobserved; where they differ, a trap;
-    - a negative code or one past 32 bits: by its low 32 bits where the two codes of (e)
-      past 32 bits and the codes of (g3) below zero agree with that reading, and a trap for
-      the codes not recorded where they do not.
-    Until those goldens exist every Mach code outside (d) is unobserved. Settled further by
-    the record of (g2) for a pair of a subsystem between 17 and 4094, and by numbers between
-    256 and 16382 of a pair with a text.
+    [CFErr] the code reaches the C library as an `int`, so a code outside 32 bits is read by
+    its low 32 bits (the text names that number, the default description around it the whole
+    code). Unobserved: a code outside 32 bits. Settled by the inputs of P11 with `1 << 32`
+    added to 13 and to 108.
+  - Mach. By [MErr] a code is a system (the 6 bits from bit 26), a subsystem (the 12 bits
+    from bit 14), and a number (the low 14 bits), read from the low 32 bits of the code
+    ([CFErr]), and the text is looked up in that order; the systems 0 to 4, 7, 55, and 56
+    have a table of texts and the others none; and the numbers -399 to -100, 1000 to 1099,
+    1600 to 1699, and 27600 to 27699 are read as codes of IPC and of three servers. Nashi
+    answers: for a system without a table, no text, as recorded for -1 and 987654321; for
+    the system 0 and the subsystem 0, the recorded text of 0 to 56 and the recorded "unknown"
+    text for every greater number; and for everything else (another subsystem of the system
+    0, another system with a table, and the four ranges) it traps, because those have texts
+    and no golden holds one. Apple publishes them under the APSL, which keeps them out of
+    this library's files (PROMPT_AMENDMENTS item 28 (e)). Unobserved: every code outside the
+    list of (d); that the simulator's tables are those of [MErr], which is one release of
+    the source; a code outside 32 bits. Settled by the inputs of P11 with `1 << 14`,
+    `(1 << 26) - 1`, `1 << 26`, `5 << 26`, -100, -400, 1000, 16383, and `(1 << 32) + 5`.
   - OSStatus: no text for any code, as recorded for -50 and 987654321.
   Whether `userInfoValueProvider(forDomain:)` is `nil` for the four system domains is
   unobserved too (N3); the implementation answers `nil`.
