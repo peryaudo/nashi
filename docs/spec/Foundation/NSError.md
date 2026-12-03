@@ -1114,8 +1114,8 @@ are those of the language the oracle's process ran in (N4).
   beside `NSLocalizedDescriptionKey` (the localized description is then not the quoted text);
   the failure reason alone; the value of `"NSDescription"` alone. Which of
   `NSDebugDescriptionErrorKey` and `"NSDescription"` is quoted when both are there is not
-  recorded (N18). An entry is written as `<key>=<value>`, entries are joined by a comma and a
-  space, a number is written by its digits and a string without quotation marks
+  recorded (N18). An entry is written as `<key>=<value>`, a number by its digits and a
+  string without quotation marks
   (`q5_description_one_entry_text`, cycle 53, whose golden holds the whole text of five
   errors with one entry each: `UserInfo={a=1}`, `UserInfo={b=two words}`, and the three keys
   above, each quoted and written again among the entries).
@@ -1550,7 +1550,7 @@ were removed (see "Ended the process"). Each item has public probes with the inp
 - Q5: `q5_description_text` ((a) to (d)), `q5_description_facts` ((a) to (d): equality with
   `debugDescription`, which of the values the text contains, whether it has a quoted part, and
   which value the first quoted part equals, `null` standing for `(null)`), and
-  `q5_description_several_entries` ((e), the text beside the facts).
+  `q5_description_several_entries` ((e), facts only since cycle 53, as listed below).
 - R14: one probe per key, recording whether `description` contains the answer, the keys asked
   in order, and the sorted keys of `userInfo`: `r14_provider_debug_description`,
   `r14_provider_nsdescription`, `r14_provider_localized_description`,
