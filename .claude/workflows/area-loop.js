@@ -1,7 +1,7 @@
 export const meta = {
   name: 'area-loop',
   description: 'Spec, probes, oracle, implement, adversarial review, fix, judge per API area (PROMPT.md 7.6)',
-  whenToUse: 'For BACKLOG items of kind area. args: {milestone, shardDir, items: [{id, module, critical, reviewers, sampled, baseline}]} from tools/next-work. A result that reached the fixer carries outOfScope: the must-fix findings whose file lies outside the unit, reported and left unfixed (queue each as its own item). In an implementing area (baseline not true) the must-fix findings of the review whose file is a probe, a golden, or the spec memo go to the probe author and never only to the fixer, who may not edit probes, and so does every outOfScope point of the fixer whose file is a probe or a probe directory: the probe author answers them, the changed probes go to the oracle again, the implementer runs once more on the new goldens, told nothing but that probes of the area changed, and the fixer judges again, at most twice in one run (every result from then on carries probeReturns, and probeDeclined with what the probe author declined). An item with baseline true is a baseline area (its module has no target in Package.swift, PROMPT_AMENDMENTS item 24): no implementer runs, the reviewer reads the spec memo and the probes, findings in probes go to the probe author and the changed probes to the oracle again, the oracle also writes again every golden with a must-fix finding (a must-fix finding in a golden that is not the golden of one probe of the area is a sendback), right after the oracle stage and before the review a helper runs the comparator on the area with its holdout and, when the two pass rates are more than 10 points apart, the probe author draws the holdout again as a sample of the behaviors the public set observes, told only that it is not one, and the changed probes go to the oracle again, at most twice in one run (every result from then on carries holdoutRedraws), the unit is merged through the baseline gate, and a result that reached the merge carries failingPublicProbes, the ids of the public probes that are FAIL or TRAP on Linux (list them in docs/known-gaps.md and queue them under the milestone that gives the module its target). Result statuses: merged; sendback (judged and failed, counts as a failure, and reverted: when the result has reverted false, harness/item revert is not known to have succeeded, the commits of the unit may still be in the shard, and the item must not run again until what revertProblem says has been done there); lost (an agent gave no usable answer, harness/oracle-request ended without an answer of the run job, or the implementer committed nothing and the unit holds no commit of an earlier stage or run for the reviewers to read: not judged, the item stays queued, while an implementer with nothing to commit in a unit that holds the memo, the probes, or the goldens does not end the run, which goes on to the review and to the gate); waiting-for-oracle (harness/oracle-request exited with status 6, the Mac cannot be reached: the item stays queued, and so does its job); holdout-gap (a baseline area only, ADR-0043: the comparator, run on the area with its holdout right after the oracle stage, still put the public and holdout pass rates more than 10 points apart after the probe author had drawn the holdout again as often as one run allows, or the author changed no probe when asked to, so the baseline gate would refuse the unit as it stands and no reviewer was launched. Not judged, not a failure, and nothing is recorded: the commits of the unit stay in the shard, the result carries holdoutRedraws, and the item runs again only as harness/CYCLE.md step 7 says, each run measuring again and drawing again within the same bound); judge-failing (an implementing area only, ADR-0049: the fixer relayed that its own make conform HOLDOUT=1 of the area did not exit with status 0, after the probe author had been given the findings in probes and the requests of the fixer for probes as often as one run allows or there were none to give, so harness/merge-request could only send the unit back and was not run. Not judged, not a failure, and nothing is recorded: the commits of the unit stay in the shard and are not reverted, the result carries judgeExitStatus, probeReturns, findings, and outOfScope, and the item runs again only as harness/CYCLE.md step 7 says for a unit that was not submitted, each run continuing from those commits, and the implementer is told nothing of the result but the name of the area); oracle-refused (harness/oracle-request exited with status 2, 3, or 4, an answer of the run job that asking again does not change by itself: the request or the worktree cannot be used and the probe author did not repair it, ORACLE_ENV.json and the Mac disagree, or the run itself failed. Not judged, not a failure, and nothing is recorded: the commits of the unit stay in the shard, the result carries exitStatus and a reason that says what clears it, and the item must not run again until that has been done); refused (harness/merge-request refused the unit without judging it: its commits stay in the shard, it is not a failure and never recorded as merged, and running the workflow again does not clear it: follow harness/CYCLE.md step 7).',
+  whenToUse: 'For BACKLOG items of kind area. args: {milestone, shardDir, items: [{id, module, critical, reviewers, sampled, baseline}]} from tools/next-work. A result that reached the fixer carries outOfScope: the must-fix findings whose file lies outside the unit, reported and left unfixed (queue each as its own item). In an implementing area (baseline not true) the must-fix findings of the review whose file is a probe or a golden of the area go to the probe author and never only to the fixer, who may not edit probes, with the must-fix findings in the spec memo beside them, and so does every outOfScope point of the fixer whose file is a probe, a probe directory, or the golden of a probe of the area: the probe author answers them, the changed probes go to the oracle again, which also writes again every golden so named, the implementer runs once more on the new goldens, told nothing but that probes of the area changed, the reviewer reads the unit again, because nobody has reviewed what was committed since the review, and its findings go the same ways, and the fixer judges again, at most twice in one run (every result from then on carries probeReturns, and probeDeclined with what the probe author declined). A point for the probe author that is still open when one run has handed the unit back twice is listed in outOfScope and the gate judges the unit, and a point of the fixer in a probe or a golden that is not of the area is listed there and goes to no probe author. An item with baseline true is a baseline area (its module has no target in Package.swift, PROMPT_AMENDMENTS item 24): no implementer runs, the reviewer reads the spec memo and the probes, findings in probes go to the probe author and the changed probes to the oracle again, the oracle also writes again every golden with a must-fix finding (a must-fix finding in a golden that is not the golden of one probe of the area is a sendback), right after the oracle stage and before the review a helper runs the comparator on the area with its holdout and, when the two pass rates are more than 10 points apart, the probe author draws the holdout again as a sample of the behaviors the public set observes, told only that it is not one, and the changed probes go to the oracle again, at most twice in one run (every result from then on carries holdoutRedraws), the unit is merged through the baseline gate, and a result that reached the merge carries failingPublicProbes, the ids of the public probes that are FAIL or TRAP on Linux (list them in docs/known-gaps.md and queue them under the milestone that gives the module its target). Result statuses: merged; sendback (judged and failed, counts as a failure, and reverted: when the result has reverted false, harness/item revert is not known to have succeeded, the commits of the unit may still be in the shard, and the item must not run again until what revertProblem says has been done there); lost (an agent gave no usable answer, harness/oracle-request ended without an answer of the run job, or the implementer committed nothing and the unit holds no commit of an earlier stage or run for the reviewers to read: not judged, the item stays queued, while an implementer with nothing to commit in a unit that holds the memo, the probes, or the goldens does not end the run, which goes on to the review and to the gate); waiting-for-oracle (harness/oracle-request exited with status 6, the Mac cannot be reached: the item stays queued, and so does its job); holdout-gap (a baseline area only, ADR-0043: the comparator, run on the area with its holdout right after the oracle stage, still put the public and holdout pass rates more than 10 points apart after the probe author had drawn the holdout again as often as one run allows, or the author changed no probe when asked to, so the baseline gate would refuse the unit as it stands and no reviewer was launched. Not judged, not a failure, and nothing is recorded: the commits of the unit stay in the shard, the result carries holdoutRedraws, and the item runs again only as harness/CYCLE.md step 7 says, each run measuring again and drawing again within the same bound); judge-failing (an implementing area only, ADR-0049: the fixer relayed that the comparator, run on the area with its holdout as make conform HOLDOUT=1 runs it and after the last commit of the fixer, judged the area and exited with status 1, after the probe author had been given the findings in probes and the requests of the fixer for probes as often as one run allows or there were none to give, so harness/merge-request could only send the unit back and was not run. Not judged, not a failure, and nothing is recorded with tools/next-work: the commits of the unit stay in the shard and are not reverted, the result carries judgeExitStatus, probeReturns, findings, and outOfScope, and harness/merge-request is not run for the unit by hand. The item is launched again in a later cycle, each run continuing from those commits, and the implementer is told nothing of the result but the name of the area. Bound: two such results in a row for one item are not followed by a third run, the item goes to docs/stuck/<id>.md with a note in NOTES_FOR_HUMAN.md and is decided by PROMPT.md §3 with an ADR, and when that decision gives the unit up harness/item revert <id> is run in the shard before anything else is queued on its paths. A judge relayed with any status other than 0 or 1, or with none, did not judge the area, which is lost at the stage fix and not this status); oracle-refused (harness/oracle-request exited with status 2, 3, or 4, an answer of the run job that asking again does not change by itself: the request or the worktree cannot be used and the probe author did not repair it, ORACLE_ENV.json and the Mac disagree, or the run itself failed. Not judged, not a failure, and nothing is recorded: the commits of the unit stay in the shard, the result carries exitStatus and a reason that says what clears it, and the item must not run again until that has been done); refused (harness/merge-request refused the unit without judging it: its commits stay in the shard, it is not a failure and never recorded as merged, and running the workflow again does not clear it: follow harness/CYCLE.md step 7).',
   phases: [{ title: 'Spec and probes' }, { title: 'Oracle' }, { title: 'Implement' }, { title: 'Review' }, { title: 'Fix' }, { title: 'Judge' }],
 }
 
@@ -234,22 +234,25 @@ async function nothingToReview(unit, done, before, earlierWork, critical) {
 }
 
 // Adversarial review of the unit's own commits (headcount per PROMPT.md 4.4.2) and adjudication when
-// two reviewers disagree. Returns {findings, reviews}, or null when an agent was lost.
-async function reviewUnit(unit, what, reviewerCount) {
+// two reviewers disagree. Returns {findings, reviews}, or null when an agent was lost. round is 0 for
+// the review of a run and counts the reviews after it, which read what was committed since.
+async function reviewUnit(unit, what, reviewerCount, round = 0) {
   const diff = `cd ${args.shardDir} && harness/item diff ${unit}`
   const reviewers = reviewerCount === 2 ? [1, 2] : [1]
+  const again = round > 0 ? `-again${round}` : ''
+  const since = round > 0 ? ' This unit was reviewed before in this run. Since then the probe author changed or added probes of the area in answer to that review or to the fixer, the oracle wrote their goldens, and the implementer ran once more, and nobody has reviewed those commits. Review the whole diff as it is now, and above all what is new in it: an implementation that answers the probes by a table of their inputs or a branch on them is a must-fix finding (§2.3 item 1), and so is a probe changed so that the implementation passes it and not so that it observes iOS (§2.3 item 3).' : ''
   const reviews = (await parallel(reviewers.map(n => () =>
     agent(
       `${read('PROMPT.md §2.3 and §4.4')}
-Review the change for ${what}. Obtain the diff with: ${diff}. Read only the diff and the files it touches. Assume this change is wrong, and enumerate bugs and §2.3 violations; a changed probe or golden, or a weakened check, is a must-fix finding. Name in every finding the file it is in, and for a probe that is missing the directory it belongs in (conformance/probes/<Module>/<Area>/). Do not fix anything.`,
-      { label: `review${n} ${unit}`, phase: 'Review', schema: FINDINGS, ...ROLES.reviewer })))).map(r => (r ? r.findings : null))
+Review the change for ${what}.${since} Obtain the diff with: ${diff}. Read only the diff and the files it touches. Assume this change is wrong, and enumerate bugs and §2.3 violations; a changed probe or golden, or a weakened check, is a must-fix finding. Name in every finding the file it is in, and for a probe that is missing the directory it belongs in (conformance/probes/<Module>/<Area>/). Do not fix anything.`,
+      { label: `review${n}${again} ${unit}`, phase: 'Review', schema: FINDINGS, ...ROLES.reviewer })))).map(r => (r ? r.findings : null))
   if (reviews.length !== reviewers.length || reviews.some(r => r === null)) return null
   let findings = reviews.flat()
   if (reviews.length === 2 && reviews[0].some(f => f.mustFix) !== reviews[1].some(f => f.mustFix)) {
     const ruling = await agent(
       `${read('PROMPT.md §2.3 and §4.4')}
 Two reviewers disagree about the change for ${what} (diff: ${diff}). Reviewer 1: ${JSON.stringify(reviews[0])}. Reviewer 2: ${JSON.stringify(reviews[1])}. Decide for each must-fix finding whether it is a real defect, and return all findings with mustFix set to your ruling.`,
-      { label: `adjudicate ${unit}`, phase: 'Review', schema: FINDINGS, ...ROLES.adjudicator })
+      { label: `adjudicate${again} ${unit}`, phase: 'Review', schema: FINDINGS, ...ROLES.adjudicator })
     if (!ruling) return null
     findings = ruling.findings
   }
@@ -907,33 +910,66 @@ Apply the review findings for the baseline API area ${area} (${memo}): ${JSON.st
 // answer was left standing, the fixer's own judge failed, and the unit was submitted all the same
 // and sent back (Foundation/NSError, three times). The must-fix findings in probes, goldens, and the
 // memo, and the fixer's requests for probes, go to the probe author, the changed probes go to the
-// oracle, the implementer runs once more on the new goldens, and the fixer judges again.
+// oracle, the implementer runs once more on the new goldens, the reviewer reads the unit again
+// (PROMPT.md 4.4: what was committed after a review has had no reviewer), and the fixer judges again.
 // How often one run hands the unit back to the probe author.
 const PROBE_RETURNS = 2
 const inMemo = finding => typeof finding.file === 'string' && /(^|\/)docs\/spec\//.test(finding.file)
+// Whether a finding, or a point of the fixer, is in what the probe author of the area answers for: a
+// probe or a probe directory of the area, of either set, or the golden of one probe of the area. A
+// point in a probe or a golden of another area is not this author's and not this oracle request's.
+function ofArea(point, area) {
+  if (point === null || typeof point !== 'object' || !inProbes(point)) return false
+  if (inGoldens(point)) return goldenProbe(point, area).id !== undefined
+  return `${point.file.replace(/^(.*\/)?conformance\/(probes|holdout)\//, '')}/`.startsWith(`${area}/`)
+}
+// What one return gives the probe author: {source, asked, rewrite, owed}, or null when there is
+// nothing for it. asked is what it is given, rewrite the probes whose goldens the oracle writes
+// again whatever the author answers (a must-fix finding in a golden has that one remedy, which no
+// agent may decline: PROMPT.md 2.3 item 3), and owed how many of asked it has to account for.
+// Of a review: the findings in the probes and goldens of the area when one of them is must-fix, and
+// the must-fix findings in the memo beside them, each of which is owed an answer like a probe's.
+function reviewPoints(found, area) {
+  const mine = found.filter(f => ofArea(f, area))
+  const must = mine.filter(f => f.mustFix === true)
+  if (must.length === 0) return null
+  const memos = found.filter(f => f.mustFix === true && inMemo(f))
+  const suspect = must.filter(inGoldens)
+  return { source: 'review', asked: mine.concat(memos), rewrite: [...new Set(suspect.map(f => goldenProbe(f, area).id))], owed: must.length - suspect.length + memos.length }
+}
+// Of the fixer: its points outside the unit that are in the probes or goldens of the area.
+function requestPoints(points, area) {
+  const mine = points.filter(p => ofArea(p, area))
+  if (mine.length === 0) return null
+  const suspect = mine.filter(inGoldens)
+  return { source: 'fixer', asked: mine, rewrite: [...new Set(suspect.map(p => goldenProbe(p, area).id))], owed: mine.length - suspect.length }
+}
 // What the fixer of an implementing area reports: the verdict, and the exit status of its judge.
 const AREA_VERDICT = {
   type: 'object',
   properties: {
     ...VERDICT.properties,
-    judgeExitStatus: { type: 'integer', description: 'the number after "exit=" on the last line the last run of the make conform command of this prompt printed; -1 when there is no such line' },
+    judgeExitStatus: { type: 'integer', description: 'the number after "exit=" on the last line the last run of the judge of this prompt printed; -1 when there is no such line' },
   },
   required: [...VERDICT.required, 'judgeExitStatus'],
 }
-const fixerJudge = area => `make conform HOLDOUT=1 FILTER=${area}; echo "exit=$?"`
+// The command `make conform HOLDOUT=1 FILTER=<area>` runs (PROMPT.md 7.4), without make around it:
+// make exits with 2 for every recipe that failed, which would hide whether the comparator judged
+// (status 0 or 1, judgedExit) or the run itself failed (2 or 3).
+const fixerJudge = area => `tools/conform --filter ${area} --holdout; echo "exit=$?"`
 
 // One return to the probe author: {changed}, whether a probe was changed and sent to the oracle, with
-// what the author declined, or {stop} with the result that ends the unit. asked is the findings of
-// the review or the requests of the fixer, rewrite the probes whose goldens the oracle writes again
-// whatever the author answers, and owed how many of asked the author has to account for.
-async function probeReturn(area, memo, base, critical, n, source, asked, rewrite, owed) {
+// what the author declined, or {stop} with the result that ends the unit. points is what
+// reviewPoints or requestPoints made of the findings of a review or the requests of the fixer.
+async function probeReturn(area, memo, base, critical, n, points) {
+  const { asked, rewrite, owed } = points
   const lost = reason => ({ stop: { ...base, status: 'lost', stage: 'probe-return', ...reason } })
-  const from = source === 'review'
-    ? `The review of the API area ${area} (${memo}) found these in its probes, its goldens, and its spec memo: ${JSON.stringify(asked)}.`
-    : `The fixer of the API area ${area} (${memo}), who may not edit probes, could not answer these without a change to the probes: ${JSON.stringify(asked)}.`
+  const from = points.source === 'review'
+    ? `The review of the API area ${area} (${memo}) found these in its probes, its goldens, and its spec memo: ${JSON.stringify(asked)}. Every one of them with mustFix true is owed an answer, a finding in the memo like one in a probe.`
+    : `The fixer of the API area ${area} (${memo}), who may not edit probes, could not answer these without a change to the probes: ${JSON.stringify(asked)}. Every one of them is owed an answer.`
   const repaired = await agent(
     `${read('PROMPT.md §2.3, §7.1, §7.2, §7.4, and §7.5–7.6')}${where(area)}
-${from} For each of them correct the probe or write the one that is missing, and correct the line of the spec memo or the api-docs entry that holds the same mistake, or say under declined why it is not a defect or needs no probe. A behavior that only a holdout probe observes gets public probes that observe the same behavior with other inputs and that record it whole, so that an implementation can hold the rule and not a sample of it (RULEBOOK R60), and an "Unspecified" item without a public probe gets one (R59). Correct a probe only so that it observes iOS as the documentation describes, never so that the implementation passes it: a probe the implementation fails stays failing (PROMPT.md §2.3 item 3). Do not read implementation bodies. Never edit, add, or delete a golden, and delete no probe: the oracle writes the golden of a changed probe again, and it writes again every golden with a must-fix finding of its own whatever you answer, so such a finding is neither counted under fixed nor listed under declined. List under changedProbes the id <Module>/<Area>/<name> of every probe whose source you changed or added, of both sets, and an empty list when there is none.${MEMO_IS_NOT_YOURS}${PROBE_RULES} Commit.`,
+${from} For each of those correct the probe or write the one that is missing, and correct the line of the spec memo or the api-docs entry that holds the same mistake, and count it under fixed, or say under declined why it is not a defect or needs no probe. A behavior that only a holdout probe observes gets public probes that observe the same behavior with other inputs and that record it whole, so that an implementation can hold the rule and not a sample of it (RULEBOOK R60), and an "Unspecified" item without a public probe gets one (R59). Correct a probe only so that it observes iOS as the documentation describes, never so that the implementation passes it: a probe the implementation fails stays failing (PROMPT.md §2.3 item 3). Do not read implementation bodies. Never edit, add, or delete a golden, and delete no probe: the oracle writes the golden of a changed probe again, and it writes again every golden with a must-fix finding of its own whatever you answer, so such a finding is neither counted under fixed nor listed under declined. List under changedProbes the id <Module>/<Area>/<name> of every probe whose source you changed or added, of both sets, and an empty list when there is none.${MEMO_IS_NOT_YOURS}${PROBE_RULES} Commit.`,
     { label: `probe-return${n} ${area}`, phase: 'Fix', schema: PROBE_FIX, ...ROLES.probes })
   if (!repaired) return lost({})
   if (!Array.isArray(repaired.changedProbes) || !repaired.changedProbes.every(id => typeof id === 'string' && id.startsWith(`${area}/`) && /^[A-Za-z0-9_]+$/.test(id.slice(area.length + 1)))) {
@@ -957,12 +993,24 @@ ${from} For each of them correct the probe or write the one that is missing, and
 // The implementer once more, on the goldens of the probes that changed: null, or the result of a lost
 // unit. It is told that probes changed and nothing else: no finding, no request, and no id of a
 // probe, because each may name or quote a probe of the set it does not read (PROMPT.md 7.4, R56).
+// It may have nothing to commit, and the changed probes are then what the next review reads; a
+// commit it reports counts only when harness/item lists one that was not there before it ran.
 async function implementAgain(area, memo, base, critical, n) {
+  const lost = (stage, more) => ({ ...base, status: 'lost', stage, ...more })
+  const before = await commitsOf(area, `before-again${n}`, 'Implement', critical)
+  if (before.problem) return lost('commit-check', before.problem)
   const done = await agent(
     `${read('PROMPT.md §2.3 and §7.6')}${where(area)}
 Carry out step 6 of PROMPT.md §7.6 for the API area ${area} once more: probes of the area were added or changed after the review of this unit, and the oracle has written their goldens. The unit already holds an implementation, committed under the same trailer: continue from it and do not write it again. Implement until every public probe passes (make conform FILTER=${area}), as the general behavior the spec memo and the goldens show and never as a table of the inputs the probes happen to use (RULEBOOK R10). The spec memo is ${memo}. Do not read conformance/holdout/ or conformance/goldens/_holdout/, and do not change probes or goldens. Commit; when every public probe already passes, commit nothing and say so.`,
     { label: `impl-again${n} ${area}`, phase: 'Implement', schema: WORK, ...implementerFor(critical) })
-  return done ? null : { ...base, status: 'lost', stage: 'implement' }
+  if (!done) return lost('implement')
+  if (done.committed !== true) return null
+  const after = await commitsOf(area, `after-again${n}`, 'Review', critical)
+  if (after.problem) return lost('commit-check', after.problem)
+  if (!after.commits.some(name => !before.commits.includes(name))) {
+    return lost('commit-check', { reason: `the implementer that ran again reported a commit, but harness/item commits ${area} lists none that was not there before it ran, so the next review would not read what it wrote` })
+  }
+  return null
 }
 
 const results = await pipeline(args.items, async item => {
@@ -1026,61 +1074,91 @@ Carry out step 6 of PROMPT.md §7.6 for the API area ${area}: implement until ev
   const what = `the API area ${area} (${memo})`
   const reviewed = await reviewUnit(area, what, item.reviewers)
   if (!reviewed) return lost('review')
-  const { findings, reviews } = reviewed
+  // The findings of every review of the run, in order, and the reviews of the last one.
+  let findings = reviewed.findings
+  let reviews = reviewed.reviews
   base.probeReturns = 0
   let probeDeclined = []
+  // The findings the probe author was given: they are not the fixer's to answer.
+  const handed = []
 
-  // Probes and goldens are never the fixer's, and a must-fix finding in the memo may ask for a probe:
-  // these go to the probe author first. A must-fix finding in a golden has one remedy, which no agent
-  // may decline: the oracle writes that golden again (PROMPT.md 2.3 item 3).
-  const forAuthor = findings.filter(f => f.mustFix === true && (inProbes(f) || inMemo(f)))
-  const suspect = forAuthor.filter(inGoldens)
-  const rewrite = suspect.map(f => goldenProbe(f, area).id)
-  if (rewrite.some(id => id === undefined)) {
-    const files = suspect.filter(f => goldenProbe(f, area).id === undefined).map(f => f.file)
+  // A golden that the oracle cannot be asked for is not merged, whichever review found it.
+  const strayGolden = async found => {
+    const files = found.filter(f => f.mustFix === true && inGoldens(f) && goldenProbe(f, area).id === undefined).map(f => f.file)
+    if (files.length === 0) return null
     const undone = await revertUnit(area, item.critical)
     return { ...base, status: 'sendback', findings, reason: `the review has a must-fix finding in a golden that is not the golden of one probe of ${area} (${JSON.stringify(files)}), so the oracle cannot be asked to write it again and nobody else may change it`, ...undone }
-  }
-  if (forAuthor.length > 0) {
-    base.probeReturns += 1
-    const back = await probeReturn(area, memo, base, item.critical, base.probeReturns, 'review', forAuthor, [...new Set(rewrite)], forAuthor.filter(inProbes).length - suspect.length)
-    if (back.stop) return back.stop
-    probeDeclined = probeDeclined.concat(back.declined)
-    if (back.changed) {
-      const again = await implementAgain(area, memo, base, item.critical, base.probeReturns)
-      if (again) return again
-    }
   }
 
   const scope = `the API area ${area}: its implementation and tests in the module ${item.module}, its spec memo, its api-docs entries, and the other files the commits of this unit already touch, but never a probe or a golden`
   const judge = fixerJudge(area)
-  const forFixer = findings.filter(f => !inProbes(f))
-  const fix = again => agent(
-    `${read('PROMPT.md §2.3 and §7.4')}${where(area)}
-${again ? `An earlier fixer of this run applied the review findings for ${what}. Since then the probe author answered its requests for probes, the oracle wrote the goldens of the changed probes, and the implementer ran once more. Go through the findings again in the tree as it is now` : `Apply the review findings for ${what}`}: ${JSON.stringify(forFixer)}. Fix every must-fix finding, or say why it is not a defect. ${forAuthor.length > 0 ? 'The must-fix findings in probes and goldens are not in this list: the probe author answered them, and was given the must-fix findings in the spec memo too, for the probes they ask for, so fix in the memo what is still wrong there. ' : ''}This unit covers ${scope}. When a must-fix finding names a file outside that, do not edit the file and do not skip the finding silently: list it under outOfScope with its file, its problem, and the change that file needs. Such a finding does not count in fixed, and declined is only for findings that are not defects; report an empty outOfScope when there is none. When a finding stands or the judge below fails because a probe is missing or wrong (a behavior that only a holdout probe observes, RULEBOOK R60, or an "Unspecified" item without its public probe, R59), that is such a point too: you may not edit a probe, and you never make the implementation answer a holdout probe that no public probe stands for, so list it under outOfScope with the file of the probe, or conformance/probes/${area}/ for a probe that is missing, as its file, and say in needed what the probes have to observe. Every point whose file is a probe or a probe directory goes to the probe author. ${reviews.length === 2 ? `Reviewer 1 had reported: ${JSON.stringify(reviews[0].filter(f => f.mustFix).map(f => f.problem))}. For secondReviewerNewDefects, count the real defects among the findings above that reviewer 1 had not reported.` : 'Report 0 for secondReviewerNewDefects.'} Then run, in the shard: ${judge}. Set judgeExitStatus to the number after "exit=" on the last line its last run printed, or to -1 when there is no such line: report what it printed and not what you expect (RULEBOOK R33), because a unit whose judge does not exit with status 0 is not submitted. If a fuzzer for the module ${item.module} exists under fuzz/, also run 10,000 fuzz cases. Commit.`,
-    { label: `${again ? `fix-again${base.probeReturns}` : 'fix'} ${area}`, phase: 'Fix', schema: AREA_VERDICT, ...fixerFor(item.critical) })
-  let verdict = await fix(false)
+  const judgeName = judge.split(';')[0]
+  let fixes = 0
+  const fix = () => {
+    // A finding in the probes or goldens of the area is the fixer's to report only when it is
+    // must-fix and the probe author could not be given it, the returns of the run being used up.
+    const forFixer = findings.filter(f => !ofArea(f, area) || (f.mustFix === true && !handed.includes(f)))
+    const unanswered = forFixer.some(f => ofArea(f, area))
+    const again = fixes > 0
+    return agent(
+      `${read('PROMPT.md §2.3 and §7.4')}${where(area)}
+${again ? `An earlier fixer of this run applied the review findings for ${what}. Since then the probe author changed probes of the area, the oracle wrote their goldens, the implementer ran once more, and the unit was reviewed again: the findings of every review of this run are in the list. Go through the findings again in the tree as it is now` : `Apply the review findings for ${what}`}: ${JSON.stringify(forFixer)}. Fix every must-fix finding, or say why it is not a defect. ${handed.length > 0 ? 'The must-fix findings in probes and goldens that the probe author was given are not in this list: the probe author answered them, and was given the must-fix findings in the spec memo too, for the probes they ask for, so fix in the memo what is still wrong there. ' : ''}${unanswered ? `A finding of this list whose file is a probe or a golden of the area is one the probe author could not be given, because one run hands the unit back to it at most ${PROBE_RETURNS} times: you may not edit that file, so list the finding under outOfScope. ` : ''}This unit covers ${scope}. When a must-fix finding names a file outside that, do not edit the file and do not skip the finding silently: list it under outOfScope with its file, its problem, and the change that file needs. Such a finding does not count in fixed, and declined is only for findings that are not defects; report an empty outOfScope when there is none. When a finding stands or the judge below fails because a probe is missing or wrong (a behavior that only a holdout probe observes, RULEBOOK R60, or an "Unspecified" item without its public probe, R59), that is such a point too: you may not edit a probe, and you never make the implementation answer a holdout probe that no public probe stands for, so list it under outOfScope with the file of the probe, or conformance/probes/${area}/ for a probe that is missing, as its file, and say in needed what the probes have to observe. Every point whose file is a probe, a probe directory, or the golden of a probe of this area goes to the probe author or, for a golden, to the oracle. ${reviews.length === 2 ? `Reviewer 1 had reported: ${JSON.stringify(reviews[0].filter(f => f.mustFix).map(f => f.problem))}. For secondReviewerNewDefects, count the real defects among the findings above that reviewer 1 had not reported.` : 'Report 0 for secondReviewerNewDefects.'} If a fuzzer for the module ${item.module} exists under fuzz/, also run 10,000 fuzz cases. Commit. Then, after your last commit, run the judge of the area with its holdout, which is the command that make conform HOLDOUT=1 FILTER=${area} runs (PROMPT.md §7.4), by the three steps that follow and never through make, whose exit status does not say whether the comparator judged.
+${longRun(`judge-${area}`, judge)}cd ${args.shardDir} and run: ${judge}. Set judgeExitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line: report what it printed and not what you expect (RULEBOOK R33). Status 0 says that the area passes with its holdout, 1 that the comparator judged it and not everything passes, and any other status or no exit line that it did not judge; a unit whose judge does not exit with status 0 is not submitted. When it exits with status 1, read what it printed: fix what is the implementation's and commit, list under outOfScope what only a probe can answer, and when you committed anything run the judge again by the same three steps. The status you report is that of its last run, which must be of the tree as you leave it.`,
+      { label: `${again ? `fix-again${base.probeReturns}` : 'fix'} ${area}`, phase: 'Fix', schema: AREA_VERDICT, ...fixerFor(item.critical) })
+  }
+
+  const stray = await strayGolden(findings)
+  if (stray) return stray
+  let pending = reviewPoints(findings, area)
+  let verdict = null
   for (;;) {
+    if (pending && base.probeReturns < PROBE_RETURNS) {
+      base.probeReturns += 1
+      const back = await probeReturn(area, memo, base, item.critical, base.probeReturns, pending)
+      if (back.stop) return back.stop
+      probeDeclined = probeDeclined.concat(back.declined)
+      if (pending.source === 'review') handed.push(...pending.asked)
+      pending = null
+      if (back.changed) {
+        // Probes changed and the implementer may have committed: none of it has had a reviewer, so
+        // the unit is reviewed again before a fixer judges it, and that review's findings go the
+        // same ways as the first one's.
+        const again = await implementAgain(area, memo, base, item.critical, base.probeReturns)
+        if (again) return again
+        const next = await reviewUnit(area, what, item.reviewers, base.probeReturns)
+        if (!next) return lost('review')
+        findings = findings.concat(next.findings)
+        reviews = next.reviews
+        const strayAgain = await strayGolden(next.findings)
+        if (strayAgain) return strayAgain
+        pending = reviewPoints(next.findings, area)
+        verdict = null
+        continue
+      }
+    }
+    // The verdict of a fixer stands while nothing was committed after it.
+    if (verdict) break
+    verdict = await fix()
+    fixes += 1
     if (!verdict) return lost('fix')
     if (!Array.isArray(verdict.outOfScope)) return { ...lost('fix'), reason: 'the fixer reported its points outside the unit as something other than a list, so its requests for probes are not known' }
-    const requests = verdict.outOfScope.filter(inProbes)
-    if (requests.length === 0 || base.probeReturns === PROBE_RETURNS) break
-    base.probeReturns += 1
-    const back = await probeReturn(area, memo, base, item.critical, base.probeReturns, 'fixer', requests, [], requests.length)
-    if (back.stop) return back.stop
-    probeDeclined = probeDeclined.concat(back.declined)
-    if (!back.changed) break
-    const again = await implementAgain(area, memo, base, item.critical, base.probeReturns)
-    if (again) return again
-    verdict = await fix(true)
+    pending = requestPoints(verdict.outOfScope, area)
+    if (!pending || base.probeReturns === PROBE_RETURNS) break
   }
 
   const answered = { ...base, findings, secondReviewerNewDefects: verdict.secondReviewerNewDefects, outOfScope: verdict.outOfScope, probeDeclined }
+  // Only a comparator that judged says anything of the area: status 0 or 1. A judge that was cut off,
+  // failed to run, or was not relayed is a failure of the machinery, which is lost and runs again
+  // (RULEBOOK R54), and never the status of a unit whose judge failed.
+  const relayed = verdict.judgeExitStatus
+  if (!judgedExit(relayed)) {
+    return { ...answered, status: 'lost', stage: 'fix', reason: `the judge of the fixer (${judgeName}, run in the shard) was relayed with ${relayed === undefined ? 'no exit status' : `exit status ${JSON.stringify(relayed)}`}; the comparator exits with 0 or 1 when it judged and with another status, or without an exit line, when the run failed or was cut off, so it is not known whether the area passes with its holdout, and the unit was neither submitted nor reverted` }
+  }
   // The gate judges the same probes with the same comparator, so a unit whose fixer saw the judge
   // fail would come back as a sendback and be reverted. It is not submitted: its commits stay in the
   // shard for the next run, and only the gate's own verdict ever counts as a failure or as a merge.
-  if (verdict.judgeExitStatus !== 0) {
-    return { ...answered, status: 'judge-failing', stage: 'fix', judgeExitStatus: verdict.judgeExitStatus, reason: `the fixer relayed exit status ${JSON.stringify(verdict.judgeExitStatus)} of ${judge.split(';')[0]}, run in the shard after its fixes, and only 0 says that the area passes with its holdout; the probe author was given findings or requests for probes ${base.probeReturns} times in this run, of the ${PROBE_RETURNS} one run allows, so harness/merge-request could only send the unit back and was not run, and the commits of the unit stay in the shard (harness/CYCLE.md step 7)` }
+  if (relayed !== 0) {
+    return { ...answered, status: 'judge-failing', stage: 'fix', judgeExitStatus: relayed, reason: `the fixer relayed exit status ${relayed} of ${judgeName}, run in the shard after its last commit: the comparator judged the area with its holdout and not everything passes; the probe author was given findings or requests for probes ${base.probeReturns} times in this run, of the ${PROBE_RETURNS} one run allows, so harness/merge-request could only send the unit back and was not run, and the commits of the unit stay in the shard; the item is launched again in a later cycle and continues from them, and after two such results in a row for one item it is not launched a third time but decided by PROMPT.md §3` }
   }
   return finish(area, answered, item.critical, item.reviewers, area)
 })
