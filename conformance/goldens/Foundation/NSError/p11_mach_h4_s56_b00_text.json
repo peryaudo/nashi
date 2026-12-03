@@ -1,0 +1,288 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h4_s56_b00_text",
+  "records": [
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [56]
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": [3758096384]
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 16127
+    },
+    {
+      "key": "3758097084_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097084 - (iokit/common) general error)"
+    },
+    {
+      "key": "3758097085_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097085 - (iokit/common) can't allocate memory)"
+    },
+    {
+      "key": "3758097086_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097086 - (iokit/common) resource shortage)"
+    },
+    {
+      "key": "3758097087_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097087 - (iokit/common) error during IPC)"
+    },
+    {
+      "key": "3758097088_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097088 - (iokit/common) no such device)"
+    },
+    {
+      "key": "3758097089_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097089 - (iokit/common) privilege violation)"
+    },
+    {
+      "key": "3758097090_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097090 - (iokit/common) invalid argument)"
+    },
+    {
+      "key": "3758097091_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097091 - (iokit/common) device read locked)"
+    },
+    {
+      "key": "3758097092_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097092 - (iokit/common) device write locked)"
+    },
+    {
+      "key": "3758097093_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097093 - (iokit/common) exclusive access and device already open)"
+    },
+    {
+      "key": "3758097094_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097094 - (iokit/common) sent/received messages had different msg_id)"
+    },
+    {
+      "key": "3758097095_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097095 - (iokit/common) unsupported function)"
+    },
+    {
+      "key": "3758097096_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097096 - (iokit/common) misc. VM failure)"
+    },
+    {
+      "key": "3758097097_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097097 - (iokit/common) internal error)"
+    },
+    {
+      "key": "3758097098_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097098 - (iokit/common) General I/O error)"
+    },
+    {
+      "key": "3758097099_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097099 - (iokit/common) ???)"
+    },
+    {
+      "key": "3758097100_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097100 - (iokit/common) can't acquire lock)"
+    },
+    {
+      "key": "3758097101_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097101 - (iokit/common) device not open)"
+    },
+    {
+      "key": "3758097102_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097102 - (iokit/common) read not supported)"
+    },
+    {
+      "key": "3758097103_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097103 - (iokit/common) write not supported)"
+    },
+    {
+      "key": "3758097104_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097104 - (iokit/common) alignment error)"
+    },
+    {
+      "key": "3758097105_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097105 - (iokit/common) Media Error)"
+    },
+    {
+      "key": "3758097106_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097106 - (iokit/common) device(s) still open)"
+    },
+    {
+      "key": "3758097107_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097107 - (iokit/common) rld failure)"
+    },
+    {
+      "key": "3758097108_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097108 - (iokit/common) DMA failure)"
+    },
+    {
+      "key": "3758097109_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097109 - (iokit/common) Device Busy)"
+    },
+    {
+      "key": "3758097110_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097110 - (iokit/common) I/O Timeout)"
+    },
+    {
+      "key": "3758097111_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097111 - (iokit/common) device offline)"
+    },
+    {
+      "key": "3758097112_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097112 - (iokit/common) not ready)"
+    },
+    {
+      "key": "3758097113_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097113 - (iokit/common) device not attached)"
+    },
+    {
+      "key": "3758097114_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097114 - (iokit/common) no DMA channels left)"
+    },
+    {
+      "key": "3758097115_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097115 - (iokit/common) no space for data)"
+    },
+    {
+      "key": "3758097116_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097116 - (iokit/common) ???)"
+    },
+    {
+      "key": "3758097117_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097117 - (iokit/common) port already exists)"
+    },
+    {
+      "key": "3758097118_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097118 - (iokit/common) can't wire down physical memory)"
+    },
+    {
+      "key": "3758097119_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097119 - (iokit/common) no interrupt attached)"
+    },
+    {
+      "key": "3758097120_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097120 - (iokit/common) no DMA frames enqueued)"
+    },
+    {
+      "key": "3758097121_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097121 - (iokit/common) oversized msg received on interrupt port)"
+    },
+    {
+      "key": "3758097122_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097122 - (iokit/common) not permitted)"
+    },
+    {
+      "key": "3758097123_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097123 - (iokit/common) no power to device)"
+    },
+    {
+      "key": "3758097124_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097124 - (iokit/common) media not present)"
+    },
+    {
+      "key": "3758097125_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097125 - (iokit/common) media not formatted)"
+    },
+    {
+      "key": "3758097126_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097126 - (iokit/common) no such mode)"
+    },
+    {
+      "key": "3758097127_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097127 - (iokit/common) data underrun)"
+    },
+    {
+      "key": "3758097128_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097128 - (iokit/common) data overrun)"
+    },
+    {
+      "key": "3758097129_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097129 - (iokit/common) the device is not working properly!)"
+    },
+    {
+      "key": "3758097130_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097130 - (iokit/common) a completion routine is required)"
+    },
+    {
+      "key": "3758097131_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097131 - (iokit/common) operation aborted)"
+    },
+    {
+      "key": "3758097132_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097132 - (iokit/common) bus bandwidth would be exceeded)"
+    },
+    {
+      "key": "3758097133_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097133 - (iokit/common) device not responding)"
+    },
+    {
+      "key": "3758097134_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097134 - (iokit/common) isochronous I/O request for distant past!)"
+    },
+    {
+      "key": "3758097135_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097135 - (iokit/common) isochronous I/O request for distant future)"
+    },
+    {
+      "key": "3758097136_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 3758097136 - (iokit/common) data was not found)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70861056c0e3bcae31c651cddf5207f4e256b370d4235fb7e249cbf106e9ef20"
+}

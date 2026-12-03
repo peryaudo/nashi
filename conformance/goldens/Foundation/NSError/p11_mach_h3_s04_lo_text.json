@@ -1,0 +1,273 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h3_s04_lo_text",
+  "records": [
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [4]
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": [268435456, 268451840, 268468224]
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 768
+    },
+    {
+      "key": "268435456_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268435456 - (ipc/send) no error)"
+    },
+    {
+      "key": "268435457_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268435457 - (ipc/send) send in progress)"
+    },
+    {
+      "key": "268435458_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268435458 - (ipc/send) invalid data)"
+    },
+    {
+      "key": "268435459_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268435459 - (ipc/send) invalid destination port)"
+    },
+    {
+      "key": "268435460_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268435460 - (ipc/send) timed out)"
+    },
+    {
+      "key": "268435461_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268435461 - (ipc/send) invalid voucher)"
+    },
+    {
+      "key": "268435462_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268435462 - (ipc/send) unused error)"
+    },
+    {
+      "key": "268435463_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268435463 - (ipc/send) interrupted)"
+    },
+    {
+      "key": "268435464_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268435464 - (ipc/send) msg too small)"
+    },
+    {
+      "key": "268435465_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268435465 - (ipc/send) invalid reply port)"
+    },
+    {
+      "key": "268435466_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268435466 - (ipc/send) invalid port right)"
+    },
+    {
+      "key": "268435467_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268435467 - (ipc/send) invalid notify port)"
+    },
+    {
+      "key": "268435468_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268435468 - (ipc/send) invalid memory)"
+    },
+    {
+      "key": "268435469_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268435469 - (ipc/send) no msg buffer)"
+    },
+    {
+      "key": "268435470_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268435470 - (ipc/send) msg too large)"
+    },
+    {
+      "key": "268435471_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268435471 - (ipc/send) invalid msg-type)"
+    },
+    {
+      "key": "268435472_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268435472 - (ipc/send) invalid msg-header)"
+    },
+    {
+      "key": "268435473_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268435473 - (ipc/send) invalid msg-trailer)"
+    },
+    {
+      "key": "268435474_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268435474 - (ipc/send) invalid context for reply)"
+    },
+    {
+      "key": "268435475_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268435475 - (ipc/send) unused error)"
+    },
+    {
+      "key": "268435476_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268435476 - (ipc/send) unused error)"
+    },
+    {
+      "key": "268435477_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268435477 - (ipc/send) out-of-line buffer too large)"
+    },
+    {
+      "key": "268435478_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268435478 - (ipc/send) destination does not accept OOL ports)"
+    },
+    {
+      "key": "268451840_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268451840 - (ipc/rcv) no error)"
+    },
+    {
+      "key": "268451841_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268451841 - (ipc/rcv) receive in progress)"
+    },
+    {
+      "key": "268451842_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268451842 - (ipc/rcv) invalid name)"
+    },
+    {
+      "key": "268451843_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268451843 - (ipc/rcv) timed out)"
+    },
+    {
+      "key": "268451844_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268451844 - (ipc/rcv) msg too large)"
+    },
+    {
+      "key": "268451845_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268451845 - (ipc/rcv) interrupted)"
+    },
+    {
+      "key": "268451846_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268451846 - (ipc/rcv) port changed)"
+    },
+    {
+      "key": "268451847_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268451847 - (ipc/rcv) invalid notify port)"
+    },
+    {
+      "key": "268451848_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268451848 - (ipc/rcv) invalid data)"
+    },
+    {
+      "key": "268451849_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268451849 - (ipc/rcv) port died)"
+    },
+    {
+      "key": "268451850_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268451850 - (ipc/rcv) port in set)"
+    },
+    {
+      "key": "268451851_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268451851 - (ipc/rcv) header error)"
+    },
+    {
+      "key": "268451852_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268451852 - (ipc/rcv) body error)"
+    },
+    {
+      "key": "268451853_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268451853 - (ipc/rcv) invalid scatter list entry)"
+    },
+    {
+      "key": "268451854_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268451854 - (ipc/rcv) overwrite region too small)"
+    },
+    {
+      "key": "268451855_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268451855 - (ipc/rcv) invalid msg-trailer)"
+    },
+    {
+      "key": "268451856_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268451856 - (ipc/rcv) DIPC transport error)"
+    },
+    {
+      "key": "268468224_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268468224 - (ipc/mig) client type check failure)"
+    },
+    {
+      "key": "268468225_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268468225 - (ipc/mig) wrong reply message ID)"
+    },
+    {
+      "key": "268468226_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268468226 - (ipc/mig) server detected error)"
+    },
+    {
+      "key": "268468227_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268468227 - (ipc/mig) bad request message ID)"
+    },
+    {
+      "key": "268468228_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268468228 - (ipc/mig) server type check failure)"
+    },
+    {
+      "key": "268468229_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268468229 - (ipc/mig) no reply should be sent)"
+    },
+    {
+      "key": "268468230_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268468230 - (ipc/mig) server raised exception)"
+    },
+    {
+      "key": "268468231_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268468231 - (ipc/mig) array not large enough)"
+    },
+    {
+      "key": "268468232_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268468232 - (ipc/mig) server died)"
+    },
+    {
+      "key": "268468233_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 268468233 - (ipc/mig) unknown trailer format)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d52eb97b6e6bdd3750b4b942778083db10dfa9144dccff0da1370203842d45c0"
+}

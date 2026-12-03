@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h2_s32_facts",
+  "records": [
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [32, 33]
+    },
+    {
+      "key": "with_text",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 16384
+    },
+    {
+      "key": "with_failureReason_or_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "without_rest",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "631075d00cb0883fac91f2dbd8d3b532ee70920a4c46569a3de67d5c4f86089d"
+}

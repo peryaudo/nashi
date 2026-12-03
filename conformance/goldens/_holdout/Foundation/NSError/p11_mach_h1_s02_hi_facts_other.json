@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h1_s02_hi_facts_other",
+  "records": [
+    {
+      "key": "s2_classes",
+      "kind": "value",
+      "value": [2048, 4095, 2]
+    },
+    {
+      "key": "s2_other_rests_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "s2_low_numbers_differ",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 10240
+    },
+    {
+      "key": "with_failureReason_or_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "without_rest",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "924fd4682fbd6d954ea2fff7c02246556bfaebe3d9a186ca4dd9f0f60b7b41c1"
+}

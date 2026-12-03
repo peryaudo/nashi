@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h1_s04_hi_facts",
+  "records": [
+    {
+      "key": "s4_classes",
+      "kind": "value",
+      "value": [2048, 4095, 2]
+    },
+    {
+      "key": "s4_other_rests_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "s4_low_numbers_differ",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [4]
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 10240
+    },
+    {
+      "key": "with_failureReason_or_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "without_rest",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e2656c36516918da9b6ab84765f218bb6575e77413c9d2b3bdef4f4fb6254a7"
+}

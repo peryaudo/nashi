@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h1_s56_hi_text",
+  "records": [
+    {
+      "key": "s56_other_rests",
+      "kind": "value",
+      "value": [" - (iokit/?) unknown subsystem error)"]
+    },
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [56]
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 10240
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e023e3897b418ebae823d2c3b23daf32b19e146ed6b01276d9a94b62a0a27c6"
+}

@@ -1,0 +1,168 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h3_s03_lo_text",
+  "records": [
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": [201326592, 201342976, 201359360]
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 768
+    },
+    {
+      "key": "201326592_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201326592 - (ipc/send) unknown error)"
+    },
+    {
+      "key": "201326593_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201326593 - (ipc/send) invalid memory)"
+    },
+    {
+      "key": "201326594_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201326594 - (ipc/send) invalid port)"
+    },
+    {
+      "key": "201326595_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201326595 - (ipc/send) timed out)"
+    },
+    {
+      "key": "201326596_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201326596 - (ipc/send) unused error)"
+    },
+    {
+      "key": "201326597_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201326597 - (ipc/send) will notify)"
+    },
+    {
+      "key": "201326598_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201326598 - (ipc/send) notify in progress)"
+    },
+    {
+      "key": "201326599_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201326599 - (ipc/send) kernel refused message)"
+    },
+    {
+      "key": "201326600_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201326600 - (ipc/send) send interrupted)"
+    },
+    {
+      "key": "201326601_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201326601 - (ipc/send) send message too large)"
+    },
+    {
+      "key": "201326602_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201326602 - (ipc/send) send message too small)"
+    },
+    {
+      "key": "201326603_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201326603 - (ipc/send) message size changed while being copied)"
+    },
+    {
+      "key": "201342976_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201342976 - (ipc/rcv) unknown error)"
+    },
+    {
+      "key": "201342977_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201342977 - (ipc/rcv) invalid memory)"
+    },
+    {
+      "key": "201342978_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201342978 - (ipc/rcv) invalid port)"
+    },
+    {
+      "key": "201342979_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201342979 - (ipc/rcv) receive timed out)"
+    },
+    {
+      "key": "201342980_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201342980 - (ipc/rcv) message too large)"
+    },
+    {
+      "key": "201342981_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201342981 - (ipc/rcv) no space for message data)"
+    },
+    {
+      "key": "201342982_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201342982 - (ipc/rcv) only sender remaining)"
+    },
+    {
+      "key": "201342983_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201342983 - (ipc/rcv) receive interrupted)"
+    },
+    {
+      "key": "201342984_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201342984 - (ipc/rcv) port receiver changed or port became enabled)"
+    },
+    {
+      "key": "201359360_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201359360 - (ipc/mig) type check failure in message interface)"
+    },
+    {
+      "key": "201359361_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201359361 - (ipc/mig) wrong return message ID)"
+    },
+    {
+      "key": "201359362_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201359362 - (ipc/mig) server detected error)"
+    },
+    {
+      "key": "201359363_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201359363 - (ipc/mig) bad message ID)"
+    },
+    {
+      "key": "201359364_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201359364 - (ipc/mig) server found wrong arguments)"
+    },
+    {
+      "key": "201359365_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201359365 - (ipc/mig) no reply should be sent)"
+    },
+    {
+      "key": "201359366_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201359366 - (ipc/mig) server raised exception)"
+    },
+    {
+      "key": "201359367_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 201359367 - (ipc/mig) user specified array not large enough for return info)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9ac90eb77d5be8b7b1374cd6e97d32f02eff014ec46a4d7134a9450eaffa2d6"
+}

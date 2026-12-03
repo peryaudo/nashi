@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h1_s01_hi_text",
+  "records": [
+    {
+      "key": "s1_other_rests",
+      "kind": "value",
+      "value": [" - (user space/?) unknown subsystem error)"]
+    },
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 10240
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30a11e2d319fced8ae939f8af4710db4c5b154478582cc44e735ce5970c069c8"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h3_s03_lo_facts_other",
+  "records": [
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": [4496293888, 4496310272, 4496326656]
+    },
+    {
+      "key": "with_own_text",
+      "kind": "value",
+      "value": [4496293888, 4496293889, 4496293890, 4496293891, 4496293892, 4496293893, 4496293894, 4496293895, 4496293896, 4496293897, 4496293898, 4496293899, 4496310272, 4496310273, 4496310274, 4496310275, 4496310276, 4496310277, 4496310278, 4496310279, 4496310280, 4496326656, 4496326657, 4496326658, 4496326659, 4496326660, 4496326661, 4496326662, 4496326663]
+    },
+    {
+      "key": "with_no_text",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 768
+    },
+    {
+      "key": "with_failureReason_or_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "without_rest",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7e3a3ef5381c00774f5417dfcb0b8892ca765c2f8e5f90c0b14a1616420576b"
+}

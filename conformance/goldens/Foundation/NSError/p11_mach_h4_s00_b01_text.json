@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h4_s00_b01_text",
+  "records": [
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": [16384]
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 16127
+    },
+    {
+      "key": "27601_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 27601 - (server/execd) could not find file to run)"
+    },
+    {
+      "key": "27602_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 27602 - (server/execd) userid or password incorrect)"
+    },
+    {
+      "key": "27603_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error 27603 - (server/execd) fork failed)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2db7a654739525a26ab1bd68ed08e0ef9486d8b1f9c01f17fd0960408f67f01"
+}

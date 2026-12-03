@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h2_s46_text",
+  "records": [
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [46, 47]
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 16384
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8c006af78bd85d11ea295f9d12bba479d2f54a367630109d02419bda51ba715"
+}

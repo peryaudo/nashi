@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h3_s07_lo_facts",
+  "records": [
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [7]
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": [469762048, 469778432]
+    },
+    {
+      "key": "with_own_text",
+      "kind": "value",
+      "value": [469762048, 469762049, 469778432, 469778433, 469778434, 469778435, 469778436, 469778437, 469778438, 469778439]
+    },
+    {
+      "key": "with_no_text",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 512
+    },
+    {
+      "key": "with_failureReason_or_suggestion",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "without_rest",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50722b456b76d40be21fd8b39cba6f69409b5e8780488c2091cfb163116b3c5b"
+}

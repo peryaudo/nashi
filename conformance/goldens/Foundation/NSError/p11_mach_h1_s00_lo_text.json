@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h1_s00_lo_text",
+  "records": [
+    {
+      "key": "s0_other_rests",
+      "kind": "value",
+      "value": [" - (operating system/?) unknown subsystem error)"]
+    },
+    {
+      "key": "systems_read",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 10240
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45fc2f8210fe9d1fb742140282740b71b52e73b605b6c124ac9a337567826328"
+}

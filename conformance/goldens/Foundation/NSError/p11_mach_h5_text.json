@@ -1,0 +1,168 @@
+{
+  "probe": "Foundation/NSError/p11_mach_h5_text",
+  "records": [
+    {
+      "key": "codes_read",
+      "kind": "value",
+      "value": 16384
+    },
+    {
+      "key": "-309_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -309 - (ipc/mig) unknown trailer format)"
+    },
+    {
+      "key": "-308_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -308 - (ipc/mig) server died)"
+    },
+    {
+      "key": "-307_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -307 - (ipc/mig) array not large enough)"
+    },
+    {
+      "key": "-306_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -306 - (ipc/mig) server raised exception)"
+    },
+    {
+      "key": "-305_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -305 - (ipc/mig) no reply should be sent)"
+    },
+    {
+      "key": "-304_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -304 - (ipc/mig) server type check failure)"
+    },
+    {
+      "key": "-303_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -303 - (ipc/mig) bad request message ID)"
+    },
+    {
+      "key": "-302_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -302 - (ipc/mig) server detected error)"
+    },
+    {
+      "key": "-301_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -301 - (ipc/mig) wrong reply message ID)"
+    },
+    {
+      "key": "-300_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -300 - (ipc/mig) client type check failure)"
+    },
+    {
+      "key": "-208_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -208 - (ipc/rcv) port receiver changed or port became enabled)"
+    },
+    {
+      "key": "-207_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -207 - (ipc/rcv) receive interrupted)"
+    },
+    {
+      "key": "-206_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -206 - (ipc/rcv) only sender remaining)"
+    },
+    {
+      "key": "-205_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -205 - (ipc/rcv) no space for message data)"
+    },
+    {
+      "key": "-204_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -204 - (ipc/rcv) message too large)"
+    },
+    {
+      "key": "-203_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -203 - (ipc/rcv) receive timed out)"
+    },
+    {
+      "key": "-202_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -202 - (ipc/rcv) invalid port)"
+    },
+    {
+      "key": "-201_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -201 - (ipc/rcv) invalid memory)"
+    },
+    {
+      "key": "-200_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -200 - (ipc/rcv) unknown error)"
+    },
+    {
+      "key": "-111_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -111 - (ipc/send) message size changed while being copied)"
+    },
+    {
+      "key": "-110_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -110 - (ipc/send) send message too small)"
+    },
+    {
+      "key": "-109_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -109 - (ipc/send) send message too large)"
+    },
+    {
+      "key": "-108_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -108 - (ipc/send) send interrupted)"
+    },
+    {
+      "key": "-107_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -107 - (ipc/send) kernel refused message)"
+    },
+    {
+      "key": "-106_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -106 - (ipc/send) notify in progress)"
+    },
+    {
+      "key": "-105_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -105 - (ipc/send) will notify)"
+    },
+    {
+      "key": "-104_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -104 - (ipc/send) unused error)"
+    },
+    {
+      "key": "-103_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -103 - (ipc/send) timed out)"
+    },
+    {
+      "key": "-102_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -102 - (ipc/send) invalid port)"
+    },
+    {
+      "key": "-101_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -101 - (ipc/send) invalid memory)"
+    },
+    {
+      "key": "-100_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Mach error -100 - (ipc/send) unknown error)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "526d856cb1b62fe37cf8e91d2ff603d0cbacdda5c95d05ddc8bcdd4c9bab7815"
+}
