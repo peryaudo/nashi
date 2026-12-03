@@ -276,3 +276,10 @@ Decision (2026-12-01, cycle 48): the full `make check` started on `50543f54` fai
 - Rationale: the order of the implementing lines was by `docs/api-usage.md` alone; the probes written at the baseline use the whole of the toolchain's Foundation, so an area can only be listed when what its probes name exists on the target.
 - Rejected: stand-in declarations of `Thread`, `NSLock` and `NSCoder` in this unit (no api-docs entries, and the lint refuses public symbols without them); unlisting the area to merge the implementation under the baseline gate (the implementation would merge unjudged).
 
+
+## ADR-0051 — The failed full check of cycle 54 was the supervisor's own edit of `harness/CYCLE.md`, not a miss
+
+- 2026-12-03 (cycle 54). Situation: the full `make check` on `fade75f4` failed in `lint` after two minutes: `harness/tests/test_workflow_merge.py`, `test_the_usage_text_cites_the_cycle_procedure_only_for_a_status_that_procedure_names`. `M4/area-loop-probe-findings-return` merged with the procedure and the bound of the status `judge-failing` written in the workflow's own entry, which the test accepts as long as step 7 of `harness/CYCLE.md` does not name the status. Closing cycle 53 the supervisor wrote the same procedure into step 7 (`f15a0f9e`), a commit no judge ran on, and the test then asked the result's reason to cite the file.
+- Decision: the paragraph is taken out of step 7 again (a correction of a document, PROMPT_AMENDMENTS item 22 (e)); the procedure and the bound of `judge-failing` are read from the entry of `area-loop`, as merged. `harness/full-check.jsonl` holds the run as `fail` with `missed: false`: the two narrowed merges it covered were judged with this test and passed it, and nothing is queued for `tools/check-scope`. The full run is started again on the corrected main.
+- Rationale: one place for the procedure, the one the judged unit chose; the other way round is a critical task on `area-loop.js` for one sentence.
+- From now on: `harness/CYCLE.md` is not in the list of state files of step 10; after a commit that changes it the supervisor runs `python3 harness/tests/test_workflow_merge.py` before the commit.

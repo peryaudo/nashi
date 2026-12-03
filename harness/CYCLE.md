@@ -141,17 +141,6 @@ workflows (their roles fix the models); never use built-in agent types.
      have too few probes for a holdout of one in five to stand for it), and when the decision gives
      the unit up, run `harness/item revert <id>` in the shard before anything else is queued on its
      paths.
-   - `judge-failing` (`area-loop` only, an implementing area, ADR-0049: after the review's findings in
-     probes went back to the probe author as often as one run allows, the fixer's own
-     `make conform HOLDOUT=1` still did not pass, so the unit was not submitted): record nothing with
-     `tools/next-work`. It is not a failure and never recorded as merged, and the unit's commits stay
-     in the shard, not reverted. Do not run `harness/merge-request` for it by hand. Launch the item
-     again in a later cycle; the run continues from those commits, and the implementer is told only
-     the area name. Bound: two such results in a row for one item go to `docs/stuck/<id>.md` and a
-     note in `NOTES_FOR_HUMAN.md`; then decide by PROMPT.md §3 and write the ADR, and when the
-     decision gives the unit up, run `harness/item revert <id>` in the shard before anything else is
-     queued on its paths. A fixer's judge relayed with a status other than 0 or 1 is `lost` at the
-     stage `fix`.
    - Review yield is no longer recorded: no unit has a second reviewer (PROMPT_AMENDMENTS item 23).
    - Append every finding as one JSON line `{"unit", "module", "kind", "mustFix", "problem"}` to
      `harness/review-findings.jsonl`; when a kind reaches 5 occurrences, launch `rule-amend`.
