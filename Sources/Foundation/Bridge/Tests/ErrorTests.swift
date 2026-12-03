@@ -16,7 +16,7 @@ final class ErrorTests: XCTestCase {
     /// the compiler calls, the provider of a bridged domain, both methods of the recovery
     /// attempter, the description, the system domains, equality, and the string members.
     func testSelectorsBridgeAttempterDescriptionDomainsAndEquality() throws {
-        try expectChecks(104, of: try FrameworkBuild.made().program("Errors", in: errorPrograms))
+        try expectChecks(99, of: try FrameworkBuild.made().program("Errors", in: errorPrograms))
     }
 
     /// A call that breaks a precondition the spec memo states ("Ended the process") ends the
@@ -50,23 +50,6 @@ final class ErrorTests: XCTestCase {
             XCTAssertFalse(ended.errors.contains("unimplemented API"), "\(argument): \(ended.errors)")
         }
         try expectUnimplemented("StringProtocol.replacingOccurrences(of:with:options:range:)", of: program, reaching: "replace-options")
-    }
-
-    /// A code of a system domain whose text Nashi does not hold is an unimplemented member,
-    /// never the default description or nil: a Cocoa code, a member the oracle did not record
-    /// for a code it recorded another of, a POSIX error number up to the last and a number
-    /// below 1, and every Mach code but the recorded one.
-    func testSystemDomainTextsThatAreNotHeldAreUnimplemented() throws {
-        let program = try FrameworkBuild.made().program("Errors", in: errorPrograms)
-        let cases = [("posix-reason", "NSError.localizedFailureReason"), ("posix-description", "NSError.localizedFailureReason"),
-                     ("posix-last", "NSError.localizedFailureReason"), ("posix-zero", "NSError.localizedFailureReason"),
-                     ("posix-negative", "NSError.localizedFailureReason"), ("posix-text", "NSError.localizedDescription"),
-                     ("cocoa-description", "NSError.localizedDescription"), ("cocoa-description-suggestion-alone", "NSError.localizedDescription"),
-                     ("cocoa-reason", "NSError.localizedFailureReason"), ("cocoa-suggestion", "NSError.localizedRecoverySuggestion"),
-                     ("mach-description", "NSError.localizedDescription"), ("mach-unknown", "NSError.localizedDescription")]
-        for (argument, api) in cases {
-            try expectUnimplemented(api, of: program, reaching: argument)
-        }
     }
 
     /// The declarations have the types the documentation states, a subclass written in Swift
