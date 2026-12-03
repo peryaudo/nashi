@@ -160,7 +160,7 @@
   "moved": 0
  },
  "Foundation/NSError": {
-  "fails": 0,
+  "fails": 1,
   "moved": 0
  },
  "Foundation/NSNumber": {
@@ -488,6 +488,10 @@
   "moved": 0
  },
  "M4/status-records-build": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M4/target-declares-nsmutablearray": {
   "fails": 0,
   "moved": 0
  }

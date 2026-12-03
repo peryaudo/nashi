@@ -3,17 +3,29 @@
 Current milestone: M3 (Combine)
 Completed milestones: M0, M1, M2
 Last preflight: 2026-12-02
-Last updated: 2026-12-02 (cycle 51, closed)
+Last updated: 2026-12-02 (cycle 52, closed)
 
 ## In progress
 
-- Cycles 50 to 52 put product work first (PROMPT_AMENDMENTS item 33); cycle 52 is the
-  last. `Combine/fuzz-7`, `Foundation/RunLoop` and `Foundation/NSNumber` are done, so the
-  order is the implementing lines of NSError, NotificationCenter, NSString, one
-  Foundation area at a time. A harness, judge or process task runs only if one of those
-  runs cannot proceed without it; findings that would make one are queued. The record
-  of each cycle states the product units merged. From cycle 53 the order of items 22 (f)
-  and 30 holds again.
+- The three cycles of product work first (PROMPT_AMENDMENTS item 33) ended with cycle 52:
+  from cycle 53 the order of items 22 (f) and 30 holds again and the waiting tasks are
+  taken up. The order of the implementing lines stays NSError, NotificationCenter,
+  NSString, one Foundation area at a time.
+- `Foundation/NSError` was sent back in cycle 52 (ADR-0047, first judged failure). Its
+  eight commits (`5e5d0c96` to `299e16d9`: memo, probes, goldens, quarantine line,
+  implementation, the fixer's traps) lie in shard-0 under eight reverts (`e78f03b4` to
+  `f1e92101`). Do not write it again: restore it by reverting those reverts one by one,
+  newest first, each commit with the trailer `Item: Foundation/NSError`, then launch
+  `area-loop` (`critical: true`), which goes on from those commits. `NSMutableArray` is
+  on the target now (main `f60d0ae6`). What still keeps the gate shut is the probe
+  author's: public probes of the system-domain texts (the unit traps on a Cocoa, POSIX
+  or Mach code it has no golden for) and the order-dependent
+  `q5_description_several_entries`; the BACKLOG line says so. Tell the implementer
+  nothing of the holdout.
+- Twice in cycle 52 an agent ended with `API Error: Output blocked by content filtering
+  policy` (implementer, then fixer, both on NSError's error texts): the run comes back
+  `lost` at that stage and `resumeFromRunId` went on both times.
+- A `task-loop` run of a critical unit under `Sources/Foundation/Bridge/` took 4 hours.
 - `conformance/TARGET_AREAS.txt` lists `Foundation/RunLoop` and `Foundation/NSNumber`:
   their probes are built and judged on the target (item 31). An implementing unit adds
   its own line; its merge is judged by the queue's full `make check`, about 50 minutes.
@@ -43,18 +55,18 @@ Last updated: 2026-12-02 (cycle 51, closed)
 - The 20 target-app clones (1.9 GB, gitignored) exist only under `shard-0/apps/`.
 - The full check is every fourth cycle, at a milestone completion, and in the cycle after
   a commit that changes a judge (item 32, `harness/CYCLE.md` step 4). The last full run
-  on main was cycle 50 (`8db6d749`); cycle 51 ran none and changed no judge named there,
-  and both merges were judged by the queue's full `make check`. The next is due in
-  cycle 54. A full run on main collides with any merge that lands under it (ADR-0044).
+  on main was cycle 50 (`8db6d749`); cycles 51 and 52 ran none and changed no judge
+  named there, and every merge was judged by the queue's full `make check`. The next is
+  due in cycle 54. A full run on main collides with any merge that lands under it (ADR-0044).
 - A commit on main while the merge queue judges makes its fast-forward fail and the unit
   comes back `refused`: commit state only when no unit is at the queue.
 - M3: nineteen areas merged, API coverage 100.0%, the fuzz condition holds (cycle 50).
   Left: the three R64 regenerations, the carried tasks, `Combine/FoundationIntegration`
-  (waits for M4 areas) and `M3/retrospective`; all wait until cycle 53 (item 33).
+  (waits for M4 areas) and `M3/retrospective`.
 - M4 runs beside M3 and first (item 30): the supervisor takes the lines of `## M4` top to
   bottom itself; `tools/next-work --record <id> ok|fail` works for a line of `## M4`.
   Run it in the root worktree, never in the shard. Baseline areas merged and waiting
-  for their implementing line: NSError, NotificationCenter, NSString.
+  for their implementing line: NSError (sent back once), NotificationCenter, NSString.
   `Foundation/NSAttributedString` has one failure and the flag `sendback`.
 - An `area-loop` run of an implementing line took 1.5 hours (RunLoop, from restored
   commits) and 2 hours (NSNumber), a `burndown` run 2.4 hours, a merge request by hand
@@ -71,15 +83,14 @@ Last updated: 2026-12-02 (cycle 51, closed)
 
 ## Next three things
 
-1. The implementing line of `Foundation/NSError` (`area-loop`, `critical: true`, one
-   reviewer, not baseline). No full check is due.
-2. When it has merged: `Foundation/NotificationCenter`, then `Foundation/NSString`
-   (item 33 (a)). A line sent back is repaired as described above before the next.
-3. From cycle 53: the waiting lines by items 22 (f) and 30, among them
-   `Foundation/NSNumberUnsignedReading` (probes only), `M4/oracle-stage-commits-quarantine`,
-   `M4/notices-ported-algorithms`, the R64 regenerations, `M2/quarantine-holdout-path`.
-   A run cut off by a usage limit or an agent without an answer is `lost`: resume with
-   `resumeFromRunId`.
+1. `Foundation/NSError` again: restore the unit in shard-0 as described above, then
+   `area-loop` (`critical: true`, one reviewer, not baseline). No full check is due.
+2. When it has merged: `Foundation/NotificationCenter`, then `Foundation/NSString`.
+3. Beside them, by items 22 (f) and 30: `rule-amend` for the kind `special-casing` (five
+   findings), `M4/oracle-stage-commits-quarantine`, `Foundation/NSNumberUnsignedReading`
+   (probes only), `M4/notices-ported-algorithms`, the R64 regenerations,
+   `M2/quarantine-holdout-path`. A run cut off by a usage limit or an agent without an
+   answer is `lost`: resume with `resumeFromRunId`.
 
 ## How to resume
 
@@ -90,16 +101,25 @@ kill the `nashi-supervisor` window.
 
 ## Tokens per role
 
-Tokens per role, cycle 51, record not final (input / cache creation / cache read / output):
-- supervisor, claude-fable-5-2: 128 / 971.1k / 7.27M / 28.7k
-- nashi-fixer-critical, claude-fable-5-2: 154 / 542.4k / 5.73M / 39.6k
-- nashi-helper-critical, claude-opus-5-5: 262 / 655.6k / 4.90M / 40.0k
-- nashi-implementer-critical, claude-fable-5-2: 332 / 584.1k / 33.61M / 183.5k
-- nashi-probe-author, claude-opus-5-5: 106 / 273.3k / 5.42M / 40.2k
-- nashi-reviewer, claude-fable-5-2: 86 / 513.6k / 4.03M / 80.3k
-- nashi-spec-author, claude-fable-5-2: 76 / 248.5k / 3.60M / 39.3k
+Tokens per role, cycle 52, record not final (input / cache creation / cache read / output):
+- supervisor, claude-fable-5-2: 116 / 993.4k / 6.39M / 24.5k
+- nashi-fixer-critical, claude-fable-5-2: 158 / 306.4k / 6.66M / 68.2k
+- nashi-helper-critical, claude-opus-5-5: 206 / 448.8k / 4.02M / 29.6k
+- nashi-implementer-critical, claude-fable-5-2: 420 / 734.7k / 38.82M / 231.1k
+- nashi-probe-author, claude-opus-5-5: 92 / 198.7k / 3.44M / 32.0k
+- nashi-reviewer, claude-fable-5-2: 38 / 234.7k / 1.34M / 31.6k
+- nashi-spec-author, claude-fable-5-2: 68 / 181.4k / 3.99M / 40.8k
 
 ## Recently completed
+- 2026-12-02 (cycle 52, no stop at a usage limit, about 7.5 hours): product units
+  merged: 1; other units merged: 0 (item 33 (e)). Two workflow runs, the first resumed
+  twice. `Foundation/NSError` (`area-loop`, critical): lost at the implementer and at
+  the fixer to an API error (output blocked by content filtering), resumed, then sent
+  back by the queue's `make check` at the ratchet and reverted: public 226 of 227 pass
+  on the target (1 quarantined), holdout 54 of 57; 10 findings, 4 must-fix, 3 fixed, 1
+  in a probe left to the probe author (ADR-0047). `M4/target-declares-nsmutablearray`
+  (`task-loop`, critical, blocks NSError and NotificationCenter): merged, main
+  `f60d0ae6`, 6 findings, none must-fix.
 - 2026-12-02 (cycle 51, no stop at a usage limit, about 7 hours): product units merged:
   2; other units merged: 0 (item 33 (e)). Three workflow runs and one merge request by
   the supervisor. `Foundation/RunLoop` (`area-loop`, critical): sent back a third time,
@@ -141,5 +161,3 @@ Tokens per role, cycle 51, record not final (input / cache creation / cache read
   at the fixer, resumed, then sent back by the gate and reverted (ADR-0043). The first
   full check collided with the Timing merge, the second passed (ADR-0044). Queued by the
   human's instructions: `M4/conform-reads-probes-once`, `M4/baseline-holdout-gap`.
-- 2026-12-01 (cycle 47): two units merged. `M4/probekit-on-target`, `Foundation/NSString`
-  (baseline, second run; 1283 public and 341 holdout probes, 298 fail on Linux).
