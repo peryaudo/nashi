@@ -109,13 +109,18 @@ if CommandLine.arguments.count > 1 {
     case "attempter-plain-delegate":
         let attempter = (Recoverable(log: Log()) as NSError).recoveryAttempter as AnyObject
         ErrorsAttemptWithDelegate(attempter, made(nil), 0, nil, false, nil)
-    case "mach-between-subsystems-first": _ = made(nil, code: (56 << 26) | (17 << 14), domain: NSMachErrorDomain).localizedDescription
-    case "mach-between-subsystems-last": _ = made(nil, code: (56 << 26) | (4094 << 14) | 16383, domain: NSMachErrorDomain).localizedDescription
-    case "mach-between-subsystems-negative":
-        _ = made(nil, code: Int(Int32(truncatingIfNeeded: (56 << 26) | (2000 << 14) | 1)), domain: NSMachErrorDomain).localizedDescription
-    case "mach-between-subsystems-beyond-32-bits":
-        _ = made(nil, code: (1 << 32) | (56 << 26) | (17 << 14), domain: NSMachErrorDomain).localizedDescription
-    case "mach-text": _ = made(nil, code: (56 << 26) | (17 << 14), domain: NSMachErrorDomain).description
+    case "mach-other-subsystem": _ = made(nil, code: 1 << 14, domain: NSMachErrorDomain).localizedDescription
+    case "mach-last-subsystem": _ = made(nil, code: (1 << 26) - 1, domain: NSMachErrorDomain).localizedDescription
+    case "mach-other-system": _ = made(nil, code: (4 << 26) | 3, domain: NSMachErrorDomain).localizedDescription
+    case "mach-last-system-with-texts": _ = made(nil, code: 0x38 << 26, domain: NSMachErrorDomain).localizedDescription
+    case "mach-negative-code": _ = made(nil, code: Int(Int32(bitPattern: 0xE000_0000)), domain: NSMachErrorDomain).localizedDescription
+    case "mach-beyond-32-bits": _ = made(nil, code: (1 << 32) | (1 << 14), domain: NSMachErrorDomain).localizedDescription
+    case "mach-ipc-first": _ = made(nil, code: -100, domain: NSMachErrorDomain).localizedDescription
+    case "mach-ipc-last": _ = made(nil, code: -399, domain: NSMachErrorDomain).localizedDescription
+    case "mach-server-first": _ = made(nil, code: 1000, domain: NSMachErrorDomain).localizedDescription
+    case "mach-server-last": _ = made(nil, code: 1099, domain: NSMachErrorDomain).localizedDescription
+    case "mach-environment": _ = made(nil, code: 1600, domain: NSMachErrorDomain).localizedDescription
+    case "mach-text": _ = made(nil, code: 1 << 14, domain: NSMachErrorDomain).description
     case "replace-options": _ = "abc".replacingOccurrences(of: "B", with: "x", options: .caseInsensitive)
     default: fatalError("no such call: \(argument)")
     }
@@ -324,56 +329,6 @@ do {
         same(mach(code), notCompleted + " (Mach error \(code).)", "a system without texts")
     }
     same(mach((1 << 32) | 5), notCompleted + " (Mach error \((1 << 32) | 5) - (os/kern) failure)", "a Mach code beyond 32 bits is read by its low bits")
-    func machText(_ code: Int) -> String? {
-        let text = mach(code), start = notCompleted + " (Mach error \(code) - "
-        return text.hasPrefix(start) && text.hasSuffix(")") ? String(text.dropFirst(start.count).dropLast()) : nil
-    }
-    func code(_ system: Int, _ subsystem: Int, _ number: Int) -> Int { (system << 26) | (subsystem << 14) | number }
-    let unknownCode = "unknown error code"
-    // Recorded by the oracle (P11 (e) to (g)).
-    same(machText(code(0, 1, 0)), unknownCode, "a subsystem whose numbers are read and have no text")
-    same(machText(code(0, 4095, 16383)), "(operating system/?) unknown subsystem error", "a subsystem whose numbers are not read")
-    same(machText(code(4, 0, 3)), "(ipc/send) invalid destination port", "a number of another system")
-    same(machText(code(56, 0, 0)), unknownCode, "the first code of the last system with texts")
-    same(machText(code(56, 1, 97)), "(iokit/usb) pipe ref not recognized", "the last number of a subsystem")
-    same(machText(code(56, 1, 90)), unknownCode, "a number between two that have a text")
-    same(machText(code(56, 16, 0)), "(iokit/?) unknown subsystem error", "the subsystem 16 of the system 56")
-    same(machText(code(56, 4095, 0)), unknownCode, "its last subsystem is read by number")
-    same(machText(code(7, 0, 1)), "(ipc/send) send in progress", "a subsystem named for another system")
-    same(machText(code(2, 1, 7)), "(server/env_mgr) attempting to enter a null port ", "a text that ends with a space")
-    same(machText(-100), "(ipc/send) unknown error", "a code below zero with a text")
-    same(machText(-399), unknownCode, "the lowest code below zero with a text")
-    same(machText(-309), "(ipc/mig) unknown trailer format", "a code below zero with a text of its own")
-    same(machText(1000), "(server/netname) name is not yours", "a number of the kernel's subsystem with the text of a server")
-    same(machText(1099), unknownCode, "a number near it without one")
-    same(machText(1600), unknownCode, "1600")
-    same(machText(1607), "(server/env_mgr) attempting to enter a null port ", "1607")
-    same(machText(27603), "(server/execd) fork failed", "a number of the subsystem 1 with the text of a server")
-    same(made(nil, code: 1000, domain: NSMachErrorDomain).description, "Error Domain=NSMachErrorDomain Code=1000 \"(server/netname) name is not yours\"",
-         "the description of such an error")
-    let server = made(nil, code: code(2, 6, 17), domain: NSMachErrorDomain)
-    same(server.localizedDescription, notCompleted + " (Mach error \(code(2, 6, 17)) - (server/ns) entry not reserved)", "a code of a server")
-    check(server.localizedFailureReason == nil && server.localizedRecoverySuggestion == nil && server.userInfo.isEmpty, "has no reason and no suggestion")
-    // Not recorded: what the spec memo states under N16.
-    for number in [256, 300, 16382] {
-        same(machText(code(0, 0, number)), unknownCode, "a number of a subsystem with texts past those recorded")
-        same(machText(code(2, 0, number)), unknownCode, "of another system")
-        same(machText(code(0, 4, number)), "(operating system/?) unknown subsystem error", "of a subsystem whose numbers are not read")
-        check(machText(code(5, 0, number)) == nil, "of a system without texts")
-    }
-    for subsystem in [17, 2000, 4094] {
-        same(machText(code(0, subsystem, 1)), "(operating system/?) unknown subsystem error", "a subsystem between those recorded, which agree")
-        same(machText(code(55, subsystem, 16383)), "(libkern/?) unknown subsystem error", "of a system past 31 bits")
-        check(machText(code(5, subsystem, 1)) == nil && machText(code(63, subsystem, 1)) == nil, "of a system without texts")
-    }
-    for code in [-98, -401, -100_000, Int(Int32.min)] {
-        same(mach(code), notCompleted + " (Mach error \(code).)", "a code below zero outside those recorded with a text")
-    }
-    same(machText(Int(Int32(truncatingIfNeeded: code(56, 1, 97)))), "(iokit/usb) pipe ref not recognized", "a code below zero is read by its low 32 bits")
-    same(machText((1 << 32) | code(1, 0, 0)), unknownCode, "a code beyond 32 bits of another subsystem")
-    same(machText((1 << 32) | code(56, 1, 97)), "(iokit/usb) pipe ref not recognized", "and of another system")
-    same(mach((3 << 32) | code(5, 0, 0)), notCompleted + " (Mach error \((3 << 32) | code(5, 0, 0)).)", "and of a system without texts")
-    same(machText(-(1 << 32) - 100), "(ipc/send) unknown error", "a code below zero beyond 32 bits is read by its low bits too")
     let kernel = made(nil, code: 6, domain: NSMachErrorDomain)
     check(kernel.localizedFailureReason == nil && kernel.localizedRecoverySuggestion == nil, "a Mach code has no reason and no suggestion")
     same(kernel.description, "Error Domain=NSMachErrorDomain Code=6 \"(os/kern) resource shortage\"", "the description of a Mach error")

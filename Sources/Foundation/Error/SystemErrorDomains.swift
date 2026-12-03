@@ -2,14 +2,15 @@
 // What the four domains of the system (https://developer.apple.com/documentation/foundation/nserrordomain)
 // answer for an error that holds no value of its own: the name the default description gives
 // the domain, and the texts of its codes. Every text is one the oracle recorded
-// (docs/spec/Foundation/NSError.md, "Observed", P11); a code for which the records around it
-// disagree is unimplemented and traps ("Not probed", N16).
+// (docs/spec/Foundation/NSError.md, "Observed", P11); a code whose text Nashi knows to exist
+// and does not hold is unimplemented and traps ("Not probed", N16).
 //
-// How a code is read: a POSIX and a Mach code by its low 32 bits, as the oracle recorded for
-// codes past them (P11 (e) and (f)) and as Apple's published source hands the code to the C
-// library (swiftlang/swift-corelibs-foundation, Sources/CoreFoundation/CFError.c); a Mach code
-// as a system, a subsystem, and a number (apple-oss-distributions/xnu, osfmk/mach/error.h).
-// Which of them have a text is the oracle's record alone (MachErrorTexts.swift).
+// How a code is read is taken from Apple's published sources:
+// - POSIX and Mach: the code is handed to the C library as an `int`, and a text that is absent
+//   or empty is no answer (swiftlang/swift-corelibs-foundation, Sources/CoreFoundation/CFError.c).
+// - Mach: the parts of a code, the systems that have texts, and the numbers that stand for a
+//   code of another subsystem (apple-oss-distributions/xnu, osfmk/mach/error.h and
+//   libsyscall/mach/mach_error_string.c, error_codes.c). No text is taken from them.
 
 internal import NashiRuntime
 
@@ -314,37 +315,94 @@ internal enum SystemErrorDomains {
 
     // MARK: Mach
 
-    /// The text of a code as the description that is not localized, or nil. The low 32 bits of
-    /// a code are a system (6 bits), a subsystem (12 bits), and a number (14 bits). A system
-    /// recorded without a text answers nil. In one recorded with texts, a subsystem whose
-    /// numbers are read answers the text of the number or that the code is unknown, and any
-    /// other subsystem one text that names the system. A subsystem between those recorded
-    /// answers as the two around it where they agree, and is unimplemented where they do not.
+    /// The texts of the return codes of the kernel, by their number, without the name of the
+    /// subsystem before them.
+    private static let kernelTexts: [String] = [
+        "successful",
+        "invalid address",
+        "protection failure",
+        "no space available",
+        "invalid argument",
+        "failure",
+        "resource shortage",
+        "not receiver",
+        "no access",
+        "memory failure",
+        "memory error",
+        "already in set",
+        "not in set",
+        "name exists",
+        "aborted",
+        "invalid name",
+        "invalid task",
+        "invalid right",
+        "invalid value",
+        "urefs overflow",
+        "invalid capability",
+        "right exists",
+        "invalid host",
+        "memory present",
+        "memory data moved",
+        "memory restart copy",
+        "invalid processor set",
+        "policy limit",
+        "invalid policy",
+        "invalid object",
+        "already waiting",
+        "default set",
+        "exception protected",
+        "invalid ledger",
+        "invalid memory control",
+        "invalid security",
+        "not depressed",
+        "object terminated",
+        "lock set destroyed",
+        "lock unstable",
+        "lock owned by another",
+        "lock owned by self",
+        "semaphore destroyed",
+        "RPC terminated",
+        "terminate orphan",
+        "let orphan continue",
+        "service not supported",
+        "remote node down",
+        "thread not waiting",
+        "operation timed out",
+        "code signing error",
+        "policy is static",
+        "insufficient input buffer size",
+        "denied by security policy",
+        "missing kernel collection",
+        "invalid kernel collection",
+        "result not found",
+    ]
+
+
+    /// The systems of error.h that error_codes.c gives texts: the kernel, user space, servers,
+    /// the two of IPC, virtual memory, libkern, and IOKit.
+    private static let machSystemsWithTexts: Set<Int32> = [0, 1, 2, 3, 4, 7, 0x37, 0x38]
+
+    /// The numbers mach_error_string.c reads as codes of IPC and of three servers.
+    private static let machCodesOfOtherSubsystems: [ClosedRange<Int32>] = [-399 ... -100, 1000 ... 1099, 1600 ... 1699, 27600 ... 27699]
+
+    /// The text of a code as the description that is not localized. A code is a system (6
+    /// bits), a subsystem (12 bits), and a number (14 bits). A system without texts answers
+    /// nothing; a return code of the kernel answers its text, and a number past the last one
+    /// that it is unknown; the text of any other subsystem is not held.
     private static func machText(_ code: Int) -> String? {
         let error = Int32(truncatingIfNeeded: code)
-        if let text = MachErrorTexts.codes[error] {
-            return text
+        if machCodesOfOtherSubsystems.contains(where: { $0.contains(error) }) {
+            nashiUnimplemented("NSError.localizedDescription")
         }
-        if MachErrorTexts.codesBelowZero.contains(error) {
-            return MachErrorTexts.unknownCode
-        }
+        let system = (error >> 26) & 0x3f
         let subsystem = (error >> 14) & 0xfff
-        let number = error & 0x3fff
-        guard let system = MachErrorTexts.systems[(error >> 26) & 0x3f] else {
+        let number = Int(error & 0x3fff)
+        guard machSystemsWithTexts.contains(system) else {
             return nil
         }
-        let numbersAreRead: Bool
-        if MachErrorTexts.recordedSubsystems.contains(subsystem) || subsystem == MachErrorTexts.lastSubsystem {
-            numbersAreRead = system.subsystems[subsystem] != nil
-        } else {
-            numbersAreRead = system.subsystems[MachErrorTexts.recordedSubsystems.upperBound] != nil
-            guard numbersAreRead == (system.subsystems[MachErrorTexts.lastSubsystem] != nil) else {
-                nashiUnimplemented("NSError.localizedDescription")
-            }
+        guard system == 0, subsystem == 0 else {
+            nashiUnimplemented("NSError.localizedDescription")
         }
-        guard numbersAreRead else {
-            return "(\(system.name)/?) unknown subsystem error"
-        }
-        return system.subsystems[subsystem]?[number] ?? MachErrorTexts.unknownCode
+        return number < kernelTexts.count ? "(os/kern) " + kernelTexts[number] : "unknown error code"
     }
 }
