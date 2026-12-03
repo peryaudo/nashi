@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/a12_skip_doubleValue_c_5_D800_to_DFFF",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": [
+        [55296, 57343, "0.0"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cc9814b9ed9a7cfa3bc2b131793f7f3c596339d32df0df8a19504362b8634c5"
+}

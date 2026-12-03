@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/a19_whitespacesAndNewlines_c_E000_to_FFFF",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": [
+        [57344, 65535, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e77b2c65a07249ffd82fb354f9400ebc6fbed464b544832325c0bb917d154f39"
+}

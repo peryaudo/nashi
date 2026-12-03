@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSString/a12_skip_boolValue_c_y_C000_to_D7FF",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": [
+        [49152, 55295, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e2d64b7b7853bf1d52f4e9d6f2deea3d08bed3a839face1c8a1adcde07d609c"
+}
