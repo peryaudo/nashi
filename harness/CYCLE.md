@@ -1,6 +1,6 @@
 # One supervisor cycle — concrete procedure
 
-This is the how-to for PROMPT.md §4.2. The session that runs a cycle is the supervisor (Fable 5.2).
+This is the how-to for PROMPT.md §4.2. The session that runs a cycle is the supervisor (Opus 5.5 from cycle 55, PROMPT_AMENDMENTS item 34).
 All state is in files; nothing is remembered between cycles. Launch agents only through the named
 workflows (their roles fix the models); never use built-in agent types.
 
