@@ -55,3 +55,9 @@ after it had read the Cocoa error codes of swift-foundation. Both were about to 
 tables of system error texts. The run came back `lost` each time and went on when
 resumed, so nothing was judged on a partial answer; about 40 minutes of agent work were
 repeated. No model was replaced. If this recurs on other text tables it will cost more.
+
+## 2026-12-03 (cycle 53): no product unit merged; a licence point to look at
+
+- `Foundation/NSError` failed the gate twice more (three failures) and `Foundation/NotificationCenter` once. The causes are in ADR-0048 to ADR-0050: the workflow had no way from the review back to the probe author (fixed, main `bc3ec783`), and NotificationCenter's probes name types of areas that are not on the target yet (the order of the lines is changed).
+- Licence: the NSError implementer read xnu's `libsyscall/mach/error_codes.c` and `mach_error_string.c` (APSL 2.0) to learn which Mach systems have text tables. No text of them is on main (the unit was reverted), and ADR-0048 (b) says the next run takes those facts from goldens only. The NotificationCenter unit (also reverted) copies a 64-character alphabet from swiftlang/llvm-project's lldb (Apache-2.0 with the LLVM exception) without a notice entry; its BACKLOG line asks for the entry.
+
