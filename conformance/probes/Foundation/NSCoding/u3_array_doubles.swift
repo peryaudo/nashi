@@ -12,14 +12,14 @@ private func reader(_ data: Data) -> NSKeyedUnarchiver? {
 func probe_Foundation_NSCoding_u3_array_doubles(_ r: Recorder) {
     let archiver = NSKeyedArchiver(requiringSecureCoding: false)
     let values: [Double] = [0.5, -2.25]
-    archiver.encodeArray(ofObjCType: "d", count: 12, at: values)
+    archiver.encodeArray(ofObjCType: "d", count: 2, at: values)
     archiver.finishEncoding()
     guard let u = reader(archiver.encodedData) else {
         r.record("opened", false)
         return
     }
     r.record("opened", true)
-    var out = [Double](repeating: 0, count: 12)
-    u.decodeArray(ofObjCType: "d", count: 12, at: &out)
+    var out = [Double](repeating: 0, count: 2)
+    u.decodeArray(ofObjCType: "d", count: 2, at: &out)
     r.record("values", out)
 }
