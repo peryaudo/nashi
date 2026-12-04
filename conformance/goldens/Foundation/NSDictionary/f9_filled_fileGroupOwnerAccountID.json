@@ -4,10 +4,10 @@
     {
       "key": "answer",
       "kind": "value",
-      "value": 1234
+      "value": 20
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6228821ce5a5062e83209517dfa7386fd46aa765239f847fba3dd7b516441a46"
+  "source_sha256": "d67d63b7ed7a5f1ff5944f6ec6fbb7583cac8fbc5d90ab41fc3d4a9289597549"
 }
