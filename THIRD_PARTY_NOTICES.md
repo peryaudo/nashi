@@ -7,7 +7,9 @@ Columns: name | version | license (SPDX) | kind | origin | purpose.
 Kinds: `toolchain` (build tool, not bundled), `system` (found with pkg-config), `vendored`
 (`ThirdParty/<name>/`), `vendored-apple-oss` (Apple's official OSS in `ThirdParty/<name>/`, with a
 `VERSION` file naming the repository, tag, and commit), `package` (SwiftPM dependency), `test-only`
-(not part of the product).
+(not part of the product), `adapted` (source of Apple's official OSS, or data of the Unicode
+Character Database, that Nashi's own files were written from; nothing of it is vendored or
+linked, and the files that hold it are listed in "Code and data adapted into Nashi's own files").
 
 APSL-2.0 code is accepted in `ThirdParty/objc4/` only (PROMPT.md §2.2 item 4): no file outside that
 directory carries it, no file inside it carries Nashi's Apache-2.0 SPDX line, and changes to it stay
@@ -23,6 +25,11 @@ inside it, where they show as a diff against the release placed there unmodified
 | swift-foundation | swift-6.4.3-RELEASE | Apache-2.0 WITH Swift-exception | vendored-apple-oss | https://github.com/swiftlang/swift-foundation | The value types of the module `Foundation` (`Data`, `Date`, `URL`, `Locale`, `TimeZone`, `Calendar`, `JSONEncoder` and the rest; PROMPT.md §6.1, §2.2 item 8, ADR-0041): the sources of `FoundationEssentials`, `FoundationInternationalization` and `_FoundationCShims` at commit 5fa10afe2b806f979c8a888e8bdeef0b321bf33c, the commit of `toolchain/PINS.json`, built for the Nashi target by `Sources/ObjCRuntime/build-frameworks` as shared libraries of their own; what was taken and the changes to nine files are recorded in `ThirdParty/swift-foundation/README.md`; `NOTICE.txt` there names the code upstream derived from others, and two files carry a license of their own, listed below |
 | swift-collections | 1.1.6 | Apache-2.0 WITH Swift-exception | vendored-apple-oss | https://github.com/apple/swift-collections | The collections `FoundationEssentials` is built on (the rope of `AttributedString`, ordered collections, the deque), as the one module `_FoundationCollections`, upstream's build for the toolchain; the sources of four modules at commit c11818f3cae0780656baa430b49e7f163f08dffd, the commit of `toolchain/PINS.json`, unchanged (`ThirdParty/swift-collections/README.md`); built by `Sources/ObjCRuntime/build-frameworks` as a shared library of its own |
 | swift-foundation-icu | as shipped in swift-toolchain 6.4.3 (swift-foundation-icu swift-6.4.3-RELEASE) | Unicode-3.0 | toolchain | The toolchain's `usr/lib/swift/linux/lib_FoundationICU.so` and `usr/lib/swift/_foundation_unicode` (upstream https://github.com/swiftlang/swift-foundation-icu) | ICU with its data, which `FoundationInternationalization` needs for locales, calendars, time zones and formatting; `Sources/ObjCRuntime/build-frameworks` copies the library and its headers from the official toolchain of the pinned release beside the libraries it builds, where a Nashi process loads it (PROMPT.md §2.2 item 8, ADR-0041); neither source nor library is in the repository |
+| swift-corelibs-foundation (CFString) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | Comparing, searching, character clusters, case mapping and the hash of `NSString`, from `CFString.c` and `CFUniChar.c` (ADR-0052) |
+| swift-corelibs-foundation (CFNumber) | branch `main` as fetched on 2026-12-02 (the source `[CFN]` of `docs/spec/Foundation/NSNumber.md`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The stored type, the conversion to an integer of 128 bits and the hash of `NSNumber`, from `CFNumber.c` and `ForFoundationOnly.h` (ADR-0052) |
+| swift (Foundation overlay) | swift-5.4-RELEASE | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift | The bridging of the Swift numeric types to `NSNumber` and whether a type holds a number exactly, from the Foundation overlay `stdlib/public/Darwin/Foundation/NSNumber.swift` (ADR-0052) |
+| swift-foundation (String+Path) | swift-6.4.3-RELEASE, the vendored release of the row swift-foundation | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-foundation | The characters a path extension may not hold, from `Sources/FoundationEssentials/String/String+Path.swift` (ADR-0052) |
+| Unicode Character Database | the mappings taken equal those of version 15.0.0 | Unicode-3.0 | adapted | https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt | The `<wide>` and `<narrow>` decomposition mappings of U+FF00 to U+FFEF, for the option `widthInsensitive` (ADR-0052) |
 | BIZ-UDGothic | 1.05 | OFL-1.1 | test-only | Ubuntu package fonts-morisawa-bizud-gothic 1.05-2 (upstream https://github.com/googlefonts/morisawa-biz-ud-gothic) | Test fonts (Regular/Bold) in `conformance/fonts/` |
 
 ## Files under a license of their own
@@ -57,6 +64,24 @@ What follows is not a dependency that is built or linked, so it has no row above
 of Apple's official OSS and data of the Unicode Character Database that files under `Sources/`
 were written from (PROMPT.md §2.2 items 7 and 8, PROMPT_AMENDMENTS item 28 (e)). Each entry
 gives name, version, license, origin, the files of Nashi that hold the adaptation, and purpose.
+
+Each row of kind `adapted` above is one source; the lines below, which `tools/license-check`
+reads, name each Nashi file that holds an adaptation, the row it is adapted from, and the files
+of that source it was written from. Each such file carries Nashi's SPDX line and names the
+source and those files, `NOTICE` names the source, its license and those files, and a file
+under `Sources/` that says it holds an adaptation must have a line here.
+
+- `Sources/Foundation/String/StringComparison.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
+- `Sources/Foundation/String/StringClusters.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
+- `Sources/Foundation/String/StringCase.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`, `Sources/CoreFoundation/CFUniChar.c`
+- `Sources/Foundation/Bridge/NSString.m`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
+- `Sources/Foundation/Number/NSNumber.swift`: adapted from swift-corelibs-foundation (CFNumber): `Sources/CoreFoundation/CFNumber.c`, `Sources/CoreFoundation/include/ForFoundationOnly.h`
+- `Sources/Foundation/Bridge/NumberBridging.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSNumber.swift`
+- `Sources/Foundation/Number/NSNumber.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSNumber.swift`
+- `Sources/Foundation/String/StringPaths.swift`: adapted from swift-foundation (String+Path): `Sources/FoundationEssentials/String/String+Path.swift`
+- `Sources/Foundation/String/StringWidthTable.swift`: adapted from Unicode Character Database: `UnicodeData.txt`
+
+In more words:
 
 swift-corelibs-foundation, tag swift-6.4.3-RELEASE (commit
 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`), Apache-2.0 WITH
