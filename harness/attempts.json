@@ -191,6 +191,10 @@
   "fails": 0,
   "moved": 0
  },
+ "Foundation/Threading": {
+  "fails": 0,
+  "moved": 0
+ },
  "Foundation/URL": {
   "fails": 0,
   "moved": 0
@@ -475,11 +479,19 @@
   "fails": 0,
   "moved": 0
  },
+ "M4/notices-ported-algorithms": {
+  "fails": 0,
+  "moved": 0
+ },
  "M4/oracle-build-blame": {
   "fails": 0,
   "moved": 0
  },
  "M4/oracle-launch-retry": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M4/oracle-moved-holdout-golden": {
   "fails": 0,
   "moved": 0
  },
