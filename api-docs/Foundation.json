@@ -30909,24 +30909,6 @@
       "compileProbe": "Foundation/Threading/compile_OperationQueue_name"
     },
     {
-      "name": "OperationQueue.underlyingQueue",
-      "kind": "property",
-      "declaration": "unowned(unsafe) var underlyingQueue: dispatch_queue_t? { get set }",
-      "availability": {
-        "iOS": "8.0",
-        "iPadOS": "8.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.10",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/operationqueue/underlyingqueue",
-      "area": "Foundation/Threading",
-      "compileProbe": "Foundation/Threading/compile_OperationQueue_underlyingQueue"
-    },
-    {
       "name": "OperationQueue:CVarArg",
       "kind": "conformance",
       "declaration": "extension OperationQueue : CVarArg",
@@ -31087,6 +31069,24 @@
       "url": "https://developer.apple.com/documentation/foundation/blockoperation/executionblocks",
       "area": "Foundation/Threading",
       "compileProbe": "Foundation/Threading/compile_BlockOperation_executionBlocks"
+    },
+    {
+      "name": "OperationQueue.underlyingQueue",
+      "kind": "property",
+      "declaration": "unowned(unsafe) var underlyingQueue: DispatchQueue? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operationqueue/underlyingqueue",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_OperationQueue_underlyingQueue"
     }
   ]
 }

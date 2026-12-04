@@ -12,7 +12,10 @@ the underlying dispatch queue); and for the two enumerations `QualityOfService` 
 `Operation.QueuePriority` (PROMPT.md §7.6 step 2). Every statement under "Documented behavior"
 is an own-words summary of the cited source; nothing is quoted. "Unspecified" marks what the
 sources do not say; each such item states the inputs that make the open answers differ and the
-value that tells them apart. No statement of this memo rests on an observation.
+value that tells them apart. The statements under "Documented behavior" and "Unspecified" rest
+on the cited pages only; "Ended the process", "What the oracle run settled", and the element type
+of `executionBlocks` rest on the oracle run of cycle 55, and each names the public probe whose
+golden or ended run shows it.
 
 This is a baseline area (PROMPT_AMENDMENTS item 24, RULEBOOK R61): `Foundation` has no target in
 `Package.swift` and the area is not listed in `conformance/TARGET_AREAS.txt` (item 31), so the
@@ -481,6 +484,9 @@ statement about Apple's behavior.
   the spelling that builds, and the diagnostic of the other is not a value.
 - K3. Whether a value of type `DispatchQueue` can be assigned to `underlyingQueue` and whether
   the property reads back as `DispatchQueue?` (the page spells the type `dispatch_queue_t`).
+  Settled: both hold (`compile_OperationQueue_underlyingQueue` builds with the key path type
+  `ReferenceWritableKeyPath<OperationQueue, DispatchQueue?>`, and `k3_underlying_dispatchqueue`
+  reads back the queue set, not `nil`); the `api-docs` entry spells the type `DispatchQueue?`.
 - K4. Whether `QualityOfService.userInteractive.rawValue` and
   `Operation.QueuePriority.normal.rawValue` are accepted as `Int`.
 - K5. Whether the deprecated members (`Operation.threadPriority`, the three notification names)
@@ -611,7 +617,10 @@ statement about Apple's behavior.
 - T10. `stackSize` (D21), each on a new unstarted thread: set 1048576 and read back; set 1000
   (not a multiple of 4096) and read back (kept, rounded, or refused, which keeps the old
   value); set 8192 (below the 16 KiB minimum of [G-TM]) and read back; set 0 and read back.
-  And on a thread that runs (set from inside to 1048576): read back inside.
+  And on a thread that runs (set from inside to 1048576): read back inside. Settled in part:
+  1048576, 524288, 16384, 2097152, 65536 and 49152 read back as set, and so does 1048576 set
+  inside a running thread (`t10_stacksize_set`, `t10_stacksize_set_other`,
+  `t10_stacksize_running`); 1000 and 0 ended the process (P8); 8192 was never run (X20).
 - T11. `stackSize` of `Thread.main` (main): a value, 1048576 if [G-TM]'s iOS figure holds.
 - T12. `qualityOfService` (each a case name): of `Thread.main` (main); set `.utility` on a new
   thread before `start()`, read back at once and inside through `Thread.current`; set
@@ -740,7 +749,10 @@ statement about Apple's behavior.
 
 - B1. `BlockOperation(block:)`: `executionBlocks.count` 1; after `addExecutionBlock(_:)`, 2;
   calling `executionBlocks[1]()` by hand runs the second block (its counter 1) without
-  starting the operation (`isExecuting` and `isFinished` `false`).
+  starting the operation (`isExecuting` and `isFinished` `false`). Settled in part: the counts
+  are 1 then 2, no block has run and the operation neither executes nor has finished
+  (`b1_execution_blocks_count_call`); calling a block by hand ended the process and stays open
+  (P1, X19).
 - B2. `BlockOperation()` with no block (K1): `executionBlocks.count` 0; `start()` returns and
   `isFinished` is `true`.
 - B3. `start()` by hand with one block: the block ran when `start()` returned (count 1, read
@@ -995,6 +1007,36 @@ R62).
   host's thread.
 - X18. What each class's `description` and `debugDescription` give beyond G2: they hold
   addresses.
+- X19. Reading an element of `executionBlocks` and calling it by hand (B1, P1): the one run
+  ended the process on `executionBlocks[1]()` without telling the read from the call. It would
+  be settled by probes that each record a value first and then: read `executionBlocks[1]` into
+  a constant and record a value before calling it; read `first`; iterate the array without a
+  subscript; and read an element of a finished operation (B5's state).
+- X20. `stackSize` set to a value below 16384 other than the two recorded ones, and to a value
+  at or above 16384 that is not a multiple of 4096 (T10, P8): no golden shows either. It would
+  be settled by a probe that sets 8192 (or 12288) alone and one that sets a non-multiple at or
+  above 16384 (20000) alone, each recording a value before the assignment and reading the
+  property back after it.
+
+## What the oracle run settled
+
+Source: the public goldens of the oracle run of cycle 55. Where a documented statement and the
+simulator disagree, the simulator decides (R2); the statements above stay as the pages give them.
+
+- D50 and Q1: `qualityOfService` of a new queue of one's own reads `default`, not `background`
+  (`q1_defaults`).
+- D21 and T11: `stackSize` of `Thread.main` reads 524288, not [G-TM]'s 1 MiB
+  (`t11_stacksize_main`).
+- D29 with [G-Op], and O6: a second `start()` of a finished operation did not end the process
+  and did not run `main()` again (runs 1 after each, `o6_start_twice_finished`).
+- D34 with [G-Op], and O19: setting `completionBlock` on a finished operation did not end the
+  process; the property reads back set and the block never runs (`o19_completion_after_finish`).
+- D33 and O4: `cancel()` of an operation in no queue leaves `isFinished` `false` (cancelled and
+  ready); a later `start()` runs nothing and finishes it (`o4_cancel_unqueued`). The page of the
+  class is right and the page of `cancel()` is not.
+- D20 and T8: a value set in a thread's own dictionary inside the thread reads `nil` from the
+  probe after the thread finished (`t8_dictionary_per_thread`).
+- K3 and B1 are settled as their items say; T10 in part (P8, X20).
 
 ## Ended the process
 
@@ -1004,15 +1046,17 @@ not in the probes' own code. Each probe was rewritten to stop one step short of 
 take the nearest other state, under its own name, and those rewritten probes bound the case
 (R64). Nashi traps on the stated precondition and on nothing narrower or wider.
 
-- P1. `executionBlocks[1]` of a `BlockOperation` made with one block and given a second with
-  `addExecutionBlock(_:)`, neither started nor finished (B1, `b1_execution_blocks_count_call`).
-  The read of the element ended the process before the block could be called; `count` of the
-  same array had been read twice before it without harm. Precondition: reading an element of
-  `executionBlocks` through the Swift array, for any operation that holds at least one block;
-  the recorded case meets it and no golden contradicts it (no probe reads an element). Bounded
-  by: `b1_execution_blocks_count_call` (the counts, one step short), `b2_no_block` (an operation
-  with no block, which has no element to read), and `b5_blocks_after_finish` (the count of a
-  finished operation).
+- P1. The expression `op.executionBlocks[1]()` on a `BlockOperation` made with one block and
+  given a second with `addExecutionBlock(_:)`, neither started nor finished (B1,
+  `b1_execution_blocks_count_call` in its first source). `count` of the same array had been
+  read twice before it without harm. The subscript and the call were one expression with no
+  record between them, so the run does not tell whether the read of the element or the call of
+  the block ended the process. Precondition: none can be given; the case is X19 under "Not
+  probed" (R64, R62), and B1's question whether a block read from the array can be called by
+  hand stays open. Bounded only by: `b1_execution_blocks_count_call` (the counts, one step
+  short), `b2_no_block` (an operation with no block) and `b5_blocks_after_finish` (the count of
+  a finished operation); no public probe reads an element without calling it, reads `first`,
+  or iterates the array.
 - P2. `addExecutionBlock(_:)` on a `BlockOperation` of one block that was started by hand and has
   finished (B6, `b6_add_after_finish`). Precondition: the receiver executes or has finished, as
   D37 states. Bounded by: `b6_add_after_finish` (the finished operation and its count, one step
@@ -1042,10 +1086,15 @@ take the nearest other state, under its own name, and those rewritten probes bou
 - P8. `stackSize = 1000` on a new unstarted `Thread(block:)` (T10, `t10_stacksize_set`; the later
   values of that probe were never reached), and `stackSize = 0` on another (a probe of its own,
   `t10_stacksize_zero`, written in cycle 55 to settle the value 0, which ended the process too
-  and was removed). Precondition: a value below 16384 or not a multiple of 4096, the least and
-  the granularity that D21 and [G-TM] give; the two recorded cases meet it. Bounded by:
-  `t10_stacksize_set` (1048576, 524288 and 16384, the least that may be asked for),
-  `t10_stacksize_running`, and T2 (the value of an unstarted thread, 524288).
+  and was removed). Precondition: a value below 16384, the least that [G-TM] says may be asked
+  for; both recorded cases meet it and no golden contradicts it. Bounded by:
+  `t10_stacksize_set` (1048576, 524288 and 16384, accepted and read back as set),
+  `t10_stacksize_set_other` (2097152, 65536 and 49152, likewise), `t10_stacksize_running`, and T2
+  (the value of an unstarted thread, 524288). Between 1000 and 16384 no value was run: T10's
+  8192 never ran (the first source ended at 1000 before it), so no golden shows a value between
+  the two recorded cases and the least accepted one. A value at or above 16384 that is not a
+  multiple of 4096, which D21's granularity alone does not say is refused, is X20 under "Not
+  probed".
 - P9. `start()` a second time on a `Thread(block:)` that had finished (`t7_start_finished`), and
   on one whose block still waited (`t7_start_twice_running`). Precondition: the thread was started
   before, whatever its state since. Bounded by: the two probes, each one step short (finished and
