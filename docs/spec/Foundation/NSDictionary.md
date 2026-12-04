@@ -528,8 +528,9 @@ the compiler, not of the pages, and the compiler decides what source can use (RU
   first run for `"@"` alone: the call ends the process (see "Ended the process"); the other
   cases are the `l4_` probes.
 - L5. `objects(forKeys:notFoundMarker:)` with `[]` (empty result), with `["a", "x", "a"]` on
-  `{"a": 1}` with the marker an `NSNull` (the three elements, `is NSNull` for each), and whether
-  the marker element is `===` to the marker passed.
+  `{"a": 1}` with the marker an object of its own identity (a new `NSObject`, not a singleton such
+  as `NSNull`, so that the caller's object and a new one differ): the three elements, `is NSNull`
+  for each, and whether the marker element is `===` to the marker passed.
 - L6. `allKeys(for:)` on `{"a": 1, "b": 1, "c": 2}` with `1` (sorted keys), with
   `NSNumber(value: 1.0)`, with `true`, with `3` (empty).
 - L7. The subscript with a key of type `Any` given a key that is not an object type (a Swift
@@ -761,10 +762,14 @@ the compiler, not of the pages, and the compiler decides what source can use (RU
 - F9. The file-attribute accessors on a dictionary built by hand under the raw values of the
   `FileAttributeKey` constants (`FileAttributeKey.size.rawValue` and the like, the dictionary
   made with those strings as keys): each of the sixteen accessors with its key holding an
-  `NSNumber` (`1234` for the integer accessors, `true` for the three `Bool` ones, `0x41424344`
-  for the two codes), an `NSString` (`fileType()`, the two account names; the value of
+  `NSNumber`, an `NSString` (`fileType()`, the two account names; the value of
   `FileAttributeType.typeRegular.rawValue` for the type), or a `Date` (the two dates): the
-  answer of each. On an empty dictionary: the answer of each (D41 gives the expected ones).
+  answer of each. Every key holds a value no other key holds, so that an accessor that read
+  another key would answer otherwise: the size `1201`, the permissions `420`, the owner and group
+  IDs `501` and `20`, the file and system numbers `7777` and `3333`, the type and creator codes
+  `0x41424344` and `0x45464748`, the dates `1000` and `2000` after the reference date, the names
+  `"owner"` and `"group"`; for each of the three `Bool` accessors its own key holds `true` and the
+  other two `false`. On an empty dictionary: the answer of each (D41 gives the expected ones).
 - F10. `fileSize()` where the size key holds `NSNumber(value: -1)` and where it holds
   `NSNumber(value: 2.5)`: the answer of each. Where it holds the string `"12"`: the answer, or the
   call ends the process. May end the process.
