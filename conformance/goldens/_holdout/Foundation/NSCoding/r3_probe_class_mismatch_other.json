@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/NSCoding/r3_probe_class_mismatch_other",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "node_init_calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "node2_init_calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f95fdcd5417fe79d26c2187ebd7a7667a1753e54ee723ce7c618e64598b4d22e"
+}

@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/NSCoding/d3_throwing_encode_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 6,
+        "domain": "probe.d3o"
+      }
+    },
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["after"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73e46ee74cdc951e38df6181ace0fa465b2069fe947669be5c75e448e0f6d93c"
+}

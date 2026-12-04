@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/NSCoding/b3_minimum_length_short_other",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9dd37b551e6105c69a79ec623a88cbe176fb4b6962ab026d0453eb52d45aab70"
+}

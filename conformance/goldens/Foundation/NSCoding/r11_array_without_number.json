@@ -25,9 +25,14 @@
       "key": "count",
       "kind": "value",
       "value": 3
+    },
+    {
+      "key": "numbers",
+      "kind": "value",
+      "value": [1, 2, 3]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b6bffbec842d9e9d73e747d09322c304201fba89873674ae166e735b4438267a"
+  "source_sha256": "37010c3887759c55fcd62026894c809b9756bd864f41361e4825fbac352ac8da"
 }

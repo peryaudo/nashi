@@ -5,9 +5,11 @@
       "key": "inside_init",
       "kind": "value",
       "value": {
+        "bytes": [1, 2],
         "error": {
           "none": true
         },
+        "is_data": true,
         "value_is_nil": false
       }
     },
@@ -29,5 +31,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "0ea4ca9e2cac2a19ce052ae4c8674d3d6681cd26c05824369c4ae0fcc8c4a95d"
+  "source_sha256": "ff1885bc5f71d70dcf237db30d7e474eceec04bf0ae169d1bf29892ce48e73dc"
 }

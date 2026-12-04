@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/x7_system_version_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28c4473696606ec5a2c17b6c45c810f6442baa1ff45a2da7cdecc5c977567b13"
+}

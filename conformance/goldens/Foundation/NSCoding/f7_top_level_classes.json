@@ -22,6 +22,16 @@
       "value": false
     },
     {
+      "key": "is_data",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1]
+    },
+    {
       "key": "error_after",
       "kind": "value",
       "value": null
@@ -29,5 +39,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a182aacc5c625edc39210c971cf42e43e4824800a5995cc101f8f37aad6c0f32"
+  "source_sha256": "ea9ba1aa9c2744914c89f120848ac43898715623dc9073e5caefa8a14de90115"
 }

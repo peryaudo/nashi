@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSCoding/o6_scope_other",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inside_init",
+      "kind": "value",
+      "value": {
+        "contains_name": true,
+        "contains_top": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e91e57b0afff44deed25face8eade6f1a67d9da2636894200ae9d547ef103b48"
+}
