@@ -621,7 +621,9 @@ statement about Apple's behavior.
   `Thread.threadPriority()`.
 - T14. `setThreadPriority(_:)` on a thread of the probe's own (never the probe's thread): with
   0.5 (result `Bool`, then `Thread.threadPriority()`); with 2.0 and with -1.0 (results, then
-  `Thread.threadPriority()`); recorded rounded to 6 places.
+  `Thread.threadPriority()`); recorded rounded to 6 places. Each value has a probe of its own,
+  which records each step as soon as the thread reaches it (the body began, the call returned
+  and its result, the priority read after it) and whether the thread finished.
 - T15. `detachNewThread(_:)` (D16): the block runs once, on a thread that is not the main
   thread and not the probe's (`Bool`s compared inside, written under the lock); after it ran,
   `Thread.isMultiThreaded()` is `true`.
@@ -1051,7 +1053,7 @@ take the nearest other state, under its own name, and those rewritten probes bou
 
 ## Probes
 
-427 probes: 348 public and 79 holdout (18.5%), under `conformance/probes/Foundation/Threading/`
+429 probes: 350 public and 79 holdout (18.4%), under `conformance/probes/Foundation/Threading/`
 and `conformance/holdout/Foundation/Threading/`.
 
 - Compile probes (PROMPT.md §7.5 item 2): one per entry of the area, 174 in all, each named in
@@ -1078,7 +1080,7 @@ and `conformance/holdout/Foundation/Threading/`.
   of each settles the item), L1 per lock class, L3 for `NSLock` and `NSRecursiveLock`, T2 for
   `Thread(block:)` and `Thread()`, T7 for a finished and for a running thread, T8 for identity
   and for what each thread's dictionary holds, T9 for a thread of the probe and for
-  `Thread.main`, T10 for an unstarted and a running thread, T12 for `Thread.main` and for a
+  `Thread.main`, T10 for an unstarted and a running thread, T14 per value (0.5, 2.0, -1.0), T12 for `Thread.main` and for a
   thread of the probe, T17 with an object and with `nil`, E1 and E2 per enumeration, O3 for the
   run and for `OperationQueue.current` inside `main()`, O20 for a finished operation and for the
   wait across two queues, Q12 for `true` and for `false`, and Q22 for an operation of another
@@ -1087,7 +1089,8 @@ and `conformance/holdout/Foundation/Threading/`.
   their own.
 - Means of observation as applied: every probe that waits for another thread does so through a
   file-private class that holds its fields under an `NSCondition` of its own and waits on it at
-  most 0.5 seconds (0.8 where the item's limit is longer) in steps of 0.02 seconds, the dates
+  most 0.5 seconds (0.8 where the item's limit is longer, and one limit of 0.6 seconds shared by
+  all the waits of a T14 probe) in steps of 0.02 seconds, the dates
   read from the clock serving only as limits, except C7, whose item records the one comparison
   with the clock. Group C keeps that condition apart from the condition under test. Threads,
   operations, queues and dates are never recorded; threads are compared with `===` inside the
@@ -1102,9 +1105,9 @@ and `conformance/holdout/Foundation/Threading/`.
   question; none is in the holdout. Those whose call ended the process
   in the oracle run of cycle 55 now stop one step short of it or take the nearest other state, as
   "Ended the process" says; B1 likewise no longer calls an element of `executionBlocks`.
-- The holdout: 44 behavior probes of the 218 (20.2%), drawn group by group in about a fifth of
+- The holdout: 44 behavior probes of the 220 (20.0%), drawn group by group in about a fifth of
   each group's probes: B 2 of 11, C 3 of 13, E 2 of 10, G 1 of 4, K 1 of 7, L 4 of 21, M 2 of 10,
-  O 8 of 38, Q 10 of 48, T 10 of 48, W 1 of 7, and none of N's one probe or of the items that may
+  O 8 of 38, Q 10 of 48, T 10 of 50, W 1 of 7, and none of N's one probe or of the items that may
   end the process. Each holdout probe observes the behavior of one public probe of the same item
   with other inputs (other limits, names, counts, orders of priorities, values, a second instance,
   a detached thread for one started with `start()`) and records nothing that no public probe

@@ -1,14 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
-// T14: Thread.setThreadPriority(_:) from a thread of the probe's own with 0.5, 2.0, -1.0: each
-// result and Thread.threadPriority() after it.
+// T14: Thread.setThreadPriority(_:) with 0.5, a value inside 0.0...1.0, called from a thread of the probe's own.
+// Each step is published as soon as it is known: that the body began, the result of the call,
+// Thread.threadPriority() after it, and whether the thread finished; all waits share one limit.
 import Foundation
 import ProbeKit
 
 private final class Box: @unchecked Sendable {
     let gate = NSCondition()
-    var results: [Bool] = []
-    var priorities: [Double] = []
-    var done = false
+    var entered = false
+    var returned = false
+    var result = false
+    var readBack = false
+    var priority = -1.0
     func change(_ body: () -> Void) {
         gate.lock()
         body()
@@ -20,10 +23,9 @@ private final class Box: @unchecked Sendable {
         defer { gate.unlock() }
         return body()
     }
-    func waitFor(_ seconds: Double = 0.5, _ predicate: () -> Bool) -> Bool {
+    func waitFor(_ end: Date, _ predicate: () -> Bool) -> Bool {
         gate.lock()
         defer { gate.unlock() }
-        let end = Date(timeIntervalSinceNow: seconds)
         while !predicate() {
             let now = Date()
             if now >= end { break }
@@ -36,18 +38,20 @@ private final class Box: @unchecked Sendable {
 func probe_Foundation_Threading_t14_set_priority(_ r: Recorder) {
     let box = Box()
     let t = Thread {
-        var results: [Bool] = []
-        var priorities: [Double] = []
-        for value in [0.5, 2.0, -1.0] {
-            results.append(Thread.setThreadPriority(value))
-            priorities.append(Thread.threadPriority())
-        }
-        box.change { box.results = results; box.priorities = priorities; box.done = true }
+        box.change { box.entered = true }
+        let ok = Thread.setThreadPriority(0.5)
+        box.change { box.result = ok; box.returned = true }
+        let after = Thread.threadPriority()
+        box.change { box.priority = after; box.readBack = true }
     }
+    let end = Date(timeIntervalSinceNow: 0.6)
     t.start()
-    let done = box.waitFor { box.done }
-    _ = box.waitFor { t.isFinished }
-    r.record("done", done)
-    r.record("results", box.read { box.results })
-    r.record("priorities", box.read { box.priorities })
+    _ = box.waitFor(end) { box.readBack }
+    let finished = box.waitFor(end) { t.isFinished }
+    r.record("entered", box.read { box.entered })
+    r.record("returned", box.read { box.returned })
+    r.record("result", box.read { box.result })
+    r.record("read_back", box.read { box.readBack })
+    r.record("priority", box.read { box.priority })
+    r.record("finished", finished)
 }
