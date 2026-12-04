@@ -34238,18 +34238,17 @@
       "kind": "init",
       "declaration": "convenience init(contentsOfURL url: URL, error: ()) throws",
       "availability": {
-        "iOS": "11.0",
-        "iPadOS": "11.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.13",
-        "tvOS": "11.0",
-        "visionOS": "1.0",
-        "watchOS": "4.0"
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdictionary/init(contentsofurl:error:)",
-      "area": "Foundation/NSDictionary",
-      "compileProbe": "Foundation/NSDictionary/compile_NSDictionary_init_contentsOfURL_error"
+      "area": "Foundation/NSDictionary"
     },
     {
       "name": "NSDictionary.init(contentsOfFile:)",
@@ -34475,24 +34474,6 @@
       "url": "https://developer.apple.com/documentation/foundation/nsdictionary/subscript(_:)-52n56",
       "area": "Foundation/NSDictionary",
       "compileProbe": "Foundation/NSDictionary/compile_NSDictionary_subscript"
-    },
-    {
-      "name": "NSDictionary.subscript(_:)",
-      "kind": "subscript",
-      "declaration": "subscript(key: any NSCopying) -> Any? { get set }",
-      "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/nsdictionary/subscript(_:)-52n56",
-      "area": "Foundation/NSDictionary",
-      "compileProbe": "Foundation/NSDictionary/compile_NSDictionary_subscript_2"
     },
     {
       "name": "NSDictionary.subscript(_:)",
@@ -35192,27 +35173,17 @@
       "kind": "init",
       "declaration": "convenience init?(contentsOfURL url: URL)",
       "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
       },
-      "deprecated": true,
-      "deprecatedAt": {
-        "iOS": "27.3",
-        "iPadOS": "27.3",
-        "macCatalyst": "27.3",
-        "macOS": "27.3",
-        "tvOS": "27.3",
-        "visionOS": "27.3",
-        "watchOS": "27.3"
-      },
+      "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdictionary/init(contentsofurl:)-7fxy9",
-      "area": "Foundation/NSDictionary",
-      "compileProbe": "Foundation/NSDictionary/compile_NSDictionary_init_contentsOfURL"
+      "area": "Foundation/NSDictionary"
     },
     {
       "name": "NSDictionary.underestimatedCount",
@@ -35796,18 +35767,17 @@
       "kind": "init",
       "declaration": "init?(contentsOfURL url: URL)",
       "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutabledictionary/init(contentsofurl:)",
-      "area": "Foundation/NSDictionary",
-      "compileProbe": "Foundation/NSDictionary/compile_NSMutableDictionary_init_contentsOfURL"
+      "area": "Foundation/NSDictionary"
     },
     {
       "name": "NSMutableDictionary:CVarArg",
@@ -36042,24 +36012,6 @@
       "url": "https://developer.apple.com/documentation/foundation/nsmutabledictionary",
       "area": "Foundation/NSDictionary",
       "compileProbe": "Foundation/NSDictionary/compile_NSMutableDictionary_conforms_nssecurecoding"
-    },
-    {
-      "name": "NSMutableDictionary:Sendable",
-      "kind": "conformance",
-      "declaration": "extension NSMutableDictionary : Sendable",
-      "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/nsmutabledictionary",
-      "area": "Foundation/NSDictionary",
-      "compileProbe": "Foundation/NSDictionary/compile_NSMutableDictionary_conforms_sendable"
     },
     {
       "name": "NSMutableDictionary:SendableMetatype",
