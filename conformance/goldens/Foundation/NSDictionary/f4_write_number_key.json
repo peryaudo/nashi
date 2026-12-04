@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSDictionary/f4_write_number_key",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3851,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c078595ff989b7738ec04629974b6163a582f7cd4ef52fd0b260730d2120f215"
+}

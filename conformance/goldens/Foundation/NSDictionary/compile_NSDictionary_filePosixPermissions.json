@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSDictionary_filePosixPermissions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ab4c151dfc3f3777e4bf822855094bfd3e91317e121150e32afd05f267c19bb"
+}

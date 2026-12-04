@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/b3_double_as_double",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa7217107980189061257461cba7f86b5d556ed86bf07347926ef15886e0fed8"
+}

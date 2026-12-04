@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/q3_hash_same_count_different",
+  "records": [
+    {
+      "key": "same_hash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4e624fee1c95c67892f90d92c20befd8c1e7c86cc5059d0902f6c8a8945d24f"
+}

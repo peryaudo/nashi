@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSEnumerator_allObjects",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "732224dd7d04519fba6585a90205c4b889022888ec91212d6f504e0df3a25e3c"
+}

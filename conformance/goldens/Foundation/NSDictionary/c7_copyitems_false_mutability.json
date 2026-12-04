@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSDictionary/c7_copyitems_false_mutability",
+  "records": [
+    {
+      "key": "string_is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner_is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deep_is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string_after",
+      "kind": "value",
+      "value": "st"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "596541f0a8f4306e599e977316fbf3aea00b9b84c14f750479bedce372bbf262"
+}

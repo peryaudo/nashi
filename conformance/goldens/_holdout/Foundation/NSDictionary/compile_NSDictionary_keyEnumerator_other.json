@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSDictionary_keyEnumerator_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81f422cd720462b8a4bd7cb667576a947b987bbb917bcdef142053322ade6d61"
+}

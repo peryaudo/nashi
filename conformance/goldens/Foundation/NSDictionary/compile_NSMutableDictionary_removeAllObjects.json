@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSMutableDictionary_removeAllObjects",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc7438111db0c5aba160db86db9d6dd3f9828dd40daa63503cdf975a8080d7a1"
+}

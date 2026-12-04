@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/o1_union_raw_other",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 17
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7b07a555aeb19597dd7b7a1c660eecdafc8ab3ab6e4a8d25ea3b18c26e4df35"
+}

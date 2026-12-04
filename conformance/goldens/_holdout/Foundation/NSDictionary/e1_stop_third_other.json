@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/e1_stop_third_other",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "073d1e6db8ae6e6cd8e2a06b8456adde58f61259ebd52d2df383e50f0ede7fd2"
+}

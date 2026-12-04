@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/f9_empty_fileModificationDate",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "975473e1e4d5f8306e5373a8b77a82b0b1c51e443a6dc4b2187b4c781607698e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/s4_selector_numbers",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["b", "c", "a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00840b6650630e9f32f86b7b42aa7019fa9a5bc8962eb8a250d319b651443202"
+}

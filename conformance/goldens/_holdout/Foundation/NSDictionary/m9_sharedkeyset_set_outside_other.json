@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/m9_sharedkeyset_set_outside_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce131757d7f0a02e659e29447a2a4dea79ea818a6b9e1229200226bfc761f458"
+}

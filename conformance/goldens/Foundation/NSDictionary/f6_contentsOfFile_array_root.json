@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/f6_contentsOfFile_array_root",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02c61f20a04487837cd8cd043ae2ed87a95869617701083211dbf54466d8a985"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSEnumerator_makeIterator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ce64bea3b2cd3b72efa8862f0ae569ac7847e861648bf73cd18214b94fab166"
+}

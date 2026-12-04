@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSDictionary/c11_sharedkeyset_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "count_after",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2213c278b567331e74acc0098c07fadb2449608c810162bc4a916e34503c66cd"
+}

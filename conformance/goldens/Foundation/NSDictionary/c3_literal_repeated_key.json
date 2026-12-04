@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/c3_literal_repeated_key",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d9ec2fc3596604c894e2b85b51c968c22d9066417c39cd9a0861a864006e601"
+}

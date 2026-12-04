@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t5_locale_de_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n    a = \"2.5\";\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd70698d3ed32417a6a16103fd20ce9108a41c3d42cd95ada4d5c57501fa88b6"
+}

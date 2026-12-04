@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/q3_hash_empty_vs_one",
+  "records": [
+    {
+      "key": "same_hash",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d3077339edfb9f71a3a6563a1967da2bd9d419aab5ce3fee03db3b888d5d0a7"
+}

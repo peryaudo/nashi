@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/l8_empty_object_forKey",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61f79acb099e40177883f49824a7f28dff995b46b2e29fd642952bd6ce444452"
+}

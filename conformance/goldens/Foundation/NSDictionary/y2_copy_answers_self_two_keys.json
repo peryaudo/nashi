@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSDictionary/y2_copy_answers_self_two_keys",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "second"
+    },
+    {
+      "key": "kept_is_k1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept_is_k2",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa89ff6cd738036d30d450da8f93c89d32d9259b4fb249ba5f1124d01559bc5e"
+}

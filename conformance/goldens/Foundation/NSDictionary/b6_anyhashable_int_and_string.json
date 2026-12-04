@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSDictionary/b6_anyhashable_int_and_string",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": "int"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "string"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e93a5776b0ce7857fb8d2634a5b6e31bca4c9b649ecf3dde833e95eb864facc"
+}

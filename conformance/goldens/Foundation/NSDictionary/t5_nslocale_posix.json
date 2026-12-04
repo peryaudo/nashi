@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t5_nslocale_posix",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n    a = \"1.5\";\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df61f160e3f860654d227b49e2e066af5fd43e15044fecb2c3795c8d5d77561c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSSortOptions_conforms_expressiblebyarrayliteral",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6301b505aff6b1cc39ad103d5649d5e9ce6b14f8852421f0c2037f9d607d96eb"
+}

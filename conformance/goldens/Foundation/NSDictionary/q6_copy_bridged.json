@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/q6_copy_bridged",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72be3e1aec02c8be941e9b276121c30c1da5e24428455080f4cc3ab8f31a3e07"
+}

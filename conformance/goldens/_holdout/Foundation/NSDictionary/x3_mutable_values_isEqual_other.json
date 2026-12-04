@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/x3_mutable_values_isEqual_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df2ab17eee7edb686859107fc711bbf10411704ca64d2a0bd3611f7152955953"
+}

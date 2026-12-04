@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/f9_empty_fileSystemNumber",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73c47eb87d4844458689e89350ab48a3cffcbc7c73ab97abea0e6f4d3e220210"
+}

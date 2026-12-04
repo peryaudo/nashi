@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSSortOptions_conforms_sendablemetatype",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53486cf88c7d179df117c1af6039cf8f32d38a2ad30d604ba11e37a58d399bbe"
+}

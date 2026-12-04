@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/q3_hash_after_mutation_other",
+  "records": [
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15d90375f61dda211779c9d551eb9e40a2981eeffb144dac3125906070062594"
+}

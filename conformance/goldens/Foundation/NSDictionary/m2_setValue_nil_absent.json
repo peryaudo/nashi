@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/m2_setValue_nil_absent",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93e954a328b1b5d7f4d56dee8fbf19d533af15b9b35e2de209a383334ca32f5c"
+}

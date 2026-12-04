@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSEnumerator_nextObject",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f54167a3f36c43a0c79d9768868892c9afa3423603393b2181d7c462d8d3cc1"
+}

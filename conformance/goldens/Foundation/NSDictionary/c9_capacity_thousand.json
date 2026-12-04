@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/c9_capacity_thousand",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "count_after",
+      "kind": "value",
+      "value": 100
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4d2f2034750727823e5660b1a551c384d891d5a692395a970df2a8ac9e86164"
+}

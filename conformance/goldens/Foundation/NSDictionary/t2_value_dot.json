@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t2_value_dot",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n    k = \"a.b\";\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5eb815782664d411ba32de6f30b0347dbbc922fba7b9457af8304fb1f4f78da3"
+}

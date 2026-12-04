@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSMutableDictionary_init",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7c8b74a2aea36db3cf8600fe1f983afd53bb88f60a5b2553046e69a5753c78b"
+}

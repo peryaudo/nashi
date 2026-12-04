@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/a4_empty_allkeys_allvalues",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9d32df812b3e78e61612880b6ff3c1f58b0e13c8725deee27d1ebbc2cfd45f0"
+}

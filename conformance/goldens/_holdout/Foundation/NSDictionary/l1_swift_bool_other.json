@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/l1_swift_bool_other",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "int"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a2d2f23e74937d70fa8cc23da2776e6de3fbea88c07582b567e85c01ac69f8e"
+}

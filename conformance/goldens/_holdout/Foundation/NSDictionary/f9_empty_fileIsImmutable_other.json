@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/f9_empty_fileIsImmutable_other",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb20a46fa86684801273c31e28e5ec004565cbb6e434293bc15ceecaf5d7d77e"
+}

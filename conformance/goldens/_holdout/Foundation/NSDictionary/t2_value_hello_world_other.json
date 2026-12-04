@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t2_value_hello_world_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n    k = \"x y z\";\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20f3af700d1652be2d9b943f1909ebf966d5332d175d5d58fd60863ae58768cc"
+}

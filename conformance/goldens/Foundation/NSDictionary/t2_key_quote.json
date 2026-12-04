@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t2_key_quote",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n    \"a\\\"b\" = 1;\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa75e071fb8cb281f59a165dcd4609ae74b75fbaff437f6d2cd640509ceef617"
+}

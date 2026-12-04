@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/f5_write_url_atomic_true_other",
+  "records": [
+    {
+      "key": "written",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8658466ed771249cba823368b76ac961d1a0da7ccb2477835b2806e33f0546e4"
+}

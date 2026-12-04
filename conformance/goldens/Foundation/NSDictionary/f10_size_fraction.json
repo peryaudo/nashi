@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/f10_size_fraction",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de6bc68ba5bc3085eb569931c782bbe0f758b48435c171cd4d3c4487301d9725"
+}

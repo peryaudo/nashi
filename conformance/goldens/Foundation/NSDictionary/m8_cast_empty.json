@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/m8_cast_empty",
+  "records": [
+    {
+      "key": "cast_succeeds",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cca76a02ff2ea482231b99eac5242a47d76ee9c01e978790c9d9d49080a29c2b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/f9_filled_fileGroupOwnerAccountName",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": "group"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05d9515ca177f9aada32f5d8cbda0f3fa0c3674de5acdaed95a768b3ba6ddf7f"
+}

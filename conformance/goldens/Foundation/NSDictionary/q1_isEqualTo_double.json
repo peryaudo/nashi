@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/q1_isEqualTo_double",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a65fd7658b55a2f55da2aff3198e63d3dfdade8c6444d16b9f813286eecc02df"
+}

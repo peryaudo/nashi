@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSDictionary/e6_objectenumerator_exhaust",
+  "records": [
+    {
+      "key": "objects",
+      "kind": "value",
+      "value": ["x", "y", "z"]
+    },
+    {
+      "key": "again_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "third_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "056f14db316575699ea80c55b04610296c0d7f948e9d4f564a62953d67c73729"
+}

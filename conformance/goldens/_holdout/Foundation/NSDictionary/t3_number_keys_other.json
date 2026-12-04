@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t3_number_keys_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n    7 = v7;\n    11 = v11;\n    20 = v20;\n    \"-4\" = \"v-4\";\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14fb934deee6c323f80c2fb67b46984a60dbaa38bb17ee9848661ea336c2f341"
+}

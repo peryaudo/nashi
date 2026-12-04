@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/c10_object_forKey_mutable_class",
+  "records": [
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7283e51b29b24224a026dd352ab018e3c2932127593509f4ffb0575b69129b70"
+}

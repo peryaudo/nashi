@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/m5_removeObject_present",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63579216e2ce5164f2bf2674aaceb09f008949aa882ea739024c9d3e88f7204f"
+}

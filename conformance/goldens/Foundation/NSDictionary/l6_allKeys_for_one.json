@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/l6_allKeys_for_one",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a16a18db171d7110bbee4c065b002d7cd1a33e68398f4a6a1039a356e9abfa99"
+}

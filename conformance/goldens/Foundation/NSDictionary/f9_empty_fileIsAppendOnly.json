@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/f9_empty_fileIsAppendOnly",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47275bc3acd722ed5430c5fd59c6b689562150a187b4ada7e9e752165c83b4b3"
+}

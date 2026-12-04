@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/c8_empty_counts",
+  "records": [
+    {
+      "key": "immutable",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c9dc7002d755f6d4a7f62f31f9363a5036fcc9faa6f06e8a420c99b8bb202db"
+}

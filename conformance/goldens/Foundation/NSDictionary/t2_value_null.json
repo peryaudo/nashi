@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t2_value_null",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n    k = \"<null>\";\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81c76192b479ca2ff8e9e9f37aa23a1a17f000a5d6628a495abbf2f04a572bf9"
+}

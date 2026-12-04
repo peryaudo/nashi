@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSDictionary/v2_nsnull_value",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "is_null",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "keys_for_null",
+      "kind": "value",
+      "value": ["a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f2cec8c1a0bb4137dfaa7ac21fb2316cd9d5af92d41394ff82cef31e736247e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t2_key_newline",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n    \"a\\nb\" = 1;\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63deef180b23985c333e224d5c5b9eae3ca0f4d6fa6493c935320fbbd68cbeb8"
+}

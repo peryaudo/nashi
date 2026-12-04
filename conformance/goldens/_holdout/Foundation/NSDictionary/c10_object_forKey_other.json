@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/c10_object_forKey_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9dc7b7c9d61692c0145c36c7a8e157f6e722a9c89b02bf4290119f4d5144f190"
+}

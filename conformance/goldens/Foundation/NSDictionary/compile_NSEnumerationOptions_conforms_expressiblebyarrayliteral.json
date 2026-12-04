@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSEnumerationOptions_conforms_expressiblebyarrayliteral",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c372c274d7e9b875f587533444c4ff9facad9d1aac22162a01ed1371e452d02a"
+}

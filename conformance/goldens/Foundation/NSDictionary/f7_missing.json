@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSDictionary/f7_missing",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 260,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c1792d06e12d3d7815e273976f5bfe00fff407212e7973934a00b2090c285b4"
+}

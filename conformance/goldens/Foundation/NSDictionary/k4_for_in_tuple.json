@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/k4_for_in_tuple",
+  "records": [
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": ["a=1", "b=2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f529bd214f29c6d69b858014accc50709668d772f543cfce0e811117b2121f80"
+}

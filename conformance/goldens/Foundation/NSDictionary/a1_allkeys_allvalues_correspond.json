@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/a1_allkeys_allvalues_correspond",
+  "records": [
+    {
+      "key": "agree",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f677f486f8b2c10d9890af1613787e3143c991c44c186538ef34bad5c8dc5e43"
+}

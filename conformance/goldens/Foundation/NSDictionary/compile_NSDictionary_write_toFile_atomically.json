@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSDictionary_write_toFile_atomically",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3d919933cb3e8801892f62fd94075cbdfdcc2a2d7d7a6ce0028f7c8bdd0aacf"
+}

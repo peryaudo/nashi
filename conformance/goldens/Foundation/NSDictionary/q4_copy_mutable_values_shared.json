@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/q4_copy_mutable_values_shared",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5760a7cdf979a67326e791a18a35b9044359d7b3e60651b84535880daf2dfec"
+}

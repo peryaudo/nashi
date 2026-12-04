@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/c4_count_two_of_three",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0923174ad317fe267de33d86dfb1d3736eab93b75bf5cf455affc209140ed7b"
+}

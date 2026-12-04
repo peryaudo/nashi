@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/c6_copyitems_true",
+  "records": [
+    {
+      "key": "copies",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "768e9071bce69740585a6bd609fc2180cad560ccf8036d3391214aeadd330cd5"
+}

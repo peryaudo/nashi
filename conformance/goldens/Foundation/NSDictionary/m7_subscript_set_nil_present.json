@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/m7_subscript_set_nil_present",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "gone",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8526944ae388e40686a63a507f5002381174101bc4db6a91136227e2fa045f21"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/s2_stable",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "kept",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb46c78fa7b019775ab65ade1abe7c630b4e4e13b1021b1d567c06cc1a53a88c"
+}

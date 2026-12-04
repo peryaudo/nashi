@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/e8_iterator_three_other",
+  "records": [
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": ["x=8", "y=9"]
+    },
+    {
+      "key": "again_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d7c2b94cab2f9e62041316a7af03416453e3083b61fd150c56042535c39fa00"
+}

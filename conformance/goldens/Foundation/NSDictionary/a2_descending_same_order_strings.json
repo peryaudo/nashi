@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/a2_descending_same_order_strings",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f50dc4281a640140572775609afa55b224d217fcba55aa42882f1d5d7d15795"
+}

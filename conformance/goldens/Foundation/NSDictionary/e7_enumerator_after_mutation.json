@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/e7_enumerator_after_mutation",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ec7a64c5fc0df9142930ac81cf867b386c2710d047ce0203e0b0aafd92e66b7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/m9_sharedkeyset_remove_inside",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acc3e3095752de438f8ffe10e4191cf399ed06afdda8997e4b228e2657443d05"
+}

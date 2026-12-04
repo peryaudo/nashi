@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSDictionary/r2_mutable_kept",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f61498ef169af6de73b95d09c54a9452fafc09a0fb28cf9a6761ffd4d4d4585d"
+}

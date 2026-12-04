@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSDictionary/q5_mutableCopy_immutable",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "original_count_change",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0449713e54439c820e617c336d0e8c9b51668d0359c22aa9f9f890fe7959a979"
+}

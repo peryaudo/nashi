@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/e3_concurrent_stop",
+  "records": [
+    {
+      "key": "fewer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "906b349ba5f60cba4b1b021da5d0e699d07debfc7c82ec39c03ac0ea0ce13164"
+}

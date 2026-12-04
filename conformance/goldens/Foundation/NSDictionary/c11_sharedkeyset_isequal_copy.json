@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSDictionary/c11_sharedkeyset_isequal_copy",
+  "records": [
+    {
+      "key": "equal_to_ordinary",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "copy_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53897d9e618bdf308b54c03fee13f85f74b26d0282ff672d796795532310da90"
+}

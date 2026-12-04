@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/f9_filled_filePosixPermissions",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": 1234
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66a604dac62d61a6bf6e777431335d69c948c3f0e867a563e6f95e7279e18491"
+}

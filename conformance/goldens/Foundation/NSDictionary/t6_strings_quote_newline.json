@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t6_strings_quote_newline",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "\"k\" = \"a\\\"b\\nc\";\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b4abefc7b998d23eebd478ca7e0b9ccc2becad53ad4f2643bf42244645eb27c"
+}

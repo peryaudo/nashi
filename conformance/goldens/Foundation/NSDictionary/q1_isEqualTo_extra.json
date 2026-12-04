@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/q1_isEqualTo_extra",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a231e129df596071ce125909ae11bddbd3d552538f04c3ecc2847c03dbf2caa9"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/m3_addEntries_overlap_other",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["p", "q", "r", "s"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [-1, 2, -3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1127540604bc247cd9797e4181821e5834c4febfe94ce7b21e6a61788d4ae9f8"
+}

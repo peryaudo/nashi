@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/c8_empty_identity",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae5819ebb058e1fd6abd6fc9ecd3862aa3d64faaad3b1fe208616eb3eaf39cc4"
+}

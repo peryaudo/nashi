@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/k6_deprecated_write_to_atomically",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5638e690e25cfca688d50e7f570f110581cb1dcd1465ff9884f43f8f8f412dd0"
+}

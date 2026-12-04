@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSDictionary/l5_objects_forKeys_marker_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [null, 1, null]
+    },
+    {
+      "key": "is_marker",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "is_null",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4dee81b34eb5abb4c1cad35e35e58b85aa66b16f24e97a70c9be215fcbbfbbba"
+}

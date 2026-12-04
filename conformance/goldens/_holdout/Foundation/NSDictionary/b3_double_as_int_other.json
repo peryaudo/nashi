@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/b3_double_as_int_other",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbb26c59bb7c101e86081102ef833ce49d0a3379ebd4a54454f9eef5a7c58d51"
+}

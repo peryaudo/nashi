@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/f6_contentsOf_missing_other",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b98b7f171b704802de1253b4d3cccc9d1aac47d824a921891f4731e88ecefcb5"
+}

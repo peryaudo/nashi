@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/m4_setDictionary_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b259c745a9d2391c72c78ba7bc437c372317e4b7f0aef214957346a554ec17f9"
+}

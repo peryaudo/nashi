@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/m2_setValue_nil_present",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "gone",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77fde753496422a2314f919447da5895533705e9239afc9c9a8f82daca20c87a"
+}

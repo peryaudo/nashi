@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSDictionary/c5_init_dictionary_immutable_class",
+  "records": [
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_source",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count_after",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e39288f6a045fcae1987c121ce1e52c16675eb71ad5ef65cd1f96cf1dbc1039"
+}

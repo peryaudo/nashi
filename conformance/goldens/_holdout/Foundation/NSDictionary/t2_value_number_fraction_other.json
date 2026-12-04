@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t2_value_number_fraction_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n    k = \"2.25\";\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53ef24ab757c2cbb4c16c01c000a17670604105e03f1d22a46247c7d63d663d6"
+}

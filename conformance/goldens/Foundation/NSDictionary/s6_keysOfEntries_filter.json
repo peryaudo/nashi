@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/s6_keysOfEntries_filter",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["b", "d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "519a288c20a0d0245ec2d9198936e843a3de8e6dd6b857f2da7bd71a6d3ef4fc"
+}

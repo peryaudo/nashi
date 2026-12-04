@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/m5_removeObjects_keys_other",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["p"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c58cc90874b39e376a947ac687f977167d5a47e2630581aad4a6de66ff2a2e22"
+}

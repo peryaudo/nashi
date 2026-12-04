@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/s6_stop_answer_true",
+  "records": [
+    {
+      "key": "result_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "242b999dcbabb74c1d86e3972a82edffaff6132da1612a63166fa6d1e25915c1"
+}

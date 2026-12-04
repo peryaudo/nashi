@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t7_debugDescription_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83492299a6e8be4b75253d290171494b0c1fbaa8b59df70f1ed11f704db2b326"
+}

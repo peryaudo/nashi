@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/k7_rawvalue_uint",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d7c2c28091bd9ac10d9aff5a2158b44a28794d72123286a8d55c972b6c59d09"
+}

@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSDictionary/f7_array_root_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 259,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32490face99fc5a9cab555066d925b438a897225578f2a81cb8474d3bf95adfd"
+}

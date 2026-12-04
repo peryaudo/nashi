@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t2_value_quote_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n    k = \"say \\\"hi\\\"\";\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9326ed6270c641c7aaca3b35a75c14eeb08f8e946d0650ff9a81c139cca7277"
+}

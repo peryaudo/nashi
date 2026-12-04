@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/m4_setDictionary_other",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["b"]
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bc40cce60a907aec509238692c04767194a4b807749e9231cf27896da262249"
+}

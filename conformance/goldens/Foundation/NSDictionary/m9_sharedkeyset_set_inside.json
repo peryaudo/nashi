@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/m9_sharedkeyset_set_inside",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d736a572ea52363d1732285dad2e9570f039302c86cc5d866a33163f3a33e733"
+}

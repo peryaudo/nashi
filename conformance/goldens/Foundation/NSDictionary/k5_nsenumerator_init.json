@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/k5_nsenumerator_init",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "041a6f445dc0abecb4cbb0d5e7aeb1e38c9ff617fb5141762427674276785dd4"
+}

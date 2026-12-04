@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t1_description_two_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n    c = 3;\n    d = 4;\n    e = 5;\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb9cde550163b75957d3b872e4367f4f44643fef0f1fa8ae9f81787f7e1709fe"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/v1_mutable_string_value_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "hello world"
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1de58d67b3c78d4c0991a17e21d72c945421ba02de58994386bc9c462c8cdb11"
+}

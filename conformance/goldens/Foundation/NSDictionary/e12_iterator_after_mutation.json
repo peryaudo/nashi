@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/e12_iterator_after_mutation",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de16cda998881d6c0ccc91c3bfd328f619296ee46db9912518de450a3393b4e8"
+}

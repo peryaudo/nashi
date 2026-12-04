@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSDictionary/f7_hello",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 259,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09ece0d91a49fec0063c26937daba7cb6346702975da8e0d4ce17ef08c38357a"
+}

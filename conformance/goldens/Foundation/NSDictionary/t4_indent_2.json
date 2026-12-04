@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t4_indent_2",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "        {\n            a =             {\n                b = 1;\n            };\n        }"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8d5ea3d7bd291a81006c2d2a119eaaaea7635a439549f085ba4986df46be4f6"
+}

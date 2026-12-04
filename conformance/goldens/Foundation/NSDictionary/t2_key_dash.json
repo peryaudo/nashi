@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t2_key_dash",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n    \"a-b\" = 1;\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cee7b9682f89eb0f340de2e2790ec969e10e2d025620df1fc8d2ecb4fa9d56c9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t1_description_nested_array",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n    a =     (\n        1,\n        2\n    );\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16886d514f31649ab6e85990b21d6b534e2b3910ba534170a7faad7f5066cde3"
+}

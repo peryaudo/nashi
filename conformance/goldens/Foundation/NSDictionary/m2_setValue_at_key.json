@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/m2_setValue_at_key",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "750a7d5879e9837820376e1d9115387ac19ce6052b257917c4a9b1fd66fcc9ae"
+}

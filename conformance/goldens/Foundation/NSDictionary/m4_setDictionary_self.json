@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/m4_setDictionary_self",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba44210ec19058b3902c0866bc92742c8fdd5d1621c427652716c406ece45291"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/q4_copy_immutable_identity",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dca67949358ed72287a74dec166b490ae37f87faaf4467fae394a06cb7d43443"
+}

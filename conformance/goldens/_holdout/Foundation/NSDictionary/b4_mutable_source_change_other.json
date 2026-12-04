@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/b4_mutable_source_change_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 10
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8262da193bc5c968feb051c576ac86ef309a473ce9cac384eb169309103ebe5d"
+}

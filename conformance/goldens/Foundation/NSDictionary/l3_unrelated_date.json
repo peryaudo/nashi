@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/l3_unrelated_date",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdade2b5d31fbd662c96fcb4289a707866c843271701088e392582f96a6e6100"
+}

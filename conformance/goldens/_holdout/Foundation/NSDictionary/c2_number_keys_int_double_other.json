@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSDictionary/c2_number_keys_int_double_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "x"
+    },
+    {
+      "key": "kept_is_first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept_is_second",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "first_is_second",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c86b82c1f0ee0f415a43ba9975953da894b2006caf08e4ce94282c7d70e6d18"
+}

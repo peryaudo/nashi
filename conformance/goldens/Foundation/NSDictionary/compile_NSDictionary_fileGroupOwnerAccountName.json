@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSDictionary_fileGroupOwnerAccountName",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99a0b26f1e60ec11e8ad1a6bdbffb5a34f6d7b644f115bef254736395a1ba488"
+}
