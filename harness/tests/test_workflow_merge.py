@@ -2488,17 +2488,21 @@ class WorkflowLongCommandTest(NodeTest):
 UNCOMMITTED = {"exitStatus": 0, "uncommitted": 2}
 CLEAN = {"exitStatus": 0, "uncommitted": 0}
 COMMITTED = {"committed": True, "summary": 'exit=0'}
-GOLDEN_STATUS = ('git status --porcelain --untracked-files=all -- conformance/goldens/Foundation/IndexSet '
+GOLDEN_STATUS = ('git status --porcelain --no-renames --untracked-files=all -- conformance/goldens/Foundation/IndexSet '
                  'conformance/goldens/_holdout/Foundation/IndexSet; echo "exit=$?"')
 # The paths a helper commits: every golden of the area that is new or changed, and a deleted golden
-# only when it is a holdout golden whose public golden of the same id the daemon wrote beside it
-# (oracle/OracleHost/README.md, "What is written"); any other deletion is counted under kept.
-GOLDEN_COMMITS = ('status=0; listed=$(git status --porcelain --untracked-files=all -- conformance/goldens/Foundation/IndexSet '
+# only when it is a holdout golden whose public golden of the same id the daemon wrote beside it, new
+# or changed, or committed and unchanged while the probe of the id is public (oracle/OracleHost/README.md,
+# "What is written"); any other deletion is counted under kept. Renames are not detected.
+GOLDEN_COMMITS = ('status=0; listed=$(git status --porcelain --no-renames --untracked-files=all -- conformance/goldens/Foundation/IndexSet '
                   'conformance/goldens/_holdout/Foundation/IndexSet) || status=$?; kept=0; while IFS= read -r line; do '
-                  'test -n "$line" || continue; code=${line:0:2}; path=${line:3}; case "$code" in *D*) public=; case "$path" in '
-                  'conformance/goldens/_holdout/Foundation/IndexSet/*) public=conformance/goldens/${path#conformance/goldens/_holdout/};; esac; '
-                  'if test -n "$public" && test -f "$public" && ! test -L "$public" && printf \'%s\\n\' "$listed" | grep -q -x -F '
-                  '-e "?? $public" -e "A  $public" -e "AM $public" -e " M $public" -e "M  $public" -e "MM $public"; then echo "$path"; '
+                  'test -n "$line" || continue; code=${line:0:2}; path=${line:3}; case "$code" in *D*) public=; probe=; held=; case "$path" in '
+                  'conformance/goldens/_holdout/Foundation/IndexSet/*.json) rel=${path#conformance/goldens/_holdout/}; '
+                  'public=conformance/goldens/$rel; probe=conformance/probes/${rel%.json}.swift; held=conformance/holdout/${rel%.json}.swift;; esac; '
+                  'if test -n "$public" && test -f "$public" && ! test -L "$public" && { printf \'%s\\n\' "$listed" | grep -q -x -F '
+                  '-e "?? $public" -e "A  $public" -e "AM $public" -e " M $public" -e "M  $public" -e "MM $public" || '
+                  '{ test -f "$probe" && ! test -L "$probe" && ! test -e "$held" && ! test -L "$held" && git cat-file -e "HEAD:$public" 2>/dev/null '
+                  '&& ! printf \'%s\\n\' "$listed" | cut -c4- | grep -q -x -F -e "$public"; }; }; then echo "$path"; '
                   'else kept=$((kept + 1)); fi;; *) echo "$path";; esac; done <<< "$listed"; echo "kept=$kept"; echo "exit=$status"')
 COMMIT_RULE = ("It prints the paths of the goldens to commit, one per line, then a line kept= and a line exit=. When the number after exit= "
                "is not 0, commit nothing of it. Otherwise commit every path it prints before the line kept=, and no other, in one commit, "
@@ -2762,6 +2766,56 @@ class WorkflowGoldenCheckTest(NodeTest):
         self.assertEqual(self.relayed(repo)["uncommitted"], 5)
         # Outside a repository git fails, which is not an empty list.
         self.assertNotEqual(self.commits(repo, dict(GIT_ENV, GIT_DIR=os.path.join(repo, "no-such-git-dir")))[2], 0)
+
+    def test_a_removal_beside_a_public_golden_written_again_with_the_same_bytes_is_committed(self):
+        # A first request wrote the public golden and could not remove the holdout golden, so both
+        # were committed; a later request writes the same bytes and removes it: git sees only the removal.
+        repo = os.path.join(self.tmp.name, "same")
+        os.makedirs(repo)
+        self.git(repo, "init", "-q", "-b", "main")
+        public, held = "conformance/goldens/Foundation/IndexSet/", "conformance/goldens/_holdout/Foundation/IndexSet/"
+        probes, holdout = "conformance/probes/Foundation/IndexSet/", "conformance/holdout/Foundation/IndexSet/"
+        committed = [public + "moved.json", held + "moved.json", probes + "moved.swift",
+                     public + "back.json", held + "back.json", holdout + "back.swift",
+                     public + "orphan.json", held + "orphan.json"]
+        for path in committed:
+            self.write(repo, path, "{}\n")
+        self.git(repo, "add", "--", *committed)
+        self.git(repo, "commit", "-q", "-m", "[M1][Foundation] Both", "--", *committed)
+        os.remove(os.path.join(repo, held + "moved.json"))
+        self.assertEqual(self.commits(repo), ([held + "moved.json"], 0, 0))
+        # Not when the probe of the id is in the holdout, or when no public probe of the id is there.
+        os.remove(os.path.join(repo, held + "back.json"))
+        os.remove(os.path.join(repo, held + "orphan.json"))
+        self.assertEqual(self.commits(repo), ([held + "moved.json"], 2, 0))
+        # Not when the public probe is a link.
+        os.remove(os.path.join(repo, probes + "moved.swift"))
+        os.symlink(os.path.join(repo, holdout + "back.swift"), os.path.join(repo, probes + "moved.swift"))
+        self.assertEqual(self.commits(repo)[:2], ([], 3))
+        os.remove(os.path.join(repo, probes + "moved.swift"))
+        self.write(repo, probes + "moved.swift", "{}\n")
+        paths, kept, _ = self.commits(repo)
+        self.assertEqual((paths, kept), ([held + "moved.json"], 2))
+        self.git(repo, "add", "--", *paths)
+        self.git(repo, "commit", "-q", "-m", "[M1][Foundation] Replace", "--", *paths)
+        self.assertEqual(self.commits(repo), ([], 2, 0))
+
+    def test_a_staged_replacement_is_two_paths_and_not_a_rename(self):
+        repo = os.path.join(self.tmp.name, "renamed")
+        os.makedirs(repo)
+        self.git(repo, "init", "-q", "-b", "main")
+        public, held = "conformance/goldens/Foundation/IndexSet/", "conformance/goldens/_holdout/Foundation/IndexSet/"
+        content = '{"probe": "x", "values": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]}\n'
+        self.write(repo, held + "x.json", content)
+        self.git(repo, "add", "--", held + "x.json")
+        self.git(repo, "commit", "-q", "-m", "[M1][Foundation] Held", "--", held + "x.json")
+        self.write(repo, public + "x.json", content)
+        os.remove(os.path.join(repo, held + "x.json"))
+        # Both staged, as after a commit that was refused: git would report one rename line.
+        self.git(repo, "add", "--", public + "x.json", held + "x.json")
+        self.assertIn("R  ", self.git(repo, "status", "--porcelain", "--", "conformance"))
+        self.assertEqual(self.commits(repo), (sorted([public + "x.json", held + "x.json"]), 0, 0))
+        self.assertEqual(self.relayed(repo), {"exitStatus": 0, "uncommitted": 2})
 
     def test_goldens_still_uncommitted_because_one_is_deleted_name_the_rule(self):
         result, _ = self.baseline([["goldens review again ", {"exitStatus": 0, "uncommitted": 1}], ["goldens review ", UNCOMMITTED], ["golden-commit ", COMMITTED]])
