@@ -2,17 +2,22 @@
   "probe": "Foundation/NSCoding/u5_object_encoders",
   "records": [
     {
-      "key": "opened",
+      "key": "requires_secure_coding",
       "kind": "value",
-      "value": true
+      "value": false
     },
     {
       "key": "decoded",
       "kind": "value",
-      "value": [null, null, null, null, null]
+      "value": ["conditional", "root", "bycopy", "byref", "conditional"]
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c1d3456f5ee1a64abd2d992c9ab4ff4c11a9a42f21b95b2e4aeac05f4079d6a3"
+  "source_sha256": "0234ee05ff39787ab1cbfa1f62eb1e6ae1409fab8939e8f47c336b66d5b37cbf"
 }

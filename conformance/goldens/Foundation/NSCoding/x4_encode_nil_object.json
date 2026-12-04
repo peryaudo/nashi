@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/x4_encode_nil_object",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["encodeValue(ofObjCType:at:) @", "encodeValue(ofObjCType:at:) @"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "746e281b660aac26b2ebf1b2fe68a5c8ecec8c7fa7af7e5a37eedceb2cef2993"
+}

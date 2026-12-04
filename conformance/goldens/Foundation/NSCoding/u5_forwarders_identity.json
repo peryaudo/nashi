@@ -2,22 +2,27 @@
   "probe": "Foundation/NSCoding/u5_forwarders_identity",
   "records": [
     {
-      "key": "opened",
+      "key": "requires_secure_coding",
       "kind": "value",
-      "value": true
+      "value": false
     },
     {
       "key": "strings",
       "kind": "value",
-      "value": [null, null, null]
+      "value": ["one", "one", "one"]
     },
     {
       "key": "identical",
       "kind": "value",
-      "value": false
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "75a1b0cb1452f3a1b551dd4ffbc0fff8a674a24b0dce6ae35e0a9fb506fc3d4e"
+  "source_sha256": "31fc853de49d1486a8fbaaf97b749fa60fa0d1920c63f0f68241c732c7095c4e"
 }

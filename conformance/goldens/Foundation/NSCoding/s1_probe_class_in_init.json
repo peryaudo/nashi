@@ -1,0 +1,47 @@
+{
+  "probe": "Foundation/NSCoding/s1_probe_class_in_init",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inside_init",
+      "kind": "value",
+      "value": {
+        "error": {
+          "code": 4864,
+          "domain": "NSCocoaErrorDomain"
+        },
+        "value_is_nil": true
+      }
+    },
+    {
+      "key": "node_init_calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "916527f2b2434228445c35a6b71d8e1cdc2a26e91a6e14cf964f9467086bee72"
+}
