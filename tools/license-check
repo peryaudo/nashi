@@ -47,7 +47,22 @@ of FILE_MARKERS, in the comment frame of any language; a license stated in other
 not seen. Each notice stands for the one license it states: the plain Apache notice never
 for Apache with an exception, the MIT permission notice for NCSA only in a file that also
 names the University of Illinois license, the BSD notice for the 3-clause license with the
-endorsement clause and the 2-clause license without it."""
+endorsement clause and the 2-clause license without it.
+
+A row of kind `adapted` (ADR-0052) records source of Apple's official OSS (a repository of
+github.com/swiftlang, apple, apple-oss-distributions, or WebKit) or data of the Unicode Character
+Database that Nashi's own files were written from; its license must be on the allowlist. The
+files that hold it are the lines of THIRD_PARTY_NOTICES.md in the form
+
+    - `<path>`: adapted from <name>: `<upstream path>`[, `<upstream path>`...]
+
+and each row needs at least one. The file must be a regular file git lists, outside
+ThirdParty/, with Nashi's own SPDX line, and must name the source (`<owner>/<repo>`, or
+`Unicode Character Database`) and the last component of each upstream path, each as a whole
+name. NOTICE must name the source (the repository, or the database), the license of the row,
+and those upstream file names. A file under Sources/ that says "adapted from" or names
+THIRD_PARTY_NOTICES.md without such a line fails. A line in another form, a name that is not a
+row of kind adapted, an upstream path given twice, and a file recorded twice for one row fail."""
 import contextlib
 import hashlib
 import io
@@ -76,7 +91,19 @@ CONDITIONAL = {
     "APSL-2.0": {"vendored-apple-oss"},
     "OFL-1.1": {"test-only"},
 }
-KINDS = {"toolchain", "system", "system-optional", "vendored", "vendored-apple-oss", "package", "test-only"}
+KINDS = {"toolchain", "system", "system-optional", "vendored", "vendored-apple-oss", "package", "test-only", "adapted"}
+# ADR-0052: where the source adapted into Nashi's own files may come from (Apple's official OSS
+# repositories of PROMPT_AMENDMENTS item 28, and the data of the Unicode Character Database),
+# and how a file that holds an adaptation, and NOTICE, name that source: (origin, the name in
+# the file, the name in NOTICE).
+ADAPTED_ORIGINS = (
+    (re.compile(r"https://github\.com/(swiftlang|apple|apple-oss-distributions|WebKit)/([A-Za-z0-9._-]+)"), r"\1/\2", r"\2"),
+    (re.compile(r"https://www\.unicode\.org/Public/UCD/\S*"), "Unicode Character Database", "Unicode Character Database"),
+)
+ADAPTED_FORM = "- `<path>`: adapted from <name>: `<upstream path>`[, `<upstream path>`...]"
+ADAPTED_LINE = re.compile(r"- `[^`]*`: adapted from ")
+# What says in a file under Sources/ that it holds an adaptation.
+ADAPTED_MARKS = (re.compile(rb"(?i)adapted[^A-Za-z0-9,]+from"), re.compile(rb"THIRD_PARTY_NOTICES\.md"))
 # §2.2 item 4: the only directories under ThirdParty/ that may hold APSL 2.0 code.
 APSL_DIRECTORIES = {"objc4"}
 APSL_ORIGIN = "https://github.com/apple-oss-distributions/"
@@ -189,7 +216,7 @@ def file_licenses(root, rows, apsl, errors):
     given = {}
     with open(os.path.join(root, "THIRD_PARTY_NOTICES.md")) as f:
         for number, line in enumerate(f, 1):
-            if not line.startswith("- `"):
+            if not line.startswith("- `") or ADAPTED_LINE.match(line):
                 continue
             where = "THIRD_PARTY_NOTICES.md:%d" % number
             entry = re.fullmatch(r"- `([^`\s]+)`: (\S(?:.*\S)?)\n?", line)
@@ -301,6 +328,92 @@ def apsl_isolation(root, apsl, errors, rows=None, given=None):
             errors.append("THIRD_PARTY_NOTICES.md:%d: %s is given a license but is not a regular file of the tree" % (number, shown))
         elif license_id.casefold() not in named[shown]:
             errors.append("THIRD_PARTY_NOTICES.md:%d: %s is given %s, which the file does not name" % (number, shown, license_id))
+
+
+def names(content, name):
+    """Whether content names name as a whole: its words in a row across line breaks and the
+    comment frame, and no letter, digit, or part of a name of its own just before or after."""
+    words = rb"[^A-Za-z0-9,]+".join(re.escape(word.encode()) for word in name.split())
+    return re.search(rb"(?<![A-Za-z0-9_.+-])" + words + rb"(?![A-Za-z0-9_+-])", content) is not None
+
+
+def adapted_source(origin):
+    """How a file and NOTICE name the source at origin, or None if it may not be adapted."""
+    for pattern, in_file, in_notice in ADAPTED_ORIGINS:
+        match = pattern.fullmatch(origin)
+        if match:
+            return match.expand(in_file), match.expand(in_notice)
+    return None
+
+
+def adaptations(root, rows, errors):
+    """The rows of kind adapted and the lines of THIRD_PARTY_NOTICES.md that name the Nashi
+    files holding each (ADR-0052), checked against those files and against NOTICE."""
+    adapted = {name: row for name, row in rows.items() if row["kind"] == "adapted"}
+    sources = {}
+    for name, row in sorted(adapted.items()):
+        sources[name] = adapted_source(row["origin"])
+        if sources[name] is None:
+            errors.append("%s: the origin of an adaptation must be a repository of Apple's official OSS (github.com/swiftlang, apple, "
+                          "apple-oss-distributions, WebKit) or the Unicode Character Database, not %s" % (name, row["origin"]))
+    listed = set(os.fsdecode(path) for path in listed_files(root))
+    held, upstream = {}, {name: [] for name in adapted}
+    with open(os.path.join(root, "THIRD_PARTY_NOTICES.md")) as f:
+        lines = list(enumerate(f, 1))
+    for number, line in lines:
+        if not ADAPTED_LINE.match(line):
+            continue
+        where = "THIRD_PARTY_NOTICES.md:%d" % number
+        entry = re.fullmatch(r"- `([^`\s]+)`: adapted from (\S(?:[^:`]*\S)?): (`[^`\s]+`(?:, `[^`\s]+`)*)\n?", line)
+        if not entry:
+            errors.append("%s: a line of the adapted files must read %s" % (where, ADAPTED_FORM))
+            continue
+        path, name, files = entry.group(1), entry.group(2), re.findall(r"`([^`]+)`", entry.group(3))
+        if name not in adapted:
+            errors.append("%s: %s is not a row of kind adapted" % (where, name))
+            continue
+        if len(set(files)) != len(files):
+            errors.append("%s: an upstream file is named twice" % where)
+            continue
+        if (path, name) in held:
+            errors.append("%s: %s is recorded as adapted from %s twice" % (where, path, name))
+            continue
+        held[(path, name)] = number
+        upstream[name].extend(files)
+        if path.split("/")[0] == "ThirdParty" or os.path.normpath(path) != path or path.startswith("/"):
+            errors.append("%s: %s is not one of Nashi's own files, which are what an adaptation is recorded for" % (where, path))
+            continue
+        full = os.path.join(root, path)
+        if path not in listed or not os.path.isfile(full) or os.path.islink(full):
+            errors.append("%s: %s is recorded as adapted but is not a regular file of the tree" % (where, path))
+            continue
+        with open(full, "rb") as f:
+            content = f.read()
+        if not OWN_SPDX.search(content):
+            errors.append("%s: carries no Apache-2.0 SPDX line, so it is not one of Nashi's own files" % path)
+        if sources[name] is not None and not names(content, sources[name][0]):
+            errors.append("%s: does not name %s, the source THIRD_PARTY_NOTICES.md records it adapted from" % (path, sources[name][0]))
+        for upstream_path in files:
+            if not names(content, upstream_path.rsplit("/", 1)[-1]):
+                errors.append("%s: does not name %s, the file of %s THIRD_PARTY_NOTICES.md records it adapted from" % (path, upstream_path, name))
+    recorded = set(path for path, _ in held)
+    for path in sorted(listed):
+        full = os.path.join(root, path)
+        if path.startswith("Sources/") and path not in recorded and os.path.isfile(full) and not os.path.islink(full):
+            with open(full, "rb") as f:
+                content = f.read()
+            if any(mark.search(content) for mark in ADAPTED_MARKS):
+                errors.append("%s: says that it holds an adaptation, but THIRD_PARTY_NOTICES.md records none for it" % path)
+    notice = regular_file(os.path.join(root, "NOTICE"), "NOTICE", errors) if adapted else None
+    for name, row in sorted(adapted.items()):
+        if not upstream[name]:
+            errors.append("%s: no line of THIRD_PARTY_NOTICES.md names a file that holds this adaptation" % name)
+        if notice is None:
+            continue
+        wanted = ([sources[name][1]] if sources[name] else []) + [row["license"]] + [p.rsplit("/", 1)[-1] for p in upstream[name]]
+        for what in dict.fromkeys(wanted):
+            if not names(notice, what):
+                errors.append("NOTICE does not name %s, of the adaptation %s" % (what, name))
 
 
 def apsl_directory(root, name, row, errors):
@@ -416,6 +529,7 @@ def check(root):
         if os.path.isdir(os.path.join(third_party, name)):
             apsl_directory(root, name, rows[name], errors)
     apsl_isolation(root, apsl, errors, rows, file_licenses(root, rows, apsl, errors))
+    adaptations(root, rows, errors)
     return errors
 
 
@@ -983,6 +1097,183 @@ class SelfTest(unittest.TestCase):
 
     def test_own_spdx_line_outside_is_what_nashi_files_carry(self):
         self.write("ThirdParty/objc4x.swift", "// " + SPDX + "Apache-2.0\n")
+        self.assertEqual(self.errors(), [])
+
+    # Code and data adapted into Nashi's own files (kind adapted, ADR-0052).
+
+    ADAPTED_ROW = ("corelibs (CFString)", "swift-6.4.3-RELEASE", "Apache-2.0 WITH Swift-exception", "adapted",
+                   "https://github.com/swiftlang/swift-corelibs-foundation", "comparing")
+    ADAPTED_HEADER = "// " + SPDX + "Apache-2.0\n// Follows Sources/CoreFoundation/CFString.c of swiftlang/swift-corelibs-foundation.\n"
+    ADAPTED_NOTICE = ("swift-corelibs-foundation, Apache-2.0 WITH Swift-exception, Sources/CoreFoundation/CFString.c",)
+
+    def adapt(self, path="Sources/Adapted.swift", text=None, write=True):
+        """Records one adaptation that is right in every respect; returns where its line stands."""
+        if not any(row[0] == self.ADAPTED_ROW[0] for row in self.rows):
+            self.rows.append(self.ADAPTED_ROW)
+        if write:
+            self.write(path, self.ADAPTED_HEADER if text is None else text)
+        self.name_in_notice(*self.ADAPTED_NOTICE)
+        self.given.append("- `%s`: adapted from corelibs (CFString): `Sources/CoreFoundation/CFString.c`\n" % path)
+        return self.given_at(len(self.given) - 1)
+
+    def test_recorded_adaptation_is_accepted(self):
+        self.adapt()
+        self.assertEqual(self.errors(), [])
+        self.assertEqual(self.run_main(["--root", self.root]), (0, ""))
+        self.rows.append(("ucd", "15.0.0", "Unicode-3.0", "adapted", "https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt", "widths"))
+        self.write("Sources/Adapted.swift", self.ADAPTED_HEADER + "// CFUniChar.c, and the Unicode\n// Character Database (UnicodeData.txt).\n")
+        self.given.append("- `Sources/Adapted.swift`: adapted from ucd: `UnicodeData.txt`\n")
+        self.given.append("- `Sources/Second.swift`: adapted from corelibs (CFString): `Sources/CoreFoundation/CFString.c`, `Sources/CoreFoundation/CFUniChar.c`\n")
+        self.write("Sources/Second.swift", self.ADAPTED_HEADER + "/* and of\n * CFUniChar.c */\n")
+        self.name_in_notice(*self.ADAPTED_NOTICE + ("CFUniChar.c, Unicode-3.0 for the Unicode Character Database, UnicodeData.txt",))
+        self.assertEqual(self.errors(), [])
+
+    def test_adapted_file_must_name_its_source_and_its_files(self):
+        spdx = "// " + SPDX + "Apache-2.0\n"
+        source = "Sources/Adapted.swift: does not name swiftlang/swift-corelibs-foundation, the source THIRD_PARTY_NOTICES.md records it adapted from"
+        upstream = "Sources/Adapted.swift: does not name Sources/CoreFoundation/CFString.c, the file of corelibs (CFString) THIRD_PARTY_NOTICES.md records it adapted from"
+        for text, expected in (
+                (spdx + "// CFString.c\n", [source]),
+                (spdx + "// swiftlang/swift-corelibs-foundation\n", [upstream]),
+                (spdx + "// nothing\n", [source, upstream]),
+                (spdx + "// CFString.c of swiftlang/swift-corelibs-foundations\n", [source]),
+                (spdx + "// CFString.c of apple/swift-corelibs-foundation\n", [source]),
+                (spdx + "// CFString.c of swiftlang/swift\n", [source]),
+                (spdx + "// CFString.cpp, NSCFString.c, CFString.c-old of swiftlang/swift-corelibs-foundation\n", [upstream]),
+                (spdx + "// CFString.c of swiftlang/swift-corelibs-foundation.\n", []),
+                (spdx + "// (swiftlang/swift-corelibs-foundation,\n// Sources/CoreFoundation/CFString.c)\n", [])):
+            with self.subTest(text=text):
+                self.rows, self.given = [OBJC4_ROW], []
+                self.adapt(text=text)
+                self.assertEqual(self.errors(), expected)
+
+    def test_adapted_file_must_be_a_regular_file_of_nashi_s_own(self):
+        line = self.adapt(text="// Follows CFString.c of swiftlang/swift-corelibs-foundation.\n")
+        self.assertEqual(self.errors(), ["Sources/Adapted.swift: carries no Apache-2.0 SPDX line, so it is not one of Nashi's own files"])
+        self.write("Sources/Adapted.swift", self.ADAPTED_HEADER.replace("Apache-2.0", "Apache-2.0 WITH Swift-exception"))
+        self.assertEqual(self.errors(), [NOT_GIVEN % ("Sources/Adapted.swift", spdx_what("Apache-2.0 WITH Swift-exception")),
+                                         "Sources/Adapted.swift: carries no Apache-2.0 SPDX line, so it is not one of Nashi's own files"])
+        self.remove("Sources/Adapted.swift")
+        missing = line + ": Sources/Adapted.swift is recorded as adapted but is not a regular file of the tree"
+        self.assertEqual(self.errors(), [missing])
+        self.write("Sources/Adapted.swift/inner.swift", "let inner = 1\n")
+        self.assertEqual(self.errors(), [missing])
+        shutil.rmtree(self.path("Sources/Adapted.swift"))
+        self.write("Sources/Real.swift", self.ADAPTED_HEADER)
+        os.symlink("Real.swift", self.path("Sources/Adapted.swift"))
+        self.assertEqual(self.errors(), [missing])
+        os.remove(self.path("Sources/Adapted.swift"))
+        self.remove("Sources/Real.swift")
+        self.write(".gitignore", "*.gen.swift\n")
+        self.given = []
+        line = self.adapt("Sources/Adapted.gen.swift")
+        self.assertEqual(self.errors(), [line + ": Sources/Adapted.gen.swift is recorded as adapted but is not a regular file of the tree"])
+        for path in ("ThirdParty/objc4/runtime/a.swift", "ThirdParty", "Sources/../Sources/Adapted.swift", "/Sources/Adapted.swift", "./Sources/Adapted.swift"):
+            with self.subTest(path=path):
+                self.given = []
+                self.write("Sources/Adapted.swift", self.ADAPTED_HEADER)
+                line = self.adapt(path, write=False)
+                self.assertEqual(self.errors(), [line + ": %s is not one of Nashi's own files, which are what an adaptation is recorded for" % path])
+
+    def test_adapted_lines_are_held_to_their_form_and_their_rows(self):
+        self.adapt()
+        form = ": a line of the adapted files must read " + ADAPTED_FORM
+        for line in ("- `Sources/Adapted.swift`: adapted from corelibs (CFString): Sources/CoreFoundation/CFString.c\n",
+                     "- `Sources/Adapted.swift`: adapted from corelibs (CFString):\n",
+                     "- `Sources/Adapted.swift`: adapted from corelibs (CFString)\n",
+                     "- `Sources/Adapted.swift`: adapted from : `CFString.c`\n",
+                     "- `Sources/Adapted.swift`: adapted from corelibs (CFString): `CFString.c` `CFUniChar.c`\n",
+                     "- `Sources/Adapted.swift`: adapted from corelibs (CFString): `CFString.c`,\n",
+                     "- `Sources/A dapted.swift`: adapted from corelibs (CFString): `CFString.c`\n",
+                     "- ``: adapted from corelibs (CFString): `CFString.c`\n"):
+            with self.subTest(line=line):
+                self.given = self.given[:1] + [line]
+                self.assertEqual(self.errors(), [self.given_at(1) + form])
+        for name in ("objc4", "corelibs", "Corelibs (CFString)", "nope"):
+            with self.subTest(name=name):
+                self.given = self.given[:1] + ["- `Sources/Adapted.swift`: adapted from %s: `Sources/CoreFoundation/CFString.c`\n" % name]
+                self.assertEqual(self.errors(), [self.given_at(1) + ": %s is not a row of kind adapted" % name])
+        self.given = self.given[:1] * 2
+        self.assertEqual(self.errors(), [self.given_at(1) + ": Sources/Adapted.swift is recorded as adapted from corelibs (CFString) twice"])
+        self.given = ["- `Sources/Adapted.swift`: adapted from corelibs (CFString): `Sources/CoreFoundation/CFString.c`, `Sources/CoreFoundation/CFString.c`\n"]
+        self.assertEqual(self.errors(), [self.given_at(0) + ": an upstream file is named twice",
+                                         "corelibs (CFString): no line of THIRD_PARTY_NOTICES.md names a file that holds this adaptation"])
+
+    def test_adapted_row_without_a_file_fails(self):
+        self.adapt()
+        self.given = []
+        self.assertEqual(self.errors(), ["corelibs (CFString): no line of THIRD_PARTY_NOTICES.md names a file that holds this adaptation"])
+
+    def test_adapted_origin_must_be_apple_oss_or_the_unicode_database(self):
+        for origin in ("https://github.com/apple/swift-corelibs-foundation", "https://github.com/apple-oss-distributions/CF",
+                       "https://github.com/WebKit/WebKit"):
+            with self.subTest(origin=origin):
+                self.rows, self.given = [OBJC4_ROW, self.ADAPTED_ROW[:4] + (origin, "x")], []
+                self.adapt(text=self.ADAPTED_HEADER.replace("swiftlang/swift-corelibs-foundation", origin[len("https://github.com/"):]))
+                self.name_in_notice(*self.ADAPTED_NOTICE + (origin.rsplit("/", 1)[1],))
+                self.assertEqual(self.errors(), [])
+        for origin in ("https://github.com/gnustep/libs-base", "http://github.com/swiftlang/swift-corelibs-foundation",
+                       "https://github.com/swiftlang/swift-corelibs-foundation/tree/main", "https://github.com/swiftlang",
+                       "https://gitlab.com/swiftlang/swift-corelibs-foundation", "https://www.unicode.org/Public/emoji/",
+                       "https://github.com/SwiftLang/swift-corelibs-foundation"):
+            with self.subTest(origin=origin):
+                self.rows, self.given = [OBJC4_ROW, self.ADAPTED_ROW[:4] + (origin, "x")], []
+                self.adapt()
+                self.assertEqual(self.errors(), [
+                    "corelibs (CFString): the origin of an adaptation must be a repository of Apple's official OSS (github.com/swiftlang, apple, "
+                    "apple-oss-distributions, WebKit) or the Unicode Character Database, not " + origin])
+
+    def test_adapted_source_must_carry_an_allowlisted_license(self):
+        for license_id, expected in (("GPL-2.0-only", "license 'GPL-2.0-only' is not on the allowlist"),
+                                     ("APSL-2.0", "APSL-2.0 is accepted only for ThirdParty/objc4/"),
+                                     ("MPL-2.0", "MPL-2.0 may only be used as ['package', 'system', 'vendored']"),
+                                     ("LGPL-2.1-only", "LGPL-2.1-only may only be used as ['system-optional']")):
+            with self.subTest(license_id):
+                self.rows, self.given = [OBJC4_ROW, self.ADAPTED_ROW[:2] + (license_id,) + self.ADAPTED_ROW[3:]], []
+                self.adapt()
+                self.name_in_notice(*self.ADAPTED_NOTICE + (license_id,))
+                errors = self.errors()
+                self.assertIn("corelibs (CFString): " + expected, errors)
+                self.assertEqual([e for e in errors if not e.startswith("corelibs (CFString): ")], [])
+        self.rows, self.given = [OBJC4_ROW, ("objc4x",) + self.ADAPTED_ROW[1:2] + ("APSL-2.0", "adapted", "https://github.com/apple-oss-distributions/objc4", "x")], []
+        self.write("Sources/Adapted.swift", "// " + SPDX + "Apache-2.0\n// from runtime/objc-os.mm of apple-oss-distributions/objc4\n")
+        self.given = ["- `Sources/Adapted.swift`: adapted from objc4x: `runtime/objc-os.mm`\n"]
+        self.name_in_notice("objc4, APSL-2.0, objc-os.mm")
+        self.assertIn("objc4x: APSL-2.0 is accepted only for ThirdParty/objc4/", self.errors())
+
+    def test_notice_must_name_the_source_its_license_and_its_files(self):
+        self.adapt()
+        self.given.append("- `Sources/Second.swift`: adapted from corelibs (CFString): `Sources/CoreFoundation/CFUniChar.c`\n")
+        self.write("Sources/Second.swift", self.ADAPTED_HEADER.replace("CFString.c", "CFUniChar.c"))
+        full = "swift-corelibs-foundation, Apache-2.0 WITH Swift-exception, CFString.c, CFUniChar.c"
+        missing = "NOTICE does not name %s, of the adaptation corelibs (CFString)"
+        for notice, absent in ((full, []),
+                               ("swift-corelibs-foundations, Apache-2.0 WITH Swift-exception, CFString.c, CFUniChar.c", ["swift-corelibs-foundation"]),
+                               ("swift-corelibs-foundation, Apache-2.0, CFString.c, CFUniChar.c", ["Apache-2.0 WITH Swift-exception"]),
+                               ("swift-corelibs-foundation, Apache-2.0 WITH Swift-exception, CFString.cc, CFUniChar.c", ["CFString.c"]),
+                               ("swift-corelibs-foundation, Apache-2.0 WITH Swift-exception, CFString.c", ["CFUniChar.c"]),
+                               ("Nothing", ["swift-corelibs-foundation", "Apache-2.0 WITH Swift-exception", "CFString.c", "CFUniChar.c"])):
+            with self.subTest(notice=notice):
+                self.name_in_notice(notice)
+                self.assertEqual(self.errors(), [missing % what for what in absent])
+        os.remove(self.path("NOTICE"))
+        self.assertIn("NOTICE is missing", self.errors())
+
+    def test_file_under_sources_that_says_it_holds_an_adaptation_must_be_recorded(self):
+        unrecorded = "%s: says that it holds an adaptation, but THIRD_PARTY_NOTICES.md records none for it"
+        for text in ("// Parts of this file are adapted from CFString.c.\n", "// The method is Adapted\n// from those functions.\n",
+                     "// the record is in THIRD_PARTY_NOTICES.md.\n"):
+            with self.subTest(text=text):
+                self.rows, self.given = [OBJC4_ROW], []
+                self.write("Sources/Other.swift", "// " + SPDX + "Apache-2.0\n" + text)
+                self.assertEqual(self.errors(), [unrecorded % "Sources/Other.swift"])
+                self.write("docs/Other.md", text)
+                self.write("tools/other", text)
+                self.assertEqual(self.errors(), [unrecorded % "Sources/Other.swift"])
+                self.adapt("Sources/Other.swift", text=self.ADAPTED_HEADER + text)
+                self.assertEqual(self.errors(), [])
+        self.rows, self.given = [OBJC4_ROW], []
+        self.write("Sources/Other.swift", "// " + SPDX + "Apache-2.0\n// adapts to its input, from the start\n")
         self.assertEqual(self.errors(), [])
 
     # What the directory must hold.
