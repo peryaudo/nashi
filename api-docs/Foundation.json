@@ -26798,8 +26798,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscoding",
-      "area": "Foundation/NSNumber",
-      "membersTranscribed": false
+      "area": "Foundation/NSNumber"
     },
     {
       "name": "NSSecureCoding",
@@ -26816,8 +26815,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nssecurecoding",
-      "area": "Foundation/NSNumber",
-      "membersTranscribed": false
+      "area": "Foundation/NSNumber"
     },
     {
       "name": "NSLocale",
@@ -31087,6 +31085,3066 @@
       "url": "https://developer.apple.com/documentation/foundation/operationqueue/underlyingqueue",
       "area": "Foundation/Threading",
       "compileProbe": "Foundation/Threading/compile_OperationQueue_underlyingQueue"
+    },
+    {
+      "name": "NSCoder",
+      "kind": "class",
+      "declaration": "class NSCoder",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_class_NSCoder"
+    },
+    {
+      "name": "NSCoder.allowsKeyedCoding",
+      "kind": "property",
+      "declaration": "var allowsKeyedCoding: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/allowskeyedcoding",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_allowsKeyedCoding"
+    },
+    {
+      "name": "NSCoder.containsValue(forKey:)",
+      "kind": "method",
+      "declaration": "func containsValue(forKey key: String) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/containsvalue(forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_containsValue_forKey"
+    },
+    {
+      "name": "NSCoder.decodingFailurePolicy",
+      "kind": "property",
+      "declaration": "var decodingFailurePolicy: NSCoder.DecodingFailurePolicy { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodingfailurepolicy-swift.property",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodingFailurePolicy"
+    },
+    {
+      "name": "NSCoder.DecodingFailurePolicy",
+      "kind": "enum",
+      "declaration": "enum DecodingFailurePolicy",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodingfailurepolicy-swift.enum",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_DecodingFailurePolicy"
+    },
+    {
+      "name": "NSCoder.DecodingFailurePolicy.raiseException",
+      "kind": "case",
+      "declaration": "case raiseException",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodingfailurepolicy-swift.enum/raiseexception",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_DecodingFailurePolicy_raiseException"
+    },
+    {
+      "name": "NSCoder.DecodingFailurePolicy.setErrorAndReturn",
+      "kind": "case",
+      "declaration": "case setErrorAndReturn",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodingfailurepolicy-swift.enum/seterrorandreturn",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_DecodingFailurePolicy_setErrorAndReturn"
+    },
+    {
+      "name": "NSCoder.DecodingFailurePolicy.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodingfailurepolicy-swift.enum/init(rawvalue:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_DecodingFailurePolicy_init_rawValue"
+    },
+    {
+      "name": "NSCoder.DecodingFailurePolicy.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_DecodingFailurePolicy_rawValue"
+    },
+    {
+      "name": "NSCoder.DecodingFailurePolicy:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSCoder.DecodingFailurePolicy : BitwiseCopyable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodingfailurepolicy-swift.enum",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_DecodingFailurePolicy_conforms_bitwisecopyable"
+    },
+    {
+      "name": "NSCoder.DecodingFailurePolicy:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSCoder.DecodingFailurePolicy : Equatable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodingfailurepolicy-swift.enum",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_DecodingFailurePolicy_conforms_equatable"
+    },
+    {
+      "name": "NSCoder.DecodingFailurePolicy:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSCoder.DecodingFailurePolicy : Hashable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodingfailurepolicy-swift.enum",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_DecodingFailurePolicy_conforms_hashable"
+    },
+    {
+      "name": "NSCoder.DecodingFailurePolicy:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSCoder.DecodingFailurePolicy : RawRepresentable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodingfailurepolicy-swift.enum",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_DecodingFailurePolicy_conforms_rawrepresentable"
+    },
+    {
+      "name": "NSCoder.DecodingFailurePolicy:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSCoder.DecodingFailurePolicy : Sendable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodingfailurepolicy-swift.enum",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_DecodingFailurePolicy_conforms_sendable"
+    },
+    {
+      "name": "NSCoder.DecodingFailurePolicy:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSCoder.DecodingFailurePolicy : SendableMetatype",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodingfailurepolicy-swift.enum",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_DecodingFailurePolicy_conforms_sendablemetatype"
+    },
+    {
+      "name": "NSCoder.encodeArray(ofObjCType:count:at:)",
+      "kind": "method",
+      "declaration": "func encodeArray(ofObjCType type: UnsafePointer<CChar>, count: Int, at array: UnsafeRawPointer)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/encodearray(ofobjctype:count:at:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_encodeArray_ofObjCType_count_at"
+    },
+    {
+      "name": "NSCoder.encode(_:forKey:)",
+      "kind": "method",
+      "declaration": "func encode(_ value: Bool, forKey key: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/encode(_:forkey:)-7o6mu",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_encode_forKey_Bool"
+    },
+    {
+      "name": "NSCoder.encodeBycopyObject(_:)",
+      "kind": "method",
+      "declaration": "func encodeBycopyObject(_ anObject: Any?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/encodebycopyobject(_:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_encodeBycopyObject"
+    },
+    {
+      "name": "NSCoder.encodeByrefObject(_:)",
+      "kind": "method",
+      "declaration": "func encodeByrefObject(_ anObject: Any?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/encodebyrefobject(_:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_encodeByrefObject"
+    },
+    {
+      "name": "NSCoder.encodeBytes(_:length:)",
+      "kind": "method",
+      "declaration": "func encodeBytes(_ byteaddr: UnsafeRawPointer?, length: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/encodebytes(_:length:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_encodeBytes_length"
+    },
+    {
+      "name": "NSCoder.encodeBytes(_:length:forKey:)",
+      "kind": "method",
+      "declaration": "func encodeBytes(_ bytes: UnsafePointer<UInt8>?, length: Int, forKey key: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/encodebytes(_:length:forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_encodeBytes_length_forKey"
+    },
+    {
+      "name": "NSCoder.encodeConditionalObject(_:)",
+      "kind": "method",
+      "declaration": "func encodeConditionalObject(_ object: Any?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/encodeconditionalobject(_:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_encodeConditionalObject"
+    },
+    {
+      "name": "NSCoder.encodeConditionalObject(_:forKey:)",
+      "kind": "method",
+      "declaration": "func encodeConditionalObject(_ object: Any?, forKey key: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/encodeconditionalobject(_:forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_encodeConditionalObject_forKey"
+    },
+    {
+      "name": "NSCoder.encode(_:)",
+      "kind": "method",
+      "declaration": "func encode(_ data: Data)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/encode(_:)-1qd1e",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_encode_Data"
+    },
+    {
+      "name": "NSCoder.encode(_:forKey:)",
+      "kind": "method",
+      "declaration": "func encode(_ value: Double, forKey key: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/encode(_:forkey:)-9xiiu",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_encode_forKey_Double"
+    },
+    {
+      "name": "NSCoder.encode(_:forKey:)",
+      "kind": "method",
+      "declaration": "func encode(_ value: Float, forKey key: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/encode(_:forkey:)-84cez",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_encode_forKey_Float"
+    },
+    {
+      "name": "NSCoder.encodeCInt(_:forKey:)",
+      "kind": "method",
+      "declaration": "func encodeCInt(_ value: Int32, forKey key: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/encodecint(_:forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_encodeCInt_forKey"
+    },
+    {
+      "name": "NSCoder.encode(_:forKey:)",
+      "kind": "method",
+      "declaration": "func encode(_ value: Int, forKey key: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/encode(_:forkey:)-2dprz",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_encode_forKey_Int"
+    },
+    {
+      "name": "NSCoder.encode(_:forKey:)",
+      "kind": "method",
+      "declaration": "func encode(_ value: Int32, forKey key: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/encode(_:forkey:)-5sk4z",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_encode_forKey_Int32"
+    },
+    {
+      "name": "NSCoder.encode(_:forKey:)",
+      "kind": "method",
+      "declaration": "func encode(_ value: Int64, forKey key: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/encode(_:forkey:)-dixg",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_encode_forKey_Int64"
+    },
+    {
+      "name": "NSCoder.encode(_:)",
+      "kind": "method",
+      "declaration": "func encode(_ object: Any?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/encode(_:)-9648d",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_encode_object"
+    },
+    {
+      "name": "NSCoder.encode(_:forKey:)",
+      "kind": "method",
+      "declaration": "func encode(_ object: Any?, forKey key: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/encode(_:forkey:)-1mlmu",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_encode_forKey_object"
+    },
+    {
+      "name": "NSCoder.encodeRootObject(_:)",
+      "kind": "method",
+      "declaration": "func encodeRootObject(_ rootObject: Any)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/encoderootobject(_:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_encodeRootObject"
+    },
+    {
+      "name": "NSCoder.encodeValue(ofObjCType:at:)",
+      "kind": "method",
+      "declaration": "func encodeValue(ofObjCType type: UnsafePointer<CChar>, at addr: UnsafeRawPointer)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/encodevalue(ofobjctype:at:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_encodeValue_ofObjCType_at"
+    },
+    {
+      "name": "NSCoder.requiresSecureCoding",
+      "kind": "property",
+      "declaration": "var requiresSecureCoding: Bool { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/requiressecurecoding",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_requiresSecureCoding"
+    },
+    {
+      "name": "NSCoder.allowedClasses",
+      "kind": "property",
+      "declaration": "var allowedClasses: Set<AnyHashable>? { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/allowedclasses",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_allowedClasses"
+    },
+    {
+      "name": "NSCoder.decodeObject(of:forKey:)",
+      "kind": "method",
+      "declaration": "func decodeObject<DecodedObjectType>(of cls: DecodedObjectType.Type, forKey key: String) -> DecodedObjectType? where DecodedObjectType : NSObject, DecodedObjectType : NSCoding",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodeobject(of:forkey:)-7tmft",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeObject_of_forKey_type"
+    },
+    {
+      "name": "NSCoder.decodeObject(of:forKey:)",
+      "kind": "method",
+      "declaration": "@nonobjc func decodeObject(of classes: [AnyClass]?, forKey key: String) -> Any?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodeobject(of:forkey:)-roif",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeObject_of_forKey_classes"
+    },
+    {
+      "name": "NSCoder.decodeTopLevelObject()",
+      "kind": "method",
+      "declaration": "@nonobjc func decodeTopLevelObject() throws -> Any?",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "9.0",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodetoplevelobject()",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeTopLevelObject"
+    },
+    {
+      "name": "NSCoder.decodeTopLevelObject(forKey:)",
+      "kind": "method",
+      "declaration": "@nonobjc func decodeTopLevelObject(forKey key: String) throws -> Any?",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "9.0",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodetoplevelobject(forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeTopLevelObject_forKey"
+    },
+    {
+      "name": "NSCoder.decodeTopLevelObject(of:forKey:)",
+      "kind": "method",
+      "declaration": "func decodeTopLevelObject<DecodedObjectType>(of cls: DecodedObjectType.Type, forKey key: String) throws -> DecodedObjectType? where DecodedObjectType : NSObject, DecodedObjectType : NSCoding",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "9.0",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodetoplevelobject(of:forkey:)-3w6pd",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeTopLevelObject_of_forKey_type"
+    },
+    {
+      "name": "NSCoder.decodeTopLevelObject(of:forKey:)",
+      "kind": "method",
+      "declaration": "@nonobjc func decodeTopLevelObject(of classes: [AnyClass]?, forKey key: String) throws -> Any?",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "9.0",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodetoplevelobject(of:forkey:)-5lnnn",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeTopLevelObject_of_forKey_classes"
+    },
+    {
+      "name": "NSCoder.decodeArray(ofObjCType:count:at:)",
+      "kind": "method",
+      "declaration": "func decodeArray(ofObjCType itemType: UnsafePointer<CChar>, count: Int, at array: UnsafeMutableRawPointer)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodearray(ofobjctype:count:at:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeArray_ofObjCType_count_at"
+    },
+    {
+      "name": "NSCoder.decodeBool(forKey:)",
+      "kind": "method",
+      "declaration": "func decodeBool(forKey key: String) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodebool(forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeBool_forKey"
+    },
+    {
+      "name": "NSCoder.decodeBytes(forKey:returnedLength:)",
+      "kind": "method",
+      "declaration": "func decodeBytes(forKey key: String, returnedLength lengthp: UnsafeMutablePointer<Int>?) -> UnsafePointer<UInt8>?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodebytes(forkey:returnedlength:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeBytes_forKey_returnedLength"
+    },
+    {
+      "name": "NSCoder.decodeBytes(withReturnedLength:)",
+      "kind": "method",
+      "declaration": "func decodeBytes(withReturnedLength lengthp: UnsafeMutablePointer<Int>) -> UnsafeMutableRawPointer?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodebytes(withreturnedlength:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeBytes_withReturnedLength"
+    },
+    {
+      "name": "NSCoder.decodeData()",
+      "kind": "method",
+      "declaration": "func decodeData() -> Data?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodedata()",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeData"
+    },
+    {
+      "name": "NSCoder.decodeDouble(forKey:)",
+      "kind": "method",
+      "declaration": "func decodeDouble(forKey key: String) -> Double",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodedouble(forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeDouble_forKey"
+    },
+    {
+      "name": "NSCoder.decodeFloat(forKey:)",
+      "kind": "method",
+      "declaration": "func decodeFloat(forKey key: String) -> Float",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodefloat(forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeFloat_forKey"
+    },
+    {
+      "name": "NSCoder.decodeCInt(forKey:)",
+      "kind": "method",
+      "declaration": "func decodeCInt(forKey key: String) -> Int32",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodecint(forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeCInt_forKey"
+    },
+    {
+      "name": "NSCoder.decodeInteger(forKey:)",
+      "kind": "method",
+      "declaration": "func decodeInteger(forKey key: String) -> Int",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodeinteger(forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeInteger_forKey"
+    },
+    {
+      "name": "NSCoder.decodeInt32(forKey:)",
+      "kind": "method",
+      "declaration": "func decodeInt32(forKey key: String) -> Int32",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodeint32(forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeInt32_forKey"
+    },
+    {
+      "name": "NSCoder.decodeInt64(forKey:)",
+      "kind": "method",
+      "declaration": "func decodeInt64(forKey key: String) -> Int64",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodeint64(forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeInt64_forKey"
+    },
+    {
+      "name": "NSCoder.decodeObject()",
+      "kind": "method",
+      "declaration": "func decodeObject() -> Any?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodeobject()",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeObject"
+    },
+    {
+      "name": "NSCoder.decodeObject(forKey:)",
+      "kind": "method",
+      "declaration": "func decodeObject(forKey key: String) -> Any?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodeobject(forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeObject_forKey"
+    },
+    {
+      "name": "NSCoder.decodeValue(ofObjCType:at:)",
+      "kind": "method",
+      "declaration": "func decodeValue(ofObjCType type: UnsafePointer<CChar>, at data: UnsafeMutableRawPointer)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodevalue(ofobjctype:at:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeValue_ofObjCType_at"
+    },
+    {
+      "name": "NSCoder.decodeValue(ofObjCType:at:size:)",
+      "kind": "method",
+      "declaration": "func decodeValue(ofObjCType type: UnsafePointer<CChar>, at data: UnsafeMutableRawPointer, size: Int)",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodevalue(ofobjctype:at:size:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeValue_ofObjCType_at_size"
+    },
+    {
+      "name": "NSCoder.decodePropertyList(forKey:)",
+      "kind": "method",
+      "declaration": "func decodePropertyList(forKey key: String) -> Any?",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodepropertylist(forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodePropertyList_forKey"
+    },
+    {
+      "name": "NSCoder.failWithError(_:)",
+      "kind": "method",
+      "declaration": "func failWithError(_ error: any Error)",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/failwitherror(_:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_failWithError"
+    },
+    {
+      "name": "NSCoder.error",
+      "kind": "property",
+      "declaration": "var error: (any Error)? { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/error",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_error"
+    },
+    {
+      "name": "NSCoder.systemVersion",
+      "kind": "property",
+      "declaration": "var systemVersion: UInt32 { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/systemversion",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_systemVersion"
+    },
+    {
+      "name": "NSCoder.version(forClassName:)",
+      "kind": "method",
+      "declaration": "func version(forClassName className: String) -> Int",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/version(forclassname:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_version_forClassName"
+    },
+    {
+      "name": "NSCoderErrorMaximum",
+      "kind": "property",
+      "declaration": "var NSCoderErrorMaximum: Int { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscodererrormaximum-swift.var",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoderErrorMaximum"
+    },
+    {
+      "name": "NSCoderErrorMinimum",
+      "kind": "property",
+      "declaration": "var NSCoderErrorMinimum: Int { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscodererrorminimum-swift.var",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoderErrorMinimum"
+    },
+    {
+      "name": "NSCoderReadCorruptError",
+      "kind": "property",
+      "declaration": "var NSCoderReadCorruptError: Int { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoderreadcorrupterror-swift.var",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoderReadCorruptError"
+    },
+    {
+      "name": "NSCoderValueNotFoundError",
+      "kind": "property",
+      "declaration": "var NSCoderValueNotFoundError: Int { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscodervaluenotfounderror-swift.var",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoderValueNotFoundError"
+    },
+    {
+      "name": "NSCoderInvalidValueError",
+      "kind": "property",
+      "declaration": "var NSCoderInvalidValueError: Int { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoderinvalidvalueerror-swift.var",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoderInvalidValueError"
+    },
+    {
+      "name": "NSCoder.decodeArrayOfObjects(ofClass:forKey:)",
+      "kind": "method",
+      "declaration": "@nonobjc func decodeArrayOfObjects<DecodedObject>(ofClass cls: DecodedObject.Type, forKey key: String) -> [DecodedObject]? where DecodedObject : NSObject, DecodedObject : NSSecureCoding",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodearrayofobjects(ofclass:forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeArrayOfObjects_ofClass_forKey"
+    },
+    {
+      "name": "NSCoder.decodeArrayOfObjects(ofClasses:forKey:)",
+      "kind": "method",
+      "declaration": "@nonobjc func decodeArrayOfObjects(ofClasses classes: [AnyClass], forKey key: String) -> [Any]?",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodearrayofobjects(ofclasses:forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeArrayOfObjects_ofClasses_forKey"
+    },
+    {
+      "name": "NSCoder.decodeBytes(forKey:minimumLength:)",
+      "kind": "method",
+      "declaration": "func decodeBytes(forKey key: String, minimumLength length: Int) -> UnsafePointer<UInt8>?",
+      "availability": {
+        "iOS": "18.4",
+        "iPadOS": "18.4",
+        "macCatalyst": "18.4",
+        "macOS": "15.4",
+        "tvOS": "18.4",
+        "visionOS": "2.4",
+        "watchOS": "11.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodebytes(forkey:minimumlength:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeBytes_forKey_minimumLength"
+    },
+    {
+      "name": "NSCoder.decodeBytes(withMinimumLength:)",
+      "kind": "method",
+      "declaration": "func decodeBytes(withMinimumLength length: Int) -> UnsafeMutableRawPointer?",
+      "availability": {
+        "iOS": "18.4",
+        "iPadOS": "18.4",
+        "macCatalyst": "18.4",
+        "macOS": "15.4",
+        "tvOS": "18.4",
+        "visionOS": "2.4",
+        "watchOS": "11.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodebytes(withminimumlength:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeBytes_withMinimumLength"
+    },
+    {
+      "name": "NSCoder.decodeDictionary(withKeyClass:objectClass:forKey:)",
+      "kind": "method",
+      "declaration": "@nonobjc func decodeDictionary<DecodedKey, DecodedObject>(withKeyClass keyClass: DecodedKey.Type, objectClass: DecodedObject.Type, forKey key: String) -> [DecodedKey : DecodedObject]? where DecodedKey : NSObject, DecodedKey : NSCopying, DecodedKey : NSSecureCoding, DecodedObject : NSObject, DecodedObject : NSSecureCoding",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodedictionary(withkeyclass:objectclass:forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeDictionary_withKeyClass_objectClass_forKey"
+    },
+    {
+      "name": "NSCoder.decodeDictionary(withKeysOfClasses:objectsOfClasses:forKey:)",
+      "kind": "method",
+      "declaration": "@nonobjc func decodeDictionary(withKeysOfClasses keyClasses: [AnyClass], objectsOfClasses classes: [AnyClass], forKey key: String) -> [AnyHashable : Any]?",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/decodedictionary(withkeysofclasses:objectsofclasses:forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_decodeDictionary_withKeysOfClasses_objectsOfClasses_forKey"
+    },
+    {
+      "name": "NSCoder:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSCoder : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_conforms_cvararg"
+    },
+    {
+      "name": "NSCoder:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSCoder : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_conforms_customdebugstringconvertible"
+    },
+    {
+      "name": "NSCoder:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSCoder : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_conforms_customstringconvertible"
+    },
+    {
+      "name": "NSCoder:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSCoder : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_conforms_equatable"
+    },
+    {
+      "name": "NSCoder:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSCoder : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_conforms_hashable"
+    },
+    {
+      "name": "NSCoder:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSCoder : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoder_conforms_nsobjectprotocol"
+    },
+    {
+      "name": "NSKeyedArchiver",
+      "kind": "class",
+      "declaration": "class NSKeyedArchiver",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_class_NSKeyedArchiver"
+    },
+    {
+      "name": "NSKeyedArchiver.init(requiringSecureCoding:)",
+      "kind": "init",
+      "declaration": "init(requiringSecureCoding requiresSecureCoding: Bool)",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/init(requiringsecurecoding:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_init_requiringSecureCoding"
+    },
+    {
+      "name": "NSKeyedArchiver.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/init()",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_init"
+    },
+    {
+      "name": "NSKeyedArchiver.init(forWritingWith:)",
+      "kind": "init",
+      "declaration": "init(forWritingWith data: NSMutableData)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/init(forwritingwith:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_init_forWritingWith"
+    },
+    {
+      "name": "NSKeyedArchiver.archivedData(withRootObject:requiringSecureCoding:)",
+      "kind": "method",
+      "declaration": "class func archivedData(withRootObject object: Any, requiringSecureCoding requiresSecureCoding: Bool) throws -> Data",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/archiveddata(withrootobject:requiringsecurecoding:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_archivedData_withRootObject_requiringSecureCoding"
+    },
+    {
+      "name": "NSKeyedArchiver.finishEncoding()",
+      "kind": "method",
+      "declaration": "func finishEncoding()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/finishencoding()",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_finishEncoding"
+    },
+    {
+      "name": "NSKeyedArchiver.encodedData",
+      "kind": "property",
+      "declaration": "var encodedData: Data { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/encodeddata",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_encodedData"
+    },
+    {
+      "name": "NSKeyedArchiver.outputFormat",
+      "kind": "property",
+      "declaration": "var outputFormat: PropertyListSerialization.PropertyListFormat { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/outputformat",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_outputFormat"
+    },
+    {
+      "name": "NSKeyedArchiver.requiresSecureCoding",
+      "kind": "property",
+      "declaration": "var requiresSecureCoding: Bool { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/requiressecurecoding",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_requiresSecureCoding"
+    },
+    {
+      "name": "NSKeyedArchiver.archivedData(withRootObject:)",
+      "kind": "method",
+      "declaration": "class func archivedData(withRootObject rootObject: Any) -> Data",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/archiveddata(withrootobject:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_archivedData_withRootObject"
+    },
+    {
+      "name": "NSKeyedArchiver.archiveRootObject(_:toFile:)",
+      "kind": "method",
+      "declaration": "class func archiveRootObject(_ rootObject: Any, toFile path: String) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/archiverootobject(_:tofile:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_archiveRootObject_toFile"
+    },
+    {
+      "name": "NSKeyedArchiver.encodeEncodable(_:forKey:)",
+      "kind": "method",
+      "declaration": "@nonobjc func encodeEncodable<T>(_ value: T, forKey key: String) throws where T : Encodable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "9.0",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/encodeencodable(_:forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_encodeEncodable_forKey"
+    },
+    {
+      "name": "NSKeyedArchiver.encode(_:forKey:)",
+      "kind": "method",
+      "declaration": "func encode(_ value: Bool, forKey key: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/encode(_:forkey:)-9pxhm",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_encode_forKey_Bool"
+    },
+    {
+      "name": "NSKeyedArchiver.encodeBytes(_:length:forKey:)",
+      "kind": "method",
+      "declaration": "func encodeBytes(_ bytes: UnsafePointer<UInt8>?, length: Int, forKey key: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/encodebytes(_:length:forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_encodeBytes_length_forKey"
+    },
+    {
+      "name": "NSKeyedArchiver.encodeConditionalObject(_:forKey:)",
+      "kind": "method",
+      "declaration": "func encodeConditionalObject(_ object: Any?, forKey key: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/encodeconditionalobject(_:forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_encodeConditionalObject_forKey"
+    },
+    {
+      "name": "NSKeyedArchiver.encode(_:forKey:)",
+      "kind": "method",
+      "declaration": "func encode(_ value: Double, forKey key: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/encode(_:forkey:)-1mkfl",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_encode_forKey_Double"
+    },
+    {
+      "name": "NSKeyedArchiver.encode(_:forKey:)",
+      "kind": "method",
+      "declaration": "func encode(_ value: Float, forKey key: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/encode(_:forkey:)-67rcs",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_encode_forKey_Float"
+    },
+    {
+      "name": "NSKeyedArchiver.encode(_:forKey:)",
+      "kind": "method",
+      "declaration": "func encode(_ value: Int32, forKey key: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/encode(_:forkey:)-5i7tc",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_encode_forKey_Int32"
+    },
+    {
+      "name": "NSKeyedArchiver.encode(_:forKey:)",
+      "kind": "method",
+      "declaration": "func encode(_ value: Int64, forKey key: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/encode(_:forkey:)-ycdd",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_encode_forKey_Int64"
+    },
+    {
+      "name": "NSKeyedArchiver.encode(_:forKey:)",
+      "kind": "method",
+      "declaration": "func encode(_ object: Any?, forKey key: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/encode(_:forkey:)-9f4n9",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_encode_forKey_object"
+    },
+    {
+      "name": "NSKeyedArchiver.setClassName(_:for:)",
+      "kind": "method",
+      "declaration": "class func setClassName(_ codedName: String?, for cls: AnyClass)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/setclassname(_:for:)-swift.type.method",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_setClassName_for_class"
+    },
+    {
+      "name": "NSKeyedArchiver.className(for:)",
+      "kind": "method",
+      "declaration": "class func className(for cls: AnyClass) -> String?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/classname(for:)-swift.type.method",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_className_for_class"
+    },
+    {
+      "name": "NSKeyedArchiver.setClassName(_:for:)",
+      "kind": "method",
+      "declaration": "func setClassName(_ codedName: String?, for cls: AnyClass)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/setclassname(_:for:)-swift.method",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_setClassName_for_instance"
+    },
+    {
+      "name": "NSKeyedArchiver.className(for:)",
+      "kind": "method",
+      "declaration": "func className(for cls: AnyClass) -> String?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/classname(for:)-swift.method",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_className_for_instance"
+    },
+    {
+      "name": "NSKeyedArchiver.init(forWritingWithMutableData:)",
+      "kind": "init",
+      "declaration": "init(forWritingWithMutableData data: NSMutableData)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/init(forwritingwithmutabledata:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_init_forWritingWithMutableData"
+    },
+    {
+      "name": "NSKeyedArchiver:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSKeyedArchiver : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_conforms_cvararg"
+    },
+    {
+      "name": "NSKeyedArchiver:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSKeyedArchiver : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_conforms_customdebugstringconvertible"
+    },
+    {
+      "name": "NSKeyedArchiver:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSKeyedArchiver : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_conforms_customstringconvertible"
+    },
+    {
+      "name": "NSKeyedArchiver:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyedArchiver : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_conforms_equatable"
+    },
+    {
+      "name": "NSKeyedArchiver:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyedArchiver : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_conforms_hashable"
+    },
+    {
+      "name": "NSKeyedArchiver:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSKeyedArchiver : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_conforms_nsobjectprotocol"
+    },
+    {
+      "name": "NSKeyedArchiver:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyedArchiver : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_conforms_sendable"
+    },
+    {
+      "name": "NSKeyedArchiver:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSKeyedArchiver : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_conforms_sendablemetatype"
+    },
+    {
+      "name": "NSKeyedUnarchiver",
+      "kind": "class",
+      "declaration": "class NSKeyedUnarchiver",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_class_NSKeyedUnarchiver"
+    },
+    {
+      "name": "NSKeyedUnarchiver.init(forReadingFrom:)",
+      "kind": "init",
+      "declaration": "init(forReadingFrom data: Data) throws",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/init(forreadingfrom:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_init_forReadingFrom"
+    },
+    {
+      "name": "NSKeyedUnarchiver.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/init()",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_init"
+    },
+    {
+      "name": "NSKeyedUnarchiver.init(forReadingWith:)",
+      "kind": "init",
+      "declaration": "init(forReadingWith data: Data)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/init(forreadingwith:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_init_forReadingWith"
+    },
+    {
+      "name": "NSKeyedUnarchiver.unarchiveTopLevelObjectWithData(_:)",
+      "kind": "method",
+      "declaration": "@nonobjc class func unarchiveTopLevelObjectWithData(_ data: Data) throws -> Any?",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "9.0",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "watchOS": "5.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/unarchivetoplevelobjectwithdata(_:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_unarchiveTopLevelObjectWithData"
+    },
+    {
+      "name": "NSKeyedUnarchiver.unarchivedObject(ofClass:from:)",
+      "kind": "method",
+      "declaration": "@nonobjc static func unarchivedObject<DecodedObjectType>(ofClass cls: DecodedObjectType.Type, from data: Data) throws -> DecodedObjectType? where DecodedObjectType : NSObject, DecodedObjectType : NSCoding",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "11.0",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/unarchivedobject(ofclass:from:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_unarchivedObject_ofClass_from"
+    },
+    {
+      "name": "NSKeyedUnarchiver.unarchivedObject(ofClasses:from:)",
+      "kind": "method",
+      "declaration": "class func unarchivedObject(ofClasses classes: Set<AnyHashable>, from data: Data) throws -> Any",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/unarchivedobject(ofclasses:from:)-b9t5",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_unarchivedObject_ofClasses_from_set"
+    },
+    {
+      "name": "NSKeyedUnarchiver.unarchivedObject(ofClasses:from:)",
+      "kind": "method",
+      "declaration": "@nonobjc static func unarchivedObject(ofClasses classes: [AnyClass], from data: Data) throws -> Any?",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "11.0",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/unarchivedobject(ofclasses:from:)-3h32t",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_unarchivedObject_ofClasses_from_array"
+    },
+    {
+      "name": "NSKeyedUnarchiver.requiresSecureCoding",
+      "kind": "property",
+      "declaration": "var requiresSecureCoding: Bool { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/requiressecurecoding",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_requiresSecureCoding"
+    },
+    {
+      "name": "NSKeyedUnarchiver.unarchiveObject(with:)",
+      "kind": "method",
+      "declaration": "class func unarchiveObject(with data: Data) -> Any?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/unarchiveobject(with:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_unarchiveObject_with"
+    },
+    {
+      "name": "NSKeyedUnarchiver.unarchiveObject(withFile:)",
+      "kind": "method",
+      "declaration": "class func unarchiveObject(withFile path: String) -> Any?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/unarchiveobject(withfile:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_unarchiveObject_withFile"
+    },
+    {
+      "name": "NSKeyedUnarchiver.containsValue(forKey:)",
+      "kind": "method",
+      "declaration": "func containsValue(forKey key: String) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/containsvalue(forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_containsValue_forKey"
+    },
+    {
+      "name": "NSKeyedUnarchiver.decodeDecodable(_:forKey:)",
+      "kind": "method",
+      "declaration": "@nonobjc func decodeDecodable<T>(_ type: T.Type, forKey key: String) -> T? where T : Decodable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "9.0",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/decodedecodable(_:forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_decodeDecodable_forKey"
+    },
+    {
+      "name": "NSKeyedUnarchiver.decodeTopLevelDecodable(_:forKey:)",
+      "kind": "method",
+      "declaration": "@nonobjc func decodeTopLevelDecodable<T>(_ type: T.Type, forKey key: String) throws -> T? where T : Decodable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "9.0",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/decodetopleveldecodable(_:forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_decodeTopLevelDecodable_forKey"
+    },
+    {
+      "name": "NSKeyedUnarchiver.decodeBool(forKey:)",
+      "kind": "method",
+      "declaration": "func decodeBool(forKey key: String) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/decodebool(forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_decodeBool_forKey"
+    },
+    {
+      "name": "NSKeyedUnarchiver.decodeBytes(forKey:returnedLength:)",
+      "kind": "method",
+      "declaration": "func decodeBytes(forKey key: String, returnedLength lengthp: UnsafeMutablePointer<Int>?) -> UnsafePointer<UInt8>?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/decodebytes(forkey:returnedlength:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_decodeBytes_forKey_returnedLength"
+    },
+    {
+      "name": "NSKeyedUnarchiver.decodeDouble(forKey:)",
+      "kind": "method",
+      "declaration": "func decodeDouble(forKey key: String) -> Double",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/decodedouble(forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_decodeDouble_forKey"
+    },
+    {
+      "name": "NSKeyedUnarchiver.decodeFloat(forKey:)",
+      "kind": "method",
+      "declaration": "func decodeFloat(forKey key: String) -> Float",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/decodefloat(forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_decodeFloat_forKey"
+    },
+    {
+      "name": "NSKeyedUnarchiver.decodeInt32(forKey:)",
+      "kind": "method",
+      "declaration": "func decodeInt32(forKey key: String) -> Int32",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/decodeint32(forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_decodeInt32_forKey"
+    },
+    {
+      "name": "NSKeyedUnarchiver.decodeInt64(forKey:)",
+      "kind": "method",
+      "declaration": "func decodeInt64(forKey key: String) -> Int64",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/decodeint64(forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_decodeInt64_forKey"
+    },
+    {
+      "name": "NSKeyedUnarchiver.decodeObject(forKey:)",
+      "kind": "method",
+      "declaration": "func decodeObject(forKey key: String) -> Any?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/decodeobject(forkey:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_decodeObject_forKey"
+    },
+    {
+      "name": "NSKeyedUnarchiver.finishDecoding()",
+      "kind": "method",
+      "declaration": "func finishDecoding()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/finishdecoding()",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_finishDecoding"
+    },
+    {
+      "name": "NSKeyedUnarchiver.decodingFailurePolicy",
+      "kind": "property",
+      "declaration": "var decodingFailurePolicy: NSCoder.DecodingFailurePolicy { get set }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/decodingfailurepolicy",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_decodingFailurePolicy"
+    },
+    {
+      "name": "NSKeyedUnarchiver.setClass(_:forClassName:)",
+      "kind": "method",
+      "declaration": "class func setClass(_ cls: AnyClass?, forClassName codedName: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/setclass(_:forclassname:)-swift.type.method",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_setClass_forClassName_class"
+    },
+    {
+      "name": "NSKeyedUnarchiver.class(forClassName:)",
+      "kind": "method",
+      "declaration": "class func `class`(forClassName codedName: String) -> AnyClass?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/class(forclassname:)-swift.type.method",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_class_forClassName_class"
+    },
+    {
+      "name": "NSKeyedUnarchiver.setClass(_:forClassName:)",
+      "kind": "method",
+      "declaration": "func setClass(_ cls: AnyClass?, forClassName codedName: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/setclass(_:forclassname:)-swift.method",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_setClass_forClassName_instance"
+    },
+    {
+      "name": "NSKeyedUnarchiver.class(forClassName:)",
+      "kind": "method",
+      "declaration": "func `class`(forClassName codedName: String) -> AnyClass?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/class(forclassname:)-swift.method",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_class_forClassName_instance"
+    },
+    {
+      "name": "NSKeyedUnarchiver.init(forReadingFromData:)",
+      "kind": "init",
+      "declaration": "init(forReadingFromData data: Data) throws",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/init(forreadingfromdata:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_init_forReadingFromData"
+    },
+    {
+      "name": "NSKeyedUnarchiver.init(forReadingWithData:)",
+      "kind": "init",
+      "declaration": "init(forReadingWithData data: Data)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/init(forreadingwithdata:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_init_forReadingWithData"
+    },
+    {
+      "name": "NSKeyedUnarchiver.unarchivedArrayOfObjects(ofClass:from:)",
+      "kind": "method",
+      "declaration": "@nonobjc static func unarchivedArrayOfObjects<DecodedObject>(ofClass cls: DecodedObject.Type, from data: Data) throws -> [DecodedObject]? where DecodedObject : NSObject, DecodedObject : NSSecureCoding",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/unarchivedarrayofobjects(ofclass:from:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_unarchivedArrayOfObjects_ofClass_from"
+    },
+    {
+      "name": "NSKeyedUnarchiver.unarchivedArrayOfObjects(ofClasses:from:)",
+      "kind": "method",
+      "declaration": "@nonobjc static func unarchivedArrayOfObjects(ofClasses classes: [AnyClass], from data: Data) throws -> [Any]?",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/unarchivedarrayofobjects(ofclasses:from:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_unarchivedArrayOfObjects_ofClasses_from"
+    },
+    {
+      "name": "NSKeyedUnarchiver.unarchivedDictionary(keysOfClasses:objectsOfClasses:from:)",
+      "kind": "method",
+      "declaration": "@nonobjc static func unarchivedDictionary(keysOfClasses keyClasses: [AnyClass], objectsOfClasses objectClasses: [AnyClass], from data: Data) throws -> [AnyHashable : Any]?",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/unarchiveddictionary(keysofclasses:objectsofclasses:from:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_unarchivedDictionary_keysOfClasses_objectsOfClasses_from"
+    },
+    {
+      "name": "NSKeyedUnarchiver.unarchivedDictionary(ofKeyClass:objectClass:from:)",
+      "kind": "method",
+      "declaration": "@nonobjc static func unarchivedDictionary<DecodedKey, DecodedObject>(ofKeyClass keyClass: DecodedKey.Type, objectClass: DecodedObject.Type, from data: Data) throws -> [DecodedKey : DecodedObject]? where DecodedKey : NSObject, DecodedKey : NSCopying, DecodedKey : NSSecureCoding, DecodedObject : NSObject, DecodedObject : NSSecureCoding",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/unarchiveddictionary(ofkeyclass:objectclass:from:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_unarchivedDictionary_ofKeyClass_objectClass_from"
+    },
+    {
+      "name": "NSKeyedUnarchiver:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSKeyedUnarchiver : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_conforms_cvararg"
+    },
+    {
+      "name": "NSKeyedUnarchiver:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSKeyedUnarchiver : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_conforms_customdebugstringconvertible"
+    },
+    {
+      "name": "NSKeyedUnarchiver:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSKeyedUnarchiver : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_conforms_customstringconvertible"
+    },
+    {
+      "name": "NSKeyedUnarchiver:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyedUnarchiver : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_conforms_equatable"
+    },
+    {
+      "name": "NSKeyedUnarchiver:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyedUnarchiver : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_conforms_hashable"
+    },
+    {
+      "name": "NSKeyedUnarchiver:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSKeyedUnarchiver : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_conforms_nsobjectprotocol"
+    },
+    {
+      "name": "NSKeyedUnarchiver:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSKeyedUnarchiver : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_conforms_sendable"
+    },
+    {
+      "name": "NSKeyedUnarchiver:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSKeyedUnarchiver : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_conforms_sendablemetatype"
+    },
+    {
+      "name": "NSCoding.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/init(coder:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoding_init_coder"
+    },
+    {
+      "name": "NSCoding.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCoding_encode_with"
+    },
+    {
+      "name": "NSSecureCoding.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "static var supportsSecureCoding: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSSecureCoding_supportsSecureCoding"
+    },
+    {
+      "name": "NSString.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/init(coder:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSString_init_coder"
+    },
+    {
+      "name": "NSNumber.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnumber/init(coder:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSNumber_init_coder"
+    },
+    {
+      "name": "NSValue.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsvalue/init(coder:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSValue_init_coder"
+    },
+    {
+      "name": "NSError.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nserror/init(coder:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSError_init_coder"
+    },
+    {
+      "name": "NSExceptionName.invalidArchiveOperationException",
+      "kind": "property",
+      "declaration": "static let invalidArchiveOperationException: NSExceptionName",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexceptionname/invalidarchiveoperationexception",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSExceptionName_invalidArchiveOperationException"
+    },
+    {
+      "name": "NSExceptionName.invalidUnarchiveOperationException",
+      "kind": "property",
+      "declaration": "static let invalidUnarchiveOperationException: NSExceptionName",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsexceptionname/invalidunarchiveoperationexception",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSExceptionName_invalidUnarchiveOperationException"
+    },
+    {
+      "name": "NSKeyedArchiveRootObjectKey",
+      "kind": "property",
+      "declaration": "let NSKeyedArchiveRootObjectKey: String",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiverootobjectkey",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiveRootObjectKey"
     }
   ]
 }
