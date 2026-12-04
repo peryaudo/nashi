@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/NSCoding/f1_no_top",
+  "records": [
+    {
+      "key": "input_made",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ce8dd8bbf7a73067d2536780b6bcae2a62638f637e34b6cc22a2228eb3bc8a9"
+}

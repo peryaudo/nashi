@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/a2_init_settings",
+  "records": [
+    {
+      "key": "requires_secure_coding",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "allows_keyed_coding",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "output_format",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "instance_class_name_for_nsstring",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cbd52c6e04dee9de9369a26da7c01728f416d0b51729a7723057ca76c9abad2"
+}

@@ -1,0 +1,44 @@
+{
+  "probe": "Foundation/NSCoding/p7_integer_as_double",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "policy",
+      "kind": "value",
+      "value": "setErrorAndReturn"
+    },
+    {
+      "key": "first_value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "error_after_first",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "second_value",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "error_after_second",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8313c5255bc001c97b4322605b8abab591d6790739260b0efc5a152ea4de265"
+}

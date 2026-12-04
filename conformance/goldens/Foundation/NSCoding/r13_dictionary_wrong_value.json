@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/r13_dictionary_wrong_value",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff8257b8c6c8c5bcc0917007aa0eacc0c1b5477a1d6c09b02020352ddf6fce2a"
+}

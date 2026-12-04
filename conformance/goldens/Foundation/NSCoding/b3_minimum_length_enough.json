@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/b3_minimum_length_enough",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [0, 1, 255]
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "520a106cc6288c23e1fed68b63a5b804bcf097fc9a0779e0556271bbdaddba38"
+}

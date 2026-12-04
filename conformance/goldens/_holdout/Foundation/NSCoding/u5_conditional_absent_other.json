@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/u5_conditional_absent_other",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": [null, "middle", null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39a7deb1e43f54b71d8e049e82d98f1c5815382081bc4aa4eb7fa984e2ea0da1"
+}

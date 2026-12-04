@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_decodeDecodable_forKey_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56d13fe893cef9b978ed5317d60d1b17a32409fa6361c3c847413469ddc88a8a"
+}

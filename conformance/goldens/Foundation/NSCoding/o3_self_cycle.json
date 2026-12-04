@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/o3_self_cycle",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "self"
+    },
+    {
+      "key": "next_is_self",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce345bddf20fba2080d7dfbe43e692119877163f45ea6e07635fe7bc91a116e8"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/c1_error_code_values",
+  "records": [
+    {
+      "key": "minimum",
+      "kind": "value",
+      "value": 4864
+    },
+    {
+      "key": "maximum",
+      "kind": "value",
+      "value": 4991
+    },
+    {
+      "key": "read_corrupt",
+      "kind": "value",
+      "value": 4864
+    },
+    {
+      "key": "value_not_found",
+      "kind": "value",
+      "value": 4865
+    },
+    {
+      "key": "invalid_value",
+      "kind": "value",
+      "value": 4866
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77592af8ca778712273f5fce8d576008573658eaffc96ed1547d0a19b609d790"
+}

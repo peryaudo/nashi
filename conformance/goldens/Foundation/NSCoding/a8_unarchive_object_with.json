@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/a8_unarchive_object_with",
+  "records": [
+    {
+      "key": "is_nsstring",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "abc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a65ce7be1106677d4a494008d18915ffd999685aa94361fc73708ae49b2ce90d"
+}

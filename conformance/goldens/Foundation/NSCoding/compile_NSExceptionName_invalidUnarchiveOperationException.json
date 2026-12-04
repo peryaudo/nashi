@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSExceptionName_invalidUnarchiveOperationException",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adc7387242050dacca88a90a963123359ea7804a25685c284c5a1c7ccbd4e0e9"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/p1_int64",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": "9223372036854775807"
+    },
+    {
+      "key": "min",
+      "kind": "value",
+      "value": "-9223372036854775808"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cfcb00088cc8ce4f142506ad90186ed89f12fabef5476d2dd6cccaf8b8937c5"
+}

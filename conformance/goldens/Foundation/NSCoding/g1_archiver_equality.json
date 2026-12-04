@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/g1_archiver_equality",
+  "records": [
+    {
+      "key": "a_equals_b",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "a_equals_a",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hash_stable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83a7357510e75b9e90eef65927b9874854af44727e96d292d62efbcef4f4a2c6"
+}

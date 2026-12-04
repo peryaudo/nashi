@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/o7_encode_count_other",
+  "records": [
+    {
+      "key": "encode_with_runs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "init_coder_runs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "all_identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bab9b8da778ed183a69e2c06a67b4537d488491eb13c7e6c2ad2fe72c6e4738b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSValue_init_coder",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46f7444d353dd7a80e8ca5cdf9c1a55dd53508c7dd88a46302aed3f027191bf5"
+}

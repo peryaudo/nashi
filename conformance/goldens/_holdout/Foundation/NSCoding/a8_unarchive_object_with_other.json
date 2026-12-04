@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/a8_unarchive_object_with_other",
+  "records": [
+    {
+      "key": "is_nsnumber",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 42
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70e652b582583514aabe2fa2c05988594b2150a1be45eabe44d6d7f890c87b08"
+}

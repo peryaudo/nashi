@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/p2_float_nonfinite",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "inf",
+      "kind": "value",
+      "value": "inf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "793690d4c7403976bc8c55336f9b8f9d81af065fd419622862bf5572982c9b10"
+}

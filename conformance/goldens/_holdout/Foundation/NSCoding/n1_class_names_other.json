@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSCoding/n1_class_names_other",
+  "records": [
+    {
+      "key": "class_before",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "instance_before",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "class_after_set",
+      "kind": "value",
+      "value": "probe.N1.other.Mapped"
+    },
+    {
+      "key": "instance_after_set",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "new_instance_after_set",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "class_after_clear",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26e2c4caa8046047b527edbfa0a9abee79cd2237acbf48a59d50e1e5a7f6b3d8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSKeyedArchiver_outputFormat",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41e28fbd7c4647e161dc5ab165f76c7f603bfcf492f228740f583ed9f4f9bcfa"
+}

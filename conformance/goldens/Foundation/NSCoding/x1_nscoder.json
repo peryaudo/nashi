@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/x1_nscoder",
+  "records": [
+    {
+      "key": "allows_keyed_coding",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4436db6e24711d7bd27eaae038fcb9f7ef5755e60abb1961672ca0f90aa2e13"
+}

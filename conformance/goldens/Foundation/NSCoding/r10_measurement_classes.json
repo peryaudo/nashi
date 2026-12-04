@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSCoding/r10_measurement_classes",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 2.5
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "m"
+    },
+    {
+      "key": "unit_identical",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "468379d56347469b09004f3698c8a17494705e59699b4cc69bd185627fa7cf77"
+}

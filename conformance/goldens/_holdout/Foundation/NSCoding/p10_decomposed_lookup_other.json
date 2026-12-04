@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/p10_decomposed_lookup_other",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decomposed_value",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "decomposed_contains",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b7ccefa254ced6cd54038415aa1c46dd601a47850a29eab1a1ebc077d46311c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/n6_array_number",
+  "records": [
+    {
+      "key": "classes",
+      "kind": "value",
+      "value": [
+        {
+          "classes": ["NSArray", "NSObject"],
+          "classname": "NSArray"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f6b82e6a6418fdc8c93a13d7377e39bb5c24ff2488200e9303ba7b3d8828845"
+}

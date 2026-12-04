@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/NSCoding/k5_not_secure_coding",
+  "records": [
+    {
+      "key": "is_secure_coding_type",
+      "kind": "value",
+      "value": {
+        "DateFormatter": false,
+        "NSNotification": false,
+        "NumberFormatter": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1d5d872ffee25ba6732fa66175285bfc8bea91d9cc2bfc9a1f68a5cc88effc6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSCoder_decodeValue_ofObjCType_at_size",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4765d474acd7599604aa9d90ded90fc32e6e01bcfb55a14f650d1ad101b2d4b9"
+}

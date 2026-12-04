@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/f9_error_nil_other",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66957a35a8acd3db29ab6bfbf8d19cc5178386d80c722952fd3785bf9c65e4cb"
+}

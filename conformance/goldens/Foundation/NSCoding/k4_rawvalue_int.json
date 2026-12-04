@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/k4_rawvalue_int",
+  "records": [
+    {
+      "key": "raw_value",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1738e9a4e03dbafd6a8646ebc1e09558b48bed353246b54fb9c832957639451f"
+}

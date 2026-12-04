@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/r9_date_negative",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": -0.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f482fe0599c8d9ea7b708243ff3a5fc88ac406e32006f40ab4cb8e464df28b68"
+}

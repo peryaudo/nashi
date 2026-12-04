@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/s4_unchecked_type_form",
+  "records": [
+    {
+      "key": "requires_secure_coding",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6cbab936b7d409f66436d90cc1670e8c62af5f490e576b67cddc7e9baba3cab"
+}

@@ -1,0 +1,22 @@
+{
+  "probe": "Foundation/NSCoding/a3_empty_archive_plist",
+  "records": [
+    {
+      "key": "archive",
+      "kind": "value",
+      "value": {
+        "archiver": "NSKeyedArchiver",
+        "format": "binary",
+        "keys": ["$archiver", "$objects", "$top", "$version"],
+        "object_strings": ["$null"],
+        "objects_count": 1,
+        "readable": true,
+        "top_keys": [],
+        "version": 100000
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da5e431e0897b5afc5098a38ea78fbb465c5a8e683b9bca0c0fde79eeb312f6e"
+}

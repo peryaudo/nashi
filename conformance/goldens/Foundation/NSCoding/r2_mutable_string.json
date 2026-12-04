@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSCoding/r2_mutable_string",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "abc"
+    },
+    {
+      "key": "is_kind_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cast_mutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09458d1735b4fbbe3d76257ac8fd77b6e0a620c810d424100ab5ec81604537a8"
+}

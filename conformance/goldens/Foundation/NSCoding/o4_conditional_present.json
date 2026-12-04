@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/o4_conditional_present",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "strong_name",
+      "kind": "value",
+      "value": "both"
+    },
+    {
+      "key": "weak_name",
+      "kind": "value",
+      "value": "both"
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b3e991f2444be54882bed267f9fc1fa160b523d17a0eb5d56821a0f89126aaa"
+}

@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/NSCoding/p8_int64_as_int32",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": -2147483648
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "later",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97ae584d776928e04bd6aadc4d830e85b263e4574bb9763825f264ff136f14a1"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSCoding/r7_custom_error_any",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "probe.custom"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "k",
+      "kind": "value",
+      "value": "v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d73b143d6f339dbed4cb86d273dd0561ffaa62d48f4bf2c91d855a259a4144c3"
+}

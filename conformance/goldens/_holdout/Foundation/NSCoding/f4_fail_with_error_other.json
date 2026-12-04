@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSCoding/f4_fail_with_error_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": -1,
+        "domain": "probe.g"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e80be0497490408d711741fd4232bce4ef97806cf6ba526234e2e3b57a1c9cbf"
+}

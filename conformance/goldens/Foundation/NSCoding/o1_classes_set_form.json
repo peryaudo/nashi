@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/o1_classes_set_form",
+  "records": [
+    {
+      "key": "set_made",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee7e2c2e42936fb6d68e347d341d02f5e860472e0499000d47e8418b9dd6c5e6"
+}

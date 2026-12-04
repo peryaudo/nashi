@@ -1,0 +1,22 @@
+{
+  "probe": "Foundation/NSCoding/o1_shared_string_objects",
+  "records": [
+    {
+      "key": "archive",
+      "kind": "value",
+      "value": {
+        "archiver": "NSKeyedArchiver",
+        "format": "binary",
+        "keys": ["$archiver", "$objects", "$top", "$version"],
+        "object_strings": ["$null"],
+        "objects_count": 5,
+        "readable": true,
+        "top_keys": ["root"],
+        "version": 100000
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e44a4b8e1b07af947132748dd8375d7f59e186082936c4be1786135f4f5698a6"
+}

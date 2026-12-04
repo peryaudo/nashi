@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/n6_string",
+  "records": [
+    {
+      "key": "classes",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d681146f05a79d14783d0ca9233184b4f472e519c465a6a6a47d1794f567a9d1"
+}

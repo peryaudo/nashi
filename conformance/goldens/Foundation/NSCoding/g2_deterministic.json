@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/g2_deterministic",
+  "records": [
+    {
+      "key": "equal_bytes",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62d139897bc05e917fe83ac8b7dff9d7c14b6bd28ce8a0a84cf1b1b73d4e31ef"
+}

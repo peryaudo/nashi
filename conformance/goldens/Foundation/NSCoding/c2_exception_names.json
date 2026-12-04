@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/c2_exception_names",
+  "records": [
+    {
+      "key": "invalid_archive_operation",
+      "kind": "value",
+      "value": "NSInvalidArchiveOperationException"
+    },
+    {
+      "key": "invalid_unarchive_operation",
+      "kind": "value",
+      "value": "NSInvalidUnarchiveOperationException"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebaa83383d207c657e1316f93b83c7c7deecd766a45c71bb508859514577207e"
+}

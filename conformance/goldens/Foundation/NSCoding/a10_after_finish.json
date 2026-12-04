@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/a10_after_finish",
+  "records": [
+    {
+      "key": "system_version",
+      "kind": "value",
+      "value": 2000
+    },
+    {
+      "key": "reread_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34c8bb54ae931e361c7fda0b5626fb784461413765a76aac0e0d992e3e6834f0"
+}

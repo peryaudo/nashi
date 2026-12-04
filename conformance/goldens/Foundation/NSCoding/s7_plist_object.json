@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/NSCoding/s7_plist_object",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3172637d0a7905f168be7406b59d669129d774d93967e28a96aacac89baba2b0"
+}

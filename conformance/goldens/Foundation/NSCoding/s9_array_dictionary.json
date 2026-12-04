@@ -1,0 +1,34 @@
+{
+  "probe": "Foundation/NSCoding/s9_array_dictionary",
+  "records": [
+    {
+      "key": "inside_init",
+      "kind": "value",
+      "value": {
+        "array": ["a", "b"],
+        "dictionary_x": 1,
+        "error": {
+          "none": true
+        }
+      }
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cf9dc3b14a59349036cc42f7ea6582a6c583a14dea6ea20888a3e589b26f7f6"
+}

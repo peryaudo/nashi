@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSCoder_encodeArray_ofObjCType_count_at",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ececff905cac3ba52a3dd132a5d3ce888aa4cdde5eb9a34bfc1750d897d91510"
+}

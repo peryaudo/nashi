@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/NSCoding/k5_supports_secure_coding_other",
+  "records": [
+    {
+      "key": "supports_secure_coding",
+      "kind": "value",
+      "value": {
+        "NSMutableArray": true,
+        "NSMutableData": true,
+        "NSMutableDictionary": true,
+        "NSOrderedSet": true,
+        "NSTimeZone": true,
+        "NSUUID": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4119d3820e0aca4768081b133abbcc51b2cfba7e68252dce804d54d3b9e6a944"
+}

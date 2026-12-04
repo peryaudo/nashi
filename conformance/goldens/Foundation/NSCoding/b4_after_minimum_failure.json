@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/b4_after_minimum_failure",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failed_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "five",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22cf37a5fba5e079a6f2db05384253c672ad5a17658f384dd9e6e90b1ebaea7b"
+}

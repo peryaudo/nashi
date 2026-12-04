@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/p4_double_as_float",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "d_text",
+      "kind": "value",
+      "value": "0.10000000149011612"
+    },
+    {
+      "key": "d_equals_float",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "big_text",
+      "kind": "value",
+      "value": "1.0000000150474662e+30"
+    },
+    {
+      "key": "big_equals_float",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a26dd1a32f5518c4a1b5f0f1727e8eb9aaa5eb42d0f40f19414b6e1edbc33ba"
+}

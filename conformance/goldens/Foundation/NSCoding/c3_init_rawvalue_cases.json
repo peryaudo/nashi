@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/c3_init_rawvalue_cases",
+  "records": [
+    {
+      "key": "from_raise_exception",
+      "kind": "value",
+      "value": "raiseException"
+    },
+    {
+      "key": "from_set_error_and_return",
+      "kind": "value",
+      "value": "setErrorAndReturn"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49dc56ef437b6ab0a59cc63f5fbcc78204339efa286008bdc0206b24c18bc8ec"
+}

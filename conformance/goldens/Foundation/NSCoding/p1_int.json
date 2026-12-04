@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSCoding/p1_int",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "one",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "minus_one",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": "9223372036854775807"
+    },
+    {
+      "key": "min",
+      "kind": "value",
+      "value": "-9223372036854775808"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8f32564dfd907d28d36e22e64b1bea58757a0f534761186532bf4fa450a6ce0"
+}

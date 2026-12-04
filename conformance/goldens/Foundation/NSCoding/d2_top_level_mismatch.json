@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/d2_top_level_mismatch",
+  "records": [
+    {
+      "key": "encode_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "case",
+      "kind": "value",
+      "value": "keyNotFound"
+    },
+    {
+      "key": "value_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "026fd2a21e8720a73a86cd35d457127961506eac5e79475bcd8328df88f6a440"
+}

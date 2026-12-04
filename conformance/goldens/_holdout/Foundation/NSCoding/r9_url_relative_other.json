@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSCoding/r9_url_relative_other",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "absolute",
+      "kind": "value",
+      "value": "https://example.org/p/x?y=1"
+    },
+    {
+      "key": "relative",
+      "kind": "value",
+      "value": "../x?y=1"
+    },
+    {
+      "key": "base_is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "625e3da266c43d88dcd5c0647b3252061ba7d335153da2769c18c595d936d4e6"
+}

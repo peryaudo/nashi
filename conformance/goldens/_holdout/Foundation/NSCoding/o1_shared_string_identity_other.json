@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/o1_shared_string_identity_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "identical_0_2_3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical_0_1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "353b322c7aac97f07dfd441a4ef5a25386f27b5f689b2f028ab55cdafdacc7b2"
+}

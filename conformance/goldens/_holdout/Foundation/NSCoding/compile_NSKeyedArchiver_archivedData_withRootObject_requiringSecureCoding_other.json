@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSKeyedArchiver_archivedData_withRootObject_requiringSecureCoding_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "703d48854544366d430654f6c34fb6c48310620b0c0d0c003c4e121b8a2b84d8"
+}

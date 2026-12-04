@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/NSCoding/f2_ascii",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ebfdce40436761d67aa8d4dd7e5d237312ad147f379c13ce2dd6f551e85bd1f"
+}

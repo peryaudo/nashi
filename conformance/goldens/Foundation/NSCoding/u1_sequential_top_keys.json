@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/u1_sequential_top_keys",
+  "records": [
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["$0", "$1", "k"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e96f2e62d52f5a256f9d1e0059ae60338b564d3d60b41689ae41469bf32701ce"
+}

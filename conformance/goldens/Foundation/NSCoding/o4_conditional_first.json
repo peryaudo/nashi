@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/o4_conditional_first",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "strong_name",
+      "kind": "value",
+      "value": "both"
+    },
+    {
+      "key": "weak_name",
+      "kind": "value",
+      "value": "both"
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a79c776cad0525555c04dbc35c00116c2be6dd05e822336661aedf946d3603f3"
+}

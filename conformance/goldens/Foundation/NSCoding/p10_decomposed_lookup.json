@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/p10_decomposed_lookup",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "precomposed_value",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "precomposed_contains",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3366d3c4265fcb567b3e8561b41c2491b2d6b409b614b9d599e4ed39cf8844a"
+}

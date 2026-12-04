@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/f11_finish_after_reads",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "five",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eaba259cfbea5fd00c957410f3a014f43705c6d19244d8a5d311bfb2823c8464"
+}

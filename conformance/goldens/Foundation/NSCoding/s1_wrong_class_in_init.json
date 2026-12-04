@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/s1_wrong_class_in_init",
+  "records": [
+    {
+      "key": "inside_init",
+      "kind": "value",
+      "value": {
+        "error": {
+          "none": true
+        },
+        "value_is_nil": true
+      }
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "211f4525aefcf4d1c41e03d84842c197fbf6e4ab87f1d50748d6474c56445ca2"
+}

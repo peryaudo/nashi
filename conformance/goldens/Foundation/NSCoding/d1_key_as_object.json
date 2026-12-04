@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/NSCoding/d1_key_as_object",
+  "records": [
+    {
+      "key": "encode_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kind",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45fae2c620494d8d585aad8813d33b7613839f647e5d6df4361a7fa667f19beb"
+}

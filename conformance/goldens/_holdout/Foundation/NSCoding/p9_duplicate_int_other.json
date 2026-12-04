@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/p9_duplicate_int_other",
+  "records": [
+    {
+      "key": "top_key_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "j",
+      "kind": "value",
+      "value": 40
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d9613230d7b339b544fa9a19d7c2e5a0ee336ce676ea5d4a953fa7d85749da7"
+}

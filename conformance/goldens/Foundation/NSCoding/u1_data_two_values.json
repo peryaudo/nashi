@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/u1_data_two_values",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3032318b56b429608e1b2942d5b8eab07abd964365358c41309cf1cf2e99960c"
+}

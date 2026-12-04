@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/NSCoding/r4_number_bool",
+  "records": [
+    {
+      "key": "numbers",
+      "kind": "value",
+      "value": [
+        {
+          "decoded": true,
+          "equal": true,
+          "name": "true",
+          "objc_type": "c",
+          "string_value": "1"
+        }
+      ]
+    },
+    {
+      "key": "identical_to_true",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34357e2b61dbe21d96aba37b16d461acbb273f5a587bf12c356b378c575031df"
+}

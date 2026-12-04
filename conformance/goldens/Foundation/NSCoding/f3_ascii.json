@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/f3_ascii",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32f5e881d3a35fbf2e608c21522d464f7ac0dfbb1e511fb35fd0df25a5cc1b3d"
+}

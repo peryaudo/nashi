@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/p9_int_then_bool",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bool",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1ea35bf1f62339cab8dd6d193c1f027a546e5068be1720ee7df2525cd16e9a8"
+}

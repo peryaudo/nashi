@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/p1_double_other",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "2.5"
+    },
+    {
+      "key": "tiny",
+      "kind": "value",
+      "value": "-1e-300"
+    },
+    {
+      "key": "huge",
+      "kind": "value",
+      "value": "1e+300"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52844b57f634d8a1ef4ca7d067b20c5d5526971a54c0f5939b84ab8c1e918568"
+}

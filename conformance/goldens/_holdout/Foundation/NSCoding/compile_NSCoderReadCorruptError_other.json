@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSCoderReadCorruptError_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "952d10fb962dd5e85e1d23ee36bcfb5e18b7264d29f69722178195ffd180e2d8"
+}

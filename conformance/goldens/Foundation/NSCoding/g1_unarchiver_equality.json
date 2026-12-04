@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/g1_unarchiver_equality",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a_equals_b",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "a_equals_a",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hash_stable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c9b1e65be0115f0b0094cb427a9e791eda4e32a6520c84bfc85af47ea34968e"
+}

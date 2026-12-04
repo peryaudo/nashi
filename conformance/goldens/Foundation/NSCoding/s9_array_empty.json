@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/s9_array_empty",
+  "records": [
+    {
+      "key": "inside_init",
+      "kind": "value",
+      "value": {
+        "array": [],
+        "error": {
+          "none": true
+        }
+      }
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f01ef0f7b9159b313fbb03743cffbe6d27c80a1938bde40d688185768be9d98"
+}

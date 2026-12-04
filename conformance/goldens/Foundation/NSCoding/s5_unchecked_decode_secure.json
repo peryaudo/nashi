@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/s5_unchecked_decode_secure",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "text"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "217d8cf82ca4e504f8dead37abb18a71b57350a780018681ec7fff2787d495a8"
+}

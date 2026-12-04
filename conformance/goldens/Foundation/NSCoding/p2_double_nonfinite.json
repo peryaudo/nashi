@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/p2_double_nonfinite",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "inf",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "ninf",
+      "kind": "value",
+      "value": "-inf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2eb76a6543d54764166fd035baa64b2317d70f1ed1949f4cf1f58891f25275a1"
+}

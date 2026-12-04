@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/n2_class_mapping_alone",
+  "records": [
+    {
+      "key": "has_class_name",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d651cc2efe5fe7556eb0581800ce4e36453592b920c07e65bd2ac9dfaafdf50"
+}

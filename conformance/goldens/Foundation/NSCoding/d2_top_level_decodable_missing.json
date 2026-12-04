@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/d2_top_level_decodable_missing",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6448067176a784e647a78f92c5785b6407aa48c0912fd30e31830ccc1c98f4e8"
+}

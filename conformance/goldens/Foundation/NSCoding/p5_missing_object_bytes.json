@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/p5_missing_object_bytes",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "object_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "length_after",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b7bcd6ed5cb1c022388eea333ef0be67f1bb0dc97ab517e928768d0a6b753b9"
+}

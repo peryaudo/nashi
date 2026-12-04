@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/a2_init_coder_state",
+  "records": [
+    {
+      "key": "decoding_failure_policy",
+      "kind": "value",
+      "value": "raiseException"
+    },
+    {
+      "key": "allowed_classes",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system_version",
+      "kind": "value",
+      "value": 2000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e89a5b054005c9440440c23b2045b75d7fc898455d6f8b3f201b1ce3e2fb3cc"
+}

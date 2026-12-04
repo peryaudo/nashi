@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/d2_top_level_decodable_ok",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ea85b157b8cd71b435c86ca303a3c98511e4af5ea6e7f640b047b92130a15c8"
+}

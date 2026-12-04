@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/n6_mutable_string",
+  "records": [
+    {
+      "key": "classes",
+      "kind": "value",
+      "value": [
+        {
+          "classes": ["NSMutableString", "NSString", "NSObject"],
+          "classname": "NSMutableString"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5fa26efef5ad07e2030b32ef6278689b9693a2e905b527bfd0d85007186b6e7"
+}

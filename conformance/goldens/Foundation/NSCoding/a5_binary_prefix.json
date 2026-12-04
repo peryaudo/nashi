@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/a5_binary_prefix",
+  "records": [
+    {
+      "key": "prefix",
+      "kind": "value",
+      "value": "bplist00"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb46afc27910c4d50f4e968a1655bce49c4a1b7b22cb56ce2478806e36428681"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/r9_indexset",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [1, 2, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a94a432b7fb23a26d920c2e7948f73fbf7776616d4d0c0be40cb2afa6c9590a"
+}

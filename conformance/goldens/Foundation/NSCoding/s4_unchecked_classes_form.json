@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/s4_unchecked_classes_form",
+  "records": [
+    {
+      "key": "requires_secure_coding",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value_string",
+      "kind": "value",
+      "value": "text"
+    },
+    {
+      "key": "value_is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af82ac00ef091e4cabbd903c7acff74cba22e04f21f0bbdb26a2820bbd678dbd"
+}

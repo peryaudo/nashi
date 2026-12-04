@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/u5_object_encoders",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": [null, null, null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1d3456f5ee1a64abd2d992c9ab4ff4c11a9a42f21b95b2e4aeac05f4079d6a3"
+}

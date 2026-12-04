@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/a2_forwritingwith_coder_state",
+  "records": [
+    {
+      "key": "decoding_failure_policy",
+      "kind": "value",
+      "value": "raiseException"
+    },
+    {
+      "key": "allowed_classes",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system_version",
+      "kind": "value",
+      "value": 2000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a353852a18c2a6cf9d46ed0f188d95d908e06208a14dcb90e910cd03b61b0213"
+}

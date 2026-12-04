@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/NSCoding/d2_decodable_mismatch",
+  "records": [
+    {
+      "key": "encode_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4865,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "826d6bc1bf002c35e26f9815346447caf09a2f28d6fb42c2568c082f3f461eb2"
+}

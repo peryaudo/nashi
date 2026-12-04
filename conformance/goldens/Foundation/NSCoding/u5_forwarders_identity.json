@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/u5_forwarders_identity",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": [null, null, null]
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75a1b0cb1452f3a1b551dd4ffbc0fff8a674a24b0dce6ae35e0a9fb506fc3d4e"
+}

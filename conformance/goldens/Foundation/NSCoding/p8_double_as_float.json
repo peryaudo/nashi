@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/NSCoding/p8_double_as_float",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "later",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a576c9882b70eab9cf2faab6368a86004d2cf1f656d7ca8793a5d7cdbf489d9a"
+}

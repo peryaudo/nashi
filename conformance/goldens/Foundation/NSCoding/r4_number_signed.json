@@ -1,0 +1,42 @@
+{
+  "probe": "Foundation/NSCoding/r4_number_signed",
+  "records": [
+    {
+      "key": "numbers",
+      "kind": "value",
+      "value": [
+        {
+          "decoded": true,
+          "equal": true,
+          "name": "int8",
+          "objc_type": "q",
+          "string_value": "-3"
+        },
+        {
+          "decoded": true,
+          "equal": true,
+          "name": "int16",
+          "objc_type": "q",
+          "string_value": "300"
+        },
+        {
+          "decoded": true,
+          "equal": true,
+          "name": "int32",
+          "objc_type": "q",
+          "string_value": "-70000"
+        },
+        {
+          "decoded": true,
+          "equal": true,
+          "name": "int64_max",
+          "objc_type": "q",
+          "string_value": "9223372036854775807"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0ca5c047a02539fcd424d550023653a7ff040d7f8536ee6b035ed4d00108d93"
+}

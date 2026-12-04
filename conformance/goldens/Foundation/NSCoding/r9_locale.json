@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/r9_locale",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "fr_FR"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "742a7a89d826815fcb58eaf268b83c78f96da56fade0e08336402c0e46d724fd"
+}

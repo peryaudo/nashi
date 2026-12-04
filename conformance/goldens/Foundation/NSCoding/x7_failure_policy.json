@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/x7_failure_policy",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "raiseException"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ff058822138a8331c068ab493e7c5aa3ff5ade79b2f07b342e2fd2e1546dab7"
+}

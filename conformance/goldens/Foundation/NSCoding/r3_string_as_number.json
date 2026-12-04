@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/r3_string_as_number",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "924864458395f148fce55044058a086a0bce80ef2b94fcbddc4ad19579fe28fd"
+}

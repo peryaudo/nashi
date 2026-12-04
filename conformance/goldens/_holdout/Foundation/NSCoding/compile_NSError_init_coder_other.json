@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSError_init_coder_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d0a518ea21a223a9913f5b51d3828dca9de8e325e3484d7779d5eab838094e4"
+}

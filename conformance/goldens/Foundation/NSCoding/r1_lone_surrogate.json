@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/r1_lone_surrogate",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [97, 55296, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c504b3f966191c9bc9d65626eab290f2961308b5f4cd4296d0c41e640dbad6a8"
+}

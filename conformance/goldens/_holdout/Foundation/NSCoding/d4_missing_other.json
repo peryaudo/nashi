@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/d4_missing_other",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65e8d69e3a3acc7de9eb4d0c66d98d360867d636af9a8a8a1a2191487cf8f595"
+}

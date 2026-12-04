@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/a1_secure_true_coder_state",
+  "records": [
+    {
+      "key": "decoding_failure_policy",
+      "kind": "value",
+      "value": "raiseException"
+    },
+    {
+      "key": "allowed_classes",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system_version",
+      "kind": "value",
+      "value": 2000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8f1b13db23fab33c9cb936e87e0dc088334abc7480e3b12e59884832a0dd29e"
+}

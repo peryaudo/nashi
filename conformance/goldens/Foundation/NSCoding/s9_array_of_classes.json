@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/s9_array_of_classes",
+  "records": [
+    {
+      "key": "inside_init",
+      "kind": "value",
+      "value": {
+        "array": ["string a", "number 1"],
+        "error": {
+          "none": true
+        }
+      }
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf2b18e13672d8ff6adeeebd8bf512fbf6ebc9f9794527dc8aff3dc1d1c28ea5"
+}

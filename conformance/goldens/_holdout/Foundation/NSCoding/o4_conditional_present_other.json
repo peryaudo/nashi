@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/o4_conditional_present_other",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "strong_name",
+      "kind": "value",
+      "value": "shared"
+    },
+    {
+      "key": "weak_name",
+      "kind": "value",
+      "value": "shared"
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tail_name",
+      "kind": "value",
+      "value": "tail"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcae3acefd0aada1d77c6b2b88f20aa93263595b7555bd5b68a2f0f4c394795a"
+}

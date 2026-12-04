@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/k1_nscoder_init",
+  "records": [
+    {
+      "key": "is_nscoder",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_keyed_archiver",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eedd14056d067f9d36b3068ba4d6c595ff255f96f13f6d3afcd59057b6a8d830"
+}

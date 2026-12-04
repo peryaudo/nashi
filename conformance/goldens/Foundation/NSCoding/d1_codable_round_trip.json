@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/d1_codable_round_trip",
+  "records": [
+    {
+      "key": "encode_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "x"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6265d7241573c92267f83a77f53cfe8c5a2ec871be24f6e240216ac10d70393"
+}

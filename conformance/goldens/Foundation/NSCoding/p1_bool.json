@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/p1_bool",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "t",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "f",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2ad85cb120d1b9fb71a52b953b7630687d48d25045c55804cbf953f57de840e"
+}

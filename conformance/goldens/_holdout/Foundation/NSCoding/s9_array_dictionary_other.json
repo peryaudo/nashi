@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/NSCoding/s9_array_dictionary_other",
+  "records": [
+    {
+      "key": "inside_init",
+      "kind": "value",
+      "value": {
+        "array": ["c"],
+        "dictionary_w": 3,
+        "dictionary_y": 2,
+        "error": {
+          "none": true
+        }
+      }
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91e268664558a6dacc70d845894cba3a0e418f8224a10a1d03ff6b40a7775326"
+}

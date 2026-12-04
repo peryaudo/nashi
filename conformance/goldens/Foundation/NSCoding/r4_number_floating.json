@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/NSCoding/r4_number_floating",
+  "records": [
+    {
+      "key": "numbers",
+      "kind": "value",
+      "value": [
+        {
+          "decoded": true,
+          "equal": true,
+          "name": "float",
+          "objc_type": "f",
+          "string_value": "1.5"
+        },
+        {
+          "decoded": true,
+          "equal": true,
+          "name": "double",
+          "objc_type": "d",
+          "string_value": "0.1"
+        },
+        {
+          "decoded": true,
+          "equal": true,
+          "name": "nan",
+          "objc_type": "d",
+          "string_value": "nan"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc4f5d9606723877d66d2ef69da31a20240863623ebccee15ce941a197cda0ca"
+}

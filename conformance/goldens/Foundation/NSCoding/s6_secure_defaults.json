@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/s6_secure_defaults",
+  "records": [
+    {
+      "key": "for_reading_from",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "for_reading_with",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f361dccefd93869dfd69c52c616891e2ac3aa3290ce5092aa9950287fcca2a2d"
+}

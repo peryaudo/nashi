@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/NSCoding/o5_failing_root",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4865,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b44409b70a3da7e82a1520781d33b5c9772e3b8ef2bd14f5eb59c35ed861e1ea"
+}

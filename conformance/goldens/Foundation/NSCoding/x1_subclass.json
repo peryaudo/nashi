@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/x1_subclass",
+  "records": [
+    {
+      "key": "allows_keyed_coding",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7905db189ecd17adb4483572abe351b012fad02c207d3d5cb39ad37bc52a09b2"
+}

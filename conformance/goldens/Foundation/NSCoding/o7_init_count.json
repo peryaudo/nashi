@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/o7_init_count",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "encode_with_runs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "init_coder_runs",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d616d67982a56ad7134320604322b67cd8748bce8149f1c4a639161c5001024b"
+}
