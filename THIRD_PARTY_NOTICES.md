@@ -60,16 +60,19 @@ their headers.
 
 ## Code and data adapted into Nashi's own files
 
-What follows is not a dependency that is built or linked, so it has no row above: it is source
-of Apple's official OSS and data of the Unicode Character Database that files under `Sources/`
-were written from (PROMPT.md §2.2 items 7 and 8, PROMPT_AMENDMENTS item 28 (e)). Each entry
-gives name, version, license, origin, the files of Nashi that hold the adaptation, and purpose.
+None of this is built or linked: it is source of Apple's official OSS and data of the Unicode
+Character Database that files under `Sources/` were written from (PROMPT.md §2.2 items 7 and 8,
+PROMPT_AMENDMENTS item 28 (e)). Each row of kind `adapted` above is one source; the lines
+below, which `tools/license-check` reads, name each Nashi file that holds an adaptation, the
+row it is adapted from, and the files of that source it was written from. Each such file
+carries Nashi's SPDX line and names, in its comments, the source and those files; `NOTICE`
+names the source, its license and those files.
 
-Each row of kind `adapted` above is one source; the lines below, which `tools/license-check`
-reads, name each Nashi file that holds an adaptation, the row it is adapted from, and the files
-of that source it was written from. Each such file carries Nashi's SPDX line and names the
-source and those files, `NOTICE` names the source, its license and those files, and a file
-under `Sources/` that says it holds an adaptation must have a line here.
+A file under `Sources/` that names a repository of Apple's official OSS (`<owner>/<repo>`) or
+the Unicode Character Database must have a line here: one of the form above for each source
+it is adapted from, and, for the sources it names only as a citation of facts it adapts no
+code from, one line that lists them and says that it cites them without adapting. A file that
+says it holds an adaptation, or names this file, needs a line of the first form.
 
 - `Sources/Foundation/String/StringComparison.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
 - `Sources/Foundation/String/StringClusters.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
@@ -80,6 +83,23 @@ under `Sources/` that says it holds an adaptation must have a line here.
 - `Sources/Foundation/Number/NSNumber.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSNumber.swift`
 - `Sources/Foundation/String/StringPaths.swift`: adapted from swift-foundation (String+Path): `Sources/FoundationEssentials/String/String+Path.swift`
 - `Sources/Foundation/String/StringWidthTable.swift`: adapted from Unicode Character Database: `UnicodeData.txt`
+
+- `Sources/Foundation/Bridge/Bridging.swift`: cites without adapting: `swiftlang/swift`
+- `Sources/Foundation/Bridge/NSArray.m`: cites without adapting: `swiftlang/swift-corelibs-foundation`
+- `Sources/Foundation/Bridge/NSString.m`: cites without adapting: `swiftlang/swift`
+- `Sources/Foundation/Bridge/NumberBridging.swift`: cites without adapting: `swiftlang/swift-evolution`
+- `Sources/Foundation/Bridge/StandardLibrary.m`: cites without adapting: `swiftlang/swift`
+- `Sources/Foundation/Error/ErrorBridging.swift`: cites without adapting: `swiftlang/swift`
+- `Sources/Foundation/Error/ErrorSupport.m`: cites without adapting: `swiftlang/swift`
+- `Sources/Foundation/Error/NSError.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation`
+- `Sources/Foundation/Error/SystemErrorDomains.swift`: cites without adapting: `apple-oss-distributions/xnu`, `swiftlang/swift-corelibs-foundation`
+- `Sources/Foundation/Error/include/Foundation/NSError.h`: cites without adapting: `swiftlang/swift`
+- `Sources/Foundation/Root/Description.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation`
+- `Sources/Foundation/RunLoop/RunLoopClock.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation`
+- `Sources/Foundation/String/NSRange.swift`: cites without adapting: `swiftlang/swift`
+- `Sources/Foundation/String/NSString.swift`: cites without adapting: `swiftlang/swift`
+- `Sources/ObjCRuntime/ObjectiveC.swift`: cites without adapting: `swiftlang/swift`
+- `Sources/ObjCRuntime/build-frameworks`: cites without adapting: `swiftlang/swift`
 
 In more words:
 
