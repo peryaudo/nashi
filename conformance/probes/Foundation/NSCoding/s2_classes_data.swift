@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // S2: decodeObject(of: [NSString.self, NSNumber.self], forKey:) of a key holding an NSData: nil or
-// not.
+// not, whether the value is an NSData, and its bytes.
 import Foundation
 import ProbeKit
 
@@ -26,6 +26,8 @@ final class NSC_s2_classes_data_Holder: NSObject, NSSecureCoding {
         super.init()
         let value = coder.decodeObject(of: [NSString.self, NSNumber.self], forKey: "v")
         NSC_s2_classes_data_Holder.log["value_is_nil"] = value == nil
+        NSC_s2_classes_data_Holder.log["is_data"] = value is NSData
+        NSC_s2_classes_data_Holder.log["bytes"] = ((value as? NSData).map { Array($0 as Data).map { Int($0) } }) as Any
         NSC_s2_classes_data_Holder.log["error"] = errorText(coder.error)
     }
     func encode(with coder: NSCoder) {

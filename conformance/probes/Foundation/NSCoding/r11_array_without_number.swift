@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // R11: [1, 2, 3] bridged, read with unarchivedObject(ofClass: NSArray.self): fails because
-// NSNumber is not named, or succeeds.
+// NSNumber is not named, or succeeds (the count, and the elements as integers where each is an
+// NSNumber).
 import Foundation
 import ProbeKit
 
@@ -37,4 +38,9 @@ func probe_Foundation_NSCoding_r11_array_without_number(_ r: Recorder) {
 
     r.record("result_is_nil", result == nil)
     r.record("count", (result as? NSArray)?.count)
+    let numbers = (result as? NSArray).flatMap { array -> [Int]? in
+        let elements = array.compactMap { $0 as? NSNumber }
+        return elements.count == array.count ? elements.map { $0.intValue } : nil
+    }
+    r.record("numbers", numbers)
 }

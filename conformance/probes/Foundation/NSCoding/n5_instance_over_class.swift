@@ -51,6 +51,7 @@ func probe_Foundation_NSCoding_n5_instance_over_class(_ r: Recorder) {
     let data = archiver.encodedData
     NSKeyedUnarchiver.setClass(NSC_n5_instance_over_class_Node.self, forClassName: "probe.N5.Y")
     guard let u = reader(data) else {
+        NSKeyedUnarchiver.setClass(nil, forClassName: "probe.N5.Y")
         r.record("opened", false)
         return
     }

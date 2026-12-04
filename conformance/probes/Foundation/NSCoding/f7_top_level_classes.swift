@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // F7: decodeTopLevelObject(of: [NSString.self], forKey:) of a key holding an NSData: whether it
-// threw (domain and code), and error of the unarchiver afterwards.
+// threw (domain and code), whether the value is an NSData and its bytes, and error of the
+// unarchiver afterwards.
 import Foundation
 import ProbeKit
 
@@ -45,5 +46,7 @@ func probe_Foundation_NSCoding_f7_top_level_classes(_ r: Recorder) {
     r.record("threw", threw)
     r.record("thrown", errorInfo(caught))
     r.record("value_is_nil", value == nil)
+    r.record("is_data", value is NSData)
+    r.record("bytes", (value as? NSData).map { Array($0 as Data).map { Int($0) } })
     r.record("error_after", errorInfo(u.error))
 }

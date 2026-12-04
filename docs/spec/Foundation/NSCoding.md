@@ -526,7 +526,10 @@ the compiler, not of the pages, and the compiler decides what source can use (RU
   by D20).
 - A2. The same readings for a deprecated `NSKeyedArchiver()` and for
   `init(forWritingWith: NSMutableData())` (the defaults the pages do not give for them), and
-  after `requiresSecureCoding = true` on the one from `init()`, the value read back.
+  after `requiresSecureCoding = true` on the one from `init()`, the value read back. And an
+  archiver from `init(forWritingWith:)` of a new `NSMutableData`, after `encode(1, forKey: "n")`
+  and `finishEncoding()`: whether the mutable data was written (length greater than zero), whether
+  it equals `encodedData` (D16), and the format `PropertyListSerialization` reports of it (D17).
 - A3. `encodedData` of an archiver from `init(requiringSecureCoding: false)` to which nothing was
   encoded: its property list (format, sorted top-level keys, `$archiver`, `$version`, sorted
   `$top` keys, the count of `$objects`, its string elements), recorded as "Archives as values"
@@ -722,8 +725,10 @@ Each through `archivedData(withRootObject:requiringSecureCoding: true)` and
   `ofClass: NSValue.self`. May end the process.
 - R6. `NSError(domain: "probe.domain", code: 7, userInfo: ["k": "v", "n": 3])`: domain, code,
   and the two `userInfo` values after the round trip. The same with a `userInfo` value of a probe
-  class that adopts only `NSCoding`: whether the archive is made (threw or not), and whether it
-  decodes with `ofClass: NSError.self` (threw, `nil`, or an error whose `userInfo` lacks the key).
+  class that adopts only `NSCoding`: whether the archive is made with `requiringSecureCoding: true`
+  (threw or not); and, from an archive of the same error made with `requiringSecureCoding: false`
+  in a probe of its own, whether it decodes with `ofClass: NSError.self` (threw, `nil`, or an
+  error whose `userInfo` lacks the key).
 - R7. A Swift error of the probe's own adopting `CustomNSError` (domain `"probe.custom"`, code 5,
   `errorUserInfo` `["k": "v"]`), passed as the root (`as NSError` first, and, in a second probe,
   as `Any`): whether it archives, and the domain, code and `userInfo["k"]` of the decoded
@@ -965,7 +970,7 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | the five error constants | C1 | C1 (ranges) | F1 |
 | `NSExceptionName` constants, `NSKeyedArchiveRootObjectKey` | C2 | A8 | A8 |
 | `NSKeyedArchiver` (the class, its 7 conformances), `init(requiringSecureCoding:)` | A1 | G1 | A9 |
-| `init()`, `init(forWritingWith:)`, `init(forWritingWithMutableData:)` | A2 | A2 | A8 |
+| `init()`, `init(forWritingWith:)`, `init(forWritingWithMutableData:)` | A2 | A2 | A2 (encoding into the data), A8 |
 | `archivedData(withRootObject:requiringSecureCoding:)` | A8 | O8, O9 | R1 |
 | `archivedData(withRootObject:)` | A8 | A8 | G2 |
 | `finishEncoding()`, `encodedData` | A4, A7 | A3, F12 | A10 |
