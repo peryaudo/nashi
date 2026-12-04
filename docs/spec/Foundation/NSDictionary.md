@@ -12,8 +12,10 @@ values included (PROMPT.md §7.6 step 2).
 
 Every statement under "Documented behavior" is an own-words summary of the cited source; nothing
 is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
-make the open answers differ and the value that tells them apart. No statement of this memo rests
-on an observation yet: the area has not been to the oracle. Where a documented statement and a
+make the open answers differ and the value that tells them apart. The statements that rest on an
+observation are those of "What the oracle's build refused", "Ended the process" and the answers
+added to K1, K2, K5, K6, C9, L4 and O2, all from the oracle's first run of this area; the goldens
+answer the rest. Where a documented statement and a
 golden later disagree, the golden decides (RULEBOOK R2), and the statement is then marked so.
 
 This is a baseline area (PROMPT_AMENDMENTS item 24, RULEBOOK R61): `Foundation` has no target in
@@ -75,7 +77,7 @@ retain and release messages describe memory management and are not taken as beha
 
 ### The declarations
 
-149 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSDictionary"`:
+147 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSDictionary"`:
 
 - `NSDictionary`, kind `class` [ND]; 61 members: `init()`, `init(objects:forKeys:)`,
   `init(objects:forKeys:count:)`, `init(object:forKey:)`, `init(dictionary:)` (two: one taking
@@ -84,8 +86,9 @@ retain and release messages describe memory management and are not taken as beha
   `init(contentsOfURL:)`, `init(contentsOfURL:error:)`, `init(contentsOfFile:)`, `init(coder:)`;
   the class method `sharedKeySet(forKeys:)`; `count`, `isEqual(to:)`, `allKeys`,
   `allKeys(for:)`, `allValues`, `value(forKey:)`, `objects(forKeys:notFoundMarker:)`,
-  `object(forKey:)`; three entries named `subscript(_:)` told apart by declaration (a key of
-  type `any NSCopying` read-only, the same with a setter, and a key of type `Any` read-only);
+  `object(forKey:)`; two entries named `subscript(_:)` told apart by declaration (a key of
+  type `any NSCopying` read-only, and a key of type `Any` read-only; the form with a setter that
+  [NDm] also gives did not build, see "What the oracle's build refused");
   `keyEnumerator()`, `objectEnumerator()`, `enumerateKeysAndObjects(_:)`,
   `enumerateKeysAndObjects(options:using:)`, `makeIterator()`, `underestimatedCount`;
   `keysSortedByValue(using:)`, `keysSortedByValue(comparator:)`,
@@ -107,8 +110,8 @@ retain and release messages describe memory management and are not taken as beha
   `init(sharedKeySet:)`, `init(coder:)`, `init(contentsOfURL:)`, `setObject(_:forKey:)`,
   `setValue(_:forKey:)`, `addEntries(from:)`, `setDictionary(_:)`, `removeObject(forKey:)`,
   `removeAllObjects()`, `removeObjects(forKeys:)`, the overriding `subscript(_:)` with a key of
-  type `Any` and a setter; and 16 conformances: the 14 of `NSDictionary`, `Sendable`,
-  `SendableMetatype`.
+  type `Any` and a setter; and 15 conformances: the 14 of `NSDictionary` and `SendableMetatype`
+  (the `Sendable` that [NM] lists did not build, see "What the oracle's build refused").
 - `NSEnumerator`, kind `class` [En]; `allObjects`, `nextObject()`, `makeIterator()`; and 8
   conformances: `CVarArg`, `CustomDebugStringConvertible`, `CustomStringConvertible`,
   `Equatable`, `Hashable`, `NSFastEnumeration`, `NSObjectProtocol`, `Sequence`.
@@ -134,20 +137,25 @@ the probes themselves are the probe author's stage.
   (`init(dictionaryLiteral:)`, `init(dictionary:)` taking `NSDictionary`, the subscripts with a
   key of type `Any`, `makeIterator()` of both classes, `underestimatedCount`,
   `NSDictionary.Iterator`, `NSFastEnumerationIterator`). From 11.0: `write(to:)`,
-  `init(contentsOf:error:)`, `init(contentsOfURL:error:)`.
+  `init(contentsOf:error:)`. The three `init(contentsOfURL:...)` entries carry `null`
+  availability after the oracle's build (see "What the oracle's build refused").
 - Deprecated as of iOS 27.3, later than the oracle's runtime, so not deprecated there:
   `init(contentsOf:)`, `init(contentsOfURL:)` of `NSDictionary`, `init(contentsOfFile:)`,
   `write(to:atomically:)`, `write(toFile:atomically:)`. The entries carry `deprecated: true` and
   `deprecatedAt` as the pages give them, as `Foundation/NSCoding` and `Foundation/Threading` do
-  for the members deprecated in 27.3. `init(contentsOfURL:)` of `NSMutableDictionary` is not
-  marked deprecated on its page and its entry is not either.
+  for the members deprecated in 27.3, except `init(contentsOfURL:)`, which the oracle's build
+  refused and which now carries `null` availability and `deprecated: false`, as every refused
+  initializer does. `init(contentsOfURL:)` of `NSMutableDictionary` is not marked deprecated on
+  its page and its entry is not either.
 - [NDm] has two pages for `init(contentsOfURL:)` of `NSDictionary` with the same signature, one
   declared `convenience`; one entry is kept, the `convenience` one. [NDm] also has two pages for
   the throwing initializer, `init(contentsOf:error:)` and `init(contentsOfURL:error:)`, with the
-  same text; both are entries, and which of the spellings builds is item K2.
+  same text; both are entries, and which of the spellings builds is item K2 (answered there:
+  only `init(contentsOf:error:)`).
 - [NDm] gives the subscript with a key of type `any NSCopying` two declarations, one read-only
-  and one with a setter, on the page of the immutable class; both are entries as given, and
-  what builds is item K1.
+  and one with a setter, on the page of the immutable class; both were entries as given, and
+  what builds is item K1. The oracle's build refused the setter, and the entry with it is
+  removed (see "What the oracle's build refused").
 - The declarations are kept as the pages spell them: the `@objc(...)` name of
   `init(dictionary:)` taking `NSDictionary`, `@objc dynamic` and `@objc override dynamic` on the
   subscripts with a key of type `Any`, `@nonobjc` on `underestimatedCount`, `final` on the
@@ -157,7 +165,9 @@ the probes themselves are the probe author's stage.
   conformances of `NSDictionary`, and [En] lists `Copyable` and `Escapable` for `NSEnumerator`.
   None is an entry: the first two are what every type has, as in the earlier areas, and the
   third belongs to Core Data. [ND] lists no `Sendable` for `NSDictionary`; [NM] lists `Sendable`
-  and `SendableMetatype` for `NSMutableDictionary`; the entries follow the pages.
+  and `SendableMetatype` for `NSMutableDictionary`; the entries followed the pages, and the
+  `Sendable` entry is removed after the oracle's build refused it (see "What the oracle's build
+  refused").
 - `NSEnumerationOptions`, `NSSortOptions`, `NSEnumerator` and `NSFastEnumerationIterator` are
   taken here because this is the first area whose members take or return them; the members of
   `Foundation/NSArray` that take or return them can rest on these entries.
@@ -411,6 +421,25 @@ statement about Apple's behavior.
   member on one kind of receiver) is a behavior with an answer of its own; PROMPT.md §7.1 and
   RULEBOOK R19 apply to the case, not to the item.
 
+## What the oracle's build refused
+
+The oracle's first build of this area (RULEBOOK R28) refused these spellings. Each is a fact of
+the compiler, not of the pages, and the compiler decides what source can use (RULEBOOK R2).
+
+- `init(contentsOfURL:)` of `NSDictionary` and of `NSMutableDictionary`, and
+  `init(contentsOfURL:error:)` of `NSDictionary`: each is refused as obsoleted in Swift 3 and
+  renamed to `init(contentsOf:)` or `init(contentsOf:error:)`, which have entries of their own.
+  They are unavailable, not deprecated. The three entries carry `null` availability for every
+  platform, `"deprecated": false`, and no compile probe, the form `Foundation/NSNumber` and
+  `Foundation/NSCoding` use for the initializers renamed in Swift 3; no probe calls them.
+- An assignment through the subscript with a key of type `any NSCopying` on a receiver whose
+  static type is `NSDictionary`: refused, the subscript being get-only there. The entry with the
+  setter is removed; the read-only entry stays, and the subscript of `NSMutableDictionary` keeps
+  its setter (K1).
+- `NSMutableDictionary` where `Sendable` is required: refused, the conformance of `NSDictionary`
+  to `Sendable` being unavailable and `NSMutableDictionary` inheriting it. The entry is removed
+  and no probe requires the conformance; `SendableMetatype` keeps its entry and compile probe.
+
 ## Unspecified: confirm with a probe
 
 ### K: what the compiler decides
@@ -421,16 +450,24 @@ statement about Apple's behavior.
   of the second declaration on [NDm]); reading `d["a"]` with a string literal without an
   ambiguity between the subscripts. A statement that builds and would change an immutable
   dictionary is compiled and never run.
+  Answer to the assignment on an `NSDictionary`: it does not build (the oracle's build, see
+  "What the oracle's build refused"); the other three forms are the `k1_` probes.
 - K2. Whether `NSDictionary(contentsOf:error:)` and `NSDictionary(contentsOfURL:error:)` build
   (both names have pages), and whether `NSDictionary(contentsOfURL:)` and
   `NSMutableDictionary(contentsOfURL:)` build.
+  Answer from the oracle's build: only `NSDictionary(contentsOf:error:)` builds
+  (`k2_contentsOf_error_builds`); the three spellings with `contentsOfURL` are refused as renamed
+  in Swift 3 (see "What the oracle's build refused").
 - K3. Whether `let d: NSDictionary = ["a": 1]` and `let m: NSMutableDictionary = ["a": 1]` build,
   and whether `m` then is an `NSMutableDictionary` at run time (`isKind(of:)`, a `Bool`).
 - K4. Whether `for (k, v) in d` builds on an `NSDictionary` (the element as a labeled tuple
   `(key: Any, value: Any)`), and whether `for x in d.keyEnumerator()` builds with `x` of type
   `Any`.
 - K5. Whether `NSEnumerator()` builds (no page lists an initializer; `NSObject` gives `init()`).
+  Answer: it builds (`k5_nsenumerator_init`).
 - K6. Whether the five members deprecated in 27.3 build against the oracle's SDK without error.
+  Answer: `init(contentsOfURL:)` does not build (renamed in Swift 3, see "What the oracle's build
+  refused"); the other four are the `k6_` probes.
 - K7. Whether `NSEnumerationOptions.concurrent.rawValue` and `NSSortOptions.stable.rawValue` are
   accepted as `UInt`.
 
@@ -461,7 +498,8 @@ statement about Apple's behavior.
 - C8. `NSDictionary()` and `NSMutableDictionary()`: count `0`; whether two `NSDictionary()` are
   `===` to each other (both kept alive).
 - C9. `NSMutableDictionary(capacity:)` with `0` and with `1000`: count; then 100 entries added:
-  count. With `-1`: may end the process.
+  count. With `-1`: may end the process. Answer from the oracle's first run for `-1`: the call
+  ends the process (see "Ended the process").
 - C10. `init(object:forKey:)` with `"v"` and `"k"`: count, the value; whether the result
   `isKind(of: NSMutableDictionary.self)` when made as `NSMutableDictionary(object:forKey:)`.
 - C11. `sharedKeySet(forKeys:)` with `["a", "b", "a"]` and with `[]`: an
@@ -486,7 +524,9 @@ statement about Apple's behavior.
 - L4. `value(forKey:)` on a dictionary of three string keys `"a"`, `"b"`, `"count"`: with `"a"`,
   with `"count"`, with `"@count"`, with `"@allKeys"` (the result's count), with `""`, with
   `"@"` alone. For each: `nil` or not, and the value as an integer or string where it is one.
-  The cases `"@count"`, `"@allKeys"` and `"@"` may end the process.
+  The cases `"@count"`, `"@allKeys"` and `"@"` may end the process. Answer from the oracle's
+  first run for `"@"` alone: the call ends the process (see "Ended the process"); the other
+  cases are the `l4_` probes.
 - L5. `objects(forKeys:notFoundMarker:)` with `[]` (empty result), with `["a", "x", "a"]` on
   `{"a": 1}` with the marker an `NSNull` (the three elements, `is NSNull` for each), and whether
   the marker element is `===` to the marker passed.
@@ -749,7 +789,8 @@ statement about Apple's behavior.
 - O1. `rawValue` of `NSEnumerationOptions.concurrent`, `.reverse`, `NSSortOptions.concurrent`,
   `.stable` (four integers); `[.concurrent, .reverse]` `.rawValue`.
 - O2. `NSEnumerator()` (if K5 builds): `nextObject()` of it: `nil`, or the call ends the process.
-  May end the process.
+  May end the process. Answer from the oracle's first run: the call ends the process (see "Ended
+  the process"); `k5_nsenumerator_init` stops one step short of it.
 
 ### X: together
 
@@ -835,17 +876,43 @@ R62).
 - N7. The values of `fileOwnerAccountID()` and the other accessors for a real file beyond its size
   and type (F11): they depend on the host's users, file system and clock.
 
+## Ended the process
+
+Each case below ended the oracle host's process on the area's first run (RULEBOOK R64, R66). The
+probe was removed; the precondition is stated as a property of the receiver and the inputs, and
+the probes named bound the case.
+
+- C9. `NSMutableDictionary(capacity: -1)`, the class itself (probe `c9_capacity_negative`,
+  removed). Precondition: the capacity is not negative; the parameter is an `Int` and no page
+  gives a meaning to a negative one. Bounded by `c9_capacity_zero` (the nearest input, 0) and
+  `c9_capacity_thousand`.
+- L4. `value(forKey: "@")` on an immutable `NSDictionary` made with `init(objects:forKeys:)` from
+  the keys `"a"`, `"b"`, `"count"` (probe `l4_value_forKey_at_alone`, removed). Precondition:
+  when the key starts with `@`, the rest of it is a key that the key-value coding of the
+  receiver answers (D16); `"@"` alone leaves an empty rest, which it does not answer. Bounded by
+  `l4_value_forKey_at_count` and `l4_value_forKey_at_allKeys` (a rest the receiver answers) and
+  `l4_value_forKey_empty` (the empty key without `@`, looked up as an ordinary key).
+- O2. `nextObject()` on an `NSEnumerator` made with `NSEnumerator()` (probe
+  `o2_empty_enumerator_next`, removed). Precondition: the receiver is not an instance of
+  `NSEnumerator` itself made with `init()`; the enumerators that the dictionary hands out answer
+  it. Bounded by `k5_nsenumerator_init` (the same enumerator made, one step short of the call)
+  and `e5_keyenumerator_exhaust` (`nextObject()` on an exhausted enumerator of a dictionary).
+
 ## Probes
 
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
-- Public probes are in `conformance/probes/Foundation/NSDictionary/`: the 149 compile probes the
-  `api-docs` entries name, and 316 probes of the items above. Each probe's name begins with the
+- Public probes are in `conformance/probes/Foundation/NSDictionary/`: the 144 compile probes the
+  `api-docs` entries name, and 308 probes of the items above. Each probe's name begins with the
   item it observes in lower case (`c1_`, `t2_`), and each case of an item that a section above
   lists has its own probe; every item of "Unspecified" has at least one public probe (RULEBOOK
-  R59). The calls marked "May end the process" are each alone in a public probe.
-- The holdout, in `conformance/holdout/Foundation/NSDictionary/`, holds 118 probes (20% of 583):
-  40 compile probes that reach a declaration in another form than its public compile probe, and
+  R59), except the cases the oracle's first run answered without a golden: the spellings of K1,
+  K2 and K6 that did not build ("What the oracle's build refused") and the calls of C9, L4 and O2
+  that ended the process ("Ended the process"), whose probes were removed; O2 is bounded by
+  `k5_nsenumerator_init`. The other calls marked "May end the process" are each alone in a
+  public probe.
+- The holdout, in `conformance/holdout/Foundation/NSDictionary/`, holds 117 probes (20.6% of
+  569): 39 compile probes that reach a declaration in another form than its public compile probe, and
   78 probes of the groups K (2), C (6), L (6), Y (4), V (2), A (2), E (7), S (4), M (9), Q (6),
   B (6), T (11), F (10), R (1), O (1) and X (1). Each holdout probe has a public probe that
   observes the same case of the same item with other inputs (RULEBOOK R60); no item and no case
