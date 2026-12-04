@@ -38,11 +38,13 @@ extension Publisher {
 /// What `replaceError(with:)` subscribes to its upstream; it is also the subscription its
 /// downstream receives.
 ///
-/// It passes requests on and counts the demand the downstream has outstanding. When the upstream
-/// fails, it publishes `output` and finishes at once if that demand is above zero, and otherwise
-/// at every later request, which a `cancel()` in between does not prevent; a request made while
-/// that delivery is under way delivers nothing more. An element that arrives without demand stops
-/// the process, as the simulator does. `lock` guards `status` and `demand`.
+/// It passes requests on and counts the demand the downstream has outstanding: what it requested
+/// and returned from `receive(_:)`, less what it was given, the replacement included. When the
+/// upstream fails, it publishes `output` and finishes at once if that demand is above zero, and
+/// otherwise at every later request, which a `cancel()` in between does not prevent; a request
+/// made while that delivery is under way delivers nothing more. An element that arrives after the
+/// subscription was passed on and before any `cancel()`, while that demand is zero, stops the
+/// process, as the simulator does. `lock` guards `status`, `demand`, and `cancelled`.
 final class ReplaceErrorSubscription<Input, Failure, Downstream>: Subscriber, Subscription, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
 where Failure: Error, Downstream: Subscriber, Downstream.Input == Input, Downstream.Failure == Never {
     private enum Status {
@@ -63,6 +65,7 @@ where Failure: Error, Downstream: Subscriber, Downstream.Input == Input, Downstr
     private let lock = CombineLock()
     private var status = Status.awaitingSubscription
     private var demand = Subscribers.Demand.none
+    private var cancelled = false
 
     init(downstream: Downstream, output: Input) {
         self.downstream = downstream
@@ -84,8 +87,10 @@ where Failure: Error, Downstream: Subscriber, Downstream.Input == Input, Downstr
 
     func receive(_ input: Input) -> Subscribers.Demand {
         let passes = lock.withLock { () -> Bool in
-            guard case .subscribed = status else { return false }
+            if case .awaitingSubscription = status { return false }
+            guard !cancelled else { return false }
             precondition(demand > 0, "ReplaceError received a value without demand")
+            guard case .subscribed = status else { return false }
             demand -= 1
             return true
         }
@@ -123,13 +128,14 @@ where Failure: Error, Downstream: Subscriber, Downstream.Input == Input, Downstr
         let current = lock.withLock { () -> Status in
             let current = status
             switch current {
-            case .subscribed:
-                self.demand += demand
+            case .awaitingSubscription:
+                return current
             case .failedWithoutDemand:
                 status = .replacing
-            case .replacing, .awaitingSubscription, .terminal:
+            case .subscribed, .replacing, .terminal:
                 break
             }
+            self.demand += demand
             return current
         }
         switch current {
@@ -146,6 +152,7 @@ where Failure: Error, Downstream: Subscriber, Downstream.Input == Input, Downstr
     func cancel() {
         let ended = lock.withLock { () -> Status in
             let ended = status
+            cancelled = true
             switch ended {
             case .failedWithoutDemand, .replacing:
                 return ended
@@ -160,8 +167,13 @@ where Failure: Error, Downstream: Subscriber, Downstream.Input == Input, Downstr
         }
     }
 
+    /// Delivers `output` and the end, counting the replacement against the outstanding demand.
     private func deliverReplacement() {
-        _ = downstream.receive(output)
+        lock.withLock {
+            if demand > 0 { demand -= 1 }
+        }
+        let more = downstream.receive(output)
+        lock.withLock { demand += more }
         downstream.receive(completion: .finished)
     }
 
