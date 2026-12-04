@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Threading/t14_set_priority_negative",
+  "records": [
+    {
+      "key": "entered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "priority",
+      "kind": "value",
+      "value": -1.0
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e70a584e2ad50e2ef1b2058c30ea3da696fbf9166cc6d9e7d99f2aa59fefb964"
+}

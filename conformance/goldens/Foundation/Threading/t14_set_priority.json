@@ -2,22 +2,37 @@
   "probe": "Foundation/Threading/t14_set_priority",
   "records": [
     {
-      "key": "done",
+      "key": "entered",
       "kind": "value",
-      "value": false
+      "value": true
     },
     {
-      "key": "results",
+      "key": "returned",
       "kind": "value",
-      "value": []
+      "value": true
     },
     {
-      "key": "priorities",
+      "key": "result",
       "kind": "value",
-      "value": []
+      "value": true
+    },
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "priority",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "aa22d768492eb752a56b1d4e058808b68e9edcd12d2c5378f73e5555e243611b"
+  "source_sha256": "0329c10e4702eb6d46ef8a59ac1c0f0a1ec22fba17e58e540c15d2b023a4ddf9"
 }
