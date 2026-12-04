@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSKeyedArchiver_archiveRootObject_toFile",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e152df16f38b22f2d8dcd32c8e758805478df5be9c0d2ad18365360ab728c500"
+}

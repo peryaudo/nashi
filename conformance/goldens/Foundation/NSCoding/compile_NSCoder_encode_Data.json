@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSCoder_encode_Data",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbaef9cbe052fae0a5c851bc4e933c7acbfed254aa9f886fe080c5868a4900e4"
+}

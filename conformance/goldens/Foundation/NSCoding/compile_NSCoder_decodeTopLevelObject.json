@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSCoder_decodeTopLevelObject",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f719a8648f88e5a04f8079025e340daeebc2c904afa8df672b3d7067b2a915c"
+}

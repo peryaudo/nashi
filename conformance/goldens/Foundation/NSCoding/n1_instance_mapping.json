@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/n1_instance_mapping",
+  "records": [
+    {
+      "key": "instance",
+      "kind": "value",
+      "value": "probe.N1.instance"
+    },
+    {
+      "key": "class",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "instance_after_clear",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2a9cf2a6912178a6bb292b924815125de1a0149232717928023245d7b6c70a5"
+}

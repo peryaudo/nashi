@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/f6_fail_continue",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inside_init",
+      "kind": "value",
+      "value": {
+        "v": 0
+      }
+    },
+    {
+      "key": "object_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 42,
+        "domain": "probe.f"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52ba280e8a868620b54e5bd16eea0cf5652d32f03cfb40d9f58b966cbf9d971c"
+}

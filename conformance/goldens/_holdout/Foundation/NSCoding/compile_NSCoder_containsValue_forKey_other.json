@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSCoder_containsValue_forKey_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5fdce63f4da793fcca81c738d54cce9c845fdd94c455221c8edc81c30438538"
+}

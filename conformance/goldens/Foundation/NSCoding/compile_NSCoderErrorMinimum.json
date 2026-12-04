@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSCoderErrorMinimum",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4609cffdfb52c40c98be924debcae069d9711f51c76475aa861c77eb14e7cc37"
+}

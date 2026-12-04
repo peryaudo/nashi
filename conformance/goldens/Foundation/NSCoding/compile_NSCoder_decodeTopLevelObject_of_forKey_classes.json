@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSCoder_decodeTopLevelObject_of_forKey_classes",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ded48b4eb453a480699f0e2dd77ee2fc80253554e8045a76fcf4518698ba485"
+}

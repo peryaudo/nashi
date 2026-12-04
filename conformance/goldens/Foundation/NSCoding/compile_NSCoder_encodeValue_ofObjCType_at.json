@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSCoder_encodeValue_ofObjCType_at",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a19c5e7af7825b609270a0cf5f45ea3f990f14fcc5026fcbc15c60296b55d15a"
+}

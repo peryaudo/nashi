@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/n4_instance_class_map",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "mapped"
+    },
+    {
+      "key": "instance_map_is_node",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "class_map_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4471309d66acf1f7cc60a05b0cf2db8e12ffda140c197dedec4d46a262b325e"
+}

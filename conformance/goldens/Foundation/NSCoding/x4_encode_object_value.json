@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/x4_encode_object_value",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["encodeValue(ofObjCType:at:) @"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea782b1caab73451cf175897ab672334a30ca3edb32002d51e29d7ad713b59c8"
+}

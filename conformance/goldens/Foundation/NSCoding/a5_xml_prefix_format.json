@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/a5_xml_prefix_format",
+  "records": [
+    {
+      "key": "prefix",
+      "kind": "value",
+      "value": "<?xml"
+    },
+    {
+      "key": "readable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba6f6874e3d9144e60bc0d8c93ba8ab950bf2011157190ba61c70210ae8b026f"
+}

@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSCoding/f1_truncated_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a62dc96c64a9bd4556f6f17af8178828d0e6323216aaf12ff35032bda903b68"
+}

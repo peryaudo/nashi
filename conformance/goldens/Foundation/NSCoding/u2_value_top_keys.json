@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/u2_value_top_keys",
+  "records": [
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["$0", "$1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b080fe0167aa86e727a0866d779e77020cc29ed8e7344461a7f80c8ae4118d0"
+}

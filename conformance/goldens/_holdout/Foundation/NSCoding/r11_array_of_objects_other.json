@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/r11_array_of_objects_other",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [-4, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7cef26214a9a3a633bfa5c514012820463d712341f136981f48bdb79d8f66c6"
+}

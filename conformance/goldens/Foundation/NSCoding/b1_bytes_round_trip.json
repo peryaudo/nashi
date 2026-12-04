@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/b1_bytes_round_trip",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [0, 1, 255]
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe8f5feae16983236f483f8580c918b02eb22605c36482710a86fd181e62d09b"
+}

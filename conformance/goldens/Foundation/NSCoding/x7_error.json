@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/x7_error",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8662faea089ebd91153b8d569612bac11f3c099af0ac865a1ba1b52905b1a626"
+}

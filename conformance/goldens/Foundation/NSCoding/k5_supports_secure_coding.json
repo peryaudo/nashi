@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/k5_supports_secure_coding",
+  "records": [
+    {
+      "key": "supports_secure_coding",
+      "kind": "value",
+      "value": {
+        "ISO8601DateFormatter": true,
+        "NSArray": true,
+        "NSCalendar": true,
+        "NSData": true,
+        "NSDate": true,
+        "NSDictionary": true,
+        "NSError": true,
+        "NSLocale": true,
+        "NSMeasurement": true,
+        "NSMutableString": true,
+        "NSNumber": true,
+        "NSString": true,
+        "NSURL": true,
+        "NSValue": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24a44ae1ba113918832c9c73b83803535559bec5b5cda97c2ba499409f0a67dc"
+}

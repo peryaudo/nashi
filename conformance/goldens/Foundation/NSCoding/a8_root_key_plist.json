@@ -1,0 +1,27 @@
+{
+  "probe": "Foundation/NSCoding/a8_root_key_plist",
+  "records": [
+    {
+      "key": "archive",
+      "kind": "value",
+      "value": {
+        "archiver": "NSKeyedArchiver",
+        "format": "binary",
+        "keys": ["$archiver", "$objects", "$top", "$version"],
+        "object_strings": ["$null", "abc"],
+        "objects_count": 2,
+        "readable": true,
+        "top_keys": ["root"],
+        "version": 100000
+      }
+    },
+    {
+      "key": "top_is_exactly_root_object_key",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "647e169832a9fa40980f3867042b9c13be6ccd66cabcc78337b6ad406f0e51c7"
+}

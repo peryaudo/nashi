@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/p5_contains_value",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "x",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absent",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8394eb9eeffccbf7e5d40aff6800ac3326a1a58969ea6511b6f4691298d29fc8"
+}

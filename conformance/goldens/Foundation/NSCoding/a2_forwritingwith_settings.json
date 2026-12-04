@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/a2_forwritingwith_settings",
+  "records": [
+    {
+      "key": "requires_secure_coding",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "allows_keyed_coding",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "output_format",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "instance_class_name_for_nsstring",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "877a274dec580e3d716bf25aa51f3769f1e0ba3051f165cd95ef5c6f96b5761f"
+}

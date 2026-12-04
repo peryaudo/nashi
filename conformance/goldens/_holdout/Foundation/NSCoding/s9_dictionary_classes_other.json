@@ -1,0 +1,36 @@
+{
+  "probe": "Foundation/NSCoding/s9_dictionary_classes_other",
+  "records": [
+    {
+      "key": "inside_init",
+      "kind": "value",
+      "value": {
+        "entries": {
+          "k": "string v"
+        },
+        "error": {
+          "none": true
+        },
+        "is_nil": false
+      }
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb086a28908d76a6f935b4fb2684506c82442f894c303e01a80735d143bc9efb"
+}

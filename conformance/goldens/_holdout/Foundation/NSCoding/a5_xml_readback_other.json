@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/a5_xml_readback_other",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "q",
+      "kind": "value",
+      "value": -12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29c18bd2c594f6fd4c046f6ed48c7aa02c6c3c376f7460c7ecdbc5743ddb10da"
+}

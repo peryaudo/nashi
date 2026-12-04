@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSKeyedArchiver_encode_forKey_Int64",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05a9fdf1887f253e29a4fdd6ad3525bc5db3799addd4995fd1538b2698ace649"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_type_NSCoder_DecodingFailurePolicy",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "932b4a33ebbdcc10837e40afd706c6dbb5c999a46e0ec8c83c657483836e374d"
+}

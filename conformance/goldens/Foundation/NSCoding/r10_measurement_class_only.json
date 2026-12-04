@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/r10_measurement_class_only",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41c196c46b9b746c03c7d5baf44b1b05b170ba0f6cf2866c660f159bfaa34803"
+}

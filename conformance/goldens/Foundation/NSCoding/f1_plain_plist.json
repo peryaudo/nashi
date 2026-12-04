@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSCoding/f1_plain_plist",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1fd93df4140247c75b5505d001a6c457d3a5d75af55f0670da0b38d436e36ff"
+}

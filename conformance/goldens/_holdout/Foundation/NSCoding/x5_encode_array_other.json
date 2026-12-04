@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/x5_encode_array_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["encodeValue(ofObjCType:at:) [2d]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb0732a5eab5c2eea8eb355025770066dd5c7b697245d26d1e95ab66eda6048a"
+}

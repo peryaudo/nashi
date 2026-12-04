@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/a7_encodeddata_twice",
+  "records": [
+    {
+      "key": "first_equals_second",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_finish_equals_first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first_length_positive",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18ada169576bf65f790b082c3b918d27904e37b2889ba07e07661d0a960c7076"
+}

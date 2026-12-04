@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/x2_object_forwarders",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["encode(_:)", "encode(_:)", "encode(_:)", "encode(_:)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db98a0c71a4868f36806db6ef503836f3b0d1c879c7564e256fc02167d8c9f09"
+}

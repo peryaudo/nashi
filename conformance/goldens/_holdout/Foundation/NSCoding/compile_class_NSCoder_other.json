@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_class_NSCoder_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba7cfc126d4fbf36d108114396d59d9e04980994a7e09c6acdbbfa378cbb76e2"
+}

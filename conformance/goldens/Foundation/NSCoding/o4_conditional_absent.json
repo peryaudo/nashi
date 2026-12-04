@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/o4_conditional_absent",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "strong_name",
+      "kind": "value",
+      "value": "strong"
+    },
+    {
+      "key": "weak_name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd98675af6df59467a900dc422c6c725f08cc633b9f2991fb65ce9e49b2fa5b5"
+}

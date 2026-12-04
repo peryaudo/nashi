@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/d4_missing",
+  "records": [
+    {
+      "key": "encode_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc1afa5ced45a5ba7d732b7babe8e1987ecf196f695f38b4d677746679803631"
+}

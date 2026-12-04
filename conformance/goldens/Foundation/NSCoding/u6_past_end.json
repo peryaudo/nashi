@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/u6_past_end",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "only"
+    },
+    {
+      "key": "second_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1796a9a45688f9f39e06ce76672fe1576bc2eb710c62d00937f292acf22fab4"
+}

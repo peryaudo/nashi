@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/p1_float",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "1.5"
+    },
+    {
+      "key": "nz",
+      "kind": "value",
+      "value": "-0"
+    },
+    {
+      "key": "big",
+      "kind": "value",
+      "value": "3.4028234663852886e+38"
+    },
+    {
+      "key": "small",
+      "kind": "value",
+      "value": "1.401298464324817e-45"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f36d0dc197a5054716088e830a045f925b510bedfe4aff003c975b196fabf2a2"
+}

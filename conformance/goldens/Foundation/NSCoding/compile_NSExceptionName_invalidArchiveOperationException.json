@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSExceptionName_invalidArchiveOperationException",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "081b5673a8a50d0289333238b77d3f0e7d5aae36e6663868381e2bcc5bccf3eb"
+}

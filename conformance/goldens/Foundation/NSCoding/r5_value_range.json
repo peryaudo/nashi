@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/r5_value_range",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49bc98a4500996906bfa7bcf5f0c203529a47b44f5e22dda70fff90060d03497"
+}

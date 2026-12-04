@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/NSCoding/r12_nested_classes",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4c69ab96627ca4084f0dac6ec42b0c64c1f70d8bd61acc90929eb531be50a19"
+}

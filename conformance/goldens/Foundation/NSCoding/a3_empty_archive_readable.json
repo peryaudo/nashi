@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/a3_empty_archive_readable",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "contains_a",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c061b2f54aa6591fa1f4678b4c7e8f718889634d2c72452916cc146800fedfd"
+}

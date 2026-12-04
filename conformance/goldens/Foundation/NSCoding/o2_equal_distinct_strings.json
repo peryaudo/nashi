@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/NSCoding/o2_equal_distinct_strings",
+  "records": [
+    {
+      "key": "archive",
+      "kind": "value",
+      "value": {
+        "archiver": "NSKeyedArchiver",
+        "format": "binary",
+        "keys": ["$archiver", "$objects", "$top", "$version"],
+        "object_strings": ["$null"],
+        "objects_count": 6,
+        "readable": true,
+        "top_keys": ["root"],
+        "version": 100000
+      }
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "842d426b00375e3a4d8e18b4c0c1c025df8f42557fd443b14d27c5d45569a06a"
+}

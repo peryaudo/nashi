@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/c2_exception_name_rawvalue",
+  "records": [
+    {
+      "key": "archive_round_trip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unarchive_round_trip",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80a3d7337957c5306ec84445da97d83d400303dd05f3f58eb6fe8701cfb3f947"
+}

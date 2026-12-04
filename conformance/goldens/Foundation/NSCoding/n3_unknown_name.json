@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/NSCoding/n3_unknown_name",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "node_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d5ed66637749e8250cfe9005a4deeea2359351998d3dfe9987baecef3623540"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSCoding/r9_url_relative",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "absolute",
+      "kind": "value",
+      "value": "https://example.com/a/b/c"
+    },
+    {
+      "key": "relative",
+      "kind": "value",
+      "value": "b/c"
+    },
+    {
+      "key": "base_is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a891a085ccbc0dfc4dc0ee71168262c143a5bddb130986a915d6f6e0d3b9ffc"
+}

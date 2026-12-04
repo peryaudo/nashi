@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/c2_root_object_key",
+  "records": [
+    {
+      "key": "root_object_key",
+      "kind": "value",
+      "value": "root"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb14c0b8a732ac7601de8ed94c356e8e65320121d241409c3beae2006c41204b"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/c1_error_code_ranges",
+  "records": [
+    {
+      "key": "read_corrupt_in_range",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value_not_found_in_range",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "invalid_value_in_range",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99bf053e827c5c2115b39496868b51d7798a8b6dbbce96470b78253c88b05eef"
+}

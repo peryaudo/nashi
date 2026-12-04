@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/p11_nil_object",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "object_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40f2b9dc34c8b5112f920722d89081ed347c3cf8a0471b25d935f6b6eb982603"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSCoder_DecodingFailurePolicy_setErrorAndReturn",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "983e09f9ae9c1e00744dd8ca3f05da5a4332ea38675b8d97caa0136877aba657"
+}

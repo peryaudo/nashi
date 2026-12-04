@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/o3_self_cycle_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "ring-a"
+    },
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["ring-b", "ring-c"]
+    },
+    {
+      "key": "back_to_root",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "955cd6aa5142a5c3c0e456370634c34b6ce82a76201c31702d8f9e8109d3f2f1"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/u3_array_round_trip",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a8758ce5f0ecc965be2e38cf3f027f9ba39e38bf80476aedf2a51df0886e403"
+}

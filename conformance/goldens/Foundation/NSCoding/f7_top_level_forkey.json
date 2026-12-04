@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/f7_top_level_forkey",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "top"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7550e1a88ee3b9bc66e313ac149d646a24404db884772add7e58da8d65bd752b"
+}

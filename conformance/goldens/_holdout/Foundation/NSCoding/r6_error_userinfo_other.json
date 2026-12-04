@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSCoding/r6_error_userinfo_other",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "probe.other"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": -2
+    },
+    {
+      "key": "t",
+      "kind": "value",
+      "value": "w"
+    },
+    {
+      "key": "list",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c2f7bb1278154493d954c090bcd57561e43e36ab226e44fcb29404ba261fad4"
+}

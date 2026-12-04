@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/c3_init_rawvalue_outside",
+  "records": [
+    {
+      "key": "from_2",
+      "kind": "value",
+      "value": "rawValue 2"
+    },
+    {
+      "key": "from_minus_1",
+      "kind": "value",
+      "value": "rawValue -1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9a09f63f0a6e0410b89e9f0e18f91fba41f440f37c292d7b135efa0ae120e8b"
+}

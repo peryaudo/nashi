@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/x7_allowed_classes",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf373e2f70373036de812c31b64979a108975d074e4cd24d134590841bcc33ac"
+}

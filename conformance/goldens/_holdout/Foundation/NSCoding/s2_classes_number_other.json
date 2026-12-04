@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/s2_classes_number_other",
+  "records": [
+    {
+      "key": "inside_init",
+      "kind": "value",
+      "value": {
+        "error": {
+          "none": true
+        },
+        "string": "seven"
+      }
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b49428123c0a39047673cbdc6bf64280004b998399e8840ef17236787a7509db"
+}

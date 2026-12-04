@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/r9_calendar",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "gregorian"
+    },
+    {
+      "key": "first_weekday",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4af26c0256974757106a14c64e77134f7c7bce2968a14879d6a228aa2ade0328"
+}

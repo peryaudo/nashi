@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/u4_bytes_round_trip_other",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [200]
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1980b47ac926f27cdf276d53b8bc8947753b66d56f7744e038723c4e82ab0f5"
+}

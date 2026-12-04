@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/k2_class_for_classname_backquoted",
+  "records": [
+    {
+      "key": "class_answer_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "instance_answer_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21dc830530dc776d1eba9282a56ef5aabb112370d5dd145ea2856e157e108b21"
+}

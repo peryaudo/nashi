@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/NSCoding/f5_fail_twice",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "object_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 43,
+        "domain": "probe.f"
+      }
+    },
+    {
+      "key": "five",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08986d83e2e81f6feb969f8321c16e964030945fcbc2d98a74d4d1fcee767caf"
+}

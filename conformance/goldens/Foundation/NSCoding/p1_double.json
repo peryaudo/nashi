@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/p1_double",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "0.1"
+    },
+    {
+      "key": "nz",
+      "kind": "value",
+      "value": "-0"
+    },
+    {
+      "key": "big",
+      "kind": "value",
+      "value": "1.7976931348623157e+308"
+    },
+    {
+      "key": "small",
+      "kind": "value",
+      "value": "5e-324"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0dfa5f4f171dcf19d58d34d8509894c15d81dd306848dd949e16837d10211e1"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/b3_minimum_length_missing",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "801106033d0007afe3ea7bd3f5a0df60542f9e43e18611b5f5f34afe70b91de3"
+}

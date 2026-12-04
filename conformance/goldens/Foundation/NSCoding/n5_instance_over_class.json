@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/n5_instance_over_class",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_node2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_node",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92c8c7c506cd643692c429cc044c99b522ff7406d942a488c5ebb692eaaeac43"
+}

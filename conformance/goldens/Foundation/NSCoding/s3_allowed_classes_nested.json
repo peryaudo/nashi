@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/NSCoding/s3_allowed_classes_nested",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inside_init",
+      "kind": "value",
+      "value": {
+        "inner": {
+          "count": 2,
+          "has_nsstring": true,
+          "is_nil": false
+        },
+        "inner_decoded": true,
+        "outer": {
+          "count": 1,
+          "has_nsstring": false,
+          "is_nil": false
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad90013052614337a0b741d11d513b65a9ca6bcb00141504c018d33272f7fe6b"
+}

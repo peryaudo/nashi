@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_unarchivedDictionary_keysOfClasses_objectsOfClasses_from",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9db6aa94a68c5b48c8575163466b4abbcf5d9ebbdad6ea67940a7322bda96a3c"
+}

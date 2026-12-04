@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/r1_strings_other",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [
+        [120, 32, 121],
+        [233, 116, 233],
+        [28450],
+        [55356, 56815, 55356, 56821]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51c89c8950fe82bd2d40bebd27d3b84f7d1283beda841ef03207848b82596896"
+}

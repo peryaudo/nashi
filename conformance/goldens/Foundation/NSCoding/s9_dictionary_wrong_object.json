@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/s9_dictionary_wrong_object",
+  "records": [
+    {
+      "key": "inside_init",
+      "kind": "value",
+      "value": {
+        "dictionary_is_nil": true,
+        "error": {
+          "none": true
+        }
+      }
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c60bec91fc6f30b0787cd9b9469417d6ac959bf7c72210229b3a37af2dd177ff"
+}

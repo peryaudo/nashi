@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/k3_deprecated_ios27_3",
+  "records": [
+    {
+      "key": "built",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72ae0608825bb415d60febec6778f21b25a8e313014ade9284451476f6182643"
+}

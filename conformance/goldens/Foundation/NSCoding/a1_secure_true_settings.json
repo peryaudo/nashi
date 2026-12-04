@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/a1_secure_true_settings",
+  "records": [
+    {
+      "key": "requires_secure_coding",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "allows_keyed_coding",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "output_format",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "instance_class_name_for_nsstring",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6dfe54192f5257984d640241867a950a81e0150024ca497f88173da019a047d3"
+}

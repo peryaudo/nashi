@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/n7_string_to_number",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_number",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6a3a1aa94ada8201c4a2c87258ed288bc7a11e123e65969d3b2ba3cddf9d7c7"
+}

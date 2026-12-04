@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/r4_number_unsigned",
+  "records": [
+    {
+      "key": "numbers",
+      "kind": "value",
+      "value": [
+        {
+          "decoded": true,
+          "equal": true,
+          "name": "uint8",
+          "objc_type": "q",
+          "string_value": "200"
+        },
+        {
+          "decoded": true,
+          "equal": true,
+          "name": "uint64_max",
+          "objc_type": "Q",
+          "string_value": "18446744073709551615"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b71241455a3c517509c510a957346b2c127631ff804dd3be20df97ab09accd05"
+}

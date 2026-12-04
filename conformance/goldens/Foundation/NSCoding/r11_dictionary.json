@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/r11_dictionary",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92fb9cd5de8ab37f5835d6536537ff2aad0ab8ce9ef7558f1663104ceeccb801"
+}

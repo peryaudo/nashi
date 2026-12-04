@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/n5_class_map",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "root"
+    },
+    {
+      "key": "class_map_is_node",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "class_map_after_clear_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcaa86a6c7b28c34856bb498965af7ece6fc02f16ce1383c8cddec0a5c4b4d38"
+}

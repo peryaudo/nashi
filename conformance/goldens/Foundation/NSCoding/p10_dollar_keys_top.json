@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/NSCoding/p10_dollar_keys_top",
+  "records": [
+    {
+      "key": "key_top_keys",
+      "kind": "value",
+      "value": [
+        [
+          "",
+          [""]
+        ],
+        [
+          "$x",
+          ["$$x"]
+        ],
+        [
+          "$",
+          ["$$"]
+        ],
+        [
+          "$version",
+          ["$$version"]
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "933ce12cf2848864972dd14cc357562f26dbcd3f197521ae5a8eb87bba5fcab3"
+}

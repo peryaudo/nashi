@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/d3_top_level_int",
+  "records": [
+    {
+      "key": "encode_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0d3acc652ef6f982fe6ac9b7d7fe0a7fdfa017e528c410cff4e5bebbf8744f6"
+}

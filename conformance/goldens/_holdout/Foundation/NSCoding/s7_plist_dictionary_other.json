@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/s7_plist_dictionary_other",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["q", 2.5, 1]
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4dfb1fc543dbc4181f23a5977e7a9867a0a6271430e12635e8df0062abbbc191"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/s6_set_secure",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee47e88e4bcf98af204a548ccfc7d7efed0ba621278a95dbbd8469351d2eadfb"
+}

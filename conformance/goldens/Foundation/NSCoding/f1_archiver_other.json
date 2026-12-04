@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/f1_archiver_other",
+  "records": [
+    {
+      "key": "input_made",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "root",
+      "kind": "value",
+      "value": "r"
+    },
+    {
+      "key": "error_after",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cd0725adde805a67628bf90a4e50df237edfa586710f7b21cded5cf0401a72c"
+}

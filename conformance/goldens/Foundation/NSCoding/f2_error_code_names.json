@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSCoding/f2_error_code_names",
+  "records": [
+    {
+      "key": "matching_constants",
+      "kind": "value",
+      "value": {
+        "ascii": ["NSCoderErrorMinimum", "NSCoderReadCorruptError"],
+        "empty": ["NSCoderErrorMinimum", "NSCoderReadCorruptError"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d5da4a8b7000999dc3d9d3ba7ce8960254a51aaf0325d957aea9b5e218f6eb4"
+}

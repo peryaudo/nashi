@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_class_NSKeyedUnarchiver",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eaab4db6efb2217124a34ad7351596e2a7fc2db84a5098436c0ad49250fc00b1"
+}

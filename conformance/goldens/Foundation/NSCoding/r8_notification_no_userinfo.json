@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSCoding/r8_notification_no_userinfo",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "probe.n"
+    },
+    {
+      "key": "object_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "user_info_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "user_info_k",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "740228d3a23620e6f85a5a85502f985f2d5d59176ef8dfd2b1d9260d36726c37"
+}

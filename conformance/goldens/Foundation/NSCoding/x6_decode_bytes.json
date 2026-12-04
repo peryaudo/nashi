@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/x6_decode_bytes",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["decodeValue(ofObjCType:at:) I", "decodeValue(ofObjCType:at:) [0c]"]
+    },
+    {
+      "key": "pointer_is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b702c525f80339b1334570e9df2140d67f6ea27ceeb4d36a8db7a9b73795c937"
+}

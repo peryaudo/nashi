@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSCoder_decodeDictionary_withKeysOfClasses_objectsOfClasses_forKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3ab6ae9648fe8c9c3aeab0d0aff419841020240febda992458339e7e7723007"
+}

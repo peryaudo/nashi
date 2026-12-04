@@ -1,0 +1,37 @@
+{
+  "probe": "Foundation/NSCoding/a4_int_and_object_plist_other",
+  "records": [
+    {
+      "key": "archive",
+      "kind": "value",
+      "value": {
+        "archiver": "NSKeyedArchiver",
+        "format": "binary",
+        "keys": ["$archiver", "$objects", "$top", "$version"],
+        "object_strings": ["$null", "t"],
+        "objects_count": 2,
+        "readable": true,
+        "top_keys": ["m", "p"],
+        "version": 100000
+      }
+    },
+    {
+      "key": "top_m_as_number",
+      "kind": "value",
+      "value": 70000
+    },
+    {
+      "key": "top_p_as_number",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "top_p_as_string",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05bd0a8eca9b17ee586cbc5cb4e3a0050efcf7ff672dfc69985a0504a8ca9472"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/u5_conditional_absent",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": "after"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35114725ac397d6ca71731726406f68f5d7dd2748f6abb73ba825f127e1e6fab"
+}

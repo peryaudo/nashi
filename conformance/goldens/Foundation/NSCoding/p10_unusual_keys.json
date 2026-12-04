@@ -1,0 +1,22 @@
+{
+  "probe": "Foundation/NSCoding/p10_unusual_keys",
+  "records": [
+    {
+      "key": "key_value_contains",
+      "kind": "value",
+      "value": [
+        ["", 10, true],
+        ["$x", 0, false],
+        ["$", 0, false],
+        ["$version", 0, false],
+        ["root", 14, true],
+        ["a.b", 15, true],
+        ["é", 16, true],
+        ["é", 17, true]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "151519db4144579bb07d04a80f9e3727daa05036bde63cd03941f05c4edb2300"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/a9_secure_same_bytes",
+  "records": [
+    {
+      "key": "equal_bytes",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c05f4b2da2e01be2ce25745c079b7b2ebbaa8d1e26d16b0d1fe04d63193acdce"
+}

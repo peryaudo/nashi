@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/x7_requires_secure",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a830ef5cdc00df2aba1ebe483459bd084fd515a2886f446bfd1825ef8c4d3d1f"
+}

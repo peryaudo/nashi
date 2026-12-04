@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/NSCoding/r8_notification_secure",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4866,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "data_length_positive",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff6f273e46454a143a6a04905dd7d524e1a0c6daf94dc1fc666b4353941a9a10"
+}

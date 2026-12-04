@@ -1,0 +1,27 @@
+{
+  "probe": "Foundation/NSCoding/a8_deprecated_root_key_plist",
+  "records": [
+    {
+      "key": "archive",
+      "kind": "value",
+      "value": {
+        "archiver": "NSKeyedArchiver",
+        "format": "binary",
+        "keys": ["$archiver", "$objects", "$top", "$version"],
+        "object_strings": ["$null", "abc"],
+        "objects_count": 2,
+        "readable": true,
+        "top_keys": ["root"],
+        "version": 100000
+      }
+    },
+    {
+      "key": "equals_secure_archive",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4163b3c7b4442e5b5c9ce72f9c567462aa9473caef3c88a9c9fc1347fec4fd6f"
+}

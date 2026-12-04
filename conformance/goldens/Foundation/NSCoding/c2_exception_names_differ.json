@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/c2_exception_names_differ",
+  "records": [
+    {
+      "key": "archive_vs_unarchive",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "archive_vs_invalid_argument",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unarchive_vs_range",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ca354bebdc750075ad7b7d8282a60b72a59103ad1c15f867f67b497ad3d7b42"
+}

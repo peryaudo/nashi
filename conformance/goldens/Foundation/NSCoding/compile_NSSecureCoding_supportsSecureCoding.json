@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSSecureCoding_supportsSecureCoding",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "073cbcf2eba9b34b8bba6f7b01027e9dce5fa28913a4a38548e392c1d6981baf"
+}

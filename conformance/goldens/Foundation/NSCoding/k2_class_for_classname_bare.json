@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/k2_class_for_classname_bare",
+  "records": [
+    {
+      "key": "class_answer_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "instance_answer_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32151dea0483d01d008e19b5891439a1cea4839a23375009e0ccd162c000ba3e"
+}

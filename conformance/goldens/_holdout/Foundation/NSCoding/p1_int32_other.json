@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/p1_int32_other",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "seven",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "neg",
+      "kind": "value",
+      "value": -70000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b0c3684274ed1f89b016a2468f3bca4dff92a7525de45072ff9714136a6bfdc"
+}

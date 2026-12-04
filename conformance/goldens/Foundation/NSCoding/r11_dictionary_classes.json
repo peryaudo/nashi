@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSCoding/r11_dictionary_classes",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "entries",
+      "kind": "value",
+      "value": {
+        "a": "number 1",
+        "b": "string c"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42667bb3290d7328f5e8ac7e4793e67a39c606a6cbc2557000bea1e29c790469"
+}

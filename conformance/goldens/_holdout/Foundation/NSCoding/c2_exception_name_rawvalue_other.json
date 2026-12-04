@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/c2_exception_name_rawvalue_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "has_archive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "has_unarchive",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "807067fb263e5d6c98c7fdd0073d7d1f575180fe11a92ff0cabfaac39dae714e"
+}
