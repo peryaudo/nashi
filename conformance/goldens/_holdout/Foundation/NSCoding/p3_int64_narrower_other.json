@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/p3_int64_narrower_other",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": -9
+    },
+    {
+      "key": "int32",
+      "kind": "value",
+      "value": -9
+    },
+    {
+      "key": "int64",
+      "kind": "value",
+      "value": -9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1b79caad8e70944c8f82db924392dfdb1531e93ee8904646a98c0d2f93b2f92"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/u3_array_count_one",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [5]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": "after"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15f2760626944f9cb43f3d4d9fdeb42adc33651d45aa5dd42ac367baf081fe0a"
+}

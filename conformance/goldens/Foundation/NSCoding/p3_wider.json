@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/p3_wider",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "i32_int64",
+      "kind": "value",
+      "value": -5
+    },
+    {
+      "key": "i32_integer",
+      "kind": "value",
+      "value": -5
+    },
+    {
+      "key": "max_int64",
+      "kind": "value",
+      "value": "9223372036854775807"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a27fe12ecb35a4d58134cf30ba8d69c318d15ec3d1e22fdba26007d37281754c"
+}

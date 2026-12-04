@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/f8_policies",
+  "records": [
+    {
+      "key": "for_reading_from",
+      "kind": "value",
+      "value": "setErrorAndReturn"
+    },
+    {
+      "key": "for_reading_with",
+      "kind": "value",
+      "value": "raiseException"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4340ac4ba5af1c79994fe382630be9629661bf106f57f4e955e1c75286b1ffb5"
+}

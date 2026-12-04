@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSCoding/p5_missing_values",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bool",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "int32",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "int64",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "float",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4accaba33232ec66ea2eb55d8f63ad4b1575eeb9452eaa68d91ec73a14a17d80"
+}

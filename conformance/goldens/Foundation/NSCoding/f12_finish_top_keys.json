@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/f12_finish_top_keys",
+  "records": [
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["early"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74c69efd5a5c5d53c750b9bce16a358d43a4f0b19e07a8e0e6052dc5cdf606fd"
+}

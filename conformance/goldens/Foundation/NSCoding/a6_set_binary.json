@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/a6_set_binary",
+  "records": [
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "length_positive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "readable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48f916a1f400db091f19679b7bee10ff8753ee600851473cc4e58c64aa7fca6e"
+}
