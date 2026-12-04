@@ -835,6 +835,22 @@ R62).
 - N7. The values of `fileOwnerAccountID()` and the other accessors for a real file beyond its size
   and type (F11): they depend on the host's users, file system and clock.
 
+## Probes
+
+What the probe files of the area hold; nothing here is a statement about Apple's behavior.
+
+- Public probes are in `conformance/probes/Foundation/NSDictionary/`: the 149 compile probes the
+  `api-docs` entries name, and 316 probes of the items above. Each probe's name begins with the
+  item it observes in lower case (`c1_`, `t2_`), and each case of an item that a section above
+  lists has its own probe; every item of "Unspecified" has at least one public probe (RULEBOOK
+  R59). The calls marked "May end the process" are each alone in a public probe.
+- The holdout, in `conformance/holdout/Foundation/NSDictionary/`, holds 118 probes (20% of 583):
+  40 compile probes that reach a declaration in another form than its public compile probe, and
+  78 probes of the groups K (2), C (6), L (6), Y (4), V (2), A (2), E (7), S (4), M (9), Q (6),
+  B (6), T (11), F (10), R (1), O (1) and X (1). Each holdout probe has a public probe that
+  observes the same case of the same item with other inputs (RULEBOOK R60); no item and no case
+  is observed by the holdout alone.
+
 ## For the implementer
 
 Not a statement about Apple's behavior.
