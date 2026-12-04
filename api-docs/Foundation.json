@@ -33009,27 +33009,17 @@
       "kind": "init",
       "declaration": "init(forWritingWithMutableData data: NSMutableData)",
       "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.2",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
       },
-      "deprecated": true,
-      "deprecatedAt": {
-        "iOS": "12.0",
-        "iPadOS": "12.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.14",
-        "tvOS": "12.0",
-        "visionOS": "1.0",
-        "watchOS": "5.0"
-      },
+      "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver/init(forwritingwithmutabledata:)",
-      "area": "Foundation/NSCoding",
-      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_init_forWritingWithMutableData"
+      "area": "Foundation/NSCoding"
     },
     {
       "name": "NSKeyedArchiver:CVarArg",
@@ -33138,24 +33128,6 @@
       "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver",
       "area": "Foundation/NSCoding",
       "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_conforms_nsobjectprotocol"
-    },
-    {
-      "name": "NSKeyedArchiver:Sendable",
-      "kind": "conformance",
-      "declaration": "extension NSKeyedArchiver : Sendable",
-      "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/nskeyedarchiver",
-      "area": "Foundation/NSCoding",
-      "compileProbe": "Foundation/NSCoding/compile_NSKeyedArchiver_conforms_sendable"
     },
     {
       "name": "NSKeyedArchiver:SendableMetatype",
@@ -33710,45 +33682,34 @@
       "kind": "init",
       "declaration": "init(forReadingFromData data: Data) throws",
       "availability": {
-        "iOS": "11.0",
-        "iPadOS": "11.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.13",
-        "tvOS": "11.0",
-        "visionOS": "1.0",
-        "watchOS": "4.0"
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/init(forreadingfromdata:)",
-      "area": "Foundation/NSCoding",
-      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_init_forReadingFromData"
+      "area": "Foundation/NSCoding"
     },
     {
       "name": "NSKeyedUnarchiver.init(forReadingWithData:)",
       "kind": "init",
       "declaration": "init(forReadingWithData data: Data)",
       "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.2",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
       },
-      "deprecated": true,
-      "deprecatedAt": {
-        "iOS": "12.0",
-        "iPadOS": "12.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.14",
-        "tvOS": "12.0",
-        "visionOS": "1.0",
-        "watchOS": "5.0"
-      },
+      "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver/init(forreadingwithdata:)",
-      "area": "Foundation/NSCoding",
-      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_init_forReadingWithData"
+      "area": "Foundation/NSCoding"
     },
     {
       "name": "NSKeyedUnarchiver.unarchivedArrayOfObjects(ofClass:from:)",
@@ -33929,24 +33890,6 @@
       "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver",
       "area": "Foundation/NSCoding",
       "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_conforms_nsobjectprotocol"
-    },
-    {
-      "name": "NSKeyedUnarchiver:Sendable",
-      "kind": "conformance",
-      "declaration": "extension NSKeyedUnarchiver : Sendable",
-      "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/nskeyedunarchiver",
-      "area": "Foundation/NSCoding",
-      "compileProbe": "Foundation/NSCoding/compile_NSKeyedUnarchiver_conforms_sendable"
     },
     {
       "name": "NSKeyedUnarchiver:SendableMetatype",

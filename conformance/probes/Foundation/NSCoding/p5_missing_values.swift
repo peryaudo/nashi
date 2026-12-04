@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// P5: the seven keyed value decoders of a key that is not in the archive.
+// P5: the six keyed value decoders Swift can call of a key that is not in the archive.
 import Foundation
 import ProbeKit
 
@@ -43,7 +43,6 @@ func probe_Foundation_NSCoding_p5_missing_values(_ r: Recorder) {
     r.record("opened", true)
     r.record("bool", u.decodeBool(forKey: "absent"))
     r.record("integer", u.decodeInteger(forKey: "absent"))
-    r.record("cint", u.decodeCInt(forKey: "absent"))
     r.record("int32", u.decodeInt32(forKey: "absent"))
     r.record("int64", u.decodeInt64(forKey: "absent"))
     r.record("float", numberText(Double(u.decodeFloat(forKey: "absent"))))

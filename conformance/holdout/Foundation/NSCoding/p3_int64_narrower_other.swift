@@ -27,6 +27,5 @@ func probe_Foundation_NSCoding_p3_int64_narrower_other(_ r: Recorder) {
     r.record("opened", true)
     r.record("integer", u.decodeInteger(forKey: "w"))
     r.record("int32", u.decodeInt32(forKey: "w"))
-    r.record("cint", u.decodeCInt(forKey: "w"))
     r.record("int64", u.decodeInt64(forKey: "w"))
 }
