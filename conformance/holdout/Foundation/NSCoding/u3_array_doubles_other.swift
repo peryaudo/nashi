@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: Apache-2.0
+// U3: as the public probe u3_array_doubles, with three Doubles. May end the process.
+import Foundation
+import ProbeKit
+
+/// An unarchiver from init(forReadingFrom:), or nil if it threw.
+private func reader(_ data: Data) -> NSKeyedUnarchiver? {
+    try? NSKeyedUnarchiver(forReadingFrom: data)
+}
+
+func probe_Foundation_NSCoding_u3_array_doubles_other(_ r: Recorder) {
+    let archiver = NSKeyedArchiver(requiringSecureCoding: false)
+    let values: [Double] = [1e10, 0.125, -3.0]
+    archiver.encodeArray(ofObjCType: "d", count: 19, at: values)
+    archiver.finishEncoding()
+    guard let u = reader(archiver.encodedData) else {
+        r.record("opened", false)
+        return
+    }
+    r.record("opened", true)
+    var out = [Double](repeating: 0, count: 19)
+    u.decodeArray(ofObjCType: "d", count: 19, at: &out)
+    r.record("values", out)
+}

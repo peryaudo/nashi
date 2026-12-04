@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: Apache-2.0
+// F1: as the public probe f1_truncated, with a real archive cut to its first ten bytes.
+import Foundation
+import ProbeKit
+
+/// An error as its domain and code only.
+private func errorInfo(_ error: (any Error)?) -> [String: Any]? {
+    guard let error = error else { return nil }
+    let ns = error as NSError
+    return ["domain": ns.domain, "code": ns.code]
+}
+
+/// The archive an archiver from init(requiringSecureCoding: true) makes of what `body` encodes.
+private func keyedArchive(_ body: (NSKeyedArchiver) -> Void) -> Data {
+    let archiver = NSKeyedArchiver(requiringSecureCoding: true)
+    body(archiver)
+    archiver.finishEncoding()
+    return archiver.encodedData
+}
+
+func probe_Foundation_NSCoding_f1_truncated_other(_ r: Recorder) {
+    let real = keyedArchive { a in a.encode(NSString(string: "r"), forKey: "root") }
+    let input = real.prefix(10)
+
+    var threw = false
+    var caught: (any Error)? = nil
+    var u: NSKeyedUnarchiver? = nil
+    do {
+        u = try NSKeyedUnarchiver(forReadingFrom: input)
+    } catch {
+        threw = true
+        caught = error
+    }
+    r.record("threw", threw)
+    r.record("error", errorInfo(caught))
+    if let u = u {
+        let root = u.decodeObject(of: NSString.self, forKey: "root")
+        r.record("root", root.map { $0 as String })
+        r.record("error_after", errorInfo(u.error))
+    }
+}

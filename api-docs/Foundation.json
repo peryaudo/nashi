@@ -31174,7 +31174,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscoder/decodingfailurepolicy-swift.enum",
       "area": "Foundation/NSCoding",
-      "compileProbe": "Foundation/NSCoding/compile_NSCoder_DecodingFailurePolicy"
+      "compileProbe": "Foundation/NSCoding/compile_type_NSCoder_DecodingFailurePolicy"
     },
     {
       "name": "NSCoder.DecodingFailurePolicy.raiseException",
