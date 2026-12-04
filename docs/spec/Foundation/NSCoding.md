@@ -676,14 +676,19 @@ the compiler, not of the pages, and the compiler decides what source can use (RU
   at:)` of a `Double` 2.5, then `decodeValue(ofObjCType:at:size:)` of each in order: the values
   read back, and the sorted keys of `$top`. May end the process.
 - U3. `encodeArray(ofObjCType: "i", count: 3, at:)` of `[1, 2, 3]` as `Int32` and
-  `decodeArray(ofObjCType: "i", count: 3, at:)`: the three values. May end the process.
+  `decodeArray(ofObjCType: "i", count: 3, at:)`: the three values; and the same with the type
+  code `d` and two `Double`s. The count passed is never larger than the array the probe
+  supplies. May end the process.
 - U4. `encodeBytes(_:length:)` of `[7, 8, 9]` and `decodeBytes(withReturnedLength:)`: the bytes
   and the length; and `decodeBytes(withMinimumLength: 4)` (iOS 18.4) of the same encoding in a
   second archive: `nil` and `error` by D13, or the bytes. May end the process.
 - U5. `encodeRootObject(_:)`, `encodeBycopyObject(_:)`, `encodeByrefObject(_:)` and
   `encodeConditionalObject(_:)`, each with its own `NSString`, the last also encoded
   unconditionally before it, then `decodeObject()` four times: the four strings (or `nil` for
-  any). And a sequential conditional object not encoded elsewhere: `nil` or the object.
+  any), read by an unarchiver from the deprecated `init(forReadingWith:)` (secure coding off,
+  S6) with `setErrorAndReturn` set before the first decode, and `error` afterwards, so that a
+  secure-coding failure of the first decode does not hide what the forwarders wrote (D11). And a
+  sequential conditional object not encoded elsewhere: `nil` or the object.
 - U6. `decodeObject()` past the last sequential value (one value encoded, two decoded): the
   second result (`nil` or not) and `error` (`nil`, or domain and code). May end the process.
 
@@ -703,6 +708,8 @@ Each through `archivedData(withRootObject:requiringSecureCoding: true)` and
   same two readings (whether an immutable string decodes as mutable).
 - R3. `NSString` read with `ofClass: NSNumber.self`: whether it threw, domain and code, or `nil`
   (D30 says an error for invalid data and `nil` for a failed decode; the class check is neither).
+  The same for a root `Node` read with `ofClass: Node2.self` (two probe classes, neither a
+  property-list type), with the number of times each `init(coder:)` ran.
 - R4. `NSNumber` round trips: `NSNumber(value: true)`, `NSNumber(value: Int8(-3))`,
   `NSNumber(value: Int16(300))`, `NSNumber(value: Int32(-70000))`, `NSNumber(value: Int64.max)`,
   `NSNumber(value: UInt8(200))`, `NSNumber(value: UInt64.max)`, `NSNumber(value: Float(1.5))`,
@@ -758,8 +765,13 @@ Each through `archivedData(withRootObject:requiringSecureCoding: true)` and
 - S1. `decodeObject(of: NSString.self, forKey:)` inside `init(coder:)` of a probe class decoded
   by `unarchivedObject(ofClass:from:)`, where the key holds an `NSNumber`: the value (`nil` by
   D8), and, after the top-level call returns, whether it threw or returned `nil`, domain and code.
+  The same where the key holds a `Node` (a probe class, not a property-list type), with the
+  number of times `Node`'s `init(coder:)` ran (whether the class is checked before the object is
+  built, D2).
 - S2. `decodeObject(of: [NSString.self, NSNumber.self], forKey:)` of a key holding an `NSNumber`
-  (the number), of a key holding an `NSData` (`nil`), each in its own probe class decode.
+  (the number), of a key holding an `NSData` (`nil`), and of a key holding a `Node` (a probe
+  class, not a property-list type; `nil`, and the number of times its `init(coder:)` ran), each
+  in its own probe class decode.
 - S3. `allowedClasses` read inside `init(coder:)` of a probe class decoded by
   `unarchivedObject(ofClass:from:)`, and inside the `init(coder:)` of a probe class that is the
   value read by `decodeObject(of: [ProbeClass.self, NSString.self], forKey:)`: whether it is
@@ -811,7 +823,9 @@ Each through `archivedData(withRootObject:requiringSecureCoding: true)` and
   read (0 or 3), and whether the top-level decode returned the object or `nil`.
 - F7. `decodeTopLevelObject(of: NSString.self, forKey:)` on an unarchiver from
   `init(forReadingFrom:)`, of a key holding an `NSNumber`: whether it threw (domain and code) and
-  `error` of the unarchiver afterwards (`nil`, or the same domain and code); and
+  `error` of the unarchiver afterwards (`nil`, or the same domain and code); the same of a key
+  holding a `Node` (a probe class, not a property-list type), with the number of times its
+  `init(coder:)` ran; and
   `decodeTopLevelObject(forKey:)` (deprecated in 27.3) of a key holding a string: the string.
 - F8. `decodingFailurePolicy` of an unarchiver from `init(forReadingFrom:)` (`setErrorAndReturn`
   by D27), from `init(forReadingWith:)` and from `NSKeyedUnarchiver()` (each by case name); set to
@@ -857,7 +871,10 @@ Each through `archivedData(withRootObject:requiringSecureCoding: true)` and
   archive holds; they are what the format records.
 - N7. `setClass(_:forClassName:)` mapping the name `"NSString"` to `NSNumber.self` on an unarchiver
   (instance), reading a root `NSString` with `decodeObject(of: [NSString.self, NSNumber.self],
-  forKey: "root")`: the result (`nil`, a string, or a failure with `error`).
+  forKey: "root")`: the result (`nil`, a string, or a failure with `error`). Since an `NSString`
+  is archived without a `$classname` (N6), the same for a root `NSMutableString`, which carries
+  one, with `"NSMutableString"` mapped to a probe class `Node` and `[NSString.self, Node.self]`
+  allowed: whether a `Node` or a string was built, and `error`.
 
 ### D: Codable values
 
@@ -892,12 +909,15 @@ its own the name of each overridden method called and the type code it receives 
 - X3. `encodeConditionalObject(x, forKey: "k")` on a `RecordingCoder` that overrides
   `allowsKeyedCoding` to `true`: the log (one call of `encode(_:forKey:)` with key `"k"` by D5).
 - X4. `encode(x)` with an object on a `RecordingCoder` that does not override `encode(_:)`: the
-  log (one call of `encodeValue(ofObjCType:at:)` with the type code `"@"` by D5, or none).
+  log (one call of `encodeValue(ofObjCType:at:)` with the type code `"@"` by D5, or none); and
+  `encode(nil)` followed by `encode(y)` on the same kind of subclass: whether `nil` makes a call.
 - X5. `encodeArray(ofObjCType: "i", count: 3, at:)` on a `RecordingCoder`: the log (one call of
   `encodeValue(ofObjCType:at:)` with a type code for the whole array, by D5, such as `"[3i]"`, or
   three calls with `"i"`): the type codes recorded as strings.
 - X6. `decodeBytes(withReturnedLength:)` on a `RecordingCoder` whose `decodeValue(ofObjCType:at:)`
-  writes nothing and logs the type code: the log (D5).
+  logs the type code, writes the length 3 for the type code `I` and three known bytes for `[3c]`,
+  and writes nothing for any other type code, so that no value NSCoder reads comes from memory
+  the probe left unwritten (RULEBOOK R67): the log (D5), the length, and the bytes.
 - X7. `NSCoder` default answers on a `RecordingCoder`: `systemVersion` (a number),
   `decodingFailurePolicy` (by case name), `requiresSecureCoding`, `allowedClasses` (`nil` or not),
   `error` (`nil` or not). May end the process (the base class may raise for what a subclass does
