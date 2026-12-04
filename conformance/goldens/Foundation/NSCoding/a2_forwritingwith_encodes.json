@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/a2_forwritingwith_encodes",
+  "records": [
+    {
+      "key": "length_positive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals_encoded_data",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_property_list",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da4bbcd0b4dd3f31ddcf41b969638da1643fd93e203a6dc5d8ce1318686e7765"
+}

@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/NSCoding/s8_supports_false_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4866,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "data_length_positive",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a0f741ee5548e3e408ce60ca2ee114fc58fedc070380576127bfc8893b4002b"
+}

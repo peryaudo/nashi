@@ -15,30 +15,12 @@
       "value": false
     },
     {
-      "key": "threw",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "error",
-      "kind": "value",
-      "value": {
-        "code": 4864,
-        "domain": "NSCocoaErrorDomain"
-      }
-    },
-    {
-      "key": "decoded_is_nil",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "user_info_keys",
+      "key": "data_length_positive",
       "kind": "value",
       "value": null
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "dd79cf22897c26be2112ba6855998a15aab0dc9bfe17e84829b8007d81147f87"
+  "source_sha256": "f5b331b194b2a121b77d6b23a3fb0301b27a3a19bddb6631c6013e489cc12669"
 }

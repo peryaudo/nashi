@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/n2_instance_wins_other",
+  "records": [
+    {
+      "key": "has_instance_name",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "has_class_name",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af49e095f8cbc110f5fbb0d975e433e91833010023cbca279733ec5f893609d1"
+}

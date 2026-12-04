@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/u1_sequential_decode_other",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "object",
+      "kind": "value",
+      "value": "y"
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "k",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b492a700b656e8c7f8568524037a30baca51ae9ab650fca5651069a9aa2f10f"
+}

@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/NSCoding/p6_integer_as_bool_other",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c72026396ae7b6534272826ef0aa2f1f9fa1120226dc208066691b7616a5fe86"
+}

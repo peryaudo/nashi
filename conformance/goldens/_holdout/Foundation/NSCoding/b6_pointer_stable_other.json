@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/b6_pointer_stable_other",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "both_non_null",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal_pointers",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8eb42ed80d982cff6654a2a1d6fc5ceb64bd8f273078e2c2dc7b50061176b332"
+}

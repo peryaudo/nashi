@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/NSCoding/u4_minimum_length_other",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "242bc4605f82bcfa50773750465ac9518feb50ef6e2733421d5234e20044347c"
+}

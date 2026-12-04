@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/NSCoding/f2_bytes_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "user_info_keys",
+      "kind": "value",
+      "value": ["NSDebugDescription"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc47581cb9b354d3c0da0f888328d62fbc83e9de49a52629984a654326e95939"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/b5_nil_length_pointer_other",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "non_null",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first_byte",
+      "kind": "value",
+      "value": 200
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06a359bed446dee1252c93fc54adb9c49d8edef2593ad3ce9006987e0c8e04c7"
+}

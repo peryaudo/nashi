@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/n5_class_map_other",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "class_map_is_node",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "class_map_after_clear_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "065a91b9342c3d5bb0f509b7cbb9f32492d4915562e1e1be5aea3a54b4eb9b1f"
+}

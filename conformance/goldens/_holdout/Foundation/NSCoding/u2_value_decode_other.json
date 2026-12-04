@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/u2_value_decode_other",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "i",
+      "kind": "value",
+      "value": -7
+    },
+    {
+      "key": "d",
+      "kind": "value",
+      "value": -1.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4c4c4d051848fb27011b9c91d91aa4f122d0e603d3bb1690e8898e81b0c55f9"
+}

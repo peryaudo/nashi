@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/NSCoding/o8_non_coding_root_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4866,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "data_length_positive",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2194e7ce49c4c7a2ef23e86d9ad8bf6824835e5e33ffc04268c4be0ce27bc045"
+}

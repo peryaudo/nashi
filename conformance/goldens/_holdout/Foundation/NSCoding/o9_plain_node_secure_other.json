@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/NSCoding/o9_plain_node_secure_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4866,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "data_length_positive",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e87dcf718c26c48050264a255d52ff9023fc010fe7b375f0f92dd1dfebdf676a"
+}

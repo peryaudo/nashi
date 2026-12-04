@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/a2_forwritingwith_set_secure_other",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "570195dcd4b5f974fbf75964b25532002829c6d36af51784ca9624bc80291d8e"
+}

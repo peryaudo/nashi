@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSCoding/b2_empty_bytes_other",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains_e",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains_z",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "e_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "e_length",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "z_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "z_length",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0a7dcfa0d2c5f7352f0b1d64f9ca875e5ebe7c66239a010eb92cef4bf3efaea"
+}

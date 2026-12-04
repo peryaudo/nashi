@@ -12,12 +12,25 @@
       "value": true
     },
     {
+      "key": "error_after_bool",
+      "kind": "value",
+      "value": null
+    },
+    {
       "key": "integer",
       "kind": "value",
       "value": 0
+    },
+    {
+      "key": "error_after_integer",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a1ea35bf1f62339cab8dd6d193c1f027a546e5068be1720ee7df2525cd16e9a8"
+  "source_sha256": "edf05b54fa3cd3abf60a2c9b36e9d3a6a6b2d8b970a8677fb0eb696c1df28862"
 }

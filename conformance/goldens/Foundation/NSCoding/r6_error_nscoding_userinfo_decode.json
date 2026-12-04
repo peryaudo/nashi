@@ -1,0 +1,56 @@
+{
+  "probe": "Foundation/NSCoding/r6_error_nscoding_userinfo_decode",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "decoded_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "user_info_keys",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "k",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "plain_is_plain",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ced4384ac5c647d4ec7444b41a7b060683417bb264b7e9153bfe6cfed9537a66"
+}

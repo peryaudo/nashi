@@ -1,0 +1,34 @@
+{
+  "probe": "Foundation/NSCoding/s3_allowed_classes_top_other",
+  "records": [
+    {
+      "key": "inside_init",
+      "kind": "value",
+      "value": {
+        "top": {
+          "count": 1,
+          "has_nsstring": false,
+          "is_nil": false
+        }
+      }
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "651069628353cc8aac3b2ea4457cb776deb24fee151e9ebaa9e7352455f11035"
+}
