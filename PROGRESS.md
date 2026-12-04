@@ -3,20 +3,16 @@
 Current milestone: M3 (Combine)
 Completed milestones: M0, M1, M2
 Last preflight: 2026-12-03
-Last updated: 2026-12-03 (cycle 54, closed)
+Last updated: 2026-12-04 (cycle 55, closed)
 
 ## In progress
 
 - Item 34 holds: every role but `nashi-reviewer` and `nashi-adjudicator` runs on Opus 5.5
-  since `M4/roles-on-opus` merged (main `49eb1a8e`), the supervisor from cycle 55. NOT DONE: the
-  loop that is running (pid 218646) was started from the old script and launches every
-  cycle on Fable 5.2 until it is stopped between two cycles and started again
-  (`tmux new-window -d -n nashi-supervisor harness/supervisor`); the supervisor's attempt
-  at the close of cycle 54 was denied by the permission classifier, so the human or the
-  supervising session does it. `tools/usage-log` accepts a Fable supervisor through
-  cycle 55 only: from cycle 56 `make check` fails on it. The supervisor on Opus
-  does not decide alone a question of §2, a row of §3 that changes a rule, or an ADR that
-  reads a rule in a new way (item 34 (c)): `NOTES_FOR_HUMAN.md`, or `nashi-adjudicator`.
+  (main `49eb1a8e`). The supervising session restarts the loop from the new script when
+  cycle 55 writes its marker, so cycle 56 starts on Opus 5.5; `tools/usage-log` fails
+  `make check` on a Fable supervisor from cycle 56. The supervisor on Opus does not
+  decide alone a question of §2, a row of §3 that changes a rule, or an ADR that reads a
+  rule in a new way (item 34 (c)): `NOTES_FOR_HUMAN.md`, or `nashi-adjudicator`.
 - Item 34 (d), cycles 55 to 59: the record of each cycle reports sendbacks, must-fix
   findings per unit, runs per merged unit, and tokens per role and model. Base, cycles 50
   to 53: 8 sendbacks; 23 must-fix findings in 14 reviewed runs (1.64 a run); 7 merged
@@ -26,8 +22,11 @@ Last updated: 2026-12-03 (cycle 54, closed)
   spec author (Fable) 25.7M / 274.4k, reviewer (Fable) 13.9M / 285.6k, probe author
   (Opus) 31.5M / 365.2k, helper-critical (Opus) 24.5M / 195.9k, helper (Opus) 0.4M / 2.6k.
   Double the base or more in sendbacks or must-fix per unit goes to `NOTES_FOR_HUMAN.md`.
+  Cycle 55: 0 sendbacks; 6 must-fix findings in 3 reviewed runs (2.0 a run); 3 merged
+  units in 4 runs of their own (1.33), 3 reviewed runs (1.0 per merged unit).
 - `conformance/TARGET_AREAS.txt` lists `Foundation/RunLoop`, `NSNumber`, `NSError` and
-  `NSString`. An implementing unit adds its own line; its merge is judged by the queue's
+  `NSString`; `Foundation/Threading` is a merged baseline area (350 public, 79 holdout
+  probes), its implementing line is next. An implementing unit adds its own line; its merge is judged by the queue's
   full `make check`, about 50 minutes. Such a line is launched with `critical: true` when
   it reaches `Sources/Foundation/Bridge/`.
 - Before an implementing line of Foundation is launched, read which types of other areas
@@ -38,7 +37,7 @@ Last updated: 2026-12-03 (cycle 54, closed)
   room for that: one implementing line and two short runs.
 - The full check is every fourth cycle (item 32). It ran in cycle 54: failed on `fade75f4`
   for the supervisor's own edit of `harness/CYCLE.md` (ADR-0051), passed on `f5790554`.
-  The next is due in cycle 58. After an edit of `harness/CYCLE.md` run
+  The next is due in cycle 58 (none ran in cycle 55). After an edit of `harness/CYCLE.md` run
   `python3 harness/tests/test_workflow_merge.py` before the commit.
 - M4 runs beside M3 and first (item 30): the supervisor takes the lines of `## M4` top to
   bottom itself; `tools/next-work --record <id> ok|fail` works for a line of `## M4`.
@@ -52,6 +51,10 @@ Last updated: 2026-12-03 (cycle 54, closed)
   `Foundation/NSString`, `Foundation/Threading` and `Foundation/NSCoding`. It waits for
   those three on the target; its five commits (`4b004efc` to `e70cb15e`) lie in shard-0
   under five reverts (`5a1c12d5` to `7a1e8ee3`) and are restored then.
+- A redraw of a baseline area's holdout may move holdout probes to the public set: the
+  oracle run then writes the public golden and removes the holdout one (ADR-0053).
+- A Fable usage limit stops only the reviewer: the run comes back `lost` at `review`
+  and the session waits for the reset (cycle 55: about 13 hours); resume the run.
 - An agent can end with `API Error: Output blocked by content filtering policy` (cycle
   52, NSError's error texts): the run comes back `lost` and `resumeFromRunId` goes on.
 - A unit sent back for something outside its own work, or for one narrow failure of the
@@ -85,13 +88,13 @@ Last updated: 2026-12-03 (cycle 54, closed)
 
 ## Next three things
 
-1. `Foundation/Threading`: the baseline unit (`area-loop`, `baseline: true`), then its
-   implementing line; then `Foundation/NSCoding` after the check of ADR-0050 (e); then
+1. `Foundation/Threading`, the implementing line (`area-loop`; first the check of
+   ADR-0050 (e)); then `Foundation/NSCoding` after the same check; then
    `Foundation/NotificationCenter`, restored in shard-0 from its five commits by reverting
    the reverts `7a1e8ee3` to `5a1c12d5`, newest first, each with the unit's trailer.
-2. Beside them: `M4/notices-ported-algorithms` (ordinary, `NOTICE` for ADR-0052), then
-   `M4/license-check-adapted-kind`; between two Foundation lines the probes-only areas
-   `Foundation/NSStringUnrecordedPoints` and `Foundation/NSNumberUnsignedReading`.
+2. Beside them: `M4/license-check-adapted-kind` (critical task); between two Foundation
+   lines the probes-only areas `Foundation/NSStringUnrecordedPoints` and
+   `Foundation/NSNumberUnsignedReading`.
 3. One slot in three (items 22 (f) and 30): the R64 regenerations,
    `M2/quarantine-holdout-path`. A run cut off by a usage limit or an agent without an
    answer is `lost`: resume with `resumeFromRunId`.
@@ -105,19 +108,32 @@ kill the `nashi-supervisor` window.
 
 ## Tokens per role
 
-Tokens per role, cycle 54, record not final (input / cache creation / cache read / output):
-- supervisor, claude-fable-5-2: 204 / 1.37M / 12.98M / 41.0k
-- nashi-fixer-critical, claude-fable-5-2: 148 / 351.6k / 8.32M / 56.1k
-- nashi-fixer-critical, claude-opus-5-5: 86 / 212.3k / 2.39M / 13.1k
-- nashi-helper-critical, claude-opus-5-5: 398 / 1.15M / 7.32M / 65.3k
-- nashi-implementer-critical, claude-fable-5-2: 676 / 1.12M / 55.92M / 305.5k
-- nashi-implementer-critical, claude-opus-5-5: 150 / 139.7k / 7.74M / 38.1k
-- nashi-probe-author, claude-opus-5-5: 284 / 658.4k / 12.62M / 170.7k
-- nashi-reviewer, claude-fable-5-2: 236 / 893.1k / 13.07M / 152.9k
-- nashi-rule-amend, claude-fable-5-2: 68 / 193.6k / 2.23M / 25.8k
-- nashi-spec-author, claude-fable-5-2: 134 / 433.3k / 10.68M / 104.1k
+Tokens per role, cycle 55, record not final (input / cache creation / cache read / output):
+- supervisor, claude-fable-5-2: 116 / 1.23M / 7.15M / 28.2k
+- supervisor, claude-opus-5-5: 24 / 211.0k / 2.09M / 4.9k
+- nashi-fixer, claude-opus-5-5: 142 / 183.7k / 4.59M / 23.7k
+- nashi-fixer-critical, claude-opus-5-5: 76 / 76.2k / 2.33M / 14.7k
+- nashi-helper, claude-opus-5-5: 300 / 911.8k / 5.69M / 53.0k
+- nashi-helper-critical, claude-opus-5-5: 104 / 157.7k / 2.04M / 13.3k
+- nashi-implementer, claude-opus-5-5: 70 / 84.7k / 2.42M / 11.5k
+- nashi-implementer-critical, claude-opus-5-5: 200 / 243.3k / 17.33M / 63.1k
+- nashi-probe-author, claude-opus-5-5: 226 / 579.7k / 13.02M / 167.6k
+- nashi-reviewer, claude-fable-5-2: 108 / 518.0k / 4.76M / 56.1k
+- nashi-spec-author, claude-opus-5-5: 116 / 381.0k / 5.83M / 74.8k
 
 ## Recently completed
+- 2026-12-04 (cycle 55, about 20.5 hours, of which about 13 stopped at the Fable usage
+  limit): product units merged: 1; other units merged: 2; sendbacks: 0. Four workflow
+  runs, one resumed; no full check due. `Foundation/Threading` (`area-loop`, baseline):
+  first run `oracle-refused` with status 4 (the redraw moved 40 holdout probes to the
+  public set and the oracle run refused their goldens); after the oracle task a second
+  run, `lost` at the review to the usage limit, resumed, merged, main `c0dd9ae2`: 350
+  public and 79 holdout probes, 51 public fail against the toolchain's Foundation; 11
+  findings, 3 must-fix, fixed in the memo, four points left to the probe author and
+  queued in the implementing line. `M4/oracle-moved-holdout-golden` (`task-loop`,
+  critical, blocked Threading, ADR-0053): merged, main `a00a0333`, under the queue's
+  full check; 7 findings, 2 must-fix, fixed. `M4/notices-ported-algorithms`
+  (`task-loop`): merged, main `955124ba`; 6 findings, 1 must-fix, fixed.
 - 2026-12-03 (cycle 54, no stop at a usage limit, about 9.5 hours): product units
   merged: 2; other units merged: 2; sendbacks: 0. Four workflow runs and the full check.
   `Foundation/NSError` (`area-loop`, critical, restored from its sixteen commits):
@@ -168,14 +184,3 @@ Tokens per role, cycle 54, record not final (input / cache creation / cache read
   `NSCoding` and `NSSecureCoding` are Objective-C protocols). Queued:
   `Foundation/NSNumberUnsignedReading`, `M4/oracle-stage-commits-quarantine`,
   `M4/notices-ported-algorithms`.
-- 2026-12-02 (cycle 50, no stop at a usage limit, about 10.5 hours): product units
-  merged: 0; other units merged: 2 (item 33 (e)). Five workflow runs. `Combine/fuzz-7`
-  (`fuzz-loop`): 100,000 cases, zero diffs, clean, nothing to merge. `Foundation/RunLoop`
-  (`area-loop`) twice, sent back twice: first by the queue's full `make check` (a test
-  of `harness/build-daemon` expected a target build without a run loop), then by the
-  gate, because the first fix of that test accepted only two arrangements of
-  `target.py` and the unit could not commit its own (the supervisor's task description
-  was too narrow). 11 findings each run, 2 and 3 must-fix, fixed in the unit.
-  `M4/build-daemon-run-loop-test` and `M4/build-daemon-target-sets-test` (`task-loop`,
-  critical, each blocking RunLoop): merged, 6 findings each, none must-fix. The full
-  check passed on `8db6d749`. The second RunLoop run is restored in the shard.
