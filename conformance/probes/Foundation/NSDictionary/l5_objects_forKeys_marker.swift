@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// L5: objects(forKeys:notFoundMarker:) with keys ["a", "x", "a"] on {"a": 1}: the elements and the marker's identity.
+// L5: objects(forKeys:notFoundMarker:) with keys ["a", "x", "a"] on {"a": 1} and a marker of its own
+// identity (a new NSObject): the elements and whether the not-found element is the marker passed.
 import Foundation
 import ProbeKit
 
@@ -19,7 +20,7 @@ private func str(_ s: String) -> NSString { NSString(string: s) }
 
 func probe_Foundation_NSDictionary_l5_objects_forKeys_marker(_ r: Recorder) {
     let d = native([("a", num(1))])
-    let marker: AnyObject = NSNull()
+    let marker: AnyObject = NSObject()
     let result = d.objects(forKeys: [str("a"), str("x"), str("a")], notFoundMarker: marker)
     r.record("count", result.count)
     r.record("values", result.map { int($0) })
