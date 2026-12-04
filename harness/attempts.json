@@ -159,6 +159,10 @@
   "fails": 1,
   "moved": 0
  },
+ "Foundation/NSCoding": {
+  "fails": 0,
+  "moved": 0
+ },
  "Foundation/NSError": {
   "fails": 3,
   "moved": 0
@@ -476,6 +480,10 @@
   "moved": 0
  },
  "M4/foundation-value-types": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M4/license-check-adapted-kind": {
   "fails": 0,
   "moved": 0
  },
