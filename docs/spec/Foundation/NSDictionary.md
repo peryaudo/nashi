@@ -822,8 +822,9 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | `init(dictionary:)` (both) | C5 | B10 | X2 |
 | `init(dictionary:copyItems:)` | C6 | C7 | Q4 |
 | `init(dictionaryLiteral:)` | K3 | C3 | Y1 |
-| `init(contentsOf:)`, `init(contentsOfFile:)`, `init(contentsOfURL:)` (both classes) | F5 | F6 | F8 |
-| `init(contentsOf:error:)`, `init(contentsOfURL:error:)` | F1 | F7 | F1 |
+| `init(contentsOf:)`, `init(contentsOfFile:)` | F5 | F6 | F8 |
+| `init(contentsOf:error:)` | F1 | F7 | F1 |
+| `init(contentsOfURL:)` (both classes), `init(contentsOfURL:error:)` | K2 (refused) | — | — |
 | `init(coder:)` (both classes) | R1 | R3 | R2, R4 |
 | `sharedKeySet(forKeys:)`, `init(sharedKeySet:)` | C11 | C11 (empty, duplicates) | M9, X2 |
 | `count` | M1 | A4 | X1 |
@@ -844,7 +845,7 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | `description`, `description(withLocale:)`, `description(withLocale:indent:)` | T1 | T2, T4 | T3, T5, T10 |
 | `descriptionInStringsFileFormat` | T6 | T6 (empty) | T6 (numbers) |
 | `customMirror` | T8 | T8 (empty) | T7 |
-| `NSMutableDictionary` (the class, its 16 conformances) | M1 | M8 | Q4 |
+| `NSMutableDictionary` (the class, its 15 conformances) | M1 | M8 | Q4 |
 | `init(capacity:)` | C9 | C9 (0) | C9 (grows) |
 | `setObject(_:forKey:)` | M1 | Y2 | Y1, Y3, V1 |
 | `setValue(_:forKey:)` | M2 | M2 (`nil`) | M2 (`@x`) |
