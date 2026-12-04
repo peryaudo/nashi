@@ -17,8 +17,10 @@ Every statement under "Documented behavior" is an own-words summary of the cited
 is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
 make the open answers differ and the value that tells them apart. The statements under "What
 the oracle's build refused" and "Ended the process" rest on the oracle's first run of this area
-(its build diagnostics and the probes it reported as ending the process); no other statement
-rests on an observation.
+(its build diagnostics and the probes it reported as ending the process), and those under "Where
+the goldens contradict the pages" on the goldens of the public probes named there; no other
+statement rests on an observation. Where a documented statement and a golden disagree, the
+golden decides (RULEBOOK R2), and the statement says so.
 
 This is a baseline area (PROMPT_AMENDMENTS item 24, RULEBOOK R61): `Foundation` has no target in
 `Package.swift` and the area is not listed in `conformance/TARGET_AREAS.txt` (item 31), so the
@@ -282,14 +284,14 @@ the probes themselves are the probe author's stage.
   [Com]. The form with an array of classes accepts an object of any class listed or a subclass of
   one [Com]. The two `decodeTopLevelObject(of:forKey:)` behave the same and throw [Com].
   `decodePropertyList(forKey:)` decodes with the property list classes as the allowed classes
-  [Com].
+  [Com]. The goldens contradict part of this; see "Where the goldens contradict the pages".
 - D9. `requiresSecureCoding` says whether the coder checks the allowed classes and requires every
   object to adopt `NSSecureCoding`; `allowedClasses` is the set it checks against [Com].
 - D10. A decode fails when the archive is corrupt or the value missing, when the types do not
   match (an object asked for where a number is stored, an integer decoder on a floating-point
   value or the reverse), or when secure coding is violated (a class that does not adopt
   `NSSecureCoding`, or an archived class that matches none of the classes asked for)
-  [Com `decodingfailurepolicy`], [KUm `decodingfailurepolicy`].
+  [Com `decodingfailurepolicy`], [KUm `decodingfailurepolicy`]. The goldens contradict part of this; see "Where the goldens contradict the pages".
 - D11. With the policy `raiseException`, a failure raises an exception, which Swift cannot catch
   [Pol], [Com `failwitherror(_:)`]. With `setErrorAndReturn`, the failure is kept as an error,
   and decoding stops: the decode that failed and every later one answer zero or `nil` [Pol],
@@ -297,7 +299,7 @@ the probes themselves are the probe author's stage.
   only; under `setErrorAndReturn` it sets `error` once per call of a decode method, and calls
   made before the stack returns to that method change nothing [Com]. `error` is always `nil`
   under `raiseException`, and under `setErrorAndReturn` is the first error the decoding met
-  [Com].
+  [Com]. The goldens contradict part of this; see "Where the goldens contradict the pages".
 - D12. `systemVersion` is, while encoding, the current version, and while decoding, the version
   that was current when the archive was made [Com]. `version(forClassName:)` is kept for history
   and gives `NSNotFound` for a class that does not exist; keyed archives do not store class
@@ -312,7 +314,7 @@ the probes themselves are the probe author's stage.
   depend on the architecture; values are named by keys, which need to be unique only within the
   object being encoded, though a subclass's keys can collide with its superclass's [KA], [G-Ar].
   Keys starting with `$` are used by the archiver for itself; a caller's key with that prefix is
-  detected and mangled, which only costs time [G-Ar], [G-Ob].
+  detected and mangled, which only costs time [G-Ar], [G-Ob]. The goldens contradict part of this; see "Where the goldens contradict the pages".
 - D15. `init(requiringSecureCoding:)` makes an archiver that requires secure coding or not
   [KAm]. Enabling secure coding does not change the format of the archive: an archive written
   with it can be read without it [KAm]. With `requiresSecureCoding` set, encoding an object of a
@@ -379,7 +381,7 @@ the probes themselves are the probe author's stage.
   root of an archive as one of the classes given; they report an error for data that is not a
   valid keyed archive, and use the error-returning policy, under which a failed decode answers
   `nil` [KUm]. `unarchiveTopLevelObjectWithData(_:)` decodes the root without a class check and
-  throws for data that is not a valid keyed archive [KUm].
+  throws for data that is not a valid keyed archive [KUm]. The goldens contradict part of this; see "Where the goldens contradict the pages".
 - D31. The class method `setClass(_:forClassName:)` sets a mapping, for every unarchiver, from an
   archived class name to the class to build; the instance method sets one for that unarchiver,
   which wins over the class's mapping [KUm]. `class(forClassName:)` of the class gives the class's
@@ -477,12 +479,13 @@ the compiler, not of the pages, and the compiler decides what source can use (RU
 - `NSKeyedArchiver` and `NSKeyedUnarchiver` where `Sendable` is required: refused, the
   conformance of `NSCoder` to `Sendable` being unavailable. The two entries are removed and no
   probe requires the conformance; `SendableMetatype` builds for both.
-- A call of `encodeCInt(_:forKey:)` or `decodeCInt(forKey:)` on an instance: refused as
-  unavailable in Swift, naming `encodeInt32(_:forKey:)` and `decodeInt32(forKey:)` instead. The
-  unbound references `NSCoder.encodeCInt(_:forKey:)` and `NSCoder.decodeCInt(forKey:)` assigned to
-  a function type build (the goldens of their compile probes), so the entries keep their
-  declarations; no other probe calls the two methods, and the parts of P1, P3 and P5 that
-  named them are not probed.
+- A call of `encodeCInt(_:forKey:)` or `decodeCInt(forKey:)` on a receiver whose static type is
+  `NSKeyedArchiver` or `NSKeyedUnarchiver`: refused as unavailable in Swift, naming
+  `encodeInt32(_:forKey:)` and `decodeInt32(forKey:)` instead. The unbound references
+  `NSCoder.encodeCInt(_:forKey:)` and `NSCoder.decodeCInt(forKey:)` assigned to a function type
+  build (the goldens of their compile probes), so the entries keep their declarations. A call
+  through a receiver whose static type is `NSCoder` was not tried; item P12 asks for it, and P1,
+  P3 and P5 no longer name the two methods.
 
 ## Unspecified: confirm with a probe
 
@@ -565,21 +568,21 @@ the compiler, not of the pages, and the compiler decides what source can use (RU
 - P1. Round trips through an archiver from `init(requiringSecureCoding: true)` and an unarchiver
   from `init(forReadingFrom:)`, each value under its own key, read back with the decoder of its
   own type: `Bool` `true` and `false`; `Int` 0, 1, -1, `Int.max`, `Int.min`; `Int32` `Int32.max`,
-  `Int32.min`; `Int64` `Int64.max`, `Int64.min`; `encodeCInt` 123; `Float` 1.5, -0.0,
+  `Int32.min`; `Int64` `Int64.max`, `Int64.min`; `Float` 1.5, -0.0,
   `Float.greatestFiniteMagnitude`, `Float.leastNonzeroMagnitude`; `Double` 0.1, -0.0,
   `Double.greatestFiniteMagnitude`, `Double.leastNonzeroMagnitude`. The answers: every value
   exactly, or a value changed by the format.
 - P2. Non-finite values: `Double.nan`, `Double.infinity`, `-Double.infinity`, `Float.nan`,
   `Float.infinity`, each encoded with its own type and read back with the same decoder (as the
   strings of "Numbers"): kept, or turned into another value.
-- P3. Integer coercions (D25): `Int64(5)` read with `decodeInteger`, `decodeInt32`,
-  `decodeCInt` and `decodeInt64`; `Int32(-5)` read with `decodeInt64` and `decodeInteger`;
-  `encodeCInt(-7)` read with `decodeInt64`; `Int.max` read with `decodeInt64` (as text).
+- P3. Integer coercions (D25): `Int64(5)` read with `decodeInteger`, `decodeInt32` and
+  `decodeInt64`; `Int32(-5)` read with `decodeInt64` and `decodeInteger`; `Int.max` read with
+  `decodeInt64` (as text). The `decodeCInt` and `encodeCInt` cases are item P12.
 - P4. Floating coercions: `Float(0.1)` read with `decodeDouble` (the `Double` recorded, which
   shows whether it is `Double(Float(0.1))` or `0.1`); `Double(0.1)` read with `decodeFloat`
   (recorded as `Double(Float)`); `Double(1e30)` read with `decodeFloat`.
 - P5. Missing keys (D24), on an unarchiver whose archive holds only `encode(1, forKey: "x")`: the
-  seven keyed decoders with key `"absent"` (values), `decodeObject(forKey: "absent")` (`nil`),
+  six keyed value decoders other than `decodeCInt` with key `"absent"` (values), `decodeObject(forKey: "absent")` (`nil`),
   `decodeBytes(forKey: "absent", returnedLength:)` (`nil`, and the length written, which the page
   does not give: recorded after the length variable was set to 99 before the call), and
   `containsValue(forKey:)` for `"x"` and `"absent"`.
@@ -608,6 +611,14 @@ the compiler, not of the pages, and the compiler decides what source can use (RU
   value: whether keys are compared by scalars or by canonical equivalence).
 - P11. `containsValue(forKey:)` for a key encoded with `encode(nil as Any?, forKey:)`: `true` or
   `false`; `decodeObject(forKey:)` of it (`nil` by D24).
+- P12. `encodeCInt(_:forKey:)` and `decodeCInt(forKey:)` called through a receiver whose static
+  type is `NSCoder` (`let c: NSCoder = archiver`, as inside `encode(with:)` and `init(coder:)`),
+  which the oracle's build has not been asked to accept (see "What the oracle's build refused"):
+  whether the call builds (a build refusal is the answer, RULEBOOK R28), and if it does,
+  `c.encodeCInt(123, forKey: "c")` on an archiver from `init(requiringSecureCoding: true)` read
+  back by `(unarchiver as NSCoder).decodeCInt(forKey: "c")` (123), `c.encodeCInt(-7, forKey:
+  "n")` read with `decodeInt64(forKey:)` (-7 by D25), `Int64(5)` read with `decodeCInt` (5 by
+  D25), and `decodeCInt(forKey: "absent")` (0 by D24), each in a probe of its own.
 
 ### B: bytes
 
@@ -680,7 +691,9 @@ the compiler, not of the pages, and the compiler decides what source can use (RU
   read back, and the sorted keys of `$top`. May end the process.
 - U3. `encodeArray(ofObjCType: "i", count: 3, at:)` of `[1, 2, 3]` as `Int32` and
   `decodeArray(ofObjCType: "i", count: 3, at:)`: the three values; and the same with the type
-  code `d` and two `Double`s. The count passed is never larger than the array the probe
+  code `d` and two `Double`s (`[1.5, 2.5]`, read back as the two values), in a probe of its own
+  and a holdout sibling with other values, since the pair that ran first was quarantined and
+  discarded with no golden. The count passed is never larger than the array the probe
   supplies. May end the process.
 - U4. `encodeBytes(_:length:)` of `[7, 8, 9]` and `decodeBytes(withReturnedLength:)`: the bytes
   and the length; and `decodeBytes(withMinimumLength: 4)` (iOS 18.4) of the same encoding in a
@@ -694,6 +707,15 @@ the compiler, not of the pages, and the compiler decides what source can use (RU
   sequential conditional object not encoded elsewhere: `nil` or the object.
 - U6. `decodeObject()` past the last sequential value (one value encoded, two decoded): the
   second result (`nil` or not) and `error` (`nil`, or domain and code). May end the process.
+- U7. `decodeTopLevelObject()` (the sequential form, which throws): on an archiver from
+  `init(requiringSecureCoding: false)`, `encode("x" as NSString as Any?)` (sequential), read by an
+  unarchiver from the deprecated `init(forReadingWith:)` (secure coding off, S6) with
+  `setErrorAndReturn` set before the first decode: the first `decodeTopLevelObject()` (the string
+  `"x"`, or `nil`, or a throw with domain and code); a second `decodeTopLevelObject()` past the
+  last value (`nil` without a throw, or a throw with domain and code) and `error` afterwards; and
+  the first call on an unarchiver from `init(forReadingFrom:)` with secure coding left on (the
+  string, or a throw: whether the keyless form is allowed under secure coding, S5). Each case in a
+  probe of its own. May end the process.
 
 ### R: round trips of the classes of the earlier areas
 
@@ -831,7 +853,11 @@ Each through `archivedData(withRootObject:requiringSecureCoding: true)` and
   `error` of the unarchiver afterwards (`nil`, or the same domain and code); the same of a key
   holding a `Node` (a probe class, not a property-list type), with the number of times its
   `init(coder:)` ran; and
-  `decodeTopLevelObject(forKey:)` (deprecated in 27.3) of a key holding a string: the string.
+  `decodeTopLevelObject(forKey:)` (deprecated in 27.3) of a key holding a string: the string;
+  the same of a key that is not in the archive (`nil` without a throw by D24, or a throw with
+  domain and code) and of a key holding a `Node` (a probe class) under the secure coding of
+  `init(forReadingFrom:)` (the node, `nil`, or a throw with domain and code), each in a probe of
+  its own.
 - F8. `decodingFailurePolicy` of an unarchiver from `init(forReadingFrom:)` (`setErrorAndReturn`
   by D27), from `init(forReadingWith:)` and from `NSKeyedUnarchiver()` (each by case name); set to
   `raiseException` on the first and read back.
@@ -927,6 +953,14 @@ its own the name of each overridden method called and the type code it receives 
   `decodingFailurePolicy` (by case name), `requiresSecureCoding`, `allowedClasses` (`nil` or not),
   `error` (`nil` or not). May end the process (the base class may raise for what a subclass does
   not override); each property in its own probe.
+- X8. `version(forClassName:)` (D12): on an archiver from `init(requiringSecureCoding: false)`
+  after one keyed encode, on an unarchiver from `init(forReadingFrom:)` of an archive holding a
+  root `NSString`, and on a `RecordingCoder` that does not override the method (the base-class
+  default, which D5 says a subclass without keys must override; may end the process), each in a
+  probe of its own: the answer for `"NSString"` (an integer, 0, or `NSNotFound`, recorded as the
+  number and as whether it equals `NSNotFound`) and for `"probe.NoSuchClass"` (`NSNotFound` by
+  D12, or another integer). Keyed archives keep no class versions (D12), so the answers of the
+  keyed coders tell whether they return a fixed value, the class's version, or `NSNotFound`.
 
 ### G: what every class inherits from NSObject
 
@@ -950,7 +984,8 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | `decodingFailurePolicy` (both), the enumeration, its cases, `init(rawValue:)`, `rawValue` | F8 | C3 | P7, A1 |
 | `requiresSecureCoding` (all three) | S6 | A2 | A9, S4 |
 | `allowedClasses` | S3 | A1 | S2 |
-| keyed `encode(_:forKey:)` (seven), `encodeCInt`, the keyed integer and floating decoders | P1 | P2, P3, P4, P8 | P6, P7, P9 |
+| keyed `encode(_:forKey:)` (seven), the keyed integer and floating decoders | P1 | P2, P3, P4, P8 | P6, P7, P9 |
+| `encodeCInt(_:forKey:)`, `decodeCInt(forKey:)` | P12 | P12 (absent key) | P12 (as `decodeInt64`, from `Int64`) |
 | `decodeBool(forKey:)` | P1 | P5 | P6 |
 | keyed `encode(_:forKey:)` with an object, `decodeObject(forKey:)` | A4 | P11, P10 | O1, S5 |
 | `encodeConditionalObject(_:forKey:)` (both) | O4 | O4 (a) | O4 (c), X3 |
@@ -962,11 +997,13 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | `encodeArray`, `decodeArray` | U3 | U3 | X5 |
 | `encodeBytes(_:length:)`, `decodeBytes(withReturnedLength:)` | U4 | U4 | X6 |
 | `decodeObject(of:forKey:)` (both), `decodeTopLevelObject(of:forKey:)` (both) | S2 | S1, F7 | S4, N7 |
-| `decodeTopLevelObject()`, `decodeTopLevelObject(forKey:)` | F7 | U6 | F5 |
+| `decodeTopLevelObject()` | U7 | U7 (past the last value) | U7 (secure coding on) |
+| `decodeTopLevelObject(forKey:)` | F7 (a string) | F7 (missing key) | F7 (a probe class, secure coding on) |
 | `decodePropertyList(forKey:)` | S7 | S7 (object) | S3 |
 | `decodeArrayOfObjects` (both), `decodeDictionary` (both) | S9 | S9 (wrong class) | R12 |
 | `failWithError(_:)`, `error` | F4 | F5, F9 | F6, F10 |
-| `systemVersion`, `version(forClassName:)` | A1, A10 | X7 | A2 |
+| `systemVersion` | A1, A10 | X7 | A2 |
+| `version(forClassName:)` | X8 (unarchiver) | X8 (no such class) | X8 (archiver, the base class) |
 | the five error constants | C1 | C1 (ranges) | F1 |
 | `NSExceptionName` constants, `NSKeyedArchiveRootObjectKey` | C2 | A8 | A8 |
 | `NSKeyedArchiver` (the class, its 7 conformances), `init(requiringSecureCoding:)` | A1 | G1 | A9 |
@@ -1030,6 +1067,37 @@ place of the one that ended.
   `encodeConditionalObject(_:forKey:)` itself and is not `NSKeyedArchiver` (which implements it,
   O4). Bounded by `x3_keyed_unkeyed_conditional` (`encodeConditionalObject(_:)` without a key
   on the same subclass), `x2_object_forwarders` and the O4 probes.
+
+## Where the goldens contradict the pages
+
+Each statement below is what the oracle recorded in the public probe named, where it differs from
+a documented statement above (RULEBOOK R2, R63). The items that still give the documented answer
+as the expected one (S1, S2, F3, F5, F7, P10, R3, R11) are answered here.
+
+- D11, F5: `error` is not the first error met. Two `failWithError(_:)` calls in one
+  `init(coder:)` (codes 42 and 43) leave `error` with code 43, the second, and a later
+  `decodeInteger(forKey:)` of a key holding 5 answers 0 (`f5_fail_twice`).
+- D30, F3: `unarchiveTopLevelObjectWithData(_:)` does not throw for data that is not an archive:
+  for the empty input and for the ASCII bytes `"hello"` it returns `nil` without a throw
+  (`f3_empty`, `f3_ascii`).
+- D8, D10, S1, S2, F7, R3, R11: an archived object of a property-list class that matches none of
+  the classes asked for is not a decode failure that sets `error`. `decodeObject(of:
+  NSString.self, forKey:)` of a key holding an `NSNumber` answers `nil` with no error, and the
+  enclosing `unarchivedObject(ofClass:from:)` neither throws nor returns `nil`
+  (`s1_wrong_class_in_init`); `decodeTopLevelObject(of: NSString.self, forKey:)` of the same
+  answers `nil` without a throw or an error (`f7_top_level_wrong_class`);
+  `unarchivedObject(ofClass: NSNumber.self, from:)` of an `NSString` root returns `nil` without
+  a throw (`r3_string_as_number`). With the class forms, an `NSData` comes back from
+  `decodeObject(of: [NSString.self, NSNumber.self], forKey:)` (`s2_classes_data`) and from
+  `decodeTopLevelObject(of: [NSString.self], forKey:)` (`f7_top_level_classes`), and an array
+  of `NSNumber`s decodes with `unarchivedObject(ofClass: NSArray.self, from:)` alone
+  (`r11_array_without_number`). For a class of the probe's own that is not asked for, the
+  documented failure happens: code 4864 of `NSCocoaErrorDomain`, with no `init(coder:)` of the
+  class run (`s1_probe_class_in_init`, `s2_classes_probe_class`, `f7_top_level_probe_class`).
+- D14, P10: a caller's key starting with `$` is mangled in the archive (`"$x"` is stored as
+  `"$$x"`, `"$"` as `"$$"`, `"$version"` as `"$$version"`, `p10_dollar_keys_top`), but reading it
+  back with the same key does not find it: `decodeInteger(forKey:)` answers 0 and
+  `containsValue(forKey:)` `false` for each of the three (`p10_unusual_keys`).
 
 ## Not probed
 
