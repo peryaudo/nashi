@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/b5_round_trip",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63227cb94e253ba8f9775a6ee3699bf3ae5263fbbdd45d7a719f6816478f6ab3"
+}

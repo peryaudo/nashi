@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSDictionary_description_withLocale_indent_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00a43adf7e0374265f02340c48174a1bd5abff642c78ed8eeb5d1c50675cc4fb"
+}

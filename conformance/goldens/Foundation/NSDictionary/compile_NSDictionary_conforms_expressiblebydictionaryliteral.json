@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSDictionary_conforms_expressiblebydictionaryliteral",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "826293964b1b584ba85299615a668e3f6cac5b549757aea1ad5e616ab2cdfb15"
+}

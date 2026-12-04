@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t2_value_digit",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n    k = 1;\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f133352ac0c268cfa4fde5a3a304e8081d2af3a70de0cd6bf09a112d0dedd7f5"
+}

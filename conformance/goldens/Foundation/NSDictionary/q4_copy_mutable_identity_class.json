@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/q4_copy_mutable_identity_class",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56cde041f0c319e85d6a6885cc92a54238beb794bee4cce803ee277b86308a67"
+}

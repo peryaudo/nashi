@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/r1_round_trip",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3066b243b43c96c8dafb9238635f7320b009b0bb2a606f883fcf3de074b375d6"
+}

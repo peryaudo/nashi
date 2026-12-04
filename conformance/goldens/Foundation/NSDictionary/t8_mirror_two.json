@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSDictionary/t8_mirror_two",
+  "records": [
+    {
+      "key": "children",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "dictionary"
+    },
+    {
+      "key": "labels_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a67e0ce83796712cfff21dcde565eecdf8f72ec8a863e4195392060bf293b6c"
+}

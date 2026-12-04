@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/f9_filled_fileType_other",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": "NSFileTypeDirectory"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b01403e4bc2b8254fb62507a1d55ff787bb0fffa78ff603cd05c1da18640c876"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/l7_any_subscript_struct",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22f2cabfaa4e5582f56bdeadadca3d3188f2e7722e3c0ef08dfcc4bca2fe9c9e"
+}

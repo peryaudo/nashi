@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/f10_size_negative_other",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": 18446744073709551611
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfdae556d8787ba61c8d73450cf3be66de86c25b75013b17ffd74f48f2d64905"
+}

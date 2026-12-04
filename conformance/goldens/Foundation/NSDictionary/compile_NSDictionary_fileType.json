@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSDictionary_fileType",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49e76bf7c5aaf72266cff2b74ea99b5cb2d78abaf8cbf1ea4bf7cdf2632a9a73"
+}

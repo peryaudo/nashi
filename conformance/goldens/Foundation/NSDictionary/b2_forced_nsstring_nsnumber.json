@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/b2_forced_nsstring_nsnumber",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8aa03223c7438889eea7ae4f141da393fc437633b304b6778571a72d734c070b"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSDictionary/b1_bridge_to_nsdictionary",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "value_is_number",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "keys_are_strings",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9244dc0d286937939cbe719616f65f73391b8961893e0a49ae85183918fd1e5e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t6_strings_empty",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10a2f8b96fb5dd928b6b09227d4e3d0847083108a9295d38d677f9c3b581a94b"
+}

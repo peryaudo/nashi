@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/f9_filled_fileExtensionHidden",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d95a1bb7e472f37f57b8a9de593554b12d01033f927f42f307810e420b9b210"
+}

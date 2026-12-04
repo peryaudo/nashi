@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSMutableDictionary_conforms_nsmutablecopying",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fc28a9801743cfff51efe4e0ff8af1c32a11d4eabb4e6db285b9e5ab59a7c25"
+}

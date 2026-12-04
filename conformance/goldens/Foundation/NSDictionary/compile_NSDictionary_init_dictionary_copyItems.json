@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSDictionary_init_dictionary_copyItems",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "097f73a0766fec615af72024aa8a4322fbb103cdcb1c24311cdfd346bd01f8fc"
+}

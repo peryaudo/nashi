@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSSortOptions_conforms_optionset_other",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4c36c40daa29f88ec94afac06e3020447e9d91af2af74869824b2188c887927"
+}

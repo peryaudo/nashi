@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/l1_swift_int",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "int"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99a4567552acc03fe1634d42943f3874e1c50ce2f2d405d209598b84ed13f246"
+}

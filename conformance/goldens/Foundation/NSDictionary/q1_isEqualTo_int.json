@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/q1_isEqualTo_int",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2bea54f4fae7baa20dd05da09c72ab51e93470698a5f4b3318a6407c94cdbd9"
+}

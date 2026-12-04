@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/a1_objectenumerator_agrees_allvalues",
+  "records": [
+    {
+      "key": "agree",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce7a3d33ef8c55f66d7c9c43248a56f39578ed73a9b5ad4e320998089a0fba23"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t9_mixed_keys",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n    a = 1;\n    1 = 2;\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6abbc0b068e7365be7c01beb8b427f596caf593cc5c76fc8eed22f4445b90512"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/q1_empty_with_empty",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "350df17e6f3d1dceb7d8e2cffc83b98f91fc5f169b0ef20f8855ee51f09d357a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/m6_removeAll_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "275a226c01e15b3eca82133014b8d85bb1f8d8db4af11208d6e3cd68043e3ae2"
+}

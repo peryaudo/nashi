@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/l2_native_string",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "865baa1543f0af84beee1657c1d08e2ad7449cd7a10fe312d4ec700ff7cc8c74"
+}

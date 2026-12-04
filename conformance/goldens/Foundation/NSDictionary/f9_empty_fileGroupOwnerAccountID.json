@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/f9_empty_fileGroupOwnerAccountID",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15f4988a44cb31bad9759644e9ea30467888c21c51de4907e0b321778988e03e"
+}

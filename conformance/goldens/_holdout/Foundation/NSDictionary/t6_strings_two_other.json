@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t6_strings_two_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "\"m\" = \"one\";\n\"l\" = \"two\";\n\"n\" = \"three\";\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2f0de968617c19343308f2dd37fdb94411d3ee7cd5bbcd6bbadbdc2fa9413d3"
+}

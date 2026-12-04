@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/m7_subscript_set_nsnull",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "is_null",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9af43e0a63f7747f1b3e25889769d6fb4a15e34d831ddde2750fa20f875d564d"
+}

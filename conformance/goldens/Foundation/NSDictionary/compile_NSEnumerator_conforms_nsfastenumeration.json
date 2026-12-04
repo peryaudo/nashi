@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSEnumerator_conforms_nsfastenumeration",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fa678ad940d5dde64c10b96724357e2adc0cc7ffadccb4eeeb56c6e1304935e"
+}

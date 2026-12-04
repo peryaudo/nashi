@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t4_indent_negative",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "                                                                                                                                                                                                                                                                                                                                                                                                                {\n                                                                                                                                                                                                                                                                                                                                                                                                                    a =                                                                                                                                                                                                                                                                                                                                                                                                                 {\n                                                                                                                                                                                                                                                                                                                                                                                                                    b = 1;\n                                                                                                                                                                                                                                                                                                                                                                                                                };\n                                                                                                                                                                                                                                                                                                                                                                                                                }"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d257a3888cbc583fae67061654fd34243bcba1c71209fabf2752c03ea55ac8d8"
+}

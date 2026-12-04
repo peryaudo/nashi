@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/b2_cast_string_any",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8cd54f3fbc39d718a845548803b38e8e6d92f87c1a9ce5390a7f121f22de142"
+}

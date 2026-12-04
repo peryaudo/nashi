@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/o1_enumeration_raw",
+  "records": [
+    {
+      "key": "concurrent",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b822d74e36a29e3dcfeadb510fef3a23003d03dff0f67c271778bfca4605280"
+}

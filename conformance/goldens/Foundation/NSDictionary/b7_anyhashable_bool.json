@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/b7_anyhashable_bool",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e11cd5f04d88d9bbba65f9e91eea5418e2b51f570bf36c6877e57fa91a51f33"
+}

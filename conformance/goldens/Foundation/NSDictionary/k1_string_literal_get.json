@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/k1_string_literal_get",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a325f538f68f5bd98e82c9d14bf5fb8a4aa71aa6ec773fa147b06f0c71ab33a"
+}

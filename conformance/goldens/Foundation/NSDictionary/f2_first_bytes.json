@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/f2_first_bytes",
+  "records": [
+    {
+      "key": "prefix",
+      "kind": "value",
+      "value": "<?xml ve"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0d39b83db3a61b61f30024c254a5d1250e32799912cbf35fe39f6384b137510"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/f9_empty_fileSize",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7ff9c721faf7aae99396a946dd5f315f6ba59bc0eb6fb110c44fdceb03611ca"
+}

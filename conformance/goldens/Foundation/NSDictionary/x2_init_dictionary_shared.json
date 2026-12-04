@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/x2_init_dictionary_shared",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7af4d82f7287b322a6d03f8f728340d696cbcbc2314c08bea1f1453a458b8be5"
+}

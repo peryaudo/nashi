@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/a2_string_keys_order",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["g", "c", "h", "d", "e", "a", "f", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4475c9cc062b717a29909ef5f04505cefb5d7a6d2fdb553a5c4a34e235dee38c"
+}

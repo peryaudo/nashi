@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/a1_fastiterator_agrees_allkeys",
+  "records": [
+    {
+      "key": "agree",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb25dd417a888eaffbe6c12add39a0ff7e350b3652554f04dc07ce43d3e7b98e"
+}

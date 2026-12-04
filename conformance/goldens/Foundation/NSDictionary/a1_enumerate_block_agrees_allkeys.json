@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/a1_enumerate_block_agrees_allkeys",
+  "records": [
+    {
+      "key": "agree",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9102fb798d0a4dccf7b925ffc82fbc11472de22a9bcaba5e0ccad68209de77ca"
+}

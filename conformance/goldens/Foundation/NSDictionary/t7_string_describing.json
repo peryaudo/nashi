@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t7_string_describing",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41c347c640ebe48620c9a76fd177e6193140c672e89dc841676b210f207c1187"
+}

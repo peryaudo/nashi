@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/k1_get_nscopying_key_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 42
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "564939ddb4a4ed712099aa6da5326d38c611003f9df9488b2761d1c00e41e0bf"
+}

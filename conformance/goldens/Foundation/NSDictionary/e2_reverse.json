@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/e2_reverse",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "is_reverse",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba02dfe206899f2442df1d13f8ad9ce0f95fe6e881351f6250ec81f86d79a062"
+}

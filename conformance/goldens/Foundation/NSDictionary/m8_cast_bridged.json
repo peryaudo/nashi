@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/m8_cast_bridged",
+  "records": [
+    {
+      "key": "cast_succeeds",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2216d128e3cb5aefc384673d4e9f1e057c847688520f1912dc15937d45b0b662"
+}

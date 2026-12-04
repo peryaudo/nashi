@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t8_mirror_empty",
+  "records": [
+    {
+      "key": "children",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c9070cdecfb107151281abf90e12769c8b3c91401ed67f5e30a454e848eb34b"
+}

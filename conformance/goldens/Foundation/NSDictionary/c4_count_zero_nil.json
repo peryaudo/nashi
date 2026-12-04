@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/c4_count_zero_nil",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc3fc08ba3aa930d5b927ce24b37c82d67a98d09bbd89378bd2806d821ad44ae"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t10_bridged_description",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n    a = 1;\n    b = 2;\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62495c59d9b03ceac2669b4bed9d74c19604ebf79fe482abd4921ced65820d00"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/b9_hash",
+  "records": [
+    {
+      "key": "same_hash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c001e1b923d7f2a04121391df06d4ec1a4334048fbe5ad52bd4ceb11eb6a7006"
+}

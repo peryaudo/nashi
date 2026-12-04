@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/k4_for_in_keyenumerator",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8651488168cfa8e81bd69a97252cf399c33db9fb2b7fba6eae0d1cabe65d7167"
+}

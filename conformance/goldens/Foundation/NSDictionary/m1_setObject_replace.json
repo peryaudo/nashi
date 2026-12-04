@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSDictionary/m1_setObject_replace",
+  "records": [
+    {
+      "key": "count_first",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count_second",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d00d8b2f90f61c9cfca47e7e2adcde570a552050aee1b9c298b4cb11a36e0df"
+}

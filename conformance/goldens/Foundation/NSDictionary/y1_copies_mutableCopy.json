@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSDictionary/y1_copies_mutableCopy",
+  "records": [
+    {
+      "key": "copies",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "identical_to_source_key",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical_to_key",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "789ce3df9a4ed81acd18b25636ad4b3abe0b651216e9b4c100dff619b24ac319"
+}

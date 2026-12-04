@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/b2_cast_string_string",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f27d102e31daf8a60a32fa84cb6ab5e9d6c3bd2361a867c3daed8d79f071a572"
+}

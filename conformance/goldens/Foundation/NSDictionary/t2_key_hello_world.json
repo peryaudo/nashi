@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t2_key_hello_world",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n    \"hello world\" = 1;\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22d0991eb0a40283ed53926336412b8b5a5a67e5fc6187b9fb5dfeec66a9899b"
+}

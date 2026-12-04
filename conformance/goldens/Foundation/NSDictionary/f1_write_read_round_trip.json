@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSDictionary/f1_write_read_round_trip",
+  "records": [
+    {
+      "key": "write_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bool_as_bool",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bool_int",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dce530dc17c1b2d22be4a8819d9122c0d52eb22378958678a3fafc5c9c33b9ff"
+}

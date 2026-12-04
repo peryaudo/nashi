@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/b2_cast_string_int",
+  "records": [
+    {
+      "key": "succeeds",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": ["a=1", "b=2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0eff276acb88bb5815601ef47c663c6885f98b3cc7500d29cdd67bc5a7ec607"
+}

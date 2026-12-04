@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/a3_mutable_order",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["d", "b", "e", "c", "a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "139634d80ef10ebc065eee3046968194671bb4c4fdc48f41bbe5d4965c8c3062"
+}

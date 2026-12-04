@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/l6_allKeys_for_double",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ba73b4f5919297cc75f2f89a281fce04a94652a56b4f7212816dc03d019e685"
+}

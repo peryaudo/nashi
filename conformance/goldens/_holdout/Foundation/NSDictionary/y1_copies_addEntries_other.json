@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSDictionary/y1_copies_addEntries_other",
+  "records": [
+    {
+      "key": "copies",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "identical_to_source_key",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identical_to_key",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd836dc8a63c740d9d912b1575a3fca833dec7ac2689142ea9f7ff1c4e6a25ca"
+}

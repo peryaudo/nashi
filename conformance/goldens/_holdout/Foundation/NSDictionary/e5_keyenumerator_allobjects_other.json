@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSDictionary/e5_keyenumerator_allobjects_other",
+  "records": [
+    {
+      "key": "first_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rest",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "then_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rest_again",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "052a1d6aab0b5cd3d7db26b1006be93b98ce1d34e93df7696430a39e11aa07b7"
+}

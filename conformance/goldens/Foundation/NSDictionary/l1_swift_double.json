@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/l1_swift_double",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "int"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a47f61036fcab90f5fe7fc1c87fa8ad4e5aaf0a59ff34043eb4fdaa3d1cc64d"
+}

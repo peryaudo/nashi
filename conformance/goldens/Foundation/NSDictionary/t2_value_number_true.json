@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t2_value_number_true",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n    k = 1;\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "217e6cf338ba0693b9adf1f1544f580e4922bc035179ecc6e9513270952fcb58"
+}

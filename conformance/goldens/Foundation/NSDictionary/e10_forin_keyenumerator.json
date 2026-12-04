@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/e10_forin_keyenumerator",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cefca9a04a8ef9763be43ca0fb16c212fab8b629b90ad5799c361b4800db215e"
+}

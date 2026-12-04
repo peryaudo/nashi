@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/a1_forin_agrees_allkeys",
+  "records": [
+    {
+      "key": "agree",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21113c166c2cb94c289e47987238d9556f7d26de9b2b0aa0cddadad594f7378d"
+}

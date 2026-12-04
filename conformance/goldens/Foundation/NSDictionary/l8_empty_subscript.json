@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/l8_empty_subscript",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ee0b4acd9dc43578f982529f814ceff6db46bb24cdc990f11216d1336f587c6"
+}

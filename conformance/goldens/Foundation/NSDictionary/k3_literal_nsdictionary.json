@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/k3_literal_nsdictionary",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ef226ddd22b9911024a7b819dfaf8879d2298934f754539677886d59c6a57dc"
+}

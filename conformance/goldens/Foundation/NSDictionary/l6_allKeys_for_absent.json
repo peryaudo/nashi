@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/l6_allKeys_for_absent",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54fa5a6b08e7cfc21a011edc4037947017880044daadf66caee19efa087a7c3e"
+}

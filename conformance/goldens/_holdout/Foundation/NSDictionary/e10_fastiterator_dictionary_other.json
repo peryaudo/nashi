@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/e10_fastiterator_dictionary_other",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": ["m", "n"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5dd268b60cb59d4151f8dd1ae1bc4562c6d83ef44422ea44f293588ce2600377"
+}

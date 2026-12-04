@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/m5_removeObject_absent",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53babbc42b5d7473864aef94cacd908a71883153ab00167f84759c6eb9a0e17d"
+}

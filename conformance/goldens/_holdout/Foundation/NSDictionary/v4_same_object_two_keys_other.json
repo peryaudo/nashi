@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/v4_same_object_two_keys_other",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "same_as_each_other",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c3bc535645e5dce6f9d99b4923ef85748f92c19bee5003d3389dbb7414d6fbe"
+}

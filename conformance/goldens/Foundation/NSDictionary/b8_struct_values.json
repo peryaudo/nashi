@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSDictionary/b8_struct_values",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "by_key",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "from_all_values",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f93e2a16184c71cecfb6883d13c581d5609f97c34bf48b107f0418af50ba777"
+}

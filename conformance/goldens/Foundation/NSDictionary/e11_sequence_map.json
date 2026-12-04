@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/e11_sequence_map",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae86bb4adb3a492f410b7684bb7efbe78547c7678725f1371165dc68e73e5f6f"
+}

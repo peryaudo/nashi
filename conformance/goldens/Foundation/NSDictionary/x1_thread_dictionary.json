@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSDictionary/x1_thread_dictionary",
+  "records": [
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "gone",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2da6ba70a3e0e8f3e43521a0e4af01cafd5cfa540feee66da572ad0717c446e5"
+}

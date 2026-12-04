@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/f9_filled_fileHFSTypeCode",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": 1094861636
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5acdd387931ba9c38cdd329e47c524ceb4c5be509aebcaad252ef89c28663074"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/t2_value_e_acute",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n    k = \"\\U00e9\";\n}"
+    },
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [123, 10, 32, 32, 32, 32, 107, 32, 61, 32, 34, 92, 85, 48, 48, 101, 57, 34, 59, 10, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47cde9f18ce2f99aee12b331fe36203f8f9b4ebbf8536547e6d0b3b0a8f469ef"
+}

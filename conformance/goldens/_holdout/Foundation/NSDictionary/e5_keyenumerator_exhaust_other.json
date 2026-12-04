@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSDictionary/e5_keyenumerator_exhaust_other",
+  "records": [
+    {
+      "key": "objects",
+      "kind": "value",
+      "value": ["p", "q", "r", "s"]
+    },
+    {
+      "key": "again_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "third_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbaa4b8e5315f199aade168f92402f4635ddad69ffdac456af43ef2275c92c2b"
+}

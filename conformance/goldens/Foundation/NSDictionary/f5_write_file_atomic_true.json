@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/f5_write_file_atomic_true",
+  "records": [
+    {
+      "key": "written",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e776faaf9141a8febaa0e803e32e431e4d8f27ec4d6a704611df28ba99dfb970"
+}

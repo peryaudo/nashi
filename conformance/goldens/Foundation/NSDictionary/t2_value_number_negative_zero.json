@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t2_value_number_negative_zero",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n    k = \"-0\";\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f11563544b35b8f0ef1232a78cc169c75935cba23168feb67fa84fa93293d1b6"
+}

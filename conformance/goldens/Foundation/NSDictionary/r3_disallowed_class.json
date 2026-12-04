@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSDictionary/r3_disallowed_class",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2cbe8f3abe99193d89bb66c3f0b5207d9bf2761c575a319a2684e224a38a441"
+}

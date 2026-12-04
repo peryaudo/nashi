@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/b3_bool_as_int",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ab220f0c7b7f5d6e4cd3bf40c891b7a37a0c30cd6d8d5b39b84e0c21cf880b7"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSDictionary/e6_objectenumerator_allobjects",
+  "records": [
+    {
+      "key": "first_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rest",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "then_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rest_again",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "298fffd0a48a514d6e3744686b19628ea269f7ac57b704bd642ac5c86d0d3ebc"
+}

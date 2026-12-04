@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/k6_deprecated_init_contentsOfFile",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2363e0ab6f12d3a5f1637c78d56fb2b22a5409bce5a31887beb99777287f2317"
+}

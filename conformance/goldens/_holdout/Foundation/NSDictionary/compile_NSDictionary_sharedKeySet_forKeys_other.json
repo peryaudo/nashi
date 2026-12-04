@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSDictionary_sharedKeySet_forKeys_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2732f130fe09c9990b0dafbbd0d6b0bf5c185c52d985ddadcd2172e0ff56eba9"
+}

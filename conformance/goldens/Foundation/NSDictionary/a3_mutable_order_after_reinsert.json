@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/a3_mutable_order_after_reinsert",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["d", "b", "e", "c", "a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02bf855ebb1855757fa05adc49d76976efffd42bea1aae9b675eb2809b402774"
+}

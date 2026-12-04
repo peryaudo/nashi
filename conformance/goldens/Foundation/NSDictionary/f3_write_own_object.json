@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/NSDictionary/f3_write_own_object",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3851,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "file_exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abcaa5591f27cf4846f4810476cc7c69d720e596117bafce1ddc913fb656041f"
+}

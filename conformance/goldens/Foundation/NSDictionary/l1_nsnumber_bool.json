@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/l1_nsnumber_bool",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "int"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "503745898a23f08249364d8e87a344c7715c130fec7bd7202ed531267100f546"
+}

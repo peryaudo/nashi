@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSSortOptions_conforms_rawrepresentable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16458d23efdd476799146c30377b36a413730ea8358ff6fbf5d3d11688a42370"
+}

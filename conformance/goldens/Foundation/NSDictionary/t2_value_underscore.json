@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/t2_value_underscore",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{\n    k = \"a_b\";\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "154a62afb8cdb0b940971b3e11049bc47158535f5c3ada08bea52fd5a60453bb"
+}

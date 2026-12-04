@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/e9_underestimated_empty",
+  "records": [
+    {
+      "key": "underestimated",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d18376f62640e566c0f47c502e52b99dc4c6c37398ec041dbd1e94e603ec8ab6"
+}

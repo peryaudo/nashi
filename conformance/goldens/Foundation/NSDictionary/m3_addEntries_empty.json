@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/m3_addEntries_empty",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97da430688f691bb97b6a648f137c82928c48f643cb475ca7dc67063afc6bb8a"
+}

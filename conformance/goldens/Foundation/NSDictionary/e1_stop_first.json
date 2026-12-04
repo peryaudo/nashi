@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/e1_stop_first",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9bcd4ec5955a88efc21371dfbdc4dbd7fc0c95ea07496cbd58c36138c686ac9"
+}

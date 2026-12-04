@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/q1_isEqualTo_string",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c99236f300ed9667a6074c9b3bd10516642230c64b3dd7ce1fd614ed7420bb4f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/m7_subscript_set_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 77
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e423930e9840a143a99dc36612341d5a58e984bfd9de717637deacb4ab67b8ac"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSDictionary_objects_forKeys_notFoundMarker_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68806713a8f27c81e9b1ee8f66cef312adaa0f37a344d1da6e05afb5edf0cb21"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/v3_optional_none_setObject",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "is_null",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d7297c56ce70a5a4409277d1532ded466dc614d1beb029a46b5d8052dfbf28e"
+}

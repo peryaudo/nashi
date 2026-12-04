@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSDictionary_init_contentsOf_error",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9498d55e8ddada1254a4ec12d505ed848e1d1cc8a791d61c6f5ec5e4e14d6ce"
+}

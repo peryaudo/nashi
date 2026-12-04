@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSFastEnumerationIterator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a64d8585b7d0d2f99582b0b128ac00c8e39f8e03c624c43fdbb46d54f47c8941"
+}

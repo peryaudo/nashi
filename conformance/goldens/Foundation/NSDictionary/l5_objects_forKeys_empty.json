@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/l5_objects_forKeys_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6dd426c82a962392c4a9b27d4d32fd9438c3b43574f8a493b1eefe818a9e2529"
+}

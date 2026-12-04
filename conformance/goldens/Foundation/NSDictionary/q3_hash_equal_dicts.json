@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/q3_hash_equal_dicts",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same_hash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc3aa76a8bef4e9141ec2d63eba0a0a018cde29cbc83befb9dd09bf4f1cf0562"
+}

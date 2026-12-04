@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/y1_copies_init_object_forKey",
+  "records": [
+    {
+      "key": "copies",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f92bfaa93746df3dafd5ceb13dbcb5ea6f9673af846bed71fc7c934417d525cb"
+}

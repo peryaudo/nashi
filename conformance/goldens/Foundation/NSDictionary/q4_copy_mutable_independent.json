@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/q4_copy_mutable_independent",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7dab758aac46594ee0078c8ee9bebc40b413c809fbe71446341a692a6ad2b887"
+}

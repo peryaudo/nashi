@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSDictionary/r4_unarchivedDictionary",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "349f61a4353d18f1946b92138dad69398ce43a75b158a7aa5ace17080e5fe23f"
+}

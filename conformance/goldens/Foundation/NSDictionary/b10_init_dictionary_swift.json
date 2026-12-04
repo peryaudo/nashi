@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/b10_init_dictionary_swift",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1b6b321d30d5d9172acded526f0964cd3a7fcfbf1c7afc78559bd98c44b10ec"
+}

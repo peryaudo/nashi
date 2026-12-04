@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/b7_anyhashable_double_other",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db92f4e5f128225cc06ecd3e4cf854d19615c9a6ccd8933fe1d2eb5cf5c96634"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/v3_bridged_optional_values",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "is_null",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "251e1c09025eeb1d00c1c3a7fc4b8d7be0bdc7a6489023bcc600c4c50d4e72b3"
+}

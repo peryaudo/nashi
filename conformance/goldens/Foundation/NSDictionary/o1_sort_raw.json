@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/o1_sort_raw",
+  "records": [
+    {
+      "key": "concurrent",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "stable",
+      "kind": "value",
+      "value": 16
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e323be4128998bb154fcdebe9d49bcccc8b395824355106453b66a5449cd2e7e"
+}

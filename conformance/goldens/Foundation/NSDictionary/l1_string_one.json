@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/l1_string_one",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d366e104b6ba252f60ed36fd04fc468b6bb1565894a279bbf56b79e469d76c03"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSDictionary/q2_isEqual_mutable_same_other",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reverse_isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f16c033879de965bf90badce6c52d8dd91535066b7b62ecf9db73e7080348e8d"
+}

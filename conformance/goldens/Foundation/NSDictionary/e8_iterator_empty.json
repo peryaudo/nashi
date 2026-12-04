@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/e8_iterator_empty",
+  "records": [
+    {
+      "key": "first_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77d079c971550cf973e406957adb7919421f0db4f1298b22068af425fa201882"
+}

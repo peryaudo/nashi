@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSDictionary/c11_sharedkeyset_duplicates_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "count_after",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d46313a7bb5ce81132297a507416127c427fe23dd4b0a603f9e15d48f2f5a41"
+}

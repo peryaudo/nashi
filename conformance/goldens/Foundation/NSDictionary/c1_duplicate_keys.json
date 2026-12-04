@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/c1_duplicate_keys",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa89d4e68dd1d582b046c030a80a77cf684bd5a5dcefed9faab0b8e7dbdc6d0f"
+}

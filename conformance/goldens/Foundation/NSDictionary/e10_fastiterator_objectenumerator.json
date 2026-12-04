@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/e10_fastiterator_objectenumerator",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": ["x", "y", "z"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "584dfa8071a880ab660ee37f1518bc7ec35662a5e27f8e32710009de23c566d6"
+}

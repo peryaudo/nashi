@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/l1_nsnumber_double_other",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "int"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b39596a619482b70ec3571cd3b594e2ca6b6d0fbbf7314213cb06bd430363468"
+}

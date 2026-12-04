@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSDictionary/y4_mixed_class_keys_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "string"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": "number"
+    },
+    {
+      "key": "date",
+      "kind": "value",
+      "value": "date"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0f4fa6185ee3e0e5f56a93757cbf93fa9afeb220ddcf4724015920873cd5e54"
+}

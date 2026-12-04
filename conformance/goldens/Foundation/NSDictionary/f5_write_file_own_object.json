@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/f5_write_file_own_object",
+  "records": [
+    {
+      "key": "written",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1385e0bb8c76764ee02f58cd4b50ec0f8b2b7ed98cfd332fd1f6ac1ded9b6b35"
+}

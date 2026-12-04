@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/k1_set_mutable_nscopying_key",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7ecdff9abd1c7912addb3870e2db11fc399e571d233729791b88ff32ce5ee12"
+}

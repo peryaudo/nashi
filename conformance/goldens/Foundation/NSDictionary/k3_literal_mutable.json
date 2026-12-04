@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/k3_literal_mutable",
+  "records": [
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "394f98e5ca11a2cad8f12c426ff33e420536005250dd2eaa956ed70bb8cef036"
+}

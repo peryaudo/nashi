@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/l1_nsnumber_int8",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "int"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "beb5404239b7911ceb1e658600ec0524d18a59cf87c8d0cee9e77fd5fe21e8e0"
+}

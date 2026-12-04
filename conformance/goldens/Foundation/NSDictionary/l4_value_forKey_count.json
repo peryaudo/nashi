@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSDictionary/l4_value_forKey_count",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "int",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98271de400c51ea0f26b065db37ad1fe264550be219265575831eab3f810d08d"
+}

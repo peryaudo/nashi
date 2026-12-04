@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSDictionary/y3_mutable_string_key",
+  "records": [
+    {
+      "key": "found_ab",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "found_abc",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stored_text",
+      "kind": "value",
+      "value": "ab"
+    },
+    {
+      "key": "stored_is_mutable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "905eaa84d7d7b2e6681768f86de26be253517751fb23e5a4b7e5cdeeffc2ee88"
+}

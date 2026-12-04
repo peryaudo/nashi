@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/v1_mutable_string_value",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "xy"
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0786fda59e9e0b8b572318fd6f56dc8ff8a0d1de1e73db27a76eea2ea8ffd78e"
+}

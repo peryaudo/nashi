@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/q2_isEqual_equal_array_values",
+  "records": [
+    {
+      "key": "arrays_identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8b4021129f4a2308d69fa316fa00711da0dab08b630bb1a4041f73c2c64c80e"
+}

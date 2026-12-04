@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/b9_bridged_vs_native_other",
+  "records": [
+    {
+      "key": "bridged_isEqual_native",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "native_isEqual_bridged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d569d42ddd1ad1144dc3ce16910836541fdcbd3ddd962508d4d3a1adec4c38a7"
+}

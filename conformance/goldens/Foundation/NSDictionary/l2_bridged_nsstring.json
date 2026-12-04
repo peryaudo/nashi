@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/l2_bridged_nsstring",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44fe198ae0c8f9828462ba790978ba3883d78bf171de262a6ade50fe31504045"
+}

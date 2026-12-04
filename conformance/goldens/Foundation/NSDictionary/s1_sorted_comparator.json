@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/s1_sorted_comparator",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["b", "c", "a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c490a29109b5004d44a70e418918ee69305950ca693b62d926e7170b781f6729"
+}

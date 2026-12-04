@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSDictionary/compile_NSFastEnumerationIterator_conforms_iteratorprotocol",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e703a4ce25fb5ebc4ab7d0e78464786da747f4f465803f3e8291ffebd14f31f3"
+}

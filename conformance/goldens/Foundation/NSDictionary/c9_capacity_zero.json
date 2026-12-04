@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSDictionary/c9_capacity_zero",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "count_after",
+      "kind": "value",
+      "value": 100
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8aac04c888db345eaea120855dca4b42f178be9809a615729a8485088e61d32"
+}
