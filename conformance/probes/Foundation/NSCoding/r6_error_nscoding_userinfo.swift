@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // R6: an NSError whose userInfo holds an object of a class adopting only NSCoding: whether it
-// archives with secure coding, and how it decodes. May end the process.
+// archives with secure coding (threw, domain and code). How such an error decodes is observed by
+// r6_error_nscoding_userinfo_decode. May end the process.
 import Foundation
 import ProbeKit
 
@@ -35,19 +36,6 @@ func probe_Foundation_NSCoding_r6_error_nscoding_userinfo(_ r: Recorder) {
         r.record("archive_error", errorInfo(error))
     }
     r.record("archived", archived)
-    var threw = false
-    var caught: (any Error)? = nil
-    var result: Any? = nil
-    do {
-        result = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSError.self, from: data)
-    } catch {
-        threw = true
-        caught = error
-    }
-    r.record("threw", threw)
-    r.record("error", errorInfo(caught))
-
-    let decoded = result as? NSError
-    r.record("decoded_is_nil", decoded == nil)
-    r.record("user_info_keys", decoded.map { $0.userInfo.keys.sorted() })
+    let positive: Bool? = archived ? (data.count > 0) : nil
+    r.record("data_length_positive", positive)
 }
