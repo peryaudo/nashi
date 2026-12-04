@@ -4,15 +4,25 @@
     {
       "key": "log",
       "kind": "value",
-      "value": ["decodeValue(ofObjCType:at:) I", "decodeValue(ofObjCType:at:) [0c]"]
+      "value": ["decodeValue(ofObjCType:at:) I", "decodeValue(ofObjCType:at:) [3c]"]
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 3
     },
     {
       "key": "pointer_is_nil",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [7, 8, 9]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b702c525f80339b1334570e9df2140d67f6ea27ceeb4d36a8db7a9b73795c937"
+  "source_sha256": "462e1f89fe8bf7e7621ade74a78b6a31dbaeb31fdcaa50b359325adce0bc5864"
 }

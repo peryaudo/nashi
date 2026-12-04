@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/NSCoding/f7_top_level_probe_class",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "value_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "node_init_calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "error_after",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "107126fc14517a0803633be1710a5a2049061264dbddc5e887abbb8e43cf3f5f"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSCoding/n7_mutable_string_to_probe_class",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_string",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "is_node",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "node_init_calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "175bfd3872f7eaf6e9b0c5b31761244066ac554c712c794a0ecafdc5a131ff0c"
+}
