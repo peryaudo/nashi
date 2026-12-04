@@ -6,3 +6,5 @@ Foundation/RunLoop/t1_limitDate_fires_due oracle: 3 runs did not agree
 Foundation/RunLoop/t2_limitDate_due_nonrepeating oracle: 3 runs did not agree
 Foundation/RunLoop/t2_limitDate_repeating_past oracle: 3 runs did not agree
 Foundation/NSError/q5_description_text oracle: 3 runs did not agree
+Foundation/NSCoding/u3_array_doubles oracle: 3 runs did not agree
+Foundation/NSCoding/u3_array_doubles_other oracle: 3 runs did not agree
