@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// P3: Int32(-5) read with decodeInt64 and decodeInteger, encodeCInt(-7) with decodeInt64, and
-// Int.max with decodeInt64 (as text).
+// P3: Int32(-5) read with decodeInt64 and decodeInteger, and Int.max with decodeInt64 (as
+// text).
 import Foundation
 import ProbeKit
 
@@ -20,7 +20,6 @@ private func reader(_ data: Data) -> NSKeyedUnarchiver? {
 func probe_Foundation_NSCoding_p3_wider(_ r: Recorder) {
     let data = keyedArchive { a in
         a.encode(Int32(-5), forKey: "i32")
-        a.encodeCInt(-7, forKey: "c")
         a.encode(Int.max, forKey: "max")
     }
     guard let u = reader(data) else {
@@ -30,6 +29,5 @@ func probe_Foundation_NSCoding_p3_wider(_ r: Recorder) {
     r.record("opened", true)
     r.record("i32_int64", u.decodeInt64(forKey: "i32"))
     r.record("i32_integer", u.decodeInteger(forKey: "i32"))
-    r.record("c_int64", u.decodeInt64(forKey: "c"))
     r.record("max_int64", "\(u.decodeInt64(forKey: "max"))")
 }

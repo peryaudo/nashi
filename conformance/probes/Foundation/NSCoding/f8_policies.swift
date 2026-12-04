@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// F8: decodingFailurePolicy of unarchivers from init(forReadingFrom:), init(forReadingWith:) and
-// init().
+// F8: decodingFailurePolicy of unarchivers from init(forReadingFrom:) and init(forReadingWith:);
+// NSKeyedUnarchiver() ended the process.
 import Foundation
 import ProbeKit
 
@@ -29,5 +29,4 @@ func probe_Foundation_NSCoding_f8_policies(_ r: Recorder) {
     let data = keyedArchive { a in a.encode(Int(1), forKey: "x") }
     r.record("for_reading_from", reader(data).map { policyName($0.decodingFailurePolicy) })
     r.record("for_reading_with", policyName(NSKeyedUnarchiver(forReadingWith: data).decodingFailurePolicy))
-    r.record("init", policyName(NSKeyedUnarchiver().decodingFailurePolicy))
 }

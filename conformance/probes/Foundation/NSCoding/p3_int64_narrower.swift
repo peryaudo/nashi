@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// P3: Int64(5) read with decodeInteger, decodeInt32, decodeCInt and decodeInt64.
+// P3: Int64(5) read with decodeInteger, decodeInt32 and decodeInt64.
 import Foundation
 import ProbeKit
 
@@ -27,6 +27,5 @@ func probe_Foundation_NSCoding_p3_int64_narrower(_ r: Recorder) {
     r.record("opened", true)
     r.record("integer", u.decodeInteger(forKey: "v"))
     r.record("int32", u.decodeInt32(forKey: "v"))
-    r.record("cint", u.decodeCInt(forKey: "v"))
     r.record("int64", u.decodeInt64(forKey: "v"))
 }

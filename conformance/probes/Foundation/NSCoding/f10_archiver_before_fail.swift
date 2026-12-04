@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// F10: failWithError(_:) on an archiver, under its own policy (read first): error afterwards, and
-// whether encodedData is produced. May end the process.
+// F10: an archiver one step short of failWithError(_:), which ended the process under its policy:
+// the policy, error after an encode, and whether encodedData is produced.
 import Foundation
 import ProbeKit
 
@@ -19,11 +19,10 @@ private func errorInfo(_ error: (any Error)?) -> [String: Any]? {
     return ["domain": ns.domain, "code": ns.code]
 }
 
-func probe_Foundation_NSCoding_f10_archiver_fail(_ r: Recorder) {
+func probe_Foundation_NSCoding_f10_archiver_before_fail(_ r: Recorder) {
     let archiver = NSKeyedArchiver(requiringSecureCoding: true)
     r.record("policy", policyName(archiver.decodingFailurePolicy))
     archiver.encode(Int(1), forKey: "x")
-    archiver.failWithError(NSError(domain: "probe.f10", code: 1))
     r.record("error", errorInfo(archiver.error))
     archiver.finishEncoding()
     r.record("data_length_positive", archiver.encodedData.count > 0)

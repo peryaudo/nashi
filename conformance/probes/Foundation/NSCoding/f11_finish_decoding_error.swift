@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// P1: encodeCInt(123, forKey:) read with decodeCInt(forKey:).
+// F11: error of an unarchiver after finishDecoding(), one step short of a decode after it, which
+// ended the process.
 import Foundation
 import ProbeKit
 
@@ -16,14 +17,20 @@ private func reader(_ data: Data) -> NSKeyedUnarchiver? {
     try? NSKeyedUnarchiver(forReadingFrom: data)
 }
 
-func probe_Foundation_NSCoding_p1_cint(_ r: Recorder) {
-    let data = keyedArchive { a in
-        a.encodeCInt(123, forKey: "c")
-    }
+/// An error as its domain and code only.
+private func errorInfo(_ error: (any Error)?) -> [String: Any]? {
+    guard let error = error else { return nil }
+    let ns = error as NSError
+    return ["domain": ns.domain, "code": ns.code]
+}
+
+func probe_Foundation_NSCoding_f11_finish_decoding_error(_ r: Recorder) {
+    let data = keyedArchive { a in a.encode(Int(5), forKey: "five") }
     guard let u = reader(data) else {
         r.record("opened", false)
         return
     }
     r.record("opened", true)
-    r.record("c", u.decodeCInt(forKey: "c"))
+    u.finishDecoding()
+    r.record("error", errorInfo(u.error))
 }

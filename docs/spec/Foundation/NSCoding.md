@@ -15,8 +15,10 @@ N7, `Foundation/NSNumber`, `Foundation/NSError` N5, `Foundation/NotificationCent
 
 Every statement under "Documented behavior" is an own-words summary of the cited source; nothing
 is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
-make the open answers differ and the value that tells them apart. No statement of this memo rests
-on an observation: the oracle has not run any probe of this area.
+make the open answers differ and the value that tells them apart. The statements under "What
+the oracle's build refused" and "Ended the process" rest on the oracle's first run of this area
+(its build diagnostics and the probes it reported as ending the process); no other statement
+rests on an observation.
 
 This is a baseline area (PROMPT_AMENDMENTS item 24, RULEBOOK R61): `Foundation` has no target in
 `Package.swift` and the area is not listed in `conformance/TARGET_AREAS.txt` (item 31), so the
@@ -83,7 +85,7 @@ Swift none of them can be caught.
 
 ### The declarations
 
-163 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSCoding"`:
+161 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSCoding"`:
 
 - `NSCoding.init(coder:)`, `NSCoding.encode(with:)` [Cg] and
   `NSSecureCoding.supportsSecureCoding` [SC]: the requirements of the two protocols, whose
@@ -128,7 +130,7 @@ Swift none of them can be caught.
   `encode(_:forKey:)` with `Bool`, `Double`, `Float`, `Int32`, `Int64` and an object,
   `encodeBytes(_:length:forKey:)`, `encodeConditionalObject(_:forKey:)`, and the class and
   instance forms of `setClassName(_:for:)` and `className(for:)` (two entries of each name, told
-  apart by `class func`); and 8 conformances: the 6 of `NSCoder`, `Sendable`, `SendableMetatype`.
+  apart by `class func`); and 7 conformances: the 6 of `NSCoder` and `SendableMetatype`.
 - `NSKeyedUnarchiver`, kind `class` [KU]; 32 members: `init(forReadingFrom:)`,
   `init(forReadingFromData:)`, `init()`, `init(forReadingWith:)`, `init(forReadingWithData:)`,
   `unarchivedObject(ofClass:from:)`, `unarchivedObject(ofClasses:from:)` (one taking
@@ -142,7 +144,7 @@ Swift none of them can be caught.
   `decodeBytes(forKey:returnedLength:)`, `decodeDouble(forKey:)`, `decodeFloat(forKey:)`,
   `decodeInt32(forKey:)`, `decodeInt64(forKey:)`, `decodeObject(forKey:)`, `finishDecoding()`,
   `decodeDecodable(_:forKey:)`, `decodeTopLevelDecodable(_:forKey:)`, and the class and instance
-  forms of `setClass(_:forClassName:)` and `class(forClassName:)`; and the same 8 conformances
+  forms of `setClass(_:forClassName:)` and `class(forClassName:)`; and the same 7 conformances
   as `NSKeyedArchiver`.
 - `NSExceptionName.invalidArchiveOperationException`,
   `NSExceptionName.invalidUnarchiveOperationException` and `NSKeyedArchiveRootObjectKey` [Cst].
@@ -190,7 +192,11 @@ the probes themselves are the probe author's stage.
   `var rawValue: Int { get }` with `requirementOf: RawRepresentable`, the raw type that
   `init?(rawValue: Int)` gives (K4).
 - [Co] lists no conformance to `Sendable` for `NSCoder`; [KA] and [KU] list `Sendable` and
-  `SendableMetatype` for both subclasses.
+  `SendableMetatype` for both subclasses. The oracle's compiler refused both subclasses where
+  `Sendable` is required, because the conformance of `NSCoder` to `Sendable` is marked
+  unavailable; the entries `NSKeyedArchiver:Sendable` and `NSKeyedUnarchiver:Sendable` are
+  therefore removed, as `Foundation/NSString` did for `NSMutableString` (see "What the oracle's
+  build refused").
 - [Cg] lists `NSNotification`, `DateFormatter` and `NumberFormatter` among the types that conform
   to `NSCoding`, and [SC] does not list them among those that conform to `NSSecureCoding`; it
   lists `NSString`, `NSMutableString`, `NSNumber`, `NSValue`, `NSError`, `NSData`, `NSDate`,
@@ -456,6 +462,27 @@ statement about Apple's behavior.
   `...minimumLength:` decoders, `NSCoder.DecodingFailurePolicy`, the CoreGraphics forms) are found
   with `harness/build-request`, not from this memo. `@objc(Name)` is not available there, so no
   probe uses it.
+
+## What the oracle's build refused
+
+The oracle's first build of this area (RULEBOOK R28) refused these spellings. Each is a fact of
+the compiler, not of the pages, and the compiler decides what source can use (RULEBOOK R2).
+
+- `init(forWritingWithMutableData:)` of `NSKeyedArchiver` and `init(forReadingFromData:)` and
+  `init(forReadingWithData:)` of `NSKeyedUnarchiver`: each is refused as obsoleted in Swift 3 and
+  renamed to `init(forWritingWith:)`, `init(forReadingFrom:)` and `init(forReadingWith:)`, which
+  have entries of their own. The three entries carry `null` availability for every platform,
+  `"deprecated": false`, and no compile probe, the form `Foundation/NSNumber` uses for its 13
+  labelled initializers; no probe calls them.
+- `NSKeyedArchiver` and `NSKeyedUnarchiver` where `Sendable` is required: refused, the
+  conformance of `NSCoder` to `Sendable` being unavailable. The two entries are removed and no
+  probe requires the conformance; `SendableMetatype` builds for both.
+- A call of `encodeCInt(_:forKey:)` or `decodeCInt(forKey:)` on an instance: refused as
+  unavailable in Swift, naming `encodeInt32(_:forKey:)` and `decodeInt32(forKey:)` instead. The
+  unbound references `NSCoder.encodeCInt(_:forKey:)` and `NSCoder.decodeCInt(forKey:)` assigned to
+  a function type build (the goldens of their compile probes), so the entries keep their
+  declarations; no other probe calls the two methods, and the parts of P1, P3 and P5 that
+  named them are not probed.
 
 ## Unspecified: confirm with a probe
 
@@ -917,7 +944,7 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | `systemVersion`, `version(forClassName:)` | A1, A10 | X7 | A2 |
 | the five error constants | C1 | C1 (ranges) | F1 |
 | `NSExceptionName` constants, `NSKeyedArchiveRootObjectKey` | C2 | A8 | A8 |
-| `NSKeyedArchiver` (the class, its 8 conformances), `init(requiringSecureCoding:)` | A1 | G1 | A9 |
+| `NSKeyedArchiver` (the class, its 7 conformances), `init(requiringSecureCoding:)` | A1 | G1 | A9 |
 | `init()`, `init(forWritingWith:)`, `init(forWritingWithMutableData:)` | A2 | A2 | A8 |
 | `archivedData(withRootObject:requiringSecureCoding:)` | A8 | O8, O9 | R1 |
 | `archivedData(withRootObject:)` | A8 | A8 | G2 |
@@ -925,7 +952,7 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | `outputFormat` | A5 | A6 | A5 (read back) |
 | `encodeEncodable(_:forKey:)` | D-1 | D-3 | D-1 |
 | `setClassName(_:for:)` (both), `className(for:)` (both) | N1 | N1 (`nil`) | N2 |
-| `NSKeyedUnarchiver` (the class, its 8 conformances), `init(forReadingFrom:)`, `init(forReadingFromData:)` | F9 | F1 | F8 |
+| `NSKeyedUnarchiver` (the class, its 7 conformances), `init(forReadingFrom:)`, `init(forReadingFromData:)` | F9 | F1 | F8 |
 | `init()`, `init(forReadingWith:)`, `init(forReadingWithData:)` | S6 | F8 | S4 |
 | `unarchivedObject(ofClass:from:)` | R1 | R3, F2 | O5 |
 | `unarchivedObject(ofClasses:from:)` (both) | O1 | R10 | R11 |
@@ -940,6 +967,44 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 
 `unarchiveObject(with:)` is used in A8 only with a valid archive; `archiveRootObject(_:toFile:)`
 and `unarchiveObject(withFile:)` are under "Not probed".
+
+## Ended the process
+
+Each case below ended the oracle host's process on its first run (RULEBOOK R64, R66). The
+precondition is stated as a property of the receiver and the inputs; the probes named take the
+place of the one that ended.
+
+- A6. Setting `outputFormat` of an `NSKeyedArchiver` from `init(requiringSecureCoding: false)`
+  to `.openStep`. Precondition: the format set is `.xml` or `.binary`, the two the pages offer.
+  Bounded by `a6_set_binary` (`.xml` then `.binary` set, read back, and the archive's format)
+  and the A5 probes.
+- F8. `NSKeyedUnarchiver()` (the deprecated `init()`), before any property was read.
+  Precondition: none can be given beyond that the initializer is never called; every call ended
+  the process. `f8_policies` now reads the policies of `init(forReadingFrom:)` and
+  `init(forReadingWith:)` only; the compile probe of `init()` only references it.
+- F10. `failWithError(_:)` on an `NSKeyedArchiver` from `init(requiringSecureCoding: true)`,
+  after one keyed encode, whose `decodingFailurePolicy` is `raiseException` (the A1 goldens).
+  Precondition: the receiver's policy is `raiseException`, as Y2 expects of any coder; under
+  `setErrorAndReturn` the call returns (F4 to F6). Bounded by `f10_archiver_before_fail` (the
+  same archiver one step short of the call) and the F4 to F6 probes.
+- F11. `decodeInteger(forKey:)` on an `NSKeyedUnarchiver` from `init(forReadingFrom:)` after
+  `finishDecoding()`, the key present. Precondition: no keyed decode follows `finishDecoding()`
+  on the receiver. Bounded by `f11_finish_decoding_error` (`error` after `finishDecoding()`,
+  with no decode) and `f11_finish_after_reads`.
+- F12. `encode(_:forKey:)` with an `Int` on an `NSKeyedArchiver` after `finishEncoding()`.
+  Precondition: no keyed encode follows `finishEncoding()` on the receiver. Bounded by
+  `f12_finish_top_keys` (the keys of `$top` after `finishEncoding()`, with no later encode) and
+  A10.
+- U3. `encodeArray(ofObjCType: "i", count: 0, at:)` on an `NSKeyedArchiver`. Precondition: the
+  count is at least 1. Bounded by `u3_array_count_one` (count 1, then a sequential object) and
+  `u3_array_round_trip` (count 3).
+- X3. `encodeConditionalObject(_:forKey:)` on a direct subclass of `NSCoder` of the probe's own
+  that overrides `allowsKeyedCoding` to `true`, `encode(_:)`, `encode(_:forKey:)` and the two
+  value methods, but not `encodeConditionalObject(_:forKey:)`. D5's forwarding to
+  `encode(_:forKey:)` does not happen. Precondition: the receiver's class does not override
+  `encodeConditionalObject(_:forKey:)` itself and is not `NSKeyedArchiver` (which implements it,
+  O4). Bounded by `x3_keyed_unkeyed_conditional` (`encodeConditionalObject(_:)` without a key
+  on the same subclass), `x2_object_forwarders` and the O4 probes.
 
 ## Not probed
 

@@ -44,7 +44,6 @@ func probe_Foundation_NSCoding_p5_missing_values_other(_ r: Recorder) {
     r.record("opened", true)
     r.record("bool", u.decodeBool(forKey: "gone"))
     r.record("integer", u.decodeInteger(forKey: "gone"))
-    r.record("cint", u.decodeCInt(forKey: "gone"))
     r.record("int32", u.decodeInt32(forKey: "gone"))
     r.record("int64", u.decodeInt64(forKey: "gone"))
     r.record("float", numberText(Double(u.decodeFloat(forKey: "gone"))))

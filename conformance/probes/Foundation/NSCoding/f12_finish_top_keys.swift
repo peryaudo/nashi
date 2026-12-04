@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// F12: encode(1, forKey: "late") after finishEncoding(), then encodedData: whether the late key is
-// in $top. May end the process.
+// F12: encode(0, forKey: "early"), finishEncoding(), then encodedData: the keys of $top, one step
+// short of an encode after finishEncoding(), which ended the process.
 import Foundation
 import ProbeKit
 
@@ -11,11 +11,10 @@ private func topScope(_ data: Data) -> [String: Any]? {
     return top["$top"] as? [String: Any]
 }
 
-func probe_Foundation_NSCoding_f12_after_finish_encoding(_ r: Recorder) {
+func probe_Foundation_NSCoding_f12_finish_top_keys(_ r: Recorder) {
     let archiver = NSKeyedArchiver(requiringSecureCoding: true)
     archiver.encode(Int(0), forKey: "early")
     archiver.finishEncoding()
-    archiver.encode(Int(1), forKey: "late")
     let data = archiver.encodedData
     r.record("top_keys", topScope(data)?.keys.sorted())
 }
