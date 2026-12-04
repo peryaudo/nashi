@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/x3_keyed_unkeyed_conditional",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["encode(_:)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56f9bc5b8a66252349795e7853648153b81f848c0c909ffb59a4acc8892463fa"
+}

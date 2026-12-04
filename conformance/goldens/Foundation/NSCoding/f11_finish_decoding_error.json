@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/f11_finish_decoding_error",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b3bf9a31f5a8da3c4db6125f1c56e15220f398c8d94516dd833af85c0ebc2cb"
+}

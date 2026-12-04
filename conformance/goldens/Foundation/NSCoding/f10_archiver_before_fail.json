@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/f10_archiver_before_fail",
+  "records": [
+    {
+      "key": "policy",
+      "kind": "value",
+      "value": "raiseException"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "data_length_positive",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e683881ad1d01a4de9c439c5698d4d1ff7621c92a2006aeba648b174e46ed289"
+}
