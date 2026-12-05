@@ -1236,7 +1236,7 @@ build on Linux confirms the declaration: `compile_Publisher_filter`, `compile_Pu
 
 ## Probes and holdout
 
-429 public probes, 58 of them compile probes, and 110 holdout probes (20.4% of the 539). Every
+439 public probes, 58 of them compile probes, and 115 holdout probes (20.8% of the 554). Every
 initializer, property, and overload has a plain case, a boundary, and a use with another API
 (`<Type>_init_values`, `_init_boundary`, `_init_same_as_operator`; `prop_<Type>_<property>`,
 `_boundary`, and `_from_init` or `_subscribed_directly`; `fusion_<first>_<second>_values`,
@@ -1244,13 +1244,14 @@ initializer, property, and overload has a plain case, a boundary, and a use with
 
 Every holdout probe is the sibling of one public probe: the same statements with other elements,
 other demands, the other error, or another replacement element, and its header names that public
-probe. The 109 public probes that have a sibling are the ones marked "and a holdout probe" above,
+probe. The 114 public probes that have a sibling are the ones marked "and a holdout probe" above,
 together with these that record documented statements only:
 `remove_duplicates_compares_with_last_published`,
 `remove_duplicates_by_compares_with_last_published`, `replace_empty_equal_same`,
 `replace_error_fail_publisher`, `replace_error_equal_same`, `prop_ReplaceEmpty_output`,
-`prop_ReplaceError_output`. One holdout probe bounds a case under "Ended the process"; its public
-sibling is `replace_error_value_after_late_request`. No behavior is observed by the holdout alone.
+`prop_ReplaceError_output`. Six holdout probes bound a case under "Ended the process": the
+public sibling of one is `replace_error_value_after_late_request`, and those of the other five are
+`<op>_failure_before_subscription_only` for the five operators of E1. No behavior is observed by the holdout alone.
 
 ## Ended the process
 
@@ -1307,8 +1308,9 @@ for `tryFilter`, `tryCompactMap`, `removeDuplicates()`, `removeDuplicates(by:)`,
   state, no element and no completion, then the subscription handed over and elements sent),
   `<op>_late_subscription`; the nearest other state (a completion after the subscription),
   `<op>_upstream_failure`, `<op>_after_completion`, and `<op>_releases_on_finish`. One step short
-  of the handover after a completion (the completion alone, recorded, and nothing after it) has no
-  public probe yet.
+  of the handover after a completion (the completion alone, recorded, and nothing after it),
+  `<op>_finish_before_subscription_only` and `<op>_failure_before_subscription_only`, which have no
+  golden yet.
 
 E2. An element without demand, for `replaceError(with:)`.
 - Recorded calls: `replaceError(with: 40)` over the logging publisher, which hands over its
@@ -1416,7 +1418,9 @@ E2. An element without demand, for `replaceError(with:)`.
   implementation passes such a completion on to nobody and goes on, and stops the process at the
   handover or the element after it. Inputs that would settle it, for each of the five operators and
   for `.finished` and a failure: the logging publisher with `handsOver: false`, the battery's
-  subscriber attached, `send(completion:)`, the events recorded, and nothing after it.
+  subscriber attached, `send(completion:)`, the events recorded, and nothing after it; the public
+  probes `<op>_finish_before_subscription_only` and `<op>_failure_before_subscription_only` make
+  these calls and have no golden yet.
 - Whether an element `replaceEmpty(with:)` drops because it arrived before the subscription counts
   as the upstream not being empty. The implementation does not count it, so a later finish still
   delivers the replacement. Inputs that would settle it: the logging publisher with
