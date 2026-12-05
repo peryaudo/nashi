@@ -13,7 +13,10 @@ private func errorCode(_ error: Error) -> [String: Any] {
 }
 
 func probe_Foundation_NSArray_f5_unwritable_throws(_ r: Recorder) {
-    let url = FileManager.default.temporaryDirectory.appendingPathComponent("Foundation_NSArray_f5_missing_dir").appendingPathComponent("f.plist")
+    let dir = FileManager.default.temporaryDirectory.appendingPathComponent("Foundation_NSArray_f5_unwritable_throws_dir")
+    try? FileManager.default.removeItem(at: dir)
+    defer { try? FileManager.default.removeItem(at: dir) }
+    let url = dir.appendingPathComponent("f.plist")
     var error: [String: Any]?
     do { try strs(["a"]).write(to: url) } catch let e { error = errorCode(e) }
     r.record("threw", error != nil)

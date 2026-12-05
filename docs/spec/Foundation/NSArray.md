@@ -581,7 +581,14 @@ statement about Apple's behavior.
   comes back: archiving keeps the mutability of every level (D41), and R1 and R2 show the
   reading answering `false` for an immutable array and `true` for a mutable one. A probe that
   uses this reading on objects of a kind R1 and R2 do not cover has a control probe beside it
-  that applies it to objects made in memory of the immutable and of the mutable classes.
+  that applies it to objects made in memory of the immutable and of the mutable classes. The
+  F8 controls show the reading separating dictionaries but not strings: an `NSString` made with
+  `init(string:)` comes back `isKind(of: NSMutableString.self)` too. For a string the probe
+  instead records whether `classForKeyedArchiver` and `classForCoder`
+  (https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedarchiver,
+  https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforcoder) are
+  `NSMutableString` or `NSString`, and whether archiving it alone and unarchiving it allowing
+  `NSString` only throws, with the same two controls beside it.
 - **Booleans and numbers stored as elements.** `true` placed where the API takes `Any` becomes
   an `NSNumber`; an item that cares records both `intValue` and whether `as? Bool` succeeds.
 - **Text** that the array produces (descriptions, joined strings) is recorded as the string, and
@@ -1035,7 +1042,11 @@ probes that held them were removed.
   an `@objc` method `description(withLocale:indent:)` answering `I`: for an array holding one
   instance of each, which letter each of `description`, `description(withLocale: nil)` and
   `description(withLocale: nil, indent: 0)` shows (nine readings), found by whether the text
-  contains the letter.
+  contains the letter. The oracle answered `D` for all nine; D49 says a `nil` locale leaves the
+  elements unformatted, so the same two members are also read with a locale that is not `nil`,
+  `Locale(identifier: "en_US_POSIX")` and the dictionary `["NSDecimalSeparator": ","]` (indent 0
+  for the second member): whether an element's `description(withLocale:)` or
+  `description(withLocale:indent:)` is called only when a locale is given.
 - T9. What Swift's protocols show: `String(describing: a)` and `"\(a)"` against `a.description`
   (two `Bool`s); `a.debugDescription` against `a.description` (a `Bool`);
   `String(reflecting: a)` against `a.description` (a `Bool`).
@@ -1044,7 +1055,11 @@ probes that held them were removed.
   enum's case (or `"nil"`), the labels of the children (each a string or `"nil"`), whether the
   children's values are the elements in order, and whether `subjectType` is `NSArray.self`, the
   receiver's dynamic type (`type(of:)` of the array), or `NSMutableArray.self` (three `Bool`s; the
-  type's name is never recorded).
+  type's name is never recorded). The oracle answered `false` to all three for all three
+  receivers, so none of those candidates holds; the same receivers are also asked whether
+  `subjectType` is `[AnyObject].self`, `[Any].self` or `NSObject.self`, whether it is a class
+  type (`is AnyObject.Type`) and whether it conforms to `Collection` (`is any Collection.Type`),
+  five `Bool`s that say what it is, not only what it is not.
 - T11. `pathsMatchingExtensions(_:)` on the strings `a.txt`, `b.TXT`, `c.png`, `d`,
   `e.txt.bak`, `.txt`, `dir/f.txt`, `g.`: with `["txt"]` (the result in order; whether `b.TXT`
   and `.txt` are in it is not said by D51); with `["txt", "png"]`; with `["TXT"]`; with
@@ -1241,9 +1256,18 @@ probes that held them were removed.
   one, so neither settles the item. The same readings for the spellings of `NSMutableArray`'s
   initializer that K2 finds to build: `init(contentsOf:)` and `init(contentsOfFile:)`;
   `init(contentsOfURL:)` does not build. Two control probes archive an array of the same shape
-  made in memory, one of the immutable classes at every level and one of the mutable classes, so
-  that the goldens show whether the archive reading separates dictionaries and strings as R1 and
-  R2 show it separates arrays.
+  made in memory, one of the immutable classes at every level and one of the mutable classes.
+  Their goldens show that the archive reading separates arrays and dictionaries (the immutable
+  control answers `false` for the array, the nested array and the dictionary, the mutable one
+  `true`) but not strings (both controls answer `true` for the string). For the array, the
+  nested array and the dictionary read with `NSArray(contentsOfFile:)` the archive reading
+  answered `true`, the same as for `NSMutableArray`'s initializers: the simulator hands back
+  mutable containers where D13 says immutable ones (RULEBOOK R2; the golden decides). The string
+  level is read another way, for the same three readers and the same two controls: whether the
+  string's `classForKeyedArchiver` and `classForCoder` are `NSMutableString` or `NSString`
+  (compared by identity), and whether archiving the string alone and unarchiving it allowing
+  `NSString` only throws. The controls show whether these readings separate an immutable string
+  from a mutable one; where they do, they settle the string level.
 - F9. An empty array written and read back by each pair of members (count 0, and not `nil`).
 
 ### R: archiving
@@ -1494,24 +1518,27 @@ has no probe (K6).
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
 - Public probes are in `conformance/probes/Foundation/NSArray/`: the 120 compile probes the
-  `api-docs` entries name, and 570 probes of the items above. Each probe's name begins with the
+  `api-docs` entries name, and 582 probes of the items above. Each probe's name begins with the
   item it observes in lower case (`c1_`, `i13_`), and each case of an item that a section above
   lists has its own probe; every item of "Unspecified" has at least one public probe whose inputs
   make the answers it leaves open differ (RULEBOOK R59): K (45), C (35), G (26), I (75), E (42),
-  Q (30), W (18), S (38), T (57), V (8), M (88), B (42), F (45), R (7), O (4) and X (10), except
+  Q (30), W (18), S (38), T (64), V (8), M (88), B (42), F (50), R (7), O (4) and X (10), except
   the cases the oracle's first run answered without a golden: the spellings of K1, K2, K6 and K7
   that did not build ("What the oracle's build refused"), with them M13 and M14, which call a
   member that does not build, and the calls of C11, I11, M5, M11, M19, M24, T12 and V2 that ended
   the process ("Ended the process"), whose probes were removed and which the probes named there
   bound. The spellings of K1, K2, K6 and K7 that build are each in a probe that holds nothing
   else, and the other calls marked "May end the process" are each alone in a public probe.
-- The holdout, in `conformance/holdout/Foundation/NSArray/`, holds 179 probes (20.6% of 869):
+- The holdout, in `conformance/holdout/Foundation/NSArray/`, holds 181 probes (20.5% of 883):
   31 compile probes that reach a declaration in another form than its public compile probe, and
-  148 probes of the groups K (8), C (7), G (8), I (16), E (11), Q (9), W (5), S (12), T (14),
-  V (3), M (22), B (13), F (12), R (2), O (1) and X (5). Each holdout probe has a public probe
+  150 probes of the groups K (8), C (7), G (8), I (16), E (11), Q (9), W (5), S (12), T (15),
+  V (3), M (22), B (13), F (13), R (2), O (1) and X (5). Each holdout probe has a public probe
   that observes the same case of the same item with other inputs (RULEBOOK R60); no item and no
   case is observed by the holdout alone, and no call marked "May end the process" is in the
-  holdout.
+  holdout. The holdout has a probe in every group but not of every item: B6, B8, C1, C5, C7,
+  C8, E4, E5, F7, I8, K2, K6, K7, K11, M27, O1, Q8, R3, R4, S5, V2, W5, X2, X4 and X8 have
+  public probes only, and of F8 the holdout holds the `isKind(of:)` and `copy()` readings and
+  the string-level class reading, not the archive reading.
 
 ## For the implementer
 
