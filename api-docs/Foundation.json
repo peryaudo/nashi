@@ -36769,6 +36769,105 @@
       "url": "https://developer.apple.com/documentation/foundation/nssortoptions",
       "area": "Foundation/NSDictionary",
       "compileProbe": "Foundation/NSDictionary/compile_NSSortOptions_conforms_setalgebra"
+    },
+    {
+      "name": "ReferenceConvertible",
+      "kind": "protocol",
+      "declaration": "protocol ReferenceConvertible : CustomDebugStringConvertible, CustomStringConvertible, Hashable, _ObjectiveCBridgeable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/referenceconvertible",
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_protocol_ReferenceConvertible"
+    },
+    {
+      "name": "ReferenceConvertible.ReferenceType",
+      "kind": "associatedtype",
+      "declaration": "associatedtype ReferenceType : NSObject, NSCopying",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/referenceconvertible/referencetype",
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenter/compile_associatedtype_ReferenceType"
+    },
+    {
+      "name": "Notification:_ObjectiveCBridgeable",
+      "kind": "conformance",
+      "declaration": "extension Notification : _ObjectiveCBridgeable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/Notification.swift",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "Notification._bridgeToObjectiveC()",
+      "kind": "method",
+      "declaration": "func _bridgeToObjectiveC() -> NSNotification",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/Notification.swift",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "Notification._forceBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _forceBridgeFromObjectiveC(_ source: NSNotification, result: inout Notification?)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/Notification.swift",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "Notification._conditionallyBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _conditionallyBridgeFromObjectiveC(_ source: NSNotification, result: inout Notification?) -> Bool",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/Notification.swift",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "Notification._unconditionallyBridgeFromObjectiveC(_:)",
+      "kind": "method",
+      "declaration": "static func _unconditionallyBridgeFromObjectiveC(_ source: NSNotification?) -> Notification",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/Notification.swift",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification:_HasCustomAnyHashableRepresentation",
+      "kind": "conformance",
+      "declaration": "extension NSNotification : _HasCustomAnyHashableRepresentation",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/Notification.swift",
+      "area": "Foundation/NotificationCenter"
+    },
+    {
+      "name": "NSNotification._toCustomAnyHashable()",
+      "kind": "method",
+      "declaration": "func _toCustomAnyHashable() -> AnyHashable?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/Notification.swift",
+      "area": "Foundation/NotificationCenter"
     }
   ]
 }
