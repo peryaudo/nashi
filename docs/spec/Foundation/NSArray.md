@@ -567,6 +567,14 @@ statement about Apple's behavior.
   public class the probe names (`NSMutableArray`, `NSArray`, `NSMutableString`,
   `NSMutableDictionary`, `NSNumber`, `NSString`, `NSNull`), never through `type(of:)` or a class
   name, which give private class names.
+  `isKind(of:)` names the class an object belongs to, which for an object of a class cluster need
+  not tell whether it can change: the first oracle run answered `true` for
+  `isKind(of: NSMutableArray.self)` and `isKind(of: NSMutableDictionary.self)` on every level of
+  an array read from a file, whichever class read it (F8). Where mutability is the question, a
+  probe therefore also records whether `copy()` of the object answers that very object (Q6: an
+  immutable array answered itself, a mutable one a new array), keeping both alive while it
+  compares them, and only of arrays, dictionaries and strings that did not come from Swift
+  values (N6).
 - **Booleans and numbers stored as elements.** `true` placed where the API takes `Any` becomes
   an `NSNumber`; an item that cares records both `intValue` and whether `as? Bool` succeeds.
 - **Text** that the array produces (descriptions, joined strings) is recorded as the string, and
@@ -925,9 +933,15 @@ probes that held them were removed.
 - W4. `subarray(with:)` with the empty range at the end, (5, 0) on five elements: the count. May
   end the process (D40 raises for a range "not within" the array; whether this one is within is
   not said).
-- W5. The class of derived arrays, where the static type hides it: `(a.adding(x) as NSArray)
-  .isKind(of: NSMutableArray.self)`, the same for `subarray(with:)`, `objects(at:)` and
-  `sortedArray(comparator:)`, on an immutable and on a mutable receiver (eight `Bool`s).
+- W5. Mutability of a derived array as a Swift caller receives it. `adding(_:)`,
+  `subarray(with:)`, `objects(at:)` and `sortedArray(comparator:)` return `[Any]` in Swift, so a
+  caller sees only the array bridged from what the member answered (D70: an immutable copy,
+  "usually" the same object when that is already immutable); the class the member itself
+  answers cannot be reached through these declarations (N13). For each of the four, on an
+  immutable and on a mutable receiver, `x as NSArray` of the result:
+  `isKind(of: NSMutableArray.self)` and whether `copy()` answers the very `x` (sixteen `Bool`s;
+  `false` and `true` if what Swift receives is immutable, by D70; `true` and `false` if it is a
+  mutable array).
 
 ### S: sorting
 
@@ -1201,12 +1215,18 @@ probes that held them were removed.
   `NSArray(contentsOfFile:)` ("is nil", and the texts if not). Reading an XML property list the
   probe writes itself, an array of two strings.
 - F8. Mutability of what is read (D13): an array holding a nested array, a dictionary and a
-  string is written, then read with `NSArray(contentsOfFile:)`: whether the result
-  `isKind(of: NSMutableArray.self)`, and the same question for the nested array
-  (`NSMutableArray`), the dictionary (`NSMutableDictionary`) and the string (`NSMutableString`)
-  (four `Bool`s, all `false` by D13). The same four for the spellings of
-  `NSMutableArray`'s initializer that K2 finds to build (`true`, then three `false`):
-  `init(contentsOf:)` and `init(contentsOfFile:)`; `init(contentsOfURL:)` does not build.
+  string that holds letters outside ASCII and is longer than one letter is written, then read with
+  `NSArray(contentsOfFile:)`. For the result and for each of the three elements: whether it
+  `isKind(of:)` the mutable class (`NSMutableArray`, `NSMutableDictionary`, `NSMutableString`),
+  and whether `copy()` answers the very object (eight `Bool`s). By D13 the result and its
+  elements are immutable, which the copy readings show as `true`; a mutable level answers a new
+  object, `false`. The first oracle run, which recorded only `isKind(of:)` (and one-letter
+  strings), answered `true` for the array, the nested array and the dictionary and `false` for
+  the string, the same for `NSArray(contentsOfFile:)` as for `NSMutableArray`'s initializers, so
+  `isKind(of:)` alone does not settle the item (see "Means of observation"). The same eight for
+  the spellings of `NSMutableArray`'s initializer that K2 finds to build: `init(contentsOf:)` and
+  `init(contentsOfFile:)` (by D13 the copy reading of the result is `false`, of each element
+  `true`); `init(contentsOfURL:)` does not build.
 - F9. An empty array written and read back by each pair of members (count 0, and not `nil`).
 
 ### R: archiving
@@ -1395,6 +1415,12 @@ R62).
   `index(of:)`, `contains(_:)` and `for`-`in`.
 - N12. `description` of very large or very deeply nested arrays, and the locale's effect on
   element classes other than numbers (dates, for one): the areas of those classes.
+- N13. The class of the array that `adding(_:)`, `addingObjects(from:)`, `subarray(with:)`,
+  `objects(at:)`, `sortedArray(comparator:)` and the other members that answer `[Any]` hand back
+  before Swift bridges it: every Swift declaration of these members returns an `Array`, and
+  bridging takes an immutable copy (D70), so no call through the documented declarations reaches
+  the object itself. What a caller receives is W5. It would be settled only by sending the
+  message through the Objective-C runtime, which these probes do not do.
 
 ## Ended the process
 
