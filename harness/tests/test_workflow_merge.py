@@ -4773,15 +4773,15 @@ CHANGED_34 = ["nashi-fixer-critical", "nashi-implementer-critical", "nashi-rule-
 FIRST_34, LAST_34 = 54, 55
 SUPERVISOR_34 = 55
 # PROMPT_AMENDMENTS item 36: the spec author back from Opus 5.5 to Fable 5.2; the cycles that accept
-# either model (launched in cycle 59, with leave to be the first launch of cycle 60).
+# either model (launched in cycle 59; spec-author runs in flight at its merge finish as launched).
 CHANGED_36 = "nashi-spec-author"
 FIRST_36, LAST_36 = 59, 60
 USAGE_LOG = os.path.join(ROOT, "tools", "usage-log")
 
 
 def accepted_in(role, cycle):
-    """The models a record of that cycle may show for the role, written out from items 29 (b) and 34
-    apart from the tool: the table before item 34 (the supervisor and the -critical implementer and
+    """The models a record of that cycle may show for the role, written out from items 29 (b), 34
+    and 36 apart from the tool: the table before item 34 (the supervisor and the -critical implementer and
     fixer, the spec author, and rule-amend on Fable), its changed rows by their cycles, the
     helper of critical paths by the cycle of item 29 (b), and the spec author back on Fable by the
     cycles of item 36."""
@@ -5071,7 +5071,8 @@ class RolesOnOpusVerifyTest(UsageLogCase):
     """tools/usage-log --verify after PROMPT_AMENDMENTS item 34: the spec author, rule-amend, and the
     implementer and fixer of critical paths are on Fable 5.2 before cycle 54, on either model in
     cycles 54 and 55, and on Opus 5.5 after them; the supervisor is on Fable 5.2 through cycle 54,
-    on either in cycle 55, and on Opus 5.5 after it; review and adjudication stay on Fable 5.2."""
+    on either in cycle 55, and on Opus 5.5 after it; review and adjudication stay on Fable 5.2.
+    From item 36 the spec author is on either model in cycles 59 and 60 and on Fable 5.2 after them."""
     CYCLES = (0, CHANGED_IN - 1, CHANGED_IN, CHANGED_IN + 1, FIRST_34 - 1, FIRST_34, LAST_34, LAST_34 + 1, LAST_34 + 2,
               FIRST_36 - 1, FIRST_36, LAST_36, LAST_36 + 1, LAST_36 + 2, 1000)
     ROLES = sorted(list(MODEL_OF) + ["supervisor"])
@@ -5191,9 +5192,11 @@ class SpecAuthorOnFableVerifyTest(UsageLogCase):
             text = f.read()
         self.assertEqual(self.verify_text(text), (0, []))
         records = [json.loads(line) for line in text.splitlines()]
-        on_opus = [r for r in records if (r.get("roles") or {}).get(CHANGED_36) == [OPUS] and not r.get("output_discarded")]
+        # Only the cycles between item 34 and item 36, where the spec author is on Opus alone; records
+        # of the cycles of item 36 and later may show either model and are checked by the table above.
+        on_opus = [r for r in records if isinstance(r.get("cycle"), int) and LAST_34 < r["cycle"] < FIRST_36
+                   and (r.get("roles") or {}).get(CHANGED_36) == [OPUS] and not r.get("output_discarded")]
         self.assertTrue(on_opus)
-        self.assertTrue(all(r["cycle"] < FIRST_36 for r in on_opus))
         moved = [{"cycle": LAST_36 + 1 + i, "roles": {CHANGED_36: [OPUS]}} for i in range(len(on_opus))]
         self.assertEqual(self.verify(*moved), (1, ["usage-log: " + self.wrong(r["cycle"], CHANGED_36, OPUS, FABLE) for r in moved]))
 

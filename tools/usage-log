@@ -92,8 +92,8 @@ ROLE_MODEL = {
 # PROMPT_AMENDMENTS item 34 was launched in cycle 54, with leave to be the first launch of cycle 55,
 # and its own implementer and fixer ran on Opus under the -critical roles before it merged; the
 # supervisor changes from the cycle after the merge.
-# PROMPT_AMENDMENTS item 36 (the spec author back on Fable) was launched in cycle 59, with leave to
-# be the first launch of cycle 60; spec-author runs launched before its merge finish on Opus.
+# PROMPT_AMENDMENTS item 36 (the spec author back on Fable) was launched in cycle 59; spec-author
+# runs launched before its merge finish on Opus, in that cycle or the next.
 ITEM_34 = (54, 55, FABLE)
 ITEM_36 = (59, 60, OPUS)
 ROLE_MODEL_BEFORE = {
