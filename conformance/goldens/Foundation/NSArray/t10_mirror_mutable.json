@@ -25,9 +25,19 @@
       "key": "subject_is_nsarray",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "subject_is_dynamic_type",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subject_is_nsmutablearray",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d2c9916754585d4f1a89beb6b125a846da46bcb3123777c60ad5b240166bd331"
+  "source_sha256": "e83b3950d5c73e7bc32257102a99847e04df177741c9988462ca58d07e6f67a3"
 }
