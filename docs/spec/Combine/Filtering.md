@@ -1190,10 +1190,8 @@ an operator: `filter`, `compact_map` (the stateless pair); `try_filter`, `try_co
   `request(.max(1))`; no case in the tree records it now). The other sequences with a cancel
   between the failure and the request are under "Not probed".
 - After a completion, or a cancel made before the upstream failed, passes nothing on, the
-  replacement included, where the outstanding demand is above zero or a cancel came first; an
-  element after a failure held for want of demand, followed by a request, is under "Ended the
-  process", E2, and an element after a completion with no demand outstanding is under "Not
-  probed"; cancels once
+  replacement included, where the outstanding demand is above zero or a cancel came first (an
+  element that arrives while it is zero is under "Ended the process", E2); cancels once
   (`replace_error_after_completion`, `replace_error_cancel_then_end`, `replace_error_cancel`,
   `replace_error_cancel_twice`); cancels a second subscription
   (`replace_error_second_subscription`).
@@ -1322,24 +1320,17 @@ E2. An element without demand, for `replaceError(with:)`.
     which the operator holds for a later request (second run); this probe went on to
     `request(.max(1))` after the element and kept no record, so its run shows only that the
     process ended by the end of that request, not that the element ended it (see "Not probed").
-- Precondition, first part (the first three recorded states): the operator, having received its
-  upstream's subscription and passed it on, and having received neither a completion from the
-  upstream nor a `cancel()` from its subscriber, receives an element while its subscriber's
+- Precondition: the operator, having received its upstream's subscription and passed it on, and
+  not having received a `cancel()` from its subscriber, receives an element while its subscriber's
   outstanding demand is zero, the outstanding demand being the sum of what the subscriber requested
-  and returned from `receive(_:)`, less the elements delivered.
-- Precondition, second part (the fourth recorded state): the operator holds a failure of the
-  upstream for want of demand and has delivered no replacement yet, receives an element before any
-  `cancel()`, and then receives a request. The recorded sequence ended the process by the end of
-  that request at the latest; which of its two calls ended it is under "Not probed", and the
-  precondition names the later one, so that a program that stops after the element is not stopped.
-  An element after a finish, or after a replacement was delivered, meets neither part: no recorded
-  call reached those states, and they are under "Not probed".
-- The first part is how the article on processing published elements with subscribers
+  and returned from `receive(_:)`, less the elements delivered (the replacement among them); a
+  completion the operator received from the upstream before the element does not lift it. That is
+  how the article on processing published elements with subscribers
   (https://developer.apple.com/documentation/combine/processing-published-elements-with-subscribers,
   fetched 2026-12-04; `docs/spec/Combine/Protocols.md` [Art]) counts unsatisfied demand, and it
   describes a publisher with zero demand as one that produces no elements; the upstream of each
-  recorded call does otherwise, and every recorded call meets one part of the precondition. No
-  golden contradicts it: `replace_error_late_subscription` shows an element sent before the subscription
+  recorded call does otherwise, and every recorded call meets the precondition. No golden
+  contradicts it: `replace_error_late_subscription` shows an element sent before the subscription
   dropped with `.max(0)` handed back and the process going on, which the precondition excludes;
   `replace_error_value_after_cancel_without_demand` shows an element after a `cancel()` with no
   demand dropped with `.max(0)` handed back, which it excludes as well; `replace_error_returned_demand`
@@ -1412,17 +1403,9 @@ E2. An element without demand, for `replaceError(with:)`.
   over.
 - Whether an element that `replaceError(with:)` receives after a failure it holds for want of
   demand ends the process by itself, or only the request that follows it does (E2). The
-  implementation drops the element and stops the process at the request. Inputs that would settle
-  it: the logging publisher, a subscriber that requests nothing, a failure, one element, the events
-  recorded, and nothing after it. A `cancel()` between that element and the request is not recorded
-  either; the implementation still stops at the request.
-- An element that `replaceError(with:)` receives after a completion while no demand is outstanding,
-  in the states E2 does not record: after a finish passed on with nothing requested, and after a
-  failure whose replacement used up a finite demand. The implementation drops the element, as it
-  does after a completion with unlimited demand (`replace_error_after_completion`). Inputs that
-  would settle it: a subscriber that requests nothing, a finish, one element, the events recorded;
-  and a subscriber that requests `.max(1)` and returns `.none`, a failure, one element, the events
-  recorded.
+  implementation stops the process at the element. Inputs that would settle it: the logging
+  publisher, a subscriber that requests nothing, a failure, one element, the events recorded, and
+  nothing after it.
 - Whether an element `replaceEmpty(with:)` drops because it arrived before the subscription counts
   as the upstream not being empty. The implementation does not count it, so a later finish still
   delivers the replacement. Inputs that would settle it: the logging publisher with
