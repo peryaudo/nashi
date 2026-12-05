@@ -138,8 +138,9 @@ where Failure: Error, Downstream: Subscriber, Downstream.Failure == Failure {
 /// whether it is published, dropped (a demand of one is handed back), or ends the stream (the
 /// upstream is cancelled and the downstream fails). It accepts one subscription and cancels any
 /// other; after a completion, a failure of `step`, or a `cancel()` it passes nothing on in either
-/// direction. An element before the subscription stops the process, as the simulator does. `lock`
-/// guards `status` and `last`; `step` and the downstream are called outside it.
+/// direction. An element or a completion before the subscription stops the process, as the
+/// simulator does. `lock` guards `status` and `last`; `step` and the downstream are called
+/// outside it.
 final class DroppingSubscription<Input, Failure, Downstream>: Subscriber, Subscription, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
 where Failure: Error, Downstream: Subscriber {
     enum Step {
@@ -212,6 +213,10 @@ where Failure: Error, Downstream: Subscriber {
     }
 
     func receive(completion: Subscribers.Completion<Failure>) {
+        let current = lock.withLock { status }
+        if case .awaitingSubscription = current {
+            preconditionFailure("\(name) received a completion before it received a subscription")
+        }
         guard end() != nil else { return }
         switch completion {
         case .finished:
