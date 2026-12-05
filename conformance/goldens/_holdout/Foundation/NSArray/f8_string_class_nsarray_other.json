@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSArray/f8_string_class_nsarray_other",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "is_object",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archiver_class_is_nsmutablestring",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "archiver_class_is_nsstring",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "coder_class_is_nsmutablestring",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "coder_class_is_nsstring",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "strict_unarchive_threw",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbc24c99d98bd9b04000f9016dc305d3656471c630f1dd2bf2034a29a192ee5d"
+}

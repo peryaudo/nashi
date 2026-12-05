@@ -25,9 +25,44 @@
       "key": "subject_is_nsarray",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "subject_is_dynamic_type",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subject_is_nsmutablearray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subject_is_array_of_anyobject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subject_is_array_of_any",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subject_is_nsobject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subject_is_class",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subject_is_collection",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "172aefdd339f9d9f11bb66636b514e634693dba212b03ce105439436bc5df882"
+  "source_sha256": "2b7b9acbc5d1ac860f49e78b5c191191bcdb24e5e3b7f7d7384ca50dd102acd1"
 }

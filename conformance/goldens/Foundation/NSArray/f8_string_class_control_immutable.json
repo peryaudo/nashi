@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSArray/f8_string_class_control_immutable",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "is_object",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archiver_class_is_nsmutablestring",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "archiver_class_is_nsstring",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "coder_class_is_nsmutablestring",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "coder_class_is_nsstring",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "strict_unarchive_threw",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b2297e9cd00d57de01e5c03bee31377cfcb5120ad47a9b26980fd0f23fc6078"
+}

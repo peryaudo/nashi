@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSArray/t10_mirror_subject_mutable",
+  "records": [
+    {
+      "key": "subject_is_array_of_anyobject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subject_is_array_of_any",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subject_is_nsobject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subject_is_class",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subject_is_collection",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c078964b7b3eb3dd3d8652700c397dfbeacfe1ffcb7177d5b7c2fa2f73b05466"
+}
