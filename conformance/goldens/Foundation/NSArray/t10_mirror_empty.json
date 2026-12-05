@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSArray/t10_mirror_empty",
+  "records": [
+    {
+      "key": "children",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "collection"
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subject_is_nsarray",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7921ac6a829bcc30270c901474836931bbeaf4b0585cd264270d2c2a7289aaa3"
+}

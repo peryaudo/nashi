@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/q5_common_empty_receiver",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "929775bb286a96f66571fd9ec235204e3759ba277c4de4407ef363cc17b038b5"
+}

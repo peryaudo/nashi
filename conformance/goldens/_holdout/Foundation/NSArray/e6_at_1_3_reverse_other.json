@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/e6_at_1_3_reverse_other",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["s", "r", "p"]
+    },
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [3, 2, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8e63b7c71ea9772de8e0710ddf1d6e6e239917b5f6ae178a2d0ded7738b4ae7"
+}

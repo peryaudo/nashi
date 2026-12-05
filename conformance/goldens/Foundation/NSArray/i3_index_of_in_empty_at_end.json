@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/i3_index_of_in_empty_at_end",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9250b845e932724c868239d9c911836dfe8a4fc3147d2238adc5ee8cd483889e"
+}

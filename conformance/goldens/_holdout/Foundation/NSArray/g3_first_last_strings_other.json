@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/g3_first_last_strings_other",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "x"
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": "y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "465e6494ba84df0c9f797f3d059cf8ae2026e7cf6fee89bef963c1c8f0975cb8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/m1_add_three_other",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": ["p", "q", "r", "s", "t"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d29b48f6352a2f050bd0e493e767b8295bbe9f313a858fd928b87630b2f86f47"
+}

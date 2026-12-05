@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/b1_ints_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "is_number",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [-4, 0, 99, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76b77db796cef855ac6cdd1fd43169c629d9edb4fd076915e252f6938ab0c935"
+}

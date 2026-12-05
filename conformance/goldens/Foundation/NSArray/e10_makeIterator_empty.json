@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/e10_makeIterator_empty",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b709f5c2a5769f25fc21f8fc992561b20b5c7e785939bcbdc80bed94cef5a5b9"
+}

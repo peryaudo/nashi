@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/t3_description_mutable",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "(\n    a,\n    b\n)"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [40, 10, 32, 32, 32, 32, 97, 44, 10, 32, 32, 32, 32, 98, 10, 41]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1cf6748911ac1bdfdbac8440fe44c163698f8682de380f9b4c1a026f8979400"
+}

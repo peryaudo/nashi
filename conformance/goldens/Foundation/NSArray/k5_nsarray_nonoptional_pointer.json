@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/k5_nsarray_nonoptional_pointer",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35ce2a8ac6a272f5b1edc7a4fc19e31c36039963c7c06ba469a9834649de95c5"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/b4_nsmutablearray_to_swift_then_change_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66555463f21b4751b9136a73aa261af7d1778afa303c17d74dbfa2cb170921a2"
+}

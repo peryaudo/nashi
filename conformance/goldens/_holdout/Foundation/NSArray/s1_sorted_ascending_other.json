@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/s1_sorted_ascending_other",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": [-2, 0, 5, 8]
+    },
+    {
+      "key": "receiver",
+      "kind": "value",
+      "value": [8, -2, 5, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8792cf0ca4ba490acca0705929870a72ff0a8956e01ddecd6ff0f7a32fd78b89"
+}

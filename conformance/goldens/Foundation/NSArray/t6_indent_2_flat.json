@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t6_indent_2_flat",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "        (\n            a,\n            b\n        )"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [32, 32, 32, 32, 32, 32, 32, 32, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 97, 44, 10, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 98, 10, 32, 32, 32, 32, 32, 32, 32, 32, 41]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "504ce22f5d64e20c3975dff8921166dbe29a5d286269ba30d32596c35f73ff80"
+}

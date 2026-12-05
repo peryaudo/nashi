@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/r1_archive_immutable_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "383141d37fe38afc8153c97cfaeb69bef891133c74208cb808240418a68719e5"
+}

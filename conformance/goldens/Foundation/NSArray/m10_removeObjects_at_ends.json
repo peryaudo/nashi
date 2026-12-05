@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/m10_removeObjects_at_ends",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": ["b", "c", "d", "e"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e1049870712a08e40950db793ba614adcee7e3dcadcc8c4d07c29400e27d802"
+}

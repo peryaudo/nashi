@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/k1_read_subscript",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ce670a3a98e4e4d7bd2e3331215abbbf9aa670412f67ef9a5611316b590f00a"
+}

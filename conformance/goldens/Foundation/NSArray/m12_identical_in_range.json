@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/m12_identical_in_range",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aecfde3f1d3bc5df37f94c628f8059355dde3f24bb06e5b81ea9d50f20e24dd2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/e10_iterator_direct",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": ["a", "b", "c", null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b4569e82a58088dddf7fb18c46cd3734b8ac68ac0acccd92584ed7149bad93d"
+}

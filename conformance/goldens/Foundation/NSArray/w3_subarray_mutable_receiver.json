@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/w3_subarray_mutable_receiver",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41272b8671067a12adccb40fb950155f087989056f85faaf2c47504808d05447"
+}

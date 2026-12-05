@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/g5_contains_absent_box",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca860df6e0d7b5ba9fac68bc7761d983df8e6df6296b2829fd8ef9a3322fee77"
+}

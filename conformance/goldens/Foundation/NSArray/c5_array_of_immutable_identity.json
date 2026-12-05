@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/c5_array_of_immutable_identity",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04cb6cd9f085f89077e97a1215dcb4dc777943f6c3d77bc522f88dfd7779d3bf"
+}

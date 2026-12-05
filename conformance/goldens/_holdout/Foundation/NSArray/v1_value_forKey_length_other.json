@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/v1_value_forKey_length_other",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [4, 0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38d0858ce2be2da7ba0664b00750bcda79f8b54200dcce103ea4c5bfb707e3f9"
+}

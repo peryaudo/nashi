@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t2_join_dictionary",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "a|{\n    k = v;\n}"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 124, 123, 10, 32, 32, 32, 32, 107, 32, 61, 32, 118, 59, 10, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b27068f7b9ef22b0165e2077ba978d25a41e70a8a206363eb24f0d5c5bf49d3"
+}

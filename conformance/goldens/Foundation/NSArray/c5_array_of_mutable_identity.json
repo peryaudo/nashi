@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/c5_array_of_mutable_identity",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f76e6fff9976aa715e0bb9bc75188e92c306a8f4c6d5f36edf6a3419573afa1"
+}

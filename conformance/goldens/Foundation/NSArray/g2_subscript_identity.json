@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/g2_subscript_identity",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_box",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43780595a15fc8a7b63e8b6f46de8cb0d01e8f8f4bd68cc0434a3960597429f0"
+}

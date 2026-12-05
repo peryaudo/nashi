@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/b1_strings_other",
+  "records": [
+    {
+      "key": "is_string",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["p", "", "q r"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ed67b1c5511666d4dbe3207c0aa2cd57472ca933ababe752786b635c9acef5e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/m3_insert_at_3_other",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": ["p", "q", "r", "s", "z"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2aded9dc31af5b7d6637155941db663b3fc4ed63a39a387551b4f180c1fa9d9"
+}

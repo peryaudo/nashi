@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/g2_object_at",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["a", "c", "e"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ddbcff53328f7e970dd265cd1610e2159165fefcd459621118b66979f463f00"
+}

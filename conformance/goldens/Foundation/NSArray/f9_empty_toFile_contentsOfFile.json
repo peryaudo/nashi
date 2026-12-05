@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/f9_empty_toFile_contentsOfFile",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7db4383c17d7f411c7e2341f37c13ff48bc83a94a0945e373f8a3965d10f1e65"
+}

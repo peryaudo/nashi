@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/s6_function_pointer_context_other",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": [40, 30, 20, 10]
+    },
+    {
+      "key": "same_pointer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "890964d850c9b84c57d0007f0c7c49d1684c1d6f775a8347dd5ab1c58cd886e9"
+}

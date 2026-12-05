@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/NSArray/f1_write_read_other",
+  "records": [
+    {
+      "key": "write_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "read_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "t"
+    },
+    {
+      "key": "int",
+      "kind": "value",
+      "value": -3
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": 0.125
+    },
+    {
+      "key": "bool_as_bool",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nested_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "dict_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "first_bytes",
+      "kind": "value",
+      "value": "<?xml ve"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "549f26708a1b5f351196e09322e2452933e908b1513f3ad2a9bcfc58321d65c0"
+}

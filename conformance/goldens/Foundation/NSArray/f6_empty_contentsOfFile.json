@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/f6_empty_contentsOfFile",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2f3d8b10d7fe28f56247df00d65f05a94ec4006010fca872f5bf0168127340e"
+}

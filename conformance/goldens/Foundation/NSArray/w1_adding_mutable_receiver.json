@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/w1_adding_mutable_receiver",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    },
+    {
+      "key": "count_after",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0db0d26f533363bccfeda80daec9eca57f34189560c19f72016f84c338a0adf9"
+}

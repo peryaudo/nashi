@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/e12_enumerated",
+  "records": [
+    {
+      "key": "offsets",
+      "kind": "value",
+      "value": [0, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93743758c391b59e121d4d5885defb6dca8f53e31deb907444a700b8ef27054f"
+}

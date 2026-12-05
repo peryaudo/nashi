@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t2_join_null",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "a|<null>"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 124, 60, 110, 117, 108, 108, 62]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74564898dcf0cc2532908b226bd6300496fb061c9a335ec72ef4b53a91cea4d3"
+}

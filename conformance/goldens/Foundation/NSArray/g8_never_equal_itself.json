@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/g8_never_equal_itself",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical_index",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "014c02badc4609b9600f7adf75e600f7a36141007bedcfb5aecaef6f8024b283"
+}

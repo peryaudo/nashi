@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/e3_concurrent_stop",
+  "records": [
+    {
+      "key": "within",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4d34c4428d13496fe54f729c1f730370f1b88df077ed6b3f0d5f7230ecf0229"
+}

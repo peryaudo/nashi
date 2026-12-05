@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/w3_subarray_identity",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b1faccdb881305337e96836d92b7d87ece986c5e33b58c3edf6ddcbbdbb080c"
+}

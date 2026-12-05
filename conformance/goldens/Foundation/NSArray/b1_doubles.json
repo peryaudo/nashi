@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/b1_doubles",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1.5, 2.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3058b54d546d30df986ab7cfde1c7c6a963b4571425ad4ff52acbf2c3779fee7"
+}

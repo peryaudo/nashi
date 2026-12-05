@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSArray/q6_copy_mutable_other",
+  "records": [
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "count_after",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8e678644ec80515ce7a7235aac1e56008654801bc8a98f4621a456dc19b1d8c"
+}

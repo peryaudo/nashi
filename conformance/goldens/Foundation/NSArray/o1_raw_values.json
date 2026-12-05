@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/o1_raw_values",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [256, 512, 1024]
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "single_bit",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61f6254755dd924cc1c622e93f5a72c0532924aef739f81f019dac5ab114a578"
+}

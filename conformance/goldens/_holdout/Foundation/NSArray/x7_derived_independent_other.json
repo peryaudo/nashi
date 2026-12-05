@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/x7_derived_independent_other",
+  "records": [
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [3, 5, 1]
+    },
+    {
+      "key": "receiver",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "440d2d8ed5f1b5e1626a16d5f1148a5844f612017eddbb6a5495f8910048dd85"
+}

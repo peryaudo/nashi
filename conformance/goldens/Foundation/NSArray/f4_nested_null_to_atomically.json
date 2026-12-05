@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/f4_nested_null_to_atomically",
+  "records": [
+    {
+      "key": "answered",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5e4dca0b240f1c9547fedd3ba51e112e6fde825c7c8ef29d223b045d0ec9bf5"
+}

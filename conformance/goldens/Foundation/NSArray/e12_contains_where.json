@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/e12_contains_where",
+  "records": [
+    {
+      "key": "b",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "z",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "661d1838b7035b320600fedb034cb0926a70fc0dcb0b15b43d3e069c522e6859"
+}

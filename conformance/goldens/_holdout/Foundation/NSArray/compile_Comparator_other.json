@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/compile_Comparator_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00e5670afef34d9a965acca5fb6423d29484fd361ac50c67ade30f30f9f63c9e"
+}

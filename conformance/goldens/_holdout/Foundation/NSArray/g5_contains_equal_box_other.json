@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/g5_contains_equal_box_other",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc7070e18fe25b0f548da597581ef06a0963ce1f69650024762c8db4726efdff"
+}

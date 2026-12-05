@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/g1_count_one",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54b9481b46070c52ecdf7037ed33931203811f71c4bcea17d974f766a829f273"
+}

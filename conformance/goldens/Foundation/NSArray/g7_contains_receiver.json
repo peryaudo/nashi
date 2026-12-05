@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/g7_contains_receiver",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "searched_calls",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "element_calls",
+      "kind": "value",
+      "value": [0, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00e5510f7a1183054fc30668c820a7b7757b2a8ac6633ca8e55f2258eab30f10"
+}

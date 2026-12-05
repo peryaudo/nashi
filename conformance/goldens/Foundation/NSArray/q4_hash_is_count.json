@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/q4_hash_is_count",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "boxes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hundred",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7101a139c3bb7b8ea05618e866c1cb0394455f8a893522f28801eb6c47680fc"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/b8_optional_ints",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "second_is_null",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed419e190ef02f9bfd405d48f440fa9e7c5b1aa306a3d39d64d37aa931c7f033"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/f4_top_box_toFile",
+  "records": [
+    {
+      "key": "answered",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e683af86f22dc3d8fdd2efd7c2e5356ad266b99c03fbb31ac1a2f17a0fd2e10c"
+}

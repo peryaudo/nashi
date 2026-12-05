@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t9_string_describing_other",
+  "records": [
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bedd6af96c2bf835479aebeb90c4848ec25c565627e53ccc792888f251b879ea"
+}

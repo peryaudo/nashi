@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/k11_adding_type",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c59bf4381946d8daa46dae7e5407a27a69b3780c7836c71c7d2b7cb1c6a9e9b"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/k9_arrayLiteral_explicit",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f2addd23c875a3100cd0a4812fb9e6ed6ed2dbbe0fcc6d955733dd1572923a2"
+}

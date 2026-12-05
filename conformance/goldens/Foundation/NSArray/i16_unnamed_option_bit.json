@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/i16_unnamed_option_bit",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43e6dfb1399f0ecbe9734b2ec8ce74ef13d07e09bbb0e05fec446bd56fe48416"
+}

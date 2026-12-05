@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t5_locale_en_US_POSIX",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "(\n    \"1234.5\",\n    7\n)"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [40, 10, 32, 32, 32, 32, 34, 49, 50, 51, 52, 46, 53, 34, 44, 10, 32, 32, 32, 32, 55, 10, 41]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46d0e6012c4decc24fdf8f1d7ce607b61ad7d58352602d84f1daacc3f4cecab8"
+}

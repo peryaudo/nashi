@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/s8_hint_ten_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 28
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17d0bef3060e9e7f4fccb48848a118a12529e305d6bf8d845ebc50a81288aba9"
+}

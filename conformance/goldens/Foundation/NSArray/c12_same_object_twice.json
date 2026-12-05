@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/c12_same_object_twice",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d14e10ffae2c35155f240e298e6a6592c646eba2fc9dffd41efc33197ebb864c"
+}

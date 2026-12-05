@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSArray/f4_top_null_to_throws",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3851,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bb8bb129b6767a03f3df240edd37a01d5021cc089ceba3cd028a6b56a913ae7"
+}

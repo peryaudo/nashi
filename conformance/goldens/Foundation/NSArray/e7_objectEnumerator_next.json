@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/e7_objectEnumerator_next",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": ["a", "b", "c", null, null]
+    },
+    {
+      "key": "nil_after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4444ede608f83c556ac7b6603844f799a8cdc121bc5495ded312e7bee0c761d"
+}

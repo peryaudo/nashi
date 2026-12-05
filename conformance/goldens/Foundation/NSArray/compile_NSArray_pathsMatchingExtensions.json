@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/compile_NSArray_pathsMatchingExtensions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89bc2f424087d71eb3483a7117ba1cf9a5daa6dd6649cca1ad09a11cbce2d721"
+}

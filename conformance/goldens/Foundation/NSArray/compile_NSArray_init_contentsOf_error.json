@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/compile_NSArray_init_contentsOf_error",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76fe1acb1f2b363201c8b45f4d7365ce3651cf9ed6abb423bd270cd9af2e398e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/g3_first_last_after_removeAll",
+  "records": [
+    {
+      "key": "first_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "last_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a47916d563f54fff06c3d0e9c9c34cfc9b280ec63634abb6f528897ee912657b"
+}

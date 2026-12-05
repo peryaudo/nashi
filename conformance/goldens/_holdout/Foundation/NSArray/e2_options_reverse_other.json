@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/e2_options_reverse_other",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["z", "y", "x"]
+    },
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [2, 1, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f0d81b622dd5fb9242703f55e93773ddbc9bf1928ef8d079497b0f1ea9b226c"
+}

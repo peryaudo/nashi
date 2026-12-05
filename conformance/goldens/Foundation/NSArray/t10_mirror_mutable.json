@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSArray/t10_mirror_mutable",
+  "records": [
+    {
+      "key": "children",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "collection"
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["nil", "nil"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subject_is_nsarray",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2c9916754585d4f1a89beb6b125a846da46bcb3123777c60ad5b240166bd331"
+}

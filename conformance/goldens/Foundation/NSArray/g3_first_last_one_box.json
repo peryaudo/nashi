@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/g3_first_last_one_box",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddb14f6b002c40b12023987973b391b1e921009c6e811a997564059e26fe9c51"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/m15_removeObjects_in_boxes",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4d133700f1212db06582773b757d434d7445da18ced34fc98731df1ea863114"
+}

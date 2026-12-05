@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/m18_replace_set_1",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": ["a", "z", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d87186d3fa5c434fc1ab9fb494657836f10161cf6314486376ce362e1752cf5"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/i4_identical_in_range",
+  "records": [
+    {
+      "key": "x1_1_2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "x2_0_1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "x1_0_0",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc03fc4af5be9a756a592dbd296753147f414e3113d8cc2f469ef5d44b3e6082"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/g4_objects_at_whole",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["a", "b", "c", "d", "e"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5344f665a1634a31bbe42ca728038cbf56667dc027656e04544002caca824fa5"
+}

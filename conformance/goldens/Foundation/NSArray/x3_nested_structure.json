@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/x3_nested_structure",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74765cf3e97e2d3103eae3f751748b43c42702648776e37f93bbb27a7e021b7f"
+}

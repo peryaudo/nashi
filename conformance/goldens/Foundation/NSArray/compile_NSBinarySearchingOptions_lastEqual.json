@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/compile_NSBinarySearchingOptions_lastEqual",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18aff8c56e127a60c05b589ac2b7dc7d3ebd551a8de569498c1e631f94131fb0"
+}

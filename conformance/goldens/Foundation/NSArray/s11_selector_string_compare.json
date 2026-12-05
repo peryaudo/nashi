@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/s11_selector_string_compare",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["A", "B", "a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa663a102cb62a953799d445ce4104d6eef06b04679f9ee41bec01f220e5e681"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/t11_paths_txt_png_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["a.jpg", "b.gif", "d.jpg.gif"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bb2815b24d44e76afb8dc48c88119453725b27c3ba51c046fafdd3d241787be"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/f4_nested_box_toFile",
+  "records": [
+    {
+      "key": "answered",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "096bf96144704be4ec427fde708e25477330ff08aad8c69685e43f828ecafa5b"
+}

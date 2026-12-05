@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/g4_objects_at_empty_set",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e497c912c26b2b851d5652bd9368c863286c171b41bfa3fcac4639c6e526f8fc"
+}

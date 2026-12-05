@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/o2_union_raw",
+  "records": [
+    {
+      "key": "equal_sum",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e70e8a07e87118e8d81914ebdbf6d53303ebebea639a1ca0ea693ca878db513a"
+}

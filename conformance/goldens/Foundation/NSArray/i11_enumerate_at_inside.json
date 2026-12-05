@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/i11_enumerate_at_inside",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18f9af0ca80c70ab5cbd609f4d75942fe63ed73d5362bcee0293942245ba8a0e"
+}

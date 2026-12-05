@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/s2_unstable_comparator",
+  "records": [
+    {
+      "key": "tags_ascending",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0b2783560219cef0023dfa407988ee55c81b8a45483da2a3546865de48bad58"
+}

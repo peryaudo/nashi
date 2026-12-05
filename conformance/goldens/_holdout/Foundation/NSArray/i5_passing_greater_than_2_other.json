@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/i5_passing_greater_than_2_other",
+  "records": [
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [0, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64f76fd91a46cc821ed526b2a2ae8ead1af9a2b0e9fd7b61d1fd5a67011d9651"
+}

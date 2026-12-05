@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/b10_slice_via_array_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [40, 50]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7c47afd4bbaa6bacb3503cb5372958f8c0f73a1fe034c370142621b7070df5d"
+}

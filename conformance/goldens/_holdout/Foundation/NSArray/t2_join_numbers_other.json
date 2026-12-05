@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t2_join_numbers_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "-7,0.5,0"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [45, 55, 44, 48, 46, 53, 44, 48]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccd33c865bc40bdfd5db6dec7fa19f6be4e98e4fc3df4fc4460f7c2ea99fc1db"
+}

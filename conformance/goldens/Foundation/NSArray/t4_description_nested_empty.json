@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t4_description_nested_empty",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "(\n        (\n    )\n)"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 40, 10, 32, 32, 32, 32, 41, 10, 41]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0ab6745fa57d5d1de0acb0ad9d1d116c996078b76d3e3c3b2f088f90dddcfb1"
+}

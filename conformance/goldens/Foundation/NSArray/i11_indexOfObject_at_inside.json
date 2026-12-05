@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/i11_indexOfObject_at_inside",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb44ce86fb6f5b795b55078c01105592fbfa06c0746627cd07285b024bff29d6"
+}

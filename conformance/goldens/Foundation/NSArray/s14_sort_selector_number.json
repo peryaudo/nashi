@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/s14_sort_selector_number",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f9d57dfdc185342aaa1793ec1a8c8bfccc733d91228676816c4259aa96b4081"
+}

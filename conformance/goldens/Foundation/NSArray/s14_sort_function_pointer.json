@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/s14_sort_function_pointer",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": [3, 2, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccc97c83a37e4c87cac57066c1eaf2ee451e5c54a81916af567fe36aae9a4e74"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/i13_insertion_below_0",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fabd820d62ae5b9fbeefb45ab1f9320a97b8f9e64dabfa55da49cc32ca18166e"
+}

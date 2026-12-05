@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/m15_removeObjects_in_a_d",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": ["b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93834050ffeb789f8144dae4b7f0252c504464fbbec6c07a0ec41fc68fadb2de"
+}

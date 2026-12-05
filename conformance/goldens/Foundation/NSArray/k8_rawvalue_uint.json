@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/k8_rawvalue_uint",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 256
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "289e35f7bfcadc5d4403da1ca7d19c2edfdbb05d6b783df809aa179adc05f585"
+}

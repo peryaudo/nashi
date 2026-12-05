@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSArray/f4_top_box_to_throws",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3851,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7838804ff7e2c570a5fa4b1e94beb29115b4688b9c0245b76c2bb46e51efef72"
+}

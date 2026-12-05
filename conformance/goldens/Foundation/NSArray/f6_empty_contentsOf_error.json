@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSArray/f6_empty_contentsOf_error",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 259,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8c918c86b7cf329ef853d28db9e5d8cbbb7f409577a48f820a89c235633c760"
+}

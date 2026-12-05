@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/v3_setValue_immutable_receiver",
+  "records": [
+    {
+      "key": "after_set",
+      "kind": "value",
+      "value": [5, 5]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "still_has_key",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdce6a020ebe87a3961383da170976564e48931f98ef14cc9a08c9972fa39083"
+}

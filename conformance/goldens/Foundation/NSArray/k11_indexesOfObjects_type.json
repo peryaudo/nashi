@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/k11_indexesOfObjects_type",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2ceaa5569bf91cb2a8ac03275000fdbcf367f1aafbf82a415950bbd1e8a65d2"
+}

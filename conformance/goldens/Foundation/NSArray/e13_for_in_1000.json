@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/e13_for_in_1000",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": 1000
+    },
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": 499500
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b9aebc18c29aa13b4223304d606fd14a154d6f69f91791cc980111115708377"
+}

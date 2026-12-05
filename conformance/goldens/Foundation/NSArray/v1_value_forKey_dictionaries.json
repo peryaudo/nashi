@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSArray/v1_value_forKey_dictionaries",
+  "records": [
+    {
+      "key": "is_array",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "first_two",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "third_is_null",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "762b14199acbbc9fbb536276f617e13c13c03f1f07eebe189a9ef7120c19a498"
+}

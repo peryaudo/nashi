@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/t11_paths_txt_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["x.md", "q/r.md"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fda7cd3a0ea55f987dbcd2f37b95af5d26f856c334d3ff4117af6bbbd6727f19"
+}

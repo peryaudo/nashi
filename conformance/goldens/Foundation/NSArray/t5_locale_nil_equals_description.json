@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t5_locale_nil_equals_description",
+  "records": [
+    {
+      "key": "flat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nested",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c193f9668580096d7c4e3b658d9c38dfca2bbda2e4465a85348ba076edf8c6d4"
+}

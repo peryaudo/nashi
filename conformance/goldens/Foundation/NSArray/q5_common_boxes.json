@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/q5_common_boxes",
+  "records": [
+    {
+      "key": "is_receivers",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_others",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85c877d7370f5f324b05c467c5b9999216a69be49c023db6a14494806752b544"
+}

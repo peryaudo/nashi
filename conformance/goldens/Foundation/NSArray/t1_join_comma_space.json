@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/t1_join_comma_space",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "a, b, c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94c66396df99993680ea51f50324bcf87f13300aafcacd9487796fece1e5f65d"
+}

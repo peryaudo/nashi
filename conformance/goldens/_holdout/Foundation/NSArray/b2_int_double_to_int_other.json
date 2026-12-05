@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/b2_int_double_to_int_other",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f951a22cee8ecc524c5d6cea1a0d7d3795d3c85bbf64e78bd99056ed395e08d"
+}

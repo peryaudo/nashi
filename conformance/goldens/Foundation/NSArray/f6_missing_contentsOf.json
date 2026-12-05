@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/f6_missing_contentsOf",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "656809ba654ee71ba633e99eb1dfae98750b9badad65c958295f3ca36160f41d"
+}

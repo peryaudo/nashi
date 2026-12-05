@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSArray/m26_inherited_after_removeObject_at",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "b"
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0513be754cfe344710808db2ead2bd6b78326a69e3289006609fe71923066e70"
+}

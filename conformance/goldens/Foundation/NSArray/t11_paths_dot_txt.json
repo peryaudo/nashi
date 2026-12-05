@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/t11_paths_dot_txt",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a03b24d87bb65e749af89effb624d1cc7886526bc80d59a829868a939ea45ae"
+}

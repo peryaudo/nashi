@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSArray/m26_inherited_after_insert",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f25812dacfafc8f2d0dfeb00c8302f0b13a80e60f635204ea2a85ccf63d9c03f"
+}

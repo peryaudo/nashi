@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/q1_mutable_and_immutable",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19cd45c297c3ebb27984529e7e1c96a2cde86a196922326d7ebb251671b898be"
+}

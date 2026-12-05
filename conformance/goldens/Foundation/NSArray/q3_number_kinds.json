@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/q3_number_kinds",
+  "records": [
+    {
+      "key": "double",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bool",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb1f20a21c6b9c3372938376b0d95ce1905c7ca378ef3f6a2e4a7fbc4e6a6359"
+}

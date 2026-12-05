@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/q5_common_none",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a63c17f1971ca884aeb9d9028a4fff66b84b5d64ccd29a9e59e16e4ee1886f8c"
+}

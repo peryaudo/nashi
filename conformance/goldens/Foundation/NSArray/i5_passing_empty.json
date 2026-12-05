@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/i5_passing_empty",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f73f35b3519ee6bd7c8af7ae9cdd8ef13f20b4a014327b26d4c63c7f296f0e2"
+}

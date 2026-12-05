@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/q3_string_kinds",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c78d8d9072a664953e9253d21d5d1c3587eadd9f5c0aeda664eb6ac7e92d29ff"
+}

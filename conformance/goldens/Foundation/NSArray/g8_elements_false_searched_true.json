@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/g8_elements_false_searched_true",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd05b1d4ee71fe25e39233b1eaaad010a2aac9e60b49f045283fa848df401a87"
+}

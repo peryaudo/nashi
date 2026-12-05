@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSArray/i15_comparator_arguments",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "always_first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "always_second",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "exactly_one",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3475dd41cd785e997515b50eb1a66cd7d563de5048442051d976645a40c061db"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/f7_xml",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["p", "q"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75bb58e8e0e4fe481ed56330475c885bb6a59747a9e5cb5ac070ef0f02febab1"
+}

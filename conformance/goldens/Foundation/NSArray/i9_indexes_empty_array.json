@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/i9_indexes_empty_array",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b7ac719fdaa7e9ceec41072311aa63d1bf5848ee5eb1fb704e49a7f562181d2"
+}

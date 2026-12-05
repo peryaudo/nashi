@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/i1_notfound_is_int_max",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb309decf6c20279b6b40404579ca1e2bfcbdaabfc45b863fabc2a92f01b5aef"
+}

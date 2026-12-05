@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/q6_copy_immutable",
+  "records": [
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e8dd6c5c5c3cb13ff84172714229e18ed36a725a7c4bb95e6e29382c22444f1"
+}

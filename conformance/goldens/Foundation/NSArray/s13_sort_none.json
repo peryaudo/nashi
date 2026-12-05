@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/s13_sort_none",
+  "records": [
+    {
+      "key": "tags_ascending",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "504191ff6436a205677eabeca3e3eee6163b1bf27c39b4ba1989e5a8dddc5852"
+}

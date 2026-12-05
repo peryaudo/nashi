@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/k6_write_toFile_atomically_builds",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5737930930807a85b606e395f40e1bd67f29006701836c485f95511a16a0fc98"
+}

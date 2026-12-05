@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/m21_replace_ranges_1_1_1_2_other",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": ["a", "b", "w", "x", "y"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "221d2352a6e0f110794af039da1c97a340dc5bff9c3d9636929b125c04d47659"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/i6_stop_third",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "836d3beb2f1e761ad1a96b8e0f71f00b4394d9f3ae5eab61335947e1ea2b1161"
+}

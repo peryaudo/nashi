@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/i14_range_9_insertion",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5263badc5a92bc81c7426c9f5fb78fbd0ec73575391c21f34111dfca28131cbc"
+}

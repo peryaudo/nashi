@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/e2_options_none",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["a", "b", "c", "d", "e"]
+    },
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f64d35044e0a80a3ef575f2f033a82d38d24a9cae8dc967673a28f98ca86ade7"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSArray/q7_mutableCopy_immutable_other",
+  "records": [
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "copy_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "original_count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b48956510dddc8f40dab6ef52c2920934193606f7e643701cb3e296d0736dd61"
+}

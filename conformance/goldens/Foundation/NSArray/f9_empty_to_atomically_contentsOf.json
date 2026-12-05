@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/f9_empty_to_atomically_contentsOf",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e564518f28f97c7eac347e9db6c1eade97a7d0c2afb65a08891ce870c0819c1f"
+}

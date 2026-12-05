@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/q2_isEqual_swift_array",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "650462a28bbfa7f0951d3b82ac8169bfea3cb29e65dbaf0d1051570af010f924"
+}

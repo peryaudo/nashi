@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/k1_set_mutable_subscript",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": ["x", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20bd2580a44bc701e337bc156a7633968f7f62e932e1cd3e172a011cbcf327ee"
+}

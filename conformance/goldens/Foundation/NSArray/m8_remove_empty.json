@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/m8_remove_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83b58a83693c54e212254526bac942a9e52164c05b8d73d806bfce07351478d3"
+}

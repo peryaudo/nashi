@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSArray/c9_mixed_literal_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "is_number",
+      "kind": "value",
+      "value": [true, false, true, true]
+    },
+    {
+      "key": "is_string",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "first_as_bool",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "first_int",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "z"
+    },
+    {
+      "key": "int",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": 0.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9dda1896815418d91b3f2df2841379b4001d42a1a06b2296bc9b31b64a2aef7"
+}

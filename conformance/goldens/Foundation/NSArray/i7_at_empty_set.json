@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/i7_at_empty_set",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a75cb98dba7c6c9ef3c98d3060ac87488ac6fac5fbc73ca1b9c8f4d30f46691b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/s6_function_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "103652c72369c7372e4b52d64e25d79a0589fcf9dbae0b88243d8840f453dd29"
+}

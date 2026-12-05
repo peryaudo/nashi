@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/compile_NSMutableArray_replaceObjects_at_with",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "129e270c2ca36d9514e5df38dec8bbd5f8694842cd10fb304ec2d58acb43bbe2"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/k5_mutable_nonoptional_pointer",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b0b4d5515264a5cb36980dbc8d447f754086b57608f0452129825690869fb53"
+}

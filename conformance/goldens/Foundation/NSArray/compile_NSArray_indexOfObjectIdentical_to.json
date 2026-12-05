@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/compile_NSArray_indexOfObjectIdentical_to",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0850440611bf4bfb3e8fc7ab56dcadaece94078f4341abaa73ef9b9b85d61ced"
+}

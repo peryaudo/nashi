@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/q3_nested_equal_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39e219c71fd1818a6888d47dc5d8cc85c548e6f7782368494a8a55761c41f5b1"
+}

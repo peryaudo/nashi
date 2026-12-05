@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/b3_nsarray_boxes_to_nsobject",
+  "records": [
+    {
+      "key": "nsobject",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "box",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e793c19ee578fbd705d200703414f947b6c8c0b14228368c82250434f9415961"
+}

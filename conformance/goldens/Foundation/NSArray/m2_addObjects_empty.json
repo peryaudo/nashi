@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/m2_addObjects_empty",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4cc678f57ca46c356f9ad4f46d6fe10bb575237d23d11bda00c8b1e060f5fb9"
+}

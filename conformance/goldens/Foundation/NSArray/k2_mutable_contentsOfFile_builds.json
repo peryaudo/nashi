@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/k2_mutable_contentsOfFile_builds",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "780e0d0d357044cfe03ee4b6ddbf0af65441e7b0b046feedf80c71d2a19a2173"
+}

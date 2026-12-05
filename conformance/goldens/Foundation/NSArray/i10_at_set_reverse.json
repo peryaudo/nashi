@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/i10_at_set_reverse",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [2, 1, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cc8b4e6de978043e35a2b09faf3f71e5240f8edb6b6fa1ac0ab41c860745011"
+}

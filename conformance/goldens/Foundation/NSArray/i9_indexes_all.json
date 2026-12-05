@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/i9_indexes_all",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fed3e6f47c55d8b92aca4a3cdecbecd8db30f45e7525f1dd147f792f181739d"
+}

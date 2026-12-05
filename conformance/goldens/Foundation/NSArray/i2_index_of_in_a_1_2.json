@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/i2_index_of_in_a_1_2",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd1bc4b106e1a023ea26b4d35172342b98772f4394999b260585ccc704380526"
+}

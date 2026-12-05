@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/b3_swift_boxes_to_nsarray_other",
+  "records": [
+    {
+      "key": "to_nsarray",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2ea04b16bb0e564013c910f46e90fe5473d31891d95db81d0f68644f5af3fae"
+}

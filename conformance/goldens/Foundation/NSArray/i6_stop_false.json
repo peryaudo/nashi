@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/i6_stop_false",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ef482b809c93a85234cddaf5392edefc34d306b67bc0ebe5cf41d8fda5f681f"
+}

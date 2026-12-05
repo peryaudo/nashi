@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/x6_sort_then_search_other",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": [10, 20, 30, 40]
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "insertion",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10f01a761d79503bbfc13121e5431c802842e61db7a134be32b11f4df3d1b876"
+}

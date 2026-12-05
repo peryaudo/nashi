@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t3_description_strings",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "(\n    a,\n    b\n)"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [40, 10, 32, 32, 32, 32, 97, 44, 10, 32, 32, 32, 32, 98, 10, 41]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42b8c9846404490d83883a23f8676bc413374c536c71dc9efae621313200b787"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/e10_iterator_reverse_enumerator",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": ["c", "b", "a", null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b010b049b5d8f3abe86a18c9784856bded1e424cba32957011548023cf5ac40"
+}

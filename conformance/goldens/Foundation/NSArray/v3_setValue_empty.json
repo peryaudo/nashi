@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/v3_setValue_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94aad6287c484e181b586fcfaf4bd6865808461cea938c76fe14df7f3f24c2d3"
+}

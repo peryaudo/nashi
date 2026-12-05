@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/e9_object_add",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17e85c27e9f793c3d76c3a203af569f4aa96db681687ae2da2a5546c9d9db0e8"
+}

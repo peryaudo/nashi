@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/c8_mutable_from_immutable",
+  "records": [
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cbc5064fcd1d3ba819a03e9961e7264883f74cc22abde56b10c1b961bf03e84"
+}

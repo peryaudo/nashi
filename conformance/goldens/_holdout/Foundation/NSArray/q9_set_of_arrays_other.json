@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/q9_set_of_arrays_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3815c7eb40610e0f1a5917e2f6518c367fed054ca7ad0e4ada07496c45a965c7"
+}

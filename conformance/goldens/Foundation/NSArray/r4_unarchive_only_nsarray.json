@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/r4_unarchive_only_nsarray",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb1c0a27b7db312acc83cef9a496ef75c97c6109a6e336190718a3c238e81b76"
+}

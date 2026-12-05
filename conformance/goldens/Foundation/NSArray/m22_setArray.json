@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/m22_setArray",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": ["x", "y", "z"]
+    },
+    {
+      "key": "same_array",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbd7da65d97f47bae7d11468b8c58862a99d0c5a8046ed55055f6b68c171c415"
+}

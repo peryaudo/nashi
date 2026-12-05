@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/m16_removeObjects_range_whole",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4645c2c6b79d38870bf309bba6eaa2950409e99eb86a7614e929a8910e2db04"
+}

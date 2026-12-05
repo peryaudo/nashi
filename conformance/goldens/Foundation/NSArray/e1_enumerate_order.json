@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/e1_enumerate_order",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["a", "b", "c", "d", "e"]
+    },
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9196c919ab0932b6043a399b11af92a57d341240852e34f4bfef4cf0d784039c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/t8_order_description",
+  "records": [
+    {
+      "key": "letters",
+      "kind": "value",
+      "value": ["D", "D", "D"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "501574354bf9b81de220af5f599012975757a0f870b32e53d4c7bb93bcb994b6"
+}

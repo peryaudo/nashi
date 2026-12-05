@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/v3_setValue_mutable_dictionaries_other",
+  "records": [
+    {
+      "key": "after_set",
+      "kind": "value",
+      "value": ["z", "z", "z"]
+    },
+    {
+      "key": "still_has_key",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79e1368d378a79a89ce5714c33a007d5752d4c3e53cdd6f65c21ad4641f87a7c"
+}

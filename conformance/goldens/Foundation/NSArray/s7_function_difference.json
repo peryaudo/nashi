@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/s7_function_difference",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": [10, 20, 30]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "214da38c652223ce3b875a4b3216fa3a1e887ba848a9aa7f8901e4e20c3a606f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/f7_old_style",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["a", "b", "c d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26f329b0669110c84920c2720a4887a2776d68ee53ba463f253f29b9ed0d267c"
+}

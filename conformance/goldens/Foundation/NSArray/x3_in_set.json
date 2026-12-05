@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/x3_in_set",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14da539995d35b42e323c1bf521815eac0cfbddaa77a173c8696200ccd7d3e7b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/q1_other_order",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ec3c37e7e73796bb732728373369e5f5ce3b41fe1ba5936ea870e28024b236d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/compile_NSArray_lastObject_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0db7e0d4f7b512f3f9b3e120ddaaa4f9df865f5fbb046fa6ff92a656e0ece271"
+}

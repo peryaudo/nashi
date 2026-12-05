@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/q1_equal_boxes_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b430da42daee171c142589f71a1dc44b26121132dea0b5bfc20f7cf49a5071a6"
+}

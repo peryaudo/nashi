@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/i12_find_1",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d362672755933c0853eb6c18d386aa56cb25205b2a2e6a68dd0dd1d0fa1d9b5"
+}

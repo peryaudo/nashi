@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/i4_identical_first",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c607e05fe95ed0157d6808df6617070d516762f76f0b7e0d993617a46c754651"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/k11_sortedArray_type",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "850d20d156949980507fbc748e21bfa228f6da845ea5a1148b8e4bb60cc355cd"
+}

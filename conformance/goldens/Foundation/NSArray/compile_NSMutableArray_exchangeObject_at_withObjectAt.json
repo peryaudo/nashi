@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/compile_NSMutableArray_exchangeObject_at_withObjectAt",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23e8ba82a195efb573a4ac1374fe177f586f75dcde089204ce05b2238e2e0227"
+}

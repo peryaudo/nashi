@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/w2_addingObjects_identity_other",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f99a4aa22683b6ea903ff49e3600be539a49ae4dbf116572737e3485684e164"
+}

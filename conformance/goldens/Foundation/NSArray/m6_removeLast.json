@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/m6_removeLast",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1df0c48678e38f5845389d4b0fc7807338dbccdee29754798cd987cba062df6"
+}

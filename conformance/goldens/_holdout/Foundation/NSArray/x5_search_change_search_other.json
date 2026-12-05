@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/x5_search_change_search_other",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "after_insert",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "after_remove",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3029df22db04d62950f0f20e85733c792c20c43e506862e490039a19f53f6fc"
+}

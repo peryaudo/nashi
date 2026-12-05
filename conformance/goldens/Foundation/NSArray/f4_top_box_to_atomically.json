@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/f4_top_box_to_atomically",
+  "records": [
+    {
+      "key": "answered",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4629a9c7ef7016a9cd3903ce67de01326e5190842019c75678bf06415c19e52"
+}

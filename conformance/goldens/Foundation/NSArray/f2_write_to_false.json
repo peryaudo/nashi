@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/f2_write_to_false",
+  "records": [
+    {
+      "key": "answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "read",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddee7de9c391e7d862bff6d9f86ede456ca5ebdd1c89e53012dbb5753d06c231"
+}

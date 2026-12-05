@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/e12_map",
+  "records": [
+    {
+      "key": "mapped",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71577674b35a78ff8c36e5a76b355fc5b61ec729a2dc5a088e0bcac16321868b"
+}

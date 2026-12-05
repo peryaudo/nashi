@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/s8_hint_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "is_empty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9743dab8e34dccf3c47eb9bf99b7d2facc7b34b113fc672853569370bfdfa7a2"
+}

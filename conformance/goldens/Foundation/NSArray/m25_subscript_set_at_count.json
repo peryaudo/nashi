@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/m25_subscript_set_at_count",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": ["a", "b", "c", "x"]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "035d75d5bcb3032f625809574c5577c4f7a5e1c514f1ebb7cc2f9aa8bf1737e1"
+}

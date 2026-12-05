@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/c10_capacity_insert_at_0",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55a1f181ae1de7fa240a5f1bc9b7d547cd3034a3817365039d99ab2ab77a594b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/q1_itself",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fc1222587a92a0f2e5b4226acb1d5d6eead51a055d32b735343caffe8b53b16"
+}

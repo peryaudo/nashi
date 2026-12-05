@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/b2_ints_to_double_values",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17283fc8cfdde01d90f03d68cb6ccf9ced5b2d58615dd93208782aaf8f4a2725"
+}

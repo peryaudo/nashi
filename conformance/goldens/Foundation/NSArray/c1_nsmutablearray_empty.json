@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/c1_nsmutablearray_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b4ce693464866530545d586cb9a676c0e6bb3c6559c51bcb4394960afc3ba35"
+}

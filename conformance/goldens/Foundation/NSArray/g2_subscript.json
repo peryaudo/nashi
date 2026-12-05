@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/g2_subscript",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["a", "c", "e"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f5ee11cae12a7380c4df99036ce4c5be29f3102da8eb52351d3850cf574d00f"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSArray/o2_set_algebra",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "union_is_all",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "intersection_is_insertion",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subtracting_is_first",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8df7be6cc0b398562c533f5c58e012d1b6907976330d8207e88ae8cc6ad7d00e"
+}

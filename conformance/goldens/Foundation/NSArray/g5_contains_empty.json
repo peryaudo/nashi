@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/g5_contains_empty",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c2e0ecec087f6177f096fc6ac10ce67432a75eeb2d3f72bad3d6c90bd934e44"
+}

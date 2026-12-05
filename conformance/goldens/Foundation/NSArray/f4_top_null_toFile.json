@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/f4_top_null_toFile",
+  "records": [
+    {
+      "key": "answered",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28c4f3396ca7814b963a6573152bb16b576f3026a6658ae9de33c00c38b1dd35"
+}

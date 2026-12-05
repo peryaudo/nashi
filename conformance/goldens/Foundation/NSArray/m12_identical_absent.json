@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/m12_identical_absent",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "381ba56c24ad0eacd4d9983af9ac8ea5eb3c2ce775c47e1458ec6a9355999c0c"
+}

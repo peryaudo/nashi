@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSArray/t10_mirror_strings_other",
+  "records": [
+    {
+      "key": "children",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "collection"
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["nil", "nil"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subject_is_nsarray",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "172aefdd339f9d9f11bb66636b514e634693dba212b03ce105439436bc5df882"
+}

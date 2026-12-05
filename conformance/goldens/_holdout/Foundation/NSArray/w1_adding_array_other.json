@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/w1_adding_array_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e8885afd6141a3ac760331e574a587901fd55a477ff7f5c42f49c1b775e8dd6"
+}

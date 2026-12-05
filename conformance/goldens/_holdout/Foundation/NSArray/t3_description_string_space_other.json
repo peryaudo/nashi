@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t3_description_string_space_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "(\n    \"p q r\"\n)"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [40, 10, 32, 32, 32, 32, 34, 112, 32, 113, 32, 114, 34, 10, 41]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f06c8b63b2e8fad47fded09e00049faf9f41616925b3c8da15798be05d96c4d"
+}

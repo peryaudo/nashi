@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/m20_replace_range_1_2_xy",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": ["a", "x", "y", "d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7825edf8816d740f62b26aa3ff021ec036ccea5dc9ac6c011dd3310649c78b55"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/b7_nested_dictionary",
+  "records": [
+    {
+      "key": "is_dictionary",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "back_k",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "429a0b97dae73099e88d96e0998055d2e177b59e551c7c2d6ac87da55df5d173"
+}

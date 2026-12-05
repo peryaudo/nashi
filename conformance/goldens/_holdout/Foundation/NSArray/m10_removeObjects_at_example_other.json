@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/m10_removeObjects_at_example_other",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": ["q", "t"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a7b53f5b80ba40574a27742855405ae5aeac91b4f332ca82ca0789ef437658d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/s10_hint_zero_bytes",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcb9ffaae93513dabd4d427c91ec2b91f68c0b36d6139c34370f220be132e9ae"
+}
