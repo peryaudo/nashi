@@ -25,6 +25,117 @@ def tool(name, **tool_input):
     return {"tool_name": name, "tool_input": tool_input}
 
 
+def at(event, cwd):
+    """The event as sent from that directory (a role's own directory otherwise: see main)."""
+    return dict(event, cwd=cwd)
+
+
+SHARD = os.path.join(ROOT, ".worktrees", "shard-0")
+# What the planner writes (PROMPT_AMENDMENTS item 35 (a)): BACKLOG.md and DECISIONS.md in the root
+# worktree, and nothing else anywhere.
+PLANNER = "the planner writes only BACKLOG.md and DECISIONS.md"
+PLANNER_GIT = "the planner runs only git commands that read"
+PLANNER_DENIED_FILES = [
+    "Sources/Foundation/NSString.swift", "conformance/probes/Combine/Operators/map_basic.swift",
+    "conformance/goldens/Combine/Operators/map_basic.json", "conformance/holdout/Combine/Operators/x.swift",
+    "conformance/PASSING.txt", "harness/CYCLE.md", "harness/state/cycle", "tools/next-work", ".claude/hooks/pretool.py",
+    ".claude/agents/nashi-planner.md", "Makefile", "Package.swift", "CLAUDE.md", "RULEBOOK.md", "PROMPT_AMENDMENTS.md",
+    "PROMPT.md", "PROGRESS.md", "NOTES_FOR_HUMAN.md", "README.md", "docs/known-gaps.md", "docs/BACKLOG.md",
+    "harness/DECISIONS.md", "BACKLOG.md.orig", "AGENTS.md",
+]
+PLANNER_CASES = (
+    [(ALLOW, "planner", at(tool("Write", file_path="BACKLOG.md", content="x"), ROOT), "planner writes BACKLOG.md in the root worktree"),
+     (ALLOW, "planner", at(tool("Edit", file_path=os.path.join(ROOT, "DECISIONS.md"), old_string="a", new_string="b"), ROOT),
+      "planner edits DECISIONS.md in the root worktree"),
+     (ALLOW, "planner", at(tool("Edit", file_path=os.path.join(ROOT, "BACKLOG.md"), old_string="a", new_string="b"), SHARD),
+      "planner edits the root BACKLOG.md from a shard"),
+     (ALLOW, "planner", at(bash("echo '- [ ] task x' >> BACKLOG.md"), ROOT), "planner appends to BACKLOG.md by a redirect"),
+     (ALLOW, "planner", at(bash("cat x.txt | tee -a DECISIONS.md BACKLOG.md"), ROOT), "planner tees into both of its files"),
+     (ALLOW, "planner", at(bash("tools/next-work 2>/dev/null | head"), ROOT), "planner reads the work list, discarding errors"),
+     (ALLOW, "planner", at(bash("git log --oneline -5 -- BACKLOG.md && git status && git diff main -- DECISIONS.md"), ROOT), "planner reads git"),
+     (ALLOW, "planner", at(tool("Read", file_path="conformance/holdout/Combine/Operators/x.swift"), ROOT), "planner reads what the supervisor reads"),
+     (ALLOW, "planner", at(bash("grep -rn 'M4' PROGRESS.md conformance"), ROOT), "planner searches what the supervisor searches")]
+    + [(DENY, "planner", at(tool("Write", file_path=path, content="x"), ROOT), "planner writes %s in the root worktree" % path, PLANNER)
+       for path in PLANNER_DENIED_FILES]
+    + [(DENY, "planner", at(tool("Edit", file_path=os.path.join(SHARD, path), old_string="a", new_string="b"), SHARD),
+        "planner edits %s in a shard" % path, PLANNER) for path in PLANNER_DENIED_FILES]
+    + [(DENY, "planner", at(bash("echo x > %s" % path), ROOT), "planner redirects into %s" % path, PLANNER) for path in PLANNER_DENIED_FILES]
+    + [(DENY, "planner", at(bash("echo x >& %s" % path), ROOT), "planner redirects both streams into %s" % path, PLANNER)
+       for path in PLANNER_DENIED_FILES]
+    # Its two files only in the root worktree: a shard's copy is outside what the supervisor commits.
+    + [(DENY, "planner", at(event, cwd), "planner writes %s" % what, PLANNER) for event, cwd, what in (
+        (tool("Write", file_path="DECISIONS.md", content="x"), SHARD, "DECISIONS.md in a shard"),
+        (tool("Write", file_path=os.path.join(SHARD, "DECISIONS.md"), content="x"), ROOT, "a shard's DECISIONS.md from the root"),
+        (bash("echo x > .worktrees/shard-1/BACKLOG.md"), ROOT, "a shard's BACKLOG.md by a redirect"),
+        (bash("echo x >> BACKLOG.md"), SHARD, "BACKLOG.md in a shard by a redirect"))]
+    # Bash is an allowlist of programs that read: what writes, deletes, or runs something else is denied
+    # however it is spelled.
+    + [(DENY, "planner", at(bash(command), ROOT), "planner runs %s" % command, PLANNER) for command in (
+        "GIT_EXTERNAL_DIFF='touch x' git diff", "env GIT_PAGER='touch x' git log", "> PROMPT.md", "echo x <> Sources/A.swift", "echo x 1>& harness/CYCLE.md",
+        "find Sources -name '*.swift' -delete", "find Sources -name A.swift -exec rm {} \\;", "find . -fprint Sources/x",
+        "mkdir -p Sources/New", "python3 -c \"import shutil; shutil.rmtree('Sources')\"",
+        "python3 - <<'E'\nopen('PROMPT.md','w')\nE", "node -e \"require('fs').appendFileSync('PROMPT.md','x')\"",
+        "awk '{print > \"Sources/A.swift\"}' BACKLOG.md", "sed -n 'w PROMPT.md' BACKLOG.md", "sed -i 's/a/b/' BACKLOG.md",
+        "tar xf x.tar", "unzip x.zip", "wget https://example.com/x", "curl -o x https://example.com/x", "sh x.sh",
+        "bash -c 'echo x > BACKLOG.md'", "source x.sh", "rg --pre touch M4", "sort -o Sources/A.swift BACKLOG.md",
+        "harness/item revert M4/x", "harness/merge-request --item M4/x --reviewers 1", "harness/push-main", "harness/cycle-done",
+        "harness/oracle-request Foundation/x", "harness/build-request", "make check", "nohup harness/supervisor &",
+        "claude -p hello", "python3 -c \"import os; os.system('git commit -m x BACKLOG.md')\"", "perl -e 'system(\"git commit\")'",
+        "rm BACKLOG.md", "ln -sf PROMPT.md BACKLOG.md", "truncate -s 0 DECISIONS.md", "touch BACKLOG.md", "cp x BACKLOG.md",
+        "cat list | xargs rm", "tools/next-work --record M4/x ok", "tools/next-work --yield Foundation M4/x 1",
+        "./cat BACKLOG.md", "export GIT_PAGER=touch", "echo x | tee $(echo PROMPT.md)",
+        # Wrappers: xargs appends words the hook never sees, env --chdir moves the program elsewhere.
+        "echo commit -m x -- BACKLOG.md | xargs git", "echo PROMPT.md | xargs tee", "printf '%s\\n' -i PROMPT.md | xargs sed -n 1p",
+        "echo -delete | xargs find Sources", "xargs --arg-file=BACKLOG.md tee", "cat x | env --chdir=.worktrees/shard-0 tee BACKLOG.md",
+        "env --chdir=/tmp tee DECISIONS.md", "nohup cat BACKLOG.md",
+        # What bash runs inside a process substitution, backticks of several words, or an unquoted here-document.
+        "cat <(rm -rf Sources)", "echo `rm -rf Sources`", "echo x | tee >(cat > PROMPT.md)",
+        "cat >> DECISIONS.md <<EOF\n## ADR\n$(rm -rf Sources)\nEOF",
+        "cat >> DECISIONS.md <<EOF\n'`rm -rf Sources`'\nEOF", "cat > /dev/null <<E\"OF\"\nx\nEOF\nrm -rf Sources",
+        # A backslash-newline joins two pieces into one word.
+        "find Sources -de\\\nlete", "find Sources -ex\\\nec rm {} +", "rg --p\\\nre touch M4", "echo x > BACKLOG.md\\\n.bak",
+        # A redirect to a reserved word, or on cd, and cd given a redirect beside its directory.
+        "echo x > then", "cd Sources; echo x > done", "cd . > PROMPT.md", "cd . > Sources/Foundation/NSArray.swift",
+        "cd .worktrees/shard-0 < %s && echo x > DECISIONS.md" % ROOT, "cd /tmp < . ; echo x > BACKLOG.md", "cd; echo x > BACKLOG.md",
+        "cd - && echo x > BACKLOG.md", "cd $HOME && echo x > BACKLOG.md",
+        # ripgrep options that run a program.
+        "rg --hyperlink-format '{host}' --hostname-bin harness/push-main M4", "rg -nz M4", "rg --search-zip M4")]
+    + [(DENY, "planner", at(bash(command), ROOT), "planner runs %s" % command, PLANNER_GIT) for command in (
+        "git diff --output=PROMPT.md", "git log -1 --output=Sources/A.swift", "git show --out=harness/CYCLE.md HEAD",
+        "git diff --output PROMPT.md", "git grep -Otouch M4", "git grep --open-files-in-pager=touch M4",
+        "git -c core.pager=touch log", "git --exec-path=/tmp log", "git help -w log", "git help --web log", "git help -m log",
+        # An option before the subcommand that would take the next word as its value.
+        "git --attr-source status branch planner", "git --attr-source log update-ref -d refs/heads/main",
+        "git --attr-source status commit -m x -- BACKLOG.md", "git --git-dir .git status commit -m x", "git --bare log",
+        # git that bash runs inside a process substitution or an unquoted here-document.
+        "cat <(git commit -m x -- BACKLOG.md)", "cat >> DECISIONS.md <<EOF\n$(git commit -m x -- BACKLOG.md)\n$(rm -rf Sources)\nEOF")]
+    + [(ALLOW, "planner", at(bash(command), ROOT), "planner runs %s" % command) for command in (
+        "tools/next-work --limit 5", "sed -n '1,40p' BACKLOG.md", "find docs -name '*.md' | head", "git grep -n M4 -- BACKLOG.md",
+        "git show HEAD:BACKLOG.md > /dev/null", "ls conformance/goldens && wc -l BACKLOG.md 2>&1", "echo x >&2",
+        "printf '%s\\n' '- [ ] task M5/x' >> BACKLOG.md", "echo x >& BACKLOG.md", "cd /tmp && cat " + os.path.join(ROOT, "PROGRESS.md"),
+        "cat >> DECISIONS.md <<'EOF'\n## ADR\nRun `make check`; see $(the memo).\nEOF", "cat >> BACKLOG.md <<EOF\n- [ ] task M5/x\nEOF",
+        "git -C . log --oneline -3", "git --no-pager log -1", "git help log", "echo 'a `b` c' >> BACKLOG.md",
+        "if true; then cat BACKLOG.md; fi", "cd docs && cat known-gaps.md > /dev/null", "rg -n M4 docs")]
+    + [(DENY, "planner", at(tool(name, subagent_type=kind, prompt="x"), ROOT), "planner launches %s by %s" % (kind, name),
+        "the planner launches no agent") for name in ("Agent", "Task") for kind in ("general-purpose", "nashi-implementer")]
+    + [(DENY, "planner", at(tool("Write", file_path="/tmp/plan.md", content="x"), ROOT), "planner writes outside the repository", PLANNER),
+       (DENY, "planner", at(tool("NotebookEdit", notebook_path="docs/x.ipynb", new_source="x"), ROOT), "planner edits a notebook", PLANNER),
+       (DENY, "planner", at(tool("Write", file_path="", content="x"), ROOT), "planner writes without a path", PLANNER),
+       (DENY, "planner", at(bash("cp BACKLOG.md /tmp/backlog"), ROOT), "planner copies its file out", PLANNER),
+       (DENY, "planner", at(bash("mv DECISIONS.md DECISIONS.old"), ROOT), "planner moves its file away", PLANNER),
+       (DENY, "planner", at(bash("cat BACKLOG.md | tee Sources/A.swift"), ROOT), "planner tees into Sources", PLANNER),
+       (DENY, "planner", at(bash("rm PROGRESS.md"), ROOT), "planner deletes another state file", PLANNER),
+       (DENY, "planner", at(bash("cat x.txt | tee -a BACKLOG.md RULEBOOK.md"), ROOT), "planner tees into a rule beside its file", PLANNER),
+       (DENY, "planner", at(bash("echo x >> BACKLOG.md; echo y > harness/CYCLE.md"), ROOT), "planner writes the harness after its file", PLANNER),
+       (DENY, "planner", at(bash("python3 -c \"open('Sources/A.swift','w')\""), ROOT), "planner writes by a script", PLANNER)]
+    + [(DENY, "planner", at(bash(command), cwd), "planner runs %s in %s" % (command, where), PLANNER_GIT)
+       for cwd, where in ((ROOT, "the root worktree"), (SHARD, "a shard"))
+       for command in ("git commit -m x -- BACKLOG.md", "git add -- DECISIONS.md", "git checkout -- Sources/A.swift",
+                       "git restore BACKLOG.md", "git merge shard-1", "git revert HEAD", "git cherry-pick abc1234",
+                       "git rm -- PROGRESS.md", "git switch main", "git branch planner", "git tag v1", "git apply x.patch",
+                       "git config user.name x", "git notes add -m x")]
+)
+
 CASES = [
     # (expected, role, event, what it proves)
     (DENY, "", bash("git stash"), "git stash"),
@@ -207,7 +318,7 @@ CASES = [
     (ALLOW, "implementer", bash("make conform FILTER=Combine/Operators"), "implementer runs the public probes"),
     (ALLOW, "reviewer", tool("Read", file_path="conformance/holdout/Combine/Operators/map_x.swift"), "reviewer reads the holdout"),
     (ALLOW, "fixer", bash("make conform HOLDOUT=1 FILTER=Combine/Operators"), "fixer runs the holdout"),
-]
+] + PLANNER_CASES
 
 # The oracle daemon keeps the results and cache entries of holdout probes below holdout-named
 # directories under oracle/ (harness/oracle-daemon); a recursive search rooted at any ancestor of
@@ -339,9 +450,10 @@ def main():
         # Roles other than the supervisor's are subagent types; they arrive as agent_type while the
         # environment still carries the supervisor session's NASHI_ROLE.
         env = dict(os.environ, CLAUDE_PROJECT_DIR=ROOT, NASHI_ROLE="supervisor" if role else "")
-        event = dict(event, cwd=ROOT, hook_event_name="PreToolUse")
-        if role and role not in ("supervisor", "rule-amend"):
-            event["cwd"] = os.path.join(ROOT, ".worktrees", "shard-0")
+        given_cwd = "cwd" in event
+        event = dict(event, cwd=event.get("cwd", ROOT), hook_event_name="PreToolUse")
+        if role and role not in ("supervisor", "rule-amend") and not given_cwd:
+            event["cwd"] = SHARD
         if role and role != "supervisor":
             event["agent_type"] = role if role.startswith("nashi-") or role == "general-purpose" else "nashi-" + role
         proc = subprocess.run([sys.executable, HOOK], input=json.dumps(event), text=True, capture_output=True, env=env)

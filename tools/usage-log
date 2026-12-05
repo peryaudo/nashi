@@ -11,7 +11,7 @@
       (harness/CYCLE.md step 10 puts it into PROGRESS.md). Reads harness/usage.jsonl only.
   tools/usage-log --verify
       Fail if any record shows a role running on a model other than the one §4.4.1 fixes, as
-      PROMPT_AMENDMENTS items 29 (b), 34, and 36 read it. A row of the table that changed
+      PROMPT_AMENDMENTS items 29 (b), 34, 35 (a), and 36 read it. A row of the table that changed
       (ROLE_MODEL_BEFORE, one entry per change, oldest first) is checked by the cycle of the
       record: the model before a change in the cycles before it, either model in the cycles of
       the change, the model after it (that of the next change, or ROLE_MODEL) once it is past.
@@ -76,6 +76,7 @@ ROLE_MODEL = {
     "nashi-probe-author": OPUS,
     "nashi-reviewer": FABLE,
     "nashi-adjudicator": FABLE,
+    "nashi-planner": FABLE,  # PROMPT_AMENDMENTS item 35 (a): a new row, so no cycle had another model
     "nashi-rule-amend": OPUS,
     "nashi-implementer-critical": OPUS,
     "nashi-fixer-critical": OPUS,

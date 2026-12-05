@@ -45,7 +45,9 @@ FORBIDDEN_SOURCE = re.compile(
     r"gnustep|openswiftui|tokamak|darling|winobjc|cocotron|apportable|libs-base|libs-gui|libs-corebase|uikit-cross-platform|OpenCombine)", re.I)
 
 SHELLS = {"sh", "bash", "zsh", "dash", "ksh", "eval", "source", "."}
-SEPARATORS = {";", "&&", "||", "|", "&", "|&", "(", ")", "{", "}", "\n", "!", "do", "then", "else", "elif", "if", "while", "until", "fi", "done", "time"}
+SEPARATORS = {";", "&&", "||", "|", "&", "|&", "(", ")", "\n"}
+# Reserved words: bash reads them as such only where a command begins, elsewhere they are words.
+RESERVED = {"{", "}", "!", "do", "then", "else", "elif", "if", "while", "until", "fi", "done", "time"}
 WRAPPERS = {"sudo", "env", "command", "exec", "nohup", "nice", "ionice", "timeout", "xargs", "stdbuf", "setsid", "builtin", "caffeinate", "limited", "watch", "chronic", "unbuffer"}
 # Programs whose arguments are text or lookups, not commands to run.
 INERT = {"echo", "printf", "which", "type", "man", "grep", "egrep", "fgrep", "rg", "ag", "apt", "apt-get", "apt-cache", "dpkg", "cat", "ls", "sed", "awk",
@@ -62,6 +64,25 @@ MODIFY_LAST_ARG = {"cp", "install", "ln", "rsync"}
 IMAGE_READERS = {"ls", "file", "stat", "cat", "du", "test", "[", "echo", "git", "head", "wc", "sha256sum", "find", "identify", "xxd", "cmp", "diff", "printf"} | DELETE_CMDS
 SEARCHERS = {"grep", "egrep", "fgrep", "rg", "ag", "find", "ls", "tree", "tar", "cp", "cat", "head", "tail", "less", "more", "awk", "sed", "wc", "du", "zip", "bat", "xxd"}
 PRIVILEGED_ROLES = {"", "supervisor", "rule-amend"}
+# The planner (PROMPT_AMENDMENTS item 35 (a)) writes these two files in the root worktree and nothing
+# else anywhere. In Bash it runs only the programs below, which write no file but where a redirect or
+# tee points, and of git only what reads.
+PLANNER = "planner"
+PLANNER_WRITES = {"BACKLOG.md", "DECISIONS.md"}
+PLANNER_DISCARD = {"/dev/null"}
+PLANNER_GIT = {"", "status", "log", "show", "diff", "grep", "blame", "ls-files", "ls-tree", "rev-parse", "rev-list",
+               "cat-file", "describe", "shortlog", "merge-base", "for-each-ref", "name-rev", "whatchanged", "version", "help"}
+PLANNER_PROGRAMS = {"cat", "ls", "head", "tail", "wc", "grep", "egrep", "fgrep", "rg", "echo", "printf", "true", "false",
+                    "test", "[", "basename", "dirname", "pwd", "stat", "du", "cut", "tr", "nl", "diff", "cmp", "comm",
+                    "jq", "realpath", "readlink", "sha256sum", "tee", "find", "sed", "git", "next-work"}
+PLANNER_GIT_OPTIONS = {"-C", "--no-pager", "-P", "--no-optional-locks", "--literal-pathspecs", "--no-replace-objects"}
+# find actions that run a program or write a file; git options that write a file or run a program.
+PLANNER_FIND_ACTIONS = {"-exec", "-execdir", "-ok", "-okdir", "-delete", "-fprint", "-fprint0", "-fprintf", "-fls"}
+PLANNER_SED_SCRIPT = re.compile(r"^(\d+|\$)(,(\d+|\$))?p$")
+PLANNER_MESSAGE = "the planner writes only BACKLOG.md and DECISIONS.md, and nothing else anywhere (PROMPT_AMENDMENTS item 35 (a))."
+PLANNER_RUN_MESSAGE = ("the planner writes only BACKLOG.md and DECISIONS.md, and nothing else anywhere: in Bash it runs only programs "
+                       "that read (%s), writes only by a redirect or tee into those two files, and does not commit, merge, build, "
+                       "launch, or run the harness (PROMPT_AMENDMENTS item 35 (a)).")
 
 
 def deny(reason):
@@ -142,28 +163,89 @@ def pattern_reaches_holdout(word, cwd):
 # ---------------------------------------------------------------- shell parsing
 
 def strip_heredocs(command):
-    """Remove here-document bodies unless they are fed to a shell, where they are commands."""
+    """Remove here-document bodies unless they are fed to a shell, where they are commands. The body
+    of an unquoted delimiter keeps its substitutions, which bash runs, as commands of their own."""
     out, lines, i = [], command.split("\n"), 0
     while i < len(lines):
         line = lines[i]
         out.append(line)
         i += 1
-        m = re.search(r"<<-?\s*(['\"]?)([A-Za-z_][A-Za-z0-9_]*)\1", line)
+        m = re.search(r"(?<!<)<<(?!<)-?\s*([^\s;&|()<>]+)", line)
         if not m:
             continue
+        delimiter = re.sub(r"[\\'\"]", "", m.group(1))
+        quoted = delimiter != m.group(1)
         feeder = re.split(r"[;&|]+", line[:m.start()])[-1].split()
         to_shell = any(os.path.basename(w) in SHELLS or os.path.basename(w) in REMOTE_TOOLS for w in feeder)
-        while i < len(lines) and lines[i].strip() != m.group(2):
-            if to_shell:
-                out.append(lines[i])
+        body = []
+        while i < len(lines) and lines[i].strip() != delimiter:
+            body.append(lines[i])
             i += 1
         i += 1
+        if to_shell:
+            out += body
+        elif not quoted:
+            out += substitutions("\n".join(body), quotes=False)
     return "\n".join(out)
+
+
+def closing(text, i):
+    """Index of the parenthesis that closes the one opened just before text[i] (len(text) if none)."""
+    depth = 1
+    while i < len(text):
+        c = text[i]
+        if c == "\\":
+            i += 2
+            continue
+        if c in "'\"":
+            j = text.find(c, i + 1)
+            i = len(text) if j < 0 else j + 1
+            continue
+        depth += {"(": 1, ")": -1}.get(c, 0)
+        if depth == 0:
+            return i
+        i += 1
+    return len(text)
+
+
+def substitutions(text, quotes=True):
+    """Texts that bash runs as commands inside text: $(...), backticks, and outside double quotes
+    the process substitutions <(...) and >(...); nothing inside single quotes, unless quotes is
+    False (a here-document body, where quotes are ordinary characters)."""
+    out, i, quoted = [], 0, False
+    while i < len(text):
+        c = text[i]
+        if c == "\\":
+            i += 2
+        elif c == "'" and quotes and not quoted:
+            j = text.find("'", i + 1)
+            i = len(text) if j < 0 else j + 1
+        elif c == '"' and quotes:
+            quoted = not quoted
+            i += 1
+        elif c == "`":
+            j = i + 1
+            while j < len(text) and text[j] != "`":
+                j += 2 if text[j] == "\\" else 1
+            out.append(text[i + 1:j])
+            i = j + 1
+        elif text.startswith("$(", i) or (not quoted and c in "<>" and text.startswith("(", i + 1)):
+            j = closing(text, i + 2)
+            out.append(text[i + 2:j])
+            i = j + 1
+        else:
+            i += 1
+    return out
+
+
+def join_lines(text):
+    """Text with each backslash-newline deleted, as bash deletes it, joining the pieces into one word."""
+    return re.sub(r"(?<!\\)((?:\\\\)*)\\\n", r"\1", text)
 
 
 def lex(text):
     """Tokens of a shell line with quotes kept; None if the quoting is unbalanced."""
-    lexer = shlex.shlex(text.replace("\\\n", " "), posix=False, punctuation_chars=";&|()<>\n")
+    lexer = shlex.shlex(text, posix=False, punctuation_chars=";&|()<>\n")
     lexer.whitespace = " \t\r"
     lexer.whitespace_split = True
     lexer.commenters = ""
@@ -175,7 +257,8 @@ def lex(text):
 
 def simple_commands(command, depth=0):
     """Split shell text into simple commands: lists of unquoted words. Nested shells
-    (sh -c, eval, $(...), backticks) are expanded into further commands."""
+    (sh -c, eval, $(...), backticks, <(...)) are expanded into further commands."""
+    command = join_lines(command)
     tokens = lex(command)
     if tokens is None:
         tokens = []
@@ -184,9 +267,9 @@ def simple_commands(command, depth=0):
             if line_tokens is None:
                 line_tokens = [t for t in re.split(r"\s+|(?=[;&|()<>])|(?<=[;&|()<>])", line.replace("'", " ").replace('"', " ")) if t]
             tokens += line_tokens + ["\n"]
-    commands, current, nested = [], [], []
+    commands, current, nested = [], [], substitutions(command) if depth < 4 else []
     for tok in tokens:
-        if tok in SEPARATORS or (tok and set(tok) <= set(";&|()\n")):
+        if tok in SEPARATORS or (tok in RESERVED and not current) or (tok and set(tok) <= set(";&|()\n")):
             if current:
                 commands.append(current)
             current = []
@@ -247,7 +330,7 @@ def git_subcommand(args):
     i = 0
     while i < len(args):
         a = args[i]
-        if a in {"-C", "-c", "--git-dir", "--work-tree", "--namespace", "--exec-path"}:
+        if a in {"-C", "-c", "--git-dir", "--work-tree", "--namespace", "--exec-path", "--attr-source", "--config-env", "--super-prefix", "--list-cmds"}:
             i += 2
         elif a.startswith("-"):
             i += 1
@@ -270,6 +353,22 @@ def check_git(args, role, cwd):
 
     def has(name):
         return any(long_opt(f, name) for f in flags)
+
+    if role == PLANNER and sub not in PLANNER_GIT:
+        deny("the planner runs only git commands that read; git %s changes the repository, and the supervisor commits what the planner wrote (PROMPT_AMENDMENTS item 35 (a))." % sub)
+    global_options = args[:len(args) - len(rest) - (1 if sub else 0)]
+    if role == PLANNER and (any(a in {"-c", "--config-env"} or a.startswith("--config-env=") or a.startswith("--exec-path") for a in global_options)
+                            or has("--output") or has("--open-files-in-pager") or any(re.match(r"^-[a-zA-Z]*O", f) for f in flags if sub == "grep")
+                            or (sub == "help" and any(f in {"-w", "-m", "-i"} or long_opt(f, "--web") or long_opt(f, "--man") or long_opt(f, "--info") for f in flags))):
+        deny("the planner runs only git commands that read; --output, -O, -c, --exec-path, and help -w/-m/-i write files or run programs (PROMPT_AMENDMENTS item 35 (a)).")
+    # Of the options before the subcommand only these, so that none takes the subcommand as its value.
+    options = iter(global_options)
+    for a in options:
+        if role == PLANNER and a not in PLANNER_GIT_OPTIONS:
+            deny("the planner runs only git commands that read; before the subcommand it gives only -C <dir>, %s (PROMPT_AMENDMENTS item 35 (a))."
+                 % ", ".join(sorted(PLANNER_GIT_OPTIONS - {"-C"})))
+        if a == "-C":
+            next(options, None)
 
     if sub == "stash":
         deny("git stash is prohibited (PROMPT.md §2.4).")
@@ -322,14 +421,21 @@ def check_git(args, role, cwd):
                 deny("implementers must give git %s explicit pathspecs after `--` (for example `-- Sources/`) so that holdout probes are not shown (PROMPT.md §7.4)." % sub)
 
 
+def redirection(word):
+    """True if word is a redirection operator."""
+    return bool(re.match(r"^\d*(&?[<>]+[&|]?\d*-?|<>)$", word))
+
+
 def paths_written(words, start, cwd, deleting_counts):
     """Paths that the simple command modifies, by a conservative reading of its arguments."""
     prog = os.path.basename(words[start]) if start < len(words) else ""
     args = words[start + 1:]
     out = []
     for i, w in enumerate(words[:-1]):
-        if re.match(r"^\d*&?>{1,2}\|?$", w) or w in {"&>", "&>>"}:
+        if re.match(r"^\d*&?>{1,2}\|?$", w) or w in {"&>", "&>>"} or re.match(r"^\d*<>$", w):
             out.append(words[i + 1])
+        elif re.match(r"^\d*>&$", w) and not re.match(r"^(\d+-?|-)$", words[i + 1]):
+            out.append(words[i + 1])  # `>& file` sends both streams to the file; `>&2` and `>&-` name descriptors
     positional = [a for a in args if not a.startswith("-") and not re.match(r"^\d*&?[<>]", a)]
     if prog in MODIFY_ALL_ARGS and (deleting_counts or prog not in DELETE_CMDS):
         out += positional
@@ -348,11 +454,55 @@ def paths_written(words, start, cwd, deleting_counts):
     for i, a in enumerate(args[:-1]):
         if a in {"-o", "-O", "--output", "--out", "--output-document"}:
             out.append(args[i + 1])
+    out += [a.split("=", 1)[1] for a in args if re.match(r"^--(output|out|output-document)=.", a)]
     if prog in {"python", "python3", "node", "perl", "ruby"}:
         for i, a in enumerate(args[:-1]):
             if a in {"-c", "-e"} and re.search(r"open\(|write|unlink|remove|rename|truncate|copy|move", args[i + 1]):
                 out += re.findall(r"[\w./-]+", args[i + 1])
     return [os.path.join(cwd, p) for p in out]
+
+
+def planner_may_write(path):
+    """True if the planner may write path (absolute): one of its two files in the root worktree."""
+    return rel(path, ROOT) in PLANNER_WRITES and in_root_worktree(os.path.dirname(os.path.normpath(path)))
+
+
+def check_planner_program(words, start, prog, args, cwd):
+    """The planner's Bash is an allowlist: a program outside PLANNER_PROGRAMS, or one used in a way
+    that writes a file or runs another program, is denied."""
+    message = PLANNER_RUN_MESSAGE % ", ".join(sorted(PLANNER_PROGRAMS))
+    # No assignment and no wrapper: xargs adds arguments the hook never sees, env --chdir moves the
+    # program to another directory.
+    if prog not in PLANNER_PROGRAMS or any(re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", w) or os.path.basename(w) in WRAPPERS for w in words[:start]):
+        deny(message)
+    if prog == "next-work":
+        if rel(os.path.join(cwd, words[start]), cwd) != "tools/next-work" or any(a.startswith("--r") or a.startswith("--y") for a in args):
+            deny(message)
+    elif "/" in words[start]:
+        deny(message)
+    if prog == "find" and any(a in PLANNER_FIND_ACTIONS for a in args):
+        deny(message)
+    if prog == "rg" and any(a.startswith("--pre") or a.startswith("--search-zip") or a.startswith("--hostname-bin") or re.match(r"^-[a-zA-Z]*z", a) for a in args):
+        deny(message)
+    if prog == "sed":
+        options = [a for a in args if a.startswith("-")]
+        scripts = [a for a in args if not a.startswith("-")][:1]
+        if any(o != "-n" for o in options) or not scripts or not PLANNER_SED_SCRIPT.match(scripts[0]):
+            deny(message)
+
+
+def check_bash_writes(words, start, cwd, role, write_rules):
+    if role == PLANNER:
+        for path in paths_written(words, start, cwd, True):
+            if rel(path, cwd) not in PLANNER_DISCARD and not planner_may_write(path):
+                deny(PLANNER_MESSAGE)
+    for deleting_counts, pattern, message in write_rules:
+        if pattern is None:
+            continue
+        for path in paths_written(words, start, cwd, deleting_counts):
+            r = rel(path, cwd)
+            if not os.path.isabs(r) and pattern.search(r):
+                deny(message)
 
 
 def check_bash(event, role):
@@ -370,10 +520,20 @@ def check_bash(event, role):
     for words in commands:
         start, prog = program(words)
         if not prog:
+            # Only assignments and redirections: `> file` still truncates the file.
+            if role == PLANNER and any(re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", w) for w in words):
+                deny(PLANNER_RUN_MESSAGE % ", ".join(sorted(PLANNER_PROGRAMS)))
+            check_bash_writes(words, len(words), cwd, role, write_rules)
             continue
         args = words[start + 1:]
-        if prog == "cd" and args:
-            cwd = os.path.normpath(os.path.join(cwd, os.path.expanduser(args[-1])))
+        if prog == "cd":
+            # Bash opens the redirections of cd before it changes directory; its target is no redirection.
+            check_bash_writes(words, len(words), cwd, role, write_rules)
+            targets = [a for i, a in enumerate(args) if not redirection(a) and not (i and redirection(args[i - 1]) and not re.search(r"&\d$", args[i - 1]))]
+            targets = [a for a in targets if a not in {"-L", "-P", "-e", "-@", "--"}]
+            if role == PLANNER and (len(targets) > 1 or any(a == "-" or "$" in a or "`" in a for a in targets)):
+                deny("the planner writes only BACKLOG.md and DECISIONS.md, so it gives cd one written-out directory and the hook knows where those are (PROMPT_AMENDMENTS item 35 (a)).")
+            cwd = os.path.normpath(os.path.join(cwd, os.path.expanduser(targets[-1] if targets else "~")))
             if is_implementer(role) and HOLDOUT_PATH.search(rel(cwd, cwd) + "/"):
                 deny("implementers must not enter the holdout (PROMPT.md §7.4).")
             continue
@@ -419,14 +579,11 @@ def check_bash(event, role):
                 if method in {"POST", "PUT", "PATCH", "DELETE"} or re.match(r"^(-d|-F|-T|--data|--form|--upload-file|--post-data|--post-file|--body-data)", a) or re.match(r"^-X(POST|PUT|PATCH|DELETE)$", a):
                     deny("sending data to external services is prohibited (PROMPT.md §2.4).")
 
+        if role == PLANNER:
+            check_planner_program(words, start, prog, args, cwd)
+
         # -- writes
-        for deleting_counts, pattern, message in write_rules:
-            if pattern is None:
-                continue
-            for path in paths_written(words, start, cwd, deleting_counts):
-                r = rel(path, cwd)
-                if not os.path.isabs(r) and pattern.search(r):
-                    deny(message)
+        check_bash_writes(words, start, cwd, role, write_rules)
         positional = [a for a in args if not a.startswith("-")]
         if prog not in IMAGE_READERS and any(IMAGE_PATH.search(rel(os.path.join(cwd, a), cwd)) for a in positional):
             deny(image_message)
@@ -472,6 +629,11 @@ def check_bash(event, role):
 def check_write(event, role, path):
     base = event.get("cwd") or ROOT
     r = rel(path, base)
+    if role == PLANNER:
+        # Its two files in the root worktree; never a shard's copy or a file outside the repository.
+        if not path or not planner_may_write(os.path.join(base, path)):
+            deny(PLANNER_MESSAGE)
+        return
     if os.path.isabs(r):
         return  # outside the repository
     if PROMPT_PATH.search(r):
@@ -521,6 +683,8 @@ def main():
         check_write(event, role, inp.get("file_path") or "")
     elif tool == "NotebookEdit":
         check_write(event, role, inp.get("notebook_path") or "")
+    elif role == PLANNER and tool in {"Task", "Agent"}:
+        deny("the planner launches no agent; the supervisor launches what the planner queues (PROMPT_AMENDMENTS item 35 (a)).")
     elif tool == "Read":
         check_read(event, role, inp.get("file_path") or "", False)
     elif tool in {"Grep", "Glob"}:
