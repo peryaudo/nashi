@@ -24,10 +24,30 @@
     {
       "key": "string_mutable",
       "kind": "value",
+      "value": true
+    },
+    {
+      "key": "array_copy_is_self",
+      "kind": "value",
       "value": false
+    },
+    {
+      "key": "nested_copy_is_self",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dictionary_copy_is_self",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string_copy_is_self",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "8f514f1db3eb3bf552fed729a208e18821e5ce854090937e660a86c2374756d1"
+  "source_sha256": "035d3f684bdeb977bc3ba1f4753c7799939420d0c1e5ed45729283499b51368e"
 }

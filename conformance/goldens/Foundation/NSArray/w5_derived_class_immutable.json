@@ -20,9 +20,29 @@
       "key": "sorted",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "adding_copy_is_self",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subarray_copy_is_self",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objects_at_copy_is_self",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sorted_copy_is_self",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a5cea7a410cbeb07fcd17f60a14f910625fe028f6dd9b9c97e693f3a90396cc6"
+  "source_sha256": "1bbc396647ca2b9951b145b2feaac1112bd8fd120fb80b44212e321c3cf6fbbf"
 }
