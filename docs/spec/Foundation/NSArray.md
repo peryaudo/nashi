@@ -570,11 +570,18 @@ statement about Apple's behavior.
   `isKind(of:)` names the class an object belongs to, which for an object of a class cluster need
   not tell whether it can change: the first oracle run answered `true` for
   `isKind(of: NSMutableArray.self)` and `isKind(of: NSMutableDictionary.self)` on every level of
-  an array read from a file, whichever class read it (F8). Where mutability is the question, a
-  probe therefore also records whether `copy()` of the object answers that very object (Q6: an
-  immutable array answered itself, a mutable one a new array), keeping both alive while it
-  compares them, and only of arrays, dictionaries and strings that did not come from Swift
-  values (N6).
+  an array read from a file, whichever class read it (F8). Whether `copy()` answers the very
+  object is no reading of mutability either: Q6 shows an immutable array made with
+  `init(array:)` answering itself, but no page says that every immutable object does (D70 says
+  only that it usually is so of what bridging copies, which W5 records as such), and the
+  second run of F8 answered a new object for the array, the nested array and the dictionary
+  read from a file whichever class read it. Where mutability is the question, a probe archives
+  the object with `NSKeyedArchiver`, unarchives it allowing the immutable and the mutable class
+  of each kind it holds, and records `isKind(of:)` of the mutable class on each level of what
+  comes back: archiving keeps the mutability of every level (D41), and R1 and R2 show the
+  reading answering `false` for an immutable array and `true` for a mutable one. A probe that
+  uses this reading on objects of a kind R1 and R2 do not cover has a control probe beside it
+  that applies it to objects made in memory of the immutable and of the mutable classes.
 - **Booleans and numbers stored as elements.** `true` placed where the API takes `Any` becomes
   an `NSNumber`; an item that cares records both `intValue` and whether `as? Bool` succeeds.
 - **Text** that the array produces (descriptions, joined strings) is recorded as the string, and
@@ -777,7 +784,9 @@ probes that held them were removed.
 - I4. `indexOfObjectIdentical(to:)` on an array of two boxes `x1`, `x2` that are equal and
   distinct: for `x2` (1), while `index(of: x2)` answers 0; for `x1` (0); for a third equal box
   that is not in the array (`NSNotFound`). `indexOfObjectIdentical(to:in:)` on `x1`, `x2`, `x1`:
-  for `x1` in (1, 2) (2); for `x2` in (0, 1) (`NSNotFound`); in the empty range (0, 0).
+  for `x1` in (1, 2) (2, past the occurrence at 0); for `x2` in (0, 1) (`NSNotFound`: present
+  only outside the range); for `x1` in the empty range (0, 0) (`NSNotFound`); for `x1` in (2, 1),
+  the range ending at the count (2).
 - I5. `indexOfObject(passingTest:)` on the numbers 1 to 5: the test "greater than 2" (2); a test
   nothing passes (`NSNotFound`); on an empty array (`NSNotFound`, 0 calls). For the first: the
   number of calls and the indexes handed to the block (0, 1, 2 if the search stops at the first
@@ -1033,8 +1042,9 @@ probes that held them were removed.
 - T10. `customMirror` of an empty array, of the strings `a`, `b`, `c` and of an `NSMutableArray`
   of two: the number of children, the `displayStyle` as a string made by the probe from the
   enum's case (or `"nil"`), the labels of the children (each a string or `"nil"`), whether the
-  children's values are the elements in order, and whether `subjectType == NSArray.self` (a
-  `Bool`; the type's name is never recorded).
+  children's values are the elements in order, and whether `subjectType` is `NSArray.self`, the
+  receiver's dynamic type (`type(of:)` of the array), or `NSMutableArray.self` (three `Bool`s; the
+  type's name is never recorded).
 - T11. `pathsMatchingExtensions(_:)` on the strings `a.txt`, `b.TXT`, `c.png`, `d`,
   `e.txt.bak`, `.txt`, `dir/f.txt`, `g.`: with `["txt"]` (the result in order; whether `b.TXT`
   and `.txt` are in it is not said by D51); with `["txt", "png"]`; with `["TXT"]`; with
@@ -1095,8 +1105,10 @@ probes that held them were removed.
   It ended the process ("Ended the process").
 - M12. `removeObject(identicalTo:)` on `x1`, `x2`, `x1` where the boxes are equal and distinct:
   for `x1` (one element left, the very `x2`); for a third equal box not in the array (no change,
-  count 3). `removeObject(identicalTo:in:)`: `x1` in (1, 2) (`x1`, `x2` left); `x1` in (1, 1) (no
-  change).
+  count 3); on an empty array (count 0); after removing `x1`, `index(of: x1)`, which compares by
+  equality, finds the equal `x2` that survived (0). `removeObject(identicalTo:in:)`: `x1` in
+  (1, 2) (`x1`, `x2` left); `x1` in (1, 1) (no change); `x1` in the empty range (0, 0) (no
+  change); `x1` in (2, 1), the range ending at the count (`x1`, `x2` left).
 - M13. `removeObjects(fromIndices:numIndices:)` on `one a two b three four`: the indexes 1, 3
   with count 2 (as D60); the indexes 3, 1, unsorted, with count 2; count 0 (no change); the
   indexes 1, 3 with count 1 (only the first is used). K6 found that it does not build, so these
@@ -1218,15 +1230,20 @@ probes that held them were removed.
   string that holds letters outside ASCII and is longer than one letter is written, then read with
   `NSArray(contentsOfFile:)`. For the result and for each of the three elements: whether it
   `isKind(of:)` the mutable class (`NSMutableArray`, `NSMutableDictionary`, `NSMutableString`),
-  and whether `copy()` answers the very object (eight `Bool`s). By D13 the result and its
-  elements are immutable, which the copy readings show as `true`; a mutable level answers a new
-  object, `false`. The first oracle run, which recorded only `isKind(of:)` (and one-letter
-  strings), answered `true` for the array, the nested array and the dictionary and `false` for
-  the string, the same for `NSArray(contentsOfFile:)` as for `NSMutableArray`'s initializers, so
-  `isKind(of:)` alone does not settle the item (see "Means of observation"). The same eight for
-  the spellings of `NSMutableArray`'s initializer that K2 finds to build: `init(contentsOf:)` and
-  `init(contentsOfFile:)` (by D13 the copy reading of the result is `false`, of each element
-  `true`); `init(contentsOfURL:)` does not build.
+  and whether `copy()` answers the very object (eight `Bool`s); and, the reading that decides
+  (see "Means of observation"), the result archived and unarchived: whether it threw, the count,
+  and whether each of the four levels comes back as the mutable class. By D13 the elements come
+  back immutable (`false`) and the result of `NSArray(contentsOfFile:)` too; by D13 and [NMm]
+  the result of `NSMutableArray`'s initializers comes back mutable (`true`). The oracle runs
+  answered `isKind(of:)` `true` on every level, and `copy()` a new object for the array, the
+  nested array and the dictionary and the very string, the same for `NSArray(contentsOfFile:)`
+  as for `NSMutableArray`'s initializers; neither reading tells an immutable level from a mutable
+  one, so neither settles the item. The same readings for the spellings of `NSMutableArray`'s
+  initializer that K2 finds to build: `init(contentsOf:)` and `init(contentsOfFile:)`;
+  `init(contentsOfURL:)` does not build. Two control probes archive an array of the same shape
+  made in memory, one of the immutable classes at every level and one of the mutable classes, so
+  that the goldens show whether the archive reading separates dictionaries and strings as R1 and
+  R2 show it separates arrays.
 - F9. An empty array written and read back by each pair of members (count 0, and not `nil`).
 
 ### R: archiving
@@ -1316,7 +1333,7 @@ is not a symbol of this area's entries and is listed so that its cases are not l
 | `objects(at:)` | G4 | G4 (empty set) | W5, X7 |
 | `objectEnumerator()`, `reverseObjectEnumerator()` | E7, E8 | E7, E8 (empty, exhausted) | E9, E10 |
 | `index(of:)`, `index(of:in:)` | I1, I2 | I2 (empty range), I3 | G6, G7, X5 |
-| `indexOfObjectIdentical(to:)`, `indexOfObjectIdentical(to:in:)` | I4 | I4 (empty range) | G8 |
+| `indexOfObjectIdentical(to:)`, `indexOfObjectIdentical(to:in:)` | I4 | I4 (absent box; empty range; range ending at the count) | G8 for `indexOfObjectIdentical(to:)`; I4 (`x2` present only outside the range) for the ranged form |
 | `indexOfObject(passingTest:)` | I5 | I5 (empty) | I6 |
 | `indexOfObject(options:passingTest:)` | I7 | I7 (`.reverse`) | I8 |
 | `indexOfObject(at:options:passingTest:)` | I7 | I7 (empty set), I11 | I7 (`.reverse`) |
@@ -1353,7 +1370,7 @@ is not a symbol of this area's entries and is listed so that its cases are not l
 | `removeAllObjects()` | M6 | M6 (empty) | G3 |
 | `remove(_:)`, `remove(_:in:)` | M8 | M8 (absent, empty range) | X5 |
 | `removeObjects(at:)` | M10 | M10 (empty set) | M11 |
-| `removeObject(identicalTo:)`, `removeObject(identicalTo:in:)` | M12 | M12 (absent) | M12 (range) |
+| `removeObject(identicalTo:)`, `removeObject(identicalTo:in:)` | M12 | M12 (absent box; empty array; empty range; range ending at the count) | M12 (`index(of:)` after the removal finds the equal box that survived; a range that holds `x2` and not `x1`) |
 | `removeObjects(fromIndices:numIndices:)` | none: unavailable (K6) | none | none |
 | `removeObjects(in:)` (array) | M15 | M15 (empty) | M15 (own contents) |
 | `removeObjects(in:)` (range) | M16 | M16 (empty range) | X4 |
@@ -1477,18 +1494,18 @@ has no probe (K6).
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
 - Public probes are in `conformance/probes/Foundation/NSArray/`: the 120 compile probes the
-  `api-docs` entries name, and 558 probes of the items above. Each probe's name begins with the
+  `api-docs` entries name, and 570 probes of the items above. Each probe's name begins with the
   item it observes in lower case (`c1_`, `i13_`), and each case of an item that a section above
   lists has its own probe; every item of "Unspecified" has at least one public probe whose inputs
-  make the answers it leaves open differ (RULEBOOK R59): K (45), C (35), G (26), I (72), E (42),
-  Q (30), W (18), S (38), T (57), V (8), M (84), B (42), F (40), R (7), O (4) and X (10), except
+  make the answers it leaves open differ (RULEBOOK R59): K (45), C (35), G (26), I (75), E (42),
+  Q (30), W (18), S (38), T (57), V (8), M (88), B (42), F (45), R (7), O (4) and X (10), except
   the cases the oracle's first run answered without a golden: the spellings of K1, K2, K6 and K7
   that did not build ("What the oracle's build refused"), with them M13 and M14, which call a
   member that does not build, and the calls of C11, I11, M5, M11, M19, M24, T12 and V2 that ended
   the process ("Ended the process"), whose probes were removed and which the probes named there
   bound. The spellings of K1, K2, K6 and K7 that build are each in a probe that holds nothing
   else, and the other calls marked "May end the process" are each alone in a public probe.
-- The holdout, in `conformance/holdout/Foundation/NSArray/`, holds 179 probes (20.9% of 857):
+- The holdout, in `conformance/holdout/Foundation/NSArray/`, holds 179 probes (20.6% of 869):
   31 compile probes that reach a declaration in another form than its public compile probe, and
   148 probes of the groups K (8), C (7), G (8), I (16), E (11), Q (9), W (5), S (12), T (14),
   V (3), M (22), B (13), F (12), R (2), O (1) and X (5). Each holdout probe has a public probe

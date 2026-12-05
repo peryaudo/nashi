@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// I4: indexOfObjectIdentical(to:in:) on x1, x2, x1: x1 in (1, 2), x2 in (0, 1), x1 in (0, 0).
+// I4: indexOfObjectIdentical(to:in:) on x1, x2, x1, the boxes equal and distinct: x1 in (1, 2), found past an earlier occurrence.
 import Foundation
 import ProbeKit
 
@@ -27,7 +27,7 @@ func probe_Foundation_NSArray_i4_identical_in_range(_ r: Recorder) {
     let x1 = Box(1)
     let x2 = Box(1)
     let a = NSArray(array: [x1, x2, x1])
-    r.record("x1_1_2", found(a.indexOfObjectIdentical(to: x1, in: NSRange(location: 1, length: 2))))
-    r.record("x2_0_1", found(a.indexOfObjectIdentical(to: x2, in: NSRange(location: 0, length: 1))))
-    r.record("x1_0_0", found(a.indexOfObjectIdentical(to: x1, in: NSRange(location: 0, length: 0))))
+    let i = a.indexOfObjectIdentical(to: x1, in: NSRange(location: 1, length: 2))
+    r.record("not_found", i == NSNotFound)
+    r.record("index", found(i))
 }
