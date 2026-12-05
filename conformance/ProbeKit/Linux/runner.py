@@ -63,12 +63,7 @@ SELFTEST = "NASHI_CONFORM_SELFTEST"
 # finds the results of a run of the same session on the same tree judges those (README.md, "Sessions").
 SESSION = "NASHI_CONFORM_SESSION"
 SESSION_NAME = re.compile(r"[0-9a-f]{16,64}\Z")
-# 2: the key holds whether the host's hash seed was pinned; a record of format 1 was made by a
-# host whose seed nothing pinned, and is never judged again (ADR-0056, RULEBOOK R57).
-SESSION_FORMAT = 2
-# Swift's hash seed is random in every process unless this is 1, and the toolchain's Foundation
-# answers some lookups by it (ADR-0056): the host runs with it set, like TZ and LANG.
-DETERMINISTIC_HASHING = "SWIFT_DETERMINISTIC_HASHING"
+SESSION_FORMAT = 1
 MAX_BUILD_LOG = 64 * 1024 * 1024
 # What one run may spend on finding the probes that do not compile: builds asked for, and seconds
 # from the first of them until another may be asked for (README.md, "What a run does": the
@@ -415,12 +410,8 @@ class Runner:
     apart_from = APART_FROM
     clock = staticmethod(time.monotonic)
 
-    def __init__(self, root, gateway=None, registry=None, limiter=None, host=None, pinned_hashing=True):
+    def __init__(self, root, gateway=None, registry=None, limiter=None, host=None):
         self.root = os.path.abspath(root)
-        if type(pinned_hashing) is not bool:
-            raise Stop(UNUSABLE, "whether the host's hash seed is pinned is true or false")
-        # False only for `tools/conform --retract-chance-passes`, which needs runs of a random seed.
-        self.pinned_hashing = pinned_hashing
         self.real_build = gateway is None
         self.gateway = gateway or [os.path.join(self.root, "harness", "build-request")]
         self.registry = registry or [sys.executable, "-B", os.path.join(self.root, "tools", "gen-registry")]
@@ -1371,9 +1362,6 @@ class Runner:
     def host_environment(self, timezone):
         environment = {key: value for key, value in os.environ.items() if not key.startswith("LC_") and key not in ("LANG", "LANGUAGE")}
         environment.update(TZ=timezone, LANG="C", LC_ALL="C", SWIFT_BACKTRACE="enable=no")
-        environment.pop(DETERMINISTIC_HASHING, None)
-        if self.pinned_hashing:
-            environment[DETERMINISTIC_HASHING] = "1"
         return environment
 
     def host_process(self, parts, token, timeout, timezone, classes, batch):
@@ -1524,8 +1512,7 @@ class Runner:
         outcome = {name: (probe.status, probe.trap, probe.detail) for name, probe in own.items()}
         checks = {
             "ok": same(records("ok"), [value("values", [2, 4, 6]), value("sum", 0.3), value("text", "nashi")]),
-            "environment": same(records("environment"), [value("locale", self.environment[0]), value("timezone", self.environment[1]),
-                                                         value("deterministic_hashing", ["1"] if self.pinned_hashing else [])]),
+            "environment": same(records("environment"), [value("locale", self.environment[0]), value("timezone", self.environment[1])]),
             "modules": same(records("modules"), [value("imported", list(SELF_MODULES))]),
             "run_loop": same(records("run_loop"), [value("finished", True), value("ran", ["perform", "queue"]), value("main_thread", True)]),
             "trap": outcome.get("trap", ())[:2] == ("trap", SELF_TRAP),
@@ -1584,14 +1571,12 @@ class Runner:
     def session_key(self, probes, own, kinds, timeout, timezone, classes):
         """A signature of everything a result of a run depends on: the package, by what the
         build goes by; every probe of the tree and the runner's own, by their bytes; this
-        file; the sets built; the time a probe may run; the time zone; whether the hash seed
-        is pinned; the class names."""
+        file; the sets built; the time a probe may run; the time zone; the class names."""
         try:
             mine = sha256(read_regular(os.path.abspath(__file__), "runner.py"))
         except ValueError as error:
             raise Stop(FAILED, str(error))
-        parts = (self.with_sources(self.package_signature(list(own.values())), probes), mine, ",".join(sorted(kinds)), repr(float(timeout)), timezone,
-                 "%s=%s" % (DETERMINISTIC_HASHING, "1" if self.pinned_hashing else "unset")) + tuple(classes)
+        parts = (self.with_sources(self.package_signature(list(own.values())), probes), mine, ",".join(sorted(kinds)), repr(float(timeout)), timezone) + tuple(classes)
         return sha256("\0".join(parts).encode("utf-8", "surrogateescape"))
 
     def session_file(self):

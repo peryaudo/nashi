@@ -61,22 +61,6 @@ Usage:
       Refused with exit code 2, and nothing is changed, for a probe that is not quarantined,
       that has a golden, or that is listed as passing. Builds and runs nothing, judges nothing,
       and leaves STATUS.json to the next recorded run. --root and --oracle-daemon go together.
-  tools/conform --retract-chance-passes --holdout --adr <n> [--timeout <seconds>]
-      The one way a line leaves a list of passing probes outside quarantine (ADR-0056 (b)), run
-      only by harness/merge-request in its worktree, before the unit's `make check`, when the
-      request carries --retract-chance-passes <n>. A listed probe of either set that does not
-      pass in a run of every probe under the pinned hash seed is taken off its list only if its
-      area is not in conformance/TARGET_AREAS.txt (on main or in the tree), the tree changes
-      nothing under Sources/, conformance/probes/, conformance/holdout/, conformance/goldens/,
-      or toolchain/, nor conformance/quarantine.txt (against its merge base with main), it is
-      not PASS in each of 3 pinned runs with the same result each time, and up to 30 runs of
-      its area with the hash seed not pinned (a switch only this mode uses) show it both PASS
-      and not PASS. Then STATUS.json takes the counts of the area's last pinned run, each
-      public id is printed after RETRACTED, and of the holdout the area and a count. Exits 0
-      when that is done or nothing is to be retracted, 1 and writes nothing when a condition
-      does not hold for any one of them, 2 for an unusable request or tree (DECISIONS.md must
-      record ADR-<n>), and the runner's statuses when the runs cannot be made. Runs in no
-      session of the caller's. tools/comparator/retract.py states the rules.
   tools/conform --selftest
       Run the comparator's own tests, those of the Linux probe runner, and those of the
       verification of the judges.
@@ -204,7 +188,6 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "fuzz", "minimize"))
 import fuzzlib  # noqa: E402
 import fuzzlinux  # noqa: E402
 import judge  # noqa: E402
-import retract  # noqa: E402
 import runner  # noqa: E402
 import target  # noqa: E402
 import verify  # noqa: E402
@@ -778,38 +761,6 @@ def run_probes(root, args, mode, modules=None, listed=frozenset()):
         raise runner.Stop(runner.FAILED, "the probe runner failed on a file of its own (%s: %s)" % (type(error).__name__, error.strerror))
 
 
-def chance_runs(root, listed, timeout):
-    """The runs of --retract-chance-passes: both sets under a filter, the hash seed pinned or not."""
-    def run(prefix, pinned):
-        options = dict(kinds=(runner.PUBLIC, runner.HOLDOUT), timeout=timeout)
-        if listed:
-            runners = (AreaRunner(root, listed, False, pinned_hashing=pinned), AreaRunner(root, listed, True, pinned_hashing=pinned))
-            return run_areas(runners, listed, prefix, options)
-        return runner.Runner(root, pinned_hashing=pinned).run(prefix=prefix, **options)
-    return run
-
-
-def retract_chance_passes(args, root):
-    """The --retract-chance-passes command. Returns its exit code."""
-    # Runs of a random seed must never be judged again as a session's: no session is this mode's.
-    os.environ.pop(runner.SESSION, None)
-    try:
-        listed = read_target_areas(root)
-        check_listed(root, listed)
-        sealed = runner.Runner(root).sealed
-        return retract.retract(root, args.adr, chance_runs(root, listed, args.timeout), sealed,
-                               say=lambda line: print(one_line(line), flush=True))
-    except judge.ConformError as error:
-        print("conform: %s" % one_line(error), file=sys.stderr)
-        return 2
-    except runner.Stop as error:
-        print("conform: %s" % error.message, file=sys.stderr)
-        return error.status
-    except OSError as error:
-        print("conform: the conformance tree cannot be read or written: %s" % error.strerror, file=sys.stderr)
-        return 2
-
-
 def fuzz(args, root):
     """The --fuzz command. Returns its exit code."""
     try:
@@ -1079,20 +1030,7 @@ def main(argv=None):
     parser.add_argument("--modules", metavar="MODULE[,MODULE...]", help="run and judge the probes of these modules only: what a change reaches (tools/check-scope)")
     parser.add_argument("--regressions", action="store_true", help="run the regression cases of conformance/regressions alone (PROMPT.md §7.7)")
     parser.add_argument("--target-areas", action="store_true", help="check conformance/TARGET_AREAS.txt and print the areas it lists (PROMPT_AMENDMENTS item 31)")
-    parser.add_argument("--retract-chance-passes", action="store_true", help="take chance passes off the lists of passing probes (ADR-0056); harness/merge-request only")
-    parser.add_argument("--adr", type=int, help="with --retract-chance-passes: the number of the decision that allows it")
     args = parser.parse_args(argv)
-    if args.retract_chance_passes or args.adr is not None:
-        others = [name for name in ("fuzz", "filter", "results", "root", "discard", "oracle_daemon", "seeds", "input", "output", "modules") if getattr(args, name) is not None]
-        others += [name for name in ("ratchet", "gate", "baseline", "verify_judges", "selftest", "no_write", "record", "verbose", "check", "json",
-                                     "regressions", "target_areas") if getattr(args, name)]
-        if others:
-            parser.error("--retract-chance-passes takes --holdout, --adr, and --timeout; not --%s" % others[0].replace("_", "-"))
-        if not args.retract_chance_passes or not args.holdout or args.adr is None:
-            parser.error("the retraction of chance passes is --retract-chance-passes --holdout --adr <n>")
-        if args.timeout is None:
-            args.timeout = runner.DEFAULT_TIMEOUT
-        return retract_chance_passes(args, os.path.dirname(HERE))
     if args.target_areas:
         others = [name for name in ("fuzz", "filter", "results", "discard", "oracle_daemon", "timeout", "seeds", "input", "output", "modules") if getattr(args, name) is not None]
         others += [name for name in ("holdout", "ratchet", "gate", "baseline", "verify_judges", "selftest", "no_write", "record", "verbose", "check", "json", "regressions")

@@ -159,8 +159,7 @@ fields = dict(line.split(" ", 1) for line in lines[1:-1] if not line.startswith(
 probes = [line.split(" ")[1:] for line in lines if line.startswith("probe ")]
 with open(os.path.join(ROOT, "host.launches"), "a") as f:
     f.write(json.dumps({"plan": lines[:-1], "TZ": os.environ.get("TZ"), "LC_ALL": os.environ.get("LC_ALL"), "core": resource.getrlimit(resource.RLIMIT_CORE)[0],
-                        "SWIFT_BACKTRACE": os.environ.get("SWIFT_BACKTRACE"), "SWIFT_DETERMINISTIC_HASHING": os.environ.get("SWIFT_DETERMINISTIC_HASHING"),
-                        "cwd": os.listdir(".")}) + "\n")
+                        "SWIFT_BACKTRACE": os.environ.get("SWIFT_BACKTRACE"), "cwd": os.listdir(".")}) + "\n")
 if fields["stage"] != TOKEN and mode != "any-stage":
     sys.stderr.write("ProbeHost: this host was built from another stage\n")
     sys.exit(64)
@@ -187,10 +186,7 @@ if mode == "stop-environment":
 RECORDS = {
     "ok": [{"key": "k", "kind": "value", "value": 1}],
     "self-ok": [{"key": "values", "kind": "value", "value": [2, 4, 6]}, {"key": "sum", "kind": "value", "value": 0.3}, {"key": "text", "kind": "value", "value": "nashi"}],
-    # As the self-probe does: the value of the variable the host runs under, none when it is not set.
-    "self-environment": [{"key": "locale", "kind": "value", "value": "en_001"}, {"key": "timezone", "kind": "value", "value": "GMT"},
-                         {"key": "deterministic_hashing", "kind": "value",
-                          "value": [os.environ["SWIFT_DETERMINISTIC_HASHING"]] if "SWIFT_DETERMINISTIC_HASHING" in os.environ else []}],
+    "self-environment": [{"key": "locale", "kind": "value", "value": "en_001"}, {"key": "timezone", "kind": "value", "value": "GMT"}],
     "self-modules": [{"key": "imported", "kind": "value", "value": ["Combine"]}],
     "self-run_loop": [{"key": "finished", "kind": "value", "value": True}, {"key": "ran", "kind": "value", "value": ["perform", "queue"]},
                       {"key": "main_thread", "kind": "value", "value": True}],
@@ -202,9 +198,6 @@ if mode == "break-self-ok":
     RECORDS["self-ok"] = [{"key": "values", "kind": "value", "value": [2, 4, 6]}, {"key": "sum", "kind": "value", "value": 0.3}, {"key": "text", "kind": "value", "value": "other"}]
 if mode == "break-self-modules":
     RECORDS["self-modules"][0]["value"] = []
-if mode == "random-seed":
-    # A host that runs under a random hash seed whatever it was launched with.
-    RECORDS["self-environment"][2]["value"] = []
 if mode == "integer-sum":
     RECORDS["self-ok"][1]["value"] = 0
 for index, (identifier, digest) in enumerate(probes):
@@ -311,8 +304,8 @@ class Tree:
     def mode(self, name, value):
         self.write(name + ".mode", value)
 
-    def run(self, pinned_hashing=True, **options):
-        made = self.new_runner(pinned_hashing=pinned_hashing)
+    def run(self, **options):
+        made = self.new_runner()
         session = made.run(**options)
         session.close()
         return session
@@ -519,7 +512,6 @@ class Launch(RunnerCase):
         os.environ["LC_NUMERIC"] = "de_DE"
         self.addCleanup(os.environ.pop, "LC_NUMERIC")
         self.tree.run(timeout=2.5)
-        self.assertEqual(self.tree.launches()[-1]["SWIFT_DETERMINISTIC_HASHING"], "1")
         launch = self.tree.launches()[-1]
         self.assertEqual(launch["plan"][0], "plan 1")
         self.assertRegex(launch["plan"][1], r"\Astage [0-9a-f]{64}\Z")
@@ -529,51 +521,6 @@ class Launch(RunnerCase):
         self.assertEqual(len(launch["plan"]), 7)
         self.assertEqual((launch["TZ"], launch["LC_ALL"], launch["SWIFT_BACKTRACE"], launch["cwd"]), ("Asia/Tokyo", "C", "enable=no", []))
         self.assertEqual(launch["core"], 1 if resource.getrlimit(resource.RLIMIT_CORE)[1] else 0)
-
-    def test_every_launch_pins_the_hash_seed_whatever_the_caller_set(self):
-        # ADR-0056: Swift's hash seed is part of the judge's environment, like TZ and LANG.
-        self.tree.probe("Mod/Area/fine")
-        for caller in (None, "", "0", "false", "1"):
-            with self.subTest(caller=caller), unittest.mock.patch.dict(os.environ):
-                os.environ.pop(runner.DETERMINISTIC_HASHING, None)
-                if caller is not None:
-                    os.environ[runner.DETERMINISTIC_HASHING] = caller
-                os.path.exists(self.tree.path("host.launches")) and os.unlink(self.tree.path("host.launches"))
-                self.tree.run()
-                launches = self.tree.launches()
-                self.assertEqual(len(launches), 6)
-                self.assertEqual({launch["SWIFT_DETERMINISTIC_HASHING"] for launch in launches}, {"1"})
-                self.assertNotIn("status", self.tree.document("Mod/Area/fine"))
-                made = self.tree.new_runner()
-                self.assertEqual(made.host_environment("UTC")[runner.DETERMINISTIC_HASHING], "1")
-
-    def test_a_host_that_does_not_see_the_pin_fails_the_self_check(self):
-        self.tree.probe("Mod/Area/fine")
-        self.tree.mode("host", "random-seed")
-        message = self.tree.stop(self, runner.FAILED)
-        self.assertIn("self-check failed", message)
-        self.assertIn("environment is ok", message)
-        self.assertFalse(os.path.exists(self.tree.path(".build", "conform", "results", "Mod")))
-
-    def test_only_a_runner_told_so_runs_the_host_under_a_random_seed_and_it_checks_that_the_host_does(self):
-        self.tree.probe("Mod/Area/fine")
-        self.assertIs(runner.Runner(self.tree.root).pinned_hashing, True)
-        with unittest.mock.patch.dict(os.environ, {runner.DETERMINISTIC_HASHING: "1"}):
-            self.tree.run(pinned_hashing=False)
-        self.assertEqual({launch["SWIFT_DETERMINISTIC_HASHING"] for launch in self.tree.launches()}, {None})
-        self.assertNotIn("status", self.tree.document("Mod/Area/fine"))
-        self.assertNotIn(runner.DETERMINISTIC_HASHING, self.tree.new_runner(pinned_hashing=False).host_environment("UTC"))
-        # A host that is pinned all the same fails the self-check of an unpinned run.
-        with open(self.tree.path("host.py")) as f:
-            pinned = f.read().replace("TOKEN, BEHAVIORS, ROOT = ", "os.environ['SWIFT_DETERMINISTIC_HASHING'] = '1'\nTOKEN, BEHAVIORS, ROOT = ", 1)
-        self.tree.write("host.py", pinned)
-        self.tree.probe("Mod/Area/fine", extra="// again")
-        with self.assertRaises(runner.Stop) as caught:
-            self.tree.run(pinned_hashing=False)
-        self.assertIn("environment is ok", caught.exception.message)
-        for value in (None, 1, "yes"):
-            with self.assertRaises(runner.Stop):
-                self.tree.new_runner(pinned_hashing=value)
 
     def test_the_self_check_runs_first_and_its_timeout_probe_alone(self):
         self.tree.run()

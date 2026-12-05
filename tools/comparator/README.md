@@ -296,18 +296,6 @@ even then); `FAIL` (the run did not finish, or there is a difference); `PASS`.
   counts the probe until the next recorded run replaces the counts of its area. A line of `quarantine.txt` whose probe has no source adds no probe
   to any count: the modes and the verification of the judges count the probes that exist.
 
-- **`--retract-chance-passes --holdout --adr <n>`** (ADR-0056 (b)): the one way a line leaves a list
-  of passing probes outside quarantine, run only by `harness/merge-request --retract-chance-passes
-  <n>` in its worktree before the unit's `make check`. A listed probe that is not `PASS` in a run of
-  every probe under the pinned hash seed is retracted only if its area is not in
-  `conformance/TARGET_AREAS.txt` (on main or in the tree), the tree changes nothing under
-  `Sources/`, `conformance/probes/`, `conformance/holdout/`, `conformance/goldens/`, or
-  `toolchain/`, nor `conformance/quarantine.txt`, against its merge base with main, it has one
-  result in three pinned runs, and up to 30 runs of its area with the seed not pinned show it both
-  `PASS` and not `PASS`. Otherwise it exits 1 naming the probe (a holdout one by area) and writes
-  nothing. It writes the lists and the counts of those areas in `STATUS.json`; the rules are in
-  `retract.py`.
-
 `--ratchet` and `--gate` write nothing, whatever git tracks, so the merge queue's worktree stays clean
 until its `--record` run. Holdout probes are
 never named and their differences never printed, in reports and in diagnostics alike; only counts

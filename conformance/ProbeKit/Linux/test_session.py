@@ -127,15 +127,6 @@ class Sessions(RunnerCase):
         os.utime(path, ns=(stamp, stamp))
         self.assertRunsAgain()
 
-    def test_a_run_of_another_hash_seed_is_made_and_a_record_of_one_is_not_judged_again_by_the_other(self):
-        # ADR-0056: results of a host under a random seed are never replayed for a pinned run, nor the other way.
-        self.assertEqual(runner.SESSION_FORMAT, 2)
-        self.first()
-        self.assertRunsAgain(pinned_hashing=False)
-        self.assertJudgedAgain(pinned_hashing=False)
-        self.assertRunsAgain()
-        self.assertJudgedAgain()
-
     def test_a_run_that_asks_for_other_sets_or_another_time_is_made(self):
         self.first()
         self.assertRunsAgain(kinds=(runner.PUBLIC,))
@@ -208,8 +199,7 @@ class Sessions(RunnerCase):
         with open(path) as f:
             kept = json.load(f)
         self.assertEqual(sorted(kept), ["format", "key", "left_out", "modules", "prefix", "session"])
-        for name, broken in (("no JSON", "{"), ("a list", "[]"), ("another format", json.dumps(dict(kept, format=runner.SESSION_FORMAT + 1))),
-                             ("the format of a host whose hash seed nothing pinned", json.dumps(dict(kept, format=1))),
+        for name, broken in (("no JSON", "{"), ("a list", "[]"), ("another format", json.dumps(dict(kept, format=2))),
                              ("no key", json.dumps({k: v for k, v in kept.items() if k != "key"})),
                              ("modules that are no list", json.dumps(dict(kept, modules="Mod"))),
                              ("left out that is no list of names", json.dumps(dict(kept, left_out=[1])))):

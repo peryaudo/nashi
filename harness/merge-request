@@ -3,8 +3,7 @@
 """Merge queue (PROMPT.md §4.5): the single gateway from a shard into main, and the judge of a unit.
 
 Usage (inside a shard worktree):
-  harness/merge-request --item <id> --reviewers <1|2> [--area <Module/Area> [--baseline]]
-                        [--retract-chance-passes <adr>] [--json]
+  harness/merge-request --item <id> --reviewers <1|2> [--area <Module/Area> [--baseline]] [--json]
 
 Only the commits of the unit (trailer "Item: <id>", see harness/item) are replayed onto
 main inside the dedicated worktree .worktrees/merge-queue. There, in order:
@@ -16,14 +15,6 @@ main inside the dedicated worktree .worktrees/merge-queue. There, in order:
      module has a target in Package.swift and for an area that conformance/TARGET_AREAS.txt lists.
      --baseline without --area is a usage error.
 Only then is main fast-forwarded. Requests are serialized by a lock; a rejection leaves main untouched.
-
-With --retract-chance-passes <n> (ADR-0056 (b)), and only then, the queue runs `tools/conform
---retract-chance-passes --holdout --adr <n>` in its worktree after the unit is replayed and before
-`make check`. The comparator alone decides which listed probes passed by chance and writes the lists
-of passing probes and STATUS.json; the queue commits what it wrote on top of the unit, in a commit
-that names the decision and no unit, and the judges then run on that tree. Exit code 1 (a condition
-does not hold) is a sendback; any other but 0 is lost. The result says in "retracted" whether such a
-commit was made.
 
 conformance/TARGET_AREAS.txt lists the areas whose probes are built and judged on the Nashi target
 (PROMPT_AMENDMENTS.md item 31; the head of that file states its format). The queue compares the
@@ -357,49 +348,6 @@ def record(mq, item, area, modules=(), env=None):
     return True, None
 
 
-def retract_message(milestone, item, adr):
-    body = ("The lists of passing probes and STATUS.json as tools/conform --retract-chance-passes --holdout --adr %d wrote them "
-            "on main plus the unit %s: listed probes that the comparator showed to have passed by chance, under ADR-%04d. "
-            "Committed by harness/merge-request before the unit's make check." % (adr, item, adr))
-    return "[%s][conformance] Retract chance passes under ADR-%04d\n\n%s\n" % (
-        milestone, adr, textwrap.fill(body, width=72, break_long_words=False, break_on_hyphens=False))
-
-
-def retract_chance_passes(mq, item, adr):
-    """Has the comparator retract chance passes in the queue's worktree and commits what it wrote.
-    Returns (whether a commit was made, None), or (False, the sendback or lost result)."""
-    conform = os.path.join(mq, "tools", "conform")
-    asked = "tools/conform --retract-chance-passes --holdout --adr %d" % adr
-    if not os.access(conform, os.X_OK):
-        return False, lost("tools/conform does not exist, so %s cannot be run" % asked)
-    env = {key: value for key, value in os.environ.items() if key != "NASHI_CONFORM_SESSION"}
-    run = subprocess.run([conform, "--retract-chance-passes", "--holdout", "--adr", str(adr)], cwd=mq, text=True, capture_output=True, env=env)
-    if run.returncode == 1:
-        return False, sendback("%s refused: a listed probe that does not pass under the pinned hash seed is no chance pass" % asked,
-                               (run.stdout + run.stderr)[-4000:])
-    if run.returncode != 0:
-        return False, lost("%s gave no verdict: it exited with status %d" % (asked, run.returncode), (run.stdout + run.stderr)[-4000:])
-    changed = git(mq, "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all", "--", *RECORD_FILES).stdout
-    changed = [entry[3:] for entry in changed.split("\0") if entry]
-    others = [entry[3:] for entry in git(mq, "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all").stdout.split("\0")
-              if entry and entry[3:] not in changed]
-    if others:
-        return False, lost("%s changed files other than the lists of passing probes and STATUS.json" % asked,
-                           "\n".join(printable(path) for path in others))
-    if not changed:
-        return False, None
-    with open(os.path.join(mq, "PROGRESS.md"), encoding="utf-8") as f:
-        milestone = MILESTONE.search(f.read())
-    if not milestone:
-        raise RuntimeError("PROGRESS.md names no current milestone, so the commit of the retraction has no subject")
-    git(mq, "add", "--", *changed)
-    done = subprocess.run(["git", "-C", mq, "commit", "-q", "-F", "-", "--"] + changed, input=retract_message(milestone.group(1), item, adr),
-                          text=True, capture_output=True)
-    if done.returncode != 0:
-        raise RuntimeError("the retraction of chance passes could not be committed: %s" % (done.stderr.strip() or done.stdout.strip()))
-    return True, None
-
-
 TARGET_AREAS = "conformance/TARGET_AREAS.txt"
 
 
@@ -507,7 +455,7 @@ def register_merge_driver(wt):
                            "status %d: %s" % (run.returncode, (run.stdout + run.stderr).strip()))
 
 
-def attempt(root, wt, item, reviewers, area, baseline=False, retract_adr=None):
+def attempt(root, wt, item, reviewers, area, baseline=False):
     mq = os.path.join(root, ".worktrees", "merge-queue")
     register_merge_driver(wt)
     unmerged = unmerged_commits(wt)
@@ -571,10 +519,6 @@ def attempt(root, wt, item, reviewers, area, baseline=False, retract_adr=None):
     judged_as = {"scope": shown_scope(scope), "regressions": regressions_judge(scope, area), "target_area": listed}
     if why_full:
         judged_as["scope_reason"] = why_full
-    if retract_adr is not None:
-        judged_as["retracted"], failure = retract_chance_passes(mq, item, retract_adr)
-        if failure:
-            return dict(failure, **judged_as)
     # One session of the probe runner for the judges of this attempt: they judge one tree.
     env = dict(os.environ, NASHI_CONFORM_SESSION=os.urandom(16).hex())
     check = subprocess.run(["make", "-C", mq, "check"] + (["FULL=1"] if scope == FULL else []), text=True, capture_output=True, env=env)
@@ -637,13 +581,8 @@ def main():
     parser.add_argument("--reviewers", type=int, choices=[1, 2], required=True)
     parser.add_argument("--area")
     parser.add_argument("--baseline", action="store_true")
-    parser.add_argument("--retract-chance-passes", type=int, metavar="ADR", dest="retract_adr",
-                        help="run tools/conform --retract-chance-passes --holdout --adr <ADR> before make check (ADR-0056)")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
-    if args.retract_adr is not None and not 1 <= args.retract_adr <= 9999:
-        print("merge-request: --retract-chance-passes takes the number of the decision that allows it, 1 to 9999", file=sys.stderr)
-        return 2
     if not ITEM_ID.fullmatch(args.item) or (args.area and not re.match(r"^[A-Za-z0-9_./+-]+$", args.area)):
         print("merge-request: item and area ids may contain only letters, digits, and _ . / + -", file=sys.stderr)
         return 2
@@ -662,11 +601,10 @@ def main():
     with open(os.path.join(state, "merge.lock"), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         try:
-            result = attempt(root, wt, args.item, args.reviewers, args.area, args.baseline, args.retract_adr)
+            result = attempt(root, wt, args.item, args.reviewers, args.area, args.baseline)
         except RuntimeError as error:
             result = lost(str(error))
-    result.update({"item": args.item, "branch": branch, "reviewers": args.reviewers, "area": args.area, "baseline": args.baseline,
-                   "retract_adr": args.retract_adr})
+    result.update({"item": args.item, "branch": branch, "reviewers": args.reviewers, "area": args.area, "baseline": args.baseline})
     if result["merged"]:
         # Publish main (PROMPT_AMENDMENTS.md item 18); a failed push never fails the merge.
         pushed = subprocess.run([os.path.join(root, "harness", "push-main")], capture_output=True, text=True)
