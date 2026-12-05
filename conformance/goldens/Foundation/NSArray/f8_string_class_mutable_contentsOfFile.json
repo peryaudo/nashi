@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSArray/f8_string_class_mutable_contentsOfFile",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "is_object",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archiver_class_is_nsmutablestring",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "archiver_class_is_nsstring",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "coder_class_is_nsmutablestring",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "coder_class_is_nsstring",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "strict_unarchive_threw",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7872277d7140a469fff3afb938747da9f96ca797fd781f3b5539b98d06254387"
+}

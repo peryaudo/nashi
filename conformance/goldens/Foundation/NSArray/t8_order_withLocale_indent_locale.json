@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/t8_order_withLocale_indent_locale",
+  "records": [
+    {
+      "key": "letters",
+      "kind": "value",
+      "value": ["D", "D", "D"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31a4ecba4607fb83a79d6f1f2ee8cdef3b6b3b70d6bcbda03994775cf6932674"
+}

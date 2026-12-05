@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSArray/t10_mirror_subject_empty",
+  "records": [
+    {
+      "key": "subject_is_array_of_anyobject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subject_is_array_of_any",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subject_is_nsobject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subject_is_class",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subject_is_collection",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75ab16522132acc6ad012b67e467065c86ceb51016ceab371c744e07fdd14ceb"
+}
