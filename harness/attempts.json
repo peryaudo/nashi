@@ -515,6 +515,10 @@
   "fails": 1,
   "moved": 0
  },
+ "M4/probe-host-fixed-hash-seed": {
+  "fails": 2,
+  "moved": 0
+ },
  "M4/probe-stage-on-target": {
   "fails": 0,
   "moved": 0
