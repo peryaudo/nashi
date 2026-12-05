@@ -37090,45 +37090,34 @@
       "kind": "init",
       "declaration": "convenience init?(contentsOfURL url: URL)",
       "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
       },
-      "deprecated": true,
-      "deprecatedAt": {
-        "iOS": "27.3",
-        "iPadOS": "27.3",
-        "macCatalyst": "27.3",
-        "macOS": "27.3",
-        "tvOS": "27.3",
-        "visionOS": "27.3",
-        "watchOS": "27.3"
-      },
+      "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsarray/init(contentsofurl:)-4641t",
-      "area": "Foundation/NSArray",
-      "compileProbe": "Foundation/NSArray/compile_NSArray_init_contentsOfURL"
+      "area": "Foundation/NSArray"
     },
     {
       "name": "NSArray.init(contentsOfURL:error:)",
       "kind": "init",
       "declaration": "convenience init(contentsOfURL url: URL, error: ()) throws",
       "availability": {
-        "iOS": "11.0",
-        "iPadOS": "11.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.13",
-        "tvOS": "11.0",
-        "visionOS": "1.0",
-        "watchOS": "4.0"
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsarray/init(contentsofurl:error:)",
-      "area": "Foundation/NSArray",
-      "compileProbe": "Foundation/NSArray/compile_NSArray_init_contentsOfURL_error"
+      "area": "Foundation/NSArray"
     },
     {
       "name": "NSArray.init(coder:)",
@@ -37219,24 +37208,6 @@
       "url": "https://developer.apple.com/documentation/foundation/nsarray/subscript(_:)",
       "area": "Foundation/NSArray",
       "compileProbe": "Foundation/NSArray/compile_NSArray_subscript"
-    },
-    {
-      "name": "NSArray.subscript(_:)",
-      "kind": "subscript",
-      "declaration": "subscript(idx: Int) -> Any { get set }",
-      "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/nsarray/subscript(_:)",
-      "area": "Foundation/NSArray",
-      "compileProbe": "Foundation/NSArray/compile_NSArray_subscript_2"
     },
     {
       "name": "NSArray.objects(at:)",
@@ -38234,18 +38205,17 @@
       "kind": "init",
       "declaration": "init?(contentsOfURL url: URL)",
       "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/init(contentsofurl:)",
-      "area": "Foundation/NSArray",
-      "compileProbe": "Foundation/NSArray/compile_NSMutableArray_init_contentsOfURL"
+      "area": "Foundation/NSArray"
     },
     {
       "name": "NSMutableArray.init(coder:)",
@@ -38414,26 +38384,17 @@
       "kind": "method",
       "declaration": "func removeObjects(fromIndices indices: UnsafeMutablePointer<Int>, numIndices cnt: Int)",
       "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "2.0",
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
         "macOS": null,
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
       },
-      "deprecated": true,
-      "deprecatedAt": {
-        "iOS": "4.0",
-        "iPadOS": "4.0",
-        "macCatalyst": "4.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
+      "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablearray/removeobjects(fromindices:numindices:)",
-      "area": "Foundation/NSArray",
-      "compileProbe": "Foundation/NSArray/compile_NSMutableArray_removeObjects_fromIndices_numIndices"
+      "area": "Foundation/NSArray"
     },
     {
       "name": "NSMutableArray.removeObjects(in:)",
@@ -38868,24 +38829,6 @@
       "compileProbe": "Foundation/NSArray/compile_NSMutableArray_conforms_nssecurecoding"
     },
     {
-      "name": "NSMutableArray:Sendable",
-      "kind": "conformance",
-      "declaration": "extension NSMutableArray : Sendable",
-      "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/nsmutablearray",
-      "area": "Foundation/NSArray",
-      "compileProbe": "Foundation/NSArray/compile_NSMutableArray_conforms_sendable"
-    },
-    {
       "name": "NSMutableArray:SendableMetatype",
       "kind": "conformance",
       "declaration": "extension NSMutableArray : SendableMetatype",
@@ -39172,6 +39115,24 @@
       "url": "https://developer.apple.com/documentation/foundation/comparator",
       "area": "Foundation/NSArray",
       "compileProbe": "Foundation/NSArray/compile_Comparator"
+    },
+    {
+      "name": "NSMutableArray.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript(idx: Int) -> Any { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsarray/subscript(_:)",
+      "area": "Foundation/NSArray",
+      "compileProbe": "Foundation/NSArray/compile_NSMutableArray_subscript"
     }
   ]
 }

@@ -11,8 +11,10 @@ bridging between Swift's `Array` and `NSArray`, element types included (PROMPT.m
 
 Every statement under "Documented behavior" is an own-words summary of the cited source; nothing
 is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
-make the open answers differ and the value that tells them apart. No statement of this memo
-rests on an observation yet: the oracle has not run this area. Where the memo names what the
+make the open answers differ and the value that tells them apart. The oracle's first run of the
+area refused some spellings at build time ("What the oracle's build refused") and ended its
+process on some calls ("Ended the process"); those two sections and the answers they give to
+K1, K2, K6, K7 and M13 are the only statements here that rest on an observation. Where the memo names what the
 oracle found for `Foundation/NSDictionary`, it says so, and that is a fact about the dictionary
 classes only; for arrays it is a reason to keep a case apart, not an answer. Where a documented
 statement and a golden later disagree, the golden decides (RULEBOOK R2), and the statement is
@@ -84,7 +86,7 @@ outcomes are taken, their code is not.
 
 ### The declarations
 
-139 entries of `api-docs/Foundation.json` describe the area. 125 carry
+138 entries of `api-docs/Foundation.json` describe the area. 124 carry
 `"area": "Foundation/NSArray"` and are added by this unit; 14 were added by `Foundation/Bridge`
 for the declaration of ADR-0047, carry `"area": "Foundation/Bridge"` and no compile probe, and
 are left as they are, as `Foundation/NSString` left the bridge's entries of `NSString`: `NSArray`
@@ -96,16 +98,17 @@ are left as they are, as `Foundation/NSString` left the bridge's entries of `NSS
 `NSMutableArray.replaceObject(at:with:)`. Their behavior is specified here all the same, and the
 table of "Boundaries and interactions of each symbol" has a row for each.
 
-The 125 entries of this unit:
+The 124 entries of this unit (as corrected after the oracle's first build, "What the oracle's
+build refused"):
 
-- `NSArray` [NA], 60 members: the initializers `init(object:)`, `init(objects:count:)` (two:
+- `NSArray` [NA], 59 members: the initializers `init(object:)`, `init(objects:count:)` (two:
   the designated one, whose pointer is optional, and a `convenience` one, whose pointer is
   not), `init(objects:)`, `init(array:)` (two: one taking `[Any]`, one taking `NSArray`),
   `init(array:copyItems:)`, `init(arrayLiteral:)`, `init(contentsOf:)`,
   `init(contentsOf:error:)`, `init(contentsOfFile:)`, `init(contentsOfURL:)`,
-  `init(contentsOfURL:error:)`, `init(coder:)`; `contains(_:)`, `firstObject`, `lastObject`; two
-  entries named `subscript(_:)` told apart by declaration (read-only, and with a setter, both
-  from the one page [NAm] has); `objects(at:)`, `objectEnumerator()`,
+  `init(contentsOfURL:error:)` (the last two unavailable, see below), `init(coder:)`;
+  `contains(_:)`, `firstObject`, `lastObject`; `subscript(_:)`, read-only (the declaration with
+  a setter of the same page is the entry of `NSMutableArray`, below); `objects(at:)`, `objectEnumerator()`,
   `reverseObjectEnumerator()`; `index(of:)`, `index(of:in:)`, `indexOfObjectIdentical(to:)`,
   `indexOfObjectIdentical(to:in:)`, `indexOfObject(passingTest:)`,
   `indexOfObject(options:passingTest:)`, `indexOfObject(at:options:passingTest:)`,
@@ -125,24 +128,27 @@ The 125 entries of this unit:
   `CustomStringConvertible`, `Equatable`, `ExpressibleByArrayLiteral`, `Hashable`, `NSCoding`,
   `NSMutableCopying`, `NSObjectProtocol`, `NSSecureCoding`, `Sequence` (with the two of
   `Foundation/Bridge`, the 14 that [NA] lists and this memo takes).
-- `NSMutableArray` [NM], 23 members: `init(objects:count:)`, `init(contentsOfURL:)`,
-  `init(coder:)`; `addObjects(from:)`, `insert(_:at:)` (the form taking `[Any]` and an
+- `NSMutableArray` [NM], 24 members: `init(objects:count:)`, `init(contentsOfURL:)`
+  (unavailable), `init(coder:)`; `subscript(_:)` with a setter, from the page of [NAm];
+  `addObjects(from:)`, `insert(_:at:)` (the form taking `[Any]` and an
   `IndexSet`); `removeAllObjects()`, `remove(_:)`, `remove(_:in:)`, `removeObjects(at:)`,
   `removeObject(identicalTo:)`, `removeObject(identicalTo:in:)`,
-  `removeObjects(fromIndices:numIndices:)`, `removeObjects(in:)` (two: one taking `[Any]`, one
+  `removeObjects(fromIndices:numIndices:)` (unavailable), `removeObjects(in:)` (two: one taking `[Any]`, one
   taking `NSRange`); `replaceObjects(at:with:)`, `replaceObjects(in:withObjectsFrom:range:)`,
   `replaceObjects(in:withObjectsFrom:)`, `setArray(_:)`; `exchangeObject(at:withObjectAt:)`;
   `sort(_:context:)`, `sort(using:)` (the form taking a `Selector`), `sort(comparator:)`,
-  `sort(options:usingComparator:)`; and 16 conformances: the 14 of `NSArray`, `Sendable` and
-  `SendableMetatype`.
+  `sort(options:usingComparator:)`; and 15 conformances: the 14 of `NSArray` and
+  `SendableMetatype` (the `Sendable` that [NM] lists was refused by the oracle's build and has
+  no entry).
 - `NSBinarySearchingOptions`, kind `struct` [BS]; its three constants `firstEqual`,
   `lastEqual`, `insertionIndex`; `init(rawValue:)`; and 8 conformances: `BitwiseCopyable`,
   `Equatable`, `ExpressibleByArrayLiteral`, `OptionSet`, `RawRepresentable`, `Sendable`,
   `SendableMetatype`, `SetAlgebra`.
 - `Comparator`, kind `typealias` [Cm].
 
-Each of the 125 entries names a compile probe under `compileProbe`, as the entries of the
-earlier areas do; the probes themselves are the probe author's stage.
+Each of the 124 entries but the four the oracle's build found unavailable names a compile probe
+under `compileProbe` (120), as the entries of the earlier areas do; the probes themselves are
+the probe author's stage.
 
 ### Decisions taken from the pages
 
@@ -162,7 +168,8 @@ earlier areas do; the probes themselves are the probe author's stage.
   is not either.
 - `removeObjects(fromIndices:numIndices:)` is deprecated on its page from iOS 4.0 (introduced
   2.0), with `removeObjects(at:)` named as its replacement; the page lists no macOS, and the
-  entry carries `null` for macOS. Whether it still builds is item K6.
+  entry carries `null` for macOS. Whether it still builds is item K6. The oracle's build found
+  it unavailable in iOS; the entry is corrected to that ("What the oracle's build refused").
 - [NAm] has two pages for `init(contentsOfURL:)` of `NSArray` with the same signature, one
   declared `convenience`; one entry is kept, the `convenience` one, as `Foundation/NSDictionary`
   did. [NAm] also has two pages for the throwing initializer, `init(contentsOf:error:)` and
@@ -171,11 +178,16 @@ earlier areas do; the probes themselves are the probe author's stage.
   Swift 3 (`docs/spec/Foundation/NSDictionary.md`, "What the oracle's build refused"); that is
   not a fact about arrays, so the three entries here are as the pages give them, and each such
   spelling is built in a compile probe of its own, apart from everything else, so that a
-  refusal costs one probe and corrects one entry (RULEBOOK R28).
+  refusal costs one probe and corrects one entry (RULEBOOK R28). The oracle's build refused all
+  three, as for the dictionary classes; the entries are corrected ("What the oracle's build
+  refused").
 - [NAm] gives the subscript one page with two declarations, one read-only and one with a
   setter, and [NM] has no subscript page although its overview describes subscripting. Both
   declarations are entries of `NSArray` as the page gives them; to which class the setter
-  belongs is item K1, and the entry is renamed or removed by the compiler's answer (R28).
+  belongs is item K1, and the entry is renamed or removed by the compiler's answer (R28). The
+  compiler's answer: the assignment builds on `NSMutableArray` and not on `NSArray`, so the
+  entry with the setter is renamed to `NSMutableArray.subscript(_:)`, still citing the page of
+  [NAm].
 - `init(objects:count:)` has three pages: the designated initializer of `NSArray` (pointer
   optional), a `convenience` one of `NSArray` (pointer not optional), and one of
   `NSMutableArray` (pointer not optional). All three are entries; which a call resolves to is
@@ -191,6 +203,7 @@ earlier areas do; the probes themselves are the probe author's stage.
   [NM] lists `Sendable` and `SendableMetatype` for `NSMutableArray`, and the entries follow the
   page. For `NSMutableDictionary` the oracle's build refused the `Sendable` conformance; for
   arrays that is item K7, and its compile probe stands apart for the same reason as above.
+  The oracle's build refused it for `NSMutableArray` too, and the entry is removed.
 - `NSEnumerationOptions`, `NSSortOptions`, `NSEnumerator` and `NSFastEnumerationIterator` are
   entries of `Foundation/NSDictionary`, and `NSNotFound` is an entry of `Foundation/NSString`;
   the members here that take or return them rest on those entries. `ComparisonResult`, `NSRange`,
@@ -592,9 +605,26 @@ statement about Apple's behavior.
 
 ## What the oracle's build refused
 
-Nothing yet: the oracle has not built this area. The spellings that `Foundation/NSDictionary`
-saw refused for the dictionary classes (K1, K2, K7 below name them) are each built here in a
-compile probe that holds nothing else.
+The oracle's first build of this area (RULEBOOK R28) refused these spellings. Each is a fact of
+the compiler, not of the pages, and the compiler decides what source can use (RULEBOOK R2). The
+probes that held them were removed.
+
+- `init(contentsOfURL:)` of `NSArray` and of `NSMutableArray`, and `init(contentsOfURL:error:)`
+  of `NSArray`: each is refused as obsoleted in Swift 3 and renamed to `init(contentsOf:)` or
+  `init(contentsOf:error:)`, which have entries (or, for `NSMutableArray`, a probe of K2) of their
+  own. They are unavailable, not deprecated. The three entries carry `null` availability for
+  every platform, `"deprecated": false`, and no compile probe, the form `Foundation/NSDictionary`
+  uses for its like; no probe calls them.
+- An assignment through the subscript on a receiver whose static type is `NSArray`: refused, the
+  subscript being get-only there. The assignment on `NSMutableArray` builds (K1), so the entry
+  with the setter is `NSMutableArray.subscript(_:)`, with a compile probe of its own; the
+  read-only entry of `NSArray` stays.
+- `NSMutableArray` where `Sendable` is required: refused, the conformance of `NSArray` to
+  `Sendable` being unavailable and `NSMutableArray` inheriting it. The entry is removed and no
+  probe requires the conformance; `SendableMetatype` keeps its entry and compile probe.
+- `removeObjects(fromIndices:numIndices:)` of `NSMutableArray`: refused as unavailable in iOS.
+  The entry carries `null` availability for every platform, `"deprecated": false`, and no
+  compile probe, as the entries above; no probe calls it, so M13 and M14 have none.
 
 ## Unspecified: confirm with a probe
 
@@ -604,11 +634,15 @@ compile probe that holds nothing else.
   `NSMutableArray`; assigning `a[0] = x` on a receiver whose static type is `NSArray` (the
   declaration with a setter is on the page of `NSArray`). The last is built in a compile probe
   of its own and never run; for `NSDictionary` the oracle's build refused the like.
+  Answer to the assignment on an `NSArray`: it does not build ("What the oracle's build
+  refused"); the other two forms are the `k1_` probes.
 - K2. Whether `NSArray(contentsOf:error:)` and `NSArray(contentsOfURL:error:)` build (both names
   have pages), and whether `NSArray(contentsOfURL:)` and `NSMutableArray(contentsOfURL:)` build.
   One spelling per compile probe. Also whether `NSMutableArray(contentsOf:)` and
   `NSMutableArray(contentsOfFile:)` build (no page of [NM] gives them; the initializers of
   `NSArray` may be inherited), each alone.
+  Answer to the three `contentsOfURL` spellings: none builds ("What the oracle's build
+  refused"); the other spellings are the `k2_` probes.
 - K3. Whether `let a: NSArray = [1, "a"]` and `let m: NSMutableArray = [1, 2]` build, and whether
   `m` then is an `NSMutableArray` at run time (`isKind(of:)`, a `Bool`) and `a` is not.
 - K4. Whether `for x in a` builds on an `NSArray` with `x` of type `Any`, and whether
@@ -620,10 +654,13 @@ compile probe that holds nothing else.
 - K6. Whether the members deprecated in 27.3 (`init(contentsOf:)`, `init(contentsOfFile:)`,
   `write(to:atomically:)`, `write(toFile:atomically:)`) build against the oracle's SDK without
   error, and whether `removeObjects(fromIndices:numIndices:)`, deprecated since 4.0, builds; the
-  last alone in its compile probe.
+  last alone in its compile probe. Answer to the last: it does not build, being unavailable in
+  iOS ("What the oracle's build refused"); the other four are the `k6_` probes.
 - K7. Whether `NSMutableArray` is accepted where `Sendable` is required (a generic function
   `func f<T: Sendable>(_: T.Type)` called with `NSMutableArray.self`), alone in its compile
   probe; and whether `NSMutableArray` and `NSArray` are accepted where `SendableMetatype` is.
+  Answer to the first: it is refused ("What the oracle's build refused"); the other two are the
+  `k7_` probes.
 - K8. Whether `Comparator` names a type in Swift (`let c: Comparator = { _, _ in .orderedSame }`)
   and such a value is accepted by `sortedArray(comparator:)`, by `sort(comparator:)` and by the
   binary search; whether `NSBinarySearchingOptions.firstEqual.rawValue` is accepted as `UInt`.
@@ -684,7 +721,7 @@ compile probe that holds nothing else.
   `NSMutableArray(capacity: 10)`: `insert(_:at: 0)` succeeds (count 1); inserting at 5 is a
   documented raise (N1).
 - C11. `NSMutableArray(capacity: -1)`: whether it answers an array (its count). May end the
-  process; the like call ended it for `NSMutableDictionary`.
+  process; the like call ended it for `NSMutableDictionary`. It ended the process ("Ended the process").
 - C12. One object entered twice (`NSArray(array: [box, box])`): `count` (2), `index(of:)` (0),
   and that both elements are the very box.
 
@@ -763,7 +800,8 @@ compile probe that holds nothing else.
   `indexOfObject(at:options:passingTest:)`, in `indexesOfObjects(at:options:passingTest:)` and
   in `enumerateObjects(at:options:using:)`: the indexes handed to the block and the result. Each
   alone in its probe; may end the process (D18 documents the raise for `objects(at:)` only).
-  Bounded by the same calls with {3, 4}, which lie inside.
+  Bounded by the same calls with {3, 4}, which lie inside. Each of the three ended the process
+  ("Ended the process").
 - I12. The binary search on the numbers 1, 3, 5, 5, 5, 7, 9 with a comparator that compares
   `intValue`, over the whole range (0, 7). Without `.insertionIndex`: 3 with `[]` (1); 5 with
   `[]` (only whether the result is 2, 3 or 4, a `Bool`); 5 with `.firstEqual` (2); 5 with
@@ -988,7 +1026,8 @@ compile probe that holds nothing else.
   and `.txt` are in it is not said by D51); with `["txt", "png"]`; with `["TXT"]`; with
   `[".txt"]`, the dot included; with `[]` (count 0); with `[""]`. On an empty receiver.
 - T12. `pathsMatchingExtensions(["txt"])` on a receiver that holds a number among the strings
-  (`a.txt`, 7, `b.txt`): the result. May end the process.
+  (`a.txt`, 7, `b.txt`): the result. May end the process. It ended the process ("Ended the process"). Bounded by
+  the same receiver with the number written as the string `7` (`a.txt`, `"7"`, `b.txt`).
 
 ### V: the key-value members
 
@@ -999,7 +1038,9 @@ compile probe that holds nothing else.
 - V2. `value(forKey:)` with keys the array itself could answer, on an array of the arrays `[1]`,
   `[1, 2]`: the key `"count"` (the elements' counts, 1 and 2, by D52, or the receiver's own
   count); the key `"@count"` (recorded; for `NSDictionary` a key that starts with `@` is
-  answered by the receiver itself). Each alone; may end the process.
+  answered by the receiver itself). Each alone; may end the process. The key `"count"` ended it
+  ("Ended the process"); bounded by `"@count"` on the same receiver and by the key `"length"` on
+  an array of the string arrays `["a"]`, `["a", "bb"]`, a key that the inner elements answer.
 - V3. `setValue(_:forKey:)` on an array of two `NSMutableDictionary` objects: after
   `setValue(5, forKey: "k")`, `"k"` of each (5 and 5 by D52); after `setValue(nil, forKey: "k")`,
   whether each still has the key (for `NSMutableDictionary`, setting `nil` removes). On an
@@ -1021,7 +1062,7 @@ compile probe that holds nothing else.
   object at {0} of an empty receiver; `a`, `b` at {0, 1}.
 - M5. `insert(_:at:)` with two objects and a set of one index, and with one object and a set of
   two (D56: the counts must agree; no raise is stated): the contents afterwards. Each alone; may
-  end the process.
+  end the process. Both ended it ("Ended the process").
 - M6. `removeAllObjects()` on three elements and on an empty array: the count (0), and
   `firstObject` is `nil`. `removeLastObject()` on `a`, `b`, `c` (`a`, `b`) and on one element
   (empty).
@@ -1037,16 +1078,17 @@ compile probe that holds nothing else.
   set (no change); every index (empty); {0} and {5} of six.
 - M11. `removeObjects(at:)` with a set that reaches beyond the array, {1, 9} on three elements:
   the contents. May end the process (D60: "must lie within"; no raise is stated). Bounded by M10.
+  It ended the process ("Ended the process").
 - M12. `removeObject(identicalTo:)` on `x1`, `x2`, `x1` where the boxes are equal and distinct:
   for `x1` (one element left, the very `x2`); for a third equal box not in the array (no change,
   count 3). `removeObject(identicalTo:in:)`: `x1` in (1, 2) (`x1`, `x2` left); `x1` in (1, 1) (no
   change).
 - M13. `removeObjects(fromIndices:numIndices:)` on `one a two b three four`: the indexes 1, 3
   with count 2 (as D60); the indexes 3, 1, unsorted, with count 2; count 0 (no change); the
-  indexes 1, 3 with count 1 (only the first is used). If K6 finds that it does not build, these
-  cases have no probe and the entry is corrected.
+  indexes 1, 3 with count 1 (only the first is used). K6 found that it does not build, so these
+  cases have no probe and the entry is corrected ("What the oracle's build refused").
 - M14. `removeObjects(fromIndices:numIndices:)` with the index 1 twice, count 2, on three
-  elements: the contents. May end the process.
+  elements: the contents. May end the process. No probe: the member does not build (K6).
 - M15. `removeObjects(in:)` with an array, on the strings `a`, `b`, `c`, `a`, `d`: `a`, `d`
   (`b`, `c`); `x`, `b` (the absent one ignored, by D63); an empty array (no change); `a`, `a`
   (`b`, `c`, `d`); the receiver's own contents taken as a Swift array (empty). On boxes: equal,
@@ -1060,7 +1102,7 @@ compile probe that holds nothing else.
   `y`, by D65); {1} with `z`; an empty set with an empty array (no change).
 - M19. `replaceObjects(at:with:)` with two indexes and one object, and with one index and two
   objects: the contents. Each alone; may end the process (D65: the counts must agree; no raise
-  is stated).
+  is stated). Both ended it ("Ended the process").
 - M20. `replaceObjects(in:withObjectsFrom:)` on the strings `a`, `b`, `c`, `d`: (1, 2) with `x`
   (`a`, `x`, `d`: shrinks, by D66); (1, 2) with `x`, `y`, `z` (grows); (1, 2) with an empty
   array (`a`, `d`); (1, 2) with `x`, `y` (same length); (0, 0) with `x` (in front); (4, 0) with
@@ -1076,7 +1118,7 @@ compile probe that holds nothing else.
 - M23. `exchangeObject(at:withObjectAt:)` on the strings `a`, `b`, `c`: 0 and 2 (`c`, `b`, `a`);
   2 and 0 (the same); 1 and 1 (no change).
 - M24. `exchangeObject(at:withObjectAt:)` with one index equal to the count, (0, 3) on three
-  elements: the contents. May end the process (no raise is stated on its page).
+  elements: the contents. May end the process (no raise is stated on its page). It ended the process ("Ended the process").
 - M25. The subscript of a mutable array (K1): `m[1] = "x"` on `a`, `b`, `c` (`a`, `x`, `c`, as
   `replaceObject(at:with:)`, D6); reading `m[1]` afterwards. `m[3] = "x"` on three elements,
   the index equal to the count: the contents and count afterwards (whether it appends). The last
@@ -1162,8 +1204,9 @@ compile probe that holds nothing else.
   string is written, then read with `NSArray(contentsOfFile:)`: whether the result
   `isKind(of: NSMutableArray.self)`, and the same question for the nested array
   (`NSMutableArray`), the dictionary (`NSMutableDictionary`) and the string (`NSMutableString`)
-  (four `Bool`s, all `false` by D13). The same four for the spelling of
-  `NSMutableArray`'s initializer that K2 finds to build (`true`, then three `false`).
+  (four `Bool`s, all `false` by D13). The same four for the spellings of
+  `NSMutableArray`'s initializer that K2 finds to build (`true`, then three `false`):
+  `init(contentsOf:)` and `init(contentsOfFile:)`; `init(contentsOfURL:)` does not build.
 - F9. An empty array written and read back by each pair of members (count 0, and not `nil`).
 
 ### R: archiving
@@ -1245,7 +1288,7 @@ is not a symbol of this area's entries and is listed so that its cases are not l
 | `init(array:copyItems:)` | C6 | C6 (`self`) | C7, X2 |
 | `init(contentsOf:)`, `init(contentsOfFile:)` | F2 | F6 | F7, F8 |
 | `init(contentsOf:error:)` | F1 | F6 | F3 |
-| `init(contentsOfURL:)` (both classes), `init(contentsOfURL:error:)` | K2 | K2 | F8 |
+| `init(contentsOfURL:)` (both classes), `init(contentsOfURL:error:)` | none: unavailable (K2) | none | none |
 | `init(coder:)` (both classes) | R1, R2 | R3 | R4 |
 | `contains(_:)` | G5 | G5 (empty) | G6, G7, G8 |
 | `firstObject`, `lastObject` | G3 | G3 (empty) | M26 |
@@ -1284,14 +1327,14 @@ is not a symbol of this area's entries and is listed so that its cases are not l
 | `setValue(_:forKey:)` | V3 | V3 (empty) | V3 (`nil`, immutable receiver) |
 | `makeIterator()`, `underestimatedCount` | E10 | E11 | E12, E13, E14 |
 | `customMirror` | T10 | T10 (empty) | T10 (mutable) |
-| the 16 conformances of `NSMutableArray` | K3, K7 | R3 | R2, Q7 |
+| the 15 conformances of `NSMutableArray` | K3, K7 | R3 | R2, Q7 |
 | `addObjects(from:)` | M2 | M2 (empty) | M2 (own contents) |
 | `insert(_:at:)` (objects and index set) | M4 | M4 (empty) | M5 |
 | `removeAllObjects()` | M6 | M6 (empty) | G3 |
 | `remove(_:)`, `remove(_:in:)` | M8 | M8 (absent, empty range) | X5 |
 | `removeObjects(at:)` | M10 | M10 (empty set) | M11 |
 | `removeObject(identicalTo:)`, `removeObject(identicalTo:in:)` | M12 | M12 (absent) | M12 (range) |
-| `removeObjects(fromIndices:numIndices:)` | M13 | M13 (count 0) | M14, K6 |
+| `removeObjects(fromIndices:numIndices:)` | none: unavailable (K6) | none | none |
 | `removeObjects(in:)` (array) | M15 | M15 (empty) | M15 (own contents) |
 | `removeObjects(in:)` (range) | M16 | M16 (empty range) | X4 |
 | `replaceObjects(at:with:)` | M18 | M18 (empty) | M19 |
@@ -1355,27 +1398,74 @@ R62).
 
 ## Ended the process
 
-Nothing yet: the oracle has not run this area. The calls marked "May end the process" are C3
-(the `nil` pointer), C11, I3, I11, I16, E9, W4, S10, T7, T12, V2, M5, M7, M11, M14, M19, M24 and
-M25 (the index at the count); what RULEBOOK R64 asks is recorded here for each that does.
+Each case below ended the oracle host's process on the area's first run (RULEBOOK R64, R66). The
+probe was removed; the precondition is stated as a property of the receiver and the inputs, and
+the probes named bound the case. The other calls marked "May end the process" (C3 with the `nil`
+pointer, I3, I16, E9, W4, S10, T7, M7, M25 at the count) did not end it and have goldens; M14
+has no probe (K6).
+
+- C11. `NSMutableArray(capacity: -1)`, the class itself (probe `c11_capacity_negative`,
+  removed). Precondition: the capacity is not negative; the parameter is an `Int` and no page
+  gives a meaning to a negative one. Bounded by `c10_capacity_0` (the nearest input, 0),
+  `c10_capacity_10` and `c10_capacity_1000`.
+- I11. `indexOfObject(at:options:passingTest:)`, `indexesOfObjects(at:options:passingTest:)` and
+  `enumerateObjects(at:options:using:)`, each with the set {3, 9} on an immutable `NSArray` of
+  the numbers 1 to 5 made with `init(array:)` (probes `i11_indexOfObject_at_beyond`,
+  `i11_indexesOfObjects_at_beyond`, `i11_enumerate_at_beyond`, removed). Precondition: every
+  index of the set is below the receiver's count, the condition D18 states for `objects(at:)`.
+  Bounded by `i11_indexOfObject_at_inside`, `i11_indexesOfObjects_at_inside` and
+  `i11_enumerate_at_inside` (the set {3, 4}, whose last index is the last of the array).
+- M5. `insert(_:at:)` with an array and an index set on an `NSMutableArray` made with
+  `init(array:)` from strings: two objects with a set of one index, and one object with a set of
+  two (probes `m5_two_objects_one_index`, `m5_one_object_two_indexes`, removed). Precondition:
+  the number of objects equals the number of indexes in the set (D56). Bounded by the `m4_`
+  probes, whose counts agree, among them `m4_insert_set_into_empty` (one object, one index).
+- M11. `removeObjects(at:)` with the set {1, 9} on an `NSMutableArray` of three strings (probe
+  `m11_removeObjects_at_beyond`, removed). Precondition: every index of the set is below the
+  receiver's count (D60). Bounded by `m10_removeObjects_at_ends` ({0, 5} of six, the last index
+  of the array) and `m10_removeObjects_at_all`.
+- M19. `replaceObjects(at:with:)` on an `NSMutableArray` of three strings with two indexes and
+  one object, and with one index and two objects (probes `m19_two_indexes_one_object`,
+  `m19_one_index_two_objects`, removed). Precondition: the number of objects equals the number of
+  indexes in the set (D65). Bounded by `m18_replace_set_0_2`, `m18_replace_set_1` and
+  `m18_replace_set_empty`, whose counts agree.
+- M24. `exchangeObject(at:withObjectAt:)` with 0 and 3 on an `NSMutableArray` of three strings
+  (probe `m24_exchange_at_count`, removed). Precondition: both indexes are below the receiver's
+  count. Bounded by `m23_exchange_0_2` and `m23_exchange_2_0` (the last index, 2) and
+  `m23_exchange_1_1`.
+- T12. `pathsMatchingExtensions(["txt"])` on an immutable `NSArray` made with `init(array:)` from
+  `a.txt`, the number 7 and `b.txt` (probe `t12_paths_with_number`, removed). Precondition: every
+  element of the receiver is a string; D51 speaks of the elements as file names. Bounded by
+  `t12_paths_with_digit_string` (the same receiver with the string `"7"` in place of the number)
+  and the `t11_` probes.
+- V2. `value(forKey: "count")` on an immutable `NSArray` of the two number arrays `[1]` and
+  `[1, 2]` (probe `v2_value_forKey_count`, removed). Precondition: every element answers the key
+  through its own `value(forKey:)`, and an element that is an array does so only when each of its
+  own elements answers the key (D52 applied to that element); a number element does not answer
+  `"count"`. Bounded by `v2_value_forKey_at_count` (the same receiver, `"@count"`),
+  `v2_value_forKey_nested_length` (an array of string arrays with the key `"length"`, which the
+  inner elements answer) and `v1_value_forKey_length`.
 
 ## Probes
 
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
-- Public probes are in `conformance/probes/Foundation/NSArray/`: the 125 compile probes the
-  `api-docs` entries name, and 580 probes of the items above. Each probe's name begins with the
+- Public probes are in `conformance/probes/Foundation/NSArray/`: the 120 compile probes the
+  `api-docs` entries name, and 558 probes of the items above. Each probe's name begins with the
   item it observes in lower case (`c1_`, `i13_`), and each case of an item that a section above
   lists has its own probe; every item of "Unspecified" has at least one public probe whose inputs
-  make the answers it leaves open differ (RULEBOOK R59): K (51), C (36), G (26), I (75), E (42),
-  Q (30), W (18), S (38), T (57), V (8), M (95), B (42), F (41), R (7), O (4) and X (10). The
-  spellings of K1, K2, K6 and K7 are each built in a probe that holds nothing else. The 25 calls
-  marked "May end the process" are each alone in a public probe, with the probes named in their
-  items (the sets {3, 4} of I11, M10 for M11) bounding them.
-- The holdout, in `conformance/holdout/Foundation/NSArray/`, holds 180 probes (20.3% of 885):
+  make the answers it leaves open differ (RULEBOOK R59): K (45), C (35), G (26), I (72), E (42),
+  Q (30), W (18), S (38), T (57), V (8), M (84), B (42), F (40), R (7), O (4) and X (10), except
+  the cases the oracle's first run answered without a golden: the spellings of K1, K2, K6 and K7
+  that did not build ("What the oracle's build refused"), with them M13 and M14, which call a
+  member that does not build, and the calls of C11, I11, M5, M11, M19, M24, T12 and V2 that ended
+  the process ("Ended the process"), whose probes were removed and which the probes named there
+  bound. The spellings of K1, K2, K6 and K7 that build are each in a probe that holds nothing
+  else, and the other calls marked "May end the process" are each alone in a public probe.
+- The holdout, in `conformance/holdout/Foundation/NSArray/`, holds 179 probes (20.9% of 857):
   31 compile probes that reach a declaration in another form than its public compile probe, and
-  149 probes of the groups K (8), C (7), G (8), I (16), E (11), Q (9), W (5), S (12), T (14),
-  V (3), M (23), B (13), F (12), R (2), O (1) and X (5). Each holdout probe has a public probe
+  148 probes of the groups K (8), C (7), G (8), I (16), E (11), Q (9), W (5), S (12), T (14),
+  V (3), M (22), B (13), F (12), R (2), O (1) and X (5). Each holdout probe has a public probe
   that observes the same case of the same item with other inputs (RULEBOOK R60); no item and no
   case is observed by the holdout alone, and no call marked "May end the process" is in the
   holdout.
