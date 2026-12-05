@@ -11,9 +11,10 @@
       (harness/CYCLE.md step 10 puts it into PROGRESS.md). Reads harness/usage.jsonl only.
   tools/usage-log --verify
       Fail if any record shows a role running on a model other than the one §4.4.1 fixes, as
-      PROMPT_AMENDMENTS items 29 (b) and 34 read it. A row of the table that changed
-      (ROLE_MODEL_BEFORE) is checked by the cycle of the record: the model before in earlier
-      cycles, either model in the cycles of the change, the new one after.
+      PROMPT_AMENDMENTS items 29 (b), 34, and 36 read it. A row of the table that changed
+      (ROLE_MODEL_BEFORE, one entry per change, oldest first) is checked by the cycle of the
+      record: the model before a change in the cycles before it, either model in the cycles of
+      the change, the model after it (that of the next change, or ROLE_MODEL) once it is past.
   tools/usage-log --summary
       Print total tokens per model and the share of time lost waiting on limits.
 
@@ -71,7 +72,7 @@ STATE = os.path.join(ROOT, "harness", "state")
 FABLE, OPUS = "claude-fable-5-2", "claude-opus-5-5"
 ROLE_MODEL = {
     "supervisor": OPUS,
-    "nashi-spec-author": OPUS,
+    "nashi-spec-author": FABLE,
     "nashi-probe-author": OPUS,
     "nashi-reviewer": FABLE,
     "nashi-adjudicator": FABLE,
@@ -83,20 +84,25 @@ ROLE_MODEL = {
     "nashi-helper": OPUS,
     "nashi-helper-critical": OPUS,
 }
-# The rows that changed: role -> (the first and the last cycle of the change, the model before it).
-# Records of earlier cycles are checked by the model before; the cycles of the change accept either,
-# since runs launched before the merge were still in flight in them; later cycles follow ROLE_MODEL.
+# The rows that changed: role -> the changes of the row, oldest first, each (the first and the last
+# cycle of the change, the model before it). Records of cycles before a change are checked by the
+# model before it; the cycles of the change accept either, since runs launched before the merge were
+# still in flight in them; later cycles follow the model after it, which is the model before the next
+# change, or ROLE_MODEL after the last one.
 # PROMPT_AMENDMENTS item 34 was launched in cycle 54, with leave to be the first launch of cycle 55,
 # and its own implementer and fixer ran on Opus under the -critical roles before it merged; the
 # supervisor changes from the cycle after the merge.
+# PROMPT_AMENDMENTS item 36 (the spec author back on Fable) was launched in cycle 59, with leave to
+# be the first launch of cycle 60; spec-author runs launched before its merge finish on Opus.
 ITEM_34 = (54, 55, FABLE)
+ITEM_36 = (59, 60, OPUS)
 ROLE_MODEL_BEFORE = {
-    "nashi-helper-critical": (43, 43, FABLE),  # PROMPT_AMENDMENTS item 29 (b)
-    "nashi-spec-author": ITEM_34,
-    "nashi-rule-amend": ITEM_34,
-    "nashi-implementer-critical": ITEM_34,
-    "nashi-fixer-critical": ITEM_34,
-    "supervisor": (55, 55, FABLE),
+    "nashi-helper-critical": ((43, 43, FABLE),),  # PROMPT_AMENDMENTS item 29 (b)
+    "nashi-spec-author": (ITEM_34, ITEM_36),
+    "nashi-rule-amend": (ITEM_34,),
+    "nashi-implementer-critical": (ITEM_34,),
+    "nashi-fixer-critical": (ITEM_34,),
+    "supervisor": ((55, 55, FABLE),),
 }
 TOKEN_KEYS = ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")
 
@@ -403,11 +409,13 @@ def accepted_models(role, cycle):
         return (ROLE_MODEL[role],)
     if type(cycle) is not int:
         return None
-    first, last, before = ROLE_MODEL_BEFORE[role]
-    if cycle < first:
-        return (before,)
-    if cycle <= last:
-        return (before, ROLE_MODEL[role])
+    changes = ROLE_MODEL_BEFORE[role]
+    for index, (first, last, before) in enumerate(changes):
+        after = changes[index + 1][2] if index + 1 < len(changes) else ROLE_MODEL[role]
+        if cycle < first:
+            return (before,)
+        if cycle <= last:
+            return (before, after)
     return (ROLE_MODEL[role],)
 
 

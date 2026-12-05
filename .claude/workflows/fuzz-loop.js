@@ -5,14 +5,16 @@ export const meta = {
   phases: [{ title: 'Fuzz' }, { title: 'Minimize' }, { title: 'Group' }, { title: 'Implement' }, { title: 'Review' }, { title: 'Fix' }, { title: 'Judge' }],
 }
 
+const FABLE = 'claude-fable-5-2'
 const OPUS = 'claude-opus-5-5'
 const ROLES = {
   helper: { model: OPUS, agentType: 'nashi-helper' },
   helperCritical: { model: OPUS, agentType: 'nashi-helper-critical' },
-  spec: { model: OPUS, agentType: 'nashi-spec-author' },
+  spec: { model: FABLE, agentType: 'nashi-spec-author' },
 }
-// Every role but review and adjudication runs on Opus, critical path or not; the -critical roles stay
-// roles of their own so that the record tells the two kinds of unit apart (PROMPT_AMENDMENTS item 34).
+// Every role but review, adjudication, and the spec author runs on Opus, critical path or not; the
+// -critical roles stay roles of their own so that the record tells the two kinds of unit apart
+// (PROMPT_AMENDMENTS items 34 and 36).
 const helperFor = critical => (critical ? ROLES.helperCritical : ROLES.helper)
 // No unit has more than one reviewer (PROMPT_AMENDMENTS item 23).
 const REVIEWERS = 1
