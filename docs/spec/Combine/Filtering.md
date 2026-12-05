@@ -1322,6 +1322,9 @@ E1. An element or a completion before the subscription, for `tryFilter`, `tryCom
   completion (the same state, nothing sent, the events recorded, then the subscription handed over
   and elements sent), `<op>_late_subscription`; the nearest other state (a completion after the
   subscription), `<op>_upstream_failure`, `<op>_after_completion`, and `<op>_releases_on_finish`.
+  No golden shows one of the five operators receiving anything before its subscription, so the
+  bound on that side is one-sided: the probes of the nearest other state bound the completion, not
+  the state before the subscription.
 
 E2. An element without demand, for `replaceError(with:)`.
 - Recorded calls: `replaceError(with: 40)` over the logging publisher, which hands over its
@@ -1345,10 +1348,11 @@ E2. An element without demand, for `replaceError(with:)`.
 - Precondition, second part (the fourth recorded state): the operator holds a failure of the
   upstream for want of demand and has delivered no replacement yet, and receives an element before
   any `cancel()`; the element itself ends the process, whatever follows it. An element after a
-  finish the operator passed on, or after a replacement it delivered, meets neither part: the
-  goldens of `replace_error_value_after_finish_without_demand` and
+  finish the operator passed on, or after a replacement it delivered at the failure, meets neither
+  part: the goldens of `replace_error_value_after_finish_without_demand` and
   `replace_error_value_after_replacement_used_demand` show such an element dropped with `.max(0)`
-  handed back and the process going on. Both parts together read: an element that arrives after
+  handed back and the process going on. An element after a replacement delivered later, at a
+  request that followed a held failure, has no golden and is under "Not probed". Both parts together read: an element that arrives after
   the subscription, before any `cancel()` and before the operator has passed an end on to its
   subscriber, while the subscriber's outstanding demand is zero.
 - The first part is how the article on processing published elements with subscribers
@@ -1431,8 +1435,20 @@ E2. An element without demand, for `replaceError(with:)`.
   publisher with `handsOver: false`, `send(completion: .finished)`, then the subscription handed
   over.
 - An element that `replaceError(with:)` receives after a `cancel()` made while it held a failure
-  for want of demand. Inputs that would settle it: the logging publisher, a subscriber that
-  requests nothing, a failure, `cancel()`, one element, the events recorded.
+  for want of demand. The implementation drops it with `.max(0)` handed back, as after a
+  `cancel()` in any other state. Inputs that would settle it: the logging publisher, a subscriber
+  that requests nothing, a failure, `cancel()`, one element, the events recorded.
+- An element that `replaceError(with:)` receives after a request delivered the replacement of a
+  failure it held for want of demand. The implementation drops it with `.max(0)` handed back, as
+  after a replacement delivered at the failure. Inputs that would settle it: the logging
+  publisher, a subscriber that requests nothing, a failure, `request(.max(1))`, one element, the
+  events recorded.
+- An element that the upstream of `replaceError(with:)` sends from inside the subscriber's
+  `receive(_:)` while the subscriber is using its last unit of demand and has not yet returned
+  more. The implementation counts the returned demand only after `receive(_:)` returns, so such an
+  element meets the E2 precondition and ends the process. Inputs that would settle it: a
+  subscriber that requests `.max(1)` and returns `.max(1)`, over a subject whose `send` the
+  subscriber's `receive(_:)` calls once.
 - Whether an element `replaceEmpty(with:)` drops because it arrived before the subscription counts
   as the upstream not being empty. The implementation does not count it, so a later finish still
   delivers the replacement. Inputs that would settle it: the logging publisher with
