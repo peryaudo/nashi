@@ -88,7 +88,17 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   Runtime Library Exception (Apache-2.0 WITH Swift-exception).
   stdlib/public/Darwin/Foundation/NSNumber.swift at tag
   swift-5.4-RELEASE, the Foundation overlay, for the bridging of the
-  Swift numeric types to NSNumber.
+  Swift numeric types to NSNumber;
+  stdlib/public/Darwin/Foundation/Notification.swift of the same tag,
+  for the equality, hash, description and bridging of Notification.
+  llvm-project (https://github.com/swiftlang/llvm-project), part of the
+  LLVM Project, Copyright the LLVM Project contributors. Apache License,
+  Version 2.0, with the LLVM Exceptions (Apache-2.0 WITH LLVM-exception),
+  https://llvm.org/LICENSE.txt.
+  lldb/source/Plugins/Language/ObjC/NSString.cpp and
+  lldb/source/Plugins/Language/ObjC/Cocoa.cpp at tag swift-6.4.3-RELEASE,
+  for which numbers and strings are held in a tagged pointer
+  (Sources/Foundation/Notification/ObjectIdentity.swift).
   swift-foundation, the vendored release named above (ThirdParty/
   swift-foundation/), Apache-2.0 WITH Swift-exception.
   Sources/FoundationEssentials/String/String+Path.swift, for the
