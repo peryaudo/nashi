@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/s9_hint_empty_data",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "143cf6f4859a92cd415200eac46faf90eac2913122e2c3e100857a32bbd3517b"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/c3_objects_count_2_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0dd81bf9f8e9117297fbb2c1253ee77f46bb574b6cbdbe9a0ee2edda9b9573e4"
+}

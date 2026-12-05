@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/i1_index_of_empty",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bb81ff5001aab23d03fa4e7f6aed2a5b3bdba8229a98a2f7e7502ef2a2dc362"
+}

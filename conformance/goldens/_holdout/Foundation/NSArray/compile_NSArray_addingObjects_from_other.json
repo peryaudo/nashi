@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/compile_NSArray_addingObjects_from_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80eec1687d961ab7757d50fb8b103be20106d0ca20e681b52db25b9d04b1a368"
+}

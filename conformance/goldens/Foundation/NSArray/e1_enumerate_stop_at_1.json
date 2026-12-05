@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/e1_enumerate_stop_at_1",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "880df30c48e83e2c59a14996b4c29b4eca3164df0c4862e2523848431a7c66a1"
+}

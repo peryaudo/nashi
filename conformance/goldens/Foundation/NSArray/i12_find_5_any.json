@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/i12_find_5_any",
+  "records": [
+    {
+      "key": "in_range",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6852dc1ea63f91d5615c9cf809e49ea02d755a7512838a7158a996bc9cb022c7"
+}

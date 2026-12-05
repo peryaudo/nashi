@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/compile_NSMutableArray_insert_at",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc1acb08fe9d8b55da8560748c195c0c41f2e926f8288cf57989eecc27780ec3"
+}

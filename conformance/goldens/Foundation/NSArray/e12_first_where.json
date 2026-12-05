@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/e12_first_where",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96056f160c0e9e5228aab887a3f40753887471123c997c4ca2753a1c6cabb4f7"
+}

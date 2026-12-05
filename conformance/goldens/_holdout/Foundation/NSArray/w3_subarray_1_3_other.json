@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/w3_subarray_1_3_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["r", "s"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7db8517778bcf03315d2031f6cb8c638cbd8b634392690768ef556ffb1a29eac"
+}

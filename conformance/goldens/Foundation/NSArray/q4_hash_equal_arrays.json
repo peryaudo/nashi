@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/q4_hash_equal_arrays",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa17d530ace9ce1311fd2c6d28276bfe583590e6a5f3690cf7a5424ba707eb28"
+}

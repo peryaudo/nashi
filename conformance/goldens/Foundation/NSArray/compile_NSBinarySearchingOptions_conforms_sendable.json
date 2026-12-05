@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/compile_NSBinarySearchingOptions_conforms_sendable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f3250f570b5f800402c91f4ff19685e8c99e1f7d8808b3df869013d2839f4b5"
+}

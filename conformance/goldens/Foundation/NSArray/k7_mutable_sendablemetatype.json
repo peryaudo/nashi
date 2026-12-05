@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/k7_mutable_sendablemetatype",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b20df4430513b75d78bc1b0e1bac788a66679d704100eadefda7945364ee4cf0"
+}

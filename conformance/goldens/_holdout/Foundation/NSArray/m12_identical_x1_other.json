@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/m12_identical_x1_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f61d9bb35d0b43598228e5f097bbadbb05d3c49a8547531fd15119ce32b3f74"
+}

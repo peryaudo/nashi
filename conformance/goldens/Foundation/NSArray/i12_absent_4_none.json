@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/i12_absent_4_none",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d64ff62050fdddffd3941f4d5d2e5a2bf1bb50a29c8aea951dd78d59f95796fa"
+}

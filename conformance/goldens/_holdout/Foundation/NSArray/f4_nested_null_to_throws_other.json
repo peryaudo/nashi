@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSArray/f4_nested_null_to_throws_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 3851,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e37d8443422974357ed5fabb5f319446b09b33fb24f7ac6efd190f5bc71fce55"
+}

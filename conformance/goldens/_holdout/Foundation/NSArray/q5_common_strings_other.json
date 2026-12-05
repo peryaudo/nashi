@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/q5_common_strings_other",
+  "records": [
+    {
+      "key": "common",
+      "kind": "value",
+      "value": "q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b62420d060848a2bad889ba15abc4ba222b8bf82060e7253bad1c71bf284effc"
+}

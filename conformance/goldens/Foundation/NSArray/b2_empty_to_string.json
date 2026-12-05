@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/b2_empty_to_string",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68afad765f8a08b43f30e358fce69803216d92b57d691ddf74f0635bcd56b3f7"
+}

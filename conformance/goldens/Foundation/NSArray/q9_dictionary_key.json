@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/q9_dictionary_key",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f3a70b8ee6779bf418353e964f5a0a101ba244143cfdd63377dbf78788bb1df"
+}

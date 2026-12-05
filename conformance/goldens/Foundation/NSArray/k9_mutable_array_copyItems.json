@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/k9_mutable_array_copyItems",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d6d946e0e215edf494180564e9dc107f7163bc83594cffa1b756ae83d1b2313"
+}

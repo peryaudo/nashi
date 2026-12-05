@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/m23_exchange_0_2",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": ["c", "b", "a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7696879ad49788e3aa4798b03e77f402d90c7938cc440fbbc8ee6c45d3b5ac12"
+}

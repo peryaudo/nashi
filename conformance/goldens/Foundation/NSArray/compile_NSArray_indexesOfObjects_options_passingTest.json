@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/compile_NSArray_indexesOfObjects_options_passingTest",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0aefbe5b6099daeb829293c2c6ca2d7b3de80884e2e5816f3a7ee145c107010"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSArray/w5_derived_class_immutable",
+  "records": [
+    {
+      "key": "adding",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subarray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "objects_at",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5cea7a410cbeb07fcd17f60a14f910625fe028f6dd9b9c97e693f3a90396cc6"
+}

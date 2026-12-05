@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/k10_selector_number_compare",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fcdbe94081937e4069d0825b6138cc4cd3ea7bbc7914054305041bf8d13892f"
+}

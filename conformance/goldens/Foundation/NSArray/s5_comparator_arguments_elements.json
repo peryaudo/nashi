@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/s5_comparator_arguments_elements",
+  "records": [
+    {
+      "key": "all_elements",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8574099cdb8b780674d71311a13ced9e14760bd606ab1a0447a85c2aa0e220d1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/k11_firstObject_type",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2df049df0231fb80863520fe058d15d03b1f8fb216d9e91fa4a1d0946eb00ae7"
+}

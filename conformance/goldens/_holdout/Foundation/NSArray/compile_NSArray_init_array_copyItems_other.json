@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/compile_NSArray_init_array_copyItems_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a95304a1a446fc9cb7f8eb47ee7a7740b51da660a88cc7533e42f35947fd34cd"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/c3_nil_pointer_count_0",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7023b17ab452659238fc6bdaeb93b86638bfbd1313ef0d9f4a77f96ae1a3dcc9"
+}

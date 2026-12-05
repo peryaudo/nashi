@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/t11_paths_upper_TXT",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["b.TXT"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e77695d9c7913565bc0b62a73fececacc4570e9c0b6c8f4a5caa321813b2b75a"
+}

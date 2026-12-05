@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t3_description_string_quote",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "(\n    \"a\\\"b\"\n)"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [40, 10, 32, 32, 32, 32, 34, 97, 92, 34, 98, 34, 10, 41]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c767ba43a01cae9baca3095a896c29bd222ddcf08703e9e6c260804ce9e3601d"
+}

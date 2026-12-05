@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/k4_for_in_reverseObjectEnumerator",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["c", "b", "a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b97afff034b523585c983869ad52e984b8a218084b4e421aacc61b11e7aba7f"
+}

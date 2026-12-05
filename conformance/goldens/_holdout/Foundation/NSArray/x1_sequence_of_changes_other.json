@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSArray/x1_sequence_of_changes_other",
+  "records": [
+    {
+      "key": "after_insert",
+      "kind": "value",
+      "value": ["r", "p", "q"]
+    },
+    {
+      "key": "after_replace",
+      "kind": "value",
+      "value": ["r", "p", "s"]
+    },
+    {
+      "key": "after_exchange",
+      "kind": "value",
+      "value": ["p", "r", "s"]
+    },
+    {
+      "key": "after_remove",
+      "kind": "value",
+      "value": ["p", "s"]
+    },
+    {
+      "key": "after_add",
+      "kind": "value",
+      "value": ["p", "s", "t"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39252663d3b886474e79cd5fbd39bd3a40e60fa3f42f1ba34439c325ee7133f2"
+}

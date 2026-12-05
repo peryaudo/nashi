@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/f6_hello_contentsOf",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3df6dd377d81483f7d021c2c6a5c650e81386efd1d0ad12fffe8446f932566a"
+}

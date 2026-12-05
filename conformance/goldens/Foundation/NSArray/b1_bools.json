@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/b1_bools",
+  "records": [
+    {
+      "key": "as_bool",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "ints",
+      "kind": "value",
+      "value": [1, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbf01713a88d39f32f1baf398e13dd0e059ac7920223d1f4f742307bfcaee376"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/m8_remove_boxes",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11e8e447223ec9f75e4206f55bcaab3d311c74cfd7b3bb80c4d46bca50d1e2c1"
+}

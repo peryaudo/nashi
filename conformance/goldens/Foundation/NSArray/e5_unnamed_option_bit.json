@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/e5_unnamed_option_bit",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e325a0fd295e91590a6c1278bef279de8c0b1d43721f707fff78c30973f7f42"
+}

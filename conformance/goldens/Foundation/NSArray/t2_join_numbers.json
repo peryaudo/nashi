@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t2_join_numbers",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1|2.5|1"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [49, 124, 50, 46, 53, 124, 49]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "655227385aaa7930a6f456bd95d2b0194c56a98efa0706c9f75b44287b78cbc3"
+}

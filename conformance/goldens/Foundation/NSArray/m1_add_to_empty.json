@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/m1_add_to_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": "a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3de8ffd069eca5f3c3b2836d1d4448bb8a1f0561faefe1750ffea1650c52720"
+}

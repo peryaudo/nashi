@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/compile_NSArray_conforms_nsmutablecopying",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb1351f9a4e4b32ba465ea7ad4460b9418f5e3ba33b37a4c8297ae81e94bc051"
+}

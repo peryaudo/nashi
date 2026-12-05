@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/s1_sorted_swapped",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": [3, 2, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "996e9b8d95e5feb2bb2f9e59df6c232ff2688c6a281f34f6e07880f7edf86478"
+}

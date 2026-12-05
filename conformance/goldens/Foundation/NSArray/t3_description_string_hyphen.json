@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t3_description_string_hyphen",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "(\n    \"a-b\"\n)"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [40, 10, 32, 32, 32, 32, 34, 97, 45, 98, 34, 10, 41]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "beab2dc5a059d13fc8ffec90fa2863fb250de6e4fb0257eb7c60948169fe0dd7"
+}

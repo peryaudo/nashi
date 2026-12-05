@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/k4_for_in_objectEnumerator",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f5003548b4b0ea2526352f230e488de36544ad40b78134294393235682ecad9"
+}

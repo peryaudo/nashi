@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/k6_init_contentsOf_builds",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da13736a7bd9fc0a52dbad6c630a2857e832dcdc10c283d2a79893ab13525699"
+}

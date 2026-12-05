@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t1_join_non_ascii",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "a→b"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 8594, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6aa599127ce989703646c2362d03c8a30d5e5e57810dec7f7798093c2f9ac5f"
+}

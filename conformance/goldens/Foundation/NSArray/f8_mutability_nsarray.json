@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSArray/f8_mutability_nsarray",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "array_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nested_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dictionary_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string_mutable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f514f1db3eb3bf552fed729a208e18821e5ce854090937e660a86c2374756d1"
+}

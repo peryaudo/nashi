@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/s13_sort_stable_other",
+  "records": [
+    {
+      "key": "tags",
+      "kind": "value",
+      "value": [1, 3, 4, 0, 2, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d044f2306fba94131fa8028bcce280102d8a2afb74ebcae43119cade60178f20"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/k2_contentsOf_error_builds",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dea87b0ba2790fad0672bff837cfff9d5e21857ec7245a2791d3a53ea7ce763"
+}

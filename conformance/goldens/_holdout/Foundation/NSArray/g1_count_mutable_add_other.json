@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/g1_count_mutable_add_other",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d05fad7b4a78c6f2ebbbaa73241498b5db4ba36958ffca685c602fb7f911d793"
+}

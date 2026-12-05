@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/compile_NSArray_index_of_inSortedRange_options_usingComparator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cab507b595684e0155f1418c34075a8ebb9b2a95dc0f7291bc1bd427fd24b3c"
+}

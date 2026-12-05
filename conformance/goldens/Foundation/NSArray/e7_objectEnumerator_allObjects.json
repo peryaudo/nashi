@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSArray/e7_objectEnumerator_allObjects",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": ["b", "c"]
+    },
+    {
+      "key": "next_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "all_again_count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddbd08d0d9486126a9745ce8dd4d6d43897b89c59f4db32453cc506c2f9c3f22"
+}

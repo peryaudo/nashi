@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/i13_insertion_present_5_range",
+  "records": [
+    {
+      "key": "in_range",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c21fb08e2bd09c8184d3756852433f482eb74195def4de7b419463b332b5396b"
+}

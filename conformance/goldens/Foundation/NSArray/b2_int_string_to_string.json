@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/b2_int_string_to_string",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d64bafc8b76882445e24beb8036e0b53475d2d200116523e919369e0b953387"
+}

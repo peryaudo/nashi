@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/e10_for_in",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41ebae61d35e73dcbf9f4f3d958dad6f3ec15aed6ad10e11ed2234095b9bf64e"
+}

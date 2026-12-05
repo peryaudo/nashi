@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/compile_NSBinarySearchingOptions_insertionIndex",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa4a4b52239a6abcd714003fca2bf790a38b3c7c39d08e6bedd0ea88833dc3b0"
+}

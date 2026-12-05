@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/b7_mixed_any",
+  "records": [
+    {
+      "key": "is_number",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "is_string",
+      "kind": "value",
+      "value": [false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a83b8f722819f3a62510c101aee9024a855a90139079499bb1764e8a80e96246"
+}

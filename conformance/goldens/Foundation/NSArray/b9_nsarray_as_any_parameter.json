@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/b9_nsarray_as_any_parameter",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1aa6f32124a310e75dcd2117698a796534e7d87224cecb69b5e94cf9803543df"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/i7_at_options_reverse_other",
+  "records": [
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [5, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33804c52e117de69448d4cdb3929d71e4b952148744ddd56d732285037e0c2b4"
+}

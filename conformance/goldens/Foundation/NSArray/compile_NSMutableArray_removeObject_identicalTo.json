@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/compile_NSMutableArray_removeObject_identicalTo",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16a09cc2088ec6cf0b0c63145394ddf8eea93c7219dcdddd4f8adca7f08ae97a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/i13_insertion_last_absent_4",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34f2020f25f9f97b69c221ec72d65feb4fd107c4957983221e506045f62b5c80"
+}

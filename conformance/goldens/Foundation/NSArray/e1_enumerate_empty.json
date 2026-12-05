@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/e1_enumerate_empty",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c200a40751becc19b566af01a2ac2d1fdcca1cad525438f62d073e9ed70e92c"
+}

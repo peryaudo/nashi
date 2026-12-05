@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/e2_reverse_stop_first",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63cc7698bae717348b893fbce555d7e96cc2d94de3f77061b492fbb29c19feab"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSArray/x2_changing_element",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "abc"
+    },
+    {
+      "key": "contains_abc",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ab_not_found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal_before",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdef34d6c25868310a4775efec400d45d8111bf11b50b1543bccb0bdda7c088e"
+}

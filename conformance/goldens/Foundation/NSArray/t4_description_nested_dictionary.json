@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t4_description_nested_dictionary",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "(\n        {\n        k = v;\n    }\n)"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 123, 10, 32, 32, 32, 32, 32, 32, 32, 32, 107, 32, 61, 32, 118, 59, 10, 32, 32, 32, 32, 125, 10, 41]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c02a0eb6551841ee925ff1178c8d79dfcf4ab755c40b2542cc6b2bbd4241f46"
+}

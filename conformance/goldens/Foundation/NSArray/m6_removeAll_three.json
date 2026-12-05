@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/m6_removeAll_three",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "first_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57b3146758c68c5164b232b31bcc9e096f63eef9e49db8a496753108da586e6d"
+}

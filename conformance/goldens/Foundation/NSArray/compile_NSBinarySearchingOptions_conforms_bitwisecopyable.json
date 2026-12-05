@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/compile_NSBinarySearchingOptions_conforms_bitwisecopyable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09b83f899484ba61055077e0365757d4d6bb1d3410cdb13ded7ec06f42ede54b"
+}

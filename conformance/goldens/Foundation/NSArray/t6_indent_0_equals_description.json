@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/t6_indent_0_equals_description",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dfd6b3e9a6306cf44fd0048c4dd7db1f9f84890956fac43b75d5e791b56a94a"
+}

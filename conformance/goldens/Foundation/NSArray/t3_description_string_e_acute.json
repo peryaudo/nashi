@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t3_description_string_e_acute",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "(\n    \"\\U00e9\"\n)"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [40, 10, 32, 32, 32, 32, 34, 92, 85, 48, 48, 101, 57, 34, 10, 41]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8eb704417b43e21a89e7d574ef7905beecdc5830b90f09504ebc68821f4f435e"
+}

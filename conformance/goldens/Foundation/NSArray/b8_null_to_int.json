@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/b8_null_to_int",
+  "records": [
+    {
+      "key": "int_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "optional_non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "element_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca464c02f9e8cd0fed78e81649c2a4b5332d41225f0e319ebb40cccd7f3ccd53"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/e14_enumerate_change_enumerate_other",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["p", "q", "r"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["q", "r"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68547435dc0ce2b070c784041a60b04490d0fb67e1ba0bc28f552c9af7522ef1"
+}

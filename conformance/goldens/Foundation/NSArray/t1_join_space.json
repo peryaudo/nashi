@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/t1_join_space",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "here be dragons"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb19e8b0eb4cf8e67a32d33452e05381200f9f43e5943388dc145294991eb506"
+}

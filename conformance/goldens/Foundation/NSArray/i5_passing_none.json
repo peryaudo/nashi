@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/i5_passing_none",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e25e96e955babfa33ff298151ac1ac3db158a0886ae5d0aa2608f00f727eca0"
+}

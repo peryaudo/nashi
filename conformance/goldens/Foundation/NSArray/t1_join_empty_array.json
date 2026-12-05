@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/t1_join_empty_array",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a4cda2c10abdae93b041be591c72cbd851aba9a94d7a77375bc75ac604ace8e"
+}

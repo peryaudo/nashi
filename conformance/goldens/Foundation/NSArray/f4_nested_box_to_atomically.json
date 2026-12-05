@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/f4_nested_box_to_atomically",
+  "records": [
+    {
+      "key": "answered",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f0538c10f8b0b014bed126b488de07fc95c71a88906fb6a7209b532cde6d255"
+}

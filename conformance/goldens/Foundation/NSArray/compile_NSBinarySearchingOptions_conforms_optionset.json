@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/compile_NSBinarySearchingOptions_conforms_optionset",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c6ed916976bce15e7e3bbc076603c6d2c932595b666e1c692eaf38f7824fdf8"
+}

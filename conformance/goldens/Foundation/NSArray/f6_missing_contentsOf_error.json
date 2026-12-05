@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSArray/f6_missing_contentsOf_error",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 260,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75b661125308db80591aeec570946a84304c66be6bfbe3023661ba4ddcd86751"
+}

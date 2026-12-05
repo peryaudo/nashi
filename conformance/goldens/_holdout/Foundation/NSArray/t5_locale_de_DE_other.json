@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t5_locale_de_DE_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "(\n    \"0.25\",\n    98765\n)"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [40, 10, 32, 32, 32, 32, 34, 48, 46, 50, 53, 34, 44, 10, 32, 32, 32, 32, 57, 56, 55, 54, 53, 10, 41]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d5ab677cc476fc11e67542fbf8328b0add51aac9f6843cb39047295d038d050"
+}

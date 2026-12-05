@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/e11_underestimatedCount_1000",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9d62e7ea65ff6ade1202e6f1cc52c85c8d45c827e1495d3d4898554229d0265"
+}

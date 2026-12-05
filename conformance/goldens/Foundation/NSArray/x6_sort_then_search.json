@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/x6_sort_then_search",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": [1, 3, 5, 7, 9]
+    },
+    {
+      "key": "five",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "four_insertion",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64f6d5f653b156d77bf9f7bd5d311a25109b6b6eb60871ef1fce5a5e9795f4f8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/s4_all_same_stable",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": [3, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bc10cae4146dc3a52ae1ab34e023b799a44a412553608eacb078bd79eede150"
+}

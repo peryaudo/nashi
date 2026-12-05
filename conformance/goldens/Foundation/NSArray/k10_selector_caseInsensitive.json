@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/k10_selector_caseInsensitive",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["a", "B", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e0c3ddf70ca31342034d7d39a0c7e397412a795c44afe8e10c82b12f824c320"
+}

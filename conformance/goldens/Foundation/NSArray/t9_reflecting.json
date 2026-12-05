@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/t9_reflecting",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17f0ae307c23db06f64b31e9351e72cc95cb62f28cfda3fdad3ddfcb0a339e2c"
+}

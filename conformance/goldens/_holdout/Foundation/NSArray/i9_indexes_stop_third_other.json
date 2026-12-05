@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/i9_indexes_stop_third_other",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ff5e64c915386a695950ff011fe411a46ae15761405d6561c90ec8c37eb7f08"
+}

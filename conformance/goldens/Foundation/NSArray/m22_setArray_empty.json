@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/m22_setArray_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5a2a163c66936e97332ed739ec88cc63843276e8593472bccc94e8659ba7134"
+}

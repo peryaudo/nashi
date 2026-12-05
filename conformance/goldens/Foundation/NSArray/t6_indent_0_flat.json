@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t6_indent_0_flat",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "(\n    a,\n    b\n)"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [40, 10, 32, 32, 32, 32, 97, 44, 10, 32, 32, 32, 32, 98, 10, 41]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a05018106c0b59a20eeae85d44d8d680207e4e2bcac960733cfe448bfd47cd5"
+}

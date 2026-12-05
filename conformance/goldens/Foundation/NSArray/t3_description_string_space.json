@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t3_description_string_space",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "(\n    \"a b\"\n)"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [40, 10, 32, 32, 32, 32, 34, 97, 32, 98, 34, 10, 41]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea0c68ac35862dca8d28f88f111f9e6d64be0b81a3db4100653f7c6df7a37c10"
+}

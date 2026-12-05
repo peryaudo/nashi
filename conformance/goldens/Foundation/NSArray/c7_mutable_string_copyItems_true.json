@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/c7_mutable_string_copyItems_true",
+  "records": [
+    {
+      "key": "mutable_string",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "ab"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2e7a79361194c278d29bc7618fd8796616fa057a064f5a110714eb36815e55a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/f5_unwritable_atomically",
+  "records": [
+    {
+      "key": "toFile",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "to",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9548fb04cff1d9404d5d2b76c18b6075556fe702f97a6f24055dd08c6177a32d"
+}

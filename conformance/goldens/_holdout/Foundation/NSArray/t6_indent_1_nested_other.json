@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t6_indent_1_nested_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "    (\n        p,\n                (\n            q\n        )\n    )"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [32, 32, 32, 32, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 112, 44, 10, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 113, 10, 32, 32, 32, 32, 32, 32, 32, 32, 41, 10, 32, 32, 32, 32, 41]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc47095c343ec5c10bc1bfee04725a3bfa2c31f49049bac8cdebe4b1ffbe02a1"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/s2_unstable_options_none",
+  "records": [
+    {
+      "key": "v_ordered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tags_ascending",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8d1b09c3dead6c6915dc7315861c4ed60f71be5b813d8c7229b8b3b611520c5"
+}

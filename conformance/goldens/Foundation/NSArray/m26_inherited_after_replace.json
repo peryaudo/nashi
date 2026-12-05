@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSArray/m26_inherited_after_replace",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": "z"
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7c73300a4d0ea9d76c5c1381ac5b459af607008fb4d144f5703ce846ef7e8b5"
+}

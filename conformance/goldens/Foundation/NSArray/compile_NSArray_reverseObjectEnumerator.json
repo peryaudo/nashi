@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/compile_NSArray_reverseObjectEnumerator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2bed61bf93b7bc836853479c9e6e3a706fa33df7500b8a6ecc390f7bbd98a7be"
+}

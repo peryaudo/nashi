@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/q4_hash_is_count_other",
+  "records": [
+    {
+      "key": "one",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "seven",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "many",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d3affe02ddb11496070b60f34b9eb0509a969116dff8bd810ae2b1e238c0693"
+}

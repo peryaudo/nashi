@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/v2_value_forKey_at_count",
+  "records": [
+    {
+      "key": "is_array",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "int",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7178be90f3ad499b01181dafa8a06fde05611d850006bef877842e3aa3f9934e"
+}

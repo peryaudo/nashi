@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/i4_identical_absent",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "274933e28ca845b921f8db74c1d9622b1a485b33083b6256a431548320a0ea5b"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/c4_array_from_swift",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "194828af7da7f190549968b0a4bf11b3b6d9372a872877f49db2b8bc46237297"
+}

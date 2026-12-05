@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/f2_write_toFile_true_other",
+  "records": [
+    {
+      "key": "answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "read",
+      "kind": "value",
+      "value": ["p", "q", "r", "s"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bf0264702e76cd6a4795490e1812dd23b2b4b3a68747c23e0f0679090e64912"
+}

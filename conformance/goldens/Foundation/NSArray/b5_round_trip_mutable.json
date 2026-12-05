@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/b5_round_trip_mutable",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "540db27f4303404152a7bcdbb55df0eded984b29eac98c9a9df2f6e1f02648cf"
+}

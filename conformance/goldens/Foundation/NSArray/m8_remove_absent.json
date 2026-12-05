@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/m8_remove_absent",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": ["a", "b", "a", "c", "a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e6dfb6dbba1f87ce431bb579a580e0dbb539cf55ceac8a20e19dc24e72a88d4"
+}

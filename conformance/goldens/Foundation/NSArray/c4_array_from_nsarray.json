@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/c4_array_from_nsarray",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "151cd2e616b15cbb487a5ac1ef54092b4c9aa44bbc8d9b463bcd737e2c473030"
+}

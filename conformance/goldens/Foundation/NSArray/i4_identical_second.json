@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/i4_identical_second",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "354a3a1f8209e01226ec8313755d0d5798ce1a7d77808d3c671e1361b3717760"
+}

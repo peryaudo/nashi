@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/i7_at_set_4_even",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39cc183cdbd35dffd8936c8e9e81c277d8eee8c6fe6fce4232c7808440b384cc"
+}

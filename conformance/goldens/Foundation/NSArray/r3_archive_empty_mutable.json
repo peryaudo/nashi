@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/r3_archive_empty_mutable",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e52ad9eead31a30bde107206304191a31884d219a9c3a5de8ba85c92adc96c3f"
+}

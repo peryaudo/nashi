@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/c9_arrayLiteral_none",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f042052412a81ec273a230acdab792715b1e06743e4096faed70737cac91b2a9"
+}

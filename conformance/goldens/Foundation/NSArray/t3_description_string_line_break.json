@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t3_description_string_line_break",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "(\n    \"a\\nb\"\n)"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [40, 10, 32, 32, 32, 32, 34, 97, 92, 110, 98, 34, 10, 41]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2839a05c5b24f55e87b79097b9c4b6104dc2177dea05859ddd4383fcd69a93f4"
+}

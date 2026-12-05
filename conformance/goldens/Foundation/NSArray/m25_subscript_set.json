@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/m25_subscript_set",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": ["a", "x", "c"]
+    },
+    {
+      "key": "read",
+      "kind": "value",
+      "value": "x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b255f409faa93ebd9d6208bcc0e324acd64666aa0143da57a5214edf35b6656"
+}

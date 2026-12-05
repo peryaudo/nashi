@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/c6_copyItems_true_new_other",
+  "records": [
+    {
+      "key": "copies",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aca9ca45a2d6bff3ed58c91232bb6e45c2ff67fcdda1eae6a1c8aff65dcbc8d6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/g4_objects_at_inserted_order",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["a", "e"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7eef9e8ef15f299779f84407528e4082426d95b20ef3d3d3fbbe20e0c42c2f01"
+}

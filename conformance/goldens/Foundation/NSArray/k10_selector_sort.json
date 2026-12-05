@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/k10_selector_sort",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d65c0808ac7f6a4c602ab3b34f569d309342c133d4fb58a12b965f1ad1a4b285"
+}

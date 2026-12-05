@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/c10_capacity_10",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abde1dbb2ee06508fbf9615cb40807b27203172e711a9948cb39528bab2dd451"
+}

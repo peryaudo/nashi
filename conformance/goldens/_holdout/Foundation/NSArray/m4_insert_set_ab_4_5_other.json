@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/m4_insert_set_ab_4_5_other",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": ["p", "q", "r", "x", "y", "z"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02dbd1e78135683dd8128e2765ab5373847cdfcc4bbdeef9b76d8bd6d3d1491e"
+}

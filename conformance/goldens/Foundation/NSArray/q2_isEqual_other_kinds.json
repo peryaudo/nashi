@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/q2_isEqual_other_kinds",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10b9097cb622f442a11041436d10062bc337f05a6b0c1e6ed3ead8f620be47f1"
+}

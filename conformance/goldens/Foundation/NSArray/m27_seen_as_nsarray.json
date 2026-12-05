@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/m27_seen_as_nsarray",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8631dfe835f94a0ee4b3a4a56f0f63bfc57ba8bf9bc846c5260b5064d561824a"
+}

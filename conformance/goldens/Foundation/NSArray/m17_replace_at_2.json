@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/m17_replace_at_2",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": ["a", "b", "x"]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8965d51249b2c6e6224820ef9a5ac9f5ffd4e0631c62c07b1506b921225b52db"
+}

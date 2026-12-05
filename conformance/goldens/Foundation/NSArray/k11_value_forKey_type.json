@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/k11_value_forKey_type",
+  "records": [
+    {
+      "key": "is_array",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85b207a94b779362604f3221cc8fe1d5ea5aa241fe2d0c9aa4abd60ff1fa46f1"
+}

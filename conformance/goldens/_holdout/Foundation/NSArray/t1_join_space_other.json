@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/t1_join_space_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "x-y-z-w"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48f69fe82038965070361fc62a5d2aa98ee68194146e3afa558062379fa004a4"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/k8_comparator_sort",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "439c98fa82bc319ad83188223ed64e18771aab897c946e08fe89fb842f87ec50"
+}

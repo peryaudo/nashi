@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSArray/x4_size",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 10000
+    },
+    {
+      "key": "index_last",
+      "kind": "value",
+      "value": 9999
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 9999
+    },
+    {
+      "key": "count_after",
+      "kind": "value",
+      "value": 5000
+    },
+    {
+      "key": "first_after",
+      "kind": "value",
+      "value": 5000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0960b63606a3189f62df194ab698005ee711d06e6c10d18fb872c65dbb1d70cf"
+}

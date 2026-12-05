@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/k9_array_swift_int",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e791e184b7acd3080e2a33e0144fa19ce5e44ef4783b3fdcd5b7299118b16730"
+}

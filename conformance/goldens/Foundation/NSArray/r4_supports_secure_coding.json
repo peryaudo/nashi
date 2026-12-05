@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/r4_supports_secure_coding",
+  "records": [
+    {
+      "key": "nsarray",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsmutablearray",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e81953ba1d296b24618981ddc2f157ff4ab997803c29dd60ae5acf4995942dd"
+}

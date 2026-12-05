@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/c4_array_from_mutable_then_change",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aab022b0543f45d73bf08002abf10a5abfc5f872965d8ba86c60706a4457460f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/e6_at_whole",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["a", "b", "c", "d", "e"]
+    },
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd59b7d3da257e127187a6b317540d9d4bb3370c21fb53243a150b7282d1b83f"
+}

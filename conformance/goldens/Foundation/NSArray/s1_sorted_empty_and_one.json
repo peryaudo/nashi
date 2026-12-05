@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/s1_sorted_empty_and_one",
+  "records": [
+    {
+      "key": "empty_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "one",
+      "kind": "value",
+      "value": [7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84da44f0a8b5ca622838a3047476622e44906bfb86bd8a123d3e8108d66635a5"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/compile_NSMutableArray_replaceObjects_in_withObjectsFrom",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bc52b1de2df7f8f3fd7b8c2b869aca635c893f078e369d66b0f0b9099013794"
+}

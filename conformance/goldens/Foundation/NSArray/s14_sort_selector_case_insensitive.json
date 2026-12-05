@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/s14_sort_selector_case_insensitive",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": ["A", "a", "b", "B"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c76387a0478e89ad6b36753c7fd3935ac1e9c7ffc2dfc65e4e09a7d58419e182"
+}

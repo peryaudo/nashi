@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/m22_setArray_identity",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "657adaabdd5e848f90525f0c188df1cc16f234ff1e17b60d20396330a2de95d5"
+}

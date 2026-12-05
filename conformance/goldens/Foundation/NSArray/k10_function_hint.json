@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/k10_function_hint",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "948e2b9a951294c07cd2739c4a68213bc1a0fbc76632565a1871e58dbef9dce7"
+}

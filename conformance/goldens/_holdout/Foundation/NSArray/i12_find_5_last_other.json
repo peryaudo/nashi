@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/i12_find_5_last_other",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f46e1f08c0cf2bdf1273ce95f91aa27a94a50787b53fcbd92b68fb29c649ebb1"
+}

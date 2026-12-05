@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSArray/q2_operators_other",
+  "records": [
+    {
+      "key": "eq_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "eq_different",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ne_equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ne_different",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94755e13d03cff4bd69efe4e33d1ee7032c9ba1e7e29343274a4150e6cb0cadf"
+}

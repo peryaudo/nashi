@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t6_indent_0_nested",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "(\n        (\n        a,\n        b\n    )\n)"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 97, 44, 10, 32, 32, 32, 32, 32, 32, 32, 32, 98, 10, 32, 32, 32, 32, 41, 10, 41]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fbcfbc9dfa258a91b38abd9d90aeb81d8a43301e700f976884bb3c7b1f44afd"
+}

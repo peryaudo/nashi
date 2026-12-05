@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/v1_value_forKey_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33bc6d0592e7023604192618161f087e4bddb4036b45df28e5f707f8c79afb75"
+}

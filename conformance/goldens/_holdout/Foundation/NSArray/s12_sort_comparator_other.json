@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/s12_sort_comparator_other",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": [-3, 0, 5, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33bfae71f3a1968d788dafbed3206f9f35034124aa6ffde9c25aac886247abfc"
+}

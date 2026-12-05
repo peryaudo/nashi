@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/i2_index_of_in_empty_0_0",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e25c3e9491a1870a4dded65516368f0b29c664028d62e93ca76ba458124cef55"
+}

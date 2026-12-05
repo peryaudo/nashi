@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/m7_removeLast_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbdde2758662a2d006b1a50a2848258d0fd6b361d3e5eac3f41420818b08b609"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/x8_iterate_bridged_while_changing",
+  "records": [
+    {
+      "key": "turns",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "final_count",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "493a8970a1cc03768b9f9cc302b400520622d2fdc25977fdcb0690042c046be5"
+}

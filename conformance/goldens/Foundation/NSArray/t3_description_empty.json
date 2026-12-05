@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t3_description_empty",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "(\n)"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [40, 10, 41]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3804e9a6a0670a832a216934e888e1a537d4a4f6ebc21f3c1f29580f0402ef4"
+}

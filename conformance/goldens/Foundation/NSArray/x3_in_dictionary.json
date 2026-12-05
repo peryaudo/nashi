@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/x3_in_dictionary",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4311c5787e34e0b270a52230a0a975d33dcf60151eca9a37afd424d0477ab78e"
+}

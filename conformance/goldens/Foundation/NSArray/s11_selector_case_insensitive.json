@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/s11_selector_case_insensitive",
+  "records": [
+    {
+      "key": "lowered",
+      "kind": "value",
+      "value": ["a", "a", "b", "b"]
+    },
+    {
+      "key": "kept_order",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a80587499085d98bba3c04adef3b592e55ff78f1d8db8429cde1b685be16bc85"
+}

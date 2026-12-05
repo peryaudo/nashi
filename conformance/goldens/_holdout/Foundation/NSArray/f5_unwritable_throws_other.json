@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSArray/f5_unwritable_throws_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65653092c0f87c5bdd6639d08060cca6936c02ea5ca9fad17cdd3b0191e7c7c8"
+}

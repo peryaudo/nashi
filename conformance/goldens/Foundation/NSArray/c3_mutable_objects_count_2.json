@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/c3_mutable_objects_count_2",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "419a4a1dff26bb915736bd189ecf92b20f99606ed19bb1df18930f5b811b7c38"
+}

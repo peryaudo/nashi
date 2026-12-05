@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/e6_at_stop_second",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15e2a15549adcb12c95ed173c15f783baa2c5a1d2dc5a31ee1cf501ded745979"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/m4_insert_set_into_empty",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": ["a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f17cb521be4fccc329a67e57b6999bf78f7e3e39ed538e2c569d0b1aa84ddb41"
+}

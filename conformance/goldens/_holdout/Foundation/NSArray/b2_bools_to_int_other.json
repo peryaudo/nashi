@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/b2_bools_to_int_other",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [0, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9771a3ba2a764620c037ae818018bf64beb9528a6a01f46cc337d66b5f5b43a4"
+}

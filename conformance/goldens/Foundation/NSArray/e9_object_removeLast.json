@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/e9_object_removeLast",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7047497ac0bbfc4bf8909bfbcb2194d7260ec1397b5323ec15ee83043ba792b5"
+}

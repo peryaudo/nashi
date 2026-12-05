@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/t2_join_described_box",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "a|BOX"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 124, 66, 79, 88]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dca1a991797fb1740b6f8f4be6749272e5f9d32396551792acddf1e18f1205e4"
+}

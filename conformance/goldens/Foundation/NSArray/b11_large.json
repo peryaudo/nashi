@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSArray/b11_large",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1000
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 999
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 500
+    },
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": 499500
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3bfa132c742682d8b991ef20df8937f5f80e453227294f5b445a03ae81c9e80"
+}

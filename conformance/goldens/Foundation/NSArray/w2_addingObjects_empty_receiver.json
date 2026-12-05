@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/w2_addingObjects_empty_receiver",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["c", "d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d2a6fc0b0c0b8acada9a430483fcbd4dddb4fa9cf98f7796aad1e5254186c6f"
+}

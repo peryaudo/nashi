@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/e8_reverse_allObjects_other",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "s"
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": ["r", "q", "p"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92610aad95f8f1c91c43dbbbb6ef933864155561c085ba48c80e749eccb86438"
+}

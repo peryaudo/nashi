@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/i10_at_set",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2a80f9352c1711a132004df35cbd9e66ba5693dc4199bc668ec839729463536"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/m9_removeObject_at_1_other",
+  "records": [
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": ["p", "q", "r", "t"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c45c61460a66f5892671c6465fb390483bd3fa5a2156e805199360256802c165"
+}

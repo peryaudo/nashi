@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/k3_literal_nsarray",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "612e4af7728a10a949988532b97e57ef5c9389434959b524830c28eb8b7702f6"
+}

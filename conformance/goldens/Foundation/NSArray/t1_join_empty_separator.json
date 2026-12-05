@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/t1_join_empty_separator",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "abc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "859cb05f6e01962970493bb8cfb2a8ad50a6508ef86bcdef07256017f8e81878"
+}

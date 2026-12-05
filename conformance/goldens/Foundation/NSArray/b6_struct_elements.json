@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/b6_struct_elements",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "field",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "is_nsobject",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a81cb4cd7aadd0dbbbca0fe19f8d4bf1ec44002b9562153fbdc3195c4dd6b456"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/b9_adding_cast",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94e141424755c43465d878b59aa0a7dce8f9dd5df81e5d3f7b7d7252bf2c8233"
+}

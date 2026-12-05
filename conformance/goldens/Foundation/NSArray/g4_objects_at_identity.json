@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/g4_objects_at_identity",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02e8d0ff028dfcf6d81b17238395c1073231d512e292f5a2627cadf39776372d"
+}

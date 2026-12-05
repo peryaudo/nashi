@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/k4_for_in_any",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3633f7d2614e690879fa39530a090fd280af6e92ce67f47a7d0d770be1784a29"
+}

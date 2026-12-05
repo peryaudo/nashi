@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/q4_hash_different_boxes",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65b8702b3a36ec4a34e17686f5b81d8199ca0b33bfcd090238686c7bbd34099a"
+}

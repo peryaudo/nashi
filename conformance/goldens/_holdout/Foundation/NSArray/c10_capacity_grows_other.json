@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/c10_capacity_grows_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 37
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 72
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "072f3d3a4538cd7f5e76338d18a2e5ed658bfef2dbc19a1842eb904ef1b42a60"
+}

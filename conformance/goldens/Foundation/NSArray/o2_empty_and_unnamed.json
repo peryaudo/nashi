@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/o2_empty_and_unnamed",
+  "records": [
+    {
+      "key": "is_empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals_empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unnamed_kept",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ca44c655b80746e8e70d3346d88f842c7bde11bacc77b5c2c326a92111b901e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/e11_underestimatedCount_3_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "141cf3027359f31f00c4b589f9e5d400f6277b487bb1fd80c5221d69965b2fde"
+}

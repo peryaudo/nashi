@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/g6_number_kinds_other",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [true, true, true, true, false]
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": [0, 0, 0, 0, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6813a7a4d313d19a7f22429d2baf53663faa643159ecc93cfb5235ee41b39bb7"
+}

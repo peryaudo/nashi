@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/q1_one_fewer",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99a20de7987223c4cc27bd1a3a41fdccbc623441a477e6670af2477d80bb1cf0"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/g3_first_last_empty",
+  "records": [
+    {
+      "key": "first_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "last_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e1ef1b0b421df4008a09ca0c2f2240878b65b4e31fbabb3add21fed845f9f5a"
+}

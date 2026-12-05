@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/s1_sorted_identity",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "446ac77ab9f64761a1a9030d0d87a768c6ee4e8fdedfd78559840d9c79e6433e"
+}

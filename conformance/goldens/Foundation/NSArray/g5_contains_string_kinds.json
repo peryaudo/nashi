@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/g5_contains_string_kinds",
+  "records": [
+    {
+      "key": "swift_string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsstring",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsmutablestring",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e7793e3042a5681f876f0bc90d3515309cbfc51b14b9a658bd899279bc2c40e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/i1_index_of_absent",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41d5e24c78718e2f5afa92cabd90575b52a1cbc33b5c9e8f4490dc343f74cffb"
+}

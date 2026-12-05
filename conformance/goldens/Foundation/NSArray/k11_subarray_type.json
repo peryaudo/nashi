@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/k11_subarray_type",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc26ea511f4f1081657a83f6865220cc8858672f734ea739447e6a0a61c6ab01"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/t1_join_one",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "only"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b01f614042ee1e59826926c0c20e7f1d69d0005711cfe806ec5f3661bd6ee800"
+}

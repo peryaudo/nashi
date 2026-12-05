@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/t11_paths_empty_list",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "871529ba3eb4c330da619e6fe6eb3f6df115db8efeab8b8f25f5d2048bf04feb"
+}

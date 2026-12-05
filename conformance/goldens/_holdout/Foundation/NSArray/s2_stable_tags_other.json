@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/s2_stable_tags_other",
+  "records": [
+    {
+      "key": "tags",
+      "kind": "value",
+      "value": [1, 4, 3, 5, 0, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "901daab1da5abbd2c4d3fc9e1c03004926ec734630a3c90105374bfa4bdaa327"
+}

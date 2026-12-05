@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/e12_array_init_count",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f80bc16556bdb57777bece7004ee6367656e3739b275d0ddbc3edd3f589a1d14"
+}

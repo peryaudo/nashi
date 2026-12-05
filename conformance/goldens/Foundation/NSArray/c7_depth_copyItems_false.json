@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSArray/c7_depth_copyItems_false",
+  "records": [
+    {
+      "key": "element_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "element_identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "level2_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "level2_identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6d395551d2e7328524e68aa5c05d7ceb14ff863ec26d07876c653ff1a9686a4"
+}

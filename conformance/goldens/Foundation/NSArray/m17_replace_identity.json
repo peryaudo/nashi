@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/m17_replace_identity",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cddcb9215ac97954295d6cb2dfdab22cc5ef2ba7063ec06df7cd6e99048e07c9"
+}

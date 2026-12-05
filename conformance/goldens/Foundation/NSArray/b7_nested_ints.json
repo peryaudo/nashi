@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSArray/b7_nested_ints",
+  "records": [
+    {
+      "key": "is_array",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": [
+        [1, 2],
+        [3]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee3258d3416e32ed79c35847a8c37e80c0658378f7e9861b54b7e4d9d80ed6e4"
+}

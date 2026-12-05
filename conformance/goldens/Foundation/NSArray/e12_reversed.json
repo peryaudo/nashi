@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/e12_reversed",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["c", "b", "a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96baf8390e410acad241df67d4ffc56611b9bfaf8af959f3126ac0163ae802b3"
+}

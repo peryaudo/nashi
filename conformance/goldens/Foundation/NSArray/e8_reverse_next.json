@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/e8_reverse_next",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": ["c", "b", "a", null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "309825c46f1e4db7966e5fd04fb3742a1a83cc7c968a42578d7b1b8782ee118d"
+}

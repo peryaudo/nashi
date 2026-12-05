@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/q2_isEqual_nsarray",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b457a08d1da3d63861392a95d187e5c60affc7ce9f0d13510d5a59cd9287827"
+}
