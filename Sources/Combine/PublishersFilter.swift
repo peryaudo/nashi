@@ -193,7 +193,7 @@ where Failure: Error, Downstream: Subscriber {
         let (current, previous) = lock.withLock { (status, last) }
         switch current {
         case .awaitingSubscription:
-            preconditionFailure("\(name) received a value before it received a subscription")
+            preconditionFailure("\(name): upstream element while awaiting the subscription (E1)")
         case .terminal:
             return .none
         case .subscribed:
@@ -219,7 +219,7 @@ where Failure: Error, Downstream: Subscriber {
     func receive(completion: Subscribers.Completion<Failure>) {
         let current = lock.withLock { status }
         if case .awaitingSubscription = current {
-            preconditionFailure("\(name) received a completion before it received a subscription")
+            preconditionFailure("\(name): upstream completion while awaiting the subscription (E1)")
         }
         guard end() != nil else { return }
         switch completion {
