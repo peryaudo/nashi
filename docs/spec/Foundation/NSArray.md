@@ -1359,6 +1359,27 @@ Nothing yet: the oracle has not run this area. The calls marked "May end the pro
 (the `nil` pointer), C11, I3, I11, I16, E9, W4, S10, T7, T12, V2, M5, M7, M11, M14, M19, M24 and
 M25 (the index at the count); what RULEBOOK R64 asks is recorded here for each that does.
 
+## Probes
+
+What the probe files of the area hold; nothing here is a statement about Apple's behavior.
+
+- Public probes are in `conformance/probes/Foundation/NSArray/`: the 125 compile probes the
+  `api-docs` entries name, and 580 probes of the items above. Each probe's name begins with the
+  item it observes in lower case (`c1_`, `i13_`), and each case of an item that a section above
+  lists has its own probe; every item of "Unspecified" has at least one public probe whose inputs
+  make the answers it leaves open differ (RULEBOOK R59): K (51), C (36), G (26), I (75), E (42),
+  Q (30), W (18), S (38), T (57), V (8), M (95), B (42), F (41), R (7), O (4) and X (10). The
+  spellings of K1, K2, K6 and K7 are each built in a probe that holds nothing else. The 25 calls
+  marked "May end the process" are each alone in a public probe, with the probes named in their
+  items (the sets {3, 4} of I11, M10 for M11) bounding them.
+- The holdout, in `conformance/holdout/Foundation/NSArray/`, holds 180 probes (20.3% of 885):
+  31 compile probes that reach a declaration in another form than its public compile probe, and
+  149 probes of the groups K (8), C (7), G (8), I (16), E (11), Q (9), W (5), S (12), T (14),
+  V (3), M (23), B (13), F (12), R (2), O (1) and X (5). Each holdout probe has a public probe
+  that observes the same case of the same item with other inputs (RULEBOOK R60); no item and no
+  case is observed by the holdout alone, and no call marked "May end the process" is in the
+  holdout.
+
 ## For the implementer
 
 Not a statement about Apple's behavior.
