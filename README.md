@@ -13,7 +13,7 @@ Nashi is at the very beginning. Nothing in the list of planned frameworks is usa
 
 | Module | Probes | Passing | Rate |
 |---|---|---|---|
-| Combine | 6869 | 6869 | 100.0% |
+| Combine | 6874 | 6874 | 100.0% |
 | Foundation | 11073 | 10168 | 91.8% |
 <!-- status:end -->
 
