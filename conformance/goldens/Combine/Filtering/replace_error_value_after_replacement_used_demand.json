@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Filtering/replace_error_value_after_replacement_used_demand",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["upstream subscribed", "subscription", "upstream request max 1", "upstream sends failure boom", "value 40", "finished", "upstream got back max 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08c8580c1f654fa3a4eed6328aa81324505541542adfdb4e5488cf0342bca36f"
+}
