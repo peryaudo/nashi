@@ -138,9 +138,8 @@ where Failure: Error, Downstream: Subscriber, Downstream.Failure == Failure {
 /// whether it is published, dropped (a demand of one is handed back), or ends the stream (the
 /// upstream is cancelled and the downstream fails). It accepts one subscription and cancels any
 /// other; after a completion, a failure of `step`, or a `cancel()` it passes nothing on in either
-/// direction. An element before the subscription, and a subscription after a completion that came
-/// before it, stop the process, as the simulator does; such a completion alone passes nothing on.
-/// `lock` guards `status` and `last`; `step` and the downstream are called
+/// direction. An element or a completion before the subscription stops the process, as the
+/// simulator does. `lock` guards `status` and `last`; `step` and the downstream are called
 /// outside it.
 final class DroppingSubscription<Input, Failure, Downstream>: Subscriber, Subscription, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
 where Failure: Error, Downstream: Subscriber {
@@ -152,7 +151,6 @@ where Failure: Error, Downstream: Subscriber {
 
     private enum Status {
         case awaitingSubscription
-        case completedBeforeSubscription
         case subscribed(any Subscription)
         case terminal
     }
@@ -175,17 +173,12 @@ where Failure: Error, Downstream: Subscriber {
     }
 
     func receive(subscription: any Subscription) {
-        let current = lock.withLock { () -> Status in
-            let current = status
-            if case .awaitingSubscription = current { status = .subscribed(subscription) }
-            return current
+        let accepted = lock.withLock { () -> Bool in
+            guard case .awaitingSubscription = status else { return false }
+            status = .subscribed(subscription)
+            return true
         }
-        switch current {
-        case .awaitingSubscription:
-            break
-        case .completedBeforeSubscription:
-            preconditionFailure("\(name) received a subscription after a completion")
-        case .subscribed, .terminal:
+        guard accepted else {
             subscription.cancel()
             return
         }
@@ -195,7 +188,7 @@ where Failure: Error, Downstream: Subscriber {
     func receive(_ input: Input) -> Subscribers.Demand {
         let (current, previous) = lock.withLock { (status, last) }
         switch current {
-        case .awaitingSubscription, .completedBeforeSubscription:
+        case .awaitingSubscription:
             preconditionFailure("\(name) received a value before it received a subscription")
         case .terminal:
             return .none
@@ -220,16 +213,11 @@ where Failure: Error, Downstream: Subscriber {
     }
 
     func receive(completion: Subscribers.Completion<Failure>) {
-        let early = lock.withLock { () -> Bool in
-            switch status {
-            case .awaitingSubscription, .completedBeforeSubscription:
-                status = .completedBeforeSubscription
-                return true
-            case .subscribed, .terminal:
-                return false
-            }
+        let current = lock.withLock { status }
+        if case .awaitingSubscription = current {
+            preconditionFailure("\(name) received a completion before it received a subscription")
         }
-        guard !early, end() != nil else { return }
+        guard end() != nil else { return }
         switch completion {
         case .finished:
             downstream.receive(completion: .finished)
