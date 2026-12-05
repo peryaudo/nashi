@@ -2,7 +2,21 @@
 
 This is the how-to for PROMPT.md §4.2. The session that runs a cycle is the supervisor (Opus 5.5 from cycle 55, PROMPT_AMENDMENTS item 34).
 All state is in files; nothing is remembered between cycles. Launch agents only through the named
-workflows (their roles fix the models); never use built-in agent types.
+workflows (their roles fix the models); never use built-in agent types. The one agent launched
+outside a workflow is the planner, the agent type `nashi-planner`, whose definition fixes it on
+Fable 5.2 (PROMPT_AMENDMENTS item 35): it writes only `BACKLOG.md` and `DECISIONS.md` in the root
+worktree, and its answer lists what it wrote.
+
+The planner is asked first (PROMPT_AMENDMENTS item 35 (c), which amends item 34 (c)): a question of
+PROMPT.md §2, or a row of PROMPT.md §3 that would change a rule, is never decided by the supervisor
+alone and never written to `NOTES_FOR_HUMAN.md` before the planner has been launched with it. The
+planner settles it in an ADR, and the supervisor follows that ADR; the question goes to
+`NOTES_FOR_HUMAN.md` only when the planner answers that it is the human's to decide or that it
+cannot settle it, with the planner's reason. Wherever a step below says to decide by PROMPT.md §3
+or to note a question in `NOTES_FOR_HUMAN.md`, this holds for such a question. Decisions inside the
+rules as they are read (ordering work, recording results, relaunching a unit) stay the
+supervisor's. Adjudication between two reviewers who disagree stays with `nashi-adjudicator`,
+which the workflows launch; the planner is not asked about it.
 
 1. Read `PROMPT.md` in full, `PROMPT_AMENDMENTS.md`, `PROGRESS.md`.
 2. `tools/stop-check`. Exit code 10 means a stop condition holds: follow the stop row of PROMPT.md §3
@@ -164,11 +178,21 @@ workflows (their roles fix the models); never use built-in agent types.
 8. If a model is unavailable or was replaced, stop that work, do not adopt its output, and write it in
    `NOTES_FOR_HUMAN.md` (§4.4.1). `harness/cycle-done` prints a warning when the cycle's usage record
    violates the table; the next cycle's step 4 then handles it.
-9. Milestone bookkeeping (§9): when the completion conditions hold or the plateau rule applies, write
-   the completion record in `DECISIONS.md` (date, excerpt of `STATUS.json`, what is unmet), update
-   `PROGRESS.md` (`Current milestone:` and `Completed milestones:` lines), run `tools/readme-status`,
-   update `README.md`, and decompose the next milestone into `BACKLOG.md` under a `## M<n>` heading.
-   On milestone completion also check the rows of §3 about newer runtimes, toolchains, and models.
+9. Milestone bookkeeping (§9, PROMPT_AMENDMENTS item 35 (b)): when the completion conditions seem to
+   hold or the plateau rule seems to apply, launch the planner (`nashi-planner`, Fable 5.2). It
+   (1) checks the completion conditions on main against PROMPT.md §9.1 and writes the ADR that
+   records the completion (date, excerpt of `STATUS.json`, what is unmet), or says why the
+   conditions do not hold, in which case the milestone is not complete and nothing below is done;
+   (2) decomposes the next milestone into `BACKLOG.md` under its `## M<n>` heading (its areas, their
+   order, critical flags, dependencies, and the three trial lines) and writes an ADR that explains
+   the decomposition; (3) after the trial run, launched again, reads its findings and queues in
+   `BACKLOG.md`, each as a task, what `RULEBOOK.md`, the prompts, or the workflows should change.
+   Record in `PROGRESS.md` what the planner wrote (the ADR numbers and the `BACKLOG.md` lines, as its
+   answer lists them) and do not rewrite it: a change to what the planner wrote is made only by
+   launching the planner again. Then update `PROGRESS.md` (`Current milestone:` and `Completed
+   milestones:` lines), run `tools/readme-status`, and update `README.md`. On milestone completion
+   the rows of §3 about newer runtimes, toolchains, and models are checked too; one that would
+   change a rule goes to the planner as above.
 10. Update `PROGRESS.md` (in-progress work, the next three things, recent completions) and commit the
     state files that changed, by explicit path: `PROGRESS.md BACKLOG.md DECISIONS.md NOTES_FOR_HUMAN.md
     README.md docs/known-gaps.md harness/usage.jsonl harness/attempts.json harness/review-yield.jsonl

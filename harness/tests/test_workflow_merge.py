@@ -94,6 +94,11 @@ paths (nashi-helper-critical) runs on Opus 5.5 in its agent definition, in the R
 and in the agents a critical unit launches, no other role changed model, and tools/usage-log --verify
 checks that role by the cycle of the record: Fable 5.2 before cycle 43, in which the change merged,
 either model in cycle 43, Opus 5.5 after it, over a log it does not rewrite.
+
+PlannerRoleTest covers PROMPT_AMENDMENTS.md item 35: the planner (nashi-planner) is on Fable 5.2 in its
+definition and in the table of tools/usage-log in every cycle, no workflow launches it, harness/CYCLE.md
+step 9 has the supervisor launch it and record what it wrote, and the planner is asked before a question
+of §2 or a rule-changing row of §3 goes to NOTES_FOR_HUMAN.md. tools/hook-test covers what it may write.
 """
 import contextlib
 import importlib.machinery
@@ -4751,16 +4756,20 @@ class FuzzLoopTest(NodeTest):
 
 
 FABLE, OPUS = "claude-fable-5-2", "claude-opus-5-5"
-# PROMPT.md §4.4.1 as PROMPT_AMENDMENTS items 8, 27, 29 (b), 34, and 36 read it: the model of every
-# agent type. Review, adjudication, and the spec author are on Fable 5.2; every other role runs on
-# Opus 5.5, critical or not.
+# PROMPT.md §4.4.1 as PROMPT_AMENDMENTS items 8, 27, 29 (b), 34, 35 (a), and 36 read it: the model of
+# every agent type. Review, adjudication, the spec author, and the planner are on Fable 5.2; every other
+# role runs on Opus 5.5, critical or not.
 MODEL_OF = {
     "nashi-spec-author": FABLE, "nashi-probe-author": OPUS, "nashi-reviewer": FABLE, "nashi-adjudicator": FABLE, "nashi-rule-amend": OPUS,
+    "nashi-planner": FABLE,
     "nashi-implementer": OPUS, "nashi-implementer-critical": OPUS, "nashi-fixer": OPUS, "nashi-fixer-critical": OPUS,
     "nashi-helper": OPUS, "nashi-helper-critical": OPUS,
 }
-# The roles on Fable 5.2: review and adjudication (PROMPT_AMENDMENTS item 34) and the spec author (item 36).
-ON_FABLE = {"nashi-reviewer", "nashi-adjudicator", "nashi-spec-author"}
+# The roles on Fable 5.2: review and adjudication (PROMPT_AMENDMENTS item 34), the spec author (item 36),
+# and the planner, added there (item 35 (a)).
+ON_FABLE = {"nashi-reviewer", "nashi-adjudicator", "nashi-spec-author", "nashi-planner"}
+# The planner: launched by the supervisor at a milestone completion, never by a workflow (item 35 (b)).
+PLANNER = "nashi-planner"
 # The workflows whose ROLES hold the helper of critical paths.
 WITH_CRITICAL_HELPER = ["area-loop", "burndown", "compile-fix", "fuzz-loop", "rule-amend", "task-loop"]
 # The cycle in which the helper's row changed (item 29 (b) merged), and the role.
@@ -4857,8 +4866,8 @@ class HelperModelTest(NodeTest):
         self.assertEqual(with_helper, WITH_CRITICAL_HELPER)
 
     def test_the_table_itself(self):
-        """Items 34 and 36 in the table the other tests read: only review, adjudication, and the spec
-        author are on Fable."""
+        """Items 34, 35 (a), and 36 in the table the other tests read: only review, adjudication, the
+        spec author, and the planner are on Fable."""
         self.assertEqual({role for role, model in MODEL_OF.items() if model == FABLE}, ON_FABLE)
         self.assertEqual({role for role, model in MODEL_OF.items() if model != OPUS}, ON_FABLE)
 
@@ -5008,7 +5017,7 @@ class UsageLogVerifyTest(UsageLogCase):
     def test_no_other_role_is_accepted_on_the_other_model_in_any_cycle(self):
         for cycle in (CHANGED_IN - 1, CHANGED_IN, CHANGED_IN + 1):
             others = {role: next(iter(accepted_in(role, cycle))) for role in list(MODEL_OF) + ["supervisor"] if role != CHANGED}
-            self.assertEqual(len(others), 11)
+            self.assertEqual(len(others), 12)
             self.assert_accepted(self.record(cycle, {role: [model] for role, model in others.items()}))
             for role, model in sorted(others.items()):
                 with self.subTest(cycle=cycle, role=role):
@@ -5081,7 +5090,7 @@ class RolesOnOpusVerifyTest(UsageLogCase):
         return "cycle %d: role %s ran on %s; §4.4.1 fixes it to %s in that cycle" % (cycle, role, model, fixed)
 
     def test_every_role_in_every_cycle_is_checked_by_the_table_of_its_cycle(self):
-        self.assertEqual(len(self.ROLES), 12)
+        self.assertEqual(len(self.ROLES), 13)
         for cycle in self.CYCLES:
             self.assert_accepted(self.record(cycle, {role: sorted(accepted_in(role, cycle)) for role in self.ROLES}))
             for role in self.ROLES:
@@ -5200,6 +5209,76 @@ class SpecAuthorOnFableVerifyTest(UsageLogCase):
         moved = [{"cycle": LAST_36 + 1 + i, "roles": {CHANGED_36: [OPUS]}} for i in range(len(on_opus))]
         self.assertEqual(self.verify(*moved), (1, ["usage-log: " + self.wrong(r["cycle"], CHANGED_36, OPUS, FABLE) for r in moved]))
 
+
+class PlannerRoleTest(UsageLogCase):
+    """PROMPT_AMENDMENTS item 35: the planner (nashi-planner) runs on Fable 5.2, writes only BACKLOG.md
+    and DECISIONS.md, is launched by the supervisor at a milestone completion (harness/CYCLE.md step
+    9), and is asked before a question of §2 or a rule-changing row of §3 goes to the human."""
+    CYCLES = (0, CHANGED_IN, FIRST_34, LAST_34, LAST_34 + 1, 1000)
+
+    def wrong(self, cycle, model):
+        return "cycle %d: role %s ran on %s; §4.4.1 fixes it to %s in that cycle" % (cycle, PLANNER, model, FABLE)
+
+    def test_the_definition_runs_on_fable_and_may_write(self):
+        with open(os.path.join(ROOT, ".claude", "agents", PLANNER + ".md")) as f:
+            _, front, body = f.read().split("---\n", 2)
+        front = front.splitlines()
+        self.assertEqual(front[0], "name: " + PLANNER)
+        self.assertEqual([line for line in front if line.startswith("model:")], ["model: " + FABLE])
+        disallowed = [line for line in front if line.startswith("disallowedTools:")]
+        self.assertEqual(disallowed, ["disallowedTools: NotebookEdit"], "it writes its two files with Write and Edit")
+        for phrase in ("You write only `BACKLOG.md` and `DECISIONS.md`", "`PROMPT.md` §9.1", "the three trial lines",
+                       "it stays with `nashi-adjudicator`", "`NOTES_FOR_HUMAN.md`"):
+            self.assertIn(phrase, " ".join(body.split()))
+
+    def test_the_table_of_usage_log_holds_the_planner_on_fable_in_every_cycle(self):
+        usage_log = load_usage_log()
+        self.assertEqual(usage_log.ROLE_MODEL[PLANNER], FABLE)
+        self.assertNotIn(PLANNER, usage_log.ROLE_MODEL_BEFORE, "a new row: no cycle ran the planner on another model")
+        for cycle in self.CYCLES:
+            with self.subTest(cycle=cycle):
+                self.assertEqual(usage_log.accepted_models(PLANNER, cycle), (FABLE,))
+                self.assert_accepted(self.record(cycle, {PLANNER: [FABLE]}))
+                self.assert_rejected(self.record(cycle, {PLANNER: [OPUS]}), self.wrong(cycle, OPUS))
+                self.assert_rejected(self.record(cycle, {PLANNER: [FABLE, OPUS]}), self.wrong(cycle, OPUS))
+                self.assert_rejected(self.record(cycle, {PLANNER: ["claude-sonnet-9"]}),
+                                     "cycle %d: role %s ran on claude-sonnet-9, which is not one of the two permitted models" % (cycle, PLANNER))
+        # Without a cycle the row still holds: it does not depend on one.
+        self.assertEqual(self.verify_text('{"roles": {"%s": ["%s"]}}\n' % (PLANNER, FABLE)), (0, []))
+        self.assertEqual(self.verify_text('{"roles": {"%s": ["%s"]}}\n' % (PLANNER, OPUS)), (1, [
+            "usage-log: cycle None: role %s ran on %s; §4.4.1 fixes it to %s in that cycle" % (PLANNER, OPUS, FABLE)]))
+
+    def test_no_workflow_launches_the_planner(self):
+        for name in sorted(os.listdir(WORKFLOWS)):
+            with open(os.path.join(WORKFLOWS, name)) as f:
+                self.assertNotIn(PLANNER, f.read(), name)
+
+    def test_step_9_has_the_supervisor_launch_the_planner_and_record_what_it_wrote(self):
+        with open(os.path.join(ROOT, "harness", "CYCLE.md")) as f:
+            cycle = f.read()
+        step = " ".join(re.search(r"(?ms)^9\. .*?(?=^10\. )", cycle).group(0).split())
+        for phrase in ("launch the planner (`nashi-planner`, Fable 5.2)", "against PROMPT.md §9.1",
+                       "in which case the milestone is not complete and nothing below is done",
+                       "the three trial lines", "writes an ADR that explains the decomposition", "after the trial run",
+                       "Record in `PROGRESS.md` what the planner wrote", "do not rewrite it",
+                       "only by launching the planner again"):
+            self.assertIn(phrase, step)
+        # The supervisor no longer writes the completion record or decomposes the milestone itself.
+        self.assertNotIn("write the completion record", step)
+        self.assertNotIn("decompose the next milestone", step)
+
+    def test_the_planner_is_asked_before_the_human_and_adjudication_stays(self):
+        with open(os.path.join(ROOT, "harness", "CYCLE.md")) as f:
+            cycle = f.read()
+        head = " ".join(cycle[:cycle.index("\n1. ")].split())
+        for phrase in ("PROMPT_AMENDMENTS item 35 (c), which amends item 34 (c)",
+                       "a question of PROMPT.md §2, or a row of PROMPT.md §3 that would change a rule",
+                       "never written to `NOTES_FOR_HUMAN.md` before the planner has been launched with it",
+                       "only when the planner answers that it is the human's to decide or that it cannot settle it",
+                       "Adjudication between two reviewers who disagree stays with `nashi-adjudicator`",
+                       "the agent type `nashi-planner`, whose definition fixes it on Fable 5.2"):
+            self.assertIn(phrase, head)
+        self.assertNotIn("decide alone", cycle)
 
 # ---- The way back from the review to the probe author in an implementing area (ADR-0049) ----
 SOURCE = finding("Sources/Foundation/IndexSet.swift", "PROBLEM-IN-THE-IMPLEMENTATION")
