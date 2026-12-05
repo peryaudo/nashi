@@ -13,8 +13,10 @@ Every statement under "Documented behavior" is an own-words summary of the cited
 is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
 make the open answers differ and the value that tells them apart. The oracle's first run of the
 area refused some spellings at build time ("What the oracle's build refused") and ended its
-process on some calls ("Ended the process"); those two sections and the answers they give to
-K1, K2, K6, K7 and M13 are the only statements here that rest on an observation. Where the memo names what the
+process on some calls ("Ended the process"). The statements that rest on an observation are
+those two sections, the answers they give to K1, K2, K6, K7 and M13, and every sentence that
+says "the oracle answered", "Answer" or names a golden (in D13, D21, D27, D29, D50 and the
+items F8, G7, I7, I13, T6, T8 and T10); everything else rests on the cited pages. Where the memo names what the
 oracle found for `Foundation/NSDictionary`, it says so, and that is a fact about the dictionary
 classes only; for arrays it is a reason to keep a case apart, not an answer. Where a documented
 statement and a golden later disagree, the golden decides (RULEBOOK R2), and the statement is
@@ -34,7 +36,7 @@ and `.concurrent` change, every rule of the binary search and its three options,
 `isEqual(to:)` and `firstObjectCommon(with:)` compare, that sorting answers a new array of the
 same objects in ascending order, what `.stable` promises, how `description(withLocale:indent:)`
 renders each element, which kinds of object a written property list may hold, that what is read
-back is immutable below the array, how insertion by index set proceeds (with worked examples),
+back is immutable below the array (the simulator disagrees, D13), how insertion by index set proceeds (with worked examples),
 and how the replacing members grow and shrink the array. The archived "Collections Programming
 Topics" adds that elements are kept by strong reference and not copied, how the copying members
 treat the mutability of each level, that fast enumeration raises when the array is changed under
@@ -295,6 +297,13 @@ the probe author's stage.
   `init(contentsOfURL:)` of `NSMutableArray`, whose result is a mutable array. The pages of
   `NSArray` list `NSString`, `NSData`, `NSArray` and `NSDictionary` as the property list
   objects; the page of `NSMutableArray` adds `NSDate` and `NSNumber`.
+  The simulator contradicts the immutability (RULEBOOK R2; the golden decides): for every
+  reading initializer, `NSArray(contentsOfFile:)` and `NSMutableArray`'s `init(contentsOf:)`
+  and `init(contentsOfFile:)` alike, the archive readings of F8 (goldens `f8_archive_nsarray`,
+  `f8_archive_mutable_contentsOf`, `f8_archive_mutable_contentsOfFile`, against the controls
+  `f8_archive_control_immutable` and `f8_archive_control_mutable`) show the array itself, the
+  nested array and the dictionary mutable; only the string element comes back immutable (its
+  `classForKeyedArchiver` and `classForCoder` are `NSString`, goldens `f8_string_class_*`).
 - D14. `init(contentsOf:error:)`, `init(contentsOfURL:error:)`, `init(contentsOfURL:)` of
   `NSArray`, `init(coder:)` of both classes, `init(objects:count:)` of `NSMutableArray` and
   `write(to:)` have declarations and no text [NAm], [NMm].
@@ -323,7 +332,10 @@ the probe author's stage.
 - D21. `index(of:)` answers the lowest index whose element equals the object, and `NSNotFound`
   when none does. [NAm] says that, from index 0, each element is handed as the argument of an
   `isEqual(_:)` message sent to the object searched for; [G-Ar] says the `isEqual:` message is
-  sent to the elements. Which holds is item G7.
+  sent to the elements. G7 settles it for [NAm]: the searched object receives `isEqual(_:)`
+  with each element as the argument, and the elements receive none (goldens
+  `g7_index_of_receiver` and `g7_contains_receiver`: two calls to the searched box, none to any
+  element, for `index(of:)` and for `contains(_:)`); the statement of [G-Ar] does not hold.
 - D22. `index(of:in:)` does the same within a range, from the range's location to its end, and
   answers `NSNotFound` when nothing in the range equals the object. A range that does not lie in
   the array raises a range exception [NAm].
@@ -345,7 +357,10 @@ the probe author's stage.
 - D27. `indexOfObject(at:options:passingTest:)` enumerates only the indexes of the set, by
   default serially from the first to the last of them, and its page says it answers the lowest
   index whose element passes, `NSNotFound` when none does [NAm]. The page does not repeat what
-  the page of D26 says of `.reverse` (item I7).
+  the page of D26 says of `.reverse` (item I7). The simulator contradicts "lowest" under
+  `.reverse` (RULEBOOK R2): with the set {0, 1, 2, 3}, the test "even" and `.reverse` it
+  answers 3, handing only index 3 to the block (golden `i7_at_options_reverse`), so the option
+  acts as in D26: the highest passing index of the set is answered.
 - D28. `indexesOfObjects(passingTest:)`, `indexesOfObjects(options:passingTest:)` and
   `indexesOfObjects(at:options:passingTest:)` answer the set of all indexes (of the array, of the
   given set) whose elements pass, and an empty set when none does [NAm].
@@ -358,9 +373,11 @@ the probe author's stage.
   the order: for an object that is found, with neither of the other options an index that
   equals a matching element's or is one greater, with `.firstEqual` the lowest index of the
   equal elements, with `.lastEqual` the highest index of the equal elements (as the page words
-  it; item I11 asks whether it is that index or the one after it); for an object that is not
-  found, the index of the least element greater than it, or the end of the array (of the range)
-  when it is greater than all [NAm].
+  it); for an object that is not found, the index of the least element greater than it, or the
+  end of the array (of the range) when it is greater than all [NAm]. The simulator contradicts
+  the `.lastEqual` case (item I13, RULEBOOK R2): on 1, 3, 5, 5, 5, 7, 9, searching for 5 with
+  `[.insertionIndex, .lastEqual]` answers 5, the place after the last equal element, not 4
+  (golden `i13_insertion_last_5`).
 - D30. The binary search raises: a range exception when the range's location plus its length
   exceeds the count, and an invalid-argument exception when both `.firstEqual` and `.lastEqual`
   are given [NAm].
@@ -445,6 +462,15 @@ the probe author's stage.
   `description(withLocale:indent:)`, that is called; otherwise, if it responds to
   `description(withLocale:)`, that is called; otherwise its `description`. The page says of the
   level that 0 indents with four spaces and 1 with a tab [NAm].
+  The simulator contradicts both statements (RULEBOOK R2). No level produces a tab: on the
+  strings `a`, `b`, level 0 puts the brackets at the margin and the elements four spaces in,
+  level 1 puts four spaces before the brackets and eight before the elements, level 2 eight and
+  twelve (goldens `t6_indent_0_flat`, `t6_indent_1_flat`, `t6_indent_2_flat`; the nested forms
+  are the `t6_*_nested` goldens). And for an element of the probe's own that answers
+  `description`, `description(withLocale:)` and `description(withLocale:indent:)` with three
+  different letters, every one of the nine readings of T8 (and the readings with a locale that
+  is not `nil`) shows the letter of `description`: the order of this paragraph is not followed
+  for such an element (goldens `t8_order_*`).
 - D51. `pathsMatchingExtensions(_:)` answers the elements of the receiver whose file name
   extension is one of the given extensions, which are written without the dot [NAm].
 - D52. `value(forKey:)` answers an array of what `value(forKey:)` with that key answers for each
@@ -515,8 +541,11 @@ the probe author's stage.
 
 - D68. `Array` is the Swift value type for both `NSArray` and `NSMutableArray`; a value of one
   is cast to the other with `as` [WFT]. An `Array` bridges to `NSArray` when its element type is
-  a class, an `@objc` protocol, or a type that bridges to a Foundation type; the compiler refuses
-  the cast of an array of optional strings, whose element type does not bridge [SwA].
+  a class, an `@objc` protocol, or a type that bridges to a Foundation type; the page's example
+  says the compiler refuses the cast of an array of optional strings, whose element type does
+  not bridge [SwA]. The oracle's compiler has not been asked (item B12); B8 shows optionals
+  reaching an `NSArray` as `NSNull` through `[Any]`, so a direct cast may build with the
+  current compiler.
 - D69. Bridging an `Array` to `NSArray` takes constant time when the elements are already
   instances of a class or an `@objc` protocol, and time and space proportional to the count
   otherwise [SwA].
@@ -525,7 +554,8 @@ the probe author's stage.
   immutable the copy is usually the same object, and then the `Array` and the `NSArray` share
   storage [SwA]. When the element type is not a class but bridges to a Foundation type (`Int`,
   for one), the elements are copied into contiguous storage, each bridged once [SwA].
-- D71. `ContiguousArray` and `ArraySlice` do not bridge [SwA].
+- D71. `ContiguousArray` and `ArraySlice` do not bridge [SwA]. Not yet put to the oracle's
+  compiler (item B12).
 
 ## Means of observation
 
@@ -771,6 +801,9 @@ probes that held them were removed.
   `isEqual(_:)` calls the searched box received, and the number each element received. The same
   for `contains(_:)`. The counts also tell whether the search stops at the first match (the
   element at index 2 is then never asked or never handed over).
+  Answer: 1, the searched box receiving two calls and no element any (the search stops at the
+  first match); `contains(_:)` the same (goldens `g7_index_of_receiver`,
+  `g7_contains_receiver`). D21 is marked.
 - G8. Asymmetric answers: an element class whose `isEqual(_:)` always answers `false` and a
   searched object whose `isEqual(_:)` always answers `true`, and the reverse pairing:
   `index(of:)` as a `Bool` "found" for each. And an element whose `isEqual(_:)` always answers
@@ -808,6 +841,8 @@ probes that held them were removed.
   and the test "even": with `[]` (1); with `.reverse` (1 if the page of D27 is exact, 3 if the
   option acts as in D26), and the indexes handed to the block; with an empty set (`NSNotFound`,
   0 calls); with the set {4} and the test "even" (`NSNotFound`).
+  Answer for the set with `.reverse`: 3, only index 3 handed over (golden
+  `i7_at_options_reverse`); the option acts as in D26, and D27 is marked.
 - I8. `indexOfObject(options: .concurrent, passingTest:)` on the numbers 1 to 50: with a test
   only 37 passes (36); with the test "even", only whether the result is the index of an even
   number (a `Bool`).
@@ -837,6 +872,8 @@ probes that held them were removed.
   `[.insertionIndex, .lastEqual]` (4 if D29 is exact as worded, 5 if the answer is the place
   after the last equal element); 4 with `[.insertionIndex, .firstEqual]` and with
   `[.insertionIndex, .lastEqual]` (2 each).
+  Answer for 5 with `[.insertionIndex, .lastEqual]`: 5, the place after the last equal element
+  (golden `i13_insertion_last_5`); D29 is marked.
 - I14. The binary search in a part of that array: the range (2, 3), the three fives: 1 with `[]`
   (`NSNotFound`); 1 with `.insertionIndex` (2); 9 with `.insertionIndex` (5); 5 with
   `.firstEqual` (2). The empty range (0, 0): 5 with `[]` (`NSNotFound`) and with
@@ -1035,6 +1072,9 @@ probes that held them were removed.
   nested array of T4, for the levels 0, 1 and 2: each text as code units (D50: 0 is four spaces
   and 1 a tab, as the page words it; what 2 is, and whether the level counts indentation units
   instead, the texts tell). With level 0, whether the text equals `description` (a `Bool`).
+  Answer: no tab at any level; each level adds four spaces before the brackets, the elements
+  sitting four spaces further in, and level 0 equals `description` (the `t6_` goldens); D50 is
+  marked.
 - T7. `description(withLocale:indent:)` with a negative level, -1, on the strings `a`, `b`: the
   text. May end the process.
 - T8. The order of D50 for an element of the probe's own. A class with `description` answering
@@ -1206,10 +1246,15 @@ probes that held them were removed.
 - B9. What a member typed `[Any]` hands back: `a.adding("c") as? [String]` on the strings `a`,
   `b` (the texts); `objects(at:)` and `subarray(with:)` the same; and an `NSArray` handed to a
   parameter of type `[Any]` (`x.isEqual(to: y as! [Any])`, a `Bool`).
-- B10. D68 and D71 are statements about the compiler: an array of optional strings, a
-  `ContiguousArray` and an `ArraySlice` are not cast to `NSArray` in any probe, since the cast
-  would not build; `Array(slice) as NSArray` and `Array(contiguous) as NSArray` are (the counts
-  and elements).
+- B10. `Array(slice) as NSArray` and `Array(contiguous) as NSArray` (the counts and
+  elements): the spellings that build whatever B12 answers.
+- B12. D68 and D71 are statements about the compiler taken from a documentation example and
+  not observed. Each spelling alone in a compile probe of its own, as for K1, K2, K6 and K7, so
+  that the oracle's build answers it and "What the oracle's build refused" records a refusal:
+  `let s: [String?] = ["a", nil]; let a = s as NSArray`; a `ContiguousArray` of two strings
+  `as NSArray`; an `ArraySlice` of two strings `as NSArray`. For each that builds, a run probe:
+  the count and, for `[String?]`, whether the second element `is NSNull` (D2: `nil` is not an
+  element). No probe holds these yet; they are queued to the probe author.
 - B11. A large bridged array: 1000 `Int`s cast to `NSArray`: `count`, `object(at: 999)`,
   `index(of: 500)`, and back with `as! [Int]` (the sum).
 
@@ -1321,6 +1366,19 @@ probes that held them were removed.
 - X8. Enumerating a derived view while the source changes: the Swift `[Any]` got from
   `m as! [Any]` is iterated by `for`-`in` while each turn appends to `m`: the number of turns
   (3 for three elements, by D70) and the final count of `m`.
+- X9. An array as a `CVarArg` (the conformance of both classes): normal,
+  `String(format: "%@", NSArray(array: ["a", "b"]))` against `description` (a `Bool`, and the
+  text); boundary, an empty `NSArray` and an `NSMutableArray` of one formatted with `%@`;
+  interaction, `withVaList([NSArray(array: ["a"])]) { NSString(format: "%@", arguments: $0) }`
+  against the text of the first (a `Bool`). No probe holds these yet; they are queued to the
+  probe author, with a holdout twin of other elements.
+- X10. `NSObjectProtocol` used on purpose through a value of that type,
+  `let o: NSObjectProtocol = a` on the strings `a`, `b`: `o.isEqual(NSArray(array: ["a", "b"]))`,
+  `o.hash == a.hash`, `o.isKind(of: NSArray.self)`, `o.responds(to: #selector(NSArray.object(at:)))`
+  and `o.isProxy()` (five `Bool`s); boundary, the same on an empty array; interaction, an
+  `NSMutableArray` through the same value after `add(_:)` (`hash`, `isEqual`). No probe holds
+  these yet; they are queued to the probe author. Q2 and Q4 already reach `isEqual(_:)` and
+  `hash` through the class's own type.
 
 ## Boundaries and interactions of each symbol
 
@@ -1341,7 +1399,9 @@ is not a symbol of this area's entries and is listed so that its cases are not l
 | `NSMutableArray.removeLastObject()` | M6 | M6 (one element), M7 | X1 |
 | `NSMutableArray.removeObject(at:)` | M9 | M9 (one element) | X1, M26 |
 | `NSMutableArray.replaceObject(at:with:)` | M17 | M17 (last) | X1, M25 |
-| the other 12 conformances of `NSArray` | C9, Q2, T9 | Q9, T10 (empty) | R1, R4, E12 |
+| `NSObjectProtocol` of both classes | Q2, X10 | Q4 (empty), X10 (empty) | Q9, X10 (mutable) |
+| `CVarArg` of both classes | X9 | X9 (empty, one) | X9 (`withVaList`) |
+| the other 10 conformances of `NSArray` | C9, Q2, T9 | Q9, T10 (empty) | R1, R4, E12 |
 | `init(object:)` | C2 | C2 (an array as the object) | C12 |
 | `init(objects:count:)` (both of `NSArray`, that of `NSMutableArray`) | C3 | C3 (0, `nil`) | K5 |
 | `init(objects:)`, `init(arrayLiteral:)` | C9 | C9 (none) | K3, K9 |
@@ -1448,8 +1508,7 @@ R62).
   `Foundation/KVC`.
 - N9. Any timing: the constant-time and linear-time notes of [G-Ar] and [SwA], and whether a
   hint makes sorting faster (D45).
-- N10. An array passed as a `CVarArg` (formatting with `%@`): the area that takes the format
-  members.
+- N10. Withdrawn: an array passed as a `CVarArg` is item X9.
 - N11. A subclass of `NSArray` or `NSMutableArray` written by the probe that overrides only the
   primitive methods (D4), and whether the other members then work through them. It would be
   settled by such a subclass counting the calls of `count` and `object(at:)` under
@@ -1527,7 +1586,9 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   that did not build ("What the oracle's build refused"), with them M13 and M14, which call a
   member that does not build, and the calls of C11, I11, M5, M11, M19, M24, T12 and V2 that ended
   the process ("Ended the process"), whose probes were removed and which the probes named there
-  bound. The spellings of K1, K2, K6 and K7 that build are each in a probe that holds nothing
+  bound. B12, X9 and X10 have no probe yet: they are queued to the probe author, and until
+  their goldens exist D68, D71 and the `CVarArg` and `NSObjectProtocol` rows of the table rest
+  on the pages alone. The spellings of K1, K2, K6 and K7 that build are each in a probe that holds nothing
   else, and the other calls marked "May end the process" are each alone in a public probe.
 - The holdout, in `conformance/holdout/Foundation/NSArray/`, holds 181 probes (20.5% of 883):
   31 compile probes that reach a declaration in another form than its public compile probe, and
@@ -1550,5 +1611,6 @@ Not a statement about Apple's behavior.
 - The documented exceptions of N1 are preconditions the pages state; an implementation traps on
   them as the pages word them (an index not below the count, a range whose end exceeds the
   count), never on the inputs of a probe (RULEBOOK R10, R64).
-- Where two sources disagree (D21 with G7; D27 with I7; D29 with I13; D50 with T6) the golden
-  decides, and the memo is then marked (RULEBOOK R2, R63).
+- Where a source and a golden disagree (D13 with F8; D21 with G7; D27 with I7; D29 with I13;
+  D50 with T6 and T8) the golden decides, and each of those statements is marked with the
+  golden's answer (RULEBOOK R2, R63).
