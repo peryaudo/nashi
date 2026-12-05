@@ -11,10 +11,10 @@ nothing is quoted. "Unspecified" marks what the pages do not say; each such item
 probe that asks the oracle. Probe names are relative to `conformance/probes/Combine/Filtering/`;
 holdout probes are counted but never named here (RULEBOOK R56).
 
-The oracle has run: every probe of the area has a golden. Two questions ended the simulator's
-process and so have no golden; they are under "Ended the process", each with its precondition and
-the neighbouring cases that public probes are to record so that goldens bound it on every side
-(RULEBOOK R64). Those neighbouring cases are new and have no golden yet. The answer to each
+The oracle has run: every probe of the area has a golden. Two kinds of call ended the simulator's
+process and so have no golden; they are under "Ended the process", each with every call of that
+kind the oracle reached, its precondition, and the public probes whose goldens bound it
+(RULEBOOK R64). The answer to each
 Unspecified item above them is stated under "Answers from the oracle run", with the public probe
 whose golden shows it; the implementation under `Sources/Combine/` follows those answers.
 
@@ -1235,7 +1235,7 @@ build on Linux confirms the declaration: `compile_Publisher_filter`, `compile_Pu
 
 ## Probes and holdout
 
-447 public probes, 58 of them compile probes, and 116 holdout probes (20.6% of the 563). Every
+429 public probes, 58 of them compile probes, and 110 holdout probes (20.4% of the 539). Every
 initializer, property, and overload has a plain case, a boundary, and a use with another API
 (`<Type>_init_values`, `_init_boundary`, `_init_same_as_operator`; `prop_<Type>_<property>`,
 `_boundary`, and `_from_init` or `_subscribed_directly`; `fusion_<first>_<second>_values`,
@@ -1248,24 +1248,19 @@ together with these that record documented statements only:
 `remove_duplicates_compares_with_last_published`,
 `remove_duplicates_by_compares_with_last_published`, `replace_empty_equal_same`,
 `replace_error_fail_publisher`, `replace_error_equal_same`, `prop_ReplaceEmpty_output`,
-`prop_ReplaceError_output`. Seven holdout probes bound the cases under "Ended the process"; their
-public siblings are `try_filter_failure_before_subscription`,
-`try_compact_map_failure_before_subscription`, `remove_duplicates_failure_before_subscription`,
-`remove_duplicates_by_failure_before_subscription`,
-`try_remove_duplicates_failure_before_subscription`,
-`replace_error_value_after_failure_without_demand`, and `replace_error_value_after_late_request`.
-No behavior is observed by the holdout alone.
+`prop_ReplaceError_output`. One holdout probe bounds a case under "Ended the process"; its public
+sibling is `replace_error_value_after_late_request`. No behavior is observed by the holdout alone.
 
 ## Ended the process
 
-Source: the first oracle run of this area, as the commit that repaired the rejected probes
-(7c39b061, 2026-11-27) records it. Each case below ended the oracle host's process, so the oracle
-kept no golden of it; the probe that reached it was rewritten to stop short of the call (E1) or
-removed (E2). Nothing here is taken from the host's log (RULEBOOK R66). The preconditions are
-written as properties of the operator's state and of the call, never as the recorded values, and
-an implementation stops the process on exactly that precondition (RULEBOOK R64). The cases listed
-under each as "to be recorded" are the neighbouring calls and states that public probes are to
-record, so that goldens bound the case on every side; none of them has a golden yet.
+Sources: the first oracle run of this area, as the commit that repaired the rejected probes
+(7c39b061, 2026-11-27) records it, and the second run (2026-12-04), which rejected the probes
+written to bound those cases where they reached a call of the same kind. Each call below ended the
+oracle host's process, so the oracle kept no golden of it, and the probe that reached it was
+rewritten to stop short of the call or removed. Nothing here is taken from the host's log
+(RULEBOOK R66). The preconditions are written as properties of the operator's state and of the
+call, never as the recorded values, and an implementation stops the process on exactly that
+precondition (RULEBOOK R64).
 
 The logging publisher and logging subscriber are those of the probe battery described under
 "Unspecified": the publisher, of output `Int` (or the probe's `Tag` for `removeDuplicates()`) and
@@ -1274,96 +1269,76 @@ receives, and can be told not to hand over its subscription when it is subscribe
 over later; the subscriber records every call and requests a demand given to it, or nothing, when
 it receives its subscription.
 
-E1. An element before the subscription, for `tryFilter`, `tryCompactMap`, `removeDuplicates()`,
-`removeDuplicates(by:)`, and `tryRemoveDuplicates(by:)`.
-- Recorded call: the operator is subscribed to the logging publisher, which does not hand over its
-  subscription; the downstream subscriber, which would request `.unlimited` on receiving a
-  subscription, has received none; the publisher then sends one element (`1`, or a `Tag` of 1 for
-  `removeDuplicates()`) to what the operator subscribed to it. The closures were those of the
-  `_late_subscription` probes of each operator: a `tryFilter` closure keeping odd numbers and
-  throwing for 4, a `tryCompactMap` closure mapping odd numbers to text and throwing for 4, an
-  equality predicate (throwing when the second element is 4 for `tryRemoveDuplicates(by:)`), and
-  `==` of `Tag` for `removeDuplicates()`.
-- Precondition: the operator receives an element from its upstream before it has received any
-  subscription from that upstream. Neither documentation nor golden states this; the recorded case
-  meets it, and no golden contradicts it: the goldens of the five `_late_subscription` probes show
-  that the same operators, given the subscription first, take the element normally, and those of
-  `filter`, `compactMap`, `replaceEmpty(with:)`, and `replaceError(with:)`, which are other types,
-  show that those four do not end the process in the same state (they deliver the element or drop
-  it, as "Answers from the oracle run" says).
-- To be recorded, for each of the five operators:
-  - one step short: the same state with no element sent: what the downstream subscriber has
-    received and what the upstream has been asked for (nothing at all, by the goldens so far), and
-    then, once the publisher hands over its subscription, what is requested and delivered for an
-    element sent after it;
-  - a completion instead of the element: the publisher, not having handed over its subscription,
-    sends `.finished`, and in a second case a failure, and then hands over its subscription: what
-    the downstream subscriber receives (a subscription, the completion, both, or nothing) and
-    whether the subscription handed over afterwards is cancelled or asked for anything;
-  - the element after such a completion: the publisher sends `.finished` before handing over its
-    subscription and then one element, still without a subscription. This is the case that tells
-    whether the precondition holds in a state the operator has already ended: if the process ends
-    here as well, the case joins E1 and the precondition stays as written; if a golden records it,
-    the precondition becomes an element before any subscription and before any completion.
-  If a case listed here ends the process too, it is recorded in this section with its call, and
-  the precondition is restated so that it still covers every recorded case and no golden.
-- Public probes, `<op>` being `try_filter`, `try_compact_map`, `remove_duplicates`,
-  `remove_duplicates_by`, and `try_remove_duplicates`: one step short, `<op>_late_subscription`;
-  a completion instead of the element, `<op>_finish_before_subscription` and
-  `<op>_failure_before_subscription`; the element after such a completion,
-  `<op>_value_after_finish_before_subscription`.
+E1. An element or a completion before the subscription, for `tryFilter`, `tryCompactMap`,
+`removeDuplicates()`, `removeDuplicates(by:)`, and `tryRemoveDuplicates(by:)`.
+- Recorded calls, for each of the five operators: the operator is subscribed to the logging
+  publisher, which does not hand over its subscription; the downstream subscriber, which would
+  request `.unlimited` on receiving a subscription, has received none; the publisher then sends to
+  what the operator subscribed to it
+  - one element (`1`, or a `Tag` of 1 for `removeDuplicates()`), in the first run;
+  - `.finished`, in the second run;
+  - a failure of the probe's error enumeration, in the second run.
+  The second run also sent `.finished` and then one element, still without a subscription; the
+  process ended at the `.finished`, so whether an element after such a completion would end it
+  as well cannot be reached. The closures were those of the `_late_subscription` probes of each
+  operator: a `tryFilter` closure keeping odd numbers and throwing for 4, a `tryCompactMap` closure
+  mapping odd numbers to text and throwing for 4, an equality predicate (throwing when the second
+  element is 4 for `tryRemoveDuplicates(by:)`), and `==` of `Tag` for `removeDuplicates()`.
+- Precondition: the operator receives an element or a completion, finished or failed, from its
+  upstream before it has received any subscription from that upstream. Neither documentation nor
+  golden states this; every recorded call meets it, and no golden contradicts it: the goldens of
+  the five `_late_subscription` probes show that the same operators, given the subscription first,
+  take the element normally, the goldens of `<op>_upstream_failure`, `<op>_after_completion`, and
+  `<op>_releases_on_finish` (below) show them taking a failure or a finish after the subscription,
+  and those of `filter`, `compactMap`, `replaceEmpty(with:)`, and
+  `replaceError(with:)`, which are other types, show that those four do not end the process on an
+  element in the same state (they deliver the element or drop it, as "Answers from the oracle run"
+  says).
+- Bounding public probes, `<op>` being `try_filter`, `try_compact_map`, `remove_duplicates`,
+  `remove_duplicates_by`, and `try_remove_duplicates`: one step short (the same state, no element
+  and no completion, then the subscription handed over and elements sent),
+  `<op>_late_subscription`; the nearest other state (a completion after the subscription),
+  `<op>_upstream_failure`, `<op>_after_completion`, and `<op>_releases_on_finish`.
 
 E2. An element without demand, for `replaceError(with:)`.
-- Recorded call: `replaceError(with: 40)` over the logging publisher, which hands over its
-  subscription at once; the downstream subscriber requests nothing at all when it receives the
-  subscription and would return `.none` from `receive(_:)`; the publisher sends the element `1`. The
-  process ended at that first element, also when the probe was reduced to that one element (the
-  probe went on to send `3` and a finish, which never ran).
+- Recorded calls: `replaceError(with: 40)` over the logging publisher, which hands over its
+  subscription at once; the publisher then sends the element `1` to what the operator subscribed to
+  it, in each of these states:
+  - the downstream subscriber requested nothing at all when it received the subscription and would
+    return `.none` from `receive(_:)` (first run; the process ended at that first element, also
+    when the probe was reduced to that one element);
+  - the subscriber requested `.max(1)`, received one element, and returned `.none` (demand used up;
+    second run);
+  - the subscriber requested only `.none` (second run);
+  - the subscriber requested nothing, and the publisher had sent a failure before the element,
+    which the operator holds for a later request (second run).
 - Precondition: the operator, having received its upstream's subscription and passed it on, and
-  having neither received a completion from the upstream nor a `cancel()` from its subscriber,
-  receives an element while its subscriber's outstanding demand is zero, the outstanding demand
-  being the sum of what the subscriber requested and returned from `receive(_:)`, less the elements
-  delivered. That is how the article on processing published elements with subscribers
+  not having received a `cancel()` from its subscriber, receives an element while its subscriber's
+  outstanding demand is zero, the outstanding demand being the sum of what the subscriber requested
+  and returned from `receive(_:)`, less the elements delivered (the replacement among them); a
+  completion the operator received from the upstream before the element does not lift it. That is
+  how the article on processing published elements with subscribers
   (https://developer.apple.com/documentation/combine/processing-published-elements-with-subscribers,
   fetched 2026-12-04; `docs/spec/Combine/Protocols.md` [Art]) counts unsatisfied demand, and it
-  describes a publisher with zero demand as one that produces no elements; the upstream of the
-  recorded case does otherwise, and the recorded case meets the precondition. No golden
+  describes a publisher with zero demand as one that produces no elements; the upstream of each
+  recorded call does otherwise, and every recorded call meets the precondition. No golden
   contradicts it: `replace_error_late_subscription` shows an element sent before the subscription
   dropped with `.max(0)` handed back and the process going on, which the precondition excludes;
-  `replace_error_returned_demand` shows elements within a demand renewed from `receive(_:)`
-  delivered; `replace_error_cancel`, `replace_error_after_completion`, and
-  `replace_error_upstream_failure` show elements after a cancel or a completion dropped, with a
-  demand that was not zero.
-- Within the precondition, and so expected to end the process, though not recorded: an element
-  after the subscriber requested `.max(1)`, received one element, and returned `.none` (demand
-  used up rather than never requested); an element after the subscriber requested only `.none`.
-  Public probes are to try both; if either gets a golden instead, the precondition narrows to
-  what the recorded cases still share (no demand ever requested, or no request ever made) and is
-  restated here.
-- To be recorded:
-  - one step short: the same state without the element, the publisher sending `.finished`
-    instead: what the subscriber receives (whether the end is delivered without demand, and
-    whether the replacement appears);
-  - the same state, then a `cancel()` by the subscriber, then one element: whether it is dropped,
-    what is handed back to the publisher, and whether the process goes on (this checks the
-    exclusion of a cancelled operator);
-  - the same state, then a failure, then one element: whether it is dropped, what is handed back,
-    and whether the replacement is still held for a later request (this checks the exclusion of a
-    completed operator);
-  - the same state, then `request(.max(1))`, then one element and a second element with the
-    subscriber returning `.max(1)` from `receive(_:)`: both delivered, what is handed back each
-    time (the nearest state with demand);
-  - `replaceEmpty(with:)` in the recorded state (nothing requested, one element): already recorded
-    by `replace_empty_value_without_demand`, which shows the element delivered because that
-    operator asks the upstream for an unlimited demand of its own; no new probe is needed for it.
-  If one of these ends the process, it is recorded in this section and the precondition is
-  restated as for E1.
-- Public probes: demand used up, `replace_error_value_after_demand_used_up`; a request of only
-  `.none`, `replace_error_value_after_none_request`; one step short,
-  `replace_error_finish_without_demand`; a cancel and then an element,
-  `replace_error_value_after_cancel_without_demand`; a failure and then an element,
-  `replace_error_value_after_failure_without_demand`; the nearest state with demand,
-  `replace_error_value_after_late_request`.
+  `replace_error_value_after_cancel_without_demand` shows an element after a `cancel()` with no
+  demand dropped with `.max(0)` handed back, which it excludes as well; `replace_error_returned_demand`
+  and `replace_error_value_after_late_request` show elements within a demand requested late or
+  renewed from `receive(_:)` delivered; `replace_error_after_completion` shows an element after a
+  failure dropped while the demand was unlimited, which is not zero.
+- Bounding public probes: one step short of each recorded state, the same state with a completion
+  in place of the element, `replace_error_finish_without_demand` (nothing requested, a finish),
+  `replace_error_failure_demand_used_up` (demand used up, a failure), and
+  `replace_error_end_without_demand` (nothing requested, a failure, the element left out); a
+  cancel and then an element, `replace_error_value_after_cancel_without_demand`; the nearest state
+  with demand, `replace_error_value_after_late_request` (nothing requested, then `.max(1)`, then
+  elements with `.max(1)` returned) and `replace_error_after_completion` (an element after a
+  failure with unlimited demand). `replaceEmpty(with:)` in the first recorded state is recorded by
+  `replace_empty_value_without_demand`, which shows the element delivered because that operator
+  asks the upstream for an unlimited demand of its own.
 
 ## Not probed
 
@@ -1413,8 +1388,8 @@ E2. An element without demand, for `replaceError(with:)`.
   before the request; `replace_error_end_without_demand` with two `cancel()` calls before the
   request; and `replace_error_end_without_demand` with `cancel()` and then `request(.none)`.
 - A completion the upstream sends before it handed over a subscription, for `filter`,
-  `compactMap`, `replaceEmpty(with:)`, and `replaceError(with:)` (for the other five it is a case
-  of E1 to be recorded). The implementation of `replaceEmpty(with:)` and `replaceError(with:)`
+  `compactMap`, `replaceEmpty(with:)`, and `replaceError(with:)` (for the other five it ends the
+  process, E1). The implementation of `replaceEmpty(with:)` and `replaceError(with:)`
   ignores it; `filter` and `compactMap` pass it on. Inputs that would settle it: the logging
   publisher with `handsOver: false`, `send(completion: .finished)`, then the subscription handed
   over.
