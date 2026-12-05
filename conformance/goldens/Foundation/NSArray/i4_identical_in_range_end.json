@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/i4_identical_in_range_end",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c331aff0040d1b462d6d4832e6c5e0de1f2d3dde0c220e90fdbef4280d87e3ab"
+}

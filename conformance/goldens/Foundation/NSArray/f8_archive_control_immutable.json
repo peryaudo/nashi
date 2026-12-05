@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSArray/f8_archive_control_immutable",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "array_mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nested_mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dictionary_mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string_mutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e17cd524a1a5fa9983bb87b01bf59dc2fbbd10d2bce8540b38d415902f84803d"
+}
