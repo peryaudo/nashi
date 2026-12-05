@@ -344,7 +344,7 @@ open, and so is the whole behavior of the overloads whose pages have no text.
   `try_filter_inner_playground`.
 - Whether a subscriber of tryFilter receives a subscription before the upstream hands one over, and
   what it requests and delivers once the upstream does: `try_filter_late_subscription`. An element
-  or a completion sent before the subscription is under "Ended the process".
+  sent before the subscription is under "Ended the process".
 - What tryFilter does with a second subscription the upstream hands over: whether it passes it on,
   cancels it, or ignores it: `try_filter_second_subscription`.
 - What the publisher tryFilter returns holds, and that neither the closure runs nor the upstream is
@@ -482,7 +482,7 @@ open, and so is the whole behavior of the overloads whose pages have no text.
   `try_compact_map_inner_playground`.
 - Whether a subscriber of tryCompactMap receives a subscription before the upstream hands one over,
   and what it requests and delivers once the upstream does: `try_compact_map_late_subscription`. An
-  element or a completion sent before the subscription is under "Ended the process".
+  element sent before the subscription is under "Ended the process".
 - What tryCompactMap does with a second subscription the upstream hands over: whether it passes it
   on, cancels it, or ignores it: `try_compact_map_second_subscription`.
 - What the publisher tryCompactMap returns holds, and that neither the closure runs nor the upstream
@@ -550,8 +550,8 @@ open, and so is the whole behavior of the overloads whose pages have no text.
   `remove_duplicates_inner_playground`.
 - Whether a subscriber of removeDuplicates() receives a subscription before the upstream hands one
   over, and what it requests and delivers once the upstream does:
-  `remove_duplicates_late_subscription`. An element or a completion sent before the subscription
-  is under "Ended the process".
+  `remove_duplicates_late_subscription`. An element sent before the subscription is under
+  "Ended the process".
 - What removeDuplicates() does with a second subscription the upstream hands over: whether it passes
   it on, cancels it, or ignores it: `remove_duplicates_second_subscription`.
 - What the publisher removeDuplicates() returns holds, and that neither the comparison runs nor the
@@ -623,8 +623,8 @@ open, and so is the whole behavior of the overloads whose pages have no text.
   `remove_duplicates_by_inner_playground`.
 - Whether a subscriber of removeDuplicates(by:) receives a subscription before the upstream hands
   one over, and what it requests and delivers once the upstream does:
-  `remove_duplicates_by_late_subscription`. An element or a completion sent before the subscription
-  is under "Ended the process".
+  `remove_duplicates_by_late_subscription`. An element sent before the subscription is under
+  "Ended the process".
 - What removeDuplicates(by:) does with a second subscription the upstream hands over: whether it
   passes it on, cancels it, or ignores it: `remove_duplicates_by_second_subscription`.
 - What the publisher removeDuplicates(by:) returns holds, and that neither the closure runs nor the
@@ -701,8 +701,8 @@ open, and so is the whole behavior of the overloads whose pages have no text.
   `try_remove_duplicates_inner_playground`.
 - Whether a subscriber of tryRemoveDuplicates(by:) receives a subscription before the upstream hands
   one over, and what it requests and delivers once the upstream does:
-  `try_remove_duplicates_late_subscription`. An element or a completion sent before the subscription
-  is under "Ended the process".
+  `try_remove_duplicates_late_subscription`. An element sent before the subscription is under
+  "Ended the process".
 - What tryRemoveDuplicates(by:) does with a second subscription the upstream hands over: whether it
   passes it on, cancels it, or ignores it: `try_remove_duplicates_second_subscription`.
 - What the publisher tryRemoveDuplicates(by:) returns holds, and that neither the closure runs nor
@@ -1236,7 +1236,7 @@ build on Linux confirms the declaration: `compile_Publisher_filter`, `compile_Pu
 
 ## Probes and holdout
 
-429 public probes, 58 of them compile probes, and 110 holdout probes (20.4% of the 539). Every
+439 public probes, 58 of them compile probes, and 115 holdout probes (20.8% of the 554). Every
 initializer, property, and overload has a plain case, a boundary, and a use with another API
 (`<Type>_init_values`, `_init_boundary`, `_init_same_as_operator`; `prop_<Type>_<property>`,
 `_boundary`, and `_from_init` or `_subscribed_directly`; `fusion_<first>_<second>_values`,
@@ -1244,22 +1244,22 @@ initializer, property, and overload has a plain case, a boundary, and a use with
 
 Every holdout probe is the sibling of one public probe: the same statements with other elements,
 other demands, the other error, or another replacement element, and its header names that public
-probe. The 109 public probes that have a sibling are the ones marked "and a holdout probe" above,
+probe. The 114 public probes that have a sibling are the ones marked "and a holdout probe" above,
 together with these that record documented statements only:
 `remove_duplicates_compares_with_last_published`,
 `remove_duplicates_by_compares_with_last_published`, `replace_empty_equal_same`,
 `replace_error_fail_publisher`, `replace_error_equal_same`, `prop_ReplaceEmpty_output`,
-`prop_ReplaceError_output`. One holdout probe bounds a case under "Ended the process"; its public
-sibling is `replace_error_value_after_late_request`. No behavior is observed by the holdout alone.
+`prop_ReplaceError_output`. Six holdout probes bound a case under "Ended the process": the
+public sibling of one is `replace_error_value_after_late_request`, and those of the other five are
+`<op>_failure_before_subscription_only` for the five operators of E1. No behavior is observed by the holdout alone.
 
 ## Ended the process
 
 Sources: the first oracle run of this area, as the commit that repaired the rejected probes
-(7c39b061, 2026-11-27) records it, the second run (2026-12-04), which rejected the probes
-written to bound those cases where they reached a call of the same kind, and the third run
-(2026-12-04), which rejected the probes that made the completion of E1 alone. Each call below
-ended the oracle host's process, so the oracle kept no golden of it, and the probe that reached
-it was rewritten to stop short of the call or removed. Nothing here is taken from the host's log
+(7c39b061, 2026-11-27) records it, and the second run (2026-12-04), which rejected the probes
+written to bound those cases where they reached a call of the same kind. Each call below ended the
+oracle host's process, so the oracle kept no golden of it, and the probe that reached it was
+rewritten to stop short of the call or removed. Nothing here is taken from the host's log
 (RULEBOOK R66). The preconditions are written as properties of the operator's state and of the
 call, never as the recorded values, and an implementation stops the process on exactly that
 precondition (RULEBOOK R64).
@@ -1271,8 +1271,9 @@ receives, and can be told not to hand over its subscription when it is subscribe
 over later; the subscriber records every call and requests a demand given to it, or nothing, when
 it receives its subscription.
 
-E1. An element or a completion before the subscription, for `tryFilter`, `tryCompactMap`,
-`removeDuplicates()`, `removeDuplicates(by:)`, and `tryRemoveDuplicates(by:)`.
+E1. An element before the subscription, or a subscription after a completion that came before it,
+for `tryFilter`, `tryCompactMap`, `removeDuplicates()`, `removeDuplicates(by:)`, and
+`tryRemoveDuplicates(by:)`.
 - Recorded calls, for each of the five operators: the operator is subscribed to the logging
   publisher, which does not hand over its subscription; the downstream subscriber, which would
   request `.unlimited` on receiving a subscription, has received none; the publisher then sends to
@@ -1281,29 +1282,35 @@ E1. An element or a completion before the subscription, for `tryFilter`, `tryCom
     run;
   - `.finished`, or a failure of the probe's error enumeration, and then the subscription it had
     held back, in the second run;
-  - `.finished` and then one element, still without a subscription, in the second run;
-  - `.finished`, or a failure of the probe's error enumeration, and nothing after it, in the
-    third run.
-  The third run shows that the completion ends the process by itself, so the second call of each
-  sequence of the second run was never reached. The closures were those of the `_late_subscription`
+  - `.finished` and then one element, still without a subscription, in the second run.
+  A probe whose process ends keeps none of its records, so the two-call sequences of the second
+  run show only that the process ended by the end of the second call: whether the completion
+  ended it, or the operator took the completion and the handover or the element after it ended
+  it, is not recorded (see "Not probed"). The closures were those of the `_late_subscription`
   probes of each operator: a `tryFilter` closure keeping odd numbers and throwing for 4, a
   `tryCompactMap` closure mapping odd numbers to text and throwing for 4, an equality predicate
   (throwing when the second element is 4 for `tryRemoveDuplicates(by:)`), and `==` of `Tag` for
   `removeDuplicates()`.
 - Precondition: the operator, before it has received any subscription from its upstream, receives
-  an element or a completion, finished or failed, from that upstream. Neither documentation nor
-  golden states this; every recorded call meets it at its first call, and no golden contradicts
-  it: the goldens of the five `_late_subscription` probes show that the same operators, given the
-  subscription first, take the element normally, the goldens of `<op>_upstream_failure`,
-  `<op>_after_completion`, and `<op>_releases_on_finish` (below) show them taking a failure or a
-  finish after the subscription, and those of `filter`, `compactMap`, `replaceEmpty(with:)`, and
-  `replaceError(with:)`, which are other types, show that those four do not end the process on an element in the same state (they
-  deliver the element or drop it, as "Answers from the oracle run" says).
+  an element from that upstream (whether or not a completion came before it), or it receives its
+  upstream's subscription after a completion, finished or failed, that came before any
+  subscription. Neither documentation nor golden states this; every recorded call meets it by the
+  end of the recorded sequence, and no golden contradicts it: the goldens of the five
+  `_late_subscription` probes show that the same operators, given the subscription first, take
+  the element normally, the goldens of `<op>_upstream_failure`, `<op>_after_completion`, and
+  `<op>_releases_on_finish` (below) show them taking a failure or a finish after the subscription,
+  and those of `filter`, `compactMap`, `replaceEmpty(with:)`, and `replaceError(with:)`, which are
+  other types, show that those four do not end the process on an element in the same state (they
+  deliver the element or drop it, as "Answers from the oracle run" says). A completion before any
+  subscription, on its own, is not part of the precondition: no recorded call stops there.
 - Bounding public probes, `<op>` being `try_filter`, `try_compact_map`, `remove_duplicates`,
-  `remove_duplicates_by`, and `try_remove_duplicates`: one step short of the element or the
-  completion (the same state, nothing sent, the events recorded, then the subscription handed over
-  and elements sent), `<op>_late_subscription`; the nearest other state (a completion after the
-  subscription), `<op>_upstream_failure`, `<op>_after_completion`, and `<op>_releases_on_finish`.
+  `remove_duplicates_by`, and `try_remove_duplicates`: one step short of the element (the same
+  state, no element and no completion, then the subscription handed over and elements sent),
+  `<op>_late_subscription`; the nearest other state (a completion after the subscription),
+  `<op>_upstream_failure`, `<op>_after_completion`, and `<op>_releases_on_finish`. One step short
+  of the handover after a completion (the completion alone, recorded, and nothing after it),
+  `<op>_finish_before_subscription_only` and `<op>_failure_before_subscription_only`, which have no
+  golden yet.
 
 E2. An element without demand, for `replaceError(with:)`.
 - Recorded calls: `replaceError(with: 40)` over the logging publisher, which hands over its
@@ -1395,8 +1402,8 @@ E2. An element without demand, for `replaceError(with:)`.
   before the request; `replace_error_end_without_demand` with two `cancel()` calls before the
   request; and `replace_error_end_without_demand` with `cancel()` and then `request(.none)`.
 - A completion the upstream sends before it handed over a subscription, for `filter`,
-  `compactMap`, `replaceEmpty(with:)`, and `replaceError(with:)` (for the other five it ends the
-  process, E1). The implementation of `replaceEmpty(with:)` and `replaceError(with:)`
+  `compactMap`, `replaceEmpty(with:)`, and `replaceError(with:)` (for the other five the handover
+  or an element after it ends the process, E1). The implementation of `replaceEmpty(with:)` and `replaceError(with:)`
   ignores it; `filter` and `compactMap` pass it on. Inputs that would settle it: the logging
   publisher with `handsOver: false`, `send(completion: .finished)`, then the subscription handed
   over.
@@ -1405,6 +1412,15 @@ E2. An element without demand, for `replaceError(with:)`.
   implementation stops the process at the element. Inputs that would settle it: the logging
   publisher, a subscriber that requests nothing, a failure, one element, the events recorded, and
   nothing after it.
+- Whether a completion that `tryFilter`, `tryCompactMap`, `removeDuplicates()`,
+  `removeDuplicates(by:)`, or `tryRemoveDuplicates(by:)` receives before any subscription ends the
+  process by itself, or only the handover or the element that follows it does (E1). The
+  implementation passes such a completion on to nobody and goes on, and stops the process at the
+  handover or the element after it. Inputs that would settle it, for each of the five operators and
+  for `.finished` and a failure: the logging publisher with `handsOver: false`, the battery's
+  subscriber attached, `send(completion:)`, the events recorded, and nothing after it; the public
+  probes `<op>_finish_before_subscription_only` and `<op>_failure_before_subscription_only` make
+  these calls and have no golden yet.
 - Whether an element `replaceEmpty(with:)` drops because it arrived before the subscription counts
   as the upstream not being empty. The implementation does not count it, so a later finish still
   delivers the replacement. Inputs that would settle it: the logging publisher with
