@@ -11,8 +11,12 @@ nothing is quoted. "Unspecified" marks what the pages do not say; each such item
 probe that asks the oracle. Probe names are relative to `conformance/probes/Combine/Filtering/`;
 holdout probes are counted but never named here (RULEBOOK R56).
 
-The oracle has run: every probe of the area has a golden. Two kinds of call ended the simulator's
-process and so have no golden; they are under "Ended the process", each with every call of that
+The oracle has run: every probe of the area has a golden except the three public probes of
+`replaceError(with:)` that send an element after a completion with no demand outstanding
+(`replace_error_value_after_held_failure`, `replace_error_value_after_finish_without_demand`,
+`replace_error_value_after_replacement_used_demand`) and the holdout sibling of the first, which
+were written after the run to bound E2 and wait for the oracle. Two kinds of call ended the
+simulator's process and so have no golden; they are under "Ended the process", each with every call of that
 kind the oracle reached, its precondition, and the public probes whose goldens bound it
 (RULEBOOK R64). The answer to each
 Unspecified item above them is stated under "Answers from the oracle run", with the public probe
@@ -809,6 +813,15 @@ open, and so is the whole behavior of the overloads whose pages have no text.
 - Whether replaceError(with:) delivers the replacement and the end at once, holds them until its
   subscriber requests an element, or never delivers them, when the upstream fails before the
   subscriber requested anything: `replace_error_end_without_demand` and a holdout probe.
+- What replaceError(with:) does with an element the upstream sends after a failure it holds because
+  its subscriber has requested nothing, with no request after the element: whether the element
+  alone ends the process, is dropped, or is delivered: `replace_error_value_after_held_failure` and
+  a holdout probe.
+- What replaceError(with:) does with an element the upstream sends after a finish it passed on
+  while its subscriber had requested nothing: `replace_error_value_after_finish_without_demand`.
+- What replaceError(with:) does with an element the upstream sends after a failure whose replacement
+  used up the one element its subscriber requested:
+  `replace_error_value_after_replacement_used_demand`.
 - Whether replaceError(with:) still delivers the replacement when the upstream fails after cancel():
   `replace_error_cancel_then_end` and a holdout probe.
 - Whether replaceError(with:) delivers the replacement at once or holds it until the next request,
@@ -1238,7 +1251,7 @@ build on Linux confirms the declaration: `compile_Publisher_filter`, `compile_Pu
 
 ## Probes and holdout
 
-429 public probes, 58 of them compile probes, and 110 holdout probes (20.4% of the 539). Every
+432 public probes, 58 of them compile probes, and 111 holdout probes (20.4% of the 543). Every
 initializer, property, and overload has a plain case, a boundary, and a use with another API
 (`<Type>_init_values`, `_init_boundary`, `_init_same_as_operator`; `prop_<Type>_<property>`,
 `_boundary`, and `_from_init` or `_subscribed_directly`; `fusion_<first>_<second>_values`,
@@ -1246,13 +1259,15 @@ initializer, property, and overload has a plain case, a boundary, and a use with
 
 Every holdout probe is the sibling of one public probe: the same statements with other elements,
 other demands, the other error, or another replacement element, and its header names that public
-probe. The 109 public probes that have a sibling are the ones marked "and a holdout probe" above,
-together with these that record documented statements only:
+probe. The 111 public probes that have a sibling are the ones marked "and a holdout probe" above,
+and these:
 `remove_duplicates_compares_with_last_published`,
 `remove_duplicates_by_compares_with_last_published`, `replace_empty_equal_same`,
 `replace_error_fail_publisher`, `replace_error_equal_same`, `prop_ReplaceEmpty_output`,
-`prop_ReplaceError_output`. One holdout probe bounds a case under "Ended the process"; its public
-sibling is `replace_error_value_after_late_request`. No behavior is observed by the holdout alone.
+`prop_ReplaceError_output`, and `replace_error_value_after_late_request`. Two holdout probes bound
+a case under "Ended the process"; their public siblings are
+`replace_error_value_after_late_request` and `replace_error_value_after_held_failure`. No behavior
+is observed by the holdout alone.
 
 ## Ended the process
 
@@ -1353,8 +1368,12 @@ E2. An element without demand, for `replaceError(with:)`.
   cancel and then an element, `replace_error_value_after_cancel_without_demand`; the nearest state
   with demand, `replace_error_value_after_late_request` (nothing requested, then `.max(1)`, then
   elements with `.max(1)` returned) and `replace_error_after_completion` (an element after a
-  failure with unlimited demand). `replaceEmpty(with:)` in the first recorded state is recorded by
-  `replace_empty_value_without_demand`, which shows the element delivered because that operator
+  failure with unlimited demand). The element of the fourth recorded state without the request
+  that followed it, `replace_error_value_after_held_failure`; an element after a finish with nothing
+  requested, `replace_error_value_after_finish_without_demand`; and an element after a failure whose
+  replacement used up a demand of `.max(1)`, `replace_error_value_after_replacement_used_demand`.
+  These three were written after the third run and have no golden yet. `replaceEmpty(with:)` in
+  the first recorded state is recorded by `replace_empty_value_without_demand`, which shows the element delivered because that operator
   asks the upstream for an unlimited demand of its own.
 
 ## Not probed
@@ -1414,7 +1433,8 @@ E2. An element without demand, for `replaceError(with:)`.
   demand ends the process by itself, or only the request that follows it does (E2). The
   implementation drops the element and stops the process at the request. Inputs that would settle
   it: the logging publisher, a subscriber that requests nothing, a failure, one element, the events
-  recorded, and nothing after it. A `cancel()` between that element and the request is not recorded
+  recorded, and nothing after it, which `replace_error_value_after_held_failure` now sends; it has
+  no golden yet. A `cancel()` between that element and the request is not recorded
   either; the implementation still stops at the request.
 - An element that `replaceError(with:)` receives after a completion while no demand is outstanding,
   in the states E2 does not record: after a finish passed on with nothing requested, and after a
@@ -1422,7 +1442,8 @@ E2. An element without demand, for `replaceError(with:)`.
   does after a completion with unlimited demand (`replace_error_after_completion`). Inputs that
   would settle it: a subscriber that requests nothing, a finish, one element, the events recorded;
   and a subscriber that requests `.max(1)` and returns `.none`, a failure, one element, the events
-  recorded.
+  recorded. `replace_error_value_after_finish_without_demand` and
+  `replace_error_value_after_replacement_used_demand` now send them; they have no golden yet.
 - Whether an element `replaceEmpty(with:)` drops because it arrived before the subscription counts
   as the upstream not being empty. The implementation does not count it, so a later finish still
   delivers the replacement. Inputs that would settle it: the logging publisher with
