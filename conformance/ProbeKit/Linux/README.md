@@ -448,7 +448,8 @@ this holds:
 - the result of every probe this run is to run is still where the earlier run wrote it.
 
 It says so on standard error, naming the record, `.build/conform/conformance/holdout/session.json`
-(`{"format": 1, "session", "key", "prefix", "modules", "left_out"}`). Every run that builds
+(`{"format": 2, "session", "key", "prefix", "modules", "left_out"}`; a record of format 1 was made
+by a host whose hash seed nothing pinned and is never taken). Every run that builds
 removes the record first and writes it again only when it has written its results, so a run that
 stopped leaves none; a run outside any session removes it and writes none. A record that cannot
 be read is ignored and said so. `tools/conform --selftest` runs its tests outside the caller's
@@ -511,7 +512,8 @@ No oracle judges the runner, so every run first gives the real host a plan of an
 which it must refuse with status 64 and without output, and then runs the seven probes of
 `SelfProbes/` in it and requires of each exactly the outcome it was written for: `ok` (its three records, an
 integer array, a floating-point number, a string), `environment` (the locale and time zone the
-host journaled), `modules` (it imports the framework modules a probe may import, each a target of `Package.swift`
+host journaled, and `SWIFT_DETERMINISTIC_HASHING` as the host sees it: `1`, or unset in the runs
+of `tools/conform --retract-chance-passes` that must have a random seed), `modules` (it imports the framework modules a probe may import, each a target of `Package.swift`
 and a dependency of `ProbeStage`, and records their names: `Combine`), `run_loop` (a block put on the main queue and one put on the run loop both run
 while the probe drives the run loop, on the main thread), `trap` (status `trap`, naming its API),
 `crash` (status `crash`, with its message and with the line it printed on standard output
@@ -545,7 +547,9 @@ a class twice, or with a value that is not of its form.
 ## Environment
 
 The host is launched with `TZ` set to the pinned time zone, `LANG` and `LC_ALL` set to `C`, every
-other `LC_` variable and `LANGUAGE` removed, `SWIFT_BACKTRACE=enable=no`, an empty directory as
+other `LC_` variable and `LANGUAGE` removed, `SWIFT_BACKTRACE=enable=no`,
+`SWIFT_DETERMINISTIC_HASHING=1` whatever the caller set (Swift's hash seed is otherwise random in
+every process, and the toolchain's Foundation answers some lookups by it; ADR-0056), an empty directory as
 its working directory, no standard input, a core limit of one byte (the kernel then hands a
 crash to no core handler, and a probe that crashes ends the host at once), in a session of its
 own, which is killed when the host has ended, and through `harness/limited` (PROMPT.md §4.5). It

@@ -752,6 +752,115 @@ class BaselineGateTest(unittest.TestCase):
                          [("U/a", "Foundation/IndexSet", True, "merged"), ("U/b", "Foundation/Data", False, "merged")])
 
 
+class RetractionTest(unittest.TestCase):
+    """--retract-chance-passes <n> (ADR-0056 (b)). The repository's tools/conform is a stand-in that
+    appends its arguments to $CONFORM_LOG; asked to retract, it exits with the status in the file
+    RETRACT_STATUS of the tree it runs in when there is one, and otherwise drops the line "M/A/chance"
+    from conformance/PASSING.txt and writes STATUS.json, as the comparator does. `make check` fails
+    while the tree's list still holds that line, as the ratchet does for a listed probe that fails."""
+
+    CONFORM = ("#!/bin/sh\necho \"$*\" >> \"$CONFORM_LOG\"\n"
+               "case \" $* \" in *\" --retract-chance-passes \"*)\n"
+               "  if [ -e RETRACT_STATUS ]; then echo refused; exit \"$(cat RETRACT_STATUS)\"; fi\n"
+               "  if [ -e RETRACT_STRAY ]; then echo x > stray.txt; fi\n"
+               "  grep -v '^M/A/chance$' conformance/PASSING.txt > conformance/PASSING.new; mv conformance/PASSING.new conformance/PASSING.txt\n"
+               "  echo '{\"modules\": {}}' > conformance/STATUS.json ;;\n"
+               "esac\n")
+    MAKEFILE = "check:\n\t@echo ran >> \"$$CHECK_LOG\"\n\t@test ! -e FAIL_CHECK\n\t@! grep -q '^M/A/chance$$' conformance/PASSING.txt\n"
+
+    git, write, commit, request = MergeRequestTest.git, MergeRequestTest.write, MergeRequestTest.commit, MergeRequestTest.request
+    main_sha, on_main, checks_run = MergeRequestTest.main_sha, MergeRequestTest.on_main, MergeRequestTest.checks_run
+    assertMerged, assertSendback, assertLost = MergeRequestTest.assertMerged, MergeRequestTest.assertSendback, MergeRequestTest.assertLost
+    gates_run = BaselineGateTest.gates_run
+
+    def setUp(self):
+        MergeRequestTest.setUp(self)
+        self.conform_log = os.path.join(os.path.dirname(self.root), "conform.log")
+        self.env["CONFORM_LOG"] = self.conform_log
+        self.write(self.root, "tools/conform", self.CONFORM)
+        os.chmod(os.path.join(self.root, "tools/conform"), 0o755)
+        self.write(self.root, "Makefile", self.MAKEFILE)
+        self.write(self.root, "PROGRESS.md", "Current milestone: M4\nCompleted milestones: M0\n")
+        self.write(self.root, "conformance/PASSING.txt", "M/A/chance\nM/A/steady\n")
+        self.write(self.root, "conformance/STATUS.json", "{}\n")
+        self.git(self.root, "add", "--", "tools/conform", "Makefile", "PROGRESS.md", "conformance")
+        self.git(self.root, "commit", "-q", "-m", "comparator stand-in")
+        self.git(self.shard, "merge", "-q", "--ff-only", "main")
+
+    def test_without_the_flag_nothing_is_retracted_and_the_listed_chance_pass_sends_the_unit_back(self):
+        self.commit("U/a", {"a.txt": "unit\n"})
+        before = self.main_sha()
+        result = self.request("U/a")
+        self.assertSendback(result, before)
+        self.assertEqual(self.gates_run(), [])
+        self.assertNotIn("retracted", result)
+
+    def test_the_flag_runs_the_comparator_before_make_check_and_commits_what_it_wrote(self):
+        self.commit("U/a", {"a.txt": "unit\n"})
+        result = self.request("U/a", extra=["--retract-chance-passes", "56"])
+        self.assertMerged(result)
+        self.assertEqual(self.gates_run(), ["--retract-chance-passes --holdout --adr 56"])
+        self.assertIs(result["retracted"], True)
+        self.assertEqual(result["retract_adr"], 56)
+        self.assertEqual(self.on_main("conformance/PASSING.txt"), "M/A/steady\n")
+        self.assertEqual(self.on_main("a.txt"), "unit\n")
+        message = self.git(self.root, "log", "-1", "--format=%B", "main")
+        self.assertTrue(message.startswith("[M4][conformance] Retract chance passes under ADR-0056\n\n"), message)
+        self.assertIn("U/a", message)
+        self.assertNotIn("Item:", message)
+        files = self.git(self.root, "show", "--name-only", "--format=", "main").split()
+        self.assertEqual(sorted(files), ["conformance/PASSING.txt", "conformance/STATUS.json"])
+
+    def test_a_retraction_that_writes_nothing_makes_no_commit(self):
+        self.write(self.root, "conformance/PASSING.txt", "M/A/steady\n")
+        self.write(self.root, "conformance/STATUS.json", '{"modules": {}}\n')
+        self.git(self.root, "commit", "-q", "-a", "-m", "nothing to retract")
+        self.git(self.shard, "merge", "-q", "--ff-only", "main")
+        self.commit("U/a", {"a.txt": "unit\n"})
+        result = self.request("U/a", extra=["--retract-chance-passes", "56"])
+        self.assertMerged(result)
+        self.assertIs(result["retracted"], False)
+        self.assertEqual(self.git(self.root, "log", "-1", "--format=%s", "main").strip(), "[M1][x] change %d (item: U/a)" % self.clock)
+
+    def test_a_refusal_sends_the_unit_back_before_make_check(self):
+        self.commit("U/a", {"RETRACT_STATUS": "1\n"})
+        before = self.main_sha()
+        result = self.request("U/a", extra=["--retract-chance-passes", "56"])
+        self.assertSendback(result, before)
+        self.assertIn("--retract-chance-passes --holdout --adr 56 refused", result["reason"])
+        self.assertIn("refused", result["detail"])
+        self.assertEqual(self.checks_run(), 0)
+        self.assertEqual(self.on_main("conformance/PASSING.txt"), "M/A/chance\nM/A/steady\n")
+
+    def test_any_other_status_is_lost(self):
+        for status in (2, 3, 137):
+            with self.subTest(status=status):
+                self.setUp()
+                self.commit("U/a", {"RETRACT_STATUS": "%d\n" % status})
+                before = self.main_sha()
+                result = self.request("U/a", extra=["--retract-chance-passes", "56"])
+                self.assertLost(result, before)
+                self.assertIn("exited with status %d" % status, result["reason"])
+                self.assertEqual(self.checks_run(), 0)
+
+    def test_a_comparator_that_writes_anything_else_is_lost(self):
+        self.commit("U/a", {"RETRACT_STRAY": "1\n"})
+        before = self.main_sha()
+        result = self.request("U/a", extra=["--retract-chance-passes", "56"])
+        self.assertLost(result, before)
+        self.assertIn("changed files other than", result["reason"])
+        self.assertEqual(result["detail"], "stray.txt")
+        self.assertEqual(self.checks_run(), 0)
+
+    def test_a_number_that_names_no_decision_is_a_usage_error(self):
+        self.commit("U/a", {"a.txt": "unit\n"})
+        for value in ("0", "10000", "x"):
+            with self.subTest(value=value):
+                proc = self.request("U/a", json_output=False, extra=["--retract-chance-passes", value])
+                self.assertEqual(proc.returncode, 2, proc.stderr)
+        self.assertEqual((self.checks_run(), self.gates_run()), (0, []))
+
+
 def load_tests(loader, tests, pattern):
     # The Makefile names this file; the tests of the commit-msg hook, which keeps the messages this
     # queue cannot read from being committed, run with it.
