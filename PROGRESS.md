@@ -2,8 +2,8 @@
 
 Current milestone: M3 (Combine)
 Completed milestones: M0, M1, M2
-Last preflight: 2026-12-04
-Last updated: 2026-12-04 (cycle 56, closed)
+Last preflight: 2026-12-05
+Last updated: 2026-12-05 (cycle 58, closed)
 
 ## In progress
 
@@ -25,27 +25,38 @@ Last updated: 2026-12-04 (cycle 56, closed)
   Cycle 56: 0 sendbacks; 15 must-fix findings in 3 reviewed runs (5.0 a run, over double
   the base: noted for the human; 12 of them NSCoding's baseline review, mostly missing
   probes); 2 merged units in 3 runs of their own (1.5), 3 reviewed runs (1.5 per merged unit).
+  Cycle 57 (record written in cycle 58; the loop ended it at 12 hours): 3 sendbacks (two at
+  the flaky ratchet of ADR-0056, `M4/planner-role` under the same full check); 10 must-fix
+  findings in 4 reviewed runs (2.5 a run); 1 merged unit (`Foundation/NSDictionary`
+  baseline) in 1 run of its own, 4 reviewed runs (4.0 per merged unit).
+  Cycle 58: 2 sendbacks (both `M4/probe-host-fixed-hash-seed`: the workflow's request
+  lacked `--retract-chance-passes 56`, then `readme-check` after the retraction); 1 must-fix
+  finding in 2 reviewed runs (0.5 a run); 1 merged unit in 2 workflow runs and 1 direct
+  request (3 runs), 2 reviewed runs (2.0 per merged unit).
 - `conformance/TARGET_AREAS.txt` lists `Foundation/RunLoop`, `NSNumber`, `NSError` and
-  `NSString`; `Foundation/Threading` and `Foundation/NSCoding` are merged baseline areas.
-  Threading's implementing line waits (ADR-0054, adjudicated): its probes need a working
-  `NSMutableDictionary` and `NotificationCenter.default` on the target. Order of `## M4`:
-  `Foundation/NSDictionary` baseline, its implementing line, the critical task
-  `M4/target-carries-notification-sources` (restores NotificationCenter's sources from
-  shard-0 `4b004efc` and `93021837`, unlisted), then Threading, NSCoding (implementing),
-  NotificationCenter. The carrier task and every Foundation area touch
-  `api-docs/Foundation.json`: never beside one another. An implementing unit adds its own line; its merge is judged by the queue's
-  full `make check`, about 50 minutes. Such a line is launched with `critical: true` when
-  it reaches `Sources/Foundation/Bridge/`.
+  `NSString`; `Foundation/Threading`, `NSCoding` and `NSDictionary` are merged baseline areas.
+  The order of the Foundation lines is ADR-0055 (d) (carriers, then listing units), to be
+  reviewed by the planner once `M4/planner-role` merges (item 35 (e)). The carrier tasks and
+  every Foundation area touch `api-docs/Foundation.json`: never beside one another. An
+  implementing unit adds its own line; its merge is judged by the queue's full `make check`,
+  about 75 minutes. Such a line is launched with `critical: true` when it reaches
+  `Sources/Foundation/Bridge/`.
 - Before an implementing line of Foundation is launched, read which types of other areas
   its public probes name (ADR-0050 (e)); for NSString a search of the probes for type
   names against the declarations under `Sources/Foundation/` was enough.
 - R68 (cycle 54) has the reviewer send a domain the probes only sample back to the probe
   author: NSString took two returns and 7.5 hours in one run, and merged. Leave a cycle
   room for that: one implementing line and two short runs.
-- The full check is every fourth cycle (item 32). It ran in cycle 54: failed on `fade75f4`
-  for the supervisor's own edit of `harness/CYCLE.md` (ADR-0051), passed on `f5790554`.
-  The next is due in cycle 58 (none ran in cycles 55 and 56). After an edit of `harness/CYCLE.md` run
-  `python3 harness/tests/test_workflow_merge.py` before the commit.
+- The full check is every fourth cycle (item 32). Cycle 58's run failed on `e6abab91` at
+  the seed-dependent ratchet (a flake, `missed: false`); the queue's full `make check` then
+  passed on `05b5f9f9` with the pin merged (`harness/state/full-check-pass`). The next is due
+  in cycle 62, and in cycle 59 because a judge changed (`tools/conform`, `harness/merge-request`).
+  After an edit of `harness/CYCLE.md` run `python3 harness/tests/test_workflow_merge.py` before the commit.
+- ADR-0056 holds: the probe host runs with `SWIFT_DETERMINISTIC_HASHING=1` (main `05b5f9f9`);
+  one holdout line of `Foundation/NSDictionary` was retracted. `harness/merge-request
+  --retract-chance-passes <adr>` exists, but no workflow passes it: cycle 58 ran burndown from a
+  scratch copy that added it for that one unit. `M4/seed-sensitivity-sweep` is open (non-gating).
+- ADR-0055 carried, unlisted areas: 0 (no carrier has merged yet).
 - M4 runs beside M3 and first (item 30): the supervisor takes the lines of `## M4` top to
   bottom itself; `tools/next-work --record <id> ok|fail` works for a line of `## M4`.
   Run it in the root worktree, never in the shard. `Foundation/NotificationCenter` (one
@@ -95,17 +106,17 @@ Last updated: 2026-12-04 (cycle 56, closed)
 
 ## Next three things
 
-1. `Foundation/NSDictionary` baseline (`area-loop`, `baseline: true`), then its implementing
-   line after the check of ADR-0050 (e); or first `Foundation/NSCoding` (implementing) if
-   that check finds its public probes name nothing the target lacks.
-2. `M4/target-carries-notification-sources` (critical `task-loop`, ADR-0054) in a cycle
-   with no Foundation area in flight; then `Foundation/Threading`, then
-   `Foundation/NotificationCenter` (restore the rest of its commits from shard-0 by
-   reverting the reverts, newest first, each with the unit's trailer). Between Foundation
-   lines: `Foundation/NSNumberUnsignedReading`, `Foundation/NSStringUnrecordedPoints`.
-3. One slot in three (items 22 (f) and 30): the R64 regenerations,
-   `M2/quarantine-holdout-path`. A run cut off by a usage limit or an agent without an
-   answer is `lost`: resume with `resumeFromRunId`.
+1. `M4/spec-author-on-fable` (critical `task-loop`, item 36 (b)), first of the open tasks;
+   then `M4/planner-role` (sendback; its sendback in cycle 57 was the flaky ratchet, not its
+   code): restore it in shard-0 by reverting `35dc7944` and `c8b05abb` one by one with its
+   trailer, merging the usage-log table with spec-author's change, then `harness/merge-request
+   --json --item M4/planner-role --reviewers 1` in the shard. After it merges, launch the
+   planner once on the open lines of `## M4` (item 35 (e)).
+2. `M4/target-carries-notification-sources` (sendback at the flaky ratchet only, cycle 57):
+   restore its commits from shard-0 the same way and resubmit; then the ADR-0055 order
+   (`M4/target-carries-nsdictionary-sources`, Threading, ...), as the planner reviews it.
+3. `Combine/Filtering` (sendback at the flaky ratchet in cycle 57): restore and resubmit
+   in a slot of one in three (items 22 (f), 30).
 
 ## How to resume
 
@@ -116,19 +127,28 @@ kill the `nashi-supervisor` window.
 
 ## Tokens per role
 
-Tokens per role, cycle 56, record not final (input / cache creation / cache read / output):
-- supervisor, claude-opus-5-5: 134 / 499.7k / 8.82M / 29.4k
-- nashi-adjudicator, claude-fable-5-2: 18 / 63.3k / 394.6k / 10.6k
-- nashi-fixer, claude-opus-5-5: 86 / 104.6k / 4.19M / 16.9k
-- nashi-fixer-critical, claude-opus-5-5: 104 / 157.9k / 6.25M / 50.4k
-- nashi-helper, claude-opus-5-5: 264 / 791.2k / 4.61M / 51.1k
-- nashi-helper-critical, claude-opus-5-5: 20 / 82.5k / 277.0k / 2.8k
-- nashi-implementer-critical, claude-opus-5-5: 90 / 143.5k / 4.90M / 36.8k
-- nashi-probe-author, claude-opus-5-5: 352 / 730.3k / 24.68M / 245.7k
-- nashi-reviewer, claude-fable-5-2: 150 / 562.5k / 9.31M / 78.5k
-- nashi-spec-author, claude-opus-5-5: 152 / 282.7k / 10.70M / 85.3k
+Tokens per role, cycle 58, record not final (input / cache creation / cache read / output):
+- supervisor, claude-opus-5-5: 216 / 695.3k / 11.66M / 27.3k
+- nashi-fixer-critical, claude-opus-5-5: 152 / 141.7k / 4.60M / 18.8k
+- nashi-helper-critical, claude-opus-5-5: 258 / 324.2k / 5.34M / 35.1k
+- nashi-implementer-critical, claude-opus-5-5: 216 / 226.1k / 10.43M / 45.6k
+- nashi-reviewer, claude-fable-5-2: 74 / 238.6k / 3.12M / 41.8k
 
 ## Recently completed
+- 2026-12-05 (cycle 58, about 10.5 hours, no stop at a usage limit): product units merged: 0;
+  other units merged: 1; sendbacks: 2. Two workflow runs, one direct merge request, the full
+  check. Recorded cycle 57's end (killed at 12 hours: `M4/planner-role` sent back, reverted).
+  Full check failed at the seed-dependent ratchet (ADR-0056). `M4/probe-host-fixed-hash-seed`
+  (`burndown`, critical): the first run's request lacked the retraction flag and was sent back;
+  restored (`803d7378`) and requested with `--retract-chance-passes 56`, sent back at
+  `readme-check` (the retraction left README's status block behind); a second run (scratch copy
+  of burndown that passes the flag) fixed `harness/merge-request` and condition 2 of the
+  retraction and merged, main `05b5f9f9`, under the full `make check`; 10 and 7 findings, 0 and
+  1 must-fix (fixed).
+- 2026-12-04 (cycle 57, killed at 12 hours; recorded in cycles 57 and 58): `Foundation/NSDictionary`
+  baseline merged (main `f20d9cc9`, 254 public probes fail against the toolchain's Foundation);
+  `M4/target-carries-notification-sources`, `Combine/Filtering` and `M4/planner-role` sent back
+  by the flaky ratchet; ADR-0055 and ADR-0056 (adjudicated); items 35 and 36 queued.
 - 2026-12-04 (cycle 56, about 6 hours, no stop at a usage limit, the first cycle with the
   supervisor on Opus 5.5): product units merged: 1; other units merged: 1; sendbacks: 0.
   Three workflow runs and one adjudication; no full check due. `Foundation/NSCoding`
@@ -169,23 +189,3 @@ Tokens per role, cycle 56, record not final (input / cache creation / cache read
   changed, because the hook lets only those roles edit `.claude/` and `harness/`. The
   full check failed once for the supervisor's edit of `harness/CYCLE.md` and passed
   after its correction (ADR-0051).
-- 2026-12-03 (cycle 53, no stop at a usage limit, about 6.5 hours): product units
-  merged: 0; other units merged: 2. Five workflow runs, no full check due.
-  `Foundation/NSError` (`area-loop`, critical) twice from restored commits, sent back
-  twice by the gate: holdout probes read Mach codes no public probe reads (public 236
-  of 237 then 282 of 283, holdout 59 of 60 then 70 of 72; 7 and 5 findings, 2 must-fix
-  each, none the fixer could fix; ADR-0048, ADR-0049). `Foundation/NotificationCenter`
-  (`area-loop`, critical): sent back by the queue's `make check` at the ratchet, its
-  probes name types of three other areas (11 findings, 2 must-fix, 1 fixed; ADR-0050).
-  `M4/oracle-stage-commits-quarantine` (`task-loop`, critical): merged, main `f90c11c9`,
-  6 findings, 2 must-fix fixed. `M4/area-loop-probe-findings-return` (`task-loop`,
-  critical, blocks NSError): merged, main `bc3ec783`, 10 findings, 4 must-fix fixed.
-- 2026-12-02 (cycle 52, no stop at a usage limit, about 7.5 hours): product units
-  merged: 1; other units merged: 0 (item 33 (e)). Two workflow runs, the first resumed
-  twice. `Foundation/NSError` (`area-loop`, critical): lost at the implementer and at
-  the fixer to an API error (output blocked by content filtering), resumed, then sent
-  back by the queue's `make check` at the ratchet and reverted: public 226 of 227 pass
-  on the target (1 quarantined), holdout 54 of 57; 10 findings, 4 must-fix, 3 fixed, 1
-  in a probe left to the probe author (ADR-0047). `M4/target-declares-nsmutablearray`
-  (`task-loop`, critical, blocks NSError and NotificationCenter): merged, main
-  `f60d0ae6`, 6 findings, none must-fix.
