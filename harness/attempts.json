@@ -511,6 +511,10 @@
   "fails": 0,
   "moved": 0
  },
+ "M4/planner-role": {
+  "fails": 1,
+  "moved": 0
+ },
  "M4/probe-stage-on-target": {
   "fails": 0,
   "moved": 0
