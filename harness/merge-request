@@ -20,10 +20,12 @@ Only then is main fast-forwarded. Requests are serialized by a lock; a rejection
 With --retract-chance-passes <n> (ADR-0056 (b)), and only then, the queue runs `tools/conform
 --retract-chance-passes --holdout --adr <n>` in its worktree after the unit is replayed and before
 `make check`. The comparator alone decides which listed probes passed by chance and writes the lists
-of passing probes and STATUS.json; the queue commits what it wrote on top of the unit, in a commit
-that names the decision and no unit, and the judges then run on that tree. Exit code 1 (a condition
-does not hold) is a sendback; any other but 0 is lost. The result says in "retracted" whether such a
-commit was made.
+of passing probes and STATUS.json; the queue has tools/readme-status bring the status block of
+README.md up to date with them and commits those files on top of the unit, in a commit that names
+the decision and no unit, and the judges then run on that tree. Exit code 1 (a condition does not
+hold) is a sendback; any other but 0 is lost, and so is a run that changes any other file (one the
+worktree held before the run is not counted). The result says in "retracted" whether such a commit
+was made.
 
 conformance/TARGET_AREAS.txt lists the areas whose probes are built and judged on the Nashi target
 (PROMPT_AMENDMENTS.md item 31; the head of that file states its format). The queue compares the
@@ -357,22 +359,41 @@ def record(mq, item, area, modules=(), env=None):
     return True, None
 
 
+def worktree_changes(mq):
+    """{path: (git's status of it, its bytes)} of every path in which the worktree differs from HEAD,
+    untracked files that are not ignored included; the bytes are None for what is no regular file."""
+    entries = git(mq, "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all").stdout.split("\0")
+    changes = {}
+    for entry in entries:
+        if not entry:
+            continue
+        full = os.path.join(mq, entry[3:])
+        data = None
+        if os.path.isfile(full) and not os.path.islink(full):
+            with open(full, "rb") as f:
+                data = f.read()
+        changes[entry[3:]] = (entry[:2], data)
+    return changes
+
+
 def retract_message(milestone, item, adr):
     body = ("The lists of passing probes and STATUS.json as tools/conform --retract-chance-passes --holdout --adr %d wrote them "
-            "on main plus the unit %s: listed probes that the comparator showed to have passed by chance, under ADR-%04d. "
-            "Committed by harness/merge-request before the unit's make check." % (adr, item, adr))
+            "on main plus the unit %s: listed probes that the comparator showed to have passed by chance, under ADR-%04d; and "
+            "the status block of README.md that tools/readme-status made from them. Committed by harness/merge-request before "
+            "the unit's make check." % (adr, item, adr))
     return "[%s][conformance] Retract chance passes under ADR-%04d\n\n%s\n" % (
         milestone, adr, textwrap.fill(body, width=72, break_long_words=False, break_on_hyphens=False))
 
 
 def retract_chance_passes(mq, item, adr):
-    """Has the comparator retract chance passes in the queue's worktree and commits what it wrote.
-    Returns (whether a commit was made, None), or (False, the sendback or lost result)."""
+    """Has the comparator retract chance passes in the queue's worktree, has tools/readme-status bring
+    the status block of README.md up to date with what it wrote, and commits those files. Returns (whether a commit was made, None), or (False, the sendback or lost result)."""
     conform = os.path.join(mq, "tools", "conform")
     asked = "tools/conform --retract-chance-passes --holdout --adr %d" % adr
     if not os.access(conform, os.X_OK):
         return False, lost("tools/conform does not exist, so %s cannot be run" % asked)
     env = {key: value for key, value in os.environ.items() if key != "NASHI_CONFORM_SESSION"}
+    left = worktree_changes(mq)
     run = subprocess.run([conform, "--retract-chance-passes", "--holdout", "--adr", str(adr)], cwd=mq, text=True, capture_output=True, env=env)
     if run.returncode == 1:
         return False, sendback("%s refused: a listed probe that does not pass under the pinned hash seed is no chance pass" % asked,
@@ -381,13 +402,19 @@ def retract_chance_passes(mq, item, adr):
         return False, lost("%s gave no verdict: it exited with status %d" % (asked, run.returncode), (run.stdout + run.stderr)[-4000:])
     changed = git(mq, "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all", "--", *RECORD_FILES).stdout
     changed = [entry[3:] for entry in changed.split("\0") if entry]
-    others = [entry[3:] for entry in git(mq, "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all").stdout.split("\0")
-              if entry and entry[3:] not in changed]
+    # What the worktree held before the run (an untracked file a judge left there) is not the comparator's.
+    others = sorted(path for path, state in worktree_changes(mq).items() if path not in changed and left.get(path) != state)
     if others:
         return False, lost("%s changed files other than the lists of passing probes and STATUS.json" % asked,
                            "\n".join(printable(path) for path in others))
     if not changed:
         return False, None
+    status = subprocess.run([os.path.join(mq, "tools", "readme-status")], cwd=mq, text=True, capture_output=True)
+    if status.returncode != 0:
+        return False, lost("%s retracted, but tools/readme-status could not bring README.md up to date with the lists "
+                           "(exit status %d)" % (asked, status.returncode), (status.stdout + status.stderr)[-4000:])
+    changed = git(mq, "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all", "--", *RECORD_FILES, README).stdout
+    changed = [entry[3:] for entry in changed.split("\0") if entry]
     with open(os.path.join(mq, "PROGRESS.md"), encoding="utf-8") as f:
         milestone = MILESTONE.search(f.read())
     if not milestone:

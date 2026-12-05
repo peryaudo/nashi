@@ -235,6 +235,21 @@ class Retraction(unittest.TestCase):
         self.assertNothingWritten(status, before)
         self.assertIn("N/C/fine is listed and its source is gone", "\n".join(self.lines))
 
+    def test_a_holdout_probe_that_left_its_list_during_the_runs_keeps_the_public_list_unwritten(self):
+        self.chance("M/A/chance")
+        self.chance(HELD)
+        behave = self.script[HELD]
+
+        def leaves_its_list(pinned, number):
+            if not pinned:
+                self.tree.listing(HOLDOUT, [])
+            return behave(pinned, number)
+        self.script[HELD] = leaves_its_list
+        with self.assertRaises(judge.ConformError):
+            self.retract()
+        self.assertEqual(self.tree.listed(PUBLIC), ["M/A/chance", "M/A/steady", "N/C/fine", "T/B/target"])
+        self.assertFalse(os.path.exists(self.tree.path("conformance", "STATUS.json")))
+
     def test_a_decision_that_is_not_recorded_is_refused(self):
         for number in (55, 0, 10000, "56", True):
             with self.subTest(number=number), self.assertRaises(judge.ConformError):
