@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/t12_paths_with_digit_string",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["a.txt", "b.txt"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "064c0fa9197e7a6b4a7399bc1a891f85953f3dc37a24f8955736bc52e4519b76"
+}

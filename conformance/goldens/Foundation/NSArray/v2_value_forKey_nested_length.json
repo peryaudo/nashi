@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/NSArray/v2_value_forKey_nested_length",
+  "records": [
+    {
+      "key": "is_array",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "elements_are_arrays",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [
+        [1],
+        [1, 2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "caede2a275be0ee13f50e9971cd16a00510a3db862608f8ecacf6f0c17194ca6"
+}
