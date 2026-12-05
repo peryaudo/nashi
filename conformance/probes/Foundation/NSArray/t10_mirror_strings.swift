@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// T10: customMirror of strings: children, display style, labels, values, subject type.
+// T10: customMirror of strings: children, display style, labels, values, subject type (whether it is NSArray, the receiver's dynamic type, or NSMutableArray).
 import Foundation
 import ProbeKit
 
@@ -30,4 +30,6 @@ func probe_Foundation_NSArray_t10_mirror_strings(_ r: Recorder) {
     r.record("labels", m.children.map { $0.label ?? "nil" })
     r.record("values", m.children.map { $0.value as? String } == (["a", "b", "c"] as [String]).map { Optional($0) })
     r.record("subject_is_nsarray", m.subjectType == NSArray.self)
+    r.record("subject_is_dynamic_type", m.subjectType == type(of: a))
+    r.record("subject_is_nsmutablearray", m.subjectType == NSMutableArray.self)
 }
