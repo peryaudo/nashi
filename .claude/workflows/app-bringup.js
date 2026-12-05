@@ -5,10 +5,11 @@ export const meta = {
   phases: [{ title: 'Build' }, { title: 'Areas' }],
 }
 
+const FABLE = 'claude-fable-5-2'
 const OPUS = 'claude-opus-5-5'
 const ROLES = {
   helper: { model: OPUS, agentType: 'nashi-helper' },
-  spec: { model: OPUS, agentType: 'nashi-spec-author' },
+  spec: { model: FABLE, agentType: 'nashi-spec-author' },
 }
 const TALLY = {
   type: 'object',
