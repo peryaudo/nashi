@@ -42,9 +42,10 @@ extension Publisher {
 /// and returned from `receive(_:)`, less what it was given, the replacement included. When the
 /// upstream fails, it publishes `output` and finishes at once if that demand is above zero, and
 /// otherwise at every later request, which a `cancel()` in between does not prevent; a request
-/// made while that delivery is under way delivers nothing more. An element that arrives after the
-/// subscription was passed on and before any `cancel()`, while that demand is zero, stops the
-/// process, as the simulator does. `lock` guards `status`, `demand`, and `cancelled`.
+/// made while that delivery is under way delivers nothing more. An element that arrives while
+/// subscribed, before any completion or `cancel()`, with that demand at zero stops the process
+/// (E2 of the spec memo), and so does the first request after an element that arrived while a
+/// failure was held and not yet replaced. `lock` guards every stored variable.
 final class ReplaceErrorSubscription<Input, Failure, Downstream>: Subscriber, Subscription, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
 where Failure: Error, Downstream: Subscriber, Downstream.Input == Input, Downstream.Failure == Never {
     private enum Status {
@@ -66,6 +67,8 @@ where Failure: Error, Downstream: Subscriber, Downstream.Input == Input, Downstr
     private var status = Status.awaitingSubscription
     private var demand = Subscribers.Demand.none
     private var cancelled = false
+    private var replaced = false
+    private var elementWhileHeld = false
 
     init(downstream: Downstream, output: Input) {
         self.downstream = downstream
@@ -87,12 +90,18 @@ where Failure: Error, Downstream: Subscriber, Downstream.Input == Input, Downstr
 
     func receive(_ input: Input) -> Subscribers.Demand {
         let passes = lock.withLock { () -> Bool in
-            if case .awaitingSubscription = status { return false }
             guard !cancelled else { return false }
-            precondition(demand > 0, "ReplaceError received a value without demand")
-            guard case .subscribed = status else { return false }
-            demand -= 1
-            return true
+            switch status {
+            case .subscribed:
+                precondition(demand > 0, "ReplaceError: upstream element without demand (E2)")
+                demand -= 1
+                return true
+            case .failedWithoutDemand:
+                if !replaced { elementWhileHeld = true }
+                return false
+            case .awaitingSubscription, .replacing, .terminal:
+                return false
+            }
         }
         guard passes else { return .none }
         let more = downstream.receive(input)
@@ -131,7 +140,9 @@ where Failure: Error, Downstream: Subscriber, Downstream.Input == Input, Downstr
             case .awaitingSubscription:
                 return current
             case .failedWithoutDemand:
+                precondition(!elementWhileHeld, "ReplaceError: request after an upstream element while a failure was held (E2)")
                 status = .replacing
+                replaced = true
             case .subscribed, .replacing, .terminal:
                 break
             }
