@@ -30,4 +30,11 @@ func probe_Foundation_NSArray_t10_mirror_strings_other(_ r: Recorder) {
     r.record("labels", m.children.map { $0.label ?? "nil" })
     r.record("values", m.children.map { $0.value as? String } == ["p", "q"].map { Optional($0) })
     r.record("subject_is_nsarray", m.subjectType == NSArray.self)
+    r.record("subject_is_dynamic_type", m.subjectType == type(of: a))
+    r.record("subject_is_nsmutablearray", m.subjectType == NSMutableArray.self)
+    r.record("subject_is_array_of_anyobject", m.subjectType == [AnyObject].self)
+    r.record("subject_is_array_of_any", m.subjectType == [Any].self)
+    r.record("subject_is_nsobject", m.subjectType == NSObject.self)
+    r.record("subject_is_class", m.subjectType is AnyObject.Type)
+    r.record("subject_is_collection", m.subjectType is any Collection.Type)
 }
