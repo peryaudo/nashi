@@ -1297,9 +1297,8 @@ E1. An element or a completion before the subscription, for `tryFilter`, `tryCom
   subscription first, take the element normally, the goldens of `<op>_upstream_failure`,
   `<op>_after_completion`, and `<op>_releases_on_finish` (below) show them taking a failure or a
   finish after the subscription, and those of `filter`, `compactMap`, `replaceEmpty(with:)`, and
-  `replaceError(with:)`, which are other types, show that those four do not end the process on an
-  element in the same state (they deliver the element or drop it, as "Answers from the oracle run"
-  says).
+  `replaceError(with:)`, which are other types, show that those four do not end the process on an element in the same state (they
+  deliver the element or drop it, as "Answers from the oracle run" says).
 - Bounding public probes, `<op>` being `try_filter`, `try_compact_map`, `remove_duplicates`,
   `remove_duplicates_by`, and `try_remove_duplicates`: one step short of the element or the
   completion (the same state, nothing sent, the events recorded, then the subscription handed over
