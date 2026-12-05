@@ -150,7 +150,6 @@ class Retraction(unittest.TestCase):
         self.assertIn("(condition 1)", "\n".join(self.lines))
 
     def test_condition_2_a_unit_that_changes_what_the_probes_see_or_the_record_retracts_nothing(self):
-        self.chance("M/A/chance")
         closed = (("Sources/Foundation/X.swift", "Sources/"), ("conformance/probes/M/A/added.swift", "conformance/probes/"),
                   ("conformance/holdout/M/A/added.swift", "conformance/holdout/"), ("conformance/goldens/M/A/chance.json", "conformance/goldens/"),
                   ("conformance/quarantine.txt", "conformance/quarantine.txt"), ("toolchain/PINS.json", "toolchain/"))
@@ -162,15 +161,34 @@ class Retraction(unittest.TestCase):
                     full = self.tree.path(*path.split("/"))
                     existed = os.path.exists(full)
                     old = open(full).read() if existed else None
-                    self.tree.write(full, (old or "") + "// changed\n")
+                    # A change that keeps the file readable, so that the runs judge the tree as before.
+                    change = "# changed\n" if path.endswith(".txt") else "\n" if path.endswith(".json") else "// changed\n"
+                    self.tree.write(full, (old or "") + change)
                     if committed:
                         self.git("add", "--", path)
                         self.git("commit", "-q", "-m", "unit")
+                    # With every listed probe passing under the pin there is nothing to refuse.
+                    self.script.clear()
                     status, before = self.retract()
-                    self.assertEqual(status, retract.REFUSED)
-                    self.assertEqual(self.calls, [])
-                    self.assertIn("the unit changes %s" % place, "\n".join(self.lines))
+                    self.assertEqual(status, retract.DONE, self.lines)
+                    self.assertEqual(self.calls, [(None, True)])
+                    self.assertNotIn("condition 2", "\n".join(self.lines))
+                    self.assertFalse(os.path.exists(self.tree.path("conformance", "STATUS.json")))
+                    # A listed probe that does not pass is refused by name, after the one pinned run.
+                    self.calls.clear()
+                    self.lines.clear()
+                    self.chance("M/A/chance")
+                    self.chance(HELD)
+                    status, before = self.retract()
+                    self.assertNothingWritten(status, before)
+                    self.assertEqual(self.calls, [(None, True)])
+                    said = "\n".join(self.lines)
+                    self.assertIn("M/A/chance does not pass under the pinned hash seed, and the unit changes %s" % place, said)
+                    self.assertIn("a holdout probe of M/A does not pass under the pinned hash seed", said)
+                    self.assertIn("(condition 2)", self.account())
+                    self.assertIn(SECRET, self.account())
                     self.assertEqual(self.tree.listed(PUBLIC), ["M/A/chance", "M/A/steady", "N/C/fine", "T/B/target"])
+                    self.assertEqual(self.tree.listed(HOLDOUT), [HELD])
                     if committed:
                         self.git("revert", "--no-edit", "HEAD")
                     elif existed:

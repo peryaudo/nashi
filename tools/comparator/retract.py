@@ -41,7 +41,7 @@ REFUSED, DONE = 1, 0
 
 
 class Refusal(Exception):
-    """A condition does not hold; the message names a public probe or the area of a holdout one."""
+    """A condition does not hold for the listed probes it carries, as (set, id, why)."""
 
 
 def adr_name(root, number):
@@ -134,8 +134,6 @@ def retract(root, number, run, sealed, say=print, base="main", unpinned_runs=MAX
     listed_areas = target_areas(root, base)
     account = []
     try:
-        if closed:
-            raise Refusal("the unit changes %s, which a unit whose listed probes are retracted leaves alone (condition 2)" % ", ".join(closed))
         session = run(None, True)
         try:
             ratchet = judge.run(root, holdout=True, results_dir=session.results, mode="ratchet", write=False).ratchet
@@ -155,6 +153,9 @@ def retract(root, number, run, sealed, say=print, base="main", unpinned_runs=MAX
             elif judge.area_of(probe_id) in listed_areas:
                 refusals.append((kind, probe_id, "is of an area that %s lists, so a listed probe that does not pass is a ratchet "
                                                  "violation (condition 1)" % "/".join(TARGET_AREAS)))
+            elif closed:
+                refusals.append((kind, probe_id, "does not pass under the pinned hash seed, and the unit changes %s, which a unit "
+                                                 "whose listed probes are retracted leaves alone (condition 2)" % ", ".join(closed)))
         if refusals:
             raise Refusal(refusals)
         areas = sorted({judge.area_of(probe_id) for _, probe_id in candidates})
@@ -192,14 +193,9 @@ def retract(root, number, run, sealed, say=print, base="main", unpinned_runs=MAX
         if refusals:
             raise Refusal(refusals)
     except Refusal as refusal:
-        found = refusal.args[0]
-        if isinstance(found, str):
-            say("conform: nothing is retracted: %s" % found)
-            account.append("%s refused: %s" % (name, found))
-        else:
-            for kind, probe_id, why in found:
-                say("conform: nothing is retracted: %s %s" % (shown(kind, probe_id), why))
-                account.append("%s refused: %s %s %s" % (name, kind, probe_id, why))
+        for kind, probe_id, why in refusal.args[0]:
+            say("conform: nothing is retracted: %s %s" % (shown(kind, probe_id), why))
+            account.append("%s refused: %s %s %s" % (name, kind, probe_id, why))
         write_account(sealed, account)
         say("conform: the full account is in %s" % os.path.relpath(os.path.join(sealed, ACCOUNT), root))
         return REFUSED
