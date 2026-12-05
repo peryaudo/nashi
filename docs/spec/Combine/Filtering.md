@@ -1235,7 +1235,7 @@ build on Linux confirms the declaration: `compile_Publisher_filter`, `compile_Pu
 
 ## Probes and holdout
 
-426 public probes, 58 of them compile probes, and 109 holdout probes (20.4% of the 535). Every
+447 public probes, 58 of them compile probes, and 116 holdout probes (20.6% of the 563). Every
 initializer, property, and overload has a plain case, a boundary, and a use with another API
 (`<Type>_init_values`, `_init_boundary`, `_init_same_as_operator`; `prop_<Type>_<property>`,
 `_boundary`, and `_from_init` or `_subscribed_directly`; `fusion_<first>_<second>_values`,
@@ -1248,7 +1248,13 @@ together with these that record documented statements only:
 `remove_duplicates_compares_with_last_published`,
 `remove_duplicates_by_compares_with_last_published`, `replace_empty_equal_same`,
 `replace_error_fail_publisher`, `replace_error_equal_same`, `prop_ReplaceEmpty_output`,
-`prop_ReplaceError_output`. No behavior is observed by the holdout alone.
+`prop_ReplaceError_output`. Seven holdout probes bound the cases under "Ended the process"; their
+public siblings are `try_filter_failure_before_subscription`,
+`try_compact_map_failure_before_subscription`, `remove_duplicates_failure_before_subscription`,
+`remove_duplicates_by_failure_before_subscription`,
+`try_remove_duplicates_failure_before_subscription`,
+`replace_error_value_after_failure_without_demand`, and `replace_error_value_after_late_request`.
+No behavior is observed by the holdout alone.
 
 ## Ended the process
 
@@ -1301,6 +1307,11 @@ E1. An element before the subscription, for `tryFilter`, `tryCompactMap`, `remov
     the precondition becomes an element before any subscription and before any completion.
   If a case listed here ends the process too, it is recorded in this section with its call, and
   the precondition is restated so that it still covers every recorded case and no golden.
+- Public probes, `<op>` being `try_filter`, `try_compact_map`, `remove_duplicates`,
+  `remove_duplicates_by`, and `try_remove_duplicates`: one step short, `<op>_late_subscription`;
+  a completion instead of the element, `<op>_finish_before_subscription` and
+  `<op>_failure_before_subscription`; the element after such a completion,
+  `<op>_value_after_finish_before_subscription`.
 
 E2. An element without demand, for `replaceError(with:)`.
 - Recorded call: `replaceError(with: 40)` over the logging publisher, which hands over its
@@ -1347,6 +1358,12 @@ E2. An element without demand, for `replaceError(with:)`.
     operator asks the upstream for an unlimited demand of its own; no new probe is needed for it.
   If one of these ends the process, it is recorded in this section and the precondition is
   restated as for E1.
+- Public probes: demand used up, `replace_error_value_after_demand_used_up`; a request of only
+  `.none`, `replace_error_value_after_none_request`; one step short,
+  `replace_error_finish_without_demand`; a cancel and then an element,
+  `replace_error_value_after_cancel_without_demand`; a failure and then an element,
+  `replace_error_value_after_failure_without_demand`; the nearest state with demand,
+  `replace_error_value_after_late_request`.
 
 ## Not probed
 
