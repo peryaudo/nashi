@@ -44,8 +44,8 @@ extension Publisher {
 /// otherwise at every later request, which a `cancel()` in between does not prevent; a request
 /// made while that delivery is under way delivers nothing more. An element that arrives while
 /// subscribed, before any completion or `cancel()`, with that demand at zero stops the process
-/// (E2 of the spec memo), and so does an element that arrives before any `cancel()` while a
-/// failure is held and not yet replaced. `lock` guards every stored variable.
+/// (E2 of the spec memo), and so does the first request after an element that arrived while a
+/// failure was held and not yet replaced. `lock` guards every stored variable.
 final class ReplaceErrorSubscription<Input, Failure, Downstream>: Subscriber, Subscription, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
 where Failure: Error, Downstream: Subscriber, Downstream.Input == Input, Downstream.Failure == Never {
     private enum Status {
@@ -68,6 +68,7 @@ where Failure: Error, Downstream: Subscriber, Downstream.Input == Input, Downstr
     private var demand = Subscribers.Demand.none
     private var cancelled = false
     private var replaced = false
+    private var elementWhileHeld = false
 
     init(downstream: Downstream, output: Input) {
         self.downstream = downstream
@@ -96,7 +97,7 @@ where Failure: Error, Downstream: Subscriber, Downstream.Input == Input, Downstr
                 demand -= 1
                 return true
             case .failedWithoutDemand:
-                precondition(replaced, "ReplaceError: upstream element while a failure was held (E2)")
+                if !replaced { elementWhileHeld = true }
                 return false
             case .awaitingSubscription, .replacing, .terminal:
                 return false
@@ -139,6 +140,7 @@ where Failure: Error, Downstream: Subscriber, Downstream.Input == Input, Downstr
             case .awaitingSubscription:
                 return current
             case .failedWithoutDemand:
+                precondition(!elementWhileHeld, "ReplaceError: request after an upstream element while a failure was held (E2)")
                 status = .replacing
                 replaced = true
             case .subscribed, .replacing, .terminal:
