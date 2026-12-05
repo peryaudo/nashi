@@ -221,18 +221,22 @@ def retract(root, number, run, sealed, say=print, base="main", unpinned_runs=MAX
 
 def record(root, retracted, reports):
     """Takes the retracted probes off their lists and gives each of their areas in STATUS.json the
-    counts of its last pinned run, under the lock the comparator's record takes."""
+    counts of its last pinned run, under the lock the comparator's record takes. Both lists are
+    read and checked before either is written."""
     conformance = os.path.join(root, "conformance")
     lock = os.open(conformance, os.O_RDONLY)
     try:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        kept = {}
         for kind in (judge.PUBLIC, judge.HOLDOUT):
             before = judge.read_id_list(root, judge.PASSING_FILES[kind], secret=kind == judge.HOLDOUT) or set()
             gone = {probe_id for one, probe_id in retracted if one == kind}
             if gone - before:
-                raise judge.ConformError("a probe to retract left its list while the runs were made; nothing more is written")
+                raise judge.ConformError("a probe to retract left its list while the runs were made; nothing is written")
             if gone:
-                judge.write_atomically(os.path.join(root, *judge.PASSING_FILES[kind]), "".join(i + "\n" for i in sorted(before - gone)))
+                kept[kind] = before - gone
+        for kind, ids in kept.items():
+            judge.write_atomically(os.path.join(root, *judge.PASSING_FILES[kind]), "".join(i + "\n" for i in sorted(ids)))
         areas = judge.read_status(root) or {}
         probes = {kind: judge.discover(root, kind) for kind in (judge.PUBLIC, judge.HOLDOUT)}
         for area, report in sorted(reports.items()):
