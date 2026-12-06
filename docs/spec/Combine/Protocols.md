@@ -5,9 +5,13 @@ Spec memo for the protocols `Publisher`, `Subscriber`, `Subscription`, `Cancella
 `CustomCombineIdentifierConvertible`, the value types `Subscribers.Demand`,
 `Subscribers.Completion`, `CombineIdentifier`, and `AnySubscriber`, and `Subscriptions.empty`
 (PROMPT.md §7.6 step 2). Every statement is an own-words summary of the cited page; nothing is
-quoted. "Unspecified" marks what the pages do not say; each such item names the public probe
-that asks the oracle. Probe names are relative to `conformance/probes/Combine/Protocols/`;
-holdout probes are counted but never named here (RULEBOOK R56).
+quoted. "Unspecified" marks what the pages do not say; an item that the run of 2026-11-25
+answered names the public probe that asked the oracle. Probe names are relative to
+`conformance/probes/Combine/Protocols/`; holdout probes are counted but never named here
+(RULEBOOK R56). The items N1 to N9 and the cases B1 to B13 were written on 2026-12-06, when the
+area was sent back under RULEBOOK R64, and name no probe: the calls that ended the simulator's
+process are recorded under "Ended the process" with the one precondition they meet, and what
+no run had tried is listed to be probed instead of being assumed.
 
 ## Sources
 
@@ -15,7 +19,10 @@ Fetched 2026-11-25 from developer.apple.com, one page at a time, more than one s
 as the page data the documentation site renders
 (`https://developer.apple.com/tutorials/data/documentation/<path>.json` for the page
 `https://developer.apple.com/documentation/<path>`). The exact URL of each symbol is in
-`api-docs/Combine.json` under `url`.
+`api-docs/Combine.json` under `url`. The pages of `max(_:)`, `*`, `*=`, `+` and `+=` of an
+integer, the four of `-` and `-=`, `init(from:)`, and `encode(to:)` under [Dem] were read again
+on 2026-12-06 in the same way; they say what they said, and the pages of `init(from:)` and
+`encode(to:)` say nothing of the encoded form or of which numbers decode.
 
 | Tag | Page |
 |---|---|
@@ -105,16 +112,10 @@ Demand [Dem] [Art]
   `max(0)`.
 - Subtraction of an integer: `unlimited` stays `unlimited`. The page of `-=` says a result below
   zero becomes `max(0)`; the page of `-` says a negative demand is possible.
-- [Oracle] contradicts the pages on every result below zero: the simulator ends the process
-  where a finite demand minus a larger finite demand, a finite demand minus a larger integer
-  (`-` and `-=` alike), a demand plus a negative integer of larger magnitude, or a positive
-  demand times a negative integer would be computed. Each of the eleven probes that did one of
-  these, eight public and three holdout, crashed in all of its runs, while the same operators
-  with a result of zero or more got goldens (`demand_minus_demand_equal`,
-  `demand_minus_int_equal`, `demand_minus_assign_int_equal`, `demand_plus_int_negative`). By
-  RULEBOOK R2 the simulator decides: a result below zero is a fatal error, as [Dem] says of
-  `max(_:)` with a negative count. The eleven probes are discarded (PROMPT.md §7.6 step 5); see
-  Not probed.
+- [Oracle] contradicts the pages on a result below zero: in six of these operator forms the
+  simulator ends the process where a finite demand would go below zero. The calls, the
+  precondition they share, and the cases that bound it are under "Ended the process"; by
+  RULEBOOK R2 the simulator decides, and by R64 it decides for that precondition only.
 - Comparison with an integer (`==`, `!=`, `<`, `<=`, `>`, `>=`, either side): `unlimited` equals
   no integer, is greater than every integer, and no integer is greater than or equal to it;
   otherwise the demand's `max` is compared with the integer.
@@ -166,6 +167,59 @@ Demand
   `demand_encode_json_unlimited`, and a holdout probe. What decodes: a bare integer
   `demand_decode_json_integer` and a holdout probe, a string `demand_decode_json_string`, an
   empty object `demand_decode_json_object`.
+
+Demand: calls that no run has tried
+- These items came out of "Not probed" and out of the cases under "Ended the process" that
+  were reached by analogy only. No probe is named for them yet. Each call that may end the
+  process is alone in its probe: one call, then the recording of the result's `max` and of
+  whether the result equals `unlimited`, so that a probe that ends the process answers for one
+  call and for nothing else. Calls an item lists with "and" are separate probes. An item is
+  answered either by a golden or by the fact that the process ended in every run, which is
+  then recorded under "Ended the process" (R64).
+- N1. `+=(_:_:)` of an integer on a finite demand with a sum below zero: a variable holding
+  `max(1)` and the operand `-3`; a variable holding `none` and the operand `-1`. Answers: the
+  process ends, as it does for `+` (E7); the variable holds `max(0)`; the variable holds
+  something else.
+- N2. `*=(_:_:)` of a positive finite demand by a negative integer whose product is not below
+  `Int.min`: a variable holding `max(3)` and the factor `-1`; a variable holding `max(2)` and
+  the factor `-4`. Answers: the process ends, as it does for `*` (E8); the variable holds
+  `max(0)`; `unlimited`; something else.
+- N3. `*` and `*=` of the receiver `max(0)` by a negative integer, where the exact product is
+  zero and P's requirement holds: `none * (-1)`, `none * (-5)`, `none * Int.min`, and a variable
+  holding `none` with `*= -1`. Answers: `max(0)`; the process ends, which would mean that the
+  sign of the factor decides and not the product.
+- N4. `*` and `*=` of the receiver `unlimited` by a negative integer: `unlimited * (-1)`,
+  `unlimited * Int.min`, and a variable holding `unlimited` with `*= -1`. Answers: `unlimited`,
+  as the page says of every factor; the process ends.
+- N5. `*` and `*=` of a positive finite demand by a negative integer whose exact product is
+  below `Int.min`, where the page's rule for an overflow and P's observation point opposite
+  ways: `max(Int.max) * (-2)`, `max(2) * Int.min`, `max(Int.max) * Int.min`, and a variable
+  holding `max(Int.max)` with `*= -2`. Answers: `unlimited`; the process ends. Beside them the
+  nearest products that fit, which P says end the process: `max(Int.max) * (-1)`, whose
+  product is `-Int.max`, and `max(1) * Int.min` and `max(Int.max / 2 + 1) * (-2)`, whose
+  product is exactly `Int.min`. Answers for each: the process ends; a value.
+- N6. `max(_:)` with a count below zero, which [Dem] calls a fatal error: `max(-1)` and
+  `max(Int.min)`. Answers: the process ends, and the case is recorded under "Ended the process"
+  with the documented precondition that the count is not negative; a demand comes back, whose
+  `max`, equality with `unlimited`, and `description` are recorded. The bounding case `max(0)`
+  has its golden.
+- N7. Decoding a demand from a negative integer: the JSON texts `[-1]`, `[-5]`, and
+  `[-9223372036854775808]` decoded as `[Subscribers.Demand]` with `JSONDecoder`. Recorded:
+  whether the call threw; when it threw, whether the error is a `DecodingError` and which of
+  its four cases (`typeMismatch`, `valueNotFound`, `keyNotFound`, `dataCorrupted`); when it
+  did not, the `max` of the decoded demand, whether it equals `unlimited`, and the JSON text it
+  encodes to again (`.sortedKeys`, inside the array). Answers: a `DecodingError` of one of the
+  cases; a demand; the process ends.
+- N8. Decoding a demand from an integer at and above the largest count, recorded as in N7:
+  `[9223372036854775807]` (`Int.max`), `[9223372036854775808]` (the number the oracle encoded
+  for `unlimited`), `[9223372036854775809]`, `[18446744073709551615]` (the largest unsigned
+  64-bit number), and `[18446744073709551616]`. Answers for each: a finite demand; `unlimited`;
+  a `DecodingError` of one of the cases; the process ends. Beside them a number that is not
+  whole, `[1.5]`, and a whole number written with a fraction, `[5.0]`.
+- N9. Subtracting a negative integer where the exact result is above `Int.max` (the pages
+  speak only of an overflowing product): `max(Int.max) - (-1)`, `max(1) - Int.min`, and a
+  variable holding `max(Int.max)` with `-= -1`. Answers: `unlimited`, as the goldens show for a
+  sum above `Int.max`; the process ends; a wrapped value.
 
 Completion
 - The encoded form: `completion_encode_json_finished`, `completion_encode_json_failure`, and a
@@ -247,17 +301,104 @@ Identifiers
 - Whether its identifier is the one made of that object:
   `empty_identifier_is_object_identifier`.
 
+## Ended the process
+
+Source: [Oracle], the first run of 2026-11-25. Eight public probes ended the oracle host's
+process in every one of their runs, so none of them has a golden. The fault was not in the
+probes' own code: each made the one call below and would have recorded the `max` of the result
+and whether the result equals `unlimited`. The probes were removed. Of the failure nothing is
+recorded but that the process ended inside the call (RULEBOOK R64, R66).
+
+Every case is one call of an operator of `Subscribers.Demand`. The receiver is the left
+operand; a demand has no state but its count, so "receiver and state" is that value.
+
+| Case | Call | Receiver | Operand |
+|---|---|---|---|
+| E1 | `-(_:_:)` of two demands | `max(2)` | `max(5)` |
+| E2 | `-(_:_:)` of two demands | `none` | `max(1)` |
+| E3 | `-=(_:_:)` of two demands | a variable holding `max(2)` | `max(5)` |
+| E4 | `-(_:_:)` of a demand and an integer | `max(2)` | `5` |
+| E5 | `-(_:_:)` of a demand and an integer | `none` | `1` |
+| E6 | `-=(_:_:)` of a demand and an integer | a variable holding `max(2)` | `5` |
+| E7 | `+(_:_:)` of a demand and an integer | `max(1)` | `-3` |
+| E8 | `*(_:_:)` of a demand and an integer | `max(3)` | `-1` |
+
+The six operator forms of the table are called "the recorded forms" below. For a finite
+receiver with the count `n`, the exact result `v` of a recorded form is the number computed
+over all the integers, without wrapping: `n - m` for a finite demand operand with the count
+`m`, `n - k` and `n + k` for an integer operand `k`, and `n * k` for the factor `k`.
+
+- Precondition P. A call of a recorded form with a finite receiver requires that `v` is not
+  below zero. The process ends when the receiver is finite and `v` is below zero and, for
+  `*(_:_:)`, `v` is not below `Int.min`.
+- Every case of the table fails P's requirement in that way: `v` is -3, -1, -3, -3, -1, -3, -2,
+  and -3.
+- No golden contradicts P: in every golden of a recorded form with a finite receiver `v` is zero
+  or more, and a `v` of exactly zero is recorded as `max(0)`.
+- The pages do not state P; they state the opposite or nothing (RULEBOOK R2 decides for the
+  simulator). The pages of `-` and `-=` of two demands and of `-=` of an integer say such a
+  result becomes `max(0)`; the page of `-` of an integer says a negative demand is possible;
+  the pages of `+` of an integer and of `*` say nothing of a result below zero [Dem].
+- The limit "not below `Int.min`" for `*(_:_:)` is there because the page of `*` gives a
+  product that overflows as `unlimited`, and E8 did not overflow. A product below `Int.min` is
+  the open item N5. For the three other kinds of `v` the limit says nothing: `n - m`, `n - k`,
+  and `n + k` of a count that is zero or more can be below `Int.min` in no case.
+- Nashi ends the process where P says so and nowhere else on the strength of these cases. P
+  does not cover, and these cases do not decide: `+=(_:_:)` and `*=(_:_:)` of an integer, which
+  no recorded case called (N1, N2); `*` of the receiver `max(0)`, where `v` is zero (N3); any
+  form with the receiver `unlimited`, where the pages give `unlimited` and the goldens of the
+  additions and subtractions agree, `*` by a negative factor being untried (N4); a product
+  below `Int.min` (N5); `max(_:)` (N6); decoding (N7, N8). `+` and `+=` of two demands add two
+  counts that are zero or more and cannot fail P's requirement.
+- When the run of one of N1 to N6 ends the process, that call is added to the table with its
+  receiver and operand, and P is widened by exactly that form or that state of the receiver,
+  stated as generally as P is and never by the inputs (R64). When the run gives a golden, the
+  golden is the behavior.
+
+### Cases that bound the recorded calls
+
+Each case is public, holds P's requirement, and stands one step from a recorded case: the same
+receiver with the nearest operand that leaves zero, the same operand with the receiver in its
+other state, or the operand with its sign turned. Each is one call, the last statement before
+the recording, and records the `max` of the result and whether the result equals `unlimited`.
+Some of these inputs have goldens since the first run; a case that lacks one gets a public
+probe. Expected values follow from the pages and from P and are not yet all observed.
+
+- B1. `-` of two demands, `v` of zero: `max(2) - max(2)` and `none - none`. Expected `max(0)`.
+- B2. `-` of two demands, the other state of the operand: `max(2) - unlimited` and
+  `none - unlimited`. Expected `max(0)`, as the page says.
+- B3. `-` of two demands, the other state of the receiver: `unlimited - max(5)`. Expected
+  `unlimited`.
+- B4. `-=` of two demands: the inputs of B1 to B3 with the receiver in a variable; the variable
+  is recorded after the assignment.
+- B5. `-` of an integer, `v` of zero: `max(2) - 2` and `none - 0`. Expected `max(0)`.
+- B6. `-` of an integer, the sign turned: `max(2) - (-5)` and `none - (-1)`. Expected `max(7)`
+  and `max(1)`.
+- B7. `-` of an integer, the other state of the receiver: `unlimited - 5`. Expected
+  `unlimited`.
+- B8. `-=` of an integer: the inputs of B5 to B7 with the receiver in a variable.
+- B9. `+` of an integer, `v` of zero: `max(1) + (-1)` and `max(3) + (-3)`. Expected `max(0)`.
+- B10. `+` of an integer, `v` of one, the smallest result that is not zero: `max(3) + (-2)`.
+  Expected `max(1)`.
+- B11. `+` of an integer, the other state of the receiver: `unlimited + (-3)`. Expected
+  `unlimited`.
+- B12. `*`, the nearest factors that are not negative: `max(3) * 0` and `max(3) * 1`. Expected
+  `max(0)` and `max(3)`.
+- B13. `*`, the receiver `none` with a factor that is not negative: `none * 0` and `none * 5`.
+  Expected `max(0)`.
+
+The cases on the far side of P that no run has tried, which may end the process, are N1 to N5
+under "Unspecified".
+
 ## Not probed
 
-A probe that ends the process gets no golden (PROMPT.md §7.2), so these stay open; the
-implementation may do whatever the documentation permits (PROMPT.md §3):
+These stay open; for each the implementation takes the behavior the documentation permits that
+assumes the least (RULEBOOK R62):
 
-- `max(_:)` with a negative count, which [Dem] calls a fatal error.
-- Every operator result below zero. These were probed and are settled by [Oracle] as far as a
-  crash can settle anything: the process ends (see Demand above). What cannot be observed is
-  the message of the failure, and whether `*` with a negative factor also ends the process
-  when the demand is `max(0)` or `unlimited`, which no probe tried.
-- Decoding a demand from a negative integer.
+- The message a failure under "Ended the process" prints, which no public API returns.
+- The `debugDescription` and the coding path of the error a failed decoding of a demand
+  throws. Inputs that would settle it: the texts of N7 and N8 that throw, recording
+  `context.debugDescription` and `context.codingPath.count`.
 - The text `String(describing:)` gives for `Subscriptions.empty`: its type is not public.
 - Thread safety of any member; every probe runs on one thread.
 
@@ -307,7 +448,9 @@ has no compile probe. `identifier_init_unique_several` was added after that run.
 
 `Sources/Combine/` declares every entry of the area, one file per type, and implements each
 one by the behavior above and the goldens; `make conform FILTER=Combine/Protocols` gave 356 of
-356 public probes PASS on 2026-11-25. Choices that no page or probe settles:
+356 public probes PASS on 2026-11-25. Choices that no page or probe settles follow; the first
+two are from before the area was sent back, the items N3 to N5, N7, and N8 now ask the oracle
+for them, and the lines are brought up to date after that run (RULEBOOK R63):
 
 - A demand holds its count as an unsigned integer, with `unlimited` one above `Int.max`, which
   is the number the oracle encoded for it; decoding a larger number throws
