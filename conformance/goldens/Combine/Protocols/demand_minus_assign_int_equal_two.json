@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_minus_assign_int_equal_two",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5ae5da80e4e2350c06a5ba71113c24acba8ef19dea5a029bfa40a52358d42c6"
+}

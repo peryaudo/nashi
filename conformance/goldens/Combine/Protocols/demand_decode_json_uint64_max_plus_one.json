@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/demand_decode_json_uint64_max_plus_one",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isDecodingError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decodingErrorCase",
+      "kind": "value",
+      "value": "dataCorrupted"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0615add580ee23781182042ead10a4f6f3ae73497cc3bb23261fbea95f8f0a6d"
+}

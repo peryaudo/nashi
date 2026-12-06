@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_plus_int_to_zero_from_three",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61b702ad1de5297dfc4d2cf49ea84163ed4db96d5756c87412ad2d34f88ce276"
+}

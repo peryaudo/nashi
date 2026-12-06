@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_times_int_three_by_one_other",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "419fca203a2d5e62cccf0a024368e21608a245d0157180e18f712de261507c37"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_times_int_none_by_negative_one",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f1286ba62000def1503697c59f39b821e46961a2df93f0a5632c7fae8e15f09"
+}

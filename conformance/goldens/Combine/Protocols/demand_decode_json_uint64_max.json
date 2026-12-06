@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Protocols/demand_decode_json_uint64_max",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": [null]
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[9223372036854775808]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71d0ce71ddee86643c1ff0ea25a2c39ebb2c5e8af6f467453969a22f4b1845e5"
+}
