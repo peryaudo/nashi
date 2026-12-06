@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Sun, 6 Dec 2026 12:00:00 -0800
+Subject: [PATCH 3/3] Queue: give DispatchQueue.main one object at every read
+
+The overlay wraps the main queue of libdispatch in a new DispatchQueue
+each time `main` is read, so two reads are two objects and
+`DispatchQueue.main === DispatchQueue.main` is false. On Apple's
+platforms the main queue is one object, and code that compares queues
+by identity (OperationQueue.main.underlyingQueue against
+DispatchQueue.main) relies on it. Keep the wrapper in a stored static
+property, made once, and return it.
+
+diff --git a/src/swift/Queue.swift b/src/swift/Queue.swift
+index f590c32df100fe7204a74e37b3aff56f0aca896e..1fdc84607147df514915f3794cc9a93ed1961160 100644
+--- a/src/swift/Queue.swift
++++ b/src/swift/Queue.swift
+@@ -119,8 +119,10 @@ extension DispatchQueue {
+ 		_swift_dispatch_apply_current(iterations, work)
+ 	}
+ 
++	private static let _main = DispatchQueue(queue: _swift_dispatch_get_main_queue())
++
+ 	public class var main: DispatchQueue {
+-		return DispatchQueue(queue: _swift_dispatch_get_main_queue())
++		return _main
+ 	}
+ 
+ 	@available(macOS, deprecated: 10.10, message: "")

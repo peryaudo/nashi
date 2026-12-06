@@ -9,8 +9,9 @@ docstring, "The Swift overlay of libdispatch"). These tests take the kept compil
 test_stdlib.py does and give `swiftc` the triple and nothing else.
 
 - dispatch/Dispatch.swift is a program of `import Dispatch`: a block on a serial queue,
-  asyncAfter, a group, a semaphore, a work item, DispatchTime and the main queue, which
-  dispatchMain drains. It is compiled and linked with the triple alone, unoptimized,
+  asyncAfter, a group, a semaphore, a work item, DispatchTime, the identity of the main queue
+  (every read of DispatchQueue.main is one object, as on iOS: patch 0003 of the series) and the
+  main queue, which dispatchMain drains. It is compiled and linked with the triple alone, unoptimized,
   optimized and for an earlier iOS version, without a word from the compiler or the linker, and
   prints dispatch/Dispatch.expected. Each line of that file follows from what the program asks
   of libdispatch, never from how long a step took.
@@ -52,7 +53,8 @@ class Overlay(test_stdlib.Case):
             text = f.read()
         # What the program is there for: it would say nothing of these without them.
         for part in ("import Dispatch\n", "DispatchQueue(label:", ".asyncAfter(deadline:", "DispatchGroup()", "DispatchSemaphore(value:",
-                     "DispatchWorkItem {", "DispatchTime(uptimeNanoseconds:", "DispatchQueue.main.async", "dispatchMain()"):
+                     "DispatchWorkItem {", "DispatchTime(uptimeNanoseconds:", "DispatchQueue.main.async", "dispatchMain()",
+                     "DispatchQueue.main === DispatchQueue.main"):
             self.assertIn(part, text)
         for name, flags in (("dispatch", ()), ("dispatch-optimized", ("-O",))):
             with self.subTest(flags=flags):

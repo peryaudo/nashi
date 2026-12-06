@@ -14,6 +14,7 @@ time plus 0.5 s: 500001000
 time minus 1 us: 1
 time order: true, true
 interval equality: true
+main queue identity: true, true, true
 main queue: 0
 main queue: 1
 main queue: 2
