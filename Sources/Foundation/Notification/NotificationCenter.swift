@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// The notification center, and the operation queue class as far as a center names it, declared
-// from https://developer.apple.com/documentation/foundation/notificationcenter and the pages of
+// The notification center, declared from
+// https://developer.apple.com/documentation/foundation/notificationcenter and the pages of
 // its members (docs/spec/Foundation/NotificationCenter.md). The selectors are those of the
 // Objective-C side of the same pages; the member whose signature names a dictionary has none
 // yet, since the type converts to no Objective-C class. The result of the block-based
@@ -229,10 +229,4 @@ open class NotificationCenter: NSObject, @unchecked Sendable {
             }
         }
     }
-}
-
-// https://developer.apple.com/documentation/foundation/operationqueue: the class alone, as the
-// type of the queue a block-based registration names. Its own members are not declared.
-@objc(NSOperationQueue)
-open class OperationQueue: NSObject {
 }

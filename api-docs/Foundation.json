@@ -39259,6 +39259,24 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/fileattributetype",
       "area": "Foundation/Bridge"
+    },
+    {
+      "name": "Thread.detachNewThreadSelector(_:toTarget:with:)",
+      "kind": "method",
+      "declaration": "class func detachNewThreadSelector(_ selector: Selector, toTarget target: Any, with argument: Any?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/thread/detachnewthreadselector(_:totarget:with:)",
+      "area": "Foundation/Threading",
+      "compileProbe": "Foundation/Threading/compile_Thread_detachNewThreadSelector"
     }
   ]
 }
