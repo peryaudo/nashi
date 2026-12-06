@@ -1,0 +1,53 @@
+{
+  "probe": "Combine/Buffering/buffer_failure_inside_first_request_by_request_other",
+  "records": [
+    {
+      "key": "log after the hand-over",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "link.answer failure second", "down.failure second", "link.answered", "down.subscription inner", "up.handed link"]
+    },
+    {
+      "key": "down has a subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "link.answer failure second", "down.failure second", "link.answered", "down.subscription inner", "up.handed link", "down.request max(1)", "down.requested"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": ["failure second"]
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["unlimited"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "link returned",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bea3ae24240cb029879d2448b10443f010a715faed87e8379e22c05410c1637e"
+}

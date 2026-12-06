@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Buffering/buffer_drop_oldest_size_zero_no_element_with_demand",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "down.subscription inner", "down.request unlimited", "up.handed link"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["unlimited"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57e126e2f24122c56978da44f47250c6155116218c9aed3592f47fa97ca05159"
+}

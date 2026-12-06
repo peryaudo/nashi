@@ -1,0 +1,53 @@
+{
+  "probe": "Combine/Buffering/buffer_drop_oldest_size_zero_no_element",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "prefetch",
+      "kind": "value",
+      "value": "byRequest"
+    },
+    {
+      "key": "whenFull",
+      "kind": "value",
+      "value": "dropOldest"
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "down.subscription inner", "up.handed link"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["unlimited"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e09586f95b965a9c0397bb0e314abf6ee43c6c548467c830a4955190ce1ff4a4"
+}

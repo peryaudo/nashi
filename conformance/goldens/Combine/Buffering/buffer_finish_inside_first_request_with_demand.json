@@ -1,0 +1,53 @@
+{
+  "probe": "Combine/Buffering/buffer_finish_inside_first_request_with_demand",
+  "records": [
+    {
+      "key": "log after the hand-over",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "link.answer finished", "link.answered", "down.subscription inner", "down.request unlimited", "down.finished", "up.handed link"]
+    },
+    {
+      "key": "down has a subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "link.answer finished", "link.answered", "down.subscription inner", "down.request unlimited", "down.finished", "up.handed link"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": ["finished"]
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["unlimited"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "link returned",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e1a9907a1d1a75e0aa7c840d8d253755b65712afa6c8234a2ec47338489478e"
+}

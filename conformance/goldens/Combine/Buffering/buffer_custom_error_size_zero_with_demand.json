@@ -1,0 +1,48 @@
+{
+  "probe": "Combine/Buffering/buffer_custom_error_size_zero_with_demand",
+  "records": [
+    {
+      "key": "log before",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "down.subscription inner", "down.request unlimited", "up.handed link"]
+    },
+    {
+      "key": "send returned",
+      "kind": "value",
+      "value": ["max(0)"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "down.subscription inner", "down.request unlimited", "up.handed link", "up.send 7", "closure", "link.cancel", "up.got max(0)"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["unlimited"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81462b25d37feb818dfc688704aa6a1ca7d8da89d3d6238461eb52297b499c82"
+}

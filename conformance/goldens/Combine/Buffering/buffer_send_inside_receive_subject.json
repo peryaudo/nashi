@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Buffering/buffer_send_inside_receive_subject",
+  "records": [
+    {
+      "key": "log before the request",
+      "kind": "value",
+      "value": ["down.subscription other"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["down.subscription other", "down.request max(3)", "down.value 7", "send 9", "down.value 9", "down.returns max(0)", "sent 9", "down.returns max(0)", "down.value 8", "down.returns max(0)", "down.requested"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["7", "9", "8"]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a689d5ac75901d87ec4c551c149dd5956dd6eaa96d4f31d897915ce3c2e4b6b"
+}
