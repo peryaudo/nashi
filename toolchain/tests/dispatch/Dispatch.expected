@@ -1,0 +1,20 @@
+serial: [0, 1, 2, 3, 4, 5]
+serial label: nashi.serial
+asyncAfter: 20 ms, waited at least: true
+asyncAfter: 80 ms, waited at least: true
+group wait: true
+group sum: 6050
+group notify: 6050
+semaphore empty: true
+semaphore signalled: true
+semaphore woke a waiter: 0
+work items: ["item"], cancelled: true, first cancelled: false
+time plus 1 ms: 1001000
+time plus 0.5 s: 500001000
+time minus 1 us: 1
+time order: true, true
+interval equality: true
+main queue: 0
+main queue: 1
+main queue: 2
+main queue: from another queue

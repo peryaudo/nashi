@@ -30,7 +30,9 @@ that is missing or used twice, a suffix in another case, a file over PATCH_BYTES
 The checkout stays at its pins. A patched repository is built from a copy beside it,
 $NASHI_TOOLCHAIN_DIR/<repository>-nashi: a clone of the checkout at the pinned commit with the
 series applied in order by `git am`. The copy's `.git/nashi-series.json` (schema 1) records the
-pinned commit, the name and SHA-256 of every patch, and the commit the series ends at. At a start:
+pinned commit, the name and SHA-256 of every patch, and the commit the series ends at. The copy of
+swift-corelibs-libdispatch is read only by the build of its Swift overlay (below); the build script
+builds the C library from the unpatched checkout. At a start:
 
 - no copy: it is made;
 - a copy whose record is the series at hand, at that commit and without a changed or untracked
@@ -183,6 +185,30 @@ STDLIB_SECONDS. A job in which one of them fails or is stopped, which leaves a f
 `stdlib_files` out, or whose tree lacks libBlocksRuntime.so, libdispatch.so, the package of
 libdispatch or the runtime's libobjc.so, ends with status 1 and keeps nothing.
 
+The Swift overlay of libdispatch
+--------------------------------
+After the standard library of the target, the job builds the Swift overlay of libdispatch (the
+module Dispatch) for the target, as no part of the standard library's project builds it:
+
+- the headers of DISPATCH_HEADERS that the build of libdispatch for the host installed
+  (`dispatch_headers`), which are those of the libdispatch.so beside the library, go to
+  lib/swift/dispatch and lib/swift/os of the build tree of swift, with the module map
+  dispatch/generic/module.modulemap of the patched copy of libdispatch: lib/swift is on the
+  search path of the importer of every client, which finds the C modules Dispatch and CDispatch
+  there; what an earlier job put in the two directories is removed first;
+- `dispatch_command` compiles the Swift sources of DISPATCH_SOURCES of that copy, with the series
+  of toolchain/patches/swift-corelibs-libdispatch applied, by the compiler of the tree in
+  build/nashi-dispatch (removed first), and links libswiftDispatch.so with the clang and lld of
+  the tree against the libdispatch.so beside the standard library, loaded from where it lies;
+  no libdispatch is built;
+- the module (`<triple>.swiftmodule`, `.swiftinterface`, `.swiftdoc`) and the library are
+  installed beside the other modules (`dispatch_files`), and the kept copy holds them with
+  lib/swift.
+
+The compilation runs as the runtime build does, for at most DISPATCH_SECONDS. A job in which it
+fails or is stopped, a header or the module map is missing, or a file of `dispatch_files` is not
+left, ends with status 1 and keeps nothing. `good_stdlib` asks for the overlay and the headers too.
+
 Starting
 --------
 Before anything is started the tool checks, and refuses (exit 1) when one does not hold:
@@ -221,7 +247,7 @@ two lines of its own, and its exit line is the last line of the log:
     toolchain/build: start <UTC time> pid <pid> jobs <n>: <the build command>
     toolchain/build: exit <status> after <seconds> s, build tree <bytes> bytes: <what happened>
 
-<status> is 0 when the compiler and the standard library of the target were built, the
+<status> is 0 when the compiler, the standard library of the target and the overlay of libdispatch were built, the
 hello-world ran, and the copy was kept and ran it too, for the host and for the target; 1 when the build failed, a hello-world failed, the disk ran low, or the job was told to stop
 (SIGTERM or SIGINT, which also stop the build); 3 when the job itself could not do its work, for
 example could not copy the compiler. <bytes> is what `du` counts for the build tree, or `unknown`.
@@ -281,6 +307,19 @@ STDLIB_NAME = "nashi-stdlib"  # where the standard library of the target is buil
 STDLIB_SECONDS = 3600  # for each of its two steps; the build takes 3 minutes on 6 cores
 STDLIB_INPUTS = "nashi-inputs.json"  # in that tree: what its outputs were made from that ninja does not follow
 STDLIB_TOOLS = ("clang", "clang++", "ld.lld", "llvm-ar")  # of the build tree of LLVM: what builds the library, with swiftc
+DISPATCH_REPOSITORY = "swift-corelibs-libdispatch"
+DISPATCH_NAME = "nashi-dispatch"  # where the Swift overlay of libdispatch is built, in the build directory
+DISPATCH_SECONDS = 900
+# The Swift sources of the overlay, as src/swift/CMakeLists.txt of libdispatch lists them for the library.
+DISPATCH_SOURCES = ("Block.swift", "Data.swift", "Dispatch.swift", "IO.swift", "Private.swift", "Queue.swift", "Source.swift",
+                    "Time.swift", "Wrapper.swift")
+# The headers of libdispatch, below lib/swift as upstream installs them beside a Swift overlay, with the
+# module map of a platform that is not Apple's: the C modules Dispatch and CDispatch.
+DISPATCH_HEADERS = {"dispatch": ("base.h", "block.h", "data.h", "dispatch.h", "group.h", "introspection.h", "io.h", "object.h",
+                                 "once.h", "queue.h", "semaphore.h", "source.h", "time.h"),
+                    "os": ("generic_base.h", "generic_unix_base.h", "generic_win_base.h", "object.h")}
+DISPATCH_MODULE_MAP = "module.modulemap"
+DISPATCH_HEADERS_SOURCE = os.path.join("dispatch", "generic")  # where the copy holds that module map
 # The Blocks runtime of a Nashi process: the one the build script builds for the host, from libdispatch.
 BLOCKS_LIBRARY = "libBlocksRuntime.so"
 # The libdispatch of a Nashi process, on which Concurrency runs its jobs: the host's as well, a C library.
@@ -302,7 +341,9 @@ NASHI_TRIPLES = {"aarch64-nashi-linux-gnu": "aarch64", "arm64-nashi-linux-gnu": 
                  "x86_64-nashi-linux-gnu": "x86_64"}
 KEPT_TOOLS = ("clang", "ld.lld")  # of the build tree of LLVM, kept beside swiftc
 PATCHES = os.path.join(HERE, "patches")
-PATCHED = ("swift",)  # the repositories that can be built from a patched copy
+# The repositories that can be built from a patched copy: swift, whose copy upstream's build script
+# builds, and libdispatch, whose Swift overlay the job builds from its copy for the target.
+PATCHED = ("swift", "swift-corelibs-libdispatch")
 COPY_SUFFIX = "-nashi"
 SERIES_NAME = "nashi-series.json"  # in the copy's .git
 PATCH_NAME = re.compile(r"([0-9]{4})-[A-Za-z0-9._-]+\.patch\Z")
@@ -428,10 +469,11 @@ def kind(path):
 
 def check_tree(build):
     """Fail unless the build directory, its directory of kept compilers, that of the Objective-C
-    runtime and that of the standard library of the target are directories, and its log, its lock
-    and its record regular files, or absent.
+    runtime, that of the standard library of the target and that of the overlay of libdispatch are
+    directories, and its log, its lock and its record regular files, or absent.
     """
-    for path in (build, os.path.join(build, KEPT_NAME), os.path.join(build, RUNTIME_NAME), os.path.join(build, STDLIB_NAME)):
+    for path in (build, os.path.join(build, KEPT_NAME), os.path.join(build, RUNTIME_NAME), os.path.join(build, STDLIB_NAME),
+                 os.path.join(build, DISPATCH_NAME)):
         mode = kind(path)
         if mode is not None and not stat.S_ISDIR(mode):
             raise Failed("%s is not a directory; move it away" % path)
@@ -515,8 +557,12 @@ def check_libuuid():
 
 # ---------------------------------------------------------------------------------- the series
 
-def series(directory):
-    """The patches of `directory` per repository of PATCHED, in order: {repository: [(name, path, sha256)]}."""
+def series(directory, repositories=PATCHED):
+    """The patches of `directory` per repository of `repositories`, in order: {repository: [(name, path, sha256)]}.
+
+    Every repository of `repositories` must have a series; a directory of another repository of
+    PATCHED is left unread, and one of any other name is refused.
+    """
     def entries(path, what):
         mode = kind(path)
         if mode is None:
@@ -534,7 +580,7 @@ def series(directory):
             raise Failed("%s: only the patches of %s can be built, each in a directory of that name"
                          % (os.path.join(directory, name), " and ".join(PATCHED)))
     result = {}
-    for repository in PATCHED:
+    for repository in repositories:
         patches = []
         for name in entries(os.path.join(directory, repository), "patch series of %s" % repository):
             path = os.path.join(directory, repository, name)
@@ -716,9 +762,12 @@ def good_stdlib(build):
     if "kept" not in record or record.get("stdlib") != home:
         raise Failed("%s names the standard library %r, which is not %s of the kept compiler: it is of toolchain/build "
                      "before it built the standard library of the target" % (path, record.get("stdlib"), home))
-    for name in stdlib_files(platform.machine()) + library_files(platform.machine()):
+    for name in stdlib_files(platform.machine()) + library_files(platform.machine()) + dispatch_files(platform.machine()):
         if not stat.S_ISREG(kind(os.path.join(home, name)) or 0):
             raise Failed("the standard library %s that %s names has no file %s" % (home, path, name))
+    for name in dispatch_header_files():
+        if not stat.S_ISREG(kind(os.path.join(os.path.dirname(home), name)) or 0):
+            raise Failed("the standard library %s that %s names has no file %s beside it" % (home, path, os.path.join("..", name)))
     return swiftc, triple
 
 
@@ -858,6 +907,65 @@ def dispatch_package(build):
     swift = os.path.dirname(os.path.dirname(compiler_path(build)))
     name = "libdispatch-linux-%s" % platform.machine()
     return os.path.join(swift, name + "-prefix", "src", name + "-build", "cmake", "modules")
+
+
+def dispatch_headers(build):
+    """Where the build script installed the headers of the libdispatch it built for the host: the
+    headers of the libdispatch.so a Nashi process loads.
+    """
+    swift = os.path.dirname(os.path.dirname(compiler_path(build)))
+    return os.path.join(swift, "libdispatch-linux-%s-prefix" % platform.machine(), "include")
+
+
+def dispatch_files(arch):
+    """What the Swift overlay of libdispatch adds to the standard library of the target, below
+    lib/swift/nashi: the module, and its library also in the directory of the architecture.
+    """
+    triple = nashi_triple(arch)
+    return (["Dispatch.swiftmodule/%s.%s" % (triple, suffix) for suffix in ("swiftmodule", "swiftinterface", "swiftdoc")]
+            + ["libswiftDispatch.so", "%s/libswiftDispatch.so" % arch])
+
+
+def dispatch_header_files():
+    """The headers of libdispatch and its module map, below lib/swift."""
+    return ([os.path.join(directory, name) for directory, names in sorted(DISPATCH_HEADERS.items()) for name in names]
+            + [os.path.join("dispatch", DISPATCH_MODULE_MAP)])
+
+
+def dispatch_tree(build):
+    return os.path.join(build, DISPATCH_NAME)
+
+
+def dispatch_command(root, build):
+    """The compilation of the Swift overlay of libdispatch for the Nashi target, by the compiler of
+    the build tree, into build/nashi-dispatch: the sources of the patched copy, the clang module of
+    libdispatch from lib/swift beside the standard library of the target, and the library linked
+    against the libdispatch.so installed there.
+    """
+    arch = platform.machine()
+    triple, tree = nashi_triple(arch), dispatch_tree(build)
+    swift = os.path.join(copy_path(root, DISPATCH_REPOSITORY), "src", "swift")
+    module = os.path.join(tree, "Dispatch.swiftmodule", triple)
+    home = os.path.join(os.path.dirname(os.path.dirname(compiler_path(build))), "lib", "swift", SUBDIR, arch)
+    return ([compiler_path(build), "-target", triple,
+             # The compiler in the tree has no clang beside it: it links with the clang and lld of the tree, as the
+             # libraries of the target are linked.
+             "-tools-directory", os.path.join(llvm_tree(build), "bin"),
+             # As upstream's CMake compiles the overlay: Swift 5, a module Dispatch whose clients link
+             # libswiftDispatch, blocks, the shims of the overlay; optimized as a whole.
+             "-swift-version", "5", "-module-name", "Dispatch", "-module-link-name", "swiftDispatch", "-parse-as-library",
+             "-O", "-whole-module-optimization", "-Xcc", "-fblocks",
+             "-I", os.path.join(swift, "shims"), "-Xcc", "-I" + os.path.join(swift, "shims"),
+             # With library evolution, as the standard library of the target: a client that compiles for an
+             # earlier iOS version imports it.
+             "-enable-library-evolution",
+             "-emit-module", "-emit-module-path", module + ".swiftmodule", "-emit-module-interface-path", module + ".swiftinterface",
+             "-emit-library", "-o", os.path.join(tree, "libswiftDispatch.so"),
+             "-Xlinker", "-soname", "-Xlinker", "libswiftDispatch.so",
+             # libdispatch.so and the Blocks runtime are those beside the standard library, loaded from where the
+             # library lies.
+             "-L", home, "-no-toolchain-stdlib-rpath", "-Xlinker", "-rpath", "-Xlinker", "$ORIGIN"]
+            + [os.path.join(swift, name) for name in DISPATCH_SOURCES])
 
 
 def stdlib_tree(build):
@@ -1242,6 +1350,64 @@ class Job:
             raise Cannot("cannot install the standard library of the target in %s: %s" % (home, error))
         return None
 
+    def dispatch(self):
+        """Build the Swift overlay of libdispatch for the Nashi target and install it with the
+        standard library of the target, in the build tree of swift; the text of a failure, or None.
+        """
+        arch = platform.machine()
+        swift = os.path.join(os.path.dirname(os.path.dirname(compiler_path(self.build))), "lib", "swift")
+        headers, tree = dispatch_headers(self.build), dispatch_tree(self.build)
+        module_map = os.path.join(copy_path(self.root, DISPATCH_REPOSITORY), DISPATCH_HEADERS_SOURCE, DISPATCH_MODULE_MAP)
+        sources = [os.path.join(headers, directory, name) for directory, names in sorted(DISPATCH_HEADERS.items()) for name in names]
+        for path in sources + [module_map]:
+            if not stat.S_ISREG(kind(path) or 0):
+                return "the Swift overlay of libdispatch was not built: there is no %s" % path
+        try:
+            # The headers of the libdispatch.so beside the standard library, where the importer of every
+            # client finds them (lib/swift is on its search path), as upstream installs them.
+            for directory in sorted(DISPATCH_HEADERS):
+                target = os.path.join(swift, directory)
+                if os.path.lexists(target):
+                    if stat.S_ISDIR(os.lstat(target).st_mode):
+                        shutil.rmtree(target)
+                    else:
+                        os.unlink(target)
+                os.makedirs(target)
+                for name in DISPATCH_HEADERS[directory]:
+                    shutil.copyfile(os.path.join(headers, directory, name), os.path.join(target, name))
+            shutil.copyfile(module_map, os.path.join(swift, "dispatch", DISPATCH_MODULE_MAP))
+            if os.path.lexists(tree):
+                if os.path.islink(tree) or not os.path.isdir(tree):
+                    return "%s is not a directory; move it away" % tree
+                shutil.rmtree(tree)
+            os.makedirs(os.path.join(tree, "Dispatch.swiftmodule"))
+        except OSError as error:
+            raise Cannot("cannot install the headers of libdispatch in %s: %s" % (swift, error))
+        command = dispatch_command(self.root, self.build)
+        self.say("toolchain/build: the Swift overlay of libdispatch for %s: %s"
+                 % (nashi_triple(arch), " ".join(shlex.quote(part) for part in command)))
+        status, failure = self.supervise(command, dict(limited_environment(self.jobs), PYTHONDONTWRITEBYTECODE="1"),
+                                         DISPATCH_SECONDS)
+        if failure is not None:
+            return "the Swift overlay of libdispatch was not built: " + failure
+        if status != 0:
+            return "the Swift overlay of libdispatch was not built: %s ended with status %d" % (command[0], status)
+        built = {name: os.path.join(tree, name if name.startswith("Dispatch.swiftmodule/") else os.path.basename(name))
+                 for name in dispatch_files(arch)}
+        for name, path in sorted(built.items()):
+            mode = kind(path)
+            if mode is None or not stat.S_ISREG(mode) or os.path.getsize(path) == 0:
+                return "the build of the Swift overlay of libdispatch ended with status 0 but left no %s" % path
+        home = os.path.join(swift, SUBDIR)
+        try:
+            for name, path in sorted(built.items()):
+                os.makedirs(os.path.dirname(os.path.join(home, name)), exist_ok=True)
+                shutil.copyfile(path, os.path.join(home, name))
+                shutil.copymode(path, os.path.join(home, name))
+        except OSError as error:
+            raise Cannot("cannot install the Swift overlay of libdispatch in %s: %s" % (home, error))
+        return None
+
     def keep(self, target):
         """Copy the built compiler out of the tree the next job builds in and, when `target`, the
         clang of the target with it; the swiftc of the copy.
@@ -1314,7 +1480,7 @@ class Job:
             self.retire()
             failure, kept, triple = self.run_build(), [], nashi_triple(platform.machine())
             # A signal that came during a step that does not watch for it ends the job before the next step.
-            for step in (lambda: self.hello(compiler_path(self.build), "the built compiler"), self.runtime, self.stdlib,
+            for step in (lambda: self.hello(compiler_path(self.build), "the built compiler"), self.runtime, self.stdlib, self.dispatch,
                          lambda: kept.append(self.keep(True)),
                          lambda: self.hello(kept[0], "the kept copy of the compiler"),
                          lambda: self.hello(kept[0], "the kept copy of the compiler", triple),

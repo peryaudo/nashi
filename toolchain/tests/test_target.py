@@ -99,21 +99,26 @@ def oracle_ios_version():
 
 
 def unusable(tool, built, swiftc, pin, patches):
-    """Why the compiler `swiftc` with the record `built` cannot be tried in a tree whose swift series is
-    the directory `patches` on the pinned commit `pin`; None when it can.
+    """Why the compiler `swiftc` with the record `built` cannot be tried in a tree whose series are
+    those of the directory `patches`, swift's on the pinned commit `pin`; None when it can. The
+    compiler is built from each series of the tree, or from a longer one that begins with it.
     """
     if not isinstance(built, dict) or built.get("schema") != 1 or built.get("compiler") != swiftc:
         return "the record is not the record of %s" % swiftc
     source = built["sources"]["swift"]
     if source["base"] != pin:
         return "the compiler was built from swift at %s, and the pin is %s" % (source["base"], pin)
-    wanted = []
-    for name, path, digest in tool.series(patches)["swift"]:
-        with open(path, "rb") as f:
-            wanted.append({"name": name, "sha256": hashlib.sha256(tool.renumbered(f.read(), len(source["patches"]))).hexdigest()})
-    if len(source["patches"]) < len(wanted) or source["patches"][:len(wanted)] != wanted:
-        return ("the compiler was built from the series %s, which does not begin with the series of this tree, %s"
-                % ([p["name"] for p in source["patches"]], [p["name"] for p in wanted]))
+    for repository, patches_of in sorted(tool.series(patches).items()):
+        source = built["sources"].get(repository)
+        if source is None:
+            return "the compiler was built without the series of %s that this tree has" % repository
+        wanted = []
+        for name, path, digest in patches_of:
+            with open(path, "rb") as f:
+                wanted.append({"name": name, "sha256": hashlib.sha256(tool.renumbered(f.read(), len(source["patches"]))).hexdigest()})
+        if len(source["patches"]) < len(wanted) or source["patches"][:len(wanted)] != wanted:
+            return ("the compiler was built from the series %s of %s, which does not begin with the series of this tree, %s"
+                    % ([p["name"] for p in source["patches"]], repository, [p["name"] for p in wanted]))
     return None
 
 

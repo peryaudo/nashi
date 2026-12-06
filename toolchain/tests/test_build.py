@@ -23,6 +23,7 @@ that the real build left, of test_objc4.py, which build the Objective-C runtime 
 ThirdParty/objc4 with the clang of that build and run programs against it, of
 test_objc_metadata.py, which hold both compilers to the Objective-C metadata that runtime reads,
 of test_stdlib.py, which build and run programs against the standard library of the target,
+of test_dispatch.py, which build and run a program of the Swift overlay of libdispatch there,
 of test_acceptance.py, which give those compilers to the runner of the acceptance tests of M2
 and judge test 5, and of test_rebase.py, which try toolchain/rebase on a fixture repository.
 """
@@ -48,7 +49,15 @@ REAL_GIT = shutil.which("git")
 VERSION = "9.8.7"
 RELEASE = "swift-%s-RELEASE" % VERSION
 REPOSITORIES = (("swift", "swift"), ("llvm-project", "llvm-project"), ("cmark", "swift-cmark"),
-                ("swift-syntax", "swift-syntax"))
+                ("swift-syntax", "swift-syntax"), ("swift-corelibs-libdispatch", "swift-corelibs-libdispatch"))
+DISPATCH = "swift-corelibs-libdispatch"
+# The Swift sources of the overlay of libdispatch, as its src/swift/CMakeLists.txt lists them, and the headers
+# its CMake installs beside an overlay, stated here and held against the tool.
+DISPATCH_SOURCES = ("Block.swift", "Data.swift", "Dispatch.swift", "IO.swift", "Private.swift", "Queue.swift", "Source.swift",
+                    "Time.swift", "Wrapper.swift")
+DISPATCH_HEADERS = ["dispatch/" + name for name in ("base.h", "block.h", "data.h", "dispatch.h", "group.h", "introspection.h",
+                                                    "io.h", "object.h", "once.h", "queue.h", "semaphore.h", "source.h", "time.h")]
+DISPATCH_HEADERS += ["os/" + name for name in ("generic_base.h", "generic_unix_base.h", "generic_win_base.h", "object.h")]
 GIB = 1 << 30
 HELLO = "hello, world from 2 words"
 
@@ -105,6 +114,25 @@ if kind != "none":
                "crashes": "echo '%s'; exit 3" % plan["hello"]}.get(kind, "true")
     with open(swiftc, "w") as f:
         f.write("#!/bin/sh\n# mark %s\n" % plan.get("mark-swiftc", plan.get("mark", "")))
+        # The overlay of libdispatch: the call is recorded (one line, its words ended by NUL), and its outputs are
+        # written as the plan of the job says, which this script reads when it runs, so that its own text stays
+        # the same from job to job: all of them, none (`fails`), all but one (`lacks-<n>`: -o, the module, the
+        # interface, the documentation), or an empty library.
+        with open(os.path.join(d, "overlay-plan"), "w") as g:
+            g.write("%s %s\n" % (plan.get("overlay", "good"), plan.get("mark", "") or "-"))
+        f.write('case " $* " in *" -module-name Dispatch "*)\n'
+                '  { printf "%s\\0" "$0" "$(pwd)" "$@"; printf "\\n"; } >> "$STANDIN_DIR/overlay-calls"\n'
+                '  read -r overlay mark < "$STANDIN_DIR/overlay-plan"\n'
+                '  echo "standin swiftc: overlay $overlay"\n'
+                '  if [ "$overlay" = fails ]; then echo "standin swiftc: error in the overlay" >&2; exit 1; fi\n'
+                '  out=; module=; interface=; previous=\n'
+                '  for word; do case "$previous" in -o) out=$word ;; -emit-module-path) module=$word ;;'
+                ' -emit-module-interface-path) interface=$word ;; esac; previous=$word; done\n'
+                '  case "$overlay" in lacks-0) ;; empty-library) : > "$out" ;; *) echo "overlay $mark" > "$out"; chmod +x "$out" ;; esac\n'
+                '  [ "$overlay" = lacks-1 ] || echo "module $mark" > "$module"\n'
+                '  [ "$overlay" = lacks-2 ] || echo "interface $mark" > "$interface"\n'
+                '  [ "$overlay" = lacks-3 ] || echo "doc $mark" > "${module%.swiftmodule}.swiftdoc"\n'
+                '  exit 0 ;;\nesac\n')
         if kind == "kept-fails":
             f.write('case "$0" in */nashi-kept/*) echo "standin swiftc: error in the copy" >&2; exit 1 ;; esac\n')
         f.write('echo "$0 $*" >> "$STANDIN_DIR/swiftc-calls"\n')
@@ -153,6 +181,15 @@ for kind, path, text in (("dispatch", os.path.join(os.path.dirname(blocks), "lib
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w") as f:
             f.write(text % plan.get("mark-" + kind, plan.get("mark", "")))
+# The headers that the build of libdispatch for the host installed.
+for header in DISPATCH_HEADERS_LIST:
+    path = os.path.join(home, name + "-prefix", "include", header)
+    if os.path.lexists(path):
+        os.unlink(path)
+    if plan.get("dispatch-headers", "good") != "lacks-" + header:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as f:
+            f.write("header %s %s\n" % (header, plan.get("mark", "")))
 # LLVM as upstream leaves it: clang and lld are each one file under several names.
 llvm = os.path.join(tree, "llvm-linux-" + os.uname().machine)
 os.makedirs(os.path.join(llvm, "bin"), exist_ok=True)
@@ -174,6 +211,8 @@ sys.stdout.write(plan.get("tail", ""))
 sys.stdout.flush()
 sys.exit(plan.get("exit", 0))
 '''
+
+STANDIN = STANDIN.replace("DISPATCH_HEADERS_LIST", repr(DISPATCH_HEADERS))
 
 OBJC4 = r'''#!/usr/bin/env python3
 import json, os, signal, subprocess, sys, time
@@ -353,6 +392,7 @@ MODULES = ("Swift", "SwiftOnoneSupport", "_Builtin_float", "Glibc", "_Concurrenc
            "RegexBuilder", "Synchronization", "Observation")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import test_acceptance  # noqa: E402
+import test_dispatch  # noqa: E402
 import test_rebase  # noqa: E402
 import test_objc4  # noqa: E402
 import test_objc_metadata  # noqa: E402
@@ -409,6 +449,12 @@ class Case(unittest.TestCase):
                 os.chmod(script, 0o755)
                 with open(os.path.join(work, "KEPT"), "w") as f:
                     f.write("no patch touches this file\n")
+            if name == DISPATCH:  # what the overlay is built from: its sources, its shims, the module map of the headers
+                for path in (["src/swift/" + source for source in DISPATCH_SOURCES]
+                             + ["src/swift/shims/module.modulemap", "dispatch/generic/module.modulemap"]):
+                    os.makedirs(os.path.dirname(os.path.join(work, path)), exist_ok=True)
+                    with open(os.path.join(work, path), "w") as f:
+                        f.write("%s at the pin\n" % path)
             real_git("add", "-A", cwd=work)
             real_git("commit", "-q", "-m", "fixture", cwd=work)
             real_git("tag", RELEASE, cwd=work)
@@ -417,6 +463,8 @@ class Case(unittest.TestCase):
             real_git("clone", "-q", "--bare", work, bare)
             if name == "swift":
                 cls.make_patches(work)
+            if name == DISPATCH:
+                cls.make_dispatch_patches(work)
             entries.append({"name": name, "repository": "https://github.com/swiftlang/%s.git" % remote, "tag": RELEASE,
                             "commit": real_git("rev-parse", "HEAD", cwd=work)})
         cls.pins = os.path.join(cls.base, "pins", "PINS.json")
@@ -484,6 +532,17 @@ class Case(unittest.TestCase):
         os.makedirs(os.path.join(cls.patches, "swift"))
         for path in cls.pool["two"]:
             shutil.copy(path, os.path.join(cls.patches, "swift"))
+
+    @classmethod
+    def make_dispatch_patches(cls, work):
+        """The series of libdispatch of the fixture: one patch, which changes the module map of the headers."""
+        with open(os.path.join(work, "dispatch", "generic", "module.modulemap"), "w") as f:
+            f.write("dispatch/generic/module.modulemap as patched\n")
+        real_git("commit", "-q", "-m", "fixture: patch the module map\n\nThe one purpose of this change.",
+                 "--", "dispatch/generic/module.modulemap", cwd=work)
+        out = os.path.join(cls.patches, DISPATCH)
+        real_git("format-patch", "-q", "--zero-commit", "--no-signature", "-o", out, RELEASE + "..HEAD", cwd=work)
+        real_git("checkout", "-q", "--detach", RELEASE, cwd=work)
 
     @classmethod
     def tearDownClass(cls):
@@ -1139,6 +1198,7 @@ class Patches(Case):
         self.series = os.path.join(self.dir, "patches-%d" % len(os.listdir(self.dir)))
         swift = os.path.join(self.series, "swift")
         os.makedirs(swift)
+        shutil.copytree(os.path.join(self.patches, DISPATCH), os.path.join(self.series, DISPATCH))
         for index, path in enumerate(paths):
             shutil.copy(path, os.path.join(swift, names[index] if names else os.path.basename(path)))
         return swift
@@ -1149,6 +1209,10 @@ class Patches(Case):
 
     def record(self):
         with open(os.path.join(self.copy, ".git", "nashi-series.json")) as f:
+            return json.load(f)
+
+    def dispatch_record(self):
+        with open(os.path.join(self.root, DISPATCH + "-nashi", ".git", "nashi-series.json")) as f:
             return json.load(f)
 
     def fetch_check(self):
@@ -1478,9 +1542,9 @@ class Patches(Case):
 
         cases = ((missing, "there is no patch directory at"), (no_series, "there is no patch series of swift at"),
                  (empty, "holds no patch"), (a_file, "is not a directory"), (linked_series, "is not a directory"),
-                 (linked_directory, "is not a directory"), (other_repository, "llvm-project: only the patches of swift can be built"),
-                 (stray_file, "README.md: only the patches of swift can be built"),
-                 (hidden_top, ".hidden: only the patches of swift can be built"), (other_case, "Swift: only the patches of swift can be built"),
+                 (linked_directory, "is not a directory"), (other_repository, "llvm-project: only the patches of swift and swift-corelibs-libdispatch can be built"),
+                 (stray_file, "README.md: only the patches of swift and swift-corelibs-libdispatch can be built"),
+                 (hidden_top, ".hidden: only the patches of swift and swift-corelibs-libdispatch can be built"), (other_case, "Swift: only the patches of swift and swift-corelibs-libdispatch can be built"),
                  (hidden, ".0003-hidden.patch is not named like a patch"), (not_a_patch_name, "notes.txt is not named like a patch"),
                  (suffix_case, ".PATCH is not named like a patch"), (gap, "this is number 2 in order"),
                  (from_two, "this is number 1 in order"), (twice, "this is number 2 in order"),
@@ -1580,12 +1644,13 @@ class Patches(Case):
     def test_the_built_record_names_the_series_and_the_kept_copy_of_the_last_job_that_ended_with_status_0(self):
         self.assertEqual(self.run_to_end(mark="a")[0], 0)
         first = self.built_record()
-        self.assertEqual(first, {"schema": 1, "sources": {"swift": self.record()}, "compiler": self.tree_swiftc(),
+        self.assertEqual(first, {"schema": 1, "sources": {"swift": self.record(), DISPATCH: self.dispatch_record()},
+                                 "compiler": self.tree_swiftc(),
                                  "kept": self.kept(1), "clang": self.clang_of(1), "stdlib": self.stdlib_of(1)})
         self.assertEqual(self.mark(self.kept(1)), "# mark a")
         self.assertEqual(self.to_try(), (self.kept(1), None))
         for plan in ({"exit": 3}, {"swiftc": "fails"}, {"swiftc": "wrong"}, {"swiftc": "none"}, {"swiftc": "kept-fails"},
-                     {"swiftc": "target-fails"}, {"stdlib": "ninja-fails"}):
+                     {"swiftc": "target-fails"}, {"stdlib": "ninja-fails"}, {"overlay": "fails"}):
             with self.subTest(plan=plan):
                 self.assertEqual(self.run_to_end(mark="b", **plan)[0], 1)
                 self.assertEqual(self.built_record(), first, "a failed job changed the record of the last good build")
@@ -1920,7 +1985,10 @@ class Patches(Case):
                                  # The standard library of the target, with the libraries it loads beside it,
                                  # and the Blocks runtime where the build script left it for the host.
                                  **{"lib/swift/nashi/" + name: "file" for name in self.stdlib_names()},
-                                 **{"lib/swift/nashi/%s.swiftmodule" % module: "directory" for module in MODULES},
+                                 **{"lib/swift/nashi/%s.swiftmodule" % module: "directory" for module in MODULES + ("Dispatch",)},
+                                 # The headers of libdispatch, with the module map of its overlay.
+                                 "lib/swift/dispatch": "directory", "lib/swift/os": "directory",
+                                 **{"lib/swift/" + name: "file" for name in DISPATCH_HEADERS + ["dispatch/module.modulemap"]},
                                  "lib/swift/nashi/libobjc.so": "file", "lib/swift/nashi/%s/libobjc.so" % machine: "file",
                                  "lib/swift/linux": "directory", "lib/swift/linux/" + machine: "directory",
                                  "lib/swift/linux/%s/libBlocksRuntime.so" % machine: "file",
@@ -1981,7 +2049,15 @@ class Patches(Case):
         """The files a job installs below lib/swift/nashi beside objcrt.o, but for the links."""
         machine = platform.machine()
         return (TOOL_MODULE.stdlib_files(machine) + ["libobjc.so.A", machine + "/libobjc.so.A"]
-                + ["libBlocksRuntime.so", machine + "/libBlocksRuntime.so", "libdispatch.so", machine + "/libdispatch.so"])
+                + ["libBlocksRuntime.so", machine + "/libBlocksRuntime.so", "libdispatch.so", machine + "/libdispatch.so"]
+                + self.overlay_names())
+
+    def overlay_names(self):
+        """The files of the Swift overlay of libdispatch below lib/swift/nashi."""
+        machine = platform.machine()
+        triple = machine + "-nashi-linux-gnu"
+        return ["Dispatch.swiftmodule/%s.%s" % (triple, suffix) for suffix in ("swiftmodule", "swiftinterface", "swiftdoc")] + [
+            "libswiftDispatch.so", machine + "/libswiftDispatch.so"]
 
     def host_library(self, name):
         machine = platform.machine()
@@ -2138,6 +2214,147 @@ class Patches(Case):
         self.assertEqual(self.run_to_end(mark="a", swiftc="wrong")[0], 1)
         self.assertEqual(self.calls("stdlib-calls.jsonl"), [])
         self.assertFalse(os.path.lexists(os.path.join(self.build, "nashi-stdlib")))
+
+    # The Swift overlay of libdispatch: compiled by the compiler of the tree from the patched copy of
+    # libdispatch, against the libdispatch.so beside the standard library of the target.
+
+    def overlay_calls(self):
+        try:
+            with open(os.path.join(self.standin, "overlay-calls"), "rb") as f:
+                lines = f.read().split(b"\n")
+        except FileNotFoundError:
+            return []
+        self.assertEqual(lines[-1], b"")
+        return [[word.decode() for word in line.split(b"\0")[:-1]] for line in lines[:-1]]
+
+    def test_a_job_builds_the_swift_overlay_of_libdispatch_from_the_patched_copy_and_installs_it_with_the_library(self):
+        self.assertEqual(self.run_to_end("--jobs", "1", mark="a")[0], 0)
+        machine, swift = platform.machine(), os.path.join(self.build, "nashi", "swift-linux-" + platform.machine())
+        triple, copy = machine + "-nashi-linux-gnu", os.path.join(self.root, DISPATCH + "-nashi")
+        tree = os.path.join(self.build, "nashi-dispatch")
+        (call,) = self.overlay_calls()
+        program, cwd, argv = call[0], call[1], call[2:]
+        self.assertEqual((program, cwd), (self.tree_swiftc(), self.build))
+        self.assertEqual(argv[:2], ["-target", triple])
+
+        def value(option):
+            self.assertEqual(argv.count(option), 1, option)
+            return argv[argv.index(option) + 1]
+        # Linked by the clang and lld of the tree, as the libraries of the target are.
+        self.assertEqual(value("-tools-directory"), os.path.join(self.llvm(), "bin"))
+        self.assertEqual((value("-module-name"), value("-module-link-name"), value("-swift-version")), ("Dispatch", "swiftDispatch", "5"))
+        for flag in ("-enable-library-evolution", "-emit-library", "-emit-module", "-parse-as-library", "-O",
+                     "-whole-module-optimization", "-no-toolchain-stdlib-rpath"):
+            self.assertIn(flag, argv)
+        self.assertEqual(value("-o"), os.path.join(tree, "libswiftDispatch.so"))
+        self.assertEqual(value("-emit-module-path"), os.path.join(tree, "Dispatch.swiftmodule", triple + ".swiftmodule"))
+        self.assertEqual(value("-emit-module-interface-path"), os.path.join(tree, "Dispatch.swiftmodule", triple + ".swiftinterface"))
+        # The sources and shims of the patched copy, never of the checkout, which stays at its pin.
+        self.assertEqual([word for word in argv if word.endswith(".swift")],
+                         [os.path.join(copy, "src", "swift", name) for name in DISPATCH_SOURCES])
+        self.assertEqual(value("-I"), os.path.join(copy, "src", "swift", "shims"))
+        self.assertIn("-I" + os.path.join(copy, "src", "swift", "shims"), argv)
+        # Linked against the libdispatch.so beside the standard library of the target, and loaded from beside it:
+        # no libdispatch of its own, and no search path that leads to another.
+        self.assertEqual(value("-L"), os.path.join(swift, "lib", "swift", "nashi", machine))
+        self.assertEqual([word for word in argv if word.startswith("-L") or word.startswith("-l")], ["-L"])
+        self.assertEqual(argv[argv.index("-rpath") - 1:argv.index("-rpath") + 3], ["-Xlinker", "-rpath", "-Xlinker", "$ORIGIN"])
+        self.assertEqual(argv[argv.index("-soname") - 1:argv.index("-soname") + 3],
+                         ["-Xlinker", "-soname", "-Xlinker", "libswiftDispatch.so"])
+        self.assertEqual([word for word in argv if word.endswith((".c", ".so", ".a", ".o"))],
+                         [os.path.join(tree, "libswiftDispatch.so"), "libswiftDispatch.so"])  # the output, and its soname
+        # After the standard library, which it imports and links against, and before the copy is kept.
+        lines = self.log_lines()
+        self.assertLess(lines.index("standin ninja: good"), lines.index("standin swiftc: overlay good"))
+        for home in (self.tree_stdlib(), self.stdlib_of(1)):
+            swift_lib = os.path.dirname(home)
+            for name in DISPATCH_HEADERS:  # the headers of the libdispatch.so of the target, as its build installed them
+                self.assertEqual(self.read(swift_lib, name), "header %s a\n" % name)
+            self.assertEqual(self.read(swift_lib, "dispatch", "module.modulemap"), "dispatch/generic/module.modulemap as patched\n")
+            for name in ("Dispatch.swiftmodule/%s.swiftmodule" % triple, "Dispatch.swiftmodule/%s.swiftinterface" % triple,
+                         "Dispatch.swiftmodule/%s.swiftdoc" % triple):
+                self.assertEqual(self.read(home, name).split()[1], "a")
+            for directory in (home, os.path.join(home, machine)):
+                self.assertEqual(self.read(directory, "libswiftDispatch.so"), "overlay a\n")
+                self.assertTrue(os.access(os.path.join(directory, "libswiftDispatch.so"), os.X_OK))
+                # One libdispatch: the host's, as before.
+                self.assertEqual(sorted(name for name in os.listdir(directory) if "dispatch" in name.lower()),
+                                 sorted(["libdispatch.so", "libswiftDispatch.so"] + (["Dispatch.swiftmodule"] if directory == home else [])))
+                self.assertEqual(self.read(directory, "libdispatch.so"), "dispatch a\n")
+        with open(os.path.join(self.root, DISPATCH, "dispatch", "generic", "module.modulemap")) as f:
+            self.assertEqual(f.read(), "dispatch/generic/module.modulemap at the pin\n")
+        self.assertEqual(TOOL_MODULE.good_stdlib(self.build), (self.kept(1), triple))
+        # A later job builds it again, and replaces what the job before installed.
+        self.assertEqual(self.run_to_end(mark="b")[0], 0)
+        self.assertEqual(len(self.overlay_calls()), 2)
+        self.assertEqual(self.read(self.stdlib_of(2), "libswiftDispatch.so"), "overlay b\n")
+        self.assertEqual(self.read(os.path.dirname(self.stdlib_of(2)), DISPATCH_HEADERS[0]), "header %s b\n" % DISPATCH_HEADERS[0])
+
+    def test_the_files_of_the_overlay_are_its_module_its_library_and_the_headers_upstream_installs(self):
+        machine = platform.machine()
+        self.assertEqual(sorted(TOOL_MODULE.dispatch_files(machine)), sorted(self.overlay_names()))
+        self.assertEqual(sorted(TOOL_MODULE.dispatch_header_files()), sorted(DISPATCH_HEADERS + ["dispatch/module.modulemap"]))
+        self.assertEqual(TOOL_MODULE.DISPATCH_SOURCES, DISPATCH_SOURCES)
+
+    def test_what_an_earlier_overlay_build_left_is_removed_before_the_next(self):
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        tree, swift_lib = os.path.join(self.build, "nashi-dispatch"), os.path.dirname(self.tree_stdlib())
+        for path in (os.path.join(tree, "stale.o"), os.path.join(swift_lib, "dispatch", "stale.h"), os.path.join(swift_lib, "os", "stale.h")):
+            with open(path, "w") as f:
+                f.write("stale\n")
+        self.assertEqual(self.run_to_end(mark="b")[0], 0)
+        self.assertFalse(os.path.lexists(os.path.join(tree, "stale.o")))
+        for home in (swift_lib, os.path.dirname(self.stdlib_of(2))):
+            for directory in ("dispatch", "os"):
+                self.assertEqual(sorted(os.listdir(os.path.join(home, directory))),
+                                 sorted(os.path.basename(name) for name in DISPATCH_HEADERS + ["dispatch/module.modulemap"]
+                                        if name.startswith(directory + "/")))
+
+    def test_an_overlay_that_is_not_built_ends_the_job_with_exit_1_and_the_last_good_build_stays(self):
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        first, machine = self.built_record(), platform.machine()
+        triple, tree = machine + "-nashi-linux-gnu", os.path.join(self.build, "nashi-dispatch")
+        headers = os.path.join(self.build, "nashi", "swift-linux-" + machine, "libdispatch-linux-%s-prefix" % machine, "include")
+        left = "the build of the Swift overlay of libdispatch ended with status 0 but left no %s"
+        plans = [({"overlay": "fails"}, "the Swift overlay of libdispatch was not built: %s ended with status 1" % self.tree_swiftc(), 1),
+                 ({"overlay": "lacks-0"}, left % os.path.join(tree, "libswiftDispatch.so"), 1),
+                 ({"overlay": "empty-library"}, left % os.path.join(tree, "libswiftDispatch.so"), 1),
+                 ({"overlay": "lacks-1"}, left % os.path.join(tree, "Dispatch.swiftmodule", triple + ".swiftmodule"), 1),
+                 ({"overlay": "lacks-2"}, left % os.path.join(tree, "Dispatch.swiftmodule", triple + ".swiftinterface"), 1),
+                 ({"overlay": "lacks-3"}, left % os.path.join(tree, "Dispatch.swiftmodule", triple + ".swiftdoc"), 1)]
+        plans += [({"dispatch-headers": "lacks-" + name}, "the Swift overlay of libdispatch was not built: there is no %s"
+                   % os.path.join(headers, name), 0) for name in (DISPATCH_HEADERS[0], DISPATCH_HEADERS[-1])]
+        for plan, text, calls in plans:
+            with self.subTest(plan=plan):
+                before = len(self.overlay_calls())
+                self.assertEqual(self.run_to_end(mark="b", **plan), (1, text))
+                self.assertEqual(len(self.overlay_calls()) - before, calls)
+                self.assertEqual(self.built_record(), first)
+                self.assertEqual(TOOL_MODULE.good_stdlib(self.build), (self.kept(1), triple))
+                self.assertEqual(os.listdir(os.path.join(self.build, "nashi-kept")), ["1"])
+                self.assertEqual(self.read(self.stdlib_of(1), "libswiftDispatch.so"), "overlay a\n")
+        self.assertEqual(self.run_to_end(mark="c")[0], 0)
+        self.assertEqual(self.read(self.stdlib_of(2), "libswiftDispatch.so"), "overlay c\n")
+
+    def test_an_overlay_directory_of_another_kind_refuses_a_start(self):
+        os.makedirs(self.build)
+        with open(os.path.join(self.build, "nashi-dispatch"), "w") as f:
+            f.write("not a directory\n")
+        self.assertIn("nashi-dispatch is not a directory; move it away", self.refused())
+
+    def test_a_series_without_one_for_libdispatch_is_refused_and_the_record_names_both(self):
+        self.use(*self.pool["two"])
+        shutil.rmtree(os.path.join(self.series, DISPATCH))
+        self.assertIn("there is no patch series of %s at" % DISPATCH, self.refused())
+        os.mkdir(os.path.join(self.series, DISPATCH))
+        self.assertIn("holds no patch", self.refused())
+        os.rmdir(os.path.join(self.series, DISPATCH))
+        shutil.copytree(os.path.join(self.patches, DISPATCH), os.path.join(self.series, DISPATCH))
+        self.assertEqual(self.run_to_end(mark="a")[0], 0)
+        record = self.built_record()["sources"][DISPATCH]
+        self.assertEqual(record, self.dispatch_record())
+        self.assertEqual([p["name"] for p in record["patches"]], sorted(os.listdir(os.path.join(self.patches, DISPATCH))))
+        self.assertEqual(len(record["patches"]), 1)
 
     def at_the_stdlib(self):
         """Start a job on a tree of one good build and wait until ninja waits at the gate; the job's pid."""
@@ -2369,13 +2586,21 @@ class Patches(Case):
         with open(path, "w") as f:
             json.dump(record, f)
         for name in TOOL_MODULE.stdlib_files(machine) + ["libobjc.so", machine + "/libBlocksRuntime.so", "libdispatch.so",
-                                                         machine + "/libdispatch.so"]:
+                                                         machine + "/libdispatch.so"] + self.overlay_names():
             with self.subTest(name=name):
                 target = os.path.join(self.stdlib_of(1), name)
                 os.rename(target, target + ".away")
                 with self.assertRaises(TOOL_MODULE.Failed) as raised:
                     TOOL_MODULE.good_stdlib(self.build)
                 self.assertIn("has no file %s" % name, str(raised.exception))
+                os.rename(target + ".away", target)
+        for name in DISPATCH_HEADERS + ["dispatch/module.modulemap"]:
+            with self.subTest(name=name):
+                target = os.path.join(os.path.dirname(self.stdlib_of(1)), name)
+                os.rename(target, target + ".away")
+                with self.assertRaises(TOOL_MODULE.Failed) as raised:
+                    TOOL_MODULE.good_stdlib(self.build)
+                self.assertIn("has no file ../%s beside it" % name, str(raised.exception))
                 os.rename(target + ".away", target)
         self.assertEqual(TOOL_MODULE.good_stdlib(self.build), (self.kept(1), machine + "-nashi-linux-gnu"))
 
@@ -2393,7 +2618,8 @@ class Patches(Case):
         self.assertEqual(sorted(os.listdir(os.path.dirname(os.path.join(tree, place)))),
                          sorted(["libBlocksRuntime.so", "libdispatch.so", "libobjc.so", "libobjc.so.A", "objcrt.o", "swiftrt.o",
                                  "glibc.modulemap", "SwiftGlibc.h"]
-                                + ["libswift%s.so" % ("Core" if module == "Swift" else module) for module in MODULES]))
+                                + ["libswift%s.so" % ("Core" if module == "Swift" else module) for module in MODULES]
+                                + ["libswiftDispatch.so"]))
         # A compiler that fails its hello-world gets no runtime, and the copy keeps the object it had.
         self.assertEqual(self.run_to_end(mark="b", swiftc="wrong")[0], 1)
         self.assertEqual(len(self.calls("runtime-calls.jsonl")), 1)
@@ -2693,11 +2919,12 @@ class Patches(Case):
 
     def test_the_real_series_is_well_formed(self):
         series = TOOL_MODULE.series(os.path.join(ROOT, "toolchain", "patches"))
-        self.assertEqual(sorted(series), ["swift"])
-        self.assertTrue(series["swift"])
-        for name, path, digest in series["swift"]:
-            self.assertEqual(os.path.dirname(path), os.path.join(ROOT, "toolchain", "patches", "swift"))
-            self.assertEqual(digest, self.digest(path))
+        self.assertEqual(sorted(series), ["swift", DISPATCH])
+        for repository in series:
+            self.assertTrue(series[repository])
+            for name, path, digest in series[repository]:
+                self.assertEqual(os.path.dirname(path), os.path.join(ROOT, "toolchain", "patches", repository))
+                self.assertEqual(digest, self.digest(path))
 
     # Which compilers test_target.py tries: those built from a series that begins with the tree's.
 
@@ -2745,6 +2972,12 @@ class Patches(Case):
         self.assertIn("is not the record of", self.unusable(built, swiftc + "x", "two"))
         self.assertIn("is not the record of", self.unusable(dict(built, schema=2), swiftc, "two"))
         self.assertIn("is not the record of", self.unusable([], swiftc, "two"))
+        # The series of libdispatch, whose overlay the job builds, is held to the tree's as swift's is.
+        alone = dict(built, sources={"swift": built["sources"]["swift"]})
+        self.assertIn("built without the series of %s that this tree has" % DISPATCH, self.unusable(alone, swiftc, "two"))
+        other = json.loads(json.dumps(built))
+        other["sources"][DISPATCH]["patches"][0]["sha256"] = "0" * 64
+        self.assertIn("of %s, which does not begin with the series of this tree" % DISPATCH, self.unusable(other, swiftc, "two"))
 
     def test_renumbered_gives_the_bytes_git_writes_for_a_series_of_that_length(self):
         work = os.path.join(self.dir, "ten")
@@ -2774,11 +3007,11 @@ class Patches(Case):
             TOOL_MODULE.renumbered(b"From x\n\nno subject\n", 2)
 
     def test_the_real_series_is_what_renumbered_gives_for_its_own_length(self):
-        series = TOOL_MODULE.series(os.path.join(ROOT, "toolchain", "patches"))["swift"]
-        for name, path, digest in series:
-            with open(path, "rb") as f:
-                content = f.read()
-            self.assertEqual(TOOL_MODULE.renumbered(content, len(series)), content, name)
+        for repository, series in TOOL_MODULE.series(os.path.join(ROOT, "toolchain", "patches")).items():
+            for name, path, digest in series:
+                with open(path, "rb") as f:
+                    content = f.read()
+                self.assertEqual(TOOL_MODULE.renumbered(content, len(series)), content, name)
 
 
 def load_tests(loader, tests, pattern):
@@ -2787,6 +3020,7 @@ def load_tests(loader, tests, pattern):
     tests.addTests(loader.loadTestsFromModule(test_objc4))
     tests.addTests(loader.loadTestsFromModule(test_objc_metadata))
     tests.addTests(loader.loadTestsFromModule(test_stdlib))
+    tests.addTests(loader.loadTestsFromModule(test_dispatch))
     tests.addTests(loader.loadTestsFromModule(test_acceptance))
     tests.addTests(loader.loadTestsFromModule(test_rebase))
     return tests
