@@ -2,9 +2,9 @@
  "holdout_total": {
   "fail": 295,
   "no_golden": 0,
-  "pass": 4459,
+  "pass": 4468,
   "quarantined": 1,
-  "total": 4755,
+  "total": 4764,
   "trap": 0
  },
  "modules": {
@@ -32,17 +32,17 @@
      "holdout": {
       "fail": 0,
       "no_golden": 0,
-      "pass": 57,
+      "pass": 66,
       "quarantined": 0,
-      "total": 57,
+      "total": 66,
       "trap": 0
      },
      "public": {
       "fail": 0,
       "no_golden": 0,
-      "pass": 217,
+      "pass": 252,
       "quarantined": 0,
-      "total": 217,
+      "total": 252,
       "trap": 0
      }
     },
@@ -357,15 +357,15 @@
    "holdout": {
     "fail": 0,
     "no_golden": 0,
-    "pass": 1763,
+    "pass": 1772,
     "quarantined": 0,
-    "total": 1763,
+    "total": 1772,
     "trap": 0
    },
    "no_golden": 0,
-   "pass": 6931,
+   "pass": 6966,
    "quarantined": 0,
-   "total": 6931,
+   "total": 6966,
    "trap": 0
   },
   "Foundation": {
@@ -808,9 +808,9 @@
  "total": {
   "fail": 1012,
   "no_golden": 0,
-  "pass": 17687,
+  "pass": 17722,
   "quarantined": 7,
-  "total": 18706,
+  "total": 18741,
   "trap": 0
  }
 }
