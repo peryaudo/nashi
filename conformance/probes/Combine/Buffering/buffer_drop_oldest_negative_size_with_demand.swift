@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Unspecified in the documentation: one element sent with demand to a buffer of size -1 under byRequest and dropOldest, as the last step; possibly fatal (memo item B54).
+// One step short of E1 with a negative size and demand: a buffer of size -1 under byRequest and dropOldest, subscribed and handed its link, the downstream with demand, and no element sent (memo items B54, E1).
 import Combine
 import ProbeKit
 
@@ -420,12 +420,8 @@ func probe_Combine_Buffering_buffer_drop_oldest_negative_size_with_demand(_ r: R
         r.record(key + " display style", mirror.displayStyle.map { "\($0)" } ?? "none")
         r.record(key + " mirror labels", mirror.children.map { $0.label ?? "nil" })
     }
-    let e = [7, 8, 9, 10]
     let rig = BufferRig(-1, .byRequest, "dropOldest", .unlimited)
     rig.attach()
-    r.record("log before", rig.log.items)
-    rig.up.send(e[0])
-    r.record("send returned", rig.up.returned)
     r.record("log", rig.log.items)
     r.record("values", rig.down.values)
     r.record("completions", rig.down.completions)
