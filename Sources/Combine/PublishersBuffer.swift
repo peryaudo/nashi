@@ -155,7 +155,11 @@ where Downstream: Subscriber {
 
     func receive(_ input: Input) -> Subscribers.Demand {
         let arrival = lock.withLock { () -> Arrival in
-            guard case .subscribed(let subscription) = state, terminal == nil else { return .ignored }
+            guard case .subscribed(let subscription) = state else { return .ignored }
+            if case .dropOldest = whenFull, values.count >= size {
+                precondition(!values.isEmpty, "Buffer: dropOldest overflow with no element stored (E1)")
+            }
+            guard terminal == nil else { return .ignored }
             guard values.count >= size else {
                 if downstreamDemand > 0 {
                     if !draining, values.isEmpty {
@@ -176,7 +180,6 @@ where Downstream: Subscriber {
             case .dropNewest:
                 return .ignored
             case .dropOldest:
-                precondition(!values.isEmpty, "Buffer: dropOldest overflow with no element stored (E1)")
                 values.removeFirst()
                 values.append(input)
                 return .ignored
