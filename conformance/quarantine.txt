@@ -8,3 +8,8 @@ Foundation/RunLoop/t2_limitDate_repeating_past oracle: 3 runs did not agree
 Foundation/NSError/q5_description_text oracle: 3 runs did not agree
 Foundation/Threading/a4_priority_mapping_gap oracle: 3 runs did not agree
 Foundation/Threading/a5_priority_instance_gap oracle: 3 runs did not agree
+Foundation/Threading/s1_set_priority_half_3_5 oracle: 3 runs did not agree
+Foundation/Threading/s1_set_priority_step4 oracle: 3 runs did not agree
+Foundation/Threading/s2_instance_priority_0_06 oracle: 3 runs did not agree
+Foundation/Threading/s2_instance_priority_0_07 oracle: 3 runs did not agree
+Foundation/Threading/s2_instance_priority_step4 oracle: 3 runs did not agree
