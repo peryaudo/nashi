@@ -135,7 +135,7 @@ open class NSLock: NSObject, NSLocking, @unchecked Sendable {
 
     @objc(tryLock)
     open func `try`() -> Bool {
-        state.acquire(until: ThreadingDeadline(Date.distantPast))
+        state.acquire(until: ThreadingDeadline.passed)
     }
 
     open func lock(before limit: Date) -> Bool {
@@ -169,7 +169,7 @@ open class NSRecursiveLock: NSObject, NSLocking, @unchecked Sendable {
 
     @objc(tryLock)
     open func `try`() -> Bool {
-        state.acquire(until: ThreadingDeadline(Date.distantPast))
+        state.acquire(until: ThreadingDeadline.passed)
     }
 
     open func lock(before limit: Date) -> Bool {

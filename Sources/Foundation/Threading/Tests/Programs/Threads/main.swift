@@ -266,6 +266,33 @@ do {
     usleep(200_000)
     check(shared["returned"] == 0, "a priority on step 3 is not returned from")
 
+    // Steps 4 and 5 (S1 to S3): 0.07 is step 4 and is not returned from, 4.5/62 rounds up to
+    // step 5, which returns; through the property, the half 3.5/62 rounds up to step 4 and the
+    // block never begins, while step 5 begins and reads 5/62.
+    Thread.detachNewThread {
+        shared["entered4"] = 1
+        _ = Thread.setThreadPriority(0.07)
+        shared["returned4"] = 1
+    }
+    Thread.detachNewThread {
+        let result = Thread.setThreadPriority(4.5 / 62.0)
+        shared.append(String(result), to: "step5")
+        shared.append(String(Thread.threadPriority()), to: "step5")
+    }
+    let stoppedByProperty = Thread { shared["began4"] = 1 }
+    stoppedByProperty.threadPriority = 3.5 / 62.0
+    stoppedByProperty.start()
+    let runByProperty = Thread { shared.append(String(Thread.threadPriority()), to: "property5") }
+    runByProperty.threadPriority = 5.0 / 62.0
+    runByProperty.start()
+    check(shared.wait { shared.list("step5").count == 2 && shared.list("property5").count == 1 }, "the threads on step 5 report")
+    check(shared.list("step5") == ["true", String(5.0 / 62)], "a priority that rounds to step 5 returns true and reads 5/62: \(shared.list("step5"))")
+    check(shared.list("property5") == [String(5.0 / 62)], "a thread set to step 5 runs and reads 5/62: \(shared.list("property5"))")
+    _ = shared.wait { shared["entered4"] == 1 }
+    usleep(200_000)
+    check(shared["entered4"] == 1 && shared["returned4"] == 0, "a priority on step 4 is not returned from")
+    check(shared["began4"] == 0 && !stoppedByProperty.isFinished, "a thread set to the half below step 4 never begins")
+
     // Thread.exit() posts once, ends the block and drops the dictionary.
     let thread = Thread {
         Thread.current.threadDictionary["k"] = NSNumber(value: 1)
