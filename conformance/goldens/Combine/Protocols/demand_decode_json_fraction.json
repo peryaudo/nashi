@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/demand_decode_json_fraction",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isDecodingError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decodingErrorCase",
+      "kind": "value",
+      "value": "dataCorrupted"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5940b42b7be062088e7e45dde8c719b9ec34a33d40fe21e2a8002cd38f060fa"
+}

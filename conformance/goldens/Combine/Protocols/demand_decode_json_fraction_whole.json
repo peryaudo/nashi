@@ -1,0 +1,28 @@
+{
+  "probe": "Combine/Protocols/demand_decode_json_fraction_whole",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": [5]
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[5]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01ee7c51272afc55adecaa2e8da0077233714028219b20c5400207d087fb5c84"
+}

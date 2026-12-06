@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/demand_decode_json_negative_five",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isDecodingError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decodingErrorCase",
+      "kind": "value",
+      "value": "dataCorrupted"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b90f7136dc4023fda39e639a11297adbf6ae21b2e9d7ef57f80078dbda06fe11"
+}
