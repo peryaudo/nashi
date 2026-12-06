@@ -936,6 +936,39 @@ B, completion and cancellation:
   the upstream holds the buffer's object (B36, `buffer_lifetime_after_cancel`,
   `buffer_lifetime_after_finish`, `buffer_lifetime_after_overflow`).
 
+B, the items of 2026-12-06 (B50 to B65):
+- One step short of E1 nothing ends: subscribed and handed the link with nothing sent, with and
+  without demand, and a finish at size 0 that waits for a request (B50, B53, B54:
+  `buffer_drop_oldest_size_zero_no_element`, `buffer_drop_oldest_size_zero_no_element_with_demand`,
+  `buffer_drop_oldest_size_zero_finish`, `buffer_drop_oldest_size_zero_keep_full`,
+  `buffer_drop_oldest_negative_size`, `buffer_drop_oldest_negative_size_with_demand`). With size 1
+  and nothing stored after a delivery, the next element is stored and is no overflow (B51,
+  `buffer_drop_oldest_size_one_after_delivery`).
+- The overflow error of `customError` with demand left and nothing stored: the closure runs and the
+  upstream is cancelled inside the send, which returns `max(0)`, but the error does not reach the
+  downstream inside that call; unlike a finish (B27), it goes out only from a later request (B55,
+  `buffer_custom_error_size_zero_with_demand`).
+- A failure inside the buffer's first request reaches the downstream before its subscription,
+  under either prefetch and with demand; a later request does nothing. An element there is stored
+  and arrives on a request; a finish there waits for a request (B56 to B60:
+  `buffer_failure_inside_first_request_*`, `buffer_element_inside_first_request_*`,
+  `buffer_finish_inside_first_request_*`). The chain of s14256 with the probe's downstream or
+  `filter` after the buffer shows the failure, then the subscription (B61, B62:
+  `buffer_throwing_subject_drop_newest`, `buffer_throwing_subject_drop_oldest`,
+  `buffer_throwing_subject_keep_full`, `buffer_throwing_subject_no_throw`,
+  `buffer_throwing_subject_filter`).
+- After the downstream cancels from inside `receive(_:)`, the stored elements the request
+  released still arrive, and a waiting finish or overflow error does not (B63,
+  `buffer_finish_waiting_cancel_inside_receive`, `buffer_custom_error_waiting_cancel_inside_receive`).
+- After the overflow error cancelled the upstream, a cancel by the downstream cancels it again; a
+  failure of the upstream behind a waiting finish or overflow error is ignored, and the stored
+  elements and the waiting completion arrive on a request (B64, `buffer_cancel_after_overflow_error`,
+  `buffer_failure_after_finish_with_stored`, `buffer_failure_after_overflow_error`).
+- An element sent from inside the downstream's `receive(_:)` while there is room and demand left
+  goes to the downstream at once, ahead of the elements still stored (7, 9, 8), and the delivery
+  in progress then goes on (B65, `buffer_send_inside_receive_subject`). An element that finds room
+  and demand is therefore handed on directly, not stored first.
+
 B, with other publishers: `byRequest` over a sequence takes the whole sequence while the
 subscription is handed over, keeps `size` elements, and drops the rest; `keepFull` takes it `size`
 at a time (B42, B43: `buffer_sequence_sink`, `buffer_sequence_stepwise_by_request`,
@@ -1048,8 +1081,8 @@ E1. An overflow under `dropOldest` with nothing stored.
 - What the recorded call does not show: the precondition does not mention the prefetch strategy,
   the downstream's demand, or whether the size is zero or negative, while the one recorded call
   is of `byRequest`, no demand, and size 0. The other states meet the precondition as it is
-  written, but only by analogy with the recorded one; they are listed under "Not probed" and are
-  the inputs of B52 (with demand), B53 (`keepFull`), and B54 (a negative size); the calls below
+  written; they were reached only by analogy with the recorded one until they became the inputs
+  of B52 (with demand), B53 (`keepFull`), and B54 (a negative size); the calls below
   record that each of them ended the process too.
 - Recorded calls of the run of 2026-12-06, each the last step of its probe (the probes were then
   changed to stop one step short, or removed where an existing probe already stops there):
@@ -1097,8 +1130,8 @@ buffer's first request.
   with the end of s14256 being `removeDuplicates`'s, on E1 of
   `docs/spec/Combine/Filtering.md`, and not the buffer's.
 - What an implementation of this area does: the buffer ends the process on nothing here. It
-  hands the failure on in the order B56 and B61 record, and until their goldens exist in the
-  order s8200 shows (the failure, then the subscription).
+  hands the failure on in the order B56 and B61 record: the failure, then the subscription, as
+  in s8200.
 - Bounds: the event alone, over the manual upstream, B56 (and B57 under `keepFull`, B58 and B59
   for an element and a finish, B60 with demand); the chain of the case one step short, with the
   downstream of the probe after the buffer, B61, with both dropping strategies, with `keepFull`,
@@ -1109,8 +1142,7 @@ buffer's first request.
 
 Each of these would end the oracle host's process by what the pages say, cannot be compared
 between two runs, or cannot be shown by a build that succeeds; or it is the inputs of an item
-added on 2026-12-06 (B50 to B65) of which no golden exists yet, and the entry says which item
-settles it. Where code must do something for
+of a later run that would settle it, named in the entry. Where code must do something for
 them, it takes the behavior the pages state, or the one they permit that assumes the least, as
 written beside each (R62); the inputs that would settle the case are named.
 
@@ -1123,10 +1155,6 @@ written beside each (R62); the inputs that would settle the case are named.
   (B40 bounds the case with `byRequest`, B39 with size 0, B5 with size 1). Inputs that would
   settle it: `buffer(size: -1, prefetch: .keepFull, whenFull: .dropNewest)` over the manual
   upstream, subscribed, the link handed over.
-- A finish or the overflow error that waits behind stored elements when the downstream cancels
-  from inside `receive(_:)`. Taken: nothing reaches a downstream after its cancel except the
-  stored elements B35 shows; the waiting completion is not delivered. Inputs that would settle
-  it: B63.
 - The closure of `customError` for a failure type of `Never` being called (K5): it cannot
   return. Taken: it is called where B20 shows the closure is called, whatever the failure type.
 - Events from several threads at once (whether two deliveries can interleave, whether the closure
@@ -1149,19 +1177,6 @@ written beside each (R62); the inputs that would settle the case are named.
   downstream's `receive(_:)` (E23).
 - The hash value of a `PrefetchStrategy` as a number: it differs between runs; only S2's
   comparisons are recorded.
-- The overflow error of `customError` while the downstream has demand left and nothing is stored
-  (reachable only with a size of 0 or below): no golden shows it. Taken: the error goes out inside
-  the overflowing call, as a finish does with an empty buffer and demand (B27). Inputs that would
-  settle it: B55.
-- A `cancel()` by the downstream after the overflow error has already cancelled the upstream, and
-  a failure of the upstream while a finish or the overflow error waits behind stored elements: no
-  golden shows them. Taken: the cancel is passed to the upstream's subscription again, and the
-  failure is ignored like every event after the upstream ended. Inputs that would settle them:
-  B64.
-- An element that the upstream sends from inside the downstream's `receive(_:)` while the buffer
-  delivers stored elements (only a request is probed there, B13). Taken: it is handled as at any
-  other time, and the delivery in progress hands out what it stores. Inputs that would settle it:
-  B65. A completion sent from there is not an item: taken as the same.
 - For `encode` and `decode`: a request after the upstream completed, and a subscription that
   arrives after a completion passed on before any subscription (E16). Taken: the request is not
   passed on, and the subscription is cancelled. Inputs that would settle them: E11 followed by a
