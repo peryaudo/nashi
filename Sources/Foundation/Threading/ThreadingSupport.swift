@@ -58,6 +58,20 @@ internal final class ThreadingMonitor: @unchecked Sendable {
         return pthread_cond_timedwait(condition, mutex, &time) != ETIMEDOUT
     }
 
+    /// Waits with the mutex held until the condition is signaled or a hundredth of a second has
+    /// passed: for a state that changes without signaling it, such as `isFinished` of an
+    /// operation that keeps its own state, which is read again after each wait.
+    func waitBriefly() {
+        var time = timespec()
+        clock_gettime(CLOCK_REALTIME, &time)
+        time.tv_nsec += 10_000_000
+        if time.tv_nsec >= 1_000_000_000 {
+            time.tv_sec += 1
+            time.tv_nsec -= 1_000_000_000
+        }
+        pthread_cond_timedwait(condition, mutex, &time)
+    }
+
     func signal() {
         pthread_cond_signal(condition)
     }

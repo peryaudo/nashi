@@ -66,6 +66,15 @@ final class Shared: @unchecked Sendable {
 
 final class Plain: Operation, @unchecked Sendable {}
 
+/// An operation that keeps its own state and finishes within `start()` without the base class.
+final class OwnState: Operation, @unchecked Sendable {
+    let done = Shared()
+    override var isFinished: Bool { done["finished"] == 1 }
+    override func start() {
+        done["finished"] = 1
+    }
+}
+
 /// The asynchronous pattern of the Operation page: `start()` returns before the work is done.
 final class Later: Operation, @unchecked Sendable {
     let done = Shared()
@@ -128,12 +137,34 @@ if CommandLine.arguments.count > 1 {
         op.start()
     case "later-in-queue":
         let queue = OperationQueue()
-        queue.addOperation(Later())
+        queue.maxConcurrentOperationCount = 1
+        let first = Later()
+        let second = Later()
+        queue.addOperations([first, second], waitUntilFinished: false)
+        usleep(100_000)
+        print("while the first runs:", first.isExecuting, second.isExecuting, queue.operationCount)
         queue.waitUntilAllOperationsAreFinished()
+        print("after:", first.isFinished, second.isFinished, queue.operationCount)
     case "later-wait":
         let op = Later()
         op.start()
         op.waitUntilFinished()
+        print("finished:", op.isFinished)
+    case "own-state-wait":
+        let op = OwnState()
+        DispatchQueue.global().asyncAfter(deadline: .now() + 0.05) { op.start() }
+        op.waitUntilFinished()
+        print("finished:", op.isFinished)
+    case "started-in-queue":
+        let queue = OperationQueue()
+        queue.isSuspended = true
+        let op = BlockOperation {}
+        queue.addOperation(op)
+        op.start()
+        print("count:", queue.operationCount)
+        queue.isSuspended = false
+        queue.waitUntilAllOperationsAreFinished()
+        print("finished:", op.isFinished)
     case "execution-block-read":
         let op = BlockOperation {}
         _ = op.executionBlocks[0]
