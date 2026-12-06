@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/b9_execution_blocks_first",
+  "records": [
+    {
+      "key": "first_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_empty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d4c869cd9b2fa0a087004164ca6fc6d6775d04188074fbc517197cd61dd1ca8"
+}
