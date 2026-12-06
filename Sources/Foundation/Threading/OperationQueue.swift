@@ -188,13 +188,13 @@ open class OperationQueue: NSObject, @unchecked Sendable {
     @objc(operationCount)
     open var operationCount: Int { operationLock.held { queuedOperations.count } }
 
-    /// D50: the main queue keeps `userInteractive` (M2); a raw value that is no case's reads
-    /// `default` (E6).
+    /// D50: the main queue keeps `userInteractive` (M2); a raw value that is neither a case's
+    /// nor 5 reads `default` (E6).
     @objc(qualityOfService)
     open var qualityOfService: QualityOfService {
         get { operationLock.held { storedQualityOfService } }
         @objc(setQualityOfService:) set {
-            let level = newValue.isCase ? newValue : .default
+            let level = newValue.isOperationLevel ? newValue : .default
             operationLock.held {
                 if !isMain {
                     storedQualityOfService = level

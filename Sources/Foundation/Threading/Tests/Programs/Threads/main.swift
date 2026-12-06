@@ -211,7 +211,7 @@ do {
     check(Thread.main.description.hasSuffix("{number = 1, name = main}"), "the main thread is number 1: \(Thread.main.description)")
 
     // The priority scale between and beyond the values of T13, T39 and A5.
-    let values: [Double] = [0.01, 0.05, 0.25, 0.5, 0.75, 1.0, 3.0]
+    let values: [Double] = [0.1, 0.15, 0.25, 0.5, 0.75, 1.0, 3.0]
     Thread.detachNewThread {
         for value in values {
             _ = Thread.setThreadPriority(value)
@@ -222,18 +222,18 @@ do {
         shared["nan"] = refused && Thread.threadPriority() == before ? 1 : 2
     }
     check(shared.wait { shared["nan"] != 0 }, "the priorities are set")
-    let expected = [1.0, 3.0, 16.0, 31.0, 47.0, 62.0, 62.0].map { String($0 / 62) }
+    let expected = [6.0, 9.0, 16.0, 31.0, 47.0, 62.0, 62.0].map { String($0 / 62) }
     check(shared.list("priorities") == expected, "a priority goes onto 62 steps: \(shared.list("priorities"))")
     check(shared["nan"] == 1, "a priority that is no number is refused and changes nothing")
 
     Thread.detachNewThread {
         shared["entered"] = 1
-        _ = Thread.setThreadPriority(0.005)
+        _ = Thread.setThreadPriority(0.05)
         shared["returned"] = 1
     }
     _ = shared.wait { shared["entered"] == 1 }
     usleep(200_000)
-    check(shared["returned"] == 0, "a priority below the first step is not returned from")
+    check(shared["returned"] == 0, "a priority on step 3 is not returned from")
 
     // Thread.exit() posts once, ends the block and drops the dictionary.
     let thread = Thread {
@@ -257,7 +257,9 @@ do {
     sized.stackSize = 4_096 * 13
     check(sized.stackSize == 65_536, "53248 is rounded up to 65536")
     sized.qualityOfService = QualityOfService(rawValue: 20)!
-    check(sized.qualityOfService == .default, "a level that is no case's is the default")
+    let twenty = sized.qualityOfService
+    sized.qualityOfService = QualityOfService(rawValue: 5)!
+    check(twenty == .default && sized.qualityOfService == .default, "a level that is no case's, 5 included, is the default")
     sized.name = "n"
     check(sized.description.contains(", name = n}"), "a named thread is described with its name")
 }
@@ -267,6 +269,12 @@ do {
 do {
     let shared = Shared()
     let op = Operation()
+    op.qualityOfService = QualityOfService(rawValue: 5)!
+    let five = op.qualityOfService.rawValue
+    op.qualityOfService = QualityOfService(rawValue: 6)!
+    let leveled = OperationQueue()
+    leveled.qualityOfService = QualityOfService(rawValue: 5)!
+    check(five == 5 && op.qualityOfService == .default && leveled.qualityOfService.rawValue == 5, "an operation and a queue keep the level 5 and no other that is no case's")
     for (raw, priority) in [(-100, -8), (-8, -8), (-6, -4), (-4, -4), (-2, 0), (2, 0), (4, 4), (6, 4), (8, 8), (100, 8)] {
         op.queuePriority = Operation.QueuePriority(rawValue: raw)!
         check(op.queuePriority.rawValue == priority, "queue priority \(raw) is moved to \(priority), not \(op.queuePriority.rawValue)")
