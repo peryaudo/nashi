@@ -53,10 +53,7 @@ extension Subscribers {
         public init(from decoder: any Decoder) throws {
             let container = try decoder.singleValueContainer()
             let value = try container.decode(UInt.self)
-            guard value <= Subscribers.Demand.unlimitedRawValue else {
-                throw DecodingError.dataCorruptedError(in: container, debugDescription: "A demand is at most \(Subscribers.Demand.unlimitedRawValue)")
-            }
-            self.init(rawValue: value)
+            self.init(rawValue: Swift.min(value, Subscribers.Demand.unlimitedRawValue))
         }
 
         public static func + (lhs: Subscribers.Demand, rhs: Subscribers.Demand) -> Subscribers.Demand {
@@ -102,7 +99,8 @@ extension Subscribers {
         public static func - (lhs: Subscribers.Demand, rhs: Int) -> Subscribers.Demand {
             if lhs.isUnlimited { return .unlimited }
             let difference = Int(lhs.rawValue).subtractingReportingOverflow(rhs)
-            return finite(difference.partialValue, overflow: difference.overflow)
+            if difference.overflow { return .none }
+            return finite(difference.partialValue, overflow: false)
         }
 
         public static func -= (lhs: inout Subscribers.Demand, rhs: Int) {
