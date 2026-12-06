@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/s4_instance_priority_step4",
+  "records": [
+    {
+      "key": "began_otherwise",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c28796d96ff2b40c8a4d3241f7d9e14effd32978273cbd148f7c3f151d7034a8"
+}
