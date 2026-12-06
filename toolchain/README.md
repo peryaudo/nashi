@@ -382,7 +382,9 @@ the host and copied beside the target's libraries.
   copy of swift is ("The patch series" below). Patch 0001 makes the shims declare dispatch
   objects as Objective-C objects only where `OS_OBJECT_USE_OBJC` says they are; patch 0002 leaves
   out on the target, as on Linux, the process and file-system object sources, which the
-  libdispatch of Linux has no source type for (`os(Linux)` is false on the target).
+  libdispatch of Linux has no source type for (`os(Linux)` is false on the target); patch 0003
+  keeps the wrapper of the main queue in a stored static property, so that every read of
+  `DispatchQueue.main` is one object, as on iOS, where upstream makes a new one at each read.
 - The compiler of the tree compiles them (`dispatch_command` in `build`) in `build/nashi-dispatch`,
   as upstream's CMake does (Swift 5, `-module-link-name swiftDispatch`, blocks), with library
   evolution as the standard library, and links `libswiftDispatch.so` with the clang and lld of

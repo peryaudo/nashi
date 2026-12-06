@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // A program of the Swift overlay of libdispatch on the Nashi target: a block on a serial
-// queue, asyncAfter, a group, a semaphore, a work item, DispatchTime, and the main queue,
-// which dispatchMain drains. Every line it prints depends on what libdispatch did, never on
-// how long it took; test_dispatch.py holds it to Dispatch.expected.
+// queue, asyncAfter, a group, a semaphore, a work item, DispatchTime, the identity of the main
+// queue, and the main queue, which dispatchMain drains. Every line it prints depends on what
+// libdispatch did, never on how long it took; test_dispatch.py holds it to Dispatch.expected.
 
 import Dispatch
 import Glibc
@@ -97,6 +97,14 @@ say("time plus 0.5 s: \((base + 0.5).uptimeNanoseconds)")
 say("time minus 1 us: \((base - .microseconds(1)).uptimeNanoseconds)")
 say("time order: \(base < base + .nanoseconds(1)), \(DispatchTime.now() < .distantFuture)")
 say("interval equality: \(DispatchTimeInterval.seconds(1) == .milliseconds(1000))")
+
+// The main queue is one object: every read of DispatchQueue.main, on any thread, is the same one.
+// Both reads stay alive while they are compared, so a second wrapper could not take the address of the first.
+let firstRead = DispatchQueue.main, secondRead = DispatchQueue.main
+var readOnAnotherQueue: DispatchQueue? = nil
+serial.sync { readOnAnotherQueue = DispatchQueue.main }
+say("main queue identity: \(DispatchQueue.main === DispatchQueue.main), \(firstRead === secondRead), \(readOnAnotherQueue === firstRead)")
+withExtendedLifetime((firstRead, secondRead, readOnAnotherQueue)) {}
 
 // The main queue: blocks submitted to it run in order on the main thread once dispatchMain drains it.
 for index in 0..<3 {
