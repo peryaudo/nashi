@@ -21,7 +21,7 @@ final class BridgeTests: XCTestCase {
     /// and without automatic reference counting, and the format initializers of String (the
     /// last nine checks).
     func testStringsAndArraysCrossInBothDirections() throws {
-        try expectChecks(154, of: try FrameworkBuild.made().program("Bridge", in: bridgePrograms))
+        try expectChecks(155, of: try FrameworkBuild.made().program("Bridge", in: bridgePrograms))
     }
 
     /// Where the documentation states an exception, and where the implementation covers only
@@ -42,7 +42,6 @@ final class BridgeTests: XCTestCase {
                                 ("array-range", "NSArray.getObjects:range:"), ("array-range-abstract", "NSArray.getObjects:range:"),
                                 ("array-range-wrapping", "NSArray.getObjects:range:"),
                                 ("array-hash", "NSArray.hash"), ("array-copy-hash", "NSArray.hash"), ("swift-array-hash", "NSArray.hash"),
-                                ("swift-hash", "CFStringGetTypeID()"),
                                 ("mutable-array-index", "NSArray.object(at:)"), ("mutable-array-bare-count", "NSArray.count"), ("mutable-array-bare-hash", "NSArray.count"),
                                 ("mutable-array-capacity", "NSMutableArray.init(capacity:)"), ("mutable-array-capacity-zero", "NSMutableArray.init(capacity:)"),
                                 ("swift-mutable-array-capacity", "NSMutableArray.init(capacity:)"),
@@ -120,10 +119,8 @@ final class BridgeTests: XCTestCase {
                                     ("implicit-mutable-array", "let list: [Any] = NSMutableArray()", "error:"),
                                     ("mutable-from-array", "let list: NSMutableArray = NSArray()", "cannot convert value of type"),
                                     ("mutable-bridged", "func bridged<T: _ObjectiveCBridgeable>(_: T.Type) where T._ObjectiveCType == NSMutableArray {}\nbridged([Int].self)", "error:"),
-                                    // The classes that exist only as superclasses for the standard library are not declared.
-                                    ("dictionary", "_ = NSDictionary()", "cannot find 'NSDictionary' in scope"),
-                                    ("set", "_ = NSSet()", "cannot find 'NSSet' in scope"),
-                                    ("enumerator", "_ = NSEnumerator()", "cannot find 'NSEnumerator' in scope")] {
+                                    // A class that exists only as a superclass for the standard library is not declared.
+                                    ("set", "_ = NSSet()", "cannot find 'NSSet' in scope")] {
             let ended = try frameworks.typeCheck(preamble + wrong + "\n", name: "bridge-wrong-" + name)
             XCTAssertEqual(ended.status, 1, "\(wrong)\n\(ended.everything)")
             XCTAssertTrue(ended.errors.contains(said), "\(wrong)\n\(ended.errors)")
@@ -176,9 +173,9 @@ final class BridgeTests: XCTestCase {
                                         ("mutable-element", "void f(NSMutableArray<NSString *> *words, NSObject *object) { [words addObject:object]; }", "incompatible pointer types"),
                                         ("mutable-narrower", "void f(NSArray *array) { NSMutableArray *made = array; (void)made; }", "incompatible pointer types"),
                                         ("mutable-nil", "void f(NSMutableArray *array) { [array addObject:nil]; }", "error:"),
-                                        ("undeclared-dictionary", "void f(void) { (void)[NSDictionary class]; }", "error:"),
-                                        ("undeclared-set", "void f(void) { (void)[NSSet class]; }", "error:"),
-                                        ("undeclared-enumerator", "void f(void) { (void)[NSEnumerator class]; }", "error:")] {
+                                        ("dictionary-narrower", "void f(NSDictionary *dictionary) { NSMutableDictionary *made = dictionary; (void)made; }", "incompatible pointer types"),
+                                        ("dictionary-key", "void f(NSDictionary<NSString *, NSArray *> *d, NSString *key) { NSString *value = [d objectForKey:key]; (void)value; }", "incompatible pointer types"),
+                                        ("undeclared-set", "void f(void) { (void)[NSSet class]; }", "error:")] {
                 let ended = try frameworks.checkObjectiveC(include + wrong + "\n", name: "bridge-headers-\(name)-\(mode)", counted: counted)
                 XCTAssertEqual(ended.status, 1, "\(wrong)\n\(ended.everything)")
                 XCTAssertTrue(ended.errors.contains(said), "\(wrong)\n\(ended.errors)")

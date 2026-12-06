@@ -39133,6 +39133,132 @@
       "url": "https://developer.apple.com/documentation/foundation/nsarray/subscript(_:)",
       "area": "Foundation/NSArray",
       "compileProbe": "Foundation/NSArray/compile_NSMutableArray_subscript"
+    },
+    {
+      "name": "Dictionary:_ObjectiveCBridgeable",
+      "kind": "conformance",
+      "declaration": "extension Dictionary : _ObjectiveCBridgeable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/BridgeObjectiveC.swift",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "Dictionary._ObjectiveCType",
+      "kind": "typealias",
+      "declaration": "typealias _ObjectiveCType = NSDictionary",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/BridgeObjectiveC.swift",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "Dictionary._bridgeToObjectiveC()",
+      "kind": "method",
+      "declaration": "func _bridgeToObjectiveC() -> NSDictionary",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/BridgeObjectiveC.swift",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "Dictionary._forceBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _forceBridgeFromObjectiveC(_ source: NSDictionary, result: inout Dictionary?)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/BridgeObjectiveC.swift",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "Dictionary._conditionallyBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _conditionallyBridgeFromObjectiveC(_ source: NSDictionary, result: inout Dictionary?) -> Bool",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/BridgeObjectiveC.swift",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "Dictionary._unconditionallyBridgeFromObjectiveC(_:)",
+      "kind": "method",
+      "declaration": "static func _unconditionallyBridgeFromObjectiveC(_ source: NSDictionary?) -> Dictionary",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/BridgeObjectiveC.swift",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "AnyHashable:_ObjectiveCBridgeable",
+      "kind": "conformance",
+      "declaration": "extension AnyHashable : _ObjectiveCBridgeable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/BridgeObjectiveC.swift",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "AnyHashable._ObjectiveCType",
+      "kind": "typealias",
+      "declaration": "typealias _ObjectiveCType = NSObject",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/BridgeObjectiveC.swift",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "AnyHashable._bridgeToObjectiveC()",
+      "kind": "method",
+      "declaration": "func _bridgeToObjectiveC() -> NSObject",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/BridgeObjectiveC.swift",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "AnyHashable._forceBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _forceBridgeFromObjectiveC(_ source: NSObject, result: inout AnyHashable?)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/BridgeObjectiveC.swift",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "AnyHashable._conditionallyBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _conditionallyBridgeFromObjectiveC(_ source: NSObject, result: inout AnyHashable?) -> Bool",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/BridgeObjectiveC.swift",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "AnyHashable._unconditionallyBridgeFromObjectiveC(_:)",
+      "kind": "method",
+      "declaration": "static func _unconditionallyBridgeFromObjectiveC(_ source: NSObject?) -> AnyHashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/BridgeObjectiveC.swift",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "FileAttributeKey:_ObjectiveCBridgeable",
+      "kind": "conformance",
+      "declaration": "extension FileAttributeKey : _ObjectiveCBridgeable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/fileattributekey",
+      "area": "Foundation/Bridge"
+    },
+    {
+      "name": "FileAttributeType:_ObjectiveCBridgeable",
+      "kind": "conformance",
+      "declaration": "extension FileAttributeType : _ObjectiveCBridgeable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/fileattributetype",
+      "area": "Foundation/Bridge"
     }
   ]
 }

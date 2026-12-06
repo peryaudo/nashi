@@ -304,7 +304,7 @@ private final class StandIn {
             (essentials, StandIn.imports + "public func essential() -> Int { Int(shim_three()) + 3 + collected() }\n"),
             // With what Foundation's own sources name of the two modules (Sources/Foundation/RunLoop,
             // Sources/Foundation/Number, Sources/Foundation/Error, Sources/Foundation/Bridge,
-            // Sources/Foundation/String).
+            // Sources/Foundation/String, Sources/Foundation/Dictionary).
             (foundation.appendingPathComponent("FoundationEssentials/Other.swift"),
              "public func other() -> Int { essential() }\npublic typealias TimeInterval = Double\n"
              + "public struct Date: Sendable {\n    public var timeIntervalSinceReferenceDate: TimeInterval\n"
@@ -324,7 +324,27 @@ private final class StandIn {
              + "        public static let widthInsensitive = CompareOptions(rawValue: 256)\n        public static let forcedOrdering = CompareOptions(rawValue: 512)\n"
              + "        public static let regularExpression = CompareOptions(rawValue: 1024)\n    }\n}\n"
              + "public struct Data: Sendable {\n    var bytes: [UInt8]\n    public init(_ bytes: [UInt8]) { self.bytes = bytes }\n"
-             + "    public func withUnsafeBytes<R>(_ body: (UnsafeRawBufferPointer) throws -> R) rethrows -> R { try bytes.withUnsafeBytes(body) }\n}\n"),
+             + "    public func withUnsafeBytes<R>(_ body: (UnsafeRawBufferPointer) throws -> R) rethrows -> R { try bytes.withUnsafeBytes(body) }\n}\n"
+             + "public struct URL: Sendable {}\n"
+             + "public struct FileAttributeKey: RawRepresentable, Sendable {\n    public let rawValue: String\n    public init(rawValue: String) { self.rawValue = rawValue }\n"
+             + "    public static let size = FileAttributeKey(rawValue: \"size\")\n"
+             + "    public static let type = FileAttributeKey(rawValue: \"type\")\n"
+             + "    public static let creationDate = FileAttributeKey(rawValue: \"creationDate\")\n"
+             + "    public static let modificationDate = FileAttributeKey(rawValue: \"modificationDate\")\n"
+             + "    public static let posixPermissions = FileAttributeKey(rawValue: \"posixPermissions\")\n"
+             + "    public static let ownerAccountID = FileAttributeKey(rawValue: \"ownerAccountID\")\n"
+             + "    public static let ownerAccountName = FileAttributeKey(rawValue: \"ownerAccountName\")\n"
+             + "    public static let groupOwnerAccountID = FileAttributeKey(rawValue: \"groupOwnerAccountID\")\n"
+             + "    public static let groupOwnerAccountName = FileAttributeKey(rawValue: \"groupOwnerAccountName\")\n"
+             + "    public static let extensionHidden = FileAttributeKey(rawValue: \"extensionHidden\")\n"
+             + "    public static let immutable = FileAttributeKey(rawValue: \"immutable\")\n"
+             + "    public static let appendOnly = FileAttributeKey(rawValue: \"appendOnly\")\n"
+             + "    public static let systemFileNumber = FileAttributeKey(rawValue: \"systemFileNumber\")\n"
+             + "    public static let systemNumber = FileAttributeKey(rawValue: \"systemNumber\")\n"
+             + "    public static let hfsTypeCode = FileAttributeKey(rawValue: \"hfsTypeCode\")\n"
+             + "    public static let hfsCreatorCode = FileAttributeKey(rawValue: \"hfsCreatorCode\")\n"
+             + "}\n"
+             + "public struct FileAttributeType: RawRepresentable, Sendable {\n    public let rawValue: String\n    public init(rawValue: String) { self.rawValue = rawValue }\n}\n"),
             (foundation.appendingPathComponent("FoundationInternationalization/International.swift"),
              "import FoundationEssentials\nimport _FoundationICU\npublic func international() -> Int { essential() * 2 }\n"
              + "public func unicodeVersion() -> Int { var version = UVersionInfo(0, 0, 0, 0); withUnsafeMutablePointer(to: &version.0) { u_getVersion($0) }; return Int(version.0) }\n"
