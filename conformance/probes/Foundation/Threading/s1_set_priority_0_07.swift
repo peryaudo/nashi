@@ -2,18 +2,18 @@
 // S1: Thread.setThreadPriority(_:) with 0.07 (4.34 sixty-seconds, nearest step 4),
 // called from the only thread of the probe's own; no other thread, queue or timer of the probe's
 // exists while it runs.
-// Each step is published as soon as it is known: that the body began, the result of the call,
-// Thread.threadPriority() after it, and whether the thread finished; all waits share one limit.
+// Whether the call returns within the limit at step 4 is decided by the host's scheduling (spec
+// memo S, RULEBOOK R67), so it is not recorded. Recorded: that the body began, and whether a call
+// that returned gave false or was followed by a Thread.threadPriority() other than step 4 (4/62);
+// a call that has not returned at the limit records false there, as one that gave true and step 4.
 import Foundation
 import ProbeKit
 
 private final class Box: @unchecked Sendable {
     let gate = NSCondition()
     var entered = false
-    var returned = false
-    var result = false
-    var readBack = false
-    var priority = -1.0
+    var otherwise = false
+    var done = false
     func change(_ body: () -> Void) {
         gate.lock()
         body()
@@ -42,18 +42,13 @@ func probe_Foundation_Threading_s1_set_priority_0_07(_ r: Recorder) {
     let t = Thread {
         box.change { box.entered = true }
         let ok = Thread.setThreadPriority(0.07)
-        box.change { box.result = ok; box.returned = true }
         let after = Thread.threadPriority()
-        box.change { box.priority = after; box.readBack = true }
+        let otherwise = !ok || (after * 62.0).rounded() != 4.0
+        box.change { box.otherwise = otherwise; box.done = true }
     }
     let end = Date(timeIntervalSinceNow: 0.6)
     t.start()
-    _ = box.waitFor(end) { box.readBack }
-    let finished = box.waitFor(end) { t.isFinished }
+    _ = box.waitFor(end) { box.done }
     r.record("entered", box.read { box.entered })
-    r.record("returned", box.read { box.returned })
-    r.record("result", box.read { box.result })
-    r.record("read_back", box.read { box.readBack })
-    r.record("priority", box.read { box.priority })
-    r.record("finished", finished)
+    r.record("returned_otherwise", box.read { box.otherwise })
 }

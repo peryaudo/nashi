@@ -30,7 +30,8 @@ asked the oracle the questions the first run left open: the items marked "(cycle
 "Unspecified", which the run of cycle 61 answered ("Observed"). The run of cycle 63 continues
 that unit: the memo asks again, under "S", the one question the oracle has not answered (steps
 4 and 5 of the priority scale, X25), in a form in which no thread competes with another; its
-answers are under "Observed" (S): step 5 is returned from and step 4 is not.
+answers are under "Observed" (S): step 5 is returned from, and three runs did not agree on step 4,
+whose answer the memo therefore takes as decided by the host (S, RULEBOOK R67).
 
 The reference pages say what each lock method returns, that `NSLock` is not recursive and must
 be unlocked by the thread that locked it, how a condition releases and retakes its lock around a
@@ -1457,13 +1458,17 @@ R62).
   These points are of the kind RULEBOOK R68 names. A4's and A5's third lists asked them with
   ten threads against one limit; three oracle runs did not agree, both probes are quarantined
   and neither has a golden. S1 to S3 asked them again, one input on one thread per probe (cycle
-  63): step 5 is returned from, and of step 4 the two probes three runs agreed on had not
-  returned ("Observed", S), while four other probes of step 4 were quarantined. The code
-  stops steps 0 to 4 and runs step 5 and above, as the stable goldens show; that the
-  quarantined inputs of step 4 also stop is the choice R62 asks for, settled only by an
-  oracle run that agrees on them. The goldens of
-  steps 0 to 3 record only that the call had not returned within the probe's 0.6 s limit, not
-  that the thread never runs again, which is what the code does.
+  63): step 5 is returned from; of step 4 four probes were quarantined, three runs not
+  agreeing although each made one thread, and the two whose runs agreed have the same form, so
+  their agreement shows no answer ("Observed", S). By the closing paragraph of S, whether the
+  call returns (or the block begins) at step 4 is decided by the host's scheduling and not by
+  the API (R67): no golden records it and no probe of S's form can, and whether the unit can be finished
+  with it is not for this memo to say (R68; PROMPT.md §3). The probes of step 4 were rewritten
+  to record only what does not depend on it (see "Probes"). The code stops steps 0 to 4 and
+  runs step 5 and above (commit 0e1d9bd2); for step 4 that is not what a golden shows. The
+  goldens of steps 0 to 3 record only that the call had not returned within the probe's 0.6 s
+  limit, not that the thread never runs again, which is what the code does; no probe within
+  the one second of PROMPT.md §7.1 tells the two apart.
 - X27. Whether a queue lets an operation go before or after its completion block runs, and
   so whether `operationCount` counts it and `waitUntilAllOperationsAreFinished()` waits for
   the block (D34, D45): Nashi lets it go first, so a completion block that waits for its own
@@ -1815,12 +1820,14 @@ Source for S: the public goldens of the oracle run of cycle 63 (iOS 26.2).
   the property the same four inputs began and read the same values
   (`s2_instance_priority_step5`, `s2_instance_priority_half_4_5`, `s2_instance_priority_0_09`,
   `s2_instance_priority_half_5_5`). So the halves round away from zero below step 6 as well.
-- Step 4, where three runs agreed, is not returned from: 0.07 (4.34/62) had not returned
-  through the call (`s1_set_priority_0_07`), and through the property the block of 3.5/62,
-  the half that rounds up to step 4, never began (`s2_instance_priority_half_3_5`). The other
-  probes of step 4 (`s1_set_priority_step4`, `s1_set_priority_half_3_5`,
-  `s2_instance_priority_step4`, `s2_instance_priority_0_07`) were quarantined, three runs not
-  agreeing although each made one thread; no golden of step 4 shows the call returning.
+- Step 4 has no answer: four of its probes (`s1_set_priority_step4`, `s1_set_priority_half_3_5`,
+  `s2_instance_priority_step4`, `s2_instance_priority_0_07`) were quarantined, their three runs
+  not reaching the same steps within the limit although each made one thread, so in some run
+  of each the call returned or the block began and in another it had not. Two probes of the
+  same form and the same step had runs that agreed on not having returned (0.07 through the
+  call, 3.5/62 through the property); with the siblings disagreeing, that agreement is taken
+  as chance, and step 4 as an input the host decides (S, R67). Those goldens were written for
+  probes that have since been rewritten (see "Probes") and are not evidence of the mapping.
 
 ## Ended the process
 
@@ -2016,14 +2023,26 @@ and the last the 22 of cycle 63.
   (`s2_instance_priority_*`) set `threadPriority` before `start()` and record `entered`,
   `read_back`, `priority` and `finished`. The fractions are written as the division of two
   `Double` literals. Public for both routes (R59): `step4` (4/62), `step5` (5/62), `0_07`,
-  `half_3_5`, `half_4_5`, `0_09` and `half_5_5`, so that the step at which the call begins
-  to return, rounding to the nearest step, and the direction of the halves below step 6 are
-  each told apart by public goldens; S3 has `s3_set_priority_step3`, `s3_set_priority_step6`,
-  `s3_instance_priority_step3` and `s3_instance_priority_step6`, all public. The holdout
-  holds two probes of each route, each asking an input of S1's list whose nearest step public
-  probes of the same route also ask with other inputs, among them an input that is a step
-  exactly and one that is neither a step nor a half; each records only the keys those public
-  probes record (R60). The quarantined `a4_priority_mapping_gap` and
+  `half_3_5`, `half_4_5`, `0_09` and `half_5_5`, so that rounding to the nearest step and the
+  direction of the halves below step 6 are told apart by public goldens; S3 has
+  `s3_set_priority_step3`, `s3_set_priority_step6`, `s3_instance_priority_step3` and
+  `s3_instance_priority_step6`, all public. After the review of cycle 63 the probes of step 4
+  (`step4`, `0_07` and `half_3_5` of both routes, and the holdout's two of step 4) no longer
+  record whether the call returned or the block began within the limit, which the host decides
+  (S, R67): an S1 probe of step 4 records `entered` and `returned_otherwise` (the call returned
+  and gave `false`, or `Thread.threadPriority()` after it was not step 4), an S2 probe of step
+  4 records `began_otherwise` (the block began and read a value other than step 4); a call or
+  block that has not run at the limit records `false`, as one that gave `true` and step 4. So
+  their goldens tell "returns `false`" and "returns and reads another value" apart from the
+  other two answers of S, and leave open only what the host decides. The holdout holds two
+  probes of each route, each with an input of S1's list that is neither an exact step nor a
+  half, one whose nearest step is 4 and one whose nearest step is 5. Each records only the keys
+  the public probes of its step and route record, and those public probes observe the same
+  behavior with other inputs (R60): for step 4 `s1_set_priority_step4`, `s1_set_priority_0_07`
+  and `s1_set_priority_half_3_5` through the call, `s2_instance_priority_step4`,
+  `s2_instance_priority_0_07` and `s2_instance_priority_half_3_5` through the property; for
+  step 5 `s1_set_priority_step5` and `s1_set_priority_half_4_5`, `s2_instance_priority_step5`
+  and `s2_instance_priority_half_4_5`. The quarantined `a4_priority_mapping_gap` and
   `a5_priority_instance_gap` are left as they are. Over the area the holdout is 95 of 514:
   36 compile probes of 211 and 59 behavior probes of 303.
 
@@ -2061,7 +2080,10 @@ Not a statement about Apple's behavior.
   cases, and every other value reads `default`, as the goldens of every integer from -2 to 40
   and of the far values show; the values beyond -2 to 40 other than the far samples are
   unrecorded, and the code reads them like the far samples.
-- The choices R62 asks for are X2 to X4, X23, X24, X26 and X27 under "Not probed", and the
-  quarantined inputs of step 4 under X25. The code stops a thread put on steps 0 to 4 and runs
-  one on step 5 or above (S1 to S3: `s1_set_priority_0_07`, `s2_instance_priority_half_3_5`,
-  `s1_set_priority_step5`, `s2_instance_priority_step5`).
+- The choices R62 asks for are X2 to X4, X23, X24, X26 and X27 under "Not probed". Of the
+  priority scale, the goldens show steps 0 to 3 not returned from within the limit and step 5
+  and above returned from (S1 to S3: `s3_set_priority_step3`, `s1_set_priority_step5`,
+  `s2_instance_priority_step5`). Whether the call returns at step 4 is decided by the host
+  (S, X25, R67): no golden records it, so stopping a thread put on step 4, which the code does,
+  is not an answer the goldens give, and whether the unit can be finished with step 4 so is not
+  for this memo to say (R68; PROMPT.md §3). The rewritten probes of step 4 have no golden yet.
