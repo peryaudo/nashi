@@ -423,8 +423,8 @@ of this form, and a directory for a repository it cannot build patched. Two can 
 be named, and that of no other repository it builds), and `swift-corelibs-libdispatch`, whose
 copy only the job's own build of the Swift overlay reads; the build script still builds the C
 library from the unpatched checkout. Each needs a series of its own, and the record of a build
-names both. `rebase` moves the series of `swift` alone; the two patches of libdispatch are moved
-to another release by hand, in the same way.
+names both. `rebase` moves the series of `swift` alone; the three patches of libdispatch are
+moved to another release by hand, in the same way.
 
 To change the series of `swift` (the series of libdispatch likewise, in a clone of its checkout),
 work in a clone of the pinned `swift` checkout outside every worktree:
