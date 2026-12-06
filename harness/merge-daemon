@@ -9,7 +9,8 @@ Usage (the state is that of the root worktree, harness/state/, which git ignores
   harness/merge-daemon --enqueue <json> put one request on the queue and start a daemon when none
                                         runs; prints {"requestId": "<id>"} (harness/step queue-merge
                                         calls this; the JSON holds item, reviewers, area, baseline,
-                                        and shard, the absolute path of the shard worktree)
+                                        shard, the absolute path of the shard worktree, and after,
+                                        a list of request ids, empty unless given)
   harness/merge-daemon --status         print {"running", "pending": [requests], "results": [ids]}
   harness/merge-daemon --result <id>    print the result of a request; exit status 3 while it has none
 
@@ -25,11 +26,16 @@ Files below harness/state/:
   merge-results/<id>.json   the result of the request, written once, before the request is removed.
   merge-daemon.log          what the daemons printed.
 
+A request whose "after" names earlier requests (fuzz-loop's regression cases, which go to main only
+after every group of the run) is judged only when the result of each of them is merged; otherwise
+harness/merge-request is not run for it and its result has the status groups-unmerged, with the
+requests that did not merge in "unmerged".
+
 A result holds requestId, item, shard, reviewers, area, baseline, and:
   status    merged, sendback, refused, or lost, by the reading the workflows gave the output of
-            harness/merge-request until this daemon took it over: merged and sendback only when the
-            JSON it printed agrees with itself and with its exit status (0 merged, 1 not merged);
-            refused for a result that is not judged and whose reason starts with
+            harness/merge-request until this daemon took it over (or groups-unmerged, above): merged
+            and sendback only when the JSON it printed agrees with itself and with its exit status
+            (0 merged, 1 not merged); refused for a result that is not judged and whose reason starts with
             "not judged (lost): " (merge-request refused the unit without judging it, harness/CYCLE.md
             step 7); lost for everything else (no JSON, a report that contradicts itself, a run that
             was killed), which is a failure of the machinery and not of the unit.
@@ -91,6 +97,9 @@ def valid_request(request):
         return "baseline is true or false, and true only with an area"
     if not isinstance(request.get("shard"), str) or not os.path.isabs(request["shard"]):
         return "shard is not the absolute path of a worktree"
+    after = request.get("after", [])
+    if not isinstance(after, list) or not all(isinstance(a, str) and REQUEST.match(a) for a in after):
+        return "after is not a list of request ids"
     return None
 
 
@@ -102,7 +111,7 @@ def enqueue(state, text):
     problem = valid_request(request)
     if problem:
         raise ValueError(problem)
-    request = {k: request[k] for k in ("item", "reviewers", "area", "baseline", "shard")}
+    request = dict({k: request[k] for k in ("item", "reviewers", "area", "baseline", "shard")}, after=request.get("after", []))
     queue = os.path.join(state, "merge-queue")
     with open(os.path.join(queue, ".lock"), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
@@ -120,6 +129,8 @@ def enqueue(state, text):
             with open(counter) as f:
                 number = int(f.read().strip() or "0")
         request_id = "%06d-%s" % (number, request["item"].replace("/", "_"))
+        if any(a >= request_id for a in request["after"]):
+            raise ValueError("after names a request that is not earlier than this one")
         request["requestId"] = request_id
         write_json(os.path.join(queue, request_id + ".json"), request)
         with open(counter + ".tmp", "w") as f:
@@ -195,6 +206,20 @@ def revert_outcome(item, shard):
     return {"reverted": False, "revertProblem": "%s did not exit with status 0 (status %d), %s. %s%s" % (command, status, until, nxt, said)}
 
 
+def unmerged_before(state, after):
+    """The requests of after whose result is not merged (or that have none)."""
+    left = []
+    for request_id in after:
+        try:
+            with open(os.path.join(state, "merge-results", request_id + ".json")) as f:
+                status = json.load(f).get("status")
+        except (OSError, ValueError, AttributeError):
+            status = None
+        if status != "merged":
+            left.append(request_id)
+    return left
+
+
 def judge(state, request_id, request):
     """Runs harness/merge-request for the request (or reads the run a killed daemon left) and returns the result."""
     queue = os.path.join(state, "merge-queue")
@@ -202,6 +227,12 @@ def judge(state, request_id, request):
     result = {k: request.get(k) for k in ("item", "shard", "reviewers", "area", "baseline")}
     result["requestId"] = request_id
     printed, status, stderr = None, -1, ""
+    unmerged = [] if os.path.exists(running) or valid_request(request) else unmerged_before(state, request.get("after", []))
+    if unmerged:
+        result.update(status="groups-unmerged", exitStatus=-1, mergeResult=None, unmerged=unmerged,
+                      reason="harness/merge-request was not run: the requests %s that this one comes after did not merge, "
+                             "so the unit was not submitted and its commits stay in the shard" % ", ".join(unmerged))
+        return result
     if os.path.exists(running):
         with open(running) as f:
             before = int(f.read().strip() or "0")

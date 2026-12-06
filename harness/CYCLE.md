@@ -97,7 +97,10 @@ which the workflows launch; the planner is not asked about it.
      and the reason merge-request printed, and a `lost` one is a failure of the machinery (no
      result printed, a report that contradicts itself) that leaves the unit's commits in the shard,
      to be submitted again with `harness/merge-request --json` in the shard once its `reason` is
-     cleared. While the result is missing, `harness/merge-daemon --status` says whether a daemon
+     cleared. A request queued with `after` (the regression cases of a `fuzz-loop` run, queued
+     after the requests of its groups) is judged only when the result of each of those requests is
+     `merged`; otherwise its result has the status `groups-unmerged`, naming them in `unmerged`, and
+     is read as the `fuzz-loop` status of that name below. While the result is missing, `harness/merge-daemon --status` says whether a daemon
      runs and which requests are pending: when the request is pending and no daemon runs, start one
      with `harness/merge-daemon` in the background from the root worktree; at the end of the cycle
      write every open request id with its item under in-progress work in `PROGRESS.md`, so that the
@@ -183,10 +186,13 @@ which the workflows launch; the planner is not asked about it.
    - `app-bringup` result: add each returned area to `BACKLOG.md` as `- [ ] area <id> -- <references>
      references (<app>)`, ordered by references; add each `undocumented` symbol to `docs/known-gaps.md`.
    - `fuzz-loop` result: its status is that of the unit `<id>`, the regression cases; each entry of
-     `groups` is recorded as a `burndown` result of its own (`<id>-<slug>`). `clean` and `merged`:
+     `groups` is recorded as a `burndown` result of its own (`<id>-<slug>`), a `queued` group by the
+     daemon's result of its request. A `queued` run has every group queued and the regression
+     cases queued after them; its daemon result is read with the statuses below. `clean` and `merged`:
      `tools/next-work --record <id> ok`. `cases-differ` and `sendback`: `--record <id> fail`; the
-     same id runs again. `groups-unmerged`: record nothing and do not launch the id again until
-     the merge log shows every group merged (bring each to main as its own result says).
+     same id runs again. `groups-unmerged` (from the workflow, or from the daemon when the request
+     of a group did not merge): record nothing and do not launch the id again until the merge log
+     shows every group merged (bring each to main as its own result says).
      `cases-unmerged`: record nothing, do not launch again; once the merge log shows every group
      of the earlier results merged, run `harness/merge-request --json --item <id> --reviewers 1`
      in the shard and record what it prints. `fuzz-failed`: not a failure; launch again only when
