@@ -66,6 +66,18 @@ final class Shared: @unchecked Sendable {
 
 final class Plain: Operation, @unchecked Sendable {}
 
+/// The asynchronous pattern of the Operation page: `start()` returns before the work is done.
+final class Later: Operation, @unchecked Sendable {
+    let done = Shared()
+    override var isAsynchronous: Bool { true }
+    override var isExecuting: Bool { done["started"] == 1 && done["finished"] == 0 }
+    override var isFinished: Bool { done["finished"] == 1 }
+    override func start() {
+        done["started"] = 1
+        DispatchQueue.global().asyncAfter(deadline: .now() + 0.2) { self.done["finished"] = 1 }
+    }
+}
+
 if CommandLine.arguments.count > 1 {
     switch CommandLine.arguments[1] {
     case "unlock-not-held":
@@ -114,6 +126,14 @@ if CommandLine.arguments.count > 1 {
         let op = Plain()
         op.addDependency(Operation())
         op.start()
+    case "later-in-queue":
+        let queue = OperationQueue()
+        queue.addOperation(Later())
+        queue.waitUntilAllOperationsAreFinished()
+    case "later-wait":
+        let op = Later()
+        op.start()
+        op.waitUntilFinished()
     case "execution-block-read":
         let op = BlockOperation {}
         _ = op.executionBlocks[0]
