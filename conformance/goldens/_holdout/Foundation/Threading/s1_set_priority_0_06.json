@@ -7,32 +7,12 @@
       "value": true
     },
     {
-      "key": "returned",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "result",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "read_back",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "priority",
-      "kind": "value",
-      "value": -1.0
-    },
-    {
-      "key": "finished",
+      "key": "returned_otherwise",
       "kind": "value",
       "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7bcf293952d7f5b044c21329417c86627f88f5db619545a08f13ed4d2196c2b4"
+  "source_sha256": "df750edb0b7f374f047d33b85cea3bf3ea6fe61bec6848b4641439c8e1ffb71e"
 }
