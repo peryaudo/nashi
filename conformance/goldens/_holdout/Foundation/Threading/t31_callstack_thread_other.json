@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/t31_callstack_thread_other",
+  "records": [
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "symbols_non_empty_addresses_non_empty_counts_equal",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "151036b96e528221c21009b444a793e28adbfc554b994c3a2e7ea540c2327301"
+}

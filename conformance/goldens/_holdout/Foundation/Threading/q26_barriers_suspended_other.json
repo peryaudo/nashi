@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/q26_barriers_suspended_other",
+  "records": [
+    {
+      "key": "operationCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ran_while_suspended",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["0", "1", "2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "414b7938e00b417ccee3185525dfbaf2601b5756c9154975f8c0c39c95aa6e0f"
+}

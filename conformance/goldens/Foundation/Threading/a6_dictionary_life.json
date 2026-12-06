@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Threading/a6_dictionary_life",
+  "records": [
+    {
+      "key": "ran",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inside_holds_keys",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "inside_same_dictionary",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept_count_after",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "thread_count_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "same_dictionary_after",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8cdeb7996dfa8b73c110c1dfc58672c98c6442139ea91cfc2f2ee90be02c988"
+}

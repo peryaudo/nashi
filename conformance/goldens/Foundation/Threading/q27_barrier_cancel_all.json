@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/q27_barrier_cancel_all",
+  "records": [
+    {
+      "key": "main_counts",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "barrier_runs",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "cancelled",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7006063a96600a4dc6bcaa7690ed54b3892206ce474cf4ceaf8ad9ffe50b7818"
+}

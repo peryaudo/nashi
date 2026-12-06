@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/t32_callstack_elements",
+  "records": [
+    {
+      "key": "all_symbols_non_empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "symbols_count_stable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "addresses_count_stable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6811587a702cc5162d8b76d8a43ccf8bd2e1dad5e91de5d215630e6fbe85683"
+}

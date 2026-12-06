@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/t30_detach_selector_exit",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "deliveries",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "observer_on_exiting_thread",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85150bad53207e105ee8ac884942057d9079851b1ff2530a0fa70a062dff19df"
+}

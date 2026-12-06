@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Threading/a1_lock_description",
+  "records": [
+    {
+      "key": "NSLock",
+      "kind": "value",
+      "value": ["<NSLock: 0x<addr>>{name = nil}", "<NSLock: 0x<addr>>{name = 'probe.lock'}"]
+    },
+    {
+      "key": "NSLock_debug_equals_description",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "NSRecursiveLock",
+      "kind": "value",
+      "value": ["<NSRecursiveLock: 0x<addr>>{recursion count = 0, name = nil}", "<NSRecursiveLock: 0x<addr>>{recursion count = 0, name = 'probe.lock'}"]
+    },
+    {
+      "key": "NSRecursiveLock_debug_equals_description",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "NSCondition",
+      "kind": "value",
+      "value": ["<NSCondition: 0x<addr>>{name = nil}", "<NSCondition: 0x<addr>>{name = 'probe.lock'}"]
+    },
+    {
+      "key": "NSCondition_debug_equals_description",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93d76bbaa79aa28c4946a5ea24fa59858747d2bd00726eb9ac800c83048d77e2"
+}

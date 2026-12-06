@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/q31_current_dispatch",
+  "records": [
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "global_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "underlying_nil_is_queue",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a48513132bc76498a9741d9a8a884b25678fcc62f2d7627a38d860c86d675de4"
+}

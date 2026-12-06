@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/t36_exit_nested",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["block", "f", "g"]
+    },
+    {
+      "key": "first_observer_deliveries",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "second_observer_deliveries",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08855d20442e9185dd5d719e153f8737a4dba36e8f5ce1ea50ad4461af403de0"
+}

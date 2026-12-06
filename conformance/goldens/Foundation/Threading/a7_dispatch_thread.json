@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/a7_dispatch_thread",
+  "records": [
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "main_same_executing_finished_cancelled_ismain",
+      "kind": "value",
+      "value": [false, true, true, false, false, false]
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15bffa99d27c59da2e5da0117ced5c13cda0bbd03a41aae2e844647eb36b8041"
+}

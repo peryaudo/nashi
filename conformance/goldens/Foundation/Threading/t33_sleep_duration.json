@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/t33_sleep_duration",
+  "records": [
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interval_lasted_limit_reached",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e77ed2058983dd20f5cc3141434326784f4fa8904b72b4c48e264b72bd5bd38"
+}

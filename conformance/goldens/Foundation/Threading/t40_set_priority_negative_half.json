@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Threading/t40_set_priority_negative_half",
+  "records": [
+    {
+      "key": "entered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "priority",
+      "kind": "value",
+      "value": -1.0
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a061e393783a4191915605167215f431e135fe8f6774d6bc784370af0965f1e"
+}

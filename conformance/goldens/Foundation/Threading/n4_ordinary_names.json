@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/n4_ordinary_names",
+  "records": [
+    {
+      "key": "after_first_post",
+      "kind": "value",
+      "value": [1, 0]
+    },
+    {
+      "key": "after_second_post",
+      "kind": "value",
+      "value": [1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc540a48ec28586eb0e96ec7332301ebf1c0f9f7d5d446a1a7680bfb5b329b4a"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/e6_qos_noncase_other",
+  "records": [
+    {
+      "key": "inputs",
+      "kind": "value",
+      "value": [40, 5]
+    },
+    {
+      "key": "operation",
+      "kind": "value",
+      "value": [-1, 5]
+    },
+    {
+      "key": "thread",
+      "kind": "value",
+      "value": [-1, -1]
+    },
+    {
+      "key": "queue",
+      "kind": "value",
+      "value": [-1, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa17b0fa87524226cfb5247e228ee6c12cfd5ed42a0b523cf9e3084f25d1289d"
+}

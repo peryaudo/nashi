@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/q25_barrier_empty",
+  "records": [
+    {
+      "key": "ran_at_wait_return",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ran",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "main_thread_current_is_queue",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c888a44fee44754043eefce18f022a5a45f9890de928c2508fa9cce9c1d56830"
+}

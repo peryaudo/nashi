@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/t28_detach_selector_other",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "not_main_not_probe_same_argument",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "argument_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "multithreaded",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3fa96c40cae2c021c27fde49507c1ffd2d111beee6b4cb251111d6349f6e925"
+}

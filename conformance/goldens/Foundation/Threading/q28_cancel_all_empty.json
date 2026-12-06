@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/q28_cancel_all_empty",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "operationCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ecf64c18911b397f4e35607d96a7621d93ed9d2648e5d2ae54760273d7b96ac"
+}

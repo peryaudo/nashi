@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/t37_exit_state",
+  "records": [
+    {
+      "key": "deliveries",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "executing_finished_cancelled_in_observer",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29498bd1be5da93fa99f9603a0141f1e6b0ac49f243dacdfe21d3307e0ea921e"
+}

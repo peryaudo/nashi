@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Threading/compile_Thread_detachNewThreadSelector_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a1793049ef13b752d9bfaa8ed52f570e2c6992d64c17e3d9daf2b033268504f"
+}
