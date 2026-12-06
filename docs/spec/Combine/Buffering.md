@@ -911,8 +911,9 @@ B, overflow:
   `buffer_size_one_keep_full`, `buffer_size_one_by_request`, `buffer_subject_keep_full`,
   `buffer_subject_by_request`).
 - `customError`: inside the overflowing call the closure runs once, then the upstream is cancelled;
-  the error waits behind the stored elements as a finish does and reaches the downstream only on
-  demand, after them (B20, B21, B37, B38: `buffer_custom_error_moment_keep_full`,
+  the error waits behind the stored elements and reaches the downstream only on demand, after
+  them; unlike a finish (B27), it does not go out inside the overflowing call even with demand
+  left and nothing stored (B55) (B20, B21, B37, B38: `buffer_custom_error_moment_keep_full`,
   `buffer_custom_error_moment_by_request`, `buffer_custom_error_stored`,
   `buffer_full_one_over_custom_error`, `buffer_size_zero_element_custom_error`). Later elements and
   completions are ignored and the closure does not run again (B22, `buffer_custom_error_after`).
@@ -946,8 +947,9 @@ B, the items of 2026-12-06 (B50 to B65):
   `buffer_drop_oldest_size_one_after_delivery`).
 - The overflow error of `customError` with demand left and nothing stored: the closure runs and the
   upstream is cancelled inside the send, which returns `max(0)`, but the error does not reach the
-  downstream inside that call; unlike a finish (B27), it goes out only from a later request (B55,
-  `buffer_custom_error_size_zero_with_demand`).
+  downstream inside that call, unlike a finish (B27) (B55,
+  `buffer_custom_error_size_zero_with_demand`). The probe ends at the send, so whether the error
+  goes out from a later request or never is not shown; see "Not probed".
 - A failure inside the buffer's first request reaches the downstream before its subscription,
   under either prefetch and with demand; a later request does nothing. An element there is stored
   and arrives on a request; a finish there waits for a request (B56 to B60:
@@ -966,8 +968,9 @@ B, the items of 2026-12-06 (B50 to B65):
   `buffer_failure_after_finish_with_stored`, `buffer_failure_after_overflow_error`).
 - An element sent from inside the downstream's `receive(_:)` while there is room and demand left
   goes to the downstream at once, ahead of the elements still stored (7, 9, 8), and the delivery
-  in progress then goes on (B65, `buffer_send_inside_receive_subject`). An element that finds room
-  and demand is therefore handed on directly, not stored first.
+  in progress then goes on (B65, `buffer_send_inside_receive_subject`, of `byRequest`). An element
+  that finds room and demand is therefore handed on directly, not stored first; what that nested
+  send returns under `keepFull` is not shown (see "Not probed").
 
 B, with other publishers: `byRequest` over a sequence takes the whole sequence while the
 subscription is handed over, keeps `size` elements, and drops the rest; `keepFull` takes it `size`
@@ -1070,8 +1073,11 @@ E1. An overflow under `dropOldest` with nothing stored.
   send, and those did not end the process.
 - Precondition: the buffering strategy is `dropOldest`, and an element arrives that is an
   overflow (the number of stored elements is `size` or more, as "Answers from the oracle" has it)
-  while no element is stored. With the answers of the first run this is the same as: the strategy
-  is `dropOldest`, the size is zero or below, and an element arrives.
+  while no element is stored, in a state in which the buffer takes elements (its upstream's
+  subscription arrived, no completion waits or went out, and the downstream has not cancelled),
+  as in every recorded call. With the answers of the first run this is the same as: the strategy
+  is `dropOldest`, the size is zero or below, and an element arrives in that state. The other
+  states are under "Not probed".
 - Where it comes from: no page states it. [BScases] says that `dropOldest` discards the oldest
   element in the buffer and says nothing of a buffer that holds none. The recorded call meets the
   precondition, and no golden contradicts it: in every golden in which an element overflows under
@@ -1159,7 +1165,31 @@ written beside each (R62); the inputs that would settle the case are named.
   return. Taken: it is called where B20 shows the closure is called, whatever the failure type.
 - Events from several threads at once (whether two deliveries can interleave, whether the closure
   or a coder can run twice at the same time): every probe runs on one thread. Taken: the stored
-  elements and the demand are guarded so that one event of a subscription is handled at a time.
+  elements and the demand are guarded so that one event of a subscription is handled at a time,
+  and one thread at a time delivers to the downstream: an element that arrives while another
+  thread delivers is stored (or handled by `whenFull`) and handed on by that thread; only an
+  element sent from inside the downstream on the delivering thread goes on at once, as B65 shows.
+- The overflow error of `customError` with demand left and nothing stored, after the send that
+  set it (B55): whether a later request delivers it or it never goes out. Taken: a request made
+  after the overflow releases the error, which then goes out once nothing is stored and the
+  downstream has demand, as [BScases] says the strategy fails the publisher; a completion of the
+  upstream or a later element does not release it (B22, B64). Inputs that would settle it: the
+  state of B55 followed by `request(.max(1))` of the downstream, and apart by a finish and by a
+  failure of the upstream.
+- What an element sent from inside the downstream's `receive(_:)` during a delivery (B65) makes
+  the buffer return under `keepFull`, and a completion sent from there. Taken: under `keepFull`
+  the nested send returns `max(1)` for the element it handed on and the request in progress asks
+  for the elements it delivered itself; a finish sent from there waits behind what is stored, as
+  at any other time. Inputs that would settle them: B65 with `keepFull` (size 2, 7 and 8 stored,
+  `request(.max(3))`, 9 sent inside the receive of 7, recording the demand the send returns and
+  the upstream's requests), and B65 with a finish sent inside the receive of 7.
+- An element under `dropOldest` at a size of zero or below in a state E1's recorded calls do not
+  include: behind a waiting finish, after the downstream cancelled, or before the upstream's
+  subscription. Taken: the element is ignored, as every element is in those states (B22, B30,
+  B33), and the process does not end. Inputs that would settle it:
+  `buffer(size: 0, prefetch: .byRequest, whenFull: .dropOldest)` over the manual upstream, the
+  link handed over, then a finish and the element 7; the same with a cancel of the downstream
+  in place of the finish; and the element 7 sent before the subscription.
 - The conformances of Foundation's coders and everything the examples of [encode] and [decode]
   print (JSON text, a count of bytes, a date): outside this area. Nothing is taken; no
   declaration exists.

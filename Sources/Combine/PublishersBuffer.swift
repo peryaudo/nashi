@@ -1,5 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 
+#if canImport(Glibc)
+import Glibc
+#elseif canImport(Musl)
+import Musl
+#elseif canImport(Darwin)
+import Darwin
+#endif
+
 extension Publishers {
     /// How a buffer asks its upstream for elements.
     public enum PrefetchStrategy: Equatable, Hashable {
@@ -69,6 +77,9 @@ extension Publisher {
 /// is stored. Under `keepFull`, every element delivered from the buffer is
 /// asked for again: through the demand `receive(_:)` returns, or by a request after a delivery
 /// that the downstream's request started. `lock` guards the fields; no call leaves it held.
+/// One thread at a time delivers elements: an element that arrives while another thread delivers
+/// is stored for that thread to hand on, and only the delivering thread itself, from inside the
+/// downstream, hands an element on directly.
 final class BufferSubscription<Downstream>: Subscriber, Subscription, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
 where Downstream: Subscriber {
     typealias Input = Downstream.Input
@@ -84,16 +95,28 @@ where Downstream: Subscriber {
     private var downstreamDemand = Subscribers.Demand.none
     /// The completion that waits until the stored elements are delivered.
     private var terminal: Subscribers.Completion<Failure>?
-    /// Set while one call delivers stored elements, so a call that comes back from the
-    /// downstream adds its demand or element and leaves the delivery to that call.
+    /// Set while one call delivers elements, so a call that comes back from the downstream, or
+    /// comes from another thread, adds its demand or element and leaves the delivery to that call.
     private var draining = false
+    /// The thread of the call that set `draining`.
+    private var drainer: pthread_t?
+    /// Set by a request made while the overflow error waits; only then does the error go out.
+    private var overflowReleased = false
 
     /// What `receive(_:)` decided for an element while it held the lock.
     private enum Arrival {
         case ignored
-        case direct
+        /// Handed on at once; `owner` when this call took the delivery and drains after it.
+        case direct(owner: Bool)
         case stored
         case overflow(() -> Failure, any Subscription)
+    }
+
+    /// What `receive(completion:)` decided while it held the lock.
+    private enum Handling {
+        case ignored
+        case immediate
+        case waits
     }
 
     /// The next thing `drain()` hands the downstream.
@@ -134,8 +157,16 @@ where Downstream: Subscriber {
             guard case .subscribed(let subscription) = state, terminal == nil else { return .ignored }
             guard values.count >= size else {
                 if downstreamDemand > 0 {
-                    downstreamDemand -= 1
-                    return .direct
+                    if !draining, values.isEmpty {
+                        draining = true
+                        drainer = pthread_self()
+                        downstreamDemand -= 1
+                        return .direct(owner: true)
+                    }
+                    if let drainer, pthread_equal(drainer, pthread_self()) != 0 {
+                        downstreamDemand -= 1
+                        return .direct(owner: false)
+                    }
                 }
                 values.append(input)
                 return .stored
@@ -155,10 +186,10 @@ where Downstream: Subscriber {
         switch arrival {
         case .ignored:
             return .none
-        case .direct:
+        case .direct(let owner):
             let more = downstream.receive(input)
             lock.withLock { downstreamDemand += more }
-            let delivered = 1 + drain()
+            let delivered = 1 + (owner ? deliver() : 0)
             return prefetch == .keepFull ? .max(delivered) : .none
         case .stored:
             let delivered = drain()
@@ -172,21 +203,24 @@ where Downstream: Subscriber {
     }
 
     func receive(completion: Subscribers.Completion<Failure>) {
-        let immediate = lock.withLock { () -> Bool in
-            guard case .subscribed = state, terminal == nil else { return false }
+        let handling = lock.withLock { () -> Handling in
+            guard case .subscribed = state, terminal == nil else { return .ignored }
             switch completion {
             case .finished:
                 terminal = .finished
-                return false
+                return .waits
             case .failure:
                 state = .terminal
                 values = []
-                return true
+                return .immediate
             }
         }
-        if immediate {
+        switch handling {
+        case .ignored:
+            break
+        case .immediate:
             downstream.receive(completion: completion)
-        } else {
+        case .waits:
             _ = drain()
         }
     }
@@ -195,6 +229,7 @@ where Downstream: Subscriber {
         let upstream = lock.withLock { () -> (any Subscription)? in
             guard case .subscribed(let subscription) = state else { return nil }
             downstreamDemand += demand
+            if case .failure? = terminal { overflowReleased = true }
             return subscription
         }
         guard let upstream else { return }
@@ -215,20 +250,29 @@ where Downstream: Subscriber {
         }
     }
 
-    /// Delivers stored elements while the downstream has demand, then the waiting completion once
-    /// nothing is stored; returns how many elements it delivered.
+    /// Takes the delivery unless another call holds it, and then delivers as `deliver` does;
+    /// returns how many elements it delivered.
     private func drain() -> Int {
         let starts = lock.withLock { () -> Bool in
             guard !draining else { return false }
             draining = true
+            drainer = pthread_self()
             return true
         }
         guard starts else { return 0 }
+        return deliver()
+    }
+
+    /// Delivers stored elements while the downstream has demand, then the waiting completion once
+    /// nothing is stored (the overflow error only after a request), and gives up the delivery the
+    /// caller holds; returns how many elements it delivered.
+    private func deliver() -> Int {
         var delivered = 0
         while true {
             let step = lock.withLock { () -> Step in
                 guard downstreamDemand > 0 else {
                     draining = false
+                    drainer = nil
                     return .stop
                 }
                 if !values.isEmpty {
@@ -236,7 +280,9 @@ where Downstream: Subscriber {
                     return .value(values.removeFirst())
                 }
                 draining = false
+                drainer = nil
                 guard case .subscribed = state, let completion = terminal else { return .stop }
+                if case .failure = completion, !overflowReleased { return .stop }
                 terminal = nil
                 state = .terminal
                 return .completion(completion)
