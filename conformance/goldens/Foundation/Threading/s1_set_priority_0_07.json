@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Threading/s1_set_priority_0_07",
+  "records": [
+    {
+      "key": "entered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "priority",
+      "kind": "value",
+      "value": -1.0
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a92b3711434c3a861e5cdebe650d854a87e1eb659b9c1047938f279c299c0d94"
+}
