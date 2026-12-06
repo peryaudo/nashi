@@ -2075,36 +2075,40 @@ and the last the 22 of cycle 63.
   one started with `start()`, another interval, one level deeper, another priority, the other
   order of posting, other raw values, three barriers for two, a second call, two keys for one)
   and records only keys that public probe records (R60).
-- Cycle 63: 22 behavior probes for S, 18 public and 4 holdout (18.2%), each built as T14's
-  and T40's (one `Thread(block:)`, the only thread, queue or timer of the probe's own; one
-  limit of 0.6 seconds shared by all its waits, in steps of 0.02 seconds; a thread that has
-  not returned is left behind). The probes of S1 (`s1_set_priority_*`) record `entered`,
-  `returned`, `result`, `read_back`, `priority` and `finished`; those of S2
-  (`s2_instance_priority_*`) set `threadPriority` before `start()` and record `entered`,
-  `read_back`, `priority` and `finished`. The fractions are written as the division of two
-  `Double` literals. Public for both routes (R59): `step4` (4/62), `step5` (5/62), `0_07`,
-  `half_3_5`, `half_4_5`, `0_09` and `half_5_5`, so that rounding to the nearest step and the
-  direction of the halves below step 6 are told apart by public goldens; S3 has
-  `s3_set_priority_step3`, `s3_set_priority_step6`, `s3_instance_priority_step3` and
-  `s3_instance_priority_step6`, all public. After the review of cycle 63 the probes of step 4
-  (`step4`, `0_07` and `half_3_5` of both routes, and the holdout's two of step 4) no longer
-  record whether the call returned or the block began within the limit, which the host decides
-  (S, R67): an S1 probe of step 4 records `entered` and `returned_otherwise` (the call returned
-  and gave `false`, or `Thread.threadPriority()` after it was not step 4), an S2 probe of step
-  4 records `began_otherwise` (the block began and read a value other than step 4); a call or
-  block that has not run at the limit records `false`, as one that gave `true` and step 4. So
-  their goldens tell "returns `false`" and "returns and reads another value" apart from the
-  other two answers of S, and leave open only what the host decides. The holdout holds two
-  probes of each route, each with an input of S1's list that is neither an exact step nor a
-  half, one whose nearest step is 4 and one whose nearest step is 5. Each records only the keys
-  the public probes of its step and route record, and those public probes observe the same
-  behavior with other inputs (R60): for step 4 `s1_set_priority_step4`, `s1_set_priority_0_07`
-  and `s1_set_priority_half_3_5` through the call, `s2_instance_priority_step4`,
-  `s2_instance_priority_0_07` and `s2_instance_priority_half_3_5` through the property; for
-  step 5 `s1_set_priority_step5` and `s1_set_priority_half_4_5`, `s2_instance_priority_step5`
-  and `s2_instance_priority_half_4_5`. The quarantined `a4_priority_mapping_gap` and
-  `a5_priority_instance_gap` are left as they are. Over the area the holdout is 95 of 514:
-  36 compile probes of 211 and 59 behavior probes of 303.
+- Cycle 63 and after: 22 behavior probes for S, 18 public and 4 holdout (18.2%), each built as
+  T14's and T40's (one `Thread(block:)`, the only thread, queue or timer of the probe's own; one
+  limit of 0.6 seconds shared by all its waits, in steps of 0.02 seconds; a thread that has not
+  returned is left behind). The fractions are written as the division of two `Double` literals.
+  - S1 and S2, the inputs not of step 4, in the common form: the probes of S1
+    (`s1_set_priority_*`) record `entered`, `returned`, `result`, `read_back`, `priority` and
+    `finished`; those of S2 (`s2_instance_priority_*`) set `threadPriority` before `start()` and
+    record `entered`, `read_back`, `priority` and `finished`. Public for both routes (R59):
+    `step5` (5/62), `half_4_5`, `0_09` and `half_5_5`. S3 has `s3_set_priority_step3`,
+    `s3_set_priority_step6`, `s3_instance_priority_step3` and `s3_instance_priority_step6`, all
+    public.
+  - S4, the eight cases of step 4, each in S4's form: through the call a probe records
+    `entered` and `returned_otherwise`, through the property `began_otherwise`, and none
+    records whether the call returned or the block began within the limit, the value read, or
+    whether the thread finished. Through the call: `s1_set_priority_0_07` (0.07) and
+    `s4_set_priority_step4` (4/62) and `s4_set_priority_half_3_5` (3.5/62), all public.
+    Through the property: `s2_instance_priority_half_3_5` (3.5/62), `s4_instance_priority_step4`
+    (4/62) and `s4_instance_priority_0_07` (0.07), all public. The input 0.06 is asked through
+    each route by a holdout probe. The new public probes ask again, under new names and with the
+    source of af4b8204, the four public cases whose probes were discarded in 4e78c004, and the
+    holdout likewise asks again under a new name its case discarded there; the two older public
+    names that remain kept their goldens.
+  - The holdout holds four probes of S, two of each route, each with an input of S1's list that
+    is neither an exact step nor a half. Each records only the keys the public probes of its
+    step and route record, and those public probes observe the same behavior with other inputs
+    (R60): for step 4 through the call `s1_set_priority_0_07`, `s4_set_priority_step4` and
+    `s4_set_priority_half_3_5`; for step 4 through the property `s2_instance_priority_half_3_5`,
+    `s4_instance_priority_step4` and `s4_instance_priority_0_07`; for step 5 through the call
+    `s1_set_priority_step5` and `s1_set_priority_half_4_5`; for step 5 through the property
+    `s2_instance_priority_step5` and `s2_instance_priority_half_4_5`. Their names are kept out of
+    this memo (R56).
+  - The quarantined `a4_priority_mapping_gap` and `a5_priority_instance_gap` are left as they
+    are. Over the area the holdout is 95 of 514: 36 compile probes of 211 and 59 behavior
+    probes of 303.
 
 ## For the implementer
 
