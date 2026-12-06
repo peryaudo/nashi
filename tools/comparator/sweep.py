@@ -3,13 +3,21 @@
 
 The judge runs the probe host with Swift's hash seed pinned (ADR-0056 (a)), so that its verdict is
 repeatable; that does not make a pass that depends on the seed correct. The sweep runs the probes of
-both sets of every area that conformance/TARGET_AREAS.txt lists, a fixed number of times, each run
-under a random hash seed, judges each run as a plain run that writes nothing, and reports every probe
-whose result is not the same in all of them. It decides nothing for a merge and is no part of
-`make check`: the supervisor queues each probe it reports as a burndown on Sources/.
+both sets of every area that conformance/TARGET_AREAS.txt lists: once with the seed pinned, as the
+judge does, then a fixed number of times each under a random hash seed, then once more pinned. It
+judges each run as a plain run that writes nothing and reports two kinds of probe:
+
+- SEED-SENSITIVE: both pinned runs agree and at least one random-seed run differs from them, so a
+  probe that passes only under the pinned seed is reported even when every random run agrees;
+- UNSTEADY: the two pinned runs disagree, so the probe changes for another cause than the seed
+  (ADR-0056 (d)) and is not reported under the seed.
+
+It decides nothing for a merge and is no part of `make check`: the supervisor queues each probe it
+reports as a burndown on Sources/. Because the last run is pinned, the result documents it leaves
+in the runners' results directories are those of a pinned run, never of a random seed.
 
 What it prints names a public probe by its id and the holdout only by area and count (RULEBOOK
-R56); the full account, each run's result of every probe that changed, holdout ids included, is
+R56); the full account, each run's result of every probe it reports, holdout ids included, is
 written to seed-sweep.txt below the runner's sealed directory, replacing the account of an earlier
 sweep, and says so when the sweep did not finish.
 """
@@ -23,6 +31,7 @@ ACCOUNT = "seed-sweep.txt"
 # The result of a probe that a run did not report at all.
 MISSING = "MISSING"
 STEADY, CHANGED = 0, 1
+SEED, UNSTEADY = "SEED-SENSITIVE", "UNSTEADY"
 
 
 class SweepError(Exception):
@@ -62,14 +71,14 @@ def judge_run(root, results, area):
 def sweep(root, areas, run, sealed, runs=RUNS, say=print):
     """The sweep (module docstring) over `areas`. `run(prefix, pinned)` makes a run of both sets
     under the filter, with the hash seed pinned or not, and returns its session (`results`,
-    `close`); the sweep asks only for runs that are not pinned. `sealed` is the directory, below a
-    path the hooks close, for the full account. Returns STEADY or CHANGED; a ConformError, a
-    SweepError, or the runner's Stop is the caller's to report, after the account says how far
-    the sweep came."""
+    `close`). `sealed` is the directory, below a path the hooks close, for the full account.
+    Returns STEADY or CHANGED; a ConformError, a SweepError, or the runner's Stop is the caller's
+    to report, after the account says how far the sweep came."""
     check_runs(runs)
-    areas = sorted(areas)
+    areas = list(areas)
     if any(type(area) is not str or not judge.AREA.match(area) for area in areas) or len(set(areas)) != len(areas):
         raise judge.ConformError("the areas to sweep are given once each as <Module>/<Area>")
+    areas.sort()
     account_path = os.path.join(sealed, ACCOUNT)
     shown_path = os.path.relpath(account_path, root)
     os.makedirs(sealed, exist_ok=True)
@@ -77,57 +86,82 @@ def sweep(root, areas, run, sealed, runs=RUNS, say=print):
         write_account(sealed, ["no area is listed in conformance/TARGET_AREAS.txt; nothing was run"])
         say("seed-sweep: conformance/TARGET_AREAS.txt lists no area; nothing was run")
         return STEADY
-    history = []
+    pinned, random = [], []
+
+    def one_run(seed_pinned):
+        found = {}
+        for area in areas:
+            session = run(area, seed_pinned)
+            try:
+                found.update(judge_run(root, session.results, area))
+            finally:
+                session.close()
+        return found
     try:
+        pinned.append(one_run(True))
+        say("seed-sweep: the first run under the pinned hash seed done")
         for number in range(1, runs + 1):
-            found = {}
-            for area in areas:
-                session = run(area, False)
-                try:
-                    found.update(judge_run(root, session.results, area))
-                finally:
-                    session.close()
-            history.append(found)
-            say("seed-sweep: run %d of %d done" % (number, runs))
+            random.append(one_run(False))
+            say("seed-sweep: run %d of %d under a random hash seed done" % (number, runs))
+        pinned.append(one_run(True))
+        say("seed-sweep: the second run under the pinned hash seed done")
     except BaseException as error:
-        lines = ["the sweep did not finish: %d of %d runs of %s were judged when it stopped (%s)"
-                 % (len(history), runs, ", ".join(areas), type(error).__name__)]
+        lines = ["the sweep did not finish: %d of 2 pinned runs and %d of %d random-seed runs of %s were judged when it stopped (%s)"
+                 % (len(pinned), len(random), runs, ", ".join(areas), type(error).__name__)]
         lines += list(error.args[0]) if isinstance(error, SweepError) else []
-        lines += account_lines(history)
+        lines += account_lines(pinned, random)
         write_account(sealed, lines)
         if isinstance(error, SweepError):
             raise SweepError(["the runs could not be judged; the account is in %s" % shown_path])
         raise
-    lines = ["%d runs of %s, each under a random hash seed" % (runs, ", ".join(areas))] + account_lines(history)
-    write_account(sealed, lines)
-    changed = changes(history)
-    for (kind, probe_id), results in changed:
+    write_account(sealed, ["2 runs under the pinned hash seed and %d under a random one, of %s" % (runs, ", ".join(areas))]
+                  + account_lines(pinned, random))
+    found = findings(pinned, random)
+    for label, (kind, probe_id), first, others in found:
         if kind == judge.PUBLIC:
-            say("SEED-SENSITIVE %s: %s" % (probe_id, tally(results)))
-    holdout_areas = sorted({judge.area_of(probe_id) for (kind, probe_id), _ in changed if kind == judge.HOLDOUT})
-    for area in holdout_areas:
-        count = sum(1 for (kind, probe_id), _ in changed if kind == judge.HOLDOUT and judge.area_of(probe_id) == area)
-        say("SEED-SENSITIVE %d holdout probe%s of %s" % (count, "" if count == 1 else "s", area))
-    public = sum(1 for (kind, _), _ in changed if kind == judge.PUBLIC)
-    say("seed-sweep: %d runs of %d area%s under a random hash seed: %s; the full account is in %s"
-        % (runs, len(areas), "" if len(areas) == 1 else "s",
-           "%d public and %d holdout probes changed their result" % (public, len(changed) - public) if changed
-           else "no probe changed its result", shown_path))
-    return CHANGED if changed else STEADY
+            say("%s %s: pinned %s; random seeds %s" % (label, probe_id, ", ".join(first), tally(others)))
+    for label in (SEED, UNSTEADY):
+        held = [judge.area_of(probe_id) for one, (kind, probe_id), _, _ in found if one == label and kind == judge.HOLDOUT]
+        for area in sorted(set(held)):
+            count = held.count(area)
+            say("%s %d holdout probe%s of %s" % (label, count, "" if count == 1 else "s", area))
+    say("seed-sweep: %d runs of %d area%s under a random hash seed and 2 pinned: %s; the full account is in %s"
+        % (runs, len(areas), "" if len(areas) == 1 else "s", summary(found), shown_path))
+    return CHANGED if found else STEADY
 
 
-def changes(history):
-    """[((set, id), [result of each run])] of every probe whose result is not the same in all runs."""
-    keys = sorted(set().union(*history)) if history else []
-    sequences = [(key, [found.get(key, MISSING) for found in history]) for key in keys]
-    return [(key, results) for key, results in sequences if len(set(results)) > 1]
+def findings(pinned, random):
+    """[(SEED or UNSTEADY, (set, id), [pinned results], [random-seed results])], by (set, id):
+    UNSTEADY when the pinned runs disagree, SEED when they agree and a random-seed run differs."""
+    keys = sorted(set().union(*pinned, *random))
+    found = []
+    for key in keys:
+        first = [one.get(key, MISSING) for one in pinned]
+        others = [one.get(key, MISSING) for one in random]
+        if len(set(first)) > 1:
+            found.append((UNSTEADY, key, first, others))
+        elif first and any(result != first[0] for result in others):
+            found.append((SEED, key, first, others))
+    return found
 
 
-def account_lines(history):
-    changed = changes(history)
-    steady = len(set().union(*history)) - len(changed) if history else 0
-    lines = ["%s %s changed its result: %s" % (kind, probe_id, ", ".join(results)) for (kind, probe_id), results in changed]
-    return lines + ["%d probes had the same result in every run judged" % steady]
+def summary(found):
+    if not found:
+        return "no probe changed its result"
+    parts = []
+    for label in (SEED, UNSTEADY):
+        public = sum(1 for one, (kind, _), _, _ in found if one == label and kind == judge.PUBLIC)
+        held = sum(1 for one, (kind, _), _, _ in found if one == label and kind == judge.HOLDOUT)
+        parts.append("%d public and %d holdout probes %s" % (public, held, label))
+    return "; ".join(parts)
+
+
+def account_lines(pinned, random):
+    found = findings(pinned, random)
+    total = len(set().union(*pinned, *random))
+    lines = ["%s %s %s: pinned %s; random seeds %s" % (kind, probe_id, label, ", ".join(first), ", ".join(others) or "none")
+             for label, (kind, probe_id), first, others in found]
+    return lines + ["%d probes had the same result in every run judged" % (total - len(found))]
 
 
 def write_account(sealed, lines):

@@ -300,7 +300,7 @@ class Command(unittest.TestCase):
                 self.assertEqual(done.returncode, 2, done.stderr)
                 self.assertNotIn("Traceback", done.stderr)
 
-    def test_only_this_mode_runs_the_host_under_a_random_seed_and_in_no_session(self):
+    def test_only_chance_runs_runs_the_host_under_a_random_seed_and_this_mode_in_no_session(self):
         command = load_conform()
         made = []
 

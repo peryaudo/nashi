@@ -5,21 +5,28 @@ change their result with Swift's hash seed.
 
 Usage:
   tools/seed-sweep [--runs <n>] [--timeout <seconds>]
-      Runs the probes of both sets of every area of conformance/TARGET_AREAS.txt <n> times
-      (default 10, from 2 to 50), each run with SWIFT_DETERMINISTIC_HASHING unset in the probe
-      host (the runs of tools/conform's chance_runs that are not pinned), judges each run as a
-      plain run that writes nothing, and prints `SEED-SENSITIVE <id>: <how often each result
-      came>` for each public probe whose result is not the same in every run, and of the
-      holdout only the area and a count. The full account is in seed-sweep.txt below the
-      runner's sealed directory (tools/comparator/sweep.py). --timeout is the time one probe
-      may run (default that of tools/conform). Runs in no session of the caller's.
+      Runs the probes of both sets of every area of conformance/TARGET_AREAS.txt once with
+      the hash seed pinned as the judge pins it, then <n> times (default 10, from 2 to 50)
+      with SWIFT_DETERMINISTIC_HASHING unset in the probe host, then once pinned again (the
+      runs of tools/conform's chance_runs), judges each run as a plain run that writes
+      nothing, and prints for each public probe it reports
+        SEED-SENSITIVE <id>: pinned <results>; random seeds <how often each result came>
+      when both pinned runs agree and a random-seed run differs from them (a pass under the
+      pinned seed alone is reported though every random run agrees), and
+        UNSTEADY <id>: pinned <results>; random seeds <...>
+      when the pinned runs disagree, so the probe changes for a cause other than the seed;
+      of the holdout only the label, the area and a count. The full account is in
+      seed-sweep.txt below the runner's sealed directory (tools/comparator/sweep.py). The
+      last run is pinned, so the result documents left behind are never of a random seed.
+      --timeout is the time one probe may run (default that of tools/conform). Runs in no
+      session of the caller's.
 
 It decides nothing for a merge: neither `make check` nor harness/merge-request runs it, and it
 writes no list of passing probes, no STATUS.json, no golden. The supervisor queues each probe it
 reports as a burndown on Sources/.
 
-Exit codes: 0 no probe changed its result, or the list names no area; 1 at least one probe
-changed it; 2 the request or the tree is unusable (conformance/TARGET_AREAS.txt missing or not in
+Exit codes: 0 no probe is reported, or the list names no area; 1 at least one probe is
+reported SEED-SENSITIVE or UNSTEADY; 2 the request or the tree is unusable (conformance/TARGET_AREAS.txt missing or not in
 its format among them); 3 the probes could not be built, run, or judged; 6 a build was ended
 (conformance/ProbeKit/Linux/README.md); 4 an error of this command itself, with its traceback.
 """

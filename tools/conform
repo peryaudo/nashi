@@ -71,8 +71,9 @@ Usage:
       or toolchain/, nor conformance/quarantine.txt (against its merge base with main), it is
       not PASS in each of 3 pinned runs with the same result each time, and up to 30 runs of
       its area with the hash seed not pinned (a switch only this mode and tools/seed-sweep,
-      ADR-0056 (e), use) show it both PASS and not PASS. Then STATUS.json takes the counts of the area's last pinned run, each
-      public id is printed after RETRACTED, and of the holdout the area and a count. Exits 0
+      ADR-0056 (e), use) show it both PASS and not PASS. Then STATUS.json takes the counts of
+      the area's last pinned run, each public id is printed after RETRACTED, and of the
+      holdout the area and a count. Exits 0
       when that is done or nothing is to be retracted, 1 and writes nothing when a condition
       does not hold for any one of them, 2 for an unusable request or tree (DECISIONS.md must
       record ADR-<n>), and the runner's statuses when the runs cannot be made. Runs in no

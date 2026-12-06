@@ -306,7 +306,19 @@ even then); `FAIL` (the run did not finish, or there is a difference); `PASS`.
   result in three pinned runs, and up to 30 runs of its area with the seed not pinned show it both
   `PASS` and not `PASS`. Otherwise it exits 1 naming the probe (a holdout one by area) and writes
   nothing. It writes the lists and the counts of those areas in `STATUS.json`; the rules are in
-  `retract.py`.
+  `retract.py`. Its runs with the seed not pinned are made by `chance_runs`, which
+  `tools/seed-sweep` uses too.
+
+- **`tools/seed-sweep [--runs <n>] [--timeout <seconds>]`** (ADR-0056 (e); `sweep.py`): not a
+  mode of `tools/conform` and no part of the gate (neither `make check` nor
+  `harness/merge-request` runs it). It runs both sets of every area of
+  `conformance/TARGET_AREAS.txt` once under the pinned hash seed, `<n>` times (default 10) under
+  a random one, and once pinned again, judges each run without writing, and prints
+  `SEED-SENSITIVE <id>` for a probe whose pinned runs agree and some random-seed run differs from
+  them (a pass under the pinned seed alone among them) and `UNSTEADY <id>` for one whose pinned
+  runs disagree, a cause other than the seed. Of the holdout it prints the area and a count;
+  the full account is `seed-sweep.txt` below the sealed directory. Exits 0 when no probe is
+  reported, 1 when one is.
 
 `--ratchet` and `--gate` write nothing, whatever git tracks, so the merge queue's worktree stays clean
 until its `--record` run. Holdout probes are
