@@ -15,8 +15,9 @@ sources do not say; each such item states the inputs that make the open answers 
 value that tells them apart. The statements under "Documented behavior" and "Unspecified" rest
 on the cited pages only, apart from the sentences marked "Observed"; "Ended the process",
 "Observed", the raw values of the two enumerations and the element type of `executionBlocks`
-rest on the oracle run of cycle 55, and each names the public probe whose golden or ended run
-shows it. "Observed" states, item by item, what the public goldens of that run answered.
+rest on the oracle runs of cycles 55 and 61, and each names the public probe whose golden or
+ended run shows it. "Observed" states, item by item, what the public goldens of those runs
+answered.
 
 The area was a baseline area until cycle 55 (PROMPT_AMENDMENTS item 24): a memo, the `api-docs`
 entries, the probes and their goldens, with nothing under `Sources/`. The unit of cycle 61 is
@@ -25,8 +26,8 @@ under `Sources/Foundation/Threading/` for the Nashi target, takes the class `Ope
 over from `Sources/Foundation/Notification/`, makes `Foundation` export the module `Dispatch`,
 and lists the area in `conformance/TARGET_AREAS.txt` (item 31), after which the ordinary gate
 of item 14 judges it. "What Nashi declares" says what is declared and where. The same unit
-asks the oracle the questions the first run left open: the items marked "(cycle 61)" under
-"Unspecified", which have no golden yet.
+asked the oracle the questions the first run left open: the items marked "(cycle 61)" under
+"Unspecified", which the run of cycle 61 answered ("Observed").
 
 The reference pages say what each lock method returns, that `NSLock` is not recursive and must
 be unlocked by the thread that locked it, how a condition releases and retakes its lock around a
@@ -202,9 +203,8 @@ baseline unit and, since cycle 61, `Thread.detachNewThreadSelector(_:toTarget:wi
 ## What Nashi declares
 
 The declarations of the area for the Nashi target, written in cycle 61; nothing here is a
-statement about Apple's behavior. Every body is `nashiUnimplemented` with the name `api-docs`
-gives the symbol until the implementer replaces it (`lock()` and `unlock()` of the three
-classes under `NSLocking.lock()` and `NSLocking.unlock()`, the entries that exist).
+statement about Apple's behavior. Every member is implemented; the code and its choices are
+summarized under "For the implementer".
 
 - `Sources/Foundation/Threading/Locks.swift`: the protocol `NSLocking`, an `@objc` protocol of
   `lock()` and `unlock()`, with `withLock(_:)` in an extension; the classes `NSLock`,
@@ -369,13 +369,15 @@ recorded; the simulator decides (RULEBOOK R2), and "Observed" names the golden.
   thread starts; set later, the property reads the new value while the stack stays as it was
   [Thm]. [G-TM] gives 512 KiB as the stack of a secondary thread, 1 MiB for the main thread of
   iOS, and 16 KiB as the least that can be asked for. Observed otherwise: `stackSize` of the
-  main thread reads 524288 (T11); a value below 16384, and 20000, ended the process (P8, P11).
+  main thread reads 524288 (T11); a value below 16384, and 20000, ended the process (P8, P11);
+  20480 reads back 32768 (T27), so a value is rounded up to a multiple of 16384.
 - D22. Priorities are numbers from 0.0 to 1.0, 1.0 the highest, mapped onto the system's
   priorities; a typical value may be 0.5, but the kernel decides and no value is promised
   [Thm]. `threadPriority()` reads the priority of the current thread, `setThreadPriority(_:)`
   sets it and says whether it could [Thm], [G-TM]. Observed: the value read on the running
   thread is not always the value set (T13), a value above 1.0 reads back 1.0, and the call
-  with -1.0 had not returned when the probe stopped waiting (T14).
+  with -1.0, -0.5 or 0.0 had not returned when the probe stopped waiting (T14, T38, T40, A4);
+  every value read is a whole number of 62nds (T13, T39, A5).
 - D23. `sleep(forTimeInterval:)` and `sleep(until:)` block the current thread for a time or
   until a date, and no run loop is run meanwhile [Thm].
 - D24. `callStackSymbols` describes the calling thread's stack at the moment of the call, one
@@ -466,7 +468,10 @@ recorded; the simulator decides (RULEBOOK R2), and "Observed" names the golden.
 - D43. `addOperation(_:)` with a block wraps the block in an operation that the program should
   not try to reach [OQm].
 - D44. `addBarrierBlock(_:)` runs its block after every operation added before it has finished,
-  and operations added after it do not start until the block has run [OQm].
+  and operations added after it do not start until the block has run [OQm]. Observed: a
+  barrier is not waited for by `waitUntilAllOperationsAreFinished()`, runs on a suspended
+  queue when nothing was added before it, and does not run once `cancelAllOperations()` was
+  called while it waited (Q25 to Q27).
 - D45. `waitUntilAllOperationsAreFinished()` blocks until the operations in the queue and those
   running have finished, returning at once for an empty queue; while it waits the queue goes
   on starting operations, and other threads may still add some [OQm], [G-Op].
@@ -587,8 +592,8 @@ statement about Apple's behavior.
 
 ## Unspecified: confirm with a probe
 
-An item marked "(cycle 61)" was added for the implementing unit and has no golden from the run
-of cycle 55; every other item was answered then, and "Observed" gives the answer.
+An item marked "(cycle 61)" was added for the implementing unit and answered by the run of
+cycle 61; every other item was answered by the run of cycle 55. "Observed" gives each answer.
 
 ### K: what the compiler decides
 
@@ -1148,7 +1153,7 @@ of cycle 55; every other item was answered then, and "Observed" gives the answer
 
 ### A: asked after the run (cycle 61)
 
-What the answers of cycle 55 leave open and the code has to hold. None has a golden yet.
+What the answers of cycle 55 left open and the code has to hold.
 
 - A1 (was X18). The text of a lock: `description` of a new `NSLock`, `NSRecursiveLock` and
   `NSCondition`, each without a name and with `name = "probe.lock"`, with addresses masked
@@ -1300,15 +1305,18 @@ R62).
   joined, which no probe may leave behind; L4 bounds it with limits instead.
 - X2. `unlock()` of an `NSLock` or `NSRecursiveLock` from a thread that does not hold it: D2
   calls it undefined. It would be settled by a worker that unlocks the probe's held lock and
-  the probe's `try()` from a third thread afterwards.
+  the probe's `try()` from a third thread afterwards. Nashi writes the message of D2 on
+  standard error and leaves the lock held.
 - X3. `wait()` and `wait(until:)` of an `NSCondition` that the caller has not locked (D9), and
   `signal()`/`broadcast()` without the lock: undefined by the pages. It would be settled by
   calling `wait(until: Date.distantPast)` unlocked and recording the result, with R64 handling
-  if the process ends.
+  if the process ends. Nashi's wait does not wait there, writes the message of D2 and returns
+  `false`; `signal()` and `broadcast()` act the same with the lock or without it.
 - X4. Waits with a limit that is NaN or infinite, `Thread.sleep(forTimeInterval:)` with NaN,
   infinity, or a long interval, and `sleep(until: Date.distantFuture)`: a call that may block
   for good cannot be bounded. A thread of the probe's own that is never joined would settle
-  whether the NaN cases return.
+  whether the NaN cases return. Nashi returns at once from a sleep of NaN, and
+  `setThreadPriority(.nan)` returns `false` and changes nothing.
 - X5. `NSWillBecomeMultiThreaded` (D25): it is posted at most once per process, and the
   oracle's host has become multithreaded before any probe runs. It would be settled by a
   process of one probe that starts no other thread before the probe registers an observer.
@@ -1358,17 +1366,35 @@ R62).
 - X21. Whether `detachNewThreadSelector(_:toTarget:with:)` releases its target and argument
   when the thread ends (D56), for the reason of X8; and a selector that takes no argument or
   returns a value, which D56 excludes.
+- X23. The text of a thread that runs, of a thread of Dispatch and of `Thread.main`: A2
+  recorded `name = main` for an unstarted `Thread()` without a name, which Nashi writes for
+  every thread whose name is `nil` or empty. It would be settled by A2's probe reading the
+  description inside a running `Thread(block:)`, inside a block of Dispatch, and of
+  `Thread.main`.
+- X24. The name of a queue after `nil` was set: Q18 shows that it is not `nil` and holds no
+  `0x`, not what it is. Nashi gives the empty string. It would be settled by Q18 recording the
+  text.
+- X25. The values of A4 after 0.0 (0.05 to 1.0 in one thread): the first call did not return,
+  so none was read, and A5 gave five other points. Nashi puts a priority p on the step
+  `(p * 62).rounded()` (half away from zero), which T13, T39 and A5 meet, and does not return
+  from a step of 0 or below, which T14, T38, T40 and A4 meet. The table is of the kind RULEBOOK
+  R68 names: the points of 0.0 to 1.0 between 0 and 0.1 (where the first step lies) and the
+  halves of a step (0.25 and 0.75 are the only ones recorded) lack goldens, and A4 needs one
+  thread per value, so that a call that does not return leaves the others to be read.
+- X26. Which threads run the blocks of a `BlockOperation` beyond the first (D37, [G-Op]):
+  B3 shows the first on the calling thread. Nashi runs the others on Dispatch's global queue at
+  the same time and returns when all are done (B4). It would be settled by a probe recording
+  `Thread.current === probe's thread` in each of three blocks.
 - X22. The Objective-C side of the classes (the selectors of "What Nashi declares" sent from
   Objective-C code, a subclass written in Objective-C): a probe is Swift source and reaches
   the members by their Swift names only.
 
 ## Observed
 
-Source: the public goldens of the oracle run of cycle 55 (iOS 26.2), each named in backquotes;
-`_other` after a name means that the golden of that name with the suffix shows the same with
-other inputs. Where a documented statement and the simulator disagree the simulator decides
-(R2). The items of cycle 61 have no answer here yet; the unit that receives their goldens adds
-them (R63).
+Source: the public goldens of the oracle runs of cycle 55 and of cycle 61 (iOS 26.2), each
+named in backquotes; `_other` after a name means that the golden of that name with the suffix
+shows the same with other inputs. Where a documented statement and the simulator disagree the
+simulator decides (R2). The answers of the items of cycle 61 are under "Cycle 61" at the end.
 
 Where the simulator contradicts a documented statement:
 
@@ -1608,6 +1634,78 @@ Q, M:
 - M7: the block did not run while the main loop ran in a mode of the probe's own, and ran in
   the default mode (`m7_main_modes`).
 
+Cycle 61:
+
+- T27: 20480 reads back 32768, and 32768 reads back as set (`t27_stacksize_20480`,
+  `t27_stacksize_32768`); 8192, 12288 and 20000 ended the process (P11).
+- T28: the target's method ran once, off the main thread and off the probe's, with the
+  argument given, and `isMultiThreaded()` is `true` after (`t28_detach_selector`). T29: with
+  `nil` it ran once and received `nil` (`t29_detach_selector_nil`). T30: the detached thread's
+  `NSThreadWillExit` was delivered once, on the exiting thread (`t30_detach_selector_exit`).
+- T31: on a thread of the probe's own both call-stack arrays are non-empty and of equal length
+  (`t31_callstack_thread`). T32: every symbol is a non-empty string, and two reads in a row
+  give equal counts (`t32_callstack_elements`).
+- T33: a sleep of 0.05 seconds and a sleep until a date 0.05 seconds ahead each last until
+  their limit (`t33_sleep_duration`). T34: a block on the main queue did not run during a sleep
+  of the main thread and ran once the loop was driven (`t34_sleep_no_runloop`).
+- T35: `Thread.exit()` in an overridden `main()` ends it there; the thread is finished, not
+  executing, not cancelled (`t35_exit_subclass_main`). T36: two calls below the block nothing
+  after the exit runs (`["block", "f", "g"]`), and each of two observers got the notification
+  once (`t36_exit_nested`). T37: as the observer runs the thread is executing, not finished and
+  not cancelled; it is finished afterwards (`t37_exit_state`).
+- T38: `setThreadPriority(1.0)` is `true` and reads back 1.0 (`t38_set_priority_one`); with
+  0.0 the thread entered the call and had not returned when the limit of 0.6 seconds ran out
+  (`t38_set_priority_zero`). T40: the same with -0.5 (`t40_set_priority_negative_half`).
+- T39: after `setThreadPriority(0.25)` the class method and the instance property both read
+  0.258065, and the instance property reads it after the thread finished
+  (`t39_priority_class_instance`).
+- N2: each name equals, and hashes as, the name remade from its raw value, and the three
+  differ (`n2_names_values`). N3: neither `NSWillBecomeMultiThreaded` nor
+  `NSDidBecomeSingleThreaded` was delivered once a thread had been started before
+  (`n3_not_posted_again`). N4: posted by hand, each reaches its own observers only (1 and 0,
+  then 1 and 1) (`n4_ordinary_names`).
+- E5: the raw values 1, 3, 5, 7, -1, -3, -5, 1000 and -1000 read back 0, 0, 4, 4, 0, 0, -4, 8
+  and -8, as D27 says (`e5_queuepriority_between`). E6: a service level of raw value 20 or 0
+  reads back `default` (-1) on an operation, a thread and a queue (`e6_qos_noncase`).
+- B9 to B11: `executionBlocks` of a `BlockOperation()` with no block is empty: `first` is nil,
+  a for-in turns 0 times and a map gives 0 elements, before and after the operation finished
+  (`b9_execution_blocks_first`, `b10_execution_blocks_iterate`,
+  `b11_execution_block_finished`); reading an element of an array that holds a block ended the
+  process (P10).
+- Q25: a barrier on an empty queue had not run when `waitUntilAllOperationsAreFinished()`
+  returned and ran afterwards, off the main thread, with `OperationQueue.current` not the queue
+  (`q25_barrier_empty`). Q26: two barriers on a suspended empty queue are not counted, ran
+  while the queue was suspended, in the order added (`q26_barriers_suspended`). Q27: a barrier
+  behind two operations of a suspended queue never ran once `cancelAllOperations()` was called;
+  neither operation ran `main()` and both are cancelled (`q27_barrier_cancel_all`).
+- Q28: `cancelAllOperations()` on an empty queue returns, and a block added afterwards runs
+  (`q28_cancel_all_empty`). Q29: called while the first of two operations runs, both are
+  cancelled at once, the first still executes and sees itself cancelled, the second never runs
+  `main()`, both finish, and both completion blocks run (`q29_cancel_all_running`). Q30: a
+  cancelled operation whose dependency never finishes is finished by its queue without running
+  (`q30_cancel_frees_dependency`). Q31: `OperationQueue.current` is `nil` in a block of
+  Dispatch's global queue and in a block given directly to the underlying dispatch queue of an
+  operation queue (`q31_current_dispatch`).
+- A1: `<NSLock: 0x…>{name = nil}`, `{name = 'probe.lock'}` with the name set;
+  `<NSRecursiveLock: 0x…>{recursion count = 0, name = nil}`; `<NSCondition: 0x…>{name =
+  nil}`; `debugDescription` equals `description` for each (`a1_lock_description`).
+- A2: `<NSOperation: 0x…>`, `<NSBlockOperation: 0x…>`, `<NSOperationQueue: 0x…>{name =
+  'NSOperationQueue 0x…'}` and `{name = 'probe.queue'}` with the name set
+  (`a2_description_operation_queue`); an unstarted `Thread()` gives `<NSThread: 0x…>{number =
+  <n>, name = main}` without a name and `name = probe.thread` with it (`a2_description_thread`).
+- A3: the default name of a queue is `NSOperationQueue 0x…` and holds the queue's own address
+  (`a3_queue_default_name`).
+- A4: the first call, `setThreadPriority(0.0)`, did not return within the limit, so no value of
+  the list was read (`a4_priority_mapping`). A5: set before `start()`, 0.1, 0.4, 0.6, 0.9 and
+  1.0 read inside as 0.096774, 0.403226, 0.596774, 0.903226 and 1.0 (6, 25, 37, 56 and 62
+  62nds); with 0.0 the block never reported (`a5_priority_instance_before_start`).
+- A6: inside the thread its dictionary is the object kept before `start()` and holds the key;
+  after the thread finished the kept object still holds 1 entry, while `t.threadDictionary` is
+  a new, empty one (`a6_dictionary_life`).
+- A7: on a thread of Dispatch, `Thread.current` is one object across reads, executing, not
+  finished, not cancelled, not the main thread, named `""` (`a7_dispatch_thread`); `Thread.main`
+  is executing, not finished, not cancelled (`a7_main_state`).
+
 ## Ended the process
 
 Source: the oracle run of cycle 55 of this area. Each public probe named below ended the oracle
@@ -1788,16 +1886,22 @@ and `conformance/holdout/Foundation/Threading/`. The bullets up to the last but 
 
 Not a statement about Apple's behavior.
 
-- The declarations are in `Sources/Foundation/Threading/` ("What Nashi declares"); every body
-  is an unimplemented trap until implemented. The unit lists the area in
-  `conformance/TARGET_AREAS.txt` and is judged by the ordinary gate.
-- The main queue runs its work from the main thread's run loop in the common modes (D52, M4 to
-  M7), and `Thread.current` on the main thread is `Thread.main` (T1): both reach
-  `Sources/Foundation/RunLoop/`, a reserved path (`harness/critical-paths.txt`).
-  `docs/known-gaps.md`, "Foundation on the target", says what the main run loop does not drain
-  today.
-- A member that the documentation answers with an exception, and that ended the oracle's
-  process, traps on the precondition "Ended the process" gives, named after the member that
-  was called (PROMPT.md §2.3 item 2).
-- An item of cycle 61 has no golden until the oracle has run its probe. Where the code needs
-  the answer before that, RULEBOOK R62 holds; A4 is the kind of table R68 names.
+- The code is in `Sources/Foundation/Threading/` and the area is listed in
+  `conformance/TARGET_AREAS.txt`. `ThreadingSupport.m` adds the `description` of the locks, of
+  `Thread` and of `OperationQueue`, the frames of `backtrace(3)` and the array of
+  `executionBlocks`; the tests of what no probe sees are
+  `Sources/Foundation/Bridge/Tests/ThreadingTests.swift` with the program
+  `Sources/Foundation/Threading/Tests/Programs/Threads`.
+- The locks keep their holder and count under a mutex of the C library; `NSCondition` waits on
+  a condition variable of its own. Threads are threads of the C library; `Thread.exit()` ends
+  one with `pthread_exit` after the notification. Operations and queues share one recursive
+  lock; queues run operations through Dispatch (the underlying queue when one is set), and the
+  main queue through `RunLoop.main.perform(_:)`, that is in the common modes (D52, M4 to M7),
+  without changing `Sources/Foundation/RunLoop/`.
+- Each call of "Ended the process" traps on its stated precondition with the member's name.
+- `m1_main_properties` fails on the target in its record `underlying_is_main`: the overlay of
+  Dispatch built for the target (swift-corelibs-libdispatch, `src/swift/Queue.swift`) makes a
+  new `DispatchQueue` object for `DispatchQueue.main` at every read, so no queue can be `===`
+  to it. Only a change of the toolchain's overlay settles it (`docs/known-gaps.md`).
+- The choices R62 asks for are X2 to X4 and X23 to X26 under "Not probed"; X25 lists the
+  points of A4 that the area lacks (R68).

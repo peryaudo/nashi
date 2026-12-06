@@ -1,0 +1,299 @@
+// SPDX-License-Identifier: Apache-2.0
+// The program Threads: what the probes of Foundation/Threading cannot observe of the locks,
+// threads, operations and queues on the Nashi target (docs/spec/Foundation/Threading.md): mutual
+// exclusion under load, an unlock by a thread that does not hold the lock, the rules the code
+// takes between and beyond the recorded values (the priority scale, the stack size, the queue
+// priority), and the calls that end the process. Without an argument it prints one line for
+// every check that fails and, last, the number of checks made, which the test states. With an
+// argument it reaches the call the argument names and must not come back.
+
+import Foundation
+
+nonisolated(unsafe) var checks = 0
+
+func check(_ holds: Bool, _ what: String, line: Int = #line) {
+    checks += 1
+    if !holds {
+        print("main.swift:\(line): \(what)")
+    }
+}
+
+/// What threads tell each other, behind a mutex of the C library, so that no class under test
+/// guards it.
+final class Shared: @unchecked Sendable {
+    private let mutex = UnsafeMutablePointer<pthread_mutex_t>.allocate(capacity: 1)
+    private var numbers: [String: Double] = [:]
+    private var lists: [String: [String]] = [:]
+
+    init() {
+        pthread_mutex_init(mutex, nil)
+    }
+
+    subscript(name: String) -> Double {
+        get { locked { numbers[name] ?? 0 } }
+        set { locked { numbers[name] = newValue } }
+    }
+
+    func add(_ amount: Double, to name: String) {
+        locked { numbers[name] = (numbers[name] ?? 0) + amount }
+    }
+
+    func append(_ item: String, to name: String) {
+        locked { lists[name, default: []].append(item) }
+    }
+
+    func list(_ name: String) -> [String] {
+        locked { lists[name] ?? [] }
+    }
+
+    private func locked<T>(_ body: () -> T) -> T {
+        pthread_mutex_lock(mutex)
+        defer { pthread_mutex_unlock(mutex) }
+        return body()
+    }
+
+    /// Waits, at most ten seconds, until `holds` is true.
+    func wait(_ holds: () -> Bool) -> Bool {
+        for _ in 0..<10_000 {
+            if holds() {
+                return true
+            }
+            usleep(1000)
+        }
+        return holds()
+    }
+}
+
+final class Plain: Operation, @unchecked Sendable {}
+
+if CommandLine.arguments.count > 1 {
+    switch CommandLine.arguments[1] {
+    case "unlock-not-held":
+        let lock = NSLock()
+        lock.lock()
+        let shared = Shared()
+        Thread.detachNewThread {
+            lock.unlock()
+            shared["tried"] = lock.try() ? 2 : 1
+        }
+        _ = shared.wait { shared["tried"] != 0 }
+        print("held by the other:", shared["tried"] == 1)
+        exit(0)
+    case "start-twice":
+        let thread = Thread {}
+        thread.start()
+        thread.start()
+    case "stack-size-small":
+        Thread().stackSize = 12_288
+    case "stack-size-odd":
+        Thread().stackSize = 20_000
+    case "max-count":
+        OperationQueue().maxConcurrentOperationCount = -2
+    case "underlying-nonempty":
+        let queue = OperationQueue()
+        queue.isSuspended = true
+        queue.addOperation {}
+        let dispatch = DispatchQueue(label: "nonempty")
+        queue.underlyingQueue = dispatch
+        withExtendedLifetime(dispatch) {}
+    case "add-finished":
+        let op = Operation()
+        op.start()
+        OperationQueue().addOperation(op)
+    case "add-twice":
+        let queue = OperationQueue()
+        queue.isSuspended = true
+        let op = Operation()
+        queue.addOperation(op)
+        OperationQueue().addOperation(op)
+    case "block-after-finish":
+        let op = BlockOperation {}
+        op.start()
+        op.addExecutionBlock {}
+    case "start-unready":
+        let op = Plain()
+        op.addDependency(Operation())
+        op.start()
+    case "execution-block-read":
+        let op = BlockOperation {}
+        _ = op.executionBlocks[0]
+    default:
+        break
+    }
+    print("returned from", CommandLine.arguments[1])
+    exit(0)
+}
+
+// MARK: - Locks
+
+do {
+    let shared = Shared()
+    let lock = NSLock()
+    final class Counter: @unchecked Sendable { var value = 0 }
+    let total = Counter()
+    for _ in 0..<4 {
+        Thread.detachNewThread {
+            for _ in 0..<2000 {
+                lock.lock()
+                total.value += 1
+                lock.unlock()
+            }
+            shared.add(1, to: "done")
+        }
+    }
+    check(shared.wait { shared["done"] == 4 }, "four threads end")
+    check(lock.withLock { total.value } == 8000, "an NSLock keeps four threads apart")
+
+    let recursive = NSRecursiveLock()
+    recursive.lock()
+    recursive.lock()
+    check(recursive.description.hasSuffix("{recursion count = 2, name = nil}"), "the recursion count is described: \(recursive.description)")
+    Thread.detachNewThread { shared["other"] = recursive.try() ? 2 : 1 }
+    check(shared.wait { shared["other"] != 0 } && shared["other"] == 1, "another thread does not take a recursive lock held twice")
+    recursive.unlock()
+    recursive.unlock()
+    check(recursive.description.hasSuffix("{recursion count = 0, name = nil}"), "a free recursive lock counts 0")
+
+    struct Failure: Error {}
+    do {
+        try lock.withLock { throw Failure() }
+        check(false, "withLock rethrows")
+    } catch {
+        check(lock.try(), "withLock gives the lock up when the body throws")
+        lock.unlock()
+    }
+
+    let condition = NSCondition()
+    condition.lock()
+    let before = Date()
+    check(!condition.wait(until: Date(timeIntervalSinceNow: 0.05)), "an unsignaled wait reaches its limit")
+    check(Date().timeIntervalSince(before) >= 0.05, "the wait lasts until its limit")
+    Thread.detachNewThread {
+        condition.lock()
+        shared["condition taken"] = 1
+        condition.unlock()
+    }
+    usleep(50_000)
+    check(shared["condition taken"] == 0, "the waiter holds the lock again after its wait")
+    condition.unlock()
+    check(shared.wait { shared["condition taken"] == 1 }, "the other thread takes it once it is unlocked")
+
+    condition.name = "c"
+    check(condition.debugDescription == condition.description && condition.description.hasSuffix("{name = 'c'}"),
+          "a condition is described with its name, and debugDescription says the same")
+}
+
+// MARK: - Threads
+
+do {
+    let shared = Shared()
+    check(Thread.current === Thread.main && Thread.main.isMainThread && Thread.main.name == "", "the main thread")
+    check(Thread.main.description.hasSuffix("{number = 1, name = main}"), "the main thread is number 1: \(Thread.main.description)")
+
+    // The priority scale between and beyond the values of T13, T39 and A5.
+    let values: [Double] = [0.01, 0.05, 0.25, 0.5, 0.75, 1.0, 3.0]
+    Thread.detachNewThread {
+        for value in values {
+            _ = Thread.setThreadPriority(value)
+            shared.append(String(Thread.threadPriority()), to: "priorities")
+        }
+        let before = Thread.threadPriority()
+        let refused = !Thread.setThreadPriority(.nan)
+        shared["nan"] = refused && Thread.threadPriority() == before ? 1 : 2
+    }
+    check(shared.wait { shared["nan"] != 0 }, "the priorities are set")
+    let expected = [1.0, 3.0, 16.0, 31.0, 47.0, 62.0, 62.0].map { String($0 / 62) }
+    check(shared.list("priorities") == expected, "a priority goes onto 62 steps: \(shared.list("priorities"))")
+    check(shared["nan"] == 1, "a priority that is no number is refused and changes nothing")
+
+    Thread.detachNewThread {
+        shared["entered"] = 1
+        _ = Thread.setThreadPriority(0.005)
+        shared["returned"] = 1
+    }
+    _ = shared.wait { shared["entered"] == 1 }
+    usleep(200_000)
+    check(shared["returned"] == 0, "a priority below the first step is not returned from")
+
+    // Thread.exit() posts once, ends the block and drops the dictionary.
+    let thread = Thread {
+        Thread.current.threadDictionary["k"] = NSNumber(value: 1)
+        shared.append("before", to: "exit")
+        Thread.exit()
+        shared.append("after", to: "exit")
+    }
+    let token = NotificationCenter.default.addObserver(forName: .NSThreadWillExit, object: thread, queue: nil) { _ in
+        shared.append(thread.isExecuting && !thread.isFinished && Thread.current === thread ? "posted" : "posted wrongly", to: "exit")
+    }
+    thread.start()
+    check(shared.wait { thread.isFinished }, "an exited thread finishes")
+    NotificationCenter.default.removeObserver(token)
+    check(shared.list("exit") == ["before", "posted"], "exit posts on the thread and runs nothing after: \(shared.list("exit"))")
+    check(thread.threadDictionary.count == 0, "a finished thread's dictionary is a new one")
+
+    let sized = Thread()
+    sized.stackSize = 20_480
+    check(sized.stackSize == 32_768, "a stack size is rounded up to 16384")
+    sized.stackSize = 4_096 * 13
+    check(sized.stackSize == 65_536, "53248 is rounded up to 65536")
+    sized.qualityOfService = QualityOfService(rawValue: 20)!
+    check(sized.qualityOfService == .default, "a level that is no case's is the default")
+    sized.name = "n"
+    check(sized.description.contains(", name = n}"), "a named thread is described with its name")
+}
+
+// MARK: - Operations and queues
+
+do {
+    let shared = Shared()
+    let op = Operation()
+    for (raw, priority) in [(-100, -8), (-8, -8), (-6, -4), (-4, -4), (-2, 0), (2, 0), (4, 4), (6, 4), (8, 8), (100, 8)] {
+        op.queuePriority = Operation.QueuePriority(rawValue: raw)!
+        check(op.queuePriority.rawValue == priority, "queue priority \(raw) is moved to \(priority), not \(op.queuePriority.rawValue)")
+    }
+
+    let blocks = BlockOperation { shared.append("a", to: "blocks") }
+    for name in ["b", "c", "d"] {
+        blocks.addExecutionBlock { shared.append(name, to: "blocks") }
+    }
+    check(blocks.executionBlocks.count == 4, "four blocks are counted")
+    blocks.start()
+    check(shared.list("blocks").sorted() == ["a", "b", "c", "d"] && blocks.isFinished, "every block has run when start() returns")
+
+    // Priority order on a queue of one at a time, and a barrier between operations.
+    let queue = OperationQueue()
+    queue.maxConcurrentOperationCount = 1
+    queue.isSuspended = true
+    for (name, priority) in [("low", Operation.QueuePriority.low), ("high", .high), ("normal", .normal)] {
+        let op = BlockOperation { shared.append(name, to: "order") }
+        op.queuePriority = priority
+        queue.addOperation(op)
+    }
+    queue.addBarrierBlock { shared.append("barrier", to: "order") }
+    queue.addOperation { shared.append("later", to: "order") }
+    check(queue.operationCount == 4, "a barrier is not counted")
+    queue.isSuspended = false
+    queue.waitUntilAllOperationsAreFinished()
+    check(shared.list("order") == ["high", "normal", "low", "barrier", "later"], "priority order and the barrier: \(shared.list("order"))")
+
+    // A queue without a limit runs many operations at once.
+    let wide = OperationQueue()
+    for _ in 0..<8 {
+        wide.addOperation {
+            shared.add(1, to: "running")
+            _ = shared.wait { shared["running"] == 8 }
+        }
+    }
+    wide.waitUntilAllOperationsAreFinished()
+    check(shared["running"] == 8, "eight operations run at once")
+
+    let named = OperationQueue()
+    check(named.name?.hasPrefix("NSOperationQueue 0x") == true && named.description.contains("{name = 'NSOperationQueue 0x"), "the default name")
+    named.name = nil
+    check(named.name == "", "a name set to nil is the empty string")
+
+    let empty = BlockOperation()
+    check(empty.executionBlocks.isEmpty, "an operation without blocks has none")
+}
+
+print("checks:", checks)
