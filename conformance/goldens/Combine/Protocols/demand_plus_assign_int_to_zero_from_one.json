@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_plus_assign_int_to_zero_from_one",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41339d27db3daeea7c648242e72f23bfd5cd36621804a2369c89d1687e2955dc"
+}

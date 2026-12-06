@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Protocols/demand_times_assign_int_two_by_four",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7d5ffb5eef306a9df76eda1031dd18f9ec62f5f735ad32d0deaa1f5a1227da0"
+}

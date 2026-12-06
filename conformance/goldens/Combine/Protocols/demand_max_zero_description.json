@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/Protocols/demand_max_zero_description",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "isUnlimited",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "max(0)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3ed29aca8d33ae8c35cbe69d364beb7255d1c78d042e4569bb71dc4c9aa30fa"
+}
