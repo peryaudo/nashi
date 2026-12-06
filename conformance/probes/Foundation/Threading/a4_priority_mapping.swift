@@ -1,15 +1,21 @@
 // SPDX-License-Identifier: Apache-2.0
-// A4: one thread of the probe's own calls Thread.setThreadPriority(_:) and then
-// Thread.threadPriority() for each of 19 values from 0.0 to 1.0 in order: the results and the
-// values read, published step by step under one limit.
+// A4: for each of 19 values from 0.0 to 1.0, a thread of its own calls
+// Thread.setThreadPriority(_:) and then Thread.threadPriority(); under one limit, whether each call
+// returned, the result of each that returned and the value read after it (nil where the call did
+// not return), in the order of the inputs.
 import Foundation
 import ProbeKit
 
 private final class Box: @unchecked Sendable {
     let gate = NSCondition()
-    var done = false
-    var results: [Bool] = []
-    var reads: [Double] = []
+    var returned: [Bool]
+    var results: [Bool?]
+    var reads: [Double?]
+    init(count: Int) {
+        returned = Array(repeating: false, count: count)
+        results = Array(repeating: nil, count: count)
+        reads = Array(repeating: nil, count: count)
+    }
     func change(_ body: () -> Void) {
         gate.lock()
         body()
@@ -34,22 +40,22 @@ private final class Box: @unchecked Sendable {
 }
 
 func probe_Foundation_Threading_a4_priority_mapping(_ r: Recorder) {
-    let box = Box()
     let values: [Double] = [0.0, 0.05, 0.1, 0.2, 0.25, 0.26, 0.27, 0.3, 0.4, 0.45, 0.5, 0.55, 0.6, 0.7, 0.75, 0.8, 0.9, 0.95, 1.0]
-    let t = Thread {
-        for value in values {
+    let box = Box(count: values.count)
+    var threads: [Thread] = []
+    for (index, value) in values.enumerated() {
+        let t = Thread {
             let ok = Thread.setThreadPriority(value)
             let read = Thread.threadPriority()
-            box.change { box.results.append(ok); box.reads.append(read) }
+            box.change { box.returned[index] = true; box.results[index] = ok; box.reads[index] = read }
         }
-        box.change { box.done = true }
+        threads.append(t)
     }
     let end = Date(timeIntervalSinceNow: 0.6)
-    t.start()
-    let done = box.waitFor(end) { box.done }
-    _ = box.waitFor(end) { t.isFinished }
+    for t in threads { t.start() }
+    _ = box.waitFor(end) { !box.returned.contains(false) }
     r.record("inputs", values)
-    r.record("done", done)
+    r.record("returned", box.read { box.returned })
     r.record("results", box.read { box.results })
     r.record("read", box.read { box.reads })
 }

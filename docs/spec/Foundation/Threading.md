@@ -904,6 +904,12 @@ cycle 61; every other item was answered by the run of cycle 55. "Observed" gives
   the raw values 20 and 0, `qualityOfService` of a new `Operation()`, of an unstarted
   `Thread()` and of a new `OperationQueue()` set to `QualityOfService(rawValue:)` of it and
   read back; the six `rawValue`s read (kept, or moved to a case as E3 moves a priority).
+  Since no page gives the service levels, the answer is a datum for each point of the raw
+  values and the code may hold only what is recorded whole (RULEBOOK R68): the same is asked of
+  each class in a probe of its own, one new object per value, for every integer from -2 to 40
+  (the five cases among them), and in another probe of its own for values far outside it:
+  `Int.min`, `Int32.min - 1`, `Int32.min`, -1000, -100, -3, 41, 48, 63, 64, 100, 255, 256, 1000,
+  `Int32.max`, `Int32.max + 1` and `Int.max`, recorded as decimal strings.
 
 ### O: Operation run by hand
 
@@ -1168,16 +1174,21 @@ What the answers of cycle 55 left open and the code has to hold.
   masked; and whether the text holds the queue's own address, that is whether it contains
   `String(UInt(bitPattern: Unmanaged.passUnretained(q).toOpaque()), radix: 16)` (`Bool`).
 - A4. The priority a thread reads after one was set (D22; T13 read 0.258065 after 0.25 and
-  0.758065 after 0.75, T14 read 0.5 after 0.5): one thread of the probe's own calls, for each
-  value of 0.0, 0.05, 0.1, 0.2, 0.25, 0.26, 0.27, 0.3, 0.4, 0.45, 0.5, 0.55, 0.6, 0.7, 0.75,
-  0.8, 0.9, 0.95 and 1.0 in that order, `Thread.setThreadPriority(_:)` and then
-  `Thread.threadPriority()`; the list of results (`Bool`s) and the list of the values read,
-  each rounded to 6 places. No page gives the mapping, and the list is what the code may
-  hold of it (RULEBOOK R68).
+  0.758065 after 0.75, T14 read 0.5 after 0.5): for each value of 0.0, 0.05, 0.1, 0.2, 0.25,
+  0.26, 0.27, 0.3, 0.4, 0.45, 0.5, 0.55, 0.6, 0.7, 0.75, 0.8, 0.9, 0.95 and 1.0, a thread of
+  its own calls `Thread.setThreadPriority(_:)` and then `Thread.threadPriority()`, so that a
+  call that does not return leaves the others to be read; under one limit, whether each call
+  returned, the result (`Bool`) of each that did and the value read after it, rounded to 6
+  places, in the order of the inputs. The same for the values near the lowest step and at
+  halves of a step: 0.001, 0.005, 0.008, 0.01, 0.012, 0.015, 1/62, 0.02, 0.03, 0.05, and 0.5,
+  1.5, 2.5, 15.5, 30.5, 31.5, 60.5 and 61.5 sixty-seconds. No page gives the mapping, and the
+  lists are what the code may hold of it (RULEBOOK R68).
 - A5. The same through the instance property before `start()`, which is how T13 set it: for
   each of 0.0, 0.1, 0.4, 0.6, 0.9 and 1.0 a `Thread(block:)` of its own with `threadPriority`
   set before `start()`, whose block records `Thread.threadPriority()`; the list of the values
-  read, each rounded to 6 places, in the order of the inputs.
+  read, each rounded to 6 places, in the order of the inputs. And for each value of A4's second
+  list, a thread of its own with the property set, all started together under one limit:
+  whether each block reported and the value it read.
 - A6. A thread's dictionary around its life (D20; T8 read `nil` after the thread finished for a
   value set inside it): the probe keeps `let d = t.threadDictionary` of an unstarted
   `Thread(block:)` and sets a key in it before `start()`. Inside the thread: whether
@@ -1375,7 +1386,9 @@ R62).
   `0x`, not what it is. Nashi gives the empty string. It would be settled by Q18 recording the
   text.
 - X25. The values of A4 after 0.0 (0.05 to 1.0 in one thread): the first call did not return,
-  so none was read, and A5 gave five other points. Nashi puts a priority p on the step
+  so none was read, and A5 gave five other points. The probes of A4 and A5 now ask them one
+  thread per value, with the points near the first step and at halves of a step; until their
+  goldens exist the following holds. Nashi puts a priority p on the step
   `(p * 62).rounded()` (half away from zero), which T13, T39 and A5 meet, and does not return
   from a step of 0 or below, which T14, T38, T40 and A4 meet. The table is of the kind RULEBOOK
   R68 names: the points of 0.0 to 1.0 between 0 and 0.1 (where the first step lies) and the
@@ -1695,8 +1708,9 @@ Cycle 61:
   <n>, name = main}` without a name and `name = probe.thread` with it (`a2_description_thread`).
 - A3: the default name of a queue is `NSOperationQueue 0x…` and holds the queue's own address
   (`a3_queue_default_name`).
-- A4: the first call, `setThreadPriority(0.0)`, did not return within the limit, so no value of
-  the list was read (`a4_priority_mapping`). A5: set before `start()`, 0.1, 0.4, 0.6, 0.9 and
+- A4: in the probe's first form, one thread for all the values, the first call,
+  `setThreadPriority(0.0)`, did not return within the limit, so no value of the list was read
+  (`a4_priority_mapping`, since rewritten to a thread per value; no golden of that form yet). A5: set before `start()`, 0.1, 0.4, 0.6, 0.9 and
   1.0 read inside as 0.096774, 0.403226, 0.596774, 0.903226 and 1.0 (6, 25, 37, 56 and 62
   62nds); with 0.0 the block never reported (`a5_priority_instance_before_start`).
 - A6: inside the thread its dictionary is the object kept before `start()` and holds the key;
@@ -1792,9 +1806,9 @@ take the nearest other state, under its own name, and those rewritten probes bou
 
 ## Probes
 
-482 probes: 391 public and 91 holdout (18.9%), under `conformance/probes/Foundation/Threading/`
-and `conformance/holdout/Foundation/Threading/`. The bullets up to the last but one describe the
-429 probes of the baseline unit (cycle 55); the last two bullets describe the 53 of cycle 61.
+490 probes: 399 public and 91 holdout (18.6%), under `conformance/probes/Foundation/Threading/`
+and `conformance/holdout/Foundation/Threading/`. The bullets up to the last but three describe the
+429 probes of the baseline unit (cycle 55); the last three bullets describe the 61 of cycle 61.
 
 - Compile probes (PROMPT.md §7.5 item 2): one per entry of the area, 174 in all, each named in
   `api-docs` under `compileProbe`. A method or initializer is bound to a constant of its
@@ -1869,18 +1883,27 @@ and `conformance/holdout/Foundation/Threading/`. The bullets up to the last but 
   thread; A7 one for a thread of Dispatch and one for `Thread.main` (main). The probes of the
   items that may end the process (`t27_stacksize_20480`) and of T40 record each value before
   the call in question, and none of them is in the holdout.
-  A4 publishes each result and value as soon as the thread reaches it under one limit of 0.6
-  seconds, so that a call that does not return shows as a shorter list. The texts of A1 to A3
+  A4 gives each value a thread of its own, all started together under one limit of 0.6
+  seconds, and records whether each call returned, so that a call that does not return leaves
+  the others to be read. The texts of A1 to A3
   are recorded with every `0x` and the hexadecimal digits after it replaced by `0x<addr>`,
   done character by character in the probe; A2's thread texts then have every run of ASCII
   digits replaced by `<n>`, as the item says, the `0` of `0x<addr>` included.
+- Asked again after the fixer's run of cycle 61 (R68, R59): E6 a probe per class over every
+  integer from -2 to 40 and another per class over the far values
+  (`e6_qos_noncase_operation`, `_thread`, `_queue`, `e6_qos_far_operation`, `_thread`,
+  `_queue`); A4 `a4_priority_mapping` rewritten to a thread per value and
+  `a4_priority_mapping_fine` for the points near the first step and at halves of a step; A5
+  `a5_priority_instance_fine` for the same points through the instance property. All nine are
+  public. The far values are apart from the near ones so that a value that ends the process
+  leaves the range of -2 to 40 recorded.
 - The holdout of cycle 61: 11 behavior probes of 51 (21.6%) and 1 compile probe of 2: T 5 of
   21, N 1 of 4, E 2 of 4, Q 2 of 9, A 1 of 10, B none of 3. Each observes the behavior of the
   public probe of its item with other inputs (another argument object, a detached thread for
   one started with `start()`, another interval, one level deeper, another priority, the other
   order of posting, other raw values, three barriers for two, a second call, two keys for one)
   and records only keys that public probe records (R60). Over the area the holdout is 91 of
-  482: 36 compile probes of 211 and 55 behavior probes of 271.
+  490: 36 compile probes of 211 and 55 behavior probes of 279.
 
 ## For the implementer
 
@@ -1910,7 +1933,8 @@ Not a statement about Apple's behavior.
   the process with `nashiUnimplemented("NSObject.didChangeValue(forKey:)")`; an operation
   whose overridden `isFinished` already reads true is finished for both.
 - E6 is recorded for the raw values 20 and 0 only. Nashi reads `default` for every value that
-  is no case's on an operation and a queue, a rule drawn between those two samples; the rest of
-  the domain lacks public goldens (R68) and the area is not finished until they exist.
+  is no case's on an operation and a queue, a rule drawn between those two samples; the probes
+  `e6_qos_noncase_<class>` and `e6_qos_far_<class>` now ask the rest of the domain for each
+  class, and the area is not finished until their goldens exist (R68).
 - The choices R62 asks for are X2 to X4 and X23 to X26 under "Not probed"; X25 lists the
   points of A4 that the area lacks (R68).
