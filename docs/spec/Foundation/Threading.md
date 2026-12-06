@@ -369,7 +369,7 @@ recorded; the simulator decides (RULEBOOK R2), and "Observed" names the golden.
   thread starts; set later, the property reads the new value while the stack stays as it was
   [Thm]. [G-TM] gives 512 KiB as the stack of a secondary thread, 1 MiB for the main thread of
   iOS, and 16 KiB as the least that can be asked for. Observed otherwise: `stackSize` of the
-  main thread reads 524288 (T11); a value below 16384 ended the process (P8).
+  main thread reads 524288 (T11); a value below 16384, and 20000, ended the process (P8, P11).
 - D22. Priorities are numbers from 0.0 to 1.0, 1.0 the highest, mapped onto the system's
   priorities; a typical value may be 0.5, but the kernel decides and no value is promised
   [Thm]. `threadPriority()` reads the priority of the current thread, `setThreadPriority(_:)`
@@ -791,6 +791,11 @@ of cycle 55; every other item was answered then, and "Observed" gives the answer
 - T27 (cycle 61, was X20; may end the process). The same with 20000, which is above 16384 and
   not a multiple of 4096 (D21), alone in its probe: 20000 kept, a multiple of 4096 (16384 or
   20480), the old value, or the process ends.
+- Settled for T25 to T27 by the run of cycle 61: 8192, 12288 and 20000 each ended the process
+  (P11), and their probes were removed. T27 now has two probes of the same form,
+  `t27_stacksize_20480` (a multiple of 4096 that is not one of 16384; may end the process) and
+  `t27_stacksize_32768` (the multiple of 16384 next above 16384), which bound P11 on its upper
+  side and tell a granularity of 4096 from a larger one.
 - T28 (cycle 61). `detachNewThreadSelector(_:toTarget:with:)` (D56): the target is an instance
   of an `NSObject` subclass of the probe with an `@objc` method of one argument of type
   `Any?`, the argument an `NSObject` the probe keeps. After a bounded wait: the method ran
@@ -993,6 +998,13 @@ of cycle 55; every other item was answered then, and "Observed" gives the answer
   two blocks started by hand; record `isFinished` and the count (2 by B5); `let b =
   op.executionBlocks[0]` and a record `"read"` `true`; then `b()` and the first block's
   counter (2 if the call ran it again).
+- Settled for B8 to B11 by the run of cycle 61: reading an element ended the process in each of
+  them (P10). B9, B10 and B11 were rewritten to take the nearest state in which no element is
+  read, a `BlockOperation()` given no block: B9 records whether `first` is `nil` and
+  `isEmpty`, B10 the turns of the for-in and the count of the map, and B11, once that operation
+  was started by hand, `isFinished`, whether `first` is `nil` and the turns of a for-in. B8's
+  probe was removed; `b1_execution_blocks_count_call` and `b5_blocks_after_finish` stop one step
+  short of it.
 
 ### Q: queues of one's own
 
@@ -1264,14 +1276,14 @@ Added in cycle 61:
 | `exit()` | T20 | T36, T37 | T35, T30 |
 | `setThreadPriority(_:)` | T14 | T38, T40 | T39, A4 |
 | `threadPriority` (instance), `threadPriority()` | T13 | A5 | T39 |
-| `stackSize` | T10 | T25, T26, T27 | T10 (after start) |
+| `stackSize` | T10 | T27 (20480, 32768) | T10 (after start) |
 | `threadDictionary` | T8 | T8 (count) | A6 |
 | `current`, `isMainThread`, the state properties | T1, T3 | A7 | A7 (Dispatch) |
 | `NSThreadWillExit` | T20 | T21 | T30, T36 |
 | `NSWillBecomeMultiThreaded`, `NSDidBecomeSingleThreaded` | N1 | N2 | N3, N4 |
 | `Operation.QueuePriority`, `queuePriority` | E1 | E5 | Q5 |
 | `QualityOfService`, the three `qualityOfService` | E1 | E6 | E6 |
-| `executionBlocks` | B1 | B10, B11 | B8, B9 |
+| `executionBlocks` | B1 | B9, B10 (no block) | B11 (no block, finished) |
 | `addBarrierBlock(_:)` | Q13, Q25 | Q26 | Q27 |
 | `cancelAllOperations()` | Q10 | Q28 | Q29, Q30, Q27 |
 | `OperationQueue.current` | Q2 | Q31 | Q25 |
@@ -1337,10 +1349,12 @@ R62).
   because the texts hold addresses; A1 and A2 now ask for them with the addresses masked.
   Still not probed: the texts of an operation or a queue that holds work, and of a thread
   that runs.
-- X19. Now B8 to B11, which tell the read of an element of `executionBlocks` from the call.
-- X20. Now T25 to T27. Still not probed: the other values below 16384 and the other values
-  above it that are not multiples of 4096; they would be settled by the same probe with the
-  value changed.
+- X19. Whether a block read from `executionBlocks` can be called by hand: reading the element
+  ended the process (P10), so the call is never reached.
+- X20. The values below 16384 and the values above it that are not multiples of 4096 ended the
+  process wherever one was run (P8, P11); T27's two probes ask for 20480 and 32768. Still not
+  probed: the other multiples of 4096 above 16384 that are not multiples of 16384; they would be
+  settled by the probe of 20480 with the value changed.
 - X21. Whether `detachNewThreadSelector(_:toTarget:with:)` releases its target and argument
   when the thread ends (D56), for the reason of X8; and a selector that takes no argument or
   returns a value, which D56 excludes.
@@ -1650,17 +1664,39 @@ take the nearest other state, under its own name, and those rewritten probes bou
   8192 never ran (the first source ended at 1000 before it), so no golden shows a value between
   the two recorded cases and the least accepted one. A value at or above 16384 that is not a
   multiple of 4096, which D21's granularity alone does not say is refused, is X20 under "Not
-  probed".
+  probed". The run of cycle 61 filled the gap: see P11.
 - P9. `start()` a second time on a `Thread(block:)` that had finished (`t7_start_finished`), and
   on one whose block still waited (`t7_start_twice_running`). Precondition: the thread was started
   before, whatever its state since. Bounded by: the two probes, each one step short (finished and
   run once; begun, released, run once), and T3.
 
+- P10. Reading an element of `executionBlocks` of a `BlockOperation` of two blocks, made with
+  `init(block:)` and given a second with `addExecutionBlock(_:)`: through the subscript `[1]`
+  and through `first` on one not started (B8, B9), through a for-in on one not started (B10),
+  and through the subscript `[0]` on one started by hand that had finished (B11). Each probe had
+  recorded what came before (the count 2, `isFinished` `true` for B11) and nothing after the
+  read, so the call of a block was never reached. Precondition: an element of the array is read
+  while the array holds at least one block, whatever the state of the operation; the recorded
+  cases meet it and no golden contradicts it. Bounded by: `b1_execution_blocks_count_call` and
+  `b5_blocks_after_finish` (the count of the same operations, one step short),
+  `b2_no_block`, and the rewritten `b9_execution_blocks_first`,
+  `b10_execution_blocks_iterate` and `b11_execution_block_finished` (`first`, a for-in and a
+  map of the array of a `BlockOperation()` with no block, unstarted and finished). Whether one
+  block alone fails the same way is reached only by analogy.
+- P11. `stackSize = 8192`, `= 12288` and `= 20000`, each on a new unstarted `Thread(block:)`
+  (T25, T26, T27); each probe recorded the value before the assignment and not the read back.
+  Precondition: a value below 16384 (as P8), or a value that is not a multiple of the
+  granularity D21 gives; the recorded cases meet it and no golden contradicts it. Whether that
+  granularity is 4096, as D21 says, or 16384, of which every value read back as set so far is a
+  multiple, is what `t27_stacksize_20480` asks. Bounded by: `t10_stacksize_set` (16384 accepted),
+  `t10_stacksize_set_other` (49152 accepted), `t27_stacksize_20480`, `t27_stacksize_32768`, and
+  T2 (the value before any assignment).
+
 ## Probes
 
-484 probes: 393 public and 91 holdout (18.8%), under `conformance/probes/Foundation/Threading/`
+482 probes: 391 public and 91 holdout (18.9%), under `conformance/probes/Foundation/Threading/`
 and `conformance/holdout/Foundation/Threading/`. The bullets up to the last but one describe the
-429 probes of the baseline unit (cycle 55); the last bullet describes the 55 added in cycle 61.
+429 probes of the baseline unit (cycle 55); the last two bullets describe the 53 of cycle 61.
 
 - Compile probes (PROMPT.md §7.5 item 2): one per entry of the area, 174 in all, each named in
   `api-docs` under `compileProbe`. A method or initializer is bound to a constant of its
@@ -1722,29 +1758,31 @@ and `conformance/holdout/Foundation/Threading/`. The bullets up to the last but 
   unchanged and moved none the other way.
 - Whether a probe builds on Linux was not checked and did not shape any probe; the oracle's
   build decides the names and types, and the simulator the values.
-- Cycle 61: 43 public and 12 holdout probes for the items marked "(cycle 61)" and the new entry.
+- Cycle 61: 41 public and 12 holdout probes for the items marked "(cycle 61)" and the new entry.
   `compile_Thread_detachNewThreadSelector` binds the class method to a constant of its function
   type, and one holdout compile probe reaches the same declaration through a closure that calls
   it. Every item of cycle 61 has a public probe named after it with the inputs the item gives
-  (R59): T25, T26 and T27 one each, named after the value; T28 to T37 and T39 one each; T38 one
+  (R59): T27 two, named after the value (T25 and T26 none, their probes having ended the
+  process, P11); T28 to T37 and T39 one each; T38 one
   for 0.0 and one for 1.0, and T40 one for -0.5, built as the probes of T14 with their shared
-  limit of 0.6 seconds; N2, N3, N4, E5 and E6 one each; B8 to B11 one each; Q25 to Q31 one
+  limit of 0.6 seconds; N2, N3, N4, E5 and E6 one each; B9 to B11 one each, rewritten after P10
+  to the operation with no block (B8 none); Q25 to Q31 one
   each; A1, A3, A4, A5 and A6 one each; A2 one for the operations and queues and one for the
   thread; A7 one for a thread of Dispatch and one for `Thread.main` (main). The probes of the
-  items that may end the process (T25 to T27, B8 to B11) and of T40 record each value before
-  the call in question, the B probes after every step, and none of them is in the holdout.
+  items that may end the process (`t27_stacksize_20480`) and of T40 record each value before
+  the call in question, and none of them is in the holdout.
   A4 publishes each result and value as soon as the thread reaches it under one limit of 0.6
   seconds, so that a call that does not return shows as a shorter list. The texts of A1 to A3
   are recorded with every `0x` and the hexadecimal digits after it replaced by `0x<addr>`,
   done character by character in the probe; A2's thread texts then have every run of ASCII
   digits replaced by `<n>`, as the item says, the `0` of `0x<addr>` included.
-- The holdout of cycle 61: 11 behavior probes of 53 (20.8%) and 1 compile probe of 2: T 5 of
-  22, N 1 of 4, E 2 of 4, Q 2 of 9, A 1 of 10, B none of 4. Each observes the behavior of the
+- The holdout of cycle 61: 11 behavior probes of 51 (21.6%) and 1 compile probe of 2: T 5 of
+  21, N 1 of 4, E 2 of 4, Q 2 of 9, A 1 of 10, B none of 3. Each observes the behavior of the
   public probe of its item with other inputs (another argument object, a detached thread for
   one started with `start()`, another interval, one level deeper, another priority, the other
   order of posting, other raw values, three barriers for two, a second call, two keys for one)
   and records only keys that public probe records (R60). Over the area the holdout is 91 of
-  484: 36 compile probes of 211 and 55 behavior probes of 273.
+  482: 36 compile probes of 211 and 55 behavior probes of 271.
 
 ## For the implementer
 
