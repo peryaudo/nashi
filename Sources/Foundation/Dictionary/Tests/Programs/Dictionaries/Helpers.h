@@ -32,6 +32,18 @@ long DTChecks(void);
 @interface DTBareMutableDictionary : NSMutableDictionary
 @end
 
+// An object that answers description, descriptionWithLocale: and descriptionWithLocale:indent:
+// with the letters D, L and I.
+@interface DTDescribed : NSObject
+@end
+
+// An array known to Foundation by its primitive members alone: the strings x and y.
+@interface DTPair : NSArray
+@end
+
+// What descriptionWithLocale:indent: of `array` answers with no locale.
+NSString *_Nonnull DTDescribeArray(NSArray *_Nonnull array, NSUInteger level);
+
 // The checks made in Objective-C: fast enumeration, the count of mutations, the members of
 // the two heads of the class cluster through the primitive members of a subclass.
 void DTObjectiveCChecks(void);

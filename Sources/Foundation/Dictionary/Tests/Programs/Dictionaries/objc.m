@@ -32,6 +32,42 @@ static NSString *text(const char *characters) {
     return [[NSString alloc] initWithCharacters:units length:length];
 }
 
+@interface NSArray (DTDescription)
+- (NSString *)descriptionWithLocale:(id)locale indent:(NSUInteger)level;
+@end
+
+NSString *DTDescribeArray(NSArray *array, NSUInteger level) {
+    return [array descriptionWithLocale:nil indent:level];
+}
+
+@implementation DTPair
+
+- (NSUInteger)count {
+    return 2;
+}
+
+- (id)objectAtIndex:(NSUInteger)index {
+    return text(index == 0 ? "x" : "y");
+}
+
+@end
+
+@implementation DTDescribed
+
+- (NSString *)description {
+    return text("D");
+}
+
+- (NSString *)descriptionWithLocale:(id)locale {
+    return text("L");
+}
+
+- (NSString *)descriptionWithLocale:(id)locale indent:(NSUInteger)level {
+    return text("I");
+}
+
+@end
+
 // A value with an order of its own, compared by a selector.
 @interface DTRank : NSObject
 @property (nonatomic, readonly) long rank;
