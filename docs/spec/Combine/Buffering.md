@@ -17,7 +17,8 @@ process", each with its precondition (R64); the items B50 to B65 were added on 2
 those calls and to settle what the first run left under "Not probed"; the oracle ran their probes
 on 2026-12-06, and the sends of B52 to B54 and the subscription of B62 with `removeDuplicates`
 ended the process (E1 and E2), so that those items have bounding probes and no probe of the
-fatal call.
+fatal call. The items B66 to B68 were added later on 2026-12-06 for three entries of "Not
+probed" that no probe reached; their probes have no golden yet.
 
 The coders of this area are types of the probe (`BACKLOG.md`): the conformances of Foundation's
 `JSONEncoder`, `JSONDecoder`, `PropertyListEncoder`, and `PropertyListDecoder` to the two
@@ -677,6 +678,31 @@ Left open by the first run
   subject. Recorded: the downstream's log (the values and their order: whether 9 is stored and
   delivered after 8 by the delivery in progress, delivered inside the delivery of 7, or lost).
 
+Left open by the run of 2026-12-06 (the entries of "Not probed" that name these items)
+- B66. The overflow error of B55 after the send that set it: the state of B55
+  (`buffer(size: 0, prefetch: .byRequest, whenFull: .customError)`, the downstream with demand of
+  `unlimited`, 7 sent: the closure ran, the link was cancelled, nothing reached the downstream),
+  then `request(.max(1))` by the downstream. Recorded: the order from the request on, and the
+  downstream's values and completions (whether `down.failure second` arrives inside the request
+  or never). Apart, the same state followed by a finish of the upstream in place of the request,
+  and apart by a failure of `first`: whether the overflow error, the upstream's completion, or
+  nothing reaches the downstream inside that call. Each call is the last step.
+- B67. B65 under `keepFull` and over the manual upstream: `buffer(size: 2, prefetch: .keepFull,
+  whenFull: .dropNewest)`, the downstream without demand, the link handed over (asked for
+  `max(2)`), 7 and 8 sent (stored), then `request(.max(3))`; inside its `receive(_:)` of 7 the
+  downstream has the manual upstream send 9. Recorded: the order (where 9 arrives), the demand
+  each send returned (that of the nested send among them), and every request of the link. Apart,
+  under `byRequest` with the same size, strategy, and elements, the manual upstream sends a finish
+  in place of 9 from inside the `receive(_:)` of 7: whether `down.finished` comes at once, after
+  8, or not inside that request.
+- B68. An element under `dropOldest` at size 0 in the states E1's recorded calls do not include:
+  `buffer(size: 0, prefetch: .byRequest, whenFull: .dropOldest)` over the manual upstream, the
+  downstream without demand. (a) The link handed over, a finish (which waits for demand, B50),
+  then 7. (b) The link handed over, `cancel()` by the downstream, then 7. (c) Subscribed, 7 sent to
+  the inner before the link is handed over. Recorded in each: the log before the send; then what
+  the send returned and the order. Whether the element is ignored or the process ends as in E1.
+  Each send is a last step, alone; possibly fatal.
+
 ### E: encode
 
 Publisher under test: `encode(encoder:)` with the text encoder over the manual upstream, unless
@@ -949,7 +975,7 @@ B, the items of 2026-12-06 (B50 to B65):
   upstream is cancelled inside the send, which returns `max(0)`, but the error does not reach the
   downstream inside that call, unlike a finish (B27) (B55,
   `buffer_custom_error_size_zero_with_demand`). The probe ends at the send, so whether the error
-  goes out from a later request or never is not shown; see "Not probed".
+  goes out from a later request or never is not shown; B66 probes it (no golden yet).
 - A failure inside the buffer's first request reaches the downstream before its subscription,
   under either prefetch and with demand; a later request does nothing. An element there is stored
   and arrives on a request; a finish there waits for a request (B56 to B60:
@@ -970,7 +996,7 @@ B, the items of 2026-12-06 (B50 to B65):
   goes to the downstream at once, ahead of the elements still stored (7, 9, 8), and the delivery
   in progress then goes on (B65, `buffer_send_inside_receive_subject`, of `byRequest`). An element
   that finds room and demand is therefore handed on directly, not stored first; what that nested
-  send returns under `keepFull` is not shown (see "Not probed").
+  send returns under `keepFull` is not shown; B67 probes it (no golden yet).
 
 B, with other publishers: `byRequest` over a sequence takes the whole sequence while the
 subscription is handed over, keeps `size` elements, and drops the rest; `keepFull` takes it `size`
@@ -1031,20 +1057,20 @@ operator that returns the type.
 
 | Symbol | Ordinary use | Boundary | Interaction |
 |---|---|---|---|
-| `Publisher.buffer(size:prefetch:whenFull:)`, `Publishers.Buffer`, its conformance and `receive(subscriber:)` | K1, B3, B7, B14, B15, B25 | B2, B12, B16, B17, B26 to B35, B37 to B41, B56 to B60, B63, B64 | B42 to B49, B61, B62, B65, X3, X4, X5 |
+| `Publisher.buffer(size:prefetch:whenFull:)`, `Publishers.Buffer`, its conformance and `receive(subscriber:)` | K1, B3, B7, B14, B15, B25 | B2, B12, B16, B17, B26 to B35, B37 to B41, B56 to B60, B63, B64, B66, B68 | B42 to B49, B61, B62, B65, B67, X3, X4, X5 |
 | `Buffer.init(upstream:size:prefetch:whenFull:)` | K3, B1 | B39, B40 (made, not subscribed) | B47 with the initializer in place of the operator |
 | `Buffer.Output`, `.Failure` | K2 | K2 with an upstream whose failure is `Never` and one whose failure is the error | K11, B47 |
 | `Buffer.upstream` | B1 | B1 from the initializer | B46 |
-| `Buffer.size` | B1, B5 | B37 to B41, B50 to B55 | B43, B44 |
+| `Buffer.size` | B1, B5 | B37 to B41, B50 to B55, B66, B68 | B43, B44 |
 | `Buffer.prefetch` | B1, B5, B6 | B34, B41 | B42, B43, B44 |
 | `Buffer.whenFull` | B1, B18, B19, B20 | B17, B24, S4 | B48, B49, X5 |
 | `Publishers.PrefetchStrategy`, its two conformances, `==`, `hash(into:)` | S1, S2 | S3 | S5, B1 |
-| `PrefetchStrategy.keepFull` | B5, B9 | B39, B41, B34, B53, B57 | B42, B44, B61, X4 |
+| `PrefetchStrategy.keepFull` | B5, B9 | B39, B41, B34, B53, B57 | B42, B44, B61, B67, X4 |
 | `PrefetchStrategy.byRequest` | B6, B7 | B38, B40, B34, B50, B56 | B43, B44, B61, B62, X3 |
 | `Publishers.BufferingStrategy` | K4, B17 | K5, S3 | S4, X5 |
 | `BufferingStrategy.dropNewest` | B18 | B17, B24, B37 | B42, B44, X4 |
-| `BufferingStrategy.dropOldest` | B19 | B17, B24, B37, B50 to B54 | B44, B48, B61, B62, X3 |
-| `BufferingStrategy.customError(_:)` | B20, B21 | B17, B22, B36, B37, B55, B63, B64, S4, K5 | B49, X5 |
+| `BufferingStrategy.dropOldest` | B19 | B17, B24, B37, B50 to B54, B68 | B44, B48, B61, B62, X3 |
+| `BufferingStrategy.customError(_:)` | B20, B21 | B17, B22, B36, B37, B55, B63, B64, B66, S4, K5 | B49, X5 |
 | `Publisher.encode(encoder:)`, `Publishers.Encode`, its conformance and `receive(subscriber:)` | K6, E2, E4, E11 | E7 to E10, E14 to E18 | E21, E22, E23, X1, X3 |
 | `Encode.init(upstream:encoder:)` | K6, E1 | E19 (a value coder) | E21 with the initializer in place of the operator |
 | `Encode.Output`, `.Failure` | K2 | E13, E18 | K11, E22 |
@@ -1107,7 +1133,8 @@ E1. An overflow under `dropOldest` with nothing stored.
   size -1), and B37 (`dropOldest` at size 1, one element stored at the overflow); one step short
   in the states of the calls of 2026-12-06, B50 with demand (for B52), B53 (`keepFull` at size 0,
   subscribed and handed its link), and B54 (size -1, subscribed and handed its link, without and
-  with demand).
+  with demand); the same call in the states the precondition leaves out (behind a waiting finish,
+  after a cancel, before the upstream's subscription), B68.
 
 E2. A subscription to operators after a `byRequest` buffer whose upstream fails inside the
 buffer's first request.
@@ -1173,23 +1200,21 @@ written beside each (R62); the inputs that would settle the case are named.
   set it (B55): whether a later request delivers it or it never goes out. Taken: a request made
   after the overflow releases the error, which then goes out once nothing is stored and the
   downstream has demand, as [BScases] says the strategy fails the publisher; a completion of the
-  upstream or a later element does not release it (B22, B64). Inputs that would settle it: the
-  state of B55 followed by `request(.max(1))` of the downstream, and apart by a finish and by a
-  failure of the upstream.
+  upstream or a later element does not release it (B22, B64). B66 probes it (the state of B55
+  followed by `request(.max(1))` of the downstream, and apart by a finish and by a failure of the
+  upstream); its probes have no golden yet.
 - What an element sent from inside the downstream's `receive(_:)` during a delivery (B65) makes
   the buffer return under `keepFull`, and a completion sent from there. Taken: under `keepFull`
   the nested send returns `max(1)` for the element it handed on and the request in progress asks
   for the elements it delivered itself; a finish sent from there waits behind what is stored, as
-  at any other time. Inputs that would settle them: B65 with `keepFull` (size 2, 7 and 8 stored,
-  `request(.max(3))`, 9 sent inside the receive of 7, recording the demand the send returns and
-  the upstream's requests), and B65 with a finish sent inside the receive of 7.
+  at any other time. B67 probes them (B65 with `keepFull` over the manual upstream, recording the
+  demand the nested send returns and the upstream's requests, and B65 with a finish sent inside
+  the receive of 7); its probes have no golden yet.
 - An element under `dropOldest` at a size of zero or below in a state E1's recorded calls do not
   include: behind a waiting finish, after the downstream cancelled, or before the upstream's
   subscription. Taken: the element is ignored, as every element is in those states (B22, B30,
-  B33), and the process does not end. Inputs that would settle it:
-  `buffer(size: 0, prefetch: .byRequest, whenFull: .dropOldest)` over the manual upstream, the
-  link handed over, then a finish and the element 7; the same with a cancel of the downstream
-  in place of the finish; and the element 7 sent before the subscription.
+  B33), and the process does not end. B68 probes the three states at size 0 under `byRequest`;
+  its probes have no golden yet.
 - The conformances of Foundation's coders and everything the examples of [encode] and [decode]
   print (JSON text, a count of bytes, a date): outside this area. Nothing is taken; no
   declaration exists.
