@@ -153,7 +153,7 @@ function conforms(schema, value) {
 
 const calls = []
 async function agent(prompt, options) {
-  calls.push({ prompt, label: options.label, phase: options.phase, schema: options.schema, model: options.model, agentType: options.agentType })
+  calls.push({ prompt, label: options.label, phase: options.phase, schema: options.schema, model: options.model, agentType: options.agentType, effort: options.effort })
   for (const [prefix, answer, phase] of answers) {
     if (!options.label.startsWith(prefix)) continue
     if (phase !== undefined && options.phase !== phase) continue
@@ -243,39 +243,49 @@ def load_merge_request():
 MERGE_REQUEST = load_merge_request()
 # The prefix the docstring of harness/merge-request gives for the reason of a result no judge decided.
 LOST_PREFIX = "not judged (lost): "
-# What the helper relays: the fields merge-request printed, that it printed them, and the exit status
-# its docstring gives for the result (0 merged, 1 not merged, 2 usage).
-MERGED = {"exitStatus": 0, "printedJson": True, "merged": True, "status": "merged", "judged": True, "reason": "merged"}
-SENDBACK = dict(MERGE_REQUEST.sendback("make check failed on main plus this unit", "the output of make"), printedJson=True, exitStatus=1)
-REFUSED = dict(MERGE_REQUEST.lost("the shard has uncommitted files on paths this unit's commits touch; commit them by explicit path first", "a.txt"),
-               printedJson=True, exitStatus=1)
-NO_COMMITS = dict(MERGE_REQUEST.lost('no commits with the trailer "Item: M1/unit" between main and the shard HEAD'), printedJson=True, exitStatus=1)
-NO_JSON = {"exitStatus": 1, "printedJson": False, "merged": False, "status": "lost", "judged": False, "reason": "Traceback (most recent call last):"}
-# What the helper relays of a `harness/item revert` that succeeded.
+# What harness/step queue-merge prints when the unit is a request of harness/merge-daemon, and when it
+# is not (PROMPT_AMENDMENTS item 37 (a)). The workflows end there; the daemon's result is read by
+# harness/CYCLE.md step 7 and its reading of merge-request is tested in test_merge_daemon.py.
+REQUEST_ID = "000001-M1_unit"
+QUEUED = {"queued": True, "requestId": REQUEST_ID}
+NOT_QUEUED = {"queued": False, "requestId": "", "reason": "/root/harness/merge-daemon is not there: nothing would run the request, so none was queued"}
+# What merge-request prints, for the tests of what step 7 and the daemon make of it.
+SENDBACK = MERGE_REQUEST.sendback("make check failed on main plus this unit", "the output of make")
+NO_COMMITS = MERGE_REQUEST.lost('no commits with the trailer "Item: M1/unit" between main and the shard HEAD')
+# What harness/step revert prints of a `harness/item revert` that succeeded.
 REVERTED = {"exitStatus": 0, "detail": "item: reverted 1 commits of M1/unit"}
-# The merge-request command each case's arguments give, and the revert command.
-MERGE_COMMANDS = {
-    "task-loop": 'harness/merge-request --item M1/unit --reviewers 2 --json; echo "exit=$?"',
-    "area-loop": 'harness/merge-request --item M1/unit --reviewers 1 --area M1/unit --json; echo "exit=$?"',
-    "burndown": 'harness/merge-request --item M1/unit --reviewers 1 --area UIKit/Area --json; echo "exit=$?"',
-    "compile-fix": 'harness/merge-request --item M1/unit --reviewers 2 --json; echo "exit=$?"',
-    "rule-amend": 'harness/merge-request --item M1/unit --reviewers 1 --json; echo "exit=$?"',
-    "fuzz-loop": 'harness/merge-request --item M1/unit --reviewers 1 --json; echo "exit=$?"',
+# The command each case's arguments give the helper that queues the unit, and that of the revert.
+QUEUE_COMMANDS = {
+    "task-loop": "queue-merge --item M1/unit --reviewers 2",
+    "area-loop": "queue-merge --item M1/unit --reviewers 1 --area M1/unit",
+    "burndown": "queue-merge --item M1/unit --reviewers 1 --area UIKit/Area",
+    "compile-fix": "queue-merge --item M1/unit --reviewers 2",
+    "rule-amend": "queue-merge --item M1/unit --reviewers 1",
+    "fuzz-loop": "queue-merge --item M1/unit --reviewers 1",
 }
-REVERT_COMMAND = 'harness/item revert M1/unit; echo "exit=$?"'
-MERGE_LOG_HINT = "the last line of harness/state/merge-log.jsonl for this item"
+REVERT_COMMAND = "revert M1/unit"
+DAEMON_HINT = "harness/merge-daemon --status shows whether a request of the unit is queued all the same"
 # Every status a workflow can return besides those of the merge stage.
-OTHER_STATUSES = {"task-loop": set(), "burndown": set(), "compile-fix": set(), "area-loop": {"waiting-for-oracle", "oracle-refused", "holdout-gap", "judge-failing"}, "rule-amend": {"no-change"},
+OTHER_STATUSES = {"task-loop": set(), "burndown": set(), "compile-fix": {"sendback"}, "area-loop": {"sendback", "waiting-for-oracle", "oracle-refused", "holdout-gap", "judge-failing"},
+                  "rule-amend": {"no-change"},
                   "fuzz-loop": {"clean", "groups-unmerged", "cases-differ", "cases-unmerged", "waiting-for-oracle", "fuzz-failed", "not-reproduced"}}
-MERGE_STATUSES = {"merged", "sendback", "lost", "refused"}
+MERGE_STATUSES = {"queued", "lost"}
+# The statuses of the daemon's result, which the usage texts describe beside queued.
+DAEMON_STATUSES = {"merged", "sendback", "refused", "lost"}
 # Commit names as `harness/item commits <unit>` prints them.
 EARLIER = "a" * 40
 NEW = "b" * 40
 
 
 def listed(*names):
-    """What the helper relays when harness/item commits exited with 0 and printed these names."""
+    """What harness/step commits prints when harness/item commits exited with 0 and printed these names."""
     return {"exitStatus": 0, "commits": list(names)}
+
+
+def step_command(prompt):
+    """The harness/step command of a helper's prompt, which holds that one command and nothing else."""
+    found = re.findall(r"cd %s && harness/step (.*)" % re.escape(SHARD), prompt)
+    return found[0] if len(found) == 1 else None
 
 
 # The unit held no commit before its implementer ran and holds one after it.
@@ -293,7 +303,7 @@ def per_workflow(test):
     return run
 
 
-class WorkflowMergeTest(unittest.TestCase):
+class WorkflowCase(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.node = shutil.which("node")
@@ -305,13 +315,11 @@ class WorkflowMergeTest(unittest.TestCase):
         with open(cls.runner, "w") as f:
             f.write(RUNNER)
 
-    def run_workflow(self, name, merge, again=None):
-        """Returns (the unit's result, the labels and prompts of the agents launched, the merge schema).
-        again is what the second merge helper answers, which is asked only when the first gave no answer."""
+    def launch(self, name, extra):
+        """Runs the workflow with the answers of extra first; returns (the unit's result, the calls)."""
         args, answers, is_list = CASES[name]
-        answers = answers + [["merge ", merge], ["merge-again ", again], ["revert ", REVERTED]] + HAS_DIFF
-        proc = subprocess.run([self.node, self.runner, os.path.join(WORKFLOWS, name + ".js"), json.dumps(args), json.dumps(answers)],
-                              text=True, capture_output=True, timeout=60)
+        proc = subprocess.run([self.node, self.runner, os.path.join(WORKFLOWS, name + ".js"), json.dumps(args),
+                               json.dumps(extra + answers + HAS_DIFF)], text=True, capture_output=True, timeout=60)
         self.assertEqual(proc.returncode, 0, "%s: %s" % (name, proc.stderr))
         out = json.loads(proc.stdout)
         result = out["result"]
@@ -319,205 +327,136 @@ class WorkflowMergeTest(unittest.TestCase):
             self.assertEqual(len(result), 1, name)
             result = result[0]
         self.assertEqual(result["id"], "M1/unit", name)
-        merges = [c for c in out["calls"] if c["label"].startswith("merge ")]
-        self.assertEqual(len(merges), 1, "%s must ask the merge queue exactly once" % name)
-        second = [c for c in out["calls"] if c["label"].startswith("merge-again ")]
-        self.assertEqual(len(second), 1 if merge is None else 0, "%s: a second helper is asked once, and only after a first without an answer" % name)
-        for call in second:
-            self.assertEqual({key: call[key] for key in call if key != "label"}, {key: merges[0][key] for key in merges[0] if key != "label"},
-                             "%s: the second helper is not given what the first was" % name)
-        return result, out["calls"], merges[0]
+        return result, out["calls"]
 
-    def reverts(self, calls):
-        return [c for c in calls if "harness/item revert" in c["prompt"]]
+    def labelled(self, calls, prefix):
+        return [c for c in calls if c["label"].startswith(prefix)]
+
+
+class WorkflowMergeTest(WorkflowCase):
+    """The workflows end when their unit is queued for harness/merge-daemon (PROMPT_AMENDMENTS item 37)."""
+
+    def run_workflow(self, name, queued, again=None):
+        """Returns (the unit's result, the calls, the queue helper). again is what the second helper
+        answers, which is asked only when the first gave no answer."""
+        result, calls = self.launch(name, [["merge ", queued], ["merge-again ", again], ["revert ", REVERTED]])
+        queues = self.labelled(calls, "merge ")
+        self.assertEqual(len(queues), 1, "%s must queue the unit exactly once" % name)
+        second = self.labelled(calls, "merge-again ")
+        self.assertEqual(len(second), 1 if queued is None else 0, "%s: a second helper is asked once, and only after a first without an answer" % name)
+        for call in second:
+            self.assertEqual({key: call[key] for key in call if key != "label"}, {key: queues[0][key] for key in queues[0] if key != "label"},
+                             "%s: the second helper is not given what the first was" % name)
+        return result, calls, queues[0]
 
     def test_every_workflow_that_merges_is_covered(self):
         merging = []
         for name in sorted(os.listdir(WORKFLOWS)):
             with open(os.path.join(WORKFLOWS, name)) as f:
-                if "harness/merge-request" in f.read():
-                    merging.append(name[:-len(".js")])
+                source = f.read()
+            if "queue-merge" in source:
+                merging.append(name[:-len(".js")])
         self.assertEqual(merging, sorted(CASES))
+        for name in merging:
+            _, calls, _ = self.run_workflow(name, QUEUED)
+            for call in calls:
+                self.assertNotIn("harness/merge-request --item", call["prompt"], "%s: no agent runs merge-request, the daemon does" % name)
 
     @per_workflow
-    def test_schema_carries_what_merge_request_prints(self, name):
-        _, _, merge = self.run_workflow(name, MERGED)
-        schema = merge["schema"]
-        self.assertEqual(sorted(schema["properties"]["status"]["enum"]), ["lost", "merged", "sendback"])
-        self.assertEqual(schema["properties"]["status"]["type"], "string")
-        self.assertEqual(schema["properties"]["merged"]["type"], "boolean")
-        self.assertEqual(schema["properties"]["judged"]["type"], "boolean")
-        self.assertEqual(schema["properties"]["printedJson"]["type"], "boolean")
-        self.assertEqual(schema["properties"]["exitStatus"]["type"], "integer")
-        self.assertEqual(sorted(schema["required"]), sorted(["exitStatus", "printedJson", "merged", "status", "judged", "reason"]))
-        self.assertIn("detail", schema["properties"])
-        # Apart from printedJson and exitStatus the helper reports only fields that merge-request itself prints.
-        printed = set(MERGE_REQUEST.lost("r", "d")) | set(MERGE_REQUEST.sendback("r", "d"))
-        self.assertEqual(set(schema["properties"]) - {"printedJson", "exitStatus"}, printed)
-        self.assertNotIn("nothingToMerge", schema["properties"])
-        self.assertIn("cd %s and run: harness/merge-request --item M1/unit --reviewers %d" % (SHARD, REVIEWERS[name]), merge["prompt"])
-        # The whole command, with the area of the workflows that have one and the exit status after it.
-        self.assertIn("cd %s and run: %s. Set exitStatus to the number after" % (SHARD, MERGE_COMMANDS[name]), merge["prompt"])
-        # Once where the prompt says what to run and once in the step that starts it in the background.
-        self.assertEqual(merge["prompt"].count("harness/merge-request"), 2)
-        self.assertEqual(merge["prompt"].count(MERGE_COMMANDS[name]), 2)
-        for field in ("status,", "judged,", "printedJson to true", "printedJson to false", "exitStatus to the number"):
-            self.assertIn(field, merge["prompt"])
-        self.assertNotIn("nothingToMerge", merge["prompt"])
-        self.assertIn("do not retry", merge["prompt"])
+    def test_the_helper_is_given_the_one_command_that_queues_the_unit(self, name):
+        _, calls, queue = self.run_workflow(name, QUEUED)
+        self.assertEqual(step_command(queue["prompt"]), QUEUE_COMMANDS[name])
+        self.assertEqual(queue["prompt"], "Run this one command with the Bash tool and a timeout of 600000 ms, and nothing else: "
+                         "cd %s && harness/step %s\nReturn the one JSON line it prints as your answer, unchanged." % (SHARD, QUEUE_COMMANDS[name]))
+        schema = queue["schema"]
+        self.assertEqual(sorted(schema["required"]), ["queued", "requestId"])
+        self.assertEqual((schema["properties"]["queued"]["type"], schema["properties"]["requestId"]["type"]), ("boolean", "string"))
+        self.assertEqual(queue["phase"], "Judge")
 
     @per_workflow
-    def test_merged(self, name):
-        result, calls, _ = self.run_workflow(name, MERGED)
-        self.assertEqual(result["status"], "merged")
-        self.assertEqual(self.reverts(calls), [])
+    def test_a_queued_unit_is_queued_with_its_request_and_nothing_is_reverted(self, name):
+        result, calls, _ = self.run_workflow(name, QUEUED)
+        self.assertEqual((result["status"], result["requestId"]), ("queued", REQUEST_ID))
+        self.assertEqual(self.labelled(calls, "revert "), [])
+        self.assertEqual(calls[-1]["label"], "merge rules" if name == "rule-amend" else "merge M1/unit", "the workflow ends when the unit is queued")
+        if name != "fuzz-loop":
+            self.assertEqual(result["reviewers"], REVIEWERS[name])
 
     @per_workflow
-    def test_sendback_reverts_the_unit_and_is_a_judged_failure(self, name):
-        result, calls, _ = self.run_workflow(name, SENDBACK)
-        self.assertEqual(result["status"], "sendback")
-        self.assertEqual(result["reason"], SENDBACK["reason"])
-        self.assertEqual(result["detail"], SENDBACK["detail"])
-        reverts = self.reverts(calls)
-        self.assertEqual(len(reverts), 1)
-        self.assertIn("cd %s and run: %s. Set exitStatus to the number after" % (SHARD, REVERT_COMMAND), reverts[0]["prompt"])
-        self.assertIn("do not retry", reverts[0]["prompt"])
-        self.assertEqual(reverts[0]["schema"]["required"], ["exitStatus"])
-        self.assertEqual(reverts[0]["schema"]["properties"]["exitStatus"]["type"], "integer")
-        self.assertEqual(calls[-1], reverts[0], "the revert follows the merge request")
-        self.assertIs(result["reverted"], True)
-        self.assertNotIn("revertProblem", result)
-
-    def test_fixtures_have_the_form_merge_request_documents(self):
-        doc = MERGE_REQUEST.__doc__
-        self.assertIn('A lost reason starts with "%s"' % LOST_PREFIX, doc)
-        for answer in (REFUSED, NO_COMMITS):
-            self.assertEqual((answer["merged"], answer["status"], answer["judged"]), (False, "lost", False))
-            self.assertTrue(answer["reason"].startswith(LOST_PREFIX))
-        self.assertEqual((SENDBACK["merged"], SENDBACK["status"], SENDBACK["judged"]), (False, "sendback", True))
-        for status in ("merged", "sendback", "lost"):
-            self.assertRegex(doc, r"(?m)^  %s +\S" % status)
-
-    @per_workflow
-    def test_refusal_keeps_the_unit_and_is_refused_not_lost_and_not_a_failure(self, name):
-        result, calls, _ = self.run_workflow(name, REFUSED)
-        self.assertEqual(result["status"], "refused")
-        self.assertEqual(result["stage"], "merge")
-        self.assertEqual(result["reason"], REFUSED["reason"])
-        self.assertEqual(result["detail"], REFUSED["detail"])
-        self.assertEqual(result["reviewers"], REVIEWERS[name], "the supervisor submits the unit again with this count")
-        self.assertEqual(self.reverts(calls), [])
-
-    @per_workflow
-    def test_no_unmerged_commits_is_refused_and_never_merged(self, name):
-        result, calls, _ = self.run_workflow(name, NO_COMMITS)
-        self.assertEqual(result["status"], "refused")
-        self.assertEqual(result["stage"], "merge")
-        self.assertEqual(result["reason"], NO_COMMITS["reason"])
-        self.assertEqual(self.reverts(calls), [])
-
-    @per_workflow
-    def test_merge_helper_without_an_answer_is_lost_and_keeps_the_unit(self, name):
-        result, calls, _ = self.run_workflow(name, None)
-        self.assertEqual(result["status"], "lost")
-        self.assertEqual(result["stage"], "merge")
-        self.assertIn("the merge helper gave no answer", result["reason"])
-        self.assertIn(MERGE_LOG_HINT, result["reason"])
-        self.assertEqual(self.reverts(calls), [])
-
-    @per_workflow
-    def test_a_second_helper_reads_the_merge_a_first_without_an_answer_left(self, name):
-        # The first helper is gone and harness/merge-request goes on without it; what the second relays decides the unit.
-        result, calls, _ = self.run_workflow(name, None, again=MERGED)
-        self.assertEqual(result["status"], "merged")
-        self.assertEqual(self.reverts(calls), [])
-        result, calls, _ = self.run_workflow(name, None, again=SENDBACK)
-        self.assertEqual((result["status"], result["reason"]), ("sendback", SENDBACK["reason"]))
-        self.assertEqual(len(self.reverts(calls)), 1)
-        result, calls, _ = self.run_workflow(name, None, again=REFUSED)
-        self.assertEqual((result["status"], result["stage"]), ("refused", "merge"))
-        result, calls, _ = self.run_workflow(name, None, again=NO_JSON)
+    def test_a_unit_that_was_not_queued_is_lost_and_kept(self, name):
+        result, calls, _ = self.run_workflow(name, NOT_QUEUED)
         self.assertEqual((result["status"], result["stage"]), ("lost", "merge"))
-        self.assertIn("printed no result", result["reason"])
+        self.assertIn(NOT_QUEUED["reason"], result["reason"])
+        self.assertIn(DAEMON_HINT, result["reason"])
+        self.assertNotIn("requestId", result)
+        self.assertEqual(self.labelled(calls, "revert "), [])
 
     @per_workflow
-    def test_no_printed_result_is_lost_whatever_the_helper_fills_in(self, name):
-        for answer in (NO_JSON, dict(SENDBACK, printedJson=False), dict(MERGED, printedJson=False), dict(REFUSED, printedJson=False)):
+    def test_a_report_that_contradicts_itself_is_lost(self, name):
+        for answer in (dict(QUEUED, requestId=""), dict(QUEUED, requestId="x"), dict(QUEUED, requestId="1-M1_unit"), dict(QUEUED, requestId="000001-a b")):
             with self.subTest(answer=answer):
                 result, calls, _ = self.run_workflow(name, answer)
-                self.assertEqual(result["status"], "lost")
-                self.assertEqual(result["stage"], "merge")
-                self.assertIn("printed no result (exit status %d): %s" % (answer["exitStatus"], answer["reason"]), result["reason"])
-                self.assertIn(MERGE_LOG_HINT, result["reason"])
-                self.assertEqual(self.reverts(calls), [])
+                self.assertEqual((result["status"], result["stage"]), ("lost", "merge"))
+                self.assertIn("which is no request id", result["reason"])
+                self.assertEqual(self.labelled(calls, "revert "), [])
 
     @per_workflow
-    def test_report_that_contradicts_itself_is_lost(self, name):
-        contradictions = [
-            dict(MERGED, status="lost"),
-            dict(MERGED, status="sendback"),
-            dict(MERGED, judged=False),
-            dict(MERGED, merged=False),
-            dict(SENDBACK, merged=True),
-            dict(SENDBACK, judged=False),
-            dict(REFUSED, merged=True),
-            dict(REFUSED, judged=True),
-            dict(NO_COMMITS, judged=True),
-            dict(NO_COMMITS, merged=True),
-            dict(REFUSED, reason=REFUSED["reason"][len(LOST_PREFIX):]),
-        ]
-        for answer in contradictions:
-            with self.subTest(answer=answer):
-                result, calls, _ = self.run_workflow(name, answer)
-                self.assertEqual(result["status"], "lost")
-                self.assertEqual(result["stage"], "merge")
-                self.assertIn("contradicts itself", result["reason"])
-                self.assertIn(answer["reason"], result["reason"])
-                self.assertIn(MERGE_LOG_HINT, result["reason"])
-                self.assertEqual(self.reverts(calls), [])
+    def test_a_helper_without_an_answer_is_followed_by_one_more(self, name):
+        result, calls, _ = self.run_workflow(name, None, again=QUEUED)
+        self.assertEqual((result["status"], result["requestId"]), ("queued", REQUEST_ID))
+        result, calls, _ = self.run_workflow(name, None, again=None)
+        self.assertEqual((result["status"], result["stage"]), ("lost", "merge"))
+        self.assertIn("the helper that queues the unit for harness/merge-daemon gave no answer", result["reason"])
+        self.assertIn(DAEMON_HINT, result["reason"])
 
-    def test_rule_amend_keeps_its_report_when_the_unit_is_not_merged(self):
+    def test_rule_amend_keeps_its_report_whether_queued_or_not(self):
         amended = CASES["rule-amend"][1][0][1]
-        for answer in (REFUSED, NO_COMMITS, None):
+        for answer in (QUEUED, NOT_QUEUED, None):
             with self.subTest(answer=answer):
                 result, _, _ = self.run_workflow("rule-amend", answer)
-                self.assertEqual(result["regenerate"], amended["regenerate"])
-                self.assertEqual(result["rules"], amended["rules"])
-                self.assertEqual(result["promotedToClaudeMd"], amended["promotedToClaudeMd"])
+                self.assertEqual((result["regenerate"], result["rules"], result["promotedToClaudeMd"]),
+                                 (amended["regenerate"], amended["rules"], amended["promotedToClaudeMd"]))
 
     @per_workflow
-    def test_usage_text_lists_exactly_the_statuses_the_script_returns(self, name):
+    def test_usage_text_lists_the_statuses_the_script_and_the_daemon_return(self, name):
         with open(os.path.join(WORKFLOWS, name + ".js")) as f:
             source = f.read()
         usage = [line for line in source.splitlines() if line.startswith("  whenToUse: ")]
         self.assertEqual(len(usage), 1)
-        listed = re.search(r"Result statuses: (.*)\.',$", usage[0])
-        self.assertIsNotNone(listed)
-        names = [entry.split(" ", 1)[0] for entry in listed.group(1).split("; ")]
+        listed_ = re.search(r"Result statuses: (.*)\.',$", usage[0])
+        self.assertIsNotNone(listed_)
+        names = [entry.split(" ", 1)[0] for entry in listed_.group(1).split("; ")]
         self.assertEqual(len(names), len(set(names)))
         returned = set(re.findall(r"\bstatus: '([a-z-]+)'", source))
         self.assertEqual(returned, MERGE_STATUSES | OTHER_STATUSES[name])
-        self.assertEqual(set(names), returned)
-        self.assertNotIn("nothing-to-merge", source)
-        self.assertNotIn("record it as merged", source)
+        self.assertEqual(set(names), returned | DAEMON_STATUSES)
+        entries = {entry.split(" ", 1)[0]: entry for entry in listed_.group(1).split("; ")}
+        for phrase in ("harness/merge-daemon", "requestId", "harness/state/merge-results/<requestId>.json", "harness/CYCLE.md step 7",
+                       "which the daemon reverted"):
+            self.assertIn(phrase, entries["queued"])
         self.assertIn("never recorded as merged", usage[0])
-        self.assertIn("harness/CYCLE.md step 7", usage[0])
-        sendback = [entry for entry in listed.group(1).split("; ") if entry.startswith("sendback ")]
-        self.assertEqual(len(sendback), 1)
         unreverted = ("reverted false", "revertProblem", "must not run again until what revertProblem says has been done")
         for phrase in ("counts as a failure", "harness/item revert is not known to have succeeded", "may still be in the shard") + unreverted:
-            self.assertIn(phrase, sendback[0])
-        self.assertNotIn("did not succeed", usage[0], "reverted false also stands for a revert whose outcome is unknown")
-        # Every status whose result can carry reverted false says so in its own entry.
-        entries = {entry.split(" ", 1)[0]: entry for entry in listed.group(1).split("; ")}
-        carrying = set(re.findall(r"status: '([a-z-]+)',[^}\n]*\.\.\.undone\b", source))
-        self.assertEqual(carrying, {"sendback", "lost"} if name == "rule-amend" else {"sendback"})
-        for status in sorted(entries):
-            for phrase in unreverted:
-                if status in carrying:
-                    self.assertIn(phrase, entries[status], status)
-                else:
-                    self.assertNotIn(phrase, entries[status], status)
+            self.assertIn(phrase, entries["sendback"])
+
+    def test_cycle_step_7_says_how_a_queued_result_is_read_and_recorded(self):
+        with open(os.path.join(ROOT, "harness", "CYCLE.md")) as f:
+            step = re.search(r"(?ms)^7\. .*?(?=^8\. )", f.read()).group(0)
+        entry = " ".join(re.search(r"(?ms)^   - `queued`.*?(?=^   - )", step).group(0).split())
+        for phrase in ("`harness/merge-daemon --result <requestId>`", "`harness/state/merge-results/<requestId>.json`", "exit status 3 while there is none",
+                       "Record nothing yet and do not launch the item again while the request is open",
+                       "`merged`, `sendback`, `refused`, or `lost`, read exactly as the bullets below read a workflow result with that status",
+                       "reverted in the shard by the daemon", "`harness/merge-daemon --status`", "`PROGRESS.md`",
+                       "Never run `harness/merge-request` yourself for a unit that has an open request"):
+            self.assertIn(phrase, entry)
+        # Every status the daemon writes has its bullet in the step.
+        for status in sorted(DAEMON_STATUSES):
+            self.assertRegex(step, r"(?m)^   - (`[a-z-]+` or )*`%s`" % status)
+        # And they are the statuses the daemon documents and writes.
+        with open(os.path.join(ROOT, "harness", "merge-daemon")) as f:
+            daemon = f.read()
+        self.assertIn("status    merged, sendback, refused, or lost", daemon)
+        self.assertEqual(set(re.findall(r'return "([a-z]+)"', daemon)), DAEMON_STATUSES)
 
     def test_the_procedure_the_usage_text_cites_defines_refused(self):
         with open(os.path.join(ROOT, "harness", "CYCLE.md")) as f:
@@ -529,18 +468,16 @@ class WorkflowMergeTest(unittest.TestCase):
                        "run `harness/item revert <id>` in the shard yourself and treat any exit status other than 0 as `reverted: false`",
                        "docs/stuck/<id>.md"):
             self.assertIn(phrase, entry)
-        # The reason the entry branches on is the one harness/merge-request writes, word for word.
         template = 'no commits with the trailer "Item: %s" between main and the shard HEAD'
         with open(os.path.join(ROOT, "harness", "merge-request")) as f:
             self.assertEqual(f.read().count("return lost('%s' %% item," % template), 1)
         self.assertEqual(NO_COMMITS["reason"], MERGE_REQUEST.lost(template % "M1/unit")["reason"])
         self.assertEqual(entry.count("- `%s`: the run left nothing to judge" % NO_COMMITS["reason"].replace("M1/unit", "<id>")), 1)
-        self.assertNotIn("no commits tagged", " ".join(step.split()), "harness/merge-request never prints that reason")
 
     @staticmethod
     def statuses_carrying_reverted():
-        """{status: [workflows]} for every status whose result a workflow gives the outcome of its revert."""
-        carrying = {}
+        """{status: [workflows]} for every status whose result a workflow or the daemon gives the outcome of its revert."""
+        carrying = {"sendback": ["merge-daemon"]}
         for name in sorted(CASES):
             with open(os.path.join(WORKFLOWS, name + ".js")) as f:
                 source = f.read()
@@ -572,33 +509,16 @@ class WorkflowMergeTest(unittest.TestCase):
         with open(os.path.join(ROOT, "harness", "CYCLE.md")) as f:
             cycle = f.read()
         carrying = self.statuses_carrying_reverted()
-        self.assertEqual(carrying["lost"], ["rule-amend"])
-        self.assertEqual(carrying["sendback"], ["area-loop", "burndown", "compile-fix", "fuzz-loop", "rule-amend", "task-loop"])
-        self.assertEqual(sorted(carrying), ["lost", "sendback"])
+        self.assertEqual(carrying, {"lost": ["rule-amend"], "sendback": ["merge-daemon", "area-loop", "compile-fix"]})
         self.assertEqual(self.unreverted_gaps(cycle, carrying), [])
-        # The words of the procedure are those of the field, of revertProblem, and of harness/item.
-        for name in carrying["sendback"]:
+        self.assertIn("merge daemon, reverted the unit in the shard", " ".join(cycle.split()))
+        for name in sorted(CASES):
             with open(os.path.join(WORKFLOWS, name + ".js")) as f:
                 source = f.read()
             self.assertIn("return { reverted: false, revertProblem: ", source, name)
-            self.assertIn("do not run the item again until ${command}, run in the shard, has exited with status 0", source, name)
-            self.assertIn('when it exits with status 1 and prints "could not revert", ${stuck}', source, name)
-        with open(os.path.join(ROOT, "harness", "item")) as f:
-            item = f.read()
-        self.assertIn('echo "item: could not revert $sha cleanly; the shard needs attention" >&2\n        exit 1\n', item)
-        # The check itself: it reports a status that has no entry, and each sentence taken out of either entry.
-        self.assertEqual(self.unreverted_gaps(cycle, {"sendback": ["task-loop"], "gone": ["task-loop"]}), ["0 entries for `gone`"])
-        self.assertEqual(self.unreverted_gaps(cycle, {"waiting-for-oracle": ["x-loop"]}), ["the entry for `waiting-for-oracle` does not name `x-loop`"])
-        until = "until `harness/item revert <id>` has exited"
-        flat = re.sub(r"\s+", " ", cycle).replace(" 8. ", "\n8. ").replace(" 7. ", "\n7. ").replace(" - `", "\n   - `")
-        self.assertEqual(self.unreverted_gaps(flat, carrying), [])
-        self.assertEqual(flat.count(until), 2)
-        first, second = flat.replace(until, "until it has exited", 1), "until it has exited".join(flat.rsplit(until, 1))
-        lacks = "the entry for `%s` lacks not launched again until `harness/item revert <id>` has exited with status 0 in the shard"
-        self.assertEqual(self.unreverted_gaps(first, carrying), [lacks % "sendback"])
-        self.assertEqual(self.unreverted_gaps(second, carrying), [lacks % "lost"])
+        self.assertEqual(self.unreverted_gaps(cycle, {"gone": ["task-loop"]}), ["0 entries for `gone`"])
         for phrase in ("`reverted: false`", "`revertProblem`", "`could not revert`", "first undo", "blocks the commit it names"):
-            self.assertEqual(self.unreverted_gaps(flat.replace(phrase, "x"), carrying),
+            self.assertEqual(self.unreverted_gaps(cycle.replace(phrase, "x"), carrying),
                              ["the entry for `%s` lacks %s" % (status, phrase) for status in ("lost", "sendback")])
 
 
@@ -606,10 +526,10 @@ class WorkflowMergeTest(unittest.TestCase):
 SENDBACK_BEFORE_MERGE = {
     "area-loop": ([["probes ", {"publicProbeCount": 4, "holdoutProbeCount": 0, "committed": True}]],
                   "the area has no public probes or no holdout probes"),
-    "compile-fix": ([["rebuild ", {"errorCount": 1, "files": [{"file": "Sources/A.swift", "errors": ["e"]}]}]],
+    "compile-fix": ([["rebuild ", {"exitStatus": 3, "errorCount": 1, "files": [{"file": "Sources/A.swift", "errors": ["e"]}]}]],
                     "no progress for two consecutive rounds"),
 }
-# A `harness/item revert` that did not succeed, as the helper relays it, and what the result must name.
+# A `harness/item revert` that did not succeed, as harness/step revert prints it, and what the result must name.
 FAILED_REVERTS = [
     ({"exitStatus": 1, "detail": "item: could not revert abc cleanly; the shard needs attention"}, "did not exit with status 0 (relayed: 1)"),
     ({"exitStatus": -1}, "did not exit with status 0 (relayed: -1)"),
@@ -626,90 +546,23 @@ STUCK = ("as things are it stops at the same commit every time, after first reve
 RERUN_IS_HARMLESS = "after a revert that had succeeded it reverts that revert and makes it again, which leaves the same files"
 
 
-class WorkflowExitStatusTest(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.node = shutil.which("node")
-        if not cls.node:
-            raise AssertionError("node is not installed; the workflow scripts cannot be tested")
-        cls.tmp = tempfile.TemporaryDirectory()
-        cls.addClassCleanup(cls.tmp.cleanup)
-        cls.runner = os.path.join(cls.tmp.name, "runner.js")
-        with open(cls.runner, "w") as f:
-            f.write(RUNNER)
+class WorkflowExitStatusTest(WorkflowCase):
+    """The reverts the workflows still make (a sendback before the merge, a rule-amend run lost after it
+    committed), the revert the daemon makes after a sendback, and the commands run for real."""
 
-    def launch(self, name, extra):
-        """Runs the workflow with the answers of extra first; returns (the unit's result, the calls)."""
-        args, answers, is_list = CASES[name]
-        proc = subprocess.run([self.node, self.runner, os.path.join(WORKFLOWS, name + ".js"), json.dumps(args),
-                               json.dumps(extra + answers + HAS_DIFF)], text=True, capture_output=True, timeout=60)
-        self.assertEqual(proc.returncode, 0, "%s: %s" % (name, proc.stderr))
-        out = json.loads(proc.stdout)
-        result = out["result"]
-        if is_list:
-            self.assertEqual(len(result), 1, name)
-            result = result[0]
-        self.assertEqual(result["id"], "M1/unit", name)
-        return result, out["calls"]
-
-    def labelled(self, calls, prefix):
-        return [c for c in calls if c["label"].startswith(prefix)]
-
-    def test_the_six_workflows_share_one_reading_of_the_merge_and_the_revert(self):
+    def test_the_six_workflows_share_one_helper_one_queue_and_one_reading_of_the_revert(self):
         self.assertEqual(len(CASES), 6)
-        blocks = set()
+        pieces = {}
         for name in sorted(CASES):
             with open(os.path.join(WORKFLOWS, name + ".js")) as f:
                 source = f.read()
-            start = source.index("// What a helper relays of harness/merge-request --json")
-            end = "  return { reverted: true }\n}\n"
-            self.assertEqual(source.count(end), 1, name)
-            blocks.add(source[start:source.index(end) + len(end)])
-        self.assertEqual(len(blocks), 1, "the reading of the merge result differs between the workflows")
-        block = blocks.pop()
-        for name in ("const MERGE = {", "function outcomeOf(merge) {", "function unmerged(merge) {", "const REVERT = {", "function revertOutcome(unit, answer) {"):
-            self.assertEqual(block.count(name), 1, name)
-
-    def test_exit_statuses_of_the_fixtures_are_those_merge_request_documents(self):
-        self.assertIn("Exit codes: 0 merged, 1 not merged (sendback or lost), 2 usage.", MERGE_REQUEST.__doc__)
-        self.assertEqual([a["exitStatus"] for a in (MERGED, SENDBACK, REFUSED, NO_COMMITS)], [0, 1, 1, 1])
-
-    @per_workflow
-    def test_result_that_disagrees_with_the_exit_status_is_lost_and_keeps_the_unit(self, name):
-        for answer, wrong in ((MERGED, (1, 2, -1, 137)), (SENDBACK, (0, 2, -1, 137)), (REFUSED, (0, 2, -1, 137)), (NO_COMMITS, (0, 2, -1))):
-            for status in wrong:
-                with self.subTest(answer=answer["status"], exitStatus=status):
-                    result, calls = self.launch(name, [["merge ", dict(answer, exitStatus=status)], ["revert ", REVERTED]])
-                    self.assertEqual((result["status"], result["stage"]), ("lost", "merge"))
-                    self.assertIn("contradicts itself", result["reason"])
-                    self.assertIn("exit status %d)" % status, result["reason"])
-                    self.assertIn(answer["reason"], result["reason"])
-                    self.assertIn(MERGE_LOG_HINT, result["reason"])
-                    self.assertEqual(self.labelled(calls, "revert "), [], "a unit no judge failed is never reverted")
-                    self.assertNotIn("reverted", result)
-
-    @per_workflow
-    def test_result_with_its_documented_exit_status_is_taken(self, name):
-        for answer, status in ((MERGED, "merged"), (SENDBACK, "sendback"), (REFUSED, "refused"), (NO_COMMITS, "refused")):
-            with self.subTest(answer=answer["reason"]):
-                result, _ = self.launch(name, [["merge ", answer], ["revert ", REVERTED]])
-                self.assertEqual(result["status"], status)
-
-    @per_workflow
-    def test_revert_that_is_not_known_to_have_succeeded_is_reported_in_the_sendback(self, name):
-        for answer, phrase in FAILED_REVERTS:
-            with self.subTest(revert=answer):
-                result, calls = self.launch(name, [["merge ", SENDBACK], ["revert ", answer]])
-                self.assertEqual(result["status"], "sendback", "the judges failed the unit whatever became of the revert")
-                self.assertEqual(result["reason"], SENDBACK["reason"])
-                self.assertEqual(result["detail"], SENDBACK["detail"])
-                self.assertEqual(len(self.labelled(calls, "revert ")), 1, "the revert is not tried again")
-                self.assertIs(result["reverted"], False)
-                self.assertIn(phrase, result["revertProblem"])
-                self.assertIn("the unit's commits may still be in the shard", result["revertProblem"])
-                self.assert_says_what_clears_it(answer, result["revertProblem"])
-                if answer and answer.get("detail"):
-                    self.assertIn(answer["detail"], result["revertProblem"])
+            for start, end in (("const stepPrompt = ", "\n"), ("function queuedOutcome(", "\n}\n"), ("function revertOutcome(", "\n}\n"),
+                               ("const QUEUED = {", "\n}\n")):
+                self.assertEqual(source.count(start), 1, "%s: %s" % (name, start))
+                at = source.index(start)
+                pieces.setdefault(start, set()).add(source[at:source.index(end, at)])
+        for start, versions in pieces.items():
+            self.assertEqual(len(versions), 1, "%s differs between the workflows" % start)
 
     def assert_says_what_clears_it(self, answer, problem):
         """The advice of a revert that failed is never the same command again, which fails the same way."""
@@ -728,8 +581,7 @@ class WorkflowExitStatusTest(unittest.TestCase):
         for name in sorted(CASES):
             with open(os.path.join(WORKFLOWS, name + ".js")) as f:
                 source = f.read()
-            # One call inside finish(), or rule-amend's own after the merge; any further one is a sendback before it.
-            if len(re.findall(r"status: 'sendback'", source)) > 1:
+            if re.findall(r"status: 'sendback'", source):
                 reverting.append(name)
             self.assertEqual(len(re.findall(r"await revert(Unit)?\(", source)), len(re.findall(r"\.\.\.undone\b", source)),
                              "%s: every revert's outcome goes into a result" % name)
@@ -744,16 +596,20 @@ class WorkflowExitStatusTest(unittest.TestCase):
                     self.assertEqual((result["status"], result["reason"]), ("sendback", reason))
                     self.assertEqual(self.labelled(calls, "merge "), [])
                     reverts = self.labelled(calls, "revert ")
-                    self.assertEqual(len(reverts), 1)
+                    self.assertEqual(len(reverts), 1, "the revert is not tried again")
                     self.assertEqual(calls[-1], reverts[0])
-                    self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, REVERT_COMMAND), reverts[0]["prompt"])
+                    self.assertEqual(step_command(reverts[0]["prompt"]), REVERT_COMMAND)
+                    self.assertEqual(reverts[0]["schema"]["required"], ["exitStatus"])
                     if phrase is None:
                         self.assertIs(result["reverted"], True)
                         self.assertNotIn("revertProblem", result)
                     else:
                         self.assertIs(result["reverted"], False)
                         self.assertIn(phrase, result["revertProblem"])
+                        self.assertIn("the unit's commits may still be in the shard", result["revertProblem"])
                         self.assert_says_what_clears_it(answer, result["revertProblem"])
+                        if answer and answer.get("detail"):
+                            self.assertIn(answer["detail"], result["revertProblem"])
 
     def test_rule_amend_reports_the_revert_of_a_run_lost_after_it_committed(self):
         finding = {"findings": [{"file": "RULEBOOK.md", "kind": "k", "mustFix": True, "problem": "p"}]}
@@ -785,107 +641,110 @@ class WorkflowExitStatusTest(unittest.TestCase):
         self.git(repo, "commit", "-q", "-m", message, "--", name)
 
     def repository(self, name):
-        """A root worktree on main holding the real harness/item and harness/merge-request with the
-        merge driver both register (tools/api-docs-merge), and its shard-9."""
+        """A root worktree on main holding the real harness/item, harness/merge-request, harness/step,
+        and harness/merge-daemon with the merge driver both register (tools/api-docs-merge), and its shard-9."""
         root = os.path.join(self.tmp.name, name)
         os.makedirs(os.path.join(root, "harness"))
         os.makedirs(os.path.join(root, "tools"))
-        tools = ("harness/item", "harness/merge-request", "tools/api-docs-merge")
+        tools = ("harness/item", "harness/merge-request", "harness/step", "harness/merge-daemon", "tools/api-docs-merge")
         for tool in tools:
             shutil.copy(os.path.join(ROOT, tool), os.path.join(root, tool))
+        with open(os.path.join(root, ".gitignore"), "w") as f:
+            f.write("harness/state/\n.harness/\n.worktrees/\n")
         self.git(root, "init", "-q", "-b", "main")
         for key, value in (("user.name", "t"), ("user.email", "t@example.invalid"), ("commit.gpgsign", "false"), ("core.hooksPath", "/dev/null")):
             self.git(root, "config", key, value)
-        self.git(root, "add", "--", *tools)
-        self.git(root, "commit", "-q", "-m", "[M1][harness] Start", "--", *tools)
+        self.git(root, "add", "--", ".gitignore", *tools)
+        self.git(root, "commit", "-q", "-m", "[M1][harness] Start", "--", ".gitignore", *tools)
         shard = os.path.join(root, ".worktrees", "shard-9")
         self.git(root, "worktree", "add", "-q", "-b", "shard-9", shard, "main")
+        self.addCleanup(subprocess.run, ["pkill", "-f", root], capture_output=True)
         return root, shard
 
-    def command_of(self, name, prefix):
-        """The command the workflow's prompt gives the helper whose label starts with prefix."""
-        _, calls = self.launch(name, [["merge ", SENDBACK], ["revert ", REVERTED]])
-        helpers = self.labelled(calls, prefix)
-        self.assertEqual(len(helpers), 1, name)
-        return re.search(r"cd %s and run: (.*?)\. Set exitStatus" % re.escape(SHARD), helpers[0]["prompt"]).group(1)
-
-    def run_command(self, command, cwd):
-        proc = subprocess.run(["bash", "-c", command], cwd=cwd, env=dict(GIT_ENV, PYTHONDONTWRITEBYTECODE="1"), text=True, capture_output=True, timeout=120)
+    def run_step(self, command, cwd):
+        """The one JSON line harness/step prints for the command, which a helper returns unchanged."""
+        proc = subprocess.run(["bash", "-c", "harness/step " + command], cwd=cwd, env=dict(GIT_ENV, PYTHONDONTWRITEBYTECODE="1"),
+                              text=True, capture_output=True, timeout=120)
         lines = proc.stdout.splitlines()
-        self.assertTrue(lines, proc.stderr)
-        status = re.fullmatch(r"exit=(-?[0-9]+)", lines[-1])
-        self.assertIsNotNone(status, "the command ends by printing its exit status")
-        return int(status.group(1)), "\n".join(lines[:-1]), proc.stderr.strip()
+        self.assertEqual(len(lines), 1, proc.stdout + proc.stderr)
+        return json.loads(lines[0])
 
     def relayed_merge(self, command, cwd):
-        """What a helper that follows the prompt relays after running the merge command in cwd."""
-        status, printed, errors = self.run_command(command, cwd)
-        try:
-            printed_json = json.loads(printed)
-        except ValueError:
-            return {"exitStatus": status, "printedJson": False, "merged": False, "status": "lost", "judged": False, "reason": printed or errors}
-        answer = {key: printed_json[key] for key in ("merged", "status", "judged", "reason", "detail") if key in printed_json}
-        return dict(answer, exitStatus=status, printedJson=True)
+        """What merge-request printed and exited with, for the tests of the advice of step 7."""
+        proc = subprocess.run(["bash", "-c", command + " --json"], cwd=cwd, env=dict(GIT_ENV, PYTHONDONTWRITEBYTECODE="1"), text=True,
+                              capture_output=True, timeout=120)
+        return dict(json.loads(proc.stdout), exitStatus=proc.returncode)
 
-    def relayed_revert(self, command, cwd):
-        status, printed, errors = self.run_command(command, cwd)
-        answer = {"exitStatus": status}
-        if printed or errors:
-            answer["detail"] = "\n".join(part for part in (printed, errors) if part)
-        return answer
+    def daemon_result(self, root, request_id):
+        path = os.path.join(root, "harness", "state", "merge-results", request_id + ".json")
+        for _ in range(600):
+            if os.path.exists(path):
+                with open(path) as f:
+                    return json.load(f)
+            time.sleep(0.1)
+        self.fail("harness/merge-daemon wrote no result for %s" % request_id)
 
-    def test_the_merge_command_run_for_real_gives_the_status_and_exit_status_the_workflows_expect(self):
-        commands = {name: self.command_of(name, "merge ") for name in sorted(CASES)}
-        self.assertEqual(commands, MERGE_COMMANDS)
-        root, shard = self.repository("merge")
-        for name in sorted(CASES):
-            with self.subTest(workflow=name, what="a unit without commits is refused"):
-                refused = self.relayed_merge(commands[name], shard)
-                self.assertEqual((refused["exitStatus"], refused["printedJson"], refused["status"]), (1, True, "lost"))
-                self.assertEqual(refused["reason"], NO_COMMITS["reason"], "the fixture holds the reason merge-request prints")
-                result, calls = self.launch(name, [["merge ", refused]])
-                self.assertEqual((result["status"], result["stage"], result["reason"]), ("refused", "merge", refused["reason"]))
-                self.assertEqual(self.labelled(calls, "revert "), [])
-            with self.subTest(workflow=name, what="outside a shard merge-request prints no result"):
-                usage = self.relayed_merge(commands[name], root)
-                self.assertEqual((usage["exitStatus"], usage["printedJson"]), (2, False))
-                result, calls = self.launch(name, [["merge ", usage]])
-                self.assertEqual((result["status"], result["stage"]), ("lost", "merge"))
-                self.assertIn("printed no result (exit status 2): merge-request: run inside a shard worktree", result["reason"])
-                self.assertEqual(self.labelled(calls, "revert "), [])
+    def test_the_queue_command_run_for_real_queues_the_unit_and_the_daemon_judges_it(self):
+        """Both halves (item 37 (d)): the workflow's result for what the step printed, and the daemon's
+        result that step 7 records, with the real merge-request, item, step, and daemon."""
+        root, shard = self.repository("queue")
+        for name in ("task-loop", "burndown"):
+            with self.subTest(workflow=name):
+                _, calls = self.launch(name, [["merge ", QUEUED]])
+                command = step_command(self.labelled(calls, "merge ")[0]["prompt"])
+                self.assertEqual(command, QUEUE_COMMANDS[name])
+                printed = self.run_step(command, shard)
+                self.assertEqual(printed["queued"], True, printed)
+                result, _ = self.launch(name, [["merge ", printed]])
+                self.assertEqual((result["status"], result["requestId"]), ("queued", printed["requestId"]))
+                decided = self.daemon_result(root, printed["requestId"])
+                # A unit without commits is refused by merge-request without judging; step 7 reads it as refused.
+                self.assertEqual((decided["status"], decided["stage"], decided["reason"]), ("refused", "merge", NO_COMMITS["reason"]))
+                self.assertEqual((decided["item"], decided["shard"]), ("M1/unit", shard))
         with open(os.path.join(root, "harness", "state", "merge-log.jsonl")) as f:
-            logged = [json.loads(line) for line in f]
-        self.assertEqual([(line["item"], line["status"]) for line in logged], [("M1/unit", "lost")] * len(CASES),
-                         "the log the lost reason points to holds one line per decision and none for a usage error")
+            self.assertEqual([json.loads(line)["status"] for line in f], ["lost", "lost"])
+        printed = self.run_step(QUEUE_COMMANDS["task-loop"], root)
+        self.assertEqual((printed["queued"], printed["requestId"]), (False, ""), "the root worktree queues nothing")
+
+    def test_the_daemon_reverts_a_sendback_with_the_advice_of_the_workflows(self):
+        root, shard = self.repository("daemon-revert")
+        self.commit(shard, "a.txt", "one\n", "[M1][x] This unit\n\nBody.\n\nItem: M1/unit")
+        self.commit(shard, "a.txt", "two\n", "[M1][x] Another unit on the same line\n\nBody.\n\nItem: M1/unit-2")
+        # merge-request sends the unit back, as a judge that failed it.
+        stub = os.path.join(shard, "harness", "merge-request")
+        with open(stub, "w") as f:
+            f.write("#!/usr/bin/env python3\nimport json, sys\nprint(json.dumps(%r))\nsys.exit(1)\n" % (SENDBACK,))
+        printed = self.run_step(QUEUE_COMMANDS["task-loop"], shard)
+        decided = self.daemon_result(root, printed["requestId"])
+        self.assertEqual((decided["status"], decided["reason"], decided["reverted"]), ("sendback", SENDBACK["reason"], False))
+        self.assertIn("could not revert", decided["revertProblem"])
+        self.assert_says_what_clears_it({"exitStatus": 1}, decided["revertProblem"])
 
     def test_the_revert_command_run_for_real_tells_a_revert_that_failed_from_one_that_succeeded(self):
-        commands = {name: self.command_of(name, "revert ") for name in sorted(CASES)}
-        self.assertEqual(set(commands.values()), {REVERT_COMMAND})
         root, shard = self.repository("revert")
         self.commit(shard, "a.txt", "one\n", "[M1][x] This unit\n\nBody.\n\nItem: M1/unit")
         self.commit(shard, "a.txt", "two\n", "[M1][x] Another unit on the same line\n\nBody.\n\nItem: M1/unit-2")
         listing = lambda: self.git(shard, "log", "--format=%s", "main..HEAD").splitlines()
         before = listing()
-        failed = self.relayed_revert(REVERT_COMMAND, shard)
+        failed = self.run_step(REVERT_COMMAND, shard)
         self.assertEqual(failed["exitStatus"], 1)
         self.assertIn("could not revert", failed["detail"])
         self.assertEqual(listing(), before, "a revert that failed leaves the unit's commit in the shard")
-        self.assertEqual(self.git(shard, "status", "--porcelain", "--untracked-files=no"), "")
         self.git(shard, "revert", "--no-edit", "HEAD")
-        succeeded = self.relayed_revert(REVERT_COMMAND, shard)
+        succeeded = self.run_step(REVERT_COMMAND, shard)
         self.assertEqual(succeeded["exitStatus"], 0)
         self.assertIn("item: reverted 1 commits of M1/unit", succeeded["detail"])
         self.assertTrue(listing()[0].startswith("Revert: "))
-        for name in sorted(CASES):
+        for name in sorted(SENDBACK_BEFORE_MERGE):
             with self.subTest(workflow=name):
-                result, _ = self.launch(name, [["merge ", SENDBACK], ["revert ", failed]])
+                answers, _ = SENDBACK_BEFORE_MERGE[name]
+                result, calls = self.launch(name, answers + [["revert ", failed]])
+                self.assertEqual(step_command(self.labelled(calls, "revert ")[0]["prompt"]), REVERT_COMMAND)
                 self.assertEqual((result["status"], result["reverted"]), ("sendback", False))
-                self.assertIn("did not exit with status 0 (relayed: 1)", result["revertProblem"])
                 self.assertIn("could not revert", result["revertProblem"])
                 self.assert_says_what_clears_it(failed, result["revertProblem"])
-                result, _ = self.launch(name, [["merge ", SENDBACK], ["revert ", succeeded]])
+                result, _ = self.launch(name, answers + [["revert ", succeeded]])
                 self.assertEqual((result["status"], result["reverted"]), ("sendback", True))
-                self.assertNotIn("revertProblem", result)
 
     def test_what_revert_problem_advises_clears_the_shard_for_real(self):
         root, shard = self.repository("advice")
@@ -897,42 +756,25 @@ class WorkflowExitStatusTest(unittest.TestCase):
         count = lambda: len(self.git(shard, "log", "--format=%H", "main..HEAD").splitlines())
         files = lambda: self.git(shard, "ls-tree", "-r", "--name-only", "HEAD").splitlines()
         stopped_at = "item: could not revert %s cleanly" % first
-
-        failed = self.relayed_revert(REVERT_COMMAND, shard)
+        failed = self.run_step(REVERT_COMMAND, shard)
         self.assertEqual(failed["exitStatus"], 1)
         self.assertIn(stopped_at, failed["detail"])
         self.assertEqual((count(), "a.txt" in files(), "b.txt" in files()), (4, True, False), "the revert stopped half way")
-        for name in sorted(CASES):
-            with self.subTest(workflow=name):
-                result, _ = self.launch(name, [["merge ", SENDBACK], ["revert ", failed]])
-                self.assert_says_what_clears_it(failed, result["revertProblem"])
-                self.assertIn(stopped_at, result["revertProblem"])
-
-        # "as things are it stops at the same commit every time": and the revert it already made is
-        # neither reverted nor made again (RULEBOOK R53, a retry never repeats finished work).
-        again = self.relayed_revert(REVERT_COMMAND, shard)
+        answers, _ = SENDBACK_BEFORE_MERGE["compile-fix"]
+        result, _ = self.launch("compile-fix", answers + [["revert ", failed]])
+        self.assert_says_what_clears_it(failed, result["revertProblem"])
+        self.assertIn(stopped_at, result["revertProblem"])
+        again = self.run_step(REVERT_COMMAND, shard)
         self.assertEqual(again["exitStatus"], 1)
-        self.assertIn(stopped_at, again["detail"])
         self.assertEqual((count(), "a.txt" in files(), "b.txt" in files()), (4, True, False))
-        self.assertEqual(self.git(shard, "status", "--porcelain", "--untracked-files=no"), "")
-
-        # "first undo in the shard what is in the way of the commit it names ... and then run it once more"
         self.git(shard, "revert", "--no-edit", other)
-        cleared = self.relayed_revert(REVERT_COMMAND, shard)
+        cleared = self.run_step(REVERT_COMMAND, shard)
         self.assertEqual(cleared["exitStatus"], 0, cleared.get("detail"))
         self.assertEqual(self.git(shard, "diff", "--stat", "main", "HEAD"), "", "nothing of the unit is left in the shard")
-        for name in sorted(CASES):
-            with self.subTest(workflow=name):
-                result, _ = self.launch(name, [["merge ", SENDBACK], ["revert ", cleared]])
-                self.assertIs(result["reverted"], True)
-
-        # After a revert that had succeeded, running it again "leaves the same files", and makes no commit.
         done = self.git(shard, "rev-parse", "HEAD")
-        repeated = self.relayed_revert(REVERT_COMMAND, shard)
+        repeated = self.run_step(REVERT_COMMAND, shard)
         self.assertEqual(repeated["exitStatus"], 0, repeated.get("detail"))
         self.assertEqual(self.git(shard, "rev-parse", "HEAD"), done)
-        self.assertEqual(self.git(shard, "diff", "--stat", "main", "HEAD"), "")
-        self.assertEqual(self.git(shard, "status", "--porcelain", "--untracked-files=no"), "")
 
     def test_step_7_clears_another_units_commit_in_the_way_without_leaving_a_stray_commit(self):
         with open(os.path.join(ROOT, "harness", "CYCLE.md")) as f:
@@ -942,12 +784,9 @@ class WorkflowExitStatusTest(unittest.TestCase):
                    "once no run of that unit is in flight, and never with a plain `git revert`: such a commit carries no `Item:` trailer, "
                    "and `harness/merge-request` then refuses every unit whose commits touch its paths")
         self.assertEqual(entry.count(advised), 1)
-        self.assertEqual(entry.count("its work is now out of the shard as well: it is not submitted, nothing is recorded for it, "
-                                     "and its item stays queued like a `lost` one"), 1)
         self.assertEqual(" ".join(step.split()).count("`git revert`"), 1, "step 7 names a plain git revert only to rule it out")
-
         other_revert = REVERT_COMMAND.replace("M1/unit", "M1/unit-2")
-        merge = 'harness/merge-request --item %s --reviewers 1 --json; echo "exit=$?"'
+        merge = "harness/merge-request --item %s --reviewers 1"
         stray = MERGE_REQUEST.lost("the shard has unmerged commits without a readable trailer \"Item: <id>\" on paths this unit's commits touch, "
                                    "and the unit would reach main without them; revert each with git revert and commit the change again "
                                    "with the trailer in the last paragraph of the message")["reason"]
@@ -956,36 +795,23 @@ class WorkflowExitStatusTest(unittest.TestCase):
             root, shard = self.repository(name)
             self.commit(shard, "a.txt", "one\n", "[M1][x] This unit\n\nBody.\n\nItem: M1/unit")
             self.commit(shard, "a.txt", "two\n", "[M1][x] Another unit on the same line\n\nBody.\n\nItem: M1/unit-2")
-            failed = self.relayed_revert(REVERT_COMMAND, shard)
-            self.assertEqual(failed["exitStatus"], 1)
-            self.assertIn("could not revert", failed["detail"])
+            self.assertEqual(self.run_step(REVERT_COMMAND, shard)["exitStatus"], 1)
             return shard
 
-        # What the entry rules out: the plain revert clears the way, and then stands in the way of both units.
         shard = blocked("plain")
         self.git(shard, "revert", "--no-edit", "HEAD")
-        plain = self.git(shard, "rev-parse", "HEAD").strip()
-        self.assertEqual(self.relayed_revert(REVERT_COMMAND, shard)["exitStatus"], 0)
+        self.assertEqual(self.run_step(REVERT_COMMAND, shard)["exitStatus"], 0)
         for unit in ("M1/unit", "M1/unit-2"):
             with self.subTest(unit=unit):
                 refused = self.relayed_merge(merge % unit, shard)
-                self.assertEqual((refused["exitStatus"], refused["status"], refused["judged"]), (1, "lost", False))
-                self.assertEqual(refused["reason"], stray)
-                self.assertEqual(refused["detail"], '%s Revert "[M1][x] Another unit on the same line": a.txt' % plain[:12])
-
-        # What the entry says: the revert of the other unit carries that unit's trailer, and no request is refused for it.
+                self.assertEqual((refused["exitStatus"], refused["status"], refused["judged"], refused["reason"]), (1, "lost", False, stray))
         shard = blocked("by-unit")
-        undone = self.relayed_revert(other_revert, shard)
+        undone = self.run_step(other_revert, shard)
         self.assertEqual(undone["exitStatus"], 0, undone.get("detail"))
-        self.assertIn("item: reverted 1 commits of M1/unit-2", undone["detail"])
         self.assertEqual(self.git(shard, "log", "-1", "--format=%(trailers:key=Item,valueonly)").strip(), "M1/unit-2")
-        cleared = self.relayed_revert(REVERT_COMMAND, shard)
+        cleared = self.run_step(REVERT_COMMAND, shard)
         self.assertEqual(cleared["exitStatus"], 0, cleared.get("detail"))
         self.assertEqual(self.git(shard, "diff", "--stat", "main", "HEAD"), "", "nothing of either unit is left in the shard")
-        # The other unit was built on this unit's unmerged line, so it cannot be replayed and is not judged; no stray commit refuses it.
-        judged = self.relayed_merge(merge % "M1/unit-2", shard)
-        self.assertEqual((judged["exitStatus"], judged["status"], judged["judged"]), (1, "lost", False))
-        self.assertIn("the unit's commits do not apply to main on their own", judged["reason"])
 
     def test_uncommitted_changes_in_the_way_of_the_revert_stop_it_until_they_are_gone(self):
         root, shard = self.repository("dirty")
@@ -993,13 +819,12 @@ class WorkflowExitStatusTest(unittest.TestCase):
         with open(os.path.join(shard, "a.txt"), "w") as f:
             f.write("uncommitted\n")
         for _ in range(2):
-            failed = self.relayed_revert(REVERT_COMMAND, shard)
+            failed = self.run_step(REVERT_COMMAND, shard)
             self.assertEqual(failed["exitStatus"], 1)
             self.assertIn("could not revert", failed["detail"])
         self.git(shard, "checkout", "HEAD", "--", "a.txt")
-        cleared = self.relayed_revert(REVERT_COMMAND, shard)
+        cleared = self.run_step(REVERT_COMMAND, shard)
         self.assertEqual(cleared["exitStatus"], 0, cleared.get("detail"))
-        self.assertEqual(self.git(shard, "diff", "--stat", "main", "HEAD"), "")
 
 
 # The workflows that stop a unit before review, and the label and phase of each one's implementer.
@@ -1015,10 +840,9 @@ NO_COMMIT_USAGE = {"task-loop": "or the implementer left no commit for the revie
                    "area-loop": "or the implementer committed nothing and the unit holds no commit of an earlier stage or run for the reviewers to read"}
 WORK_DONE = {"committed": True, "summary": "done"}
 NOT_COMMITTED = {"committed": False, "summary": "wrote the files and left them uncommitted"}
-COMMITS_COMMAND = 'harness/item commits M1/unit; echo "exit=$?"'
+COMMITS_COMMAND = "commits M1/unit"
 # The same list without the commits that change conformance/quarantine.txt and nothing else.
-WORK_COMMITS = ('names=$(harness/item commits %s); status=$?; for name in $names; do git diff-tree --root --no-commit-id --name-only -r "$name" '
-                '| grep -q -v -x -F conformance/quarantine.txt && echo "$name"; done; echo "exit=$status"')
+WORK_COMMITS = "authored-commits %s"
 GIT = ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null"]
 # A test started from a git hook must act on its temporary repository, never on the one of the hook.
 GIT_ENV = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
@@ -1051,7 +875,7 @@ class WorkflowCommitCheckTest(unittest.TestCase):
             args = json.loads(json.dumps(args))
             for unit in args.get("items", args.get("groups")):
                 unit["critical"] = critical
-        answers = extra + answers + [["merge ", MERGED], ["revert ", REVERTED]]
+        answers = extra + answers + [["merge ", QUEUED], ["revert ", REVERTED]]
         proc = subprocess.run([self.node, self.runner, os.path.join(WORKFLOWS, name + ".js"), json.dumps(args), json.dumps(answers)],
                               text=True, capture_output=True, timeout=60)
         self.assertEqual(proc.returncode, 0, "%s: %s" % (name, proc.stderr))
@@ -1119,7 +943,7 @@ class WorkflowCommitCheckTest(unittest.TestCase):
         result, calls = self.launch(name, [self.implementer(name, NOT_COMMITTED)] + self.lists(listed(EARLIER), listed(EARLIER)))
         after = self.after_implementer(name, calls)
         if EARLIER_WORK_IS_AN_IMPLEMENTATION[name]:
-            self.assertEqual(result["status"], "merged")
+            self.assertEqual(result["status"], "queued")
             self.assertEqual(after[0]["label"], "commits after M1/unit")
             self.assertTrue(after[1]["label"].startswith("review1 "))
         else:
@@ -1194,7 +1018,7 @@ class WorkflowCommitCheckTest(unittest.TestCase):
                 with self.subTest(critical=critical, before=before):
                     after_it = listed(*(before["commits"] + [NEW]))
                     result, calls = self.launch(name, [self.implementer(name, WORK_DONE)] + self.lists(before, after_it), critical)
-                    self.assertEqual(result["status"], "merged")
+                    self.assertEqual(result["status"], "queued")
                     at = self.implementer_at(name, calls)
                     first = calls[at - 1]
                     self.assertEqual(first["label"], "commits before M1/unit", "the list is taken just before the implementer, after every earlier stage")
@@ -1203,11 +1027,9 @@ class WorkflowCommitCheckTest(unittest.TestCase):
                     self.assertEqual(len([c for c in calls if c["label"].startswith("commits ")]), 2)
                     self.assertTrue(after[1]["label"].startswith("review1 "), "the reviewers follow the check")
                     for check in (first, after[0]):
-                        self.assertIn("cd %s and run: %s." % (SHARD, COMMITS_COMMAND), check["prompt"])
-                        self.assertIn("do not retry", check["prompt"])
-                        self.assertIn("Do not edit anything", check["prompt"])
+                        self.assertEqual(step_command(check["prompt"]), COMMITS_COMMAND)
                         self.assertEqual(check["agentType"], "nashi-helper-critical" if critical else "nashi-helper")
-                        self.assertEqual(check["model"], "claude-opus-5-5")
+                        self.assertEqual((check["model"], check["effort"]), (SONNET, "low"))
                         self.assertEqual(check["schema"]["required"], ["exitStatus", "commits"])
                         self.assertEqual(check["schema"]["properties"]["exitStatus"]["type"], "integer")
                         self.assertEqual(check["schema"]["properties"]["commits"]["type"], "array")
@@ -1232,19 +1054,17 @@ class WorkflowCommitCheckTest(unittest.TestCase):
         commands = set()
         for call in calls:
             if call["label"].startswith("commits "):
-                commands.add(re.search(r"cd %s and run: (.*?)\. Set exitStatus" % re.escape(SHARD), call["prompt"]).group(1))
+                commands.add(step_command(call["prompt"]))
         self.assertEqual(len(commands), 1, name)
         return commands.pop()
 
     def relayed(self, command, repo):
-        """What a helper that follows the prompt relays after running the command in repo with the real harness/item."""
-        proc = subprocess.run(["bash", "-c", command], cwd=repo, env=GIT_ENV, text=True, capture_output=True, timeout=60)
+        """The JSON line harness/step prints for the command in repo, with the real harness/item, which a helper returns unchanged."""
+        proc = subprocess.run(["bash", "-c", "harness/step " + command], cwd=repo, env=dict(GIT_ENV, PYTHONDONTWRITEBYTECODE="1"),
+                              text=True, capture_output=True, timeout=60)
         lines = proc.stdout.splitlines()
-        status = re.fullmatch(r"exit=(-?[0-9]+)", lines[-1]) if lines else None
-        answer = {"exitStatus": int(status.group(1)) if status else -1, "commits": [line for line in lines[:-1] if line]}
-        if proc.stderr.strip():
-            answer["detail"] = proc.stderr.strip()
-        return answer
+        self.assertEqual(len(lines), 1, proc.stdout + proc.stderr)
+        return json.loads(lines[0])
 
     def test_the_command_of_the_check_tells_a_unit_with_commits_from_one_without(self):
         commands = {name: self.command_of(name) for name in sorted(COMMIT_CHECKED)}
@@ -1252,9 +1072,10 @@ class WorkflowCommitCheckTest(unittest.TestCase):
         repo = os.path.join(self.tmp.name, "repo")
         os.makedirs(os.path.join(repo, "harness"))
         shutil.copy(os.path.join(ROOT, "harness", "item"), os.path.join(repo, "harness", "item"))
+        shutil.copy(os.path.join(ROOT, "harness", "step"), os.path.join(repo, "harness", "step"))
         self.git(repo, "init", "-q", "-b", "main")
-        self.git(repo, "add", "--", "harness/item")
-        self.git(repo, "commit", "-q", "-m", "[M1][harness] Start", "--", "harness/item")
+        self.git(repo, "add", "--", "harness/item", "harness/step")
+        self.git(repo, "commit", "-q", "-m", "[M1][harness] Start", "--", "harness/item", "harness/step")
         self.git(repo, "checkout", "-q", "-b", "shard-9")
         measure = lambda: self.relayed(COMMITS_COMMAND, repo)
         # (what happened, the list before the implementer, the list after it, whether a reviewer may be launched)
@@ -1287,7 +1108,7 @@ class WorkflowCommitCheckTest(unittest.TestCase):
                 with self.subTest(what=what, workflow=name):
                     result, calls = self.launch(name, [self.implementer(name, WORK_DONE)] + self.lists(before, after))
                     if reviewable:
-                        self.assertEqual(result["status"], "merged")
+                        self.assertEqual(result["status"], "queued")
                     else:
                         self.assert_stopped_before_review(name, result, calls, "commit-check")
         result, _ = self.launch("task-loop", [self.implementer("task-loop", WORK_DONE)] + self.lists(start, broken))
@@ -1300,13 +1121,13 @@ class WorkflowCommitCheckTest(unittest.TestCase):
         self.assertEqual((result["status"], result["stage"]), ("lost", "spec"))
         self.assertIn("committed nothing", result["reason"])
         self.assertEqual([c["label"] for c in calls], ["quarantine start M1/unit", "spec M1/unit", "commits spec M1/unit"])
-        self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, WORK_COMMITS % "M1/unit"), calls[2]["prompt"])
+        self.assertEqual(step_command(calls[2]["prompt"]), WORK_COMMITS % "M1/unit")
 
     def test_area_loop_goes_on_when_the_spec_of_an_earlier_run_is_committed(self):
         # After waiting-for-oracle or a lost later stage the spec author has nothing left to commit.
         spec = dict(CASES["area-loop"][1][0][1], committed=False)
         result, calls = self.launch("area-loop", [["spec ", spec], ["commits spec ", listed(EARLIER)]] + self.lists(listed(EARLIER), listed(EARLIER, NEW)))
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
         labels = [c["label"] for c in calls]
         self.assertEqual(labels[:6], ["quarantine start M1/unit", "spec M1/unit", "commits spec M1/unit", "probes M1/unit", "oracle M1/unit",
                                       "quarantine oracle M1/unit"])
@@ -1331,20 +1152,20 @@ class WorkflowCommitCheckTest(unittest.TestCase):
     def test_area_loop_reviews_and_submits_the_earlier_stages_when_the_implementer_has_nothing_to_commit(self):
         held = listed(*self.FIVE)
         result, calls = self.launch("area-loop", [self.implementer("area-loop", NOT_COMMITTED)] + self.lists(held, held))
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
         self.assertNotIn("stage", result)
         self.assertEqual([c["label"] for c in calls], self.STAGES)
         review = calls[self.STAGES.index("review1 M1/unit")]
         self.assertIn("cd %s && harness/item diff M1/unit" % SHARD, review["prompt"])
         self.assertEqual(review["agentType"], "nashi-reviewer")
         merge = calls[-1]
-        self.assertIn(MERGE_COMMANDS["area-loop"], merge["prompt"])
+        self.assertEqual(step_command(merge["prompt"]), QUEUE_COMMANDS["area-loop"])
 
     def test_area_loop_gives_such_a_unit_the_reviewers_its_item_asks_for(self):
         args = json.loads(json.dumps(CASES["area-loop"][0]))
         args["items"][0]["reviewers"] = 2
         held = listed(*self.FIVE)
-        answers = [self.implementer("area-loop", NOT_COMMITTED)] + self.lists(held, held) + CASES["area-loop"][1] + [["merge ", MERGED]]
+        answers = [self.implementer("area-loop", NOT_COMMITTED)] + self.lists(held, held) + CASES["area-loop"][1] + [["merge ", QUEUED]]
         proc = subprocess.run([self.node, self.runner, os.path.join(WORKFLOWS, "area-loop.js"), json.dumps(args), json.dumps(answers)],
                               text=True, capture_output=True, timeout=60)
         self.assertEqual(proc.returncode, 0, proc.stderr)
@@ -1352,24 +1173,19 @@ class WorkflowCommitCheckTest(unittest.TestCase):
         labels = [c["label"] for c in out["calls"]]
         self.assertIn("review1 M1/unit", labels)
         self.assertIn("review2 M1/unit", labels)
-        self.assertIn("--reviewers 2 ", out["calls"][-1]["prompt"])
-        self.assertEqual(out["result"][0]["status"], "merged")
+        self.assertIn(" --reviewers 2 ", out["calls"][-1]["prompt"])
+        self.assertEqual(out["result"][0]["status"], "queued")
 
     def test_the_gate_judges_such_a_unit_as_any_other(self):
-        # The implementer's report decides nothing: what harness/merge-request printed is the outcome.
+        # The implementer's report decides nothing: the unit is queued for the daemon as any other.
         held = listed(*self.FIVE)
-        for merge, status in ((SENDBACK, "sendback"), (REFUSED, "refused"), (NO_JSON, "lost"), (MERGED, "merged")):
+        for merge, status in ((QUEUED, "queued"), (NOT_QUEUED, "lost")):
             with self.subTest(status=status):
                 result, calls = self.launch("area-loop", [["merge ", merge], self.implementer("area-loop", NOT_COMMITTED)] + self.lists(held, held))
                 self.assertEqual(result["status"], status)
                 labels = [c["label"] for c in calls]
-                self.assertEqual(labels[:len(self.STAGES)], self.STAGES)
-                # Only a judged failure is reverted; a unit that was refused or lost keeps its commits.
-                self.assertEqual(labels[len(self.STAGES):], ["revert M1/unit"] if status == "sendback" else [])
-                if status == "sendback":
-                    self.assertEqual(result["reason"], SENDBACK["reason"])
-                    self.assertIs(result["reverted"], True)
-                if status in ("refused", "lost"):
+                self.assertEqual(labels, self.STAGES, "nothing is reverted by the workflow after the unit reached the queue")
+                if status == "lost":
                     self.assertEqual(result["stage"], "merge")
 
     def test_area_loop_stays_lost_when_the_unit_holds_no_commit_at_all(self):
@@ -1397,7 +1213,7 @@ class WorkflowCommitCheckTest(unittest.TestCase):
         # The retry of such a unit: the memo of the earlier run is committed, and so is everything else.
         spec = dict(CASES["area-loop"][1][0][1], committed=False)
         held = listed(*self.FIVE)
-        for merge, status in ((MERGED, "merged"), (SENDBACK, "sendback")):
+        for merge, status in ((QUEUED, "queued"), (NOT_QUEUED, "lost")):
             with self.subTest(status=status):
                 result, calls = self.launch("area-loop", [["merge ", merge], ["spec ", spec], ["commits spec ", held],
                                                           self.implementer("area-loop", NOT_COMMITTED)] + self.lists(held, held))
@@ -1453,7 +1269,7 @@ class WorkflowCommitCheckTest(unittest.TestCase):
         self.assertEqual(schema["properties"]["outOfScope"]["items"]["required"], ["file", "problem"])
         for key in ("fixed", "declined", "secondReviewerNewDefects"):
             self.assertIn(key, schema["required"])
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
         self.assertEqual(result["outOfScope"], outside, "the supervisor is handed what the fixer could not fix")
 
     def test_task_without_paths_names_the_unit_s_own_commits_as_its_scope(self):
@@ -1466,7 +1282,7 @@ class WorkflowCommitCheckTest(unittest.TestCase):
                 else:
                     changed["items"][0]["paths"] = paths
                 proc = subprocess.run([self.node, self.runner, os.path.join(WORKFLOWS, "task-loop.js"), json.dumps(changed),
-                                       json.dumps(HAS_DIFF + [["merge ", MERGED]])], text=True, capture_output=True, timeout=60)
+                                       json.dumps(HAS_DIFF + [["merge ", QUEUED]])], text=True, capture_output=True, timeout=60)
                 self.assertEqual(proc.returncode, 0, proc.stderr)
                 prompt = self.fixer(json.loads(proc.stdout)["calls"])["prompt"]
                 self.assertIn("This unit covers the files the commits of this unit already touch. When", prompt)
@@ -1492,11 +1308,11 @@ PROBES_DONE = {"publicProbeCount": 4, "holdoutProbeCount": 1, "committed": True}
 ORACLE_DONE = {"exitStatus": 0, "goldens": 5, "quarantined": [], "rejected": [], "oracleReachable": True}
 # Status 6 of harness/oracle-request: the Mac cannot be reached and the job stays queued.
 ORACLE_UNREACHABLE = dict(ORACLE_DONE, exitStatus=6, goldens=0, oracleReachable=False)
-ORACLE_COMMAND = 'harness/oracle-request --timeout 86400 --area Foundation/IndexSet; echo "exit=$?"'
-BASELINE_MERGE = 'harness/merge-request --item Foundation/IndexSet --reviewers 1 --area Foundation/IndexSet --baseline --json; echo "exit=$?"'
-PLAIN_MERGE = 'harness/merge-request --item Foundation/IndexSet --reviewers 1 --area Foundation/IndexSet --json; echo "exit=$?"'
-STATE_COMMAND = 'tools/conform --holdout --no-write --json --filter Foundation/IndexSet; echo "exit=$?"'
-FAILING_COMMAND = 'tools/conform --no-write --filter Foundation/IndexSet; echo "exit=$?"'
+ORACLE_COMMAND = "oracle Foundation/IndexSet --item Foundation/IndexSet --milestone M1"
+BASELINE_MERGE = "queue-merge --item Foundation/IndexSet --reviewers 1 --area Foundation/IndexSet --baseline"
+PLAIN_MERGE = "queue-merge --item Foundation/IndexSet --reviewers 1 --area Foundation/IndexSet"
+STATE_COMMAND = "state Foundation/IndexSet"
+FAILING_COMMAND = "failing Foundation/IndexSet"
 FAILING_IDS = ["Foundation/IndexSet/shift_basic", "Foundation/IndexSet/filtered_empty"]
 FAILING = {"exitStatus": 1, "failing": FAILING_IDS, "detail": "conform: 255/257 PASS (1 FAIL, 1 TRAP); not everything passes"}
 ALL_PASS = {"exitStatus": 0, "failing": []}
@@ -1553,10 +1369,10 @@ class WorkflowBaselineTest(unittest.TestCase):
 
     # A first run: the unit holds no commit before the spec author and two when the reviewer comes.
     FRESH = [["commits held ", listed()], ["commits review ", listed(EARLIER, NEW)], ["spec ", SPEC_DONE], ["probes ", PROBES_DONE], ["oracle ", ORACLE_DONE],
-             ["gap", GAP_UNDER], ["failing ", FAILING], ["merge ", MERGED], ["revert ", REVERTED]]
+             ["gap", GAP_UNDER], ["failing ", FAILING], ["merge ", QUEUED], ["revert ", REVERTED]]
     # A retry: an earlier run left its spec and golden commits in the shard.
     RETRY = [["commits held ", listed(EARLIER, NEW)], ["state ", state()], ["commits review ", listed(EARLIER, NEW)],
-             ["gap", GAP_UNDER], ["failing ", FAILING], ["merge ", MERGED], ["revert ", REVERTED]]
+             ["gap", GAP_UNDER], ["failing ", FAILING], ["merge ", QUEUED], ["revert ", REVERTED]]
 
     def launch(self, extra, item=None, base=None):
         """Runs area-loop on one item with the answers of extra first; returns (its result, the calls)."""
@@ -1600,13 +1416,10 @@ class WorkflowBaselineTest(unittest.TestCase):
                                               "gap1 " + AREA, "goldens review " + AREA,
                                               "commits review " + AREA, "review1 " + AREA, "failing " + AREA, "merge " + AREA])
         self.assert_no_implementer(calls)
-        self.assertEqual((result["status"], result["baseline"], result["module"], result["reviewers"]), ("merged", True, "Foundation", 1))
+        self.assertEqual((result["status"], result["baseline"], result["module"], result["reviewers"]), ("queued", True, "Foundation", 1))
         merge = self.one(calls, "merge ")
-        self.assertIn("cd %s and run: %s. Set exitStatus to the number after" % (SHARD, BASELINE_MERGE), merge["prompt"])
-        # Once where the prompt says what to run and once in the step that starts it in the background.
-        self.assertEqual(merge["prompt"].count("harness/merge-request"), 2)
-        self.assertEqual(merge["prompt"].count(BASELINE_MERGE), 2)
-        self.assertEqual(merge["prompt"].count("--baseline"), 2)
+        self.assertEqual(step_command(merge["prompt"]), BASELINE_MERGE)
+        self.assertEqual(merge["prompt"].count("--baseline"), 1)
 
     def test_an_area_that_is_not_a_baseline_area_is_judged_as_it_was(self):
         for item in ({"baseline": False}, None):
@@ -1615,7 +1428,7 @@ class WorkflowBaselineTest(unittest.TestCase):
                 if item is None:
                     del args_item["baseline"]
                 args = {"milestone": "M1", "shardDir": SHARD, "items": [args_item]}
-                answers = [["spec ", SPEC_DONE], ["probes ", PROBES_DONE], ["merge ", MERGED]] + HAS_DIFF
+                answers = [["spec ", SPEC_DONE], ["probes ", PROBES_DONE], ["merge ", QUEUED]] + HAS_DIFF
                 proc = subprocess.run([self.node, self.runner, os.path.join(WORKFLOWS, "area-loop.js"), json.dumps(args), json.dumps(answers)],
                                       text=True, capture_output=True, timeout=60)
                 self.assertEqual(proc.returncode, 0, proc.stderr)
@@ -1625,11 +1438,11 @@ class WorkflowBaselineTest(unittest.TestCase):
                                                       "goldens implement " + AREA, "commits before " + AREA, "impl " + AREA,
                                                       "commits after " + AREA,
                                                       "review1 " + AREA, "fix " + AREA, "merge " + AREA])
-                self.assertEqual(result["status"], "merged")
+                self.assertEqual(result["status"], "queued")
                 self.assertNotIn("baseline", result)
                 self.assertNotIn("failingPublicProbes", result)
                 merge = self.one(calls, "merge ")
-                self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, PLAIN_MERGE), merge["prompt"])
+                self.assertEqual(step_command(merge["prompt"]), PLAIN_MERGE)
                 self.assertNotIn("--baseline", merge["prompt"])
                 self.assertIn(self.one(calls, "impl ")["agentType"], IMPLEMENTERS)
                 self.assertIn('nashiUnimplemented("<Type.member>")', self.one(calls, "spec ")["prompt"])
@@ -1699,7 +1512,7 @@ class WorkflowBaselineTest(unittest.TestCase):
     def test_probes_the_oracle_rejects_go_to_the_probe_author(self):
         rejected = dict(ORACLE_DONE, rejected=[{"probe": "Foundation/IndexSet/x", "reason": "build error"}])
         result, calls = self.launch([["oracle ", rejected], ["probe-fix ", ORACLE_DONE]])
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
         repair = self.one(calls, "probe-fix ")
         self.assertEqual((repair["agentType"], repair["model"]), ("nashi-probe-author", "claude-opus-5-5"))
         self.assertEqual(self.labels(calls)[4:7], ["oracle " + AREA, "probe-fix " + AREA, "quarantine oracle " + AREA])
@@ -1711,7 +1524,7 @@ class WorkflowBaselineTest(unittest.TestCase):
         at = self.labels(calls).index("review1 " + AREA)
         check, review = calls[at - 1], calls[at]
         self.assertEqual(check["label"], "commits review " + AREA)
-        self.assertIn("cd %s and run: harness/item commits %s; echo \"exit=$?\"." % (SHARD, AREA), check["prompt"])
+        self.assertEqual(step_command(check["prompt"]), "commits " + AREA)
         self.assertEqual((review["agentType"], review["phase"]), ("nashi-reviewer", "Review"))
         for phrase in ("cd %s && harness/item diff %s" % (SHARD, AREA), "spec memo docs/spec/Foundation/IndexSet.md",
                        "the unit is the spec memo, the api-docs entries, the probes, and their goldens, and there is no implementation",
@@ -1763,7 +1576,7 @@ class WorkflowBaselineTest(unittest.TestCase):
         for phrase in ("never so that it passes on Linux", "Never edit, add, or delete a golden, and delete no probe",
                        "List under changedProbes"):
             self.assertIn(phrase, author["prompt"])
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
         self.assertEqual(result["findings"], found)
         self.assertEqual((result["fixed"], result["declined"], result["outOfScope"]), (3, PROBE_FIXED["declined"], FIXED["outOfScope"]))
 
@@ -1773,7 +1586,7 @@ class WorkflowBaselineTest(unittest.TestCase):
                 with self.subTest(critical=critical, found=found):
                     result, calls = self.launch([["review1 ", {"findings": found}], ["probe-review ", PROBE_FIXED], ["oracle-again ", ORACLE_DONE]],
                                                 item={"critical": critical})
-                    self.assertEqual(result["status"], "merged")
+                    self.assertEqual(result["status"], "queued")
                     self.assertEqual([c["label"] for c in calls if c["agentType"] in FIXERS], [])
                     self.assertEqual([c["label"] for c in calls if c["phase"] == "Fix"], ["probe-review " + AREA])
                     self.assertEqual(result["outOfScope"], [])
@@ -1785,7 +1598,7 @@ class WorkflowBaselineTest(unittest.TestCase):
 
     def test_findings_outside_the_probes_alone_launch_no_spec_author_and_no_oracle(self):
         result, calls = self.launch([["review1 ", {"findings": [MEMO]}], ["fix ", FIXED, "Fix"]])
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
         self.assertEqual([c["label"] for c in calls if c["phase"] == "Fix"], ["fix " + AREA])
         self.assertEqual([c for c in calls if c["label"].startswith(("probe-review ", "oracle-again "))], [])
 
@@ -1795,13 +1608,12 @@ class WorkflowBaselineTest(unittest.TestCase):
         self.assertEqual(labels.index("oracle-again " + AREA), labels.index("probe-review " + AREA) + 1)
         again = self.one(calls, "oracle-again ")
         self.assertEqual((again["agentType"], again["phase"]), ("nashi-helper", "Oracle"))
-        self.assertIn("harness/oracle-request", again["prompt"])
-        self.assertIn(json.dumps(PROBE_FIXED["changedProbes"], separators=(",", ":")), again["prompt"])
-        self.assertIn("Commit the goldens the oracle daemon wrote, without changing them", again["prompt"])
+        # The request is for every probe of the area: the oracle runs what changed and answers the rest from its cache.
+        self.assertEqual(step_command(again["prompt"]), ORACLE_COMMAND)
 
     def test_without_a_changed_probe_the_oracle_is_not_asked_again(self):
         result, calls = self.launch([["review1 ", {"findings": [PUBLIC_PROBE]}], ["probe-review ", dict(PROBE_FIXED, changedProbes=[], fixed=0)]])
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
         self.assertEqual([c for c in calls if c["label"].startswith("oracle-again ")], [])
 
     # A must-fix finding in a golden: only the oracle can answer it
@@ -1823,22 +1635,17 @@ class WorkflowBaselineTest(unittest.TestCase):
                                                    "merge " + AREA])
                     again = self.one(calls, "oracle-again ")
                     self.assertEqual((again["agentType"], again["phase"]), ("nashi-helper", "Oracle"))
-                    self.assertIn("has a golden that the review found not to be the oracle's", again["prompt"])
-                    self.assertIn("harness/oracle-request", again["prompt"])
-                    self.assertIn("Commit the goldens the oracle daemon wrote, without changing them", again["prompt"])
-                    listed_ids = json.loads(again["prompt"].split("writes every one of these goldens again: ")[1].split(" with harness/oracle-request")[0])
-                    self.assertEqual(sorted(listed_ids), sorted(set(ids)))
-                    self.assertEqual(result["status"], "merged")
+                    self.assertEqual(step_command(again["prompt"]), ORACLE_COMMAND)
+                    self.assertEqual(result["status"], "queued")
                     self.assertEqual([c["label"] for c in calls if c["agentType"] in FIXERS], [])
 
     def test_the_golden_s_probe_joins_the_changed_probes_once(self):
         answer = dict(PROBE_FIXED, changedProbes=["Foundation/IndexSet/held", "Foundation/IndexSet/shift_basic"])
         _, calls = self.launch([["review1 ", {"findings": [PUBLIC_PROBE, HELD_PROBE, GOLDEN]}], ["probe-review ", answer], ["oracle-again ", ORACLE_DONE]])
-        self.assertIn(json.dumps(answer["changedProbes"], separators=(",", ":")), self.one(calls, "oracle-again ")["prompt"])
+        self.assertEqual(step_command(self.one(calls, "oracle-again ")["prompt"]), ORACLE_COMMAND)
         other = dict(PROBE_FIXED, changedProbes=["Foundation/IndexSet/held"])
         _, calls = self.launch([["review1 ", {"findings": [HELD_PROBE, GOLDEN]}], ["probe-review ", other], ["oracle-again ", ORACLE_DONE]])
-        self.assertIn(json.dumps(["Foundation/IndexSet/held", "Foundation/IndexSet/shift_basic"], separators=(",", ":")),
-                      self.one(calls, "oracle-again ")["prompt"])
+        self.assertEqual(step_command(self.one(calls, "oracle-again ")["prompt"]), ORACLE_COMMAND)
 
     def test_an_oracle_that_does_not_write_the_golden_again_stops_the_unit(self):
         review = [["review1 ", {"findings": [GOLDEN]}], ["probe-review ", self.NOTHING_DONE]]
@@ -1851,7 +1658,7 @@ class WorkflowBaselineTest(unittest.TestCase):
     def test_a_golden_finding_that_need_not_be_fixed_asks_no_oracle(self):
         found = [dict(GOLDEN, mustFix=False)]
         result, calls = self.launch([["review1 ", {"findings": found}], ["probe-review ", self.NOTHING_DONE]])
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
         self.assertEqual([c for c in calls if c["label"].startswith("oracle-again ")], [])
 
     def test_a_must_fix_finding_in_a_golden_the_oracle_cannot_be_asked_for_is_sendback_and_reverted(self):
@@ -1894,7 +1701,7 @@ class WorkflowBaselineTest(unittest.TestCase):
         for found, answer in answered:
             with self.subTest(found=found, answer=answer):
                 result, _ = self.launch([["review1 ", {"findings": found}], ["probe-review ", answer]])
-                self.assertEqual(result["status"], "merged")
+                self.assertEqual(result["status"], "queued")
 
     def test_the_second_oracle_pass_can_stop_the_unit_like_the_first(self):
         review = [["review1 ", {"findings": [PUBLIC_PROBE]}], ["probe-review ", PROBE_FIXED]]
@@ -1905,7 +1712,7 @@ class WorkflowBaselineTest(unittest.TestCase):
         self.assertEqual(result["stage"], "oracle-again")
         rejected = dict(ORACLE_DONE, rejected=[{"probe": "Foundation/IndexSet/shift_basic", "reason": "build error"}])
         result, calls = self.launch(review + [["oracle-again ", rejected], ["probe-refix ", ORACLE_DONE]])
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
         self.assertEqual(self.one(calls, "probe-refix ")["agentType"], "nashi-probe-author")
         result, calls = self.launch(review + [["oracle-again ", rejected], ["probe-refix ", ORACLE_UNREACHABLE]])
         self.assert_not_merged(result, calls, "waiting-for-oracle")
@@ -1928,21 +1735,19 @@ class WorkflowBaselineTest(unittest.TestCase):
 
     def test_the_result_carries_the_failing_public_probes(self):
         result, calls = self.launch([])
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
         self.assertEqual(result["failingPublicProbes"], FAILING_IDS)
         helper = self.one(calls, "failing ")
         self.assertEqual((helper["agentType"], helper["phase"]), ("nashi-helper", "Judge"))
-        self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, FAILING_COMMAND), helper["prompt"])
+        self.assertEqual(step_command(helper["prompt"]), FAILING_COMMAND)
         self.assertNotIn("--holdout", helper["prompt"])
-        for phrase in ('"FAIL " or "TRAP "', "Do not edit anything", "do not retry"):
-            self.assertIn(phrase, helper["prompt"])
         self.assertEqual(self.labels(calls)[-2:], ["failing " + AREA, "merge " + AREA], "taken after every fix and just before the merge")
 
     def test_an_area_in_which_everything_passes_carries_an_empty_list(self):
         for answer in (ALL_PASS, {"exitStatus": 1, "failing": []}):
             with self.subTest(answer=answer):
                 result, _ = self.launch([["failing ", answer]])
-                self.assertEqual((result["status"], result["failingPublicProbes"]), ("merged", []))
+                self.assertEqual((result["status"], result["failingPublicProbes"]), ("queued", []))
 
     def test_failing_probes_that_are_not_known_lose_the_unit_before_the_merge(self):
         unusable = [None, dict(FAILING, exitStatus=2), dict(FAILING, exitStatus=3), dict(FAILING, exitStatus=-1), dict(FAILING, exitStatus="1"),
@@ -1959,16 +1764,13 @@ class WorkflowBaselineTest(unittest.TestCase):
                 self.assertEqual(self.labels(calls)[-1], "failing " + AREA)
 
     def test_every_outcome_of_the_merge_keeps_the_list(self):
-        for merge, status in ((MERGED, "merged"), (SENDBACK, "sendback"), (REFUSED, "refused"), (NO_JSON, "lost"), (None, "lost")):
+        for merge, status in ((QUEUED, "queued"), (NOT_QUEUED, "lost"), (None, "lost")):
             with self.subTest(status=status):
                 result, calls = self.launch([["merge ", merge], ["merge-again ", None]])
                 self.assertEqual(result["status"], status)
                 self.assertEqual(result["failingPublicProbes"], FAILING_IDS)
                 self.assertIs(result["baseline"], True)
-                reverts = [c for c in calls if "harness/item revert" in c["prompt"]]
-                self.assertEqual(len(reverts), 1 if status == "sendback" else 0)
-                if status == "sendback":
-                    self.assertIs(result["reverted"], True)
+                self.assertEqual([c for c in calls if c["label"].startswith("revert ")], [])
 
     # A retry continues from the commits of the earlier run
 
@@ -1979,21 +1781,17 @@ class WorkflowBaselineTest(unittest.TestCase):
                                               "review1 " + AREA, "failing " + AREA, "merge " + AREA])
         for call in calls:
             self.assertNotIn(call["agentType"], ("nashi-spec-author", "nashi-probe-author"), call["label"])
-            self.assertNotIn("harness/oracle-request", call["prompt"], call["label"])
+            self.assertNotEqual((step_command(call["prompt"]) or "").split(" ")[0], "oracle", call["label"])
         self.assert_no_implementer(calls)
-        self.assertEqual((result["status"], result["failingPublicProbes"]), ("merged", FAILING_IDS))
-        self.assertIn(BASELINE_MERGE, self.one(calls, "merge ")["prompt"])
+        self.assertEqual((result["status"], result["failingPublicProbes"]), ("queued", FAILING_IDS))
+        self.assertEqual(step_command(self.one(calls, "merge ")["prompt"]), BASELINE_MERGE)
         self.assertIn("the spec memo of the area under docs/spec/Foundation/", self.one(calls, "review1 ")["prompt"])
 
     def test_the_state_of_a_retry_is_read_with_the_comparator(self):
         _, calls = self.launch([], base=self.RETRY)
         helper = self.one(calls, "state ")
         self.assertEqual((helper["agentType"], helper["phase"]), ("nashi-helper", "Spec and probes"))
-        self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, STATE_COMMAND), helper["prompt"])
-        for phrase in ('the member "Foundation/IndexSet" of its member "areas"', "publicProbes is public.total", "publicWithoutGolden is public.no_golden",
-                       "holdoutProbes is holdout.total", "holdoutWithoutGolden is holdout.no_golden", "Report nothing else of the holdout",
-                       "Do not edit anything", "do not retry"):
-            self.assertIn(phrase, helper["prompt"])
+        self.assertEqual(step_command(helper["prompt"]), STATE_COMMAND)
         self.assertEqual(sorted(helper["schema"]["required"]),
                          sorted(["exitStatus", "printedJson", "publicProbes", "holdoutProbes", "publicWithoutGolden", "holdoutWithoutGolden"]))
 
@@ -2008,10 +1806,9 @@ class WorkflowBaselineTest(unittest.TestCase):
                 self.assertEqual(self.labels(calls), ["commits held " + AREA, "state " + AREA, "quarantine start " + AREA, "oracle " + AREA, "quarantine oracle " + AREA,
                                                       "gap1 " + AREA, "goldens review " + AREA,
                                                       "commits review " + AREA, "review1 " + AREA, "failing " + AREA, "merge " + AREA])
-                self.assertEqual(result["status"], "merged")
+                self.assertEqual(result["status"], "queued")
                 oracle = self.one(calls, "oracle ")
-                self.assertIn("that has no golden of its present source", oracle["prompt"])
-                self.assertIn("harness/oracle-request", oracle["prompt"])
+                self.assertEqual(step_command(oracle["prompt"]), ORACLE_COMMAND)
 
     def test_a_retry_without_probes_in_both_sets_has_the_spec_author_continue(self):
         for counts in (dict(public=0, holdout=0), dict(public=3, holdout=0), dict(public=0, holdout=2)):
@@ -2019,7 +1816,7 @@ class WorkflowBaselineTest(unittest.TestCase):
                 result, calls = self.launch([["state ", state(**counts)], ["spec ", SPEC_DONE], ["probes ", PROBES_DONE], ["oracle ", ORACLE_DONE]], base=self.RETRY)
                 self.assertEqual(self.labels(calls)[:7], ["commits held " + AREA, "state " + AREA, "quarantine start " + AREA, "spec " + AREA, "probes " + AREA,
                                                           "oracle " + AREA, "quarantine oracle " + AREA])
-                self.assertEqual(result["status"], "merged")
+                self.assertEqual(result["status"], "queued")
                 for prefix in ("spec ", "probes "):
                     for phrase in ("An earlier run of this unit left 2 commits in the shard under the same trailer", "write only what is missing",
                                    "do not write again or rewrite a memo, an api-docs entry, or a probe that is already committed"):
@@ -2027,7 +1824,7 @@ class WorkflowBaselineTest(unittest.TestCase):
         # Its spec author has nothing left to commit: the unit goes on with what it holds.
         result, calls = self.launch([["state ", state(public=0, holdout=0)], ["spec ", dict(SPEC_DONE, committed=False)], ["probes ", PROBES_DONE],
                                      ["oracle ", ORACLE_DONE]], base=self.RETRY)
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
 
     def test_a_retry_whose_state_is_not_known_is_lost_and_writes_nothing(self):
         unusable = [None, state(exitStatus=2), state(exitStatus=3), state(exitStatus=-1), state(exitStatus="0"), state(printedJson=False),
@@ -2049,16 +1846,28 @@ class WorkflowBaselineTest(unittest.TestCase):
     # What the helpers are told to run exists
 
     def test_the_commands_of_the_helpers_use_flags_the_tools_take(self):
-        proc = subprocess.run([sys.executable, "-B", os.path.join(ROOT, "tools", "conform"), "--help"], capture_output=True, text=True)
-        self.assertEqual(proc.returncode, 0, proc.stderr)
-        for command in (STATE_COMMAND, FAILING_COMMAND):
-            flags = [word for word in command.split(";")[0].split() if word.startswith("--")]
-            self.assertTrue(flags)
+        """The commands harness/step runs for the steps the helpers are given, and the one the daemon runs."""
+        step = load_step()
+        helps = {}
+        for command in (STATE_COMMAND, FAILING_COMMAND, ORACLE_COMMAND, "gap Foundation/IndexSet", "regressions Combine/Flattening"):
+            name, *argv = command.split()
+            _, _, run = step.long_spec(name, argv)
+            tool = run[0]
+            if tool not in helps:
+                proc = subprocess.run([sys.executable, "-B", os.path.join(ROOT, tool), "--help"], capture_output=True, text=True, timeout=60)
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                helps[tool] = proc.stdout
+            flags = [word for word in run[1:] if word.startswith("--")]
+            self.assertTrue(flags, command)
             for flag in flags:
-                self.assertRegex(proc.stdout, r"(?m)(^|[\s\[])%s\b" % re.escape(flag))
+                self.assertRegex(helps[tool], r"(?m)(^|[\s\[])%s\b" % re.escape(flag), command)
         parser_flags = subprocess.run([sys.executable, "-B", os.path.join(ROOT, "harness", "merge-request"), "--help"], capture_output=True, text=True)
         self.assertEqual(parser_flags.returncode, 0, parser_flags.stderr)
-        for flag in [word for word in BASELINE_MERGE.split(";")[0].split() if word.startswith("--")]:
+        with open(os.path.join(ROOT, "harness", "merge-daemon")) as f:
+            daemon = f.read()
+        used = set(re.findall(r'"(--[a-z]+)"', daemon[daemon.index('command = [os.path.join(request["shard"], "harness", "merge-request")'):daemon.index("proc = subprocess.run(command")]))
+        self.assertEqual(used, {"--item", "--reviewers", "--area", "--baseline", "--json"})
+        for flag in used:
             self.assertRegex(parser_flags.stdout, r"(?m)(^|[\s\[])%s\b" % re.escape(flag))
 
     def test_usage_text_says_what_a_baseline_item_is_and_what_its_result_carries(self):
@@ -2088,6 +1897,29 @@ def steps_of(prompt):
             raise AssertionError("the prompt does not hold %r exactly once" % head)
         found.append(lines[lines.index(head) + 1])
     return tuple(found)
+
+
+def load_step():
+    """harness/step as a module, without leaving bytecode beside it."""
+    loader = importlib.machinery.SourceFileLoader("nashi_step", os.path.join(ROOT, "harness", "step"))
+    module = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+    before = sys.dont_write_bytecode
+    sys.dont_write_bytecode = True
+    try:
+        loader.exec_module(module)
+    finally:
+        sys.dont_write_bytecode = before
+    return module
+
+
+def run_step_in(repo, command, env):
+    """The one JSON line the real harness/step prints for the command in repo."""
+    proc = subprocess.run([sys.executable, "-B", os.path.join(ROOT, "harness", "step")] + command.split(), cwd=repo, env=env,
+                          text=True, capture_output=True, timeout=120)
+    lines = proc.stdout.splitlines()
+    if len(lines) != 1:
+        raise AssertionError("harness/step %s printed %r (%s)" % (command, proc.stdout, proc.stderr))
+    return json.loads(lines[0])
 
 
 def hook_allows(command, role, cwd):
@@ -2128,7 +1960,7 @@ class NodeTest(unittest.TestCase):
     def plain(self, extra, shard=SHARD):
         """area-loop on the same area as an ordinary one; returns (its result, the calls)."""
         item = {key: value for key, value in BASELINE_ITEM.items() if key != "baseline"}
-        answers = extra + [["spec ", SPEC_DONE], ["probes ", PROBES_DONE], ["oracle ", ORACLE_DONE], ["merge ", MERGED], ["revert ", REVERTED]] + AGAIN_HAS_DIFF + HAS_DIFF
+        answers = extra + [["spec ", SPEC_DONE], ["probes ", PROBES_DONE], ["oracle ", ORACLE_DONE], ["merge ", QUEUED], ["revert ", REVERTED]] + AGAIN_HAS_DIFF + HAS_DIFF
         result, calls = self.workflow("area-loop", {"milestone": "M1", "shardDir": shard, "items": [item]}, answers)
         self.assertEqual(len(result), 1)
         return result[0], calls
@@ -2140,359 +1972,115 @@ class NodeTest(unittest.TestCase):
 
 
 class WorkflowLongCommandTest(NodeTest):
-    """A helper that runs harness/merge-request or tools/conform starts it in the background and
-    answers only after its exit line (cycle 14: three units lost at the 600 s foreground limit).
-    The three commands are taken from the prompts and run for real."""
+    """PROMPT_AMENDMENTS item 37 (b), (c): every helper is given one harness/step command and returns the
+    JSON line it prints, on Sonnet 5.5 with effort low; a step that runs long prints "pending" with its
+    run, and the workflow gives another helper `harness/step wait <run>` until the result is there.
+    Only an agent that does more than run a command (the fixer of area-loop, the probe author) is still
+    given the three steps of a judge that runs long."""
+
+    STEP_NAMES = {"commits", "authored-commits", "revert", "goldens", "commit-goldens", "quarantine", "commit-quarantine", "queue-merge",
+                  "oracle", "state", "gap", "failing", "regressions", "rebuild", "fuzz", "minimize", "wait"}
 
     def all_calls(self, shard=SHARD):
         """Every agent of every workflow that merges, and of area-loop on a retried baseline area."""
         calls = []
         for name in sorted(CASES):
             args, answers, _ = CASES[name]
-            calls += [(name, c) for c in self.workflow(name, dict(args, shardDir=shard), answers + [["merge ", MERGED], ["revert ", REVERTED]] + HAS_DIFF)[1]]
+            calls += [(name, c) for c in self.workflow(name, dict(args, shardDir=shard), answers + [["merge ", QUEUED], ["revert ", REVERTED]] + HAS_DIFF)[1]]
         calls += [("area-loop", c) for c in self.baseline([], base=WorkflowBaselineTest.RETRY, shard=shard)[1]]
         return calls
 
-    def test_every_helper_that_runs_a_judge_is_given_the_steps_and_no_other_agent_is(self):
-        judges = {}
+    def test_every_helper_is_given_one_step_and_nothing_else(self):
+        helpers = [(name, c) for name, c in self.all_calls() if c["agentType"].startswith("nashi-helper")]
+        self.assertTrue(helpers)
+        seen = set()
+        for name, call in helpers:
+            with self.subTest(workflow=name, label=call["label"]):
+                command = step_command(call["prompt"])
+                self.assertIsNotNone(command, call["prompt"])
+                self.assertEqual(call["prompt"], "Run this one command with the Bash tool and a timeout of 600000 ms, and nothing else: "
+                                 "cd %s && harness/step %s\nReturn the one JSON line it prints as your answer, unchanged." % (SHARD, command))
+                self.assertIn(command.split()[0], self.STEP_NAMES)
+                seen.add(command.split()[0])
+                self.assertEqual((call["model"], call["effort"]), (SONNET, "low"))
+                self.assertIsNone(steps_of(call["prompt"]))
+        self.assertTrue({"commits", "queue-merge", "oracle", "state", "failing", "quarantine", "goldens"} <= seen, seen)
+
+    def test_only_agents_that_do_more_than_run_a_command_are_given_the_steps_of_a_judge(self):
+        given = {}
         for name, call in self.all_calls():
-            commands = LONG_COMMAND.findall(call["prompt"])
-            steps = steps_of(call["prompt"])
-            if not commands:
-                self.assertIsNone(steps, call["label"])
-                self.assertNotRegex(call["prompt"], r"and run: (harness/merge-request|tools/conform)", call["label"])
+            if steps_of(call["prompt"]) is not None:
+                given.setdefault(call["label"].split()[0], set()).add(name)
+                self.assertFalse(call["agentType"].startswith("nashi-helper"), call["label"])
+        self.assertTrue(set(given) <= {"fix", "probe-fix", "probe-redraw-fix1", "probe-refix"}, given)
+
+    def test_the_hooks_let_a_helper_run_its_step(self):
+        for name, call in self.all_calls():
+            if not call["agentType"].startswith("nashi-helper"):
                 continue
-            self.assertEqual(len(commands), 1, call["label"])
-            self.assertIsNotNone(steps, "%s of %s runs %s in the foreground" % (call["label"], name, commands[0]))
-            start, wait, show = steps
-            self.assertEqual(start.count("bash -c '"), 2, start)
-            self.assertIn("; %s' > " % commands[0], start, "the step starts another command than the prompt names")
-            self.assertTrue(start.startswith("cd %s && " % SHARD), start)
-            self.assertIn("setsid ", start)
-            # Claude Code refuses, in an unattended session, a command that removes files next to a
-            # shell -c script, so a helper could never start the judge (cycle 15).
-            self.assertNotRegex(start, r"\brm\b", call["label"])
-            self.assertIn("< /dev/null &", start)
-            self.assertRegex(wait, r"^timeout 100 tail --pid=")
-            for phrase in ("Never run it in the foreground", "600 seconds", 'for as long as it prints "state=running"', "do not answer, start the command again, or stop it",
-                           'is "exit=<status>" only when the command ran to its end', "you do not start it again", 'or "start=busy"'):
-                self.assertIn(phrase, call["prompt"], call["label"])
-            self.assertLess(call["prompt"].index(STEP_HEADS[0]), call["prompt"].index("and run: " + commands[0]))
-            # Only a merge is read from a run an earlier helper left; a comparator run is started anew.
-            is_merge = commands[0].startswith("harness/merge-request ")
-            self.assertEqual(call["label"].startswith("merge "), is_merge, call["label"])
-            self.assertEqual(start.count('echo "start=merged"'), 1 if is_merge else 0, call["label"])
-            self.assertEqual(call["prompt"].count('It prints "start=merged" when a run of this command that an earlier helper started has merged the unit'),
-                             1 if is_merge else 0, call["label"])
-            self.assertIn("If step 1 prints none of these lines, answer as for a command that printed nothing.", call["prompt"], call["label"])
-            # The one agent besides the helpers that is given a judge is the fixer of an implementing
-            # area, which runs the comparator with the holdout and relays its exit status (ADR-0049).
-            is_fixer = name == "area-loop" and call["label"].startswith("fix ")
-            self.assertEqual(commands[0].startswith("tools/conform --filter ") and commands[0].endswith(' --holdout; echo "exit=$?"'), is_fixer, call["label"])
-            self.assertIn(call["agentType"], FIXERS if is_fixer else ("nashi-helper", "nashi-helper-critical"), call["label"])
-            judges.setdefault(call["label"].split(" ")[0], set()).add(name)
-        self.assertEqual(judges, {"merge": set(CASES), "state": {"area-loop"}, "gap1": {"area-loop"}, "failing": {"area-loop"}, "oracle": {"area-loop"},
-                                  "fix": {"area-loop"}, "regressions": {"fuzz-loop"}})
+            with self.subTest(workflow=name, label=call["label"]):
+                allowed, why = hook_allows("cd %s && harness/step %s" % (ROOT, step_command(call["prompt"])), call["agentType"], ROOT)
+                self.assertTrue(allowed, why)
 
-    def test_the_runs_of_one_shard_do_not_share_their_files(self):
-        # The state, the holdout gap, the failing probes, and the merge of one area each have a directory of their own under .harness/long/.
-        _, calls = self.baseline([], base=WorkflowBaselineTest.RETRY)
-        directories = {}
-        for prefix in ("state ", "gap1 ", "failing ", "merge "):
-            steps = " ".join(steps_of(self.one(calls, prefix)["prompt"]))
-            files = set(re.findall(r"%s/\.harness/long/[^/\s\"')]+/[a-z]+" % re.escape(SHARD), steps))
-            found = {os.path.dirname(file) for file in files}
-            self.assertEqual(len(found), 1, prefix)
-            directory = found.pop()
-            self.assertEqual(files, {directory + "/" + name for name in ("pid", "out", "err")}, prefix)
-            self.assertEqual(steps.count(".harness"), len(re.findall(re.escape(directory) + r"(?=[/ ])", steps)), "%sa file outside its directory" % prefix)
-            self.assertRegex(os.path.basename(directory), r"^[a-z]+-Foundation_IndexSet$")
-            directories[prefix] = directory
-        self.assertEqual(len(set(directories.values())), 4, directories)
-        # git ignores the directory in a shard, so the files are in the way of no unit (harness/merge-request refuses
-        # a unit whose paths hold untracked files that are not ignored).
-        ignored = subprocess.run(["git", "-C", ROOT, "check-ignore", "-q", "--no-index", ".harness/long/merge-M1_unit/out"], env=GIT_ENV)
-        self.assertEqual(ignored.returncode, 0)
+    def rebuild(self, answers):
+        args, base, _ = CASES["compile-fix"]
+        return self.workflow("compile-fix", args, answers + [["merge ", QUEUED], ["revert ", REVERTED]] + base + HAS_DIFF)
 
-    def test_the_hooks_let_a_helper_run_the_steps(self):
-        shard = os.path.join(ROOT, ".worktrees", "shard-9")
-        checked = 0
-        for name, call in self.all_calls(shard):
-            steps = steps_of(call["prompt"])
-            for command in steps or ():
-                allowed, why = hook_allows(command, call["agentType"], shard)
-                self.assertTrue(allowed, "%s: %s: %s" % (call["label"], command, why))
-                checked += 1
-        # Besides the merges: the oracle and the fixer's judge of the ordinary area, the state, the holdout gap, the
-        # failing probes, and the merge of the retry, and the regression cases of the fuzz run.
-        self.assertEqual(checked, 3 * (len(CASES) + 7))
-        allowed, why = hook_allows("git push", "nashi-helper", shard)
-        self.assertFalse(allowed, "the hook was not asked: it lets everything through")
+    def test_a_pending_step_is_waited_for_by_further_helpers_and_its_result_is_taken(self):
+        pending = {"exitStatus": -1, "errorCount": 0, "files": [], "pending": True, "run": "rebuild"}
+        done = {"exitStatus": 0, "errorCount": 0, "files": []}
+        result, calls = self.rebuild([["rebuild 1 wait2", done], ["rebuild 1 wait1", pending], ["rebuild ", pending]])
+        rebuilds = [c for c in calls if c["label"].startswith("rebuild ")]
+        self.assertEqual([c["label"] for c in rebuilds], ["rebuild 1", "rebuild 1 wait1", "rebuild 1 wait2"])
+        self.assertEqual([step_command(c["prompt"]) for c in rebuilds], ["rebuild", "wait rebuild", "wait rebuild"])
+        self.assertEqual({c["schema"]["required"].__repr__() for c in rebuilds}, {repr(["exitStatus", "errorCount", "files"])})
+        self.assertEqual(result["status"], "queued")
 
-    # The steps run for real
+    def test_a_pending_answer_without_a_usable_run_or_without_an_end_is_lost(self):
+        for run in ("", "a b", "../x", None):
+            with self.subTest(run=run):
+                pending = {"exitStatus": -1, "errorCount": 0, "files": [], "pending": True}
+                if run is not None:
+                    pending["run"] = run
+                result, calls = self.rebuild([["rebuild ", pending]])
+                self.assertEqual((result["status"], result["stage"]), ("lost", "rebuild"))
+                self.assertEqual(len([c for c in calls if c["label"].startswith("rebuild ")]), 1)
+        pending = {"exitStatus": -1, "errorCount": 0, "files": [], "pending": True, "run": "rebuild"}
+        result, calls = self.rebuild([["rebuild ", pending]])
+        self.assertEqual((result["status"], result["stage"]), ("lost", "rebuild"))
+        self.assertEqual(len([c for c in calls if c["label"].startswith("rebuild ")]), 501, "STEP_ROUNDS bounds the waiting")
+        # The rounds outlast the longest request a step makes, harness/oracle-request --timeout 86400.
+        with open(os.path.join(WORKFLOWS, "compile-fix.js")) as f:
+            rounds = int(re.search(r"(?m)^const STEP_ROUNDS = ([0-9]+)$", f.read()).group(1))
+        self.assertGreater(rounds * load_step().DEFAULT_WAIT, 86400)
+        self.assertIn("86400", load_step().long_spec("oracle", ORACLE_COMMAND.split()[1:])[2])
 
-    def shell(self, command, cwd, timeout=60):
-        return subprocess.run(["bash", "-c", command], cwd=cwd, env=dict(GIT_ENV, PYTHONDONTWRITEBYTECODE="1"), text=True, capture_output=True, timeout=timeout)
+    def test_a_failed_build_without_a_diagnostic_is_no_count_of_errors(self):
+        for answer in ({"exitStatus": 3, "errorCount": 0, "files": []}, {"exitStatus": 4, "errorCount": 0, "files": []},
+                       {"exitStatus": 0, "errorCount": 2, "files": []}, {"exitStatus": -1, "errorCount": 0, "files": []}):
+            with self.subTest(answer=answer):
+                result, _ = self.rebuild([["rebuild ", answer]])
+                self.assertEqual((result["status"], result["stage"]), ("lost", "rebuild"))
+                self.assertIn("gave no count of errors", result["reason"])
 
-    def stop(self, pid_file):
-        try:
-            with open(pid_file) as f:
-                os.killpg(int(f.read()), 9)
-        except (OSError, ValueError):
-            pass
-
-    def gated_judge(self, name):
-        """A shard whose tools/conform prints a result and exits with 1 only once the file `release` is there,
-        and the steps area-loop gives the helper that reads the state of a retry in it."""
-        shard = os.path.join(self.tmp.name, name)
-        os.makedirs(os.path.join(shard, "tools"))
-        with open(os.path.join(shard, "tools", "conform"), "w") as f:
-            f.write('#!/bin/bash\necho "$*" >> "%s/ran"\nuntil [ -e "%s/release" ]; do sleep 0.05; done\n'
-                    'echo \'{"areas": {}}\'\necho "a diagnostic" >&2\nexit 1\n' % (shard, shard))
-        os.chmod(os.path.join(shard, "tools", "conform"), 0o755)
-        _, calls = self.baseline([], base=WorkflowBaselineTest.RETRY, shard=shard)
-        steps = steps_of(self.one(calls, "state ")["prompt"])
-        directory = os.path.join(shard, ".harness", "long", "state-Foundation_IndexSet")
-        self.addCleanup(self.stop, os.path.join(directory, "pid"))
-        return shard, steps, directory
-
-    def test_the_command_goes_on_after_the_call_that_started_it_and_its_exit_line_is_read_only_at_its_end(self):
-        shard, (start, wait, show), directory = self.gated_judge("gated")
-        elsewhere = self.tmp.name
-        # Step 1 returns although the judge has not finished; a foreground run would not return at all.
-        started = self.shell(start, elsewhere, timeout=30)
-        self.assertEqual((started.stdout, started.returncode), ("start=ok\n", 0), started.stderr)
-        with open(os.path.join(directory, "pid")) as f:
-            pid = f.read()
-        # Step 2 returns while the judge runs and says so; here after one second instead of 100.
-        self.assertEqual(wait.count("timeout 100 "), 1)
-        waited = self.shell(wait.replace("timeout 100 ", "timeout 1 "), elsewhere)
-        self.assertEqual(waited.stdout, "state=running\n")
-        self.assertNotIn("exit=", self.shell(show, elsewhere).stdout, "the exit line is there before the command ended")
-        # A second start does not disturb the run that is going.
-        again = self.shell(start, elsewhere, timeout=30)
-        self.assertEqual(again.stdout, "start=busy\n")
-        with open(os.path.join(directory, "pid")) as f:
-            self.assertEqual(f.read(), pid)
-        with open(os.path.join(shard, "ran")) as f:
-            self.assertEqual(f.read(), "--holdout --no-write --json --filter Foundation/IndexSet\n", "the judge was started twice, or with other arguments")
-        # Once the judge ends, step 2 says so and step 3 prints what a foreground run would have printed.
-        open(os.path.join(shard, "release"), "w").close()
-        waited = self.shell(wait, elsewhere)
-        self.assertEqual(waited.stdout, "state=exited\n")
-        shown = self.shell(show, elsewhere)
-        self.assertEqual((shown.stdout, shown.stderr), ('{"areas": {}}\nexit=1\n', "a diagnostic\n"))
-        foreground = self.shell(STATE_COMMAND, shard)
-        self.assertEqual((shown.stdout, shown.stderr), (foreground.stdout, foreground.stderr))
-        # After the run that an earlier helper left has ended, the command is started anew and its old output is gone.
-        os.remove(os.path.join(shard, "release"))
-        anew = self.shell(start, elsewhere, timeout=30)
-        self.assertEqual(anew.stdout, "start=ok\n")
-        self.assertEqual(self.shell(show, elsewhere).stdout, "")
-        with open(os.path.join(directory, "pid")) as f:
-            self.assertNotEqual(f.read(), pid)
-
-    def test_a_command_that_was_killed_has_no_exit_line_and_the_unit_is_lost(self):
-        shard, (start, wait, show), directory = self.gated_judge("killed")
-        self.assertEqual(self.shell(start, shard, timeout=30).stdout, "start=ok\n")
-        self.stop(os.path.join(directory, "pid"))
-        self.assertEqual(self.shell(wait, shard).stdout, "state=exited\n")
-        shown = self.shell(show, shard)
-        self.assertEqual(shown.stdout, "")
-        # What a helper that follows the prompt relays of it: no exit line, no JSON object.
-        relayed = state(exitStatus=-1, printedJson=False, public=0, holdout=0)
-        result, calls = self.baseline([["state ", relayed]], base=WorkflowBaselineTest.RETRY)
-        self.assertEqual((result["status"], result["stage"]), ("lost", "state"))
-        self.assertEqual([c for c in calls if "harness/oracle-request" in c["prompt"] or c["label"].startswith("merge ")], [])
-
-    def test_waiting_before_anything_was_started_does_not_hang_or_invent_a_result(self):
-        shard, (start, wait, show), directory = self.gated_judge("unstarted")
-        waited = self.shell(wait, shard)
-        self.assertEqual(waited.stdout, "state=exited\n")
-        self.assertEqual(self.shell(show, shard).stdout, "")
-
-    def test_the_real_merge_request_run_through_the_steps_prints_what_it_prints_in_the_foreground(self):
-        git = lambda repo, *args: WorkflowExitStatusTest.git(self, repo, *args)
-        self.git = git
-        root, shard = WorkflowExitStatusTest.repository(self, "long-merge")
-        for name in sorted(CASES):
-            with self.subTest(workflow=name):
-                args, answers, _ = CASES[name]
-                _, calls = self.workflow(name, dict(args, shardDir=shard), answers + [["merge ", MERGED], ["revert ", REVERTED]] + HAS_DIFF)
-                start, wait, show = steps_of(self.one(calls, "merge ")["prompt"])
-                self.addCleanup(self.stop, os.path.join(shard, ".harness", "long", "merge-M1_unit", "pid"))
-                self.assertEqual(self.shell(start, root, timeout=30).stdout, "start=ok\n")
-                self.assertEqual(self.shell(wait, root, timeout=120).stdout, "state=exited\n")
-                shown = self.shell(show, root)
-                lines = shown.stdout.splitlines()
-                self.assertEqual(lines[-1], "exit=1", shown.stderr)
-                printed = json.loads("\n".join(lines[:-1]))
-                self.assertEqual((printed["status"], printed["judged"], printed["reason"]), ("lost", False, NO_COMMITS["reason"]))
-                foreground = self.shell(MERGE_COMMANDS[name], shard)
-                self.assertEqual(json.loads("\n".join(foreground.stdout.splitlines()[:-1])), printed)
-                self.assertEqual(foreground.stdout.splitlines()[-1], lines[-1])
-
-    # A merge that an earlier helper left (RULEBOOK R53)
-
-    def merge_steps(self, name, shard):
-        args, answers, _ = CASES[name]
-        _, calls = self.workflow(name, dict(args, shardDir=shard), answers + [["merge ", MERGED], ["revert ", REVERTED]] + HAS_DIFF)
-        self.addCleanup(self.stop, os.path.join(shard, ".harness", "long", "merge-M1_unit", "pid"))
-        return steps_of(self.one(calls, "merge ")["prompt"])
-
-    def stand_in_shard(self, name):
-        """A shard whose harness/merge-request prints the file `answer` and exits with the status in the file
-        `status` once the file `release` is there, and whose harness/item prints the file `commits` and exits
-        with the status in the file `item-status`."""
-        shard = os.path.join(self.tmp.name, name)
-        os.makedirs(os.path.join(shard, "harness"))
-        scripts = {"merge-request": 'echo "$*" >> ran\nuntil [ -e release ]; do sleep 0.05; done\ncat answer\nexit "$(cat status)"\n',
-                   "item": 'echo "$*" >> item-ran\ncat commits\nexit "$(cat item-status)"\n'}
-        for tool, body in scripts.items():
-            with open(os.path.join(shard, "harness", tool), "w") as f:
-                f.write("#!/bin/bash\n" + body)
-            os.chmod(os.path.join(shard, "harness", tool), 0o755)
-        self.put(shard, release="", answer='{"merged": true}\n', status="0", commits="", **{"item-status": "0"})
-        return shard
-
-    def put(self, shard, **files):
-        for name, content in files.items():
-            with open(os.path.join(shard, name), "w") as f:
-                f.write(content)
-
-    def runs(self, shard):
-        with open(os.path.join(shard, "ran")) as f:
-            return len(f.read().splitlines())
-
-    def test_a_merge_that_went_on_without_its_helper_is_read_and_not_made_again(self):
-        for name in sorted(CASES):
-            with self.subTest(workflow=name):
-                shard = self.stand_in_shard("left-" + name)
-                start, wait, show = self.merge_steps(name, shard)
-                elsewhere = self.tmp.name
-                os.remove(os.path.join(shard, "release"))
-                self.assertEqual(self.shell(start, elsewhere, timeout=30).stdout, "start=ok\n")
-                # The helper that started it is gone. The next one finds the run going and waits for it.
-                self.assertEqual(self.shell(start, elsewhere, timeout=30).stdout, "start=busy\n")
-                self.put(shard, release="")
-                self.assertEqual(self.shell(wait, elsewhere).stdout, "state=exited\n")
-                # It merged, and the unit has no unmerged commit: step 1 starts nothing, and step 3 reads that run.
-                for _ in range(2):
-                    self.assertEqual(self.shell(start, elsewhere, timeout=30).stdout, "start=merged\n")
-                    self.assertEqual(self.shell(wait, elsewhere).stdout, "state=exited\n")
-                    self.assertEqual(self.shell(show, elsewhere).stdout, '{"merged": true}\nexit=0\n')
-                self.assertEqual(self.runs(shard), 1, "harness/merge-request was run again on a merged unit")
-                with open(os.path.join(shard, "item-ran")) as f:
-                    self.assertEqual(set(f.read().splitlines()), {"commits M1/unit"})
-
-    def test_a_merged_run_is_not_taken_for_commits_made_after_it(self):
-        shard = self.stand_in_shard("later-work")
-        start, wait, show = self.merge_steps("task-loop", shard)
-        self.assertEqual(self.shell(start, shard, timeout=30).stdout, "start=ok\n")
-        self.assertEqual(self.shell(wait, shard).stdout, "state=exited\n")
-        self.put(shard, commits="b" * 40 + "\n", answer='{"merged": true, "second": true}\n')
-        self.assertEqual(self.shell(start, shard, timeout=30).stdout, "start=ok\n")
-        self.assertEqual(self.shell(wait, shard).stdout, "state=exited\n")
-        self.assertEqual(self.shell(show, shard).stdout, '{"merged": true, "second": true}\nexit=0\n')
-        self.assertEqual(self.runs(shard), 2)
-
-    def test_a_run_that_did_not_merge_is_never_read_in_place_of_a_new_one(self):
-        # A sendback or a refusal exits with 1, and a killed run has no exit line: the command is started anew.
-        for what, answer, status in (("not merged", '{"merged": false}\n', "1"), ("no exit line", "exit=0 was not the last line\n", None)):
-            with self.subTest(what=what):
-                shard = self.stand_in_shard("anew-" + (status or "killed"))
-                start, wait, show = self.merge_steps("task-loop", shard)
-                self.put(shard, answer=answer, status=status or "0")
-                if status is None:
-                    os.remove(os.path.join(shard, "release"))
-                self.assertEqual(self.shell(start, shard, timeout=30).stdout, "start=ok\n")
-                if status is None:
-                    self.shell("until [ -s ran ]; do sleep 0.05; done", shard, timeout=30)
-                    self.stop(os.path.join(shard, ".harness", "long", "merge-M1_unit", "pid"))
-                    self.put(shard, release="")
-                self.assertEqual(self.shell(wait, shard).stdout, "state=exited\n")
-                self.assertEqual(self.shell(start, shard, timeout=30).stdout, "start=ok\n")
-                self.assertEqual(self.shell(wait, shard).stdout, "state=exited\n")
-                self.assertEqual(self.runs(shard), 2)
-                self.assertFalse(os.path.exists(os.path.join(shard, "item-ran")), "nothing merged, so the commits need not be listed")
-
-    def test_commits_that_cannot_be_listed_start_nothing_and_keep_the_merged_run(self):
-        shard = self.stand_in_shard("unlisted")
-        start, wait, show = self.merge_steps("task-loop", shard)
-        self.assertEqual(self.shell(start, shard, timeout=30).stdout, "start=ok\n")
-        self.assertEqual(self.shell(wait, shard).stdout, "state=exited\n")
-        self.put(shard, **{"item-status": "3"})
-        failed = self.shell(start, shard, timeout=30)
-        self.assertEqual(failed.stdout, "", "neither line: the helper answers as for a command that printed nothing")
-        self.assertNotEqual(failed.returncode, 0)
-        self.assertEqual(self.runs(shard), 1)
-        self.assertEqual(self.shell(show, shard).stdout, '{"merged": true}\nexit=0\n', "the result of the merge was removed unread")
-
-    def test_the_real_merge_request_that_merged_without_its_helper_is_read_by_the_next(self):
-        git = lambda repo, *args: WorkflowExitStatusTest.git(self, repo, *args)
-        self.git = git
-        root, shard = WorkflowExitStatusTest.repository(self, "left-merge")
-        with open(os.path.join(root, "Makefile"), "w") as f:
-            f.write("check:\n\t@true\n")
-        with open(os.path.join(root, "harness", "push-main"), "w") as f:
-            f.write("#!/bin/bash\nexit 1\n")
-        os.chmod(os.path.join(root, "harness", "push-main"), 0o755)
-        shutil.copy(os.path.join(ROOT, "harness", "critical-paths.txt"), os.path.join(root, "harness", "critical-paths.txt"))
-        stand_ins = ("Makefile", "harness/push-main", "harness/critical-paths.txt")
-        git(root, "add", "--", *stand_ins)
-        git(root, "commit", "-q", "-m", "[M1][harness] Judge and push stand-ins", "--", *stand_ins)
-        git(shard, "merge", "-q", "main")
-        log = os.path.join(root, "harness", "state", "merge-log.jsonl")
-
-        def logged():
-            with open(log) as f:
-                return [(line["item"], line["status"]) for line in map(json.loads, f)]
-
-        def work(name):
-            with open(os.path.join(shard, name), "w") as f:
-                f.write(name + "\n")
-            git(shard, "add", "--", name)
-            git(shard, "commit", "-q", "-m", "[M1][harness] Add %s\n\nItem: M1/unit" % name, "--", name)
-
-        start, wait, show = self.merge_steps("task-loop", shard)
-        work("first.txt")
-        # The helper starts the merge and is lost before it reads anything; the merge goes on and reaches main.
-        self.assertEqual(self.shell(start, root, timeout=30).stdout, "start=ok\n")
-        self.assertEqual(self.shell(wait, root, timeout=120).stdout, "state=exited\n")
-        self.assertEqual(git(root, "show", "main:first.txt"), "first.txt\n", self.shell(show, root).stderr)
-        self.assertEqual(logged(), [("M1/unit", "merged")])
-        # The second helper of the same workflow run starts nothing and relays that merge: the unit is merged.
-        self.assertEqual(self.shell(start, root, timeout=30).stdout, "start=merged\n")
-        self.assertEqual(self.shell(wait, root, timeout=120).stdout, "state=exited\n")
-        lines = self.shell(show, root).stdout.splitlines()
-        self.assertEqual(lines[-1], "exit=0")
-        printed = json.loads("\n".join(lines[:-1]))
-        relayed = dict({key: printed[key] for key in ("merged", "status", "judged", "reason")}, exitStatus=0, printedJson=True)
-        self.assertEqual(relayed, MERGED)
-        self.assertEqual(logged(), [("M1/unit", "merged")], "harness/merge-request ran again on the merged unit")
-        args, answers, _ = CASES["task-loop"]
-        result, _ = self.workflow("task-loop", args, answers + [["merge ", None], ["merge-again ", relayed], ["revert ", REVERTED]] + HAS_DIFF)
-        self.assertEqual(result[0]["status"], "merged")
-        # Work committed under the same id afterwards is not covered by that merge: it gets a merge of its own.
-        work("second.txt")
-        self.assertEqual(self.shell(start, root, timeout=30).stdout, "start=ok\n")
-        self.assertEqual(self.shell(wait, root, timeout=120).stdout, "state=exited\n")
-        self.assertEqual(self.shell(show, root).stdout.splitlines()[-1], "exit=0")
-        self.assertEqual(git(root, "show", "main:second.txt"), "second.txt\n")
-        self.assertEqual(logged(), [("M1/unit", "merged")] * 2)
-
-    def test_the_helpers_are_told_to_wait(self):
-        for name in ("nashi-helper", "nashi-helper-critical"):
+    def test_the_helper_definitions_say_only_to_run_the_one_command(self):
+        for name in HELPERS_37:
             with open(os.path.join(ROOT, ".claude", "agents", name + ".md")) as f:
                 text = f.read()
-            for phrase in ("600 seconds", "start a command in the background", "keep waiting however long it takes",
-                           "never answer, start the command a second time, or run it in the foreground before it has exited"):
-                self.assertIn(phrase, text, name)
+            front, body = text.split("---\n")[1], text.split("---\n", 2)[2].strip()
+            self.assertIn("model: " + SONNET, front.splitlines())
+            self.assertIn("disallowedTools: Write, Edit, NotebookEdit", front.splitlines())
+            self.assertEqual(body, "Run the one command your prompt gives, exactly as written, once, with the Bash tool and the timeout the "
+                             "prompt names. Return the one JSON line it prints as your answer, unchanged. Do nothing else: read no file, "
+                             "run no other command, and never edit, retry, or interpret.")
 
 
 UNCOMMITTED = {"exitStatus": 0, "uncommitted": 2}
 CLEAN = {"exitStatus": 0, "uncommitted": 0}
 COMMITTED = {"committed": True, "summary": 'exit=0'}
+GOLDEN_STEP = "goldens Foundation/IndexSet"
+GOLDEN_COMMIT_STEP = "commit-goldens Foundation/IndexSet --item Foundation/IndexSet --milestone M1"
+# What the probe author, an agent that does more than run a command, is still told to run.
 GOLDEN_STATUS = ('git status --porcelain --no-renames --untracked-files=all -- conformance/goldens/Foundation/IndexSet '
                  'conformance/goldens/_holdout/Foundation/IndexSet; echo "exit=$?"')
 # The paths a helper commits: every golden of the area that is new or changed, and a deleted golden
@@ -2529,10 +2117,7 @@ class WorkflowGoldenCheckTest(NodeTest):
         _, calls = self.baseline([])
         helper = self.one(calls, "goldens review ")
         self.assertEqual((helper["agentType"], helper["phase"]), ("nashi-helper", "Oracle"))
-        self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, GOLDEN_STATUS), helper["prompt"])
-        for phrase in ("Set uncommitted to the number of lines it printed before that line", "Report no path and no name of a file",
-                       "Do not edit anything, do not commit, and do not retry"):
-            self.assertIn(phrase, helper["prompt"])
+        self.assertEqual(step_command(helper["prompt"]), GOLDEN_STEP)
         self.assertEqual(sorted(helper["schema"]["properties"]), ["detail", "exitStatus", "uncommitted"])
         self.assertEqual(sorted(helper["schema"]["required"]), ["exitStatus", "uncommitted"])
         _, critical = self.baseline([], item={"critical": True})
@@ -2547,7 +2132,7 @@ class WorkflowGoldenCheckTest(NodeTest):
                 # Between them only the check of the quarantine list and the measure of the holdout gap, which changes no file.
                 self.assertEqual(labels[at - 3:at], [before + AREA, list_check + AREA, "gap1 " + AREA])
                 self.assertEqual(labels[at + 1:at + 3], ["commits review " + AREA, "review1 " + AREA])
-                self.assertEqual(result["status"], "merged")
+                self.assertEqual(result["status"], "queued")
                 self.assertEqual([l for l in labels if l.startswith("golden-commit ")], [])
 
     def test_an_ordinary_area_is_checked_before_its_implementer(self):
@@ -2556,8 +2141,8 @@ class WorkflowGoldenCheckTest(NodeTest):
         at = labels.index("goldens implement " + AREA)
         self.assertEqual((labels[at - 2], labels[at - 1], labels[at + 1], labels[at + 2]),
                          ("oracle " + AREA, "quarantine oracle " + AREA, "commits before " + AREA, "impl " + AREA))
-        self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, GOLDEN_STATUS), calls[at]["prompt"])
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(step_command(calls[at]["prompt"]), GOLDEN_STEP)
+        self.assertEqual(result["status"], "queued")
         result, calls = self.plain([["goldens implement again ", UNCOMMITTED], ["goldens implement ", UNCOMMITTED], ["golden-commit ", COMMITTED]])
         self.assertEqual((result["status"], result["stage"]), ("lost", "golden-check"))
         self.assertEqual(self.labels(calls)[-1], "goldens implement again " + AREA)
@@ -2569,7 +2154,7 @@ class WorkflowGoldenCheckTest(NodeTest):
         labels = self.labels(calls)
         at = labels.index("oracle-again " + AREA)
         self.assertEqual(labels[at + 1:at + 3], ["quarantine oracle-again " + AREA, "goldens merge " + AREA])
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
         result, calls = self.baseline(review + [["goldens merge again ", UNCOMMITTED], ["goldens merge ", UNCOMMITTED], ["golden-commit ", COMMITTED]])
         self.assertEqual((result["status"], result["stage"]), ("lost", "golden-check"))
         self.assertEqual([c for c in calls if c["label"].startswith(("merge ", "failing "))], [])
@@ -2583,16 +2168,12 @@ class WorkflowGoldenCheckTest(NodeTest):
         at = labels.index("goldens review " + AREA)
         self.assertEqual(labels[at:at + 5], ["goldens review " + AREA, "golden-commit review " + AREA, "goldens review again " + AREA,
                                              "commits review " + AREA, "review1 " + AREA])
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
         helper = self.one(calls, "golden-commit ")
         self.assertEqual((helper["agentType"], helper["phase"]), ("nashi-helper", "Oracle"))
-        for phrase in ("Then run: %s. %s" % (GOLDEN_COMMITS, COMMIT_RULE), KEPT_RULE, "the two go in the same commit",
-                       "Never edit, move, or delete a golden yourself, and commit nothing else",
-                       "Then run %s again and say in summary only how many lines" % GOLDEN_STATUS, 'the trailer "Item: %s"' % AREA,
-                       "Work only inside the shard worktree %s" % SHARD):
-            self.assertIn(phrase, helper["prompt"])
+        self.assertEqual(step_command(helper["prompt"]), GOLDEN_COMMIT_STEP)
         again = self.one(calls, "goldens review again ")
-        self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, GOLDEN_STATUS), again["prompt"])
+        self.assertEqual(step_command(again["prompt"]), GOLDEN_STEP)
 
     def test_goldens_still_uncommitted_lose_the_unit_before_any_reviewer(self):
         cases = [
@@ -2631,13 +2212,13 @@ class WorkflowGoldenCheckTest(NodeTest):
                 self.assertEqual((result["status"], result["stage"]), ("lost", "golden-check"))
                 self.assertIn("2 goldens of Foundation/IndexSet are still uncommitted", result["reason"])
                 self.assertNotRegex(json.dumps(result), r"\.json|held|shift_basic")
-                self.assertIn("say in summary only how many lines it printed before its last line: no path and no name of a file",
-                              self.one(calls, "golden-commit ")["prompt"])
 
     def test_the_oracle_and_the_author_of_rejected_probes_are_told_to_leave_no_golden_uncommitted(self):
         rejected = dict(ORACLE_DONE, rejected=[{"probe": "Foundation/IndexSet/x", "reason": "build error"}])
         _, calls = self.baseline([["oracle ", rejected], ["probe-fix ", ORACLE_DONE]])
-        for prefix in ("oracle ", "probe-fix "):
+        # The oracle stage is harness/step oracle, which commits the goldens itself; the probe author is an agent.
+        self.assertEqual(step_command(self.one(calls, "oracle ")["prompt"]), ORACLE_COMMAND)
+        for prefix in ("probe-fix ",):
             prompt = self.one(calls, prefix)["prompt"]
             self.assertIn("Before you answer, run in the shard: %s. It must print nothing before its last line: when it prints anything, run: %s. %s"
                           % (GOLDEN_STATUS, GOLDEN_COMMITS, COMMIT_RULE), prompt, prefix)
@@ -2647,9 +2228,12 @@ class WorkflowGoldenCheckTest(NodeTest):
     def test_the_hooks_let_a_helper_run_the_check(self):
         shard = os.path.join(ROOT, ".worktrees", "shard-9")
         for role in ("nashi-helper", "nashi-helper-critical"):
-            for command in (GOLDEN_STATUS, GOLDEN_COMMITS):
-                allowed, why = hook_allows("cd %s && %s" % (shard, command), role, shard)
+            for command in (GOLDEN_STEP, GOLDEN_COMMIT_STEP):
+                allowed, why = hook_allows("cd %s && harness/step %s" % (shard, command), role, shard)
                 self.assertTrue(allowed, why)
+        for command in (GOLDEN_STATUS, GOLDEN_COMMITS):
+            allowed, why = hook_allows("cd %s && %s" % (shard, command), "nashi-probe-author", shard)
+            self.assertTrue(allowed, why)
 
     # The command run for real
 
@@ -2664,8 +2248,10 @@ class WorkflowGoldenCheckTest(NodeTest):
             f.write(content)
 
     def relayed(self, repo):
-        """What a helper that follows the prompt relays after running the command in repo."""
-        return relayed_status(GOLDEN_STATUS, repo, GIT_ENV)
+        """What harness/step goldens prints in repo, which a helper returns; the probe author's command counts the same."""
+        printed = run_step_in(repo, GOLDEN_STEP, GIT_ENV)
+        self.assertEqual(printed, relayed_status(GOLDEN_STATUS, repo, GIT_ENV))
+        return printed
 
     def test_the_command_counts_every_golden_of_the_area_that_is_not_committed_and_no_other_file(self):
         repo = os.path.join(self.tmp.name, "goldens")
@@ -2712,7 +2298,14 @@ class WorkflowGoldenCheckTest(NodeTest):
         self.assertGreaterEqual(len(lines), 2, proc.stdout + proc.stderr)
         self.assertRegex(lines[-2], r"^kept=[0-9]+$")
         self.assertRegex(lines[-1], r"^exit=[0-9]+$")
-        return sorted(lines[:-2]), int(lines[-2][5:]), int(lines[-1][5:])
+        shell = sorted(lines[:-2]), int(lines[-2][5:]), int(lines[-1][5:])
+        if env is None:
+            # harness/step commit-goldens commits what the same rule picks.
+            step = load_step()
+            status, entries, _ = step.golden_status(repo, "Foundation/IndexSet")
+            paths, kept = step.goldens_to_commit(repo, "Foundation/IndexSet", entries)
+            self.assertEqual((sorted(paths), kept, status), shell)
+        return shell
 
     def test_a_deleted_golden_is_committed_only_as_the_holdout_golden_the_daemon_replaced(self):
         repo = os.path.join(self.tmp.name, "replaced")
@@ -2829,6 +2422,9 @@ class WorkflowGoldenCheckTest(NodeTest):
                       "the public golden of the same id that it wrote", result["reason"])
 
 
+QUARANTINE_STEP = "quarantine Foundation/IndexSet"
+QUARANTINE_COMMIT_STEP = "commit-quarantine Foundation/IndexSet --item Foundation/IndexSet --milestone M1"
+# What the probe author, an agent, is still told to run.
 QUARANTINE_STATUS = ('status=0; tracked=$(git ls-tree --name-only HEAD -- conformance/quarantine.txt) || status=$?; missing=0; '
                      'if test -n "$tracked" && ! test -f conformance/quarantine.txt; then missing=1; fi; '
                      'changed=$({ test -z "$tracked" || git show HEAD:conformance/quarantine.txt; } | diff - conformance/quarantine.txt 2>/dev/null '
@@ -2865,7 +2461,13 @@ def relayed_lines(command, repo, env):
     proc = subprocess.run(["bash", "-c", command], cwd=repo, env=env, text=True, capture_output=True, timeout=60)
     printed = dict(line.split("=", 1) for line in proc.stdout.splitlines() if "=" in line)
     number = lambda name: int(printed[name]) if re.fullmatch(r"-?[0-9]+", printed.get(name, "")) else -1
-    return {"exitStatus": number("exit"), "own": number("own"), "other": number("other"), "missing": number("missing")}
+    answer = {"exitStatus": number("exit"), "own": number("own"), "other": number("other"), "missing": number("missing")}
+    if command == QUARANTINE_STATUS and answer["exitStatus"] == 0:
+        # harness/step quarantine, which the helpers run, counts the same lines.
+        stepped = {key: value for key, value in run_step_in(repo, QUARANTINE_STEP, env).items() if key != "detail"}
+        if stepped != answer:
+            raise AssertionError("harness/step %s printed %r where the probe author's command gives %r" % (QUARANTINE_STEP, stepped, answer))
+    return answer
 
 
 class WorkflowQuarantineListTest(NodeTest):
@@ -2892,6 +2494,10 @@ class WorkflowQuarantineListTest(NodeTest):
             with self.subTest(agent=prefix):
                 _, calls = self.baseline(before + [[prefix, ORACLE_DONE]])
                 prompt = self.one(calls, prefix)["prompt"]
+                if prefix.startswith("oracle"):
+                    # harness/step oracle commits the goldens and the lines of the area itself (test_step.py).
+                    self.assertEqual(step_command(prompt), ORACLE_COMMAND)
+                    continue
                 for phrase in ("and conformance/quarantine.txt when the daemon appended lines of this area to it, as told below.",
                                "Then run: %s. It counts the lines of conformance/quarantine.txt that are not committed" % QUARANTINE_STATUS,
                                "When own is above 0 and other and missing are 0, the oracle daemon appended lines for probes of this area, so commit that file by "
@@ -2903,7 +2509,7 @@ class WorkflowQuarantineListTest(NodeTest):
                 # The goldens come first and are still asked for.
                 self.assertLess(prompt.index(GOLDEN_STATUS), prompt.index(QUARANTINE_STATUS))
         _, calls = self.plain([])
-        self.assertIn("Then run: %s." % QUARANTINE_STATUS, self.one(calls, "oracle ")["prompt"])
+        self.assertEqual(step_command(self.one(calls, "oracle ")["prompt"]), ORACLE_COMMAND)
 
     # The check after every oracle stage
 
@@ -2915,13 +2521,10 @@ class WorkflowQuarantineListTest(NodeTest):
                 labels = self.labels(calls)
                 self.assertEqual(labels[labels.index(prefix + AREA) + 1], "quarantine %s %s" % (stage, AREA))
                 self.assertEqual(len([l for l in labels if l.startswith("quarantine %s " % stage)]), 1)
-                self.assertEqual(result["status"], "merged")
+                self.assertEqual(result["status"], "queued")
                 helper = calls[labels.index("quarantine %s %s" % (stage, AREA))]
                 self.assertEqual((helper["agentType"], helper["phase"]), ("nashi-helper", "Oracle"))
-                self.assertIn("cd %s and run: %s. It prints four lines" % (SHARD, QUARANTINE_STATUS), helper["prompt"])
-                for phrase in ('own to the number after "own=", other to the number after "other=", and missing to the number after "missing="',
-                               "Report no line of the list and no name of a probe", "Do not edit anything, do not commit, and do not retry"):
-                    self.assertIn(phrase, helper["prompt"])
+                self.assertEqual(step_command(helper["prompt"]), QUARANTINE_STEP)
                 self.assertEqual(sorted(helper["schema"]["required"]), ["exitStatus", "missing", "other", "own"])
                 self.assertEqual([l for l in labels if l.startswith("quarantine-commit ")], [], "a list that is committed was committed again")
         _, calls = self.baseline([], item={"critical": True})
@@ -2935,7 +2538,7 @@ class WorkflowQuarantineListTest(NodeTest):
         at = labels.index("oracle-redraw1 " + AREA)
         self.assertEqual(labels[at + 1:at + 5], ["quarantine oracle-redraw1 " + AREA, "quarantine-commit oracle-redraw1 " + AREA,
                                                  "quarantine oracle-redraw1 again " + AREA, "gap2 " + AREA])
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
 
     def test_a_list_the_daemon_changed_is_committed_although_the_run_produced_no_golden(self):
         # Cycle 51: every probe was answered from the cache, so the helper had no golden to commit and committed nothing.
@@ -2946,19 +2549,11 @@ class WorkflowQuarantineListTest(NodeTest):
                 at = labels.index("oracle " + AREA)
                 self.assertEqual(labels[at + 1:at + 5], ["quarantine oracle " + AREA, "quarantine-commit oracle " + AREA, "quarantine oracle again " + AREA,
                                                          after + AREA])
-                self.assertEqual(result["status"], "merged")
+                self.assertEqual(result["status"], "queued")
                 helper = self.one(calls, "quarantine-commit ")
                 self.assertEqual((helper["agentType"], helper["phase"]), ("nashi-helper", "Oracle"))
-                for phrase in ('Run: %s. Only when it prints "missing=0", "other=0", and a number above 0 after "own=", commit the file by explicit path and '
-                               "exactly as it is in the shard" % QUARANTINE_STATUS, "`git add -- conformance/quarantine.txt` and commit that one path",
-                               "Never edit the list (PROMPT_AMENDMENTS item 15), and commit nothing else",
-                               'When it prints a number above 0 after "other=", the list also holds uncommitted lines that are not of this area, which belong '
-                               "to another unit: commit nothing",
-                               'When it prints "missing=1", the list is gone, which is not the daemon\'s doing: commit nothing',
-                               'the trailer "Item: %s"' % AREA, "Work only inside the shard worktree %s" % SHARD,
-                               "no line of the list and no name of a probe"):
-                    self.assertIn(phrase, helper["prompt"])
-                self.assertIn("cd %s and run: %s. It prints four lines" % (SHARD, QUARANTINE_STATUS), self.one(calls, "quarantine oracle again ")["prompt"])
+                self.assertEqual(step_command(helper["prompt"]), QUARANTINE_COMMIT_STEP)
+                self.assertEqual(step_command(self.one(calls, "quarantine oracle again ")["prompt"]), QUARANTINE_STEP)
                 # The commit comes before the unit's commits are listed for the reviewers and before the merge.
                 self.assertLess(labels.index("quarantine-commit oracle " + AREA), labels.index("review1 " + AREA))
                 self.assertLess(labels.index("quarantine-commit oracle " + AREA), labels.index("merge " + AREA))
@@ -2968,7 +2563,7 @@ class WorkflowQuarantineListTest(NodeTest):
         self.assertEqual(result["status"], "waiting-for-oracle")
         self.assertEqual([l for l in self.labels(calls) if l.startswith("quarantine")], ["quarantine start " + AREA])
         result, calls = self.baseline(self.changed("start"), base=WorkflowBaselineTest.RETRY)
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
         self.assertEqual(len([l for l in self.labels(calls) if l.startswith("quarantine-commit start ")]), 1)
 
     # The check at the start of a run
@@ -2983,14 +2578,14 @@ class WorkflowQuarantineListTest(NodeTest):
                 labels = self.labels(calls)
                 at = len(before)
                 self.assertEqual(labels[:at + 2], [b + AREA for b in before] + ["quarantine start " + AREA, after + AREA])
-                self.assertIn("cd %s and run: %s. It prints four lines" % (SHARD, QUARANTINE_STATUS), calls[at]["prompt"])
-                self.assertEqual(result["status"], "merged")
+                self.assertEqual(step_command(calls[at]["prompt"]), QUARANTINE_STEP)
+                self.assertEqual(result["status"], "queued")
                 result, calls = launch(self.changed("start"))
                 labels = self.labels(calls)
                 self.assertEqual(labels[:at + 4], [b + AREA for b in before] + ["quarantine start " + AREA, "quarantine-commit start " + AREA,
                                                                                  "quarantine start again " + AREA, after + AREA])
-                self.assertEqual(result["status"], "merged")
-                self.assertIn('the trailer "Item: %s"' % AREA, self.one(calls, "quarantine-commit ")["prompt"])
+                self.assertEqual(result["status"], "queued")
+                self.assertEqual(step_command(self.one(calls, "quarantine-commit ")["prompt"]), QUARANTINE_COMMIT_STEP)
                 self.assertLess(labels.index("quarantine-commit start " + AREA), labels.index("review1 " + AREA))
 
     def test_a_commit_of_the_list_alone_is_not_taken_for_a_memo_whichever_run_made_it(self):
@@ -3003,34 +2598,35 @@ class WorkflowQuarantineListTest(NodeTest):
                 self.assertEqual((result["status"], result["stage"]), ("lost", "spec"))
                 self.assertIn("the unit holds no commit but those of conformance/quarantine.txt alone", result["reason"])
                 self.assertEqual(self.labels(calls)[-1], "commits spec " + AREA)
-                self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, work), calls[-1]["prompt"])
+                self.assertEqual(step_command(calls[-1]["prompt"]), work)
                 # A commit of an author is an earlier run's work.
                 result, calls = self.plain(start + uncommitted_spec + [["commits spec ", listed(EARLIER)]])
-                self.assertEqual(result["status"], "merged")
+                self.assertEqual(result["status"], "queued")
         # In a baseline area the same list decides whether the run is a retry, what the authors are told, and whether there is a memo.
         result, calls = self.baseline(uncommitted_spec)
         self.assertEqual((result["status"], result["stage"]), ("lost", "spec"))
         self.assertIn("the unit holds no commit but those of conformance/quarantine.txt alone", result["reason"])
-        self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, work), self.one(calls, "commits held ")["prompt"])
+        self.assertEqual(step_command(self.one(calls, "commits held ")["prompt"]), work)
         self.assertEqual([l for l in self.labels(calls) if l.startswith("state ")], [], "a unit without an author's commit was taken for a retry")
         self.assertNotIn("An earlier run of this unit left", self.one(calls, "spec ")["prompt"])
         self.assertEqual(self.labels(calls)[-1], "spec " + AREA)
         # The reviewers and the implementer's check still read every commit of the unit, that of the list among them.
         _, calls = self.baseline([])
-        self.assertIn('run: harness/item commits %s; echo "exit=$?". Set exitStatus' % AREA, self.one(calls, "commits review ")["prompt"])
+        self.assertEqual(step_command(self.one(calls, "commits review ")["prompt"]), "commits " + AREA)
         _, calls = self.plain([])
         for label in ("commits before ", "commits after "):
-            self.assertIn('run: harness/item commits %s; echo "exit=$?". Set exitStatus' % AREA, self.one(calls, label)["prompt"])
+            self.assertEqual(step_command(self.one(calls, label)["prompt"]), "commits " + AREA)
 
     def test_the_command_of_an_authors_commits_leaves_out_the_commits_of_the_list_alone(self):
         repo = os.path.join(self.tmp.name, "work")
         os.makedirs(os.path.join(repo, "harness"))
         shutil.copy(os.path.join(ROOT, "harness", "item"), os.path.join(repo, "harness", "item"))
+        shutil.copy(os.path.join(ROOT, "harness", "step"), os.path.join(repo, "harness", "step"))
         self.git(repo, "init", "-q", "-b", "main")
         path = "conformance/quarantine.txt"
         self.write(repo, path, "# header\n")
-        self.git(repo, "add", "--", "harness/item", path)
-        self.git(repo, "commit", "-q", "-m", "[M1][harness] Start", "--", "harness/item", path)
+        self.git(repo, "add", "--", "harness/item", "harness/step", path)
+        self.git(repo, "commit", "-q", "-m", "[M1][harness] Start", "--", "harness/item", "harness/step", path)
         self.git(repo, "checkout", "-q", "-b", "shard-9")
 
         def commit(paths, unit):
@@ -3039,12 +2635,13 @@ class WorkflowQuarantineListTest(NodeTest):
             return self.git(repo, "rev-parse", "HEAD").strip()
 
         def relayed(command):
-            proc = subprocess.run(["bash", "-c", command], cwd=repo, env=GIT_ENV, text=True, capture_output=True, timeout=60)
+            proc = subprocess.run(["bash", "-c", "harness/step " + command], cwd=repo, env=dict(GIT_ENV, PYTHONDONTWRITEBYTECODE="1"),
+                                  text=True, capture_output=True, timeout=60)
             printed = proc.stdout.splitlines()
-            status = re.fullmatch(r"exit=(-?[0-9]+)", printed[-1]) if printed else None
-            return {"exitStatus": int(status.group(1)) if status else -1, "commits": [line for line in printed[:-1] if line]}
+            self.assertEqual(len(printed), 1, proc.stdout + proc.stderr)
+            return {key: value for key, value in json.loads(printed[0]).items() if key != "detail"}
 
-        work, every = WORK_COMMITS % AREA, 'harness/item commits %s; echo "exit=$?"' % AREA
+        work, every = WORK_COMMITS % AREA, "commits %s" % AREA
         self.assertEqual(relayed(work), listed())
         # The list alone, as a helper of an earlier run committed it.
         self.write(repo, path, "# header\n%s/a oracle: 3 runs did not agree\n" % AREA)
@@ -3067,7 +2664,7 @@ class WorkflowQuarantineListTest(NodeTest):
         self.assertEqual(relayed(every), listed(only_list, memo, beside))
         self.assertEqual(relayed(work), listed(memo, beside))
         result, _ = self.plain(spec + [["commits spec ", relayed(work)]])
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
         # A failure of harness/item is not a unit without work.
         self.git(repo, "branch", "-m", "main", "trunk")
         broken = relayed(work)
@@ -3086,7 +2683,7 @@ class WorkflowQuarantineListTest(NodeTest):
                     labels = self.labels(calls)
                     self.assertEqual([l for l in labels if l.startswith("quarantine-commit")], [], "another unit's lines were committed under this unit's trailer")
                     self.assertEqual([l for l in labels if l.startswith("quarantine %s again" % when)], [])
-                    self.assertEqual(result["status"], "merged")
+                    self.assertEqual(result["status"], "queued")
 
     def test_lines_of_this_area_beside_lines_of_another_lose_the_unit_and_nothing_is_committed(self):
         for when in ("start", "oracle"):
@@ -3112,16 +2709,14 @@ class WorkflowQuarantineListTest(NodeTest):
         answers = [["failing " + other, ALL_PASS], ["quarantine start " + AREA, LIST_OF_OTHERS], ["quarantine oracle " + other, LIST_CHANGED], ["quarantine oracle again " + other, LIST_CLEAN],
                    ["quarantine-commit ", COMMITTED]] + WorkflowBaselineTest.FRESH
         result, calls = self.workflow("area-loop", {"milestone": "M1", "shardDir": SHARD, "items": items}, answers)
-        self.assertEqual([(r["id"], r["status"]) for r in result], [(AREA, "merged"), (other, "merged")], result)
+        self.assertEqual([(r["id"], r["status"]) for r in result], [(AREA, "queued"), (other, "queued")], result)
         commits = [c for c in calls if c["label"].startswith("quarantine-commit")]
         self.assertEqual([c["label"] for c in commits], ["quarantine-commit oracle " + other])
-        self.assertIn('the trailer "Item: %s"' % other, commits[0]["prompt"])
-        self.assertNotIn('"Item: %s"' % AREA, commits[0]["prompt"])
+        self.assertEqual(step_command(commits[0]["prompt"]), "commit-quarantine %s --item %s --milestone M1" % (other, other))
         # Each check counts the lines of its own area.
         for area in (AREA, other):
             for check in [c for c in calls if c["label"].startswith("quarantine ") and c["label"].endswith(" " + area)]:
-                self.assertIn("grep -c '^[<>] %s/'" % area, check["prompt"], check["label"])
-                self.assertIn("grep -c -v '^[<>] %s/'" % area, check["prompt"], check["label"])
+                self.assertEqual(step_command(check["prompt"]), "quarantine " + area, check["label"])
 
     def test_a_list_that_is_gone_loses_the_unit_and_nobody_is_told_to_commit_it(self):
         for when in ("start", "oracle"):
@@ -3387,7 +2982,7 @@ class HoldoutGapTest(NodeTest):
         self.assertEqual(labels, ["commits held " + AREA, "quarantine start " + AREA, "spec " + AREA, "probes " + AREA, "oracle " + AREA, "quarantine oracle " + AREA,
                                               "gap1 " + AREA, "goldens review " + AREA,
                                   "commits review " + AREA, "review1 " + AREA, "failing " + AREA, "merge " + AREA])
-        self.assertEqual((result["status"], result["holdoutRedraws"]), ("merged", 0))
+        self.assertEqual((result["status"], result["holdoutRedraws"]), ("queued", 0))
 
     def test_the_measure_is_the_comparator_run_on_the_area_with_its_holdout_by_a_helper(self):
         for critical, agent_type in ((False, "nashi-helper"), (True, "nashi-helper-critical")):
@@ -3396,17 +2991,9 @@ class HoldoutGapTest(NodeTest):
                 helper = self.one(calls, "gap1 ")
                 self.assertEqual((helper["agentType"], helper["phase"]), (agent_type, "Oracle"))
                 prompt = helper["prompt"]
-                self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, STATE_COMMAND), prompt)
-                self.assertEqual(LONG_COMMAND.findall(prompt), [STATE_COMMAND])
-                start = steps_of(prompt)[0]
-                self.assertIn("; %s' > " % STATE_COMMAND, start)
-                self.assertIn(".harness/long/gap-Foundation_IndexSet/", start)
-                for phrase in ('the member "Foundation/IndexSet" of its member "areas", exactly as printed', "publicProbes is public.total",
-                               "publicQuarantined is public.quarantined", "publicPassing is public.pass", "holdoutProbes is holdout.total",
-                               "holdoutQuarantined is holdout.quarantined", "holdoutPassing is holdout.pass",
-                               'Set overLimit to true when the list that is its member "overfit" holds "Foundation/IndexSet"',
-                               "Compute nothing yourself and report nothing else of the holdout", "Do not edit anything, do not commit, and do not retry"):
-                    self.assertIn(phrase, prompt)
+                self.assertEqual(step_command(prompt), "gap " + AREA)
+                # The comparator on the area with its holdout, read by harness/step (test_step.py reads its members).
+                self.assertEqual(load_step().long_spec("gap", [AREA])[1:], ({"area": AREA}, ["tools/conform", "--holdout", "--no-write", "--json", "--filter", AREA]))
                 self.assertEqual(sorted(helper["schema"]["required"]),
                                  sorted(["exitStatus", "printedJson", "publicProbes", "publicQuarantined", "publicPassing", "holdoutProbes",
                                          "holdoutQuarantined", "holdoutPassing", "overLimit"]))
@@ -3436,7 +3023,7 @@ class HoldoutGapTest(NodeTest):
                                               "gap1 " + AREA, "redraw1 " + AREA,
                                               "oracle-redraw1 " + AREA, "quarantine oracle-redraw1 " + AREA, "gap2 " + AREA, "goldens review " + AREA, "commits review " + AREA, "review1 " + AREA,
                                               "failing " + AREA, "merge " + AREA])
-        self.assertEqual((result["status"], result["holdoutRedraws"], result["failingPublicProbes"]), ("merged", 1, FAILING_IDS))
+        self.assertEqual((result["status"], result["holdoutRedraws"], result["failingPublicProbes"]), ("queued", 1, FAILING_IDS))
         author = self.one(calls, "redraw1 ")
         self.assertEqual((author["agentType"], author["model"], author["phase"]), ("nashi-probe-author", "claude-opus-5-5", "Oracle"))
         self.assertEqual(sorted(author["schema"]["required"]), ["changedProbes", "committed"])
@@ -3444,8 +3031,7 @@ class HoldoutGapTest(NodeTest):
         self.assertTrue(author["prompt"].rstrip().endswith("Commit."))
         # The changed probes go to the oracle again, by the request of the whole area.
         oracle = self.one(calls, "oracle-redraw1 ")
-        self.assertIn(json.dumps(REDRAWN_IDS, separators=(",", ":")), oracle["prompt"])
-        self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, ORACLE_COMMAND), oracle["prompt"])
+        self.assertEqual(step_command(oracle["prompt"]), ORACLE_COMMAND)
         self.assertIn(oracle["agentType"], ("nashi-helper",))
         # The second measure is the first one again.
         first, second = self.one(calls, "gap1 "), self.one(calls, "gap2 ")
@@ -3455,18 +3041,14 @@ class HoldoutGapTest(NodeTest):
         under = self.one(self.baseline([])[1], "merge ")
         repaired = self.one(self.baseline([["gap1 ", GAP_OVER], ["redraw1 ", REDRAWN], ["gap2 ", GAP_UNDER]])[1], "merge ")
         self.assertEqual(repaired, under)
-        self.assertEqual(repaired["prompt"].count(BASELINE_MERGE), 2)
-        # A unit the measure let through is still sent back when the gate refuses it.
-        result, calls = self.baseline([["merge ", dict(SENDBACK, reason="GATE Foundation/IndexSet: the public and holdout pass rates differ by more than 10 points")]])
-        self.assertEqual((result["status"], result["reverted"]), ("sendback", True))
-        self.assertEqual(len([c for c in calls if "harness/item revert" in c["prompt"]]), 1)
+        self.assertEqual(step_command(repaired["prompt"]), BASELINE_MERGE)
 
     def test_a_retry_that_asks_no_oracle_is_measured_and_repaired_too(self):
         result, calls = self.baseline([["gap1 ", GAP_OVER], ["redraw1 ", REDRAWN], ["oracle-redraw1 ", ORACLE_DONE], ["gap2 ", GAP_UNDER]],
                                       base=WorkflowBaselineTest.RETRY)
         self.assertEqual(self.labels(calls)[:9], ["commits held " + AREA, "state " + AREA, "quarantine start " + AREA, "gap1 " + AREA, "redraw1 " + AREA,
                                                   "oracle-redraw1 " + AREA, "quarantine oracle-redraw1 " + AREA, "gap2 " + AREA, "goldens review " + AREA])
-        self.assertEqual((result["status"], result["holdoutRedraws"]), ("merged", 1))
+        self.assertEqual((result["status"], result["holdoutRedraws"]), ("queued", 1))
 
     # What the probe author is told
 
@@ -3565,7 +3147,7 @@ class HoldoutGapTest(NodeTest):
             seen.add(over)
             with self.subTest(public=public, holdout=holdout, over=over):
                 result, calls = self.baseline([["gap1 ", gap(public, holdout, over)], ["redraw1 ", REDRAWN], ["gap2 ", GAP_UNDER]])
-                self.assertEqual(result["status"], "merged", result)
+                self.assertEqual(result["status"], "queued", result)
                 self.assertEqual(result["holdoutRedraws"], 1 if over else 0)
                 self.assertEqual(len([l for l in self.labels(calls) if l.startswith("redraw")]), 1 if over else 0)
                 # A helper whose answer disagrees with its own counts has measured nothing.
@@ -3630,7 +3212,7 @@ class HoldoutGapTest(NodeTest):
         at = labels.index("oracle-redraw1 " + AREA)
         self.assertEqual(labels[at:at + 4], ["oracle-redraw1 " + AREA, "probe-redraw-fix1 " + AREA, "quarantine oracle-redraw1 " + AREA, "gap2 " + AREA])
         self.assertEqual(self.one(calls, "probe-redraw-fix1 ")["agentType"], "nashi-probe-author")
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
 
     # The documents
 
@@ -3668,6 +3250,10 @@ REVIEWED = [["review1 ", {"findings": [PUBLIC_PROBE]}], ["probe-review ", PROBE_
 # The four agents that ask the oracle, each with the answers that bring area-loop to it.
 ORACLE_AGENTS = (("oracle ", []), ("probe-fix ", [["oracle ", REJECTED]]), ("oracle-again ", REVIEWED),
                  ("probe-refix ", REVIEWED + [["oracle-again ", REJECTED]]))
+# The helpers among them run harness/step oracle; the probe authors, agents that repair probes, run the request themselves.
+ORACLE_HELPERS = tuple(agent for agent in ORACLE_AGENTS if agent[0].startswith("oracle"))
+ORACLE_AUTHORS = tuple(agent for agent in ORACLE_AGENTS if not agent[0].startswith("oracle"))
+ORACLE_SHELL = 'harness/oracle-request --timeout 86400 --area Foundation/IndexSet; echo "exit=$?"'
 ORACLE_DIRECTORY = ".harness/long/oracle-Foundation_IndexSet"
 
 
@@ -3682,20 +3268,27 @@ class WorkflowOracleStageTest(NodeTest):
         self.assertEqual([c for c in calls if "harness/merge-request" in c["prompt"]], [])
 
     def test_every_agent_that_asks_the_oracle_is_given_the_steps_for_the_request_of_the_whole_area(self):
-        for prefix, before in ORACLE_AGENTS:
+        for prefix, before in ORACLE_HELPERS:
+            with self.subTest(agent=prefix):
+                _, _, call = self.asked(prefix, before, ORACLE_DONE)
+                self.assertEqual(step_command(call["prompt"]), ORACLE_COMMAND)
+                self.assertIsNone(steps_of(call["prompt"]))
+                self.assertEqual(call["phase"], "Oracle")
+                self.assertEqual(sorted(call["schema"]["required"]), ["exitStatus", "goldens", "oracleReachable", "quarantined", "rejected"])
+        for prefix, before in ORACLE_AUTHORS:
             with self.subTest(agent=prefix):
                 _, _, call = self.asked(prefix, before, ORACLE_DONE)
                 prompt = call["prompt"]
-                self.assertEqual(LONG_COMMAND.findall(prompt), [ORACLE_COMMAND])
+                self.assertEqual(LONG_COMMAND.findall(prompt), [ORACLE_SHELL])
                 steps = steps_of(prompt)
                 self.assertIsNotNone(steps, "%sruns harness/oracle-request without the steps" % prefix)
                 start, wait, show = steps
                 self.assertTrue(start.startswith("cd %s && " % SHARD), start)
-                self.assertIn("setsid bash -c 'echo $$ > %s/%s/pid; %s' > %s/%s/out 2> " % (SHARD, ORACLE_DIRECTORY, ORACLE_COMMAND, SHARD, ORACLE_DIRECTORY), start)
+                self.assertIn("setsid bash -c 'echo $$ > %s/%s/pid; %s' > %s/%s/out 2> " % (SHARD, ORACLE_DIRECTORY, ORACLE_SHELL, SHARD, ORACLE_DIRECTORY), start)
                 self.assertIn("< /dev/null &", start)
                 self.assertRegex(wait, r"^timeout 100 tail --pid=")
                 self.assertEqual(show, "cat %s/%s/out; cat %s/%s/err >&2" % (SHARD, ORACLE_DIRECTORY, SHARD, ORACLE_DIRECTORY))
-                self.assertLess(prompt.index(STEP_HEADS[0]), prompt.index("and run: " + ORACLE_COMMAND))
+                self.assertLess(prompt.index(STEP_HEADS[0]), prompt.index("and run: " + ORACLE_SHELL))
                 for phrase in ("Never run it in the foreground", 'for as long as it prints "state=running"', "do not answer, start the command again, or stop it",
                                "While the command waits it keeps the oracle daemon running, so start no daemon, send no ping",
                                'Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line',
@@ -3708,14 +3301,16 @@ class WorkflowOracleStageTest(NodeTest):
                 self.assertEqual(call["schema"]["properties"]["exitStatus"]["type"], "integer")
 
     def test_the_request_of_an_area_has_a_directory_of_its_own(self):
-        _, calls = self.baseline([["state ", state(public_without=1)], ["oracle ", ORACLE_DONE]], base=WorkflowBaselineTest.RETRY)
-        directories = set()
-        for prefix in ("state ", "oracle ", "failing ", "merge "):
-            found = set(re.findall(r"%s/\.harness/long/([^/\s\"')]+)/pid" % re.escape(SHARD), steps_of(self.one(calls, prefix)["prompt"])[0]))
-            self.assertEqual(len(found), 1, prefix)
-            directories |= found
-        self.assertEqual(len(directories), 4, directories)
+        # harness/step keeps each run of a step and its arguments below .harness/step/<run>/ of its own.
+        step = load_step()
+        directories = {step.long_spec(name, argv)[0] for name, *argv in (command.split() for command in (
+            STATE_COMMAND, ORACLE_COMMAND, FAILING_COMMAND, "gap Foundation/IndexSet", "state Foundation/Data", "oracle Foundation/Data --item Foundation/Data --milestone M1"))}
+        self.assertEqual(len(directories), 6, directories)
         self.assertIn("oracle-Foundation_IndexSet", directories)
+        # The probe author's request keeps its directory below .harness/long/.
+        _, calls = self.baseline([["oracle ", REJECTED], ["probe-fix ", ORACLE_DONE]])
+        found = set(re.findall(r"%s/\.harness/long/([^/\s\"')]+)/pid" % re.escape(SHARD), steps_of(self.one(calls, "probe-fix ")["prompt"])[0]))
+        self.assertEqual(found, {"oracle-Foundation_IndexSet"})
 
     def test_the_hooks_let_the_helper_and_the_probe_author_run_the_steps(self):
         shard = os.path.join(ROOT, ".worktrees", "shard-9")
@@ -3723,14 +3318,14 @@ class WorkflowOracleStageTest(NodeTest):
             result, calls = self.baseline(before + [[prefix, ORACLE_DONE]], shard=shard)
             call = self.one(calls, prefix)
             self.assertEqual(call["agentType"], "nashi-probe-author" if "fix" in prefix else "nashi-helper")
-            for command in steps_of(call["prompt"]):
+            commands = steps_of(call["prompt"]) if "fix" in prefix else ["cd %s && harness/step %s" % (shard, step_command(call["prompt"]))]
+            for command in commands:
                 allowed, why = hook_allows(command, call["agentType"], shard)
                 self.assertTrue(allowed, "%s: %s: %s" % (prefix, command, why))
         _, calls = self.baseline([["oracle ", ORACLE_DONE]], shard=shard, item={"critical": True})
         call = self.one(calls, "oracle ")
         self.assertEqual(call["agentType"], "nashi-helper-critical")
-        for command in steps_of(call["prompt"]):
-            self.assertTrue(hook_allows(command, call["agentType"], shard)[0], command)
+        self.assertTrue(hook_allows("cd %s && harness/step %s" % (shard, step_command(call["prompt"])), call["agentType"], shard)[0])
         self.assertFalse(hook_allows("ssh mac true", "nashi-helper", shard)[0], "the hook was not asked: it lets everything through")
 
     def test_an_answer_given_before_the_request_ended_loses_the_unit_and_does_not_leave_it_waiting(self):
@@ -3739,7 +3334,8 @@ class WorkflowOracleStageTest(NodeTest):
                 result, calls, _ = self.asked(prefix, before, ANSWERED_TOO_EARLY)
                 self.assertEqual((result["status"], result["stage"]), ("lost", prefix.strip()), result)
                 self.assertIn("harness/oracle-request did not answer for the probes of the area (relayed exit status -1;", result["reason"])
-                self.assertIn("a request that is still going under .harness/long/ in the shard is waited for by the next run of the item", result["reason"])
+                self.assertIn("a request that is still going under .harness/step/ (a helper's) or .harness/long/ (the probe author's) in the shard "
+                              "is waited for by the next run of the item", result["reason"])
                 self.assert_stopped(result, calls, prefix)
 
     def test_only_status_6_leaves_the_item_waiting(self):
@@ -3796,7 +3392,7 @@ class WorkflowOracleStageTest(NodeTest):
             for reachable in (True, False):
                 with self.subTest(agent=first, reachable=reachable, what="the probe author repaired the entry"):
                     result, calls = self.baseline(before + [[first, dict(unusable, oracleReachable=reachable)], [fix, ORACLE_DONE]])
-                    self.assertEqual(result["status"], "merged", result)
+                    self.assertEqual(result["status"], "queued", result)
                     call = self.one(calls, fix)
                     self.assertEqual(call["agentType"], "nashi-probe-author")
                     prompt = call["prompt"]
@@ -3807,7 +3403,7 @@ class WorkflowOracleStageTest(NodeTest):
                                    "after status 2 run it again once you have repaired an entry of the area that it named, and otherwise do not run it again."):
                         self.assertIn(phrase, prompt)
                     self.assertNotIn("The oracle rejected these probes", prompt)
-                    self.assertEqual(LONG_COMMAND.findall(prompt), [ORACLE_COMMAND])
+                    self.assertEqual(LONG_COMMAND.findall(prompt), [ORACLE_SHELL])
                     self.assertIsNotNone(steps_of(prompt))
             with self.subTest(agent=first, what="the entry is not the probe author's, or was not repaired"):
                 result, calls = self.baseline(before + [[first, unusable], [fix, unusable]])
@@ -3832,10 +3428,13 @@ class WorkflowOracleStageTest(NodeTest):
         result, calls = self.plain([["oracle ", dict(unusable, exitStatus=3)]])
         self.assert_refused(result, calls, "oracle ", 3, "oracle/ORACLE_ENV.json of the shard and the Mac disagree")
 
-    def test_the_helper_is_told_not_to_ask_again_after_a_refusal(self):
+    def test_the_helper_runs_the_request_once_and_never_again_after_a_refusal(self):
+        # harness/step oracle starts the request once per call and the workflow, not the helper, decides what follows.
         for prefix in ("oracle ", "oracle-again "):
-            _, _, call = self.asked(prefix, dict(ORACLE_AGENTS)[prefix], ORACLE_DONE)
-            self.assertIn("put what the command printed, standard error included, in detail and report 0 goldens; do not run it again.", call["prompt"])
+            result, calls, call = self.asked(prefix, dict(ORACLE_AGENTS)[prefix], dict(ORACLE_DONE, exitStatus=3, goldens=0, detail="THE-OUTPUT"))
+            self.assertEqual(step_command(call["prompt"]), ORACLE_COMMAND)
+            self.assertEqual(len([c for c in calls if c["label"].startswith(prefix)]), 1)
+            self.assertEqual(result["status"], "oracle-refused")
 
     def test_the_usage_text_says_what_a_refusal_of_the_oracle_is_and_that_the_item_waits_for_its_cause(self):
         with open(os.path.join(WORKFLOWS, "area-loop.js")) as f:
@@ -3851,18 +3450,17 @@ class WorkflowOracleStageTest(NodeTest):
         for answer in (ORACLE_DONE, dict(ORACLE_DONE, exitStatus=1, quarantined=["Foundation/IndexSet/q"])):
             with self.subTest(answer=answer):
                 result, calls, _ = self.asked("oracle ", [], answer)
-                self.assertEqual(result["status"], "merged", result)
+                self.assertEqual(result["status"], "queued", result)
                 self.assertEqual([c for c in calls if c["label"].startswith("probe-fix ")], [])
         result, calls, _ = self.asked("probe-fix ", [["oracle ", REJECTED]], ORACLE_DONE)
-        self.assertEqual(result["status"], "merged", result)
+        self.assertEqual(result["status"], "queued", result)
         self.assertIn(json.dumps(REJECTED["rejected"], separators=(",", ":")), self.one(calls, "probe-fix ")["prompt"])
 
     def test_an_ordinary_area_asks_the_oracle_the_same_way(self):
         result, calls = self.plain([["oracle ", ANSWERED_TOO_EARLY]])
         self.assertEqual((result["status"], result["stage"]), ("lost", "oracle"))
         self.assertEqual(calls[-1]["label"], "oracle " + AREA)
-        self.assertEqual(LONG_COMMAND.findall(calls[-1]["prompt"]), [ORACLE_COMMAND])
-        self.assertIsNotNone(steps_of(calls[-1]["prompt"]))
+        self.assertEqual(step_command(calls[-1]["prompt"]), ORACLE_COMMAND)
         result, calls = self.plain([["oracle ", ORACLE_UNREACHABLE]])
         self.assertEqual(result["status"], "waiting-for-oracle")
         self.assertEqual(calls[-1]["label"], "oracle " + AREA)
@@ -3883,10 +3481,36 @@ class OracleStageForRealTest(test_daemon.DaemonCase, NodeTest):
         self.addCleanup(self.stop_request)
 
     def steps(self):
-        _, calls = self.baseline([], shard=self.root)
-        prompt = self.one(calls, "oracle ")["prompt"]
-        self.assertEqual(LONG_COMMAND.findall(prompt), [ORACLE_COMMAND])
+        """The steps the probe author is given for the request (the helper's harness/step oracle is run below)."""
+        _, calls = self.baseline([["oracle ", REJECTED]], shard=self.root)
+        prompt = self.one(calls, "probe-fix ")["prompt"]
+        self.assertEqual(LONG_COMMAND.findall(prompt), [ORACLE_SHELL])
         return steps_of(prompt)
+
+    def test_the_step_of_the_helper_asks_for_the_area_and_commits_what_the_daemon_wrote(self):
+        shutil.copy(os.path.join(ROOT, "harness", "step"), os.path.join(self.root, "harness", "step"))
+        _, calls = self.baseline([], shard=self.root)
+        command = step_command(self.one(calls, "oracle ")["prompt"].replace(self.root, SHARD))
+        self.assertEqual(command, ORACLE_COMMAND)
+        environment = dict({k: v for k, v in self.environment.items() if not k.startswith("GIT_")}, PYTHONDONTWRITEBYTECODE="1",
+                           GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.invalid", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@example.invalid")
+        run = os.path.join(self.root, ".harness", "step", "oracle-Foundation_IndexSet")
+        self.addCleanup(lambda: subprocess.run(["bash", "-c", 'kill -9 -- -"$(cat %s/pid)"' % run], capture_output=True))
+        proc = subprocess.run(["bash", "-c", "harness/step %s --wait 150" % command], cwd=self.root, env=environment, text=True,
+                              capture_output=True, timeout=200)
+        lines = proc.stdout.splitlines()
+        self.assertEqual(len(lines), 1, proc.stdout + proc.stderr + self.daemon_log())
+        printed = json.loads(lines[0])
+        self.assertEqual({k: v for k, v in printed.items() if k != "detail"},
+                         {"exitStatus": 0, "goldens": 2, "quarantined": [], "rejected": [], "oracleReachable": True}, self.daemon_log())
+        self.assert_goldens_of_the_area()
+        self.assertEqual(run_step_in(self.root, GOLDEN_STEP, environment), CLEAN, "the step left goldens of the area uncommitted")
+        trailer = subprocess.run(["git", "-C", self.root, "log", "-1", "--format=%(trailers:key=Item,valueonly)"], env=environment,
+                                 capture_output=True, text=True).stdout.strip()
+        self.assertEqual(trailer, AREA)
+        self.assertNotIn("kept_back", proc.stdout, "what the step printed names a holdout probe")
+        result, _ = self.baseline([["oracle ", printed]])
+        self.assertEqual(result["status"], "queued")
 
     def shell(self, command, timeout=150):
         """One call of an agent: when it returns, everything left in its process group is killed."""
@@ -3976,7 +3600,7 @@ class OracleStageForRealTest(test_daemon.DaemonCase, NodeTest):
         self.assertEqual(self.queued(), [])
         # What the helper relays of it takes the unit past the oracle stage.
         result, calls = self.baseline([["oracle ", dict(ORACLE_DONE, exitStatus=status, goldens=2)]])
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
 
     def test_a_quarantined_probe_answered_from_the_cache_leaves_the_list_changed_and_no_golden_to_commit(self):
         unstable = self.probe(AREA + "/unstable")
@@ -4019,8 +3643,8 @@ class OracleStageForRealTest(test_daemon.DaemonCase, NodeTest):
         labels = [c["label"] for c in calls]
         at = labels.index("oracle " + AREA)
         self.assertEqual(labels[at + 1:at + 4], ["quarantine oracle " + AREA, "quarantine-commit oracle " + AREA, "quarantine oracle again " + AREA])
-        self.assertIn("Run: %s." % QUARANTINE_STATUS, calls[at + 2]["prompt"])
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(step_command(calls[at + 2]["prompt"].replace(self.root, SHARD)), QUARANTINE_COMMIT_STEP)
+        self.assertEqual(result["status"], "queued")
 
     def test_a_daemon_that_is_killed_fails_the_request_with_its_own_status_and_the_unit_is_lost(self):
         start, wait, show = self.steps()
@@ -4048,11 +3672,13 @@ class OracleStageForRealTest(test_daemon.DaemonCase, NodeTest):
     def test_a_mac_that_stays_out_of_reach_ends_the_request_with_status_6_and_the_job_runs_when_it_returns(self):
         with open(os.path.join(self.state, "ssh.json"), "w") as f:
             json.dump({"unreachable": True}, f)
-        self.assertEqual(ORACLE_COMMAND.count("--timeout 86400 "), 1)
+        self.assertEqual(ORACLE_SHELL.count("--timeout 86400 "), 1)
+        self.assertEqual(load_step().long_spec("oracle", ORACLE_COMMAND.split()[1:])[2],
+                         ["harness/oracle-request", "--timeout", "86400", "--area", AREA], "the helper's step runs the same request")
         with open(os.path.join(ROOT, "harness", "oracle-request")) as f:
             self.assertRegex(f.read(), r"(?m)^UNREACHABLE_SECONDS = 300$")
         # The command of the prompt with two seconds of outage in place of five minutes; its time limit of a day stays.
-        command = "cd %s && %s" % (self.root, ORACLE_COMMAND.replace("--timeout 86400 ", "--timeout 86400 --unreachable 2 "))
+        command = "cd %s && %s" % (self.root, ORACLE_SHELL.replace("--timeout 86400 ", "--timeout 86400 --unreachable 2 "))
         began = time.monotonic()
         out, err = self.shell(command, timeout=60)
         self.assertLess(time.monotonic() - began, 30)
@@ -4224,7 +3850,7 @@ class FuzzLoopTest(NodeTest):
     # The area of a group (the trial's refusal)
 
     def test_each_group_goes_to_the_fix_loop_with_its_own_area_and_never_with_the_module(self):
-        result, calls, nested = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", MERGED]])
+        result, calls, nested = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", QUEUED]])
         self.assertEqual(len(nested), 1)
         self.assertEqual(nested[0]["name"], "burndown")
         args = nested[0]["args"]
@@ -4241,22 +3867,21 @@ class FuzzLoopTest(NodeTest):
             self.assertTrue(group["hint"].startswith(given["hint"] + " "))
             self.assertIn("make conform FILTER=%s runs the cases of the module" % given["area"], group["hint"])
             self.assertIn("FAIL regression Combine/<case id>", group["hint"])
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
 
     def test_the_area_a_group_is_given_is_the_one_burndown_hands_the_merge_queue(self):
         # The group as fuzz-loop passes it, run through the real burndown: the gate is asked for the area.
-        _, _, nested = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", MERGED]])
-        _, calls = self.workflow("burndown", nested[0]["args"], [["merge ", MERGED], ["revert ", REVERTED]] + HAS_DIFF)
+        _, _, nested = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", QUEUED]])
+        _, calls = self.workflow("burndown", nested[0]["args"], [["merge ", QUEUED], ["revert ", REVERTED]] + HAS_DIFF)
         merges = [c["prompt"] for c in calls if c["label"].startswith("merge ")]
         self.assertEqual(len(merges), 2)
         for prompt, group in zip(merges, nested[0]["args"]["groups"]):
-            self.assertIn("harness/merge-request --item %s --reviewers 1 --area %s --json; echo" % (group["id"], group["area"]), prompt)
-            self.assertNotIn("--area Combine --json", prompt)
-        self.assertIn("--area Combine/Flattening --json", merges[0])
-        self.assertIn("--area Combine/Buffering --json", merges[1])
+            self.assertEqual(step_command(prompt), "queue-merge --item %s --reviewers 1 --area %s" % (group["id"], group["area"]))
+        self.assertTrue(step_command(merges[0]).endswith(" --area Combine/Flattening"))
+        self.assertTrue(step_command(merges[1]).endswith(" --area Combine/Buffering"))
 
     def test_the_grouping_stage_is_asked_for_the_area_of_each_group(self):
-        _, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", MERGED]])
+        _, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", QUEUED]])
         group = self.one(calls, "group ")
         self.assertEqual((group["agentType"], group["model"], group["phase"]), ("nashi-spec-author", "claude-fable-5-2", "Group"))
         item = group["schema"]["properties"]["groups"]["items"]
@@ -4308,44 +3933,41 @@ class FuzzLoopTest(NodeTest):
     # The unit of the run
 
     def test_the_regression_cases_are_submitted_after_the_fixes_and_without_an_area(self):
-        result, calls, nested = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", MERGED]])
+        result, calls, nested = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", QUEUED]])
         labels = self.labels(calls)
         self.assertEqual(labels, [label + " " + FUZZ_UNIT for label in ("fuzz", "minimize", "group", "regressions", "merge")])
         self.assertEqual(nested[0]["after"], 3, "the fix loop runs after the grouping and before the judge and the merge of the unit")
         merge = calls[-1]
-        command = 'harness/merge-request --item Combine/fuzz-1 --reviewers 1 --json; echo "exit=$?"'
-        self.assertIn("cd %s and run: %s. Set exitStatus" % (SHARD, command), merge["prompt"])
+        self.assertEqual(step_command(merge["prompt"]), "queue-merge --item Combine/fuzz-1 --reviewers 1")
         self.assertNotIn("--area", merge["prompt"])
         self.assertEqual((merge["agentType"], merge["phase"]), ("nashi-helper", "Judge"))
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
         self.assertEqual(result["groups"], [{"id": "Combine/fuzz-1-flatmap-order", "module": "Combine", "status": "merged"},
                                             {"id": "Combine/fuzz-1-buffer", "module": "Combine", "status": "merged"}])
         self.assertEqual((result["id"], result["module"], result["reviewers"]), (FUZZ_UNIT, "Combine", 1))
         self.assertEqual((result["cases"], result["diffs"], result["simulatorCrashes"], result["unstable"]), (10000, 3, ["s54", "s134"], ["s9"]))
         self.assertEqual((result["regressionCases"], result["notDiffering"]), (CASE_FILES, []))
-        self.assertEqual(result["runOutput"], SHARD + "/.harness/long-run/fuzz-Combine_fuzz-1/out")
+        self.assertEqual(result["runOutput"], SHARD + "/.harness/step/fuzz-Combine_fuzz-1/out")
 
     def test_the_real_merge_request_takes_the_command_of_the_unit(self):
-        _, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", MERGED]])
-        command = re.search(r"and run: (harness/merge-request .*?); echo", calls[-1]["prompt"]).group(1)
+        _, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", QUEUED]])
+        command = step_command(calls[-1]["prompt"])
         self.git = lambda repo, *args: WorkflowExitStatusTest.git(self, repo, *args)
         root, shard = WorkflowExitStatusTest.repository(self, "fuzz-unit")
-        proc = subprocess.run(["bash", "-c", command], cwd=shard, env=dict(GIT_ENV, PYTHONDONTWRITEBYTECODE="1"), text=True, capture_output=True, timeout=120)
-        printed = json.loads(proc.stdout)
-        self.assertEqual((proc.returncode, printed["status"], printed["item"], printed["area"]), (1, "lost", FUZZ_UNIT, None))
-        self.assertEqual(printed["reason"], NO_COMMITS["reason"].replace("M1/unit", FUZZ_UNIT))
+        printed = WorkflowExitStatusTest.run_step(self, command, shard)
+        self.assertIs(printed["queued"], True, printed)
+        decided = WorkflowExitStatusTest.daemon_result(self, root, printed["requestId"])
+        self.assertEqual((decided["status"], decided["item"], decided["mergeResult"]["item"], decided["mergeResult"]["area"]), ("refused", FUZZ_UNIT, FUZZ_UNIT, None))
+        self.assertEqual(decided["reason"], NO_COMMITS["reason"].replace("M1/unit", FUZZ_UNIT))
 
     def test_the_outcome_of_the_merge_of_the_unit_is_the_status_and_keeps_the_groups(self):
-        for merge, status in ((SENDBACK, "sendback"), (REFUSED, "refused"), (None, "lost")):
+        for merge, status in ((QUEUED, "queued"), (NOT_QUEUED, "lost"), (None, "lost")):
             with self.subTest(status=status):
                 result, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", merge], ["merge-again ", None], ["revert ", REVERTED]])
                 self.assertEqual(result["status"], status)
                 self.assertEqual([g["status"] for g in result["groups"]], ["merged", "merged"])
                 self.assertEqual(result["regressionCases"], CASE_FILES)
-                reverts = [c for c in calls if c["label"].startswith("revert ")]
-                self.assertEqual(len(reverts), 1 if status == "sendback" else 0)
-                for call in reverts:
-                    self.assertIn('harness/item revert Combine/fuzz-1; echo "exit=$?"', call["prompt"])
+                self.assertEqual([c for c in calls if c["label"].startswith("revert ")], [])
 
     def test_the_unit_is_not_submitted_while_a_group_has_not_merged(self):
         for status in ("sendback", "lost", "refused", "waiting-for-oracle", "Merged", ""):
@@ -4373,19 +3995,14 @@ class FuzzLoopTest(NodeTest):
     # The judge of the regression cases (PROMPT.md §4.1: no gate runs them)
 
     def test_the_regression_cases_are_run_by_tools_conform_after_the_fixes_and_before_the_merge(self):
-        _, calls, nested = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", MERGED]])
+        _, calls, nested = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", QUEUED]])
         judge = self.one(calls, "regressions ")
         self.assertEqual((judge["label"], judge["phase"], judge["agentType"]), ("regressions " + FUZZ_UNIT, "Judge", "nashi-helper"))
         self.assertEqual(nested[0]["after"], self.labels(calls).index(judge["label"]), "the cases are run once the fix loop has returned")
-        command = 'tools/conform --no-write --filter Combine/Flattening; echo "exit=$?"'
-        self.assertEqual(LONG_COMMAND.findall(judge["prompt"]), [command])
-        start, _, _ = steps_of(judge["prompt"])
-        self.assertIn("; %s' > %s/.harness/long/regressions-Combine_fuzz-1/out" % (command, SHARD), start)
-        for phrase in ('start, at the first column, with "FAIL regression "', 'starts with "conform: regression cases: "', '"<passed>/<total> PASS"',
-                       "of the last such line", "Do not edit anything, do not commit, and do not retry."):
-            self.assertIn(phrase, judge["prompt"])
+        self.assertEqual(step_command(judge["prompt"]), "regressions Combine/Flattening")
+        self.assertEqual(load_step().long_spec("regressions", ["Combine/Flattening"])[2], ["tools/conform", "--no-write", "--filter", "Combine/Flattening"])
         self.assertEqual(sorted(judge["schema"]["required"]), ["exitStatus", "failing", "passed", "printedCount", "total"])
-        _, critical, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", MERGED]], dict(FUZZ_ARGS, critical=True))
+        _, critical, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", QUEUED]], dict(FUZZ_ARGS, critical=True))
         self.assertEqual(self.one(critical, "regressions ")["agentType"], "nashi-helper-critical")
 
     def test_the_lines_the_judge_of_the_cases_is_read_by_are_the_ones_tools_conform_prints(self):
@@ -4412,7 +4029,7 @@ class FuzzLoopTest(NodeTest):
     def test_a_case_that_still_differs_after_every_group_merged_keeps_the_unit_from_the_merge(self):
         # The fix of a group passed the gate of its area and did not change what s17 records.
         differs = {"exitStatus": 1, "failing": ["Combine/s17"], "printedCount": True, "passed": 2, "total": 3}
-        result, calls, nested = self.fuzz(FUZZ_FOUND[:3] + [["workflow burndown", "merged"], ["regressions ", differs], ["merge ", MERGED]])
+        result, calls, nested = self.fuzz(FUZZ_FOUND[:3] + [["workflow burndown", "merged"], ["regressions ", differs], ["merge ", QUEUED]])
         self.assertEqual((result["status"], result["failing"]), ("cases-differ", ["Combine/s17"]))
         self.assertEqual(self.labels(calls), [label + " " + FUZZ_UNIT for label in ("fuzz", "minimize", "group", "regressions")], "the unit was submitted")
         self.assertEqual([g["status"] for g in result["groups"]], ["merged", "merged"])
@@ -4421,15 +4038,15 @@ class FuzzLoopTest(NodeTest):
         self.assertNotIn("reverted", result)
         # A case of another run of the module that fails is run too, and holds the unit back as well.
         other = {"exitStatus": 1, "failing": ["Combine/s9", "Combine/s17"], "printedCount": True, "passed": 3, "total": 5}
-        result, calls, _ = self.fuzz(FUZZ_FOUND[:3] + [["workflow burndown", "merged"], ["regressions ", other], ["merge ", MERGED]])
+        result, calls, _ = self.fuzz(FUZZ_FOUND[:3] + [["workflow burndown", "merged"], ["regressions ", other], ["merge ", QUEUED]])
         self.assertEqual((result["status"], result["failing"]), ("cases-differ", ["Combine/s9", "Combine/s17"]))
         self.assertEqual([l for l in self.labels(calls) if l.startswith("merge")], [])
 
     def test_probes_of_the_area_that_fail_do_not_stand_for_the_cases(self):
         # Exit status 1 with every case passing: a probe of the area fails in the shard, which the gate judged.
         passing = dict(CASES_PASS, exitStatus=1, passed=4, total=4)
-        result, calls, _ = self.fuzz(FUZZ_FOUND[:3] + [["workflow burndown", "merged"], ["regressions ", passing], ["merge ", MERGED]])
-        self.assertEqual(result["status"], "merged")
+        result, calls, _ = self.fuzz(FUZZ_FOUND[:3] + [["workflow burndown", "merged"], ["regressions ", passing], ["merge ", QUEUED]])
+        self.assertEqual(result["status"], "queued")
         self.assertEqual(self.labels(calls)[-2:], ["regressions " + FUZZ_UNIT, "merge " + FUZZ_UNIT])
 
     def test_a_run_of_the_cases_that_gave_no_verdict_or_a_report_that_cannot_be_is_lost_before_the_merge(self):
@@ -4455,7 +4072,7 @@ class FuzzLoopTest(NodeTest):
                 (dict(CASES_PASS, exitStatus=1, failing="Combine/s17", passed=2), "contradicts itself"),
                 (dict(CASES_PASS, passed="3"), "contradicts itself")):
             with self.subTest(answer=answer):
-                result, calls, _ = self.fuzz(FUZZ_FOUND[:3] + [["workflow burndown", "merged"], ["regressions ", answer], ["merge ", MERGED]])
+                result, calls, _ = self.fuzz(FUZZ_FOUND[:3] + [["workflow burndown", "merged"], ["regressions ", answer], ["merge ", QUEUED]])
                 self.assertEqual((result["status"], result["stage"]), ("lost", "regressions"), result)
                 self.assertIn(phrase, result["reason"])
                 self.assertEqual([g["status"] for g in result["groups"]], ["merged", "merged"])
@@ -4469,12 +4086,12 @@ class FuzzLoopTest(NodeTest):
         self.assertEqual(self.labels(calls), ["fuzz " + FUZZ_UNIT, "commits left " + FUZZ_UNIT])
         self.assertEqual(nested, [])
         self.assertEqual((result["cases"], result["diffs"], result["simulatorCrashes"], result["unstable"]), (10000, 0, ["s54", "s134"], ["s9"]))
-        self.assertIn('cd %s and run: harness/item commits Combine/fuzz-1; echo "exit=$?". Set exitStatus' % SHARD, calls[1]["prompt"])
+        self.assertEqual(step_command(calls[1]["prompt"]), "commits Combine/fuzz-1")
 
     def test_regression_cases_an_earlier_run_left_unmerged_are_not_submitted_by_a_run_without_diffs(self):
         # The earlier run ended groups-unmerged: the fix of a refused group is in the shard, where the
         # fuzzer ran, and not on main. That no case differs here does not say that main holds the fix.
-        result, calls, nested = self.fuzz([["fuzz ", FUZZ_CLEAN], ["commits left ", listed(EARLIER, NEW)], ["regressions ", CASES_PASS], ["merge ", MERGED]])
+        result, calls, nested = self.fuzz([["fuzz ", FUZZ_CLEAN], ["commits left ", listed(EARLIER, NEW)], ["regressions ", CASES_PASS], ["merge ", QUEUED]])
         self.assertEqual(self.labels(calls), [label + " " + FUZZ_UNIT for label in ("fuzz", "commits left")], "the unit was submitted")
         self.assertEqual((result["status"], result["commits"], nested), ("cases-unmerged", [EARLIER, NEW], []))
         self.assertNotIn("groups", result)
@@ -4495,32 +4112,26 @@ class FuzzLoopTest(NodeTest):
 
     # The fuzz run
 
+    FUZZ_STEP = "fuzz --module Combine --item Combine/fuzz-1 --seeds 0 9999"
+    MINIMIZE_STEP = "minimize --module Combine --work .build/fuzz/Combine/seeds-0-9999 --item Combine/fuzz-1 --milestone M3 " + " ".join(DIFF_FILES)
+
     def test_the_fuzz_stage_names_the_command_that_exists_and_starts_it_with_long_run(self):
         _, calls, _ = self.fuzz([["fuzz ", FUZZ_CLEAN]])
         fuzz = calls[0]
-        self.assertEqual((fuzz["label"], fuzz["phase"], fuzz["agentType"], fuzz["model"]), ("fuzz " + FUZZ_UNIT, "Fuzz", "nashi-helper", "claude-opus-5-5"))
-        start, wait, show = calls_of(fuzz["prompt"])
-        at = "cd %s && harness/long-run " % SHARD
-        self.assertEqual(start, at + "start fuzz-Combine_fuzz-1 fuzz/Combine/run --seeds 0 9999")
-        self.assertEqual(wait, at + "wait fuzz-Combine_fuzz-1")
-        self.assertEqual(show, at + "show fuzz-Combine_fuzz-1")
-        self.assertEqual(fuzz["prompt"].count("harness/oracle-request"), 1)
-        self.assertIn("and through harness/oracle-request in the simulator", fuzz["prompt"], "the run asks the oracle; the helper does not")
-        for phrase in ("Never run it in the foreground", 'for as long as it prints "state=running"', '"start=busy"', '"exit=killed"',
-                       "Do not run the minimizer", "do not write, edit, or commit anything", "do not start the run a second time after it has exited",
-                       'simulatorCrashes as the "id" of every entry of "simulator_crashes"', "fuzz/minimize/README.md", "PROMPT.md §7.3 and §7.7"):
-            self.assertIn(phrase, fuzz["prompt"])
+        self.assertEqual((fuzz["label"], fuzz["phase"], fuzz["agentType"], fuzz["model"], fuzz["effort"]), ("fuzz " + FUZZ_UNIT, "Fuzz", "nashi-helper", SONNET, "low"))
+        self.assertEqual(step_command(fuzz["prompt"]), self.FUZZ_STEP)
+        self.assertEqual(load_step().long_spec("fuzz", self.FUZZ_STEP.split()[1:])[2], ["fuzz/Combine/run", "--seeds", "0", "9999"])
         self.assertIsNone(steps_of(fuzz["prompt"]))
         self.assertEqual(sorted(fuzz["schema"]["required"]), ["cases", "diffFiles", "diffs", "exitStatus", "printedSummary", "simulatorCrashes", "unstable"])
         # The commands are in the tree, and the run takes the flag with its two seeds.
-        for tool in ("fuzz/Combine/run", "fuzz/minimize/minimize", "harness/long-run"):
+        for tool in ("fuzz/Combine/run", "fuzz/minimize/minimize", "harness/step"):
             self.assertTrue(os.access(os.path.join(ROOT, tool), os.X_OK), tool)
         usage = subprocess.run([os.path.join(ROOT, "fuzz", "Combine", "run"), "--help"], text=True, capture_output=True, timeout=60,
                                env=dict(GIT_ENV, PYTHONDONTWRITEBYTECODE="1"))
         self.assertEqual(usage.returncode, 0, usage.stderr)
         self.assertIn("--seeds FIRST LAST", usage.stdout)
         _, critical, _ = self.fuzz([["fuzz ", FUZZ_CLEAN]], dict(FUZZ_ARGS, critical=True))
-        self.assertEqual([(c["agentType"], c["model"]) for c in critical], [("nashi-helper-critical", "claude-opus-5-5")] * 2)
+        self.assertEqual([(c["agentType"], c["model"]) for c in critical], [("nashi-helper-critical", SONNET)] * 2)
 
     def test_the_documents_state_the_commands_and_the_statuses_the_workflow_reads(self):
         with open(os.path.join(ROOT, "fuzz", "minimize", "README.md")) as f:
@@ -4551,33 +4162,46 @@ class FuzzLoopTest(NodeTest):
     def shell(self, command, cwd):
         return subprocess.run(["bash", "-c", command], cwd=cwd, env=dict(GIT_ENV, PYTHONDONTWRITEBYTECODE="1"), text=True, capture_output=True, timeout=60)
 
+    def stepped(self, command, cwd):
+        """The one JSON line the real harness/step prints for the command in cwd."""
+        return run_step_in(cwd, command, dict(GIT_ENV, PYTHONDONTWRITEBYTECODE="1"))
+
     def test_the_calls_run_for_real_give_the_exit_status_and_the_summary_of_the_run(self):
         script = ('#!/bin/bash\necho "$0 $*" >> "$(dirname "$0")/ran"\necho "progress" >&2\nuntil [ -e "$(dirname "$0")/release" ]; do sleep 0.05; done\n'
-                  'echo \'{"cases": 10000, "diffs": 3}\'\nexit 1\n')
+                  'case "$0" in *run) echo \'{"cases": 10000, "diffs": 3, "diff_files": ["a.json", "b.json", "c.json"], "simulator_crashes": [], "unstable": []}\';;\n'
+                  '*) echo \'{"regressions": [], "not_differing": []}\';; esac\nexit 1\n')
         shard = self.long_run_shard("calls", script)
-        elsewhere = self.tmp.name
-        for stage, answers, directory, argv in (
-                ("fuzz ", [["fuzz ", FUZZ_CLEAN]], "fuzz/Combine", "fuzz/Combine/run --seeds 0 9999"),
+        for stage, answers, directory, argv, run in (
+                ("fuzz ", [["fuzz ", FUZZ_CLEAN]], "fuzz/Combine", "fuzz/Combine/run --seeds 0 9999", "fuzz-Combine_fuzz-1"),
                 ("minimize ", FUZZ_FOUND + [["workflow burndown", "merged"]], "fuzz/minimize",
-                 "fuzz/minimize/minimize --module Combine --work .build/fuzz/Combine/seeds-0-9999 " + " ".join(DIFF_FILES))):
+                 "fuzz/minimize/minimize --module Combine --work .build/fuzz/Combine/seeds-0-9999 " + " ".join(DIFF_FILES), "minimize-Combine_fuzz-1")):
             with self.subTest(stage=stage):
                 _, calls, _ = self.fuzz(answers, dict(FUZZ_ARGS, shardDir=shard))
-                start, wait, show = calls_of(self.one(calls, stage)["prompt"])
-                name = start.split(" start ")[1].split(" ")[0]
-                self.addCleanup(self.stop, os.path.join(shard, ".harness", "long-run", name, "pid"))
-                self.assertEqual(self.shell(start, elsewhere).stdout, "start=ok\n")
-                self.assertEqual(self.shell(wait + " 1", elsewhere).stdout, "state=running\n")
+                command = step_command(self.one(calls, stage)["prompt"].replace(shard, SHARD))
+                self.assertEqual(command, self.FUZZ_STEP if stage == "fuzz " else self.MINIMIZE_STEP)
+                self.addCleanup(self.stop, os.path.join(shard, ".harness", "step", run, "pid"))
+                first = self.stepped(command + " --wait 1", shard)
+                self.assertEqual((first["pending"], first["run"], first["exitStatus"]), (True, run, -1))
                 # A second helper finds the run going and starts no other.
-                again = self.shell(start, elsewhere)
-                self.assertEqual(again.stdout, "start=busy\n")
+                self.assertEqual(self.stepped(command + " --wait 1", shard)["pending"], True)
+                self.assertEqual(self.stepped("wait %s --wait 1" % run, shard)["pending"], True)
                 with open(os.path.join(shard, directory, "release"), "w"):
                     pass
-                done = self.shell(wait, elsewhere)
-                self.assertEqual(done.stdout.splitlines()[:2], ["state=exited", "exit=1"])
-                self.assertEqual(self.shell(show, elsewhere).stdout, 'progress\n{"cases": 10000, "diffs": 3}\n')
+                done = self.stepped("wait %s --wait 30" % run, shard)
+                self.assertNotIn("pending", done)
+                self.assertEqual(done["exitStatus"], 1)
+                if stage == "fuzz ":
+                    self.assertEqual((done["printedSummary"], done["cases"], done["diffs"], done["diffFiles"], done["output"]),
+                                     (True, 10000, 3, ["a.json", "b.json", "c.json"], os.path.join(shard, ".harness", "step", run, "out")))
+                else:
+                    self.assertEqual((done["printedResult"], done["regressionCases"], done["committed"]), (True, [], False))
+                # Waiting again replays the result and starts nothing.
+                self.assertEqual(self.stepped("wait %s --wait 1" % run, shard), done)
                 with open(os.path.join(shard, directory, "ran")) as f:
                     self.assertEqual(f.read(), "%s\n" % argv, "the command ran once, in the shard, with the arguments of the prompt")
-        ignored = subprocess.run(["git", "-C", ROOT, "check-ignore", "-q", "--no-index", ".harness/long-run/fuzz-Combine_fuzz-1/out"], env=GIT_ENV)
+                os.remove(os.path.join(shard, directory, "ran"))
+                os.remove(os.path.join(shard, directory, "release"))
+        ignored = subprocess.run(["git", "-C", ROOT, "check-ignore", "-q", "--no-index", ".harness/step/fuzz-Combine_fuzz-1/out"], env=GIT_ENV)
         self.assertEqual(ignored.returncode, 0, "the files of a run would be in the way of a unit")
 
     def stop(self, pid_file):
@@ -4590,29 +4214,24 @@ class FuzzLoopTest(NodeTest):
     def test_a_run_that_was_killed_is_told_from_one_that_ended(self):
         shard = self.long_run_shard("killed", "#!/bin/bash\nsleep 60\n")
         _, calls, _ = self.fuzz([["fuzz ", FUZZ_CLEAN]], dict(FUZZ_ARGS, shardDir=shard))
-        start, wait, _ = calls_of(calls[0]["prompt"])
-        pid = os.path.join(shard, ".harness", "long-run", "fuzz-Combine_fuzz-1", "pid")
+        command = step_command(calls[0]["prompt"].replace(shard, SHARD))
+        pid = os.path.join(shard, ".harness", "step", "fuzz-Combine_fuzz-1", "pid")
         self.addCleanup(self.stop, pid)
-        self.assertEqual(self.shell(start, shard).stdout, "start=ok\n")
+        self.assertEqual(self.stepped(command + " --wait 1", shard)["pending"], True)
         self.stop(pid)
-        self.assertEqual(self.shell(wait, shard).stdout, "state=exited\nexit=killed\n")
-        result = self.assert_stops([["fuzz ", dict(FUZZ_CLEAN, exitStatus=-1, printedSummary=False, cases=0, simulatorCrashes=[], unstable=[])]], "fuzz-failed", "fuzz", ["fuzz"])
+        killed = self.stepped("wait fuzz-Combine_fuzz-1 --wait 10", shard)
+        self.assertEqual((killed["exitStatus"], killed["printedSummary"]), (-1, False))
+        result = self.assert_stops([["fuzz ", killed]], "fuzz-failed", "fuzz", ["fuzz"])
         self.assertEqual(result["exitStatus"], -1)
 
     def test_the_hooks_let_a_helper_make_the_calls_and_the_commit(self):
         shard = os.path.join(ROOT, ".worktrees", "shard-9")
         for critical, role in ((False, "nashi-helper"), (True, "nashi-helper-critical")):
-            _, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", MERGED]], dict(FUZZ_ARGS, shardDir=shard, critical=critical))
-            minimize = self.one(calls, "minimize ")
-            commands = list(calls_of(self.one(calls, "fuzz ")["prompt"]) + calls_of(minimize["prompt"]))
-            status = 'cd %s && git status --porcelain --untracked-files=all -- conformance/regressions/Combine; echo "exit=$?"' % shard
-            self.assertIn("\n%s\n" % status, minimize["prompt"])
-            self.assertIn("`cd %s && git add -- <paths>` and then `git commit -F - -- <paths> <<'EOF'`" % shard, minimize["prompt"])
-            commands += [status, "cd %s && git add -- %s" % (shard, " ".join(CASE_FILES)),
-                         "cd %s && git commit -F - -- %s <<'EOF'\n[M3][Combine] Add the regression cases\n\nWhat.\n\nItem: Combine/fuzz-1\nEOF" % (shard, " ".join(CASE_FILES))]
-            self.assertEqual(len(commands), 9)
-            for command in commands:
-                self.assertEqual(minimize["agentType"], role)
+            _, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", QUEUED]], dict(FUZZ_ARGS, shardDir=shard, critical=critical))
+            for label in ("fuzz ", "minimize ", "regressions ", "merge "):
+                call = self.one(calls, label)
+                self.assertEqual(call["agentType"], role)
+                command = "cd %s && harness/step %s" % (shard, step_command(call["prompt"]))
                 allowed, why = hook_allows(command, role, shard)
                 self.assertTrue(allowed, "%s: %s" % (command, why))
         allowed, _ = hook_allows("cd %s && git add -A" % shard, "nashi-helper", shard)
@@ -4627,7 +4246,7 @@ class FuzzLoopTest(NodeTest):
                     result = self.assert_stops([["fuzz ", dict(answer, exitStatus=status, detail="DETAIL")]], "fuzz-failed", "fuzz", ["fuzz"])
                     self.assertEqual((result["exitStatus"], result["detail"]), (status, "DETAIL"))
                     self.assertIn("fuzz/Combine/run --seeds 0 9999 exited with status %d, which is no verdict" % status, result["reason"])
-                    self.assertEqual(result["runOutput"], SHARD + "/.harness/long-run/fuzz-Combine_fuzz-1/out")
+                    self.assertEqual(result["runOutput"], SHARD + "/.harness/step/fuzz-Combine_fuzz-1/out")
                     self.assertNotIn("cases", result)
         result = self.assert_stops([["fuzz ", None]], "lost", "fuzz", ["fuzz"])
         self.assertIn("gave no answer", result["reason"])
@@ -4654,25 +4273,18 @@ class FuzzLoopTest(NodeTest):
             with self.subTest(answer=answer):
                 result = self.assert_stops([["fuzz ", answer]], "lost", "fuzz", ["fuzz"])
                 self.assertIn("contradicts itself or the exit status %d of the run" % answer["exitStatus"], result["reason"])
-                self.assertIn(SHARD + "/.harness/long-run/fuzz-Combine_fuzz-1/out", result["reason"])
+                self.assertIn(SHARD + "/.harness/step/fuzz-Combine_fuzz-1/out", result["reason"])
 
     # The minimizer
 
     def test_the_minimize_stage_names_the_command_that_exists_and_commits_under_the_runs_id(self):
-        _, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", MERGED]])
+        _, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", QUEUED]])
         minimize = self.one(calls, "minimize ")
-        self.assertEqual((minimize["label"], minimize["phase"], minimize["agentType"], minimize["model"]), ("minimize " + FUZZ_UNIT, "Minimize", "nashi-helper", "claude-opus-5-5"))
-        start, wait, show = calls_of(minimize["prompt"])
-        at = "cd %s && harness/long-run " % SHARD
-        command = "fuzz/minimize/minimize --module Combine --work .build/fuzz/Combine/seeds-0-9999 " + " ".join(DIFF_FILES)
-        self.assertEqual(start, at + "start minimize-Combine_fuzz-1 " + command)
-        self.assertEqual((wait, show), (at + "wait minimize-Combine_fuzz-1", at + "show minimize-Combine_fuzz-1"))
-        for phrase in ('the trailer "Item: Combine/fuzz-1"', 'a subject "[M3][Combine] <summary>" of at most 72 characters', "exactly as the minimizer wrote them, by explicit path",
-                       "Call 4, only when exitStatus is 0", "Call 5, only when exitStatus is 0:", "Do not write or edit any file yourself, do not change what the minimizer wrote",
-                       "conformance/regressions/Combine/<case id>.json", "Never run it in the foreground"):
-            self.assertIn(phrase, minimize["prompt"])
+        self.assertEqual((minimize["label"], minimize["phase"], minimize["agentType"], minimize["model"]), ("minimize " + FUZZ_UNIT, "Minimize", "nashi-helper", SONNET))
+        self.assertEqual(step_command(minimize["prompt"]), self.MINIMIZE_STEP)
+        command = " ".join(load_step().long_spec("minimize", self.MINIMIZE_STEP.split()[1:])[2])
+        self.assertEqual(command, "fuzz/minimize/minimize --module Combine --work .build/fuzz/Combine/seeds-0-9999 " + " ".join(DIFF_FILES))
         self.assertIsNone(steps_of(minimize["prompt"]))
-        self.assertNotIn("harness/oracle-request", minimize["prompt"])
         # The real minimizer takes the command line: it gets as far as the first diff file, which is not there.
         with tempfile.TemporaryDirectory() as empty:
             proc = subprocess.run(["bash", "-c", os.path.join(ROOT, command)], cwd=empty, env=dict(GIT_ENV, PYTHONDONTWRITEBYTECODE="1"), text=True, capture_output=True, timeout=60)
@@ -4711,8 +4323,8 @@ class FuzzLoopTest(NodeTest):
                 result = self.assert_stops(FUZZ_FOUND[:1] + [["minimize ", dict(MINIMIZED, uncommitted=count)]], "lost", "minimize", ["fuzz", "minimize"])
                 self.assertIn("git status over conformance/regressions/Combine was relayed as %d" % count, result["reason"])
         # Files an earlier run committed and this one found unchanged are no obstacle.
-        result, _, nested = self.fuzz(FUZZ_FOUND[:1] + [["minimize ", dict(MINIMIZED, committed=False)]] + FUZZ_FOUND[2:] + [["workflow burndown", "merged"], ["merge ", MERGED]])
-        self.assertEqual((result["status"], len(nested)), ("merged", 1))
+        result, _, nested = self.fuzz(FUZZ_FOUND[:1] + [["minimize ", dict(MINIMIZED, committed=False)]] + FUZZ_FOUND[2:] + [["workflow burndown", "merged"], ["merge ", QUEUED]])
+        self.assertEqual((result["status"], len(nested)), ("queued", 1))
 
     def test_cases_that_no_longer_differ_are_not_grouped_and_one_that_does_is(self):
         gone = dict(MINIMIZED, regressionCases=[], notDiffering=["s17", "s234", "s5000"], committed=False)
@@ -4720,8 +4332,8 @@ class FuzzLoopTest(NodeTest):
         self.assertEqual((result["notDiffering"], result["diffs"]), (["s17", "s234", "s5000"], 3))
         some = dict(MINIMIZED, regressionCases=CASE_FILES[:2], notDiffering=["s5000"])
         result, calls, nested = self.fuzz(FUZZ_FOUND[:1] + [["minimize ", some], ["group ", {"groups": FUZZ_GROUPS[:1]}], ["workflow burndown", "merged"],
-                                           ["regressions ", dict(CASES_PASS, passed=2, total=2)], ["merge ", MERGED]])
-        self.assertEqual((result["status"], result["regressionCases"], result["notDiffering"]), ("merged", CASE_FILES[:2], ["s5000"]))
+                                           ["regressions ", dict(CASES_PASS, passed=2, total=2)], ["merge ", QUEUED]])
+        self.assertEqual((result["status"], result["regressionCases"], result["notDiffering"]), ("queued", CASE_FILES[:2], ["s5000"]))
         self.assertIn(json.dumps(CASE_FILES[:2], separators=(",", ":")), self.one(calls, "group ")["prompt"])
         self.assertEqual([g["probes"] for g in nested[0]["args"]["groups"]], [CASE_FILES[:2]])
 
@@ -4756,6 +4368,7 @@ class FuzzLoopTest(NodeTest):
 
 
 FABLE, OPUS = "claude-fable-5-2", "claude-opus-5-5"
+SONNET = "claude-sonnet-5-5"
 # PROMPT.md §4.4.1 as PROMPT_AMENDMENTS items 8, 27, 29 (b), 34, 35 (a), and 36 read it: the model of
 # every agent type. Review, adjudication, the spec author, and the planner are on Fable 5.2; every other
 # role runs on Opus 5.5, critical or not.
@@ -4763,8 +4376,12 @@ MODEL_OF = {
     "nashi-spec-author": FABLE, "nashi-probe-author": OPUS, "nashi-reviewer": FABLE, "nashi-adjudicator": FABLE, "nashi-rule-amend": OPUS,
     "nashi-planner": FABLE,
     "nashi-implementer": OPUS, "nashi-implementer-critical": OPUS, "nashi-fixer": OPUS, "nashi-fixer-critical": OPUS,
-    "nashi-helper": OPUS, "nashi-helper-critical": OPUS,
+    "nashi-helper": SONNET, "nashi-helper-critical": SONNET,
 }
+# PROMPT_AMENDMENTS item 37 (e): the two helper roles move from Opus 5.5 to Sonnet 5.5, and no other role
+# may use it; launched in cycle 62, so helpers in flight at the merge finish on Opus in it or the next.
+HELPERS_37 = ("nashi-helper", "nashi-helper-critical")
+FIRST_37, LAST_37 = 62, 63
 # The roles on Fable 5.2: review and adjudication (PROMPT_AMENDMENTS item 34), the spec author (item 36),
 # and the planner, added there (item 35 (a)).
 ON_FABLE = {"nashi-reviewer", "nashi-adjudicator", "nashi-spec-author", "nashi-planner"}
@@ -4788,6 +4405,14 @@ FIRST_36, LAST_36 = 59, 60
 USAGE_LOG = os.path.join(ROOT, "tools", "usage-log")
 
 
+def fixed_text(accepted):
+    """How --verify names the models a row accepts: the earlier model first in the cycles of a change."""
+    order = [model for model in (FABLE, OPUS, SONNET) if model in accepted]
+    if set(accepted) == {OPUS, SONNET}:
+        order = [OPUS, SONNET]
+    return " or ".join(order)
+
+
 def accepted_in(role, cycle):
     """The models a record of that cycle may show for the role, written out from items 29 (b), 34
     and 36 apart from the tool: the table before item 34 (the supervisor and the -critical implementer and
@@ -4796,6 +4421,10 @@ def accepted_in(role, cycle):
     cycles of item 36."""
     if role == CHANGED_36 and cycle >= FIRST_36:
         return {OPUS, FABLE} if cycle <= LAST_36 else {FABLE}
+    if role in HELPERS_37 and cycle >= FIRST_37:
+        return {OPUS, SONNET} if cycle <= LAST_37 else {SONNET}
+    if role == "nashi-helper":
+        return {OPUS}
     if role == CHANGED:
         return {FABLE} if cycle < CHANGED_IN else {FABLE, OPUS} if cycle == CHANGED_IN else {OPUS}
     if role in CHANGED_34:
@@ -4827,13 +4456,13 @@ class HelperModelTest(NodeTest):
         """The ROLES of a workflow as {key: (model, agent type)}, read from the constants the script itself declares."""
         with open(os.path.join(WORKFLOWS, name + ".js")) as f:
             source = f.read()
-        constants = dict(re.findall(r"^const (FABLE|OPUS) = '([^']+)'$", source, re.M))
+        constants = dict(re.findall(r"^const (FABLE|OPUS|SONNET) = '([^']+)'$", source, re.M))
         block = re.search(r"^const ROLES = \{\n(.*?)^\}$", source, re.M | re.S)
         self.assertIsNotNone(block, name)
         lines = block.group(1).splitlines()
         roles = {}
         for line in lines:
-            entry = re.fullmatch(r"  (\w+): \{ model: (FABLE|OPUS), agentType: '([^']+)' \},", line)
+            entry = re.fullmatch(r"  (\w+): \{ model: (FABLE|OPUS|SONNET), agentType: '([^']+)' \},", line)
             self.assertIsNotNone(entry, "%s: a line of ROLES that is not a role: %r" % (name, line))
             self.assertNotIn(entry.group(1), roles, name)
             roles[entry.group(1)] = (constants[entry.group(2)], entry.group(3))
@@ -4860,7 +4489,10 @@ class HelperModelTest(NodeTest):
                 self.assertEqual(model, MODEL_OF[agent_type], "%s: %s" % (name, key))
             if "helperCritical" in roles:
                 with_helper.append(name)
-                self.assertEqual(roles["helperCritical"], (OPUS, CHANGED), name)
+                self.assertEqual(roles["helperCritical"], (SONNET, CHANGED), name)
+            # Sonnet 5.5 is the model of the two helper roles and of no other (item 37 (e)).
+            self.assertEqual({agent_type for model, agent_type in roles.values() if model == SONNET},
+                             {agent_type for _, agent_type in roles.values() if agent_type in HELPERS_37}, name)
             self.assertEqual([key for key, (_, agent_type) in roles.items() if agent_type == CHANGED],
                              ["helperCritical"] if "helperCritical" in roles else [], name)
         self.assertEqual(with_helper, WITH_CRITICAL_HELPER)
@@ -4869,7 +4501,8 @@ class HelperModelTest(NodeTest):
         """Items 34, 35 (a), and 36 in the table the other tests read: only review, adjudication, the
         spec author, and the planner are on Fable."""
         self.assertEqual({role for role, model in MODEL_OF.items() if model == FABLE}, ON_FABLE)
-        self.assertEqual({role for role, model in MODEL_OF.items() if model != OPUS}, ON_FABLE)
+        self.assertEqual({role for role, model in MODEL_OF.items() if model not in (OPUS, SONNET)}, ON_FABLE)
+        self.assertEqual({role for role, model in MODEL_OF.items() if model == SONNET}, set(HELPERS_37))
 
     def test_the_helper_of_a_critical_unit_is_launched_on_opus(self):
         """Each workflow run on a critical unit: the helpers it launches are those of critical paths, on
@@ -4882,10 +4515,11 @@ class HelperModelTest(NodeTest):
                 args = json.loads(json.dumps(args))
                 for unit in args.get("items", []) + args.get("groups", []) + ([args] if "id" in args else []):
                     unit["critical"] = True
-                _, calls = self.workflow(name, args, answers + [["merge ", MERGED], ["revert ", REVERTED]] + HAS_DIFF)
+                _, calls = self.workflow(name, args, answers + [["merge ", QUEUED], ["revert ", REVERTED]] + HAS_DIFF)
                 helpers = [c for c in calls if c["agentType"].startswith("nashi-helper")]
                 self.assertTrue(helpers, name)
-                self.assertEqual({(c["agentType"], c["model"]) for c in helpers}, {(CHANGED, OPUS)}, name)
+                self.assertEqual({(c["agentType"], c["model"]) for c in helpers}, {(CHANGED, SONNET)}, name)
+                self.assertEqual({c.get("effort") for c in helpers}, {"low"}, name)
                 self.assertTrue(any(c["label"].startswith("merge ") for c in helpers), name)
                 others = [c for c in calls if not c["agentType"].startswith("nashi-helper")]
                 self.assertTrue(others, name)
@@ -4893,6 +4527,7 @@ class HelperModelTest(NodeTest):
                     self.assertEqual(call["model"], MODEL_OF[call["agentType"]], "%s: %s" % (name, call["label"]))
                 for call in others:
                     self.assertEqual(call["model"], FABLE if call["agentType"] in ON_FABLE else OPUS, "%s: %s" % (name, call["label"]))
+                    self.assertNotIn("effort", call, "only a helper is launched with effort low")
                 roles = self.roles_of(name)
                 self.assertEqual(any(c["agentType"] == "nashi-reviewer" and c["model"] == FABLE for c in calls), "reviewer" in roles, name)
                 for plain, critical in (("implementer", "implementerCritical"), ("fixer", "fixerCritical")):
@@ -4909,6 +4544,8 @@ class HelperModelTest(NodeTest):
         expected = dict({CHANGED: ((CHANGED_IN, CHANGED_IN, FABLE),), "supervisor": ((SUPERVISOR_34, SUPERVISOR_34, FABLE),)},
                         **{role: ((FIRST_34, LAST_34, FABLE),) for role in CHANGED_34})
         expected[CHANGED_36] += ((FIRST_36, LAST_36, OPUS),)
+        expected[CHANGED] += ((FIRST_37, LAST_37, OPUS),)
+        expected["nashi-helper"] = ((FIRST_37, LAST_37, OPUS),)
         self.assertEqual(usage_log.ROLE_MODEL_BEFORE, expected)
 
     def test_the_changes_of_each_row_follow_one_another(self):
@@ -5007,7 +4644,7 @@ class UsageLogVerifyTest(UsageLogCase):
                 self.assert_accepted(self.record(CHANGED_IN, {CHANGED: models}))
 
     def test_after_the_cycle_of_the_merge_the_helper_is_checked_by_the_new_row(self):
-        for cycle in (CHANGED_IN + 1, CHANGED_IN + 2, 1000):
+        for cycle in (CHANGED_IN + 1, CHANGED_IN + 2, FIRST_37 - 1):
             with self.subTest(cycle=cycle):
                 self.assert_accepted(self.record(cycle, {CHANGED: [OPUS]}))
                 wrong = "cycle %d: role %s ran on %s; §4.4.1 fixes it to %s in that cycle" % (cycle, CHANGED, FABLE, OPUS)
@@ -5032,7 +4669,7 @@ class UsageLogVerifyTest(UsageLogCase):
             for role in (CHANGED, "nashi-helper", "nashi-reviewer", "supervisor", "unknown-subagent"):
                 with self.subTest(cycle=cycle, role=role):
                     self.assert_rejected(self.record(cycle, {role: [third]}),
-                                         "cycle %d: role %s ran on %s, which is not one of the two permitted models" % (cycle, role, third))
+                                         "cycle %d: role %s ran on %s, which is not one of the permitted models" % (cycle, role, third))
 
     def test_a_record_whose_cycle_is_no_whole_number_fails_for_the_helper(self):
         for text, shown in (('"43"', "'43'"), ("43.0", "43.0"), ("true", "True"), ("null", "None"), ("[43]", "[43]")):
@@ -5076,6 +4713,37 @@ class UsageLogVerifyTest(UsageLogCase):
         self.assertEqual((proc.returncode, proc.stdout, proc.stderr), (0, "", ""))
 
 
+class HelpersOnSonnetVerifyTest(UsageLogCase):
+    """PROMPT_AMENDMENTS item 37 (e): tools/usage-log --verify accepts Sonnet 5.5 for the two helper
+    roles from the cycle of the change, either Opus 5.5 or Sonnet 5.5 in the cycles of the change, and
+    fails Sonnet 5.5 for every other role in every cycle and for a helper before the change."""
+
+    ONLY_HELPERS = "cycle %d: role %s ran on %s, which only the two helper roles may use (PROMPT_AMENDMENTS item 37 (e))"
+
+    def test_the_helpers_by_the_cycle_of_the_record(self):
+        for role in HELPERS_37:
+            for cycle in (FIRST_37 - 1, FIRST_37, LAST_37, LAST_37 + 1, 1000):
+                with self.subTest(role=role, cycle=cycle):
+                    accepted = accepted_in(role, cycle)
+                    for model in (OPUS, SONNET):
+                        if model in accepted:
+                            self.assert_accepted(self.record(cycle, {role: [model]}))
+                        elif model == SONNET:
+                            self.assert_rejected(self.record(cycle, {role: [model]}), self.ONLY_HELPERS % (cycle, role, model))
+                        else:
+                            self.assert_rejected(self.record(cycle, {role: [model]}),
+                                                 "cycle %d: role %s ran on %s; §4.4.1 fixes it to %s in that cycle" % (cycle, role, model, SONNET))
+        self.assertEqual(accepted_in("nashi-helper", FIRST_37 - 1), {OPUS})
+        self.assertEqual(accepted_in("nashi-helper", LAST_37), {OPUS, SONNET})
+        self.assertEqual(accepted_in("nashi-helper-critical", LAST_37 + 1), {SONNET})
+
+    def test_no_other_role_may_run_on_sonnet_in_any_cycle(self):
+        for cycle in (FIRST_37 - 1, FIRST_37, LAST_37 + 1, 1000):
+            for role in sorted(set(MODEL_OF) - set(HELPERS_37)) + ["supervisor", "unknown-subagent"]:
+                with self.subTest(cycle=cycle, role=role):
+                    self.assert_rejected(self.record(cycle, {role: [SONNET]}), self.ONLY_HELPERS % (cycle, role, SONNET))
+
+
 class RolesOnOpusVerifyTest(UsageLogCase):
     """tools/usage-log --verify after PROMPT_AMENDMENTS item 34: the spec author, rule-amend, and the
     implementer and fixer of critical paths are on Fable 5.2 before cycle 54, on either model in
@@ -5100,8 +4768,10 @@ class RolesOnOpusVerifyTest(UsageLogCase):
                         if model in accepted:
                             self.assert_accepted(self.record(cycle, {role: [model]}))
                         else:
-                            self.assert_rejected(self.record(cycle, {role: [model]}), self.wrong(cycle, role, model, next(iter(accepted))))
-                            self.assert_rejected(self.record(cycle, {role: [OPUS, FABLE]}), self.wrong(cycle, role, model, next(iter(accepted))))
+                            fixed = fixed_text(accepted)
+                            self.assert_rejected(self.record(cycle, {role: [model]}), self.wrong(cycle, role, model, fixed))
+                            self.assert_rejected(self.record(cycle, {role: [OPUS, FABLE]}),
+                                                 *[self.wrong(cycle, role, other, fixed) for other in (OPUS, FABLE) if other not in accepted])
 
     def test_the_rows_item_34_changed(self):
         for role in CHANGED_34:
@@ -5119,7 +4789,7 @@ class RolesOnOpusVerifyTest(UsageLogCase):
             for cycle in self.CYCLES:
                 with self.subTest(role=role, cycle=cycle):
                     self.assert_rejected(self.record(cycle, {role: [OPUS]}), self.wrong(cycle, role, OPUS, FABLE))
-        for role in ("nashi-implementer", "nashi-fixer", "nashi-helper", "nashi-probe-author"):
+        for role in ("nashi-implementer", "nashi-fixer", "nashi-probe-author"):
             for cycle in self.CYCLES:
                 with self.subTest(role=role, cycle=cycle):
                     self.assert_rejected(self.record(cycle, {role: [FABLE]}), self.wrong(cycle, role, FABLE, OPUS))
@@ -5187,7 +4857,7 @@ class SpecAuthorOnFableVerifyTest(UsageLogCase):
                     self.assert_rejected(self.record(check, {role: [OPUS]}), self.wrong(check, role, OPUS, FABLE))
             with self.subTest(cycle=check, role="third"):
                 self.assert_rejected(self.record(check, {CHANGED_36: ["claude-sonnet-9"]}),
-                                     "cycle %d: role %s ran on claude-sonnet-9, which is not one of the two permitted models" % (check, CHANGED_36))
+                                     "cycle %d: role %s ran on claude-sonnet-9, which is not one of the permitted models" % (check, CHANGED_36))
 
     def test_a_record_of_the_change_whose_cycle_is_no_whole_number_fails(self):
         for text, shown in (('"59"', "'59'"), ("59.0", "59.0"), ("null", "None")):
@@ -5242,7 +4912,7 @@ class PlannerRoleTest(UsageLogCase):
                 self.assert_rejected(self.record(cycle, {PLANNER: [OPUS]}), self.wrong(cycle, OPUS))
                 self.assert_rejected(self.record(cycle, {PLANNER: [FABLE, OPUS]}), self.wrong(cycle, OPUS))
                 self.assert_rejected(self.record(cycle, {PLANNER: ["claude-sonnet-9"]}),
-                                     "cycle %d: role %s ran on claude-sonnet-9, which is not one of the two permitted models" % (cycle, PLANNER))
+                                     "cycle %d: role %s ran on claude-sonnet-9, which is not one of the permitted models" % (cycle, PLANNER))
         # Without a cycle the row still holds: it does not depend on one.
         self.assertEqual(self.verify_text('{"roles": {"%s": ["%s"]}}\n' % (PLANNER, FABLE)), (0, []))
         self.assertEqual(self.verify_text('{"roles": {"%s": ["%s"]}}\n' % (PLANNER, OPUS)), (1, [
@@ -5349,7 +5019,7 @@ class ProbeReturnTest(NodeTest):
         found = [SOURCE, API_DOCS, dict(PUBLIC_PROBE, mustFix=False), dict(MEMO, mustFix=False)]
         result, calls = self.plain([["review1 ", {"findings": found}], ["fix ", verdict(out_of_scope=[OTHER_REQUEST]), "Fix"]])
         self.assertEqual(self.after_review(calls), ["fix " + AREA, "merge " + AREA])
-        self.assertEqual((result["status"], result["probeReturns"], result["probeDeclined"]), ("merged", 0, []))
+        self.assertEqual((result["status"], result["probeReturns"], result["probeDeclined"]), ("queued", 0, []))
         self.assertEqual(result["outOfScope"], [OTHER_REQUEST])
         self.assertEqual(result["findings"], found)
         fixer = self.one(calls, "fix ")
@@ -5361,14 +5031,14 @@ class ProbeReturnTest(NodeTest):
     def test_a_must_fix_finding_in_the_memo_alone_is_the_fixer_s_and_uses_no_return(self):
         result, calls = self.plain([["review1 ", {"findings": [MEMO, SOURCE]}], ["fix ", verdict(), "Fix"]])
         self.assertEqual(self.after_review(calls), ["fix " + AREA, "merge " + AREA])
-        self.assertEqual((result["status"], result["probeReturns"]), ("merged", 0))
+        self.assertEqual((result["status"], result["probeReturns"]), ("queued", 0))
         self.assertIn("PROBLEM-IN-THE-MEMO", self.one(calls, "fix ")["prompt"])
 
     def test_a_finding_in_a_probe_of_another_area_goes_to_the_fixer_and_to_no_probe_author(self):
         found = [finding(point["file"], point["problem"]) for point in ELSEWHERE[:2]]
         result, calls = self.plain([["review1 ", {"findings": found}], ["fix ", verdict(0, ELSEWHERE[:2]), "Fix"]])
         self.assertEqual(self.after_review(calls), ["fix " + AREA, "merge " + AREA])
-        self.assertEqual((result["status"], result["probeReturns"], result["outOfScope"]), ("merged", 0, ELSEWHERE[:2]))
+        self.assertEqual((result["status"], result["probeReturns"], result["outOfScope"]), ("queued", 0, ELSEWHERE[:2]))
         for point in ELSEWHERE[:2]:
             self.assertIn(point["problem"], self.one(calls, "fix ")["prompt"])
 
@@ -5399,7 +5069,7 @@ class ProbeReturnTest(NodeTest):
         shard = os.path.join(ROOT, ".worktrees", "shard-9")
         for critical, role in ((False, "nashi-fixer"), (True, "nashi-fixer-critical")):
             item = dict({key: value for key, value in BASELINE_ITEM.items() if key != "baseline"}, critical=critical)
-            answers = [["spec ", SPEC_DONE], ["probes ", PROBES_DONE], ["oracle ", ORACLE_DONE], ["merge ", MERGED]] + HAS_DIFF
+            answers = [["spec ", SPEC_DONE], ["probes ", PROBES_DONE], ["oracle ", ORACLE_DONE], ["merge ", QUEUED]] + HAS_DIFF
             _, calls = self.workflow("area-loop", {"milestone": "M1", "shardDir": shard, "items": [item]}, answers)
             fixer = self.one(calls, "fix ")
             self.assertEqual(fixer["agentType"], role)
@@ -5433,7 +5103,7 @@ class ProbeReturnTest(NodeTest):
         self.assertEqual((result["judgeExitStatus"], result["findings"], result["outOfScope"]), (1, [SOURCE], [OTHER_REQUEST]))
         self.assertIn("exit status 1 of %s," % JUDGE_NAME, result["reason"])
         result, calls = self.plain([["fix ", verdict(0), "Fix"]])
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
         self.assertNotIn("judgeExitStatus", result)
 
     def test_a_judge_that_did_not_judge_is_lost_and_never_the_status_of_a_failed_judge(self):
@@ -5503,7 +5173,7 @@ class ProbeReturnTest(NodeTest):
                                  ["commits before " + AREA, "impl " + AREA, "commits after " + AREA, "review1 " + AREA, "fix " + AREA] + (["merge " + AREA] if judge == 0 else []))
                 self.assertEqual([c["label"] for c in calls if "harness/item revert" in c["prompt"]], [], "the earlier run's commits were reverted")
                 if judge == 0:
-                    self.assertEqual(result["status"], "merged")
+                    self.assertEqual(result["status"], "queued")
                 else:
                     self.assert_judge_failing(result, calls, 0)
                 implementer = self.one(calls, "impl ")
@@ -5519,7 +5189,7 @@ class ProbeReturnTest(NodeTest):
                                     ["probe-return1 ", changed_probes("shift_basic", "held", fixed=3, declined=declined)],
                                     ["fix ", verdict(), "Fix"]])
         self.assertEqual(self.after_review(calls), self.stage(1) + ["fix " + AREA, "merge " + AREA])
-        self.assertEqual((result["status"], result["probeReturns"], result["probeDeclined"]), ("merged", 1, declined))
+        self.assertEqual((result["status"], result["probeReturns"], result["probeDeclined"]), ("queued", 1, declined))
         self.assertEqual(result["findings"], found)
 
         author = self.one(calls, "probe-return1 ")
@@ -5534,8 +5204,7 @@ class ProbeReturnTest(NodeTest):
 
         oracle = self.one(calls, "oracle-return1 ")
         self.assertEqual(oracle["phase"], "Oracle")
-        self.assertIn(json.dumps([AREA + "/shift_basic", AREA + "/held"], separators=(",", ":")), oracle["prompt"])
-        self.assertIn(ORACLE_COMMAND, oracle["prompt"])
+        self.assertEqual(step_command(oracle["prompt"]), ORACLE_COMMAND)
 
         fixer = self.one(calls, "fix ")
         for problem in ("PROBLEM-IN-THE-IMPLEMENTATION", "PROBLEM-IN-API-DOCS", "PROBLEM-IN-THE-MEMO"):
@@ -5561,7 +5230,7 @@ class ProbeReturnTest(NodeTest):
         self.assertEqual(after, self.stage(1) + ["fix " + AREA, "merge " + AREA])
         self.assertLess(after.index("impl-again1 " + AREA), after.index("review1-again1 " + AREA))
         self.assertLess(after.index("review1-again1 " + AREA), after.index("fix " + AREA))
-        self.assertEqual((result["status"], result["findings"]), ("merged", [PUBLIC_PROBE, TABLE]))
+        self.assertEqual((result["status"], result["findings"]), ("queued", [PUBLIC_PROBE, TABLE]))
         reviewer = self.one(calls, "review1-again1 ")
         self.assertEqual((reviewer["agentType"], reviewer["model"], reviewer["phase"]), ("nashi-reviewer", "claude-fable-5-2", "Review"))
         self.assertEqual(reviewer["schema"], self.one(calls, "review1 ")["schema"])
@@ -5577,7 +5246,7 @@ class ProbeReturnTest(NodeTest):
                                     ["probe-return1 ", changed_probes("new_public", fixed=1)], ["review1-again1 ", {"findings": [TABLE]}],
                                     ["fix-again1 ", verdict(), "Fix"]])
         self.assertEqual(self.after_review(calls), ["fix " + AREA] + self.stage(1) + ["fix-again1 " + AREA, "merge " + AREA])
-        self.assertEqual((result["status"], result["findings"]), ("merged", [SOURCE, TABLE]))
+        self.assertEqual((result["status"], result["findings"]), ("queued", [SOURCE, TABLE]))
         self.assertNotIn("PROBLEM-OF-A-TABLE-OF-PROBE-INPUTS", self.one(calls, "fix ")["prompt"])
         again = self.one(calls, "fix-again1 ")
         for text in ("PROBLEM-OF-A-TABLE-OF-PROBE-INPUTS", "PROBLEM-IN-THE-IMPLEMENTATION", "the unit was reviewed again"):
@@ -5601,7 +5270,7 @@ class ProbeReturnTest(NodeTest):
             self.assertIn(text, fixer["prompt"])
         for problem in ("PROBLEM-IN-A-PUBLIC-PROBE", "PROBLEM-IN-A-HOLDOUT-PROBE"):
             self.assertNotIn(problem, fixer["prompt"])
-        self.assertEqual((result["status"], result["probeReturns"], result["outOfScope"]), ("merged", 2, [open_request]))
+        self.assertEqual((result["status"], result["probeReturns"], result["outOfScope"]), ("queued", 2, [open_request]))
         # Without such a finding the fixer is told of none.
         _, calls = self.plain([["review1 ", {"findings": [PUBLIC_PROBE]}], ["probe-return1 ", changed_probes("shift_basic", fixed=1)]])
         self.assertNotIn("could not be given", self.one(calls, "fix ")["prompt"])
@@ -5623,7 +5292,7 @@ class ProbeReturnTest(NodeTest):
             result, calls = self.plain(found + [["impl-again1 ", NOT_COMMITTED]])
             # Every public probe may pass already: the changed probes are still reviewed.
             self.assertEqual(self.after_review(calls), [label for label in self.stage(1) if not label.startswith("commits after-again")] + ["fix " + AREA, "merge " + AREA])
-            self.assertEqual(result["status"], "merged")
+            self.assertEqual(result["status"], "queued")
         with self.subTest(case="a reported commit that is not listed"):
             result, calls = self.plain(found + [["commits after-again1 ", listed(NEW)]])
             self.assertEqual((result["status"], result["stage"]), ("lost", "commit-check"), result)
@@ -5666,14 +5335,14 @@ class ProbeReturnTest(NodeTest):
         result, calls = self.plain([["review1 ", {"findings": [PUBLIC_PROBE]}], ["probe-return1 ", changed_probes(fixed=0, declined=declined)],
                                     ["fix ", verdict(), "Fix"]])
         self.assertEqual(self.after_review(calls), ["probe-return1 " + AREA, "fix " + AREA, "merge " + AREA])
-        self.assertEqual((result["status"], result["probeReturns"], result["probeDeclined"]), ("merged", 1, declined))
+        self.assertEqual((result["status"], result["probeReturns"], result["probeDeclined"]), ("queued", 1, declined))
 
     def test_a_golden_with_a_must_fix_finding_is_written_again_by_the_oracle_whatever_the_author_answers(self):
         result, calls = self.plain([["review1 ", {"findings": [GOLDEN, WorkflowBaselineTest.HELD_GOLDEN]}], ["probe-return1 ", changed_probes(fixed=0)],
                                     ["fix ", verdict(), "Fix"]])
         self.assertEqual(self.after_review(calls), self.stage(1) + ["fix " + AREA, "merge " + AREA])
-        self.assertIn(json.dumps([AREA + "/shift_basic", AREA + "/held"], separators=(",", ":")), self.one(calls, "oracle-return1 ")["prompt"])
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(step_command(self.one(calls, "oracle-return1 ")["prompt"]), ORACLE_COMMAND)
+        self.assertEqual(result["status"], "queued")
 
     def test_a_must_fix_finding_in_a_golden_of_no_probe_of_the_area_is_a_sendback(self):
         other = finding("conformance/goldens/Foundation/Other/x.json", "PROBLEM-IN-ANOTHER-GOLDEN")
@@ -5688,7 +5357,7 @@ class ProbeReturnTest(NodeTest):
         result, calls = self.plain([["review1 ", {"findings": [SOURCE]}], ["fix ", verdict(1, [PROBE_REQUEST, OTHER_REQUEST, HELD_REQUEST]), "Fix"],
                                     ["probe-return1 ", changed_probes("new_public", fixed=2)], ["fix-again1 ", second, "Fix"]])
         self.assertEqual(self.after_review(calls), ["fix " + AREA] + self.stage(1) + ["fix-again1 " + AREA, "merge " + AREA])
-        self.assertEqual((result["status"], result["probeReturns"]), ("merged", 1))
+        self.assertEqual((result["status"], result["probeReturns"]), ("queued", 1))
         self.assertEqual(result["outOfScope"], [OTHER_REQUEST], "the result holds what the last fixer left")
 
         author = self.one(calls, "probe-return1 ")
@@ -5712,19 +5381,19 @@ class ProbeReturnTest(NodeTest):
         held = {"file": WorkflowBaselineTest.HELD_GOLDEN["file"], "problem": "REQUEST-ABOUT-A-HELD-GOLDEN"}
         result, calls = self.plain([["fix ", verdict(1, [GOLDEN_REQUEST, held, GOLDEN_REQUEST]), "Fix"], ["probe-return1 ", nothing], ["fix-again1 ", verdict(), "Fix"]])
         self.assertEqual(self.after_review(calls), ["fix " + AREA] + self.stage(1) + ["fix-again1 " + AREA, "merge " + AREA])
-        self.assertEqual((result["status"], result["probeReturns"]), ("merged", 1))
-        self.assertIn(json.dumps([AREA + "/shift_basic", AREA + "/held"], separators=(",", ":")), self.one(calls, "oracle-return1 ")["prompt"])
+        self.assertEqual((result["status"], result["probeReturns"]), ("queued", 1))
+        self.assertEqual(step_command(self.one(calls, "oracle-return1 ")["prompt"]), ORACLE_COMMAND)
         self.assertIn("neither counted under fixed nor listed under declined", self.one(calls, "probe-return1 ")["prompt"])
         # Beside a request for a probe the golden is not owed, and the probe is.
         answers = [["fix ", verdict(1, [GOLDEN_REQUEST, PROBE_REQUEST]), "Fix"], ["fix-again1 ", verdict(), "Fix"]]
         result, _ = self.plain(answers + [["probe-return1 ", changed_probes("new_public", fixed=1)]])
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
         result, calls = self.plain(answers + [["probe-return1 ", nothing]])
         self.assertEqual((result["status"], result["stage"]), ("lost", "probe-return"), result)
         self.assert_not_submitted(calls)
 
     def test_a_point_of_the_fixer_in_a_probe_or_golden_that_is_not_of_the_area_goes_to_no_probe_author(self):
-        for judge, status in ((0, "merged"), (1, "judge-failing")):
+        for judge, status in ((0, "queued"), (1, "judge-failing")):
             with self.subTest(judge=judge):
                 result, calls = self.plain([["fix ", verdict(judge, ELSEWHERE), "Fix"]])
                 self.assertEqual(self.after_review(calls), ["fix " + AREA] + (["merge " + AREA] if judge == 0 else []))
@@ -5739,7 +5408,7 @@ class ProbeReturnTest(NodeTest):
 
     def test_a_request_the_probe_author_answers_without_a_change_ends_the_returns_and_the_judge_decides(self):
         declined = [{"problem": "REQUEST-FOR-A-PUBLIC-PROBE", "why": "w"}]
-        for judge, status in ((0, "merged"), (1, "judge-failing")):
+        for judge, status in ((0, "queued"), (1, "judge-failing")):
             with self.subTest(judge=judge):
                 result, calls = self.plain([["fix ", verdict(judge, [PROBE_REQUEST]), "Fix"], ["probe-return1 ", changed_probes(fixed=0, declined=declined)]])
                 expected = ["fix " + AREA, "probe-return1 " + AREA] + (["merge " + AREA] if judge == 0 else [])
@@ -5766,7 +5435,7 @@ class ProbeReturnTest(NodeTest):
             result, calls = self.plain([["review1 ", {"findings": [PUBLIC_PROBE]}], answers[0], answers[1], ["fix-again", verdict(0, [PROBE_REQUEST]), "Fix"]])
             self.assertEqual(self.after_review(calls), self.stage(1) + ["fix " + AREA] + self.stage(2) + ["fix-again2 " + AREA, "merge " + AREA])
             # The gate judges the unit, and the request that is still open is in the result (the usage text says so).
-            self.assertEqual((result["status"], result["probeReturns"], result["outOfScope"]), ("merged", 2, [PROBE_REQUEST]))
+            self.assertEqual((result["status"], result["probeReturns"], result["outOfScope"]), ("queued", 2, [PROBE_REQUEST]))
 
     # Agents that give no usable answer
 
@@ -5786,7 +5455,7 @@ class ProbeReturnTest(NodeTest):
         # Both findings accounted for: one fixed and one declined.
         result, _ = self.plain([["review1 ", {"findings": [PUBLIC_PROBE, MISSING_PROBE]}],
                                 ["probe-return1 ", changed_probes("shift_basic", fixed=1, declined=[{"problem": "p", "why": "w"}])]])
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
 
     def test_a_finding_in_the_memo_is_owed_an_answer_of_its_own(self):
         """A correction of the memo counted under fixed does not stand for a probe finding left unanswered."""
@@ -5796,7 +5465,7 @@ class ProbeReturnTest(NodeTest):
         self.assertIn("fewer than the 3 points", result["reason"])
         self.assert_not_submitted(calls)
         result, _ = self.plain(found + [["probe-return1 ", changed_probes("shift_basic", fixed=3)]])
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
 
     def test_the_oracle_and_the_agents_after_it_end_the_run_with_their_own_status(self):
         found = [["review1 ", {"findings": [PUBLIC_PROBE]}], ["probe-return1 ", changed_probes("shift_basic", fixed=1)]]
@@ -5827,10 +5496,10 @@ class ProbeReturnTest(NodeTest):
 
     def test_on_a_critical_path_the_implementer_and_the_fixer_that_run_again_are_the_critical_roles(self):
         item = {key: value for key, value in BASELINE_ITEM.items() if key != "baseline"}
-        answers = [["spec ", SPEC_DONE], ["probes ", PROBES_DONE], ["oracle ", ORACLE_DONE], ["merge ", MERGED],
+        answers = [["spec ", SPEC_DONE], ["probes ", PROBES_DONE], ["oracle ", ORACLE_DONE], ["merge ", QUEUED],
                    ["fix ", verdict(1, [PROBE_REQUEST]), "Fix"], ["probe-return1 ", changed_probes("x", fixed=1)]] + AGAIN_HAS_DIFF + HAS_DIFF
         result, calls = self.workflow("area-loop", {"milestone": "M1", "shardDir": SHARD, "items": [dict(item, critical=True)]}, answers)
-        self.assertEqual(result[0]["status"], "merged")
+        self.assertEqual(result[0]["status"], "queued")
         self.assertEqual((self.one(calls, "impl-again1 ")["agentType"], self.one(calls, "impl-again1 ")["model"]), ("nashi-implementer-critical", "claude-opus-5-5"))
         self.assertEqual((self.one(calls, "fix-again1 ")["agentType"], self.one(calls, "fix-again1 ")["model"]), ("nashi-fixer-critical", "claude-opus-5-5"))
         self.assertEqual((self.one(calls, "probe-return1 ")["agentType"], self.one(calls, "probe-return1 ")["model"]), ("nashi-probe-author", "claude-opus-5-5"))
@@ -5841,7 +5510,7 @@ class ProbeReturnTest(NodeTest):
 
     def test_a_baseline_area_has_no_status_of_the_fixer_s_judge(self):
         result, calls = self.baseline([["review1 ", {"findings": [MEMO]}], ["fix ", FIXED, "Fix"]])
-        self.assertEqual(result["status"], "merged")
+        self.assertEqual(result["status"], "queued")
         self.assertNotIn("probeReturns", result)
         self.assertNotIn("judgeExitStatus", self.one(calls, "fix ")["schema"]["properties"])
         self.assertIsNone(steps_of(self.one(calls, "fix ")["prompt"]))

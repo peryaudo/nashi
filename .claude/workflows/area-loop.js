@@ -1,12 +1,13 @@
 export const meta = {
   name: 'area-loop',
   description: 'Spec, probes, oracle, implement, adversarial review, fix, judge per API area (PROMPT.md 7.6)',
-  whenToUse: 'For BACKLOG items of kind area. args: {milestone, shardDir, items: [{id, module, critical, reviewers, sampled, baseline}]} from tools/next-work. A result that reached the fixer carries outOfScope: the must-fix findings whose file lies outside the unit, reported and left unfixed (queue each as its own item). In an implementing area (baseline not true) the must-fix findings of the review whose file is a probe or a golden of the area go to the probe author and never only to the fixer, who may not edit probes, with the must-fix findings in the spec memo beside them, and so does every outOfScope point of the fixer whose file is a probe, a probe directory, or the golden of a probe of the area: the probe author answers them, the changed probes go to the oracle again, which also writes again every golden so named, the implementer runs once more on the new goldens, told nothing but that probes of the area changed, the reviewer reads the unit again, because nobody has reviewed what was committed since the review, and its findings go the same ways, and the fixer judges again, at most twice in one run (every result from then on carries probeReturns, and probeDeclined with what the probe author declined). A point for the probe author that is still open when one run has handed the unit back twice is listed in outOfScope and the gate judges the unit, and a point of the fixer in a probe or a golden that is not of the area is listed there and goes to no probe author. An item with baseline true is a baseline area (its module has no target in Package.swift, PROMPT_AMENDMENTS item 24): no implementer runs, the reviewer reads the spec memo and the probes, findings in probes go to the probe author and the changed probes to the oracle again, the oracle also writes again every golden with a must-fix finding (a must-fix finding in a golden that is not the golden of one probe of the area is a sendback), right after the oracle stage and before the review a helper runs the comparator on the area with its holdout and, when the two pass rates are more than 10 points apart, the probe author draws the holdout again as a sample of the behaviors the public set observes, told only that it is not one, and the changed probes go to the oracle again, at most twice in one run (every result from then on carries holdoutRedraws), the unit is merged through the baseline gate, and a result that reached the merge carries failingPublicProbes, the ids of the public probes that are FAIL or TRAP on Linux (list them in docs/known-gaps.md and queue them under the milestone that gives the module its target). Result statuses: merged; sendback (judged and failed, counts as a failure, and reverted: when the result has reverted false, harness/item revert is not known to have succeeded, the commits of the unit may still be in the shard, and the item must not run again until what revertProblem says has been done there); lost (an agent gave no usable answer, harness/oracle-request ended without an answer of the run job, or the implementer committed nothing and the unit holds no commit of an earlier stage or run for the reviewers to read: not judged, the item stays queued, while an implementer with nothing to commit in a unit that holds the memo, the probes, or the goldens does not end the run, which goes on to the review and to the gate); waiting-for-oracle (harness/oracle-request exited with status 6, the Mac cannot be reached: the item stays queued, and so does its job); holdout-gap (a baseline area only, ADR-0043: the comparator, run on the area with its holdout right after the oracle stage, still put the public and holdout pass rates more than 10 points apart after the probe author had drawn the holdout again as often as one run allows, or the author changed no probe when asked to, so the baseline gate would refuse the unit as it stands and no reviewer was launched. Not judged, not a failure, and nothing is recorded: the commits of the unit stay in the shard, the result carries holdoutRedraws, and the item runs again only as harness/CYCLE.md step 7 says, each run measuring again and drawing again within the same bound); judge-failing (an implementing area only, ADR-0049: the fixer relayed that the comparator, run on the area with its holdout as make conform HOLDOUT=1 runs it and after the last commit of the fixer, judged the area and exited with status 1, after the probe author had been given the findings in probes and the requests of the fixer for probes as often as one run allows or there were none to give, so harness/merge-request could only send the unit back and was not run. Not judged, not a failure, and nothing is recorded with tools/next-work: the commits of the unit stay in the shard and are not reverted, the result carries judgeExitStatus, probeReturns, findings, and outOfScope, and harness/merge-request is not run for the unit by hand. The item is launched again in a later cycle, each run continuing from those commits, and the implementer is told nothing of the result but the name of the area. Bound: two such results in a row for one item are not followed by a third run, the item goes to docs/stuck/<id>.md with a note in NOTES_FOR_HUMAN.md and is decided by PROMPT.md §3 with an ADR, and when that decision gives the unit up harness/item revert <id> is run in the shard before anything else is queued on its paths. A judge relayed with any status other than 0 or 1, or with none, did not judge the area, which is lost at the stage fix and not this status); oracle-refused (harness/oracle-request exited with status 2, 3, or 4, an answer of the run job that asking again does not change by itself: the request or the worktree cannot be used and the probe author did not repair it, ORACLE_ENV.json and the Mac disagree, or the run itself failed. Not judged, not a failure, and nothing is recorded: the commits of the unit stay in the shard, the result carries exitStatus and a reason that says what clears it, and the item must not run again until that has been done); refused (harness/merge-request refused the unit without judging it: its commits stay in the shard, it is not a failure and never recorded as merged, and running the workflow again does not clear it: follow harness/CYCLE.md step 7).',
+  whenToUse: 'For BACKLOG items of kind area. args: {milestone, shardDir, items: [{id, module, critical, reviewers, sampled, baseline}]} from tools/next-work. A result that reached the fixer carries outOfScope: the must-fix findings whose file lies outside the unit, reported and left unfixed (queue each as its own item). In an implementing area (baseline not true) the must-fix findings of the review whose file is a probe or a golden of the area go to the probe author and never only to the fixer, who may not edit probes, with the must-fix findings in the spec memo beside them, and so does every outOfScope point of the fixer whose file is a probe, a probe directory, or the golden of a probe of the area: the probe author answers them, the changed probes go to the oracle again, which also writes again every golden so named, the implementer runs once more on the new goldens, told nothing but that probes of the area changed, the reviewer reads the unit again, because nobody has reviewed what was committed since the review, and its findings go the same ways, and the fixer judges again, at most twice in one run (every result from then on carries probeReturns, and probeDeclined with what the probe author declined). A point for the probe author that is still open when one run has handed the unit back twice is listed in outOfScope and the gate judges the unit, and a point of the fixer in a probe or a golden that is not of the area is listed there and goes to no probe author. An item with baseline true is a baseline area (its module has no target in Package.swift, PROMPT_AMENDMENTS item 24): no implementer runs, the reviewer reads the spec memo and the probes, findings in probes go to the probe author and the changed probes to the oracle again, the oracle also writes again every golden with a must-fix finding (a must-fix finding in a golden that is not the golden of one probe of the area is a sendback), right after the oracle stage and before the review a helper runs the comparator on the area with its holdout and, when the two pass rates are more than 10 points apart, the probe author draws the holdout again as a sample of the behaviors the public set observes, told only that it is not one, and the changed probes go to the oracle again, at most twice in one run (every result from then on carries holdoutRedraws), the unit is merged through the baseline gate, and a result that reached the merge carries failingPublicProbes, the ids of the public probes that are FAIL or TRAP on Linux (list them in docs/known-gaps.md and queue them under the milestone that gives the module its target). Result statuses: queued (the unit passed review and is a request of harness/merge-daemon, named by requestId: nothing is recorded until the result of the daemon, harness/state/merge-results/<requestId>.json, is there, whose status is merged, sendback, refused, or lost as described here, with reverted and revertProblem in a sendback, which the daemon reverted, and which is recorded as harness/CYCLE.md step 7 says); merged; sendback (judged and failed, counts as a failure, and reverted: when the result has reverted false, harness/item revert is not known to have succeeded, the commits of the unit may still be in the shard, and the item must not run again until what revertProblem says has been done there); lost (an agent gave no usable answer, harness/oracle-request ended without an answer of the run job, or the implementer committed nothing and the unit holds no commit of an earlier stage or run for the reviewers to read: not judged, the item stays queued, while an implementer with nothing to commit in a unit that holds the memo, the probes, or the goldens does not end the run, which goes on to the review and to the gate); waiting-for-oracle (harness/oracle-request exited with status 6, the Mac cannot be reached: the item stays queued, and so does its job); holdout-gap (a baseline area only, ADR-0043: the comparator, run on the area with its holdout right after the oracle stage, still put the public and holdout pass rates more than 10 points apart after the probe author had drawn the holdout again as often as one run allows, or the author changed no probe when asked to, so the baseline gate would refuse the unit as it stands and no reviewer was launched. Not judged, not a failure, and nothing is recorded: the commits of the unit stay in the shard, the result carries holdoutRedraws, and the item runs again only as harness/CYCLE.md step 7 says, each run measuring again and drawing again within the same bound); judge-failing (an implementing area only, ADR-0049: the fixer relayed that the comparator, run on the area with its holdout as make conform HOLDOUT=1 runs it and after the last commit of the fixer, judged the area and exited with status 1, after the probe author had been given the findings in probes and the requests of the fixer for probes as often as one run allows or there were none to give, so harness/merge-request could only send the unit back and was not run. Not judged, not a failure, and nothing is recorded with tools/next-work: the commits of the unit stay in the shard and are not reverted, the result carries judgeExitStatus, probeReturns, findings, and outOfScope, and harness/merge-request is not run for the unit by hand. The item is launched again in a later cycle, each run continuing from those commits, and the implementer is told nothing of the result but the name of the area. Bound: two such results in a row for one item are not followed by a third run, the item goes to docs/stuck/<id>.md with a note in NOTES_FOR_HUMAN.md and is decided by PROMPT.md §3 with an ADR, and when that decision gives the unit up harness/item revert <id> is run in the shard before anything else is queued on its paths. A judge relayed with any status other than 0 or 1, or with none, did not judge the area, which is lost at the stage fix and not this status); oracle-refused (harness/oracle-request exited with status 2, 3, or 4, an answer of the run job that asking again does not change by itself: the request or the worktree cannot be used and the probe author did not repair it, ORACLE_ENV.json and the Mac disagree, or the run itself failed. Not judged, not a failure, and nothing is recorded: the commits of the unit stay in the shard, the result carries exitStatus and a reason that says what clears it, and the item must not run again until that has been done); refused (harness/merge-request refused the unit without judging it: its commits stay in the shard, it is not a failure and never recorded as merged, and running the workflow again does not clear it: follow harness/CYCLE.md step 7).',
   phases: [{ title: 'Spec and probes' }, { title: 'Oracle' }, { title: 'Implement' }, { title: 'Review' }, { title: 'Fix' }, { title: 'Judge' }],
 }
 
 const FABLE = 'claude-fable-5-2'
 const OPUS = 'claude-opus-5-5'
+const SONNET = 'claude-sonnet-5-5'
 const ROLES = {
   spec: { model: FABLE, agentType: 'nashi-spec-author' },
   probes: { model: OPUS, agentType: 'nashi-probe-author' },
@@ -16,8 +17,8 @@ const ROLES = {
   adjudicator: { model: FABLE, agentType: 'nashi-adjudicator' },
   fixer: { model: OPUS, agentType: 'nashi-fixer' },
   fixerCritical: { model: OPUS, agentType: 'nashi-fixer-critical' },
-  helper: { model: OPUS, agentType: 'nashi-helper' },
-  helperCritical: { model: OPUS, agentType: 'nashi-helper-critical' },
+  helper: { model: SONNET, agentType: 'nashi-helper' },
+  helperCritical: { model: SONNET, agentType: 'nashi-helper-critical' },
   ruleAmend: { model: OPUS, agentType: 'nashi-rule-amend' },
 }
 // Every role but review, adjudication, and the spec author runs on Opus, critical path or not; the
@@ -71,22 +72,6 @@ const VERDICT = {
   },
   required: ['fixed', 'declined', 'secondReviewerNewDefects', 'outOfScope'],
 }
-// What a helper relays of harness/merge-request --json: the command's own exit status, whether it
-// printed a result at all, and the fields of that result.
-const MERGE = {
-  type: 'object',
-  properties: {
-    exitStatus: { type: 'integer', description: 'the number after "exit=" on the last line printed; -1 when there is no such line' },
-    printedJson: { type: 'boolean', description: 'false when harness/merge-request printed no JSON object (it crashed, was killed, or rejected its arguments)' },
-    merged: { type: 'boolean' },
-    status: { type: 'string', enum: ['merged', 'sendback', 'lost'] },
-    judged: { type: 'boolean' },
-    reason: { type: 'string' },
-    detail: { type: 'string' },
-  },
-  required: ['exitStatus', 'printedJson', 'merged', 'status', 'judged', 'reason'],
-}
-const mergeCommand = (unit, reviewerCount, area) => `harness/merge-request --item ${unit} --reviewers ${reviewerCount}${area ? ` --area ${area}` : ''} --json; echo "exit=$?"`
 // A judge (harness/merge-request, tools/conform) can run past the 600 seconds an agent's foreground
 // command gets (cycle 14: three units lost). longRun is the part of a helper's prompt that starts the
 // command detached, waits for its exit in calls that each return, and then reads what it printed
@@ -117,43 +102,58 @@ ${show}
 What step 3 prints is what the command printed, standard output and standard error apart, and it is what the rest of this prompt reads. The last line of its standard output is "exit=<status>" only when the command ran to its end; when that line is missing the command was killed, and you do not start it again.
 `
 }
-const mergePrompt = (unit, command) => `${longRun(`merge-${unit}`, command, unit)}cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. If it printed a JSON object before that line, set printedJson to true and report merged, status, judged, reason, and detail exactly as that JSON printed them, changing and judging nothing. If it printed no JSON object, set printedJson to false, merged and judged to false, status to lost, and reason to what it printed instead. Do not edit anything and do not retry.`
-// What harness/merge-request puts in front of every reason of a result no judge decided.
-const NOT_JUDGED = 'not judged (lost): '
-const refusal = merge => merge.status === 'lost' && merge.merged === false && merge.judged === false && typeof merge.reason === 'string' && merge.reason.startsWith(NOT_JUDGED)
-// Only a printed result that agrees with itself and with the exit status of the command counts
-// (harness/merge-request exits with 0 when it merged and with 1 when it did not). merged and
-// sendback are the judges' verdicts; refused is merge-request's own refusal to judge; anything else
-// is a failure of the machinery or a helper that relayed nothing usable, which is lost
-// (PROMPT_AMENDMENTS item 17). Only what merge-request printed and exited with decides the outcome.
-function outcomeOf(merge) {
-  if (!merge || merge.printedJson !== true) return 'lost'
-  if (merge.status === 'merged' && merge.merged === true && merge.judged === true && merge.exitStatus === 0) return 'merged'
-  if (merge.status === 'sendback' && merge.merged === false && merge.judged === true && merge.exitStatus === 1) return 'sendback'
-  if (refusal(merge) && merge.exitStatus === 1) return 'refused'
-  return 'lost'
+// A helper runs the one command it is given and returns the JSON line it printed unchanged
+// (PROMPT_AMENDMENTS item 37 (b), (c)): harness/step decides what the output of a command means, and
+// the workflow branches on the parsed line. A step that runs long prints "pending" with the name of
+// its run, and another helper is given `harness/step wait <run>`, at most STEP_ROUNDS times.
+const STEP_ROUNDS = 500
+const STEP_RUN = /^[A-Za-z0-9_.-]+$/
+const stepPrompt = command => `Run this one command with the Bash tool and a timeout of 600000 ms, and nothing else: cd ${args.shardDir} && harness/step ${command}
+Return the one JSON line it prints as your answer, unchanged.`
+async function step(command, options, critical) {
+  const ask = (text, label) => agent(stepPrompt(text), { label, phase: options.phase, schema: options.schema, effort: 'low', ...helperFor(critical) })
+  let answer = await ask(command, options.label)
+  for (let round = 1; answer && answer.pending === true && round <= STEP_ROUNDS; round += 1) {
+    if (typeof answer.run !== 'string' || !STEP_RUN.test(answer.run)) return null
+    answer = await ask(`wait ${answer.run}`, `${options.label} wait${round}`)
+  }
+  return answer && answer.pending !== true ? answer : null
 }
-// The reason of a unit that is refused or lost at the merge stage. A lost one may still have been
-// decided by the merge queue, which the reason says how to find out before the unit runs again.
-function unmerged(merge) {
-  const decided = '; the last line of harness/state/merge-log.jsonl for this item, if this run wrote one, holds what the merge queue decided'
-  if (!merge) return { reason: `the merge helper gave no answer${decided}` }
-  const exit = `exit status ${JSON.stringify(merge.exitStatus)}`
-  let reason = merge.reason
-  if (merge.printedJson !== true) reason = `harness/merge-request printed no result (${exit}): ${merge.reason}${decided}`
-  else if (outcomeOf(merge) !== 'refused') reason = `the merge helper's report contradicts itself (merged ${merge.merged}, status ${merge.status}, judged ${merge.judged}, ${exit}): ${merge.reason}${decided}`
-  return merge.detail ? { reason, detail: merge.detail } : { reason }
+// What harness/step queue-merge prints: whether the unit is now a request of harness/merge-daemon, and its id.
+const QUEUED = {
+  type: 'object',
+  properties: { queued: { type: 'boolean' }, requestId: { type: 'string' }, reason: { type: 'string' } },
+  required: ['queued', 'requestId'],
 }
-// What a helper relays of harness/item revert: the command's own exit status and what it printed.
+const REQUEST_ID = /^[0-9]{6}-[A-Za-z0-9_.+-]+$/
+// The merge daemon is the judge (PROMPT_AMENDMENTS item 37 (a)): it runs harness/merge-request for each
+// request in order, reverts a unit that is sent back, and writes the result as one JSON file
+// (harness/state/merge-results/<requestId>.json), which harness/CYCLE.md step 7 records. The workflow
+// ends when its unit is queued. A helper without an answer is asked once more: a unit that is already
+// queued gets the id of its request again.
+async function queueUnit(unit, critical, reviewerCount, area, baseline) {
+  const command = `queue-merge --item ${unit} --reviewers ${reviewerCount}${area ? ` --area ${area}` : ''}${baseline ? ' --baseline' : ''}`
+  return (await step(command, { label: `merge ${unit}`, phase: 'Judge', schema: QUEUED }, critical))
+    || (await step(command, { label: `merge-again ${unit}`, phase: 'Judge', schema: QUEUED }, critical))
+}
+function queuedOutcome(queued, base) {
+  if (queued && queued.queued === true && typeof queued.requestId === 'string' && REQUEST_ID.test(queued.requestId)) {
+    return { ...base, status: 'queued', requestId: queued.requestId }
+  }
+  const why = !queued ? 'the helper that queues the unit for harness/merge-daemon gave no answer'
+    : queued.queued === true ? `harness/step queue-merge was relayed as queueing the unit under ${JSON.stringify(queued.requestId)}, which is no request id`
+      : `harness/step queue-merge did not queue the unit: ${typeof queued.reason === 'string' ? queued.reason : 'no reason given'}`
+  return { ...base, status: 'lost', stage: 'merge', reason: `${why}; harness/merge-daemon --status shows whether a request of the unit is queued all the same` }
+}
+// What harness/step revert prints: the exit status of harness/item revert and what it printed.
 const REVERT = {
   type: 'object',
   properties: {
-    exitStatus: { type: 'integer', description: 'the number after "exit=" on the last line printed; -1 when there is no such line' },
+    exitStatus: { type: 'integer', description: 'the exit status of harness/item revert' },
     detail: { type: 'string' },
   },
   required: ['exitStatus'],
 }
-const revertPrompt = unit => `cd ${args.shardDir} and run: harness/item revert ${unit}; echo "exit=$?". Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line, and put everything else it printed in detail. Do not use any other git command, do not edit anything, and do not retry.`
 // {reverted: true}, or {reverted: false, revertProblem} when the revert is not known to have
 // succeeded: the unit's commits may then still be in the shard, where a later run of the same id
 // would take them for its own. revertProblem says what clears that. For a revert that harness/item
@@ -171,13 +171,13 @@ function revertOutcome(unit, answer) {
   }
   return { reverted: true }
 }
-// What `harness/item commits <unit>` printed, relayed by a helper together with the command's own
-// exit status, so that a failure of harness/item is never read as a unit without commits.
+// What harness/step commits prints: the exit status of `harness/item commits <unit>` and the names it
+// printed, so that a failure of harness/item is never read as a unit without commits.
 const COMMITS = {
   type: 'object',
   properties: {
-    exitStatus: { type: 'integer', description: 'the number after "exit=" on the last line printed; -1 when there is no such line' },
-    commits: { type: 'array', items: { type: 'string' }, description: 'the non-empty lines harness/item printed on standard output, exactly as printed, in order' },
+    exitStatus: { type: 'integer', description: 'the exit status of harness/item commits, -1 when harness/step could not read what it printed' },
+    commits: { type: 'array', items: { type: 'string' }, description: 'the commit names harness/item printed, in order' },
     detail: { type: 'string' },
   },
   required: ['exitStatus', 'commits'],
@@ -186,11 +186,7 @@ const COMMITS = {
 // The unmerged commits of the shard that carry the unit's trailer: {commits, detail}, or {problem}
 // with the reason of a lost unit when the list could not be had. when names the moment for the label.
 async function commitsOf(unit, when, phase, critical) {
-  const command = `harness/item commits ${unit}; echo "exit=$?"`
-  const listed = await agent(
-    `${read('PROMPT.md §4.5')}
-cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. Set commits to the non-empty lines printed before that line on standard output, each exactly as printed and in order; an empty list when there are none. Put anything it printed on standard error in detail. Do not edit anything, do not commit, and do not retry.`,
-    { label: `commits ${when} ${unit}`, phase, schema: COMMITS, ...helperFor(critical) })
+  const listed = await step(`commits ${unit}`, { label: `commits ${when} ${unit}`, phase, schema: COMMITS }, critical)
   if (!listed) return { problem: { reason: `the helper that runs harness/item commits ${unit} (${when}) gave no answer` } }
   const detail = typeof listed.detail === 'string' && listed.detail ? { detail: listed.detail } : {}
   if (listed.exitStatus !== 0) {
@@ -260,46 +256,20 @@ Two reviewers disagree about the change for ${what} (diff: ${diff}). Reviewer 1:
   return { findings, reviews }
 }
 
-// The merge queue is the judge: it replays only this unit's commits onto main, runs make check
-// (and the conformance gate for an area), and fast-forwards main only if everything passes.
-async function mergeUnit(unit, critical, reviewerCount, area, baseline) {
-  const prompt = `${read('PROMPT.md §4.5')}
-${mergePrompt(unit, baseline ? baselineMergeCommand(unit, reviewerCount, area) : mergeCommand(unit, reviewerCount, area))}`
-  // A merge helper that gave no answer may have left harness/merge-request going, so a second one is
-  // asked once: its step 1 waits for that run, reads it if it merged, and starts the command otherwise.
-  const merge = (await agent(prompt, { label: `merge ${unit}`, phase: 'Judge', schema: MERGE, ...helperFor(critical) }))
-    || (await agent(prompt, { label: `merge-again ${unit}`, phase: 'Judge', schema: MERGE, ...helperFor(critical) }))
-  return merge
-}
-
 // A unit that did not reach main must not leak into other units of the shard. Returns what
 // revertOutcome says of the revert, for the result of the unit.
 async function revertUnit(unit, critical) {
-  const answer = await agent(
-    `${read('PROMPT.md §2.4')}
-${revertPrompt(unit)}`,
-    { label: `revert ${unit}`, phase: 'Judge', schema: REVERT, ...helperFor(critical) })
+  const answer = await step(`revert ${unit}`, { label: `revert ${unit}`, phase: 'Judge', schema: REVERT }, critical)
   return revertOutcome(unit, answer)
 }
 
-// Statuses: merged | sendback (judged and failed: reverted, next round gets 2 reviewers) | lost (an
-// agent died, hit a limit, or relayed nothing usable: the item goes back on the queue without
-// counting as a failure) | refused (harness/merge-request refused the unit without judging it: the
-// commits stay in the shard, and the supervisor clears the cause and bounds the retries by
-// harness/CYCLE.md step 7, because running this workflow again cannot) | waiting-for-oracle |
-// oracle-refused (the run job answered with a status that asking again does not change: oracleStop).
-// judge-failing (an implementing area whose fixer saw its own judge fail: not submitted, not reverted).
-// A unit is reverted only when a judge failed it, and its result says whether the revert succeeded.
+// Statuses: queued (the unit passed review and is a request of harness/merge-daemon, whose result is
+// merged, sendback, refused, or lost) | lost (an agent died, hit a limit, or relayed nothing usable:
+// the item goes back on the queue without counting as a failure), and the statuses of the stages
+// before the merge. A unit is reverted only when a judge failed it, and the result says whether the
+// revert succeeded: before the merge here, after it by the daemon.
 async function finish(unit, base, critical, reviewerCount, area, baseline) {
-  const merge = await mergeUnit(unit, critical, reviewerCount, area, baseline)
-  const outcome = outcomeOf(merge)
-  if (outcome === 'merged') return { ...base, status: 'merged' }
-  if (outcome === 'sendback') {
-    const undone = await revertUnit(unit, critical)
-    return { ...base, status: 'sendback', reason: merge.reason, detail: merge.detail, ...undone }
-  }
-  if (outcome === 'refused') return { ...base, status: 'refused', stage: 'merge', ...unmerged(merge) }
-  return { ...base, status: 'lost', stage: 'merge', ...unmerged(merge) }
+  return queuedOutcome(await queueUnit(unit, critical, reviewerCount, area, baseline), base)
 }
 
 // What the reviews keep finding in new areas (cycles 11 and 14: behaviors that only a holdout probe
@@ -337,6 +307,8 @@ const ORACLE = {
     rejected: { type: 'array', items: { type: 'object', properties: { probe: { type: 'string' }, reason: { type: 'string' } }, required: ['probe', 'reason'] } },
     oracleReachable: { type: 'boolean', description: 'false only when that exit status is 6' },
     detail: { type: 'string' },
+    pending: { type: 'boolean' },
+    run: { type: 'string' },
   },
   required: ['exitStatus', 'goldens', 'quarantined', 'rejected', 'oracleReachable'],
 }
@@ -375,7 +347,7 @@ function oracleStop(oracle, base, stage) {
     return { ...base, status: 'oracle-refused', stage, exitStatus: oracle.exitStatus, reason: `harness/oracle-request exited with status ${oracle.exitStatus} for the probes of the area: ${ORACLE_REFUSALS.get(oracle.exitStatus)}`, ...detail }
   }
   if (!oracleAnswered(oracle.exitStatus)) {
-    return { ...base, status: 'lost', stage, reason: `harness/oracle-request did not answer for the probes of the area (relayed exit status ${JSON.stringify(oracle.exitStatus)}; 0 to 4 are answers of the run job and 6 is a Mac that cannot be reached), so it is not known which probes have goldens; a request that is still going under .harness/long/ in the shard is waited for by the next run of the item`, ...detail }
+    return { ...base, status: 'lost', stage, reason: `harness/oracle-request did not answer for the probes of the area (relayed exit status ${JSON.stringify(oracle.exitStatus)}; 0 to 4 are answers of the run job and 6 is a Mac that cannot be reached), so it is not known which probes have goldens; a request that is still going under .harness/step/ (a helper's) or .harness/long/ (the probe author's) in the shard is waited for by the next run of the item`, ...detail }
   }
   if (oracle.oracleReachable !== true) {
     return { ...base, status: 'lost', stage, reason: `the agent reported that the oracle cannot be reached although harness/oracle-request exited with status ${oracle.exitStatus}, which is an answer of the oracle; only status 6 is a Mac that cannot be reached`, ...detail }
@@ -411,7 +383,7 @@ const leftover = area => ` Before you answer, run in the shard: ${goldenStatus(a
 const GOLDENS = {
   type: 'object',
   properties: {
-    exitStatus: { type: 'integer', description: 'the number after "exit=" on the last line printed; -1 when there is no such line' },
+    exitStatus: { type: 'integer', description: 'the exit status of the command harness/step ran; -1 when it could not tell it' },
     uncommitted: { type: 'integer', description: 'how many lines git status printed before that line' },
     detail: { type: 'string' },
   },
@@ -425,10 +397,7 @@ async function goldensCommitted(area, base, critical, when) {
   const command = goldenStatus(area)
   const stage = 'golden-check'
   const lost = reason => ({ ...base, status: 'lost', stage, ...reason })
-  const ask = round => agent(
-    `${read('PROMPT.md §4.5')}
-cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. Set uncommitted to the number of lines it printed before that line on standard output: each is one golden of the area ${area} that is modified, deleted, or untracked. Report no path and no name of a file. Put anything it printed on standard error in detail. Do not edit anything, do not commit, and do not retry.`,
-    { label: `goldens ${when}${round} ${area}`, phase: 'Oracle', schema: GOLDENS, ...helperFor(critical) })
+  const ask = round => step(`goldens ${area}`, { label: `goldens ${when}${round} ${area}`, phase: 'Oracle', schema: GOLDENS }, critical)
   const usable = answer => {
     if (!answer) return { problem: { reason: `the helper that runs ${command} (${when}) gave no answer, so it is not known whether every golden of ${area} is committed` } }
     const detail = typeof answer.detail === 'string' && answer.detail ? { detail: answer.detail } : {}
@@ -439,10 +408,7 @@ cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exi
   const first = usable(await ask(''))
   if (first.problem) return lost(first.problem)
   if (first.uncommitted === 0) return null
-  const committed = await agent(
-    `${read('PROMPT.md §2.3 and §4.5')}${where(area)}
-The oracle daemon wrote goldens of the area ${area} that nobody committed, so the reviewer and the merge queue would not see them. Then ${commitGoldens(area)}, and commit nothing else. Then run ${command} again and say in summary only how many lines it printed before its last line: no path and no name of a file.`,
-    { label: `golden-commit ${when} ${area}`, phase: 'Oracle', schema: WORK, ...helperFor(critical) })
+  const committed = await step(`commit-goldens ${area} --item ${area} --milestone ${args.milestone}`, { label: `golden-commit ${when} ${area}`, phase: 'Oracle', schema: WORK }, critical)
   if (!committed) return lost({ reason: `${first.uncommitted} goldens of ${area} are uncommitted in the shard (${when}) and the helper that commits them gave no answer` })
   const second = usable(await ask(' again'))
   if (second.problem) return lost(second.problem)
@@ -454,12 +420,8 @@ The oracle daemon wrote goldens of the area ${area} that nobody committed, so th
 // A commit of the daemon's quarantine lines carries the unit's trailer and holds nothing an author
 // wrote, whichever run made it, so it is no memo and no earlier work to continue from (RULEBOOK R53).
 async function authoredCommitsOf(unit, when, critical) {
-  const command = `names=$(harness/item commits ${unit}); status=$?; for name in $names; do git diff-tree --root --no-commit-id --name-only -r "$name" | grep -q -v -x -F ${QUARANTINE_LIST} && echo "$name"; done; echo "exit=$status"`
   const what = `the commits of ${unit} that change a file other than ${QUARANTINE_LIST}`
-  const listed = await agent(
-    `${read('PROMPT.md §4.5')}
-cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. Set commits to the non-empty lines printed before that line on standard output, each exactly as printed and in order; an empty list when there are none. Put anything it printed on standard error in detail. Do not edit anything, do not commit, and do not retry.`,
-    { label: `commits ${when} ${unit}`, phase: 'Spec and probes', schema: COMMITS, ...helperFor(critical) })
+  const listed = await step(`authored-commits ${unit}`, { label: `commits ${when} ${unit}`, phase: 'Spec and probes', schema: COMMITS }, critical)
   if (!listed) return { problem: { reason: `the helper that lists ${what} (${when}) gave no answer` } }
   const detail = typeof listed.detail === 'string' && listed.detail ? { detail: listed.detail } : {}
   if (listed.exitStatus !== 0) {
@@ -476,7 +438,7 @@ cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exi
 const QUARANTINE = {
   type: 'object',
   properties: {
-    exitStatus: { type: 'integer', description: 'the number after "exit=" on the last line printed; -1 when there is no such line' },
+    exitStatus: { type: 'integer', description: 'the exit status of the command harness/step ran; -1 when it could not tell it' },
     own: { type: 'integer', description: 'the number after "own="; -1 when there is no such line' },
     other: { type: 'integer', description: 'the number after "other="; -1 when there is no such line' },
     missing: { type: 'integer', description: 'the number after "missing="; -1 when there is no such line' },
@@ -498,10 +460,7 @@ async function quarantineCommitted(area, base, critical, when) {
   const stage = 'quarantine-check'
   const lost = reason => ({ ...base, status: 'lost', stage, ...reason })
   const gate = `the gate on main would judge the probes of ${area} that the oracle daemon quarantined NO_GOLDEN`
-  const ask = round => agent(
-    `${read('PROMPT.md §4.5')}
-cd ${args.shardDir} and run: ${command}. It prints four lines, each a name, "=", and a number. Set exitStatus to the number after "exit=", own to the number after "own=", other to the number after "other=", and missing to the number after "missing=", each -1 when there is no such line. own is the number of lines of ${QUARANTINE_LIST} that belong to the area ${area} and are not committed, other the number of its other lines that are not committed, and missing is 1 when the list is committed and no longer in the shard. Report no line of the list and no name of a probe. Put anything it printed on standard error in detail. Do not edit anything, do not commit, and do not retry.`,
-    { label: `quarantine ${when}${round} ${area}`, phase: 'Oracle', schema: QUARANTINE, ...helperFor(critical) })
+  const ask = round => step(`quarantine ${area}`, { label: `quarantine ${when}${round} ${area}`, phase: 'Oracle', schema: QUARANTINE }, critical)
   const usable = answer => {
     const unknown = `so it is not known whether the lines of ${area} in ${QUARANTINE_LIST} are committed as the oracle daemon left them`
     if (!answer) return { problem: { reason: `the helper that runs the check of ${QUARANTINE_LIST} (${when}) gave no answer, ${unknown}` } }
@@ -519,10 +478,7 @@ cd ${args.shardDir} and run: ${command}. It prints four lines, each a name, "=",
   if (first.problem) return lost(first.problem)
   if (first.own === 0) return null
   if (first.other > 0) return mixed(first)
-  const committed = await agent(
-    `${read('PROMPT.md §2.3 and §4.5')}${where(area)}
-The oracle daemon appended lines for probes of the area ${area} to the quarantine list ${QUARANTINE_LIST} in the shard and nobody committed them, so ${gate} (PROMPT.md §7.2 item 4). Run: ${command}. Only when it prints "missing=0", "other=0", and a number above 0 after "own=", commit the file by explicit path and exactly as it is in the shard: \`git add -- ${QUARANTINE_LIST}\` and commit that one path. When it prints a number above 0 after "other=", the list also holds uncommitted lines that are not of this area, which belong to another unit: commit nothing and say so in summary. When it prints "missing=1", the list is gone, which is not the daemon's doing: commit nothing and say so in summary. Never edit the list (PROMPT_AMENDMENTS item 15), and commit nothing else. Then run the command again and say in summary only the four lines it printed: no line of the list and no name of a probe.`,
-    { label: `quarantine-commit ${when} ${area}`, phase: 'Oracle', schema: WORK, ...helperFor(critical) })
+  const committed = await step(`commit-quarantine ${area} --item ${area} --milestone ${args.milestone}`, { label: `quarantine-commit ${when} ${area}`, phase: 'Oracle', schema: WORK }, critical)
   if (!committed) return lost({ reason: `${QUARANTINE_LIST} holds ${first.own} uncommitted lines of ${area} in the shard (${when}) and the helper that commits it gave no answer` })
   const second = usable(await ask(' again'))
   if (second.problem) return lost(second.problem)
@@ -532,18 +488,16 @@ The oracle daemon appended lines for probes of the area ${area} to the quarantin
 }
 
 // The oracle stage: {oracle} with the final counts, or {stop} with the result that ends the unit.
-// which names the probes to register; labels names the two agents, so that a second pass after the
-// review is told from the first.
-// The request runs detached and is waited for in calls that each return (longRun): in cycles 25 to 27
-// the helper ran it as a background task of its own session, answered before it had ended that the
-// oracle could not be reached, and the task and with it the request ended with that answer.
+// which names the probes the stage is for, which the request of the whole area covers; labels names
+// the two agents, so that a second pass after the review is told from the first.
+// The request runs detached under harness/step and is waited for in calls that each return: in cycles
+// 25 to 27 the helper ran it as a background task of its own session, answered before it had ended
+// that the oracle could not be reached, and the task and with it the request ended with that answer.
 async function oracleStage(area, base, critical, which, labels) {
   const lost = stage => ({ ...base, status: 'lost', stage })
-  let oracle = await agent(
-    `${read('PROMPT.md §7.2')}${where(area)}
-Register ${which} with harness/oracle-request and wait until the goldens are available, however long that takes.
-${oraclePrompt(area)} Commit the goldens the oracle daemon wrote, without changing them, and ${QUARANTINE_LIST} when the daemon appended lines of this area to it, as told below.${leftover(area)} Report how many goldens were produced, which probes were quarantined, and which were rejected (build error, crash, timeout) with the diagnostic for each.`,
-    { label: `${labels.oracle} ${area}`, phase: 'Oracle', schema: ORACLE, ...helperFor(critical) })
+  // The request is for every probe of the area (which among them), answered from the cache for what
+  // has run, and harness/step commits the goldens and the quarantine lines it left.
+  let oracle = await step(`oracle ${area} --item ${area} --milestone ${args.milestone}`, { label: `${labels.oracle} ${area}`, phase: 'Oracle', schema: ORACLE }, critical)
   if (!oracle) return { stop: lost(labels.oracle) }
   let stop = oracleStop(oracle, base, labels.oracle)
   // Status 2 is the one refusal a probe of the area can cause (a name, an entry that is no file, a
@@ -575,26 +529,20 @@ ${oraclePrompt(area, unusable ? AGAIN_AFTER_REPAIR : AGAIN)} Commit the probes a
 // runs, the reviewer reads the memo and the probes, and the merge queue judges it with the baseline
 // gate, which lets a probe that is FAIL or TRAP on Linux through as what it is.
 
-// The same command with --baseline, which harness/merge-request passes on to the gate.
-function baselineMergeCommand(unit, reviewerCount, area) {
-  const plain = mergeCommand(unit, reviewerCount, area)
-  const command = plain.replace(' --json;', ' --baseline --json;')
-  if (!area || command === plain) throw new Error('the baseline gate needs an area and the merge command its --json')
-  return command
-}
-
 // What a helper relays of a plain tools/conform run over the area with its holdout: how many probes
 // each set has and how many of them lack a golden. Counts only; nothing else of the holdout.
 const STATE = {
   type: 'object',
   properties: {
-    exitStatus: { type: 'integer', description: 'the number after "exit=" on the last line printed; -1 when there is no such line' },
+    exitStatus: { type: 'integer', description: 'the exit status of the command harness/step ran; -1 when it could not tell it' },
     printedJson: { type: 'boolean', description: 'false when tools/conform printed no JSON object' },
     publicProbes: { type: 'integer' },
     holdoutProbes: { type: 'integer' },
     publicWithoutGolden: { type: 'integer' },
     holdoutWithoutGolden: { type: 'integer' },
     detail: { type: 'string' },
+    pending: { type: 'boolean' },
+    run: { type: 'string' },
   },
   required: ['exitStatus', 'printedJson', 'publicProbes', 'holdoutProbes', 'publicWithoutGolden', 'holdoutWithoutGolden'],
 }
@@ -608,10 +556,7 @@ const count = value => Number.isInteger(value) && value >= 0
 // lost unit when it could not be had (RULEBOOK R53: a retry continues from what is there).
 async function stateOf(area, critical) {
   const command = stateCommand(area)
-  const answer = await agent(
-    `${read('PROMPT.md §7.3')}
-${longRun(`state-${area}`, command)}cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. If it printed a JSON object before that line, set printedJson to true and take four counts from the member "${area}" of its member "areas": publicProbes is public.total, publicWithoutGolden is public.no_golden, holdoutProbes is holdout.total, and holdoutWithoutGolden is holdout.no_golden; a member that is not there counts as 0 (an area without probes has no entry). Report nothing else of the holdout. If it printed no JSON object, set printedJson to false and every count to 0, and put what it printed in detail. Do not edit anything, do not commit, and do not retry.`,
-    { label: `state ${area}`, phase: 'Spec and probes', schema: STATE, ...helperFor(critical) })
+  const answer = await step(`state ${area}`, { label: `state ${area}`, phase: 'Spec and probes', schema: STATE }, critical)
   if (!answer) return { problem: { reason: `the helper that runs ${command} gave no answer, so what the earlier run of the unit left is not known` } }
   const detail = typeof answer.detail === 'string' && answer.detail ? { detail: answer.detail } : {}
   if (answer.printedJson !== true || !judgedExit(answer.exitStatus)) {
@@ -651,9 +596,11 @@ function goldenProbe(finding, area) {
 const FAILING = {
   type: 'object',
   properties: {
-    exitStatus: { type: 'integer', description: 'the number after "exit=" on the last line printed; -1 when there is no such line' },
+    exitStatus: { type: 'integer', description: 'the exit status of the command harness/step ran; -1 when it could not tell it' },
     failing: { type: 'array', items: { type: 'string' }, description: 'the probe ids of the lines that start with FAIL or TRAP, exactly as printed, in order' },
     detail: { type: 'string' },
+    pending: { type: 'boolean' },
+    run: { type: 'string' },
   },
   required: ['exitStatus', 'failing'],
 }
@@ -663,10 +610,7 @@ const failingCommand = area => `tools/conform --no-write --filter ${area}; echo 
 // reason of a lost unit. The holdout is not run: the result of the unit names public probes only.
 async function failingProbes(area, critical) {
   const command = failingCommand(area)
-  const answer = await agent(
-    `${read('PROMPT.md §7.3')}
-${longRun(`failing-${area}`, command)}cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. Set failing to the probe ids of the lines of standard output that start, at the first column, with "FAIL " or "TRAP ": the id is the rest of such a line, exactly as printed and in order; an empty list when there is no such line. Lines that start with anything else, the indented lines among them, are not listed. Put the last line that starts with "conform:" in detail. Do not edit anything, do not commit, and do not retry.`,
-    { label: `failing ${area}`, phase: 'Judge', schema: FAILING, ...helperFor(critical) })
+  const answer = await step(`failing ${area}`, { label: `failing ${area}`, phase: 'Judge', schema: FAILING }, critical)
   if (!answer) return { problem: { reason: `the helper that runs ${command} gave no answer, so the public probes that fail on Linux are not known` } }
   const detail = typeof answer.detail === 'string' && answer.detail ? { detail: answer.detail } : {}
   if (!judgedExit(answer.exitStatus)) {
@@ -697,7 +641,7 @@ const GAP_REDRAWS = 2
 const GAP = {
   type: 'object',
   properties: {
-    exitStatus: { type: 'integer', description: 'the number after "exit=" on the last line printed; -1 when there is no such line' },
+    exitStatus: { type: 'integer', description: 'the exit status of the command harness/step ran; -1 when it could not tell it' },
     printedJson: { type: 'boolean', description: 'false when tools/conform printed no JSON object' },
     publicProbes: { type: 'integer' },
     publicQuarantined: { type: 'integer' },
@@ -707,6 +651,8 @@ const GAP = {
     holdoutPassing: { type: 'integer' },
     overLimit: { type: 'boolean', description: 'true when the member "overfit" of the JSON object holds the area' },
     detail: { type: 'string' },
+    pending: { type: 'boolean' },
+    run: { type: 'string' },
   },
   required: ['exitStatus', 'printedJson', 'publicProbes', 'publicQuarantined', 'publicPassing', 'holdoutProbes', 'holdoutQuarantined', 'holdoutPassing', 'overLimit'],
 }
@@ -718,10 +664,7 @@ const gapCommand = area => stateCommand(area)
 // No reason holds a count of the holdout (RULEBOOK R56).
 async function holdoutGap(area, critical, round) {
   const command = gapCommand(area)
-  const answer = await agent(
-    `${read('PROMPT.md §7.3 and §7.4')}
-${longRun(`gap-${area}`, command)}cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. If it printed a JSON object before that line, set printedJson to true and take six counts from the member "${area}" of its member "areas", exactly as printed: publicProbes is public.total, publicQuarantined is public.quarantined, publicPassing is public.pass, holdoutProbes is holdout.total, holdoutQuarantined is holdout.quarantined, and holdoutPassing is holdout.pass; a member that is not there counts as 0. Set overLimit to true when the list that is its member "overfit" holds "${area}", and to false otherwise. Compute nothing yourself and report nothing else of the holdout. If it printed no JSON object, set printedJson to false, every count to 0, and overLimit to false, and put what it printed in detail. Do not edit anything, do not commit, and do not retry.`,
-    { label: `gap${round} ${area}`, phase: 'Oracle', schema: GAP, ...helperFor(critical) })
+  const answer = await step(`gap ${area}`, { label: `gap${round} ${area}`, phase: 'Oracle', schema: GAP }, critical)
   if (!answer) return { problem: { reason: `the helper that runs ${command} gave no answer, so it is not known whether the public and holdout pass rates of ${area} are within ${GAP_POINTS} points` } }
   const detail = typeof answer.detail === 'string' && answer.detail ? { detail: answer.detail } : {}
   if (answer.printedJson !== true || !judgedExit(answer.exitStatus)) {

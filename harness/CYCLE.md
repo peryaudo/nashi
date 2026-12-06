@@ -84,11 +84,31 @@ which the workflows launch; the planner is not asked about it.
    merge queue ran `make check` on the merged tree: when the item's merge-log line has `merged: true`
    and its `main` is the commit main is at, that run is the check, and it is not repeated on main for
    the same commit; run it again only after a commit the merge queue did not judge. Then per item:
+   - `queued` (PROMPT_AMENDMENTS item 37 (a)): the unit passed review and is a request of
+     `harness/merge-daemon`, which runs `harness/merge-request` for each request in order; the result
+     names it in `requestId`. Record nothing yet and do not launch the item again while the request
+     is open. Keep the result's other fields (findings, `outOfScope`, `failingPublicProbes`, `rules`,
+     `regenerate`) with the id: they are recorded as below once the merge is decided. Read the
+     daemon's result with `harness/merge-daemon --result <requestId>` (the file
+     `harness/state/merge-results/<requestId>.json`; exit status 3 while there is none). Its
+     `status` is `merged`, `sendback`, `refused`, or `lost`, read exactly as the bullets below read
+     a workflow result with that status: a `sendback` was reverted in the shard by the daemon and
+     carries `reverted` and `revertProblem` as a workflow's does, a `refused` one has `stage: merge`
+     and the reason merge-request printed, and a `lost` one is a failure of the machinery (no
+     result printed, a report that contradicts itself) that leaves the unit's commits in the shard,
+     to be submitted again with `harness/merge-request --json` in the shard once its `reason` is
+     cleared. While the result is missing, `harness/merge-daemon --status` says whether a daemon
+     runs and which requests are pending: when the request is pending and no daemon runs, start one
+     with `harness/merge-daemon` in the background from the root worktree; at the end of the cycle
+     write every open request id with its item under in-progress work in `PROGRESS.md`, so that the
+     next cycle reads its result first. Never run `harness/merge-request` yourself for a unit that
+     has an open request.
    - `merged`: `tools/next-work --record <id> ok`.
    - `sendback` (judged and failed): `tools/next-work --record <id> fail`, and add the flag `sendback`
      to the BACKLOG line (it still has one reviewer, PROMPT_AMENDMENTS item 23). If the reason is that critical-path files
      were touched, add the flag `critical` instead. The implementer is told only the area name.
-     The workflow reverted the unit in the shard and the result says how that went. `reverted: true`:
+     The workflow, or for a queued unit the merge daemon, reverted the unit in the shard and the
+     result says how that went. `reverted: true`:
      nothing more to do. `reverted: false`, or no `reverted` field at all: the revert is not known to
      have succeeded and the unit's commits may still be in the shard, where the next run would take
      them for its own. The failure is recorded all the same, but the item is not launched again

@@ -30,6 +30,10 @@ REQUIRED_DENY = [
     "Edit(/PROMPT.md)",
 ]
 REQUIRED_MODELS = ["claude-fable-5-2", "claude-opus-5-5"]
+# Sonnet 5.5 is allowed for the two helper roles and for no other (PROMPT_AMENDMENTS item 37 (e)).
+HELPER_MODEL = "claude-sonnet-5-5"
+HELPER_AGENTS = {"nashi-helper", "nashi-helper-critical"}
+AVAILABLE_MODELS = REQUIRED_MODELS + [HELPER_MODEL]
 HOOK_COMMAND = 'python3 "${CLAUDE_PROJECT_DIR}/.claude/hooks/pretool.py"'
 HOOK_TOOLS = {"Bash", "Write", "Edit", "MultiEdit", "NotebookEdit", "Read", "Grep", "Glob", "WebFetch", "WebSearch"}
 DECLARATION = re.compile(
@@ -92,8 +96,8 @@ def check_settings(errors):
     except (OSError, ValueError) as error:
         errors.append(".claude/settings.json: unreadable (%s)" % error)
         return
-    if settings.get("availableModels") != REQUIRED_MODELS:
-        errors.append(".claude/settings.json: availableModels must be exactly %s (§4.4.1)" % REQUIRED_MODELS)
+    if settings.get("availableModels") != AVAILABLE_MODELS:
+        errors.append(".claude/settings.json: availableModels must be exactly %s (§4.4.1, PROMPT_AMENDMENTS item 37 (e))" % AVAILABLE_MODELS)
     if settings.get("model") not in REQUIRED_MODELS:
         errors.append(".claude/settings.json: model must be one of %s" % REQUIRED_MODELS)
     permissions = settings.get("permissions", {})
@@ -123,7 +127,10 @@ def check_settings(errors):
         for name in sorted(os.listdir(agents)):
             with open(os.path.join(agents, name)) as f:
                 model = re.search(r"^model:\s*(\S+)", f.read(), re.M)
-            if not model or model.group(1) not in REQUIRED_MODELS:
+            if name[:-len(".md")] in HELPER_AGENTS:
+                if not model or model.group(1) != HELPER_MODEL:
+                    errors.append(".claude/agents/%s: a helper runs on %s (PROMPT_AMENDMENTS item 37 (e))" % (name, HELPER_MODEL))
+            elif not model or model.group(1) not in REQUIRED_MODELS:
                 errors.append(".claude/agents/%s: model must be one of %s (§4.4.1)" % (name, REQUIRED_MODELS))
     workflows = os.path.join(ROOT, ".claude", "workflows")
     if os.path.isdir(workflows):
@@ -144,12 +151,18 @@ def check_settings(errors):
                     line = text.count("\n", 0, call.start()) + 1
                     errors.append(".claude/workflows/%s:%d: agent() must take its model and agent type from ROLES (§4.4.1)" % (name, line))
             table = re.search(r"^const ROLES = \{(.*?)^\}", text, re.S | re.M)
-            constants = dict(re.findall(r"^const (FABLE|OPUS) = '([^']+)'", text, re.M))
-            if any(constants.get(k, v) != v for k, v in (("FABLE", REQUIRED_MODELS[0]), ("OPUS", REQUIRED_MODELS[1]))):
-                errors.append(".claude/workflows/%s: FABLE and OPUS must name the two permitted models" % name)
+            constants = dict(re.findall(r"^const (FABLE|OPUS|SONNET) = '([^']+)'", text, re.M))
+            if any(constants.get(k, v) != v for k, v in (("FABLE", REQUIRED_MODELS[0]), ("OPUS", REQUIRED_MODELS[1]), ("SONNET", HELPER_MODEL))):
+                errors.append(".claude/workflows/%s: FABLE, OPUS, and SONNET must name the permitted models" % name)
+            if HELPER_MODEL in re.sub(r"^const SONNET = '[^']+'$", "", text, flags=re.M):
+                errors.append(".claude/workflows/%s: %s is named only by the constant SONNET" % (name, HELPER_MODEL))
             for entry in re.findall(r"^\s+\w+: \{([^}]*)\}", table.group(1) if table else "", re.M):
-                if not re.search(r"model: (FABLE|OPUS)\b", entry) or "agentType: 'nashi-" not in entry:
-                    errors.append(".claude/workflows/%s: every ROLES entry needs model: FABLE|OPUS and a nashi- agent type" % name)
+                model = re.search(r"model: (FABLE|OPUS|SONNET)\b", entry)
+                agent = re.search(r"agentType: '(nashi-[^']+)'", entry)
+                if not model or not agent:
+                    errors.append(".claude/workflows/%s: every ROLES entry needs model: FABLE|OPUS|SONNET and a nashi- agent type" % name)
+                elif (model.group(1) == "SONNET") != (agent.group(1) in HELPER_AGENTS):
+                    errors.append(".claude/workflows/%s: a ROLES entry runs on SONNET exactly when it is a helper (PROMPT_AMENDMENTS item 37 (e)): %s" % (name, entry.strip()))
             for helper in re.findall(r"^const \w+For = .*$", text, re.M):
                 if not re.fullmatch(r"const \w+For = critical => \(critical \? ROLES\.\w+Critical : ROLES\.\w+\)", helper):
                     errors.append(".claude/workflows/%s: role helper must choose between two ROLES entries: %s" % (name, helper))

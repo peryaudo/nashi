@@ -1,0 +1,859 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""The helper steps of the workflows as deterministic commands (PROMPT_AMENDMENTS item 37 (b)).
+
+Usage (inside a shard worktree):
+  harness/step <name> [args]
+Each step runs to its end and prints one line of compact JSON with exactly the fields the schema of
+the workflow's helper call holds; a helper returns that line unchanged, and the workflow branches on
+it. What a helper used to read out of a command's text (which status a result is, what is left
+uncommitted, which commits belong to a unit) is decided here, and a failure of the step itself is
+put into the same fields (exitStatus -1, or committed false, with what went wrong in detail or
+summary), never into an empty result. The exit status is 0 whenever the line was printed and 2 for a
+command line that cannot be used (the line then says why, in the fields of the step when its name
+is known).
+
+Steps that read the shard:
+  commits <unit>              {exitStatus, commits, detail?}: `harness/item commits <unit>`, its exit
+                              status and the names it printed, in order.
+  authored-commits <unit>     the same, keeping the commits that change a file other than
+                              conformance/quarantine.txt (area-loop: such a commit is the oracle
+                              daemon's, whichever run made it, and no author's work).
+  revert <unit>               {exitStatus, detail?}: `harness/item revert <unit>`.
+  goldens <area>              {exitStatus, uncommitted, detail?}: how many goldens of the area, of
+                              both sets, git status lists as modified, deleted, or untracked. A count
+                              only: the paths name holdout probes (RULEBOOK R56).
+  quarantine <area>           {exitStatus, own, other, missing, detail?}: the uncommitted lines of
+                              conformance/quarantine.txt against HEAD, as diff counts them: those of
+                              the area (own), the rest (other), and missing 1 when the list is
+                              committed and gone from the shard.
+Steps that commit (each by explicit path, in the form of harness/commit-template.txt, under the
+trailer "Item: <unit>"; they print {committed, summary} and never name a path):
+  commit-goldens <area> --item <unit> --milestone <M>
+      every golden of the area git status lists, except a deleted one, which is committed only when
+      it is a holdout golden the oracle daemon removed after writing the public golden of the same
+      id (oracle/OracleHost/README.md, "What is written"): that public golden is new or changed in
+      the same status, or committed and unchanged while the probe of the id is public. Any other
+      deletion is not the daemon's and is kept, counted in the summary.
+  commit-quarantine <area> --item <unit> --milestone <M>
+      conformance/quarantine.txt, only while its uncommitted lines are all of the area and it is
+      there (missing 0, other 0, own above 0); otherwise nothing. The summary gives the counts after.
+  queue-merge --item <unit> --reviewers <1|2> [--area <Module/Area> [--baseline]]
+      {queued, requestId, reason?}: puts the unit on the queue of harness/merge-daemon as a request
+      file below harness/state/merge-queue/ of the root worktree and starts the daemon when none
+      runs. A unit of this shard that is already queued and not yet judged gets the id of that
+      request again, and nothing is queued twice (RULEBOOK R53).
+Steps that run a command which can take longer than one call of an agent (the command is started
+detached, below .harness/step/<run>/ of the shard, which git ignores, and waited for at most
+--wait seconds, 200 unless given, so that no call of a helper outlasts four minutes; while it goes on the step prints the fields of its schema with
+their empty values and "pending": true, "run": "<run>", and `harness/step wait <run>` waits again
+and prints the result once it has ended. A run of the same step and arguments that is still going
+is waited for, never started a second time; a run that ended is started again):
+  oracle <area> --item <unit> --milestone <M>
+      {exitStatus, goldens, quarantined, rejected, oracleReachable, detail?, pending?, run?}:
+      `harness/oracle-request --timeout 86400 --area <area>` and its result (the full result file
+      when it names one in holdout_result). Exit status 6 alone is a Mac that cannot be reached.
+      After it ended the step commits the goldens and the quarantine list as the two steps above.
+  state <area>    {exitStatus, printedJson, publicProbes, holdoutProbes, publicWithoutGolden,
+                  holdoutWithoutGolden, detail?}: `tools/conform --holdout --no-write --json
+                  --filter <area>`, the counts of its member areas.<area> (0 for a member it lacks).
+  gap <area>      {exitStatus, printedJson, publicProbes, publicQuarantined, publicPassing,
+                  holdoutProbes, holdoutQuarantined, holdoutPassing, overLimit, detail?}: the same
+                  command; overLimit is whether its member "overfit" holds the area.
+  failing <area>  {exitStatus, failing, detail?}: `tools/conform --no-write --filter <area>`, the ids
+                  of its lines that start with "FAIL " or "TRAP ", and its last "conform:" line.
+  regressions <area>
+                  {exitStatus, failing, printedCount, passed, total, detail?}: the same command, the
+                  case ids of its lines "FAIL regression <id>" and the counts of its last line
+                  "conform: regression cases: <passed>/<total> PASS".
+  rebuild         {exitStatus, errorCount, files, detail?}: `harness/build-request --json`, its error
+                  diagnostics grouped by file, each as "<line>:<column>: <message>".
+  fuzz --module <M> --seeds <first> <last> --item <unit>
+                  {exitStatus, printedSummary, cases, diffs, diffFiles, simulatorCrashes, unstable,
+                  output, detail?}: `fuzz/<M>/run --seeds <first> <last>` and the summary it ends
+                  with (fuzz/minimize/README.md, "Commands"); output is the file that keeps what it
+                  printed.
+  minimize --module <M> --work <dir> --item <unit> --milestone <MS> <diff file>...
+                  {exitStatus, printedResult, regressionCases, notDiffering, committed,
+                  uncommitted, detail?}: `fuzz/minimize/minimize`, the commit of the regression
+                  cases it wrote when it exited with 0, and the count of what git status then lists
+                  below conformance/regressions/<M> (-1 when not counted).
+  wait <run>      waits for a run that one of these steps started and prints its result.
+  app-build <app> {built, launched, unresolved, traps, otherErrors, problem?}: `nashi build
+                  apps/<app>/src --json` and the unresolved symbols among its error diagnostics;
+                  problem says why there is no tally (the nashi command is not there yet).
+"""
+import json
+import os
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import textwrap
+import time
+
+ITEM = re.compile(r"[A-Za-z0-9_./+-]+\Z")
+AREA = re.compile(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_+-]*\Z")
+MODULE = re.compile(r"[A-Za-z][A-Za-z0-9_]*\Z")
+MILESTONE = re.compile(r"M[0-9]+\Z")
+RUN = re.compile(r"[A-Za-z0-9_.-]+\Z")
+SHA = re.compile(r"[0-9a-f]{40}\Z")
+QUARANTINE_LIST = "conformance/quarantine.txt"
+DEFAULT_WAIT = 200
+
+
+class Usage(Exception):
+    pass
+
+
+def emit(fields):
+    sys.stdout.write(json.dumps(fields, separators=(",", ":"), sort_keys=True) + "\n")
+    sys.stdout.flush()
+
+
+def run(cmd, cwd, stdin=None):
+    """(exit status, stdout, stderr) of a command; a command that cannot be started is status -1."""
+    try:
+        proc = subprocess.run(cmd, cwd=cwd, input=stdin, capture_output=True, text=True, errors="surrogateescape")
+    except OSError as error:
+        return -1, "", "%s: %s" % (cmd[0], error)
+    return proc.returncode, proc.stdout, proc.stderr
+
+
+def with_detail(fields, *texts):
+    text = "\n".join(t.strip() for t in texts if t and t.strip())
+    if text:
+        fields["detail"] = text[-4000:]
+    return fields
+
+
+def toplevel():
+    status, out, err = run(["git", "rev-parse", "--show-toplevel"], os.getcwd())
+    if status != 0:
+        raise Usage("not inside a worktree: %s" % err.strip())
+    return out.strip()
+
+
+def root_of(top):
+    status, out, err = run(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], top)
+    if status != 0:
+        raise Usage("the common directory of the repository is not known: %s" % err.strip())
+    return os.path.dirname(out.strip())
+
+
+def options(argv, names, flags=()):
+    """{name: value} of --name value pairs and flags, and the positional arguments, in order."""
+    found, rest, index = {}, [], 0
+    while index < len(argv):
+        arg = argv[index]
+        if arg in flags:
+            found[arg[2:]] = True
+            index += 1
+        elif arg in names:
+            if index + 1 >= len(argv) or arg[2:] in found:
+                raise Usage("%s needs one value, given once" % arg)
+            found[arg[2:]] = argv[index + 1]
+            index += 2
+        elif arg.startswith("--"):
+            raise Usage("unknown option %s" % arg)
+        else:
+            rest.append(arg)
+            index += 1
+    return found, rest
+
+
+def need(value, pattern, what):
+    if not isinstance(value, str) or not pattern.match(value):
+        raise Usage("%s %r is missing or not of the form the step takes" % (what, value))
+    return value
+
+
+# ---- reading the shard ----
+
+def commits_of(top, unit):
+    status, out, err = run([os.path.join(top, "harness", "item"), "commits", unit], top)
+    names = [line for line in out.splitlines() if line.strip()]
+    if status == 0 and (any(not SHA.match(n) for n in names) or len(set(names)) != len(names)):
+        return with_detail({"exitStatus": -1, "commits": []}, "harness/item commits printed something other than distinct commit names", out, err)
+    return with_detail({"exitStatus": status, "commits": names if status == 0 else []}, err)
+
+
+def step_commits(top, argv):
+    _, rest = options(argv, ())
+    if len(rest) != 1:
+        raise Usage("commits takes one unit")
+    return commits_of(top, need(rest[0], ITEM, "unit"))
+
+
+def step_authored_commits(top, argv):
+    _, rest = options(argv, ())
+    if len(rest) != 1:
+        raise Usage("authored-commits takes one unit")
+    listed = commits_of(top, need(rest[0], ITEM, "unit"))
+    if listed["exitStatus"] != 0:
+        return listed
+    kept = []
+    for name in listed["commits"]:
+        status, out, err = run(["git", "diff-tree", "--root", "--no-commit-id", "--name-only", "--no-renames", "-r", "-z", name], top)
+        if status != 0:
+            return with_detail({"exitStatus": -1, "commits": []}, "git diff-tree %s exited with status %d" % (name, status), err)
+        if any(path and path != QUARANTINE_LIST for path in out.split("\0")):
+            kept.append(name)
+    return with_detail({"exitStatus": 0, "commits": kept}, listed.get("detail", ""))
+
+
+def step_revert(top, argv):
+    _, rest = options(argv, ())
+    if len(rest) != 1:
+        raise Usage("revert takes one unit")
+    status, out, err = run([os.path.join(top, "harness", "item"), "revert", need(rest[0], ITEM, "unit")], top)
+    return with_detail({"exitStatus": status}, out, err)
+
+
+def golden_dirs(area):
+    return ["conformance/goldens/" + area, "conformance/goldens/_holdout/" + area]
+
+
+def golden_status(top, area):
+    """(status, [(code, path)], stderr) of git status over the goldens of the area."""
+    status, out, err = run(["git", "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all", "--"] + golden_dirs(area), top)
+    if status != 0:
+        return status, [], err
+    fields = out.split("\0")
+    if fields.pop() != "":
+        return -1, [], "git status printed an entry that does not end with NUL"
+    entries = []
+    for entry in fields:
+        if len(entry) < 4 or entry[2] != " ":
+            return -1, [], "git status printed an entry that cannot be read"
+        entries.append((entry[:2], entry[3:]))
+    return 0, entries, err
+
+
+def step_goldens(top, argv):
+    _, rest = options(argv, ())
+    if len(rest) != 1:
+        raise Usage("goldens takes one area")
+    status, entries, err = golden_status(top, need(rest[0], AREA, "area"))
+    return with_detail({"exitStatus": status, "uncommitted": len(entries)}, err if status != 0 else "")
+
+
+def quarantine_counts(top, area):
+    """{exitStatus, own, other, missing, detail?} of the uncommitted lines of the quarantine list."""
+    status, tracked, err = run(["git", "ls-tree", "--name-only", "HEAD", "--", QUARANTINE_LIST], top)
+    if status != 0:
+        return with_detail({"exitStatus": status, "own": -1, "other": -1, "missing": -1}, err)
+    path = os.path.join(top, QUARANTINE_LIST)
+    tracked = tracked.strip() != ""
+    present = os.path.isfile(path) and not os.path.islink(path)
+    if tracked and not present:
+        return {"exitStatus": 0, "own": 0, "other": 0, "missing": 1}
+    if not present:
+        return {"exitStatus": 0, "own": 0, "other": 0, "missing": 0}
+    head = ""
+    if tracked:
+        status, head, err = run(["git", "show", "HEAD:" + QUARANTINE_LIST], top)
+        if status != 0:
+            return with_detail({"exitStatus": -1, "own": -1, "other": -1, "missing": -1}, "git show of the committed list failed", err)
+    status, out, err = run(["diff", "-", QUARANTINE_LIST], top, stdin=head)
+    if status not in (0, 1):
+        return with_detail({"exitStatus": -1, "own": -1, "other": -1, "missing": -1}, "diff of the list exited with status %d" % status, err)
+    changed = [line for line in out.splitlines() if line[:2] in ("< ", "> ")]
+    own = sum(1 for line in changed if line[2:].startswith(area + "/"))
+    return {"exitStatus": 0, "own": own, "other": len(changed) - own, "missing": 0}
+
+
+def step_quarantine(top, argv):
+    _, rest = options(argv, ())
+    if len(rest) != 1:
+        raise Usage("quarantine takes one area")
+    return quarantine_counts(top, need(rest[0], AREA, "area"))
+
+
+# ---- committing ----
+
+def commit(top, paths, unit, milestone, module, subject, body):
+    """Commits exactly these paths, in the form of harness/commit-template.txt: (ok, why)."""
+    head = "[%s][%s] " % (milestone, module)
+    if len(head + subject) > 72:
+        subject = subject[:72 - len(head)].rstrip()
+    message = "%s%s\n\n%s\n\nItem: %s\n" % (head, subject, textwrap.fill(body, 72), unit)
+    status, _, err = run(["git", "add", "--"] + paths, top)
+    if status != 0:
+        return False, "git add exited with status %d: %s" % (status, err.strip())
+    status, out, err = run(["git", "commit", "-q", "-F", "-", "--"] + paths, top, stdin=message)
+    if status != 0:
+        return False, "git commit exited with status %d: %s" % (status, (err or out).strip())
+    return True, ""
+
+
+def regular(top, path):
+    full = os.path.join(top, path)
+    return os.path.isfile(full) and not os.path.islink(full)
+
+
+def exists(top, path):
+    full = os.path.join(top, path)
+    return os.path.lexists(full)
+
+
+def goldens_to_commit(top, area, entries):
+    """The paths of the goldens to commit and how many deleted ones are kept."""
+    listed = {path: code for code, path in entries}
+    changed = {"??", "A ", "AM", " M", "M ", "MM"}
+    holdout = "conformance/goldens/_holdout/" + area + "/"
+    paths, kept = [], 0
+    for code, path in entries:
+        if "D" not in code:
+            paths.append(path)
+            continue
+        ok = False
+        if path.startswith(holdout) and path.endswith(".json"):
+            rel = path[len("conformance/goldens/_holdout/"):]
+            public = "conformance/goldens/" + rel
+            probe = "conformance/probes/" + rel[:-len(".json")] + ".swift"
+            held = "conformance/hold" + "out/" + rel[:-len(".json")] + ".swift"
+            if regular(top, public):
+                if listed.get(public) in changed:
+                    ok = True
+                elif public not in listed and regular(top, probe) and not exists(top, held):
+                    ok = run(["git", "cat-file", "-e", "HEAD:" + public], top)[0] == 0
+        if ok:
+            paths.append(path)
+        else:
+            kept += 1
+    return paths, kept
+
+
+def commit_goldens(top, area, unit, milestone):
+    status, entries, err = golden_status(top, area)
+    if status != 0:
+        return {"committed": False, "summary": "git status over the goldens of %s exited with status %d, so nothing was committed: %s" % (area, status, err.strip())}
+    paths, kept = goldens_to_commit(top, area, entries)
+    keep = "; %d deleted goldens are not the oracle daemon's doing and were left as they are" % kept if kept else ""
+    if not paths:
+        return {"committed": False, "summary": "no golden of %s to commit%s" % (area, keep)}
+    ok, why = commit(top, paths, unit, milestone, area.split("/")[0], "Commit the goldens the oracle wrote for " + area.split("/")[1],
+                     "The oracle daemon wrote these goldens of %s in the shard; they are committed exactly as it left them, "
+                     "so that the reviewer and the merge queue see them (PROMPT.md section 7.2)." % area)
+    if not ok:
+        return {"committed": False, "summary": "%d goldens of %s were not committed: %s%s" % (len(paths), area, why, keep)}
+    return {"committed": True, "summary": "committed %d goldens of %s%s" % (len(paths), area, keep)}
+
+
+def step_commit_goldens(top, argv):
+    found, rest = options(argv, ("--item", "--milestone"))
+    if len(rest) != 1:
+        raise Usage("commit-goldens takes one area")
+    return commit_goldens(top, need(rest[0], AREA, "area"), need(found.get("item"), ITEM, "--item"), need(found.get("milestone"), MILESTONE, "--milestone"))
+
+
+def counts(found):
+    return "own=%s other=%s missing=%s" % (found["own"], found["other"], found["missing"])
+
+
+def commit_quarantine(top, area, unit, milestone):
+    found = quarantine_counts(top, area)
+    if found["exitStatus"] != 0:
+        return {"committed": False, "summary": "the count of the quarantine list failed, so nothing was committed: %s" % found.get("detail", "")}
+    if found["missing"] != 0 or found["other"] != 0 or found["own"] == 0:
+        return {"committed": False, "summary": "nothing committed: " + counts(found)}
+    ok, why = commit(top, [QUARANTINE_LIST], unit, milestone, area.split("/")[0], "Commit the quarantine lines of " + area.split("/")[1],
+                     "The oracle daemon appended lines for probes of %s to %s; the list is committed exactly as it left it, "
+                     "so that the gate on main does not judge those probes NO_GOLDEN (PROMPT.md section 7.2 item 4)." % (area, QUARANTINE_LIST))
+    after = quarantine_counts(top, area)
+    if not ok:
+        return {"committed": False, "summary": "the list was not committed: %s; %s" % (why, counts(after))}
+    return {"committed": True, "summary": "committed the quarantine list; " + counts(after)}
+
+
+def step_commit_quarantine(top, argv):
+    found, rest = options(argv, ("--item", "--milestone"))
+    if len(rest) != 1:
+        raise Usage("commit-quarantine takes one area")
+    return commit_quarantine(top, need(rest[0], AREA, "area"), need(found.get("item"), ITEM, "--item"), need(found.get("milestone"), MILESTONE, "--milestone"))
+
+
+# ---- the merge queue ----
+
+def step_queue_merge(top, argv):
+    found, rest = options(argv, ("--item", "--reviewers", "--area"), ("--baseline",))
+    if rest:
+        raise Usage("queue-merge takes no positional argument")
+    unit = need(found.get("item"), ITEM, "--item")
+    if found.get("reviewers") not in ("1", "2"):
+        raise Usage("--reviewers is 1 or 2")
+    area = found.get("area")
+    if area is not None:
+        need(area, AREA, "--area")
+    if found.get("baseline") and area is None:
+        raise Usage("--baseline names the gate of an area; give --area with it")
+    root = root_of(top)
+    if os.path.realpath(root) == os.path.realpath(top):
+        return {"queued": False, "requestId": "", "reason": "queue-merge runs inside a shard worktree, not the root worktree"}
+    daemon = os.path.join(root, "harness", "merge-daemon")
+    if not os.access(daemon, os.X_OK):
+        return {"queued": False, "requestId": "", "reason": "%s is not there: nothing would run the request, so none was queued" % daemon}
+    request = {"item": unit, "reviewers": int(found["reviewers"]), "area": area, "baseline": bool(found.get("baseline")), "shard": top}
+    status, out, err = run([daemon, "--enqueue", json.dumps(request)], root)
+    try:
+        answer = json.loads(out)
+    except ValueError:
+        answer = None
+    if status != 0 or not isinstance(answer, dict) or not isinstance(answer.get("requestId"), str):
+        return {"queued": False, "requestId": "", "reason": "harness/merge-daemon --enqueue exited with status %d: %s" % (status, (err or out).strip()[-2000:])}
+    return {"queued": True, "requestId": answer["requestId"]}
+
+
+# ---- long runs ----
+
+ORACLE_EMPTY = {"exitStatus": -1, "goldens": 0, "quarantined": [], "rejected": [], "oracleReachable": True}
+STATE_EMPTY = {"exitStatus": -1, "printedJson": False, "publicProbes": 0, "holdoutProbes": 0, "publicWithoutGolden": 0, "holdoutWithoutGolden": 0}
+GAP_EMPTY = {"exitStatus": -1, "printedJson": False, "publicProbes": 0, "publicQuarantined": 0, "publicPassing": 0,
+             "holdoutProbes": 0, "holdoutQuarantined": 0, "holdoutPassing": 0, "overLimit": False}
+FAILING_EMPTY = {"exitStatus": -1, "failing": []}
+REGRESSED_EMPTY = {"exitStatus": -1, "failing": [], "printedCount": False, "passed": 0, "total": 0}
+ERRORS_EMPTY = {"exitStatus": -1, "errorCount": 0, "files": []}
+RUN_EMPTY = {"exitStatus": -1, "printedSummary": False, "cases": 0, "diffs": 0, "diffFiles": [], "simulatorCrashes": [], "unstable": [], "output": ""}
+MINIMIZED_EMPTY = {"exitStatus": -1, "printedResult": False, "regressionCases": [], "notDiffering": [], "committed": False, "uncommitted": -1}
+
+
+def slug(text):
+    return re.sub(r"[^A-Za-z0-9_.-]", "_", text)
+
+
+def run_dir(top, key):
+    return os.path.join(top, ".harness", "step", key)
+
+
+def alive(directory):
+    try:
+        with open(os.path.join(directory, "pid")) as f:
+            pid = int(f.read().strip())
+    except (OSError, ValueError):
+        return False
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    # A child of this process that ended is a zombie until reaped; it no longer runs.
+    try:
+        with open("/proc/%d/stat" % pid) as f:
+            return f.read().rsplit(")", 1)[1].split()[0] != "Z"
+    except (OSError, IndexError):
+        return True
+
+
+def start(top, key, spec, command):
+    """Starts the command detached for the run, unless a run of the key still goes."""
+    directory = run_dir(top, key)
+    if os.path.isdir(directory) and alive(directory):
+        return
+    os.makedirs(directory, exist_ok=True)
+    for name in ("pid", "exit", "exit.tmp", "result.json", "out", "err", "spec.json"):
+        try:
+            os.remove(os.path.join(directory, name))
+        except FileNotFoundError:
+            pass
+    with open(os.path.join(directory, "spec.json"), "w") as f:
+        json.dump(spec, f)
+    wrapper = 'echo $$ > "$0/pid.tmp" && mv "$0/pid.tmp" "$0/pid"; "$@"; echo $? > "$0/exit.tmp"; mv "$0/exit.tmp" "$0/exit"'
+    with open(os.path.join(directory, "out"), "w") as out, open(os.path.join(directory, "err"), "w") as err:
+        subprocess.Popen(["bash", "-c", wrapper, directory] + command, cwd=top, stdin=subprocess.DEVNULL,
+                         stdout=out, stderr=err, start_new_session=True)
+    for _ in range(200):
+        if os.path.exists(os.path.join(directory, "pid")):
+            return
+        time.sleep(0.05)
+    raise RuntimeError("the command of the run %s did not start" % key)
+
+
+def ended(top, key, seconds):
+    """Waits at most seconds for the run to end; whether it has."""
+    directory = run_dir(top, key)
+    deadline = time.monotonic() + seconds
+    while alive(directory):
+        if time.monotonic() >= deadline:
+            return False
+        time.sleep(0.2)
+    return True
+
+
+def finished(top, key):
+    """(exit status or -1 when it was killed, stdout, stderr) of a run that ended."""
+    directory = run_dir(top, key)
+    try:
+        with open(os.path.join(directory, "exit")) as f:
+            status = int(f.read().strip())
+    except (OSError, ValueError):
+        status = -1
+    texts = []
+    for name in ("out", "err"):
+        try:
+            with open(os.path.join(directory, name), errors="replace") as f:
+                texts.append(f.read())
+        except OSError:
+            texts.append("")
+    return status, texts[0], texts[1]
+
+
+def last_object(text, member):
+    """The last JSON object in the text that runs to its end and has the member, or None."""
+    decoder = json.JSONDecoder()
+    found = None
+    for match in re.finditer(r"(?m)^\{", text):
+        try:
+            value, end = decoder.raw_decode(text, match.start())
+        except ValueError:
+            continue
+        if isinstance(value, dict) and member in value and text[end:].strip() == "":
+            found = value
+    return found
+
+
+def tail(text, lines=40):
+    return "\n".join(text.strip().splitlines()[-lines:])
+
+
+def number(value):
+    return value if type(value) is int and value >= 0 else 0
+
+
+def area_counts(result, area):
+    entry = result.get("areas", {}).get(area, {}) if isinstance(result.get("areas"), dict) else {}
+    entry = entry if isinstance(entry, dict) else {}
+    sets = {}
+    for name in ("public", "holdout"):
+        counts = entry.get(name, {})
+        sets[name] = counts if isinstance(counts, dict) else {}
+    return sets
+
+
+def read_oracle(top, spec, status, out, err):
+    area = spec["args"]["area"]
+    fields = dict(ORACLE_EMPTY, exitStatus=status, oracleReachable=status != 6)
+    result = last_object(out, "id")
+    if status in (0, 1) and isinstance(result, dict):
+        held = result.get("holdout_result")
+        if isinstance(held, str) and held:
+            try:
+                with open(os.path.join(root_of(top), held)) as f:
+                    result = json.load(f)
+            except (OSError, ValueError) as error:
+                return with_detail(dict(fields, exitStatus=-1), "the full result named in holdout_result cannot be read: %s" % error)
+        probes = result.get("probes") if isinstance(result, dict) else None
+        if not isinstance(probes, list) or not all(isinstance(p, dict) and isinstance(p.get("id"), str) for p in probes):
+            return with_detail(dict(fields, exitStatus=-1), "harness/oracle-request printed a result without a list of probes", tail(out))
+        fields["goldens"] = sum(1 for p in probes if p.get("status") == "golden")
+        fields["quarantined"] = [p["id"] for p in probes if p.get("status") == "quarantined"]
+        fields["rejected"] = [{"probe": p["id"], "reason": "%s: %s" % (p.get("status"), p.get("detail") or "")}
+                              for p in probes if p.get("status") not in ("golden", "quarantined")]
+        if status == 0 and (fields["quarantined"] or fields["rejected"]):
+            return with_detail(dict(fields, exitStatus=-1), "harness/oracle-request exited with status 0 and a probe without a golden")
+    elif status in (0, 1):
+        return with_detail(dict(fields, exitStatus=-1), "harness/oracle-request exited with status %d and printed no result" % status, tail(out), tail(err))
+    else:
+        with_detail(fields, tail(out), tail(err))
+    goldens = commit_goldens(top, area, spec["args"]["item"], spec["args"]["milestone"])
+    listed = commit_quarantine(top, area, spec["args"]["item"], spec["args"]["milestone"])
+    notes = [s["summary"] for s in (goldens, listed) if s["committed"]]
+    if notes and status not in (0, 1):
+        fields["detail"] = (fields.get("detail", "") + "\n" + "; ".join(notes)).strip()
+    return fields
+
+
+def read_state(top, spec, status, out, err):
+    area = spec["args"]["area"]
+    result = last_object(out, "areas")
+    if result is None:
+        return with_detail(dict(STATE_EMPTY, exitStatus=status), tail(out), tail(err))
+    sets = area_counts(result, area)
+    return {"exitStatus": status, "printedJson": True, "publicProbes": number(sets["public"].get("total")),
+            "publicWithoutGolden": number(sets["public"].get("no_golden")), "holdoutProbes": number(sets["holdout"].get("total")),
+            "holdoutWithoutGolden": number(sets["holdout"].get("no_golden"))}
+
+
+def read_gap(top, spec, status, out, err):
+    area = spec["args"]["area"]
+    result = last_object(out, "areas")
+    if result is None:
+        return with_detail(dict(GAP_EMPTY, exitStatus=status), tail(out), tail(err))
+    sets = area_counts(result, area)
+    overfit = result.get("overfit")
+    return {"exitStatus": status, "printedJson": True,
+            "publicProbes": number(sets["public"].get("total")), "publicQuarantined": number(sets["public"].get("quarantined")),
+            "publicPassing": number(sets["public"].get("pass")), "holdoutProbes": number(sets["holdout"].get("total")),
+            "holdoutQuarantined": number(sets["holdout"].get("quarantined")), "holdoutPassing": number(sets["holdout"].get("pass")),
+            "overLimit": isinstance(overfit, list) and area in overfit}
+
+
+def last_conform_line(out):
+    lines = [line for line in out.splitlines() if line.startswith("conform:")]
+    return lines[-1] if lines else ""
+
+
+def read_failing(top, spec, status, out, err):
+    failing = [line[5:] for line in out.splitlines() if line.startswith("FAIL ") or line.startswith("TRAP ")]
+    return with_detail({"exitStatus": status, "failing": failing}, last_conform_line(out), "" if status in (0, 1) else tail(err))
+
+
+REGRESSION_COUNT = re.compile(r"conform: regression cases: ([0-9]+)/([0-9]+) PASS")
+
+
+def read_regressions(top, spec, status, out, err):
+    failing = [line[len("FAIL regression "):] for line in out.splitlines() if line.startswith("FAIL regression ")]
+    fields = {"exitStatus": status, "failing": failing, "printedCount": False, "passed": 0, "total": 0}
+    counted = [m for m in (REGRESSION_COUNT.match(line) for line in out.splitlines() if line.startswith("conform: regression cases: ")) if m]
+    if counted:
+        fields.update(printedCount=True, passed=int(counted[-1].group(1)), total=int(counted[-1].group(2)))
+    return with_detail(fields, last_conform_line(out), "" if status in (0, 1) else tail(err))
+
+
+def read_rebuild(top, spec, status, out, err):
+    result = last_object(out, "diagnostics")
+    if result is None or not isinstance(result.get("diagnostics"), list):
+        return with_detail(dict(ERRORS_EMPTY, exitStatus=status), "harness/build-request printed no result", tail(out), tail(err))
+    files = {}
+    for d in result["diagnostics"]:
+        if isinstance(d, dict) and d.get("severity") == "error":
+            files.setdefault(str(d.get("file")), []).append("%s:%s: %s" % (d.get("line"), d.get("column"), d.get("message")))
+    grouped = [{"file": name, "errors": errors} for name, errors in sorted(files.items())]
+    return with_detail({"exitStatus": status, "errorCount": sum(len(g["errors"]) for g in grouped), "files": grouped},
+                       "" if status in (0, 1, 3) else tail(err))
+
+
+def strings(values):
+    return isinstance(values, list) and all(isinstance(v, str) for v in values)
+
+
+def read_fuzz(top, spec, status, out, err):
+    output = os.path.join(run_dir(top, spec["key"]), "out")
+    summary = last_object(out, "cases")
+    fields = dict(RUN_EMPTY, exitStatus=status, output=output)
+    if summary is None:
+        return with_detail(fields, tail(out, 20), tail(err, 20))
+    crashes = summary.get("simulator_crashes", [])
+    unstable = summary.get("unstable", [])
+    ids = lambda entries: [e.get("id") for e in entries] if isinstance(entries, list) and all(isinstance(e, dict) for e in entries) else None
+    if type(summary.get("cases")) is not int or type(summary.get("diffs")) is not int or not strings(summary.get("diff_files", [])) \
+            or not strings(ids(crashes)) or not strings(ids(unstable)):
+        return with_detail(fields, "the summary of the run is not of the form fuzz/minimize/README.md states", tail(out, 20))
+    fields.update(printedSummary=True, cases=summary["cases"], diffs=summary["diffs"], diffFiles=summary.get("diff_files", []),
+                  simulatorCrashes=ids(crashes), unstable=ids(unstable))
+    return with_detail(fields, "" if status in (0, 1) else tail(err, 20))
+
+
+def read_minimize(top, spec, status, out, err):
+    args = spec["args"]
+    regressions = "conformance/regressions/" + args["module"]
+    result = last_object(out, "regressions")
+    fields = dict(MINIMIZED_EMPTY, exitStatus=status)
+    if result is None or not strings(result.get("regressions")) or not strings(result.get("not_differing", [])):
+        return with_detail(fields, tail(out, 20), tail(err, 20))
+    fields.update(printedResult=True, regressionCases=result["regressions"], notDiffering=result.get("not_differing", []))
+    if status != 0:
+        return with_detail(fields, tail(err, 20))
+    notes = []
+    cases = result["regressions"]
+    if cases:
+        if any(not path.startswith(regressions + "/") for path in cases):
+            return with_detail(fields, "the minimizer named a regression case outside %s/, so nothing was committed" % regressions)
+        state, listed, _ = run(["git", "status", "--porcelain", "--untracked-files=all", "--"] + cases, top)
+        if state == 0 and listed.strip():
+            ok, why = commit(top, cases, args["item"], args["milestone"], args["module"], "Add the regression cases the fuzzer found",
+                             "The differential fuzzer of %s found cases that differ from the simulator; the minimizer cut them and "
+                             "wrote these regression cases, committed as it wrote them (PROMPT.md section 7.7)." % args["module"])
+            fields["committed"] = ok
+            if not ok:
+                notes.append(why)
+        elif state != 0:
+            notes.append("git status over the regression cases exited with status %d" % state)
+    state, listed, err2 = run(["git", "status", "--porcelain", "--untracked-files=all", "--", regressions], top)
+    fields["uncommitted"] = len([line for line in listed.splitlines() if line]) if state == 0 else -1
+    return with_detail(fields, *notes, err2 if state != 0 else "")
+
+
+LONG = {
+    "oracle": (ORACLE_EMPTY, read_oracle),
+    "state": (STATE_EMPTY, read_state),
+    "gap": (GAP_EMPTY, read_gap),
+    "failing": (FAILING_EMPTY, read_failing),
+    "regressions": (REGRESSED_EMPTY, read_regressions),
+    "rebuild": (ERRORS_EMPTY, read_rebuild),
+    "fuzz": (RUN_EMPTY, read_fuzz),
+    "minimize": (MINIMIZED_EMPTY, read_minimize),
+}
+
+
+def long_spec(name, argv):
+    """(key, args, command) of a long step."""
+    if name in ("state", "gap", "failing", "regressions"):
+        found, rest = options(argv, ())
+        if len(rest) != 1:
+            raise Usage("%s takes one area" % name)
+        area = need(rest[0], AREA, "area")
+        flags = ["--holdout", "--no-write", "--json"] if name in ("state", "gap") else ["--no-write"]
+        return "%s-%s" % (name, slug(area)), {"area": area}, ["tools/conform"] + flags + ["--filter", area]
+    if name == "oracle":
+        found, rest = options(argv, ("--item", "--milestone"))
+        if len(rest) != 1:
+            raise Usage("oracle takes one area")
+        area = need(rest[0], AREA, "area")
+        args = {"area": area, "item": need(found.get("item"), ITEM, "--item"), "milestone": need(found.get("milestone"), MILESTONE, "--milestone")}
+        return "oracle-" + slug(area), args, ["harness/oracle-request", "--timeout", "86400", "--area", area]
+    if name == "rebuild":
+        found, rest = options(argv, ())
+        if rest:
+            raise Usage("rebuild takes no argument")
+        return "rebuild", {}, ["harness/build-request", "--json"]
+    if name == "fuzz":
+        if argv.count("--seeds") != 1:
+            raise Usage("fuzz takes --module <M> --item <unit> --seeds <first> <last>")
+        at = argv.index("--seeds")
+        seeds = argv[at + 1:at + 3]
+        found, rest = options(argv[:at] + argv[at + 3:], ("--module", "--item"))
+        if rest:
+            raise Usage("fuzz takes --module <M> --item <unit> --seeds <first> <last>")
+        if len(seeds) != 2 or not all(re.fullmatch(r"[0-9]+", s) for s in seeds) or int(seeds[0]) > int(seeds[1]):
+            raise Usage("fuzz takes --module <M> --item <unit> --seeds <first> <last>")
+        module = need(found.get("module"), MODULE, "--module")
+        unit = need(found.get("item"), ITEM, "--item")
+        return "fuzz-" + slug(unit), {"module": module, "item": unit, "seeds": seeds}, ["fuzz/%s/run" % module, "--seeds"] + seeds
+    if name == "minimize":
+        found, rest = options(argv, ("--module", "--work", "--item", "--milestone"))
+        module = need(found.get("module"), MODULE, "--module")
+        work = need(found.get("work"), re.compile(r"[A-Za-z0-9_./+-]+\Z"), "--work")
+        unit = need(found.get("item"), ITEM, "--item")
+        milestone = need(found.get("milestone"), MILESTONE, "--milestone")
+        if not rest or any(not re.fullmatch(r"[A-Za-z0-9_./+-]+\.json", f) or f.startswith("-") for f in rest):
+            raise Usage("minimize takes the diff files of the run")
+        return "minimize-" + slug(unit), {"module": module, "item": unit, "milestone": milestone}, \
+            ["fuzz/minimize/minimize", "--module", module, "--work", work] + rest
+    raise Usage("unknown step %s" % name)
+
+
+def pending(name, key):
+    return dict(LONG[name][0], pending=True, run=key)
+
+
+def conclude(top, key, seconds):
+    """The result of the run once it has ended, or its pending fields."""
+    directory = run_dir(top, key)
+    try:
+        with open(os.path.join(directory, "spec.json")) as f:
+            spec = json.load(f)
+    except (OSError, ValueError):
+        raise Usage("no run named %s in this shard" % key)
+    name = spec.get("name")
+    if name not in LONG:
+        raise Usage("the run %s is of no step" % key)
+    result_path = os.path.join(directory, "result.json")
+    if os.path.exists(result_path):
+        with open(result_path) as f:
+            return json.load(f)
+    if not ended(top, key, seconds):
+        return pending(name, key)
+    status, out, err = finished(top, key)
+    fields = LONG[name][1](top, spec, status, out, err)
+    with open(result_path + ".tmp", "w") as f:
+        json.dump(fields, f)
+    os.replace(result_path + ".tmp", result_path)
+    return fields
+
+
+def step_long(top, name, argv, seconds):
+    key, args, command = long_spec(name, argv)
+    start(top, key, {"name": name, "key": key, "args": args, "command": command}, command)
+    return conclude(top, key, seconds)
+
+
+def step_wait(top, argv, seconds):
+    _, rest = options(argv, ())
+    if len(rest) != 1:
+        raise Usage("wait takes one run")
+    return conclude(top, need(rest[0], RUN, "run"), seconds)
+
+
+# ---- app-bringup ----
+
+UNRESOLVED = re.compile(r"undefined (?:reference to|symbol:?)\s*[`'\"]?([^`'\"\s]+)")
+
+
+def step_app_build(top, argv):
+    _, rest = options(argv, ())
+    if len(rest) != 1:
+        raise Usage("app-build takes one app")
+    app = need(rest[0], re.compile(r"[A-Za-z0-9_.-]+\Z"), "app")
+    empty = {"built": False, "launched": False, "unresolved": [], "traps": [], "otherErrors": []}
+    nashi = shutil.which("nashi")
+    if nashi is None:
+        return dict(empty, problem="the nashi command is not on PATH, so the app cannot be built (PROMPT.md section 8.1)")
+    status, out, err = run([nashi, "build", os.path.join("apps", app, "src"), "--json"], top)
+    try:
+        result = json.loads(out)
+    except ValueError:
+        result = None
+    if status not in (0, 3) or not isinstance(result, dict):
+        return dict(empty, problem="nashi build exited with status %d and printed no JSON result: %s" % (status, tail(err, 10)))
+    unresolved, other = {}, []
+    for d in result.get("diagnostics", []) if isinstance(result.get("diagnostics"), list) else []:
+        message = str(d.get("message", "")) if isinstance(d, dict) else str(d)
+        match = UNRESOLVED.search(message)
+        if match:
+            unresolved[match.group(1)] = unresolved.get(match.group(1), 0) + 1
+        else:
+            other.append(message)
+    return dict(empty, built=status == 0, unresolved=[{"symbol": s, "count": n} for s, n in sorted(unresolved.items())], otherErrors=other)
+
+
+SHORT = {
+    "commits": step_commits,
+    "authored-commits": step_authored_commits,
+    "revert": step_revert,
+    "goldens": step_goldens,
+    "quarantine": step_quarantine,
+    "commit-goldens": step_commit_goldens,
+    "commit-quarantine": step_commit_quarantine,
+    "queue-merge": step_queue_merge,
+    "app-build": step_app_build,
+}
+
+
+def main(argv):
+    if not argv:
+        sys.stderr.write(__doc__)
+        return 2
+    name, rest = argv[0], argv[1:]
+    seconds = DEFAULT_WAIT
+    if "--wait" in rest:
+        index = rest.index("--wait")
+        if index + 1 >= len(rest) or not re.fullmatch(r"[0-9]+", rest[index + 1]):
+            emit({"error": "--wait takes a number of seconds"})
+            return 2
+        seconds = int(rest[index + 1])
+        rest = rest[:index] + rest[index + 2:]
+    try:
+        top = toplevel()
+        if name in SHORT:
+            emit(SHORT[name](top, rest))
+        elif name in LONG:
+            emit(step_long(top, name, rest, seconds))
+        elif name == "wait":
+            emit(step_wait(top, rest, seconds))
+        else:
+            raise Usage("unknown step %s" % name)
+    except Usage as error:
+        emit({"error": "harness/step %s: %s" % (name, error)})
+        return 2
+    except Exception as error:  # a failure of the step itself, never an empty result (RULEBOOK R54)
+        emit({"error": "harness/step %s failed: %s: %s" % (name, type(error).__name__, error)})
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+    sys.exit(main(sys.argv[1:]))
