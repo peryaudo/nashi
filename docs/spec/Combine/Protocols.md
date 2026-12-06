@@ -10,8 +10,8 @@ answered names the public probe that asked the oracle. Probe names are relative 
 `conformance/probes/Combine/Protocols/`; holdout probes are counted but never named here
 (RULEBOOK R56). The items N1 to N9 and the cases B1 to B13 were written on 2026-12-06, when the
 area was sent back under RULEBOOK R64; their public probes are listed under "Probes": the calls that ended the simulator's
-process are recorded under "Ended the process" with the one precondition they meet, and what
-no run had tried is listed to be probed instead of being assumed.
+process are recorded under "Ended the process" with the preconditions P and Q they meet, and
+each call no run had tried was probed instead of being assumed.
 
 ## Sources
 
@@ -112,7 +112,7 @@ Demand [Dem] [Art]
   `max(0)`.
 - Subtraction of an integer: `unlimited` stays `unlimited`. The page of `-=` says a result below
   zero becomes `max(0)`; the page of `-` says a negative demand is possible.
-- [Oracle] contradicts the pages on a result below zero: in six of these operator forms the
+- [Oracle] contradicts the pages on a result below zero: in eight of these operator forms the
   simulator ends the process where a finite demand would go below zero. The calls, the
   precondition they share, and the cases that bound it are under "Ended the process"; by
   RULEBOOK R2 the simulator decides, and by R64 it decides for that precondition only.
@@ -168,7 +168,7 @@ Demand
   `demand_decode_json_integer` and a holdout probe, a string `demand_decode_json_string`, an
   empty object `demand_decode_json_object`.
 
-Demand: calls that no run has tried
+Demand: calls first tried in the run of 2026-12-06
 - These items came out of "Not probed" and out of the cases under "Ended the process" that
   were reached by analogy only. Their probes are listed under "Probes". Each call that may end the
   process is alone in its probe: one call, then the recording of the result's `max` and of
@@ -217,7 +217,8 @@ Demand: calls that no run has tried
   did not, the `max` of the decoded demand, whether it equals `unlimited`, and the JSON text it
   encodes to again (`.sortedKeys`, inside the array). Answers: a `DecodingError` of one of the
   cases; a demand; the process ends. Run of 2026-12-06: `DecodingError.dataCorrupted` for
-  `[-1]` and `[-5]` (`demand_decode_json_negative_one`, `demand_decode_json_negative_five`).
+  each of the three (`demand_decode_json_negative_one`, `demand_decode_json_negative_five`,
+  `demand_decode_json_int_min`).
 - N8. Decoding a demand from an integer at and above the largest count, recorded as in N7:
   `[9223372036854775807]` (`Int.max`), `[9223372036854775808]` (the number the oracle encoded
   for `unlimited`), `[9223372036854775809]`, `[18446744073709551615]` (the largest unsigned
@@ -394,10 +395,12 @@ over all the integers, without wrapping: `n - m` for a finite demand operand wit
 
 ### Cases that bound the recorded calls
 
-Each case is public, holds P's requirement, and stands one step from a recorded case: the same
+Each case is public and stands one step from a recorded case: the same
 receiver with the nearest operand that leaves zero, the same operand with the receiver in its
 other state, or the operand with its sign turned. Each is one call, the last statement before
-the recording, and records the `max` of the result and whether the result equals `unlimited`.
+the recording, and records the `max` of the result and whether the result equals `unlimited`
+(B14 also the `description`). Every case but B18 holds P's requirement; B18 stands on the
+overflow side of P's limit.
 Each case has a public probe. The expected values below followed from the pages and from P;
 the goldens of the run of 2026-12-06 agree with every one of them.
 
@@ -433,7 +436,8 @@ the goldens of the run of 2026-12-06 agree with every one of them.
   the sign turned. Expected `max(3)` and `max(8)`. The receivers `none` and `unlimited` with
   `*= -1` are probes of N3 and N4.
 - B17. `*`, beside E15: `max(Int.max) * 1`, the sign turned. Expected `max(Int.max)`.
-- B18. `*`, beside E17: `max(Int.max / 2 + 2) * (-2)`, the product one step below `Int.min`.
+- B18. `*`, beside E17: `max(Int.max / 2 + 2) * (-2)`, the product `Int.min - 2`, the nearest below `Int.min` that a
+factor of -2 gives.
   Expected `unlimited`, as for the products below `Int.min` of N5. Beside E16 stand
   `none * Int.min` (N3) and `max(2) * Int.min` (N5), which have goldens.
 
@@ -476,9 +480,7 @@ assumes the least (RULEBOOK R62):
 - Every holdout probe is a sibling of one public probe: the same statements with other inputs
   of the same kind (other counts, another element or failure type, another number of calls),
   the same record keys, and a header that names that public probe. No public probe is named
-  by two holdout probes. No behavior is observed by the holdout alone; the holdout has a
-  sibling for 26 of the public probes that settle an Unspecified item and for 11 of the probes
-  of the cases B1 to B18, as the lists say item by item, and for 75 other public probes.
+  by two holdout probes. No behavior is observed by the holdout alone.
 - Types a probe needs (a logging subscriber, a logging subscription, a counting publisher, an
   error) are declared inside the probe function, because all probes are compiled into one
   module. A demand is recorded as its `max` and whether it equals `unlimited`. Hash values and
@@ -486,9 +488,9 @@ assumes the least (RULEBOOK R62):
   with `.sortedKeys` inside an array.
 - No probe depends on the locale, the time zone, the clock, the run loop, or the file system.
 
-Probes added on 2026-12-06 for N1 to N9 and B1 to B13, 58 public and 16 holdout; the oracle
-ran them the same day, and the 9 public and 2 holdout probes that ended the process were
-removed, so 49 public and 14 holdout remain. Each makes one call as its last statement before the recording. An operator
+Public probes added on 2026-12-06 for N1 to N9 and B1 to B13: 58, of which the 9 that ended
+the process in the oracle's run of the same day were removed, so 49 remain. Each makes one
+call as its last statement before the recording. An operator
 probe records the result's `max` and whether it equals `unlimited`; a probe of `max(_:)` adds
 its `description`; a decoding probe records whether the call threw and, if it did, whether the
 error is a `DecodingError` and its case, and if not, the decoded `max` values, their equality
@@ -536,23 +538,15 @@ with `unlimited`, and the JSON text they encode to again.
   `demand_times_int_by_zero`, which has its golden.
 - B13: `demand_times_int_none_by_zero`; `none * 5` is `demand_times_int_zero_demand`, which
   has its golden.
-- B14: `demand_max_zero_description` and a holdout probe.
-- B15: `demand_plus_assign_int_to_zero_from_one` and a holdout probe,
+- B14: `demand_max_zero_description`.
+- B15: `demand_plus_assign_int_to_zero_from_one`,
   `demand_plus_assign_int_none_zero`, `demand_plus_assign_int_unlimited_negative_three`.
 - B16: `demand_times_assign_int_three_by_one`, `demand_times_assign_int_two_by_four`.
 - B17: `demand_times_int_int_max_by_one`.
 - B18: `demand_times_int_above_half_by_negative_two`.
 
-Probes added on 2026-12-06 after the run of N1 to N9 for B14 to B18: 8 public and 2 holdout,
-none of which has a golden yet.
-
-`tools/conform --filter Combine/Protocols --holdout --no-write` built and ran the probes on
-Linux against these declarations on 2026-11-25, after the oracle runs. Every source compiles
-and ends, and none is `NO_GOLDEN`. Of the 355 public probes it ran 82 passed and 273 reached an
-unimplemented body: the 82 are the 74 compile probes and 8 probes that use only the protocols
-`Cancellable` and `Subscription` or the cases of `Completion`, which have no body to reach.
-Until the area is implemented the public pass rate is therefore above the holdout's, which
-has no compile probe. `identifier_init_unique_several` was added after that run.
+Public probes added on 2026-12-06 after the run of N1 to N9 for B14 to B18: 8, each with its
+golden from the oracle's run of the same day.
 
 ## Declarations
 
