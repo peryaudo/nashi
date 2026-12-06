@@ -52,16 +52,20 @@ final class ThreadingTests: XCTestCase {
         }
     }
 
-    /// An operation whose `start()` returns before it has finished is not taken for finished: a
-    /// queue that runs it, and a waiter while it reports itself executing, stop on the key-value
-    /// observing that Nashi lacks.
-    func testAnOperationThatFinishesLaterIsAnUnimplementedPath() throws {
+    /// An operation that keeps its own state and finishes after `start()` returns keeps its
+    /// place in a queue until it has finished, and a waiter returns once it has; an operation
+    /// in a queue that is started from elsewhere leaves the queue when it finishes.
+    func testAnOperationLeavesItsQueueAndItsWaitersWhenItFinishes() throws {
         let program = try FrameworkBuild.made().program("Threads", in: threadPrograms)
-        for argument in ["later-in-queue", "later-wait"] {
+        for (argument, output) in [
+            ("later-in-queue", "while the first runs: true false 2\nafter: true true 0\n"),
+            ("later-wait", "finished: true\n"),
+            ("own-state-wait", "finished: true\n"),
+            ("started-in-queue", "count: 0\nfinished: true\n"),
+        ] {
             let ended = try execute([program.path, argument], seconds: 120)
-            XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")
-            XCTAssertEqual(ended.output, "", argument)
-            XCTAssertTrue(ended.errors.contains("nashi: unimplemented API reached: NSObject.didChangeValue(forKey:)"), "\(argument): \(ended.errors)")
+            XCTAssertEqual(ended.status, 0, "\(argument): \(ended.everything)")
+            XCTAssertEqual(ended.output, output + "returned from \(argument)\n", argument)
         }
     }
 }

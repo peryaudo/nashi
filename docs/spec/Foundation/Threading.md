@@ -1390,9 +1390,17 @@ R62).
 - X25. Steps 4 and 5 of the priority scale, the inputs above 0.05 and below 0.1 (3.5/62 to
   5.5/62): the goldens of cycle 61 show that steps 0 to 3 are not returned from and step 6 is.
   These points are of the kind RULEBOOK R68 names, so they are no longer left unprobed: A4's
-  and A5's third list asks them, one thread each (`a4_priority_mapping_gap`,
-  `a5_priority_instance_gap`, no golden yet), and the code may hold no rule for them until
-  those goldens exist.
+  and A5's third list asks them (`a4_priority_mapping_gap`, `a5_priority_instance_gap`), but
+  both probes were quarantined because three oracle runs did not agree, and neither has a
+  golden. Until probes that three runs agree on record them, the unit is not finished (R68);
+  the code meanwhile reads steps 4 and 5 like step 6, and no golden backs that. The goldens of
+  steps 0 to 3 record only that the call had not returned within the probe's 0.6 s limit, not
+  that the thread never runs again, which is what the code does.
+- X27. Whether a queue lets an operation go before or after its completion block runs, and
+  so whether `operationCount` counts it and `waitUntilAllOperationsAreFinished()` waits for
+  the block (D34, D45): Nashi lets it go first, so a completion block that waits for its own
+  queue returns. It would be settled by a probe recording `operationCount` and
+  `operations.contains(op)` inside the completion block of the only operation of a queue.
 - X26. Which threads run the blocks of a `BlockOperation` beyond the first (D37, [G-Op]):
   B3 shows the first on the calling thread. Nashi runs the others on Dispatch's global queue at
   the same time and returns when all are done (B4). It would be settled by a probe recording
@@ -1903,7 +1911,8 @@ and `conformance/holdout/Foundation/Threading/`. The bullets up to the last but 
   `a4_priority_mapping_fine` for the points near the first step and at halves of a step; A5
   `a5_priority_instance_fine` for the same points through the instance property. All nine are
   public. Asked after the second review (R68): A4 `a4_priority_mapping_gap` and A5
-  `a5_priority_instance_gap` for the inputs between step 3 and step 6, both public. The far values are apart from the near ones so that a value that ends the process
+  `a5_priority_instance_gap` for the inputs between step 3 and step 6, both public and both
+  quarantined (three runs did not agree; no golden). The far values are apart from the near ones so that a value that ends the process
   leaves the range of -2 to 40 recorded.
 - The holdout of cycle 61: 11 behavior probes of 51 (21.6%) and 1 compile probe of 2: T 5 of
   21, N 1 of 4, E 2 of 4, Q 2 of 9, A 1 of 10, B none of 3. Each observes the behavior of the
@@ -1935,14 +1944,17 @@ Not a statement about Apple's behavior.
   new `DispatchQueue` object for `DispatchQueue.main` at every read, so no queue can be `===`
   to it. Only a change of the toolchain's overlay settles it (`docs/known-gaps.md`).
 - Nashi has no key-value observing, by which an operation that finishes after its `start()`
-  returns (the asynchronous pattern of [Op], D30) tells its queue and its waiters. A queue
-  whose operation's `isFinished` reads false when `start()` returns, and `waitUntilFinished()`
-  on an operation whose `isExecuting` reads true while the base `start()` does not run it, end
-  the process with `nashiUnimplemented("NSObject.didChangeValue(forKey:)")`; an operation
-  whose overridden `isFinished` already reads true is finished for both.
+  returns (the asynchronous pattern of [Op], D30) tells its queue and its waiters. In its place
+  a queue whose operation's `isFinished` reads false when `start()` returns keeps the operation
+  and its place among the running ones, and a thread of Dispatch reads `isFinished` again at
+  every change of an operation or queue and at least every hundredth of a second until it reads
+  true; `waitUntilFinished()` reads it the same way. An operation in a queue that finishes by a
+  call of the base `start()` from elsewhere leaves the queue then (D38, D45), and one the queue
+  ran leaves it before its completion block runs (X27).
 - E6: an operation and a queue keep the five cases and the raw value 5, a thread only the five
   cases, and every other value reads `default`, as the goldens of every integer from -2 to 40
-  and of the far values show.
-- The choices R62 asks for are X2 to X4, X23, X24 and X26 under "Not probed". X25 names
-  steps 4 and 5 of the priority scale, which `a4_priority_mapping_gap` and
-  `a5_priority_instance_gap` record (R68); hold what their goldens show.
+  and of the far values show; the values beyond -2 to 40 other than the far samples are
+  unrecorded, and the code reads them like the far samples.
+- The choices R62 asks for are X2 to X4, X23, X24, X26 and X27 under "Not probed". X25 names
+  steps 4 and 5 of the priority scale, whose probes are quarantined: the area lacks a stable
+  public probe of them (R68).

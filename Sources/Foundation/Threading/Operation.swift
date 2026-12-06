@@ -8,7 +8,8 @@
 // The state of every operation and queue is kept under the one lock `operationLock`, whose
 // condition is broadcast whenever an operation finishes or a queue changes. No code of the
 // program (a task, a completion block, an override) is called while this file holds it, except
-// `isReady` and `isFinished` while a queue chooses what to start.
+// `isReady` and `isFinished` while a queue chooses what to start or a waiter reads whether the
+// operation has finished.
 
 import ObjectiveC
 import FoundationEssentials
@@ -75,6 +76,7 @@ open class Operation: NSObject, @unchecked Sendable {
             operationLock.broadcast()
             return completion
         }
+        queue?.release(self)
         OperationQueue.operationsChanged()
         completion?()
     }
@@ -97,17 +99,19 @@ open class Operation: NSObject, @unchecked Sendable {
         }
     }
 
-    /// Returns once `isFinished`, which a subclass may override, reads true. A subclass that
-    /// reports itself executing without the base `start()` finishes later and would wake the
-    /// waiter by key-value observing, which Nashi lacks.
+    /// Returns once `isFinished`, which a subclass may override, reads true (D30).
     @objc(waitUntilFinished)
     open func waitUntilFinished() {
+        waitForFinish()
+    }
+
+    /// Waits until the operation has finished. A subclass that keeps its own state tells of the
+    /// change by key-value observing, which Nashi lacks, so its `isFinished` is read again
+    /// after every wakeup and at least every hundredth of a second.
+    internal func waitForFinish() {
         operationLock.held {
             while !finished && !isFinished {
-                if !executing && isExecuting {
-                    nashiUnimplemented("NSObject.didChangeValue(forKey:)")
-                }
-                operationLock.wait()
+                operationLock.waitBriefly()
             }
         }
     }

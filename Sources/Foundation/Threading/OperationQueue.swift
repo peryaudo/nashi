@@ -327,20 +327,37 @@ open class OperationQueue: NSObject, @unchecked Sendable {
         pthread_setspecific(currentQueueKey, Unmanaged.passUnretained(self).toOpaque())
         op.start()
         pthread_setspecific(currentQueueKey, outer)
-        if !op.isFinished {
-            // An operation that finishes after start() returns tells its queue so by key-value
-            // observing of isFinished, which Nashi lacks.
-            nashiUnimplemented("NSObject.didChangeValue(forKey:)")
+        if op.isFinished {
+            release(op)
+        } else {
+            // D30: an operation that finishes after start() returns keeps its place until its
+            // isFinished reads true.
+            DispatchQueue.global().async {
+                op.waitForFinish()
+                self.release(op)
+            }
         }
-        operationLock.held {
-            running -= 1
-            startedByQueue.remove(ObjectIdentifier(op))
+    }
+
+    /// Lets a finished operation leave the queue, whoever started it: the queue's own run, or
+    /// a call of `start()` from elsewhere (D38, D45). An operation that has left already is
+    /// let go once.
+    internal func release(_ op: Operation) {
+        let changed = operationLock.held { () -> Bool in
+            let ran = startedByQueue.remove(ObjectIdentifier(op)) != nil
+            if ran {
+                running -= 1
+            }
+            let count = entries.count
             entries.removeAll { entry in
                 if case .operation(let queued) = entry { return queued === op }
                 return false
             }
+            return ran || entries.count != count
         }
-        left()
+        if changed {
+            left()
+        }
     }
 
     private func run(_ barrier: QueueBarrier) {
