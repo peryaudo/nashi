@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Threading/s1_set_priority_half_4_5",
+  "records": [
+    {
+      "key": "entered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "priority",
+      "kind": "value",
+      "value": 0.080645
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d653f114a0fd294a05ca17e8cf4853842389b3e7b669090fc03e3b98c43c28db"
+}

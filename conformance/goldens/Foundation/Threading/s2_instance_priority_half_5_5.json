@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/s2_instance_priority_half_5_5",
+  "records": [
+    {
+      "key": "entered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "priority",
+      "kind": "value",
+      "value": 0.096774
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cecbc4a86af890123b459a4ff598b0adbcc69dbf0a4c27d50ee0296c17a2007c"
+}

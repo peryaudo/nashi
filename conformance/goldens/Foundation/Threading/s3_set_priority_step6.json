@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Threading/s3_set_priority_step6",
+  "records": [
+    {
+      "key": "entered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "priority",
+      "kind": "value",
+      "value": 0.096774
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c97bf131bad9cddeb64af2379776891ba1d7ca642da4eabf2eabb4c5fc75df7"
+}

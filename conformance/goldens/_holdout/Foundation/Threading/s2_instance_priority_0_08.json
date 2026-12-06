@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/s2_instance_priority_0_08",
+  "records": [
+    {
+      "key": "entered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "priority",
+      "kind": "value",
+      "value": 0.080645
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09762197f65bfa94d44ee6340a3f05ac5bdab06a8bbb7899433bc07c77cb60fe"
+}

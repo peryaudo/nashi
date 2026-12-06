@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/s3_instance_priority_step6",
+  "records": [
+    {
+      "key": "entered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "priority",
+      "kind": "value",
+      "value": 0.096774
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33800c5871afb4f6910c0abc1622847f47895acd72995d95ed636b35a3e9c844"
+}
