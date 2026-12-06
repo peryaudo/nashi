@@ -1509,11 +1509,13 @@ R62).
   [Thm] describes of the call and what the rounding rule of the steps from 5 up gives; the
   second is what steps 0 to 3 showed within the limit, and it was not what every run showed at
   step 4, since the runs of the quarantined probes differed. R62 asks for the one the
-  documentation permits that assumes the least, which is the first. The code stops steps 0 to
-  4 and runs step 5 and above (commit 0e1d9bd2, as its message says); for step 4 that is not
-  what a golden shows, and it is the second behavior. No probe settles which holds: the
-  inputs that would are those of S4 with the return of the call recorded, on a host whose
-  three runs agree, which the oracle's did not. The
+  documentation permits that assumes the least, which is the first, and Nashi takes it: it
+  stops steps 0 to 3 and runs step 4 and above, so the call at step 4 returns `true` and reads
+  4/62 and a thread set to step 4 before `start()` begins and reads 4/62 (it stopped step 4
+  as well from commit 0e1d9bd2 until this choice). It also agrees with the quarantined runs,
+  in some of which the call at step 4 returned or the block began. No probe settles which
+  holds: the inputs that would are those of S4 with the return of the call recorded, on a
+  host whose three runs agree, which the oracle's did not. The
   goldens of steps 0 to 3 record only that the call had not returned within the probe's 0.6 s
   limit, not that the thread never runs again, which is what the code does; no probe within
   the one second of PROMPT.md §7.1 tells the two apart.
@@ -1887,7 +1889,13 @@ Source for S: the public goldens of the oracle run of cycle 63 (iOS 26.2).
   first form, rewritten in S4's form, and then discarded with their quarantine lines, because
   the oracle writes no golden for a probe that is listed (commit 4e78c004, PROMPT.md §7.6 step
   5); the oracle's three runs of the rewritten form agreed for each, and what they agreed on
-  was not written anywhere. Those cases are asked again by probes of other names.
+  was not written anywhere. Those cases are asked again by probes of other names, whose
+  goldens (commit 8892d724) answer `false` as well: 4/62 and 3.5/62 through the call began
+  their bodies and gave `returned_otherwise` `false` (`s4_set_priority_step4`,
+  `s4_set_priority_half_3_5`), and 4/62 and 0.07 through the property gave `began_otherwise`
+  `false` (`s4_instance_priority_step4`, `s4_instance_priority_0_07`). All eight cases of S4
+  thus have a golden, and none shows a call that returned `false` or a value other than step
+  4.
 
 ## Ended the process
 
@@ -2144,12 +2152,12 @@ Not a statement about Apple's behavior.
   cases, and every other value reads `default`, as the goldens of every integer from -2 to 40
   and of the far values show; the values beyond -2 to 40 other than the far samples are
   unrecorded, and the code reads them like the far samples.
-- The choices R62 asks for are X2 to X4, X23, X24, X26 and X27 under "Not probed". Of the
+- The choices R62 asks for are X2 to X4, X23 to X27 under "Not probed". Of the
   priority scale, the goldens show steps 0 to 3 not returned from within the limit and step 5
   and above returned from (S1 to S3: `s3_set_priority_step3`, `s1_set_priority_step5`,
   `s2_instance_priority_step5`). Whether the call returns at step 4 is decided by the host
-  (S, X25, R67): no golden records it, so stopping a thread put on step 4, which the code does,
-  is not an answer the goldens give, and whether the unit can be finished with step 4 so is not
-  for this memo to say (R68; PROMPT.md §3). The goldens of S4's form that exist ("Observed", S4)
+  (S, X25, R67): no golden records it. The goldens of S4's form that exist ("Observed", S4)
   are met by a call that returns `true` and reads 4/62 as well as by one that does not return;
-  X25 says which of the two R62 asks for.
+  the code takes the first, which R62 asks for (X25): `highestStoppedStep` in `Thread.swift`
+  is step 3, and the program `Threads` checks that 0.07, 3.5/62 and 4/62 return `true` and
+  read 4/62 through the call and through the property, and that 2.5/62 (step 3) never begins.

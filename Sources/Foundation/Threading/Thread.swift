@@ -36,9 +36,9 @@ nonisolated(unsafe) private var nextThreadNumber = 2
 /// and a step is read back divided by 62 (T13, T39, A5).
 private let priorityScale = 62.0
 
-/// The highest step on which a thread is not run again: steps 0 to 4 never returned and step 5
-/// is the lowest that did (A4, A5, S1 to S3).
-private let highestStoppedStep = 4.0
+/// The highest step on which a thread is not run again: steps 0 to 3 never returned and steps 5
+/// and above did (A4, A5, S1 to S3); step 4 runs, the choice R62 asks for (S4, X25).
+private let highestStoppedStep = 3.0
 
 @objc(NSThread)
 open class Thread: NSObject {
