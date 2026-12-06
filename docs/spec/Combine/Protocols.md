@@ -9,7 +9,7 @@ quoted. "Unspecified" marks what the pages do not say; an item that the run of 2
 answered names the public probe that asked the oracle. Probe names are relative to
 `conformance/probes/Combine/Protocols/`; holdout probes are counted but never named here
 (RULEBOOK R56). The items N1 to N9 and the cases B1 to B13 were written on 2026-12-06, when the
-area was sent back under RULEBOOK R64, and name no probe: the calls that ended the simulator's
+area was sent back under RULEBOOK R64; their public probes are listed under "Probes": the calls that ended the simulator's
 process are recorded under "Ended the process" with the one precondition they meet, and what
 no run had tried is listed to be probed instead of being assumed.
 
@@ -170,7 +170,7 @@ Demand
 
 Demand: calls that no run has tried
 - These items came out of "Not probed" and out of the cases under "Ended the process" that
-  were reached by analogy only. No probe is named for them yet. Each call that may end the
+  were reached by analogy only. Their probes are listed under "Probes". Each call that may end the
   process is alone in its probe: one call, then the recording of the result's `max` and of
   whether the result equals `unlimited`, so that a probe that ends the process answers for one
   call and for nothing else. Calls an item lists with "and" are separate probes. An item is
@@ -404,7 +404,7 @@ assumes the least (RULEBOOK R62):
 
 ## Probes
 
-452 probes: 356 public and 96 holdout (21.2%).
+526 probes: 414 public and 112 holdout (21.3%).
 
 - 74 compile probes, `compile_*`, all public, since `api-docs` names them under
   `compileProbe` (PROMPT.md §7.5 item 2). Each binds the member to a closure or function value
@@ -415,7 +415,7 @@ assumes the least (RULEBOOK R62):
   `Demand` and `==` of two demands, which have their own. Two compile probes belong to no
   entry: `compile_Subscription_struct_conformance` and
   `compile_Completion_plain_failure_sendable` settle the two items above.
-- 282 public behavior probes. Every operator of `Demand` has a probe of finite counts, one of
+- 340 public behavior probes. Every operator of `Demand` has a probe of finite counts, one of
   `unlimited`, one at zero or at the largest count, and one that uses it with a collection or
   in a longer expression. `Publisher`, `Subscriber`, `Subscription`, and `Cancellable` have no
   behavior of their own beyond `subscribe(_:)`, `receive()`, and the identifier of a class, so
@@ -427,14 +427,66 @@ assumes the least (RULEBOOK R62):
   of the same kind (other counts, another element or failure type, another number of calls),
   the same record keys, and a header that names that public probe. No public probe is named
   by two holdout probes. No behavior is observed by the holdout alone; the holdout has a
-  sibling for 21 of the public probes that settle an Unspecified item, as the list above says
-  item by item, and for 75 other public probes.
+  sibling for 28 of the public probes that settle an Unspecified item and for 9 of the probes
+  of the cases B1 to B13, as the lists say item by item, and for 75 other public probes.
 - Types a probe needs (a logging subscriber, a logging subscription, a counting publisher, an
   error) are declared inside the probe function, because all probes are compiled into one
   module. A demand is recorded as its `max` and whether it equals `unlimited`. Hash values and
   identifier texts are never recorded, only whether two of them are equal. JSON is encoded
   with `.sortedKeys` inside an array.
 - No probe depends on the locale, the time zone, the clock, the run loop, or the file system.
+
+Probes added on 2026-12-06 for N1 to N9 and B1 to B13, 58 public and 16 holdout, none of which
+has a golden yet. Each makes one call as its last statement before the recording. An operator
+probe records the result's `max` and whether it equals `unlimited`; a probe of `max(_:)` adds
+its `description`; a decoding probe records whether the call threw and, if it did, whether the
+error is a `DecodingError` and its case, and if not, the decoded `max` values, their equality
+with `unlimited`, and the JSON text they encode to again.
+
+- N1: `demand_plus_assign_int_below_zero`, `demand_plus_assign_int_below_zero_from_none`, and a
+  holdout probe.
+- N2: `demand_times_assign_int_negative_one`, `demand_times_assign_int_negative_four`.
+- N3: `demand_times_int_none_by_negative_one`, `demand_times_int_none_by_negative_five` and a
+  holdout probe, `demand_times_int_none_by_int_min`,
+  `demand_times_assign_int_none_by_negative_one`.
+- N4: `demand_times_int_unlimited_by_negative_one` and a holdout probe,
+  `demand_times_int_unlimited_by_int_min`, `demand_times_assign_int_unlimited_by_negative_one`.
+- N5: `demand_times_int_int_max_by_negative_two`, `demand_times_int_two_by_int_min`,
+  `demand_times_int_int_max_by_int_min`, `demand_times_assign_int_int_max_by_negative_two`;
+  the products that fit: `demand_times_int_int_max_by_negative_one`,
+  `demand_times_int_one_by_int_min`, `demand_times_int_half_by_negative_two`.
+- N6: `demand_max_negative_one` and a holdout probe, `demand_max_int_min`.
+- N7: `demand_decode_json_negative_one`, `demand_decode_json_negative_five` and a holdout
+  probe, `demand_decode_json_int_min`.
+- N8: `demand_decode_json_int_max`, `demand_decode_json_int_max_plus_one`,
+  `demand_decode_json_int_max_plus_two`, `demand_decode_json_uint64_max`,
+  `demand_decode_json_uint64_max_plus_one`, `demand_decode_json_fraction`,
+  `demand_decode_json_fraction_whole` and a holdout probe.
+- N9: `demand_minus_int_negative_past_int_max`, `demand_minus_int_int_min_from_one` and a
+  holdout probe, `demand_minus_assign_int_negative_past_int_max`.
+- B1: `demand_minus_demand_equal_two` and a holdout probe, `demand_minus_demand_none_none`.
+- B2: `demand_minus_demand_unlimited_right_from_two`; `none - unlimited` is
+  `demand_minus_demand_unlimited_right_from_none`, which has its golden.
+- B3: `demand_minus_demand_unlimited_left_five` and a holdout probe.
+- B4: `demand_minus_assign_demand_equal_two` and a holdout probe,
+  `demand_minus_assign_demand_none_none`, `demand_minus_assign_demand_unlimited_right_from_two`,
+  `demand_minus_assign_demand_unlimited_right_from_none`,
+  `demand_minus_assign_demand_unlimited_left_five`.
+- B5: `demand_minus_int_equal_two` and a holdout probe, `demand_minus_int_none_zero`.
+- B6: `demand_minus_int_negative_from_two` and a holdout probe,
+  `demand_minus_int_negative_from_none`.
+- B7: `demand_minus_int_unlimited_five`.
+- B8: `demand_minus_assign_int_equal_two`, `demand_minus_assign_int_none_zero`,
+  `demand_minus_assign_int_negative_from_two` and a holdout probe,
+  `demand_minus_assign_int_negative_from_none`, `demand_minus_assign_int_unlimited_five`.
+- B9: `demand_plus_int_to_zero_from_one` and a holdout probe,
+  `demand_plus_int_to_zero_from_three`.
+- B10: `demand_plus_int_to_one`.
+- B11: `demand_plus_int_unlimited_negative_three` and a holdout probe.
+- B12: `demand_times_int_three_by_one` and a holdout probe; `max(3) * 0` is
+  `demand_times_int_by_zero`, which has its golden.
+- B13: `demand_times_int_none_by_zero`; `none * 5` is `demand_times_int_zero_demand`, which
+  has its golden.
 
 `tools/conform --filter Combine/Protocols --holdout --no-write` built and ran the probes on
 Linux against these declarations on 2026-11-25, after the oracle runs. Every source compiles
