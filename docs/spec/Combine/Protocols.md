@@ -179,11 +179,12 @@ Demand: calls that no run has tried
 - N1. `+=(_:_:)` of an integer on a finite demand with a sum below zero: a variable holding
   `max(1)` and the operand `-3`; a variable holding `none` and the operand `-1`. Answers: the
   process ends, as it does for `+` (E7); the variable holds `max(0)`; the variable holds
-  something else.
+  something else. Run of 2026-12-06: the process ended for both (E11, E12).
 - N2. `*=(_:_:)` of a positive finite demand by a negative integer whose product is not below
   `Int.min`: a variable holding `max(3)` and the factor `-1`; a variable holding `max(2)` and
   the factor `-4`. Answers: the process ends, as it does for `*` (E8); the variable holds
-  `max(0)`; `unlimited`; something else.
+  `max(0)`; `unlimited`; something else. Run of 2026-12-06: the process ended for both (E13,
+  E14).
 - N3. `*` and `*=` of the receiver `max(0)` by a negative integer, where the exact product is
   zero and P's requirement holds: `none * (-1)`, `none * (-5)`, `none * Int.min`, and a variable
   holding `none` with `*= -1`. Answers: `max(0)`; the process ends, which would mean that the
@@ -197,12 +198,14 @@ Demand: calls that no run has tried
   holding `max(Int.max)` with `*= -2`. Answers: `unlimited`; the process ends. Beside them the
   nearest products that fit, which P says end the process: `max(Int.max) * (-1)`, whose
   product is `-Int.max`, and `max(1) * Int.min` and `max(Int.max / 2 + 1) * (-2)`, whose
-  product is exactly `Int.min`. Answers for each: the process ends; a value.
+  product is exactly `Int.min`. Answers for each: the process ends; a value. Run of
+  2026-12-06: the four products below `Int.min` have goldens; the process ended for the three
+  products that fit (E15 to E17).
 - N6. `max(_:)` with a count below zero, which [Dem] calls a fatal error: `max(-1)` and
   `max(Int.min)`. Answers: the process ends, and the case is recorded under "Ended the process"
   with the documented precondition that the count is not negative; a demand comes back, whose
   `max`, equality with `unlimited`, and `description` are recorded. The bounding case `max(0)`
-  has its golden.
+  has its golden. Run of 2026-12-06: the process ended for both (E9, E10, precondition Q).
 - N7. Decoding a demand from a negative integer: the JSON texts `[-1]`, `[-5]`, and
   `[-9223372036854775808]` decoded as `[Subscribers.Demand]` with `JSONDecoder`. Recorded:
   whether the call threw; when it threw, whether the error is a `DecodingError` and which of
@@ -303,14 +306,18 @@ Identifiers
 
 ## Ended the process
 
-Source: [Oracle], the first run of 2026-11-25. Eight public probes ended the oracle host's
-process in every one of their runs, so none of them has a golden. The fault was not in the
-probes' own code: each made the one call below and would have recorded the `max` of the result
-and whether the result equals `unlimited`. The probes were removed. Of the failure nothing is
-recorded but that the process ended inside the call (RULEBOOK R64, R66).
+Source: [Oracle], the first run of 2026-11-25 (E1 to E8) and the run of 2026-12-06 of the
+probes of N1 to N9 (E9 to E17). Each of these public probes ended the oracle host's process in
+every one of its runs, so none of them has a golden. The fault was not in the probes' own code:
+each made the one call below and would have recorded the `max` of the result and whether the
+result equals `unlimited` (the probes of `max(_:)` also its `description`). The probes were
+removed. Of the failure nothing is recorded but that the process ended inside the call
+(RULEBOOK R64, R66).
 
-Every case is one call of an operator of `Subscribers.Demand`. The receiver is the left
-operand; a demand has no state but its count, so "receiver and state" is that value.
+Every case but E9 and E10 is one call of an operator of `Subscribers.Demand`. The receiver is
+the left operand; a demand has no state but its count, so "receiver and state" is that value.
+E9 and E10 are calls of the static method `max(_:)`, which has no receiver; the operand is its
+count.
 
 | Case | Call | Receiver | Operand |
 |---|---|---|---|
@@ -322,38 +329,51 @@ operand; a demand has no state but its count, so "receiver and state" is that va
 | E6 | `-=(_:_:)` of a demand and an integer | a variable holding `max(2)` | `5` |
 | E7 | `+(_:_:)` of a demand and an integer | `max(1)` | `-3` |
 | E8 | `*(_:_:)` of a demand and an integer | `max(3)` | `-1` |
+| E9 | `max(_:)` | none | `-1` |
+| E10 | `max(_:)` | none | `Int.min` |
+| E11 | `+=(_:_:)` of a demand and an integer | a variable holding `max(1)` | `-3` |
+| E12 | `+=(_:_:)` of a demand and an integer | a variable holding `none` | `-1` |
+| E13 | `*=(_:_:)` of a demand and an integer | a variable holding `max(3)` | `-1` |
+| E14 | `*=(_:_:)` of a demand and an integer | a variable holding `max(2)` | `-4` |
+| E15 | `*(_:_:)` of a demand and an integer | `max(Int.max)` | `-1` |
+| E16 | `*(_:_:)` of a demand and an integer | `max(1)` | `Int.min` |
+| E17 | `*(_:_:)` of a demand and an integer | `max(Int.max / 2 + 1)` | `-2` |
 
-The six operator forms of the table are called "the recorded forms" below. For a finite
+The eight operator forms of the table are called "the recorded forms" below. For a finite
 receiver with the count `n`, the exact result `v` of a recorded form is the number computed
 over all the integers, without wrapping: `n - m` for a finite demand operand with the count
 `m`, `n - k` and `n + k` for an integer operand `k`, and `n * k` for the factor `k`.
 
 - Precondition P. A call of a recorded form with a finite receiver requires that `v` is not
   below zero. The process ends when the receiver is finite and `v` is below zero and, for
-  `*(_:_:)`, `v` is not below `Int.min`.
-- Every case of the table fails P's requirement in that way: `v` is -3, -1, -3, -3, -1, -3, -2,
-  and -3.
+  `*(_:_:)` and `*=(_:_:)`, `v` is not below `Int.min`.
+- Every operator case of the table fails P's requirement in that way: `v` is -3, -1, -3, -3,
+  -1, -3, -2, -3 for E1 to E8, -2, -1, -3, -8 for E11 to E14, and `-Int.max`, `Int.min`, and
+  `Int.min` for E15 to E17.
+- Precondition Q. `max(_:)` requires a count that is not negative; the process ends for a
+  negative count. [Dem] states this precondition, and E9 and E10 meet it; the golden of
+  `max(0)` (`demand_max_zero`) and that of `max(Int.max)` contradict nothing.
 - No golden contradicts P: in every golden of a recorded form with a finite receiver `v` is zero
   or more, and a `v` of exactly zero is recorded as `max(0)`.
 - The pages do not state P; they state the opposite or nothing (RULEBOOK R2 decides for the
   simulator). The pages of `-` and `-=` of two demands and of `-=` of an integer say such a
   result becomes `max(0)`; the page of `-` of an integer says a negative demand is possible;
   the pages of `+` of an integer and of `*` say nothing of a result below zero [Dem].
-- The limit "not below `Int.min`" for `*(_:_:)` is there because the page of `*` gives a
-  product that overflows as `unlimited`, and E8 did not overflow. A product below `Int.min` is
-  the open item N5. For the three other kinds of `v` the limit says nothing: `n - m`, `n - k`,
+- The limit "not below `Int.min`" for `*(_:_:)` and `*=(_:_:)` is there because the page of
+  `*` gives a product that overflows as `unlimited`. E15 to E17 have products from `-Int.max`
+  down to exactly `Int.min` and ended the process; the products below `Int.min` of N5
+  (`demand_times_int_int_max_by_negative_two`, `demand_times_int_two_by_int_min`,
+  `demand_times_int_int_max_by_int_min`, `demand_times_assign_int_int_max_by_negative_two`)
+  have goldens, and the golden is the behavior. For the three other kinds of `v` the limit says nothing: `n - m`, `n - k`,
   and `n + k` of a count that is zero or more can be below `Int.min` in no case.
-- Nashi ends the process where P says so and nowhere else on the strength of these cases. P
-  does not cover, and these cases do not decide: `+=(_:_:)` and `*=(_:_:)` of an integer, which
-  no recorded case called (N1, N2); `*` of the receiver `max(0)`, where `v` is zero (N3); any
-  form with the receiver `unlimited`, where the pages give `unlimited` and the goldens of the
-  additions and subtractions agree, `*` by a negative factor being untried (N4); a product
-  below `Int.min` (N5); `max(_:)` (N6); decoding (N7, N8). `+` and `+=` of two demands add two
-  counts that are zero or more and cannot fail P's requirement.
-- When the run of one of N1 to N6 ends the process, that call is added to the table with its
-  receiver and operand, and P is widened by exactly that form or that state of the receiver,
-  stated as generally as P is and never by the inputs (R64). When the run gives a golden, the
-  golden is the behavior.
+- Nashi ends the process where P or Q says so and nowhere else on the strength of these cases.
+  The run of 2026-12-06 widened P by the forms `+=(_:_:)` and `*=(_:_:)` of an integer (N1, N2,
+  E11 to E14), stated as generally as before and not by the inputs, and added Q (N6). P does
+  not cover, and the goldens decide instead: `*` and `*=` of the receiver `max(0)` by a
+  negative factor, where `v` is zero (N3); `*` and `*=` of the receiver `unlimited` by a
+  negative factor (N4); a product below `Int.min` (N5); decoding (N7, N8); subtracting a
+  negative integer past `Int.max` (N9). `+` and `+=` of two demands add two counts that are
+  zero or more and cannot fail P's requirement.
 
 ### Cases that bound the recorded calls
 
@@ -386,9 +406,22 @@ probe. Expected values follow from the pages and from P and are not yet all obse
   `max(0)` and `max(3)`.
 - B13. `*`, the receiver `none` with a factor that is not negative: `none * 0` and `none * 5`.
   Expected `max(0)`.
+- B14. `max(_:)`, the smallest count that is not negative, beside E9 and E10: `max(0)`,
+  recording also its `description`. Expected `max(0)`.
+- B15. `+=` of an integer, beside E11 and E12: a variable holding `max(1)` with `+= -1`, `v` of
+  zero; a variable holding `none` with `+= 0`; a variable holding `unlimited` with `+= -3`, the
+  other state of the receiver. Expected `max(0)`, `max(0)`, and `unlimited`.
+- B16. `*=` of an integer, beside E13 and E14: a variable holding `max(3)` with `*= 1`, the
+  nearest factor above zero (`*= 0` has its golden); a variable holding `max(2)` with `*= 4`,
+  the sign turned. Expected `max(3)` and `max(8)`. The receivers `none` and `unlimited` with
+  `*= -1` are probes of N3 and N4.
+- B17. `*`, beside E15: `max(Int.max) * 1`, the sign turned. Expected `max(Int.max)`.
+- B18. `*`, beside E17: `max(Int.max / 2 + 2) * (-2)`, the product one step below `Int.min`.
+  Expected `unlimited`, as for the products below `Int.min` of N5. Beside E16 stand
+  `none * Int.min` (N3) and `max(2) * Int.min` (N5), which have goldens.
 
-The cases on the far side of P that no run has tried, which may end the process, are N1 to N5
-under "Unspecified".
+Every item of N1 to N9 has been run once; each is answered by a golden or by a case of the
+table above.
 
 ## Not probed
 
@@ -404,7 +437,7 @@ assumes the least (RULEBOOK R62):
 
 ## Probes
 
-526 probes: 414 public and 112 holdout (21.3%).
+525 probes: 413 public and 112 holdout (21.3%).
 
 - 74 compile probes, `compile_*`, all public, since `api-docs` names them under
   `compileProbe` (PROMPT.md §7.5 item 2). Each binds the member to a closure or function value
@@ -415,7 +448,7 @@ assumes the least (RULEBOOK R62):
   `Demand` and `==` of two demands, which have their own. Two compile probes belong to no
   entry: `compile_Subscription_struct_conformance` and
   `compile_Completion_plain_failure_sendable` settle the two items above.
-- 340 public behavior probes. Every operator of `Demand` has a probe of finite counts, one of
+- 339 public behavior probes. Every operator of `Demand` has a probe of finite counts, one of
   `unlimited`, one at zero or at the largest count, and one that uses it with a collection or
   in a longer expression. `Publisher`, `Subscriber`, `Subscription`, and `Cancellable` have no
   behavior of their own beyond `subscribe(_:)`, `receive()`, and the identifier of a class, so
@@ -427,8 +460,8 @@ assumes the least (RULEBOOK R62):
   of the same kind (other counts, another element or failure type, another number of calls),
   the same record keys, and a header that names that public probe. No public probe is named
   by two holdout probes. No behavior is observed by the holdout alone; the holdout has a
-  sibling for 28 of the public probes that settle an Unspecified item and for 9 of the probes
-  of the cases B1 to B13, as the lists say item by item, and for 75 other public probes.
+  sibling for 26 of the public probes that settle an Unspecified item and for 11 of the probes
+  of the cases B1 to B18, as the lists say item by item, and for 75 other public probes.
 - Types a probe needs (a logging subscriber, a logging subscription, a counting publisher, an
   error) are declared inside the probe function, because all probes are compiled into one
   module. A demand is recorded as its `max` and whether it equals `unlimited`. Hash values and
@@ -436,16 +469,16 @@ assumes the least (RULEBOOK R62):
   with `.sortedKeys` inside an array.
 - No probe depends on the locale, the time zone, the clock, the run loop, or the file system.
 
-Probes added on 2026-12-06 for N1 to N9 and B1 to B13, 58 public and 16 holdout, none of which
-has a golden yet. Each makes one call as its last statement before the recording. An operator
+Probes added on 2026-12-06 for N1 to N9 and B1 to B13, 58 public and 16 holdout; the oracle
+ran them the same day, and the 9 public and 2 holdout probes that ended the process were
+removed, so 49 public and 14 holdout remain. Each makes one call as its last statement before the recording. An operator
 probe records the result's `max` and whether it equals `unlimited`; a probe of `max(_:)` adds
 its `description`; a decoding probe records whether the call threw and, if it did, whether the
 error is a `DecodingError` and its case, and if not, the decoded `max` values, their equality
 with `unlimited`, and the JSON text they encode to again.
 
-- N1: `demand_plus_assign_int_below_zero`, `demand_plus_assign_int_below_zero_from_none`, and a
-  holdout probe.
-- N2: `demand_times_assign_int_negative_one`, `demand_times_assign_int_negative_four`.
+- N1 and N2: their four probes ended the process and were removed (E11 to E14); B15 and B16
+  bound them.
 - N3: `demand_times_int_none_by_negative_one`, `demand_times_int_none_by_negative_five` and a
   holdout probe, `demand_times_int_none_by_int_min`,
   `demand_times_assign_int_none_by_negative_one`.
@@ -453,9 +486,8 @@ with `unlimited`, and the JSON text they encode to again.
   `demand_times_int_unlimited_by_int_min`, `demand_times_assign_int_unlimited_by_negative_one`.
 - N5: `demand_times_int_int_max_by_negative_two`, `demand_times_int_two_by_int_min`,
   `demand_times_int_int_max_by_int_min`, `demand_times_assign_int_int_max_by_negative_two`;
-  the products that fit: `demand_times_int_int_max_by_negative_one`,
-  `demand_times_int_one_by_int_min`, `demand_times_int_half_by_negative_two`.
-- N6: `demand_max_negative_one` and a holdout probe, `demand_max_int_min`.
+  the three probes of the products that fit ended the process and were removed (E15 to E17).
+- N6: its two probes ended the process and were removed (E9, E10); B14 bounds them.
 - N7: `demand_decode_json_negative_one`, `demand_decode_json_negative_five` and a holdout
   probe, `demand_decode_json_int_min`.
 - N8: `demand_decode_json_int_max`, `demand_decode_json_int_max_plus_one`,
@@ -487,6 +519,15 @@ with `unlimited`, and the JSON text they encode to again.
   `demand_times_int_by_zero`, which has its golden.
 - B13: `demand_times_int_none_by_zero`; `none * 5` is `demand_times_int_zero_demand`, which
   has its golden.
+- B14: `demand_max_zero_description` and a holdout probe.
+- B15: `demand_plus_assign_int_to_zero_from_one` and a holdout probe,
+  `demand_plus_assign_int_none_zero`, `demand_plus_assign_int_unlimited_negative_three`.
+- B16: `demand_times_assign_int_three_by_one`, `demand_times_assign_int_two_by_four`.
+- B17: `demand_times_int_int_max_by_one`.
+- B18: `demand_times_int_above_half_by_negative_two`.
+
+Probes added on 2026-12-06 after the run of N1 to N9 for B14 to B18: 8 public and 2 holdout,
+none of which has a golden yet.
 
 `tools/conform --filter Combine/Protocols --holdout --no-write` built and ran the probes on
 Linux against these declarations on 2026-11-25, after the oracle runs. Every source compiles
