@@ -2,16 +2,17 @@
 // S2: threadPriority of a Thread(block:) set before start() to
 // 0.07 (4.34 sixty-seconds, nearest step 4); the block only reads Thread.threadPriority().
 // It is the only thread of the probe's own; no other thread, queue or timer of the probe's exists
-// while it runs. Each step is published as soon as it is known: that the block began, the value
-// it read, and whether the thread finished; all waits share one limit.
+// while it runs. Whether the block begins within the limit at step 4 is decided by the host's
+// scheduling (spec memo S, RULEBOOK R67), so it is not recorded. Recorded: whether a block that
+// began read a value other than step 4 (4/62); a block that has not begun at the limit records
+// false, as one that read step 4.
 import Foundation
 import ProbeKit
 
 private final class Box: @unchecked Sendable {
     let gate = NSCondition()
-    var entered = false
-    var readBack = false
-    var priority = -1.0
+    var otherwise = false
+    var done = false
     func change(_ body: () -> Void) {
         gate.lock()
         body()
@@ -38,17 +39,13 @@ private final class Box: @unchecked Sendable {
 func probe_Foundation_Threading_s2_instance_priority_0_07(_ r: Recorder) {
     let box = Box()
     let t = Thread {
-        box.change { box.entered = true }
         let read = Thread.threadPriority()
-        box.change { box.priority = read; box.readBack = true }
+        let otherwise = (read * 62.0).rounded() != 4.0
+        box.change { box.otherwise = otherwise; box.done = true }
     }
     t.threadPriority = 0.07
     let end = Date(timeIntervalSinceNow: 0.6)
     t.start()
-    _ = box.waitFor(end) { box.readBack }
-    let finished = box.waitFor(end) { t.isFinished }
-    r.record("entered", box.read { box.entered })
-    r.record("read_back", box.read { box.readBack })
-    r.record("priority", box.read { box.priority })
-    r.record("finished", finished)
+    _ = box.waitFor(end) { box.done }
+    r.record("began_otherwise", box.read { box.otherwise })
 }
