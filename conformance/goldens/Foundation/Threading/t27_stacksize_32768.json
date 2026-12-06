@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/t27_stacksize_32768",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 524288
+    },
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": 32768
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bd70ce221c67b081637aed873f94523be4587958f990c7d25b4a277d936a24f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/b10_execution_blocks_iterate",
+  "records": [
+    {
+      "key": "for_in_turns",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "map_count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d6911a5712fc9f43e3d9eea7afe37e546848cb797bc02ffa3d4514a0b5a45ff"
+}

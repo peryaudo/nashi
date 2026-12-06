@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/b11_execution_block_finished",
+  "records": [
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "for_in_turns",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76bd894939f6f188fddde9e21763bddb09ca39b307c4b92e33f18858e375a49f"
+}
