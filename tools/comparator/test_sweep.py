@@ -1,14 +1,17 @@
 # SPDX-License-Identifier: Apache-2.0
 """Tests of the seed-sensitivity sweep (ADR-0056 (e); tools/comparator/sweep.py and
-tools/seed-sweep): it runs only the areas of conformance/TARGET_AREAS.txt, each run with the hash
-seed not pinned, the fixed number of times; it reports each probe whose result changes and no
-other, the holdout by area and count only; it writes nothing a judge reads; its account replaces
-the one of an earlier sweep; and it is no part of the gate. The runs are stand-ins that write
+tools/seed-sweep): it runs only the areas of conformance/TARGET_AREAS.txt, once pinned, the
+fixed number of times with the hash seed not pinned, then once pinned again; it reports each probe
+whose random-seed result differs from its pinned one as seed-sensitive, one whose pinned results
+disagree as unsteady, and no other, the holdout by area and count only; it writes nothing a judge
+reads; its account replaces the one of an earlier sweep; and it is no part of the gate. The runs are stand-ins that write
 result documents as a script says. Run by `tools/conform --selftest`, and so by `make check`."""
+import ast
 import importlib.machinery
 import importlib.util
 import io
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -55,7 +58,9 @@ class Stands:
             self.tree.probe(probe_id, kind, golden=PASS_VALUE, actual=None)
         self.tree.listing(PUBLIC, ["T/B/steady", "T/C/fine", "M/A/other"])
         self.tree.listing(HOLDOUT, [HELD])
+        # Results by probe id: `script` of the n-th random-seed run, `pinned` of the n-th pinned one.
         self.script = {}
+        self.pinned = {}
         self.calls = []
         self.made = 0
         self.sessions = []
@@ -63,14 +68,14 @@ class Stands:
 
     def run(self, prefix, pinned):
         self.calls.append((prefix, pinned))
-        number = sum(1 for one, _ in self.calls if one == prefix)
+        number = sum(1 for one, seed in self.calls if one == prefix and seed == pinned)
         self.made += 1
         results = os.path.join(self.root, "results-%d" % self.made)
         os.makedirs(results)
         for kind, probe_id in self.ids:
             if not os.path.exists(self.tree.source(probe_id, kind)) or not judge.matches(probe_id, prefix):
                 continue
-            value = self.script.get(probe_id, lambda n: PASS_VALUE)(number)
+            value = (self.pinned if pinned else self.script).get(probe_id, lambda n: PASS_VALUE)(number)
             if value is None:
                 continue
             fields = {"status": "trap", "trap": "X.y()", "records": []} if value == "trap" else \
@@ -83,6 +88,11 @@ class Stands:
     def account(self):
         with open(os.path.join(self.sealed, sweep.ACCOUNT)) as f:
             return f.read()
+
+
+def calls(areas, runs):
+    """The runs a sweep of `areas` asks for: pinned, `runs` with a random seed, pinned."""
+    return [(area, True) for area in areas] + [(area, False) for area in areas] * runs + [(area, True) for area in areas]
 
 
 class Sweep(unittest.TestCase):
@@ -100,13 +110,12 @@ class Sweep(unittest.TestCase):
         self.s.script["T/B/flips"] = lambda n: FAIL_VALUE if n % 3 == 0 else PASS_VALUE
         before = self.s.tree.files()
         self.assertEqual(self.sweep(runs=6), sweep.CHANGED)
-        self.assertIn("SEED-SENSITIVE T/B/flips: 4 PASS, 2 FAIL", self.lines)
-        seen = [line for line in self.lines if line.startswith("SEED-SENSITIVE")]
-        self.assertEqual(seen, ["SEED-SENSITIVE T/B/flips: 4 PASS, 2 FAIL"])
-        self.assertIn("1 public and 0 holdout probes changed their result", self.said())
-        self.assertIn("public T/B/flips changed its result: PASS, PASS, FAIL, PASS, PASS, FAIL", self.s.account())
-        # Each run is of every listed area, one after the other, never pinned, never of another area.
-        self.assertEqual(self.s.calls, [("T/B", False), ("T/C", False)] * 6)
+        seen = [line for line in self.lines if line.startswith(("SEED-SENSITIVE", "UNSTEADY"))]
+        self.assertEqual(seen, ["SEED-SENSITIVE T/B/flips: pinned PASS, PASS; random seeds 4 PASS, 2 FAIL"])
+        self.assertIn("1 public and 0 holdout probes SEED-SENSITIVE; 0 public and 0 holdout probes UNSTEADY", self.said())
+        self.assertIn("public T/B/flips SEED-SENSITIVE: pinned PASS, PASS; random seeds PASS, PASS, FAIL, PASS, PASS, FAIL\n", self.s.account())
+        # Each run is of every listed area, one after the other: pinned, six random, pinned; never another area.
+        self.assertEqual(self.s.calls, calls(["T/B", "T/C"], 6))
         self.assertTrue(all(session.closed for session in self.s.sessions))
         # Nothing a judge reads is written: no list, no STATUS.json, no golden.
         after = self.s.tree.files()
@@ -119,31 +128,89 @@ class Sweep(unittest.TestCase):
         self.assertFalse([line for line in self.lines if line.startswith("SEED-SENSITIVE")])
         self.assertIn("no probe changed its result", self.said())
         self.assertIn("4 probes had the same result in every run judged", self.s.account())
-        self.assertEqual(len(self.s.calls), 6)
+        self.assertEqual(self.s.calls, calls(["T/B", "T/C"], 3))
+        # The last run is pinned, so the results it leaves behind are never of a random seed.
+        self.assertTrue(self.s.calls[-1][1])
 
     def test_a_probe_that_always_fails_is_steady_and_a_change_between_fail_and_trap_is_reported(self):
-        self.s.script["T/B/steady"] = lambda n: FAIL_VALUE
+        for script in (self.s.script, self.s.pinned):
+            script["T/B/steady"] = lambda n: FAIL_VALUE
+            script["T/C/fine"] = lambda n: FAIL_VALUE
         self.s.script["T/C/fine"] = lambda n: "trap" if n == 2 else FAIL_VALUE
         self.assertEqual(self.sweep(runs=3), sweep.CHANGED)
         self.assertNotIn("T/B/steady", self.said())
-        self.assertIn("SEED-SENSITIVE T/C/fine: 2 FAIL, 1 TRAP", self.lines)
+        self.assertIn("SEED-SENSITIVE T/C/fine: pinned FAIL, FAIL; random seeds 2 FAIL, 1 TRAP", self.lines)
+
+    def test_a_pass_only_under_the_pinned_seed_is_reported_though_every_random_run_agrees(self):
+        self.s.script["T/B/steady"] = lambda n: FAIL_VALUE
+        self.assertEqual(self.sweep(runs=4), sweep.CHANGED)
+        self.assertEqual([line for line in self.lines if "T/B/steady" in line],
+                         ["SEED-SENSITIVE T/B/steady: pinned PASS, PASS; random seeds 4 FAIL"])
+        self.assertNotIn("no probe changed its result", self.said())
+
+    def test_a_probe_whose_pinned_runs_disagree_is_unsteady_and_not_put_down_to_the_seed(self):
+        self.s.pinned["T/C/fine"] = lambda n: FAIL_VALUE if n == 2 else PASS_VALUE
+        self.s.script["T/B/flips"] = lambda n: FAIL_VALUE if n == 1 else PASS_VALUE
+        self.s.pinned["T/B/flips"] = lambda n: FAIL_VALUE if n == 1 else PASS_VALUE
+        self.assertEqual(self.sweep(runs=3), sweep.CHANGED)
+        self.assertIn("UNSTEADY T/C/fine: pinned PASS, FAIL; random seeds 3 PASS", self.lines)
+        self.assertIn("UNSTEADY T/B/flips: pinned FAIL, PASS; random seeds 2 PASS, 1 FAIL", self.lines)
+        self.assertFalse([line for line in self.lines if line.startswith("SEED-SENSITIVE")])
+        self.assertIn("0 public and 0 holdout probes SEED-SENSITIVE; 2 public and 0 holdout probes UNSTEADY", self.said())
+        self.assertIn("public T/C/fine UNSTEADY: pinned PASS, FAIL; random seeds PASS, PASS, PASS\n", self.s.account())
+        self.assertIn("2 probes had the same result in every run judged", self.s.account())
 
     def test_a_holdout_probe_that_changes_is_shown_by_area_and_count_and_in_full_only_in_the_sealed_account(self):
         self.s.script[HELD] = lambda n: FAIL_VALUE if n == 1 else PASS_VALUE
         self.assertEqual(self.sweep(runs=2), sweep.CHANGED)
         self.assertIn("SEED-SENSITIVE 1 holdout probe of T/B", self.lines)
-        self.assertIn("0 public and 1 holdout probes changed their result", self.said())
+        self.assertIn("0 public and 1 holdout probes SEED-SENSITIVE", self.said())
         self.assertNotIn(SECRET, self.said())
-        self.assertIn("holdout %s changed its result: FAIL, PASS" % HELD, self.s.account())
+        self.assertIn("holdout %s SEED-SENSITIVE: pinned PASS, PASS; random seeds FAIL, PASS" % HELD, self.s.account())
+
+    def test_an_unsteady_holdout_probe_is_shown_by_area_and_count_only(self):
+        self.s.pinned[HELD] = lambda n: FAIL_VALUE if n == 1 else PASS_VALUE
+        self.assertEqual(self.sweep(runs=2), sweep.CHANGED)
+        self.assertIn("UNSTEADY 1 holdout probe of T/B", self.lines)
+        self.assertNotIn(SECRET, self.said())
+        self.assertIn("holdout %s UNSTEADY: pinned FAIL, PASS" % HELD, self.s.account())
         self.assertIn(os.path.join("conformance", "holdout", sweep.ACCOUNT), self.said())
 
-    def test_a_probe_missing_from_a_run_is_a_change(self):
+    def test_a_probe_without_a_result_document_in_a_run_is_a_change(self):
         self.s.script["T/C/fine"] = lambda n: None if n == 2 else PASS_VALUE
         self.assertEqual(self.sweep(runs=3), sweep.CHANGED)
         found = [line for line in self.lines if line.startswith("SEED-SENSITIVE T/C/fine")]
-        self.assertEqual(len(found), 1)
-        # The judge counts a probe without a result as not passing; it is reported either way.
-        self.assertIn("2 PASS, 1 ", found[0])
+        # The judge counts a probe without a result document as a failure.
+        self.assertEqual(found, ["SEED-SENSITIVE T/C/fine: pinned PASS, PASS; random seeds 2 PASS, 1 FAIL"])
+
+    def test_a_probe_the_judge_does_not_report_in_a_run_is_missing_there(self):
+        real = sweep.judge_run
+        made = []
+
+        def drops_in_run_3(root, results, area):
+            made.append(area)
+            found = real(root, results, area)
+            if len(made) == 3 * 2 + 2:  # the T/C run of the third random-seed run
+                del found[(PUBLIC, "T/C/fine")]
+            return found
+        with unittest.mock.patch.object(sweep, "judge_run", drops_in_run_3):
+            self.assertEqual(self.sweep(runs=3), sweep.CHANGED)
+        self.assertIn("SEED-SENSITIVE T/C/fine: pinned PASS, PASS; random seeds 2 PASS, 1 %s" % sweep.MISSING, self.lines)
+        self.assertIn("public T/C/fine SEED-SENSITIVE: pinned PASS, PASS; random seeds PASS, PASS, %s\n" % sweep.MISSING, self.s.account())
+
+    def test_a_probe_missing_from_a_pinned_run_is_unsteady(self):
+        real = sweep.judge_run
+        made = []
+
+        def drops_in_the_last(root, results, area):
+            made.append(area)
+            found = real(root, results, area)
+            if len(made) == 2 * 2 + 4:  # the T/C run of the second pinned run
+                del found[(PUBLIC, "T/C/fine")]
+            return found
+        with unittest.mock.patch.object(sweep, "judge_run", drops_in_the_last):
+            self.assertEqual(self.sweep(runs=2), sweep.CHANGED)
+        self.assertIn("UNSTEADY T/C/fine: pinned PASS, %s; random seeds 2 PASS" % sweep.MISSING, self.lines)
 
     def test_the_number_of_runs_is_bounded_on_both_sides_and_checked_before_anything_runs(self):
         for runs in (sweep.MIN_RUNS - 1, sweep.MAX_RUNS + 1, 0, -3, True, 2.0, "3", None, float("nan")):
@@ -151,14 +218,14 @@ class Sweep(unittest.TestCase):
                 self.sweep(runs=runs)
         self.assertEqual(self.s.calls, [])
         self.assertEqual(self.sweep(runs=sweep.MIN_RUNS), sweep.STEADY)
-        self.assertEqual(len(self.s.calls), 2 * sweep.MIN_RUNS)
+        self.assertEqual(self.s.calls, calls(["T/B", "T/C"], sweep.MIN_RUNS))
         self.s.calls.clear()
         self.assertEqual(self.sweep(areas=("T/C",), runs=sweep.MAX_RUNS), sweep.STEADY)
-        self.assertEqual(self.s.calls, [("T/C", False)] * sweep.MAX_RUNS)
+        self.assertEqual(self.s.calls, calls(["T/C"], sweep.MAX_RUNS))
 
     def test_the_default_is_a_fixed_number_of_runs(self):
         self.assertEqual(self.sweep(areas=("T/C",)), sweep.STEADY)
-        self.assertEqual(len(self.s.calls), sweep.RUNS)
+        self.assertEqual(self.s.calls, calls(["T/C"], sweep.RUNS))
         self.assertEqual(sweep.RUNS, 10)
 
     def test_no_listed_area_runs_nothing(self):
@@ -167,7 +234,7 @@ class Sweep(unittest.TestCase):
         self.assertIn("lists no area; nothing was run", self.said())
 
     def test_areas_that_are_not_areas_are_refused(self):
-        for areas in (("T",), ("T/B/flips",), (3,)):
+        for areas in (("T",), ("T/B/flips",), (3,), ("T/B", 3), ("T/C", None)):
             with self.subTest(areas=areas), self.assertRaises(judge.ConformError):
                 self.sweep(areas=areas)
         self.assertEqual(self.s.calls, [])
@@ -184,13 +251,14 @@ class Sweep(unittest.TestCase):
         real = self.s.run
 
         def fails_in_run_2(prefix, pinned):
-            if len(self.s.calls) == 3:
+            if len(self.s.calls) == 5:
                 raise runner.Stop(runner.FAILED, "the build daemon failed")
             return real(prefix, pinned)
         self.s.calls.clear()
         with self.assertRaises(runner.Stop):
             sweep.sweep(self.s.root, frozenset(["T/B", "T/C"]), fails_in_run_2, self.s.sealed, runs=3, say=self.lines.append)
-        self.assertIn("the sweep did not finish: 1 of 3 runs of T/B, T/C were judged when it stopped (Stop)", self.s.account())
+        self.assertIn("the sweep did not finish: 1 of 2 pinned runs and 1 of 3 random-seed runs of T/B, T/C were judged when it stopped (Stop)",
+                      self.s.account())
 
     def test_a_problem_the_judge_finds_stops_the_sweep_without_naming_a_holdout_probe(self):
         problem = judge.Report()
@@ -200,7 +268,7 @@ class Sweep(unittest.TestCase):
                 self.sweep(runs=2)
         self.assertNotIn(SECRET, "\n".join(raised.exception.args[0]) + self.said())
         self.assertIn(SECRET, self.s.account())
-        self.assertIn("did not finish: 0 of 2 runs", self.s.account())
+        self.assertIn("did not finish: 0 of 2 pinned runs and 0 of 2 random-seed runs", self.s.account())
 
 
 def load(path, name):
@@ -245,16 +313,16 @@ class Command(unittest.TestCase):
         with unittest.mock.patch.dict(os.environ, {runner.SESSION: "0" * 32}):
             status, out, err = self.main("--runs", "3", "--timeout", "7")
         self.assertEqual(status, 1, out + err)
-        self.assertIn("SEED-SENSITIVE T/B/flips: 2 PASS, 1 FAIL", out)
+        self.assertIn("SEED-SENSITIVE T/B/flips: pinned PASS, PASS; random seeds 2 PASS, 1 FAIL", out)
         self.assertEqual(self.made, [(self.s.root, frozenset(["T/B", "T/C"]), 7.0)])
-        self.assertEqual(self.s.calls, [("T/B", False), ("T/C", False)] * 3)
+        self.assertEqual(self.s.calls, calls(["T/B", "T/C"], 3))
         self.assertEqual(set(seen), {None})
 
     def test_the_command_exits_0_when_nothing_changes(self):
         status, out, err = self.main("--runs", "2")
         self.assertEqual(status, 0, out + err)
         self.assertEqual(self.made[0][2], runner.DEFAULT_TIMEOUT)
-        self.assertEqual(len(self.s.calls), 4)
+        self.assertEqual(self.s.calls, calls(["T/B", "T/C"], 2))
 
     def test_a_missing_list_is_unusable_and_runs_nothing(self):
         os.unlink(self.s.tree.path("conformance", "TARGET_AREAS.txt"))
@@ -301,12 +369,94 @@ class Command(unittest.TestCase):
                 self.assertNotIn("Traceback", done.stderr)
 
 
+class TargetRuns(unittest.TestCase):
+    """The real runs the command asks for, of an area conformance/TARGET_AREAS.txt lists: the
+    runners chance_runs makes, the build each one selects, and the environment of the host."""
+
+    def test_a_random_seed_run_of_a_listed_area_runs_the_target_host_without_the_pin_and_a_pinned_one_with_it(self):
+        s = Stands(self)
+        conform = load(SEED_SWEEP, "seed_sweep_for_target_runs").load_conform()
+        listed = frozenset(["T/B", "T/C"])
+        made = []
+        with unittest.mock.patch.object(conform, "run_areas", lambda runners, listed, prefix, options: made.append((runners, prefix, options)) or Session(None)), \
+                unittest.mock.patch.dict(os.environ, {runner.DETERMINISTIC_HASHING: "1"}):
+            for pinned in (False, True):
+                conform.chance_runs(s.root, listed, 7.0)("T/B", pinned)
+            environments = [[one.host_environment("UTC") for one in runners] for runners, _, _ in made]
+        for (runners, prefix, options), pinned, environment in zip(made, (False, True), environments):
+            with self.subTest(pinned=pinned):
+                toolchain, target = runners
+                self.assertEqual((toolchain.on_target, target.on_target), (False, True))
+                self.assertEqual((toolchain.pinned_hashing, target.pinned_hashing), (pinned, pinned))
+                self.assertEqual(target.host, os.path.join(s.root, *conform.TARGET_HOST))
+                self.assertEqual(prefix, "T/B")
+                self.assertEqual(options["timeout"], 7.0)
+                self.assertEqual(set(options["kinds"]), {runner.PUBLIC, runner.HOLDOUT})
+                for one in environment:
+                    self.assertEqual(one.get(runner.DETERMINISTIC_HASHING), "1" if pinned else None)
+        # A listed area is run by the target's build only.
+        self.assertEqual(conform.builds_under(listed, "T/B"), (False, True))
+
+
 class NotAGate(unittest.TestCase):
-    def test_neither_make_check_nor_the_merge_queue_runs_the_sweep(self):
-        for parts in (("Makefile",), ("harness", "merge-request")):
-            with self.subTest(path="/".join(parts)):
-                with open(os.path.join(ROOT, *parts)) as f:
-                    self.assertNotIn("seed-sweep", f.read())
+    """No judge of the gate reaches the sweep: no line of the Makefile or of a harness script
+    names the command or its module other than in a comment, and tools/conform, whose usage text
+    may name it, neither imports the module nor holds the command's name in its code."""
+
+    REACHES = re.compile(r"seed-sweep|\bsweep\.py\b|\bimport\s+sweep\b|\bfrom\s+sweep\b|\bsweep\.sweep\b")
+
+    def gate_files(self):
+        yield os.path.join(ROOT, "Makefile")
+        harness = os.path.join(ROOT, "harness")
+        for name in sorted(os.listdir(harness)):
+            path = os.path.join(harness, name)
+            if os.path.isfile(path) and not name.endswith((".jsonl", ".md", ".txt")):
+                yield path
+
+    def reaching(self, text):
+        return [line for line in text.splitlines() if self.REACHES.search(line) and not line.lstrip().startswith("#")]
+
+    def test_neither_make_check_nor_the_merge_queue_nor_tools_conform_runs_the_sweep(self):
+        files = list(self.gate_files())
+        self.assertIn(os.path.join(ROOT, "harness", "merge-request"), files)
+        for path in files:
+            with self.subTest(path=os.path.relpath(path, ROOT)):
+                with open(path, encoding="utf-8", errors="replace") as f:
+                    self.assertEqual(self.reaching(f.read()), [])
+
+    def code_reaching(self, source):
+        tree = ast.parse(source)
+        usage = ast.get_docstring(tree, clean=False)
+        found = []
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                found += [alias.name for alias in node.names if alias.name.split(".")[0] == "sweep"]
+            elif isinstance(node, ast.ImportFrom) and (node.module or "").split(".")[0] == "sweep":
+                found.append(node.module)
+            elif isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) and node.value.id == "sweep":
+                found.append("sweep." + node.attr)
+            elif isinstance(node, ast.Constant) and isinstance(node.value, str) and node.value != usage \
+                    and re.search(r"seed-sweep|\bsweep\.py\b", node.value):
+                found.append(node.value)
+        return found
+
+    def test_tools_conform_neither_imports_the_sweep_nor_runs_the_command(self):
+        with open(os.path.join(TOOLS, "conform"), encoding="utf-8") as f:
+            self.assertEqual(self.code_reaching(f.read()), [])
+
+    def test_the_check_of_tools_conform_sees_an_import_a_call_and_the_name_in_code_but_not_in_the_usage_text(self):
+        self.assertEqual(self.code_reaching('"""Usage: see tools/seed-sweep."""\nx = 1\n'), [])
+        self.assertTrue(self.code_reaching('"""Usage."""\nimport sweep\n'))
+        self.assertTrue(self.code_reaching('"""Usage."""\nfrom sweep import sweep as s\n'))
+        self.assertTrue(self.code_reaching('"""Usage."""\nsweep.sweep(1)\n'))
+        self.assertTrue(self.code_reaching('"""Usage."""\nrun(["tools/seed-sweep"])\n'))
+
+    def test_the_check_sees_a_line_that_runs_the_sweep_and_passes_a_comment(self):
+        self.assertTrue(self.reaching("check:\n\ttools/seed-sweep --runs 2\n"))
+        self.assertTrue(self.reaching("import sweep\n"))
+        self.assertTrue(self.reaching("    return sweep.sweep(root, listed, run, sealed)\n"))
+        self.assertEqual(self.reaching("# tools/seed-sweep is not part of the gate\n"), [])
+
 
 if __name__ == "__main__":
     unittest.main()
