@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/a3_queue_default_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSOperationQueue 0x<addr>"
+    },
+    {
+      "key": "holds_own_address",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cda253fe74194ab1996696b77071f9c33c70fa92d5e44681374a49378f27f84c"
+}

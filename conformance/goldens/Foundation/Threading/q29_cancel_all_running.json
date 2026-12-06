@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Threading/q29_cancel_all_running",
+  "records": [
+    {
+      "key": "began",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancelled_at_once",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "first_executing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first_saw_cancelled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second_main_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edcb425a0ee24ffc22bad648d33a04caa343a0d9b3657bb626f8fd26e0594fc3"
+}

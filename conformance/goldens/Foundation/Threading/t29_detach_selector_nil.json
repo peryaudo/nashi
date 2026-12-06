@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/t29_detach_selector_nil",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "argument_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "817a16fade5d3509fca3661b5ab59f27205745f24ef77b0ba48d905a651f12d8"
+}

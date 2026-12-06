@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/n3_not_posted_again",
+  "records": [
+    {
+      "key": "both_ran",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "started_finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "will_become_multithreaded_deliveries",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "did_become_single_threaded_deliveries",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ad78f9541913b13f2f4cc646ca5901a96ef4eed300c4f30c449767df7ce4b94"
+}

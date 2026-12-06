@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Threading/a6_dictionary_life_other",
+  "records": [
+    {
+      "key": "ran",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inside_holds_keys",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "inside_same_dictionary",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kept_count_after",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "thread_count_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "same_dictionary_after",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bb1df05128f88acfa3e37c93bdd2079df6de827d23f3a5f00c6e38d2c7ff37c"
+}

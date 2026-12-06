@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/a2_description_thread",
+  "records": [
+    {
+      "key": "unnamed",
+      "kind": "value",
+      "value": "<NSThread: <n>x<addr>>{number = <n>, name = main}"
+    },
+    {
+      "key": "named",
+      "kind": "value",
+      "value": "<NSThread: <n>x<addr>>{number = <n>, name = probe.thread}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ad9be573f4fdcf6eb5584794cf5be327a287ae5958d265f970740d46b531949"
+}

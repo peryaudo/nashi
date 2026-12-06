@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Threading/t39_priority_class_instance_other",
+  "records": [
+    {
+      "key": "done",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "class_method_instance_property",
+      "kind": "value",
+      "value": [0.758065, 0.758065]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "instance_after_finish",
+      "kind": "value",
+      "value": 0.758065
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4de972e089617ae4fa48ca2983432883ae7698b8dd04142295403fb5a0efec6"
+}

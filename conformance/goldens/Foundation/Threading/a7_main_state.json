@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/a7_main_state",
+  "records": [
+    {
+      "key": "on_main",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "executing_finished_cancelled",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54d5d5ac89ff9bba674d1cf7023af692bd99ca39b019d9fb8c98ce464be3516f"
+}

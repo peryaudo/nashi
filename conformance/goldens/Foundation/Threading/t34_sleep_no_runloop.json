@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/t34_sleep_no_runloop",
+  "records": [
+    {
+      "key": "on_main",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ran_after_sleep",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ran_after_loop",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40b35670b03d3d9aec4a6ff0c20eae0814229ae5773e07975a69187165e7a2ac"
+}

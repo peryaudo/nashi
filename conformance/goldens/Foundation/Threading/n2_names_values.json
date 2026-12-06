@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/n2_names_values",
+  "records": [
+    {
+      "key": "equal_to_remade",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "hash_equal_to_remade",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "pairwise_different",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ffdbee116b45a036653fd6a5dce064f9843b5b09f8da7f41b78085366caa3a0"
+}

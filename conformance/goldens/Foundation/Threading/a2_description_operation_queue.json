@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/a2_description_operation_queue",
+  "records": [
+    {
+      "key": "Operation",
+      "kind": "value",
+      "value": "<NSOperation: 0x<addr>>"
+    },
+    {
+      "key": "BlockOperation",
+      "kind": "value",
+      "value": "<NSBlockOperation: 0x<addr>>"
+    },
+    {
+      "key": "OperationQueue",
+      "kind": "value",
+      "value": "<NSOperationQueue: 0x<addr>>{name = 'NSOperationQueue 0x<addr>'}"
+    },
+    {
+      "key": "OperationQueue_named",
+      "kind": "value",
+      "value": "<NSOperationQueue: 0x<addr>>{name = 'probe.queue'}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2877818422c8421c0931d8cccc27167d8ac66b6ffd5de4ddadf2f612a05a41b"
+}

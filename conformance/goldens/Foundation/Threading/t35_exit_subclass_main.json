@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/t35_exit_subclass_main",
+  "records": [
+    {
+      "key": "ran_before_exit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ran_after_exit",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_executing_cancelled",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70571a392552750fa0acfddfe73f158bbd7c73c1447a67ab066e9c9f9490c175"
+}

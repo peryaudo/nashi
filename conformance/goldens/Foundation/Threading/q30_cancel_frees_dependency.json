@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Threading/q30_cancel_frees_dependency",
+  "records": [
+    {
+      "key": "finished_before_cancel",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_after_cancel",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "main_count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "334cc76c5fe1543f6fd0e469959ff647945431018e6d4e4a094853556ac09513"
+}
