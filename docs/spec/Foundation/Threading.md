@@ -376,7 +376,8 @@ recorded; the simulator decides (RULEBOOK R2), and "Observed" names the golden.
   [Thm]. `threadPriority()` reads the priority of the current thread, `setThreadPriority(_:)`
   sets it and says whether it could [Thm], [G-TM]. Observed: the value read on the running
   thread is not always the value set (T13), a value above 1.0 reads back 1.0, and the call
-  with -1.0, -0.5 or 0.0 had not returned when the probe stopped waiting (T14, T38, T40, A4);
+  with -1.0, -0.5, 0.0 or any value up to 0.05 (steps 0 to 3) had not returned when the probe
+  stopped waiting, while 0.1 (step 6) did (T14, T38, T40, A4);
   every value read is a whole number of 62nds (T13, T39, A5).
 - D23. `sleep(forTimeInterval:)` and `sleep(until:)` block the current thread for a time or
   until a date, and no run loop is run meanwhile [Thm].
@@ -1385,15 +1386,12 @@ R62).
 - X24. The name of a queue after `nil` was set: Q18 shows that it is not `nil` and holds no
   `0x`, not what it is. Nashi gives the empty string. It would be settled by Q18 recording the
   text.
-- X25. The values of A4 after 0.0 (0.05 to 1.0 in one thread): the first call did not return,
-  so none was read, and A5 gave five other points. The probes of A4 and A5 now ask them one
-  thread per value, with the points near the first step and at halves of a step; until their
-  goldens exist the following holds. Nashi puts a priority p on the step
-  `(p * 62).rounded()` (half away from zero), which T13, T39 and A5 meet, and does not return
-  from a step of 0 or below, which T14, T38, T40 and A4 meet. The table is of the kind RULEBOOK
-  R68 names: the points of 0.0 to 1.0 between 0 and 0.1 (where the first step lies) and the
-  halves of a step (0.25 and 0.75 are the only ones recorded) lack goldens, and A4 needs one
-  thread per value, so that a call that does not return leaves the others to be read.
+- X25. Steps 4 and 5 of the priority scale, the inputs above 0.05 and below 0.1 (3.5/62 to
+  5.5/62): A4 and A5 show that steps 0 to 3 are not returned from and step 6 is. Nashi puts a
+  priority p on the step `(p * 62).rounded()` (half away from zero) and does not return from
+  step 3 or below, the narrowest rule the goldens allow. These points are of the kind RULEBOOK
+  R68 names and the area lacks their probes: A4 asked of 4/62, 4.5/62, 5/62, 0.07 and 0.08,
+  one thread each, would settle them.
 - X26. Which threads run the blocks of a `BlockOperation` beyond the first (D37, [G-Op]):
   B3 shows the first on the calling thread. Nashi runs the others on Dispatch's global queue at
   the same time and returns when all are done (B4). It would be settled by a probe recording
@@ -1679,7 +1677,11 @@ Cycle 61:
   then 1 and 1) (`n4_ordinary_names`).
 - E5: the raw values 1, 3, 5, 7, -1, -3, -5, 1000 and -1000 read back 0, 0, 4, 4, 0, 0, -4, 8
   and -8, as D27 says (`e5_queuepriority_between`). E6: a service level of raw value 20 or 0
-  reads back `default` (-1) on an operation, a thread and a queue (`e6_qos_noncase`).
+  reads back `default` (-1) on an operation, a thread and a queue (`e6_qos_noncase`). Of every
+  integer from -2 to 40, an operation and a queue keep the five cases and 5 and read `default`
+  for every other; a thread keeps only the five cases, 5 included in its `default`
+  (`e6_qos_noncase_operation`, `_queue`, `_thread`); each of the far values reads `default` on
+  all three (`e6_qos_far_operation`, `_queue`, `_thread`). No page names the level 5.
 - B9 to B11: `executionBlocks` of a `BlockOperation()` with no block is empty: `first` is nil,
   a for-in turns 0 times and a map gives 0 elements, before and after the operation finished
   (`b9_execution_blocks_first`, `b10_execution_blocks_iterate`,
@@ -1708,9 +1710,13 @@ Cycle 61:
   <n>, name = main}` without a name and `name = probe.thread` with it (`a2_description_thread`).
 - A3: the default name of a queue is `NSOperationQueue 0x…` and holds the queue's own address
   (`a3_queue_default_name`).
-- A4: in the probe's first form, one thread for all the values, the first call,
-  `setThreadPriority(0.0)`, did not return within the limit, so no value of the list was read
-  (`a4_priority_mapping`, since rewritten to a thread per value; no golden of that form yet). A5: set before `start()`, 0.1, 0.4, 0.6, 0.9 and
+- A4: with a thread per value, 0.0 and 0.05 had not returned within the limit; from 0.1 every
+  call returned `true` and read a whole number of 62nds, `(p * 62).rounded()` with halves away
+  from zero (0.1 read 6/62, 0.25 16/62, 0.26 16/62, 0.27 17/62) (`a4_priority_mapping`). Of the
+  fine list, every value up to 0.05 and 2.5/62, that is steps 0 to 3, had not returned; 15.5,
+  30.5, 31.5, 60.5 and 61.5 sixty-seconds read 16, 31, 32, 61 and 62 62nds
+  (`a4_priority_mapping_fine`), and the same set through the instance property before
+  `start()` gave the same (`a5_priority_instance_fine`). A5: set before `start()`, 0.1, 0.4, 0.6, 0.9 and
   1.0 read inside as 0.096774, 0.403226, 0.596774, 0.903226 and 1.0 (6, 25, 37, 56 and 62
   62nds); with 0.0 the block never reported (`a5_priority_instance_before_start`).
 - A6: inside the thread its dictionary is the object kept before `start()` and holds the key;
@@ -1932,9 +1938,8 @@ Not a statement about Apple's behavior.
   on an operation whose `isExecuting` reads true while the base `start()` does not run it, end
   the process with `nashiUnimplemented("NSObject.didChangeValue(forKey:)")`; an operation
   whose overridden `isFinished` already reads true is finished for both.
-- E6 is recorded for the raw values 20 and 0 only. Nashi reads `default` for every value that
-  is no case's on an operation and a queue, a rule drawn between those two samples; the probes
-  `e6_qos_noncase_<class>` and `e6_qos_far_<class>` now ask the rest of the domain for each
-  class, and the area is not finished until their goldens exist (R68).
+- E6: an operation and a queue keep the five cases and the raw value 5, a thread only the five
+  cases, and every other value reads `default`, as the goldens of every integer from -2 to 40
+  and of the far values show.
 - The choices R62 asks for are X2 to X4 and X23 to X26 under "Not probed"; X25 lists the
-  points of A4 that the area lacks (R68).
+  points of the priority scale that the area lacks (R68): steps 4 and 5.

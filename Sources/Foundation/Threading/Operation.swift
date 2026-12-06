@@ -178,12 +178,12 @@ open class Operation: NSObject, @unchecked Sendable {
         @objc(setName:) set { operationLock.held { storedName = newValue } }
     }
 
-    /// A raw value that is no case's reads `default` (E6).
+    /// A raw value that is neither a case's nor 5 reads `default` (E6).
     @objc(qualityOfService)
     open var qualityOfService: QualityOfService {
         get { operationLock.held { storedQualityOfService } }
         @objc(setQualityOfService:) set {
-            let level = newValue.isCase ? newValue : .default
+            let level = newValue.isOperationLevel ? newValue : .default
             operationLock.held { storedQualityOfService = level }
         }
     }

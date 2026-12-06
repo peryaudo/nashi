@@ -36,6 +36,10 @@ nonisolated(unsafe) private var nextThreadNumber = 2
 /// and a step is read back divided by 62 (T13, T39, A5).
 private let priorityScale = 62.0
 
+/// The highest step on which a thread is not run again: steps 0 to 3 never returned and step 6
+/// is the lowest that did (A4, A5); steps 4 and 5 are unrecorded (X25).
+private let highestStoppedStep = 3.0
+
 @objc(NSThread)
 open class Thread: NSObject {
     private enum Body {
@@ -150,15 +154,15 @@ open class Thread: NSObject {
     }
 
     /// D22: the priority goes onto the scale of `priorityScale`, a value above 1.0 to its top.
-    /// A thread put on the lowest step of the scale or below is not run again: the call does not
-    /// return (T14, T38, T40, A4, A5). A priority that is no number changes nothing.
+    /// A thread put on `highestStoppedStep` or below is not run again: the call does not return
+    /// (T14, T38, T40, A4, A5). A priority that is no number changes nothing.
     @objc(setThreadPriority:)
     open class func setThreadPriority(_ p: Double) -> Bool {
         guard !p.isNaN else {
             return false
         }
         let step = (min(p, 1.0) * priorityScale).rounded()
-        if step <= 0 {
+        if step <= highestStoppedStep {
             neverRunAgain()
         }
         let thread = current
@@ -269,7 +273,7 @@ open class Thread: NSObject {
             executing = true
             return (min(storedPriority, 1.0) * priorityScale).rounded()
         }
-        if !(step > 0) {
+        if !(step > highestStoppedStep) {
             Thread.neverRunAgain()
         }
         threadLock.held { storedPriority = step / priorityScale }
@@ -355,7 +359,7 @@ open class Thread: NSObject {
         }
     }
 
-    /// A raw value that is no case's reads `default` (E6).
+    /// A raw value that is no case's reads `default`, 5 included (E6).
     @objc(qualityOfService)
     open var qualityOfService: QualityOfService {
         get { threadLock.held { storedQualityOfService } }
@@ -381,9 +385,15 @@ open class Thread: NSObject {
 }
 
 extension QualityOfService {
-    /// Whether the value is one of the five cases (E1).
+    /// Whether the value is one of the five cases (E1), the levels a thread keeps (E6).
     internal var isCase: Bool {
         [QualityOfService.userInteractive, .userInitiated, .utility, .background, .default].contains(self)
+    }
+
+    /// The levels an operation and a queue keep: the five cases and the raw value 5, which
+    /// they read back as set while a thread reads `default` for it (E6).
+    internal var isOperationLevel: Bool {
+        isCase || rawValue == 5
     }
 }
 
