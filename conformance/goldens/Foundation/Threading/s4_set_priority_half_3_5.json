@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Threading/s4_set_priority_half_3_5",
+  "records": [
+    {
+      "key": "entered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_otherwise",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "588ca2dd0d9fb24052a8c6055d876814c0a1fe8e9ee2bdcb7884cefe0855484d"
+}
