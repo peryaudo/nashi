@@ -1182,14 +1182,15 @@ What the answers of cycle 55 left open and the code has to hold.
   returned, the result (`Bool`) of each that did and the value read after it, rounded to 6
   places, in the order of the inputs. The same for the values near the lowest step and at
   halves of a step: 0.001, 0.005, 0.008, 0.01, 0.012, 0.015, 1/62, 0.02, 0.03, 0.05, and 0.5,
-  1.5, 2.5, 15.5, 30.5, 31.5, 60.5 and 61.5 sixty-seconds. No page gives the mapping, and the
-  lists are what the code may hold of it (RULEBOOK R68).
+  1.5, 2.5, 15.5, 30.5, 31.5, 60.5 and 61.5 sixty-seconds. The same for the inputs between
+  step 3 and step 6: 3.5, 4, 4.5, 5, 5.5 and 6 sixty-seconds, and 0.06, 0.07, 0.08 and 0.09.
+  No page gives the mapping, and the lists are what the code may hold of it (RULEBOOK R68).
 - A5. The same through the instance property before `start()`, which is how T13 set it: for
   each of 0.0, 0.1, 0.4, 0.6, 0.9 and 1.0 a `Thread(block:)` of its own with `threadPriority`
   set before `start()`, whose block records `Thread.threadPriority()`; the list of the values
   read, each rounded to 6 places, in the order of the inputs. And for each value of A4's second
-  list, a thread of its own with the property set, all started together under one limit:
-  whether each block reported and the value it read.
+  list, and again of its third, a thread of its own with the property set, all started together
+  under one limit: whether each block reported and the value it read.
 - A6. A thread's dictionary around its life (D20; T8 read `nil` after the thread finished for a
   value set inside it): the probe keeps `let d = t.threadDictionary` of an unstarted
   `Thread(block:)` and sets a key in it before `start()`. Inside the thread: whether
@@ -1387,11 +1388,11 @@ R62).
   `0x`, not what it is. Nashi gives the empty string. It would be settled by Q18 recording the
   text.
 - X25. Steps 4 and 5 of the priority scale, the inputs above 0.05 and below 0.1 (3.5/62 to
-  5.5/62): A4 and A5 show that steps 0 to 3 are not returned from and step 6 is. Nashi puts a
-  priority p on the step `(p * 62).rounded()` (half away from zero) and does not return from
-  step 3 or below, the narrowest rule the goldens allow. These points are of the kind RULEBOOK
-  R68 names and the area lacks their probes: A4 asked of 4/62, 4.5/62, 5/62, 0.07 and 0.08,
-  one thread each, would settle them.
+  5.5/62): the goldens of cycle 61 show that steps 0 to 3 are not returned from and step 6 is.
+  These points are of the kind RULEBOOK R68 names, so they are no longer left unprobed: A4's
+  and A5's third list asks them, one thread each (`a4_priority_mapping_gap`,
+  `a5_priority_instance_gap`, no golden yet), and the code may hold no rule for them until
+  those goldens exist.
 - X26. Which threads run the blocks of a `BlockOperation` beyond the first (D37, [G-Op]):
   B3 shows the first on the calling thread. Nashi runs the others on Dispatch's global queue at
   the same time and returns when all are done (B4). It would be settled by a probe recording
@@ -1812,9 +1813,9 @@ take the nearest other state, under its own name, and those rewritten probes bou
 
 ## Probes
 
-490 probes: 399 public and 91 holdout (18.6%), under `conformance/probes/Foundation/Threading/`
+492 probes: 401 public and 91 holdout (18.5%), under `conformance/probes/Foundation/Threading/`
 and `conformance/holdout/Foundation/Threading/`. The bullets up to the last but three describe the
-429 probes of the baseline unit (cycle 55); the last three bullets describe the 61 of cycle 61.
+429 probes of the baseline unit (cycle 55); the last three bullets describe the 63 of cycle 61.
 
 - Compile probes (PROMPT.md §7.5 item 2): one per entry of the area, 174 in all, each named in
   `api-docs` under `compileProbe`. A method or initializer is bound to a constant of its
@@ -1901,7 +1902,8 @@ and `conformance/holdout/Foundation/Threading/`. The bullets up to the last but 
   `_queue`); A4 `a4_priority_mapping` rewritten to a thread per value and
   `a4_priority_mapping_fine` for the points near the first step and at halves of a step; A5
   `a5_priority_instance_fine` for the same points through the instance property. All nine are
-  public. The far values are apart from the near ones so that a value that ends the process
+  public. Asked after the second review (R68): A4 `a4_priority_mapping_gap` and A5
+  `a5_priority_instance_gap` for the inputs between step 3 and step 6, both public. The far values are apart from the near ones so that a value that ends the process
   leaves the range of -2 to 40 recorded.
 - The holdout of cycle 61: 11 behavior probes of 51 (21.6%) and 1 compile probe of 2: T 5 of
   21, N 1 of 4, E 2 of 4, Q 2 of 9, A 1 of 10, B none of 3. Each observes the behavior of the
@@ -1909,7 +1911,7 @@ and `conformance/holdout/Foundation/Threading/`. The bullets up to the last but 
   one started with `start()`, another interval, one level deeper, another priority, the other
   order of posting, other raw values, three barriers for two, a second call, two keys for one)
   and records only keys that public probe records (R60). Over the area the holdout is 91 of
-  490: 36 compile probes of 211 and 55 behavior probes of 279.
+  492: 36 compile probes of 211 and 55 behavior probes of 281.
 
 ## For the implementer
 
@@ -1941,5 +1943,6 @@ Not a statement about Apple's behavior.
 - E6: an operation and a queue keep the five cases and the raw value 5, a thread only the five
   cases, and every other value reads `default`, as the goldens of every integer from -2 to 40
   and of the far values show.
-- The choices R62 asks for are X2 to X4 and X23 to X26 under "Not probed"; X25 lists the
-  points of the priority scale that the area lacks (R68): steps 4 and 5.
+- The choices R62 asks for are X2 to X4, X23, X24 and X26 under "Not probed". X25 names
+  steps 4 and 5 of the priority scale, which `a4_priority_mapping_gap` and
+  `a5_priority_instance_gap` record (R68); hold what their goldens show.
