@@ -18,7 +18,8 @@ those calls and to settle what the first run left under "Not probed"; the oracle
 on 2026-12-06, and the sends of B52 to B54 and the subscription of B62 with `removeDuplicates`
 ended the process (E1 and E2), so that those items have bounding probes and no probe of the
 fatal call. The items B66 to B68 were added later on 2026-12-06 for three entries of "Not
-probed" that no probe reached; the oracle ran the probes of B68, and the send of its state (a),
+probed" that no probe reached; the oracle ran the probes of B66 to B68, whose answers are under
+"Answers from the oracle", and the send of its state (a),
 behind a waiting finish, ended the process (E1), so that state has a bounding probe (B50) and no
 probe of the fatal call.
 
@@ -977,8 +978,10 @@ B, the items of 2026-12-06 (B50 to B65):
 - The overflow error of `customError` with demand left and nothing stored: the closure runs and the
   upstream is cancelled inside the send, which returns `max(0)`, but the error does not reach the
   downstream inside that call, unlike a finish (B27) (B55,
-  `buffer_custom_error_size_zero_with_demand`). The probe ends at the send, so whether the error
-  goes out from a later request or never is not shown; B66 probes it (no golden yet).
+  `buffer_custom_error_size_zero_with_demand`). A later request of `.max(1)` delivers it inside
+  that request; a finish or a failure of the upstream in its place is ignored, and nothing
+  reaches the downstream (B66, `buffer_custom_error_size_zero_request_after`,
+  `buffer_custom_error_size_zero_finish_after`, `buffer_custom_error_size_zero_failure_after`).
 - A failure inside the buffer's first request reaches the downstream before its subscription,
   under either prefetch and with demand; a later request does nothing. An element there is stored
   and arrives on a request; a finish there waits for a request (B56 to B60:
@@ -998,8 +1001,12 @@ B, the items of 2026-12-06 (B50 to B65):
 - An element sent from inside the downstream's `receive(_:)` while there is room and demand left
   goes to the downstream at once, ahead of the elements still stored (7, 9, 8), and the delivery
   in progress then goes on (B65, `buffer_send_inside_receive_subject`, of `byRequest`). An element
-  that finds room and demand is therefore handed on directly, not stored first; what that nested
-  send returns under `keepFull` is not shown; B67 probes it (no golden yet).
+  that finds room and demand is therefore handed on directly, not stored first. Under `keepFull`
+  the nested send returns `max(1)`, and after the delivery the link is asked for the two elements
+  the request delivered from the buffer (7, 8), not for 9 (B67,
+  `buffer_send_inside_receive_keep_full`). A finish sent from inside the `receive(_:)` of 7, with
+  demand left and 8 still stored, reaches the downstream at once, inside the upstream's call, and
+  the delivery in progress then still hands 8 on after it (B67, `buffer_finish_inside_receive`).
 - An element under `dropOldest` at size 0 under `byRequest`, without demand, after the downstream
   cancelled or before the upstream's subscription, is ignored: the send returns `max(0)`, nothing
   reaches the downstream, and the process does not end (B68,
@@ -1214,16 +1221,17 @@ written beside each (R62); the inputs that would settle the case are named.
   set it (B55): whether a later request delivers it or it never goes out. Taken: a request made
   after the overflow releases the error, which then goes out once nothing is stored and the
   downstream has demand, as [BScases] says the strategy fails the publisher; a completion of the
-  upstream or a later element does not release it (B22, B64). B66 probes it (the state of B55
-  followed by `request(.max(1))` of the downstream, and apart by a finish and by a failure of the
-  upstream); its probes have no golden yet.
+  upstream or a later element does not release it (B22, B64). Settled by B66: a request
+  delivers it, and a finish or a failure of the upstream in its place does not.
 - What an element sent from inside the downstream's `receive(_:)` during a delivery (B65) makes
   the buffer return under `keepFull`, and a completion sent from there. Taken: under `keepFull`
   the nested send returns `max(1)` for the element it handed on and the request in progress asks
   for the elements it delivered itself; a finish sent from there waits behind what is stored, as
-  at any other time. B67 probes them (B65 with `keepFull` over the manual upstream, recording the
-  demand the nested send returns and the upstream's requests, and B65 with a finish sent inside
-  the receive of 7); its probes have no golden yet.
+  at any other time. Settled by B67, except the finish: the nested send returns `max(1)` as
+  taken, but a finish sent from there with demand left goes out at once, ahead of what is
+  stored, and the delivery then goes on. Still open is such a finish when the downstream has no
+  demand left. Taken: it waits behind what is stored, as at any other time. Inputs that would
+  settle it: B67's finish with the downstream's request of `.max(1)` in place of `.max(3)`.
 - An element under `dropOldest` at a size of zero or below after the downstream received a
   completion: no call reached it (a finish waiting behind nothing goes out on the first request,
   B50). Taken: the element is ignored, as every element is after a completion went out (B22,

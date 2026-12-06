@@ -79,7 +79,8 @@ extension Publisher {
 /// that the downstream's request started. `lock` guards the fields; no call leaves it held.
 /// One thread at a time delivers elements: an element that arrives while another thread delivers
 /// is stored for that thread to hand on, and only the delivering thread itself, from inside the
-/// downstream, hands an element on directly.
+/// downstream, hands an element on directly; a finish from there with demand left goes out at
+/// once too, and the delivery in progress still hands on what is stored.
 final class BufferSubscription<Downstream>: Subscriber, Subscription, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
 where Downstream: Subscriber {
     typealias Input = Downstream.Input
@@ -207,6 +208,10 @@ where Downstream: Subscriber {
             guard case .subscribed = state, terminal == nil else { return .ignored }
             switch completion {
             case .finished:
+                if downstreamDemand > 0, let drainer, pthread_equal(drainer, pthread_self()) != 0 {
+                    state = .terminal
+                    return .immediate
+                }
                 terminal = .finished
                 return .waits
             case .failure:
