@@ -18,7 +18,7 @@ final class DictionaryTests: XCTestCase {
     /// equality, the descriptions, the bridging in both directions, the hash of a bridged
     /// String, the file attributes, and the Objective-C side.
     func testDictionariesAnswerAsTheOracleDoes() throws {
-        try expectChecks(141, of: try FrameworkBuild.made().program("Dictionaries", in: dictionaryPrograms))
+        try expectChecks(145, of: try FrameworkBuild.made().program("Dictionaries", in: dictionaryPrograms))
     }
 
     /// The members that wait for the property-list codec, the key-value coding of the root class

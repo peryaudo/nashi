@@ -711,18 +711,40 @@ static void appendQuoted(Text *text, NSString *string, BOOL always) {
     appendUnit(text, '"');
 }
 
-// A key or value of a description: a string quoted as needed; an object that describes itself
-// with a locale and an indent (a collection) so, one level in; anything else by its
-// `description`, quoted as needed. The oracle's number gave the same text with every locale
-// (T5), so the locale goes only to the collections.
+// A key, value or element of a description: a string quoted as needed; an array or a dictionary
+// by its description with the locale, one level in; anything else by its `description`, quoted
+// as needed, even when it answers `descriptionWithLocale:indent:` (docs/spec/Foundation/NSArray.md,
+// D50, as the oracle answered T8). The oracle's number gave the same text with every
+// locale (T5), so the locale goes only to the collections.
 static void appendElement(Text *text, id object, id locale, NSUInteger level) {
     if ([object isKindOfClass:[NSString class]]) {
         appendQuoted(text, object, NO);
-    } else if ([object respondsToSelector:@selector(descriptionWithLocale:indent:)]) {
+    } else if ([object isKindOfClass:[NSArray class]] || [object isKindOfClass:[NSDictionary class]]) {
         appendString(text, [object descriptionWithLocale:locale indent:level]);
     } else {
         appendQuoted(text, [object description], NO);
     }
+}
+
+// The description of an array (docs/spec/Foundation/NSArray.md, D49, D50): its elements in
+// order, one to a line, separated by commas, in parentheses, with the indent of a dictionary's
+// description and the same limit of 100 levels (the oracle's answers to T3, T4, T6 and T7).
+NSString *_NashiDescriptionOfArray(NSArray *array, id locale, NSUInteger level) {
+    if (level > 100) {
+        level = 100;
+    }
+    NSUInteger count = [array count];
+    Text text = {0};
+    appendIndent(&text, level);
+    appendASCII(&text, "(\n");
+    for (NSUInteger index = 0; index < count; index++) {
+        appendIndent(&text, level + 1);
+        appendElement(&text, [array objectAtIndex:index], locale, level + 1);
+        appendASCII(&text, index + 1 < count ? ",\n" : "\n");
+    }
+    appendIndent(&text, level);
+    appendUnit(&text, ')');
+    return finished(&text);
 }
 
 static NSInteger compareUnits(NSString *one, NSString *other);

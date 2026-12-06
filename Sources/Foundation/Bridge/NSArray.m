@@ -154,6 +154,21 @@ static BOOL holds(NSUInteger count, NSRange range) {
     NASHI_UNIMPLEMENTED("NSArray.hash");
 }
 
+// https://developer.apple.com/documentation/foundation/nsarray/description,
+// https://developer.apple.com/documentation/foundation/nsarray/description(withlocale:) and
+// https://developer.apple.com/documentation/foundation/nsarray/description(withlocale:indent:)
+- (NSString *)description {
+    return [self descriptionWithLocale:nil indent:0];
+}
+
+- (NSString *)descriptionWithLocale:(id)locale {
+    return [self descriptionWithLocale:locale indent:0];
+}
+
+- (NSString *)descriptionWithLocale:(id)locale indent:(NSUInteger)level {
+    return _NashiDescriptionOfArray(self, locale, level);
+}
+
 #pragma mark - A member the Swift standard library sends that the header does not declare yet
 
 // https://developer.apple.com/documentation/foundation/nsarray/getobjects:range:

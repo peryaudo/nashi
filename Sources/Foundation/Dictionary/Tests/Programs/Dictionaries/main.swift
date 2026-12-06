@@ -387,6 +387,12 @@ do {
     check(native([("b", num(2)), ("a", num(1))]).description == "{\n    a = 1;\n    b = 2;\n}", "string keys are described in their order")
     check(NSDictionary().description == "{\n}", "the empty dictionary")
     check(native([("a", native([("b", num(1))]))]).description == "{\n    a =     {\n        b = 1;\n    };\n}", "a nested dictionary")
+    let pair = DTPair()
+    let parts: [Any] = [str("a"), str("a b"), NSNumber(value: 2.5), native([("k", str("v"))])]
+    check(native([("a", pair)]).description == "{\n    a =     (\n        x,\n        y\n    );\n}", "an array value is described as an array (T1)")
+    check((["k": [1, 2]] as NSDictionary).description == "{\n    k =     (\n        1,\n        2\n    );\n}", "and so is a bridged one")
+    check(NSArray().description == "(\n)" && DTDescribeArray(parts, 1) == "    (\n        a,\n        \"a b\",\n        \"2.5\",\n                {\n            k = v;\n        }\n    )", "an array's own description, one level in")
+    check(native([("a", DTDescribed())]).description == "{\n    a = D;\n}" && ([DTDescribed()] as NSArray).description == "(\n    D\n)", "an object of its own is described by description alone")
     let quoted: [(String, String)] = [("hello world", "\"hello world\""), ("", "\"\""), ("a-b", "\"a-b\""), ("a_b", "\"a_b\""), ("aB9", "aB9"), ("a.b", "\"a.b\""), ("1", "1"), ("\u{E9}", "\"\\U00e9\""), ("a\"b", "\"a\\\"b\""), ("a\nb", "\"a\\nb\"")]
     check(quoted.allSatisfy { native([("k", str($0.0))]).description == "{\n    k = \($0.1);\n}" }, "string values are quoted unless they are letters and digits of ASCII")
     check(quoted.allSatisfy { native([($0.0, num(1))]).description == "{\n    \($0.1) = 1;\n}" }, "and string keys too")
