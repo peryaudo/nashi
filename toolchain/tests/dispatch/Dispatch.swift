@@ -98,8 +98,8 @@ say("time minus 1 us: \((base - .microseconds(1)).uptimeNanoseconds)")
 say("time order: \(base < base + .nanoseconds(1)), \(DispatchTime.now() < .distantFuture)")
 say("interval equality: \(DispatchTimeInterval.seconds(1) == .milliseconds(1000))")
 
-// The main queue is one object: every read of DispatchQueue.main, on any thread, is the same one.
-// Both reads stay alive while they are compared, so a second wrapper could not take the address of the first.
+// The main queue is one object: reads at the top level and inside a block on another queue are the same one.
+// firstRead and secondRead stay alive while they are compared, so a second wrapper could not take the address of the first.
 let firstRead = DispatchQueue.main, secondRead = DispatchQueue.main
 var readOnAnotherQueue: DispatchQueue? = nil
 serial.sync { readOnAnotherQueue = DispatchQueue.main }
