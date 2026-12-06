@@ -3,15 +3,16 @@
 Current milestone: M3 (Combine)
 Completed milestones: M0, M1, M2
 Last preflight: 2026-12-05
-Last updated: 2026-12-05 (cycle 58, closed)
+Last updated: 2026-12-05 (cycle 59, closed)
 
 ## In progress
 
-- Item 34 holds: every role but `nashi-reviewer` and `nashi-adjudicator` runs on Opus 5.5
-  (main `49eb1a8e`); cycle 56 was the first with the supervisor on Opus. The supervisor on Opus does not
+- Item 34 holds, amended by items 35 and 36: `nashi-reviewer`, `nashi-adjudicator`,
+  `nashi-spec-author` (from cycle 59, main `e35c1d89`) and `nashi-planner` (main `75b32245`)
+  run on Fable 5.2, every other role on Opus 5.5. The supervisor on Opus does not
   decide alone a question of §2, a row of §3 that changes a rule, or an ADR that reads a
   rule in a new way (item 34 (c)): `NOTES_FOR_HUMAN.md`, or `nashi-adjudicator`.
-- Item 34 (d), cycles 55 to 59: the record of each cycle reports sendbacks, must-fix
+- Item 34 (d), cycles 55 to 59 (this is the last cycle of it): the record of each cycle reports sendbacks, must-fix
   findings per unit, runs per merged unit, and tokens per role and model. Base, cycles 50
   to 53: 8 sendbacks; 23 must-fix findings in 14 reviewed runs (1.64 a run); 7 merged
   units in 10 runs of their own (1.43), 14 reviewed runs in all (2.0 per merged unit);
@@ -33,10 +34,27 @@ Last updated: 2026-12-05 (cycle 58, closed)
   lacked `--retract-chance-passes 56`, then `readme-check` after the retraction); 1 must-fix
   finding in 2 reviewed runs (0.5 a run); 1 merged unit in 2 workflow runs and 1 direct
   request (3 runs), 2 reviewed runs (2.0 per merged unit).
+  Cycle 59: 0 sendbacks; 20 must-fix findings in 5 reviewed runs (4.0 a run, over double the
+  base: noted for the human; 8 in the planner hook, 11 in three NSArray reviews); 5 merged
+  units in 8 runs of their own (1.6), 5 reviewed runs (1.0 per merged unit).
+- Item 36 (c): `M4/spec-author-on-fable` merged in cycle 59; the record of cycle 61 compares
+  the must-fix findings per review of cycles 60 and 61 with the base (1.64), and the session
+  reports it to the human.
+- ADR-0057 (the planner, item 35 (e), cycle 59) orders the open lines of `## M4`: one Foundation
+  chain taken top to bottom, `beside:` lines next to the chain unit, `short run:` lines only when
+  the cycle has room. Follow it; a change to it is made by launching the planner again. It left
+  open whether `UserDefaults`, `FileManager`, `Bundle`, `JSONSerialization`, `Timer` and
+  `URLSession` count toward M4's top 95% (a question for the planner, item 35 (c)).
+- The merge queue cherry-picks every commit of an id: a unit restored by revert-of-revert whose
+  original commit no longer applies to main is refused as a conflict. Then save its net diff,
+  `harness/item revert <id>` in the shard, commit the diff once under `<id>-2`, request that
+  (cycle 59, `M4/planner-role-2`).
+- `area-loop` on a baseline area can end `lost` at `probe-review` when the probe author reports
+  `fixed` below the findings it did answer (`Foundation/NSArray`, twice in cycle 59): launch it
+  again; the commits stay in the shard.
 - `conformance/TARGET_AREAS.txt` lists `Foundation/RunLoop`, `NSNumber`, `NSError` and
-  `NSString`; `Foundation/Threading`, `NSCoding` and `NSDictionary` are merged baseline areas.
-  The order of the Foundation lines is ADR-0055 (d) (carriers, then listing units), to be
-  reviewed by the planner once `M4/planner-role` merges (item 35 (e)). The carrier tasks and
+  `NSString`; `Foundation/Threading`, `NSCoding`, `NSDictionary` and `NSArray` are merged
+  baseline areas. The order of the Foundation lines is ADR-0057. The carrier tasks and
   every Foundation area touch `api-docs/Foundation.json`: never beside one another. An
   implementing unit adds its own line; its merge is judged by the queue's full `make check`,
   about 75 minutes. Such a line is launched with `critical: true` when it reaches
@@ -49,18 +67,19 @@ Last updated: 2026-12-05 (cycle 58, closed)
   room for that: one implementing line and two short runs.
 - The full check is every fourth cycle (item 32). Cycle 58's run failed on `e6abab91` at
   the seed-dependent ratchet (a flake, `missed: false`); the queue's full `make check` then
-  passed on `05b5f9f9` with the pin merged (`harness/state/full-check-pass`). The next is due
-  in cycle 62, and in cycle 59 because a judge changed (`tools/conform`, `harness/merge-request`).
+  passed on `05b5f9f9` with the pin merged (`harness/state/full-check-pass`); cycle 59 skipped
+  step 4 (main differed from it only in state files). The queue's full `make check` also passed
+  in cycle 59 for `M4/target-carries-notification-sources` and `M4/planner-role-2`. The next is
+  due in cycle 62, and in cycle 60 because a judge changed (`.claude/hooks/pretool.py`, `tools/hook-test`).
   After an edit of `harness/CYCLE.md` run `python3 harness/tests/test_workflow_merge.py` before the commit.
 - ADR-0056 holds: the probe host runs with `SWIFT_DETERMINISTIC_HASHING=1` (main `05b5f9f9`);
   one holdout line of `Foundation/NSDictionary` was retracted. `harness/merge-request
   --retract-chance-passes <adr>` exists, but no workflow passes it: cycle 58 ran burndown from a
   scratch copy that added it for that one unit. `M4/seed-sensitivity-sweep` is open (non-gating).
-- ADR-0055 carried, unlisted areas: 0 (no carrier has merged yet).
+- ADR-0055 carried, unlisted areas: `Foundation/NotificationCenter` (sources, main `db4db48b`).
 - M4 runs beside M3 and first (item 30): the supervisor takes the lines of `## M4` top to
   bottom itself; `tools/next-work --record <id> ok|fail` works for a line of `## M4`.
-  Run it in the root worktree, never in the shard. `Foundation/NotificationCenter` (one
-  failure) waits for Threading and NSCoding; `Foundation/NSAttributedString` has one
+  Run it in the root worktree, never in the shard. `Foundation/NSAttributedString` has one
   failure and the flag `sendback`.
 - `PROGRESS.md`, `BACKLOG.md`, `NOTES_FOR_HUMAN.md`, `harness/review-findings.jsonl`,
   `docs/known-gaps.md` and `DECISIONS.md` are over their budgets: nothing more in them
@@ -106,17 +125,12 @@ Last updated: 2026-12-05 (cycle 58, closed)
 
 ## Next three things
 
-1. `M4/spec-author-on-fable` (critical `task-loop`, item 36 (b)), first of the open tasks;
-   then `M4/planner-role` (sendback; its sendback in cycle 57 was the flaky ratchet, not its
-   code): restore it in shard-0 by reverting `35dc7944` and `c8b05abb` one by one with its
-   trailer, merging the usage-log table with spec-author's change, then `harness/merge-request
-   --json --item M4/planner-role --reviewers 1` in the shard. After it merges, launch the
-   planner once on the open lines of `## M4` (item 35 (e)).
-2. `M4/target-carries-notification-sources` (sendback at the flaky ratchet only, cycle 57):
-   restore its commits from shard-0 the same way and resubmit; then the ADR-0055 order
-   (`M4/target-carries-nsdictionary-sources`, Threading, ...), as the planner reviews it.
-3. `Combine/Filtering` (sendback at the flaky ratchet in cycle 57): restore and resubmit
-   in a slot of one in three (items 22 (f), 30).
+1. `M4/target-carries-nsdictionary-sources` (critical `task-loop`, the chain unit of ADR-0057)
+   with `M4/target-module-dispatch` (critical `task-loop`, `beside:`) next to it.
+2. `Foundation/IndexSet` (`area-loop`, implementing) ahead of Threading while the dispatch task
+   has not merged; never beside another Foundation area or a carrier (`api-docs/Foundation.json`).
+3. `Foundation/Threading` (critical) once the NSDictionary carrier and `M4/target-module-dispatch`
+   are on main; then `M4/target-carries-nsarray-sources`. The full check runs in cycle 60.
 
 ## How to resume
 
@@ -127,14 +141,32 @@ kill the `nashi-supervisor` window.
 
 ## Tokens per role
 
-Tokens per role, cycle 58, record not final (input / cache creation / cache read / output):
-- supervisor, claude-opus-5-5: 216 / 695.3k / 11.66M / 27.3k
-- nashi-fixer-critical, claude-opus-5-5: 152 / 141.7k / 4.60M / 18.8k
-- nashi-helper-critical, claude-opus-5-5: 258 / 324.2k / 5.34M / 35.1k
-- nashi-implementer-critical, claude-opus-5-5: 216 / 226.1k / 10.43M / 45.6k
-- nashi-reviewer, claude-fable-5-2: 74 / 238.6k / 3.12M / 41.8k
+Tokens per role, cycle 59, record not final (input / cache creation / cache read / output):
+- supervisor, claude-opus-5-5: 196 / 1.25M / 12.07M / 32.8k
+- nashi-fixer, claude-opus-5-5: 124 / 107.7k / 5.83M / 21.3k
+- nashi-fixer-critical, claude-opus-5-5: 136 / 169.7k / 5.23M / 30.7k
+- nashi-helper, claude-opus-5-5: 432 / 1.18M / 8.12M / 73.5k
+- nashi-helper-critical, claude-opus-5-5: 46 / 226.2k / 634.0k / 6.6k
+- nashi-implementer-critical, claude-opus-5-5: 208 / 191.4k / 8.17M / 32.1k
+- nashi-planner, claude-fable-5-2: 64 / 236.2k / 4.86M / 82.4k
+- nashi-probe-author, claude-opus-5-5: 346 / 755.1k / 21.42M / 232.6k
+- nashi-reviewer, claude-fable-5-2: 236 / 937.6k / 15.46M / 145.9k
+- nashi-spec-author, claude-fable-5-2: 66 / 291.8k / 5.20M / 85.4k
 
 ## Recently completed
+- 2026-12-05 (cycle 59, no stop at a usage limit): product units merged: 3; other units merged:
+  2; sendbacks: 0. Five workflow runs (one task-loop, one burndown, three area-loop runs of one
+  item), three direct merge requests and the planner; no full check due (state files only).
+  `M4/spec-author-on-fable` (`task-loop`, critical): merged, main `50f8ee9b`; 4 findings, 1
+  must-fix, fixed. Restored from shard-0 and requested: `M4/target-carries-notification-sources`
+  (main `db4db48b`, full check) and `Combine/Filtering` (main `592f5278`). `M4/planner-role`
+  (`burndown`, critical, restore and conflict resolution): 12 findings, 8 must-fix in the
+  planner hook, fixed; refused by the queue (original commit conflicts), merged as
+  `M4/planner-role-2`, main `75b32245`, full check. `Foundation/NSArray` (`area-loop`,
+  baseline): two runs `lost` at probe-review (the probe author's count), the third merged,
+  main `282f9ebb`: 116 public probes fail against the toolchain's Foundation; 11 findings, 6
+  must-fix, 4 fixed, 2 probe points queued in the listing line. The planner (item 35 (e))
+  wrote ADR-0057 and reordered `## M4`.
 - 2026-12-05 (cycle 58, about 10.5 hours, no stop at a usage limit): product units merged: 0;
   other units merged: 1; sendbacks: 2. Two workflow runs, one direct merge request, the full
   check. Recorded cycle 57's end (killed at 12 hours: `M4/planner-role` sent back, reverted).
@@ -173,19 +205,3 @@ Tokens per role, cycle 58, record not final (input / cache creation / cache read
   critical, blocked Threading, ADR-0053): merged, main `a00a0333`, under the queue's
   full check; 7 findings, 2 must-fix, fixed. `M4/notices-ported-algorithms`
   (`task-loop`): merged, main `955124ba`; 6 findings, 1 must-fix, fixed.
-- 2026-12-03 (cycle 54, no stop at a usage limit, about 9.5 hours): product units
-  merged: 2; other units merged: 2; sendbacks: 0. Four workflow runs and the full check.
-  `Foundation/NSError` (`area-loop`, critical, restored from its sixteen commits):
-  merged on its fourth run, main `76d863d4`, 5 findings, none must-fix, no probe return.
-  `Foundation/NSString` (`area-loop`, critical): merged, main `1d213d47`, 1764 public
-  probes pass and the gate held on the holdout; three reviews (10, 11 and 6 findings; 3,
-  6 and 4 must-fix), two returns to the probe author under R68, 162 probes recorded
-  again or new; open points queued as `Foundation/NSStringUnrecordedPoints`,
-  `M4/license-check-adapted-kind` and in `M4/notices-ported-algorithms` (ADR-0052).
-  `rule-amend-27`: merged, main `9667dbfa`, R68 for the kind `special-casing`.
-  `M4/roles-on-opus` (`task-loop`, critical, item 34): merged, main `49eb1a8e`, 4
-  findings, 1 must-fix, fixed; its implementer and fixer ran on Opus 5.5 under the
-  `-critical` roles, launched from a copy of `task-loop.js` with those two models
-  changed, because the hook lets only those roles edit `.claude/` and `harness/`. The
-  full check failed once for the supervisor's edit of `harness/CYCLE.md` and passed
-  after its correction (ADR-0051).
