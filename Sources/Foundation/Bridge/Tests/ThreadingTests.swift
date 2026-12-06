@@ -51,4 +51,17 @@ final class ThreadingTests: XCTestCase {
             XCTAssertFalse(ended.errors.contains("unimplemented API"), "\(argument): \(ended.errors)")
         }
     }
+
+    /// An operation whose `start()` returns before it has finished is not taken for finished: a
+    /// queue that runs it, and a waiter while it reports itself executing, stop on the key-value
+    /// observing that Nashi lacks.
+    func testAnOperationThatFinishesLaterIsAnUnimplementedPath() throws {
+        let program = try FrameworkBuild.made().program("Threads", in: threadPrograms)
+        for argument in ["later-in-queue", "later-wait"] {
+            let ended = try execute([program.path, argument], seconds: 120)
+            XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")
+            XCTAssertEqual(ended.output, "", argument)
+            XCTAssertTrue(ended.errors.contains("nashi: unimplemented API reached: NSObject.didChangeValue(forKey:)"), "\(argument): \(ended.errors)")
+        }
+    }
 }

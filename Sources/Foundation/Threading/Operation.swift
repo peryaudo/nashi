@@ -97,10 +97,16 @@ open class Operation: NSObject, @unchecked Sendable {
         }
     }
 
+    /// Returns once `isFinished`, which a subclass may override, reads true. A subclass that
+    /// reports itself executing without the base `start()` finishes later and would wake the
+    /// waiter by key-value observing, which Nashi lacks.
     @objc(waitUntilFinished)
     open func waitUntilFinished() {
         operationLock.held {
-            while !finished {
+            while !finished && !isFinished {
+                if !executing && isExecuting {
+                    nashiUnimplemented("NSObject.didChangeValue(forKey:)")
+                }
                 operationLock.wait()
             }
         }

@@ -327,6 +327,11 @@ open class OperationQueue: NSObject, @unchecked Sendable {
         pthread_setspecific(currentQueueKey, Unmanaged.passUnretained(self).toOpaque())
         op.start()
         pthread_setspecific(currentQueueKey, outer)
+        if !op.isFinished {
+            // An operation that finishes after start() returns tells its queue so by key-value
+            // observing of isFinished, which Nashi lacks.
+            nashiUnimplemented("NSObject.didChangeValue(forKey:)")
+        }
         operationLock.held {
             running -= 1
             startedByQueue.remove(ObjectIdentifier(op))

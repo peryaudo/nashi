@@ -1903,5 +1903,14 @@ Not a statement about Apple's behavior.
   Dispatch built for the target (swift-corelibs-libdispatch, `src/swift/Queue.swift`) makes a
   new `DispatchQueue` object for `DispatchQueue.main` at every read, so no queue can be `===`
   to it. Only a change of the toolchain's overlay settles it (`docs/known-gaps.md`).
+- Nashi has no key-value observing, by which an operation that finishes after its `start()`
+  returns (the asynchronous pattern of [Op], D30) tells its queue and its waiters. A queue
+  whose operation's `isFinished` reads false when `start()` returns, and `waitUntilFinished()`
+  on an operation whose `isExecuting` reads true while the base `start()` does not run it, end
+  the process with `nashiUnimplemented("NSObject.didChangeValue(forKey:)")`; an operation
+  whose overridden `isFinished` already reads true is finished for both.
+- E6 is recorded for the raw values 20 and 0 only. Nashi reads `default` for every value that
+  is no case's on an operation and a queue, a rule drawn between those two samples; the rest of
+  the domain lacks public goldens (R68) and the area is not finished until they exist.
 - The choices R62 asks for are X2 to X4 and X23 to X26 under "Not probed"; X25 lists the
   points of A4 that the area lacks (R68).
