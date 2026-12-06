@@ -18,7 +18,9 @@ those calls and to settle what the first run left under "Not probed"; the oracle
 on 2026-12-06, and the sends of B52 to B54 and the subscription of B62 with `removeDuplicates`
 ended the process (E1 and E2), so that those items have bounding probes and no probe of the
 fatal call. The items B66 to B68 were added later on 2026-12-06 for three entries of "Not
-probed" that no probe reached; their probes have no golden yet.
+probed" that no probe reached; the oracle ran the probes of B68, and the send of its state (a),
+behind a waiting finish, ended the process (E1), so that state has a bounding probe (B50) and no
+probe of the fatal call.
 
 The coders of this area are types of the probe (`BACKLOG.md`): the conformances of Foundation's
 `JSONEncoder`, `JSONDecoder`, `PropertyListEncoder`, and `PropertyListDecoder` to the two
@@ -701,7 +703,8 @@ Left open by the run of 2026-12-06 (the entries of "Not probed" that name these 
   then 7. (b) The link handed over, `cancel()` by the downstream, then 7. (c) Subscribed, 7 sent to
   the inner before the link is handed over. Recorded in each: the log before the send; then what
   the send returned and the order. Whether the element is ignored or the process ends as in E1.
-  Each send is a last step, alone; possibly fatal.
+  Each send is a last step, alone; possibly fatal. The send of (a) ended the process (recorded
+  under E1, its probe removed; B50 stops one step short of it).
 
 ### E: encode
 
@@ -997,6 +1000,10 @@ B, the items of 2026-12-06 (B50 to B65):
   in progress then goes on (B65, `buffer_send_inside_receive_subject`, of `byRequest`). An element
   that finds room and demand is therefore handed on directly, not stored first; what that nested
   send returns under `keepFull` is not shown; B67 probes it (no golden yet).
+- An element under `dropOldest` at size 0 under `byRequest`, without demand, after the downstream
+  cancelled or before the upstream's subscription, is ignored: the send returns `max(0)`, nothing
+  reaches the downstream, and the process does not end (B68,
+  `buffer_drop_oldest_size_zero_after_cancel`, `buffer_drop_oldest_size_zero_before_link`).
 
 B, with other publishers: `byRequest` over a sequence takes the whole sequence while the
 subscription is handed over, keeps `size` elements, and drops the rest; `keepFull` takes it `size`
@@ -1099,9 +1106,9 @@ E1. An overflow under `dropOldest` with nothing stored.
   send, and those did not end the process.
 - Precondition: the buffering strategy is `dropOldest`, and an element arrives that is an
   overflow (the number of stored elements is `size` or more, as "Answers from the oracle" has it)
-  while no element is stored, in a state in which the buffer takes elements (its upstream's
-  subscription arrived, no completion waits or went out, and the downstream has not cancelled),
-  as in every recorded call. With the answers of the first run this is the same as: the strategy
+  while no element is stored, after its upstream's subscription arrived and before the downstream
+  cancelled or received a completion, as in every recorded call; a finish that waits for demand
+  does not keep the element from it (the call of B68 (a)). With the answers of the first run this is the same as: the strategy
   is `dropOldest`, the size is zero or below, and an element arrives in that state. The other
   states are under "Not probed".
 - Where it comes from: no page states it. [BScases] says that `dropOldest` discards the oldest
@@ -1125,6 +1132,12 @@ E1. An overflow under `dropOldest` with nothing stored.
   demand of `unlimited`. In each, nothing was stored. All meet the precondition as written, so
   the precondition now rests on records of both prefetch strategies, of demand and no demand,
   and of a size of zero and a negative size, and it does not mention any of them.
+- Recorded call of a later run of 2026-12-06 (B68 (a), the probe removed): the same publisher,
+  the downstream without demand, the link handed over, a finish sent by the manual upstream and
+  held for want of demand (as B50 records), then the element 7 sent. Nothing was stored. Until
+  then the precondition had excluded a waiting completion; it now covers a waiting finish, and
+  still not a completion that went out, which no call reached. The sends of B68 (b), after the
+  downstream cancelled, and (c), before the upstream's subscription, did not end the process.
 - Bounds: one step short of the call, with `dropOldest` itself, B50 (the same publisher
   subscribed, handed its link, sent a finish or nothing); the nearest state in which the same
   call is no overflow, B51 (size 1, nothing stored after a delivery); the nearest other inputs in
@@ -1133,8 +1146,9 @@ E1. An overflow under `dropOldest` with nothing stored.
   size -1), and B37 (`dropOldest` at size 1, one element stored at the overflow); one step short
   in the states of the calls of 2026-12-06, B50 with demand (for B52), B53 (`keepFull` at size 0,
   subscribed and handed its link), and B54 (size -1, subscribed and handed its link, without and
-  with demand); the same call in the states the precondition leaves out (behind a waiting finish,
-  after a cancel, before the upstream's subscription), B68.
+  with demand); one step short of the call behind a waiting finish, B50; the same call in the
+  states the precondition leaves out (after a cancel, before the upstream's subscription), B68
+  (b) and (c).
 
 E2. A subscription to operators after a `byRequest` buffer whose upstream fails inside the
 buffer's first request.
@@ -1210,11 +1224,11 @@ written beside each (R62); the inputs that would settle the case are named.
   at any other time. B67 probes them (B65 with `keepFull` over the manual upstream, recording the
   demand the nested send returns and the upstream's requests, and B65 with a finish sent inside
   the receive of 7); its probes have no golden yet.
-- An element under `dropOldest` at a size of zero or below in a state E1's recorded calls do not
-  include: behind a waiting finish, after the downstream cancelled, or before the upstream's
-  subscription. Taken: the element is ignored, as every element is in those states (B22, B30,
-  B33), and the process does not end. B68 probes the three states at size 0 under `byRequest`;
-  its probes have no golden yet.
+- An element under `dropOldest` at a size of zero or below after the downstream received a
+  completion: no call reached it (a finish waiting behind nothing goes out on the first request,
+  B50). Taken: the element is ignored, as every element is after a completion went out (B22,
+  B33), and the process does not end. Inputs that would settle it: the state of B50 after its
+  request of `.max(1)`, then the element 7 sent.
 - The conformances of Foundation's coders and everything the examples of [encode] and [decode]
   print (JSON text, a count of bytes, a date): outside this area. Nothing is taken; no
   declaration exists.
