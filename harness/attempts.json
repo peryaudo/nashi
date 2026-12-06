@@ -487,6 +487,10 @@
   "fails": 0,
   "moved": 0
  },
+ "M4/dispatch-main-identity": {
+  "fails": 0,
+  "moved": 0
+ },
  "M4/foundation-value-types": {
   "fails": 0,
   "moved": 0
@@ -532,6 +536,10 @@
   "moved": 0
  },
  "M4/roles-on-opus": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M4/seed-sensitivity-sweep": {
   "fails": 0,
   "moved": 0
  },
