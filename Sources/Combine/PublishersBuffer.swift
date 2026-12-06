@@ -62,9 +62,11 @@ extension Publisher {
 /// On the upstream's subscription it asks for `size` elements (`keepFull`) or for all of them
 /// (`byRequest`) and only then hands itself to the downstream. Elements are stored until the
 /// downstream asks for them; one that arrives with `size` elements stored is handled by
-/// `whenFull`. A finish and the overflow error wait behind the stored elements and go out once
-/// the buffer is empty and the downstream has demand; a failure of the upstream goes out at once
-/// and discards what is stored. Under `keepFull`, every element delivered from the buffer is
+/// `whenFull`, and one that arrives with room and demand goes straight to the downstream. A
+/// finish waits behind the stored elements and goes out once the buffer is empty and the
+/// downstream has demand; the overflow error does too, but only from a request. Neither goes out
+/// after the downstream cancelled. A failure of the upstream goes out at once and discards what
+/// is stored. Under `keepFull`, every element delivered from the buffer is
 /// asked for again: through the demand `receive(_:)` returns, or by a request after a delivery
 /// that the downstream's request started. `lock` guards the fields; no call leaves it held.
 final class BufferSubscription<Downstream>: Subscriber, Subscription, CustomStringConvertible, CustomReflectable, CustomPlaygroundDisplayConvertible
@@ -89,6 +91,7 @@ where Downstream: Subscriber {
     /// What `receive(_:)` decided for an element while it held the lock.
     private enum Arrival {
         case ignored
+        case direct
         case stored
         case overflow(() -> Failure, any Subscription)
     }
@@ -130,6 +133,10 @@ where Downstream: Subscriber {
         let arrival = lock.withLock { () -> Arrival in
             guard case .subscribed(let subscription) = state, terminal == nil else { return .ignored }
             guard values.count >= size else {
+                if downstreamDemand > 0 {
+                    downstreamDemand -= 1
+                    return .direct
+                }
                 values.append(input)
                 return .stored
             }
@@ -137,6 +144,7 @@ where Downstream: Subscriber {
             case .dropNewest:
                 return .ignored
             case .dropOldest:
+                precondition(!values.isEmpty, "Buffer: dropOldest overflow with no element stored (E1)")
                 values.removeFirst()
                 values.append(input)
                 return .ignored
@@ -147,6 +155,11 @@ where Downstream: Subscriber {
         switch arrival {
         case .ignored:
             return .none
+        case .direct:
+            let more = downstream.receive(input)
+            lock.withLock { downstreamDemand += more }
+            let delivered = 1 + drain()
+            return prefetch == .keepFull ? .max(delivered) : .none
         case .stored:
             let delivered = drain()
             return prefetch == .keepFull ? .max(delivered) : .none
@@ -154,7 +167,6 @@ where Downstream: Subscriber {
             let error = makeError()
             subscription.cancel()
             lock.withLock { terminal = .failure(error) }
-            _ = drain()
             return .none
         }
     }
@@ -224,7 +236,7 @@ where Downstream: Subscriber {
                     return .value(values.removeFirst())
                 }
                 draining = false
-                guard let completion = terminal else { return .stop }
+                guard case .subscribed = state, let completion = terminal else { return .stop }
                 terminal = nil
                 state = .terminal
                 return .completion(completion)
