@@ -266,32 +266,27 @@ do {
     usleep(200_000)
     check(shared["returned"] == 0, "a priority on step 3 is not returned from")
 
-    // Steps 4 and 5 (S1 to S3): 0.07 is step 4 and is not returned from, 4.5/62 rounds up to
-    // step 5, which returns; through the property, the half 3.5/62 rounds up to step 4 and the
-    // block never begins, while step 5 begins and reads 5/62.
-    Thread.detachNewThread {
-        shared["entered4"] = 1
-        _ = Thread.setThreadPriority(0.07)
-        shared["returned4"] = 1
+    // Steps 3 to 5 (S1 to S4, X25): 2.5/62 rounds up to step 3, which never begins through the
+    // property; 0.07, 3.5/62 and 4/62 are step 4 and 4.5/62 rounds up to step 5, each of which
+    // returns true through the call and begins through the property, reading its step in 62nds.
+    let stepInputs: [(Double, Double)] = [(0.07, 4), (3.5 / 62.0, 4), (4.0 / 62.0, 4), (4.5 / 62.0, 5)]
+    for (input, _) in stepInputs {
+        Thread.detachNewThread {
+            let result = Thread.setThreadPriority(input)
+            shared.append("\(input) \(result) \(Thread.threadPriority())", to: "called")
+        }
+        let byProperty = Thread { shared.append("\(input) \(Thread.threadPriority())", to: "property") }
+        byProperty.threadPriority = input
+        byProperty.start()
     }
-    Thread.detachNewThread {
-        let result = Thread.setThreadPriority(4.5 / 62.0)
-        shared.append(String(result), to: "step5")
-        shared.append(String(Thread.threadPriority()), to: "step5")
-    }
-    let stoppedByProperty = Thread { shared["began4"] = 1 }
-    stoppedByProperty.threadPriority = 3.5 / 62.0
+    let stoppedByProperty = Thread { shared["began3"] = 1 }
+    stoppedByProperty.threadPriority = 2.5 / 62.0
     stoppedByProperty.start()
-    let runByProperty = Thread { shared.append(String(Thread.threadPriority()), to: "property5") }
-    runByProperty.threadPriority = 5.0 / 62.0
-    runByProperty.start()
-    check(shared.wait { shared.list("step5").count == 2 && shared.list("property5").count == 1 }, "the threads on step 5 report")
-    check(shared.list("step5") == ["true", String(5.0 / 62)], "a priority that rounds to step 5 returns true and reads 5/62: \(shared.list("step5"))")
-    check(shared.list("property5") == [String(5.0 / 62)], "a thread set to step 5 runs and reads 5/62: \(shared.list("property5"))")
-    _ = shared.wait { shared["entered4"] == 1 }
+    check(shared.wait { shared.list("called").count == 4 && shared.list("property").count == 4 }, "the threads on steps 4 and 5 report: \(shared.list("called")) \(shared.list("property"))")
+    check(Set(shared.list("called")) == Set(stepInputs.map { "\($0.0) true \($0.1 / 62)" }), "a priority that rounds to step 4 or 5 returns true and reads its step: \(shared.list("called"))")
+    check(Set(shared.list("property")) == Set(stepInputs.map { "\($0.0) \($0.1 / 62)" }), "a thread set to step 4 or 5 runs and reads its step: \(shared.list("property"))")
     usleep(200_000)
-    check(shared["entered4"] == 1 && shared["returned4"] == 0, "a priority on step 4 is not returned from")
-    check(shared["began4"] == 0 && !stoppedByProperty.isFinished, "a thread set to the half below step 4 never begins")
+    check(shared["began3"] == 0 && !stoppedByProperty.isFinished, "a thread set to the half below step 3 never begins")
 
     // Thread.exit() posts once, ends the block and drops the dictionary.
     let thread = Thread {
