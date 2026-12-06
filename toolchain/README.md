@@ -19,6 +19,7 @@ tree of the fork are never in git and never inside a worktree. They lie in `$NAS
 | `tests/test_objc4.py` | Tests of the Objective-C runtime of `ThirdParty/objc4`, built with the clang of the build tree; sources in `tests/objc4/`. |
 | `tests/test_objc_metadata.py` | Tests of the Objective-C metadata swiftc and clang emit for the target and of how an image registers it, with the compilers `build` kept; sources in `tests/objc_metadata/`. |
 | `tests/test_stdlib.py` | Tests of the standard library of the target, with the compilers `build` kept and the triple alone: programs that are compiled, linked and run; sources in `tests/stdlib/`. |
+| `tests/test_dispatch.py` | Tests of the Swift overlay of libdispatch on the target, with the compiler `build` kept and the triple alone; the program in `tests/dispatch/`. |
 | `tests/test_acceptance.py` | Tests that give the kept compilers to the runner of the acceptance tests of M2. |
 | `tests/test_rebase.py` | Tests of `rebase`, on a fixture repository with releases that merge, conflict and hold a patch already. |
 
@@ -306,6 +307,7 @@ option, and says nothing while it does. What the library holds:
 | `_Concurrency` | `libswift_Concurrency.so` | Imported by swiftc itself. Runs its jobs on `libdispatch.so` beside it, each inside an autorelease pool (patch 0021). |
 | `_StringProcessing`, `_RegexParser` | `libswift_StringProcessing.so`, `libswift_RegexParser.so` | Imported by swiftc itself: regex literals. |
 | `RegexBuilder`, `Synchronization`, `Observation` | `libswiftRegexBuilder.so`, `libswiftSynchronization.so`, `libswiftObservation.so` | Imported by name. |
+| `Dispatch` | `libswiftDispatch.so` | Imported by name: the Swift overlay of libdispatch ("The overlay of libdispatch" below), on the `libdispatch.so` beside it. |
 
 Every library is linked with `objcrt.o`, by lld, and loads what it needs from where it lies
 (`$ORIGIN`): `libobjc.so`, and `libBlocksRuntime.so` and `libdispatch.so`, which are the files
@@ -316,8 +318,7 @@ library builds no libdispatch of its own: it finds the host's as a CMake package
 
 Not built for the target: `Distributed`, `_Differentiation`, `_Volatile`, the `Runtime` module
 and the backtracer, the libraries of C++ interop (`Cxx`, `CxxStdlib`), the modules of the Swift
-project's tests, and the Swift overlay of libdispatch (`Dispatch`), which is no part of this
-build but of libdispatch's own. The compiler here is built without swift-syntax, so it has no macros: `@Observable`
+project's tests. The compiler here is built without swift-syntax, so it has no macros: `@Observable`
 does not expand, and a source uses `ObservationRegistrar` itself.
 
 **The iOS version of the library.** A process of the target presents the pinned iOS version
@@ -362,6 +363,37 @@ such a machine, the warning.
   completion handler, `CFRunLoop` as the main executor) is not tried. The main executor of
   the target is the main queue of libdispatch, which a run loop of Nashi will have to drain.
 
+### The overlay of libdispatch
+
+`import Dispatch` on the target gives the Swift overlay of swift-corelibs-libdispatch at its pin:
+`DispatchQueue`, `DispatchGroup`, `DispatchSemaphore`, `DispatchWorkItem`, `DispatchTime` and the
+rest of what the overlay declares for Linux. A job builds it after the standard library of the
+target, and it is no second libdispatch: the C library stays the one the build script built for
+the host and copied beside the target's libraries.
+
+- The headers of that libdispatch, as its build installed them (`dispatch/*.h`, `os/*.h`), go to
+  `lib/swift/dispatch` and `lib/swift/os` of the compiler with the module map of a platform that
+  is not Apple's (`dispatch/generic/module.modulemap`): the importer of every client looks in
+  `lib/swift`, and finds the C modules `Dispatch` and `CDispatch` there, as in upstream's Linux
+  toolchains. They are read without `TARGET_OS_MAC`, so dispatch objects are C structures
+  (`OS_OBJECT_USE_OBJC` is 0) although the target has Objective-C interop.
+- The Swift sources and shims come from `swift-corelibs-libdispatch-nashi`, a copy of the
+  checkout with the series `patches/swift-corelibs-libdispatch/` applied, made and recorded as the
+  copy of swift is ("The patch series" below). Patch 0001 makes the shims declare dispatch
+  objects as Objective-C objects only where `OS_OBJECT_USE_OBJC` says they are; patch 0002 leaves
+  out on the target, as on Linux, the process and file-system object sources, which the
+  libdispatch of Linux has no source type for (`os(Linux)` is false on the target).
+- The compiler of the tree compiles them (`dispatch_command` in `build`) in `build/nashi-dispatch`,
+  as upstream's CMake does (Swift 5, `-module-link-name swiftDispatch`, blocks), with library
+  evolution as the standard library, and links `libswiftDispatch.so` with the clang and lld of
+  the tree against the `libdispatch.so` beside the standard library, loaded from where it lies
+  (`$ORIGIN`). The module, its interface and its library are installed beside the other modules.
+  `DispatchStubs.m`, which adds protocols to the Objective-C classes of Apple's libdispatch, is
+  not built: this libdispatch has none.
+
+A job whose overlay is not built, or leaves a file out, ends with status 1 and keeps nothing.
+The re-export of `Dispatch` from `Foundation` is Foundation's, not the toolchain's.
+
 `tests/test_stdlib.py` holds the library to this with the kept compilers and the triple alone.
 Programs: one of the core that prints the same for the target and the host; one of Swift and
 Objective-C on each other's objects; one of `async` code, regex literals and `import Glibc`,
@@ -384,11 +416,16 @@ and executed.
 `patches/swift/` holds the fork's changes to `swiftlang/swift` as `git format-patch` files,
 `<nnnn>-<words>.patch`, numbered from 0001 without a gap. Each has one purpose, stated in its
 message, and its subject carries its place (`[PATCH 2/3]`). `build` refuses a series that is not
-of this form, and a directory for a repository it cannot build patched (only `swift` today:
-upstream's build script lets the directory of the `swift` sources be named, and that of no
-other repository).
+of this form, and a directory for a repository it cannot build patched. Two can be:
+`swift`, whose copy upstream's build script builds (it lets the directory of the `swift` sources
+be named, and that of no other repository it builds), and `swift-corelibs-libdispatch`, whose
+copy only the job's own build of the Swift overlay reads; the build script still builds the C
+library from the unpatched checkout. Each needs a series of its own, and the record of a build
+names both. `rebase` moves the series of `swift` alone; the two patches of libdispatch are moved
+to another release by hand, in the same way.
 
-To change the series, work in a clone of the pinned `swift` checkout outside every worktree:
+To change the series of `swift` (the series of libdispatch likewise, in a clone of its checkout),
+work in a clone of the pinned `swift` checkout outside every worktree:
 
 ```
 git clone ~/.cache/nashi-toolchain/swift <dir> && cd <dir>

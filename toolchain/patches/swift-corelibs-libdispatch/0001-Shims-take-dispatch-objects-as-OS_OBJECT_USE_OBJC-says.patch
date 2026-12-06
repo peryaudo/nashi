@@ -1,0 +1,37 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Sat, 5 Dec 2026 12:00:00 -0800
+Subject: [PATCH 1/2] Shims: take dispatch objects as OS_OBJECT_USE_OBJC says
+
+The shims of the overlay declare dispatch data as `id`, and mark what
+returns a dispatch object as returning a retained Objective-C object,
+wherever the headers are read as Objective-C. On Apple's platforms that
+is where the objects of libdispatch are Objective-C objects. A platform
+with Objective-C interop whose libdispatch is the one of Linux, as the
+Nashi target is, reads the headers as Objective-C and has objects that
+are C structures: os/object.h then sets OS_OBJECT_USE_OBJC to 0, and
+the shims, which convert between the two without a bridged cast, do not
+compile. Ask OS_OBJECT_USE_OBJC, which says what the objects are.
+
+diff --git a/src/swift/shims/DispatchOverlayShims.h b/src/swift/shims/DispatchOverlayShims.h
+index fbcf0116e746db2341aa8841a9cb929debb49e3e..4edf07a67b7b43b9679947ed23cc0974d40c5407 100644
+--- a/src/swift/shims/DispatchOverlayShims.h
++++ b/src/swift/shims/DispatchOverlayShims.h
+@@ -14,7 +14,7 @@
+ 
+ #include <dispatch/dispatch.h>
+ 
+-#ifdef __OBJC__
++#if OS_OBJECT_USE_OBJC
+ #define SWIFT_DISPATCH_RETURNS_RETAINED __attribute__((__ns_returns_retained__))
+ #else
+ #define SWIFT_DISPATCH_RETURNS_RETAINED
+@@ -30,7 +30,7 @@ extern "C" {
+ 
+ typedef void (^__swift_shims_dispatch_block_t)(void);
+ 
+-#ifdef __OBJC__
++#if OS_OBJECT_USE_OBJC
+ typedef id __swift_shims_dispatch_data_t;
+ #else
+ typedef void *__swift_shims_dispatch_data_t;

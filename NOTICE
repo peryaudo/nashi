@@ -66,7 +66,11 @@ this repository:
   authors. Apache License, Version 2.0, with the Runtime Library
   Exception (Apache-2.0 WITH Swift-exception); the text is the LICENSE
   file of https://github.com/swiftlang/swift-corelibs-libdispatch at
-  that commit. Built unmodified.
+  that commit. The C library libdispatch.so is built unmodified, and its
+  headers are placed beside the compiler. Its Swift overlay, the module
+  Dispatch (libswiftDispatch.so), is built for the Nashi target from the
+  same commit with the patches of
+  toolchain/patches/swift-corelibs-libdispatch applied, which change it.
 
 Code adapted into Nashi's own files under Sources/, rewritten in Swift
 and Objective-C; nothing of it is vendored or linked, and the record of

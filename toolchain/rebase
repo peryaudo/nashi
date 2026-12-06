@@ -9,7 +9,9 @@
         --mirror <dir>      fetch <dir>/<owner>/<name>.git instead of github.com
 
 The tags are tags of the `swift` repository that toolchain/PINS.json names. The series is the one
-toolchain/build builds, in the form its `series` checks. Nothing but git runs: no patch is edited,
+toolchain/build builds, in the form its `series` checks; the series of swift-corelibs-libdispatch
+in the same directory, which toolchain/build applies to its copy for the Swift overlay, is left
+unread, and is moved to another release by hand. Nothing but git runs: no patch is edited,
 no conflict is resolved, nothing is built.
 
 What a run does
@@ -65,7 +67,9 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPOSITORY = "swift"  # the one repository toolchain/build builds patched
+# The repository of the fork whose series this tool moves; the series of libdispatch in the same
+# directory, which toolchain/build applies as well, is left unread (toolchain/README.md).
+REPOSITORY = "swift"
 HOME_SUFFIX = "-rebase"
 STORE_NAME = "repository.git"
 WORK_NAME = "work"
@@ -287,7 +291,7 @@ def export(home, work, base, out):
     shutil.rmtree(staging)
     if names:
         try:
-            written = BUILD.series(out)[REPOSITORY]
+            written = BUILD.series(out, (REPOSITORY,))[REPOSITORY]
         except (BUILD.Failed, BUILD.Cannot) as error:
             raise Cannot("write a series toolchain/build takes to %s: %s" % (out, error))
         if [name for name, path, digest in written] != names:
@@ -343,7 +347,7 @@ def run(argv):
     options = parse(argv)
     entries = borrowed(FETCH.load_pins, options["pins"])
     entry = [entry for entry in entries if entry["name"] == REPOSITORY][0]
-    patches = borrowed(BUILD.series, options["patches"])[REPOSITORY]
+    patches = borrowed(BUILD.series, options["patches"], (REPOSITORY,))[REPOSITORY]
     root = borrowed(FETCH.toolchain_dir, FETCH.Git(read_only=False))
     os.makedirs(root, exist_ok=True)
     home = os.path.join(root, REPOSITORY + HOME_SUFFIX)

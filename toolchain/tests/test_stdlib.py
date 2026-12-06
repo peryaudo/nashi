@@ -76,7 +76,7 @@ OBJC_FLAGS = ("-Xfrontend", "-disable-objc-attr-requires-foundation-module")  # 
 INTEROP_FLAGS = OBJC_FLAGS + ("-module-name", "STInterop")
 # The modules of the target, each with a library of its name: stated here and held against what the kept copy holds.
 MODULES = ("Swift", "SwiftOnoneSupport", "_Builtin_float", "Glibc", "_Concurrency", "_StringProcessing", "_RegexParser",
-           "RegexBuilder", "Synchronization", "Observation")
+           "RegexBuilder", "Synchronization", "Observation", "Dispatch")
 # What a library of the target may need that the system provides.
 SYSTEM_LIBRARIES = re.compile(r"(libc|libm|libstdc\+\+|libgcc_s|libpthread|libdl|librt|libutil|ld-linux-[a-z0-9_]+)\.so\.[0-9]+\Z")
 
