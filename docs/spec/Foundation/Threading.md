@@ -27,7 +27,9 @@ over from `Sources/Foundation/Notification/`, makes `Foundation` export the modu
 and lists the area in `conformance/TARGET_AREAS.txt` (item 31), after which the ordinary gate
 of item 14 judges it. "What Nashi declares" says what is declared and where. The same unit
 asked the oracle the questions the first run left open: the items marked "(cycle 61)" under
-"Unspecified", which the run of cycle 61 answered ("Observed").
+"Unspecified", which the run of cycle 61 answered ("Observed"). The run of cycle 63 continues
+that unit: the memo asks again, under "S", the one question the oracle has not answered (steps
+4 and 5 of the priority scale, X25), in a form in which no thread competes with another.
 
 The reference pages say what each lock method returns, that `NSLock` is not recursive and must
 be unlocked by the thread that locked it, how a condition releases and retakes its lock around a
@@ -1185,12 +1187,15 @@ What the answers of cycle 55 left open and the code has to hold.
   1.5, 2.5, 15.5, 30.5, 31.5, 60.5 and 61.5 sixty-seconds. The same for the inputs between
   step 3 and step 6: 3.5, 4, 4.5, 5, 5.5 and 6 sixty-seconds, and 0.06, 0.07, 0.08 and 0.09.
   No page gives the mapping, and the lists are what the code may hold of it (RULEBOOK R68).
+  The third list gave no golden (three runs did not agree); S1 asks its inputs again, each
+  alone (cycle 63).
 - A5. The same through the instance property before `start()`, which is how T13 set it: for
   each of 0.0, 0.1, 0.4, 0.6, 0.9 and 1.0 a `Thread(block:)` of its own with `threadPriority`
   set before `start()`, whose block records `Thread.threadPriority()`; the list of the values
   read, each rounded to 6 places, in the order of the inputs. And for each value of A4's second
   list, and again of its third, a thread of its own with the property set, all started together
-  under one limit: whether each block reported and the value it read.
+  under one limit: whether each block reported and the value it read. The third list gave no
+  golden; S2 asks its inputs again, each alone (cycle 63).
 - A6. A thread's dictionary around its life (D20; T8 read `nil` after the thread finished for a
   value set inside it): the probe keeps `let d = t.threadDictionary` of an unstarted
   `Thread(block:)` and sets a key in it before `start()`. Inside the thread: whether
@@ -1205,6 +1210,58 @@ What the answers of cycle 55 left open and the code has to hold.
   when it is not `nil` and holds no `0x`. Its service level is not recorded: the system may
   have raised it for other work of the host (R67). And of `Thread.main`, read in the probe's
   body (main): `isExecuting`, `isFinished`, `isCancelled`.
+
+### S: steps 4 and 5 of the priority scale (cycle 63)
+
+What is open. D22 and A4 show that an input `p` from 0.1 up is read back as `(p * 62).rounded()`
+sixty-seconds (halves away from zero), that the call with an input of steps 0 to 3 had not
+returned within the limit, and that step 6 returned. The inputs that round to step 4 or to
+step 5 have no golden: the two probes that asked them (A4's and A5's third lists) started ten
+threads together against one limit, three oracle runs did not agree, and both are quarantined.
+No page says at which step the call begins to return [Thm], [G-TM]. The open answers for each
+of the two steps are: the call does not return, as at step 3; it returns `true` and the thread
+reads that step in 62nds, as at step 6; it returns `false`; or it returns and the thread reads
+another value. The items below ask each input alone, so that the only threads of the probe's
+own making are the one under test and the probe's thread, which only waits.
+
+Common form of S1 and S2. One input, one thread, one probe. The thread is a `Thread(block:)`
+the probe starts (never the probe's thread) and no other thread, queue or timer of the probe's
+exists while it runs. The steps are recorded as T14's are, each as soon as the thread reaches
+it and under a lock: the body began (`Bool`); the call returned (`Bool`) and its result
+(`Bool`); the value of `Thread.threadPriority()` read after it, rounded to 6 places; whether
+the thread finished (`Bool`). The probe's thread waits as "Means of observation" says for
+T14's probes, with the same limit, and what the thread had not reached at the limit is
+recorded as not reached; a thread that has not returned is left behind as T40's is. Nothing
+else is recorded: no time, no count of waits, no order between threads.
+
+- S1. `Thread.setThreadPriority(_:)` called inside the thread, with each of these inputs in a
+  probe of its own: 4/62 and 5/62 (the two steps exactly); 0.07 and 0.08 (4.34 and 4.96
+  sixty-seconds, which round to steps 4 and 5); 3.5/62 and 4.5/62 (the halves, which round
+  away from zero to steps 4 and 5 if the rule of A4 holds below step 6, and to steps 3 and 4
+  if the halves go the other way there); 0.06 (3.72, step 4); 0.09 and 5.5/62 (5.58 and the
+  half, step 6 by the rule). The fractions are written as the division of two `Double` literals
+  (`4.0 / 62.0`), not as a rounded decimal.
+- S2. The same inputs through the instance property: `threadPriority` of the `Thread(block:)`
+  set before `start()`, whose block only reads `Thread.threadPriority()`. Recorded: whether
+  the block began, the value it read rounded to 6 places, whether the thread finished. This is
+  how T13 and A5 set a priority; A5 shows that with 0.0 the block never reported, so the open
+  answers are those of S1 with "the block never begins" in place of "the call does not
+  return".
+- S3. The two neighbors in the same form, as controls that the form itself agrees with what
+  the goldens already hold: 3/62 (step 3: A4's fine list records that 2.5/62, which rounds to
+  step 3, had not returned) and 6/62 (step 6: returns `true` and reads 0.096774), each through
+  S1's call and through S2's property. A control whose answer differs from the older golden
+  means the form changed the answer, and then S1 and S2 are not evidence of the mapping.
+
+What the answers decide. If the three oracle runs of a probe of S1 or S2 agree, its golden is
+the answer for that input, and the answers together give the step at which the call begins to
+return and the direction of the halves below step 6. If three runs again do not agree for an
+input although its thread is the only one the probe made, the simulator gives that input no
+single answer: what is recorded is then decided by the scheduling of the host and not by the
+API (RULEBOOK R67), the probe is quarantined by the rule of PROMPT.md §7.2, and the memo
+records the input under "Not probed" as one the oracle does not answer the same way twice.
+Whether the unit can be finished with such an input is not for this memo to say (X25, R68;
+PROMPT.md §3).
 
 ## Boundaries and interactions of each symbol
 
@@ -1295,6 +1352,13 @@ Added in cycle 61:
 | `setThreadPriority(_:)` | T14 | T38, T40 | T39, A4 |
 | `threadPriority` (instance), `threadPriority()` | T13 | A5 | T39 |
 | `stackSize` | T10 | T27 (20480, 32768) | T10 (after start) |
+
+Added in cycle 63:
+
+| Symbols | Normal | Boundary | Interaction |
+|---|---|---|---|
+| `setThreadPriority(_:)` | S3 (6/62) | S1, S3 (3/62) | S1 with `threadPriority()` |
+| `threadPriority` (instance) | S3 (6/62) | S2, S3 (3/62) | S2 with `start()` |
 | `threadDictionary` | T8 | T8 (count) | A6 |
 | `current`, `isMainThread`, the state properties | T1, T3 | A7 | A7 (Dispatch) |
 | `NSThreadWillExit` | T20 | T21 | T30, T36 |
@@ -1389,11 +1453,11 @@ R62).
   text.
 - X25. Steps 4 and 5 of the priority scale, the inputs above 0.05 and below 0.1 (3.5/62 to
   5.5/62): the goldens of cycle 61 show that steps 0 to 3 are not returned from and step 6 is.
-  These points are of the kind RULEBOOK R68 names, so they are no longer left unprobed: A4's
-  and A5's third list asks them (`a4_priority_mapping_gap`, `a5_priority_instance_gap`), but
-  both probes were quarantined because three oracle runs did not agree, and neither has a
-  golden. Until probes that three runs agree on record them, the unit is not finished (R68);
-  the code meanwhile reads steps 4 and 5 like step 6, and no golden backs that. The goldens of
+  These points are of the kind RULEBOOK R68 names. A4's and A5's third lists asked them with
+  ten threads against one limit; three oracle runs did not agree, both probes are quarantined
+  and neither has a golden. S1 to S3 ask them again, one input on one thread per probe (cycle
+  63). Until probes that three runs agree on record them, the unit is not finished (R68); the
+  code meanwhile reads steps 4 and 5 like step 6, and no golden backs that. The goldens of
   steps 0 to 3 record only that the call had not returned within the probe's 0.6 s limit, not
   that the thread never runs again, which is what the code does.
 - X27. Whether a queue lets an operation go before or after its completion block runs, and
@@ -1939,10 +2003,11 @@ Not a statement about Apple's behavior.
   main queue through `RunLoop.main.perform(_:)`, that is in the common modes (D52, M4 to M7),
   without changing `Sources/Foundation/RunLoop/`.
 - Each call of "Ended the process" traps on its stated precondition with the member's name.
-- `m1_main_properties` fails on the target in its record `underlying_is_main`: the overlay of
-  Dispatch built for the target (swift-corelibs-libdispatch, `src/swift/Queue.swift`) makes a
-  new `DispatchQueue` object for `DispatchQueue.main` at every read, so no queue can be `===`
-  to it. Only a change of the toolchain's overlay settles it (`docs/known-gaps.md`).
+- M1's record of `underlyingQueue === DispatchQueue.main` failed on the target in cycle 61
+  because the overlay of Dispatch built for the target made a new `DispatchQueue` object for
+  `DispatchQueue.main` at every read. `M4/dispatch-main-identity` (main `1f5370a5`) changed the
+  overlay so that `DispatchQueue.main` is one object; no judge has run on the area since, so
+  whether the record now matches is for the run of cycle 63 to show.
 - Nashi has no key-value observing, by which an operation that finishes after its `start()`
   returns (the asynchronous pattern of [Op], D30) tells its queue and its waiters. In its place
   a queue whose operation's `isFinished` reads false when `start()` returns keeps the operation
