@@ -89,6 +89,13 @@ internal struct ThreadingDeadline {
 
     let time: timespec
 
+    /// A moment the clock has always passed: a wait for it tries once.
+    static let passed = ThreadingDeadline(time: timespec(tv_sec: 0, tv_nsec: 0))
+
+    private init(time: timespec) {
+        self.time = time
+    }
+
     init(_ date: Date) {
         var seconds = date.timeIntervalSinceReferenceDate + ThreadingDeadline.secondsBeforeReferenceDate
         if !(seconds < ThreadingDeadline.latest) {

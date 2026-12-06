@@ -16,7 +16,7 @@ final class ThreadingTests: XCTestCase {
     /// Locks under load, conditions, the priority scale, `Thread.exit()`, stack sizes, queue
     /// priorities, block operations, priority order and barriers, and the queue's name.
     func testLocksThreadsOperationsAndQueues() throws {
-        try expectChecks(43, of: try FrameworkBuild.made().program("Threads", in: threadPrograms))
+        try expectChecks(48, of: try FrameworkBuild.made().program("Threads", in: threadPrograms))
     }
 
     /// An unlock by a thread that does not hold the lock is reported and leaves the lock held
