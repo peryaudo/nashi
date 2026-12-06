@@ -6,26 +6,17 @@
 
 #import <Foundation/NSArray.h>
 #import <Foundation/NSString.h>
-#import "../Root/NashiUnimplemented.h"
+#import "Collections.h"
+#include <objc/runtime.h>
 
 // stubs/SwiftNativeNSXXXBase.mm.gyb: the library makes the classes of these six names the
 // superclasses of its own string, array, dictionary, set and enumerator classes, the first
-// time a value is bridged, and bridges nothing unless all six exist. NSString, NSArray and
-// NSMutableArray are declared in their headers. The other three are only the classes: no
-// header declares them and they add no method to their superclass, until each is implemented.
-@interface NSDictionary : NSObject
-@end
-@implementation NSDictionary
-@end
-
+// time a value is bridged, and bridges nothing unless all six exist. NSString, NSArray,
+// NSMutableArray, NSDictionary and NSEnumerator are declared in their headers. NSSet is only the
+// class: no header declares it and it adds no method to its superclass, until it is implemented.
 @interface NSSet : NSObject
 @end
 @implementation NSSet
-@end
-
-@interface NSEnumerator : NSObject
-@end
-@implementation NSEnumerator
 @end
 
 // core/StringBridge.swift (_StringSelectorHolder) and core/StringStorageBridge.swift.
@@ -64,9 +55,24 @@
 @end
 
 // stubs/FoundationHelpers.mm: the hash of a bridged String is CoreFoundation's, which the
-// library finds by these names in the process; this is the first of them it calls.
-// https://developer.apple.com/documentation/corefoundation/cfstringgettypeid()
+// library finds by these names in the process. It calls CFStringGetTypeID once, to keep the
+// number for comparing it with what CFGetTypeID answers, which none of its callers on this
+// target asks for; the number is one of Nashi's own. The two hashes are those of NSString
+// (NSString.m): of a string of ASCII bytes, and of a string object read through the
+// primitive methods of NSString, by NSString's own method, since the library calls this
+// function from the `hash` of its own string class.
 OBJC_EXPORT unsigned long CFStringGetTypeID(void);
 unsigned long CFStringGetTypeID(void) {
-    NASHI_UNIMPLEMENTED("CFStringGetTypeID()");
+    return 7;
+}
+
+OBJC_EXPORT unsigned long CFStringHashCString(const uint8_t *bytes, long length);
+unsigned long CFStringHashCString(const uint8_t *bytes, long length) {
+    return _NashiHashOfASCII(bytes, (NSUInteger)length);
+}
+
+OBJC_EXPORT unsigned long CFStringHashNSString(id string);
+unsigned long CFStringHashNSString(id string) {
+    NSUInteger (*hash)(id, SEL) = (NSUInteger (*)(id, SEL))class_getMethodImplementation([NSString class], @selector(hash));
+    return hash(string, @selector(hash));
 }

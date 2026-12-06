@@ -3,7 +3,7 @@
 // NSArray and back, by `as`, by casts, and through Objective-C declarations. Without an
 // argument it prints one line for every check that fails and, last, the number of checks
 // made, which the test states. With an argument it reaches the member the argument names
-// (FBReach, or the hash below) and must not come back.
+// (FBReach, or a hash below) and must not come back.
 
 import Foundation
 
@@ -12,9 +12,6 @@ func check(_ holds: Bool, _ what: String, line: Int32 = #line) {
 }
 
 if CommandLine.arguments.count > 1 {
-    if CommandLine.arguments[1] == "swift-hash" {
-        _ = ("a string that is not small: " + CommandLine.arguments[1] as NSString).hash
-    }
     if CommandLine.arguments[1] == "swift-array-hash" {
         _ = ([CommandLine.arguments[1]] as NSArray).hash
     }
@@ -121,6 +118,15 @@ do {
     check(FBEqual(swift, "a梨🍐z" as NSString) && !FBEqual(swift, "a梨🍐y" as NSString) && FBEqual("pear" as NSString, opaque("pe") + "ar"), "and another String as an NSString by its text")
     let ascii = opaque("plain ascii text, longer than fifteen") as NSString
     check(FBEqual(ascii, FBTextObject(Array("plain ascii text, longer than fifteen".utf16), 37)) && !FBEqual(ascii, FBTextObject(Array("plain ascii text, longer than fifteeN".utf16), 37)), "the same for a text of ASCII alone")
+}
+
+// The hash of a String as an NSString, which the standard library asks of Foundation by the
+// functions of CoreFoundation's names (StandardLibrary.m), is that of a foreign string of the
+// same code units, for texts of ASCII and not, of fewer and of more than 96 units.
+do {
+    let long = String(repeating: "pear and nashi ", count: 8) + opaque("")
+    let hashes = (texts + [long, long + "梨"]).allSatisfy { ($0 as NSString).hash == (FBTextObject(Array($0.utf16), $0.utf16.count) as! NSObject).hash }
+    check(hashes && (opaque("pe") + "ar" as NSString).hash == ("pear" as NSString).hash, "the hash of a String as an NSString is NSString's")
 }
 
 // NSString to String.

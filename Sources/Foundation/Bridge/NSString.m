@@ -13,6 +13,7 @@
 #import <Foundation/NSMutableString.h>
 #import <Foundation/NSString.h>
 #import "../Root/NashiUnimplemented.h"
+#import "Collections.h"
 #import "../String/StringStorage.h"
 #include <objc/runtime.h>
 #include <stdint.h>
@@ -123,6 +124,40 @@ NSString *_NashiShortStringCreate(const unichar *characters, NSUInteger length) 
         string->_length = length;
     }
     return string;
+}
+
+enum { HashedUnits = 96, HashedPart = 32 };
+
+// The hash of a string of `length` units of which `units` holds the ones read: all of them, or,
+// of a string of more than HashedUnits units, the first, the middle and the last HashedPart (the
+// method `hash` of NSString below).
+static NSUInteger hashOfUnits(const unichar *units, NSUInteger length) {
+    NSUInteger count = length <= HashedUnits ? length : HashedUnits;
+    NSUInteger result = length, index = 0;
+    for (; index + 4 <= count; index += 4) {
+        result = result * 67503105U + ((units[index] * 257U + units[index + 1]) * 257U + units[index + 2]) * 257U + units[index + 3];
+    }
+    for (; index < count; index++) {
+        result = result * 257U + units[index];
+    }
+    return result + (result << (length & 31));
+}
+
+NSUInteger _NashiHashOfASCII(const uint8_t *bytes, NSUInteger length) {
+    unichar units[HashedUnits];
+    if (length <= HashedUnits) {
+        for (NSUInteger index = 0; index < length; index++) {
+            units[index] = bytes[index];
+        }
+    } else {
+        NSUInteger middle = (length >> 1) - HashedPart / 2;
+        for (NSUInteger index = 0; index < HashedPart; index++) {
+            units[index] = bytes[index];
+            units[HashedPart + index] = bytes[middle + index];
+            units[2 * HashedPart + index] = bytes[length - HashedPart + index];
+        }
+    }
+    return hashOfUnits(units, length);
 }
 
 @implementation NSString
@@ -246,25 +281,16 @@ NSString *_NashiShortStringCreate(const unichar *characters, NSUInteger length) 
 // functions, Copyright Apple Inc. and the Swift project authors, Apache License v2.0 with Runtime
 // Library Exception; the record is in THIRD_PARTY_NOTICES.md.
 - (NSUInteger)hash {
-    enum { Everything = 96, Part = 32 };
-    unichar units[Everything];
-    NSUInteger length = [self length], count = length;
-    if (length <= Everything) {
+    unichar units[HashedUnits];
+    NSUInteger length = [self length];
+    if (length <= HashedUnits) {
         [self getCharacters:units range:(NSRange){0, length}];
     } else {
-        [self getCharacters:units range:(NSRange){0, Part}];
-        [self getCharacters:units + Part range:(NSRange){(length >> 1) - Part / 2, Part}];
-        [self getCharacters:units + 2 * Part range:(NSRange){length - Part, Part}];
-        count = Everything;
+        [self getCharacters:units range:(NSRange){0, HashedPart}];
+        [self getCharacters:units + HashedPart range:(NSRange){(length >> 1) - HashedPart / 2, HashedPart}];
+        [self getCharacters:units + 2 * HashedPart range:(NSRange){length - HashedPart, HashedPart}];
     }
-    NSUInteger result = length, index = 0;
-    for (; index + 4 <= count; index += 4) {
-        result = result * 67503105U + ((units[index] * 257U + units[index + 1]) * 257U + units[index + 2]) * 257U + units[index + 3];
-    }
-    for (; index < count; index++) {
-        result = result * 257U + units[index];
-    }
-    return result + (result << (length & 31));
+    return hashOfUnits(units, length);
 }
 
 #pragma mark - Members the Swift standard library sends that the header does not declare yet

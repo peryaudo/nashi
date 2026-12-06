@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
-// The conversions between Swift's String and NSString and between Array and NSArray, in both
-// directions: the conformances to _ObjectiveCBridgeable that the compiler and the runtime use
-// for `as`, `as?`, `as!` and for every Objective-C declaration that names one of the two
-// classes. The protocol and what each requirement must do are stated in the standard library's
+// The conversions between Swift's String and NSString, between Array and NSArray and between
+// Dictionary and NSDictionary, in both directions, and of AnyHashable to the object it holds:
+// the conformances to _ObjectiveCBridgeable that the compiler and the runtime use for `as`,
+// `as?`, `as!` and for every Objective-C declaration that names one of the classes. The protocol and what each requirement must do are stated in the standard library's
 // sources (swiftlang/swift, stdlib/public/core/BridgeObjectiveC.swift); the standard library
-// also holds the objects a String and an Array become, and reads a foreign NSString or NSArray
-// through the primitive methods of the class (NSString.m, NSArray.m).
+// also holds the objects a String, an Array and a Dictionary become, and reads a foreign
+// NSString, NSArray or NSDictionary through the primitive methods of the class (NSString.m,
+// NSArray.m, Sources/Foundation/Dictionary/NSDictionary.m).
 
 @_spi(Foundation) import Swift
 
@@ -103,5 +104,107 @@ extension Array: _ObjectiveCBridgeable {
         var result: Array?
         _forceBridgeFromObjectiveC(source, result: &result)
         return result!
+    }
+}
+
+/// https://developer.apple.com/documentation/swift/dictionary, "Bridging Between Dictionary and
+/// NSDictionary" (docs/spec/Foundation/NSDictionary.md, D42): a conversion from NSDictionary
+/// takes an immutable copy first, so later changes of a mutable source do not reach it (B4).
+extension Dictionary: _ObjectiveCBridgeable {
+    public typealias _ObjectiveCType = NSDictionary
+
+    public func _bridgeToObjectiveC() -> NSDictionary {
+        unsafeDowncast(_bridgeToObjectiveCImpl(), to: NSDictionary.self)
+    }
+
+    /// The entries of an immutable copy of `source`, as objects, read through its primitive
+    /// methods when they are reached.
+    private static func entries(of source: NSDictionary) -> [NSObject: AnyObject] {
+        [NSObject: AnyObject](_immutableCocoaDictionary: source.copy(with: nil) as AnyObject)
+    }
+
+    /// Where keys and values are objects, leaves the check of each to the time it is read; of
+    /// keys that convert to one key, the last read stays.
+    public static func _forceBridgeFromObjectiveC(_ source: NSDictionary, result: inout Dictionary?) {
+        if let native = _bridgeFromObjectiveCAdoptingNativeStorageOf(source) {
+            result = native
+            return
+        }
+        let objects = entries(of: source)
+        if _isBridgedVerbatimToObjectiveC(Key.self) && _isBridgedVerbatimToObjectiveC(Value.self) {
+            result = _dictionaryDownCast(objects)
+            return
+        }
+        var converted = Dictionary(minimumCapacity: objects.count)
+        for (key, value) in objects {
+            converted[key as! Key] = (value as! Value)
+        }
+        result = converted
+    }
+
+    /// Checks every entry now: nil unless each key converts to `Key` and each value to `Value`.
+    @discardableResult
+    public static func _conditionallyBridgeFromObjectiveC(_ source: NSDictionary, result: inout Dictionary?) -> Bool {
+        if let native = _bridgeFromObjectiveCAdoptingNativeStorageOf(source) {
+            result = native
+            return true
+        }
+        let objects = entries(of: source)
+        if _isBridgedVerbatimToObjectiveC(Key.self) && _isBridgedVerbatimToObjectiveC(Value.self) {
+            result = _dictionaryDownCastConditional(objects)
+            return result != nil
+        }
+        var converted = Dictionary(minimumCapacity: objects.count)
+        for (key, value) in objects {
+            guard let key = key as? Key, let value = value as? Value else {
+                result = nil
+                return false
+            }
+            converted[key] = value
+        }
+        result = converted
+        return true
+    }
+
+    /// `source` is nil only where Objective-C returned nil against its declaration; the
+    /// requirement names the empty dictionary as the value for it.
+    public static func _unconditionallyBridgeFromObjectiveC(_ source: NSDictionary?) -> Dictionary {
+        guard let source else {
+            return Dictionary()
+        }
+        var result: Dictionary?
+        _forceBridgeFromObjectiveC(source, result: &result)
+        return result!
+    }
+}
+
+/// The keys of a Dictionary of AnyHashable reach Objective-C as the object of the value each
+/// holds, as any value of that type would (a String as an NSString, an Int as an NSNumber), and
+/// an object comes back as the AnyHashable of the object, which a string or a number gives the
+/// representation of its Swift value.
+extension AnyHashable: _ObjectiveCBridgeable {
+    public typealias _ObjectiveCType = NSObject
+
+    public func _bridgeToObjectiveC() -> NSObject {
+        unsafeBitCast(base as AnyObject, to: NSObject.self)
+    }
+
+    public static func _forceBridgeFromObjectiveC(_ source: NSObject, result: inout AnyHashable?) {
+        result = AnyHashable(source)
+    }
+
+    @discardableResult
+    public static func _conditionallyBridgeFromObjectiveC(_ source: NSObject, result: inout AnyHashable?) -> Bool {
+        result = AnyHashable(source)
+        return true
+    }
+
+    /// `source` is nil only where Objective-C returned nil against its declaration; the empty
+    /// string is the value for it, as for String.
+    public static func _unconditionallyBridgeFromObjectiveC(_ source: NSObject?) -> AnyHashable {
+        guard let source else {
+            return AnyHashable(String())
+        }
+        return AnyHashable(source)
     }
 }
