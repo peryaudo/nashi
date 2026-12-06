@@ -547,7 +547,15 @@
   "fails": 1,
   "moved": 0
  },
+ "M4/target-carries-nsdictionary-sources": {
+  "fails": 0,
+  "moved": 0
+ },
  "M4/target-declares-nsmutablearray": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M4/target-module-dispatch": {
   "fails": 0,
   "moved": 0
  }
