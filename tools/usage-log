@@ -11,7 +11,7 @@
       (harness/CYCLE.md step 10 puts it into PROGRESS.md). Reads harness/usage.jsonl only.
   tools/usage-log --verify
       Fail if any record shows a role running on a model other than the one §4.4.1 fixes, as
-      PROMPT_AMENDMENTS items 29 (b), 34, 35 (a), and 36 read it. A row of the table that changed
+      PROMPT_AMENDMENTS items 29 (b), 34, 35 (a), 36, and 37 (e) read it. A row of the table that changed
       (ROLE_MODEL_BEFORE, one entry per change, oldest first) is checked by the cycle of the
       record: the model before a change in the cycles before it, either model in the cycles of
       the change, the model after it (that of the next change, or ROLE_MODEL) once it is past.
@@ -70,6 +70,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 USAGE = os.path.join(ROOT, "harness", "usage.jsonl")
 STATE = os.path.join(ROOT, "harness", "state")
 FABLE, OPUS = "claude-fable-5-2", "claude-opus-5-5"
+# Allowed for the two helper roles alone (PROMPT_AMENDMENTS item 37 (e)).
+SONNET = "claude-sonnet-5-5"
 ROLE_MODEL = {
     "supervisor": OPUS,
     "nashi-spec-author": FABLE,
@@ -82,8 +84,8 @@ ROLE_MODEL = {
     "nashi-fixer-critical": OPUS,
     "nashi-implementer": OPUS,
     "nashi-fixer": OPUS,
-    "nashi-helper": OPUS,
-    "nashi-helper-critical": OPUS,
+    "nashi-helper": SONNET,
+    "nashi-helper-critical": SONNET,
 }
 # The rows that changed: role -> the changes of the row, oldest first, each (the first and the last
 # cycle of the change, the model before it). Records of cycles before a change are checked by the
@@ -97,8 +99,12 @@ ROLE_MODEL = {
 # runs launched before its merge finish on Opus, in that cycle or the next.
 ITEM_34 = (54, 55, FABLE)
 ITEM_36 = (59, 60, OPUS)
+# PROMPT_AMENDMENTS item 37 (the helpers on Sonnet 5.5) was launched in cycle 62, alone in its shard;
+# helpers launched before its merge finish on Opus, in that cycle or the next.
+ITEM_37 = (62, 63, OPUS)
 ROLE_MODEL_BEFORE = {
-    "nashi-helper-critical": ((43, 43, FABLE),),  # PROMPT_AMENDMENTS item 29 (b)
+    "nashi-helper-critical": ((43, 43, FABLE), ITEM_37),  # PROMPT_AMENDMENTS items 29 (b) and 37
+    "nashi-helper": (ITEM_37,),
     "nashi-spec-author": (ITEM_34, ITEM_36),
     "nashi-rule-amend": (ITEM_34,),
     "nashi-implementer-critical": (ITEM_34,),
@@ -433,8 +439,11 @@ def violations(record):
                        % (record.get("cycle"), role))
             continue
         for model in models:
-            if model not in (FABLE, OPUS):
-                out.append("cycle %s: role %s ran on %s, which is not one of the two permitted models" % (record.get("cycle"), role, model))
+            if model == SONNET and SONNET not in (accepted or ()):
+                out.append("cycle %s: role %s ran on %s, which only the two helper roles may use (PROMPT_AMENDMENTS item 37 (e))"
+                           % (record.get("cycle"), role, model))
+            elif model not in (FABLE, OPUS, SONNET):
+                out.append("cycle %s: role %s ran on %s, which is not one of the permitted models" % (record.get("cycle"), role, model))
             elif accepted and model not in accepted:
                 out.append("cycle %s: role %s ran on %s; §4.4.1 fixes it to %s in that cycle"
                            % (record.get("cycle"), role, model, " or ".join(accepted)))

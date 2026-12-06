@@ -7,8 +7,9 @@ export const meta = {
 
 const FABLE = 'claude-fable-5-2'
 const OPUS = 'claude-opus-5-5'
+const SONNET = 'claude-sonnet-5-5'
 const ROLES = {
-  helper: { model: OPUS, agentType: 'nashi-helper' },
+  helper: { model: SONNET, agentType: 'nashi-helper' },
   spec: { model: FABLE, agentType: 'nashi-spec-author' },
 }
 const TALLY = {
@@ -19,6 +20,7 @@ const TALLY = {
     unresolved: { type: 'array', items: { type: 'object', properties: { symbol: { type: 'string' }, module: { type: 'string' }, count: { type: 'integer' } }, required: ['symbol', 'count'] } },
     traps: { type: 'array', items: { type: 'object', properties: { api: { type: 'string' }, count: { type: 'integer' } }, required: ['api', 'count'] } },
     otherErrors: { type: 'array', items: { type: 'string' } },
+    problem: { type: 'string', description: 'why harness/step app-build has no tally' },
   },
   required: ['built', 'launched', 'unresolved', 'traps', 'otherErrors'],
 }
@@ -32,12 +34,12 @@ const AREAS = {
 }
 
 const results = await pipeline(args.apps, async app => {
-  const tally = await agent(
-    `First read \`CLAUDE.md\`, then read the designated sections: PROMPT.md §8.1 and §9.2. Also read \`PROMPT_AMENDMENTS.md\`.
-Work only inside the shard worktree ${args.shardDir} (cd there first).
-Build the target app ${app} (its pinned clone is under apps/${app}/src) with nashi build, without modifying its source. If it builds, launch it with nashi run and collect the unimplemented traps it reaches. Tally the unresolved symbols (with the module each belongs to and how often it is referenced) and the traps, and list other build errors verbatim. Do not edit anything and do not copy the app's source into this repository.`,
-    { label: `build ${app}`, phase: 'Build', schema: TALLY, ...ROLES.helper })
+  // The helper runs the one command and returns its JSON line unchanged (PROMPT_AMENDMENTS item 37 (c)).
+  const tally = await agent(`Run this one command with the Bash tool and a timeout of 600000 ms, and nothing else: cd ${args.shardDir} && harness/step app-build ${app}
+Return the one JSON line it prints as your answer, unchanged.`,
+    { label: `build ${app}`, phase: 'Build', schema: TALLY, effort: 'low', ...ROLES.helper })
   if (!tally) return { app, status: 'lost', stage: 'build' }
+  if (typeof tally.problem === 'string') return { app, status: 'lost', stage: 'build', reason: tally.problem }
   const areas = await agent(
     `First read \`CLAUDE.md\`, then read the designated sections: PROMPT.md §7.5–7.6 and the row of §3 about undocumented APIs. Also read \`PROMPT_AMENDMENTS.md\` and \`RULEBOOK.md\`.
 The target app ${app} needs these symbols that Nashi lacks: ${JSON.stringify(tally.unresolved)} and reaches these unimplemented APIs: ${JSON.stringify(tally.traps)}. For each symbol, confirm that it has a page in the official documentation. Group the documented ones into API areas of the granularity of §7.6 (id <Module>/<Area>, with the number of references). List symbols without a documentation page under undocumented; they are not implemented. Do not read implementation code and do not edit anything.`,

@@ -1,15 +1,16 @@
 export const meta = {
   name: 'fuzz-loop',
   description: 'Differential fuzzing: run, minimize diffs, group by root cause and area, the burndown fix loop, the run of the regression cases, then their merge',
-  whenToUse: 'For BACKLOG items of kind fuzz. args: {milestone, shardDir, id, module, seedStart, seedEnd, critical, reviewers}. The fixes run as burndown units <id>-<slug>, each judged by the gate of the <Module>/<Area> its cases belong to, and their results are in groups, to be recorded one by one as results of burndown. The status is that of the unit <id>, the regression cases of conformance/regressions/<Module>/, which is submitted only once every group has merged and tools/conform, run in the shard after those merges, has printed that every regression case of the module passes. Every result that read the run carries cases, diffs, simulatorCrashes (the ids of the cases that ended the simulator host, s<seed> being the case the generator makes of that seed: queue a generator-exclusion task for them), unstable, and runOutput (the file in the shard that holds what the run printed, with those cases in full). Result statuses: clean (no case differs and the shard holds no unmerged commit of the unit); merged (the regression cases are on main, after every group); groups-unmerged (at least one group did not merge, so the unit was not submitted and its commits stay in the shard: bring each group to main as its own burndown result says); cases-differ (every group merged and the cases listed in failing still differ in the shard, as tools/conform printed: a fix did not change what its case shows, so it counts as a failure of the item, the unit was not submitted, its commits stay in the shard, and the next run of the id finds the cases again and fixes again); cases-unmerged (no case differs in the shard, and the commits listed in commits, regression cases an earlier run of the id committed, are not on main: the run was made on the shard, whose tree holds the fixes of groups that have not merged, so it does not show that main holds them, nothing was submitted, and running the workflow again does not clear it: when the merge log shows every group of the earlier results merged, submit the unit in the shard with harness/merge-request --item <id> --reviewers 1, as harness/CYCLE.md step 7 does for a refused unit); sendback (the unit was judged and failed, counts as a failure, and reverted: when the result has reverted false, harness/item revert is not known to have succeeded, the commits of the unit may still be in the shard, and the item must not run again until what revertProblem says has been done there); lost (an agent gave no usable answer, or what it relayed contradicts itself, or regression cases are uncommitted, or tools/conform gave no verdict on the regression cases: not judged, the item stays queued); refused (harness/merge-request refused the unit without judging it: its commits stay in the shard, it is not a failure and never recorded as merged, and running the workflow again does not clear it: follow harness/CYCLE.md step 7); waiting-for-oracle (the run or the minimizer exited with status 6: the batch stays queued and the item goes back on the queue uncounted); fuzz-failed (the run or the minimizer, named by stage, exited with a status that is no verdict, given as exitStatus with what it printed in detail: not a failure of the item, and it is not launched again until the cause is gone); not-reproduced (cases differed in the run and none differed when the minimizer ran them again, listed in notDiffering: nothing was written and nothing is fixed).',
+  whenToUse: 'For BACKLOG items of kind fuzz. args: {milestone, shardDir, id, module, seedStart, seedEnd, critical, reviewers}. The fixes run as burndown units <id>-<slug>, each judged by the gate of the <Module>/<Area> its cases belong to, and their results are in groups, to be recorded one by one as results of burndown. The status is that of the unit <id>, the regression cases of conformance/regressions/<Module>/, which is submitted only once every group has merged and tools/conform, run in the shard after those merges, has printed that every regression case of the module passes. Every result that read the run carries cases, diffs, simulatorCrashes (the ids of the cases that ended the simulator host, s<seed> being the case the generator makes of that seed: queue a generator-exclusion task for them), unstable, and runOutput (the file in the shard that holds what the run printed, with those cases in full). Result statuses: queued (the unit passed review and is a request of harness/merge-daemon, named by requestId: nothing is recorded until the result of the daemon, harness/state/merge-results/<requestId>.json, is there, whose status is merged, sendback, refused, or lost as described here, with reverted and revertProblem in a sendback, which the daemon reverted, and which is recorded as harness/CYCLE.md step 7 says); clean (no case differs and the shard holds no unmerged commit of the unit); merged (the regression cases are on main, after every group); groups-unmerged (at least one group did not merge, so the unit was not submitted and its commits stay in the shard: bring each group to main as its own burndown result says); cases-differ (every group merged and the cases listed in failing still differ in the shard, as tools/conform printed: a fix did not change what its case shows, so it counts as a failure of the item, the unit was not submitted, its commits stay in the shard, and the next run of the id finds the cases again and fixes again); cases-unmerged (no case differs in the shard, and the commits listed in commits, regression cases an earlier run of the id committed, are not on main: the run was made on the shard, whose tree holds the fixes of groups that have not merged, so it does not show that main holds them, nothing was submitted, and running the workflow again does not clear it: when the merge log shows every group of the earlier results merged, submit the unit in the shard with harness/merge-request --item <id> --reviewers 1, as harness/CYCLE.md step 7 does for a refused unit); sendback (the unit was judged and failed, counts as a failure, and reverted: when the result has reverted false, harness/item revert is not known to have succeeded, the commits of the unit may still be in the shard, and the item must not run again until what revertProblem says has been done there); lost (an agent gave no usable answer, or what it relayed contradicts itself, or regression cases are uncommitted, or tools/conform gave no verdict on the regression cases: not judged, the item stays queued); refused (harness/merge-request refused the unit without judging it: its commits stay in the shard, it is not a failure and never recorded as merged, and running the workflow again does not clear it: follow harness/CYCLE.md step 7); waiting-for-oracle (the run or the minimizer exited with status 6: the batch stays queued and the item goes back on the queue uncounted); fuzz-failed (the run or the minimizer, named by stage, exited with a status that is no verdict, given as exitStatus with what it printed in detail: not a failure of the item, and it is not launched again until the cause is gone); not-reproduced (cases differed in the run and none differed when the minimizer ran them again, listed in notDiffering: nothing was written and nothing is fixed).',
   phases: [{ title: 'Fuzz' }, { title: 'Minimize' }, { title: 'Group' }, { title: 'Implement' }, { title: 'Review' }, { title: 'Fix' }, { title: 'Judge' }],
 }
 
 const FABLE = 'claude-fable-5-2'
 const OPUS = 'claude-opus-5-5'
+const SONNET = 'claude-sonnet-5-5'
 const ROLES = {
-  helper: { model: OPUS, agentType: 'nashi-helper' },
-  helperCritical: { model: OPUS, agentType: 'nashi-helper-critical' },
+  helper: { model: SONNET, agentType: 'nashi-helper' },
+  helperCritical: { model: SONNET, agentType: 'nashi-helper-critical' },
   spec: { model: FABLE, agentType: 'nashi-spec-author' },
 }
 // Every role but review, adjudication, and the spec author runs on Opus, critical path or not; the
@@ -29,42 +30,46 @@ if (typeof args.id !== 'string' || !/^[A-Za-z0-9_.\/+-]+$/.test(args.id) || type
   || typeof args.shardDir !== 'string' || /['"$`\\\s]/.test(args.shardDir)) {
   throw new Error(`fuzz-loop cannot use its arguments: ${JSON.stringify({ id: args.id, module: args.module, seedStart: args.seedStart, seedEnd: args.seedEnd, shardDir: args.shardDir })}`)
 }
-// The names of the two runs for harness/long-run, the work directory both use, and the file that
-// keeps what the fuzz run printed (fuzz/minimize/README.md, "Commands").
+// The work directory of the fuzz run and the minimizer, and the file that keeps what the fuzz run
+// printed: harness/step fuzz runs it as the run fuzz-<id with every other character made "_">
+// (fuzz/minimize/README.md, "Commands").
 const slugOfId = args.id.replace(/[^A-Za-z0-9_.-]/g, '_')
-const RUN_NAME = `fuzz-${slugOfId}`
-const MINIMIZE_NAME = `minimize-${slugOfId}`
 const WORK = `.build/fuzz/${args.module}/seeds-${args.seedStart}-${args.seedEnd}`
-const RUN_OUTPUT = `${args.shardDir}/.harness/long-run/${RUN_NAME}/out`
+const RUN_OUTPUT = `${args.shardDir}/.harness/step/fuzz-${slugOfId}/out`
 const REGRESSIONS = `conformance/regressions/${args.module}`
 
-// What a helper relays of fuzz/<Module>/run: the command's own exit status and the fields of the
-// summary it printed.
+// What harness/step fuzz prints of fuzz/<Module>/run: the command's own exit status and the fields of
+// the summary it printed.
 const RUN = {
   type: 'object',
   properties: {
-    exitStatus: { type: 'integer', description: 'the number after "exit=" that harness/long-run wait printed below "state=exited"; -1 when it printed "exit=killed" or no such line' },
+    exitStatus: { type: 'integer', description: 'the exit status of the run; -1 when it was killed' },
     printedSummary: { type: 'boolean', description: 'false when the run did not end by printing a JSON object that has the member "cases"' },
     cases: { type: 'integer' },
     diffs: { type: 'integer' },
     diffFiles: { type: 'array', items: { type: 'string' }, description: 'the strings of "diff_files", exactly as printed, in order' },
     simulatorCrashes: { type: 'array', items: { type: 'string' }, description: 'the "id" of every entry of "simulator_crashes", in order' },
     unstable: { type: 'array', items: { type: 'string' }, description: 'the "id" of every entry of "unstable", in order' },
+    output: { type: 'string' },
     detail: { type: 'string' },
+    pending: { type: 'boolean' },
+    run: { type: 'string' },
   },
   required: ['exitStatus', 'printedSummary', 'cases', 'diffs', 'diffFiles', 'simulatorCrashes', 'unstable'],
 }
-// What a helper relays of fuzz/minimize/minimize and of the commit of what it wrote.
+// What harness/step minimize prints of fuzz/minimize/minimize and of the commit of what it wrote.
 const MINIMIZED = {
   type: 'object',
   properties: {
-    exitStatus: { type: 'integer', description: 'the number after "exit=" that harness/long-run wait printed below "state=exited"; -1 when it printed "exit=killed" or no such line' },
+    exitStatus: { type: 'integer', description: 'the exit status of the minimizer; -1 when it was killed' },
     printedResult: { type: 'boolean', description: 'false when the minimizer did not end by printing a JSON object that has the member "regressions"' },
     regressionCases: { type: 'array', items: { type: 'string' }, description: 'the strings of "regressions", exactly as printed, in order' },
     notDiffering: { type: 'array', items: { type: 'string' }, description: 'the strings of "not_differing", exactly as printed, in order' },
-    committed: { type: 'boolean', description: 'true only when step 4 made a commit' },
-    uncommitted: { type: 'integer', description: 'the number of lines step 5 printed before its last line "exit=0"; -1 when its last line is anything else or the step was not reached' },
+    committed: { type: 'boolean', description: 'true only when the step made a commit' },
+    uncommitted: { type: 'integer', description: 'what git status lists below conformance/regressions/<Module> after the commit; -1 when not counted' },
     detail: { type: 'string' },
+    pending: { type: 'boolean' },
+    run: { type: 'string' },
   },
   required: ['exitStatus', 'printedResult', 'regressionCases', 'notDiffering', 'committed', 'uncommitted'],
 }
@@ -88,107 +93,58 @@ const GROUPS = {
   required: ['groups'],
 }
 
-// The three calls that run a command through harness/long-run, which returns from each within four
-// minutes while the command goes on. A run of the name that an earlier helper left is waited for
-// and then started again: the fuzz run and the minimizer keep what they have judged and go on from
-// there (RULEBOOK R53).
-function detached(name, command) {
-  const at = `cd ${args.shardDir} && harness/long-run`
-  return `The command takes long, up to hours. Never run it in the foreground and never start it any other way. Do these calls, each as one call, with the commands exactly as written.
-Call 1, start it:
-${at} start ${name} ${command}
-It prints "start=ok". When it prints "start=busy", a run that an earlier helper started is still going: do call 2 until that run has exited, then do call 1 again, which goes on from what that run has judged.
-Call 2, wait for its exit:
-${at} wait ${name}
-Each call returns within four minutes. Repeat it for as long as it prints "state=running", however many calls that takes, and do not answer, start the command again, or stop it meanwhile. Once it prints "state=exited", the next line is "exit=<status>", the command's own exit status, or "exit=killed".
-Call 3, read what it printed:
-${at} show ${name}
-Set exitStatus to the number after "exit=" from call 2, or to -1 when that line is "exit=killed" or missing or when call 1 printed neither "start=ok" nor "start=busy".`
-}
-
-// What a helper relays of harness/merge-request --json: the command's own exit status, whether it
-// printed a result at all, and the fields of that result.
-const MERGE = {
-  type: 'object',
-  properties: {
-    exitStatus: { type: 'integer', description: 'the number after "exit=" on the last line printed; -1 when there is no such line' },
-    printedJson: { type: 'boolean', description: 'false when harness/merge-request printed no JSON object (it crashed, was killed, or rejected its arguments)' },
-    merged: { type: 'boolean' },
-    status: { type: 'string', enum: ['merged', 'sendback', 'lost'] },
-    judged: { type: 'boolean' },
-    reason: { type: 'string' },
-    detail: { type: 'string' },
-  },
-  required: ['exitStatus', 'printedJson', 'merged', 'status', 'judged', 'reason'],
-}
-const mergeCommand = (unit, reviewerCount, area) => `harness/merge-request --item ${unit} --reviewers ${reviewerCount}${area ? ` --area ${area}` : ''} --json; echo "exit=$?"`
-// A judge (harness/merge-request, tools/conform) can run past the 600 seconds an agent's foreground
-// command gets (cycle 14: three units lost). longRun is the part of a helper's prompt that starts the
-// command detached, waits for its exit in calls that each return, and then reads what it printed
-// from files under .harness/, which git ignores. With unit it is a merge, which goes on and can merge
-// after its helper is gone: step 1 then starts nothing when the run it finds merged the unit and the
-// unit has no unmerged commit since, and that run is the one read (RULEBOOK R53).
-function longRun(name, command, unit) {
-  const dir = `${args.shardDir}/.harness/long/${name.replace(/[^A-Za-z0-9_.-]/g, '_')}`
-  if (/['"$`\\\s]/.test(dir) || command.includes("'") || (unit !== undefined && !/^[A-Za-z0-9_.\/+-]+$/.test(unit))) {
-    throw new Error(`the command or its directory cannot be quoted for a detached run: ${dir}: ${command}`)
+// A helper runs the one command it is given and returns the JSON line it printed unchanged
+// (PROMPT_AMENDMENTS item 37 (b), (c)): harness/step decides what the output of a command means, and
+// the workflow branches on the parsed line. A step that runs long prints "pending" with the name of
+// its run, and another helper is given `harness/step wait <run>`, at most STEP_ROUNDS times.
+const STEP_ROUNDS = 500
+const STEP_RUN = /^[A-Za-z0-9_.-]+$/
+const stepPrompt = command => `Run this one command with the Bash tool and a timeout of 600000 ms, and nothing else: cd ${args.shardDir} && harness/step ${command}
+Return the one JSON line it prints as your answer, unchanged.`
+async function step(command, options, critical) {
+  const ask = (text, label) => agent(stepPrompt(text), { label, phase: options.phase, schema: options.schema, effort: 'low', ...helperFor(critical) })
+  let answer = await ask(command, options.label)
+  for (let round = 1; answer && answer.pending === true && round <= STEP_ROUNDS; round += 1) {
+    if (typeof answer.run !== 'string' || !STEP_RUN.test(answer.run)) return null
+    answer = await ask(`wait ${answer.run}`, `${options.label} wait${round}`)
   }
-  const alive = `kill -0 "$(cat ${dir}/pid)" 2>/dev/null`
-  const fresh = `mkdir -p ${dir} && : > ${dir}/pid && { setsid bash -c 'echo $$ > ${dir}/pid; ${command}' > ${dir}/out 2> ${dir}/err < /dev/null & } && timeout 10 bash -c 'until [ -s ${dir}/pid ]; do :; done' && echo "start=ok"`
-  const merged = unit === undefined ? '' : `elif [ "$(tail -n 1 ${dir}/out 2>/dev/null)" = "exit=0" ]; then left="$(harness/item commits ${unit})" && if [ -n "$left" ]; then fresh; else echo "start=merged"; fi; `
-  const start = `cd ${args.shardDir} && fresh() { ${fresh}; } && if [ -s ${dir}/pid ] && ${alive}; then echo "start=busy"; ${merged}else fresh; fi`
-  const wait = `timeout 100 tail --pid="$(cat ${dir}/pid)" -f /dev/null; if ${alive}; then echo "state=running"; else echo "state=exited"; fi`
-  const show = `cat ${dir}/out; cat ${dir}/err >&2`
-  const found = unit === undefined ? '' : ' It prints "start=merged" when a run of this command that an earlier helper started has merged the unit and the unit has no unmerged commit since: nothing is started, that run is the command of this prompt, and steps 2 and 3 read it.'
-  return `The command of this prompt is a judge that can take longer than the 600 seconds a foreground command gets, and a command cut off there has printed nothing you could relay. Never run it in the foreground. Wherever this prompt says to run it, do these three steps, each as one call, with the commands exactly as written.
-Step 1, start it in the background:
-${start}
-It prints "start=ok", or "start=busy" when a run of this command that an earlier helper started is still going in this shard: repeat the command of step 2 until it prints "state=exited", then do step 1 again.${found} If step 1 prints none of these lines, answer as for a command that printed nothing.
-Step 2, wait for its exit:
-${wait}
-Each call returns within 100 seconds. Repeat it for as long as it prints "state=running", however many calls that takes, and do not answer, start the command again, or stop it meanwhile.
-Step 3, once step 2 has printed "state=exited", read what the command printed:
-${show}
-What step 3 prints is what the command printed, standard output and standard error apart, and it is what the rest of this prompt reads. The last line of its standard output is "exit=<status>" only when the command ran to its end; when that line is missing the command was killed, and you do not start it again.
-`
+  return answer && answer.pending !== true ? answer : null
 }
-const mergePrompt = (unit, command) => `${longRun(`merge-${unit}`, command, unit)}cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. If it printed a JSON object before that line, set printedJson to true and report merged, status, judged, reason, and detail exactly as that JSON printed them, changing and judging nothing. If it printed no JSON object, set printedJson to false, merged and judged to false, status to lost, and reason to what it printed instead. Do not edit anything and do not retry.`
-// What harness/merge-request puts in front of every reason of a result no judge decided.
-const NOT_JUDGED = 'not judged (lost): '
-const refusal = merge => merge.status === 'lost' && merge.merged === false && merge.judged === false && typeof merge.reason === 'string' && merge.reason.startsWith(NOT_JUDGED)
-// Only a printed result that agrees with itself and with the exit status of the command counts
-// (harness/merge-request exits with 0 when it merged and with 1 when it did not). merged and
-// sendback are the judges' verdicts; refused is merge-request's own refusal to judge; anything else
-// is a failure of the machinery or a helper that relayed nothing usable, which is lost
-// (PROMPT_AMENDMENTS item 17). Only what merge-request printed and exited with decides the outcome.
-function outcomeOf(merge) {
-  if (!merge || merge.printedJson !== true) return 'lost'
-  if (merge.status === 'merged' && merge.merged === true && merge.judged === true && merge.exitStatus === 0) return 'merged'
-  if (merge.status === 'sendback' && merge.merged === false && merge.judged === true && merge.exitStatus === 1) return 'sendback'
-  if (refusal(merge) && merge.exitStatus === 1) return 'refused'
-  return 'lost'
+// What harness/step queue-merge prints: whether the unit is now a request of harness/merge-daemon, and its id.
+const QUEUED = {
+  type: 'object',
+  properties: { queued: { type: 'boolean' }, requestId: { type: 'string' }, reason: { type: 'string' } },
+  required: ['queued', 'requestId'],
 }
-// The reason of a unit that is refused or lost at the merge stage. A lost one may still have been
-// decided by the merge queue, which the reason says how to find out before the unit runs again.
-function unmerged(merge) {
-  const decided = '; the last line of harness/state/merge-log.jsonl for this item, if this run wrote one, holds what the merge queue decided'
-  if (!merge) return { reason: `the merge helper gave no answer${decided}` }
-  const exit = `exit status ${JSON.stringify(merge.exitStatus)}`
-  let reason = merge.reason
-  if (merge.printedJson !== true) reason = `harness/merge-request printed no result (${exit}): ${merge.reason}${decided}`
-  else if (outcomeOf(merge) !== 'refused') reason = `the merge helper's report contradicts itself (merged ${merge.merged}, status ${merge.status}, judged ${merge.judged}, ${exit}): ${merge.reason}${decided}`
-  return merge.detail ? { reason, detail: merge.detail } : { reason }
+const REQUEST_ID = /^[0-9]{6}-[A-Za-z0-9_.+-]+$/
+// The merge daemon is the judge (PROMPT_AMENDMENTS item 37 (a)): it runs harness/merge-request for each
+// request in order, reverts a unit that is sent back, and writes the result as one JSON file
+// (harness/state/merge-results/<requestId>.json), which harness/CYCLE.md step 7 records. The workflow
+// ends when its unit is queued. A helper without an answer is asked once more: a unit that is already
+// queued gets the id of its request again.
+async function queueUnit(unit, critical, reviewerCount, area, baseline) {
+  const command = `queue-merge --item ${unit} --reviewers ${reviewerCount}${area ? ` --area ${area}` : ''}${baseline ? ' --baseline' : ''}`
+  return (await step(command, { label: `merge ${unit}`, phase: 'Judge', schema: QUEUED }, critical))
+    || (await step(command, { label: `merge-again ${unit}`, phase: 'Judge', schema: QUEUED }, critical))
 }
-// What a helper relays of harness/item revert: the command's own exit status and what it printed.
+function queuedOutcome(queued, base) {
+  if (queued && queued.queued === true && typeof queued.requestId === 'string' && REQUEST_ID.test(queued.requestId)) {
+    return { ...base, status: 'queued', requestId: queued.requestId }
+  }
+  const why = !queued ? 'the helper that queues the unit for harness/merge-daemon gave no answer'
+    : queued.queued === true ? `harness/step queue-merge was relayed as queueing the unit under ${JSON.stringify(queued.requestId)}, which is no request id`
+      : `harness/step queue-merge did not queue the unit: ${typeof queued.reason === 'string' ? queued.reason : 'no reason given'}`
+  return { ...base, status: 'lost', stage: 'merge', reason: `${why}; harness/merge-daemon --status shows whether a request of the unit is queued all the same` }
+}
+// What harness/step revert prints: the exit status of harness/item revert and what it printed.
 const REVERT = {
   type: 'object',
   properties: {
-    exitStatus: { type: 'integer', description: 'the number after "exit=" on the last line printed; -1 when there is no such line' },
+    exitStatus: { type: 'integer', description: 'the exit status of harness/item revert' },
     detail: { type: 'string' },
   },
   required: ['exitStatus'],
 }
-const revertPrompt = unit => `cd ${args.shardDir} and run: harness/item revert ${unit}; echo "exit=$?". Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line, and put everything else it printed in detail. Do not use any other git command, do not edit anything, and do not retry.`
 // {reverted: true}, or {reverted: false, revertProblem} when the revert is not known to have
 // succeeded: the unit's commits may then still be in the shard, where a later run of the same id
 // would take them for its own. revertProblem says what clears that. For a revert that harness/item
@@ -206,13 +162,13 @@ function revertOutcome(unit, answer) {
   }
   return { reverted: true }
 }
-// What `harness/item commits <unit>` printed, relayed by a helper together with the command's own
-// exit status, so that a failure of harness/item is never read as a unit without commits.
+// What harness/step commits prints: the exit status of `harness/item commits <unit>` and the names it
+// printed, so that a failure of harness/item is never read as a unit without commits.
 const COMMITS = {
   type: 'object',
   properties: {
-    exitStatus: { type: 'integer', description: 'the number after "exit=" on the last line printed; -1 when there is no such line' },
-    commits: { type: 'array', items: { type: 'string' }, description: 'the non-empty lines harness/item printed on standard output, exactly as printed, in order' },
+    exitStatus: { type: 'integer', description: 'the exit status of harness/item commits, -1 when harness/step could not read what it printed' },
+    commits: { type: 'array', items: { type: 'string' }, description: 'the commit names harness/item printed, in order' },
     detail: { type: 'string' },
   },
   required: ['exitStatus', 'commits'],
@@ -221,11 +177,7 @@ const COMMITS = {
 // The unmerged commits of the shard that carry the unit's trailer: {commits, detail}, or {problem}
 // with the reason of a lost unit when the list could not be had. when names the moment for the label.
 async function commitsOf(unit, when, phase, critical) {
-  const command = `harness/item commits ${unit}; echo "exit=$?"`
-  const listed = await agent(
-    `${read('PROMPT.md §4.5')}
-cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. Set commits to the non-empty lines printed before that line on standard output, each exactly as printed and in order; an empty list when there are none. Put anything it printed on standard error in detail. Do not edit anything, do not commit, and do not retry.`,
-    { label: `commits ${when} ${unit}`, phase, schema: COMMITS, ...helperFor(critical) })
+  const listed = await step(`commits ${unit}`, { label: `commits ${when} ${unit}`, phase, schema: COMMITS }, critical)
   if (!listed) return { problem: { reason: `the helper that runs harness/item commits ${unit} (${when}) gave no answer` } }
   const detail = typeof listed.detail === 'string' && listed.detail ? { detail: listed.detail } : {}
   if (listed.exitStatus !== 0) {
@@ -239,48 +191,24 @@ cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exi
 }
 
 
-// The merge queue is the judge: it replays only this unit's commits onto main, runs make check
-// (and the conformance gate for an area), and fast-forwards main only if everything passes.
-async function mergeUnit(unit, critical, reviewerCount, area) {
-  const prompt = `${read('PROMPT.md §4.5')}
-${mergePrompt(unit, mergeCommand(unit, reviewerCount, area))}`
-  // A merge helper that gave no answer may have left harness/merge-request going, so a second one is
-  // asked once: its step 1 waits for that run, reads it if it merged, and starts the command otherwise.
-  const merge = (await agent(prompt, { label: `merge ${unit}`, phase: 'Judge', schema: MERGE, ...helperFor(critical) }))
-    || (await agent(prompt, { label: `merge-again ${unit}`, phase: 'Judge', schema: MERGE, ...helperFor(critical) }))
-  return merge
-}
-
 // A unit that did not reach main must not leak into other units of the shard. Returns what
 // revertOutcome says of the revert, for the result of the unit.
 async function revertUnit(unit, critical) {
-  const answer = await agent(
-    `${read('PROMPT.md §2.4')}
-${revertPrompt(unit)}`,
-    { label: `revert ${unit}`, phase: 'Judge', schema: REVERT, ...helperFor(critical) })
+  const answer = await step(`revert ${unit}`, { label: `revert ${unit}`, phase: 'Judge', schema: REVERT }, critical)
   return revertOutcome(unit, answer)
 }
 
-// Statuses: merged | sendback (judged and failed: reverted, next round gets 2 reviewers) | lost (an
-// agent died, hit a limit, or relayed nothing usable: the item goes back on the queue without
-// counting as a failure) | refused (harness/merge-request refused the unit without judging it: the
-// commits stay in the shard, and the supervisor clears the cause and bounds the retries by
-// harness/CYCLE.md step 7, because running this workflow again cannot) | waiting-for-oracle.
-// A unit is reverted only when a judge failed it, and its result says whether the revert succeeded.
+// Statuses: queued (the unit passed review and is a request of harness/merge-daemon, whose result is
+// merged, sendback, refused, or lost) | lost (an agent died, hit a limit, or relayed nothing usable:
+// the item goes back on the queue without counting as a failure), and the statuses of the stages
+// before the merge. A unit is reverted only when a judge failed it, and the result says whether the
+// revert succeeded: before the merge here, after it by the daemon.
 async function finish(unit, base, critical, reviewerCount, area) {
-  const merge = await mergeUnit(unit, critical, reviewerCount, area)
-  const outcome = outcomeOf(merge)
-  if (outcome === 'merged') return { ...base, status: 'merged' }
-  if (outcome === 'sendback') {
-    const undone = await revertUnit(unit, critical)
-    return { ...base, status: 'sendback', reason: merge.reason, detail: merge.detail, ...undone }
-  }
-  if (outcome === 'refused') return { ...base, status: 'refused', stage: 'merge', ...unmerged(merge) }
-  return { ...base, status: 'lost', stage: 'merge', ...unmerged(merge) }
+  return queuedOutcome(await queueUnit(unit, critical, reviewerCount, area), base)
 }
 
-// What a helper relays of the plain tools/conform run that runs the regression cases: the command's
-// own exit status, the cases it printed as failing, and the count it printed of them.
+// What harness/step regressions prints of the plain tools/conform run that runs the regression cases:
+// the command's own exit status, the cases it printed as failing, and the count it printed of them.
 const REGRESSED = {
   type: 'object',
   properties: {
@@ -290,10 +218,12 @@ const REGRESSED = {
     passed: { type: 'integer' },
     total: { type: 'integer' },
     detail: { type: 'string' },
+    pending: { type: 'boolean' },
+    run: { type: 'string' },
   },
   required: ['exitStatus', 'failing', 'printedCount', 'passed', 'total'],
 }
-const regressionsCommand = area => `tools/conform --no-write --filter ${area}; echo "exit=$?"`
+const regressionsCommand = area => `tools/conform --no-write --filter ${area}`
 // The judge of the regression cases (PROMPT.md §4.1, §7.7): the gate of an area does not run them
 // (fuzz/minimize/README.md, "Regression case"), so a merged group says nothing of its cases. A plain
 // tools/conform over one area runs every case of the module after the probes. Returns {failing},
@@ -301,10 +231,7 @@ const regressionsCommand = area => `tools/conform --no-write --filter ${area}; e
 // are not what is asked here, so the exit status 1 with every case passing is a pass.
 async function regressionsOf(area, cases) {
   const command = regressionsCommand(area)
-  const answer = await agent(
-    `${read('PROMPT.md §7.3 and §7.7')}
-${longRun(`regressions-${unit}`, command)}cd ${args.shardDir} and run: ${command}. Set exitStatus to the number after "exit=" on the last line it printed, or to -1 when there is no such line. Set failing to the case ids of the lines of standard output that start, at the first column, with "FAIL regression ": the id is the rest of such a line, exactly as printed and in order; an empty list when there is no such line. When a line of standard output starts with "conform: regression cases: ", it goes on "<passed>/<total> PASS": set printedCount to true and passed and total to those two numbers of the last such line. Otherwise set printedCount to false and passed and total to 0. Put the last line that starts with "conform:" in detail. Do not edit anything, do not commit, and do not retry.`,
-    { label: `regressions ${unit}`, phase: 'Judge', schema: REGRESSED, ...helperFor(critical) })
+  const answer = await step(`regressions ${area}`, { label: `regressions ${unit}`, phase: 'Judge', schema: REGRESSED }, critical)
   if (!answer) return { problem: { reason: `the helper that runs ${command} gave no answer, so whether the regression cases pass is not known` } }
   const detail = said(answer)
   if (answer.exitStatus !== 0 && answer.exitStatus !== 1) {
@@ -326,12 +253,7 @@ const said = answer => (typeof answer.detail === 'string' && answer.detail ? { d
 const strings = list => Array.isArray(list) && list.every(entry => typeof entry === 'string')
 
 phase('Fuzz')
-const run = await agent(
-  `${read('PROMPT.md §7.3 and §7.7')}Work only inside the shard worktree ${args.shardDir}. fuzz/minimize/README.md ("Commands") states the command of this prompt, its summary, and its exit statuses.
-Run the differential fuzzer of the module ${args.module} for the seeds ${args.seedStart} to ${args.seedEnd}: fuzz/${args.module}/run --seeds ${args.seedStart} ${args.seedEnd}. It generates the cases in batches of 1000, runs each batch on Linux and through harness/oracle-request in the simulator, and compares by the rules of §7.3.
-${detached(RUN_NAME, `fuzz/${args.module}/run --seeds ${args.seedStart} ${args.seedEnd}`)}
-When the run printed its summary, a JSON object with the member "cases", at the end of what call 3 shows, set printedSummary to true and report from it, changing and judging nothing: cases and diffs as printed, diffFiles as the strings of "diff_files", simulatorCrashes as the "id" of every entry of "simulator_crashes", and unstable as the "id" of every entry of "unstable". Otherwise set printedSummary to false, cases and diffs to 0, the three lists to empty lists, and put the last lines it printed in detail. Do not run the minimizer, do not write, edit, or commit anything, and do not start the run a second time after it has exited.`,
-  { label: `fuzz ${unit}`, phase: 'Fuzz', schema: RUN, ...helperFor(critical) })
+const run = await step(`fuzz --module ${args.module} --item ${unit} --seeds ${args.seedStart} ${args.seedEnd}`, { label: `fuzz ${unit}`, phase: 'Fuzz', schema: RUN }, critical)
 if (!run) return { id: unit, module: args.module, reviewers: REVIEWERS, status: 'lost', stage: 'fuzz', reason: 'the helper that runs the fuzzer gave no answer; the run may still be going in the shard, and the next run of the item waits for it' }
 const head = { id: unit, module: args.module, reviewers: REVIEWERS }
 // Only the exit status of the run decides what it found (fuzz/minimize/README.md, "Commands").
@@ -362,18 +284,7 @@ if (!differs) {
 }
 
 phase('Minimize')
-const minimizeCommand = `fuzz/minimize/minimize --module ${args.module} --work ${WORK} ${run.diffFiles.join(' ')}`
-const minimized = await agent(
-  `${read('PROMPT.md §7.3 and §7.7')}Work only inside the shard worktree ${args.shardDir}. fuzz/minimize/README.md ("Commands", "Regression case") states the command of this prompt, what it prints, and its exit statuses.
-The fuzz run of the module ${args.module} over the seeds ${args.seedStart} to ${args.seedEnd} found ${run.diffs} differing cases. Minimize them: the minimizer runs them again, cuts those that still differ by delta debugging, and writes ${REGRESSIONS}/<case id>.json for each.
-${detached(MINIMIZE_NAME, minimizeCommand)}
-When the minimizer printed its result, a JSON object with the member "regressions", at the end of what call 3 shows, set printedResult to true, regressionCases to the strings of "regressions", and notDiffering to the strings of "not_differing", each exactly as printed. Otherwise set printedResult to false and both lists to empty lists, and put the last lines it printed in detail.
-Call 4, only when exitStatus is 0 and "regressions" is not empty: commit the files of "regressions" exactly as the minimizer wrote them, by explicit path, with \`cd ${args.shardDir} && git add -- <paths>\` and then \`git commit -F - -- <paths> <<'EOF'\`. Write the commit message in the form of harness/commit-template.txt: a subject "[${args.milestone}][${args.module}] <summary>" of at most 72 characters, a blank line, a description of what the run found wrapped at 72 columns, a blank line, and the trailer "Item: ${unit}". The commit-msg hook rejects anything else. Set committed to true when this made a commit, and to false when git had nothing to commit because the files are committed as they are, or when the call was not made.
-Call 5, only when exitStatus is 0:
-cd ${args.shardDir} && git status --porcelain --untracked-files=all -- ${REGRESSIONS}; echo "exit=$?"
-Set uncommitted to the number of lines it printed before its last line when that line is "exit=0", and to -1 otherwise or when the call was not made.
-Do not write or edit any file yourself, do not change what the minimizer wrote, and do not start the minimizer a second time after it has exited.`,
-  { label: `minimize ${unit}`, phase: 'Minimize', schema: MINIMIZED, ...helperFor(critical) })
+const minimized = await step(`minimize --module ${args.module} --work ${WORK} --item ${unit} --milestone ${args.milestone} ${run.diffFiles.join(' ')}`, { label: `minimize ${unit}`, phase: 'Minimize', schema: MINIMIZED }, critical)
 if (!minimized) return { ...base, status: 'lost', stage: 'minimize', reason: 'the helper that runs the minimizer gave no answer; the minimizer may still be going in the shard, and the next run of the item waits for it' }
 if (minimized.exitStatus === 6) return { ...base, status: 'waiting-for-oracle', stage: 'minimize', ...said(minimized) }
 if (minimized.exitStatus !== 0) {
