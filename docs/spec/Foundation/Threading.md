@@ -1658,8 +1658,9 @@ take the nearest other state, under its own name, and those rewritten probes bou
 
 ## Probes
 
-429 probes: 350 public and 79 holdout (18.4%), under `conformance/probes/Foundation/Threading/`
-and `conformance/holdout/Foundation/Threading/`.
+484 probes: 393 public and 91 holdout (18.8%), under `conformance/probes/Foundation/Threading/`
+and `conformance/holdout/Foundation/Threading/`. The bullets up to the last but one describe the
+429 probes of the baseline unit (cycle 55); the last bullet describes the 55 added in cycle 61.
 
 - Compile probes (PROMPT.md §7.5 item 2): one per entry of the area, 174 in all, each named in
   `api-docs` under `compileProbe`. A method or initializer is bound to a constant of its
@@ -1719,9 +1720,31 @@ and `conformance/holdout/Foundation/Threading/`.
   records (R60); their names are kept out of this memo (R56). The draw of cycle 55 moved 40
   probes of the earlier holdout to `conformance/probes/Foundation/Threading/` with their source
   unchanged and moved none the other way.
-- This section describes the probes of the baseline unit (cycle 55). Whether a probe builds on
-  Linux was not checked and did not shape any probe; the oracle's build decides the names and
-  types, and the simulator the values.
+- Whether a probe builds on Linux was not checked and did not shape any probe; the oracle's
+  build decides the names and types, and the simulator the values.
+- Cycle 61: 43 public and 12 holdout probes for the items marked "(cycle 61)" and the new entry.
+  `compile_Thread_detachNewThreadSelector` binds the class method to a constant of its function
+  type, and one holdout compile probe reaches the same declaration through a closure that calls
+  it. Every item of cycle 61 has a public probe named after it with the inputs the item gives
+  (R59): T25, T26 and T27 one each, named after the value; T28 to T37 and T39 one each; T38 one
+  for 0.0 and one for 1.0, and T40 one for -0.5, built as the probes of T14 with their shared
+  limit of 0.6 seconds; N2, N3, N4, E5 and E6 one each; B8 to B11 one each; Q25 to Q31 one
+  each; A1, A3, A4, A5 and A6 one each; A2 one for the operations and queues and one for the
+  thread; A7 one for a thread of Dispatch and one for `Thread.main` (main). The probes of the
+  items that may end the process (T25 to T27, B8 to B11) and of T40 record each value before
+  the call in question, the B probes after every step, and none of them is in the holdout.
+  A4 publishes each result and value as soon as the thread reaches it under one limit of 0.6
+  seconds, so that a call that does not return shows as a shorter list. The texts of A1 to A3
+  are recorded with every `0x` and the hexadecimal digits after it replaced by `0x<addr>`,
+  done character by character in the probe; A2's thread texts then have every run of ASCII
+  digits replaced by `<n>`, as the item says, the `0` of `0x<addr>` included.
+- The holdout of cycle 61: 11 behavior probes of 53 (20.8%) and 1 compile probe of 2: T 5 of
+  22, N 1 of 4, E 2 of 4, Q 2 of 9, A 1 of 10, B none of 4. Each observes the behavior of the
+  public probe of its item with other inputs (another argument object, a detached thread for
+  one started with `start()`, another interval, one level deeper, another priority, the other
+  order of posting, other raw values, three barriers for two, a second call, two keys for one)
+  and records only keys that public probe records (R60). Over the area the holdout is 91 of
+  484: 36 compile probes of 211 and 55 behavior probes of 273.
 
 ## For the implementer
 
