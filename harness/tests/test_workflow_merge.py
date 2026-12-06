@@ -86,7 +86,8 @@ request waits.
 
 FuzzLoopTest covers fuzz-loop after its trial of cycle 40: each group of differing cases goes to
 burndown with the <Module>/<Area> whose gate judges its fix, the unit of the run (the regression
-cases) is submitted once every group has merged, and the helpers of the fuzz run and the minimizer
+cases) is queued once every group is queued, after their requests, and the merge daemon judges it
+only once each of them has merged, and the helpers of the fuzz run and the minimizer
 are given the commands that exist, run through the real harness/long-run.
 
 HelperModelTest and UsageLogVerifyTest cover PROMPT_AMENDMENTS.md item 29 (b): the helper of critical
@@ -169,13 +170,17 @@ const parallel = thunks => Promise.all(thunks.map(thunk => thunk()))
 const pipeline = (items, each) => Promise.all(items.map(each))
 const phase = () => {}
 // A nested workflow answers what the test gives under 'workflow <name>': a status, which every group
-// of its arguments then has, or the value itself. Without such an answer none is expected.
+// of its arguments then has (with the request id 00000<n>-<id> of the n-th group when the status is
+// queued, as burndown returns it), or the value itself. Without such an answer none is expected.
 const workflows = []
 async function workflow(name, nested) {
   const given = answers.find(([prefix]) => prefix === 'workflow ' + name)
   if (!given) throw new Error('no nested workflow is expected')
   workflows.push({ name, args: nested, after: calls.length })
-  if (typeof given[1] === 'string') return nested.groups.map(group => ({ id: group.id, module: group.module, status: given[1] }))
+  if (typeof given[1] === 'string') {
+    return nested.groups.map((group, i) => ({ id: group.id, module: group.module, status: given[1],
+      ...(given[1] === 'queued' ? { requestId: `${String(i + 1).padStart(6, '0')}-${group.id.replace(/\//g, '_')}` } : {}) }))
+  }
   return given[1]
 }
 
@@ -209,7 +214,8 @@ CASES = {
         {"milestone": "M1", "shardDir": SHARD, "id": "M1/unit", "findingsLog": "/log.jsonl"},
         [["amend ", {"rules": [{"rule": "R", "kind": "k", "occurrences": 5}], "regenerate": ["M1/x"],
                      "promotedToClaudeMd": [], "committed": True}]], False),
-    # One case differs, its group's fix merges, and the unit of the run, the regression case, is submitted.
+    # One case differs, its group's fix passes review and is queued, and the unit of the run, the
+    # regression case, is queued after it.
     "fuzz-loop": (
         {"milestone": "M1", "shardDir": SHARD, "id": "M1/unit", "module": "UIKit", "seedStart": 0, "seedEnd": 999, "critical": False, "reviewers": 1},
         [["fuzz ", {"exitStatus": 1, "printedSummary": True, "cases": 1000, "diffs": 1, "diffFiles": [".build/fuzz/UIKit/seeds-0-999/diffs/s17.json"],
@@ -217,7 +223,7 @@ CASES = {
          ["minimize ", {"exitStatus": 0, "printedResult": True, "regressionCases": ["conformance/regressions/UIKit/s17.json"], "notDiffering": [],
                         "committed": True, "uncommitted": 0}],
          ["group ", {"groups": [{"slug": "order", "area": "UIKit/Area", "hint": "h", "cases": ["conformance/regressions/UIKit/s17.json"]}]}],
-         ["workflow burndown", "merged"],
+         ["workflow burndown", "queued"],
          ["regressions ", {"exitStatus": 0, "failing": [], "printedCount": True, "passed": 1, "total": 1}]], False),
 }
 
@@ -261,7 +267,7 @@ QUEUE_COMMANDS = {
     "burndown": "queue-merge --item M1/unit --reviewers 1 --area UIKit/Area",
     "compile-fix": "queue-merge --item M1/unit --reviewers 2",
     "rule-amend": "queue-merge --item M1/unit --reviewers 1",
-    "fuzz-loop": "queue-merge --item M1/unit --reviewers 1",
+    "fuzz-loop": "queue-merge --item M1/unit --reviewers 1 --after 000001-M1_unit-order",
 }
 REVERT_COMMAND = "revert M1/unit"
 DAEMON_HINT = "harness/merge-daemon --status shows whether a request of the unit is queued all the same"
@@ -457,6 +463,14 @@ class WorkflowMergeTest(WorkflowCase):
             daemon = f.read()
         self.assertIn("status    merged, sendback, refused, or lost", daemon)
         self.assertEqual(set(re.findall(r'return "([a-z]+)"', daemon)), DAEMON_STATUSES)
+        # The status of a request queued after others whose results did not all merge (fuzz-loop's
+        # regression cases) is read as fuzz-loop's status of that name.
+        self.assertIn('status="groups-unmerged"', daemon)
+        flat = " ".join(step.split())
+        for phrase in ("is judged only when the result of each of those requests is `merged`; otherwise its result has the status `groups-unmerged`",
+                       "is read as the `fuzz-loop` status of that name below",
+                       "`groups-unmerged` (from the workflow, or from the daemon when the request of a group did not merge): record nothing"):
+            self.assertIn(phrase, flat)
 
     def test_the_procedure_the_usage_text_cites_defines_refused(self):
         with open(os.path.join(ROOT, "harness", "CYCLE.md")) as f:
@@ -3806,6 +3820,8 @@ FUZZ_GROUPS = [{"slug": "flatmap-order", "area": "Combine/Flattening", "hint": "
                {"slug": "buffer", "area": "Combine/Buffering", "hint": "HINT-TWO.", "cases": CASE_FILES[2:]}]
 # What the helper relays of the plain tools/conform run when every regression case of the module passes.
 CASES_PASS = {"exitStatus": 0, "failing": [], "printedCount": True, "passed": 3, "total": 3}
+# The request ids the mock of burndown gives its two groups when they are queued.
+FUZZ_GROUP_REQUESTS = ["000001-Combine_fuzz-1-flatmap-order", "000002-Combine_fuzz-1-buffer"]
 FUZZ_FOUND = [["fuzz ", FUZZ_DIFFS], ["minimize ", MINIMIZED], ["group ", {"groups": FUZZ_GROUPS}], ["regressions ", CASES_PASS]]
 CALL_HEADS = ("Call 1, start it:", "Call 2, wait for its exit:", "Call 3, read what it printed:")
 
@@ -3850,7 +3866,7 @@ class FuzzLoopTest(NodeTest):
     # The area of a group (the trial's refusal)
 
     def test_each_group_goes_to_the_fix_loop_with_its_own_area_and_never_with_the_module(self):
-        result, calls, nested = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", QUEUED]])
+        result, calls, nested = self.fuzz(FUZZ_FOUND + [["workflow burndown", "queued"], ["merge ", QUEUED]])
         self.assertEqual(len(nested), 1)
         self.assertEqual(nested[0]["name"], "burndown")
         args = nested[0]["args"]
@@ -3871,7 +3887,7 @@ class FuzzLoopTest(NodeTest):
 
     def test_the_area_a_group_is_given_is_the_one_burndown_hands_the_merge_queue(self):
         # The group as fuzz-loop passes it, run through the real burndown: the gate is asked for the area.
-        _, _, nested = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", QUEUED]])
+        _, _, nested = self.fuzz(FUZZ_FOUND + [["workflow burndown", "queued"], ["merge ", QUEUED]])
         _, calls = self.workflow("burndown", nested[0]["args"], [["merge ", QUEUED], ["revert ", REVERTED]] + HAS_DIFF)
         merges = [c["prompt"] for c in calls if c["label"].startswith("merge ")]
         self.assertEqual(len(merges), 2)
@@ -3881,7 +3897,7 @@ class FuzzLoopTest(NodeTest):
         self.assertTrue(step_command(merges[1]).endswith(" --area Combine/Buffering"))
 
     def test_the_grouping_stage_is_asked_for_the_area_of_each_group(self):
-        _, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", QUEUED]])
+        _, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "queued"], ["merge ", QUEUED]])
         group = self.one(calls, "group ")
         self.assertEqual((group["agentType"], group["model"], group["phase"]), ("nashi-spec-author", "claude-fable-5-2", "Group"))
         item = group["schema"]["properties"]["groups"]["items"]
@@ -3932,48 +3948,79 @@ class FuzzLoopTest(NodeTest):
 
     # The unit of the run
 
-    def test_the_regression_cases_are_submitted_after_the_fixes_and_without_an_area(self):
-        result, calls, nested = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", QUEUED]])
+    def test_the_regression_cases_are_queued_after_the_requests_of_the_fixes_and_without_an_area(self):
+        # burndown returns queued for a group that passed review (PROMPT_AMENDMENTS item 37 (a), (d)).
+        result, calls, nested = self.fuzz(FUZZ_FOUND + [["workflow burndown", "queued"], ["merge ", QUEUED]])
         labels = self.labels(calls)
         self.assertEqual(labels, [label + " " + FUZZ_UNIT for label in ("fuzz", "minimize", "group", "regressions", "merge")])
         self.assertEqual(nested[0]["after"], 3, "the fix loop runs after the grouping and before the judge and the merge of the unit")
         merge = calls[-1]
-        self.assertEqual(step_command(merge["prompt"]), "queue-merge --item Combine/fuzz-1 --reviewers 1")
+        self.assertEqual(step_command(merge["prompt"]), "queue-merge --item Combine/fuzz-1 --reviewers 1 --after " + ",".join(FUZZ_GROUP_REQUESTS))
         self.assertNotIn("--area", merge["prompt"])
         self.assertEqual((merge["agentType"], merge["phase"]), ("nashi-helper", "Judge"))
+        self.assertEqual((result["status"], result["requestId"]), ("queued", REQUEST_ID))
+        self.assertEqual(result["groups"], [{"id": "Combine/fuzz-1-flatmap-order", "module": "Combine", "status": "queued", "requestId": FUZZ_GROUP_REQUESTS[0]},
+                                            {"id": "Combine/fuzz-1-buffer", "module": "Combine", "status": "queued", "requestId": FUZZ_GROUP_REQUESTS[1]}])
+
+    def test_groups_that_merged_are_not_named_in_after_and_queued_ones_are(self):
+        fixes = [{"id": "Combine/fuzz-1-flatmap-order", "status": "merged"},
+                 {"id": "Combine/fuzz-1-buffer", "status": "queued", "requestId": FUZZ_GROUP_REQUESTS[1]}]
+        result, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", fixes], ["merge ", QUEUED]])
         self.assertEqual(result["status"], "queued")
-        self.assertEqual(result["groups"], [{"id": "Combine/fuzz-1-flatmap-order", "module": "Combine", "status": "merged"},
-                                            {"id": "Combine/fuzz-1-buffer", "module": "Combine", "status": "merged"}])
+        self.assertEqual(step_command(calls[-1]["prompt"]), "queue-merge --item Combine/fuzz-1 --reviewers 1 --after " + FUZZ_GROUP_REQUESTS[1])
+        result, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", QUEUED]])
+        self.assertEqual(result["status"], "queued")
+        self.assertEqual(step_command(calls[-1]["prompt"]), "queue-merge --item Combine/fuzz-1 --reviewers 1")
         self.assertEqual((result["id"], result["module"], result["reviewers"]), (FUZZ_UNIT, "Combine", 1))
         self.assertEqual((result["cases"], result["diffs"], result["simulatorCrashes"], result["unstable"]), (10000, 3, ["s54", "s134"], ["s9"]))
         self.assertEqual((result["regressionCases"], result["notDiffering"]), (CASE_FILES, []))
         self.assertEqual(result["runOutput"], SHARD + "/.harness/step/fuzz-Combine_fuzz-1/out")
 
-    def test_the_real_merge_request_takes_the_command_of_the_unit(self):
-        _, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", QUEUED]])
+    def test_the_real_merge_request_takes_the_command_of_the_unit_once_every_group_merged(self):
+        # The daemon has judged the requests of the two groups; the unit is queued after them, so its
+        # number is higher, and is judged only when both merged (harness/CYCLE.md step 7).
+        _, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "queued"], ["merge ", QUEUED]])
         command = step_command(calls[-1]["prompt"])
         self.git = lambda repo, *args: WorkflowExitStatusTest.git(self, repo, *args)
-        root, shard = WorkflowExitStatusTest.repository(self, "fuzz-unit")
-        printed = WorkflowExitStatusTest.run_step(self, command, shard)
-        self.assertIs(printed["queued"], True, printed)
-        decided = WorkflowExitStatusTest.daemon_result(self, root, printed["requestId"])
-        self.assertEqual((decided["status"], decided["item"], decided["mergeResult"]["item"], decided["mergeResult"]["area"]), ("refused", FUZZ_UNIT, FUZZ_UNIT, None))
-        self.assertEqual(decided["reason"], NO_COMMITS["reason"].replace("M1/unit", FUZZ_UNIT))
+        for second, expected in (("merged", "refused"), ("sendback", "groups-unmerged"), (None, "groups-unmerged")):
+            with self.subTest(second=second):
+                root, shard = WorkflowExitStatusTest.repository(self, "fuzz-unit-%s" % second)
+                state = os.path.join(root, "harness", "state")
+                os.makedirs(os.path.join(state, "merge-results"))
+                os.makedirs(os.path.join(state, "merge-queue"))
+                with open(os.path.join(state, "merge-queue", "next"), "w") as f:
+                    f.write("3\n")
+                for request_id, status in zip(FUZZ_GROUP_REQUESTS, ("merged", second)):
+                    if status:
+                        with open(os.path.join(state, "merge-results", request_id + ".json"), "w") as f:
+                            json.dump({"requestId": request_id, "status": status}, f)
+                printed = WorkflowExitStatusTest.run_step(self, command, shard)
+                self.assertEqual(printed, {"queued": True, "requestId": "000003-Combine_fuzz-1"})
+                decided = WorkflowExitStatusTest.daemon_result(self, root, printed["requestId"])
+                self.assertEqual((decided["status"], decided["item"]), (expected, FUZZ_UNIT))
+                if expected == "refused":
+                    self.assertEqual((decided["mergeResult"]["item"], decided["mergeResult"]["area"]), (FUZZ_UNIT, None))
+                    self.assertEqual(decided["reason"], NO_COMMITS["reason"].replace("M1/unit", FUZZ_UNIT))
+                    self.assertNotIn("unmerged", decided)
+                else:
+                    self.assertEqual((decided["unmerged"], decided["mergeResult"]), ([FUZZ_GROUP_REQUESTS[1]], None))
+                    self.assertIn("harness/merge-request was not run", decided["reason"])
 
     def test_the_outcome_of_the_merge_of_the_unit_is_the_status_and_keeps_the_groups(self):
         for merge, status in ((QUEUED, "queued"), (NOT_QUEUED, "lost"), (None, "lost")):
             with self.subTest(status=status):
-                result, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", merge], ["merge-again ", None], ["revert ", REVERTED]])
+                result, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "queued"], ["merge ", merge], ["merge-again ", None], ["revert ", REVERTED]])
                 self.assertEqual(result["status"], status)
-                self.assertEqual([g["status"] for g in result["groups"]], ["merged", "merged"])
+                self.assertEqual([g["status"] for g in result["groups"]], ["queued", "queued"])
                 self.assertEqual(result["regressionCases"], CASE_FILES)
                 self.assertEqual([c for c in calls if c["label"].startswith("revert ")], [])
 
     def test_the_unit_is_not_submitted_while_a_group_has_not_merged(self):
-        for status in ("sendback", "lost", "refused", "waiting-for-oracle", "Merged", ""):
+        queued = {"status": "queued", "requestId": FUZZ_GROUP_REQUESTS[0]}
+        for status in ("sendback", "lost", "refused", "waiting-for-oracle", "Merged", "Queued", ""):
             with self.subTest(status=status):
-                fixes = [{"id": "Combine/fuzz-1-flatmap-order", "status": "merged"}, {"id": "Combine/fuzz-1-buffer", "status": status, "reason": "r"}]
-                for order in (fixes, [dict(fixes[0], status=status), dict(fixes[1], status="merged")]):
+                fixes = [dict({"id": "Combine/fuzz-1-flatmap-order"}, **queued), {"id": "Combine/fuzz-1-buffer", "status": status, "reason": "r"}]
+                for order in (fixes, [dict(fixes[0], status=status), dict(fixes[1], **queued)]):
                     result, calls, nested = self.fuzz(FUZZ_FOUND + [["workflow burndown", order]])
                     self.assertEqual(result["status"], "groups-unmerged")
                     self.assertEqual(result["groups"], order)
@@ -3981,6 +4028,15 @@ class FuzzLoopTest(NodeTest):
                     self.assertEqual(self.labels(calls), [label + " " + FUZZ_UNIT for label in ("fuzz", "minimize", "group")], "the unit was submitted or its cases run")
                     self.assertEqual(result["regressionCases"], CASE_FILES)
                     self.assertNotIn("reverted", result)
+
+    def test_a_queued_group_without_a_request_id_keeps_the_unit_from_the_queue(self):
+        for request in (None, "", "1-x", 7, "000001-Combine fuzz"):
+            with self.subTest(request=request):
+                fixes = [{"id": "Combine/fuzz-1-flatmap-order", "status": "queued", "requestId": FUZZ_GROUP_REQUESTS[0]},
+                         {"id": "Combine/fuzz-1-buffer", "status": "queued", "requestId": request}]
+                result, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", fixes], ["merge ", QUEUED]])
+                self.assertEqual(result["status"], "groups-unmerged")
+                self.assertEqual([l for l in self.labels(calls) if l.startswith(("merge", "regressions"))], [])
 
     def test_a_fix_loop_that_does_not_answer_for_every_group_loses_the_run_before_the_merge(self):
         one = {"id": "Combine/fuzz-1-flatmap-order", "status": "merged"}
@@ -3995,14 +4051,14 @@ class FuzzLoopTest(NodeTest):
     # The judge of the regression cases (PROMPT.md §4.1: no gate runs them)
 
     def test_the_regression_cases_are_run_by_tools_conform_after_the_fixes_and_before_the_merge(self):
-        _, calls, nested = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", QUEUED]])
+        _, calls, nested = self.fuzz(FUZZ_FOUND + [["workflow burndown", "queued"], ["merge ", QUEUED]])
         judge = self.one(calls, "regressions ")
         self.assertEqual((judge["label"], judge["phase"], judge["agentType"]), ("regressions " + FUZZ_UNIT, "Judge", "nashi-helper"))
         self.assertEqual(nested[0]["after"], self.labels(calls).index(judge["label"]), "the cases are run once the fix loop has returned")
         self.assertEqual(step_command(judge["prompt"]), "regressions Combine/Flattening")
         self.assertEqual(load_step().long_spec("regressions", ["Combine/Flattening"])[2], ["tools/conform", "--no-write", "--filter", "Combine/Flattening"])
         self.assertEqual(sorted(judge["schema"]["required"]), ["exitStatus", "failing", "passed", "printedCount", "total"])
-        _, critical, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", QUEUED]], dict(FUZZ_ARGS, critical=True))
+        _, critical, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "queued"], ["merge ", QUEUED]], dict(FUZZ_ARGS, critical=True))
         self.assertEqual(self.one(critical, "regressions ")["agentType"], "nashi-helper-critical")
 
     def test_the_lines_the_judge_of_the_cases_is_read_by_are_the_ones_tools_conform_prints(self):
@@ -4026,26 +4082,26 @@ class FuzzLoopTest(NodeTest):
                      "is printed as `FAIL regression <Module>/<case id>` and makes the exit status 1"):
             self.assertIn(line, readme)
 
-    def test_a_case_that_still_differs_after_every_group_merged_keeps_the_unit_from_the_merge(self):
+    def test_a_case_that_still_differs_after_every_group_passed_review_keeps_the_unit_from_the_merge(self):
         # The fix of a group passed the gate of its area and did not change what s17 records.
         differs = {"exitStatus": 1, "failing": ["Combine/s17"], "printedCount": True, "passed": 2, "total": 3}
-        result, calls, nested = self.fuzz(FUZZ_FOUND[:3] + [["workflow burndown", "merged"], ["regressions ", differs], ["merge ", QUEUED]])
+        result, calls, nested = self.fuzz(FUZZ_FOUND[:3] + [["workflow burndown", "queued"], ["regressions ", differs], ["merge ", QUEUED]])
         self.assertEqual((result["status"], result["failing"]), ("cases-differ", ["Combine/s17"]))
         self.assertEqual(self.labels(calls), [label + " " + FUZZ_UNIT for label in ("fuzz", "minimize", "group", "regressions")], "the unit was submitted")
-        self.assertEqual([g["status"] for g in result["groups"]], ["merged", "merged"])
+        self.assertEqual([g["status"] for g in result["groups"]], ["queued", "queued"])
         self.assertEqual(result["regressionCases"], CASE_FILES)
         self.assertIn("FAIL regression for Combine/s17 in the shard", result["reason"])
         self.assertNotIn("reverted", result)
         # A case of another run of the module that fails is run too, and holds the unit back as well.
         other = {"exitStatus": 1, "failing": ["Combine/s9", "Combine/s17"], "printedCount": True, "passed": 3, "total": 5}
-        result, calls, _ = self.fuzz(FUZZ_FOUND[:3] + [["workflow burndown", "merged"], ["regressions ", other], ["merge ", QUEUED]])
+        result, calls, _ = self.fuzz(FUZZ_FOUND[:3] + [["workflow burndown", "queued"], ["regressions ", other], ["merge ", QUEUED]])
         self.assertEqual((result["status"], result["failing"]), ("cases-differ", ["Combine/s9", "Combine/s17"]))
         self.assertEqual([l for l in self.labels(calls) if l.startswith("merge")], [])
 
     def test_probes_of_the_area_that_fail_do_not_stand_for_the_cases(self):
         # Exit status 1 with every case passing: a probe of the area fails in the shard, which the gate judged.
         passing = dict(CASES_PASS, exitStatus=1, passed=4, total=4)
-        result, calls, _ = self.fuzz(FUZZ_FOUND[:3] + [["workflow burndown", "merged"], ["regressions ", passing], ["merge ", QUEUED]])
+        result, calls, _ = self.fuzz(FUZZ_FOUND[:3] + [["workflow burndown", "queued"], ["regressions ", passing], ["merge ", QUEUED]])
         self.assertEqual(result["status"], "queued")
         self.assertEqual(self.labels(calls)[-2:], ["regressions " + FUZZ_UNIT, "merge " + FUZZ_UNIT])
 
@@ -4072,10 +4128,10 @@ class FuzzLoopTest(NodeTest):
                 (dict(CASES_PASS, exitStatus=1, failing="Combine/s17", passed=2), "contradicts itself"),
                 (dict(CASES_PASS, passed="3"), "contradicts itself")):
             with self.subTest(answer=answer):
-                result, calls, _ = self.fuzz(FUZZ_FOUND[:3] + [["workflow burndown", "merged"], ["regressions ", answer], ["merge ", QUEUED]])
+                result, calls, _ = self.fuzz(FUZZ_FOUND[:3] + [["workflow burndown", "queued"], ["regressions ", answer], ["merge ", QUEUED]])
                 self.assertEqual((result["status"], result["stage"]), ("lost", "regressions"), result)
                 self.assertIn(phrase, result["reason"])
-                self.assertEqual([g["status"] for g in result["groups"]], ["merged", "merged"])
+                self.assertEqual([g["status"] for g in result["groups"]], ["queued", "queued"])
                 self.assertEqual(self.labels(calls)[-1], "regressions " + FUZZ_UNIT, "the unit was submitted")
 
     # A run after an earlier one (RULEBOOK R53)
@@ -4173,7 +4229,7 @@ class FuzzLoopTest(NodeTest):
         shard = self.long_run_shard("calls", script)
         for stage, answers, directory, argv, run in (
                 ("fuzz ", [["fuzz ", FUZZ_CLEAN]], "fuzz/Combine", "fuzz/Combine/run --seeds 0 9999", "fuzz-Combine_fuzz-1"),
-                ("minimize ", FUZZ_FOUND + [["workflow burndown", "merged"]], "fuzz/minimize",
+                ("minimize ", FUZZ_FOUND + [["workflow burndown", "queued"]], "fuzz/minimize",
                  "fuzz/minimize/minimize --module Combine --work .build/fuzz/Combine/seeds-0-9999 " + " ".join(DIFF_FILES), "minimize-Combine_fuzz-1")):
             with self.subTest(stage=stage):
                 _, calls, _ = self.fuzz(answers, dict(FUZZ_ARGS, shardDir=shard))
@@ -4227,7 +4283,7 @@ class FuzzLoopTest(NodeTest):
     def test_the_hooks_let_a_helper_make_the_calls_and_the_commit(self):
         shard = os.path.join(ROOT, ".worktrees", "shard-9")
         for critical, role in ((False, "nashi-helper"), (True, "nashi-helper-critical")):
-            _, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", QUEUED]], dict(FUZZ_ARGS, shardDir=shard, critical=critical))
+            _, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "queued"], ["merge ", QUEUED]], dict(FUZZ_ARGS, shardDir=shard, critical=critical))
             for label in ("fuzz ", "minimize ", "regressions ", "merge "):
                 call = self.one(calls, label)
                 self.assertEqual(call["agentType"], role)
@@ -4278,7 +4334,7 @@ class FuzzLoopTest(NodeTest):
     # The minimizer
 
     def test_the_minimize_stage_names_the_command_that_exists_and_commits_under_the_runs_id(self):
-        _, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "merged"], ["merge ", QUEUED]])
+        _, calls, _ = self.fuzz(FUZZ_FOUND + [["workflow burndown", "queued"], ["merge ", QUEUED]])
         minimize = self.one(calls, "minimize ")
         self.assertEqual((minimize["label"], minimize["phase"], minimize["agentType"], minimize["model"]), ("minimize " + FUZZ_UNIT, "Minimize", "nashi-helper", SONNET))
         self.assertEqual(step_command(minimize["prompt"]), self.MINIMIZE_STEP)
@@ -4323,7 +4379,7 @@ class FuzzLoopTest(NodeTest):
                 result = self.assert_stops(FUZZ_FOUND[:1] + [["minimize ", dict(MINIMIZED, uncommitted=count)]], "lost", "minimize", ["fuzz", "minimize"])
                 self.assertIn("git status over conformance/regressions/Combine was relayed as %d" % count, result["reason"])
         # Files an earlier run committed and this one found unchanged are no obstacle.
-        result, _, nested = self.fuzz(FUZZ_FOUND[:1] + [["minimize ", dict(MINIMIZED, committed=False)]] + FUZZ_FOUND[2:] + [["workflow burndown", "merged"], ["merge ", QUEUED]])
+        result, _, nested = self.fuzz(FUZZ_FOUND[:1] + [["minimize ", dict(MINIMIZED, committed=False)]] + FUZZ_FOUND[2:] + [["workflow burndown", "queued"], ["merge ", QUEUED]])
         self.assertEqual((result["status"], len(nested)), ("queued", 1))
 
     def test_cases_that_no_longer_differ_are_not_grouped_and_one_that_does_is(self):
@@ -4331,7 +4387,7 @@ class FuzzLoopTest(NodeTest):
         result = self.assert_stops(FUZZ_FOUND[:1] + [["minimize ", gone]], "not-reproduced", None, ["fuzz", "minimize"])
         self.assertEqual((result["notDiffering"], result["diffs"]), (["s17", "s234", "s5000"], 3))
         some = dict(MINIMIZED, regressionCases=CASE_FILES[:2], notDiffering=["s5000"])
-        result, calls, nested = self.fuzz(FUZZ_FOUND[:1] + [["minimize ", some], ["group ", {"groups": FUZZ_GROUPS[:1]}], ["workflow burndown", "merged"],
+        result, calls, nested = self.fuzz(FUZZ_FOUND[:1] + [["minimize ", some], ["group ", {"groups": FUZZ_GROUPS[:1]}], ["workflow burndown", "queued"],
                                            ["regressions ", dict(CASES_PASS, passed=2, total=2)], ["merge ", QUEUED]])
         self.assertEqual((result["status"], result["regressionCases"], result["notDiffering"]), ("queued", CASE_FILES[:2], ["s5000"]))
         self.assertIn(json.dumps(CASE_FILES[:2], separators=(",", ":")), self.one(calls, "group ")["prompt"])
@@ -4355,10 +4411,13 @@ class FuzzLoopTest(NodeTest):
         with open(os.path.join(WORKFLOWS, "fuzz-loop.js")) as f:
             usage = [line for line in f.read().splitlines() if line.startswith("  whenToUse: ")][0]
         for phrase in ("args: {milestone, shardDir, id, module, seedStart, seedEnd, critical, reviewers}", "burndown units <id>-<slug>",
-                       "each judged by the gate of the <Module>/<Area> its cases belong to", "submitted only once every group has merged",
-                       "groups-unmerged (at least one group did not merge, so the unit was not submitted and its commits stay in the shard",
-                       "and tools/conform, run in the shard after those merges, has printed that every regression case of the module passes",
-                       "cases-differ (every group merged and the cases listed in failing still differ in the shard", "it counts as a failure of the item",
+                       "each judged by the gate of the <Module>/<Area> its cases belong to",
+                       "queued only once every group has passed review and is queued (or merged)",
+                       "groups-unmerged (at least one group did not pass review or was not queued, so the unit was not submitted and its commits stay in the shard",
+                       "and tools/conform, run in the shard that holds every fix, has printed that every regression case of the module passes",
+                       "which the merge daemon judges only after the request of every group has merged",
+                       "or groups-unmerged, named in unmerged, when the request of a group did not merge, so the daemon did not judge the unit",
+                       "cases-differ (every group passed review and the cases listed in failing still differ in the shard", "it counts as a failure of the item",
                        "cases-unmerged (no case differs in the shard, and the commits listed in commits", "running the workflow again does not clear it",
                        "harness/merge-request --item <id> --reviewers 1, as harness/CYCLE.md step 7 does for a refused unit",
                        "or tools/conform gave no verdict on the regression cases",

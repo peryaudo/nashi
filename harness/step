@@ -9,9 +9,9 @@ the workflow's helper call holds; a helper returns that line unchanged, and the 
 it. What a helper used to read out of a command's text (which status a result is, what is left
 uncommitted, which commits belong to a unit) is decided here, and a failure of the step itself is
 put into the same fields (exitStatus -1, or committed false, with what went wrong in detail or
-summary), never into an empty result. The exit status is 0 whenever the line was printed and 2 for a
-command line that cannot be used (the line then says why, in the fields of the step when its name
-is known).
+summary), never into an empty result. The exit status is 0 whenever the step ran, 2 for a command
+line that cannot be used, and 1 for a failure of the step itself; the line then says why, in the
+fields of the step when its name is known.
 
 Steps that read the shard:
   commits <unit>              {exitStatus, commits, detail?}: `harness/item commits <unit>`, its exit
@@ -38,10 +38,11 @@ trailer "Item: <unit>"; they print {committed, summary} and never name a path):
   commit-quarantine <area> --item <unit> --milestone <M>
       conformance/quarantine.txt, only while its uncommitted lines are all of the area and it is
       there (missing 0, other 0, own above 0); otherwise nothing. The summary gives the counts after.
-  queue-merge --item <unit> --reviewers <1|2> [--area <Module/Area> [--baseline]]
+  queue-merge --item <unit> --reviewers <1|2> [--area <filter> [--baseline]] [--after <id>,...]
       {queued, requestId, reason?}: puts the unit on the queue of harness/merge-daemon as a request
       file below harness/state/merge-queue/ of the root worktree and starts the daemon when none
-      runs. A unit of this shard that is already queued and not yet judged gets the id of that
+      runs. --area is the filter harness/merge-request takes; --after names earlier requests whose
+      results must all be merged before the daemon judges this one. A unit of this shard that is already queued and not yet judged gets the id of that
       request again, and nothing is queued twice (RULEBOOK R53).
 Steps that run a command which can take longer than one call of an agent (the command is started
 detached, below .harness/step/<run>/ of the shard, which git ignores, and waited for at most
@@ -80,8 +81,11 @@ is waited for, never started a second time; a run that ended is started again):
                   below conformance/regressions/<M> (-1 when not counted).
   wait <run>      waits for a run that one of these steps started and prints its result.
   app-build <app> {built, launched, unresolved, traps, otherErrors, problem?}: `nashi build
-                  apps/<app>/src --json` and the unresolved symbols among its error diagnostics;
-                  problem says why there is no tally (the nashi command is not there yet).
+                  apps/<app>/src --json` (exit status 3 for a failed build, PROMPT.md section 8.1)
+                  and the unresolved symbols among the messages of its "diagnostics". problem says
+                  why there is no tally: the nashi command is not there, its output cannot be read,
+                  or the app built, since the step does not launch it, so the traps it reaches are
+                  not collected and no tally without them is given.
 """
 import json
 import os
@@ -95,6 +99,9 @@ import time
 
 ITEM = re.compile(r"[A-Za-z0-9_./+-]+\Z")
 AREA = re.compile(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_+-]*\Z")
+# The filter harness/merge-request takes for --area, and a list of request ids of harness/merge-daemon.
+FILTER = re.compile(r"[A-Za-z0-9_./+-]+\Z")
+AFTER = re.compile(r"[0-9]{6}-[A-Za-z0-9_.+-]+(,[0-9]{6}-[A-Za-z0-9_.+-]+)*\Z")
 MODULE = re.compile(r"[A-Za-z][A-Za-z0-9_]*\Z")
 MILESTONE = re.compile(r"M[0-9]+\Z")
 RUN = re.compile(r"[A-Za-z0-9_.-]+\Z")
@@ -378,7 +385,7 @@ def step_commit_quarantine(top, argv):
 # ---- the merge queue ----
 
 def step_queue_merge(top, argv):
-    found, rest = options(argv, ("--item", "--reviewers", "--area"), ("--baseline",))
+    found, rest = options(argv, ("--item", "--reviewers", "--area", "--after"), ("--baseline",))
     if rest:
         raise Usage("queue-merge takes no positional argument")
     unit = need(found.get("item"), ITEM, "--item")
@@ -386,16 +393,18 @@ def step_queue_merge(top, argv):
         raise Usage("--reviewers is 1 or 2")
     area = found.get("area")
     if area is not None:
-        need(area, AREA, "--area")
+        need(area, FILTER, "--area")
     if found.get("baseline") and area is None:
         raise Usage("--baseline names the gate of an area; give --area with it")
+    after = need(found["after"], AFTER, "--after").split(",") if "after" in found else []
     root = root_of(top)
     if os.path.realpath(root) == os.path.realpath(top):
         return {"queued": False, "requestId": "", "reason": "queue-merge runs inside a shard worktree, not the root worktree"}
     daemon = os.path.join(root, "harness", "merge-daemon")
     if not os.access(daemon, os.X_OK):
         return {"queued": False, "requestId": "", "reason": "%s is not there: nothing would run the request, so none was queued" % daemon}
-    request = {"item": unit, "reviewers": int(found["reviewers"]), "area": area, "baseline": bool(found.get("baseline")), "shard": top}
+    request = {"item": unit, "reviewers": int(found["reviewers"]), "area": area, "baseline": bool(found.get("baseline")), "shard": top,
+               "after": after}
     status, out, err = run([daemon, "--enqueue", json.dumps(request)], root)
     try:
         answer = json.loads(out)
@@ -798,15 +807,20 @@ def step_app_build(top, argv):
         result = None
     if status not in (0, 3) or not isinstance(result, dict):
         return dict(empty, problem="nashi build exited with status %d and printed no JSON result: %s" % (status, tail(err, 10)))
+    if status == 0:
+        return dict(empty, built=True, problem="the app built; harness/step does not launch it with nashi run, so the "
+                                                "unimplemented traps it reaches are not collected and there is no tally")
+    if not isinstance(result.get("diagnostics"), list):
+        return dict(empty, problem="nashi build exited with status 3 and its JSON result has no list \"diagnostics\"")
     unresolved, other = {}, []
-    for d in result.get("diagnostics", []) if isinstance(result.get("diagnostics"), list) else []:
+    for d in result["diagnostics"]:
         message = str(d.get("message", "")) if isinstance(d, dict) else str(d)
         match = UNRESOLVED.search(message)
         if match:
             unresolved[match.group(1)] = unresolved.get(match.group(1), 0) + 1
         else:
             other.append(message)
-    return dict(empty, built=status == 0, unresolved=[{"symbol": s, "count": n} for s, n in sorted(unresolved.items())], otherErrors=other)
+    return dict(empty, unresolved=[{"symbol": s, "count": n} for s, n in sorted(unresolved.items())], otherErrors=other)
 
 
 SHORT = {
@@ -822,6 +836,43 @@ SHORT = {
 }
 
 
+# What a step prints when it cannot be carried out: the fields of its schema with the values that say
+# so, and the text in the field of the schema that holds it, so that the line a helper returns
+# unchanged is still the step's (RULEBOOK R54).
+FAILED_COMMITS = ({"exitStatus": -1, "commits": []}, "detail")
+FAILED_COMMIT = ({"committed": False}, "summary")
+FAILED = {
+    "commits": FAILED_COMMITS,
+    "authored-commits": FAILED_COMMITS,
+    "revert": ({"exitStatus": -1}, "detail"),
+    "goldens": ({"exitStatus": -1, "uncommitted": -1}, "detail"),
+    "quarantine": ({"exitStatus": -1, "own": -1, "other": -1, "missing": -1}, "detail"),
+    "commit-goldens": FAILED_COMMIT,
+    "commit-quarantine": FAILED_COMMIT,
+    "queue-merge": ({"queued": False, "requestId": ""}, "reason"),
+    "app-build": ({"built": False, "launched": False, "unresolved": [], "traps": [], "otherErrors": []}, "problem"),
+}
+FAILED.update((name, (empty, "detail")) for name, (empty, _) in LONG.items())
+
+
+def step_of(name, rest):
+    """The step whose fields a failure is printed in: for wait, the step that names the run."""
+    if name != "wait":
+        return name
+    runs = [r for r in rest if not r.startswith("--")]
+    key = runs[0] if len(runs) == 1 else ""
+    known = [n for n in LONG if key == n or key.startswith(n + "-")]
+    return max(known, key=len) if known else None
+
+
+def failed(name, rest, text):
+    shape = FAILED.get(step_of(name, rest))
+    if shape is None:
+        return {"error": text}
+    empty, field = shape
+    return dict(empty, **{field: text})
+
+
 def main(argv):
     if not argv:
         sys.stderr.write(__doc__)
@@ -831,7 +882,7 @@ def main(argv):
     if "--wait" in rest:
         index = rest.index("--wait")
         if index + 1 >= len(rest) or not re.fullmatch(r"[0-9]+", rest[index + 1]):
-            emit({"error": "--wait takes a number of seconds"})
+            emit(failed(name, rest, "harness/step %s: --wait takes a number of seconds" % name))
             return 2
         seconds = int(rest[index + 1])
         rest = rest[:index] + rest[index + 2:]
@@ -846,10 +897,10 @@ def main(argv):
         else:
             raise Usage("unknown step %s" % name)
     except Usage as error:
-        emit({"error": "harness/step %s: %s" % (name, error)})
+        emit(failed(name, rest, "harness/step %s: %s" % (name, error)))
         return 2
     except Exception as error:  # a failure of the step itself, never an empty result (RULEBOOK R54)
-        emit({"error": "harness/step %s failed: %s: %s" % (name, type(error).__name__, error)})
+        emit(failed(name, rest, "harness/step %s failed: %s: %s" % (name, type(error).__name__, error)))
         return 1
     return 0
 

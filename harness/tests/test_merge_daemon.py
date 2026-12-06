@@ -111,8 +111,10 @@ class DaemonCase(unittest.TestCase):
         return subprocess.run([os.path.join(self.root, "harness", "merge-daemon")] + list(args), cwd=self.root, capture_output=True,
                               text=True, env=env or self.env, timeout=120)
 
-    def enqueue(self, item, reviewers=1, area=None, baseline=False):
+    def enqueue(self, item, reviewers=1, area=None, baseline=False, after=None):
         request = {"item": item, "reviewers": reviewers, "area": area, "baseline": baseline, "shard": self.shard}
+        if after is not None:
+            request["after"] = after
         # The request is written directly, so that a test decides when a daemon runs.
         sys.path.insert(0, os.path.join(self.root, "harness"))
         daemon = load(os.path.join(self.root, "harness", "merge-daemon"), "nashi_merge_daemon_%d" % id(self))
@@ -246,14 +248,42 @@ class MergeDaemonTest(DaemonCase):
         self.serve()
         self.assertEqual(self.result(rid)["status"], "merged")
 
+    def test_a_request_after_others_is_judged_only_when_each_of_them_merged(self):
+        # fuzz-loop's regression cases go to main only after every group (PROMPT_AMENDMENTS item 37 (d)).
+        self.plan({"M4/fz-a": {"print": MERGED, "exit": 0}, "M4/fz-b": {"print": SENDBACK, "exit": 1}, "*": {"print": MERGED, "exit": 0}})
+        a, b = self.enqueue("M4/fz-a"), self.enqueue("M4/fz-b")
+        held = self.enqueue("M4/fz", after=[a, b])
+        judged = self.enqueue("M4/fz2", after=[a])
+        self.serve()
+        result = self.result(held)
+        self.assertEqual((result["status"], result["unmerged"], result["mergeResult"], result["item"]), ("groups-unmerged", [b], None, "M4/fz"))
+        self.assertIn("harness/merge-request was not run", result["reason"])
+        self.assertEqual(self.result(judged)["status"], "merged")
+        self.assertEqual([call.split()[1] for call in self.calls()], ["M4/fz-a", "M4/fz-b", "M4/fz2"])
+        self.assertEqual(json.loads(self.daemon("--status").stdout)["pending"], [])
+
+    def test_a_request_after_one_without_a_result_is_not_judged(self):
+        held = self.enqueue("M4/fz", after=["000000-M4_gone"])
+        self.serve()
+        self.assertEqual((self.result(held)["status"], self.result(held)["unmerged"]), ("groups-unmerged", ["000000-M4_gone"]))
+        self.assertEqual(self.calls(), [])
+
     def test_a_request_that_cannot_be_used_is_refused_by_enqueue(self):
         for request in ({"item": "bad id", "reviewers": 1, "area": None, "baseline": False, "shard": self.shard},
                         {"item": "M4/u", "reviewers": 3, "area": None, "baseline": False, "shard": self.shard},
                         {"item": "M4/u", "reviewers": 1, "area": None, "baseline": True, "shard": self.shard},
-                        {"item": "M4/u", "reviewers": 1, "area": None, "baseline": False, "shard": "relative"}):
+                        {"item": "M4/u", "reviewers": 1, "area": None, "baseline": False, "shard": "relative"},
+                        {"item": "M4/u", "reviewers": 1, "area": None, "baseline": False, "shard": self.shard, "after": "000001-M4_a"},
+                        {"item": "M4/u", "reviewers": 1, "area": None, "baseline": False, "shard": self.shard, "after": ["bad"]}):
             with self.subTest(request=request):
                 self.assertEqual(self.daemon("--enqueue", json.dumps(request)).returncode, 2)
         self.assertEqual(os.listdir(os.path.join(self.state, "merge-queue")), [])
+        # A request can come only after requests queued before it.
+        later = {"item": "M4/u", "reviewers": 1, "area": None, "baseline": False, "shard": self.shard, "after": ["000001-M4_v"]}
+        proc = self.daemon("--enqueue", json.dumps(later))
+        self.assertEqual(proc.returncode, 2)
+        self.assertIn("not earlier", proc.stderr)
+        self.assertEqual([n for n in os.listdir(os.path.join(self.state, "merge-queue")) if n != ".lock"], [])
 
 
 class QueueMergeStepTest(DaemonCase):
@@ -279,11 +309,32 @@ class QueueMergeStepTest(DaemonCase):
         self.assertEqual((result["status"], result["shard"], result["area"]), ("merged", self.shard, "Foundation/X"))
 
     def test_the_step_refuses_what_merge_request_would_refuse_as_usage(self):
-        status, answer = self.step("queue-merge", "--item", "M4/unit", "--reviewers", "1", "--baseline")
-        self.assertEqual(status, 2)
-        self.assertIn("error", answer)
+        # In the fields of the step's schema, so that a helper can return the line unchanged.
+        for args in (("--baseline",), ("--reviewers-x",), ("--after", "1-x")):
+            with self.subTest(args=args):
+                status, answer = self.step("queue-merge", "--item", "M4/unit", "--reviewers", "1", *args)
+                self.assertEqual(status, 2)
+                self.assertEqual(sorted(answer), ["queued", "reason", "requestId"])
+                self.assertEqual((answer["queued"], answer["requestId"]), (False, ""))
+                self.assertIn("harness/step queue-merge: ", answer["reason"])
         status, answer = self.step("queue-merge", "--item", "M4/unit", "--reviewers", "3")
-        self.assertEqual(status, 2)
+        self.assertEqual((status, answer["queued"], answer["requestId"]), (2, False, ""))
+        queue = os.path.join(self.state, "merge-queue")
+        self.assertFalse(os.path.exists(queue) and os.listdir(queue), "nothing was queued")
+
+    def test_the_step_takes_the_area_filter_merge_request_takes(self):
+        # A burndown group's area is the conformance filter, which may be a module alone.
+        status, answer = self.step("queue-merge", "--item", "M4/unit", "--reviewers", "1", "--area", "Foundation")
+        self.assertEqual((status, answer), (0, {"queued": True, "requestId": "000001-M4_unit"}))
+        self.assertEqual(self.wait_for(answer["requestId"])["area"], "Foundation")
+
+    def test_the_step_queues_after_the_requests_it_names(self):
+        status, first = self.step("queue-merge", "--item", "M4/fz-a", "--reviewers", "1")
+        self.assertEqual(self.wait_for(first["requestId"])["status"], "merged")
+        status, answer = self.step("queue-merge", "--item", "M4/fz", "--reviewers", "1", "--after", first["requestId"] + ",000001-M4_x")
+        self.assertEqual((status, answer), (0, {"queued": True, "requestId": "000002-M4_fz"}))
+        result = self.wait_for(answer["requestId"])
+        self.assertEqual((result["status"], result["unmerged"]), ("groups-unmerged", ["000001-M4_x"]))
 
     def test_without_a_daemon_in_the_root_worktree_nothing_is_queued(self):
         os.remove(os.path.join(self.root, "harness", "merge-daemon"))

@@ -133,9 +133,54 @@ class CommitsStepTest(StepCase):
         self.assertEqual(self.step("revert", UNIT), {"exitStatus": 1, "detail": "could not revert abc"})
 
     def test_a_command_line_that_cannot_be_used_is_status_2(self):
-        self.assertIn("error", self.step("commits", status=2))
-        self.assertIn("error", self.step("commits", "bad id!", status=2))
         self.assertIn("error", self.step("no-such-step", status=2))
+        for args in (("commits",), ("commits", "bad id!")):
+            with self.subTest(args=args):
+                answer = self.step(*args, status=2)
+                self.assertEqual(sorted(answer), ["commits", "detail", "exitStatus"])
+                self.assertEqual((answer["exitStatus"], answer["commits"]), (-1, []))
+                self.assertIn("harness/step commits: ", answer["detail"])
+
+
+class FailureFieldsTest(StepCase):
+    """A step that cannot be carried out prints the fields of its own schema, with the values that say
+    so and the reason in the schema's text field, so that a helper returns a line the workflow can
+    read and never invents the fields (PROMPT_AMENDMENTS item 37 (b), RULEBOOK R54)."""
+
+    def test_each_step_given_a_bad_command_line_prints_its_own_fields(self):
+        cases = {
+            ("authored-commits",): ({"exitStatus": -1, "commits": []}, "detail"),
+            ("revert",): ({"exitStatus": -1}, "detail"),
+            ("goldens", "Bad"): ({"exitStatus": -1, "uncommitted": -1}, "detail"),
+            ("quarantine", "Bad"): ({"exitStatus": -1, "own": -1, "other": -1, "missing": -1}, "detail"),
+            ("commit-goldens", AREA): ({"committed": False}, "summary"),
+            ("commit-quarantine", AREA, "--item", UNIT): ({"committed": False}, "summary"),
+            ("queue-merge", "--item", UNIT): ({"queued": False, "requestId": ""}, "reason"),
+            ("app-build",): ({"built": False, "launched": False, "unresolved": [], "traps": [], "otherErrors": []}, "problem"),
+            ("state", "Bad"): ({"exitStatus": -1, "printedJson": False, "publicProbes": 0, "holdoutProbes": 0, "publicWithoutGolden": 0,
+                                "holdoutWithoutGolden": 0}, "detail"),
+            ("regressions",): ({"exitStatus": -1, "failing": [], "printedCount": False, "passed": 0, "total": 0}, "detail"),
+            ("rebuild", "x"): ({"exitStatus": -1, "errorCount": 0, "files": []}, "detail"),
+            ("fuzz", "--module", "Combine"): ({"exitStatus": -1, "printedSummary": False, "cases": 0, "diffs": 0, "diffFiles": [],
+                                               "simulatorCrashes": [], "unstable": [], "output": ""}, "detail"),
+            ("oracle", AREA, "--wait", "x"): ({"exitStatus": -1, "goldens": 0, "quarantined": [], "rejected": [], "oracleReachable": True}, "detail"),
+            ("wait", "failing-" + AREA.replace("/", "_")): ({"exitStatus": -1, "failing": []}, "detail"),
+        }
+        for args, (fields, text) in cases.items():
+            with self.subTest(args=args):
+                answer = self.step(*args, status=2)
+                self.assertEqual(sorted(answer), sorted(list(fields) + [text]))
+                self.assertEqual({k: answer[k] for k in fields}, fields)
+                self.assertTrue(answer[text].startswith("harness/step %s" % args[0]), answer[text])
+
+    def test_a_failure_of_the_step_itself_is_status_1_in_the_fields_of_the_step_that_named_the_run(self):
+        run = os.path.join(self.repo, ".harness", "step", "gap-" + AREA.replace("/", "_"))
+        os.makedirs(os.path.join(run, "result.json"))
+        with open(os.path.join(run, "spec.json"), "w") as f:
+            json.dump({"name": "gap", "key": os.path.basename(run), "args": {"area": AREA}, "command": ["true"]}, f)
+        answer = self.step("wait", os.path.basename(run), status=1)
+        self.assertEqual((answer["exitStatus"], answer["printedJson"], answer["overLimit"]), (-1, False, False))
+        self.assertIn("harness/step wait failed: IsADirectoryError", answer["detail"])
 
 
 class GoldenStepTest(StepCase):
@@ -334,6 +379,34 @@ class LongStepTest(StepCase):
         self.assertEqual(answer, {"exitStatus": 0, "printedResult": True, "regressionCases": ["conformance/regressions/Combine/s1.json"],
                                   "notDiffering": [], "committed": True, "uncommitted": 0})
         self.assertEqual(self.trailer(), "M4/fz")
+
+    def nashi(self, script):
+        bin_dir = os.path.join(self.tmp.name, "bin")
+        os.makedirs(bin_dir, exist_ok=True)
+        write(bin_dir, "nashi", "#!/usr/bin/env bash\n" + textwrap.dedent(script), 0o755)
+        proc = subprocess.run([os.path.join(self.repo, "harness", "step"), "app-build", "App"], cwd=self.repo, capture_output=True,
+                              text=True, env=dict(GIT_ENV, PATH=bin_dir + ":/usr/bin:/bin"), timeout=60)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        return json.loads(proc.stdout)
+
+    def test_app_build_tallies_the_unresolved_symbols_of_a_failed_build(self):
+        answer = self.nashi("""\
+            echo '{"diagnostics": [{"message": "undefined reference to `UIViewThing`"}, {"message": "undefined reference to `UIViewThing`"}, {"message": "other"}]}'
+            exit 3
+            """)
+        self.assertEqual(answer, {"built": False, "launched": False, "unresolved": [{"symbol": "UIViewThing", "count": 2}], "traps": [],
+                                  "otherErrors": ["other"]})
+
+    def test_app_build_never_gives_a_tally_without_the_traps_of_an_app_that_built(self):
+        # The step does not launch the app, so an empty list of traps would be made up (PROMPT.md §2.3 item 2).
+        answer = self.nashi("echo '{\"diagnostics\": []}'\n")
+        self.assertEqual((answer["built"], answer["launched"], answer["traps"]), (True, False, []))
+        self.assertIn("not collected", answer["problem"])
+
+    def test_app_build_without_a_list_of_diagnostics_says_so(self):
+        answer = self.nashi("echo '{}'\nexit 3\n")
+        self.assertEqual((answer["built"], answer["unresolved"]), (False, []))
+        self.assertIn("diagnostics", answer["problem"])
 
     def test_app_build_without_the_nashi_command_says_why_there_is_no_tally(self):
         env = dict(GIT_ENV, PATH="/usr/bin:/bin")
