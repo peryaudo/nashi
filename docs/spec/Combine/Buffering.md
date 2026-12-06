@@ -14,8 +14,10 @@ answered is under "Answers from the oracle", each answer with the probe whose go
 statement under "Documented behavior" is contradicted by the simulator, and its line says so (the
 requests of `byRequest`). The calls that ended the oracle host's process are under "Ended the
 process", each with its precondition (R64); the items B50 to B65 were added on 2026-12-06 to bound
-those calls and to settle what the first run left under "Not probed", and no golden of them exists
-yet.
+those calls and to settle what the first run left under "Not probed"; the oracle ran their probes
+on 2026-12-06, and the sends of B52 to B54 and the subscription of B62 with `removeDuplicates`
+ended the process (E1 and E2), so that those items have bounding probes and no probe of the
+fatal call.
 
 The coders of this area are types of the probe (`BACKLOG.md`): the conformances of Foundation's
 `JSONEncoder`, `JSONDecoder`, `PropertyListEncoder`, and `PropertyListDecoder` to the two
@@ -601,13 +603,18 @@ With other publishers and subscribers
 - B52. The state of E1 with demand: `buffer(size: 0, prefetch: .byRequest, whenFull: .dropOldest)`
   with demand, one element sent. Open: the element is delivered (demand comes before the test for
   an overflow), it is dropped without a trace as under `dropNewest`, or the process ends as in E1.
-  Recorded: what the send returned and the downstream's log. Last step, alone; possibly fatal.
+  Answered by the run of 2026-12-06: the send ended the process (E1). The state one step short is
+  B50 with demand.
 - B53. The state of E1 under the other prefetch: `buffer(size: 0, prefetch: .keepFull, whenFull:
   .dropOldest)` without demand, the link handed over (asked for `max(0)` by B39), one element sent
-  beyond the demand. Recorded as in B52. Last step, alone; possibly fatal.
+  beyond the demand. Answered by the run of 2026-12-06: the send ended the process (E1). Recorded
+  in its place: the same publisher subscribed and handed its link, and no element sent (the log,
+  the link's requests and cancels, the closure's counter).
 - B54. The state of E1 with a negative size: `buffer(size: -1, prefetch: .byRequest, whenFull:
   .dropOldest)`, the link handed over, one element sent without demand; and, apart, the same with
-  demand. Recorded as in B52. Each send a last step, alone; possibly fatal.
+  demand. Answered by the run of 2026-12-06: each send ended the process (E1). Recorded in their
+  place: the same publisher subscribed and handed its link, without and, apart, with demand, and
+  no element sent, as in B53.
 - B55. The other strategy that the first run did not record in the state of B52:
   `buffer(size: 0, prefetch: .byRequest, whenFull: .customError)` with the closure, with demand,
   one element sent. The order from the send on: whether the closure runs, whether the link is
@@ -646,7 +653,9 @@ Events inside the buffer's first request (the bounds of E2 under "Ended the proc
   built; after it, the downstream's log. If B56 shows the failure before the subscription,
   `removeDuplicates` receives a completion before its subscription, which is the precondition of
   E1 in `docs/spec/Combine/Filtering.md`; whether `filter` ends the process in that state no
-  record shows. The `subscribe(_:)` is a last step, alone; possibly fatal in both.
+  record shows. The `subscribe(_:)` is a last step, alone; possibly fatal in both. Answered by the
+  run of 2026-12-06: with `removeDuplicates` the subscription ended the process (E2); with
+  `filter` it did not, and the probe of `filter` has a golden.
 
 Left open by the first run
 - B63. A completion that waits while the downstream cancels from inside `receive(_:)`: without
@@ -1040,15 +1049,26 @@ E1. An overflow under `dropOldest` with nothing stored.
   the downstream's demand, or whether the size is zero or negative, while the one recorded call
   is of `byRequest`, no demand, and size 0. The other states meet the precondition as it is
   written, but only by analogy with the recorded one; they are listed under "Not probed" and are
-  the inputs of B52 (with demand), B53 (`keepFull`), and B54 (a negative size). A golden of one
-  of them that shows the process going on narrows the precondition to what the goldens leave
-  (R63); a run that ends the process there adds the call to this record.
+  the inputs of B52 (with demand), B53 (`keepFull`), and B54 (a negative size); the calls below
+  record that each of them ended the process too.
+- Recorded calls of the run of 2026-12-06, each the last step of its probe (the probes were then
+  changed to stop one step short, or removed where an existing probe already stops there):
+  B52, the same publisher and call with the downstream holding demand of `unlimited`; B53,
+  `buffer(size: 0, prefetch: .keepFull, whenFull: .dropOldest)`, the link handed over, the
+  downstream without demand, the element 7 sent; B54, `buffer(size: -1, prefetch: .byRequest,
+  whenFull: .dropOldest)`, the link handed over, the element 7 sent, once without and once with
+  demand of `unlimited`. In each, nothing was stored. All meet the precondition as written, so
+  the precondition now rests on records of both prefetch strategies, of demand and no demand,
+  and of a size of zero and a negative size, and it does not mention any of them.
 - Bounds: one step short of the call, with `dropOldest` itself, B50 (the same publisher
   subscribed, handed its link, sent a finish or nothing); the nearest state in which the same
   call is no overflow, B51 (size 1, nothing stored after a delivery); the nearest other inputs in
   the same state, B38 (`dropNewest` and `customError` at size 0, without demand and, for
   `dropNewest`, with demand), B55 (`customError` at size 0 with demand), B40 (`dropNewest` at
-  size -1), and B37 (`dropOldest` at size 1, one element stored at the overflow).
+  size -1), and B37 (`dropOldest` at size 1, one element stored at the overflow); one step short
+  in the states of the calls of 2026-12-06, B50 with demand (for B52), B53 (`keepFull` at size 0,
+  subscribed and handed its link), and B54 (size -1, subscribed and handed its link, without and
+  with demand).
 
 E2. A subscription to operators after a `byRequest` buffer whose upstream fails inside the
 buffer's first request.
@@ -1069,14 +1089,21 @@ buffer's first request.
   E1 in `docs/spec/Combine/Filtering.md`, and the end of the process is taken to be that
   operator's, on that precondition. Nothing a public API returned in s14256 tells
   `removeDuplicates` from `filter`; B62 runs each alone.
+- Recorded call of the run of 2026-12-06 (B62): `subscribe(_:)` of the probe's downstream, with
+  demand of `unlimited`, to the same subject, `tryMap`, and buffer followed by
+  `removeDuplicates()` alone. The process ended as the downstream was attached. The same chain
+  with `filter { _ in true }` alone in place of `removeDuplicates()` did not end it, and its
+  golden shows the failure reaching the downstream before its subscription. This is consistent
+  with the end of s14256 being `removeDuplicates`'s, on E1 of
+  `docs/spec/Combine/Filtering.md`, and not the buffer's.
 - What an implementation of this area does: the buffer ends the process on nothing here. It
   hands the failure on in the order B56 and B61 record, and until their goldens exist in the
   order s8200 shows (the failure, then the subscription).
 - Bounds: the event alone, over the manual upstream, B56 (and B57 under `keepFull`, B58 and B59
   for an element and a finish, B60 with demand); the chain of the case one step short, with the
   downstream of the probe after the buffer, B61, with both dropping strategies, with `keepFull`,
-  and with a value for which nothing throws; the chain with one of the two operators at a time,
-  B62.
+  and with a value for which nothing throws; the chain with `filter` alone after the buffer, B62
+  (the probe with `removeDuplicates` alone was removed after the call above).
 
 ## Not probed
 
@@ -1096,15 +1123,6 @@ written beside each (R62); the inputs that would settle the case are named.
   (B40 bounds the case with `byRequest`, B39 with size 0, B5 with size 1). Inputs that would
   settle it: `buffer(size: -1, prefetch: .keepFull, whenFull: .dropNewest)` over the manual
   upstream, subscribed, the link handed over.
-- An overflow under `dropOldest` with nothing stored, in the states the recorded call of E1 is
-  not: the downstream with demand at size 0, `keepFull` at size 0 with an element beyond the
-  demand, and a negative size with or without demand. They meet the precondition of E1 by
-  analogy only. Taken: the precondition of E1 as written, so the process ends there too, by the
-  same check; nothing is delivered, dropped, or stored first. Inputs that would settle them:
-  B52, B53, and B54.
-- A completion handed to an operator of another area before its subscription, behind a
-  `byRequest` buffer (E2): what `filter` does with it is not recorded anywhere. Nothing is taken
-  in this area; the buffer's own order is B56. Inputs that would settle it: B62.
 - A finish or the overflow error that waits behind stored elements when the downstream cancels
   from inside `receive(_:)`. Taken: nothing reaches a downstream after its cancel except the
   stored elements B35 shows; the waiting completion is not delivered. Inputs that would settle
