@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""The seed-sensitivity sweep (ADR-0056 (e)): which probes of the areas built for the Nashi target
+change their result with Swift's hash seed.
+
+Usage:
+  tools/seed-sweep [--runs <n>] [--timeout <seconds>]
+      Runs the probes of both sets of every area of conformance/TARGET_AREAS.txt <n> times
+      (default 10, from 2 to 50), each run with SWIFT_DETERMINISTIC_HASHING unset in the probe
+      host (the runs of tools/conform's chance_runs that are not pinned), judges each run as a
+      plain run that writes nothing, and prints `SEED-SENSITIVE <id>: <how often each result
+      came>` for each public probe whose result is not the same in every run, and of the
+      holdout only the area and a count. The full account is in seed-sweep.txt below the
+      runner's sealed directory (tools/comparator/sweep.py). --timeout is the time one probe
+      may run (default that of tools/conform). Runs in no session of the caller's.
+
+It decides nothing for a merge: neither `make check` nor harness/merge-request runs it, and it
+writes no list of passing probes, no STATUS.json, no golden. The supervisor queues each probe it
+reports as a burndown on Sources/.
+
+Exit codes: 0 no probe changed its result, or the list names no area; 1 at least one probe
+changed it; 2 the request or the tree is unusable (conformance/TARGET_AREAS.txt missing or not in
+its format among them); 3 the probes could not be built, run, or judged; 6 a build was ended
+(conformance/ProbeKit/Linux/README.md); 4 an error of this command itself, with its traceback.
+"""
+import argparse
+import importlib.machinery
+import importlib.util
+import os
+import sys
+import traceback
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+INTERNAL = 4
+
+
+def load_conform():
+    loader = importlib.machinery.SourceFileLoader("conform_for_seed_sweep", os.path.join(HERE, "conform"))
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+    return module
+
+
+def sweep(conform, root, runs, timeout):
+    import judge
+    import runner
+    import sweep as sweeping
+    say = lambda line: print(conform.one_line(line), flush=True)  # noqa: E731
+    try:
+        listed = conform.read_target_areas(root, required=True)
+        conform.check_listed(root, listed)
+        sealed = runner.Runner(root).sealed
+        return sweeping.sweep(root, listed, conform.chance_runs(root, listed, timeout), sealed, runs=runs, say=say)
+    except judge.ConformError as error:
+        print("seed-sweep: %s" % conform.one_line(error), file=sys.stderr)
+        return 2
+    except sweeping.SweepError as error:
+        for line in error.args[0]:
+            print("seed-sweep: %s" % conform.one_line(line), file=sys.stderr)
+        return 3
+    except runner.Stop as error:
+        print("seed-sweep: %s" % error.message, file=sys.stderr)
+        return error.status
+    except OSError as error:
+        print("seed-sweep: the conformance tree cannot be read or written: %s" % (error.strerror or error), file=sys.stderr)
+        return 2
+
+
+def main(argv=None, root=None):
+    parser = argparse.ArgumentParser(description="Report the probes of the target areas whose result changes with the hash seed (ADR-0056 (e)).")
+    parser.add_argument("--runs", type=int, default=None)
+    parser.add_argument("--timeout", type=float, default=None)
+    args = parser.parse_args(argv)
+    try:
+        conform = load_conform()
+        import runner
+        import sweep as sweeping
+        runs = sweeping.RUNS if args.runs is None else args.runs
+        if not sweeping.MIN_RUNS <= runs <= sweeping.MAX_RUNS:
+            parser.error("--runs is a whole number from %d to %d" % (sweeping.MIN_RUNS, sweeping.MAX_RUNS))
+        timeout = runner.DEFAULT_TIMEOUT if args.timeout is None else args.timeout
+        if not 0.001 <= timeout <= runner.MAX_TIMEOUT:  # NaN fails this too
+            parser.error("--timeout is from 0.001 to %g seconds" % runner.MAX_TIMEOUT)
+        # Runs of a random seed must never be judged again as a session's: no session is the sweep's.
+        os.environ.pop(runner.SESSION, None)
+        return sweep(conform, root or os.path.dirname(HERE), runs, timeout)
+    except Exception:
+        traceback.print_exc()
+        print("seed-sweep: the command itself failed; no verdict on any probe", file=sys.stderr)
+        return INTERNAL
+
+
+if __name__ == "__main__":
+    sys.exit(main())
