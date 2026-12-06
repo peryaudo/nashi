@@ -188,10 +188,14 @@ Demand: calls that no run has tried
 - N3. `*` and `*=` of the receiver `max(0)` by a negative integer, where the exact product is
   zero and P's requirement holds: `none * (-1)`, `none * (-5)`, `none * Int.min`, and a variable
   holding `none` with `*= -1`. Answers: `max(0)`; the process ends, which would mean that the
-  sign of the factor decides and not the product.
+  sign of the factor decides and not the product. Run of 2026-12-06: `max(0)` for each
+  (`demand_times_int_none_by_negative_one`, `demand_times_int_none_by_negative_five`,
+  `demand_times_int_none_by_int_min`, `demand_times_assign_int_none_by_negative_one`).
 - N4. `*` and `*=` of the receiver `unlimited` by a negative integer: `unlimited * (-1)`,
   `unlimited * Int.min`, and a variable holding `unlimited` with `*= -1`. Answers: `unlimited`,
-  as the page says of every factor; the process ends.
+  as the page says of every factor; the process ends. Run of 2026-12-06: `unlimited` for each
+  (`demand_times_int_unlimited_by_negative_one`, `demand_times_int_unlimited_by_int_min`,
+  `demand_times_assign_int_unlimited_by_negative_one`).
 - N5. `*` and `*=` of a positive finite demand by a negative integer whose exact product is
   below `Int.min`, where the page's rule for an overflow and P's observation point opposite
   ways: `max(Int.max) * (-2)`, `max(2) * Int.min`, `max(Int.max) * Int.min`, and a variable
@@ -199,8 +203,8 @@ Demand: calls that no run has tried
   nearest products that fit, which P says end the process: `max(Int.max) * (-1)`, whose
   product is `-Int.max`, and `max(1) * Int.min` and `max(Int.max / 2 + 1) * (-2)`, whose
   product is exactly `Int.min`. Answers for each: the process ends; a value. Run of
-  2026-12-06: the four products below `Int.min` have goldens; the process ended for the three
-  products that fit (E15 to E17).
+  2026-12-06: the four products below `Int.min` are `unlimited` (the page's overflow rule
+  holds); the process ended for the three products that fit (E15 to E17).
 - N6. `max(_:)` with a count below zero, which [Dem] calls a fatal error: `max(-1)` and
   `max(Int.min)`. Answers: the process ends, and the case is recorded under "Ended the process"
   with the documented precondition that the count is not negative; a demand comes back, whose
@@ -212,17 +216,30 @@ Demand: calls that no run has tried
   its four cases (`typeMismatch`, `valueNotFound`, `keyNotFound`, `dataCorrupted`); when it
   did not, the `max` of the decoded demand, whether it equals `unlimited`, and the JSON text it
   encodes to again (`.sortedKeys`, inside the array). Answers: a `DecodingError` of one of the
-  cases; a demand; the process ends.
+  cases; a demand; the process ends. Run of 2026-12-06: `DecodingError.dataCorrupted` for
+  `[-1]` and `[-5]` (`demand_decode_json_negative_one`, `demand_decode_json_negative_five`).
 - N8. Decoding a demand from an integer at and above the largest count, recorded as in N7:
   `[9223372036854775807]` (`Int.max`), `[9223372036854775808]` (the number the oracle encoded
   for `unlimited`), `[9223372036854775809]`, `[18446744073709551615]` (the largest unsigned
   64-bit number), and `[18446744073709551616]`. Answers for each: a finite demand; `unlimited`;
   a `DecodingError` of one of the cases; the process ends. Beside them a number that is not
-  whole, `[1.5]`, and a whole number written with a fraction, `[5.0]`.
+  whole, `[1.5]`, and a whole number written with a fraction, `[5.0]`. Run of 2026-12-06:
+  `Int.max` decodes to `max(Int.max)` (`demand_decode_json_int_max`); every number from
+  `Int.max + 1` to the largest unsigned 64-bit number decodes to `unlimited`, which encodes
+  again as `9223372036854775808` (`demand_decode_json_int_max_plus_one`,
+  `demand_decode_json_int_max_plus_two`, `demand_decode_json_uint64_max`); one above that throws
+  `DecodingError.dataCorrupted` (`demand_decode_json_uint64_max_plus_one`), as `[1.5]` does
+  (`demand_decode_json_fraction`); `[5.0]` decodes to `max(5)`
+  (`demand_decode_json_fraction_whole`). A demand therefore decodes as an unsigned 64-bit
+  integer, and any value above `Int.max` is `unlimited`.
 - N9. Subtracting a negative integer where the exact result is above `Int.max` (the pages
   speak only of an overflowing product): `max(Int.max) - (-1)`, `max(1) - Int.min`, and a
   variable holding `max(Int.max)` with `-= -1`. Answers: `unlimited`, as the goldens show for a
-  sum above `Int.max`; the process ends; a wrapped value.
+  sum above `Int.max`; the process ends; a wrapped value. Run of 2026-12-06: `max(0)` for all
+  three (`demand_minus_int_negative_past_int_max`, `demand_minus_int_int_min_from_one`,
+  `demand_minus_assign_int_negative_past_int_max`): a difference of an integer that overflows
+  above `Int.max` is `max(0)`, neither `unlimited` nor a wrapped value, and does not end the
+  process.
 
 Completion
 - The encoded form: `completion_encode_json_finished`, `completion_encode_json_failure`, and a
@@ -381,8 +398,8 @@ Each case is public, holds P's requirement, and stands one step from a recorded 
 receiver with the nearest operand that leaves zero, the same operand with the receiver in its
 other state, or the operand with its sign turned. Each is one call, the last statement before
 the recording, and records the `max` of the result and whether the result equals `unlimited`.
-Some of these inputs have goldens since the first run; a case that lacks one gets a public
-probe. Expected values follow from the pages and from P and are not yet all observed.
+Each case has a public probe. The expected values below followed from the pages and from P;
+the goldens of the run of 2026-12-06 agree with every one of them.
 
 - B1. `-` of two demands, `v` of zero: `max(2) - max(2)` and `none - none`. Expected `max(0)`.
 - B2. `-` of two demands, the other state of the operand: `max(2) - unlimited` and
@@ -542,16 +559,18 @@ has no compile probe. `identifier_init_unique_several` was added after that run.
 `Sources/Combine/` declares every entry of the area, one file per type, and implements each
 one by the behavior above and the goldens; `make conform FILTER=Combine/Protocols` gave 356 of
 356 public probes PASS on 2026-11-25. Choices that no page or probe settles follow; the first
-two are from before the area was sent back, the items N3 to N5, N7, and N8 now ask the oracle
-for them, and the lines are brought up to date after that run (RULEBOOK R63):
+two were brought up to date after the run of 2026-12-06 of N3 to N9 (RULEBOOK R63), when
+`make conform FILTER=Combine/Protocols` gave 413 of 413 public probes PASS:
 
 - A demand holds its count as an unsigned integer, with `unlimited` one above `Int.max`, which
-  is the number the oracle encoded for it; decoding a larger number throws
-  `DecodingError.dataCorrupted`, and decoding a negative one fails as decoding `UInt` does.
+  is the number the oracle encoded for it. Decoding reads an unsigned integer and takes any
+  value above `Int.max` as `unlimited` (N8); what an unsigned integer cannot hold throws as
+  decoding `UInt` does, `DecodingError.dataCorrupted` for the inputs of N7 and N8.
 - `*` checks overflow before the sign: a product that overflows is `unlimited`, as [Dem] says,
-  whatever the sign of the factor, since no probe observed an overflowing negative product; a
-  product below zero that does not overflow ends the process, the case the oracle observed;
-  `max(0)` gives `max(0)` and `unlimited` gives `unlimited`, as [Dem] says of `unlimited`.
+  whatever the sign of the factor (N5); a product below zero that does not overflow ends the
+  process (P); `max(0)` gives `max(0)` (N3) and `unlimited` gives `unlimited` (N4).
+- `-` and `-=` of an integer give `max(0)` when the difference overflows above `Int.max` (N9),
+  and otherwise end the process under P when it is below zero.
 - An identifier made by `init()` takes the next value of a process-wide atomic counter.
   `Subscriptions.empty` is a structure whose values share one such identifier, because the
   oracle saw two reads give different objects and equal identifiers, neither the identifier of
