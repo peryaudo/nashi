@@ -1232,6 +1232,29 @@ written beside each (R62); the inputs that would settle the case are named.
   stored, and the delivery then goes on. Still open is such a finish when the downstream has no
   demand left. Taken: it waits behind what is stored, as at any other time. Inputs that would
   settle it: B67's finish with the downstream's request of `.max(1)` in place of `.max(3)`.
+  Also open is the case where the request does not cover everything stored (B67 asks `.max(3)`
+  with two stored, so it cannot tell the demand left after the element in delivery from the
+  demand left after everything stored). Taken: what counts is the demand left after the element
+  in delivery; the finish then goes out at once, and stored elements beyond the demand are never
+  delivered. Inputs that would settle it: B67's finish with `.max(2)` and 7, 8 stored, and with
+  `.max(2)` and 7, 8, 9 stored at size 3, each followed by a request of `.max(1)`.
+- An element sent from inside the downstream's `receive(_:)` when the request equals the number
+  stored (B65 and B67 ask `.max(3)` with two stored). Taken: as with demand left, the nested
+  element is handed on at once whenever demand is left after the element in delivery, and a
+  stored element the demand no longer covers stays stored. Inputs that would settle it: B65 and
+  B67 with a request of `.max(2)` in place of `.max(3)`.
+- An element behind a waiting finish that is no overflow of E1 (room left, or an overflow with
+  elements stored under any strategy at a size of 1 or more): B68 (a) shows only the E1 case.
+  Taken: the element is ignored, the closure of `customError` does not run, and the send returns
+  `max(0)`. Inputs that would settle it: `buffer(size: 1, prefetch: .byRequest, whenFull:
+  .customError)` without demand, 7 sent, a finish sent, then 8 sent; the same at size 2 with
+  `dropNewest`, 7 sent, a finish, then 8 sent and a request of `.max(2)`.
+- A request while the overflow error waits that leaves no demand after the stored elements,
+  followed by demand returned from `receive(_:)` (B66 asks `.max(1)` with nothing stored; B20 and
+  B21 have elements stored). Taken: any request made after the overflow releases the error, so
+  the demand returned from `receive(_:)` delivers it in the same request. Inputs that would
+  settle it: size 1, `byRequest`, `customError`, 7 stored, 8 overflows, a request of `.max(1)`,
+  and the downstream returning `.max(1)` from its `receive(_:)` of 7.
 - An element under `dropOldest` at a size of zero or below after the downstream received a
   completion: no call reached it (a finish waiting behind nothing goes out on the first request,
   B50). Taken: the element is ignored, as every element is after a completion went out (B22,
