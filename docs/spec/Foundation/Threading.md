@@ -31,7 +31,10 @@ asked the oracle the questions the first run left open: the items marked "(cycle
 that unit: the memo asks again, under "S", the one question the oracle has not answered (steps
 4 and 5 of the priority scale, X25), in a form in which no thread competes with another; its
 answers are under "Observed" (S): step 5 is returned from, and three runs did not agree on step 4,
-whose answer the memo therefore takes as decided by the host (S, RULEBOOK R67).
+whose answer the memo therefore takes as decided by the host (S, RULEBOOK R67). The run after
+cycle 63 continues the same unit: S4 states, as an item of its own, what is asked of an input
+of step 4 (only what the API decides), and for which inputs and routes it is asked; S1 and S2
+no longer ask those inputs in their own form.
 
 The reference pages say what each lock method returns, that `NSLock` is not recursive and must
 be unlocked by the thread that locked it, how a condition releases and retakes its lock around a
@@ -1226,7 +1229,8 @@ reads that step in 62nds, as at step 6; it returns `false`; or it returns and th
 another value. The items below ask each input alone, so that the only threads of the probe's
 own making are the one under test and the probe's thread, which only waits.
 
-Common form of S1 and S2. One input, one thread, one probe. The thread is a `Thread(block:)`
+Common form of S1 to S3, for every input but those of step 4, which S4 asks in a form of its
+own. One input, one thread, one probe. The thread is a `Thread(block:)`
 the probe starts (never the probe's thread) and no other thread, queue or timer of the probe's
 exists while it runs. The steps are recorded as T14's are, each as soon as the thread reaches
 it and under a lock: the body began (`Bool`); the call returned (`Bool`) and its result
@@ -1242,7 +1246,10 @@ else is recorded: no time, no count of waits, no order between threads.
   away from zero to steps 4 and 5 if the rule of A4 holds below step 6, and to steps 3 and 4
   if the halves go the other way there); 0.06 (3.72, step 4); 0.09 and 5.5/62 (5.58 and the
   half, step 6 by the rule). The fractions are written as the division of two `Double` literals
-  (`4.0 / 62.0`), not as a rounded decimal.
+  (`4.0 / 62.0`), not as a rounded decimal. Since the run of cycle 63 the four inputs of step
+  4 (4/62, 0.07, 3.5/62 and 0.06) are asked as S4 says and not in the common form, here and in
+  S2; the answer for 4.5/62 ("Observed": it reads 5/62) settled the direction of the halves, so
+  3.5/62 is an input of step 4.
 - S2. The same inputs through the instance property: `threadPriority` of the `Thread(block:)`
   set before `start()`, whose block only reads `Thread.threadPriority()`. Recorded: whether
   the block began, the value it read rounded to 6 places, whether the thread finished. This is
@@ -1254,6 +1261,37 @@ else is recorded: no time, no count of waits, no order between threads.
   step 3, had not returned) and 6/62 (step 6: returns `true` and reads 0.096774), each through
   S1's call and through S2's property. A control whose answer differs from the older golden
   means the form changed the answer, and then S1 and S2 are not evidence of the mapping.
+
+- S4 (after cycle 63). An input of step 4, asked for what the API decides only. The inputs
+  are the four of S1's list whose nearest step is 4: `4.0 / 62.0` (the step exactly), 0.07
+  (4.34 sixty-seconds), `3.5 / 62.0` (the half, which rounds away from zero) and 0.06 (3.72).
+  Each is asked through both routes, one input and one route in a probe of its own, eight
+  cases in all, built as the common form says (one `Thread(block:)`, the only thread, queue
+  or timer of the probe's own; the probe's thread only waits, at most 0.6 seconds over all its
+  waits, and leaves behind a thread that has not returned). What differs is what is recorded.
+  - Through the call (the route of S1): the block marks that it began, calls
+    `Thread.setThreadPriority(_:)` with the input, then reads `Thread.threadPriority()`.
+    Recorded: whether the body began (`Bool`; it begins before the priority changes, so this
+    does not depend on the step), and one `Bool` that is `true` only if the call returned and
+    either gave `false` or was followed by a value `v` of `Thread.threadPriority()` with
+    `(v * 62.0).rounded() != 4.0`. A call that has not returned at the limit leaves it `false`,
+    exactly as a call that returned `true` and read step 4 does.
+  - Through the property (the route of S2): `threadPriority` of the unstarted thread is set to
+    the input before `start()`, and the block reads `Thread.threadPriority()`. Recorded: one
+    `Bool` that is `true` only if the block began and read a value `v` with
+    `(v * 62.0).rounded() != 4.0`. A block that has not begun at the limit leaves it `false`.
+    Whether the block began is not recorded here, since on this route it is what the host
+    decides.
+  - Never recorded for an input of step 4: whether the call returned or the block began
+    within the limit, the value read, whether the thread finished, any time or count of
+    waits. Three oracle runs did not agree on those ("Observed", S), and a probe that records
+    one of them is quarantined again.
+  - What the two `Bool`s tell apart: of the four open answers of S ("does not return",
+    "returns `true` and reads step 4", "returns `false`", "returns and reads another value")
+    a `true` shows one of the last two in some run; `false` in all three runs leaves the first
+    two, between which the host decides. A step-4 input whose value is read as step 3 or
+    step 5 when the call does return (the rounding rule failing below step 5) also gives
+    `true`, so the item covers the rule as well as the result of the call.
 
 What the answers decide. If the three oracle runs of a probe of S1 or S2 agree, its golden is
 the answer for that input, and the answers together give the step at which the call begins to
@@ -1463,9 +1501,19 @@ R62).
   their agreement shows no answer ("Observed", S). By the closing paragraph of S, whether the
   call returns (or the block begins) at step 4 is decided by the host's scheduling and not by
   the API (R67): no golden records it and no probe of S's form can, and whether the unit can be finished
-  with it is not for this memo to say (R68; PROMPT.md §3). The probes of step 4 were rewritten
-  to record only what does not depend on it (see "Probes"). The code stops steps 0 to 4 and
-  runs step 5 and above (commit 0e1d9bd2); for step 4 that is not what a golden shows. The
+  with it is not for this memo to say (R68; PROMPT.md §3). S4 asks of step 4 only what does
+  not depend on it, and the goldens of S4's form that exist answer `false` ("Observed", S4):
+  in no run did a call that returned give `false` or read another step. Two behaviors therefore
+  agree with every golden of step 4: the call returns `true` and the thread reads 4/62, and
+  the call does not return (through the property: the block never begins). The first is what
+  [Thm] describes of the call and what the rounding rule of the steps from 5 up gives; the
+  second is what steps 0 to 3 showed within the limit, and it was not what every run showed at
+  step 4, since the runs of the quarantined probes differed. R62 asks for the one the
+  documentation permits that assumes the least, which is the first. The code stops steps 0 to
+  4 and runs step 5 and above (commit 0e1d9bd2, as its message says); for step 4 that is not
+  what a golden shows, and it is the second behavior. No probe settles which holds: the
+  inputs that would are those of S4 with the return of the call recorded, on a host whose
+  three runs agree, which the oracle's did not. The
   goldens of steps 0 to 3 record only that the call had not returned within the probe's 0.6 s
   limit, not that the thread never runs again, which is what the code does; no probe within
   the one second of PROMPT.md §7.1 tells the two apart.
@@ -1827,7 +1875,19 @@ Source for S: the public goldens of the oracle run of cycle 63 (iOS 26.2).
   same form and the same step had runs that agreed on not having returned (0.07 through the
   call, 3.5/62 through the property); with the siblings disagreeing, that agreement is taken
   as chance, and step 4 as an input the host decides (S, R67). Those goldens were written for
-  probes that have since been rewritten (see "Probes") and are not evidence of the mapping.
+  probes that have since been rewritten in S4's form and are not evidence of the mapping; the
+  goldens of that form replaced them.
+- S4, from the goldens the oracle wrote after the rewrite (cycle 63, commit 90ca9e56): 0.07
+  through the call began its body and the `Bool` of S4 is `false` in all three runs
+  (`s1_set_priority_0_07`: `entered` `true`, `returned_otherwise` `false`); 3.5/62 through
+  the property gave `false` as well (`s2_instance_priority_half_3_5`: `began_otherwise`
+  `false`). So for these two cases the call did not return `false` and no value other than
+  step 4 was read in any run. The other cases of S4 have no golden: the probes that asked 4/62
+  and 3.5/62 through the call and 4/62 and 0.07 through the property were quarantined in their
+  first form, rewritten in S4's form, and then discarded with their quarantine lines, because
+  the oracle writes no golden for a probe that is listed (commit 4e78c004, PROMPT.md §7.6 step
+  5); the oracle's three runs of the rewritten form agreed for each, and what they agreed on
+  was not written anywhere. Those cases are asked again by probes of other names.
 
 ## Ended the process
 
@@ -2086,4 +2146,6 @@ Not a statement about Apple's behavior.
   `s2_instance_priority_step5`). Whether the call returns at step 4 is decided by the host
   (S, X25, R67): no golden records it, so stopping a thread put on step 4, which the code does,
   is not an answer the goldens give, and whether the unit can be finished with step 4 so is not
-  for this memo to say (R68; PROMPT.md §3). The rewritten probes of step 4 have no golden yet.
+  for this memo to say (R68; PROMPT.md §3). The goldens of S4's form that exist ("Observed", S4)
+  are met by a call that returns `true` and reads 4/62 as well as by one that does not return;
+  X25 says which of the two R62 asks for.
