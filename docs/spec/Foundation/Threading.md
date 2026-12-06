@@ -1885,9 +1885,10 @@ take the nearest other state, under its own name, and those rewritten probes bou
 
 ## Probes
 
-492 probes: 401 public and 91 holdout (18.5%), under `conformance/probes/Foundation/Threading/`
-and `conformance/holdout/Foundation/Threading/`. The bullets up to the last but three describe the
-429 probes of the baseline unit (cycle 55); the last three bullets describe the 63 of cycle 61.
+514 probes: 419 public and 95 holdout (18.5%), under `conformance/probes/Foundation/Threading/`
+and `conformance/holdout/Foundation/Threading/`. The bullets up to the last but four describe the
+429 probes of the baseline unit (cycle 55); the next three bullets describe the 63 of cycle 61,
+and the last the 22 of cycle 63.
 
 - Compile probes (PROMPT.md §7.5 item 2): one per entry of the area, 174 in all, each named in
   `api-docs` under `compileProbe`. A method or initializer is bound to a constant of its
@@ -1983,8 +1984,25 @@ and `conformance/holdout/Foundation/Threading/`. The bullets up to the last but 
   public probe of its item with other inputs (another argument object, a detached thread for
   one started with `start()`, another interval, one level deeper, another priority, the other
   order of posting, other raw values, three barriers for two, a second call, two keys for one)
-  and records only keys that public probe records (R60). Over the area the holdout is 91 of
-  492: 36 compile probes of 211 and 55 behavior probes of 281.
+  and records only keys that public probe records (R60).
+- Cycle 63: 22 behavior probes for S, 18 public and 4 holdout (18.2%), each built as T14's
+  and T40's (one `Thread(block:)`, the only thread, queue or timer of the probe's own; one
+  limit of 0.6 seconds shared by all its waits, in steps of 0.02 seconds; a thread that has
+  not returned is left behind). The probes of S1 (`s1_set_priority_*`) record `entered`,
+  `returned`, `result`, `read_back`, `priority` and `finished`; those of S2
+  (`s2_instance_priority_*`) set `threadPriority` before `start()` and record `entered`,
+  `read_back`, `priority` and `finished`. The fractions are written as the division of two
+  `Double` literals. Public for both routes (R59): `step4` (4/62), `step5` (5/62), `0_07`,
+  `half_3_5`, `half_4_5`, `0_09` and `half_5_5`, so that the step at which the call begins
+  to return, rounding to the nearest step, and the direction of the halves below step 6 are
+  each told apart by public goldens; S3 has `s3_set_priority_step3`, `s3_set_priority_step6`,
+  `s3_instance_priority_step3` and `s3_instance_priority_step6`, all public. The holdout
+  holds two probes of each route, each asking an input of S1's list whose nearest step public
+  probes of the same route also ask with other inputs, among them an input that is a step
+  exactly and one that is neither a step nor a half; each records only the keys those public
+  probes record (R60). The quarantined `a4_priority_mapping_gap` and
+  `a5_priority_instance_gap` are left as they are. Over the area the holdout is 95 of 514:
+  36 compile probes of 211 and 59 behavior probes of 303.
 
 ## For the implementer
 
