@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/Buffering/buffer_cancel_after_overflow_error",
+  "records": [
+    {
+      "key": "log after the overflow",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "down.subscription inner", "up.handed link", "up.send 7", "up.got max(0)", "up.send 8", "up.got max(0)", "up.send 9", "closure", "link.cancel", "up.got max(0)"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request unlimited", "down.subscription inner", "up.handed link", "up.send 7", "up.got max(0)", "up.send 8", "up.got max(0)", "up.send 9", "closure", "link.cancel", "up.got max(0)", "down.cancel", "link.cancel", "down.cancelled", "down.request unlimited", "down.requested"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["unlimited"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13d7a64ca853ee85a6f77229e9f749c7728bc883b738a500725eb0e3cc723e14"
+}

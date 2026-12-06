@@ -1,0 +1,53 @@
+{
+  "probe": "Combine/Buffering/buffer_element_inside_first_request_keep_full",
+  "records": [
+    {
+      "key": "log after the hand-over",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request max(2)", "link.answer value 7", "link.got max(0)", "down.subscription inner", "up.handed link"]
+    },
+    {
+      "key": "down has a subscription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "up.receive other", "subscribed", "up.hand link", "link.request max(2)", "link.answer value 7", "link.got max(0)", "down.subscription inner", "up.handed link", "down.request max(1)", "down.value 7", "down.returns max(0)", "link.request max(1)", "down.requested"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["7"]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "link requests",
+      "kind": "value",
+      "value": ["max(2)", "max(1)"]
+    },
+    {
+      "key": "link cancels",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "link returned",
+      "kind": "value",
+      "value": ["max(0)"]
+    },
+    {
+      "key": "closure calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "279162fa7b342c9e769042d584ddaae4754879709f3b12cf60805df74fb48ae8"
+}

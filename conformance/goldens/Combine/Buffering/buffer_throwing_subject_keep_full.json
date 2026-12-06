@@ -1,0 +1,33 @@
+{
+  "probe": "Combine/Buffering/buffer_throwing_subject_keep_full",
+  "records": [
+    {
+      "key": "chain built",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log before",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "tryMap 6", "down.failure first", "down.subscription other", "subscribed"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": ["failure first"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b7a48be17aedd95ec3dbc5aa48a6cbec3bf34f7ce3e1a567278dc5a7b870443"
+}

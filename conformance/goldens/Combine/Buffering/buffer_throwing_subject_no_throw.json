@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/Buffering/buffer_throwing_subject_no_throw",
+  "records": [
+    {
+      "key": "chain built",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log before",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "log after the subscription",
+      "kind": "value",
+      "value": ["subscribe", "tryMap 5", "down.subscription other", "subscribed"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["subscribe", "tryMap 5", "down.subscription other", "subscribed", "down.request max(1)", "down.value 5", "down.returns max(0)", "down.requested"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["5"]
+    },
+    {
+      "key": "completions",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bee17f0141b45325b3dbcfe8a93f01c2b9964dc802c8992fa33233ce43f75ac"
+}
