@@ -3,21 +3,30 @@
 Current milestone: M3 (Combine)
 Completed milestones: M0, M1, M2
 Last preflight: 2026-12-06
-Last updated: 2026-12-06 (cycle 62, closed)
+Last updated: 2026-12-06 (cycle 63, STOPPED by the human for a machine migration)
 
 ## In progress
 
-- CYCLE 63 STARTS WITH M3'S COMPLETION CHECK (item 38 (b), (c); `harness/CYCLE.md` step 9): every area line of `## M3`
-  is ticked (`Combine/Protocols` and `Combine/Buffering` merged in cycle 62). Launch the planner (`nashi-planner`): it
-  checks §9.1 M3 on main (`Combine/FoundationIntegration`, M3 scope, sits in `## M4` waiting for Foundation areas: the
-  planner says whether M3 waits for it), sorts the four carried M1/M2 tasks (keep under `## M3` or move to `## M4`) and
-  records it in the completion ADR; then `M3/retrospective`, then the compaction of the state files.
-- The full check is due in cycle 63 (`harness/merge-request` changed in cycle 62, main `6a0598eb`); it is also the
-  check of step 9.
+- STOPPED at cycle 63 by the human's instruction (machine migration); stop report in `NOTES_FOR_HUMAN.md`. Resume as
+  "How to resume" below says. Nothing was in flight at the stop: both workflows were stopped, no merge request is open,
+  and every daemon was stopped (they start again on demand).
+- M3 is NOT complete (planner, ADR-0058): `Combine/fuzz-8` (fuzz-loop, seeds 0 to 99999, `critical: false`, first
+  under `## M3`) must run clean on main, then `M3/retrospective`, then the planner again for the completion record (give
+  it the full `make check` result, `tools/api-coverage Combine --complete`, and the §3 rows on runtime, toolchain and
+  models); no Combine source may change between the clean run and that record. The four carried M1/M2 tasks are now
+  `beside:` lines of `## M4`. `fuzz-8` was stopped with the Linux side near seed 78,000; it committed nothing; relaunch
+  it whole (the oracle side is cached).
+- `Foundation/Threading` (area-loop, critical): run 2 and run 3 ended `oracle-refused` (status 4); the causes were
+  cleared in shard-0 (`4e78c004`, discard of five quarantined probes; `bd2272c4`, five probes returned to their goldened
+  source by ADR-0059). Run 4 was stopped at review; its commits (`dd4a9e23` to `0985b5fb`) stay in shard-0 and the next
+  run continues from them. The BACKLOG line says what its probe author must do. Until
+  `M4/oracle-quarantines-changed-probe` merges, a probe that has a golden is not edited where its runs may disagree.
+- The full check is due at the next cycle: cycle 63's run was stopped before it ended and wrote no line; it is
+  also the check of M3's completion.
 - Merges now go through `harness/merge-daemon` (item 37, main `e2e3a51e`): workflows return `queued` with a `requestId`;
   read `harness/merge-daemon --result <id>` (exit 3 while none) and record by `harness/CYCLE.md` step 7. No request is
-  open at the close of cycle 62 (000001 and 000002 merged).
-- Item 37 (g), cycles 63 and 64 still to report: helper tokens (both roles: cache read, new input, output) against
+  open at the stop of cycle 63.
+- Item 37 (g), cycle 64 still to report (cycle 63 is in `NOTES_FOR_HUMAN.md`): helper tokens (both roles: cache read, new input, output) against
   cycles 56 to 60 (35M, 4.5M, 0.30M) and every result lost to a bad JSON line or a stuck queue; more than one malformed
   helper line over the three cycles puts the helpers back on Opus 5.5 (item 37 (e)). Cycle 62 is the first.
 - `Foundation/Threading` ended `judge-failing` in cycle 61 (public 398/401, holdout 91/91): its commits stay in shard-0
@@ -50,7 +59,7 @@ Last updated: 2026-12-06 (cycle 62, closed)
   <adr>` exists but no workflow passes it.
 - The oracle stage of `area-loop` commits its area's lines of `conformance/quarantine.txt`: run one area at a time.
   Never edit the list.
-- State files are over their budgets (`tools/state-budget`): they are pruned at M3's completion (cycle 63).
+- State files are over their budgets (`tools/state-budget`): they are pruned at M3's completion.
 - The shared toolchain tree is built from main's patches (Swift 6.4.3); do not start two `toolchain/build` jobs during
   one `make check`. Runtime: objc4-951.7, aarch64 only. The 20 target-app clones exist only under `shard-0/apps/`.
 - A commit on main while the merge queue judges makes its fast-forward fail (`refused`): commit state only when no
@@ -64,13 +73,16 @@ Last updated: 2026-12-06 (cycle 62, closed)
 
 ## Next three things
 
-1. The planner's M3 completion check (step 9, item 38), with the full check of step 4 beside it; then `M3/retrospective`
-   and the compaction of the state files if the planner records M3 complete.
-2. If M3 is not complete: the lines the planner keeps under `## M3`, in order.
-3. Then `## M4` by ADR-0057: `Foundation/Threading` (`area-loop`, critical) continues from its shard-0 commits.
+1. `Combine/fuzz-8` (fuzz-loop) beside `Foundation/Threading` (area-loop, critical, continues from shard-0), with the
+   full check of step 4.
+2. After a clean `fuzz-8`: `M3/retrospective` (task-loop, critical), then the planner's M3 completion record, then the
+   compaction of the state files.
+3. Then `## M4` by ADR-0057, `M4/oracle-quarantines-changed-probe` as a `beside:` line.
 
 ## How to resume
 
+After the migration, check that `.worktrees/shard-0` came along with its commits (HEAD `0985b5fb` or later, clean tree),
+that `~/.nashi.env` holds no stop condition the human did not mean, then start the loop. The next cycle is 64.
 In tmux, at the repository root: `tmux new-window -d -n nashi-supervisor harness/supervisor`.
 The loop starts cycle N+1 in a new window `nashi-cycle-<N+1>`. The per-cycle procedure is `harness/CYCLE.md`.
 To stop, set `STOP_AFTER_MILESTONE` or `STOP_AFTER_DAYS` in `~/.nashi.env`; to stop at once,
@@ -78,19 +90,23 @@ kill the `nashi-supervisor` window.
 
 ## Tokens per role
 
-Tokens per role, cycle 62, record not final (input / cache creation / cache read / output):
-- supervisor, claude-opus-5-5: 130 / 984.7k / 7.17M / 17.8k
-- nashi-fixer, claude-opus-5-5: 134 / 272.7k / 4.92M / 33.9k
-- nashi-fixer-critical, claude-opus-5-5: 132 / 192.6k / 9.41M / 40.5k
-- nashi-helper, claude-sonnet-5-5: 76 / 662.9k / 616.3k / 7.3k
-- nashi-helper-critical, claude-opus-5-5: 20 / 111.1k / 252.6k / 2.8k
-- nashi-implementer, claude-opus-5-5: 184 / 273.4k / 6.51M / 36.6k
-- nashi-implementer-critical, claude-opus-5-5: 484 / 648.6k / 51.51M / 200.3k
-- nashi-probe-author, claude-opus-5-5: 276 / 603.8k / 10.22M / 111.7k
-- nashi-reviewer, claude-fable-5-2: 108 / 529.4k / 5.32M / 67.5k
-- nashi-spec-author, claude-fable-5-2: 84 / 217.9k / 3.13M / 46.5k
+Tokens per role, cycle 63, record not final (input / cache creation / cache read / output):
+- supervisor, claude-opus-5-5: 148 / 340.7k / 10.41M / 28.4k
+- nashi-helper, claude-sonnet-5-5: 90 / 118.2k / 1.40M / 9.0k
+- nashi-helper-critical, claude-sonnet-5-5: 80 / 697.2k / 646.6k / 9.2k
+- nashi-implementer-critical, claude-opus-5-5: 204 / 284.5k / 7.01M / 38.0k
+- nashi-planner, claude-fable-5-2: 90 / 247.5k / 3.86M / 50.8k
+- nashi-probe-author, claude-opus-5-5: 236 / 493.9k / 8.62M / 78.0k
+- nashi-reviewer, claude-fable-5-2: 92 / 359.7k / 3.47M / 56.0k
+- nashi-spec-author, claude-fable-5-2: 176 / 335.7k / 6.94M / 54.4k
 
 ## Recently completed
+- 2026-12-06 (cycle 63, STOPPED by the human for a machine migration, no stop at a usage limit): product units merged:
+  0; other units merged: 0; sendbacks: 0. The planner's M3 completion check (ADR-0058): not complete, `Combine/fuzz-8`
+  queued first, four carried tasks moved to `## M4`, PROMPT_AMENDMENTS item 39 recorded. `Foundation/Threading`: two
+  runs `oracle-refused` (status 4), causes cleared in shard-0 (discard; ADR-0059 restoration, with the task
+  `M4/oracle-quarantines-changed-probe` queued); run 4 stopped at review. `Combine/fuzz-8` stopped mid-run. The full
+  check was stopped unfinished.
 - 2026-12-06 (cycle 62, no stop at a usage limit): product units merged: 2; other units merged: 1; sendbacks: 0.
   Three workflow runs; the full check (pass, `d41c5494`, 2 narrowed merges). `M4/helpers-without-waiting` (`task-loop`,
   critical, alone in shard-0, item 37): merged, main `e2e3a51e` (merge daemon, `harness/step`, helpers on Sonnet 5.5);
@@ -130,13 +146,3 @@ Tokens per role, cycle 62, record not final (input / cache creation / cache read
   main `282f9ebb`: 116 public probes fail against the toolchain's Foundation; 11 findings, 6
   must-fix, 4 fixed, 2 probe points queued in the listing line. The planner (item 35 (e))
   wrote ADR-0057 and reordered `## M4`.
-- 2026-12-05 (cycle 58, about 10.5 hours, no stop at a usage limit): product units merged: 0;
-  other units merged: 1; sendbacks: 2. Two workflow runs, one direct merge request, the full
-  check. Recorded cycle 57's end (killed at 12 hours: `M4/planner-role` sent back, reverted).
-  Full check failed at the seed-dependent ratchet (ADR-0056). `M4/probe-host-fixed-hash-seed`
-  (`burndown`, critical): the first run's request lacked the retraction flag and was sent back;
-  restored (`803d7378`) and requested with `--retract-chance-passes 56`, sent back at
-  `readme-check` (the retraction left README's status block behind); a second run (scratch copy
-  of burndown that passes the flag) fixed `harness/merge-request` and condition 2 of the
-  retraction and merged, main `05b5f9f9`, under the full `make check`; 10 and 7 findings, 0 and
-  1 must-fix (fixed).
