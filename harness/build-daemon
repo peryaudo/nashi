@@ -45,6 +45,23 @@ or step 3's. Afterwards
 Sources/ObjCRuntime/build-frameworks) names the compilers, the triple and the
 flags to compile against all the modules and to link and run with them.
 
+The compilers this file starts itself (the modules of Swift alone, and step 4) are given the
+threads that `Sources/ObjCRuntime/build-frameworks --threads` prints when harness/limited starts
+it as it starts them, which is what the limits of harness/limited allow (that tool's docstring
+says how), as -num-threads, and nothing for one thread; the log says how many (THREADS_LINE).
+NASHI_COMPILER_THREADS=1 in the daemon's environment makes every build of the target serial.
+
+When a request asks for tests, they run after the four steps, when all were good. With a filter,
+they are `swift test --skip-build` with the filters of the requests. Without, the runner of every
+test target of the package (<bin>/<target>-test-runner, test_runners) runs at once with the others,
+inside the limits of one command of harness/limited, each as `swift test` runs it: its XCTest suites
+one after another in its one process, then its Swift Testing tests; what each printed goes to the
+log whole, runner after runner (run_test_runners). The suites of one target stay in one process
+because they share the one build of the frameworks the target's tests make for their run; the
+targets share no directory (each test makes its own below the temporary directory, named after its
+process or a UUID), no port and no build but the kept build of the value types, which
+build-frameworks holds under its lock while it builds or copies it.
+
 The tests of the package and the probes of the areas that are not listed are
 built by step 1, and the host of step 1 runs those probes; step 3 stages and runs
 the self-probes only (conformance/ProbeKit/Linux/README.md, "The Nashi target");
@@ -104,6 +121,17 @@ STAGE_TABLE = os.path.join("conformance", "holdout", "RegisteredProbes.swift")
 PROBES_OUT = "probes"
 HOST_SOURCE = os.path.join("conformance", "ProbeKit", "Linux", "Host", "main.swift")
 PROBES_LINE = "harness/build-daemon: error: the probes staged for the Nashi target were not built: %s"
+# The tests of the package: the mode in which this file runs the runners of the test targets at once
+# (run_test_runners), the name of a runner after its target's, and the lines of the log that say a
+# runner failed, that the tests could not be run, and how long the runners took.
+RUNNERS = "--test-runners"
+RUNNER_SUFFIX = "-test-runner"
+NO_TESTS_FOUND = 69  # EX_UNAVAILABLE: the status of a Swift Testing run that found no test, on Linux
+RUNNER_LINE = "harness/build-daemon: error: %s ended with %s"
+TESTS_LINE = "harness/build-daemon: error: the tests of the package were not run: %s"
+ALL_RUN_LINE = "harness/build-daemon: the runners of %d test targets ran at once in %.1f seconds; the memory.peak of their cgroup: %s"
+# The line of the log that says how many threads the compilers of the daemon's own commands use (compiler_threads).
+THREADS_LINE = "harness/build-daemon: the compilers use %d threads"
 # How the daemon tells the tests it starts that it is the one that started them: its pid.
 STARTED_BY = "NASHI_BUILD_DAEMON_SELF_TEST"
 REFUSED = "harness/build-daemon: the tests that build are run by the build daemon alone, after its first good build (harness/build-request)"
@@ -142,6 +170,30 @@ def read_flags(path):
     return flags
 
 
+def compiler_threads(log_path, root=None, cwd=None):
+    """The threads a compiler started by `run` may use: what `build-frameworks --threads` of the tree
+    <root> prints when harness/limited starts it as `run` starts a command, in `cwd` (the worktree, as
+    `run`), under the same limits. The log says how many."""
+    root = root or WT
+    command = [os.path.join(HARNESS, "limited"), sys.executable, "-B", os.path.join(root, "Sources", "ObjCRuntime", "build-frameworks"), "--threads"]
+    try:
+        done = subprocess.run(command, cwd=cwd or WT, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise TargetFailed("%s could not be run: %s" % (" ".join(command), error))
+    said = done.stdout.decode("utf-8", "replace")
+    if done.returncode != 0 or not re.match(r"[1-9][0-9]{0,5}\n\Z", said):
+        raise TargetFailed("%s ended with status %d and printed %r: %s" % (" ".join(command), done.returncode, said[:80],
+                                                                          done.stderr.decode("utf-8", "replace").strip()[-400:]))
+    with open(log_path, "a") as log:
+        log.write(THREADS_LINE % int(said) + "\n")
+    return int(said)
+
+
+def threads_option(threads):
+    """-num-threads for a module compiled whole, which is not given for one thread: that is the serial build."""
+    return ["-num-threads", str(threads)] if threads > 1 else []
+
+
 def swift_sources(directory):
     """Every *.swift file below `directory`, sorted, as SwiftPM takes the sources of a target.
     An entry that is not a directory or a regular file, a hidden one, and a *.swift name that
@@ -163,8 +215,8 @@ def swift_sources(directory):
     return found
 
 
-def swift_module(module, files, out, flags, log_path):
-    """Compile the sources `files` as the module `module` for the Nashi target into `out` and add it to `flags`."""
+def swift_module(module, files, out, flags, threads, log_path):
+    """Compile the sources `files` as the module `module` for the Nashi target into `out`, with `threads` threads, and add it to `flags`."""
     include, lib = os.path.join(out, "include"), os.path.join(out, "lib")
     if os.path.lexists(out):
         if os.path.islink(out) or not os.path.isdir(out):
@@ -174,7 +226,7 @@ def swift_module(module, files, out, flags, log_path):
     os.makedirs(lib)
     interface, library = os.path.join(include, module + ".swiftmodule"), os.path.join(lib, "lib%s.so" % module)
     status = run([flags["swiftc"], "-target", flags["triple"], "-swift-version", SWIFT_VERSION, "-module-name", module,
-                  "-parse-as-library", "-O", "-whole-module-optimization", "-enable-library-evolution",
+                  "-parse-as-library", "-O", "-whole-module-optimization", *threads_option(threads), "-enable-library-evolution",
                   "-emit-module", "-emit-module-path", interface, "-emit-library", "-module-link-name", module,
                   *flags["swiftc_flags"], *flags["link_flags"],
                   "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % module, "-Xlinker", "--no-undefined",
@@ -223,8 +275,9 @@ def target_modules(log_path, root=None, out=None):
             if status != 0:
                 raise TargetFailed("%s ended with status %d" % (os.path.relpath(command[0], root), status))
         flags = read_flags(os.path.join(uikit, "flags.json"))
+        threads = compiler_threads(log_path, root)
         for module in TARGET_SWIFT_MODULES:
-            swift_module(module, files[module], os.path.join(out, module), flags, log_path)
+            swift_module(module, files[module], os.path.join(out, module), flags, threads, log_path)
         with open(final + ".tmp", "w") as f:
             json.dump(flags, f, indent=1)
             f.write("\n")
@@ -266,12 +319,13 @@ def probe_stage(log_path, root=None, out=None):
             return None
         flags = read_flags(os.path.join(out, PROBEKIT_OUT, "flags.json"))
         sources = swift_sources(stage)
+        threads = compiler_threads(log_path, root)
         include, lib, host = os.path.join(made, "include"), os.path.join(made, "lib"), os.path.join(made, "bin", "ProbeHost")
         for directory in (include, lib, os.path.dirname(host)):
             os.makedirs(directory)
         interface, library = os.path.join(include, "ProbeStage.swiftmodule"), os.path.join(lib, "libProbeStage.so")
         status = run([flags["swiftc"], "-target", flags["triple"], "-swift-version", SWIFT_VERSION, "-module-name", "ProbeStage",
-                      "-parse-as-library", "-Onone", "-whole-module-optimization", "-emit-module", "-emit-module-path", interface,
+                      "-parse-as-library", "-Onone", "-whole-module-optimization", *threads_option(threads), "-emit-module", "-emit-module-path", interface,
                       "-emit-library", "-module-link-name", "ProbeStage", *flags["swiftc_flags"], *flags["link_flags"],
                       "-Xlinker", "-soname", "-Xlinker", "libProbeStage.so", "-Xlinker", "--no-undefined", *sources, "-o", library], log_path)
         if status != 0:
@@ -291,6 +345,104 @@ def probe_stage(log_path, root=None, out=None):
             log.write(PROBES_LINE % said + "\n")
         return False
     return True
+
+
+def test_runners():
+    """The runner of every test target of the package, sorted by target: <bin>/<target>-test-runner,
+    where <bin> is what `swift build --show-bin-path` prints and the test targets are those of
+    `swift package describe`. A test target without its runner is an error: it would not be run."""
+    def ask(command):
+        try:
+            done = subprocess.run(command, cwd=WT, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=600)
+        except (OSError, subprocess.TimeoutExpired) as error:
+            raise TargetFailed("%s could not be run: %s" % (" ".join(command), error))
+        if done.returncode != 0:
+            raise TargetFailed("%s ended with status %d: %s" % (" ".join(command), done.returncode, done.stderr.decode("utf-8", "replace").strip()[-400:]))
+        return done.stdout.decode("utf-8", "replace")
+
+    bin = ask(["swift", "build", "--show-bin-path"])
+    if not re.match(r"/[^\n]*\n\Z", bin):
+        raise TargetFailed("swift build --show-bin-path printed no one absolute path: %r" % bin[:200])
+    try:
+        package = json.loads(ask(["swift", "package", "describe", "--type", "json"]))
+        names = sorted(target["name"] for target in package["targets"] if target["type"] == "test")
+    except (ValueError, KeyError, TypeError) as error:
+        raise TargetFailed("swift package describe gave no list of targets: %s" % error)
+    if not names or not all(isinstance(name, str) and re.match(r"[A-Za-z0-9_-]+\Z", name) for name in names) or len(set(names)) != len(names):
+        raise TargetFailed("swift package describe names no test target, or one twice or by no name: %r" % names[:20])
+    runners = []
+    for name in names:
+        path = os.path.join(bin[:-1], name + RUNNER_SUFFIX)
+        try:
+            good = stat.S_ISREG(os.lstat(path).st_mode) and os.access(path, os.X_OK)
+        except OSError:
+            good = False
+        if not good:
+            raise TargetFailed("the test target %s has no runner %s" % (name, path))
+        runners.append(path)
+    return runners
+
+
+def package_tests(log_path, filters):
+    """The tests of the package; their status. With filters, `swift test --skip-build` with them.
+    Without, every test target's runner at once (run_test_runners), within the limits of one command."""
+    if filters:
+        return run(["swift", "test", "--skip-build"] + [word for f in filters for word in ("--filter", f)], log_path)
+    try:
+        runners = test_runners()
+    except TargetFailed as error:
+        with open(log_path, "a") as log:
+            log.write(TESTS_LINE % error + "\n")
+        return 1
+    return run([sys.executable, "-B", os.path.abspath(__file__), RUNNERS] + runners, log_path)
+
+
+def run_test_runners(runners):
+    """Run the test runners at once, each as `swift test` runs it: its XCTest tests with no argument,
+    then its Swift Testing tests with `--testing-library swift-testing`, with NO_COLOR and its
+    directory on LD_LIBRARY_PATH. What each printed is written out whole when all have ended, runner
+    after runner in the order given, each part after the line `$ <command>`, and a part that failed
+    is followed by RUNNER_LINE. Then ALL_RUN_LINE. A part passes when it ends with status 0, and the
+    Swift Testing part also with NO_TESTS_FOUND, which it ends with when the target has no such test
+    (`swift test` takes it so). Returns 0 when every part passed, otherwise 1."""
+    import concurrent.futures
+    import tempfile
+    started = time.monotonic()
+
+    def one(runner):
+        environment = dict(os.environ, NO_COLOR="1")
+        environment["LD_LIBRARY_PATH"] = os.pathsep.join(part for part in (os.environ.get("LD_LIBRARY_PATH"), os.path.dirname(runner)) if part)
+        parts = []
+        for command, passing in (([runner], (0,)), ([runner, "--testing-library", "swift-testing"], (0, NO_TESTS_FOUND))):
+            with tempfile.TemporaryFile() as said:
+                try:
+                    status = subprocess.run(command, cwd=WT, stdin=subprocess.DEVNULL, stdout=said, stderr=subprocess.STDOUT, env=environment).returncode
+                except OSError as error:
+                    said.write(("%s could not be run: %s\n" % (runner, error.strerror)).encode())
+                    status = 127
+                said.seek(0)
+                parts.append((command, said.read(), status, status in passing))
+        return parts
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, len(runners))) as pool:
+        ended = list(pool.map(one, runners))
+    out, failed = sys.stdout.buffer, False
+    for parts in ended:
+        for command, said, status, passed in parts:
+            out.write(("$ " + " ".join(command) + "\n").encode() + said + (b"" if said.endswith(b"\n") or not said else b"\n"))
+            if not passed:
+                failed = True
+                out.write((RUNNER_LINE % (" ".join(command), "status %d" % status if status > 0 else "signal %d" % -status) + "\n").encode())
+    try:
+        with open("/proc/self/cgroup") as f:
+            group = [line.rstrip("\n")[3:] for line in f if line.startswith("0::")][0]
+        with open(os.path.join("/sys/fs/cgroup", group.lstrip("/"), "memory.peak")) as f:
+            peak = "%s bytes" % f.read().strip()
+    except (OSError, IndexError):
+        peak = "not known"
+    out.write((ALL_RUN_LINE % (len(runners), time.monotonic() - started, peak) + "\n").encode())
+    out.flush()
+    return 1 if failed else 0
 
 
 def diagnostics(log_path):
@@ -341,11 +493,7 @@ def process(batch):
     build_rc = package_rc if package_rc != 0 else 0 if target_ok and probekit_ok and probes_ok is not False else 1
     test_rc = None
     if want_tests and build_rc == 0:
-        test_args = ["swift", "test", "--skip-build"]
-        if not unfiltered:
-            for f in filters:
-                test_args += ["--filter", f]
-        test_rc = run(test_args, log_path)
+        test_rc = package_tests(log_path, [] if unfiltered else filters)
     diags = diagnostics(log_path)
     for path, req in requests:
         tests_ok = None if not req.get("test") else (build_rc == 0 and test_rc == 0)
@@ -440,6 +588,9 @@ def main():
 
 
 def self_test(builds):
+    import importlib.machinery
+    import importlib.util
+    import resource
     import tempfile
     import unittest
 
@@ -528,6 +679,9 @@ final class Thing {}
                 said.append(r"(?m)^target\.py: the self-probe %s is not run: it needs the source set %s$" % (re.escape(name), re.escape(needs[name])))
         return said, unsaid, "from the main run loop: %s" % ("true" if RUN_LOOP_SET in built else "false")
 
+    # What stands for `swift` in the tests of the package: where the products are, and the package's targets.
+    PACKAGE_STAND_IN = ('#!/bin/sh\nif [ "$1 $2" = "build --show-bin-path" ]; then echo "$BIN_PATH"; exit 0; fi\n'
+                        'if [ "$1 $2" = "package describe" ]; then exec cat "$DESCRIBE"; fi\n')
     ON_TARGET_ONLY = "#if os(iOS) && _runtime(_ObjC)\nlet onlyOnTheTarget: Int = \"text\"\n#endif\n"
     NOT_ON_TARGET = "#if !os(iOS) || !_runtime(_ObjC)\nlet neverOnTheTarget: Int = \"text\"\n#endif\n"
 
@@ -541,7 +695,8 @@ final class Thing {}
             self.addCleanup(self.restore)
 
         def restore(self):
-            for name in ("STATE", "REQUESTS", "RESULTS", "LOGS", "IDLE_LIMIT", "target_modules", "probekit_target", "probe_stage", "own_source", "process", "run", "proven", "read_flags"):
+            for name in ("STATE", "REQUESTS", "RESULTS", "LOGS", "IDLE_LIMIT", "target_modules", "probekit_target", "probe_stage", "own_source", "process", "run", "proven", "read_flags",
+                         "compiler_threads"):
                 globals()[name] = self.saved[name]
             PROVEN.clear()
             os.environ.clear()
@@ -851,9 +1006,19 @@ final class Thing {}
             bin = os.path.join(self.dir, "bin")
             os.mkdir(bin)
             with open(os.path.join(bin, "swift"), "w") as f:
-                f.write('#!/bin/sh\necho "$1" >> "$CALLS"\n[ "$1" = build ] && exit "$BUILD_STATUS"\nexit "$TEST_STATUS"\n')
+                f.write(PACKAGE_STAND_IN + 'echo "$1" >> "$CALLS"\n[ "$1" = build ] && exit "$BUILD_STATUS"\nexit "$TEST_STATUS"\n')
             os.chmod(os.path.join(bin, "swift"), 0o755)
-            os.environ.update(PATH=bin + os.pathsep + os.environ["PATH"], CALLS=self.calls, BUILD_STATUS="0", TEST_STATUS="0")
+            products = os.path.join(self.dir, "products")
+            os.mkdir(products)
+            runner = os.path.join(products, "T" + RUNNER_SUFFIX)
+            with open(runner, "w") as f:
+                f.write('#!/bin/sh\nif [ $# = 0 ]; then echo test >> "$CALLS"; else echo "$2" >> "$CALLS"; fi\nexit "$TEST_STATUS"\n')
+            os.chmod(runner, 0o755)
+            describe = os.path.join(self.dir, "describe.json")
+            with open(describe, "w") as f:
+                json.dump({"targets": [{"name": "T", "type": "test"}, {"name": "L", "type": "library"}]}, f)
+            os.environ.update(PATH=bin + os.pathsep + os.environ["PATH"], CALLS=self.calls, BUILD_STATUS="0", TEST_STATUS="0",
+                              BIN_PATH=products, DESCRIBE=describe)
             self.target, self.probekit, self.probes = [], [], []
             globals()["proven"] = lambda log_path: True
 
@@ -900,12 +1065,12 @@ final class Thing {}
             self.assertEqual((result["build_ok"], result["probekit_ok"], result["tests_ok"], result["ok"]), (True, True, True, True))
             self.assertIn("probes_ok", result)
             self.assertIsNone(result["probes_ok"])
-            self.assertEqual((calls, self.probes), (["build", "test"], [(None, None)]))
+            self.assertEqual((calls, self.probes), (["build", "test", "swift-testing"], [(None, None)]))
 
         def test_probes_built_for_the_target_are_a_good_build(self):
             result, calls = self.answer(True, test=True, probes=True)
             self.assertEqual((result["build_ok"], result["probes_ok"], result["tests_ok"], result["ok"]), (True, True, True, True))
-            self.assertEqual((calls, len(self.probes)), (["build", "test"], 1))
+            self.assertEqual((calls, len(self.probes)), (["build", "test", "swift-testing"], 1))
 
         def test_probes_that_fail_for_the_target_fail_the_build_and_no_test_runs(self):
             result, calls = self.answer(True, test=True, probes=False)
@@ -937,7 +1102,7 @@ final class Thing {}
         def test_the_tests_run_after_both_steps(self):
             result, calls = self.answer(True, test=True)
             self.assertEqual((result["build_ok"], result["target_ok"], result["tests_ok"], result["ok"]), (True, True, True, True))
-            self.assertEqual((calls, len(self.target)), (["build", "test"], 1))
+            self.assertEqual((calls, len(self.target)), (["build", "test", "swift-testing"], 1))
 
         def test_failed_tests_are_no_failed_build(self):
             result, calls = self.answer(True, test=True, test_status=1)
@@ -948,7 +1113,7 @@ final class Thing {}
             ran, compilers = [], list(compilers)
 
             def stand_in(args, log_path, env=None):
-                if args[0] == "swift":
+                if args[0] == "swift" or RUNNERS in args:
                     return self.saved["run"](args, log_path)
                 ran.append((args, env[STARTED_BY]))
                 return statuses.pop(0)
@@ -1053,6 +1218,7 @@ final class Thing {}
             with open(os.path.join(self.out, PROBEKIT_OUT, "flags.json"), "w") as f:
                 json.dump(self.FLAGS, f)
             self.ran = []
+            globals()["compiler_threads"] = lambda log_path, root=None, cwd=None: 6
 
         def staged(self, *names, table=True):
             """A stage as tools/conform writes one: Stage.swift, the probes, and below conformance/holdout the table and the token."""
@@ -1102,6 +1268,7 @@ final class Thing {}
             interface, library = os.path.join(self.made, "include", "ProbeStage.swiftmodule"), os.path.join(self.made, "lib", "libProbeStage.so")
             self.assertEqual(module[:5], ["/nashi/swiftc", "-target", "arch-nashi-linux-gnu", "-swift-version", SWIFT_VERSION])
             self.assertEqual(module[module.index("-module-name") + 1], "ProbeStage")
+            self.assertEqual(module[module.index("-whole-module-optimization") + 1:module.index("-whole-module-optimization") + 3], ["-num-threads", "6"])
             self.assertEqual((module[module.index("-emit-module-path") + 1], module[-2:]), (interface, ["-o", library]))
             self.assertEqual(sorted(argument for argument in module if argument.endswith(".swift")), sources)
             for flags in (["-I", "/kit/include"], ["-L", "/kit/lib"]):
@@ -1392,7 +1559,646 @@ final class Thing {}
                     with self.assertRaises(ValueError):
                         kit_for_the_target(sets)
 
-    cases = (TargetModules,) if builds else (TargetStep, Process, ProbeKitStep, ProbeStageStep, Restart, Refused, KitForTheTarget)
+    def the_trees_frameworks_tool():
+        """Sources/ObjCRuntime/build-frameworks of this tree, as a module."""
+        loader = importlib.machinery.SourceFileLoader("nashi_build_frameworks", os.path.join(WT, "Sources", "ObjCRuntime", "build-frameworks"))
+        spec = importlib.util.spec_from_loader(loader.name, loader)
+        tool = importlib.util.module_from_spec(spec)
+        loader.exec_module(tool)
+        return tool
+
+    class Threads(Scratch):
+        """How many threads the compilers get under each override of harness/limited: what compiler_threads reads from
+        build-frameworks --threads, started by harness/limited as `run` starts a command, against what harness/limited says it
+        gives (--limits) and the quota it sets. The cgroups above the scopes of harness/limited are taken to set no limit."""
+
+        def setUp(self):
+            super().setUp()
+            self.tool = the_trees_frameworks_tool()
+            for name in ("NASHI_CPUS", "NASHI_CPU_QUOTA", "NASHI_MEM_MAX", "NASHI_TASKS_MAX"):
+                os.environ.pop(name, None)
+            self.cwd = os.path.join(self.dir, "cwd")
+            os.mkdir(self.cwd)
+
+        def limits(self):
+            done = subprocess.run([os.path.join(HARNESS, "limited"), "--limits"], cwd=self.cwd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            return json.loads(done.stdout)
+
+        def expected(self, quota=None):
+            """What harness/limited gives a command started now: its CPUs, the quota it sets (one CPU less than there are
+            without NASHI_CPU_QUOTA, at least one), and one thread for each THREAD_MEMORY of its memory limit and of the
+            address space this process passes on (tools/conform caps it for its tests), and for each THREAD_TASKS of the
+            limit of tasks."""
+            limits, cores = self.limits(), len(os.sched_getaffinity(0))
+            quota = min(limits["cpus"], max(1, cores - 1)) if quota is None else quota
+            space = resource.getrlimit(resource.RLIMIT_AS)[0]
+            tasks = int(os.environ.get("NASHI_TASKS_MAX", "4096"))
+            return max(1, min(limits["cpus"], quota, limits["memory_max"] // self.tool.THREAD_MEMORY, tasks // self.tool.THREAD_TASKS,
+                              *([] if space == resource.RLIM_INFINITY else [space // self.tool.THREAD_MEMORY])))
+
+        def threads(self, **environment):
+            saved = {name: os.environ.get(name) for name in environment}
+            os.environ.update(environment)
+            try:
+                return compiler_threads(self.log, WT, self.cwd)
+            finally:
+                for name, value in saved.items():
+                    if value is None:
+                        os.environ.pop(name)
+                    else:
+                        os.environ[name] = value
+
+        def test_without_an_override_the_threads_are_those_of_the_cpus_the_quota_and_the_memory(self):
+            expected = self.expected()
+            self.assertEqual(self.threads(), expected)
+            self.assertEqual(self.said(), THREADS_LINE % expected + "\n")
+            self.assertGreater(len(os.sched_getaffinity(0)), 1, "a machine of one CPU cannot tell the overrides apart")
+
+        def test_nashi_cpus_bounds_the_threads(self):
+            for cpus in ("1", "2", "3"):
+                with self.subTest(cpus=cpus):
+                    os.environ["NASHI_CPUS"] = cpus
+                    expected = self.expected()
+                    del os.environ["NASHI_CPUS"]
+                    self.assertLessEqual(expected, int(cpus))
+                    self.assertEqual(self.threads(NASHI_CPUS=cpus), expected)
+
+        def test_the_cpu_quota_bounds_the_threads_in_whole_cpus_and_never_below_one(self):
+            for quota, cpus in (("250%", 2), ("199%", 1), ("100%", 1), ("40%", 1)):
+                with self.subTest(quota=quota):
+                    self.assertEqual(self.threads(NASHI_CPU_QUOTA=quota), self.expected(quota=cpus))
+                    self.assertLessEqual(self.threads(NASHI_CPU_QUOTA=quota), cpus)
+
+        def test_the_memory_limit_bounds_the_threads_one_for_each_share_and_never_below_one(self):
+            share = self.tool.THREAD_MEMORY
+            for memory, most in (("%d" % (3 * share), 3), ("%d" % (2 * share - 1), 1), ("%dM" % (share // 1024 ** 2), 1), ("64M", 1)):
+                with self.subTest(memory=memory):
+                    os.environ["NASHI_MEM_MAX"] = memory
+                    expected = self.expected()
+                    del os.environ["NASHI_MEM_MAX"]
+                    self.assertLessEqual(expected, most)
+                    self.assertEqual(self.threads(NASHI_MEM_MAX=memory), expected)
+
+        def test_the_limit_of_tasks_bounds_the_threads_one_for_each_share_and_never_below_one(self):
+            share = self.tool.THREAD_TASKS
+            for tasks, most in (("%d" % (3 * share), 3), ("%d" % (2 * share), 2), ("%d" % (2 * share - 1), 1)):
+                with self.subTest(tasks=tasks):
+                    os.environ["NASHI_TASKS_MAX"] = tasks
+                    expected = self.expected()
+                    del os.environ["NASHI_TASKS_MAX"]
+                    self.assertLessEqual(expected, most)
+                    self.assertEqual(self.threads(NASHI_TASKS_MAX=tasks), expected)
+            self.assertEqual(self.threads(NASHI_TASKS_MAX="4096"), self.expected())
+
+        def test_the_request_file_of_the_directory_bounds_the_threads_and_the_smaller_of_it_and_nashi_cpus_holds(self):
+            os.makedirs(os.path.join(self.cwd, ".harness", "limited"))
+            with open(os.path.join(self.cwd, ".harness", "limited", "cpus"), "w") as f:
+                f.write("2\n")
+            self.assertEqual(self.threads(), min(2, self.expected()))
+            self.assertEqual(self.threads(NASHI_CPUS="1"), 1)
+            self.assertEqual(self.threads(NASHI_CPUS="3"), min(2, self.expected()))
+            with open(os.path.join(self.cwd, ".harness", "limited", "cpus"), "w") as f:
+                f.write("1\n")
+            self.assertEqual(self.threads(), 1)
+            self.assertEqual(self.threads(NASHI_CPUS="3"), 1)
+
+        def test_nashi_compiler_threads_bounds_the_threads_and_one_is_the_serial_build(self):
+            self.assertEqual(self.threads(NASHI_COMPILER_THREADS="1"), 1)
+            self.assertEqual(self.threads(NASHI_COMPILER_THREADS="2"), min(2, self.expected()))
+            self.assertEqual(self.threads(NASHI_COMPILER_THREADS="100000"), self.expected())
+            for wrong in ("0", "-1", "two", "", "1.5"):
+                with self.subTest(wrong=wrong):
+                    with self.assertRaises(TargetFailed) as raised:
+                        self.threads(NASHI_COMPILER_THREADS=wrong)
+                    self.assertIn("NASHI_COMPILER_THREADS is %r, not a positive integer" % wrong, str(raised.exception))
+
+        def test_overrides_together_give_the_smallest(self):
+            share = self.tool.THREAD_MEMORY
+            self.assertEqual(self.threads(NASHI_CPUS="3", NASHI_CPU_QUOTA="300%", NASHI_MEM_MAX="%d" % (2 * share)), min(2, self.expected()))
+            self.assertEqual(self.threads(NASHI_CPUS="2", NASHI_CPU_QUOTA="300%"), min(2, self.expected()))
+
+        def test_without_a_scope_the_address_space_bounds_the_threads(self):
+            """harness/limited falls back to ulimit where systemd-run makes no scope: the limit of the address space counts as the memory limit does."""
+            bin = os.path.join(self.dir, "no-systemd")
+            os.mkdir(bin)
+            with open(os.path.join(bin, "systemd-run"), "w") as f:
+                f.write("#!/bin/sh\nexit 1\n")
+            os.chmod(os.path.join(bin, "systemd-run"), 0o755)
+            share = self.tool.THREAD_MEMORY
+            here = self.tool.allowed_threads()
+            self.assertEqual(self.threads(PATH=bin + os.pathsep + os.environ["PATH"], NASHI_MEM_MAX="%d" % (4 * share)), min(4, here))
+            self.assertEqual(self.threads(PATH=bin + os.pathsep + os.environ["PATH"], NASHI_MEM_MAX="%d" % (4 * share), NASHI_CPUS="2"), min(2, here))
+
+        def test_a_tool_that_says_no_number_fails_with_what_it_said(self):
+            for index, (said, status) in enumerate((("x\n", 0), ("0\n", 0), ("3", 0), ("3\n4\n", 0), ("", 0), ("4\n", 1))):
+                with self.subTest(said=said, status=status):
+                    root = os.path.join(self.dir, "root-%d" % index)
+                    tool = os.path.join(root, "Sources", "ObjCRuntime", "build-frameworks")
+                    os.makedirs(os.path.dirname(tool))
+                    with open(tool, "w") as f:
+                        f.write("import sys\nsys.stdout.write(%r)\nsys.exit(%d)\n" % (said, status))
+                    with self.assertRaises(TargetFailed) as raised:
+                        compiler_threads(self.log, root, self.cwd)
+                    self.assertIn("ended with status %d and printed %r" % (status, said), str(raised.exception))
+            self.assertFalse(os.path.exists(self.log))
+
+        def test_a_failure_fails_the_step_it_is_asked_for(self):
+            def fails(log_path, root=None, cwd=None):
+                raise TargetFailed("no number")
+            globals()["compiler_threads"] = fails
+            out = os.path.join(self.dir, "out")
+            os.makedirs(os.path.join(out, PROBEKIT_OUT))
+            with open(os.path.join(out, PROBEKIT_OUT, "flags.json"), "w") as f:
+                json.dump(ProbeStageStep.FLAGS, f)
+            os.makedirs(os.path.dirname(os.path.join(out, STAGE_DIR, STAGE_TABLE)))
+            open(os.path.join(out, STAGE_DIR, STAGE_TABLE), "w").close()
+            ran = []
+            globals()["run"] = lambda args, log_path, env=None: ran.append(args) or 0
+            self.assertIs(probe_stage(self.log, self.dir, out), False)
+            self.assertEqual((ran, self.said()), ([], PROBES_LINE % "no number" + "\n"))
+            self.assertFalse(os.path.lexists(os.path.join(out, PROBES_OUT)))
+
+    class ModuleThreads(Scratch):
+        """The compiler of a module of Swift alone gets the threads compiler_threads says, as -num-threads."""
+
+        FLAGS = {"version": 1, "triple": "arch-nashi-linux-gnu", "swiftc": "/nashi/swiftc", "clang": "/nashi/clang",
+                 "swiftc_flags": ["-I", "/f/include"], "clang_flags": [], "link_flags": ["-L", "/f/lib"]}
+
+        def test_the_module_is_compiled_whole_with_the_threads_given(self):
+            for threads in (1, 7):
+                with self.subTest(threads=threads):
+                    ran = []
+
+                    def stand_in(args, log_path, env=None):
+                        ran.append(args)
+                        for flag in ("-o", "-emit-module-path"):
+                            open(args[args.index(flag) + 1], "w").close()
+                        return 0
+                    globals()["run"] = stand_in
+                    flags = dict(self.FLAGS)
+                    swift_module("Combine", ["/s/A.swift"], os.path.join(self.dir, "Combine-%d" % threads), flags, threads, self.log)
+                    command, = ran
+                    if threads == 1:
+                        self.assertNotIn("-num-threads", command)
+                    else:
+                        self.assertEqual(command[command.index("-whole-module-optimization") + 1:command.index("-whole-module-optimization") + 3], ["-num-threads", str(threads)])
+                        self.assertEqual(command.count("-num-threads"), 1)
+
+        def test_the_step_asks_for_the_threads_after_the_tools_and_gives_them_to_every_module(self):
+            asked = []
+
+            def threads_of(log_path, root=None, cwd=None):
+                asked.append(root)
+                return 5
+            ran = []
+
+            def stand_in(args, log_path, env=None):
+                ran.append(args)
+                if args[0].endswith("build-module"):
+                    out = args[args.index("--out") + 1]
+                    os.makedirs(out)
+                    with open(os.path.join(out, "flags.json"), "w") as f:
+                        json.dump(self.FLAGS, f)
+                for flag in ("-o", "-emit-module-path"):
+                    if flag in args:
+                        open(args[args.index(flag) + 1], "w").close()
+                return 0
+            globals().update(run=stand_in, compiler_threads=threads_of)
+            root, out = self.tree(), os.path.join(self.dir, "out")
+            self.assertTrue(target_modules(self.log, root, out), self.said() if os.path.exists(self.log) else "")
+            self.assertEqual(asked, [root])
+            modules = [command for command in ran if command[0] == "/nashi/swiftc"]
+            self.assertEqual([command[command.index("-module-name") + 1] for command in modules], list(TARGET_SWIFT_MODULES))
+            for command in modules:
+                self.assertEqual(command[command.index("-num-threads") + 1], "5")
+
+    class TestRunners(Scratch):
+        """The tests of the package: the runners of its test targets, found as `swift build --show-bin-path` and `swift package
+        describe` (stood in for here) name them, run at once inside one command of harness/limited, and what they printed."""
+
+        def setUp(self):
+            super().setUp()
+            self.bin, self.products = os.path.join(self.dir, "bin"), os.path.join(self.dir, "products")
+            os.mkdir(self.bin)
+            os.mkdir(self.products)
+            self.calls = os.path.join(self.dir, "calls")
+            with open(os.path.join(self.bin, "swift"), "w") as f:
+                f.write(PACKAGE_STAND_IN + 'echo "$@" >> "$CALLS"\nexit 0\n')
+            os.chmod(os.path.join(self.bin, "swift"), 0o755)
+            self.describe = os.path.join(self.dir, "describe.json")
+            os.environ.update(PATH=self.bin + os.pathsep + os.environ["PATH"], BIN_PATH=self.products, DESCRIBE=self.describe, CALLS=self.calls,
+                              MEETING=os.path.join(self.dir, "meeting"))
+            os.mkdir(os.environ["MEETING"])
+
+        def targets(self, *names, kinds=None):
+            with open(self.describe, "w") as f:
+                json.dump({"targets": [{"name": name, "type": "test"} for name in names] + [{"name": "Lib", "type": "library"}] + (kinds or [])}, f)
+
+        def runner(self, name, body):
+            """A runner whose XCTest part is `body` (sh), and whose Swift Testing part says so."""
+            path = os.path.join(self.products, name + RUNNER_SUFFIX)
+            with open(path, "w") as f:
+                f.write('#!/bin/sh\nif [ "$*" = "--testing-library swift-testing" ]; then echo "swift testing of %s"; exit 0; fi\n'
+                        'if [ $# != 0 ]; then echo "arguments: $*"; exit 9; fi\n%s' % (name, body))
+            os.chmod(path, 0o755)
+            return path
+
+        SUITE = ("echo \"Test Suite '%s' started at 2026-12-07 00:00:00.000\"\nsleep 0.2\n"
+                 "echo \"Test Suite '%s' passed at 2026-12-07 00:00:00.300\"\nsleep 0.2\n"
+                 "printf '\\t Executed 1 test, with 0 failures (0 unexpected) in 0.3 (0.3) seconds\\n'\n")
+
+        def meets(self, name, others):
+            """sh that says the runner has started and waits at most 30 seconds for the others to have started too."""
+            return ('touch "$MEETING/%s"\nfor i in $(seq 300); do ok=1; for o in %s; do [ -e "$MEETING/$o" ] || ok=; done; [ -n "$ok" ] && break; sleep 0.1; done\n'
+                    '[ -n "$ok" ] || { echo "%s waited alone"; exit 3; }\n') % (name, " ".join(others), name)
+
+        def test_every_runner_runs_at_once_with_the_others_and_what_each_printed_is_written_whole_in_order(self):
+            names = ["Third", "First", "Second"]
+            self.targets(*names)
+            runners = {name: self.runner(name, self.meets(name, [other for other in names if other != name]) + self.SUITE % (name, name)) for name in names}
+            self.assertEqual(package_tests(self.log, []), 0, self.said())
+            said = self.said()
+            expected = "".join("$ %s\n" % runners[name] + "Test Suite '%s' started at 2026-12-07 00:00:00.000\nTest Suite '%s' passed at 2026-12-07 00:00:00.300\n"
+                               "\t Executed 1 test, with 0 failures (0 unexpected) in 0.3 (0.3) seconds\n" % (name, name)
+                               + "$ %s --testing-library swift-testing\nswift testing of %s\n" % (runners[name], name) for name in sorted(names))
+            self.assertIn(expected, said)
+            self.assertRegex(said, r"\n%s\n\Z" % re.escape(ALL_RUN_LINE % (3, 0, "PEAK")).replace(r"0\.0", r"[0-9]+\.[0-9]").replace("PEAK", r"([0-9]+ bytes|not known)"))
+            self.assertNotIn("waited alone", said)
+            self.assertNotIn("error:", said)
+
+        def test_each_runner_is_given_what_swift_test_gives_it(self):
+            self.targets("Only")
+            os.environ["LD_LIBRARY_PATH"] = "/earlier"
+            runner = self.runner("Only", 'echo "no color: $NO_COLOR"\necho "libraries: $LD_LIBRARY_PATH"\necho "in: $(pwd)"\n')
+            self.assertEqual(package_tests(self.log, []), 0, self.said())
+            self.assertIn("$ %s\nno color: 1\nlibraries: /earlier%s%s\nin: %s\n" % (runner, os.pathsep, self.products, WT), self.said())
+
+        def test_a_runner_that_fails_or_is_killed_fails_the_tests_and_the_others_are_run_and_shown(self):
+            self.targets("Fails", "Killed", "Passes")
+            failing, killed = self.runner("Fails", "echo failing\nexit 1\n"), self.runner("Killed", "echo killed\nkill -9 $$\n")
+            passing = self.runner("Passes", self.SUITE % ("Passes", "Passes"))
+            self.assertEqual(package_tests(self.log, []), 1)
+            said = self.said()
+            self.assertIn("$ %s\nfailing\n%s\n" % (failing, RUNNER_LINE % (failing, "status 1")), said)
+            self.assertIn("$ %s\nkilled\n%s\n" % (killed, RUNNER_LINE % (killed, "signal 9")), said)
+            self.assertIn("$ %s\nTest Suite 'Passes' started" % passing, said)
+            for runner in (failing, killed, passing):
+                self.assertIn("$ %s --testing-library swift-testing\n" % runner, said)
+            self.assertIn("error:", RUNNER_LINE)
+
+        def test_a_swift_testing_part_that_fails_fails_the_tests_and_one_that_found_no_test_passes(self):
+            self.targets("Swift")
+            path = os.path.join(self.products, "Swift" + RUNNER_SUFFIX)
+            for status, passes in ((1, False), (2, False), (NO_TESTS_FOUND, True), (0, True)):
+                with self.subTest(status=status):
+                    with open(path, "w") as f:
+                        f.write('#!/bin/sh\n[ $# = 0 ] && exit 0\necho "swift testing"\nexit %d\n' % status)
+                    os.chmod(path, 0o755)
+                    self.assertEqual(package_tests(self.log, []), 0 if passes else 1)
+                    line = RUNNER_LINE % (path + " --testing-library swift-testing", "status %d" % status)
+                    if passes:
+                        self.assertNotIn("error:", self.said())
+                    else:
+                        self.assertIn("swift testing\n%s\n" % line, self.said())
+                    os.remove(self.log)
+
+        def test_an_xctest_part_that_ends_with_the_status_of_no_test_found_fails_the_tests(self):
+            self.targets("Plain")
+            runner = self.runner("Plain", "exit %d\n" % NO_TESTS_FOUND)
+            self.assertEqual(package_tests(self.log, []), 1)
+            self.assertIn(RUNNER_LINE % (runner, "status %d" % NO_TESTS_FOUND), self.said())
+
+        def test_a_test_target_without_its_runner_fails_the_tests_before_any_runs(self):
+            here = os.path.join(self.products, "Here" + RUNNER_SUFFIX)
+
+            def not_executable(path):
+                open(path, "w").close()
+                os.chmod(path, 0o644)
+            for what, spoil in (("missing", lambda path: None), ("not executable", not_executable), ("a directory", os.mkdir),
+                                ("a link to a runner", lambda path: os.symlink(here, path))):
+                with self.subTest(what=what):
+                    self.targets("Here", "Missing")
+                    self.runner("Here", 'touch "$MEETING/ran"\n')
+                    missing = os.path.join(self.products, "Missing" + RUNNER_SUFFIX)
+                    spoil(missing)
+                    self.assertEqual(package_tests(self.log, []), 1)
+                    self.assertEqual(self.said(), TESTS_LINE % ("the test target Missing has no runner %s" % missing) + "\n")
+                    self.assertFalse(os.path.exists(os.path.join(os.environ["MEETING"], "ran")))
+                    if os.path.isdir(missing) and not os.path.islink(missing):
+                        os.rmdir(missing)
+                    elif os.path.lexists(missing):
+                        os.remove(missing)
+                    os.remove(self.log)
+
+        def test_what_the_package_says_that_names_no_runner_fails_the_tests(self):
+            cases = (("a package without a test target", lambda: self.targets()),
+                     ("a test target named twice", lambda: self.targets("Twice", "Twice")),
+                     ("a test target named as no runner may be", lambda: self.targets("../Up")),
+                     ("no list of targets", lambda: open(self.describe, "w").write('{"products": []}')),
+                     ("no JSON", lambda: open(self.describe, "w").write("targets")),
+                     ("a target without a type", lambda: open(self.describe, "w").write('{"targets": [{"name": "T"}]}')))
+            for what, make in cases:
+                with self.subTest(what=what):
+                    make()
+                    self.runner("Twice", 'touch "$MEETING/ran"\n')
+                    self.assertEqual(package_tests(self.log, []), 1)
+                    self.assertTrue(self.said().startswith(TESTS_LINE % "swift package describe "), self.said())
+                    self.assertFalse(os.path.exists(os.path.join(os.environ["MEETING"], "ran")))
+                    os.remove(self.log)
+
+        def test_a_bin_path_that_is_no_absolute_path_or_a_package_command_that_fails_fails_the_tests(self):
+            self.targets("T")
+            self.runner("T", 'touch "$MEETING/ran"\n')
+            for what, environment, said in (("relative", dict(BIN_PATH="products"), "swift build --show-bin-path printed no one absolute path"),
+                                            ("empty", dict(BIN_PATH=""), "swift build --show-bin-path printed no one absolute path"),
+                                            ("describe fails", dict(DESCRIBE=os.path.join(self.dir, "missing.json")), "swift package describe --type json ended with status 1")):
+                with self.subTest(what=what):
+                    saved = {name: os.environ[name] for name in environment}
+                    os.environ.update(environment)
+                    self.assertEqual(package_tests(self.log, []), 1)
+                    os.environ.update(saved)
+                    self.assertTrue(self.said().startswith(TESTS_LINE % said), self.said())
+                    self.assertFalse(os.path.exists(os.path.join(os.environ["MEETING"], "ran")))
+                    os.remove(self.log)
+
+        def test_with_filters_the_tests_are_swift_test_with_them_and_no_runner_is_started_here(self):
+            self.targets("T")
+            self.runner("T", 'touch "$MEETING/ran"\n')
+            self.assertEqual(package_tests(self.log, ["A.B", "C"]), 0)
+            with open(self.calls) as f:
+                # harness/limited gives `swift test` --jobs when it gives fewer CPUs than there are.
+                self.assertRegex(f.read(), r"\Atest (--jobs [0-9]+ )?--skip-build --filter A\.B --filter C\n\Z")
+            self.assertFalse(os.path.exists(os.path.join(os.environ["MEETING"], "ran")))
+
+        def test_the_runners_are_started_through_harness_limited(self):
+            self.targets("T")
+            self.runner("T", "exit 0\n")
+            ran = []
+            globals()["run"] = lambda args, log_path, env=None: ran.append(args) or 0
+            self.assertEqual(package_tests(self.log, []), 0)
+            self.assertEqual(ran, [[sys.executable, "-B", os.path.abspath(__file__), RUNNERS, os.path.join(self.products, "T" + RUNNER_SUFFIX)]])
+
+    class FrameworksTool(Scratch):
+        """What Sources/ObjCRuntime/build-frameworks does at once and with how many threads, with stand-ins for its compilers."""
+
+        def setUp(self):
+            super().setUp()
+            self.tool = the_trees_frameworks_tool()
+
+        def test_a_limit_of_a_cgroup_is_read_as_cgroup_v2_writes_it(self):
+            directory = os.path.join(self.dir, "group")
+            os.mkdir(directory)
+            for name, text, value in (("cpu.max", "max 100000\n", None), ("cpu.max", "250000 100000\n", 2), ("cpu.max", "50000 100000\n", 0),
+                                      ("cpu.max", "3100000 100000\n", 31), ("memory.max", "max\n", None), ("memory.max", "1073741824\n", 1 << 30)):
+                with self.subTest(name=name, text=text):
+                    with open(os.path.join(directory, name), "w") as f:
+                        f.write(text)
+                    self.assertEqual(self.tool.cgroup_limit(directory, name), value)
+            for name, text, value in (("pids.max", "max\n", None), ("pids.max", "4096\n", 4096)):
+                with self.subTest(name=name, text=text):
+                    with open(os.path.join(directory, name), "w") as f:
+                        f.write(text)
+                    self.assertEqual(self.tool.cgroup_limit(directory, name), value)
+            for name, text in (("cpu.max", "max\n"), ("cpu.max", "1 0\n"), ("cpu.max", "-1 100000\n"), ("cpu.max", "1 2 3\n"), ("cpu.max", ""),
+                               ("memory.max", "lots\n"), ("memory.max", "1 2\n"), ("memory.max", ""), ("pids.max", "-1\n"), ("pids.max", "")):
+                with self.subTest(name=name, text=text):
+                    with open(os.path.join(directory, name), "w") as f:
+                        f.write(text)
+                    self.assertRaises(self.tool.Failed, self.tool.cgroup_limit, directory, name)
+            os.remove(os.path.join(directory, "cpu.max"))
+            self.assertIsNone(self.tool.cgroup_limit(directory, "cpu.max"))
+            os.mkdir(os.path.join(directory, "cpu.max"))
+            self.assertRaises(self.tool.Failed, self.tool.cgroup_limit, directory, "cpu.max")
+
+        def test_a_compiler_is_given_no_number_of_threads_for_one(self):
+            self.assertEqual([self.tool.threads_option("-j", 1), self.tool.threads_option("-j", 3), self.tool.threads_option("-num-threads", 2)],
+                             [[], ["-j", "3"], ["-num-threads", "2"]])
+            self.assertEqual([threads_option(1), threads_option(2)], [[], ["-num-threads", "2"]])
+
+        def test_every_limit_of_every_cgroup_above_the_process_counts_and_the_smallest_holds(self):
+            top = os.path.join(self.dir, "cgroup")
+            leaf = os.path.join(top, "user.slice", "app.slice", "run-1.scope")
+            os.makedirs(leaf)
+            membership = os.path.join(self.dir, "membership")
+            with open(membership, "w") as f:
+                f.write("0::/user.slice/app.slice/run-1.scope\n")
+            memory, tasks, endless = self.tool.THREAD_MEMORY, self.tool.THREAD_TASKS, resource.RLIM_INFINITY
+
+            def threads(cpus=64, space=endless):
+                return self.tool.allowed_threads(cpus=cpus, address_space=space, membership=membership, hierarchy=top)
+
+            def limit(directory, name, text):
+                with open(os.path.join(top, directory, name), "w") as f:
+                    f.write(text)
+            self.assertEqual(threads(), 64)
+            self.assertEqual(threads(cpus=7), 7)
+            self.assertEqual(threads(space=5 * memory + 1), 5)
+            limit("user.slice/app.slice/run-1.scope", "cpu.max", "3100000 100000\n")
+            limit("user.slice/app.slice/run-1.scope", "memory.max", "%d\n" % (40 * memory))
+            limit("user.slice/app.slice/run-1.scope", "pids.max", "4096\n")
+            self.assertEqual(threads(), 31)
+            limit("user.slice/app.slice", "memory.max", "%d\n" % (12 * memory))
+            self.assertEqual(threads(), 12)
+            limit("user.slice", "pids.max", "%d\n" % (9 * tasks + tasks - 1))
+            self.assertEqual(threads(), 9)
+            limit("user.slice", "cpu.max", "600000 100000\n")
+            self.assertEqual(threads(), 6)
+            self.assertEqual((threads(cpus=4), threads(space=3 * memory)), (4, 3))
+            os.environ["NASHI_COMPILER_THREADS"] = "2"
+            self.assertEqual(threads(), 2)
+            del os.environ["NASHI_COMPILER_THREADS"]
+            limit("user.slice", "cpu.max", "max 100000\n")
+            limit(".", "cpu.max", "100000 100000\n")
+            self.assertEqual(threads(), 9, "the top of the hierarchy, which has no limits of its own, was read")
+            limit("user.slice/app.slice", "memory.max", "%d\n" % (memory - 1))
+            self.assertEqual(threads(), 1)
+            limit("user.slice/app.slice", "memory.max", "lots\n")
+            self.assertRaises(self.tool.Failed, threads)
+            limit("user.slice/app.slice", "memory.max", "max\n")
+            for text in ("0::relative\n", "0::/a\n0::/b\n"):
+                with open(membership, "w") as f:
+                    f.write(text)
+                self.assertRaises(self.tool.Failed, threads)
+            with open(membership, "w") as f:
+                f.write("1:cpu:/old\n")
+            self.assertEqual(threads(), 64, "a process in no cgroup of the unified hierarchy has its CPUs alone")
+            os.remove(membership)
+            self.assertRaises(self.tool.Failed, threads)
+
+        def test_the_threads_of_this_process_are_no_more_than_its_cpus_and_at_least_one(self):
+            threads = self.tool.allowed_threads()
+            self.assertGreaterEqual(threads, 1)
+            self.assertLessEqual(threads, len(os.sched_getaffinity(0)))
+
+        def test_at_once_runs_the_calls_together_up_to_the_workers_and_in_order_with_one(self):
+            import threading
+            meeting, order = threading.Barrier(3, timeout=20), []
+            self.tool.at_once([lambda: meeting.wait()] * 3, 3)
+            alone = threading.Barrier(2, timeout=1)
+            self.assertRaises(threading.BrokenBarrierError, self.tool.at_once, [lambda: alone.wait()] * 2, 1)
+            self.tool.at_once([lambda number=number: order.append(number) for number in range(5)], 1)
+            self.assertEqual(order, list(range(5)))
+            busy, most, lock = [0], [0], threading.Lock()
+
+            def counted():
+                with lock:
+                    busy[0] += 1
+                    most[0] = max(most[0], busy[0])
+                time.sleep(0.05)
+                with lock:
+                    busy[0] -= 1
+            self.tool.at_once([counted] * 8, 2)
+            self.assertEqual(most[0], 2)
+
+        def test_at_once_waits_for_what_runs_starts_nothing_after_a_failure_and_raises_the_first_in_order(self):
+            import threading
+            ended, started = [], []
+            first_may_fail = threading.Event()
+
+            def first():
+                first_may_fail.wait(20)
+                time.sleep(0.2)
+                ended.append("first")
+                raise self.tool.Failed("first")
+
+            def second():
+                try:
+                    raise self.tool.Failed("second")
+                finally:
+                    first_may_fail.set()
+
+            def later():
+                started.append("later")
+            with self.assertRaises(self.tool.Failed) as raised:
+                self.tool.at_once([first, second, later], 2)
+            self.assertEqual((str(raised.exception), ended, started), ("first", ["first"], []))
+            with self.assertRaises(self.tool.Failed) as raised:
+                self.tool.at_once([lambda: started.append("one"), second], 1)
+            self.assertEqual((str(raised.exception), started), ("second", ["one"]))
+
+        def third_party(self):
+            """Sources of the value types of a few lines, the headers and the library of ICU, and compilers that are files."""
+            top = os.path.join(self.dir, "third-party")
+            for name in ("swift-foundation/Sources/_FoundationCShims/one.c", "swift-foundation/Sources/_FoundationCShims/two.c",
+                         "swift-foundation/Sources/_FoundationCShims/include/module.modulemap",
+                         "swift-foundation/Sources/FoundationEssentials/E.swift", "swift-foundation/Sources/FoundationInternationalization/I.swift",
+                         "swift-collections/Sources/One/C.swift", "unicode/module.modulemap", "lib/lib_FoundationICU.so",
+                         "toolchain/bin/swiftc", "toolchain/bin/clang", "toolchain/lib/swift/nashi/libswiftCore.so"):
+                os.makedirs(os.path.dirname(os.path.join(top, name)), exist_ok=True)
+                with open(os.path.join(top, name), "w") as f:
+                    f.write("// %s\n" % name)
+            return top
+
+        def compilers(self, meeting=None):
+            """A stand-in for `run` of the tool that writes what a command names after -o and -emit-module-path, and waits at
+            `meeting` while it compiles a C source."""
+            ran = []
+
+            def stand_in(command, timeout):
+                ran.append(command)
+                if meeting is not None and "-c" in command:
+                    meeting.wait()
+                for flag in ("-o", "-emit-module-path"):
+                    if flag in command:
+                        open(command[command.index(flag) + 1], "w").close()
+            self.tool.run = stand_in
+            return ran
+
+        def test_the_value_types_are_built_in_stages_with_the_threads_and_their_entry_is_the_same_for_any_number(self):
+            import threading
+            top = self.third_party()
+            toolchain = os.path.join(top, "toolchain", "bin")
+            unicode = (os.path.join(top, "unicode"), os.path.join(top, "lib", "lib_FoundationICU.so"))
+            cache = os.path.join(self.dir, "cache")
+            ran = self.compilers(threading.Barrier(2, timeout=20))
+            out = os.path.join(self.dir, "out-3")
+            for part in ("include", "lib"):
+                os.makedirs(os.path.join(out, part))
+            self.tool.value_types(out, top, cache, os.path.join(toolchain, "swiftc"), os.path.join(toolchain, "clang"), "x-nashi-linux-gnu", unicode, 60, 3)
+            swift = [command for command in ran if command[0].endswith("swiftc")]
+            self.assertEqual([command[command.index("-module-name") + 1] for command in swift], ["_FoundationCollections", "FoundationEssentials", "FoundationInternationalization"])
+            for command in swift:
+                self.assertEqual(command[command.index("-wmo") + 1:command.index("-wmo") + 3], ["-num-threads", "3"])
+                self.assertIn("-emit-library", command)
+                self.assertNotIn("-c", command)
+            self.assertEqual(sum(1 for command in ran if command[0].endswith("clang")), 2)
+            self.assertTrue(os.path.isfile(os.path.join(out, "lib", "libFoundationEssentials.so")))
+            entries = sorted(set(os.listdir(cache)) - {self.tool.CACHE_LOCK, self.tool.CACHE_MARKER})
+            self.assertEqual(len(entries), 1)
+            ran = self.compilers()
+            out = os.path.join(self.dir, "out-1")
+            for part in ("include", "lib"):
+                os.makedirs(os.path.join(out, part))
+            self.tool.value_types(out, top, cache, os.path.join(toolchain, "swiftc"), os.path.join(toolchain, "clang"), "x-nashi-linux-gnu", unicode, 60, 1)
+            self.assertEqual(ran, [], "another number of threads built the value types again")
+            self.assertEqual(sorted(set(os.listdir(cache)) - {self.tool.CACHE_LOCK, self.tool.CACHE_MARKER}), entries)
+            self.assertTrue(os.path.isfile(os.path.join(out, "lib", "libFoundationEssentials.so")))
+            for command in self.tool.value_type_steps(top, "/w", "/swiftc", "/clang", "x-nashi-linux-gnu", 1)[1:]:
+                self.assertNotIn("-num-threads", command[0])
+            stages = self.tool.value_type_steps(top, "/w", "/swiftc", "/clang", "x-nashi-linux-gnu", 4)
+            self.assertEqual([[command[command.index("-module-name") + 1] if "-module-name" in command else "C" for command in stage] for stage in stages],
+                             [["C", "C", "_FoundationCollections"], ["FoundationEssentials"], ["FoundationInternationalization"]])
+
+        def test_foundation_is_built_after_the_rest_which_is_built_at_once_and_every_swift_compiler_gets_the_threads(self):
+            import threading
+            top = self.third_party()
+            toolchain = os.path.join(top, "toolchain", "bin")
+            for name in ("swiftc", "clang"):
+                os.chmod(os.path.join(toolchain, name), 0o755)
+            meeting, log, lock = threading.Barrier(2, timeout=20), [], threading.Lock()
+
+            def note(what):
+                with lock:
+                    log.append(what)
+
+            def value_types(out, third_party, cache, swiftc, clang, triple, unicode, timeout, threads):
+                note(("value types", threads))
+                meeting.wait()
+                note("value types ended")
+
+            def stand_in(command, timeout):
+                name = command[command.index("-module-name") + 1] if "-module-name" in command else command[command.index("-c") + 1]
+                note(("start", name, command))
+                if name == "NashiRuntime":
+                    meeting.wait()
+                note(("end", name))
+            self.tool.run, self.tool.value_types = stand_in, value_types
+            self.tool.official_unicode = lambda official: ("/unicode", "/lib_FoundationICU.so")
+            self.tool.allowed_threads = lambda: 4
+            self.tool.build(os.path.join(self.dir, "out"), os.path.join(toolchain, "swiftc"), 60, top, os.path.join(self.dir, "cache"), None)
+            self.assertIn(("value types", 4), log)
+            starts = [entry for entry in log if entry[0] == "start"]
+            self.assertEqual(starts[-1][1], "Foundation")
+            foundation = log.index(starts[-1])
+            self.assertEqual(sum(1 for entry in log[foundation:] if entry[0] == "end"), 1, "Foundation was started before the others ended")
+            self.assertIn("value types ended", log[:foundation])
+            objc = log.index(next(entry for entry in starts if entry[1] == "ObjectiveC"))
+            self.assertLess(log.index(("end", "NashiRuntime")), objc, "ObjectiveC, which imports NashiRuntime, was started before it ended")
+            runtime = [entry[1] for entry in starts if os.path.dirname(entry[1]) == self.tool.HERE]
+            self.assertGreaterEqual(len(runtime), 2)
+            for name in runtime:
+                self.assertLess(log.index(("end", name)), objc)
+            for entry in starts:
+                command = entry[2]
+                if command[0].endswith("swiftc"):
+                    self.assertEqual(command[command.index("-O") + 1:command.index("-O") + 3], ["-j", "4"], entry[1])
+                    self.assertEqual(command.count("-j"), 1)
+
+        def test_threads_is_printed_alone_and_takes_no_other_argument(self):
+            tool = os.path.join(WT, "Sources", "ObjCRuntime", "build-frameworks")
+            done = subprocess.run([sys.executable, "-B", tool, "--threads"], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
+            self.assertEqual((done.returncode, done.stdout, done.stderr), (0, "%d\n" % self.tool.allowed_threads(), ""))
+            for more in (["--out", self.dir], ["--timeout", "5"]):
+                done = subprocess.run([sys.executable, "-B", tool, "--threads"] + more, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
+                self.assertEqual((done.returncode, done.stdout), (2, ""))
+                self.assertIn("--threads takes no other argument", done.stderr)
+            done = subprocess.run([sys.executable, "-B", tool], stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
+            self.assertEqual((done.returncode, done.stdout), (2, ""))
+            self.assertIn("--out", done.stderr)
+
+    cases = (TargetModules,) if builds else (TargetStep, Process, ProbeKitStep, ProbeStageStep, Restart, Refused, KitForTheTarget,
+                                             Threads, ModuleThreads, TestRunners, FrameworksTool)
     suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(case) for case in cases)
     result = unittest.TextTestRunner(verbosity=1).run(suite)
     if result.testsRun == 0 or result.skipped:
@@ -1409,6 +2215,8 @@ if __name__ == "__main__":
             print(REFUSED, file=sys.stderr)
             sys.exit(2)
         sys.exit(self_test(True))
+    if sys.argv[1:2] == [RUNNERS] and len(sys.argv) > 2:
+        sys.exit(run_test_runners(sys.argv[2:]))
     if sys.argv[1:]:
         print("usage: harness/build-daemon [--self-test]", file=sys.stderr)
         sys.exit(2)
