@@ -519,7 +519,10 @@ def at_once(lines):
         return 2
     caught = []
     for number in PASSED_ON:
-        signal.signal(number, lambda number, frame: caught.append(number))
+        # A signal the caller ignores (nohup, a background job) stays ignored, as it is for the
+        # serial run and for the steps, which inherit it.
+        if signal.getsignal(number) != signal.SIG_IGN:
+            signal.signal(number, lambda number, frame: caught.append(number))
     steps = [Step(line) for line in lines]
     try:
         jobs = cpus_given()
