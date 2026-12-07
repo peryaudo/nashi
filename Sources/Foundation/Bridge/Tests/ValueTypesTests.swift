@@ -347,9 +347,7 @@ private final class StandIn {
              + "public struct FileAttributeType: RawRepresentable, Sendable {\n    public let rawValue: String\n    public init(rawValue: String) { self.rawValue = rawValue }\n}\n"),
             (foundation.appendingPathComponent("FoundationInternationalization/International.swift"),
              "import FoundationEssentials\nimport _FoundationICU\npublic func international() -> Int { essential() * 2 }\n"
-             // ICU writes all four bytes of the version: the pointer is to the whole tuple, as one to
-             // its first element alone may be to a copy of that element (it was on x86_64).
-             + "public func unicodeVersion() -> Int { var version = UVersionInfo(0, 0, 0, 0); withUnsafeMutableBytes(of: &version) { u_getVersion($0.baseAddress!.assumingMemoryBound(to: UInt8.self)) }; return Int(version.0) }\n"
+             + "public func unicodeVersion() -> Int { var version = UVersionInfo(0, 0, 0, 0); withUnsafeMutablePointer(to: &version.0) { u_getVersion($0) }; return Int(version.0) }\n"
              + "public struct NumberFormatStyleConfiguration {\n    public struct Precision {\n        public static func fractionLength(_ length: Int) -> Precision { Precision() }\n    }\n}\n"
              + "public struct IntegerFormatStyle<Value: BinaryInteger> {\n    public init(locale: Locale) {}\n    public func format(_ value: Value) -> String { \"\" }\n}\n"
              + "public struct FloatingPointFormatStyle<Value: BinaryFloatingPoint> {\n    public init(locale: Locale) {}\n"
