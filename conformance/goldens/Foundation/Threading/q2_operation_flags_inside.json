@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/q2_operation_flags_inside",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "inside_asynchronous_concurrent_executing_finished",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "after_asynchronous_concurrent",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "after_finished",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b786629898186e56df89a9ea67931def25d2731c5e694b7626b0fd6b36cb11b"
+}

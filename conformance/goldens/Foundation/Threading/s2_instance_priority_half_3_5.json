@@ -2,12 +2,27 @@
   "probe": "Foundation/Threading/s2_instance_priority_half_3_5",
   "records": [
     {
-      "key": "began_otherwise",
+      "key": "entered",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "priority",
+      "kind": "value",
+      "value": -1.0
+    },
+    {
+      "key": "finished",
       "kind": "value",
       "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "62fcf25088a517f7b7628842f48786d935db421fa267ca99a692e025e1d98b5d"
+  "source_sha256": "657bd0128258e3d55b55ec74e975180b9c6a867a155893a6e4f0beb973e4c52e"
 }

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/t17_target_selector_state",
+  "records": [
+    {
+      "key": "before_executing_finished",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "inside_executing_finished_instance_main_class_main",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "after_finished_executing",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc7e187dac553d13327e3adc95a91f4b8e293b8247c8f67f5c314a61970f8e91"
+}
