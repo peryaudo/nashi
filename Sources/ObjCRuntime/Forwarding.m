@@ -23,8 +23,17 @@
 #include <stdlib.h>
 #import "NashiUnimplemented.h"
 
-// ForwardingTrampoline-arm64.S
+// ForwardingTrampoline-<architecture>.S: the handler of a message, and on x86_64 the handler of
+// a message whose result is returned in memory, which comes with the result's address first
+// (https://developer.apple.com/documentation/objectivec/objc_msgsend_stret). aarch64 has no
+// such convention: one handler takes both.
 extern void _NashiForwardMessage(void);
+#if defined(__x86_64__)
+extern void _NashiForwardMessageStret(void);
+#define NASHI_FORWARD_STRET _NashiForwardMessageStret
+#else
+#define NASHI_FORWARD_STRET _NashiForwardMessage
+#endif
 
 __attribute__((visibility("hidden")))
 id _NashiForwardingTarget(id receiver, SEL selector) {
@@ -51,5 +60,5 @@ id _NashiForwardingTarget(id receiver, SEL selector) {
 
 __attribute__((constructor))
 static void installForwardHandler(void) {
-    objc_setForwardHandler((void *)_NashiForwardMessage, (void *)_NashiForwardMessage);
+    objc_setForwardHandler((void *)_NashiForwardMessage, (void *)NASHI_FORWARD_STRET);
 }

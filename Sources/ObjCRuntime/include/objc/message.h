@@ -9,8 +9,13 @@
 // of the method it calls. With the older prototypes (OBJC_OLD_DISPATCH_PROTOTYPES,
 // <objc/objc-api.h>) the functions have the parameters the pages list and can be called as
 // they are; they are then variadic, which Swift cannot call: the pages state no Swift
-// declaration. The variants for structure and floating-point results are not on iOS for arm64
-// and are not declared.
+// declaration. The variants for structure and floating-point results are on iOS for x86_64
+// alone (https://developer.apple.com/documentation/objectivec/objc_msgsend_stret,
+// https://developer.apple.com/documentation/objectivec/objc_msgsendsuper_stret,
+// https://developer.apple.com/documentation/objectivec/objc_msgsend_fpret,
+// https://developer.apple.com/documentation/objectivec/method_invoke_stret) and are declared
+// for it: a structure result in memory comes with its address before the receiver, and a long
+// double result in the x87 register.
 
 #ifndef NASHI_OBJC_MESSAGE_H
 #define NASHI_OBJC_MESSAGE_H
@@ -36,10 +41,22 @@ struct objc_super {
 OBJC_EXPORT id _Nullable objc_msgSend(id _Nullable self, SEL _Nonnull op, ...);  // iOS 2.0
 OBJC_EXPORT id _Nullable objc_msgSendSuper(struct objc_super * _Nonnull super, SEL _Nonnull op, ...);  // iOS 2.0
 OBJC_EXPORT id _Nullable method_invoke(id _Nullable receiver, Method _Nonnull m, ...);  // iOS 2.0
+#if defined(__x86_64__)
+OBJC_EXPORT void objc_msgSend_stret(id _Nullable self, SEL _Nonnull op, ...);  // iOS 2.0
+OBJC_EXPORT void objc_msgSendSuper_stret(struct objc_super * _Nonnull super, SEL _Nonnull op, ...);  // iOS 2.0
+OBJC_EXPORT long double objc_msgSend_fpret(id _Nullable self, SEL _Nonnull op, ...);  // iOS 2.0
+OBJC_EXPORT void method_invoke_stret(id _Nullable receiver, Method _Nonnull m, ...);  // iOS 2.0
+#endif
 #else
 OBJC_EXPORT void objc_msgSend(void);  // iOS 2.0
 OBJC_EXPORT void objc_msgSendSuper(void);  // iOS 2.0
 OBJC_EXPORT void method_invoke(void);  // iOS 2.0
+#if defined(__x86_64__)
+OBJC_EXPORT void objc_msgSend_stret(void);  // iOS 2.0
+OBJC_EXPORT void objc_msgSendSuper_stret(void);  // iOS 2.0
+OBJC_EXPORT void objc_msgSend_fpret(void);  // iOS 2.0
+OBJC_EXPORT void method_invoke_stret(void);  // iOS 2.0
+#endif
 #endif
 
 #endif
