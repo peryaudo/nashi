@@ -37,3 +37,4 @@
 {"cycle": 58, "commit": "e6abab91b75aa6ebe0e41c78b8415563d535ed72", "result": "fail", "narrowed_merges": 5, "missed": false}
 {"cycle": 60, "commit": "f745f65cd8d69d375bd234dccda33fb7e9b65199", "result": "pass", "narrowed_merges": 3, "missed": false}
 {"cycle": 62, "commit": "d41c5494da60d83f9298430e1db515e369495d1c", "result": "pass", "narrowed_merges": 2, "missed": false}
+{"cycle": 65, "commit": "3b036322bb530eb60da428405c4dd586b4de21b2", "result": "fail", "narrowed_merges": 0, "missed": false}
