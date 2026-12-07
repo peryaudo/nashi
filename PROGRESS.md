@@ -3,33 +3,39 @@
 Current milestone: M3 (Combine)
 Completed milestones: M0, M1, M2
 Last preflight: 2026-12-06
-Last updated: 2026-12-06 (after cycle 63: migrated to the x86_64 host; cycle 64 is the first there)
+Last updated: 2026-12-07 (cycle 64 stopped by the human's order; the port is on main unjudged; cycle 65 is next)
 
 ## In progress
 
-- NEW HOST since 2026-12-06 (items 40 and 41, ADR-0060, ADR-0061): x86_64, 32 threads, 62 GiB, Ubuntu 24.04, repository
-  at `~/nashi`. Main does NOT build for the target here until `M4/objc4-x86_64` (first line of `## M3`, `task-loop`,
-  critical) has merged: the runtime has no x86_64 messenger, so every build of the build daemon ends at
-  `Sources/ObjCRuntime/build-frameworks` and `tools/conform` runs no probe. Therefore, until that unit has merged:
-  do NOT run step 4's `make check` on main, do NOT launch `burndown` or `compile-fix` for it, write no line to
-  `harness/full-check.jsonl`, and launch ONLY that unit, alone in shard-3 (`harness/shards path 3`), nothing else
-  (not `Combine/fuzz-8`: its fuzzer does not run without the fork's compilers; not `Foundation/Threading`). Its merge
-  is judged by the queue's full `make check`, the first green one on this host. In the cycle in which it has merged, or
-  the first after it: run step 4 in full on main, timed by step (lints, each Python suite, the package build and its
-  suites, each part's stage, build and run for each toolchain, the fuzzers' self-checks, the regression cases), write
-  the figures at the end of the line `M4/probe-run-in-parallel`, and log the line as the first of this host.
-- The port unit: the supervising session started `toolchain/build` on 2026-12-06 in the shared tree
-  (`~/.cache/nashi-toolchain`, fetched for x86_64); it builds the compilers and ends at the runtime, and the unit
-  continues from it (one build at a time; check `toolchain/build --status` first). After its build the measurement of
-  ADR-0060 (e) 3 is made in shard-3 (the BACKLOG line says how; the supervisor runs the holdout set); if it names
-  probes, the supervisor runs `tools/conform --retract-architecture --holdout --adr 60` in the shard and commits the
-  lists under the unit's `Item` trailer. Back to the planner only for ADR-0060 (g).
+- THE HUMAN'S ORDER OF 2026-12-07 (PROMPT_AMENDMENTS item 42; read it first): cycle 64 was killed and the port
+  `M4/objc4-x86_64` merged without the queue's verdict, main `1634d8cf` (the supervising session replayed its fifteen
+  commits as the gateway does; the merge log's line has `judged: false`). Before that: reviewed (6 findings, 0
+  must-fix), two full `make check` runs passed in shard-3 (ratchet held over 22,190 listed probes, public and holdout:
+  no retraction, no `--retract-architecture` mode was added), and the queue's full run (request `000003`) failed in one
+  check, `NotificationTests.testSendersEqualityConversionsRemovalAndThreads` (`Sources/Foundation/Notification/Tests/
+  Programs/Notifications/main.swift:341`, "a post loads the sender outside the lock: (loads: 1, underTheLock: 1)").
+  Main builds for the target `x86_64-nashi-linux-gnu` now.
+- THE ORDER FROM CYCLE 65 (item 42 (c)): the slowness of `make check` is the top priority. Launch first
+  `M4/target-build-uses-cores` (task-loop, critical, shard-3) and beside it `M4/probe-run-in-parallel` (task-loop,
+  critical, shard-1: `harness/shards path 1`, after `harness/shards sync`); the second is asked to merge only after
+  the first has merged and shard-1 has taken main. Only after both: `M4/notification-timing-check` (third line of
+  `## M3`). Beside them, as slots allow, `Combine/fuzz-8` (shard-2) and `Foundation/Threading` (shard-0), never a unit
+  on the two tasks' paths. A unit of the two that the queue sends back for nothing but the check named above is not
+  reworked: restore it in its shard by reverting the queue's reverts (one by one, under the item's trailer) and
+  request it again, at most twice.
+- STEP 4 IN CYCLE 65 (item 42 (b)): main has no full pass on this host. Run `make check` on main in the background as
+  step 4 says and log its line, the first of this host, in `harness/full-check.jsonl` (`narrowed_merges` 0). If it
+  fails in nothing but the check named above: log `fail`, `missed: false`, do NOT launch `burndown` for it and do NOT
+  stop launching; the two tasks go on. Any other failure is handled as step 4 says. One full run takes about 95
+  minutes here and holds one core (that is what the two tasks change). The times by step are measured by the two units
+  themselves (their lines say so), not by the supervisor.
 - Four shards from cycle 64 (`harness/concurrency.json`: 4 shards, 8 agents), one lane each: shard-0 the Foundation
   chain, shard-1 the second Foundation lane (opens only when `M4/lists-merge-by-lines` has merged), shard-2 Combine and
   the fuzzers, shard-3 harness and toolchain tasks. `harness/adjust-concurrency` still rewrites the shards to 1 when it
   changes the agents: restore the 4 after any run that changed it, until `M4/shards-held` has merged. `NASHI_MEM_MAX`
-  is not set yet (the default is half the machine for each command): the supervising session sets it in `~/.nashi.env`
-  before more than two shards build at once (ADR-0061 (f)).
+  is set to 16G in `~/.nashi.env` since 2026-12-07 (a cap for each limited command, not a reservation; a build that
+  ends at the cap shows as a killed compiler: raise it there, never above 30G) until `M4/limits-per-shard` has merged
+  (ADR-0061 (f)).
 - Measured on this host on 2026-12-06 beside a toolchain build of 20 jobs, one after another: the lints and Python
   suites of `make lint` that need no compiler all pass and take about 15 minutes, of which `oracle/OracleHost/pytests/
   test_run.py` 315 s, `test_workflow_merge.py` 234 s, `test_merge_request.py` 187 s, `tools/hook-test` 40 s; the oracle
@@ -38,8 +44,7 @@ Last updated: 2026-12-06 (after cycle 63: migrated to the x86_64 host; cycle 64 
 - Why a check holds one core here (the human asked on 2026-12-06; measured on the implementer's run in shard-3): the
   Python suites run one after another and mostly wait (1,045 s of a lint recipe of 1,130 s), the package's suites run
   in one process (569 s), each module for the target is one single-threaded compiler call, and the probes run one at a
-  time. Tasks: `M4/probe-run-in-parallel` and `M4/target-build-uses-cores` (new), both after the port and
-  `M4/limits-per-shard`. Ubuntu's crash reporter (apport) also takes each crash of a test's child process: at least
+  time. Tasks: `M4/target-build-uses-cores` then `M4/probe-run-in-parallel`, first in the order (item 42). Ubuntu's crash reporter (apport) also takes each crash of a test's child process: at least
   1 s each, 200 calls in the 569 s of the suites. The human turned it off on 2026-12-06 (`sudo systemctl disable --now
   apport.service`): `/proc/sys/kernel/core_pattern` is now `core`, and with the core size limit of 0 no file is
   written. If that file names apport again, the suites that crash a child on purpose run slow.
@@ -55,8 +60,8 @@ Last updated: 2026-12-06 (after cycle 63: migrated to the x86_64 host; cycle 64 
   source by ADR-0059). Run 4 was stopped at review; its commits (`dd4a9e23` to `0985b5fb`) stay in shard-0 and the next
   run continues from them. The BACKLOG line says what its probe author must do. Until
   `M4/oracle-quarantines-changed-probe` merges, a probe that has a golden is not edited where its runs may disagree.
-- The full check on main is due as the first bullet says (after the port's merge): cycle 63's run was stopped before
-  it ended and wrote no line. M3's completion check runs its own after `fuzz-8` and the retrospective.
+- The full check on main is due in cycle 65 as the third bullet says: cycle 63's run was stopped before it ended and
+  wrote no line, and cycle 64 ran none. M3's completion check runs its own after `fuzz-8` and the retrospective.
 - Merges now go through `harness/merge-daemon` (item 37, main `e2e3a51e`): workflows return `queued` with a `requestId`;
   read `harness/merge-daemon --result <id>` (exit 3 while none) and record by `harness/CYCLE.md` step 7. No request is
   open at the stop of cycle 63.
@@ -96,7 +101,7 @@ Last updated: 2026-12-06 (after cycle 63: migrated to the x86_64 host; cycle 64 
   in a worktree (two shards only after `M4/lists-merge-by-lines`). Never edit the list.
 - State files are over their budgets (`tools/state-budget`): they are pruned at M3's completion.
 - The shared toolchain tree is built from main's patches (Swift 6.4.3); do not start two `toolchain/build` jobs during
-  one `make check`. Runtime: objc4-951.7, with a messenger for aarch64 only until the port merges; from cycle 64 no
+  one `make check`. Runtime: objc4-951.7, with messengers for aarch64 and x86_64 (main `1634d8cf`); from cycle 64 no
   machine judges aarch64 (last main recorded there: `6f5098f4`). The 20 target-app clones exist only under
   `shard-0/apps/`. The official toolchain is `~/.local/toolchains/swift-6.4.3-RELEASE-ubuntu24.04-x86_64`.
 - A commit on main while the merge queue judges makes its fast-forward fail (`refused`): commit state only when no
@@ -110,10 +115,11 @@ Last updated: 2026-12-06 (after cycle 63: migrated to the x86_64 host; cycle 64 
 
 ## Next three things
 
-1. `M4/objc4-x86_64` (task-loop, critical, alone in shard-3), and nothing else until it has merged; then the full
-   check of step 4 on main, timed by step.
-2. Then `Combine/fuzz-8` (fuzz-loop, shard-2) beside `Foundation/Threading` (area-loop, critical, continues from
-   shard-0 after a sync) and the harness tasks of ADR-0061 in shard-3 (`M4/shards-held` first), one at a time.
+1. `M4/target-build-uses-cores` (task-loop, critical, shard-3) and beside it `M4/probe-run-in-parallel` (task-loop,
+   critical, shard-1), merged in that order; step 4's full check on main in the background (item 42 (b)).
+2. Then `M4/notification-timing-check`; beside these, as slots allow, `Combine/fuzz-8` (fuzz-loop, shard-2) and
+   `Foundation/Threading` (area-loop, critical, continues from shard-0 after a sync); then the harness tasks of
+   ADR-0061 in shard-3 (`M4/shards-held` first), one at a time.
 3. After a clean `fuzz-8`: `M3/retrospective` (task-loop, critical, shard-3), then the planner's M3 completion record,
    then the compaction of the state files; then `## M4` by ADR-0057 and ADR-0061.
 
@@ -139,6 +145,15 @@ Tokens per role, cycle 63, record not final (input / cache creation / cache read
 - nashi-spec-author, claude-fable-5-2: 176 / 335.7k / 6.94M / 54.4k
 
 ## Recently completed
+- 2026-12-07 (cycle 64, STOPPED by the human's order, no stop at a usage limit; no cycle record):
+  product units merged: 0; other units merged: 1 (`M4/objc4-x86_64`, forced, item 42); sendbacks: 1 (the same unit,
+  request `000003`, one check of `NotificationTests`). `M4/objc4-x86_64` (`task-loop`, critical, alone in shard-3): the
+  x86_64 ELF messenger, forwarding with struct returns, the toolchain's tests per architecture; 6 findings, 0 must-fix,
+  the fixer made no commit; two full checks passed in the shard (the second 94 minutes), the queue's failed in one
+  timing check; run 2 had restored the commits and was repeating that test when the cycle was killed. Listed target
+  areas on x86_64: NSString 1908/1908, NSNumber 435/435, NSError 523/524 and 1 quarantined, RunLoop 223/229 and 6
+  quarantined. Measured why a check holds one core; `M4/target-build-uses-cores` queued; apport turned off by the
+  human. No full check ran on main. Item 37 (g), cycle 64: not worked out (the cycle left no record).
 - 2026-12-06 (cycle 63, STOPPED by the human for a machine migration, no stop at a usage limit): product units merged:
   0; other units merged: 0; sendbacks: 0. The planner's M3 completion check (ADR-0058): not complete, `Combine/fuzz-8`
   queued first, four carried tasks moved to `## M4`, PROMPT_AMENDMENTS item 39 recorded. `Foundation/Threading`: two
