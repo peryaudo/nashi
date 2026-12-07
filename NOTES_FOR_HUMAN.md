@@ -126,3 +126,10 @@ Information, no question waits on you. Recorded as PROMPT_AMENDMENTS item 42.
 - **Order from cycle 65.** `M4/target-build-uses-cores` first (shard-3), `M4/probe-run-in-parallel` beside it (shard-1) and merged after it, then the timing check; the other lanes run beside them. Each of the two is still judged by the queue's full check (about 95 minutes, one core, until they merge); if that one check fails there again, the unit is restored and requested again, at most twice, without rework.
 - **Set on this machine.** `NASHI_MEM_MAX=16G` in `~/.nashi.env` (a cap for each limited command until `M4/limits-per-shard` has merged). apport is off, as you turned it.
 - **Still pending with you:** rotating the R2 token.
+
+## 2026-12-07 (cycle 65): your session's Fable tokens were counted as cycle 64's supervisor
+
+Information, no question waits on you. Recorded as PROMPT_AMENDMENTS item 43 and ADR-0062.
+- **What happened.** `tools/usage-log` counts every main session of the repository as the supervisor, so your supervising session (Fable 5.2), which carried out item 42, made the record of cycle 64 fail `tools/usage-log --verify`, and cycle 65's full `make check` stopped in `make lint` after 3 minutes.
+- **Nothing was reverted or discarded**, as you instructed: the port stays on main. The record is closed with `tools/usage-log --cycle 64 --discarded ADR-0062`; the mark covers only that one line's disagreement, and judges and waives nothing of the port.
+- **Until `M4/usage-log-cycle-session` merges** (queued under `## M4`, critical, after the two tasks of item 42 (c)), every cycle in which your session speaks is marked the same way, after a verify that shows nothing else.
