@@ -33,9 +33,12 @@ that unit: the memo asks again, under "S", the one question the oracle has not a
 answers are under "Observed" (S): step 5 is returned from, and three runs did not agree on step 4,
 whose answer the memo therefore takes as decided by the host (S, RULEBOOK R67). The run after
 cycle 63 continues the same unit: S4 states, as an item of its own, what is asked of an input
-of step 4, and for which inputs and routes it is asked. After the review of that run its probes
-also record whether the call returned or the block began, and the two step-4 probes of S1 and
-S2 that had goldens are back in the common form.
+of step 4 (only what the API decides), and for which inputs and routes it is asked. The third
+run added to S4's form a record of whether the call returned or the block began; the oracle's
+three runs did not agree on it for any of the four public inputs, so S4 does not ask it and
+says so (ADR-0059). The two step-4 probes of S1 and S2 whose goldens of three agreeing runs
+predate S4 stay in the common form; what those goldens hold, and what follows from them for
+the code, is under "Observed" (S) and X25.
 
 The reference pages say what each lock method returns, that `NSLock` is not recursive and must
 be unlocked by the thread that locked it, how a condition releases and retakes its lock around a
@@ -1277,26 +1280,40 @@ else is recorded: no time, no count of waits, no order between threads.
     Recorded: whether the body began (`Bool`; it begins before the priority changes, so this
     does not depend on the step), and one `Bool` that is `true` only if the call returned and
     either gave `false` or was followed by a value `v` of `Thread.threadPriority()` with
-    `(v * 62.0).rounded() != 4.0`, and beside them whether the call returned within the limit
-    (`Bool`). A call that has not returned at the limit leaves the second `false`, exactly as a
-    call that returned `true` and read step 4 does; the third tells the two apart.
+    `(v * 62.0).rounded() != 4.0`. A call that has not returned at the limit leaves it `false`,
+    exactly as a call that returned `true` and read step 4 does. Two records, no third.
   - Through the property (the route of S2): `threadPriority` of the unstarted thread is set to
-    the input before `start()`, and the block marks that it began and reads
-    `Thread.threadPriority()`. Recorded: whether the block began within the limit (`Bool`), and
-    one `Bool` that is `true` only if the block began and read a value `v` with
-    `(v * 62.0).rounded() != 4.0`. A block that has not begun at the limit leaves both `false`.
-  - Not recorded in S4's form: the value read, whether the thread finished, any time or count
-    of waits. Whether the call returned or the block began is recorded, because without it a
-    golden of `false` is met alike by a thread that is stopped and by one that runs at step 4,
-    and no golden would show that a value was read at all (review of the third run). Where
-    three oracle runs do not agree on it, the probe is quarantined by PROMPT.md §7.2, and that
-    is the answer the closing paragraph of S describes.
-  - What the two `Bool`s tell apart: of the four open answers of S ("does not return",
+    the input before `start()`, and the block reads `Thread.threadPriority()`. Recorded: one
+    `Bool` that is `true` only if the block began and read a value `v` with
+    `(v * 62.0).rounded() != 4.0`. A block that has not begun at the limit leaves it `false`.
+    One record, no second.
+  - Never recorded in S4's form, in these probes or in any other probe of the area written
+    from now on: whether a call with an input of step 4 returned within a limit, whether a
+    block of a thread set to step 4 began within a limit, the value read, whether the thread
+    finished, any time or count of waits. The oracle has been asked whether the call returns
+    or the block begins in two designs. The first (the common form, cycle 63) ended with four
+    of six public probes quarantined, their three runs not agreeing. The second (S4's form
+    with a record `returned` beside the call's two and a record `began` beside the
+    property's one, after the review of the third run) ended with the three runs disagreeing
+    for each of the four public inputs: 4/62 and 3.5/62 through the call, 4/62 and 0.07
+    through the property. No golden of that second design was written and the probes are
+    back at the text above (ADR-0059). The value is one the scheduling of the host decides
+    and the API does not (RULEBOOK R67; PROMPT.md §3, a behavior that is nondeterministic on
+    the simulator), and the question is closed: it is not asked a third time, under these
+    names or under new ones.
+  - What the `Bool` of S4 tells apart: of the four open answers of S ("does not return",
     "returns `true` and reads step 4", "returns `false`", "returns and reads another value")
     a `true` shows one of the last two in some run; `false` in all three runs leaves the first
-    two, which the record of whether the call returned (or the block began) tells apart. A step-4 input whose value is read as step 3 or
-    step 5 when the call does return (the rounding rule failing below step 5) also gives
+    two, between which S4's form does not decide. A step-4 input whose value is read as step 3
+    or step 5 when the call does return (the rounding rule failing below step 5) also gives
     `true`, so the item covers the rule as well as the result of the call.
+  - What is left to the code. In S4's form the two remaining answers are both met, so for
+    what S4 asks the implementation may take either behavior the documentation permits (X25).
+    The two probes of the common form that S1 keeps at step 4 (0.07 through the call, 3.5/62
+    through the property) are not of S4's form: they have goldens of three agreeing runs that
+    record the steps reached, and a golden binds the code whatever the memo thinks of how the
+    agreement came about (RULEBOOK R2, PROMPT.md §2.3 items 3 and 4). "Observed" (S) says
+    what they hold and X25 what that leaves of the choice.
 
 What the answers decide. If the three oracle runs of a probe of S1 or S2 agree, its golden is
 the answer for that input, and the answers together give the step at which the call begins to
@@ -1502,29 +1519,40 @@ R62).
   ten threads against one limit; three oracle runs did not agree, both probes are quarantined
   and neither has a golden. S1 to S3 asked them again, one input on one thread per probe (cycle
   63): step 5 is returned from; of step 4 four probes were quarantined, three runs not
-  agreeing although each made one thread, and the two whose runs agreed have the same form, so
-  their agreement shows no answer ("Observed", S). By the closing paragraph of S, whether the
-  call returns (or the block begins) at step 4 is decided by the host's scheduling and not by
-  the API (R67), and whether the unit can be finished
-  with it is not for this memo to say (R68; PROMPT.md §3). The goldens of S4's form written
-  before the review of the third run answer `false` ("Observed", S4): in no run did a call that
-  returned give `false` or read another step; they did not record whether the call returned. Two behaviors therefore
-  agree with every golden of step 4: the call returns `true` and the thread reads 4/62, and
-  the call does not return (through the property: the block never begins). The first is what
-  [Thm] describes of the call and what the rounding rule of the steps from 5 up gives; the
-  second is what steps 0 to 3 showed within the limit, and it was not what every run showed at
-  step 4, since the runs of the quarantined probes differed. R62 asks for the one the
-  documentation permits that assumes the least, which is the first, and Nashi takes it: it
-  stops steps 0 to 3 and runs step 4 and above, so the call at step 4 returns `true` and reads
-  4/62 and a thread set to step 4 before `start()` begins and reads 4/62 (it stopped step 4
-  as well from commit 0e1d9bd2 until this choice). It also agrees with the quarantined runs,
-  in some of which the call at step 4 returned or the block began. The probes of S4 now record
-  the return of the call and the start of the block, and the restored probes of 0.07 through
-  the call and 3.5/62 through the property do so in the common form; their goldens settle which
-  holds where three runs agree. The
+  agreeing although each made one thread, and two had runs that agreed ("Observed", S). S4's
+  form with a record of the return or of the start of the block was then asked for the four
+  public inputs, and the three runs did not agree for any of them (S4, ADR-0059). By the
+  closing paragraph of S, whether the call returns (or the block begins) at step 4 is decided
+  by the host's scheduling and not by the API (R67); whether the unit can be finished with it
+  is not for this memo to say (R68; PROMPT.md §3). What is unobserved, and stays here, is the
+  rule: no source and no set of agreeing runs says that step 4 is always returned from or
+  never.
+  What the goldens of step 4 leave. Those of S4's form answer `false` ("Observed", S4): in no
+  run did a call that returned give `false` or read another step, and they do not record
+  whether the call returned. Two behaviors meet them: the call returns `true` and the thread
+  reads 4/62, and the call does not return within the limit (through the property: the block
+  does not begin). The first is what [Thm] describes of the call and what the rounding rule
+  of the steps from 5 up gives; the second is what steps 0 to 3 showed. While the two probes
+  of the common form at step 4 were in S4's form too, nothing told the two apart, R62 asked
+  for the first, and Nashi took it (commit 4639989e: steps 0 to 3 stop, step 4 and above
+  run; it had stopped step 4 as well from commit 0e1d9bd2 until then). Those two probes are
+  in the common form again, and their goldens of three agreeing runs, which the oracle
+  writes again for that source, record for 0.07 through the call that the body began and the
+  call had not returned at the limit, and for 3.5/62 through the property that the block had
+  not begun ("Observed", S). R62 chooses only where no golden decides, and here two do: of
+  the two behaviors only the second meets them, and a rule stated by step, as RULEBOOK R10
+  requires (never by the two inputs), that meets every golden of step 4 is that a thread at
+  step 4 is not returned to within the limit, on both routes, as at steps 0 to 3. That is a
+  statement about what the gate compares, not about what the simulator always does: in
+  other runs of the same question it returned (the quarantined probes). Should the oracle
+  not write those two goldens as before, the two behaviors are both met again and the choice
+  of R62 is the first.
+  The inputs that would settle the rule are those of S4 with the return of the call
+  recorded, on a host whose runs agree; the oracle's did not, twice, and the question is not
+  put again (S4). The
   goldens of steps 0 to 3 record only that the call had not returned within the probe's 0.6 s
-  limit, not that the thread never runs again, which is what the code does; no probe within
-  the one second of PROMPT.md §7.1 tells the two apart.
+  limit, not that the thread never runs again; no probe within the one second of PROMPT.md
+  §7.1 tells the two apart.
 - X27. Whether a queue lets an operation go before or after its completion block runs, and
   so whether `operationCount` counts it and `waitUntilAllOperationsAreFinished()` waits for
   the block (D34, D45): Nashi lets it go first, so a completion block that waits for its own
@@ -1882,30 +1910,32 @@ Source for S: the public goldens of the oracle run of cycle 63 (iOS 26.2).
   of each the call returned or the block began and in another it had not. Two probes of the
   same form and the same step had runs that agreed on not having returned (0.07 through the
   call, 3.5/62 through the property); with the siblings disagreeing, that agreement is taken
-  as chance, and step 4 as an input the host decides (S, R67). Those goldens were written for
-  probes that have since been rewritten in S4's form and are not evidence of the mapping; the
-  goldens of that form replaced them.
-- S4, from the goldens the oracle wrote after the rewrite (cycle 63, commit 90ca9e56): 0.07
-  through the call began its body and the `Bool` of S4 is `false` in all three runs
-  (`s1_set_priority_0_07`: `entered` `true`, `returned_otherwise` `false`); 3.5/62 through
-  the property gave `false` as well (`s2_instance_priority_half_3_5`: `began_otherwise`
-  `false`). Neither golden shows that a value was read: a call that had not returned and a block
-  that had not begun give the same `false`, and those goldens did not record whether either
-  happened. The two probes have since been restored to their first form (S1's and S2's common
-  form), whose earlier goldens of three agreeing runs recorded that the call had not returned
-  and the block had not begun; the oracle writes their goldens again. The other cases of S4 have no golden: the probes that asked 4/62
-  and 3.5/62 through the call and 4/62 and 0.07 through the property were quarantined in their
-  first form, rewritten in S4's form, and then discarded with their quarantine lines, because
-  the oracle writes no golden for a probe that is listed (commit 4e78c004, PROMPT.md §7.6 step
-  5); the oracle's three runs of the rewritten form agreed for each, and what they agreed on
-  was not written anywhere. Those cases are asked again by probes of other names, whose
-  goldens (commit 8892d724) answer `false` as well: 4/62 and 3.5/62 through the call began
-  their bodies and gave `returned_otherwise` `false` (`s4_set_priority_step4`,
-  `s4_set_priority_half_3_5`), and 4/62 and 0.07 through the property gave `began_otherwise`
-  `false` (`s4_instance_priority_step4`, `s4_instance_priority_0_07`). None of these goldens
-  shows a call that returned `false` or a value other than step 4, and none shows that a value
-  was read, since none recorded whether the call returned or the block began; those probes now
-  record it (S4) and the oracle writes their goldens again.
+  as chance, and step 4 as an input the host decides (S, R67). Their goldens (commit
+  dd6f21ab) are goldens all the same: `s1_set_priority_0_07` recorded `entered` `true`,
+  `returned`, `result`, `read_back` and `finished` `false` and `priority` -1.0, and
+  `s2_instance_priority_half_3_5` recorded `entered`, `read_back` and `finished` `false` and
+  `priority` -1.0. The two probes were rewritten in S4's form for one run (their goldens of
+  commit 90ca9e56 then held `entered` `true` with `returned_otherwise` `false`, and
+  `began_otherwise` `false`) and restored to the common form after the review of the third
+  run (R48). Their source is again the one the goldens of dd6f21ab name; the golden files
+  hold the records of the rewritten source until the oracle writes them again.
+- S4, the four public cases under their own names (cycle 63, commit 8892d724): 4/62 and
+  3.5/62 through the call began their bodies and gave `returned_otherwise` `false`
+  (`s4_set_priority_step4`, `s4_set_priority_half_3_5`), and 4/62 and 0.07 through the
+  property gave `began_otherwise` `false` (`s4_instance_priority_step4`,
+  `s4_instance_priority_0_07`). None of these goldens shows a call that returned `false` or a
+  value other than step 4, and none shows that a value was read: a call that had not returned
+  and a block that had not begun give the same `false`. (These cases were first asked by
+  probes quarantined in the common form, rewritten in S4's form and discarded with their
+  quarantine lines in commit 4e78c004, PROMPT.md §7.6 step 5; the names above ask them
+  again.)
+- S4 with the return recorded: after the review of the third run each of those four probes
+  also recorded whether the call returned (`returned`) or the block began (`began`). The
+  oracle's three runs of each did not agree, no golden was written for that source, and the
+  four files are back at the source of the goldens above (ADR-0059). So for 4/62 and 3.5/62
+  through the call and for 4/62 and 0.07 through the property the simulator returned from
+  the call, or began the block, in some run and not in another. This is the second design in
+  which the question had no single answer, and S4 does not ask it again.
 
 ## Ended the process
 
@@ -2107,11 +2137,11 @@ and the last the 22 of cycle 63.
     `s3_set_priority_step6`, `s3_instance_priority_step3` and `s3_instance_priority_step6`, all
     public.
   - S4, the cases of step 4 in S4's form: through the call `s4_set_priority_step4` (4/62) and
-    `s4_set_priority_half_3_5` (3.5/62) record `entered`, `returned` and `returned_otherwise`;
-    through the property `s4_instance_priority_step4` (4/62) and `s4_instance_priority_0_07`
-    (0.07) record `began` and `began_otherwise`; all four public. With the two restored
-    probes above, each of 4/62, 0.07 and 3.5/62 has a public probe of step 4 on each route
-    that records whether the call returned or the block began. The input 0.06 is asked through
+    `s4_set_priority_half_3_5` (3.5/62) record `entered` and `returned_otherwise`; through
+    the property `s4_instance_priority_step4` (4/62) and `s4_instance_priority_0_07` (0.07)
+    record `began_otherwise`; all four public, and none records whether the call returned or
+    the block began (S4: the records `returned` and `began` added after the review of the
+    third run were taken back, ADR-0059). The input 0.06 is asked through
     each route by a holdout probe. The new public probes ask again, under new names and with the
     source of af4b8204, the four public cases whose probes were discarded in 4e78c004, and the
     holdout likewise asks again under a new name its case discarded there; the two older public
@@ -2119,11 +2149,9 @@ and the last the 22 of cycle 63.
   - The holdout holds four probes of S, two of each route, each with an input of S1's list that
     is neither an exact step nor a half. Each records only the keys the public probes of its
     step and route record, and those public probes observe the same behavior with other inputs
-    (R60): for step 4 through the call (keys `entered` and `returned_otherwise`)
-    `s4_set_priority_step4` and `s4_set_priority_half_3_5`, and `s1_set_priority_0_07` for
-    `entered`; for step 4 through the property (keys `began` and `began_otherwise`)
-    `s4_instance_priority_step4` and `s4_instance_priority_0_07`, and
-    `s2_instance_priority_half_3_5` for whether the block began (its key `entered`); for step 5 through the call
+    (R60): for step 4 through the call `s4_set_priority_step4` and
+    `s4_set_priority_half_3_5`; for step 4 through the property `s4_instance_priority_step4`
+    and `s4_instance_priority_0_07`; for step 5 through the call
     `s1_set_priority_step5` and `s1_set_priority_half_4_5`; for step 5 through the property
     `s2_instance_priority_step5` and `s2_instance_priority_half_4_5`. Their names are kept out of
     this memo (R56).
@@ -2168,9 +2196,13 @@ Not a statement about Apple's behavior.
 - The choices R62 asks for are X2 to X4, X23 to X27 under "Not probed". Of the
   priority scale, the goldens show steps 0 to 3 not returned from within the limit and step 5
   and above returned from (S1 to S3: `s3_set_priority_step3`, `s1_set_priority_step5`,
-  `s2_instance_priority_step5`). Whether the call returns at step 4 is decided by the host
-  (S, X25, R67): no golden records it. The goldens of S4's form that exist ("Observed", S4)
-  are met by a call that returns `true` and reads 4/62 as well as by one that does not return;
-  the code takes the first, which R62 asks for (X25): `highestStoppedStep` in `Thread.swift`
-  is step 3, and the program `Threads` checks that 0.07, 3.5/62 and 4/62 return `true` and
-  read 4/62 through the call and through the property, and that 2.5/62 (step 3) never begins.
+  `s2_instance_priority_step5`). Of step 4 the goldens of S4's form ("Observed", S4) are met
+  by a call that returns `true` and reads 4/62 as well as by one that does not return within
+  the limit, and the code of commit 4639989e takes the first (it runs step 4). The two probes
+  of the common form at step 4 (`s1_set_priority_0_07`, `s2_instance_priority_half_3_5`) are
+  back at the source whose goldens record that the call had not returned and the block had
+  not begun; once the oracle has written those goldens again, a code that runs step 4 fails
+  both, and the rule by step that meets every golden of step 4 is the one of commit 0e1d9bd2:
+  step 4 is not returned to within the limit on either route (X25). The checks of the program
+  `Threads` that 0.07, 3.5/62 and 4/62 return `true` and read 4/62 follow the code. No branch
+  on 0.07 or 3.5/62 themselves (R10).
