@@ -513,6 +513,10 @@ and launches 242), the target's 4 parts 224 (builds 147, the rest 76), 1,631 in 
 them (builds summed over the parts 784 and 74, self-checks and launches 235 and 77). The peak of
 the resident memory of the worktree's processes, sampled every second, was 7,817 MiB serially and
 5,536 MiB at once. A part's probes stay in one host process: its launches are seconds of it.
+On 2026-12-07 in shard-3, the full `make check` of this change passed in 2,029 seconds (the
+toolchain's 38 parts 346 seconds at once, the target's 4 parts 92), and then `tools/conform
+--ratchet` passed three times in a row, 758, 769 and 740 seconds, each "ratchet ok" of the 22,190
+probes listed, while other shards' builds ran at every sample taken every 30 seconds.
 The Python suites of the Makefile at once are another unit's (`M4/python-suites-at-once`).
 
 ## Not here yet
