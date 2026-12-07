@@ -30,6 +30,9 @@ const helperFor = critical => (critical ? ROLES.helperCritical : ROLES.helper)
 const read = sections => `First read \`CLAUDE.md\`, then read the designated sections: ${sections}. Also read \`PROMPT_AMENDMENTS.md\` and \`RULEBOOK.md\`.\n`
 // All commits of one unit carry its Item trailer; review, merge, and revert select commits by it.
 const where = unit => `Work only inside the shard worktree ${args.shardDir} (cd there first). Commit your files by explicit path. Write every commit message in the form of harness/commit-template.txt: a subject "[${args.milestone}][<module>] <summary>" of at most 72 characters, a blank line, a description of what changed and why wrapped at 72 columns, a blank line, and the trailer "Item: ${unit}"; pass it with \`git commit -F - -- <paths> <<'EOF'\`. The commit-msg hook rejects anything else.\n`
+// The rules area-loop states to its implementer (ADR-0063): the fuzz groups of M3 are fixed here,
+// and their reviews found the same kinds of defect as the reviews of the areas.
+const IMPL_RULES = ' Three rules of RULEBOOK.md that the reviews of Combine kept finding broken (ADR-0063) decide whether the unit passes review, so check each before you commit. R64: trap on the precondition the memo states under "Ended the process" and on nothing narrower or wider, never in a state, on a thread, or at a call that no recorded sequence reached. R69: before a call that hands control to code the unit does not own, leave the state and the counted demand as a call back into the unit from inside it needs them. R70: write as an answer from the oracle only what the cited golden records.'
 
 const WORK = {
   type: 'object',
@@ -250,7 +253,7 @@ const results = await pipeline(args.groups, async group => {
   if (before.problem) return { ...base, status: 'lost', stage: 'commit-check', ...before.problem }
   const done = await agent(
     `${read('PROMPT.md §2.3 and §7.6')}${where(group.id)}
-The following fail and are believed to share one root cause (group ${group.id}): ${JSON.stringify(group.probes || [])}. Hint: ${group.hint || 'none'}. Identify the root cause first and state it. Then fix the implementation, never the probes or goldens, and never by special-casing the failing inputs. Do not read conformance/holdout/; for holdout failures you are told only the area name. Commit.`,
+The following fail and are believed to share one root cause (group ${group.id}): ${JSON.stringify(group.probes || [])}. Hint: ${group.hint || 'none'}. Identify the root cause first and state it. Then fix the implementation, never the probes or goldens, and never by special-casing the failing inputs. Do not read conformance/holdout/; for holdout failures you are told only the area name.${IMPL_RULES} Commit.`,
     { label: `fix ${group.id}`, phase: 'Implement', schema: WORK, ...implementerFor(group.critical) })
   if (!done) return { ...base, status: 'lost', stage: 'implement' }
   const nothing = await nothingToReview(group.id, done, before.commits, true, group.critical)
