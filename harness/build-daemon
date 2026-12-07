@@ -1961,7 +1961,8 @@ final class Thing {}
                         f.write(text)
                     self.assertEqual(self.tool.cgroup_limit(directory, name), value)
             for name, text in (("cpu.max", "max\n"), ("cpu.max", "1 0\n"), ("cpu.max", "-1 100000\n"), ("cpu.max", "1 2 3\n"), ("cpu.max", ""),
-                               ("memory.max", "lots\n"), ("memory.max", "1 2\n"), ("memory.max", ""), ("pids.max", "-1\n"), ("pids.max", "")):
+                               ("memory.max", "lots\n"), ("memory.max", "1 2\n"), ("memory.max", ""), ("pids.max", "-1\n"), ("pids.max", ""),
+                               ("memory.max", "\u00b2\n"), ("cpu.max", "\u0663 100000\n"), ("pids.max", "\uff14\n")):
                 with self.subTest(name=name, text=text):
                     with open(os.path.join(directory, name), "w") as f:
                         f.write(text)
@@ -2031,28 +2032,47 @@ final class Thing {}
             self.assertGreaterEqual(threads, 1)
             self.assertLessEqual(threads, len(os.sched_getaffinity(0)))
 
-        def test_at_once_runs_the_calls_together_up_to_the_workers_and_in_order_with_one(self):
+        def test_at_once_runs_steps_together_as_far_as_their_weights_allow_after_those_they_come_after_and_in_order_with_one(self):
             import threading
+            Step = self.tool.Step
             meeting, order = threading.Barrier(3, timeout=20), []
-            self.tool.at_once([lambda: meeting.wait()] * 3, 3)
+            self.tool.at_once([Step(lambda: meeting.wait()) for _ in range(3)], 3)
             alone = threading.Barrier(2, timeout=1)
-            self.assertRaises(threading.BrokenBarrierError, self.tool.at_once, [lambda: alone.wait()] * 2, 1)
-            self.tool.at_once([lambda number=number: order.append(number) for number in range(5)], 1)
+            self.assertRaises(threading.BrokenBarrierError, self.tool.at_once, [Step(lambda: alone.wait()) for _ in range(2)], 1)
+            self.tool.at_once([Step(lambda number=number: order.append(number)) for number in range(5)], 1)
             self.assertEqual(order, list(range(5)))
-            busy, most, lock = [0], [0], threading.Lock()
+            busy, most, threads, lock, log = [0], [0], [0], threading.Lock(), []
+            baseline = threading.active_count()
 
-            def counted():
-                with lock:
-                    busy[0] += 1
-                    most[0] = max(most[0], busy[0])
-                time.sleep(0.05)
-                with lock:
-                    busy[0] -= 1
-            self.tool.at_once([counted] * 8, 2)
-            self.assertEqual(most[0], 2)
+            def counted(weight, name):
+                def call():
+                    with lock:
+                        busy[0] += weight
+                        most[0] = max(most[0], busy[0])
+                        threads[0] = max(threads[0], threading.active_count() - baseline)
+                        log.append(("start", name))
+                    time.sleep(0.05)
+                    with lock:
+                        busy[0] -= weight
+                        log.append(("end", name))
+                return call
+            steps = [Step(counted(weight, number), weight) for number, weight in enumerate((1, 2, 1, 3, 1, 1, 2, 1, 1, 1))]
+            steps.append(Step(counted(1, "after"), 1, steps[:2]))
+            steps.append(Step(counted(3, "last"), 3, steps[-1:]))
+            self.tool.at_once(steps, 3)
+            self.assertEqual(most[0], 3)
+            self.assertLessEqual(threads[0], 3, "more threads than the number were started")
+            self.assertEqual(sorted((entry[1] for entry in log if entry[0] == "start"), key=str), sorted(list(range(10)) + ["after", "last"], key=str))
+            self.assertLess(max(log.index(("end", 0)), log.index(("end", 1))), log.index(("start", "after")))
+            self.assertLess(log.index(("end", "after")), log.index(("start", "last")))
+            first = Step(lambda: None)
+            for wrong in ([Step(lambda: None, 0)], [Step(lambda: None, 4)], [Step(lambda: None, 1, [first]), first], [Step(lambda: None, 1, [first])]):
+                with self.subTest(wrong=wrong):
+                    self.assertRaises(ValueError, self.tool.at_once, wrong, 3)
 
         def test_at_once_waits_for_what_runs_starts_nothing_after_a_failure_and_raises_the_first_in_order(self):
             import threading
+            Step = self.tool.Step
             ended, started = [], []
             first_may_fail = threading.Event()
 
@@ -2071,11 +2091,29 @@ final class Thing {}
             def later():
                 started.append("later")
             with self.assertRaises(self.tool.Failed) as raised:
-                self.tool.at_once([first, second, later], 2)
+                self.tool.at_once([Step(first), Step(second), Step(later)], 2)
             self.assertEqual((str(raised.exception), ended, started), ("first", ["first"], []))
             with self.assertRaises(self.tool.Failed) as raised:
-                self.tool.at_once([lambda: started.append("one"), second], 1)
+                self.tool.at_once([Step(lambda: started.append("one")), Step(second)], 1)
             self.assertEqual((str(raised.exception), started), ("second", ["one"]))
+            # One chain fails while another runs: neither the rest of that chain nor a step that waits for threads is started.
+            started, failing = [], threading.Event()
+
+            def running():
+                started.append("running")
+                failing.wait(20)
+                time.sleep(0.2)
+
+            def fails():
+                try:
+                    raise self.tool.Failed("fails")
+                finally:
+                    failing.set()
+            chain = Step(running)
+            steps = [chain, Step(lambda: started.append("after running"), 1, [chain]), Step(fails), Step(lambda: started.append("heavy"), 3)]
+            with self.assertRaises(self.tool.Failed) as raised:
+                self.tool.at_once(steps, 3)
+            self.assertEqual((str(raised.exception), started), ("fails", ["running"]))
 
         def third_party(self):
             """Sources of the value types of a few lines, the headers and the library of ICU, and compilers that are files."""
@@ -2090,20 +2128,43 @@ final class Thing {}
                     f.write("// %s\n" % name)
             return top
 
-        def compilers(self, meeting=None):
-            """A stand-in for `run` of the tool that writes what a command names after -o and -emit-module-path, and waits at
-            `meeting` while it compiles a C source."""
-            ran = []
+        def compilers(self, meeting=None, fails=None):
+            """A stand-in for `run` of the tool that writes what a command names after -o and -emit-module-path, waits at
+            `meeting` while it compiles a C source, and fails for a command that names `fails`. What runs at once is counted
+            by the threads each command holds (record)."""
+            import threading
+            ran, record, lock = [], {"busy": 0, "most": 0, "threads": 0, "log": []}, threading.Lock()
+            baseline = threading.active_count()
 
             def stand_in(command, timeout):
-                ran.append(command)
-                if meeting is not None and "-c" in command:
-                    meeting.wait()
-                for flag in ("-o", "-emit-module-path"):
-                    if flag in command:
-                        open(command[command.index(flag) + 1], "w").close()
+                weight = self.tool.compiler_weight(command, 1 << 20)
+                name = command[command.index("-module-name") + 1] if "-module-name" in command else command[command.index("-c") + 1]
+                with lock:
+                    ran.append(command)
+                    record["busy"] += weight
+                    record["most"] = max(record["most"], record["busy"])
+                    record["threads"] = max(record["threads"], threading.active_count() - baseline)
+                    record["log"].append(("start", name, command))
+                try:
+                    if meeting is not None and "-c" in command:
+                        meeting.wait()
+                    time.sleep(0.01)
+                    if fails is not None and fails in command:
+                        raise self.tool.Failed("%s failed" % fails)
+                    for flag in ("-o", "-emit-module-path"):
+                        if flag in command:
+                            open(command[command.index(flag) + 1], "w").close()
+                finally:
+                    with lock:
+                        record["busy"] -= weight
+                        record["log"].append(("end", name))
             self.tool.run = stand_in
+            self.record = record
             return ran
+
+        def unlocked(self, cache):
+            with open(os.path.join(cache, self.tool.CACHE_LOCK), "a") as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
 
         def test_the_value_types_are_built_in_stages_with_the_threads_and_their_entry_is_the_same_for_any_number(self):
             import threading
@@ -2115,7 +2176,11 @@ final class Thing {}
             out = os.path.join(self.dir, "out-3")
             for part in ("include", "lib"):
                 os.makedirs(os.path.join(out, part))
-            self.tool.value_types(out, top, cache, os.path.join(toolchain, "swiftc"), os.path.join(toolchain, "clang"), "x-nashi-linux-gnu", unicode, 60, 3)
+            steps, release = self.tool.value_types(out, top, cache, os.path.join(toolchain, "swiftc"), os.path.join(toolchain, "clang"), "x-nashi-linux-gnu", unicode, 60, 3)
+            self.tool.at_once(steps, 3)
+            self.unlocked(cache)
+            release()
+            self.assertLessEqual(self.record["most"], 3)
             swift = [command for command in ran if command[0].endswith("swiftc")]
             self.assertEqual([command[command.index("-module-name") + 1] for command in swift], ["_FoundationCollections", "FoundationEssentials", "FoundationInternationalization"])
             for command in swift:
@@ -2124,13 +2189,21 @@ final class Thing {}
                 self.assertNotIn("-c", command)
             self.assertEqual(sum(1 for command in ran if command[0].endswith("clang")), 2)
             self.assertTrue(os.path.isfile(os.path.join(out, "lib", "libFoundationEssentials.so")))
+            self.assertEqual(sorted(os.listdir(os.path.join(out, "include"))),
+                             sorted(["_FoundationCShims", "_foundation_unicode"] + [name + ".swiftmodule" for name in self.tool.VALUE_TYPE_MODULES]))
+            self.assertTrue(os.path.isfile(os.path.join(out, "include", "_FoundationCShims", "module.modulemap")))
+            self.assertFalse(os.path.lexists(os.path.join(out, "obj", "value-types")), "what was copied was left where it was put together")
             entries = sorted(set(os.listdir(cache)) - {self.tool.CACHE_LOCK, self.tool.CACHE_MARKER})
             self.assertEqual(len(entries), 1)
             ran = self.compilers()
             out = os.path.join(self.dir, "out-1")
             for part in ("include", "lib"):
                 os.makedirs(os.path.join(out, part))
-            self.tool.value_types(out, top, cache, os.path.join(toolchain, "swiftc"), os.path.join(toolchain, "clang"), "x-nashi-linux-gnu", unicode, 60, 1)
+            steps, release = self.tool.value_types(out, top, cache, os.path.join(toolchain, "swiftc"), os.path.join(toolchain, "clang"), "x-nashi-linux-gnu", unicode, 60, 1)
+            self.assertRaises(BlockingIOError, self.unlocked, cache)
+            self.tool.at_once(steps, 1)
+            self.unlocked(cache)
+            release()
             self.assertEqual(ran, [], "another number of threads built the value types again")
             self.assertEqual(sorted(set(os.listdir(cache)) - {self.tool.CACHE_LOCK, self.tool.CACHE_MARKER}), entries)
             self.assertTrue(os.path.isfile(os.path.join(out, "lib", "libFoundationEssentials.so")))
@@ -2139,51 +2212,108 @@ final class Thing {}
             stages = self.tool.value_type_steps(top, "/w", "/swiftc", "/clang", "x-nashi-linux-gnu", 4)
             self.assertEqual([[command[command.index("-module-name") + 1] if "-module-name" in command else "C" for command in stage] for stage in stages],
                              [["C", "C", "_FoundationCollections"], ["FoundationEssentials"], ["FoundationInternationalization"]])
+            # A build of an entry that fails leaves the cache unlocked and without what it began.
+            shutil.rmtree(cache)
+            self.compilers(fails="FoundationEssentials")
+            steps, release = self.tool.value_types(out, top, cache, os.path.join(toolchain, "swiftc"), os.path.join(toolchain, "clang"), "x-nashi-linux-gnu", unicode, 60, 3)
+            self.assertRaises(self.tool.Failed, self.tool.at_once, steps, 3)
+            release()
+            self.unlocked(cache)
+            self.assertEqual(sorted(os.listdir(cache)), sorted([self.tool.CACHE_LOCK, self.tool.CACHE_MARKER]))
 
-        def test_foundation_is_built_after_the_rest_which_is_built_at_once_and_every_swift_compiler_gets_the_threads(self):
-            import threading
+        def build_with_stand_ins(self, threads, fails=None):
             top = self.third_party()
             toolchain = os.path.join(top, "toolchain", "bin")
             for name in ("swiftc", "clang"):
                 os.chmod(os.path.join(toolchain, name), 0o755)
-            meeting, log, lock = threading.Barrier(2, timeout=20), [], threading.Lock()
+            unicode = (os.path.join(top, "unicode"), os.path.join(top, "lib", "lib_FoundationICU.so"))
+            ran = self.compilers(fails=fails)
+            self.tool.official_unicode = lambda official: unicode
+            self.tool.allowed_threads = lambda: threads
+            self.out, self.cache = os.path.join(self.dir, "out"), os.path.join(self.dir, "cache")
+            self.tool.build(self.out, os.path.join(toolchain, "swiftc"), 60, top, self.cache, None)
+            return ran
 
-            def note(what):
-                with lock:
-                    log.append(what)
-
-            def value_types(out, third_party, cache, swiftc, clang, triple, unicode, timeout, threads):
-                note(("value types", threads))
-                meeting.wait()
-                note("value types ended")
-
-            def stand_in(command, timeout):
-                name = command[command.index("-module-name") + 1] if "-module-name" in command else command[command.index("-c") + 1]
-                note(("start", name, command))
-                if name == "NashiRuntime":
-                    meeting.wait()
-                note(("end", name))
-            self.tool.run, self.tool.value_types = stand_in, value_types
-            self.tool.official_unicode = lambda official: ("/unicode", "/lib_FoundationICU.so")
-            self.tool.allowed_threads = lambda: 4
-            self.tool.build(os.path.join(self.dir, "out"), os.path.join(toolchain, "swiftc"), 60, top, os.path.join(self.dir, "cache"), None)
-            self.assertIn(("value types", 4), log)
+        def test_foundation_is_built_after_the_rest_and_what_runs_at_once_never_holds_more_than_the_threads(self):
+            ran = self.build_with_stand_ins(4)
+            log = self.record["log"]
+            self.assertEqual(self.record["most"], 4, "the threads were not all used, or more were")
+            self.assertLessEqual(self.record["threads"], 4, "more threads than the number were started")
             starts = [entry for entry in log if entry[0] == "start"]
             self.assertEqual(starts[-1][1], "Foundation")
             foundation = log.index(starts[-1])
-            self.assertEqual(sum(1 for entry in log[foundation:] if entry[0] == "end"), 1, "Foundation was started before the others ended")
-            self.assertIn("value types ended", log[:foundation])
+            self.assertEqual(log[foundation + 1:], [("end", "Foundation")], "Foundation was started before the others ended")
+            self.assertEqual(len(starts), len(ran))
             objc = log.index(next(entry for entry in starts if entry[1] == "ObjectiveC"))
             self.assertLess(log.index(("end", "NashiRuntime")), objc, "ObjectiveC, which imports NashiRuntime, was started before it ended")
             runtime = [entry[1] for entry in starts if os.path.dirname(entry[1]) == self.tool.HERE]
             self.assertGreaterEqual(len(runtime), 2)
             for name in runtime:
                 self.assertLess(log.index(("end", name)), objc)
+            self.assertLess(log.index(("end", "FoundationInternationalization")), foundation)
+            self.assertTrue(os.path.isfile(os.path.join(self.out, "lib", "libFoundationInternationalization.so")))
+            self.unlocked(self.cache)
             for entry in starts:
                 command = entry[2]
                 if command[0].endswith("swiftc"):
-                    self.assertEqual(command[command.index("-O") + 1:command.index("-O") + 3], ["-j", "4"], entry[1])
-                    self.assertEqual(command.count("-j"), 1)
+                    flag = "-num-threads" if "-wmo" in command else "-j"
+                    self.assertEqual(command.count(flag), 1, entry[1])
+                    self.assertEqual(command[command.index(flag) + 1], "4", entry[1])
+            serial = self.build_with_stand_ins(1)
+            self.assertEqual(self.record["most"], 1)
+            self.assertEqual([entry[1] for entry in self.record["log"] if entry[0] == "start"][-1], "Foundation")
+            self.assertFalse(any("-j" in command or "-num-threads" in command for command in serial))
+
+        def test_after_a_step_fails_no_step_of_any_part_of_the_build_is_started(self):
+            with self.assertRaises(self.tool.Failed) as raised:
+                self.build_with_stand_ins(4, fails=os.path.join(self.dir, "third-party", "swift-foundation", "Sources", "_FoundationCShims", "one.c"))
+            self.assertIn("one.c failed", str(raised.exception))
+            log = self.record["log"]
+            failed = log.index(("end", next(entry[1] for entry in log if entry[0] == "start" and entry[1].endswith("one.c"))))
+            self.assertEqual([entry for entry in log[failed:] if entry[0] == "start"], [], "a step was started after one failed")
+            started = [entry[1] for entry in log if entry[0] == "start"]
+            for name in ("ObjectiveC", "Foundation", "NashiRuntime", "FoundationEssentials"):
+                self.assertNotIn(name, started)
+            self.unlocked(self.cache)
+            self.assertFalse(os.path.lexists(os.path.join(self.cache, "building")))
+
+        def test_a_build_under_a_small_limit_of_tasks_ends_as_the_serial_one_does(self):
+            """The tool itself, under harness/limited with a limit of 16 tasks, with compilers that are shell scripts of builtins:
+            what it runs at once fits in the limit that gave the number of threads."""
+            top = self.third_party()
+            script = "#!/bin/sh\nnext=\nfor word in \"$@\"; do\n  case \"$next\" in -o|-emit-module-path) : > \"$word\";; esac\n  next=$word\ndone\n"
+            for name in ("swiftc", "clang"):
+                with open(os.path.join(top, "toolchain", "bin", name), "w") as f:
+                    f.write(script)
+                os.chmod(os.path.join(top, "toolchain", "bin", name), 0o755)
+            official = os.path.join(self.dir, "official")
+            os.makedirs(os.path.join(official, "bin"))
+            os.makedirs(os.path.join(official, "lib", "swift", "linux"))
+            shutil.copytree(os.path.join(top, "unicode"), os.path.join(official, "lib", "swift", "_foundation_unicode"))
+            shutil.copyfile(os.path.join(top, "lib", "lib_FoundationICU.so"), os.path.join(official, "lib", "swift", "linux", "lib_FoundationICU.so"))
+            with open(os.path.join(WT, "toolchain", "SWIFT_VERSION")) as f:
+                release = f.read().strip()
+            with open(os.path.join(official, "bin", "swiftc"), "w") as f:
+                f.write("#!/bin/sh\necho 'Swift version %s (swift-%s-RELEASE)'\n" % (release, release))
+            os.chmod(os.path.join(official, "bin", "swiftc"), 0o755)
+            tool = os.path.join(WT, "Sources", "ObjCRuntime", "build-frameworks")
+            environment = {name: value for name, value in os.environ.items() if not name.startswith("NASHI_")}
+            outs = {}
+            for name, extra in (("limited", {"NASHI_TASKS_MAX": "16"}), ("serial", {"NASHI_COMPILER_THREADS": "1"})):
+                out, cache = os.path.join(self.dir, "out-" + name), os.path.join(self.dir, "cache-" + name)
+                done = subprocess.run([os.path.join(HARNESS, "limited"), sys.executable, "-B", tool, "--out", out, "--swiftc", os.path.join(top, "toolchain", "bin", "swiftc"),
+                                       "--third-party", top, "--cache", cache, "--official-swiftc", os.path.join(official, "bin", "swiftc"), "--timeout", "60"],
+                                      cwd=self.dir, env=dict(environment, **extra), stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=300)
+                self.assertEqual((done.returncode, done.stderr), (0, ""), name)
+                threads = subprocess.run([os.path.join(HARNESS, "limited"), sys.executable, "-B", tool, "--threads"], cwd=self.dir, env=dict(environment, **extra),
+                                         stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60)
+                self.assertEqual(threads.returncode, 0, threads.stderr)
+                outs[name] = (int(threads.stdout), sorted(os.path.relpath(os.path.join(directory, file), out)
+                                                          for directory, _, files in os.walk(out) for file in files))
+            self.assertEqual(outs["serial"][0], 1)
+            self.assertLessEqual(outs["limited"][0], 4)
+            self.assertEqual(outs["limited"][1], outs["serial"][1])
+            self.assertIn(os.path.join("lib", "libFoundation.so"), outs["limited"][1])
 
         def test_threads_is_printed_alone_and_takes_no_other_argument(self):
             tool = os.path.join(WT, "Sources", "ObjCRuntime", "build-frameworks")
