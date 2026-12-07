@@ -6,6 +6,9 @@
     "claude-sonnet-5-5"
   ],
   "permissions": {
+    "additionalDirectories": [
+      "~/.cache/nashi-toolchain"
+    ],
     "allow": [
       "Workflow"
     ],
