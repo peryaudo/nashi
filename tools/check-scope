@@ -64,14 +64,33 @@ and `conform=<*|Module,...>`. --json prints {"full", "reasons", "groups", "confo
 Exit status: 0 an answer was given; 2 a wrong command line; 3 the answer could not be worked out
 (git failed on a work tree it had found, Package.swift could not be read by SwiftPM), which is
 no answer and never a scope.
+
+  tools/check-scope --at-once <step>...
+
+runs the steps of a recipe of the Makefile at once, as many at a time as harness/limited gives a
+command CPUs (`harness/limited --limits`), and starts them in the order given. Each step is one
+line of a recipe and is run as make runs one: by /bin/sh -c, in the current directory, with the
+environment as it is, and echoed first unless it starts with `@`; its standard input is
+/dev/null, and its standard output and error go to one file of its own. What a step printed is
+printed whole, after its echo, once every step before it has been printed, so that the output is
+that of the serial run. The first step in that order that fails ends the run with its own exit
+status (128 plus the signal's number when its shell was killed by one), after its output, and the
+steps after it that still run are ended as an interrupt ends them; none of their output is
+printed. Each step runs in a process group of its own. SIGINT, SIGTERM, SIGHUP, or SIGQUIT is
+passed on to the group of every step, which is killed STEP_GRACE seconds later if it has not
+ended, and the run then ends by the same signal, after the output of the steps it had finished
+in order and one line on standard error naming those it ended. Its own exit statuses: 2 a wrong
+command line, 3 no number of CPUs could be had from harness/limited (nothing is run).
 """
 import argparse
 import json
 import os
 import re
+import signal
 import subprocess
 import sys
 import tempfile
+import time
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -406,7 +425,142 @@ def scope_of(root, base, full=False):
     return decide(root, paths)
 
 
+AT_ONCE = "--at-once"
+STEP_GRACE = 10
+POLL = 0.05
+LIMITS_TIMEOUT = 60
+PASSED_ON = (signal.SIGINT, signal.SIGTERM, signal.SIGHUP, signal.SIGQUIT)
+
+
+def cpus_given():
+    """The CPUs harness/limited would give a command started here and now."""
+    limited = os.path.join(os.path.dirname(HERE), "harness", "limited")
+    try:
+        done = subprocess.run([limited, "--limits"], stdin=subprocess.DEVNULL, capture_output=True, timeout=LIMITS_TIMEOUT)
+    except subprocess.TimeoutExpired:
+        raise Cannot("harness/limited --limits did not answer within %d seconds" % LIMITS_TIMEOUT)
+    except OSError as error:
+        raise Cannot("harness/limited --limits could not be run: %s" % error.strerror)
+    if done.returncode != 0:
+        said = done.stderr.decode("utf-8", "replace").strip().splitlines()
+        raise Cannot("harness/limited --limits failed with status %d%s" % (done.returncode, ": " + said[-1] if said else ""))
+    try:
+        cpus = json.loads(done.stdout.decode("utf-8"))["cpus"]
+    except (ValueError, KeyError, TypeError):
+        cpus = None
+    if type(cpus) is not int or cpus < 1:
+        raise Cannot("harness/limited --limits printed no positive number of CPUs")
+    return cpus
+
+
+class Step:
+    def __init__(self, line):
+        self.quiet = line.startswith("@")
+        self.command = line[1:] if self.quiet else line
+        self.process = None
+        self.output = None
+
+    def start(self):
+        self.output = tempfile.TemporaryFile(prefix="check-scope-step-")
+        self.process = subprocess.Popen(["/bin/sh", "-c", self.command], stdin=subprocess.DEVNULL, stdout=self.output, stderr=self.output,
+                                        process_group=0)
+
+    def running(self):
+        return self.process is not None and self.process.poll() is None
+
+    def signal(self, number):
+        try:
+            os.killpg(self.process.pid, number)
+        except (ProcessLookupError, PermissionError):
+            pass
+
+    def show(self):
+        out = sys.stdout.buffer
+        if not self.quiet:
+            out.write(self.command.encode("utf-8", "surrogateescape") + b"\n")
+        self.output.seek(0)
+        while True:
+            block = self.output.read(1 << 16)
+            if not block:
+                break
+            out.write(block)
+        out.flush()
+        self.output.close()
+
+    def status(self):
+        code = self.process.returncode
+        return code if code >= 0 else 128 - code
+
+
+def end_all(steps, number):
+    """Passes the signal on to the group of every step that was started, and kills, STEP_GRACE
+    seconds later, those that have not ended. Returns the steps that were still running."""
+    started = [step for step in steps if step.process is not None]
+    ended = [step for step in started if step.running()]
+    for step in started:
+        step.signal(number)
+    deadline = time.monotonic() + STEP_GRACE
+    while any(step.running() for step in ended) and time.monotonic() < deadline:
+        time.sleep(POLL)
+    for step in started:
+        step.signal(signal.SIGKILL)
+    for step in started:
+        step.process.wait()
+    return ended
+
+
+def at_once(lines):
+    """Runs the steps as the docstring above says; returns the exit status of the run."""
+    if not lines or any(not line.lstrip("@").strip() or "\n" in line for line in lines):
+        print("check-scope: %s takes one or more steps, each one line of a recipe" % AT_ONCE, file=sys.stderr)
+        return 2
+    caught = []
+    for number in PASSED_ON:
+        signal.signal(number, lambda number, frame: caught.append(number))
+    steps = [Step(line) for line in lines]
+    try:
+        jobs = cpus_given()
+    except Cannot as error:
+        print("check-scope: nothing was run: %s" % error, file=sys.stderr)
+        return CANNOT
+    shown = started = 0
+    try:
+        while not caught:
+            while started < len(steps) and sum(step.running() for step in steps[shown:started]) < jobs and not caught:
+                steps[started].start()
+                started += 1
+            while shown < started and not steps[shown].running():
+                steps[shown].show()
+                if steps[shown].process.returncode != 0:
+                    end_all(steps[shown + 1:], signal.SIGTERM)
+                    return steps[shown].status()
+                shown += 1
+            if shown == len(steps):
+                return 0
+            time.sleep(POLL)
+    except BaseException:
+        # A failure of this tool itself (a step that cannot be started, an output that cannot be
+        # written) leaves no step running.
+        end_all(steps, signal.SIGTERM)
+        raise
+    ended = end_all(steps, caught[0])
+    # What had ended in order before the signal came is printed as the serial run would have.
+    while shown < len(steps) and steps[shown].process is not None and steps[shown] not in ended:
+        steps[shown].show()
+        shown += 1
+        if steps[shown - 1].process.returncode != 0:
+            break
+    if ended:
+        print("check-scope: ended by signal %d: %s" % (caught[0], "; ".join(step.command for step in ended)), file=sys.stderr)
+    sys.stdout.flush()
+    signal.signal(caught[0], signal.SIG_DFL)
+    os.kill(os.getpid(), caught[0])
+    return 128 + caught[0]
+
+
 def main(argv):
+    if argv[:1] == [AT_ONCE]:
+        return at_once(argv[1:])
     parser = argparse.ArgumentParser(prog="check-scope", allow_abbrev=False, description="What make check has to run for a change.")
     parser.add_argument("--root", default=os.path.dirname(HERE))
     parser.add_argument("--base", default="main")
@@ -433,5 +587,8 @@ if __name__ == "__main__":
         print("check-scope: the scope could not be worked out: %s" % error, file=sys.stderr)
         sys.exit(CANNOT)
     except Exception as error:  # the top level: a failure of this tool is never a scope
+        if isinstance(error, BrokenPipeError):
+            # Nothing more can be written there, not even what Python flushes at its exit.
+            os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
         print("check-scope: the scope could not be worked out: internal error (%s)" % type(error).__name__, file=sys.stderr)
         sys.exit(CANNOT)

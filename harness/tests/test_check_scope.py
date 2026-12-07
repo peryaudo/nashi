@@ -19,10 +19,13 @@ import importlib.machinery
 import importlib.util
 import json
 import os
+import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 sys.dont_write_bytecode = True
@@ -76,7 +79,7 @@ TOOLCHAINS = os.environ.get("NASHI_TOOLCHAIN_DIR") or os.path.join(os.path.expan
 
 
 def git_environment(home):
-    env = {name: value for name, value in os.environ.items() if not name.startswith("GIT_") and name not in ("NASHI_CHECK_FULL", "FULL", "MAKEFLAGS", "MFLAGS", "MAKELEVEL")}
+    env = {name: value for name, value in os.environ.items() if not name.startswith("GIT_") and name not in ("NASHI_CHECK_FULL", "FULL", "NASHI_CHECK_SERIAL", "MAKEFLAGS", "MFLAGS", "MAKELEVEL")}
     env.update(HOME=home, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.invalid",
                GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@example.invalid", GIT_CEILING_DIRECTORIES=os.path.dirname(home),
                NASHI_TOOLCHAIN_DIR=TOOLCHAINS)
@@ -691,7 +694,8 @@ class MakeCheck(unittest.TestCase):
     def test_nothing_given_to_make_narrows_the_run(self):
         self.full = self.commands("check")
         whole = self.expected(GROUPS, "tools/conform --ratchet", full=True)
-        narrow = ("SCOPE=lint", "SCOPE=lint conform=Mod", "CONFORM_MODULES=Mod", "RATCHET=true", "reached=@true ", "NASHI_CHECK_FULL=", "FULL=")
+        narrow = ("SCOPE=lint", "SCOPE=lint conform=Mod", "CONFORM_MODULES=Mod", "RATCHET=true", "reached=@true ", "NASHI_CHECK_FULL=", "FULL=",
+                  "LINT_STEPS=true", "newline=x", "SERIAL=serial")
         for given in narrow:
             with self.subTest(command_line=given):
                 self.assertEqual(self.commands("check", given)[1:-1], whole[1:])
@@ -717,6 +721,39 @@ class MakeCheck(unittest.TestCase):
         steps[steps.index(suites[0])] = "conformance/ProbeKit/check-suites"
         self.assertEqual(sorted(steps), sorted(known))
         self.assertEqual(self.full[-2], self.RATCHET % "tools/conform --ratchet")
+
+    def test_the_steps_run_at_once_are_those_the_serial_run_runs_under_every_scope(self):
+        # The recipe run for real, with a tools/check-scope that writes down the steps it is given
+        # to run at once, and stand-ins for what else the recipe of the check runs.
+        given = os.path.join(self.top, "at-once.json")
+        write_executable(os.path.join(self.top, "tools", "conform"), "#!/bin/sh\n")
+        write_executable(os.path.join(self.top, "harness", "env.sh"), "# nothing\n")
+        for words in ("full", "lint", "lint harness", "lint toolchain", "lint apps", "lint swift", "lint harness toolchain apps swift conform=*",
+                      "lint conform=Combine", "lint swift conform=Combine,UIKit"):
+            with self.subTest(words=words):
+                write_executable(os.path.join(self.top, "tools", "check-scope"),
+                                 "#!/bin/sh\nif [ \"$1\" = --at-once ]; then shift; exec python3 -c 'import json, sys; print(json.dumps(sys.argv[1:]))' \"$@\" > %s; fi\n"
+                                 "echo '%s'\n" % (given, words))
+                if os.path.exists(given):
+                    os.unlink(given)
+                done = subprocess.run(["make", "--no-print-directory", "-C", self.top, "-o", "scope", "-o", "test", "check"], env=git_environment(self.top),
+                                      capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=120)
+                self.assertEqual((done.returncode, done.stderr), (0, ""), done.stdout)
+                with open(given) as f:
+                    steps = json.load(f)
+                # Make prints one after another the lines of the recipe; the steps at once are
+                # those lines, in their order, and an `@` stands before each that only names a step.
+                lines = self.commands("check")
+                serial = lines[1:lines.index("<the loop over the scripts>")]
+                self.assertEqual([step[1:] if step.startswith("@") else step for step in steps], serial)
+                self.assertEqual([step.startswith("@") for step in steps], [line.startswith(("echo \"make check: ", )) for line in serial])
+                self.assertEqual(self.commands("check", env={"NASHI_CHECK_SERIAL": "1"}), lines)
+                self.assertNotIn("--at-once", self.make("check").stdout)
+                if words == "full":
+                    whole = [step.lstrip("@") for step in steps]
+        # Every step of the lint but the loop over the scripts is among those.
+        known = self.ALWAYS[1:] + self.JUDGES + [c for group, commands in self.BY_GROUP.items() if group != "swift" for c in commands]
+        self.assertEqual(sorted(whole), sorted(known + [self.COVERED % group + command for group, command in self.APART.items()]))
 
     def test_each_scope_runs_the_steps_of_its_groups_and_names_the_others(self):
         self.check("lint", [], self.NO_PROBE)
@@ -815,19 +852,41 @@ class MakeCheck(unittest.TestCase):
         self.assertEqual(self.run_the_ratchet_step("lint harness conform=Mod,Other"), "--ratchet --modules Mod,Other / full=unset\n")
 
 
-SHELL_STEP = "#!/bin/sh\necho \"$0 $*\" >> \"$STEP_LOG\"\ntest ! -e \"FAIL_$(basename \"$0\")\"\n"
-# tools/conform is two steps of the check, each of which a test fails by a name of its own.
-CONFORM_STEP = ("#!/bin/sh\necho \"$0 $*\" >> \"$STEP_LOG\"\n"
-                "if [ \"$1\" = --target-areas ]; then test ! -e FAIL_target-areas; else test ! -e FAIL_conform; fi\n")
-PYTHON_STEP = ("import os, sys\nwith open(os.environ['STEP_LOG'], 'a') as log:\n    log.write(' '.join(['python3'] + [a for a in sys.argv if a != '-B']) + '\\n')\n"
-               "sys.exit(1 if os.path.exists('FAIL_' + os.path.basename(sys.argv[0])) else 0)\n")
+# A stand-in step writes down that it started, prints a line on standard output and one on
+# standard error, and writes down that it ended. Files of the test's tree tell it more, by the
+# step's name: FAIL_<name> fails it, with the status the file holds or 1; SLOW_<name> makes it take
+# two seconds; HANG_<name> makes it start a process in the background and wait for it, writing
+# down both process ids. While the directory RUNNING is there, each step stays in it for a moment
+# and writes down how many steps were in it at once.
+SHELL_STEP = ("#!/bin/sh\nname=$(basename \"$0\")\n[ \"$name\" != conform ] || { [ \"$1\" = --target-areas ] && name=target-areas; }\n"
+              "echo \"$0 $*\" >> \"$STEP_LOG\"\necho \"out: $0 $*\"\necho \"err: $0 $*\" >&2\n"
+              "if [ -d RUNNING ]; then : > \"RUNNING/$$\"; ls RUNNING | wc -l >> \"$STEP_LOG.peak\"; sleep 0.3; rm -f \"RUNNING/$$\"; fi\n"
+              "if [ -e \"SLOW_$name\" ]; then sleep 2; fi\n"
+              "if [ -e \"HANG_$name\" ]; then sleep 300 & echo \"$$ $!\" >> \"$STEP_LOG.pids\"; wait; fi\n"
+              "echo \"$0 $*\" >> \"$STEP_LOG.done\"\n"
+              "if [ -e \"FAIL_$name\" ]; then status=$(cat \"FAIL_$name\"); exit \"${status:-1}\"; fi\n")
+# tools/conform is two steps of the check, each of which a test fails by a name of its own
+# (target-areas and conform).
+CONFORM_STEP = SHELL_STEP
+PYTHON_STEP = ("import os, sys, time\ncommand = ' '.join(['python3'] + sys.argv)\nname = os.path.basename(sys.argv[0])\nlog = os.environ['STEP_LOG']\n"
+               "with open(log, 'a') as f:\n    f.write(command + '\\n')\n"
+               "print('out: ' + command, flush=True)\nprint('err: ' + command, file=sys.stderr, flush=True)\n"
+               "if os.path.isdir('RUNNING'):\n    mine = os.path.join('RUNNING', str(os.getpid()))\n    open(mine, 'w').close()\n"
+               "    with open(log + '.peak', 'a') as f:\n        f.write('%d\\n' % len(os.listdir('RUNNING')))\n    time.sleep(0.3)\n    os.unlink(mine)\n"
+               "if os.path.exists('SLOW_' + name):\n    time.sleep(2)\n"
+               "with open(log + '.done', 'a') as f:\n    f.write(command + '\\n')\n"
+               "if os.path.exists('FAIL_' + name):\n    sys.exit(int(open('FAIL_' + name).read() or 1))\n")
+# harness/limited as the lint asks it for the CPUs: as many as the file CPUS says, or 64.
+LIMITED = ("#!/bin/sh\n[ \"$1\" = --limits ] || exit 2\n"
+           "echo \"{\\\"cpus\\\": $(cat CPUS 2>/dev/null || echo 64), \\\"memory_max\\\": 1073741824}\"\n")
 
 
-class RealCheck(unittest.TestCase):
+class RealTree(unittest.TestCase):
     """`make check` run for real, with the real Makefile and the real tools/check-scope, in a
     repository whose every other step is a stand-in that writes down that it ran and fails when
-    the test says so: what a change of each kind runs, and that a judge the change breaks
-    outside its own tests fails the check."""
+    the test says so."""
+
+    serial = False
 
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -835,7 +894,7 @@ class RealCheck(unittest.TestCase):
         self.top = os.path.join(os.path.realpath(self.tmp.name), "repo")
         os.makedirs(self.top)
         self.log = os.path.join(os.path.dirname(self.top), "steps.log")
-        self.env = dict(git_environment(os.path.dirname(self.top)), STEP_LOG=self.log)
+        self.env = dict(git_environment(os.path.dirname(self.top)), STEP_LOG=self.log, **({"NASHI_CHECK_SERIAL": "1"} if self.serial else {}))
         Fixture.fill(self.top)
         shutil.copy(MAKEFILE, os.path.join(self.top, "Makefile"))
         for relative in ("tools/check-scope", "tools/comparator/judge.py", "tools/comparator/compare.py", "toolchain/SWIFT_VERSION"):
@@ -849,8 +908,9 @@ class RealCheck(unittest.TestCase):
             else:
                 write_executable(os.path.join(self.top, words[0]), SHELL_STEP)
         write_executable(os.path.join(self.top, "tools", "conform"), CONFORM_STEP)
+        write_executable(os.path.join(self.top, "harness", "limited"), LIMITED)
         self.write("harness/env.sh", "# nothing\n")
-        self.write(".gitignore", "__pycache__/\n*.pyc\n.build/\nFAIL_*\n")
+        self.write(".gitignore", "__pycache__/\n*.pyc\n.build/\nFAIL_*\nSLOW_*\nHANG_*\nRUNNING/\nCPUS\n")
         self.write("docs/known-gaps.md", "gaps\n")
         self.write("harness/item", "# a script of the harness\n")
         self.write("api-docs/Mid.json", "{}\n")
@@ -871,17 +931,35 @@ class RealCheck(unittest.TestCase):
         done = subprocess.run(["git", "-C", self.top] + list(arguments), env=self.env, capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
 
-    def check(self, *arguments):
-        """(exit status, the steps that ran in order, what make printed)."""
-        if os.path.exists(self.log):
-            os.unlink(self.log)
-        done = subprocess.run(["make", "--no-print-directory", "-C", self.top, "check"] + list(arguments), env=self.env, capture_output=True, text=True,
-                              stdin=subprocess.DEVNULL, timeout=600)
-        ran = []
-        if os.path.exists(self.log):
-            with open(self.log) as f:
-                ran = [line.rstrip() for line in f.read().splitlines()]
-        return done.returncode, ran, done.stdout + done.stderr
+    def check(self, *arguments, env=None):
+        """(exit status, the steps that started in the order they did, what make printed on
+        standard output and error together)."""
+        for log in (self.log, self.log + ".done", self.log + ".peak", self.log + ".pids"):
+            if os.path.exists(log):
+                os.unlink(log)
+        done = subprocess.run(["make", "--no-print-directory", "-C", self.top, "check"] + list(arguments), env=dict(self.env, **(env or {})),
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, stdin=subprocess.DEVNULL, timeout=600)
+        return done.returncode, self.logged(self.log), done.stdout
+
+    @staticmethod
+    def logged(log):
+        if not os.path.exists(log):
+            return []
+        with open(log) as f:
+            return [line.rstrip() for line in f.read().splitlines()]
+
+    @staticmethod
+    def printed(said):
+        """The steps whose output make printed, in the order it printed them."""
+        return [line[len("out: "):].rstrip() for line in said.splitlines() if line.startswith("out: ")]
+
+    def assertRan(self, ran, said, expected):
+        """The steps that started are those expected, and their output is printed in that order;
+        one after another they also started in that order."""
+        self.assertEqual(self.printed(said), expected, said)
+        self.assertEqual(ran if self.serial else sorted(ran), expected if self.serial else sorted(expected), said)
+        for step in expected:
+            self.assertIn("err: " + step, said)
 
     def steps(self, groups=(), ratchet=None, full=False):
         """The steps of a run for these groups, in the Makefile's order."""
@@ -895,8 +973,13 @@ class RealCheck(unittest.TestCase):
     def assertRuns(self, expected, *arguments):
         status, ran, said = self.check(*arguments)
         self.assertEqual(status, 0, said)
-        self.assertEqual(ran, expected, said)
+        self.assertRan(ran, said, expected)
         return said
+
+class RealCheck(RealTree):
+    """What a change of each kind runs, and that a judge the change breaks outside its own tests
+    fails the check. The steps of the lint run at once here, and one after another in
+    RealSerialCheck, which also holds them to the order in which they start."""
 
     def test_a_change_of_each_kind_runs_its_steps_and_the_lints(self):
         self.write("docs/known-gaps.md", "more\n")
@@ -964,7 +1047,12 @@ class RealCheck(unittest.TestCase):
                 status, ran, said = self.check()
                 os.unlink(marker)
                 self.assertNotEqual(status, 0, said)
-                self.assertEqual(ran, expected[:expected.index(step) + 1], said)
+                upto = expected[:expected.index(step) + 1]
+                self.assertEqual(self.printed(said), upto, said)
+                # At once the steps after it may have started; one after another none has.
+                self.assertTrue(set(upto) <= set(ran) <= set(expected), said)
+                if self.serial:
+                    self.assertEqual(ran, upto, said)
                 self.assertNotIn("make check: ok", said)
         # A change of the harness: what the api-docs merge driver's tests read is the harness's too.
         self.git("checkout", "-q", "--", "Sources/Mid/File.swift", "api-docs/Mid.json")
@@ -984,7 +1072,183 @@ class RealCheck(unittest.TestCase):
         self.assertIn("check-scope: the scope could not be worked out: swift package dump-package failed on Package.swift", said)
         self.assertIn("make check: tools/check-scope gave no scope (exit status 3); nothing was judged", said)
         # The full run does not ask.
-        self.assertEqual(self.check("FULL=1")[1][:3], ["tools/claudemd-check", "tools/lint-integrity", "tools/license-check"])
+        self.assertEqual(self.printed(self.check("FULL=1")[2])[:3], ["tools/claudemd-check", "tools/lint-integrity", "tools/license-check"])
+
+
+class RealSerialCheck(RealCheck):
+    serial = True
+
+
+class AtOnce(RealTree):
+    """The steps of the lint at once: the output and the status of the serial run, within the CPUs
+    harness/limited gives, and nothing left running after an interrupt."""
+
+    def serially(self, *arguments):
+        return self.check(*arguments, env={"NASHI_CHECK_SERIAL": "1"})
+
+    @staticmethod
+    def same(said):
+        """What make printed, but for the line of the Makefile that its error message names."""
+        return re.sub(r"\[Makefile:[0-9]+: ", "[Makefile:<line>: ", said)
+
+    def assertAsSerial(self, *arguments):
+        status, ran, said = self.check(*arguments)
+        serial_status, serial_ran, serial_said = self.serially(*arguments)
+        self.assertEqual((status, self.same(said)), (serial_status, self.same(serial_said)))
+        return status, ran, serial_ran, said
+
+    def test_the_output_and_the_status_are_those_of_the_serial_run(self):
+        everything = self.steps(full=True, ratchet="--ratchet")
+        self.write("docs/known-gaps.md", "more\n")
+        status, ran, serial_ran, said = self.assertAsSerial()
+        self.assertEqual(status, 0, said)
+        self.assertEqual(serial_ran, self.printed(said))
+        self.assertIn("make check: ok (scope: lint)", said)
+        status, ran, serial_ran, said = self.assertAsSerial("FULL=1")
+        self.assertEqual((status, serial_ran, self.printed(said)), (0, everything, everything), said)
+        self.assertEqual(sorted(ran), sorted(everything))
+        # A step that fails, the first, one in the middle, and one near the end of the lint: its own
+        # output and status, and nothing of the steps after it.
+        lint = everything[:-2]
+        for name, step, code in (("claudemd-check", "tools/claudemd-check", "1"), ("test_workflow_merge.py", "python3 harness/tests/test_workflow_merge.py", "7"),
+                                 ("test_build.py", "python3 toolchain/tests/test_build.py", "42")):
+            with self.subTest(step=step):
+                self.write("FAIL_" + name, code)
+                status, ran, serial_ran, said = self.assertAsSerial("FULL=1")
+                os.unlink(os.path.join(self.top, "FAIL_" + name))
+                self.assertEqual(status, 2, said)
+                self.assertIn("lint] Error %s\n" % code, said)
+                upto = lint[:lint.index(step) + 1]
+                self.assertEqual((serial_ran, self.printed(said)), (upto, upto), said)
+                self.assertIn("err: " + step, said)
+                self.assertTrue(set(upto) <= set(ran) <= set(lint), said)
+                self.assertNotIn("make check: ok", said)
+
+    def test_a_slow_step_is_printed_in_its_place_and_the_others_do_not_wait_for_it(self):
+        self.write("SLOW_claudemd-check", "")
+        status, ran, said = self.check("FULL=1")
+        self.assertEqual(status, 0, said)
+        everything = self.steps(full=True, ratchet="--ratchet")
+        self.assertEqual(self.printed(said), everything)
+        ended = self.logged(self.log + ".done")
+        # Every other step of the lint ended while the first was still waiting.
+        self.assertEqual(ended[len(everything) - 3:], ["tools/claudemd-check"] + everything[-2:], ended)
+        lines = [line.rstrip() for line in said.splitlines()]
+        self.assertEqual(lines.index("tools/claudemd-check") + 1, lines.index("out: tools/claudemd-check"))
+        self.assertLess(lines.index("err: tools/claudemd-check"), lines.index("tools/lint-integrity"))
+
+    def peak(self, cpus, env=None):
+        with open(os.path.join(self.top, "CPUS"), "w") as f:
+            f.write(cpus)
+        os.makedirs(os.path.join(self.top, "RUNNING"), exist_ok=True)
+        status, ran, said = self.check("FULL=1", env=env)
+        self.assertEqual(status, 0, said)
+        self.assertEqual(self.printed(said), self.steps(full=True, ratchet="--ratchet"))
+        return max(int(line) for line in self.logged(self.log + ".peak"))
+
+    def test_no_more_steps_run_at_once_than_harness_limited_gives_cpus(self):
+        self.assertEqual(self.peak("1"), 1)
+        self.assertIn(self.peak("3"), (2, 3))
+        self.assertGreater(self.peak("64"), 3)
+        self.assertEqual(self.peak("64", env={"NASHI_CHECK_SERIAL": "1"}), 1)
+
+    def test_without_a_number_of_cpus_nothing_is_run(self):
+        for given, said in (("0", "printed no positive number of CPUs"), ("many", "printed no positive number of CPUs"), (None, "could not be run")):
+            with self.subTest(given=given):
+                if given is None:
+                    os.unlink(os.path.join(self.top, "harness", "limited"))
+                else:
+                    with open(os.path.join(self.top, "CPUS"), "w") as f:
+                        f.write(given)
+                status, ran, output = self.check("FULL=1")
+                self.assertEqual(status, 2, output)
+                self.assertEqual(ran, [])
+                self.assertIn("check-scope: nothing was run: harness/limited --limits " + said, output)
+                self.assertIn("lint] Error 3", output)
+
+    def test_an_interrupt_leaves_no_step_running(self):
+        everything = self.steps(full=True, ratchet="--ratchet")
+        for name in ("license-check", "test_build.py"):
+            self.write("HANG_" + name, "")
+        self.write("toolchain/tests/test_build.py", PYTHON_STEP.replace("if os.path.exists('SLOW_' + name):",
+                   "if os.path.exists('HANG_' + name):\n    import subprocess\n    child = subprocess.Popen(['sleep', '300'])\n"
+                   "    with open(log + '.pids', 'a') as f:\n        f.write('%d %d\\n' % (os.getpid(), child.pid))\n    child.wait()\n"
+                   "if os.path.exists('SLOW_' + name):"))
+        for number, whom in ((signal.SIGINT, "the group"), (signal.SIGTERM, "make")):
+            with self.subTest(signal=number, to=whom):
+                for log in (self.log, self.log + ".done", self.log + ".pids"):
+                    if os.path.exists(log):
+                        os.unlink(log)
+                make = subprocess.Popen(["make", "--no-print-directory", "-C", self.top, "check", "FULL=1"], env=self.env, stdout=subprocess.PIPE,
+                                        stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+                try:
+                    deadline = time.monotonic() + 120
+                    while len(self.logged(self.log + ".pids")) < 2 or len(self.logged(self.log + ".done")) < len(everything) - 4:
+                        self.assertLess(time.monotonic(), deadline, "the steps did not start")
+                        time.sleep(0.1)
+                    pids = [int(pid) for line in self.logged(self.log + ".pids") for pid in line.split()]
+                    for pid in pids:
+                        self.assertTrue(alive(pid), pid)
+                    if whom == "make":
+                        make.send_signal(number)
+                    else:
+                        os.killpg(make.pid, number)
+                    said = make.communicate(timeout=60)[0].decode()
+                finally:
+                    if make.poll() is None:
+                        os.killpg(make.pid, signal.SIGKILL)
+                        make.wait()
+                self.assertNotEqual(make.returncode, 0, said)
+                self.assertNotIn("make check: ok", said)
+                self.assertIn("check-scope: ended by signal %d: tools/license-check; python3 toolchain/tests/test_build.py" % number, said)
+                # What had ended in order is printed, and nothing after the first that had not.
+                self.assertEqual(self.printed(said), everything[:everything.index("tools/license-check")], said)
+                deadline = time.monotonic() + 30
+                while any(alive(pid) for pid in pids) and time.monotonic() < deadline:
+                    time.sleep(0.1)
+                self.assertEqual([pid for pid in pids if alive(pid)], [])
+
+
+    def at_once(self, *steps, stdout=subprocess.PIPE):
+        return subprocess.Popen([os.path.join(self.top, "tools", "check-scope"), "--at-once"] + list(steps), cwd=self.top, env=self.env,
+                                stdout=stdout, stderr=subprocess.PIPE, stdin=subprocess.DEVNULL)
+
+    def test_a_wrong_command_line_runs_nothing(self):
+        for steps in ((), ("touch ran", ""), ("@", "touch ran"), ("touch ran", " "), ("touch ran\necho b",), ("touch ran", "@ ")):
+            with self.subTest(steps=steps):
+                done = self.at_once(*steps)
+                out, err = done.communicate(timeout=60)
+                self.assertEqual((done.returncode, out), (2, b""))
+                self.assertIn(b"check-scope: --at-once takes one or more steps, each one line of a recipe", err)
+                self.assertFalse(os.path.exists(os.path.join(self.top, "ran")))
+
+    def test_a_failure_of_the_tool_itself_leaves_no_step_running(self):
+        # The output of the first step cannot be written: the reader is gone. The second step,
+        # which started beside it, is ended with it.
+        reader, writer = os.pipe()
+        os.close(reader)
+        try:
+            done = self.at_once("while [ ! -s pid ]; do sleep 0.05; done; echo first", "sleep 300 & echo $! > pid; wait", stdout=writer)
+        finally:
+            os.close(writer)
+        err = done.communicate(timeout=60)[1].decode()
+        self.assertEqual(done.returncode, 3, err)
+        self.assertIn("internal error (BrokenPipeError)", err)
+        with open(os.path.join(self.top, "pid")) as f:
+            pid = int(f.read())
+        deadline = time.monotonic() + 30
+        while alive(pid) and time.monotonic() < deadline:
+            time.sleep(0.1)
+        self.assertFalse(alive(pid))
+
+
+def alive(pid):
+    """Whether the process runs (a zombie has ended)."""
+    try:
+        with open("/proc/%d/stat" % pid) as f:
+            return f.read().rsplit(")", 1)[1].split()[0] != "Z"
+    except FileNotFoundError:
+        return False
 
 
 class Coverage(unittest.TestCase):
