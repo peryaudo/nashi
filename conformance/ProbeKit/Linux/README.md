@@ -28,6 +28,7 @@ the one in the docstring of `tools/gen-registry`, format 2; the build is asked o
 | `test_modules.py`, `test_session.py`, `test_filter.py` | the same for a run of some modules ("Modules"), for the runs of one session ("Sessions"), and for a run under a filter ("Filters") |
 | `test_pending.py` | the same for what a change of the package does to the list of probes that do not compile ("What a run does"), against manifests that the real SwiftPM reads |
 | `test_limits.py` | the same for a build that a signal or the memory limit ended ("Builds that are ended") and for a run built in parts ("Parts"), and tests of the real `harness/limited` against what those two sections say of it |
+| `test_at_once.py`, `test_same_as_serial.py`, `test_same_as_serial_filters.py` | the same for the parts built and run at once ("At once"), each run at once held to the serial run of the same tree, and for the runs of both builds at once in `tools/conform`; apart, so that the self-test runs them at once |
 | `test_build_daemon.py` | runs the tests of the build daemon itself that start no compiler (`harness/build-daemon --self-test`): the three steps of a build and its answer ("Builds that are ended"). Those that build with Nashi's compilers are run by the daemon itself, as a part of the second step of the first good build of its life |
 | `target.py` | the third step of a build: ProbeKit's core, a stage of the self-probes, and the host for the Nashi target, and the self-probes run in that host ("The Nashi target"). Started by the build daemon alone |
 | `test_target.py` | tests of `target.py` against stand-ins for Nashi's compiler and for the host it writes; run by `tools/conform --selftest`, and so by `make check` |
@@ -337,12 +338,65 @@ each part as by a run under its filter: an entry found in a part is found `under
 what a build of every probe found earlier holds for every part, and the entries of the other
 parts are kept as "Filters" says.
 
-The parts are built one after another, and so are the runs of the two builds (tools/conform,
-"Target areas"): a build is one of the worktree's build daemon, which makes one build at a time,
-of the package with its one stage and of every step for the target, and a build of a part is most
-of the time a part takes; launches of the host take seconds of it. The times of a full check by
-step, and what of it runs at once, are in `tools/comparator/README.md` ("The comparator's own
-tests at once").
+The parts are built and run at once, and so are the runs of the two builds (tools/conform,
+"Target areas"), as the next section says; with `NASHI_CONFORM_SERIAL` set they are built one
+after another in the worktree's stages, as before. The times of a full check by step are in
+`tools/comparator/README.md` ("The comparator's own tests at once").
+
+## At once
+
+A run through the build daemon builds and runs its parts at once, at most 4 (`AT_ONCE`), each in
+a slot of its own: `.build/stages/<n>/` of the worktree, `<n>` from 1 to 4, which the runs of both
+builds of one `tools/conform` share (`Pool`). `NASHI_CONFORM_SERIAL` set to anything but the
+empty string keeps the serial run, with the worktree's stages and builds of the worktree, for a
+comparison and for the tests; a runner given a stand-in for the gateway runs serially unless it is
+asked for this (`at_once`). In a run at once:
+
+1. The worktree's stages are emptied, and one build of the worktree is asked for
+   (`harness/build-request --json`, the package and every step for the Nashi target, with only
+   `Stage.swift` staged). It counts toward no budget. When it fails, the build fails without a
+   probe of the tree and the run ends with status 3, as a serial run ends when the build of its own
+   probes alone fails; one that was ended is asked for again as "Builds that are ended" says.
+2. Each part takes a slot, under the lock `.build/stages/<n>/lock`, from its staging to its last
+   launch: no two runs and no two parts stage into one directory. A slot whose lock another run
+   holds for 5 seconds ends the run with status 3, naming the slot.
+3. The part is staged in its slot, the package's stage in
+   `.build/stages/<n>/package/conformance/ProbeKit/Linux/Stage/` with the worktree's
+   `Stage.swift`, the target's in `.build/stages/<n>/target/stage/`, and every build of it is a
+   build of that stage alone (`harness/build-request --slot <n> --stage toolchain|target`, with
+   `--cpus` after a build that was ended, half the CPUs the daemon says the build had). The host is
+   the one that build makes (`.build/stages/<n>/package/.build/debug/ProbeHost`,
+   `.build/stages/<n>/target/probes/bin/ProbeHost`). The daemon shares the limits of
+   `harness/limited` among the builds of stages at once: CPUs of their own and as many compiler
+   threads each, so that all of them never ask for more than one build of the worktree
+   (`harness/build-daemon`, "Builds of stages").
+4. Everything else of the part is as in a serial run: its builds, its self-check, its launches in
+   the plan's order one at a time on the main actor of one host process, and its stage taken away
+   when it ends. The signatures of the package are those of the worktree's stage, read once.
+5. The list of probes that do not compile is that of the serial run. A serial run's first part
+   reads the list as it was, and every later part reads the list as the parts before left it,
+   which holds of its probes what the first part's normalization of the list made of them, since
+   no part changes an entry of another part's probes. So the first part reads a copy of the list
+   as it was, and every other part a copy of the list as a build of none of its probes reads it
+   (`normalized`), each below `.build/conform/conformance/holdout/parts/<index>/`; after every
+   write of a part, `excluded.json` is written of the entries each part last kept of its own
+   probes and of the normalized entries of every other probe, which is the list the serial run
+   leaves.
+6. The budget of builds and seconds is that of all parts together, taken under one lock, so the
+   parts never ask for more builds than a serial run may.
+7. When a part stops, every other part is stopped: what they started is killed and nothing more is
+   started. The run's stop is that of the first part, in their order, that did not stop for
+   another's; no result is written, as when a serial run stops. Of the two builds' runs at once the
+   toolchain's stop comes first.
+
+So every probe's result document, both lists, `STATUS.json`, the probes left out and the number of
+builds are those of the serial run of the same tree; `test_at_once.py` holds each run at once of
+its trees to the serial one, through changes of probes and of the package, holdout probes, the
+search by halving, probes built apart, a filter, modules, a list that cannot be read or is of an
+earlier format, a budget used up, and a build that fails outside the probes. A part's probes stay
+in one host process: its launches take seconds of the part's minute. One line on standard error
+gives the parts, how many at once, the seconds of the run of the probes, of its builds and of the
+build of the worktree, and of the self-checks and launches.
 
 The tests of the judges never build or run the repository's probes: `tools/conform` runs them
 with `NASHI_CONFORM_SELFTEST` set, and a runner that was given no stand-in for
@@ -494,6 +548,8 @@ nowhere else. Standard error names a holdout probe only as "a holdout probe of `
 | `.build/conform/conformance/holdout/excluded.json`, `table.json`, `gen-registry.txt` | the probes that do not build, of both sets; the table of the whole tree; what `tools/gen-registry` said when it refused |
 | `.build/conform/conformance/holdout/session.json` | the record of the session's run ("Sessions"); it names the probes left out, of both sets |
 | `.build/conform/self-check/<n>/` | the launches of the self-check, which hold nothing of a probe of the tree |
+| `.build/conform/conformance/holdout/parts/<index>/` | in a run at once: what the runner of each part keeps of its own, its copy of the list of probes that do not build and its copy of the staged probes for `tools/gen-registry` ("At once") |
+| `.build/stages/<n>/` | in a run at once: the slots, each with its lock, the package of its stage and the target's stage, and what their builds made; a holdout probe is staged below its `conformance/holdout/`, as in the worktree's stage |
 | `.harness/limited/cpus` | while a build is waited for, after a build of the run was ended: the CPUs `harness/limited` is asked to give that build ("Builds that are ended") |
 | `Stage/probes/<function>.swift` | during a run: a staged public probe; the compiler takes no two files of one name, so the file is named after the function |
 | `Stage/again/<function>.swift` | during a run: a public probe that an earlier run left out, staged first ("What a run does") |
@@ -509,7 +565,7 @@ case end the run with status 3, named. A stage directory that is not a real dire
 | Status | Meaning |
 |---|---|
 | 2 | the tree cannot be used: `oracle/ORACLE_ENV.json` or `api-docs/` is unusable, `tools/gen-registry` refuses the probe tree, a probe of the tree uses the module name `ProbeKitSelfTest`, `--timeout` is not a number in 0.001...600, a module of `--modules` is no name, `NASHI_CONFORM_SESSION` names no session |
-| 3 | the run failed, which is a verdict on no probe: the build daemon did not answer or answered something else than it documents, the build fails without any probe of the tree, the host is not there or is of another stage, the self-check failed, the host cannot run in the pinned time zone, its journal does not fit the plan, a document is not the probe's, something is in the way of a file, `harness/limited --limits` gave no limits, `harness/limited` did not run the build, a run is of more parts than it may ask for builds, the run was ended by SIGTERM |
+| 3 | the run failed, which is a verdict on no probe: the build daemon did not answer or answered something else than it documents, the build fails without any probe of the tree, the host is not there or is of another stage, the self-check failed, the host cannot run in the pinned time zone, its journal does not fit the plan, a document is not the probe's, something is in the way of a file, `harness/limited --limits` gave no limits, `harness/limited` did not run the build, a run is of more parts than it may ask for builds, the run was ended by SIGTERM, a slot of a run at once is held by another run ("At once") |
 | 6 | a build was ended by a signal or by the memory limit of its scope, or failed without naming any error, and did so again each time it was asked for with fewer CPUs ("Builds that are ended"), which is a verdict on no probe |
 
 Nothing is judged after any of them, and when `tools/gen-registry` refuses the tree the comparator is
@@ -645,8 +701,9 @@ library, since the target has none of `FileHandle`, `NSLock`, `Thread`, `Dispatc
 - `tools/comparator/README.md` still names `.build/conform/results` as the directory judged and
   says the runner is not there; with the runner, that directory holds the public results only.
 - A run that runs holdout probes hands their sources to the build daemon, which builds the whole
-  package in `.build/` and keeps the compiler's output in `.harness/build/`, both outside the
-  sealed directory. The staged name of a holdout probe says nothing, but the objects and the
+  package in `.build/` (in a run at once the stages in `.build/stages/<n>/`) and keeps the
+  compiler's output in `.harness/build/`, both outside the sealed directory; the run at once
+  changes neither what lies there nor what the sealed directory keeps. The staged name of a holdout probe says nothing, but the objects and the
   host name the probe, and a diagnostic about it quotes its source in the daemon's log and in
   its answer to every request of the same batch. The runner cannot close that: it needs a build
   whose products and log lie below a sealed path, which is a change of `harness/build-daemon`

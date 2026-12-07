@@ -497,18 +497,23 @@ seconds with a peak of 1,536 MiB summed over its processes at once, and 677 seco
 of 819 MiB with `NASHI_CONFORM_SERIAL=1` (the resident memory of the process tree, sampled every
 0.2 seconds).
 
-The other steps that hold a tenth of that time stay serial, and are not done by this change:
-the probes of the official toolchain's build (about half of it) and the Python suites of the
-Makefile (about 15%). No probe is built or run at once yet, so the verdicts, both lists and
-`STATUS.json` are those of the serial run. A build of the probes is a build
-of the worktree's build daemon, which makes one build at a time of the package, whose stage is
-its one target `ProbeStage`, and then the target's steps (most of the 60 seconds of a part's
-build); parts built at once need builds of the daemon in stage and scratch directories of their
-own (`harness/build-daemon`, `harness/build-request`, `Package.swift`), after which the runner can
-take them at once. The Python suites of the Makefile at once change the order of the steps, and
-the stop at the first failing one, that `harness/tests/test_check_scope.py` holds the Makefile
-to, so that test changes first. The hosts
-of a part take seconds of its minute, so a part's probes are not split over hosts.
+The probes of both builds are built and run at once (`conformance/ProbeKit/Linux/README.md`,
+"At once"): the parts of a run, at most 4 at once, each in a slot of its own with a build of its
+stage alone (`harness/build-daemon`, "Builds of stages"), which shares the limits of
+`harness/limited` with the others, and the runs of the toolchain's build and of the target's in
+one pool, after one build of the worktree that makes the steps for the target once. The
+verdicts, both lists, `STATUS.json` and the probes left out are those of the serial run, which
+`NASHI_CONFORM_SERIAL` keeps and `tools/conform --same-as-serial` compares with the run at once.
+On main `878b6119` with this change, in shard-3 on 2026-12-07 while the other shards built, it
+found the same verdict of all 23,505 probes of both sets, the same record and the same probes
+left out; the list of probes that do not compile was as the run before had left it, so no build
+failed. By step, serially: the toolchain's 38 parts 1,381 seconds (38 builds 1,130, self-checks
+and launches 242), the target's 4 parts 224 (builds 147, the rest 76), 1,631 in all; at once:
+348 in all, the build of the worktree 18, the toolchain's parts 327 and the target's 82 beside
+them (builds summed over the parts 784 and 74, self-checks and launches 235 and 77). The peak of
+the resident memory of the worktree's processes, sampled every second, was 7,817 MiB serially and
+5,536 MiB at once. A part's probes stay in one host process: its launches are seconds of it.
+The Python suites of the Makefile at once are another unit's (`M4/python-suites-at-once`).
 
 ## Not here yet
 

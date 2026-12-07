@@ -7,11 +7,13 @@ runner does, the files it owns, its protocol with the host, and what each failur
 stated in README.md beside this file; the result document itself is the contract of
 tools/comparator/README.md ("Documents"), and the table of probes that of tools/gen-registry.
 """
+import copy
 import fcntl
 import hashlib
 import json
 import math
 import os
+import queue
 import re
 import resource
 import shutil
@@ -22,6 +24,7 @@ import sys
 import tempfile
 import threading
 import time
+import traceback
 
 PLAN_VERSION = 1
 RESULT_SCHEMA = 1
@@ -124,6 +127,16 @@ extension ProbeHostStage {
 """
 # What git keeps in the stage's directory; everything else there is one run's and goes with it.
 STAGE_KEPT = (".gitignore", "Stage.swift")
+# The parts of a run built and run at once (README.md, "At once"): the variable that keeps the serial
+# run, how many parts at once at most (the slots, below the worktree, of the builds of stages of
+# harness/build-daemon), and where in a slot the stage and the host of each build are.
+SERIAL = "NASHI_CONFORM_SERIAL"
+AT_ONCE = 4
+STAGES = (".build", "stages")
+# How long a part waits for the lock of its slot before it takes the slot for another run's.
+SLOT_WAIT = 5.0
+SLOT_STAGE = {"toolchain": ("package", "conformance", "ProbeKit", "Linux", "Stage"), "target": ("target", "stage")}
+SLOT_HOST = {"toolchain": ("package", ".build", "debug", "ProbeHost"), "target": ("target", "probes", "bin", "ProbeHost")}
 
 
 class Stop(Exception):
@@ -342,6 +355,11 @@ class Probe:
         return (json.dumps(document, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8", "replace")
 
 
+def list_bytes(cache):
+    """The bytes of excluded.json that hold `cache`."""
+    return (json.dumps(cache, indent=1, sort_keys=True) + "\n").encode("utf-8", "replace")
+
+
 def check_document(data, probe):
     """Whether what the host wrote is the result document of this probe and this source."""
     if not data.endswith(b"\n"):
@@ -384,6 +402,155 @@ def since_start(log, identifier):
     return "\n".join(lines[starts[-1] + 1:] if starts else lines)
 
 
+class Cancelled(Stop):
+    """Ends a part of a run at once (README.md, "At once") because another part, or the run of
+    the other build, stopped: the stop of that one is the run's."""
+
+    def __init__(self):
+        Stop.__init__(self, FAILED, "the run was stopped by another part of it")
+
+
+class Budget:
+    """What the parts of a run count together: the builds asked for, the clock from which the
+    seconds of the budget run once a build has failed, the probes of all parts and those the
+    parts left out so far, and the launches of the host."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.builds = 0
+        self.build_started = None
+        self.parts_probes = None
+        self.parts_left_out = 0
+        self.launches = 0
+
+    def launch(self):
+        with self.lock:
+            self.launches += 1
+            return self.launches
+
+
+class Pool:
+    """The slots of the builds of stages of one tools/conform process (README.md, "At once"): at
+    most `size` parts are built and run at once, each in a slot of its own, shared by the runs of
+    both builds. A slot is held by one part from its staging to the end of its launches, under
+    the lock `.build/stages/<n>/lock`, so no two runs stage into one directory. It also makes the
+    build of the worktree that every build of a stage goes by once, and stops every part when one
+    stops."""
+
+    def __init__(self, root, size=AT_ONCE):
+        self.root = os.path.abspath(root)
+        self.size = size
+        self.slots = queue.Queue()
+        for slot in range(1, size + 1):
+            self.slots.put(slot)
+        self.cancelled = threading.Event()
+        self.lock = threading.Lock()
+        self.children = set()
+        self.based = None
+        self.base_lock = threading.Lock()
+        self.users = 0
+        self.core = None
+
+    def enter(self):
+        """A run begins to use the pool. While one does, the core limit of this process is the one
+        byte no_core gives a host, which every host inherits: a host started from a thread is
+        given nothing to run before it starts (preexec_fn is not safe beside threads)."""
+        with self.lock:
+            if self.users == 0:
+                self.core = resource.getrlimit(resource.RLIMIT_CORE)
+                if self.core[1] != 0:
+                    resource.setrlimit(resource.RLIMIT_CORE, (1, self.core[1]))
+            self.users += 1
+
+    def leave(self):
+        with self.lock:
+            self.users -= 1
+            if self.users == 0:
+                resource.setrlimit(resource.RLIMIT_CORE, self.core)
+
+    def take(self):
+        while True:
+            if self.cancelled.is_set():
+                raise Cancelled()
+            try:
+                slot = self.slots.get(timeout=0.2)
+            except queue.Empty:
+                continue
+            directory = os.path.join(self.root, *STAGES, "%d" % slot)
+            os.makedirs(directory, exist_ok=True)
+            lock = os.open(os.path.join(directory, "lock"), os.O_RDWR | os.O_CREAT | os.O_CLOEXEC | os.O_NOFOLLOW, 0o644)
+            # A process forked in another thread holds the lock of a slot that was just given back
+            # until it executes its program; another run holds it for as long as it runs.
+            deadline = time.monotonic() + SLOT_WAIT
+            while True:
+                try:
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    break
+                except BlockingIOError:
+                    if time.monotonic() < deadline and not self.cancelled.is_set():
+                        time.sleep(0.05)
+                        continue
+                os.close(lock)
+                self.slots.put(slot)
+                raise Stop(FAILED, "%s is held by another run of this worktree; no two runs stage into one directory"
+                           % os.path.join(*STAGES, "%d" % slot))
+            return slot, lock
+
+    def give(self, slot, lock):
+        os.close(lock)
+        self.slots.put(slot)
+
+    def base(self, runner):
+        """The build of the worktree, with its stages empty, that the builds of stages go by: it
+        makes the steps for the Nashi target, which no build of a stage makes again. Made once;
+        a failure stops every run that asks for it with the same stop."""
+        with self.base_lock:
+            if self.based is None:
+                try:
+                    runner.base_build()
+                    self.based = True
+                except Stop as stop:
+                    self.based = stop
+            if self.based is not True:
+                raise self.based
+
+    def started(self, process):
+        with self.lock:
+            if self.cancelled.is_set():
+                self.end(process)
+                raise Cancelled()
+            self.children.add(process)
+
+    def ended(self, process):
+        with self.lock:
+            self.children.discard(process)
+
+    @staticmethod
+    def end(process):
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except OSError:
+            pass
+
+    def cancel(self):
+        """Stops every part: what each has started is killed, and none starts anything more."""
+        with self.lock:
+            self.cancelled.set()
+            for process in list(self.children):
+                self.end(process)
+
+    def check(self):
+        if self.cancelled.is_set():
+            raise Cancelled()
+
+
+def first_stop(stops):
+    """Of the stops of parts, or of runs, in their order, the one that is the run's: the first
+    that is not a cancellation."""
+    real = [stop for stop in stops if stop is not None and not isinstance(stop, Cancelled)]
+    return real[0] if real else next(stop for stop in stops if stop is not None)
+
+
 class Session:
     """A finished run. The lock is held until `close`, so that the results are judged as this
     run left them."""
@@ -414,8 +581,16 @@ class Runner:
     # so what one failed build of all names at least when they are staged first.
     first_from = FIRST_FROM
     clock = staticmethod(time.monotonic)
+    # The build a stage of this runner is for, in a build of a stage (harness/build-request --stage).
+    kind = "toolchain"
+    # What the parts of a run count together (Budget).
+    builds = property(lambda self: self.budget.builds, lambda self, value: setattr(self.budget, "builds", value))
+    build_started = property(lambda self: self.budget.build_started, lambda self, value: setattr(self.budget, "build_started", value))
+    parts_probes = property(lambda self: self.budget.parts_probes, lambda self, value: setattr(self.budget, "parts_probes", value))
+    parts_left_out = property(lambda self: self.budget.parts_left_out, lambda self, value: setattr(self.budget, "parts_left_out", value))
+    launches = property(lambda self: self.budget.launches)
 
-    def __init__(self, root, gateway=None, registry=None, limiter=None, host=None, pinned_hashing=True):
+    def __init__(self, root, gateway=None, registry=None, limiter=None, host=None, pinned_hashing=True, at_once=None, pool=None):
         self.root = os.path.abspath(root)
         if type(pinned_hashing) is not bool:
             raise Stop(UNUSABLE, "whether the host's hash seed is pinned is true or false")
@@ -436,23 +611,37 @@ class Runner:
         self.sealed = os.path.join(self.root, *self.sealed_parts)
         self.results = os.path.join(self.sealed, "results")
         self.public_results = os.path.join(self.root, *self.work_parts, "results")
-        self.launches = 0
-        self.builds = 0
+        self.budget = Budget()
+        # Whether the parts are built and run at once, in slots of a Pool (README.md, "At once"):
+        # in a run through the build daemon unless NASHI_CONFORM_SERIAL is set; a run with a
+        # stand-in for the gateway is serial unless it is asked for.
+        if at_once is not None and type(at_once) is not bool:
+            raise Stop(UNUSABLE, "whether the parts are built at once is true or false")
+        self.at_once = (self.real_build and not os.environ.get(SERIAL)) if at_once is None else at_once
+        self.pool = pool
+        # Of the runner of one part of a run at once: its slot, the CPUs the last build of its
+        # stage had, the directory below the sealed one of what it keeps of its own, and what
+        # it does with what it keeps of the list of probes that do not compile.
+        self.slot = None
+        self.slot_cpus = None
+        self.area_parts = None
+        self.merger = None
+        self.quiet_list = False
+        self.timing = {"base": 0.0, "builds": 0.0, "runs": 0.0}
         # The clock when the first build of the part being built was asked for, the builds asked
         # for of that part, and, from the first failed build of the run on, what the seconds
         # of the budget are counted from: the first build of the part that build was of.
         self.part_started = None
         self.part_builds = 0
-        self.build_started = None
         self.left_out = (0, 0)
-        # Of the parts a run builds one after another: the probes they hold together, and the
-        # probes the parts already built left out.
-        self.parts_probes = None
-        self.parts_left_out = 0
         # The CPUs asked of harness/limited for the builds of this run; None: as many as it gives.
         self.cpus = None
         self.environment = None
         self.targets = ()
+        # Of a run at once: the package's signatures, the part of each probe, what each part's
+        # runner last kept of the list, and what the list holds of the other probes.
+        self.signatures = None
+        self.owners, self.lists, self.normal = {}, {}, None
 
     # ---- files the runner owns ----
 
@@ -508,7 +697,12 @@ class Runner:
                 if not create:
                     return None
                 if not last:
-                    os.mkdir(path)
+                    try:
+                        os.mkdir(path)
+                    except FileExistsError:
+                        # The run of the other build at once made it a moment ago.
+                        if not stat.S_ISDIR(os.lstat(path).st_mode):
+                            raise Stop(FAILED, "%s is %s, where the runner keeps a directory; remove it" % (where, kind_of(os.lstat(path).st_mode)))
                 continue
             if stat.S_ISDIR(mode) == last:
                 raise Stop(FAILED, "%s is %s, where the runner keeps a %s; remove it" % (where, kind_of(mode), "file" if last else "directory"))
@@ -557,14 +751,33 @@ class Runner:
         return sorted(names)
 
     def tool(self, argv, timeout, cwd=None):
-        """Runs a tool without input. Returns (status, standard output, standard error)."""
+        """Runs a tool without input. Returns (status, standard output, standard error). In a run
+        at once the tool is one of the processes the pool kills when the run stops."""
+        if self.pool is None:
+            try:
+                done = subprocess.run(argv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout, cwd=cwd)
+            except subprocess.TimeoutExpired:
+                raise Stop(FAILED, "%s gave no answer within %d seconds" % (one_line(" ".join(argv[:3])), timeout))
+            except OSError as error:
+                raise Stop(FAILED, "%s cannot be run (%s)" % (argv[0], type(error).__name__))
+            return done.returncode, done.stdout, done.stderr.decode("utf-8", "replace")
         try:
-            done = subprocess.run(argv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=timeout, cwd=cwd)
-        except subprocess.TimeoutExpired:
-            raise Stop(FAILED, "%s gave no answer within %d seconds" % (one_line(" ".join(argv[:3])), timeout))
+            process = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=cwd, start_new_session=True)
         except OSError as error:
             raise Stop(FAILED, "%s cannot be run (%s)" % (argv[0], type(error).__name__))
-        return done.returncode, done.stdout, done.stderr.decode("utf-8", "replace")
+        try:
+            self.pool.started(process)
+            try:
+                out, err = process.communicate(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                raise Stop(FAILED, "%s gave no answer within %d seconds" % (one_line(" ".join(argv[:3])), timeout))
+        finally:
+            self.pool.ended(process)
+            if process.poll() is None:
+                self.pool.end(process)
+                process.communicate()
+        self.pool.check()
+        return process.returncode, out, err.decode("utf-8", "replace")
 
     def discover(self):
         """Every probe of the tree, by the table of tools/gen-registry, with its source."""
@@ -792,7 +1005,7 @@ class Runner:
         - whether no probe of the tree has changed since the list was written (`sources` is the
           signature of them all), whatever has changed of the package."""
         nothing = {}, False, set(), {}, set(), set(), False
-        path = os.path.join(self.sealed, "excluded.json")
+        path = self.list_path()
         if not os.path.lexists(path):
             return nothing
         try:
@@ -807,7 +1020,8 @@ class Runner:
                                for name in ("earlier", "carried")) or not isinstance(cache.get("sources", ""), str):
                 raise ValueError("the list of probes that do not build is not in the runner's format")
         except ValueError as error:
-            sys.stderr.write("conform: %s; it is ignored and written again\n" % error)
+            if not self.quiet_list:
+                sys.stderr.write("conform: %s; it is ignored and written again\n" % error)
             return nothing
         unchanged = cache["signature"] == tree
         built = {probe.id: probe for probe in probes}
@@ -851,13 +1065,23 @@ class Runner:
                  "probes": {identifier: detail for identifier, (detail, _) in excluded.items()},
                  "found": {identifier: found for identifier, (_, found) in excluded.items()}, "earlier": sorted(earlier),
                  "carried": sorted(set(carried) & set(excluded))}
-        self.replace(os.path.join(self.sealed, "excluded.json"), (json.dumps(cache, indent=1, sort_keys=True) + "\n").encode("utf-8", "replace"))
+        self.replace(self.list_path(), list_bytes(cache))
+        if self.merger is not None:
+            self.merger(cache)
+
+    def kept_parts(self):
+        """The directory below the root of what this runner keeps of its own below the sealed one:
+        the sealed directory itself, or that of its part in a run at once."""
+        return self.area_parts or self.sealed_parts
+
+    def list_path(self):
+        return os.path.join(self.root, *self.kept_parts(), "excluded.json")
 
     def write_stage(self, probes):
         """Copies the probes into the stage, has tools/gen-registry write their table, and
         returns the stage's token. A file that has not changed is left as it is, so that the
         build compiles only what is new."""
-        tree = self.empty(self.sealed_parts + ("tree",))
+        tree = self.empty(self.kept_parts() + ("tree",))
         for directory in ("probes", "holdout"):
             os.makedirs(os.path.join(tree, "conformance", directory))
         wanted = {}
@@ -873,14 +1097,22 @@ class Runner:
             raise Stop(FAILED, "%s is not a regular file; remove it" % os.path.relpath(table, self.root))
         status, _, err = self.tool(self.registry + ["--root", tree, "--output", table], 300)
         if status != 0:
-            self.replace(os.path.join(self.sealed, "gen-registry.txt"), err.encode("utf-8", "replace"))
+            self.replace(os.path.join(self.root, *self.kept_parts(), "gen-registry.txt"), err.encode("utf-8", "replace"))
             raise Stop(FAILED, "tools/gen-registry wrote no table for the stage (status %d); what it said is in %s"
-                       % (status, os.path.join(*self.sealed_parts, "gen-registry.txt")))
+                       % (status, os.path.join(*self.kept_parts(), "gen-registry.txt")))
         try:
             rows = read_regular(table, "the table of the stage")
         except ValueError as error:
             raise Stop(FAILED, str(error))
         token = stage_token(rows, probes)
+        if self.slot is not None and self.kind == "toolchain":
+            # The stage of a slot holds what git keeps in the worktree's, as the stage of the package does.
+            kept = os.path.join(self.root, "conformance", "ProbeKit", "Linux", "Stage", "Stage.swift")
+            if os.path.lexists(kept):
+                try:
+                    wanted[("Stage.swift",)] = read_regular(kept, "Stage.swift of the stage")
+                except ValueError as error:
+                    raise Stop(FAILED, str(error))
         wanted[("conformance", "holdout", "RegisteredProbes.swift")] = rows
         wanted[("conformance", "holdout", "Staged.swift")] = (STAGED % token).encode()
         homes = {parts[:length] for parts in wanted for length in range(1, len(parts))}
@@ -888,7 +1120,7 @@ class Runner:
             for name in files + directories:
                 path = os.path.join(base, name)
                 parts = tuple(os.path.relpath(path, self.stage).split(os.sep))
-                if len(parts) == 1 and name in STAGE_KEPT:
+                if len(parts) == 1 and name in STAGE_KEPT and parts not in wanted:
                     continue
                 if os.path.islink(path) or not os.path.isdir(path):
                     if parts not in wanted:
@@ -939,7 +1171,7 @@ class Runner:
         """Whether the builds or the seconds of the budget are used up."""
         return self.builds >= self.max_builds or self.seconds(now) > self.max_build_seconds
 
-    def request_build(self):
+    def request_build(self, counted=True):
         """Asks the build daemon for a build. Returns None when it succeeded, otherwise the
         diagnostics of the failed build. A run asks for no more builds than its budget allows:
         a failed build names few of the probes that do not compile, so a cause shared by many
@@ -951,23 +1183,34 @@ class Runner:
         A build that a signal or the memory limit of its scope ended is no failed build: what
         it says is of no probe. It is asked for again with fewer CPUs for its compile jobs, at
         most ENDED_RETRIES times, and a build that is ended every time ends the run with the
-        status LIMITED (README.md, "Builds that are ended")."""
+        status LIMITED (README.md, "Builds that are ended").
+
+        Not `counted` is the build of the worktree that a run at once makes before its builds of
+        stages (Pool.base): no build of a probe, and none of the budget, which it neither counts
+        toward nor is stopped by."""
+        if self.pool is not None:
+            self.pool.check()
+        began = time.monotonic()
         now = self.clock()
         first = self.part_builds == 0
-        if first and self.build_started is None:
-            self.part_started = now
-        if self.builds >= self.max_builds or (not first and self.seconds(now) > self.max_build_seconds):
-            raise Stop(FAILED, "%s after %d builds in %d seconds, with %d of the %d probes left out so far because they do not "
-                               "compile; one run asks for at most %d builds and for none after %d seconds. The probes found are kept, so the "
-                               "next run goes on from them; when that many probes do not compile, look for a cause they share"
-                       % ("a part of the run is yet to be built" if first and self.builds else "the build still fails",
-                          self.builds, self.seconds(now), self.left_out[0], self.left_out[1], self.max_builds, self.max_build_seconds))
-        self.part_builds += 1
-        answer, ended = self.one_build()
+        with self.budget.lock:
+            if counted:
+                if first and self.build_started is None:
+                    self.part_started = now
+                if self.builds >= self.max_builds or (not first and self.seconds(now) > self.max_build_seconds):
+                    raise Stop(FAILED, "%s after %d builds in %d seconds, with %d of the %d probes left out so far because they do not "
+                                       "compile; one run asks for at most %d builds and for none after %d seconds. The probes found are kept, so the "
+                                       "next run goes on from them; when that many probes do not compile, look for a cause they share"
+                               % ("a part of the run is yet to be built" if first and self.builds else "the build still fails",
+                                  self.builds, self.seconds(now), self.left_out[0], self.left_out[1], self.max_builds, self.max_build_seconds))
+                # Taken here, under the lock, so that parts at once never ask for more than the budget.
+                self.builds += 1
+                self.part_builds += 1
+        answer, ended = self.one_build(counted, reserved=counted)
         again = 0
         while ended is not None:
             shown, kind = ended
-            fewer = None if again == ENDED_RETRIES or self.spent(self.clock()) else self.fewer_cpus()
+            fewer = None if again == ENDED_RETRIES or (counted and self.spent(self.clock())) else self.fewer_cpus()
             if fewer is None:
                 raise Stop(LIMITED, "the build was ended, not failed by the compiler: %s. It was asked for %s, and each one ended that way; the last "
                                     "had %s for its compile jobs, and its log is %s. This is a verdict on no probe: %s"
@@ -980,24 +1223,33 @@ class Runner:
             sys.stderr.write("conform: build %d was ended, not failed by the compiler (%s); it is asked for again with %d CPU%s for its compile jobs\n"
                              % (self.builds, shown, fewer, "" if fewer == 1 else "s"))
             sys.stderr.flush()
-            answer, ended = self.one_build()
-        if answer is not None and self.build_started is None:
-            self.build_started = self.part_started
+            answer, ended = self.one_build(counted)
+        with self.budget.lock:
+            if counted and answer is not None and self.build_started is None:
+                self.build_started = self.part_started
+            self.timing["builds" if counted else "base"] += time.monotonic() - began
         return answer
 
-    def one_build(self):
+    def one_build(self, counted=True, reserved=False):
         """One build by the build daemon. Returns its answer (None for a build that
         succeeded) and, for a build that was ended, what shows that and of which kind of
-        ADVICE it is (otherwise None)."""
-        self.builds += 1
+        ADVICE it is (otherwise None). The runner of a part of a run at once asks for the
+        build of the stage of its slot, with the CPUs it asks for in the request."""
+        if counted and not reserved:
+            with self.budget.lock:
+                self.builds += 1
+        arguments = ["--json"]
+        if self.slot is not None:
+            arguments += ["--slot", "%d" % self.slot, "--stage", self.kind] + ([] if self.cpus is None else ["--cpus", "%d" % self.cpus])
         # The request to harness/limited is there for the build alone: the host and whatever
         # else is started in the worktree keep their CPUs.
-        if self.cpus is not None:
+        asked = self.cpus is not None and self.slot is None
+        if asked:
             self.ask_cpus(self.cpus)
         try:
-            status, out, err = self.tool(self.gateway + ["--json"], 4000, cwd=self.root)
+            status, out, err = self.tool(self.gateway + arguments, 4000, cwd=self.root)
         finally:
-            if self.cpus is not None:
+            if asked:
                 self.withdraw_cpus()
         if status == 4:
             raise Stop(FAILED, "the build daemon did not answer")
@@ -1013,6 +1265,11 @@ class Runner:
             raise Stop(FAILED, "%s (status %d): %s" % (error, status, one_line(err[-300:])))
         if status not in (0, 3) or (status == 0) != answer["build_ok"]:
             raise Stop(FAILED, "harness/build-request ended with status %d, which does not fit its answer" % status)
+        if self.slot is not None:
+            if answer.get("slot") != self.slot or answer.get("build") != self.kind:
+                raise Stop(FAILED, "harness/build-request answered for another stage than that of slot %d for the %s" % (self.slot, self.kind))
+            cpus = answer.get("cpus")
+            self.slot_cpus = cpus if type(cpus) is int and cpus > 0 else None
         if answer["build_ok"]:
             return None, None
         # What harness/limited says of the scope, and what the compiler says of a command
@@ -1093,7 +1350,8 @@ class Runner:
     def fewer_cpus(self):
         """Half the CPUs the last build had, or None when it had one. Without a limiter the
         builds have the CPUs of this process."""
-        had = self.cpus if self.cpus is not None else self.limits()["cpus"] if self.limiter else len(os.sched_getaffinity(0))
+        had = self.cpus if self.cpus is not None else self.slot_cpus if self.slot_cpus is not None else self.limits()["cpus"] if self.limiter \
+            else len(os.sched_getaffinity(0))
         return max(1, had // 2) if had > 1 else None
 
     def ask_cpus(self, count):
@@ -1345,8 +1603,9 @@ class Runner:
         """Launches the host once with a plan for `batch`, kept in a new directory below
         `parts`. Returns that directory, the host's exit status, whether it had to be killed,
         and the end of what it printed."""
-        self.launches += 1
-        directory = os.path.join(self.root, *parts, "%d" % self.launches)
+        if self.pool is not None:
+            self.pool.check()
+        directory = os.path.join(self.root, *parts, "%d" % self.budget.launch())
         for name in ("out", "cwd"):
             os.makedirs(os.path.join(directory, name))
         plan = ["plan %d" % PLAN_VERSION, "stage %s" % token, "timeout_ms %d" % max(1, round(timeout * 1000)), "timezone %s" % timezone]
@@ -1358,7 +1617,13 @@ class Runner:
             with open(log_path, "wb") as log:
                 process = subprocess.Popen(self.limiter + [self.host, os.path.join(directory, "plan.txt"), os.path.join(directory, "out")],
                                            stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, cwd=os.path.join(directory, "cwd"),
-                                           env=self.host_environment(timezone), start_new_session=True, preexec_fn=no_core)
+                                           env=self.host_environment(timezone), start_new_session=True, preexec_fn=no_core if self.pool is None else None)
+                if self.pool is not None:
+                    try:
+                        self.pool.started(process)
+                    except Cancelled:
+                        process.wait()
+                        raise
                 try:
                     process.wait(timeout * len(batch) + self.launch_allowance)
                 except subprocess.TimeoutExpired:
@@ -1370,6 +1635,10 @@ class Runner:
                     except OSError:
                         pass
                     status = process.wait()
+                    if self.pool is not None:
+                        self.pool.ended(process)
+                        # A host the pool killed says nothing of the probes.
+                        self.pool.check()
         except OSError as error:
             raise Stop(FAILED, "the host cannot be launched (%s)" % type(error).__name__)
         with open(log_path, "rb") as f:
@@ -1623,6 +1892,158 @@ class Runner:
         sys.stderr.flush()
         return parts
 
+    # ---- the parts at once ----
+
+    def slot_paths(self, slot):
+        """The stage of a slot below the root, and the host its build makes."""
+        home = STAGES + ("%d" % slot,)
+        return home + SLOT_STAGE[self.kind], os.path.join(self.root, *(home + SLOT_HOST[self.kind]))
+
+    def base_build(self):
+        """The build of the worktree that a run at once makes first, with the worktree's stages
+        empty: the package and the steps for the Nashi target, which the builds of stages go by
+        and do not make again. When it fails the build fails without a probe of the tree, and
+        the run ends as a run of parts one after another does when the build of its own probes
+        alone fails (README.md, "At once")."""
+        answer = self.request_build(counted=False)
+        if answer is not None:
+            blamed, stray = self.blame(answer, [], None, [])
+            raise self.outside([], answer, blamed, stray)
+
+    def part_runner(self, index, slot):
+        """The runner of part `index` of this run, in `slot`: this runner's own, with the stage,
+        the host, the build and what it keeps of its own of that part and slot."""
+        part = copy.copy(self)
+        part.stage_parts, part.host = self.slot_paths(slot)
+        part.stage = os.path.join(self.root, *part.stage_parts)
+        part.slot, part.slot_cpus, part.cpus, part.environment = slot, None, None, None
+        part.part_started, part.part_builds, part.left_out = None, 0, (0, 0)
+        part.area_parts = self.sealed_parts + ("parts", "%d" % index)
+        # What is wrong with the list as it was is said once, when it is read for `normalized`.
+        part.quiet_list = True
+        part.merger = lambda cache: self.merge_list(index, cache)
+        signatures = self.signatures
+        part.package_signatures = lambda own: signatures
+        return part
+
+    def normalized(self, probes, signatures):
+        """What a run of parts one after another holds in excluded.json, for the probes of every
+        part but the first, when the first part begins its builds: the list as it was, read as
+        a build of none of them reads it (README.md, "At once")."""
+        package, reached = signatures
+        everyone = sorted(probes, key=lambda probe: probe.id)
+        tree, sources = self.with_sources(package, everyone), self.with_sources("", everyone)
+        _, unchanged, _, carried, elsewhere, doubted, same_probes = self.earlier_run(
+            tree, sources, lambda probe: (self.with_sources(reached(probe), [probe]), None), [], everyone)
+        unsettled = set(carried) if not (unchanged or same_probes) else set(carried) & doubted
+        return {"cache": CACHE_VERSION, "signature": tree, "sources": sources, "probes": {identifier: detail for identifier, (detail, _) in carried.items()},
+                "found": {identifier: found for identifier, (_, found) in carried.items()}, "earlier": sorted(elsewhere), "carried": sorted(unsettled)}
+
+    def merge_list(self, index, cache):
+        """excluded.json of a run at once: of the probes of each part, what that part's runner
+        last kept of them, and of every other probe what `normalized` holds, as a run of the
+        parts one after another leaves it."""
+        with self.budget.lock:
+            self.lists[index] = cache
+            kept = {"probes": {}, "found": {}, "earlier": [], "carried": []}
+            for number, held in [(None, self.normal)] + sorted(self.lists.items()):
+                mine = lambda identifier: self.owners.get(identifier) == number
+                if number is None:
+                    mine = lambda identifier: self.owners.get(identifier) not in self.lists
+                for identifier in held["probes"]:
+                    if mine(identifier):
+                        kept["probes"][identifier], kept["found"][identifier] = held["probes"][identifier], held["found"][identifier]
+                kept["earlier"] += [identifier for identifier in held["earlier"] if mine(identifier)]
+                kept["carried"] += [identifier for identifier in held["carried"] if mine(identifier)]
+            merged = {"cache": CACHE_VERSION, "signature": self.normal["signature"], "sources": self.normal["sources"], "probes": kept["probes"],
+                      "found": kept["found"], "earlier": sorted(set(kept["earlier"])), "carried": sorted(set(kept["carried"]) & set(kept["probes"]))}
+            self.replace(os.path.join(self.sealed, "excluded.json"), list_bytes(merged))
+
+    def at_once_parts(self, parts, own, probes, part_of):
+        """Builds, self-checks and runs the parts at once, each in a slot of the pool with a
+        runner of its own (README.md, "At once"), and returns what `part_of` returned for each,
+        in the order of the parts. A part that stops stops the others; the stop of the first
+        part, in their order, that did not stop for another's is the run's."""
+        pool = self.pool
+        if pool is None:
+            pool = self.pool = Pool(self.root)
+        pool.enter()
+        try:
+            # The builds of stages go by the build of the worktree; nothing of a run is staged there meanwhile.
+            self.unstage()
+            pool.base(self)
+            self.signatures = self.package_signatures(list(own.values()))
+            owners = {probe.id: index for index, (_, part) in enumerate(parts) for probe in part}
+            self.owners, self.lists = owners, {}
+            self.normal = self.normalized(probes, self.signatures)
+            first = None
+            if os.path.lexists(self.list_path()):
+                try:
+                    first = read_regular(self.list_path(), "the list of probes that do not build")
+                except ValueError:
+                    first = None
+            self.empty(self.sealed_parts + ("parts",))
+            for index in range(len(parts)):
+                directory = self.own(self.sealed_parts + ("parts", "%d" % index))
+                data = list_bytes(self.normal) if index > 0 else first
+                if data is not None:
+                    self.replace(os.path.join(directory, "excluded.json"), data)
+            done, stops = [None] * len(parts), [None] * len(parts)
+            order = queue.Queue()
+            for index in range(len(parts)):
+                order.put(index)
+
+            def work():
+                while not pool.cancelled.is_set():
+                    try:
+                        index = order.get_nowait()
+                    except queue.Empty:
+                        return
+                    try:
+                        slot, lock = pool.take()
+                    except Stop as stop:
+                        stops[index] = stop
+                        pool.cancel()
+                        return
+                    try:
+                        area, part = parts[index]
+                        done[index] = part_of(self.part_runner(index, slot), area, part, self.own_probes())
+                    except Stop as stop:
+                        stops[index] = stop
+                        pool.cancel()
+                    except BaseException as error:
+                        # The traceback may quote the path of a holdout probe: it is kept below the sealed directory (R56).
+                        kept = self.sealed_parts + ("parts", "%d" % index, "failure.txt")
+                        try:
+                            self.replace(os.path.join(self.root, *kept), traceback.format_exc().encode("utf-8", "replace"))
+                        except OSError:
+                            pass
+                        stops[index] = Stop(FAILED, "a part of the run failed in the runner itself (%s); the traceback is in %s" % (type(error).__name__, "/".join(kept)))
+                        pool.cancel()
+                    finally:
+                        try:
+                            self.part_runner(index, slot).unstage()
+                        finally:
+                            pool.give(slot, lock)
+
+            workers = [threading.Thread(target=work, daemon=True) for _ in range(min(pool.size, len(parts)))]
+            for worker in workers:
+                worker.start()
+            try:
+                for worker in workers:
+                    while worker.is_alive():
+                        worker.join(0.2)
+            except BaseException:
+                pool.cancel()
+                for worker in workers:
+                    worker.join(60)
+                raise
+            if any(stop is not None for stop in stops):
+                raise first_stop(stops)
+            return done
+        finally:
+            pool.leave()
+
     def settle(self, prefix, kinds, timeout, modules=None):
         """The run itself, under the lock. Returns the directory of the results to judge and
         the ids of the probes the build left out."""
@@ -1668,25 +2089,51 @@ class Runner:
         parts = self.parts(built, scope)
         self.parts_probes, self.parts_left_out = len(built), 0
         excluded = {}
-        for area, part in parts:
+        began = time.monotonic()
+
+        def part_of(runner, area, part, own):
+            """Builds, self-checks and runs one part with `runner`. Returns what its build left
+            out and the probes of other modules it writes the documents of too."""
             taken = {probe.id for probe in part}
-            self.begin_part()
-            token, left = self.build(part, own, [probe for probe in probes if probe.id not in taken], area)
-            self.parts_left_out += len(left)
-            excluded.update(left)
-            self.self_check(own, token, timezone)
-            mine = [probe for probe in selected if probe.id in taken]
+            runner.begin_part()
+            token, left = runner.build(part, own, [probe for probe in probes if probe.id not in taken], area)
+            with self.budget.lock:
+                self.parts_left_out += len(left)
+            ran = time.monotonic()
+            runner.self_check(own, token, timezone)
+            mine, more = [probe for probe in selected if probe.id in taken], []
             if modules is not None:
                 # A change in one module's probes can stop a probe of another module in the
                 # same build from compiling: what the build says of those is written too, in
                 # place of whatever an earlier run left for them.
                 more = [probe for probe in part if probe.id in left and probe.id not in chosen and matches(probe.id, prefix)]
                 mine += more
-                selected += more
             for probe in mine:
                 if probe.id in left:
                     probe.settle("build_error", left[probe.id])
-            self.launch([probe for probe in mine if probe.status is None], token, timeout, timezone, classes)
+            runner.launch([probe for probe in mine if probe.status is None], token, timeout, timezone, classes)
+            with self.budget.lock:
+                self.timing["runs"] += time.monotonic() - ran
+            return left, more
+
+        # A run of one part has nothing to run beside it, unless it shares a pool with the run of
+        # the other build (tools/conform), whose builds must not meet the worktree's stages.
+        at_once = self.at_once and (len(parts) > 1 or self.pool is not None)
+        if at_once:
+            done = self.at_once_parts(parts, own, probes, part_of)
+        else:
+            done = [part_of(self, area, part, own) for area, part in parts]
+        for left, more in done:
+            excluded.update(left)
+            selected += more
+        # Counts and seconds only: a line of standard error names no probe (R56).
+        if at_once or self.real_build:
+            sys.stderr.write("conform: %d part%s built and run %s in %d seconds: %d builds of %d seconds%s, self-checks and launches of %d seconds%s\n"
+                         % (len(parts), "" if len(parts) == 1 else "s", "at most %d at once" % self.pool.size if at_once else "one after another",
+                            time.monotonic() - began, self.builds, self.timing["builds"], "" if not at_once else
+                            " after the build of the worktree of %d seconds" % self.timing["base"], self.timing["runs"],
+                            ", summed over the parts" if at_once else ""))
+            sys.stderr.flush()
         # Written when every part is settled: a run that stops leaves no result.
         for probe in selected:
             for base in self.bases(probe):

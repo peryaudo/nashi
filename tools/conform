@@ -85,6 +85,13 @@ Usage:
       holds at the 2 GiB each process is capped at, what each printed shown whole in the order
       of the serial run, and the status that of the first in that order that failed. With
       NASHI_CONFORM_SERIAL set, one directory after another, as before; the tests run with it.
+  tools/conform --same-as-serial [--timeout <seconds>]
+      Runs every probe of both sets twice, serially (NASHI_CONFORM_SERIAL) and with the parts at
+      once (conformance/ProbeKit/Linux/README.md, "At once"), judges each run without writing,
+      and compares the verdict of every probe, the STATUS.json and lists of passing probes each
+      would write, the probes the builds left out, and the areas judged on the target. Prints
+      each public probe that differs, of the holdout the area and a count, and the seconds of
+      each run. Exits 0 when they are the same, 1 when not. Writes nothing of the tree's record.
   tools/conform --target-areas [--root <tree>]
       The check of conformance/TARGET_AREAS.txt by itself (PROMPT_AMENDMENTS item 31; "Target
       areas" below), which `make check` runs whatever the change reaches: the file is there
@@ -136,7 +143,11 @@ of which knows only the probes of its build: the first stages the unlisted probe
 as before; the second stages the listed ones in .build/nashi-target/stage, which the fourth step
 of the build daemon compiles with Nashi's compilers into .build/nashi-target/probes, and runs
 them in the host built there. Both write into the one directory that is judged, so each result
-is of the build of its probe's area. A probe of a listed area that does not compile for the
+is of the build of its probe's area. Through the build daemon both run at once, their parts in
+the slots of one pool, each part staged in a slot of its own (.build/stages/<n>/) and built
+there alone, after one build of the worktree with both stages empty (run_areas_at_once;
+conformance/ProbeKit/Linux/README.md, "At once"); with NASHI_CONFORM_SERIAL set, one after the
+other in the stages above, as before, with the same results. A probe of a listed area that does not compile for the
 target is `build_error`, and so FAIL, as on the other build; none is skipped, and the goldens,
 the tolerances, and the ratchet are the same. Under a filter only the runner that has a probe
 under it runs. A run says after the areas which of them it judged on the target
@@ -192,11 +203,13 @@ import json
 import os
 import re
 import resource
+import shutil
 import signal
 import stat
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import traceback
 
@@ -734,6 +747,10 @@ class AreaRunner(runner.Runner):
         super().__init__(root, **options)
         self.listed = frozenset(listed)
         self.on_target = on_target
+        self.kind = "target" if on_target else "toolchain"
+        # Set by the toolchain's runner once the worktree's stages are empty and its lock is held:
+        # the run of the target's build at once waits for it (run_areas).
+        self.ready = threading.Event()
         # The areas this runner wrote results for in its last run that ended as one (`settle`).
         self.wrote = frozenset()
         self.found = []
@@ -785,9 +802,13 @@ class AreaRunner(runner.Runner):
         return super().write_stage(probes)
 
     def settle(self, prefix, kinds, timeout, modules=None):
-        if self.other is not None:
+        if self.other is not None and not (self.at_once and self.on_target):
             # What a run that was ended left staged for the other build is no part of this one's.
+            # At once the toolchain's runner empties both before the target's begins.
             self.other.unstage()
+            if self.at_once:
+                self.unstage()
+        self.ready.set()
         for parts in self.results_parts:
             self.own(parts)
         self.wrote = frozenset()
@@ -836,6 +857,8 @@ def run_areas(runners, listed, prefix, options):
     toolchain, on_target = runners
     toolchain.other, on_target.other = on_target, toolchain
     wanted = builds_under(listed, prefix)
+    if wanted[0] and wanted[1] and getattr(toolchain, "at_once", False) and getattr(on_target, "at_once", False):
+        return run_areas_at_once(toolchain, on_target, prefix, options)
     sessions, lock = [], None
     try:
         if wanted[0]:
@@ -855,6 +878,57 @@ def run_areas(runners, listed, prefix, options):
         if lock is not None:
             os.close(lock)
         raise
+
+
+def run_areas_at_once(toolchain, on_target, prefix, options):
+    """The runs of both builds at once, their parts in the slots of one pool
+    (conformance/ProbeKit/Linux/README.md, "At once"): the target's begins when the toolchain's
+    holds its lock and has emptied the worktree's stages of both, and when one stops the other is
+    stopped; the stop of the toolchain's comes first, as when they run one after the other."""
+    pool = runner.Pool(toolchain.root)
+    toolchain.pool = on_target.pool = pool
+    outcome, finished = {}, threading.Event()
+
+    def target():
+        while not toolchain.ready.wait(0.2):
+            if finished.is_set():
+                return
+        try:
+            outcome["target"] = on_target.run(prefix=prefix, **options)
+        except BaseException as error:
+            outcome["target stop"] = error
+            pool.cancel()
+
+    def terminated(number, frame):
+        raise runner.Stop(runner.FAILED, "the run was ended by signal %d" % number)
+
+    thread = threading.Thread(target=target, daemon=True)
+    thread.start()
+    try:
+        outcome["toolchain"] = toolchain.run(prefix=prefix, **options)
+    except BaseException as error:
+        outcome["toolchain stop"] = error
+        pool.cancel()
+    finished.set()
+    previous = signal.signal(signal.SIGTERM, terminated) if threading.current_thread() is threading.main_thread() else None
+    try:
+        while thread.is_alive():
+            thread.join(0.2)
+    except BaseException as error:
+        outcome.setdefault("toolchain stop", error)
+        pool.cancel()
+        thread.join(60)
+    finally:
+        if previous is not None:
+            signal.signal(signal.SIGTERM, previous)
+    stops = [outcome.get("toolchain stop"), outcome.get("target stop")]
+    if any(stop is not None for stop in stops):
+        for name in ("toolchain", "target"):
+            if name in outcome:
+                outcome[name].close()
+        real = [stop for stop in stops if stop is not None and not isinstance(stop, runner.Cancelled)]
+        raise (real or [stop for stop in stops if stop is not None])[0]
+    return Sessions([outcome["toolchain"], outcome["target"]], None, on_target.wrote)
 
 
 def run_probes(root, args, mode, modules=None, listed=frozenset()):
@@ -1046,6 +1120,94 @@ def failing(entries):
     return [entry["id"] for entry in entries if entry["result"] != "PASS"]
 
 
+# Below the sealed directory: where --same-as-serial writes the record each run would write.
+SAME_PARTS = (".build", "conform", "conformance", "holdout", "same-as-serial")
+
+
+def would_record(root, report, home):
+    """The three files of the record (STATUS.json and both lists of passing probes) as a plain
+    run of every probe would write them from `report`, written in `home`, a copy of the tree's
+    record, and read back: their bytes by name."""
+    if os.path.isdir(home):
+        shutil.rmtree(home)
+    for parts in (judge.STATUS_FILE, judge.PASSING_FILES[judge.PUBLIC], judge.PASSING_FILES[judge.HOLDOUT]):
+        os.makedirs(os.path.join(home, *parts[:-1]), exist_ok=True)
+        if os.path.isfile(os.path.join(root, *parts)):
+            shutil.copyfile(os.path.join(root, *parts), os.path.join(home, *parts))
+    quarantine = judge.read_id_list(root, judge.QUARANTINE_FILE) or set()
+    probes = {kind: judge.discover(root, kind) for kind in (judge.PUBLIC, judge.HOLDOUT)}
+    judge.record(home, report, None, [judge.PUBLIC, judge.HOLDOUT], quarantine, probes, report.target_areas)
+    kept = {}
+    for name, parts in (("STATUS.json", judge.STATUS_FILE), ("PASSING.txt", judge.PASSING_FILES[judge.PUBLIC]), ("the holdout's list", judge.PASSING_FILES[judge.HOLDOUT])):
+        with open(os.path.join(home, *parts), "rb") as f:
+            kept[name] = f.read()
+    return kept
+
+
+def same_as_serial(args, root):
+    """--same-as-serial: runs every probe of both sets serially (NASHI_CONFORM_SERIAL) and then
+    at once, judges each run without writing, and compares the verdict of every probe, the record
+    each would write, and the probes the builds left out. Prints public ids, and of the holdout
+    areas and counts (RULEBOOK R56). Exits 0 when they are the same, 1 when not."""
+    listed = read_target_areas(root)
+    runs = []
+    # Each run builds and runs every probe: neither takes the other's results for a session's.
+    os.environ.pop(runner.SESSION, None)
+    for name, serial in (("serial", True), ("at once", False)):
+        saved = os.environ.get(runner.SERIAL)
+        if serial:
+            os.environ[runner.SERIAL] = "1"
+        else:
+            os.environ.pop(runner.SERIAL, None)
+        began = time.monotonic()
+        try:
+            session, refusal = run_probes(root, args, "verify", listed=listed)
+        finally:
+            if saved is None:
+                os.environ.pop(runner.SERIAL, None)
+            else:
+                os.environ[runner.SERIAL] = saved
+        if refusal is not None:
+            print("conform: tools/gen-registry refuses the tree, so nothing was run", file=sys.stderr)
+            return 2
+        try:
+            seconds = time.monotonic() - began
+            areas = frozenset(getattr(session, "target_areas", ()))
+            report = judge.run(root, holdout=True, results_dir=session.results, mode="plain", write=False, target_areas=areas)
+            report.target_areas = areas
+            verdicts = {(entry["set"], entry["id"]): entry["result"] for entry in report.entries}
+            record = would_record(root, report, os.path.join(root, *SAME_PARTS, "serial" if serial else "at-once"))
+            runs.append((verdicts, record, frozenset(session.left_out), areas, seconds))
+        finally:
+            session.close()
+        print("conform: the %s run of every probe took %d seconds" % (name, seconds), file=sys.stderr)
+    (first, first_record, first_left, first_target, _), (second, second_record, second_left, second_target, _) = runs
+    differs, held = 0, {}
+    for key in sorted(set(first) | set(second)):
+        if first.get(key) != second.get(key):
+            differs += 1
+            if key[0] == judge.PUBLIC:
+                print("DIFFERS %s: %s serially, %s at once" % (key[1], first.get(key), second.get(key)))
+            else:
+                held[judge.area_of(key[1])] = held.get(judge.area_of(key[1]), 0) + 1
+    for area, count in sorted(held.items()):
+        print("DIFFERS %d holdout probe%s of %s" % (count, "" if count == 1 else "s", area))
+    for name in first_record:
+        if first_record[name] != second_record[name]:
+            differs += 1
+            print("DIFFERS %s as the run would write it" % name)
+    if first_left != second_left:
+        differs += 1
+        print("DIFFERS the probes the builds left out: %d serially, %d at once" % (len(first_left), len(second_left)))
+    if first_target != second_target:
+        differs += 1
+        print("DIFFERS the areas judged on the Nashi target")
+    print("conform: %d probes of both sets, %s; the serial run took %d seconds, the run at once %d"
+          % (len(first), "the same verdict of every one, the same record and the same probes left out" if not differs else "%d differences" % differs,
+             runs[0][4], runs[1][4]))
+    return 0 if not differs else 1
+
+
 def regressions_alone(args, root):
     """The --regressions command. Returns its exit code."""
     try:
@@ -1186,6 +1348,7 @@ def main(argv=None):
     parser.add_argument("--target-areas", action="store_true", help="check conformance/TARGET_AREAS.txt and print the areas it lists (PROMPT_AMENDMENTS item 31)")
     parser.add_argument("--retract-chance-passes", action="store_true", help="take chance passes off the lists of passing probes (ADR-0056); harness/merge-request only")
     parser.add_argument("--adr", type=int, help="with --retract-chance-passes: the number of the decision that allows it")
+    parser.add_argument("--same-as-serial", action="store_true", help="run every probe serially and at once and compare what each settles")
     args = parser.parse_args(argv)
     if args.retract_chance_passes or args.adr is not None:
         others = [name for name in ("fuzz", "filter", "results", "root", "discard", "oracle_daemon", "seeds", "input", "output", "modules") if getattr(args, name) is not None]
@@ -1198,6 +1361,15 @@ def main(argv=None):
         if args.timeout is None:
             args.timeout = runner.DEFAULT_TIMEOUT
         return retract_chance_passes(args, os.path.dirname(HERE))
+    if args.same_as_serial:
+        others = [name for name in ("fuzz", "filter", "results", "root", "discard", "oracle_daemon", "seeds", "input", "output", "modules", "adr") if getattr(args, name) is not None]
+        others += [name for name in ("holdout", "ratchet", "gate", "baseline", "verify_judges", "selftest", "no_write", "record", "verbose", "check", "json",
+                                     "regressions", "target_areas", "retract_chance_passes") if getattr(args, name)]
+        if others:
+            parser.error("--same-as-serial runs every probe of the tree twice and writes nothing; it takes --timeout, not --%s" % others[0].replace("_", "-"))
+        if args.timeout is None:
+            args.timeout = runner.DEFAULT_TIMEOUT
+        return same_as_serial(args, os.path.dirname(HERE))
     if args.target_areas:
         others = [name for name in ("fuzz", "filter", "results", "discard", "oracle_daemon", "timeout", "seeds", "input", "output", "modules") if getattr(args, name) is not None]
         others += [name for name in ("holdout", "ratchet", "gate", "baseline", "verify_judges", "selftest", "no_write", "record", "verbose", "check", "json", "regressions")
