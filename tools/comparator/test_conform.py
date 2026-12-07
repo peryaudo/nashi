@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -1031,7 +1032,9 @@ class ExitCodeAndOutput(Case):
         real = command.subprocess.run
         command.subprocess.run = lambda *args, **options: calls.append(options) or subprocess.CompletedProcess(args, 0)
         try:
-            self.assertEqual(command.selftest(), 0)
+            # The serial run (NASHI_CONFORM_SERIAL); SelftestAtOnce holds the runs made at once to the same cap.
+            with unittest.mock.patch.dict(os.environ, {command.SERIAL: "1"}):
+                self.assertEqual(command.selftest(), 0)
         finally:
             command.subprocess.run = real
         self.assertIs(calls[0]["preexec_fn"], command.limit_memory)
@@ -1044,7 +1047,8 @@ class ExitCodeAndOutput(Case):
         real = command.subprocess.run
         command.subprocess.run = lambda argv, **options: calls.append((argv, options)) or subprocess.CompletedProcess(argv, 0)
         try:
-            self.assertEqual(command.selftest(), 0)
+            with unittest.mock.patch.dict(os.environ, {command.SERIAL: "1"}):
+                self.assertEqual(command.selftest(), 0)
         finally:
             command.subprocess.run = real
         self.assertEqual(command.runner.SELFTEST, "NASHI_CONFORM_SELFTEST")
@@ -1583,6 +1587,210 @@ class Gate(Case):
         self.assertEqual(self.tree.files(), before)
         shutil.rmtree(self.tree.results)
         self.closed("3 public and 1 holdout probes do not pass")
+
+
+# Runs selftest() of tools/conform on the directories named in argv, as `tools/conform --selftest`
+# runs it on its own, and exits with its status. With SELFTEST_WIDTH set, that many runs at once.
+SELFTEST_DRIVER = r"""
+import importlib.machinery, importlib.util, json, os, sys
+loader = importlib.machinery.SourceFileLoader("conform_selftest_driver", sys.argv[1])
+command = importlib.util.module_from_spec(importlib.util.spec_from_loader("conform_selftest_driver", loader))
+loader.exec_module(command)
+directories = tuple(sys.argv[2:])
+command.selftest_directories = lambda: directories
+if os.environ.get("SELFTEST_WIDTH"):
+    command.selftest_width = lambda units: int(os.environ["SELFTEST_WIDTH"])
+sys.exit(command.selftest())
+"""
+
+# A test module: its one test passes after it has waited for what the test says.
+PASSING = """import os, sys, time, unittest
+class T(unittest.TestCase):
+    def test_it(self):
+        %s
+        sys.stdout.write("out of %%s\\n" %% os.path.basename(__file__))
+        sys.stderr.write("err of %%s\\n" %% os.path.basename(__file__))
+"""
+
+
+class SelftestAtOnce(unittest.TestCase):
+    """The comparator's own tests run at once, one test module to a process, and give what the
+    serial run (NASHI_CONFORM_SERIAL) gives: the same tests, the same status, the same output
+    in the same order, under the same cap and environment."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.top = os.path.realpath(self.tmp.name)
+        loader = __import__("importlib.machinery").machinery.SourceFileLoader("conform_at_once", CONFORM)
+        import importlib.util
+        self.command = importlib.util.module_from_spec(importlib.util.spec_from_loader("conform_at_once", loader))
+        loader.exec_module(self.command)
+
+    def module(self, directory, name, text):
+        path = os.path.join(self.top, directory, name)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as f:
+            f.write(text)
+        return path
+
+    def selftest(self, *directories, width=None, serial=False, env=None):
+        environment = dict(os.environ, **(env or {}))
+        environment.pop(self.command.SERIAL, None)
+        if serial:
+            environment[self.command.SERIAL] = "1"
+        if width is not None:
+            environment["SELFTEST_WIDTH"] = str(width)
+        done = subprocess.run([sys.executable, "-B", "-c", SELFTEST_DRIVER, CONFORM] + [os.path.join(self.top, d) for d in directories],
+                              env=environment, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=300)
+        return done.returncode, done.stdout, done.stderr
+
+    def test_the_modules_run_at_once(self):
+        # Each waits for the other to have started: run one after the other, the first never passes.
+        wait = "open(os.path.join(os.path.dirname(__file__), os.path.basename(__file__) + '.started'), 'w').close()\n" \
+               "        other = os.path.join(os.path.dirname(__file__), '%s.started')\n" \
+               "        deadline = time.time() + 20\n" \
+               "        while not os.path.exists(other) and time.time() < deadline: time.sleep(0.01)\n" \
+               "        self.assertTrue(os.path.exists(other))"
+        self.module("a", "test_one.py", PASSING % (wait % "test_two.py"))
+        self.module("a", "test_two.py", PASSING % (wait % "test_one.py"))
+        status, out, err = self.selftest("a", width=2)
+        self.assertEqual(status, 0, err)
+        self.assertEqual(out, "out of test_one.py\nout of test_two.py\n")
+        # The same modules in the serial run wait in vain: the test above can fail.
+        for name in os.listdir(os.path.join(self.top, "a")):
+            if name.endswith(".started"):
+                os.unlink(os.path.join(self.top, "a", name))
+        self.assertEqual(self.selftest("a", width=1)[0], 1)
+
+    def test_output_and_status_are_those_of_the_serial_run(self):
+        # The first module takes longest; the later ones fail with statuses of their own.
+        self.module("a", "test_first.py", PASSING % "time.sleep(1.5)")
+        self.module("a", "test_second.py", PASSING % "self.fail('second')")
+        self.module("b", "test_third.py", "import os, unittest\nclass T(unittest.TestCase):\n    def test_it(self):\n        os._exit(7)\n")
+        self.module("b", "test_fourth.py", PASSING % "pass")
+        self.module("c", "test_fifth.py", PASSING % "pass")
+        status, out, err = self.selftest("a", "b", "c", width=5)
+        serial = self.selftest("a", "b", "c", serial=True)
+        # The serial run ends at the first directory that fails, with its status.
+        self.assertEqual((status, serial[0]), (1, 1))
+        self.assertEqual(out, "out of test_first.py\nout of test_fourth.py\nout of test_fifth.py\n")
+        self.assertEqual(serial[1], "out of test_first.py\n")
+        # What each printed, whole and in the serial order, whichever ended first.
+        self.assertLess(err.index("err of test_first.py"), err.index("AssertionError: second"))
+        self.assertLess(err.index("AssertionError: second"), err.index("err of test_fourth.py"))
+        self.assertLess(err.index("err of test_fourth.py"), err.index("err of test_fifth.py"))
+        # Only a later failure: its status is the one given, as the serial run gives it.
+        os.unlink(os.path.join(self.top, "a", "test_second.py"))
+        self.assertEqual(self.selftest("a", "b", "c", width=5)[0], 7)
+        self.assertEqual(self.selftest("a", "b", "c", serial=True)[0], 7)
+        os.unlink(os.path.join(self.top, "b", "test_third.py"))
+        self.assertEqual(self.selftest("a", "b", "c", width=5)[0], 0)
+        self.assertEqual(self.selftest("a", "b", "c", serial=True)[0], 0)
+
+    def test_each_run_is_capped_and_told_it_is_under_test_and_in_no_session(self):
+        probe = ("import os, resource, sys, unittest\nclass T(unittest.TestCase):\n    def test_it(self):\n"
+                 "        self.assertEqual(resource.getrlimit(resource.RLIMIT_AS)[0], %d)\n"
+                 "        self.assertEqual(os.environ.get('NASHI_CONFORM_SELFTEST'), '1')\n"
+                 "        self.assertEqual(os.environ.get('PYTHONDONTWRITEBYTECODE'), '1')\n"
+                 "        self.assertNotIn('NASHI_CONFORM_SESSION', os.environ)\n"
+                 "        self.assertEqual(os.environ.get('NASHI_CONFORM_SERIAL'), '1')\n") % self.command.SELFTEST_MEMORY
+        self.module("a", "test_one.py", probe)
+        self.module("a", "test_two.py", probe)
+        status, _, err = self.selftest("a", width=2, env={"NASHI_CONFORM_SESSION": "ab" * 8})
+        self.assertEqual(status, 0, err)
+        self.assertEqual(err.count("Ran 1 test"), 2)
+        # The same module fails where the cap is not set: the assertion can fail.
+        self.module("a", "test_two.py", probe.replace("%d)" % self.command.SELFTEST_MEMORY, "-1)"))
+        self.assertEqual(self.selftest("a", width=2)[0], 1)
+
+    def test_a_module_without_a_test_fails_named(self):
+        self.module("a", "test_one.py", PASSING % "pass")
+        self.module("a", "test_empty.py", "import unittest\n")
+        status, _, err = self.selftest("a", width=2)
+        self.assertEqual(status, 5)
+        self.assertIn("conform: no test ran in %s" % os.path.relpath(os.path.join(self.top, "a", "test_empty.py"), os.path.dirname(os.path.dirname(HERE))), err)
+        # A directory of no test at all is one run of discover, which says so as the serial run does.
+        os.makedirs(os.path.join(self.top, "none"))
+        self.assertEqual(self.selftest("none", width=2)[0], 5)
+        self.assertEqual(self.selftest("none", serial=True)[0], 5)
+
+    def test_the_units_are_what_discover_loads(self):
+        self.module("a", "test_b.py", PASSING % "pass")
+        self.module("a", "test_a.py", PASSING % "pass")
+        self.module("a", "test-c.py", PASSING % "pass")
+        self.module("a", "Test_d.py", PASSING % "pass")
+        self.module("a", "helper.py", PASSING % "pass")
+        os.makedirs(os.path.join(self.top, "a", "test_dir.py"))
+        os.makedirs(os.path.join(self.top, "a", "plain"))
+        self.module("a", "plain/test_x.py", PASSING % "pass")
+        self.module("a", "pkg/__init__.py", "")
+        self.module("a", "pkg/test_y.py", PASSING % "pass")
+        directory = os.path.join(self.top, "a")
+        units = self.command.selftest_units(directory)
+        # In the order discover takes them: the sorted names of the directory.
+        self.assertEqual([unit[1] for unit in units], [["-s", os.path.join(directory, "pkg"), "-t", directory, "-p", "test_*.py"],
+                                                       ["-s", directory, "-p", "test_a.py"], ["-s", directory, "-p", "test_b.py"]])
+        # The tests the units run are the tests discover runs on the whole directory.
+        def ran(*arguments):
+            done = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-v"] + list(arguments), capture_output=True, text=True,
+                                  env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1"))
+            return sorted(line.split(" ... ")[0] for line in done.stderr.splitlines() if " ... " in line)
+        whole = ran("-s", directory, "-p", "test_*.py")
+        self.assertEqual(len(whole), 3)
+        self.assertEqual(sorted(test for unit in units for test in ran(*unit[1])), whole)
+
+    def test_as_many_at_once_as_the_limits_of_harness_limited_hold(self):
+        units = [("u%d" % n, []) for n in range(20)]
+        answers = []
+
+        def limited(argv, **options):
+            self.assertEqual(argv[1:], ["--limits"])
+            self.assertEqual(argv[0], os.path.join(os.path.dirname(os.path.dirname(HERE)), "harness", "limited"))
+            return answers.pop(0)
+
+        cap = self.command.SELFTEST_MEMORY
+        with unittest.mock.patch.object(self.command.subprocess, "run", limited):
+            for cpus, memory, width in ((32, 16 * cap, 16), (4, 16 * cap, 4), (32, 3 * cap, 3), (64, 64 * cap, 20), (1, 1, 1), (8, cap - 1, 1)):
+                answers.append(subprocess.CompletedProcess([], 0, json.dumps({"cpus": cpus, "memory_max": memory}).encode(), b""))
+                self.assertEqual(self.command.selftest_width(units), width, (cpus, memory))
+            for answer in (subprocess.CompletedProcess([], 2, b"", b"no"), subprocess.CompletedProcess([], 0, b"not json", b""),
+                           subprocess.CompletedProcess([], 0, b'{"cpus": 0, "memory_max": 5}', b""),
+                           subprocess.CompletedProcess([], 0, b'{"cpus": true, "memory_max": 5}', b""),
+                           subprocess.CompletedProcess([], 0, b'{"cpus": 2}', b"")):
+                answers.append(answer)
+                with unittest.mock.patch("sys.stderr") as err:
+                    self.assertIsNone(self.command.selftest_width(units))
+                self.assertIn("harness/limited --limits gave no limits", "".join(call.args[0] for call in err.write.call_args_list))
+        # The real harness/limited answers on this machine.
+        self.assertGreaterEqual(self.command.selftest_width(units), 1)
+
+    def test_without_limits_no_test_runs_and_the_tests_fail(self):
+        self.module("a", "test_one.py", PASSING % "pass")
+        with unittest.mock.patch.object(self.command, "selftest_width", lambda units: None), \
+                unittest.mock.patch.object(self.command, "selftest_directories", lambda: (os.path.join(self.top, "a"),)), \
+                unittest.mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop(self.command.SERIAL, None)
+            started = []
+            with unittest.mock.patch.object(self.command.subprocess, "Popen", lambda *a, **k: started.append(a)):
+                self.assertEqual(self.command.selftest(), self.command.runner.FAILED)
+            self.assertEqual(started, [])
+
+    def test_a_directory_that_cannot_be_listed_fails_the_tests(self):
+        self.module("a", "test_one.py", PASSING % "pass")
+        status, out, err = self.selftest("a", "missing", width=2)
+        self.assertEqual((status, out), (3, ""))
+        self.assertIn("conform: the comparator's own tests cannot be listed: No such file or directory", err)
+        self.assertNotIn("Ran ", err)
+
+    def test_the_real_directories_run_at_once_unless_the_switch_is_set(self):
+        command = self.command
+        self.assertEqual(command.selftest_directories(), (os.path.join(os.path.dirname(HERE), "comparator"), os.path.dirname(command.runner.__file__),
+                                                         os.path.dirname(command.verify.__file__)))
+        names = [unit[0] for directory in command.selftest_directories() for unit in command.selftest_units(directory)]
+        self.assertIn("tools/comparator/test_conform.py", names)
+        self.assertIn("conformance/ProbeKit/Linux/test_runner.py", names)
+        self.assertIn("conformance/verification/test_verify.py", names)
 
 
 if __name__ == "__main__":

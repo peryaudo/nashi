@@ -80,7 +80,11 @@ Usage:
       session of the caller's. tools/comparator/retract.py states the rules.
   tools/conform --selftest
       Run the comparator's own tests, those of the Linux probe runner, and those of the
-      verification of the judges.
+      verification of the judges, as --ratchet runs them first: each test module in a process
+      of its own, as many at once as the CPUs `harness/limited --limits` gives and its memory
+      holds at the 2 GiB each process is capped at, what each printed shown whole in the order
+      of the serial run, and the status that of the first in that order that failed. With
+      NASHI_CONFORM_SERIAL set, one directory after another, as before; the tests run with it.
   tools/conform --target-areas [--root <tree>]
       The check of conformance/TARGET_AREAS.txt by itself (PROMPT_AMENDMENTS item 31; "Target
       areas" below), which `make check` runs whatever the change reaches: the file is there
@@ -218,20 +222,120 @@ def limit_memory():
     resource.setrlimit(resource.RLIMIT_AS, (SELFTEST_MEMORY, SELFTEST_MEMORY))
 
 
+# Set to anything but the empty string: the comparator's own tests run one directory after the
+# other in one process each, as before they ran at once (the comparison and the tests of selftest).
+SERIAL = "NASHI_CONFORM_SERIAL"
+TEST_PATTERN = "test_*.py"
+# The status unittest gives a run in which no test ran.
+NO_TESTS = 5
+
+
+def selftest_directories():
+    return (os.path.join(HERE, "comparator"), os.path.dirname(runner.__file__), os.path.dirname(verify.__file__))
+
+
+def selftest_units(directory):
+    """What `unittest discover -s <directory> -p test_*.py` would load, cut into the runs that
+    can be made at once, in the order discover takes them: each test module at the top on its
+    own, each package below it as a whole. A directory without either is one run of discover,
+    which then says that it found no test."""
+    import fnmatch
+    import unittest.loader
+    units = []
+    for name in sorted(os.listdir(directory)):
+        path = os.path.join(directory, name)
+        if os.path.isfile(path) and fnmatch.fnmatchcase(name, TEST_PATTERN) and unittest.loader.VALID_MODULE_NAME.match(name):
+            units.append((os.path.relpath(path, os.path.dirname(HERE)), ["-s", directory, "-p", name]))
+        elif os.path.isdir(path) and os.path.isfile(os.path.join(path, "__init__.py")):
+            units.append((os.path.relpath(path, os.path.dirname(HERE)) + "/", ["-s", path, "-t", directory, "-p", TEST_PATTERN]))
+    return units or [(os.path.relpath(directory, os.path.dirname(HERE)) + "/", ["-s", directory, "-p", TEST_PATTERN])]
+
+
+def selftest_width(units):
+    """How many runs of the tests are made at once: no more than the CPUs `harness/limited`
+    gives a command started here, and no more than its memory holds of the address space each
+    run is capped at (SELFTEST_MEMORY). None when harness/limited gives no limits."""
+    try:
+        done = subprocess.run([os.path.join(os.path.dirname(HERE), "harness", "limited"), "--limits"], stdin=subprocess.DEVNULL,
+                              capture_output=True, timeout=runner.LIMITS_TIMEOUT)
+        limits = json.loads(done.stdout) if done.returncode == 0 else None
+        cpus, memory = limits["cpus"], limits["memory_max"]
+        if type(cpus) is not int or type(memory) is not int or cpus < 1 or memory < 1:
+            raise ValueError("not positive integers")
+    except (OSError, subprocess.TimeoutExpired, ValueError, TypeError, KeyError) as error:
+        print("conform: harness/limited --limits gave no limits for the comparator's own tests (%s)" % one_line(error), file=sys.stderr)
+        return None
+    return max(1, min(len(units), cpus, memory // SELFTEST_MEMORY))
+
+
 def selftest():
     """The tests run with their address space capped, so that a test that allocates without
     limit fails by itself instead of taking the session with it (RULEBOOK R47), and with the
     runner told that it is under test, so that none of them builds or runs the probes of this
-    tree: the check that runs the tests does that once, after them."""
+    tree: the check that runs the tests does that once, after them. The test modules run at
+    once, each in a process of its own (selftest_units), and what each printed is printed when
+    it and every one before it have ended, in the order of the serial run; the status is that of
+    the first of them that failed in that order, so it is what the serial run gives, which ends
+    at that directory. A module in which no test ran fails, named. With NASHI_CONFORM_SERIAL
+    the directories run one after another in one process each, as before; the tests themselves
+    run with it set."""
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", **{runner.SELFTEST: "1"})
     # The tests run in no session of the caller's: each of their runs is made.
     env.pop(runner.SESSION, None)
-    for directory in (os.path.join(HERE, "comparator"), os.path.dirname(runner.__file__), os.path.dirname(verify.__file__)):
-        status = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", directory, "-p", "test_*.py"],
-                                env=env, stdout=subprocess.DEVNULL if "--json" in sys.argv else None, preexec_fn=limit_memory).returncode
-        if status != 0:
-            return status
-    return 0
+    # A test that calls selftest() with subprocess.run replaced gets the serial run unless it asks
+    # for the other one.
+    env[SERIAL] = "1"
+    quiet = "--json" in sys.argv
+    if os.environ.get(SERIAL):
+        for directory in selftest_directories():
+            status = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", directory, "-p", TEST_PATTERN],
+                                    env=env, stdout=subprocess.DEVNULL if quiet else None, preexec_fn=limit_memory).returncode
+            if status != 0:
+                return status
+        return 0
+    try:
+        units = [unit for directory in selftest_directories() for unit in selftest_units(directory)]
+    except OSError as error:
+        print("conform: the comparator's own tests cannot be listed: %s" % error.strerror, file=sys.stderr)
+        return runner.FAILED
+    width = selftest_width(units)
+    if width is None:
+        return runner.FAILED
+    # Started from this thread alone: preexec_fn is not safe in a process with other threads.
+    started, ended, shown, first = {}, {}, 0, 0
+    try:
+        while shown < len(units):
+            while len(started) - len(ended) < width and len(started) < len(units):
+                index = len(started)
+                out, err = tempfile.TemporaryFile(), tempfile.TemporaryFile()
+                started[index] = (subprocess.Popen([sys.executable, "-B", "-m", "unittest", "discover"] + units[index][1], env=env,
+                                                   stdin=subprocess.DEVNULL, stdout=out, stderr=err, preexec_fn=limit_memory), out, err)
+            for index, (process, _, _) in started.items():
+                if index not in ended and process.poll() is not None:
+                    ended[index] = process.returncode
+            while shown in ended:
+                _, out, err = started[shown]
+                for stream, what in ((out, sys.stdout), (err, sys.stderr)):
+                    stream.seek(0)
+                    if what is sys.stderr or not quiet:
+                        what.buffer.write(stream.read())
+                        what.flush()
+                    stream.close()
+                if ended[shown] == NO_TESTS and len(units) > 1:
+                    print("conform: no test ran in %s" % units[shown][0], file=sys.stderr, flush=True)
+                if ended[shown] != 0 and first == 0:
+                    first = ended[shown]
+                shown += 1
+            if shown < len(units):
+                time.sleep(0.05)
+    finally:
+        for index, (process, out, err) in started.items():
+            if process.poll() is None:
+                process.kill()
+                process.wait()
+            out.close()
+            err.close()
+    return first
 
 
 def one_line(message):
