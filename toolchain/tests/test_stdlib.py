@@ -78,7 +78,9 @@ INTEROP_FLAGS = OBJC_FLAGS + ("-module-name", "STInterop")
 MODULES = ("Swift", "SwiftOnoneSupport", "_Builtin_float", "Glibc", "_Concurrency", "_StringProcessing", "_RegexParser",
            "RegexBuilder", "Synchronization", "Observation", "Dispatch")
 # What a library of the target may need that the system provides.
-SYSTEM_LIBRARIES = re.compile(r"(libc|libm|libstdc\+\+|libgcc_s|libpthread|libdl|librt|libutil|ld-linux-[a-z0-9_]+)\.so\.[0-9]+\Z")
+# The libraries of the system, and the dynamic loader of each architecture by its name.
+SYSTEM_LIBRARIES = re.compile(r"((libc|libm|libstdc\+\+|libgcc_s|libpthread|libdl|librt|libutil)\.so\.[0-9]+"
+                              r"|ld-linux-aarch64\.so\.1|ld-linux-x86-64\.so\.2)\Z")
 
 sys.path.insert(0, HERE)
 import test_objc4  # noqa: E402
