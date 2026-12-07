@@ -40,9 +40,9 @@ Last updated: 2026-12-06 (after cycle 63: migrated to the x86_64 host; cycle 64 
   in one process (569 s), each module for the target is one single-threaded compiler call, and the probes run one at a
   time. Tasks: `M4/probe-run-in-parallel` and `M4/target-build-uses-cores` (new), both after the port and
   `M4/limits-per-shard`. Ubuntu's crash reporter (apport) also takes each crash of a test's child process: at least
-  1 s each, 200 calls in the 569 s of the suites. The session's permission layer refused the supervising session to
-  turn it off; the human was told the command (`sudo systemctl disable --now apport.service`). Check
-  `/proc/sys/kernel/core_pattern`: while it names apport, the suites that crash a child on purpose run slow.
+  1 s each, 200 calls in the 569 s of the suites. The human turned it off on 2026-12-06 (`sudo systemctl disable --now
+  apport.service`): `/proc/sys/kernel/core_pattern` is now `core`, and with the core size limit of 0 no file is
+  written. If that file names apport again, the suites that crash a child on purpose run slow.
 - M3 is NOT complete (planner, ADR-0058): `Combine/fuzz-8` (fuzz-loop, seeds 0 to 99999, `critical: false`, first
   under `## M3`) must run clean on main, then `M3/retrospective`, then the planner again for the completion record (give
   it the full `make check` result, `tools/api-coverage Combine --complete`, and the §3 rows on runtime, toolchain and
