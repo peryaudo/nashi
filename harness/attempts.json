@@ -507,6 +507,10 @@
   "fails": 0,
   "moved": 0
  },
+ "M4/objc4-x86_64": {
+  "fails": 1,
+  "moved": 0
+ },
  "M4/oracle-build-blame": {
   "fails": 0,
   "moved": 0
