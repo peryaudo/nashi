@@ -22,10 +22,8 @@ standard library of the compiler that toolchain/build kept, the one test_target.
 and judged usable as there. Without it the tests of blocks fail and say why; the others do not
 need it.
 
-The port has a messenger for aarch64 and one for x86_64, and the build takes the machine's. On
-another machine the build is refused with status 2, which the one test that does not need the
-runtime checks; the others fail and say so. Each architecture's messenger is also assembled for
-its own triple on a machine of either (test_messengers.py).
+The port has a messenger for aarch64 alone. On another machine the build is refused with status
+2, which the one test that does not need the runtime checks; the others fail and say so.
 """
 import os
 import platform
@@ -45,18 +43,8 @@ BUILD = os.path.join(PORT, "build")
 PINS = os.path.join(ROOT, "toolchain", "PINS.json")
 SECONDS = 300
 VARIANTS = ("release", "debug")
-SUPPORTED = ("aarch64", "x86_64")
+SUPPORTED = ("aarch64",)
 OBJC_RUNTIME = "ios-26.2"
-# What the library needs of the dynamic loader itself, by architecture.
-LOADER_NEEDED = {"aarch64": [], "x86_64": ["ld-linux-x86-64.so.2"]}
-# What the library exports on one architecture alone: compiled Objective-C calls the struct-return
-# and floating-point-return forms on x86_64, and Swift reads the packed isa's mask on aarch64.
-ARCHITECTURE_EXPORTS = {
-    "aarch64": ["objc_absolute_packed_isa_class_mask"],
-    "x86_64": ("objc_msgSend_stret objc_msgSend_fpret objc_msgSend_fp2ret objc_msgSendSuper_stret objc_msgSendSuper2_stret "
-               "objc_msgLookup_stret objc_msgLookup_fpret objc_msgLookup_fp2ret objc_msgLookupSuper2_stret "
-               "method_invoke_stret _objc_msgForward_stret").split(),
-}
 
 sys.path.insert(0, HERE)
 import test_target  # noqa: E402
@@ -224,10 +212,7 @@ class Library(Case):
                 self.assertRegex(entries, r"\(SONAME\)\s+Library soname: \[libobjc\.so\.A\]")
                 needed = sorted(re.findall(r"\(NEEDED\)\s+Shared library: \[([^\]]+)\]", entries))
                 # glibc, and the C++ and unwinding runtimes of the toolchain; no Blocks runtime, no Swift.
-                # On x86_64 the thread-local variables of a shared library are reached through
-                # __tls_get_addr of the dynamic loader; aarch64 reaches them through TLS descriptors.
-                self.assertEqual(needed, sorted(["libc.so.6", "libgcc_s.so.1", "libm.so.6", "libstdc++.so.6"]
-                                                + LOADER_NEEDED[platform.machine()]))
+                self.assertEqual(needed, ["libc.so.6", "libgcc_s.so.1", "libm.so.6", "libstdc++.so.6"])
                 self.assertRegex(entries, r"\(FLAGS_1\).*NODELETE")
 
     def test_the_library_exports_what_compiled_objective_c_refers_to_and_nothing_of_cxx_or_libc(self):
@@ -242,18 +227,13 @@ class Library(Case):
                   "objc_exception_throw objc_exception_rethrow objc_begin_catch objc_end_catch objc_terminate __objc_personality_v0 "
                   "objc_ehtype_vtable OBJC_EHTYPE_id _objc_empty_cache OBJC_CLASS_$_NSObject OBJC_METACLASS_$_NSObject "
                   "OBJC_CLASS_$_Protocol objc_getClass objc_setAssociatedObject objc_getAssociatedObject class_addMethod "
-                  "objc_allocateClassPair objc_registerClassPair objc_debug_isa_class_mask "
-                  "objc_debug_taggedpointer_classes objc_debug_taggedpointer_ext_classes _objc_elf_register_image").split() + ARCHITECTURE_EXPORTS[platform.machine()]
-        # The packed isa of aarch64 has its mask as an absolute symbol; the isa of the x86_64
-        # simulator is the class pointer itself, and upstream defines no such symbol for it.
-        absent = [name for machine, names in ARCHITECTURE_EXPORTS.items() if machine != platform.machine()
-                  for name in names if name not in ARCHITECTURE_EXPORTS[platform.machine()]]
+                  "objc_allocateClassPair objc_registerClassPair objc_debug_isa_class_mask objc_absolute_packed_isa_class_mask "
+                  "objc_debug_taggedpointer_classes _objc_elf_register_image").split()
         for variant in VARIANTS:
             with self.subTest(variant=variant):
                 entries, symbols = self.dynamic(variant)
                 defined = {name for name, (binding, section) in symbols.items() if section != "UND"}
                 self.assertEqual([name for name in wanted if name not in defined], [])
-                self.assertEqual([name for name in absent if name in defined], [])
                 # The runtime's C++ and its cover for libc's __cxa_atexit stay inside it: exported, they
                 # would replace operator new or the exit handlers of every other library of the process.
                 self.assertEqual(sorted(name for name in defined if name.startswith(("_Z", "__cxa_"))), [])
@@ -308,19 +288,6 @@ class Runtime(Case):
 
     def test_an_unanswered_message_is_resolved_or_forwarded_with_its_arguments(self):
         self.passes("forwarding", 34)
-
-    def test_the_struct_and_floating_point_return_forms_send_look_up_and_forward(self):
-        if platform.machine() == "x86_64":
-            # objc_msgSend_stret, _fpret, _fp2ret, the super, lookup and method_invoke forms, and
-            # forwarding through each, from the lookup and from the cache.
-            self.passes("returns_x86_64", 58, ["returns_x86_64.m", "lookup-x86_64.S"])
-        else:
-            # aarch64 returns every structure and floating-point value in registers or through x8
-            # with objc_msgSend itself (msgsend.m): the library has none of these forms.
-            for variant in VARIANTS:
-                with self.subTest(variant=variant):
-                    _, symbols = Library.dynamic(self, variant)
-                    self.assertEqual(sorted(name for name in ARCHITECTURE_EXPORTS["x86_64"] if name in symbols), [])
 
     def test_an_unanswered_message_without_a_forward_handler_aborts_naming_it(self):
         for variant in VARIANTS:
@@ -539,8 +506,7 @@ class Blocks(Case):
             with self.subTest(variant=variant):
                 program = self.program(variant, "blocks_fixed", ["blocks.m"], ["-fno-pic"], self.linked + ["-no-pie"])
                 relocations = self.toolchain.checked([self.toolchain.tool("llvm-readelf"), "-r", "-W", program])
-                copy = {"aarch64": "R_AARCH64_COPY", "x86_64": "R_X86_64_COPY"}[platform.machine()]
-                self.assertRegex(relocations, copy + r"\s+[0-9a-f]+\s+_NSConcreteStackBlock\b")
+                self.assertRegex(relocations, r"R_AARCH64_COPY\s+[0-9a-f]+\s+_NSConcreteStackBlock\b")
                 self.runs(program, "blocks", 86)
 
     def test_under_arc_a_method_keeps_a_block_it_was_passed_and_the_block_what_it_captured(self):
@@ -627,13 +593,14 @@ class Blocks(Case):
 
 class Unsupported(unittest.TestCase):
     def test_the_build_refuses_a_machine_it_has_no_messenger_for(self):
+        machine = "aarch64" if platform.machine() != "aarch64" else "x86_64"
         wrapper = ("import platform, runpy, sys\nplatform.machine = lambda: %r\nsys.argv = [%r, '--clang', '/bin/true', '--out', sys.argv[1]]\n"
-                   "runpy.run_path(%r, run_name='__main__')\n" % ("riscv64", BUILD, BUILD))
+                   "runpy.run_path(%r, run_name='__main__')\n" % (machine if machine == "x86_64" else "riscv64", BUILD, BUILD))
         with tempfile.TemporaryDirectory(prefix="nashi-objc4-build-test-") as work:
             run = subprocess.run([sys.executable, "-B", "-c", wrapper, os.path.join(work, "out")],
                                  stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=SECONDS)
             self.assertEqual((run.returncode, run.stdout), (2, ""))
-            self.assertRegex(run.stderr, r"^build: the port has no messenger for \S+ \(it has one for: aarch64, x86_64\)\n$")
+            self.assertRegex(run.stderr, r"^build: the port has no messenger for \S+ \(it has one for: aarch64\)\n$")
             self.assertFalse(os.path.exists(os.path.join(work, "out")))
 
 

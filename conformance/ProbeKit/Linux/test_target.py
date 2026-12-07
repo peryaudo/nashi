@@ -211,25 +211,6 @@ class Step(Scratch):
         self.assertEqual(lines[-1], "target.py: OK aarch64-nashi-linux-gnu: ProbeKit (core, run-loop) and the probe host are built, and 6 self-probes ended as written: "
                                     "crash, environment, modules, ok, timeout, trap")
 
-    def test_each_architecture_is_built_for_the_triple_the_flags_name(self):
-        # The step takes the triple from flags.json, which build-frameworks writes for the machine:
-        # every compile is for that triple and the line that ends the step names it.
-        for triple in ("aarch64-nashi-linux-gnu", "x86_64-nashi-linux-gnu"):
-            with self.subTest(triple=triple):
-                calls = os.path.join(self.dir, "compiler.calls")
-                if os.path.exists(calls):
-                    os.remove(calls)
-                shutil.rmtree(self.out, ignore_errors=True)
-                self.write("flags.json", json.dumps(dict(self.flags, triple=triple)))
-                done = subprocess.run([sys.executable, "-B", os.path.join(HERE, "target.py"), "--flags", self.flags_path, "--out", self.out],
-                                      stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=120)
-                self.assertEqual((done.returncode, done.stderr), (0, ""))
-                made = self.calls()
-                self.assertEqual(len(made), 3)
-                for call in made:
-                    self.assertEqual(call[:2], ["-target", triple])
-                self.assertTrue(done.stdout.splitlines()[-1].startswith("target.py: OK %s: " % triple), done.stdout)
-
     def test_a_wrong_command_line_is_status_2(self):
         for arguments in ([], ["--flags", self.flags_path], ["--flags", self.flags_path, "--out", self.out, "--timeout", "0"],
                           ["--flags", self.flags_path, "--out", self.out, "--timeout", "86401"], ["--flags", self.flags_path, "--out", self.out, "more"]):
