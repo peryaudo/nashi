@@ -1232,8 +1232,9 @@ class AtOnce(RealTree):
         finally:
             os.close(writer)
         err = done.communicate(timeout=60)[1].decode()
-        self.assertEqual(done.returncode, 3, err)
-        self.assertIn("internal error (BrokenPipeError)", err)
+        self.assertEqual(done.returncode, 4, err)
+        self.assertTrue(err.startswith("check-scope: the steps could not be run at once: internal error (BrokenPipeError: "), err)
+        self.assertNotIn("scope could not be worked out", err)
         with open(os.path.join(self.top, "pid")) as f:
             pid = int(f.read())
         deadline = time.monotonic() + 30
