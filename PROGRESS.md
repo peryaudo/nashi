@@ -23,6 +23,12 @@ Last updated: 2026-12-07 (cycle 64 stopped by the human's order; the port is on 
   on the two tasks' paths. A unit of the two that the queue sends back for nothing but the check named above is not
   reworked: restore it in its shard by reverting the queue's reverts (one by one, under the item's trailer) and
   request it again, at most twice.
+- AFTER THE TIMING CHECK (item 44, the human's instruction of 2026-12-07): focus on M3's closure, then on M4's product
+  lines. Harness tasks stand at the end of `## M4`: none is launched before M3 is closed, afterwards at most one at a
+  time and only in a slot no closure or product unit can use (`M4/lists-merge-by-lines` first; `M4/usage-log-cycle-
+  session` stays deferred). Do not queue a new harness task for an inconvenience that has a workaround: write the
+  workaround here. By hand until their tasks merge: restore `"shards": 4` after `harness/adjust-concurrency`, and
+  `NASHI_MEM_MAX` in `~/.nashi.env`.
 - STEP 4 IN CYCLE 65 (item 42 (b)): main has no full pass on this host. Run `make check` on main in the background as
   step 4 says and log its line, the first of this host, in `harness/full-check.jsonl` (`narrowed_merges` 0). If it
   fails in nothing but the check named above: log `fail`, `missed: false`, do NOT launch `burndown` for it and do NOT
@@ -118,10 +124,10 @@ Last updated: 2026-12-07 (cycle 64 stopped by the human's order; the port is on 
 1. `M4/target-build-uses-cores` (task-loop, critical, shard-3) and beside it `M4/probe-run-in-parallel` (task-loop,
    critical, shard-1), merged in that order; step 4's full check on main in the background (item 42 (b)).
 2. Then `M4/notification-timing-check`; beside these, as slots allow, `Combine/fuzz-8` (fuzz-loop, shard-2) and
-   `Foundation/Threading` (area-loop, critical, continues from shard-0 after a sync); then the harness tasks of
-   ADR-0061 in shard-3 (`M4/shards-held` first), one at a time.
-3. After a clean `fuzz-8`: `M3/retrospective` (task-loop, critical, shard-3), then the planner's M3 completion record,
-   then the compaction of the state files; then `## M4` by ADR-0057 and ADR-0061.
+   `Foundation/Threading` (area-loop, critical, continues from shard-0 after a sync). No other harness task.
+3. Then M3's closure before anything else (item 44): a clean `fuzz-8`, `M3/retrospective` (task-loop, critical,
+   shard-3), the planner's M3 completion record, the compaction of the state files. Then the product lines of `## M4`
+   by ADR-0057 and ADR-0061. Harness tasks wait at the end of `## M4`.
 
 ## How to resume
 
