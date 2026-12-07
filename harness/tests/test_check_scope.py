@@ -1179,8 +1179,10 @@ class AtOnce(RealTree):
                 for log in (self.log, self.log + ".done", self.log + ".pids"):
                     if os.path.exists(log):
                         os.unlink(log)
+                # A caller that can be interrupted, even where this suite runs with the signal ignored.
                 make = subprocess.Popen(["make", "--no-print-directory", "-C", self.top, "check", "FULL=1"], env=self.env, stdout=subprocess.PIPE,
-                                        stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
+                                        stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True,
+                                        preexec_fn=lambda: [signal.signal(n, signal.SIG_DFL) for n in (signal.SIGINT, signal.SIGTERM)])
                 try:
                     deadline = time.monotonic() + 120
                     while len(self.logged(self.log + ".pids")) < 2 or len(self.logged(self.log + ".done")) < len(everything) - 4:
@@ -1221,6 +1223,30 @@ class AtOnce(RealTree):
                 self.assertEqual((done.returncode, out), (2, b""))
                 self.assertIn(b"check-scope: --at-once takes one or more steps, each one line of a recipe", err)
                 self.assertFalse(os.path.exists(os.path.join(self.top, "ran")))
+
+    def test_a_signal_the_caller_ignores_ends_nothing(self):
+        for number in (signal.SIGHUP, signal.SIGINT, signal.SIGQUIT, signal.SIGTERM):
+            with self.subTest(signal=number):
+                started = os.path.join(self.top, "started")
+                if os.path.exists(started):
+                    os.unlink(started)
+                ignore = lambda: signal.signal(number, signal.SIG_IGN)
+                done = subprocess.Popen([os.path.join(self.top, "tools", "check-scope"), "--at-once",
+                                         "touch started; sleep 1; echo survived"], cwd=self.top, env=self.env,
+                                        stdout=subprocess.PIPE, stderr=subprocess.PIPE, stdin=subprocess.DEVNULL, preexec_fn=ignore)
+                try:
+                    deadline = time.monotonic() + 60
+                    while not os.path.exists(started):
+                        self.assertLess(time.monotonic(), deadline, "the step did not start")
+                        time.sleep(0.05)
+                    done.send_signal(number)
+                    out, err = done.communicate(timeout=60)
+                finally:
+                    if done.poll() is None:
+                        done.kill()
+                        done.wait()
+                self.assertEqual((done.returncode, out.decode().splitlines()[-1:]), (0, ["survived"]), err)
+                self.assertNotIn(b"ended by signal", err)
 
     def test_a_failure_of_the_tool_itself_leaves_no_step_running(self):
         # The output of the first step cannot be written: the reader is gone. The second step,
