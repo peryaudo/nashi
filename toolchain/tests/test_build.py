@@ -21,7 +21,8 @@ is there and leaves the files of a standard library. The stand-in `swiftc` recor
 `make check` runs this file, and with it the tests of test_target.py, which try the compiler
 that the real build left, of test_objc4.py, which build the Objective-C runtime of
 ThirdParty/objc4 with the clang of that build and run programs against it, of
-test_objc_metadata.py, which hold both compilers to the Objective-C metadata that runtime reads,
+test_messengers.py, which assemble the messenger and the forward handler of every architecture
+for its own triple, of test_objc_metadata.py, which hold both compilers to the Objective-C metadata that runtime reads,
 of test_stdlib.py, which build and run programs against the standard library of the target,
 of test_dispatch.py, which build and run a program of the Swift overlay of libdispatch there,
 of test_acceptance.py, which give those compilers to the runner of the acceptance tests of M2
@@ -395,6 +396,7 @@ import test_acceptance  # noqa: E402
 import test_dispatch  # noqa: E402
 import test_rebase  # noqa: E402
 import test_objc4  # noqa: E402
+import test_messengers  # noqa: E402
 import test_objc_metadata  # noqa: E402
 import test_stdlib  # noqa: E402
 import test_target  # noqa: E402
@@ -3018,6 +3020,7 @@ def load_tests(loader, tests, pattern):
     """`make check` runs this file: the tests of the compiler's target and of the Objective-C runtime come with it."""
     tests.addTests(loader.loadTestsFromModule(test_target))
     tests.addTests(loader.loadTestsFromModule(test_objc4))
+    tests.addTests(loader.loadTestsFromModule(test_messengers))
     tests.addTests(loader.loadTestsFromModule(test_objc_metadata))
     tests.addTests(loader.loadTestsFromModule(test_stdlib))
     tests.addTests(loader.loadTestsFromModule(test_dispatch))
