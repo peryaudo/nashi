@@ -176,14 +176,8 @@ extern "C" void __NXMAPTABLE_CORRUPTED__
 static int _mapStrIsEqual(NXMapTable *table, const void *key1, const void *key2);
 
 asm("\n .text"
-#if OBJC_ELF
-    "\n .hidden __NXMAPTABLE_CORRUPTED__"
-    "\n .type __NXMAPTABLE_CORRUPTED__, @function"
-    "\n __NXMAPTABLE_CORRUPTED__:"
-#else
     "\n .private_extern ___NXMAPTABLE_CORRUPTED__"
     "\n ___NXMAPTABLE_CORRUPTED__:"
-#endif
     // push a frame for the unwinder to see
     "\n pushq %rbp"
     "\n mov %rsp, %rbp"

@@ -32,9 +32,8 @@ clang++ beside it. <dir> is created or reused and afterwards holds
     include/            <objc/*.h> and the platform headers they include
     obj/                object files
 
-The target is the machine's own, as <arch>-nashi-linux-gnu, and the messenger
-is the machine's: objc-msg-arm64-elf.S on aarch64, objc-msg-x86_64-elf.S on
-x86_64 (MESSENGERS).
+The target is the machine's own, as <arch>-nashi-linux-gnu. aarch64 is the
+one architecture the port has a messenger for (objc-msg-arm64-elf.S).
 
 Exit status: 0; 1 when a compiler or the linker failed; 2 for a wrong
 command line or an unsupported machine.
@@ -62,9 +61,6 @@ HEADERS = (
 )
 PLATFORM_HEADERS = ("TargetConditionals.h", "Availability.h", "AvailabilityMacros.h")
 
-# Stands in SOURCES for the messenger of the machine (MESSENGERS).
-MESSENGER = "<messenger>"
-
 # In link order. objc-elf.mm is last: its constructor registers the library's
 # own image and must run after the static constructors of the other files.
 SOURCES = (
@@ -75,13 +71,11 @@ SOURCES = (
     "runtime/objc-opt.mm", "runtime/objc-os.mm", "runtime/objc-references.mm", "runtime/objc-runtime-new.mm",
     "runtime/objc-runtime.mm", "runtime/objc-sel.mm", "runtime/objc-sync.mm", "runtime/objc-typeencoding.mm",
     "runtime/objc-weak.mm", "runtime/objc-zalloc.mm", "runtime/objc-magicsel.m",
-    MESSENGER,
+    "elf/objc-msg-arm64-elf.S",
     "elf/objc-blocks-elf.mm",
     "elf/objc-elf.mm",
 )
-# The messenger of each architecture the port builds for.
-MESSENGERS = {"aarch64": "elf/objc-msg-arm64-elf.S", "x86_64": "elf/objc-msg-x86_64-elf.S"}
-ARCHITECTURES = tuple(MESSENGERS)
+ARCHITECTURES = ("aarch64",)
 
 
 class Failed(Exception):
@@ -95,16 +89,9 @@ def run(command):
     return done.stdout
 
 
-# What each architecture adds to every compile: on x86_64 the 16-byte
-# compare-and-swap (cmpxchg16b) that objc-zalloc.mm's atomic queue takes inline,
-# as every x86_64 Apple platform does by default.
-ARCHITECTURE_FLAGS = {"aarch64": [], "x86_64": ["-mcx16"]}
-
-
 def flags(triple, include, debug):
     common = ["-target", triple, "-fPIC", "-fvisibility=hidden", "-g", "-O0" if debug else "-O2",
               "-D_GNU_SOURCE", "-I", include, "-I", HERE, "-I", RUNTIME, "-Wno-everything"]
-    common += ARCHITECTURE_FLAGS[triple.split("-")[0]]
     common.append("-DOBJC_IS_DEBUG_BUILD=1" if debug else "-DNDEBUG=1")
     objc = ["-fobjc-runtime=" + OBJC_RUNTIME, "-fblocks", "-Xclang", "-fblocks-runtime-optional", "-fdollars-in-identifiers",
             "-fno-objc-convert-messages-to-runtime-calls", "-fobjc-exceptions"]
@@ -141,9 +128,8 @@ def build(clang, out, jobs, debug):
         run([compiler] + by_suffix[suffix] + ["-c", os.path.join(os.path.dirname(HERE), source), "-o", target])
         return target
 
-    sources = [MESSENGERS[machine] if source == MESSENGER else source for source in SOURCES]
     with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
-        built = list(pool.map(compile_one, sources))
+        built = list(pool.map(compile_one, SOURCES))
     library = os.path.join(lib, "libobjc.so.A")
     run([clangxx, "-target", triple, "-shared", "-fuse-ld=lld", "-Wl,-soname,libobjc.so.A", "-Wl,--no-undefined",
          "-Wl,-z,nodelete", "-Wl,-z,defs", "-Wl,--version-script=" + os.path.join(HERE, "libobjc.map"), "-o", library] + built + ["-lpthread", "-ldl"])

@@ -25,8 +25,8 @@ A program or library with Objective-C in it is compiled with `-fobjc-runtime=ios
 with `objcrt.o` and `-lobjc`:
 
 ```
-clang -target <arch>-nashi-linux-gnu -fobjc-runtime=ios-26.2 -I <dir>/include -c a.m
-clang -target <arch>-nashi-linux-gnu -fuse-ld=lld a.o <dir>/lib/objcrt.o -L <dir>/lib -lobjc
+clang -target aarch64-nashi-linux-gnu -fobjc-runtime=ios-26.2 -I <dir>/include -c a.m
+clang -target aarch64-nashi-linux-gnu -fuse-ld=lld a.o <dir>/lib/objcrt.o -L <dir>/lib -lobjc
 ```
 
 ## What the port consists of
@@ -37,8 +37,7 @@ clang -target <arch>-nashi-linux-gnu -fuse-ld=lld a.o <dir>/lib/objcrt.o -L <dir
 | `objc-elf.h` | What the runtime's sources see in place of dyld, Mach-O and Darwin's libc: an image header, the section lookup, the image notifications, and the few libc functions glibc lacks. Written from what the runtime's own code uses; nothing is taken from dyld or from Darwin's libc. |
 | `objc-elf.mm` | The list of registered images and the lookups over it, the merging of an image's `objc_imageinfo` entries, the registration entry point (`_objc_elf_register_image`, which looks for a Blocks runtime in reach of the image and calls the runtime's `map_images` and `load_images` for the one image), the registration of the library's own image, the thread count, and the entry points of blocks as method implementations. |
 | `objc-blocks-elf.mm` | Blocks as objects: the class `NSBlock`, the classes made of the areas of the Blocks runtime, and what the Blocks runtime calls back (see "Blocks" below). |
-| `objc-msg-arm64-elf.S` | `runtime/Messengers.subproj/objc-msg-arm64.s` rewritten for an ELF assembler, for the one configuration the port builds on aarch64. Same instructions, and one more in the cache lookup: a class without any cache (zeroed memory, see "Blocks") goes to the lookup in C instead of being read as a cache at address 0. Named macro arguments, ELF relocations, symbol types and sizes, and DWARF call frame information in place of compact unwind entries. |
-| `objc-msg-x86_64-elf.S` | `runtime/Messengers.subproj/objc-msg-x86_64.s` rewritten for an ELF assembler (2026-12-06), with what `objc-msg-simulator-x86_64.s` has for the configuration of the x86_64 simulator, the one the port builds on x86_64 (below): every entry point of the original, the `_stret`, `_fpret` and `_fp2ret` forms of `objc_msgSend` and `objc_msgLookup`, `objc_msgSendSuper_stret`, `objc_msgSendSuper2_stret`, `objc_msgLookupSuper2_stret`, `method_invoke_stret`, `_objc_msgForward_stret`, the fixup entries and the `_debug` aliases. Same instructions, and: the compare of the cache lookup for a class without any cache, as on aarch64; the forwarding flag that a method-table lookup sets is the one of `objc-msg-x86_64.s` (equal for a struct return only; the simulator file sets it equal for `_fpret` and `_fp2ret` too, which would send their forwarded messages to the struct-return handler), and a cached lookup of the struct-return kind sets it equal as the uncached one does. Named macro arguments and labels, references through the GOT and the PLT, symbol types and sizes, and DWARF call frame information in place of compact unwind entries. |
+| `objc-msg-arm64-elf.S` | `runtime/Messengers.subproj/objc-msg-arm64.s` rewritten for an ELF assembler, for the one configuration the port builds. Same instructions, and one more in the cache lookup: a class without any cache (zeroed memory, see "Blocks") goes to the lookup in C instead of being read as a cache at address 0. Named macro arguments, ELF relocations, symbol types and sizes, and DWARF call frame information in place of compact unwind entries. |
 | `objc-probes.h` | The dtrace probes as macros that do nothing (generated from `objc-probes.d` on Darwin). |
 | `include/` | `TargetConditionals.h`, `Availability.h`, `AvailabilityMacros.h` for the Nashi target, written for the port: the target presents itself as the iOS simulator, and availability annotations expand to nothing because the target ships its own runtime. |
 | `libobjc.map` | Keeps the C++ symbols of the runtime out of the library's exports. |
@@ -82,9 +81,7 @@ All are conditional on `OBJC_ELF` (defined in `runtime/objc-config.h` for ELF on
   callbacks and registers the fork handlers with `pthread_atfork`, which libSystem does on Darwin;
   the cover for `__cxa_atexit` is hidden.
 - `objc-vm.h`, `objc-runtime-new.h`: 48-bit user addresses on aarch64 (`OBJC_VM_MAX_ADDRESS`,
-  `FAST_DATA_MASK`); the page size and the 47-bit user addresses of x86_64 Linux.
-- `maptable.mm`: the stub that x86_64 crashes through on a corrupt map table is declared as an ELF
-  function (`.hidden`, `.type`) instead of a Mach-O private extern (2026-12-06).
+  `FAST_DATA_MASK`).
 - `objc-cache.mm`: the empty cache as ELF assembly; old method caches are freed only while the
   process has one thread (below).
 - `objc-runtime-new.mm`, `objc-private.h`, `objc-internal.h`: assembler-level names follow
@@ -114,24 +111,7 @@ Not built on ELF: `objc-block-trampolines.mm` and the `objc-blocktramps-*.s`, `o
 
 ## Configuration
 
-The runtime is built for the iOS simulator of the machine's architecture, which
-`include/TargetConditionals.h` states, with `objc4`'s own configuration of that simulator
-(`runtime/objc-config.h`); nothing of one architecture's layout is carried to the other, since no
-public API answers differently for it. `build` takes the messenger of the machine (`MESSENGERS`)
-and, on x86_64, `-mcx16`: the atomic queue of `objc-zalloc.mm` uses a 16-byte compare-and-swap,
-which every x86_64 Apple platform has by default.
-
-On x86_64 (ported and judged since 2026-12-06, `M4/objc4-x86_64`, ADR-0060), as for the x86_64
-simulator: the isa is the class pointer itself (no packed isa, reference counts in the side table;
-`objc_debug_isa_class_mask` is `~7` and there is no `objc_absolute_packed_isa_class_mask`), tagged
-pointers are marked in the top bit with the tag in bits 60 to 63 and the extended tag in bits 52
-to 59, method caches hold the bucket pointer and the mask apart with an end marker, cached IMPs
-are stored xor the class, and messages that return a structure in memory or a `long double` go
-through their own entry points. The library needs `ld-linux-x86-64.so.2` for `__tls_get_addr`.
-
-On aarch64 (kept, and judged by no machine since main `6f5098f4`: its files are assembled for
-their triple by `toolchain/tests/test_messengers.py` on every machine) the runtime is built as for
-the arm64 iOS simulator:
+The runtime is built as for the arm64 iOS simulator, which `include/TargetConditionals.h` states:
 packed isa with the class in bits 3 to 54 (`ISA_MASK` 0x007ffffffffffff8, readable at run time as
 `objc_debug_isa_class_mask` and as the absolute symbol `objc_absolute_packed_isa_class_mask`),
 an inline reference count of 8 bits, tagged pointers marked in the top bit, method caches with the
@@ -235,6 +215,8 @@ Open:
 The means of realization is the first of PROMPT.md §6.1: the objc4 sources themselves, with image
 registration and section scanning written anew for ELF. No switch under §6.2 was needed.
 
+- **x86_64.** There is no ELF messenger for it; `build` refuses the machine with status 2.
+  `objc-msg-x86_64.s` has to be rewritten as `objc-msg-arm64.s` was, and could not be run here.
 - **Blocks as method implementations.** With blocks as objects (above) this is still missing.
   `imp_implementationWithBlock` aborts with a message:
   upstream builds its trampolines by remapping pages with Mach calls. `imp_getBlock` and
