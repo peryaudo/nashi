@@ -59,7 +59,54 @@ TEST_SUITES = UnimplementedTests JSONValueTests ProbeRunLoopTests RecorderTests 
 test:
 	$(call reached,swift)conformance/ProbeKit/check-suites $(TEST_SUITES)
 
+# The steps of the lint but the loop over the scripts, in the Makefile's order. They are run at
+# once by tools/check-scope --at-once, as many at a time as harness/limited gives CPUs, and
+# printed whole in this order; the first that fails ends the recipe with its own output and
+# status, as it would one after another, and an interrupt ends every one of them. None of them
+# shares a directory, a port, a kept build, a daemon or a state file with another: the suites
+# work in temporary directories of their own, with stand-ins for the daemons and the Mac, the
+# lints only read the tree, and tools/api-usage/run is the one step that builds, and so the one
+# user of the worktree's build daemon and of its .build.
+override define LINT_STEPS
+tools/claudemd-check
+tools/lint-integrity
+tools/license-check
+$(call reached,judges)tools/hook-test
+$(call reached,judges)tools/gen-registry --self-test
+tools/gen-registry --check
+tools/conform --target-areas
+tools/clone-apps --self-test
+tools/clone-apps --check
+$(call reached,apps)tools/api-usage/run --check docs/api-usage.md
+$(call reached,judges)conformance/ProbeKit/check-suites --self-test
+tools/usage-log --verify
+tools/readme-check
+$(call apart,harness)python3 harness/tests/test_api_docs_merge.py
+$(call apart,judges)python3 -B conformance/ProbeKit/Linux/test_runner.py Package
+$(call reached,harness)python3 harness/tests/test_merge_request.py
+$(call reached,harness)python3 harness/tests/test_workflow_merge.py
+$(call reached,harness)python3 harness/tests/test_rulebook_refs.py
+$(call reached,harness)python3 harness/tests/test_check_scope.py
+$(call reached,judges)python3 oracle/OracleHost/pytests/test_run.py
+$(call reached,toolchain)python3 toolchain/tests/test_fetch.py
+$(call reached,toolchain)python3 toolchain/tests/test_build.py
+$(call reached,toolchain)python3 toolchain/acceptance/runner-tests/test_run.py
+endef
+override define newline
+
+
+endef
+# NASHI_CHECK_SERIAL=1, on the command line or in the environment, runs the steps one after another
+# as lines of the recipe, those below, which harness/tests/test_check_scope.py holds to LINT_STEPS
+# under every scope; it changes nothing of what is run. `make -n` prints those lines too: what make
+# prints is then what each step runs, and the tests of the judges read it so.
+override SERIAL := $(if $(NASHI_CHECK_SERIAL)$(findstring n,$(firstword -$(MAKEFLAGS))),serial)
+
+# The loop over the scripts stays serial, after the steps: it compiles every script of tools/,
+# harness/ and .claude/hooks/ into the __pycache__ directories beside them, from which the suites
+# load those scripts.
 lint:
+ifeq ($(SERIAL),serial)
 	tools/claudemd-check
 	tools/lint-integrity
 	tools/license-check
@@ -87,6 +134,9 @@ endif
 	$(call reached,toolchain)python3 toolchain/tests/test_fetch.py
 	$(call reached,toolchain)python3 toolchain/tests/test_build.py
 	$(call reached,toolchain)python3 toolchain/acceptance/runner-tests/test_run.py
+else
+	@tools/check-scope --at-once '$(subst $(newline),' ',$(LINT_STEPS))'
+endif
 	@for f in tools/* harness/* .claude/hooks/*; do \
 		[ -f "$$f" ] || continue; \
 		if head -1 "$$f" | grep -q '^#!' && [ ! -x "$$f" ]; then echo "lint: $$f has a shebang but is not executable"; exit 1; fi; \
