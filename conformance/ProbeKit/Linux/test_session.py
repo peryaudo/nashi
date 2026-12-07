@@ -252,7 +252,7 @@ class OwnTests(unittest.TestCase):
         command = importlib.util.module_from_spec(importlib.util.spec_from_loader("conform_for_session", loader))
         loader.exec_module(command)
         seen = []
-        with unittest.mock.patch.dict(os.environ, {runner.SESSION: ONE}), \
+        with unittest.mock.patch.dict(os.environ, {runner.SESSION: ONE, command.SERIAL: "1"}), \
                 unittest.mock.patch.object(command.subprocess, "run", lambda argv, **options: seen.append(options["env"]) or unittest.mock.Mock(returncode=0)):
             self.assertEqual(command.selftest(), 0)
             self.assertEqual(os.environ[runner.SESSION], ONE)

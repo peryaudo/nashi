@@ -334,6 +334,13 @@ each part as by a run under its filter: an entry found in a part is found `under
 what a build of every probe found earlier holds for every part, and the entries of the other
 parts are kept as "Filters" says.
 
+The parts are built one after another, and so are the runs of the two builds (tools/conform,
+"Target areas"): a build is one of the worktree's build daemon, which makes one build at a time,
+of the package with its one stage and of every step for the target, and a build of a part is most
+of the time a part takes; launches of the host take seconds of it. The times of a full check by
+step, and what of it runs at once, are in `tools/comparator/README.md` ("The comparator's own
+tests at once").
+
 The tests of the judges never build or run the repository's probes: `tools/conform` runs them
 with `NASHI_CONFORM_SELFTEST` set, and a runner that was given no stand-in for
 `harness/build-request` then stops with exit code 3 before it touches a file. `make check`

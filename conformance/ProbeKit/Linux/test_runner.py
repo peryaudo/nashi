@@ -1989,6 +1989,10 @@ class Command(unittest.TestCase):
                                            or unittest.mock.Mock(returncode=statuses[len(calls) - 1]))
         patch.start()
         self.addCleanup(patch.stop)
+        # The serial run; tools/comparator/test_conform.py (SelftestAtOnce) holds the runs made at once to the same order.
+        serial = unittest.mock.patch.dict(os.environ, {command.SERIAL: "1"})
+        serial.start()
+        self.addCleanup(serial.stop)
         self.assertEqual(command.selftest(), 0)
         # The third are the tests of the verification of the judges (conformance/verification).
         self.assertEqual(calls, [os.path.join(REPO, "tools", "comparator"), HERE, os.path.join(REPO, "conformance", "verification")])

@@ -463,6 +463,44 @@ waits for the build daemon (39 builds, 1,339 seconds) and for the host (86 secon
 tree again and again. A check that is started while another one runs in the same worktree waits
 for the runner's lock all that time, as the run after did for 790 seconds.
 
+## The comparator's own tests at once
+
+The first step of `tools/conform --ratchet`, and all of `--selftest`, is the comparator's own
+tests, those of the runner (`conformance/ProbeKit/Linux/test_*.py`) and those of the verification
+(`conformance/verification/`). They build and run no probe of the tree, so they run at once: each
+test module that `unittest discover` would load from those three directories (a package below one
+of them as a whole) in a process of its own, under the same 2 GiB address-space cap, with
+`NASHI_CONFORM_SELFTEST` set and no session of the caller's, as many at once as the CPUs
+`harness/limited --limits` gives and its memory holds at that cap. What each printed is shown
+whole, in the order of the serial run, and the status is that of the first module in that order
+that failed, which is the status the serial run gives, since it ends at that directory. A module
+in which no test ran fails, named. They still all end before anything of the tree is built: while
+they fail nothing is built, run, or judged. `NASHI_CONFORM_SERIAL` set to anything but the empty
+string runs them one directory after another, as before; the tests themselves run with it set, so
+that a test that replaces `subprocess.run` sees the serial run unless it asks for the other
+(`test_conform.py`, `SelftestAtOnce`).
+
+Times of the full `make check FULL=1` by step in shard-1 on main `3b036322` (x86_64, 32
+threads), each step run alone in the Makefile's order, on 2026-12-07 while the other shards built,
+in seconds: the lints 112 and the first build of the package 470; the Python suites of the
+Makefile 1,006 (`toolchain/tests/test_build.py` 375, `oracle/OracleHost/pytests/test_run.py` 281,
+`harness/tests/test_workflow_merge.py` 151, `harness/tests/test_merge_request.py` 120, the other six
+79); the package's suites (`conformance/ProbeKit/check-suites`) 393; then `tools/conform
+--ratchet` 4,585: these tests 680 (the comparator's 299, the runner's 314, the verification's 55),
+the fuzzers' tests and self-checks 80, the probes of the official toolchain's build 3,269 (38
+parts; 188 builds of the daemon, 2,865 seconds, of which the 38 that succeeded 2,283 and 150 that
+failed and left out 729 probes 582; staging, self-checks and hosts 404), those of the target's
+build 330 (4 parts), the judging and the verification 190, the regression cases 55: about 6,570
+in all. These tests at once took 116 seconds in place of 680, the same 811 tests passing.
+
+The other steps that hold a tenth of that time stay serial here. A build of the probes is a build
+of the worktree's build daemon, which makes one build at a time of the package, whose stage is
+its one target `ProbeStage`, and then the target's steps (most of the 60 seconds of a part's
+build); parts built at once need builds of the daemon in stage and scratch directories of their
+own (`harness/build-daemon`, `Package.swift`). The Python suites of the Makefile at once change
+the order of the steps that `harness/tests/test_check_scope.py` holds the Makefile to. The hosts
+of a part take seconds of its minute, so a part's probes are not split over hosts.
+
 ## Not here yet
 
 - The comparator reads Linux results; it does not build or run probes. The Linux probe runner must
