@@ -23,6 +23,14 @@ Last updated: 2026-12-07 (cycle 64 stopped by the human's order; the port is on 
   on the two tasks' paths. A unit of the two that the queue sends back for nothing but the check named above is not
   reworked: restore it in its shard by reverting the queue's reverts (one by one, under the item's trailer) and
   request it again, at most twice.
+- TOP PRIORITY FROM 2026-12-07 (item 45, the human's instruction): the rest of the speed work of `make check`, ahead
+  of M3's closure. Launch at once `M4/probe-parts-build-at-once` (task-loop, critical, shard-3) and
+  `M4/python-suites-at-once` (task-loop, critical, shard-2), the first two open lines of `## M3`, beside
+  `M4/notification-timing-check`. `M3/retrospective` may run beside them in a free slot; ask the planner for M3's
+  completion record only after both have merged. If a unit leaves part of this undone for want of a file outside its
+  paths, queue that part at the head of `## M3` under a new id without asking (item 45 (a)). The queue's full check
+  took about 59 minutes after the two tasks of item 42 (95 before); the probe builds (3,269 s) and the Python suites
+  (1,006 s) are what is left.
 - AFTER THE TIMING CHECK (item 44, the human's instruction of 2026-12-07): focus on M3's closure, then on M4's product
   lines. Harness tasks stand at the end of `## M4`: none is launched before M3 is closed, afterwards at most one at a
   time and only in a slot no closure or product unit can use (`M4/lists-merge-by-lines` first; `M4/usage-log-cycle-
@@ -121,13 +129,11 @@ Last updated: 2026-12-07 (cycle 64 stopped by the human's order; the port is on 
 
 ## Next three things
 
-1. `M4/target-build-uses-cores` (task-loop, critical, shard-3) and beside it `M4/probe-run-in-parallel` (task-loop,
-   critical, shard-1), merged in that order; step 4's full check on main in the background (item 42 (b)).
-2. Then `M4/notification-timing-check`; beside these, as slots allow, `Combine/fuzz-8` (fuzz-loop, shard-2) and
-   `Foundation/Threading` (area-loop, critical, continues from shard-0 after a sync). No other harness task.
-3. Then M3's closure before anything else (item 44): a clean `fuzz-8`, `M3/retrospective` (task-loop, critical,
-   shard-3), the planner's M3 completion record, the compaction of the state files. Then the product lines of `## M4`
-   by ADR-0057 and ADR-0061. Harness tasks wait at the end of `## M4`.
+1. `M4/probe-parts-build-at-once` (shard-3) and `M4/python-suites-at-once` (shard-2), at once, top priority (item 45);
+   `M4/notification-timing-check` (shard-1) goes on beside them.
+2. M3's closure (item 44): `M3/retrospective` (task-loop, critical) beside them in a free slot, then, after both speed
+   tasks have merged, the planner's M3 completion record, then the compaction of the state files.
+3. Then the product lines of `## M4` by ADR-0057 and ADR-0061. Harness tasks wait at the end of `## M4`.
 
 ## How to resume
 
