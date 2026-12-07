@@ -276,6 +276,10 @@ async function finish(unit, base, critical, reviewerCount, area, baseline) {
 // observed, in all five areas of cycle 14), said to the probe author where it writes the probes.
 const PROBE_RULES = ' Three rules of RULEBOOK.md decide whether the unit passes review, so check each before you commit. R59: every "Unspecified" item of the memo gets a public probe whose inputs make the answers the memo leaves open come out differently and which records the value that tells them apart, so that its golden settles the item. R60: every behavior a holdout probe observes is also observed by a public probe with other inputs, so that the holdout never holds the only answer to anything; go through the holdout probes one by one and name the public probe of each, and state in the memo only the holdout coverage the files show.'
 const BASELINE_RULE = ' R61: in a baseline area the unit is the spec memo, the api-docs entries, the probes, and their goldens, and nothing under Sources/.'
+// What the reviews of M3 kept finding in implementations (ADR-0063: trap preconditions wider or
+// narrower than the record, calls back into a subscription from the code it hands control to, and
+// memo answers that the cited golden does not show), said to the implementer where it writes them.
+const IMPL_RULES = ' Three rules of RULEBOOK.md that the reviews of Combine kept finding broken (ADR-0063) decide whether the unit passes review, so check each before you commit. R64: trap on the precondition the memo states under "Ended the process" and on nothing narrower or wider, never in a state, on a thread, or at a call that no recorded sequence reached. R69: before a call that hands control to code the unit does not own, leave the state and the counted demand as a call back into the unit from inside it needs them. R70: write as an answer from the oracle only what the cited golden records.'
 // The memo and the probes of an area are two stages with two authors (PROMPT_AMENDMENTS item 27):
 // the spec author writes the memo, the api-docs entries, and the declarations, and the probe author
 // then writes the probes from them.
@@ -956,7 +960,7 @@ async function implementAgain(area, memo, base, critical, n) {
   if (before.problem) return lost('commit-check', before.problem)
   const done = await agent(
     `${read('PROMPT.md §2.3 and §7.6')}${where(area)}
-Carry out step 6 of PROMPT.md §7.6 for the API area ${area} once more: probes of the area were added or changed after the review of this unit, and the oracle has written their goldens. The unit already holds an implementation, committed under the same trailer: continue from it and do not write it again. Implement until every public probe passes (make conform FILTER=${area}), as the general behavior the spec memo and the goldens show and never as a table of the inputs the probes happen to use (RULEBOOK R10). The spec memo is ${memo}. Do not read conformance/holdout/ or conformance/goldens/_holdout/, and do not change probes or goldens. Commit; when every public probe already passes, commit nothing and say so.`,
+Carry out step 6 of PROMPT.md §7.6 for the API area ${area} once more: probes of the area were added or changed after the review of this unit, and the oracle has written their goldens. The unit already holds an implementation, committed under the same trailer: continue from it and do not write it again. Implement until every public probe passes (make conform FILTER=${area}), as the general behavior the spec memo and the goldens show and never as a table of the inputs the probes happen to use (RULEBOOK R10). The spec memo is ${memo}. Do not read conformance/holdout/ or conformance/goldens/_holdout/, and do not change probes or goldens.${IMPL_RULES} Commit; when every public probe already passes, commit nothing and say so.`,
     { label: `impl-again${n} ${area}`, phase: 'Implement', schema: WORK, ...implementerFor(critical) })
   if (!done) return lost('implement')
   if (done.committed !== true) return null
@@ -1016,7 +1020,7 @@ Carry out step 4 of PROMPT.md §7.6 for the API area ${area}, from the spec memo
   if (before.problem) return { ...lost('commit-check'), ...before.problem }
   const done = await agent(
     `${read('PROMPT.md §2.3 and §7.6')}${where(area)}
-Carry out step 6 of PROMPT.md §7.6 for the API area ${area}: implement until every public probe passes (make conform FILTER=${area}). The spec memo is ${spec.specMemo}. Do not read conformance/holdout/ or conformance/goldens/_holdout/, and do not change probes or goldens. Commit.`,
+Carry out step 6 of PROMPT.md §7.6 for the API area ${area}: implement until every public probe passes (make conform FILTER=${area}). The spec memo is ${spec.specMemo}. Do not read conformance/holdout/ or conformance/goldens/_holdout/, and do not change probes or goldens.${IMPL_RULES} Commit.`,
     { label: `impl ${area}`, phase: 'Implement', schema: WORK, ...implementerFor(item.critical) })
   if (!done) return lost('implement')
   // An implementer has nothing to commit when the code already does what the goldens show (cycle 43,
