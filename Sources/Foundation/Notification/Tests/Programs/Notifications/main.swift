@@ -268,53 +268,34 @@ do {
 }
 
 // The center loads no weak reference while it holds its lock, since the load may end the
-// object, and its deinit may call the center. At each load of a weak reference to the witness
-// (manual.m), a second thread registers with the same center, which it can do only while no
-// thread holds the lock; a load made under the lock leaves it waiting.
+// object, and its deinit may call the center. The lock is one for all centers and is not
+// recursive, so at each load of a weak reference to the witness (manual.m) the loading thread
+// calls a center of its own: under the lock that call never returns, the program never prints
+// its count, and the test ends it when its time is up. No second thread does this, and the
+// call touches no object the runtime counts in its side tables: the runtime asks the witness
+// with the lock of one of those tables held, and any such object may share it.
 let mainThread = pthread_self()
+/// An observer the runtime does not count in its side tables: a Swift object.
+final class Uncounted {}
 final class WeakLoads: @unchecked Sendable {
     let center = NotificationCenter()
-    let lock = UnsafeMutablePointer<pthread_mutex_t>.allocate(capacity: 1)
-    var tokens: [any NSObjectProtocol] = []
-    var helpers: [pthread_t] = []
+    /// Held for the whole run, so that its use retains nothing.
+    let probe = Unmanaged.passRetained(NotificationCenter())
+    let observer = Uncounted()
     var loads = 0
-    var underTheLock = 0
-    init() { pthread_mutex_init(lock, nil) }
-
-    func registered() -> Int {
-        pthread_mutex_lock(lock)
-        defer { pthread_mutex_unlock(lock) }
-        return tokens.count
-    }
 
     func loaded() {
         guard pthread_equal(pthread_self(), mainThread) != 0 else {
             return
         }
         loads += 1
-        let before = registered()
-        helpers.append(start {
-            let token = self.center.addObserver(forName: Notification.Name("test.helper"), object: nil, queue: nil) { _ in }
-            pthread_mutex_lock(self.lock)
-            self.tokens.append(token)
-            pthread_mutex_unlock(self.lock)
-        })
-        var waited = 0
-        while registered() == before && waited < 2000 {
-            usleep(1000)
-            waited += 1
-        }
-        if registered() == before {
-            underTheLock += 1
-        }
+        probe._withUnsafeGuaranteedRef { $0.removeObserver(observer, name: nil, object: nil) }
     }
 
-    /// The loads since the last call and how many of them were made under the lock.
-    func settle() -> (loads: Int, underTheLock: Int) {
-        helpers.forEach { pthread_join($0, nil) }
-        tokens.forEach { center.removeObserver($0) }
-        defer { (helpers, tokens, loads, underTheLock) = ([], [], 0, 0) }
-        return (loads, underTheLock)
+    /// The loads since the last call, each of which came back from the call to the probe.
+    func settle() -> Int {
+        defer { loads = 0 }
+        return loads
     }
 }
 nonisolated(unsafe) var weakLoads: WeakLoads?
@@ -329,21 +310,21 @@ do {
     weak.center.addObserver(witness, selector: #selector(NSObject.isEqual(_:)), name: Notification.Name("test.unwatched"), object: nil)
     weak.center.post(name: watched, object: nil)
     var settled = weak.settle()
-    check(settled.loads > 0 && settled.underTheLock == 0, "a post loads the observer outside the lock: \(settled)")
+    check(settled > 0, "a post loads the observer, outside the lock: \(settled) loads")
 
     weak.center.removeObserver(witness, name: Notification.Name("test.unwatched"), object: nil)
     settled = weak.settle()
-    check(settled.loads > 0 && settled.underTheLock == 0, "a removal loads the observer outside the lock: \(settled)")
+    check(settled > 0, "a removal loads the observer, outside the lock: \(settled) loads")
 
     let token = weak.center.addObserver(forName: watched, object: witness, queue: nil) { _ in }
     weak.center.post(name: watched, object: NSObject())
     settled = weak.settle()
-    check(settled.loads > 0 && settled.underTheLock == 0, "a post loads the sender outside the lock: \(settled)")
+    check(settled > 0, "a post loads the sender, outside the lock: \(settled) loads")
 
     weak.center.addObserver(receiver, selector: #selector(Receiver.take(_:)), name: watched, object: witness)
     weak.center.removeObserver(receiver, name: nil, object: witness)
     settled = weak.settle()
-    check(settled.loads > 0 && settled.underTheLock == 0, "a removal by the object loads the sender outside the lock: \(settled)")
+    check(settled > 0, "a removal by the object loads the sender, outside the lock: \(settled) loads")
 
     weak.center.removeObserver(token)
     NTWeakLoadHook = nil
