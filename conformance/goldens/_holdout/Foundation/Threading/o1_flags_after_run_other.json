@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/o1_flags_after_run_other",
+  "records": [
+    {
+      "key": "ran_finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ran_asynchronous_concurrent",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "cancelled_asynchronous_concurrent",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "cancelled_started_asynchronous_concurrent",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28cfd98a01d87136115d9e6647b1ad94aab52f45db1df0c44f4bbdf5ce8df8f5"
+}

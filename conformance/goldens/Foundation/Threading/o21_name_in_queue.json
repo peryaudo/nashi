@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Threading/o21_name_in_queue",
+  "records": [
+    {
+      "key": "listed_name",
+      "kind": "value",
+      "value": "probe.queued"
+    },
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "name_inside",
+      "kind": "value",
+      "value": "probe.queued"
+    },
+    {
+      "key": "name_after",
+      "kind": "value",
+      "value": "probe.queued"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef5c0d4255b12b60c49fadcc1f755839f3cf55403cd5ab6bd5c46c5bd7aa2a69"
+}
