@@ -68,6 +68,31 @@ the self-probes only (conformance/ProbeKit/Linux/README.md, "The Nashi target");
 the probes of the listed areas are built by step 4 and run in its host
 (tools/conform, "Target areas").
 
+Builds of stages. A request with a slot (harness/build-request --slot <n> --stage <kind>) is the
+build of the stage of that slot alone, which tools/conform asks for to build the parts of a run at
+once (conformance/ProbeKit/Linux/README.md, "At once"); slot <n> is .build/stages/<n>/ of the
+worktree. For the package (`toolchain`), ProbeHost and the targets it depends on are built with
+`swift build --product ProbeHost` in .build/stages/<n>/package/, a package whose entries are links
+to the worktree's (mirror), but for conformance/ProbeKit/Linux/Stage, a directory of the slot's own
+that the runner stages into, and conformance/, which holds ProbeKit alone; the host is
+.build/stages/<n>/package/.build/debug/ProbeHost. For the target (`target`), step 4 is made of
+.build/stages/<n>/target/stage into .build/stages/<n>/target/probes, against the ProbeKit step 3
+of the worktree's last build left. Steps 1 to 3 of the worktree are not made: the runner asks for
+a build of the worktree first, and every build of a stage goes by it. Diagnostics name a file the
+mirror links to by its path in the worktree. The answer is that of a build, with `slot`, `build`
+and `cpus`, the CPUs it had.
+
+Several builds of stages run at once, and the limits of harness/limited are shared among them
+(shares): at most AT_ONCE, and no more than the threads compiler_threads gives one build of the
+worktree, run at once, each with as many of those threads as the others (its `swift build --jobs`
+and its compilers' threads), pinned to CPUs of its own, a CPU quota of as many, and its part of the
+memory limit and of the limit of tasks, which harness/limited enforces for each. So builds at once
+never ask for more than one build of the worktree may; `--cpus` of a request narrows its share.
+Requests are taken in the order they came in (Scheduler): a build of a stage starts when its slot
+is not building and a share is free; a build of the worktree waits until no build of a stage runs,
+no build of a stage that came in after it starts before it, and it is made with every other build
+of the worktree that waits, as one batch, as before.
+
 The tests of this file are of two kinds. `harness/build-daemon --self-test` runs
 those that start no compiler and no tool of Sources/; `make check` runs them.
 Those that build with Nashi's compilers are run by the daemon itself, as a part
@@ -87,6 +112,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import threading
 import time
 
 WT = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
@@ -136,15 +162,36 @@ THREADS_LINE = "harness/build-daemon: the compilers use %d threads"
 STARTED_BY = "NASHI_BUILD_DAEMON_SELF_TEST"
 REFUSED = "harness/build-daemon: the tests that build are run by the build daemon alone, after its first good build (harness/build-request)"
 PROVEN = set()  # the compilers with which this daemon's tests that build have passed
+# The builds of stages (Scheduler): where the slots are below the worktree, how many there may be,
+# how many are built at once at most, what a slot's build is of, the directories of a slot, the
+# path of the stage in the package, the product a build of the package's stage makes, how a command
+# is pinned to the CPUs of its share, and the lines of the log that say how the limits are shared
+# and that the stage of a slot was not built.
+STAGES = os.path.join(".build", "stages")
+SLOTS = 16
+AT_ONCE = 4
+BUILDS = ("toolchain", "target")
+SLOT_PACKAGE = "package"
+SLOT_TARGET = "target"
+MIRROR_STAGE = ("conformance", "ProbeKit", "Linux", "Stage")
+HOST_PRODUCT = "ProbeHost"
+PIN = "import os, sys; os.sched_setaffinity(0, [int(cpu) for cpu in sys.argv[1].split(',')]); os.execvp(sys.argv[2], sys.argv[2:])"
+SHARES_LINE = "harness/build-daemon: the builds of stages run at most %d at once, each with %d threads on CPUs of its own and a memory limit of %d bytes"
+SLOT_LINE = "harness/build-daemon: error: the stage of slot %d was not built: %s"
 FLAGS_KEYS = {"version": int, "triple": str, "swiftc": str, "clang": str, "swiftc_flags": list, "clang_flags": list, "link_flags": list}
 DIAGNOSTIC = re.compile(r"^(?P<file>[^:\s][^:]*):(?P<line>\d+):(?P<column>\d+): (?P<severity>error|warning): (?P<message>.*)$")
 
 
-def run(args, log_path, env=None):
+def run(args, log_path, env=None, share=None, cwd=None):
+    """Runs a command of a build through harness/limited, in the worktree or in `cwd`. With the
+    `share` of a build of a stage (Share), on its CPUs, in its environment."""
+    command = [os.path.join(HARNESS, "limited")] + args
+    if share is not None:
+        env, command = share.environment(env), share.pinned(command)
     with open(log_path, "a") as log:
         log.write("$ " + " ".join(args) + "\n")
         log.flush()
-        proc = subprocess.run([os.path.join(HARNESS, "limited")] + args, cwd=WT, stdout=log, stderr=subprocess.STDOUT, env=env)
+        proc = subprocess.run(command, cwd=cwd or WT, stdout=log, stderr=subprocess.STDOUT, env=env)
     return proc.returncode
 
 
@@ -170,14 +217,16 @@ def read_flags(path):
     return flags
 
 
-def compiler_threads(log_path, root=None, cwd=None):
+def compiler_threads(log_path, root=None, cwd=None, share=None):
     """The threads a compiler started by `run` may use: what `build-frameworks --threads` of the tree
     <root> prints when harness/limited starts it as `run` starts a command, in `cwd` (the worktree, as
-    `run`), under the same limits. The log says how many."""
+    `run`), under the same limits, those of the `share` of a build of a stage among them. The log
+    says how many."""
     root = root or WT
     command = [os.path.join(HARNESS, "limited"), sys.executable, "-B", os.path.join(root, "Sources", "ObjCRuntime", "build-frameworks"), "--threads"]
     try:
-        done = subprocess.run(command, cwd=cwd or WT, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
+        done = subprocess.run(command if share is None else share.pinned(command), cwd=cwd or WT, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE, timeout=120, env=None if share is None else share.environment(None))
     except (OSError, subprocess.TimeoutExpired) as error:
         raise TargetFailed("%s could not be run: %s" % (" ".join(command), error))
     said = done.stdout.decode("utf-8", "replace")
@@ -302,13 +351,14 @@ def probekit_target(log_path, root=None, out=None):
     return status == 0
 
 
-def probe_stage(log_path, root=None, out=None):
+def probe_stage(log_path, root=None, out=None, stage=None, made=None, share=None):
     """Step 4 of a build: the probes staged in `out`/stage for the Nashi target and their host, against
     the ProbeKit step 3 left in `out`, into `out`/probes. Returns None when no stage is there, otherwise
-    whether it was built; the log says what failed."""
+    whether it was built; the log says what failed. A build of a stage for the target (slot_build)
+    gives its own `stage`, the directory `made` it is built into, and its `share` of the limits."""
     root = root or WT
     out = out or os.path.join(root, TARGET_OUT)
-    stage, made = os.path.join(out, STAGE_DIR), os.path.join(out, PROBES_OUT)
+    stage, made = stage or os.path.join(out, STAGE_DIR), made or os.path.join(out, PROBES_OUT)
     try:
         # What an earlier stage was built into stands for no other.
         if os.path.lexists(made):
@@ -319,7 +369,9 @@ def probe_stage(log_path, root=None, out=None):
             return None
         flags = read_flags(os.path.join(out, PROBEKIT_OUT, "flags.json"))
         sources = swift_sources(stage)
-        threads = compiler_threads(log_path, root)
+        # A build of a stage runs its commands in its share; the stand-ins of the tests of the worktree's step take none.
+        shared = {} if share is None else {"share": share}
+        threads = compiler_threads(log_path, root, **shared)
         include, lib, host = os.path.join(made, "include"), os.path.join(made, "lib"), os.path.join(made, "bin", "ProbeHost")
         for directory in (include, lib, os.path.dirname(host)):
             os.makedirs(directory)
@@ -327,12 +379,12 @@ def probe_stage(log_path, root=None, out=None):
         status = run([flags["swiftc"], "-target", flags["triple"], "-swift-version", SWIFT_VERSION, "-module-name", "ProbeStage",
                       "-parse-as-library", "-Onone", "-whole-module-optimization", *threads_option(threads), "-emit-module", "-emit-module-path", interface,
                       "-emit-library", "-module-link-name", "ProbeStage", *flags["swiftc_flags"], *flags["link_flags"],
-                      "-Xlinker", "-soname", "-Xlinker", "libProbeStage.so", "-Xlinker", "--no-undefined", *sources, "-o", library], log_path)
+                      "-Xlinker", "-soname", "-Xlinker", "libProbeStage.so", "-Xlinker", "--no-undefined", *sources, "-o", library], log_path, **shared)
         if status != 0:
             raise TargetFailed("the compiler ended with status %d on the %d sources of %s" % (status, len(sources), stage))
         status = run([flags["swiftc"], "-target", flags["triple"], "-swift-version", SWIFT_VERSION, "-module-name", "ProbeHost", "-Onone",
                       *flags["swiftc_flags"], "-I", include, os.path.join(root, HOST_SOURCE), "-o", host,
-                      *flags["link_flags"], "-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib], log_path)
+                      *flags["link_flags"], "-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib], log_path, **shared)
         if status != 0:
             raise TargetFailed("the compiler ended with status %d on the probe host" % status)
         for path in (interface, library, host):
@@ -445,7 +497,10 @@ def run_test_runners(runners):
     return 1 if failed else 0
 
 
-def diagnostics(log_path):
+def diagnostics(log_path, mirror=None):
+    """The diagnostics of a build's log. In a build of a stage for the package (`mirror`, the
+    package of its slot), a file the mirror links to is named by its path in the worktree, as a
+    build of the worktree names it, and a file of the slot's stage by its path there."""
     seen, out = set(), []
     with open(log_path, errors="replace") as log:
         for line in log:
@@ -453,6 +508,8 @@ def diagnostics(log_path):
             if not m:
                 continue
             d = m.groupdict()
+            if mirror is not None and os.path.isabs(d["file"]) and os.path.normpath(d["file"]).startswith(mirror + os.sep):
+                d["file"] = os.path.realpath(d["file"])
             d["file"] = os.path.relpath(d["file"], WT) if os.path.isabs(d["file"]) else d["file"]
             d["line"], d["column"] = int(d["line"]), int(d["column"])
             key = (d["file"], d["line"], d["column"], d["message"])
@@ -517,6 +574,231 @@ def process(batch):
         os.remove(path)
 
 
+# ---- builds of stages, several at once ----
+
+class Share:
+    """What one build of a stage gets of the limits of harness/limited while others run beside it
+    (shares): CPUs of its own, which the command is pinned to before harness/limited starts it, so
+    that harness/limited gives it exactly those; a CPU quota of as many; a part of the memory limit
+    and of the limit of tasks; and the threads of its compilers, `swift build --jobs` among them."""
+
+    def __init__(self, cpus, memory, tasks, threads):
+        self.cpus, self.memory, self.tasks, self.threads = tuple(cpus), memory, tasks, threads
+
+    def narrowed(self, cpus):
+        """The share with at most `cpus` CPUs and threads (the runner asks for fewer after a build
+        that was ended)."""
+        if cpus is None or cpus >= len(self.cpus):
+            return self
+        return Share(self.cpus[:cpus], self.memory, self.tasks, min(self.threads, cpus))
+
+    def environment(self, env):
+        env = dict(os.environ if env is None else env)
+        env.update(NASHI_MEM_MAX="%d" % self.memory, NASHI_CPU_QUOTA="%d%%" % (100 * len(self.cpus)), NASHI_TASKS_MAX="%d" % self.tasks,
+                   NASHI_COMPILER_THREADS="%d" % self.threads)
+        return env
+
+    def pinned(self, command):
+        return [sys.executable, "-B", "-c", PIN, ",".join("%d" % cpu for cpu in self.cpus)] + command
+
+
+def limits():
+    """What harness/limited gives a command started in the worktree: {"cpus", "memory_max"}."""
+    command = [os.path.join(HARNESS, "limited"), "--limits"]
+    try:
+        done = subprocess.run(command, cwd=WT, stdin=subprocess.DEVNULL, capture_output=True, timeout=120)
+        given = json.loads(done.stdout.decode("utf-8", "replace"))
+    except (OSError, subprocess.TimeoutExpired, ValueError) as error:
+        raise TargetFailed("harness/limited --limits gave no limits: %s" % error)
+    if done.returncode != 0 or not isinstance(given, dict) or not all(type(given.get(key)) is int and given[key] > 0 for key in ("cpus", "memory_max")):
+        raise TargetFailed("harness/limited --limits ended with status %d and printed %r" % (done.returncode, done.stdout[:200]))
+    return given
+
+
+def shares(log_path):
+    """The shares of the builds of stages that run at once: at most AT_ONCE, and no more than the
+    threads the compilers of one build of the worktree may use (compiler_threads, which the CPUs,
+    the quota, the memory limit and the limit of tasks of harness/limited bound), each with as many
+    of those threads as the others and CPUs of its own, a part of the memory and of the tasks, so
+    that all of them at once never ask for more than one build of the worktree may."""
+    threads = compiler_threads(log_path)
+    given = limits()
+    cpus = sorted(os.sched_getaffinity(0))[:given["cpus"]]
+    tasks = os.environ.get("NASHI_TASKS_MAX", "4096")
+    if not re.match(r"[1-9][0-9]{0,8}\Z", tasks):
+        raise TargetFailed("NASHI_TASKS_MAX is %r, not a positive integer" % tasks[:40])
+    at_once = max(1, min(AT_ONCE, threads, len(cpus)))
+    each = max(1, min(threads, len(cpus)) // at_once)
+    made = [Share(cpus[index * each:(index + 1) * each], given["memory_max"] // at_once, max(1, int(tasks) // at_once), each) for index in range(at_once)]
+    with open(log_path, "a") as log:
+        log.write(SHARES_LINE % (at_once, each, given["memory_max"] // at_once) + "\n")
+    return made
+
+
+def slot_directory(slot):
+    return os.path.join(WT, STAGES, "%d" % slot)
+
+
+def mirror(slot):
+    """The package of a slot: Package.swift and every entry of the worktree that a build of the
+    package reads, linked, with conformance/ProbeKit/Linux/Stage a directory of the slot's own,
+    which the runner stages into. Of conformance/ only ProbeKit is there. Every link is made again
+    when it does not lead where it should, and goes when its entry has left the worktree; anything
+    else that is in the way fails the build. Returns the directory of the package."""
+    package = os.path.join(slot_directory(slot), SLOT_PACKAGE)
+    here, there = package, WT
+    for depth, step in enumerate(MIRROR_STAGE + (None,)):
+        try:
+            mode = os.lstat(here).st_mode
+        except FileNotFoundError:
+            os.makedirs(here)
+            mode = os.lstat(here).st_mode
+        if not stat.S_ISDIR(mode):
+            raise TargetFailed("%s is not a directory, where the build of a stage keeps one; remove it" % os.path.relpath(here, WT))
+        if step is None:
+            return package
+        wanted = {} if depth == 1 else {name: os.path.join(there, name) for name in os.listdir(there) if not name.startswith(".") and name != step}
+        for name in sorted(os.listdir(here)):
+            path = os.path.join(here, name)
+            if name == step or name.startswith("."):
+                continue
+            if os.path.islink(path):
+                if wanted.get(name) != os.readlink(path):
+                    os.unlink(path)
+                continue
+            raise TargetFailed("%s is in the way of the package of the stage: it is no link the build of a stage made; remove it" % os.path.relpath(path, WT))
+        for name, target in sorted(wanted.items()):
+            if not os.path.lexists(os.path.join(here, name)):
+                os.symlink(target, os.path.join(here, name))
+        here, there = os.path.join(here, step), os.path.join(there, step)
+
+
+def slot_build(slot, kind, share, log_path):
+    """The build of the stage of a slot (README of the runner, "At once"): for the package, ProbeHost
+    and what it depends on, in the package of the slot (mirror), with `swift build`; for the target,
+    step 4 into the slot's own directories, against the ProbeKit step 3 of the worktree's last build
+    left. Returns whether it was built, what step 4 says (None for the package), and the package."""
+    if kind == "toolchain":
+        package = mirror(slot)
+        status = run(["swift", "build", "--product", HOST_PRODUCT, "--jobs", "%d" % share.threads], log_path, share=share, cwd=package)
+        return status == 0, None, package
+    work = os.path.join(slot_directory(slot), SLOT_TARGET)
+    os.makedirs(work, exist_ok=True)
+    made = probe_stage(log_path, stage=os.path.join(work, STAGE_DIR), made=os.path.join(work, PROBES_OUT), share=share)
+    return made is not False, made, None
+
+
+def read_request(path):
+    """The request of a file of requests, or None for one that is malformed, which is moved aside."""
+    try:
+        with open(path) as f:
+            request = json.load(f)
+        if not isinstance(request, dict) or not isinstance(request.get("id"), str) or not re.match(r"^[A-Za-z0-9_-]+$", request["id"]):
+            raise ValueError("bad id")
+        if request.get("slot") is not None:
+            slot, cpus = request["slot"], request.get("cpus")
+            if type(slot) is not int or not 1 <= slot <= SLOTS or request.get("build") not in BUILDS or request.get("test") or request.get("filter") is not None \
+                    or not (cpus is None or type(cpus) is int and cpus > 0):
+                raise ValueError("bad build of a stage")
+        return request
+    except (OSError, ValueError, KeyError, TypeError):
+        # A malformed request must not stop the daemon or block the queue.
+        os.makedirs(os.path.join(STATE, "rejected"), exist_ok=True)
+        try:
+            os.rename(path, os.path.join(STATE, "rejected", os.path.basename(path)))
+        except OSError:
+            pass
+        return None
+
+
+def write_result(request_id, result):
+    tmp = os.path.join(RESULTS, request_id + ".tmp")
+    with open(tmp, "w") as f:
+        json.dump(result, f, indent=1)
+    os.rename(tmp, os.path.join(RESULTS, request_id + ".json"))
+
+
+def process_slot(path, request, share, log_path):
+    """Builds the stage a request names with its share and answers it as `process` answers a build."""
+    package, made, built = None, None, False
+    share = share.narrowed(request.get("cpus"))
+    open(log_path, "a").close()
+    try:
+        built, made, package = slot_build(request["slot"], request["build"], share, log_path)
+    except (TargetFailed, OSError) as error:
+        said = error if isinstance(error, TargetFailed) else "%s: %s" % (error.filename or "a file", error.strerror)
+        with open(log_path, "a") as log:
+            log.write(SLOT_LINE % (request["slot"], said) + "\n")
+    except BaseException as error:  # the daemon's own failure: the request is answered all the same
+        with open(log_path, "a") as log:
+            log.write(SLOT_LINE % (request["slot"], "the build daemon failed: %r" % error) + "\n")
+    result = {"id": request["id"], "slot": request["slot"], "build": request["build"], "build_ok": built, "target_ok": None, "probekit_ok": None,
+              "probes_ok": made, "tests_ok": None, "ok": built, "cpus": len(share.cpus), "diagnostics": diagnostics(log_path, package), "log": log_path,
+              "tail": "" if built else tail(log_path)}
+    write_result(request["id"], result)
+    os.remove(path)
+
+
+class Scheduler:
+    """Which requests are built when. They are taken in the order they came in. A build of the
+    worktree (a request without a slot) waits until no build of a stage runs, and then it and every
+    other build of the worktree that waits are made as one batch (`process`), as before; no build of
+    a stage that came in after it starts before it. A build of a stage starts as soon as its slot is
+    not building and fewer than the shares run, each with a share of its own."""
+
+    def __init__(self):
+        self.running = {}  # slot -> (thread, index of the share)
+        self.started = set()  # the request files of the builds running
+        self.made = None  # the shares while a build of a stage runs
+
+    def reap(self):
+        for slot, (thread, _, path) in list(self.running.items()):
+            if not thread.is_alive():
+                del self.running[slot]
+                self.started.discard(path)
+        if not self.running:
+            self.made = None
+
+    def step(self):
+        """One turn. Returns whether a request is waiting or a build of a stage running."""
+        self.reap()
+        waiting = [path for path in sorted(glob.glob(os.path.join(REQUESTS, "*.json"))) if path not in self.started]
+        for path in waiting:
+            request = read_request(path)
+            if request is None:
+                continue
+            if request.get("slot") is None:
+                if not self.running:
+                    time.sleep(0.3)  # let requests written at the same moment join the batch
+                    batch = [path for path in sorted(glob.glob(os.path.join(REQUESTS, "*.json")))
+                             if path not in self.started and (lambda r: r is not None and r.get("slot") is None)(read_request(path))]
+                    process(batch)
+                return True
+            if request["slot"] in self.running:
+                continue
+            log_path = os.path.join(LOGS, "%d.log" % time.time_ns())
+            if self.made is None:
+                try:
+                    self.made = shares(log_path)
+                except TargetFailed as error:
+                    with open(log_path, "a") as log:
+                        log.write(SLOT_LINE % (request["slot"], error) + "\n")
+                    write_result(request["id"], {"id": request["id"], "slot": request["slot"], "build": request["build"], "build_ok": False,
+                                                 "target_ok": None, "probekit_ok": None, "probes_ok": None, "tests_ok": None, "ok": False,
+                                                 "diagnostics": [], "log": log_path, "tail": tail(log_path)})
+                    os.remove(path)
+                    continue
+            used = {index for _, index, _ in self.running.values()}
+            free = [index for index in range(len(self.made)) if index not in used]
+            if not free:
+                break
+            thread = threading.Thread(target=process_slot, args=(path, request, self.made[free[0]], log_path))
+            self.running[request["slot"]] = (thread, free[0], path)
+            self.started.add(path)
+            thread.start()
+        return bool(waiting) or bool(self.running)
+
+
 def proven(log_path):
     """Whether the tests of this file that build pass with the compiler step 2 has just used. The
     daemon runs them after its first good step 2 and again for another compiler, never twice for
@@ -571,16 +853,19 @@ def main():
         f.write(str(os.getpid()))
     idle_since = time.monotonic()
     started_as = own_source()
+    scheduler = Scheduler()
     while True:
         if own_source() != started_as:
             # This file changed (a merge, an edit): the requests wait for the daemon that
-            # harness/build-request starts next, which builds as the file now says.
+            # harness/build-request starts next, which builds as the file now says. The
+            # builds of stages that run are waited for, and none is started.
+            while scheduler.running:
+                time.sleep(0.1)
+                scheduler.reap()
             return 0
-        batch = sorted(glob.glob(os.path.join(REQUESTS, "*.json")))
-        if batch:
-            time.sleep(0.3)  # let requests written at the same moment join the batch
-            process(sorted(glob.glob(os.path.join(REQUESTS, "*.json"))))
+        if scheduler.step():
             idle_since = time.monotonic()
+            time.sleep(0.05 if scheduler.running else 0.3)
         elif time.monotonic() - idle_since > IDLE_LIMIT:
             return 0
         else:
@@ -593,6 +878,7 @@ def self_test(builds):
     import resource
     import tempfile
     import unittest
+    import unittest.mock
 
     CLIENT = """import Combine
 #if canImport(UIKit)
@@ -696,7 +982,7 @@ final class Thing {}
 
         def restore(self):
             for name in ("STATE", "REQUESTS", "RESULTS", "LOGS", "IDLE_LIMIT", "target_modules", "probekit_target", "probe_stage", "own_source", "process", "run", "proven", "read_flags",
-                         "compiler_threads"):
+                         "compiler_threads", "WT", "limits", "shares", "slot_build"):
                 globals()[name] = self.saved[name]
             PROVEN.clear()
             os.environ.clear()
@@ -1349,6 +1635,210 @@ final class Thing {}
                     self.assertTrue(os.path.isdir(self.stage))
                     os.remove(self.made)
                     os.remove(self.log)
+
+    class Stages(Scratch):
+        """The builds of stages (Scheduler, Share, mirror, slot_build), with stand-ins for the builds themselves."""
+
+        def setUp(self):
+            super().setUp()
+            state = os.path.join(self.dir, "state")
+            globals().update(STATE=state, REQUESTS=os.path.join(state, "requests"), RESULTS=os.path.join(state, "results"),
+                             LOGS=os.path.join(state, "logs"))
+            for directory in (REQUESTS, RESULTS, LOGS):
+                os.makedirs(directory)
+            self.number = 0
+
+        def request(self, slot=None, build="toolchain", **more):
+            self.number += 1
+            request = dict({"id": "r%02d" % self.number, "test": False, "filter": None}, **more)
+            if slot is not None:
+                request.update(slot=slot, build=build, cpus=None)
+            path = os.path.join(REQUESTS, request["id"] + ".json")
+            with open(path, "w") as f:
+                json.dump(request, f)
+            return path
+
+        def result(self, identifier):
+            with open(os.path.join(RESULTS, identifier + ".json")) as f:
+                return json.load(f)
+
+        def test_a_request_of_a_stage_is_read_and_a_malformed_one_is_moved_aside(self):
+            self.assertEqual(read_request(self.request(3, "target"))["slot"], 3)
+            self.assertNotIn("slot", read_request(self.request()))
+            for wrong in ({"slot": 0}, {"slot": SLOTS + 1}, {"slot": True}, {"slot": "1"}, {"slot": 1, "build": "other"}, {"slot": 1, "build": "target", "test": True},
+                          {"slot": 1, "build": "target", "filter": "X"}, {"slot": 1, "build": "target", "cpus": 0}, {"slot": 1, "build": "target", "cpus": 1.5}):
+                with self.subTest(wrong=wrong):
+                    path = self.request(**{"slot": None})
+                    with open(path, "w") as f:
+                        json.dump(dict({"id": "bad", "test": False, "filter": None, "build": "toolchain"}, **wrong), f)
+                    self.assertIsNone(read_request(path))
+                    self.assertFalse(os.path.exists(path))
+                    self.assertTrue(os.path.exists(os.path.join(STATE, "rejected", os.path.basename(path))))
+
+        def test_the_shares_never_ask_together_for_more_than_one_build_of_the_worktree_may(self):
+            mine = sorted(os.sched_getaffinity(0))
+            for threads, cpus, memory in ((31, 32, 32 * 1024 ** 3), (8, 8, 8 * 1024 ** 3), (3, 4, 2 * 1024 ** 3), (1, 1, 1024 ** 3), (31, 2, 1024 ** 3)):
+                with self.subTest(threads=threads, cpus=cpus):
+                    globals().update(compiler_threads=lambda log_path, *rest, threads=threads, **more: threads,
+                                     limits=lambda cpus=cpus, memory=memory: {"cpus": cpus, "memory_max": memory})
+                    with unittest.mock.patch("os.sched_getaffinity", return_value=set(range(64))):
+                        made = shares(self.log)
+                    self.assertEqual(len(made), max(1, min(AT_ONCE, threads, cpus)))
+                    self.assertLessEqual(sum(share.threads for share in made), min(threads, cpus))
+                    self.assertLessEqual(sum(share.memory for share in made), memory)
+                    every = [cpu for share in made for cpu in share.cpus]
+                    self.assertEqual(len(every), len(set(every)))
+                    self.assertTrue(set(every) <= set(range(cpus)))
+                    self.assertTrue(all(len(share.cpus) == share.threads >= 1 for share in made))
+            self.assertIn("harness/build-daemon: the builds of stages run at most", self.said())
+            self.assertTrue(mine)
+
+        def test_a_command_of_a_share_runs_on_its_cpus_with_its_limits(self):
+            cpus = sorted(os.sched_getaffinity(0))[:1]
+            share = Share(cpus, 3 * 1024 ** 3, 100, 1)
+            done = subprocess.run(share.pinned([sys.executable, "-c", "import os; print(sorted(os.sched_getaffinity(0)), os.environ['NASHI_MEM_MAX'], "
+                                                "os.environ['NASHI_CPU_QUOTA'], os.environ['NASHI_TASKS_MAX'], os.environ['NASHI_COMPILER_THREADS'])"]),
+                                  env=share.environment(None), capture_output=True, text=True, timeout=60)
+            self.assertEqual((done.returncode, done.stdout), (0, "%s %d 100%% 100 1\n" % (cpus, 3 * 1024 ** 3)), done.stderr)
+            self.assertIs(share.narrowed(None), share)
+            self.assertEqual((Share([0, 1, 2, 3], 9, 9, 4).narrowed(2).cpus, Share([0, 1, 2, 3], 9, 9, 4).narrowed(2).threads), ((0, 1), 2))
+
+        def worktree(self):
+            root = os.path.join(self.dir, "worktree")
+            for path in ("Package.swift", "Sources/A/a.swift", "conformance/probes/M/A/p.swift", "conformance/holdout/M/A/h.swift",
+                         "conformance/ProbeKit/Sources/k.swift", "conformance/ProbeKit/Linux/Host/main.swift", "conformance/ProbeKit/Linux/Stage/Stage.swift", ".hidden"):
+                os.makedirs(os.path.dirname(os.path.join(root, path)), exist_ok=True)
+                open(os.path.join(root, path), "w").close()
+            globals()["WT"] = root
+            return root
+
+        def test_the_package_of_a_slot_links_the_worktree_and_keeps_a_stage_of_its_own(self):
+            root = self.worktree()
+            package = mirror(2)
+            self.assertEqual(package, os.path.join(root, STAGES, "2", SLOT_PACKAGE))
+            self.assertEqual(sorted(os.listdir(package)), ["Package.swift", "Sources", "conformance"])
+            self.assertEqual(os.readlink(os.path.join(package, "Sources")), os.path.join(root, "Sources"))
+            self.assertEqual(os.listdir(os.path.join(package, "conformance")), ["ProbeKit"])
+            linux = os.path.join(package, "conformance", "ProbeKit", "Linux")
+            self.assertFalse(os.path.islink(os.path.join(package, "conformance", "ProbeKit")))
+            self.assertEqual(sorted(os.listdir(linux)), ["Host", "Stage"])
+            self.assertTrue(os.path.isdir(os.path.join(linux, "Stage")) and not os.path.islink(os.path.join(linux, "Stage")))
+            self.assertEqual(os.listdir(os.path.join(linux, "Stage")), [])
+            # A link that leads elsewhere is made again, one whose entry has gone goes, a new entry is linked.
+            os.unlink(os.path.join(package, "Sources"))
+            os.symlink("/elsewhere", os.path.join(package, "Sources"))
+            os.symlink("/gone", os.path.join(package, "Gone"))
+            open(os.path.join(root, "Tests"), "w").close()
+            mirror(2)
+            self.assertEqual(sorted(os.listdir(package)), ["Package.swift", "Sources", "Tests", "conformance"])
+            self.assertEqual(os.readlink(os.path.join(package, "Sources")), os.path.join(root, "Sources"))
+            # What the build made of its own in the package is kept; anything else in the way fails the build.
+            os.makedirs(os.path.join(package, ".build", "debug"))
+            mirror(2)
+            open(os.path.join(package, "conformance", "probes"), "w").close()
+            with self.assertRaisesRegex(TargetFailed, "conformance/probes is in the way"):
+                mirror(2)
+
+        def test_a_build_of_a_stage_of_the_package_builds_the_host_in_the_package_of_the_slot_with_its_share(self):
+            root = self.worktree()
+            calls = []
+            globals()["run"] = lambda args, log_path, env=None, share=None, cwd=None: calls.append((args, share, cwd)) or 0
+            share = Share([0, 1, 2], 1024, 10, 3)
+            self.assertEqual(slot_build(4, "toolchain", share, self.log), (True, None, os.path.join(root, STAGES, "4", SLOT_PACKAGE)))
+            self.assertEqual(calls, [(["swift", "build", "--product", "ProbeHost", "--jobs", "3"], share, os.path.join(root, STAGES, "4", SLOT_PACKAGE))])
+            globals()["run"] = lambda args, log_path, env=None, share=None, cwd=None: 1
+            self.assertEqual(slot_build(4, "toolchain", share, self.log)[0], False)
+
+        def test_a_build_of_a_stage_for_the_target_is_the_fourth_step_in_the_slot_with_its_share(self):
+            root = self.worktree()
+            seen = []
+            share = Share([5], 1024, 10, 1)
+            for outcome in (True, False, None):
+                globals()["probe_stage"] = lambda log_path, root=None, out=None, stage=None, made=None, share=None, outcome=outcome: seen.append((stage, made, share)) or outcome
+                self.assertEqual(slot_build(3, "target", share, self.log)[:2], (outcome is not False, outcome))
+            work = os.path.join(root, STAGES, "3", SLOT_TARGET)
+            self.assertEqual(seen[0], (os.path.join(work, STAGE_DIR), os.path.join(work, PROBES_OUT), share))
+
+        def test_diagnostics_of_a_build_of_a_stage_name_the_linked_files_by_their_worktree_paths(self):
+            root = self.worktree()
+            package = mirror(1)
+            with open(self.log, "w") as log:
+                log.write("%s:3:4: error: in the stage\n" % os.path.join(package, "conformance", "ProbeKit", "Linux", "Stage", "probes", "p.swift"))
+                log.write("%s:5:6: error: in the package\n" % os.path.join(package, "Sources", "A", "a.swift"))
+            self.assertEqual([item["file"] for item in diagnostics(self.log, package)],
+                             [os.path.join(STAGES, "1", SLOT_PACKAGE, "conformance", "ProbeKit", "Linux", "Stage", "probes", "p.swift"),
+                              os.path.join("Sources", "A", "a.swift")])
+
+        def test_builds_of_stages_run_at_once_in_their_shares_and_a_build_of_the_worktree_waits_for_them_and_goes_before_later_ones(self):
+            lock, events, running = threading.Lock(), [], set()
+
+            def build(slot, kind, share, log_path):
+                with lock:
+                    events.append(("begin", slot, share.cpus, len(running), slot in running))
+                    running.add(slot)
+                time.sleep(0.3)
+                with lock:
+                    running.discard(slot)
+                    events.append(("end", slot))
+                return True, None, None
+
+            def batch(paths):
+                with lock:
+                    events.append(("worktree", sorted(os.path.basename(path) for path in paths), len(running)))
+                for path in paths:
+                    os.remove(path)
+            globals().update(slot_build=build, process=batch, shares=lambda log_path: [Share([0], 1, 1, 1), Share([1], 1, 1, 1)])
+            for slot in (1, 2, 1, 3):
+                self.request(slot)
+            self.request()
+            self.request(4, "target")
+            scheduler = Scheduler()
+            deadline = time.monotonic() + 30
+            while scheduler.step() and time.monotonic() < deadline:
+                time.sleep(0.02)
+            begun = [event for event in events if event[0] == "begin"]
+            # The first two start at once; the second request of slot 1 waits for the first to end and
+            # lets the request of slot 3 after it start first when the share of slot 2 is free first.
+            self.assertEqual([event[1] for event in begun[:2]], [1, 2])
+            self.assertEqual(sorted(event[1] for event in begun), [1, 1, 2, 3, 4])
+            again = [index for index, event in enumerate(events) if event[:2] == ("begin", 1)][1]
+            self.assertGreater(again, events.index(("end", 1)))
+            self.assertEqual(max(event[3] for event in begun), 1)
+            self.assertFalse(any(event[4] for event in begun))
+            self.assertEqual(len({event[2] for event in begun[:2]}), 2)
+            worktree = [index for index, event in enumerate(events) if event[0] == "worktree"]
+            self.assertEqual(len(worktree), 1)
+            self.assertEqual(events[worktree[0]][1:], (["r05.json"], 0))
+            self.assertGreater(worktree[0], max(index for index, event in enumerate(events) if event[:2] == ("begin", 3)))
+            self.assertLess(worktree[0], min(index for index, event in enumerate(events) if event[:2] == ("begin", 4)))
+            for identifier in ("r01", "r02", "r03", "r04", "r06"):
+                self.assertTrue(self.result(identifier)["build_ok"])
+            self.assertEqual(os.listdir(REQUESTS), [])
+
+        def test_a_build_of_a_stage_that_the_daemon_fails_in_is_answered_as_a_failed_build(self):
+            def build(slot, kind, share, log_path):
+                raise RuntimeError("a slip of the daemon")
+            globals().update(slot_build=build, shares=lambda log_path: [Share([0], 1, 1, 1)])
+            path = self.request(2, "target")
+            scheduler = Scheduler()
+            while scheduler.step():
+                time.sleep(0.02)
+            result = self.result("r01")
+            self.assertEqual((result["build_ok"], result["ok"], result["slot"], result["build"], result["cpus"]), (False, False, 2, "target", 1))
+            self.assertIn("harness/build-daemon: error: the stage of slot 2 was not built: the build daemon failed: RuntimeError('a slip of the daemon')", result["tail"])
+            self.assertFalse(os.path.exists(path))
+
+        def test_limits_that_cannot_be_shared_fail_the_build_of_the_stage_and_say_why(self):
+            def none(log_path):
+                raise TargetFailed("harness/limited --limits gave no limits: nothing")
+            globals().update(shares=none)
+            self.request(1)
+            scheduler = Scheduler()
+            while scheduler.step():
+                time.sleep(0.02)
+            result = self.result("r01")
+            self.assertEqual((result["build_ok"], result["slot"]), (False, 1))
+            self.assertIn("the stage of slot 1 was not built: harness/limited --limits gave no limits", result["tail"])
 
     class Restart(Scratch):
         def setUp(self):
@@ -2327,7 +2817,7 @@ final class Thing {}
             self.assertEqual((done.returncode, done.stdout), (2, ""))
             self.assertIn("--out", done.stderr)
 
-    cases = (TargetModules,) if builds else (TargetStep, Process, ProbeKitStep, ProbeStageStep, Restart, Refused, KitForTheTarget,
+    cases = (TargetModules,) if builds else (TargetStep, Process, ProbeKitStep, ProbeStageStep, Stages, Restart, Refused, KitForTheTarget,
                                              Threads, ModuleThreads, TestRunners, FrameworksTool)
     suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(case) for case in cases)
     result = unittest.TextTestRunner(verbosity=1).run(suite)
