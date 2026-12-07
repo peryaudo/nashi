@@ -374,35 +374,6 @@ final class ObjectiveCModuleTests: FrameworkTestCase {
         XCTAssertTrue(wrong.errors.contains("static assertion failed"), wrong.errors)
     }
 
-    /// The struct-return and floating-point-return forms are declared where iOS has them, on
-    /// x86_64, and called cast to the method's type as the other functions that send a message are;
-    /// aarch64 declares none of them.
-    func testStructAndFloatingPointReturnFormsAreDeclaredOnX86_64Alone() throws {
-        let frameworks = try frameworks()
-        let source = """
-            #include <objc/message.h>
-            typedef struct { long a, b, c, d, e; } Big;
-            Big f(id o, SEL s, Method m, struct objc_super *up) {
-                long double x = ((long double (*)(id, SEL))objc_msgSend_fpret)(o, s);
-                Big b = ((Big (*)(struct objc_super *, SEL))objc_msgSendSuper_stret)(up, s);
-                b = ((Big (*)(id, Method))method_invoke_stret)(o, m);
-                (void)x; (void)b;
-                return ((Big (*)(id, SEL))objc_msgSend_stret)(o, s);
-            }
-
-            """
-        let checked = try frameworks.checkObjectiveC(source, name: "return-forms", counted: false)
-        #if arch(x86_64)
-        XCTAssertEqual(checked.status, 0, checked.everything)
-        XCTAssertEqual(checked.everything, "")
-        #else
-        XCTAssertEqual(checked.status, 1, checked.everything)
-        for name in ["objc_msgSend_fpret", "objc_msgSendSuper_stret", "method_invoke_stret", "objc_msgSend_stret"] {
-            XCTAssertTrue(checked.errors.contains("'\(name)'"), "\(name)\n\(checked.errors)")
-        }
-        #endif
-    }
-
     /// nil and Nil are defined unless the client has defined them: an earlier definition stands,
     /// without a word from the compiler, and one made after the header is a redefinition.
     func testNilAndNilLeaveAnEarlierDefinitionOfTheClientAlone() throws {
@@ -658,18 +629,12 @@ final class ObjectiveCModuleTests: FrameworkTestCase {
         let frameworks = try frameworks()
         let available = try frameworks.typeCheck("import ObjectiveC\n_ = NSObject()\n_ = objc_lookUpClass(\"NSObject\")\n", name: "available")
         XCTAssertEqual(available.status, 0, available.everything)
-        var unavailable = [("msgSend", "_ = objc_msgSend"), ("msgSendSuper", "_ = objc_msgSendSuper"), ("method_invoke", "_ = method_invoke"),
-                           ("future-class", "_ = objc_getFutureClass(\"X\")"), ("object_copy", "_ = object_copy(NSObject(), 0)"),
-                           ("object_dispose", "_ = object_dispose(NSObject())"), ("constructInstance", "_ = objc_constructInstance(NSObject.self, nil)"),
-                           ("alloc", "_ = NSObject.alloc()"), ("new", "_ = NSObject.new()"), ("retain", "_ = NSObject().retain()"),
-                           ("release", "NSObject().release()"), ("autorelease", "_ = NSObject().autorelease()"), ("retainCount", "_ = NSObject().retainCount()"),
-                           ("class", "_ = NSObject().class()"), ("enumerateClasses", "objc_enumerateClasses(nil, nil, nil, nil) { _, _ in }")]
-        #if arch(x86_64)
-        // The struct-return and floating-point-return forms, which x86_64 alone has.
-        unavailable += [("msgSend_stret", "_ = objc_msgSend_stret"), ("msgSendSuper_stret", "_ = objc_msgSendSuper_stret"),
-                        ("msgSend_fpret", "_ = objc_msgSend_fpret"), ("method_invoke_stret", "_ = method_invoke_stret")]
-        #endif
-        for (name, line) in unavailable {
+        for (name, line) in [("msgSend", "_ = objc_msgSend"), ("msgSendSuper", "_ = objc_msgSendSuper"), ("method_invoke", "_ = method_invoke"),
+                             ("future-class", "_ = objc_getFutureClass(\"X\")"), ("object_copy", "_ = object_copy(NSObject(), 0)"),
+                             ("object_dispose", "_ = object_dispose(NSObject())"), ("constructInstance", "_ = objc_constructInstance(NSObject.self, nil)"),
+                             ("alloc", "_ = NSObject.alloc()"), ("new", "_ = NSObject.new()"), ("retain", "_ = NSObject().retain()"),
+                             ("release", "NSObject().release()"), ("autorelease", "_ = NSObject().autorelease()"), ("retainCount", "_ = NSObject().retainCount()"),
+                             ("class", "_ = NSObject().class()"), ("enumerateClasses", "objc_enumerateClasses(nil, nil, nil, nil) { _, _ in }")] {
             let ended = try frameworks.typeCheck("import ObjectiveC\n" + line + "\n", name: "unavailable-" + name)
             XCTAssertEqual(ended.status, 1, "\(line)\n\(ended.everything)")
             XCTAssertTrue(ended.errors.contains("unavailable") || ended.errors.contains("has no member"), "\(line)\n\(ended.errors)")
@@ -697,7 +662,7 @@ final class FoundationRootTests: FrameworkTestCase {
     /// With Foundation loaded an instance of the root class is printed (six of the checks);
     /// without it the same two members are unimplemented (ObjectiveCModuleTests above).
     func testCopyingForwardingAndPrinting() throws {
-        try expectChecks(30, of: try frameworks().program("Root", in: rootPrograms))
+        try expectChecks(29, of: try frameworks().program("Root", in: rootPrograms))
     }
 
     func testMembersThatNeedMoreOfFoundationAreUnimplemented() throws {

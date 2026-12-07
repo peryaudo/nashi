@@ -56,7 +56,7 @@ file it should hold is built again. Runs that share a cache wait for one another
 marker an earlier run left in it; any other is refused untouched, before anything is built.
 
 Objective-C sources are compiled without automatic reference counting; assembly is written per
-architecture, in files named <what>-<architecture>.S (*-arm64.S on aarch64, *-x86_64.S on x86_64).
+architecture, in files named <what>-<architecture>.S (*-arm64.S on aarch64).
     toolchain/usr            a link to the directory of the toolchain, the layout
                              toolchain/acceptance/run takes with --toolchain
     flags.json               {"version": 1, "triple", "swiftc", "clang", "swiftc_flags",
@@ -96,8 +96,7 @@ FAILED, USAGE, NO_TOOLCHAIN = 1, 2, 3
 MADE = ("include", "lib", "obj", "toolchain", "flags.json")
 MARKER = ".nashi-frameworks"
 CACHE_MARKER, CACHE_LOCK = ".nashi-value-types", ".lock"
-# The name the assembly of each architecture of the target carries (<what>-<name>.S).
-ASSEMBLY_NAMES = {"aarch64": "arm64", "x86_64": "x86_64"}
+ASSEMBLY_NAMES = {"aarch64": "arm64"}
 # What an entry of the cache holds besides the files of the two C modules.
 VALUE_TYPE_MODULES = ("_FoundationCollections", "FoundationEssentials", "FoundationInternationalization")
 VALUE_TYPE_LIBRARIES = VALUE_TYPE_MODULES + ("_FoundationICU",)
@@ -314,10 +313,8 @@ def value_type_steps(third_party, work, swiftc, clang, triple):
                       "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % name, "-Xlinker", "--no-undefined", target, *linked,
                       "-o", os.path.join(lib, "lib%s.so" % name)])
 
-    # The module imports no C library, and on x86_64 rounding a Double (ceil) is a call into the
-    # C library's math, which aarch64 does with an instruction: the library names libm itself.
     module("_FoundationCollections", [os.path.join(collections, name) for name in tree_files(collections, ".swift")],
-           ["-DCOLLECTIONS_SINGLE_MODULE", "-Xfrontend", "-allowable-client", "-Xfrontend", "FoundationEssentials"], ["-lm"])
+           ["-DCOLLECTIONS_SINGLE_MODULE", "-Xfrontend", "-allowable-client", "-Xfrontend", "FoundationEssentials"], [])
     previews = []
     for version, introduced in FOUNDATION_AVAILABILITY:
         previews += ["-Xfrontend", "-enable-experimental-feature", "-Xfrontend", "AvailabilityMacro=FoundationPreview %s:%s" % (version, introduced)]
@@ -469,9 +466,7 @@ def build(out, swiftc, timeout, third_party, cache, official):
     def compiled(directory, prefix):
         """The objects of the Objective-C sources of `directory` and of its assembly for the machine."""
         made = []
-        if machine not in ASSEMBLY_NAMES:
-            raise Failed("the Nashi target has no architecture %s (it has %s)" % (machine, ", ".join(sorted(ASSEMBLY_NAMES))))
-        assembly = [source for source in regular_files(directory, ".S") if source.endswith("-%s.S" % ASSEMBLY_NAMES[machine])]
+        assembly = [source for source in regular_files(directory, ".S") if source.endswith("-%s.S" % ASSEMBLY_NAMES.get(machine, machine))]
         for source in regular_files(directory, ".m") + assembly:
             target = os.path.join(objects, "%s-%s.o" % (prefix, os.path.basename(source)))
             run([clang, "-target", triple, "-fPIC", "-O2", "-fno-objc-arc", "-fblocks", "-fvisibility=hidden", "-Wall", "-Werror",
