@@ -539,6 +539,10 @@
   "fails": 2,
   "moved": 0
  },
+ "M4/probe-run-in-parallel": {
+  "fails": 0,
+  "moved": 0
+ },
  "M4/probe-stage-on-target": {
   "fails": 0,
   "moved": 0
@@ -560,6 +564,10 @@
   "moved": 0
  },
  "M4/status-records-build": {
+  "fails": 0,
+  "moved": 0
+ },
+ "M4/target-build-uses-cores": {
   "fails": 0,
   "moved": 0
  },
