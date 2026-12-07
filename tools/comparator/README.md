@@ -491,14 +491,23 @@ the fuzzers' tests and self-checks 80, the probes of the official toolchain's bu
 parts; 188 builds of the daemon, 2,865 seconds, of which the 38 that succeeded 2,283 and 150 that
 failed and left out 729 probes 582; staging, self-checks and hosts 404), those of the target's
 build 330 (4 parts), the judging and the verification 190, the regression cases 55: about 6,570
-in all. These tests at once took 116 seconds in place of 680, the same 811 tests passing.
+in all. These tests at once took 116 seconds in place of 680, the same 811 tests passing. Run
+again alone in shard-1 on 2026-12-07 with the load near 0, `tools/conform --selftest` took 113
+seconds with a peak of 1,536 MiB summed over its processes at once, and 677 seconds with a peak
+of 819 MiB with `NASHI_CONFORM_SERIAL=1` (the resident memory of the process tree, sampled every
+0.2 seconds).
 
-The other steps that hold a tenth of that time stay serial here. A build of the probes is a build
+The other steps that hold a tenth of that time stay serial, and are not done by this change:
+the probes of the official toolchain's build (about half of it) and the Python suites of the
+Makefile (about 15%). No probe is built or run at once yet, so the verdicts, both lists and
+`STATUS.json` are those of the serial run. A build of the probes is a build
 of the worktree's build daemon, which makes one build at a time of the package, whose stage is
 its one target `ProbeStage`, and then the target's steps (most of the 60 seconds of a part's
 build); parts built at once need builds of the daemon in stage and scratch directories of their
-own (`harness/build-daemon`, `Package.swift`). The Python suites of the Makefile at once change
-the order of the steps that `harness/tests/test_check_scope.py` holds the Makefile to. The hosts
+own (`harness/build-daemon`, `harness/build-request`, `Package.swift`), after which the runner can
+take them at once. The Python suites of the Makefile at once change the order of the steps, and
+the stop at the first failing one, that `harness/tests/test_check_scope.py` holds the Makefile
+to, so that test changes first. The hosts
 of a part take seconds of its minute, so a part's probes are not split over hosts.
 
 ## Not here yet

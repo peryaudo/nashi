@@ -921,8 +921,10 @@ class Command(Case):
         import unittest.mock
         command = self.load()
         calls = []
-        with unittest.mock.patch.object(command.subprocess, "run", lambda argv, **options: calls.append(argv[argv.index("-s") + 1])
-                                        or unittest.mock.Mock(returncode=0 if len(calls) < 3 else 7)):
+        # The serial run; tools/comparator/test_conform.py (SelftestAtOnce) holds the runs made at once to the same order.
+        with unittest.mock.patch.dict(os.environ, {command.SERIAL: "1"}), \
+                unittest.mock.patch.object(command.subprocess, "run", lambda argv, **options: calls.append(argv[argv.index("-s") + 1])
+                                           or unittest.mock.Mock(returncode=0 if len(calls) < 3 else 7)):
             self.assertEqual(command.selftest(), 7)
         self.assertEqual(calls[2], HERE)
 
