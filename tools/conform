@@ -757,6 +757,9 @@ class AreaRunner(runner.Runner):
         # The runner of the other build, whose stage must be empty while this one builds: every
         # build of the daemon compiles what lies in both.
         self.other = None
+        # Whether the other build's runner empties both stages before this one's run begins:
+        # only in run_areas_at_once, where it holds the lock of the toolchain's runner first.
+        self.other_empties = False
         # Where the results of both builds go: the one directory that is judged, and its public part.
         self.results_parts = (self.sealed_parts + ("results",), self.work_parts + ("results",))
         if on_target:
@@ -802,9 +805,8 @@ class AreaRunner(runner.Runner):
         return super().write_stage(probes)
 
     def settle(self, prefix, kinds, timeout, modules=None):
-        if self.other is not None and not (self.at_once and self.on_target):
+        if self.other is not None and not self.other_empties:
             # What a run that was ended left staged for the other build is no part of this one's.
-            # At once the toolchain's runner empties both before the target's begins.
             self.other.unstage()
             if self.at_once:
                 self.unstage()
@@ -856,6 +858,7 @@ def run_areas(runners, listed, prefix, options):
     both stages, so no two runs of a worktree may stage at once."""
     toolchain, on_target = runners
     toolchain.other, on_target.other = on_target, toolchain
+    toolchain.other_empties = on_target.other_empties = False
     wanted = builds_under(listed, prefix)
     if wanted[0] and wanted[1] and getattr(toolchain, "at_once", False) and getattr(on_target, "at_once", False):
         return run_areas_at_once(toolchain, on_target, prefix, options)
@@ -887,6 +890,8 @@ def run_areas_at_once(toolchain, on_target, prefix, options):
     stopped; the stop of the toolchain's comes first, as when they run one after the other."""
     pool = runner.Pool(toolchain.root)
     toolchain.pool = on_target.pool = pool
+    # The toolchain's runner empties both stages before it sets `ready`, and the target's waits for it.
+    on_target.other_empties = True
     outcome, finished = {}, threading.Event()
 
     def target():
