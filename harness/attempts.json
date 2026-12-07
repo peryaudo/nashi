@@ -111,6 +111,10 @@
   "fails": 0,
   "moved": 0
  },
+ "Combine/fuzz-8": {
+  "fails": 0,
+  "moved": 0
+ },
  "Combine/fuzz-exclusions": {
   "fails": 0,
   "moved": 0
