@@ -80,7 +80,9 @@ printed. Each step runs in a process group of its own. SIGINT, SIGTERM, SIGHUP, 
 passed on to the group of every step, which is killed STEP_GRACE seconds later if it has not
 ended, and the run then ends by the same signal, after the output of the steps it had finished
 in order and one line on standard error naming those it ended. Its own exit statuses: 2 a wrong
-command line, 3 no number of CPUs could be had from harness/limited (nothing is run).
+command line, 3 no number of CPUs could be had from harness/limited (nothing is run), 4 the run
+itself failed (a step could not be started, its output could not be kept or written): every step
+started is ended as an interrupt ends them, and one line on standard error names the error.
 """
 import argparse
 import json
@@ -101,6 +103,7 @@ GROUPS = ("harness", "toolchain", "apps", "swift")
 EVERY_MODULE = "*"
 MODULE = r"[A-Za-z][A-Za-z0-9_]*"
 CANNOT = 3
+RUN_FAILED = 4
 PACKAGE_TIMEOUT = 300
 STAGE = "conformance/ProbeKit/Linux/Stage"
 PROBES = "conformance/probes"
@@ -560,7 +563,13 @@ def at_once(lines):
 
 def main(argv):
     if argv[:1] == [AT_ONCE]:
-        return at_once(argv[1:])
+        try:
+            return at_once(argv[1:])
+        except Exception as error:  # the steps are ended by at_once; this is no scope and no step's status
+            if isinstance(error, BrokenPipeError):
+                os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+            print("check-scope: the steps could not be run at once: internal error (%s: %s)" % (type(error).__name__, error), file=sys.stderr)
+            return RUN_FAILED
     parser = argparse.ArgumentParser(prog="check-scope", allow_abbrev=False, description="What make check has to run for a change.")
     parser.add_argument("--root", default=os.path.dirname(HERE))
     parser.add_argument("--base", default="main")
