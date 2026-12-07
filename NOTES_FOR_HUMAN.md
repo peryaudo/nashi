@@ -133,3 +133,10 @@ Information, no question waits on you. Recorded as PROMPT_AMENDMENTS item 43 and
 - **What happened.** `tools/usage-log` counts every main session of the repository as the supervisor, so your supervising session (Fable 5.2), which carried out item 42, made the record of cycle 64 fail `tools/usage-log --verify`, and cycle 65's full `make check` stopped in `make lint` after 3 minutes.
 - **Nothing was reverted or discarded**, as you instructed: the port stays on main. The record is closed with `tools/usage-log --cycle 64 --discarded ADR-0062`; the mark covers only that one line's disagreement, and judges and waives nothing of the port.
 - **Until `M4/usage-log-cycle-session` merges** (queued under `## M4`, critical, after the two tasks of item 42 (c)), every cycle in which your session speaks is marked the same way, after a verify that shows nothing else.
+
+## 2026-12-07 (cycle 65): the two make check speed tasks merged; half of the parallelism is still open
+
+Information, no question waits on you.
+- **Merged, both judged by the queue's full `make check`.** `M4/probe-run-in-parallel` (main `87d33138`) and `M4/target-build-uses-cores` (main `c737e4c9`). The comparator's own tests now run at once (680 s to about 116 s). The target build gives the compiler the cores the limits allow, runs the independent steps of `build-frameworks` at once, and runs the package's suites in parallel.
+- **Not done: the largest serial steps.** By the unit's measurement on main `3b036322` (about 6,570 s in all), the probes of the official toolchain's build take 3,269 s. The build daemon makes one build at a time, so the 38 parts are still built in turn. The Makefile's Python suites take 1,006 s, still one after another. Both needed files outside the unit's paths (`harness/build-daemon`, `harness/tests/test_check_scope.py`). The reviewer's must-fix finding on this was handed back as out of scope.
+- **No line was queued for it.** Item 44 forbids a new harness task before M3 closes. If you want this ahead of M3's closure, or queued among the harness tasks, say so.
