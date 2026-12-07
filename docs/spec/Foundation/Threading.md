@@ -2023,10 +2023,10 @@ take the nearest other state, under its own name, and those rewritten probes bou
 
 ## Probes
 
-514 probes: 419 public and 95 holdout (18.5%), under `conformance/probes/Foundation/Threading/`
-and `conformance/holdout/Foundation/Threading/`. The bullets up to the last but four describe the
+519 probes: 423 public and 96 holdout (18.5%), under `conformance/probes/Foundation/Threading/`
+and `conformance/holdout/Foundation/Threading/`. The bullets up to the last but five describe the
 429 probes of the baseline unit (cycle 55); the next three bullets describe the 63 of cycle 61,
-and the last the 22 of cycle 63.
+the next the 22 of cycle 63, and the last the 5 written after it for R26.
 
 - Compile probes (PROMPT.md §7.5 item 2): one per entry of the area, 174 in all, each named in
   `api-docs` under `compileProbe`. A method or initializer is bound to a constant of its
@@ -2156,8 +2156,20 @@ and the last the 22 of cycle 63.
     `s2_instance_priority_step5` and `s2_instance_priority_half_4_5`. Their names are kept out of
     this memo (R56).
   - The quarantined `a4_priority_mapping_gap` and `a5_priority_instance_gap` are left as they
-    are. Over the area the holdout is 95 of 514: 36 compile probes of 211 and 59 behavior
-    probes of 303.
+    are.
+- After cycle 63, for R26 (at least three probes per symbol): `init(target:selector:object:)`,
+  `isAsynchronous`, `isConcurrent` and the `name` of an operation had fewer than three public
+  behavior probes. Four public probes of items already listed, with the documented behavior of
+  D14, D30 and O21 and nothing the items leave open: `t17_target_selector_state` (the states
+  of the thread and `isMainThread` inside the target's method and after it, with `object:
+  nil`), `o1_flags_after_run` (the two flags of an `Operation()` after `start()`, and of a
+  cancelled one before and after `start()`), `q2_operation_flags_inside` (the two flags,
+  `isExecuting` and `isFinished` inside `main()` of a subclass a queue of the probe's own runs,
+  and the flags after), and `o21_name_in_queue` (the name listed by a suspended queue, read
+  inside `main()` and after the run). One holdout probe of O1 observes what
+  `o1_flags_after_run` records, with a `BlockOperation` of one block in place of
+  `Operation()`, and records only its keys (R60). Over the area the holdout is 96 of 519: 36
+  compile probes of 211 and 60 behavior probes of 308.
 
 ## For the implementer
 
