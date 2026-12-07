@@ -74,6 +74,26 @@ FRBox FRSendBox(id receiver) {
     return [(id<FRArithmetic>)receiver boxWithTag:77 scale:1.25];
 }
 
+// A long double argument and result: on x86_64 the argument goes on the stack and the result
+// comes back in the x87 register (objc_msgSend_fpret); on aarch64 both are in vector registers.
+// Swift has no such type on every architecture, so the protocol is this file's alone.
+@protocol FRExtended
+- (long double)extended:(long double)a times:(long)b;
+@end
+
+@interface FRCalculator (FRExtended) <FRExtended>
+@end
+
+@implementation FRCalculator (FRExtended)
+- (long double)extended:(long double)a times:(long)b {
+    return a * b + 0.25L;
+}
+@end
+
+static long double FRSendExtended(id receiver) {
+    return [(id<FRExtended>)receiver extended:1.5L times:4];
+}
+
 // Whether a string holds exactly the characters of a C string of ASCII.
 static BOOL FRSame(NSString *string, const char *expected) {
     if (string == nil || [string length] != strlen(expected)) {
@@ -115,6 +135,7 @@ void FRObjectiveCChecks(void) {
     CHECK(FRSendMix(proxy) == mix, "and its floating-point arguments");
     FRBox box = FRSendBox(proxy);
     CHECK(box.x == 1.25 && box.y == 2.5 && box.width == 3.75 && box.height == 5 && box.tag == 77, "and brings back a result in memory");
+    CHECK(FRSendExtended(calculator) == 6.25L && FRSendExtended(proxy) == 6.25L, "and a long double argument and result");
     FRProxy *outer = [[FRProxy alloc] init];
     outer.target = proxy;
     CHECK(FRSendSum(outer) == sum, "a target may forward in its turn");
