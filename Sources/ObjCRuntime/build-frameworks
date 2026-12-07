@@ -63,14 +63,18 @@ it in whole CPUs, one for each THREAD_MEMORY of the memory limit of those cgroup
 address space, one for each THREAD_TASKS of their limit of tasks (harness/limited sets them all:
 NASHI_CPUS and .harness/limited/cpus, NASHI_CPU_QUOTA, NASHI_MEM_MAX, NASHI_TASKS_MAX),
 NASHI_COMPILER_THREADS when it is set, and at least one. A module compiled whole
-(-wmo) is given them as -num-threads, one compiled file by file as -j; steps that need nothing of
-each other run at once, as many as that number: the value types (their C sources and
-_FoundationCollections, then each module after the one it imports), NashiRuntime and the
+(-wmo) is given them as -num-threads, one compiled file by file as -j, and the number bounds all
+that runs: a Swift compiler holds every thread, a C compiler or a step of this tool's own one, and
+steps run at once only as far as what they hold adds up to no more, each in a thread of this tool
+of its own. The steps that need nothing of each other may run at once: the value types (their C
+sources and _FoundationCollections, then each module after the one it imports, then the copy of
+the entry, each file or directory of it renamed into place whole), NashiRuntime and the
 Objective-C sources of ObjectiveC (then ObjectiveC, which imports NashiRuntime), and the
-Objective-C sources of Foundation; Foundation is built last, against all of them. With one thread nothing runs at once and no compiler is given a number: that is the
-serial build, which NASHI_COMPILER_THREADS=1 asks for. After a step fails none is started, those
-running are waited for, and of the steps that failed the first in the order of the serial build is
-the one the diagnostic names. The number of threads is not part of the hash of the value types.
+Objective-C sources of Foundation; Foundation is built last, against all of them. With one thread
+nothing runs at once and no compiler is given a number: that is the serial build, which
+NASHI_COMPILER_THREADS=1 asks for. After any step fails none is started, those running are waited
+for, and of the steps that failed the first in the order of the serial build is the one the
+diagnostic names. The number of threads is not part of the hash of the value types.
 
 Objective-C sources are compiled without automatic reference counting; assembly is written per
 architecture, in files named <what>-<architecture>.S (*-arm64.S on aarch64, *-x86_64.S on x86_64).
@@ -92,7 +96,6 @@ on standard error); 2 for a wrong command line; 3 when there is no toolchain to 
 Nashi's compilers, or the official toolchain of the pinned release with its ICU.
 """
 import argparse
-import concurrent.futures
 import fcntl
 import hashlib
 import importlib.machinery
@@ -106,6 +109,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import threading
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCES = os.path.dirname(HERE)
@@ -184,9 +188,11 @@ def cgroup_limit(directory, name):
         return None
     except OSError as error:
         raise Failed("%s cannot be read: %s" % (path, error.strerror))
-    if name == "cpu.max" and len(words) == 2 and words[1].isdigit() and int(words[1]) > 0 and (words[0] == "max" or words[0].isdigit()):
+    def number(word):
+        return re.match(r"[0-9]{1,20}\Z", word) is not None
+    if name == "cpu.max" and len(words) == 2 and number(words[1]) and int(words[1]) > 0 and (words[0] == "max" or number(words[0])):
         return None if words[0] == "max" else int(words[0]) // int(words[1])
-    if name in ("memory.max", "pids.max") and len(words) == 1 and (words[0] == "max" or words[0].isdigit()):
+    if name in ("memory.max", "pids.max") and len(words) == 1 and (words[0] == "max" or number(words[0])):
         return None if words[0] == "max" else int(words[0])
     raise Failed("%s is not a limit: %r" % (path, " ".join(words)[:80]))
 
@@ -231,30 +237,63 @@ def threads_option(flag, threads):
     return [flag, str(threads)] if threads > 1 else []
 
 
-def at_once(calls, workers):
-    """Call the functions of `calls` at once, at most `workers` at a time, and wait for every one that
-    started. After a failure none is started; the failure of the first in the order given is raised."""
-    if workers <= 1 or len(calls) <= 1:
-        for call in calls:
-            call()
-        return
-    stopped = []
+class Step:
+    """One step of the build: `call`, started once every step of `after` has ended, which holds
+    `weight` of the threads while it runs (a compiler that is given n threads holds n, any other one)."""
 
-    def guarded(call):
-        if stopped:
-            return
+    def __init__(self, call, weight=1, after=()):
+        self.call, self.weight, self.after = call, weight, tuple(after)
+
+
+def at_once(steps, threads):
+    """Run `steps`, each once the steps it comes after have ended, as many at once as their weights,
+    which never add up to more than `threads`, allow; of the steps that may start, those that fit start
+    in the order given. Each runs in a thread of its own, so no more than `threads` run. A step comes
+    after earlier ones alone, so with one thread the steps run one after another in the order given.
+    After a step fails none is started, those running are waited for, and the failure of the first
+    step in the order given that failed is raised."""
+    index = {step: number for number, step in enumerate(steps)}
+    for step in steps:
+        if not 1 <= step.weight <= threads or any(index.get(earlier, len(steps)) >= index[step] for earlier in step.after):
+            raise ValueError("a step weighs %d of %d threads or comes after one that is not before it" % (step.weight, threads))
+    waiting, ended, failures, running = list(steps), set(), {}, set()
+    changed = threading.Condition()
+    free = [threads]
+
+    def body(step):
         try:
-            call()
-        except BaseException:
-            stopped.append(True)
-            raise
+            step.call()
+            failure = None
+        except BaseException as error:
+            failure = error
+        with changed:
+            running.discard(step)
+            free[0] += step.weight
+            if failure is None:
+                ended.add(step)
+            else:
+                failures[step] = failure
+            changed.notify()
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=min(workers, len(calls))) as pool:
-        futures = [pool.submit(guarded, call) for call in calls]
-    for future in futures:
-        error = future.exception()
-        if error is not None:
-            raise error
+    with changed:
+        while True:
+            for step in list(waiting) if not failures else []:
+                if step.weight <= free[0] and all(earlier in ended for earlier in step.after):
+                    waiting.remove(step)
+                    free[0] -= step.weight
+                    running.add(step)
+                    try:
+                        threading.Thread(target=body, args=(step,), daemon=True).start()
+                    except RuntimeError as error:
+                        running.discard(step)
+                        free[0] += step.weight
+                        failures[step] = Failed("no thread could be started for a step of the build: %s" % error)
+                        break
+            if not running:
+                break
+            changed.wait()
+    if failures:
+        raise failures[min(failures, key=index.get)]
 
 
 def run(command, timeout):
@@ -507,9 +546,35 @@ def own_cache(cache):
         raise Failed("%s holds something this tool did not make; name an empty directory as the cache" % cache)
 
 
+def put(entry, out):
+    """Copy what the entry holds into `out`/include and `out`/lib, each file and directory of their
+    top first into `out`/obj and then renamed into place, so that a compiler that searches those
+    directories meanwhile finds each whole or not at all."""
+    staging = os.path.join(out, "obj", "value-types")
+    for part in ("include", "lib"):
+        for name in sorted(os.listdir(os.path.join(entry, part))):
+            source, staged = os.path.join(entry, part, name), os.path.join(staging, part, name)
+            os.makedirs(os.path.dirname(staged), exist_ok=True)
+            if stat.S_ISDIR(os.lstat(source).st_mode):
+                for inner in tree_files(source):
+                    os.makedirs(os.path.dirname(os.path.join(staged, inner)), exist_ok=True)
+                    shutil.copyfile(os.path.join(source, inner), os.path.join(staged, inner))
+                    shutil.copymode(os.path.join(source, inner), os.path.join(staged, inner))
+            elif stat.S_ISREG(os.lstat(source).st_mode):
+                shutil.copyfile(source, staged)
+                shutil.copymode(source, staged)
+            else:
+                raise Failed("%s is neither a regular file nor a directory" % source)
+            os.makedirs(os.path.join(out, part), exist_ok=True)
+            os.rename(staged, os.path.join(out, part, name))
+    shutil.rmtree(staging)
+
+
 def value_types(out, third_party, cache, swiftc, clang, triple, unicode, timeout, threads):
-    """Put the modules and the libraries of the value types into `out`/include and `out`/lib,
-    from the entry of the cache, which is built first unless it is there."""
+    """The steps that put the modules and the libraries of the value types into `out`/include and
+    `out`/lib from the entry of the cache, which they build first unless it is there, and a function
+    that unlocks the cache and removes what a build of an entry left; the cache is locked from now
+    until the last step has copied the entry, and the caller calls the function whatever happens."""
     headers, library = unicode
     third_party = os.path.abspath(third_party)
     shims = os.path.join(third_party, "swift-foundation", "Sources", "_FoundationCShims", "include")
@@ -519,12 +584,21 @@ def value_types(out, third_party, cache, swiftc, clang, triple, unicode, timeout
                           (swiftc, clang, stdlib), headers, library)
     os.makedirs(cache, exist_ok=True)
     own_cache(cache)
-    with open(os.path.join(cache, CACHE_LOCK), "a") as lock:
+    lock = open(os.path.join(cache, CACHE_LOCK), "a")
+    work = os.path.join(cache, "building")
+
+    def release():
+        if not lock.closed:
+            shutil.rmtree(work, ignore_errors=True)
+            lock.close()
+
+    try:
         fcntl.flock(lock, fcntl.LOCK_EX)
         own_cache(cache)
         with open(os.path.join(cache, CACHE_MARKER), "w") as f:
             f.write("made by Sources/ObjCRuntime/build-frameworks\n")
         entry = os.path.join(cache, key)
+        steps = []
         if not entry_files(entry):
             for name in os.listdir(cache):
                 path = os.path.join(cache, name)
@@ -534,7 +608,6 @@ def value_types(out, third_party, cache, swiftc, clang, triple, unicode, timeout
                     shutil.rmtree(path)
                 else:
                     os.remove(path)
-            work = os.path.join(cache, "building")
             for name in ("include", "lib", "obj"):
                 os.makedirs(os.path.join(work, name))
             for directory, source in ((SHIM_HEADERS, shims), (ICU_HEADERS, headers)):
@@ -543,21 +616,37 @@ def value_types(out, third_party, cache, swiftc, clang, triple, unicode, timeout
                     os.makedirs(os.path.dirname(os.path.join(work, "include", directory, name)), exist_ok=True)
                     shutil.copyfile(os.path.join(source, name), os.path.join(work, "include", directory, name))
             shutil.copyfile(library, os.path.join(work, "lib", "lib_FoundationICU.so"))
-            try:
-                for stage in value_type_steps(third_party, work, swiftc, clang, triple, threads):
-                    at_once([lambda step=step: run(step, timeout) for step in stage], threads)
+            before = []
+            for stage in value_type_steps(third_party, work, swiftc, clang, triple, threads):
+                made = [Step(lambda step=step: run(step, timeout), compiler_weight(step, threads), before) for step in stage]
+                steps += made
+                before = made
+
+            def keep():
                 shutil.rmtree(os.path.join(work, "obj"))
                 if not entry_files(work):
                     raise Failed("the build of the value types ended without a file it must make")
                 os.rename(work, entry)
+            steps.append(Step(keep, 1, before))
+
+        def copy():
+            try:
+                put(entry, out)
             finally:
-                shutil.rmtree(work, ignore_errors=True)
-        for part in ("include", "lib"):
-            for name in tree_files(os.path.join(entry, part)):
-                target = os.path.join(out, part, name)
-                os.makedirs(os.path.dirname(target), exist_ok=True)
-                shutil.copyfile(os.path.join(entry, part, name), target)
-                shutil.copymode(os.path.join(entry, part, name), target)
+                release()
+        steps.append(Step(copy, 1, steps[-1:]))
+    except BaseException:
+        release()
+        raise
+    return steps, release
+
+
+def compiler_weight(command, threads):
+    """The threads a compiler command holds: those it is given with -j or -num-threads, otherwise one."""
+    for flag in ("-j", "-num-threads"):
+        if flag in command:
+            return min(threads, int(command[command.index(flag) + 1]))
+    return 1
 
 
 def build(out, swiftc, timeout, third_party, cache, official):
@@ -599,8 +688,8 @@ def build(out, swiftc, timeout, third_party, cache, official):
             made.append(target)
         return commands, made
 
-    def compiled(commands):
-        at_once([lambda command=command: run(command, timeout) for command in commands], threads)
+    def compiling(commands, after=()):
+        return [Step(lambda command=command: run(command, timeout), 1, after) for command in commands]
 
     runtime_commands, runtime_objects = objective_c(HERE, "ObjectiveC")
     foundation_swift, foundation_commands, foundation_objects = [], [], []
@@ -612,18 +701,23 @@ def build(out, swiftc, timeout, third_party, cache, official):
     nashi_runtime = regular_files(os.path.join(SOURCES, "NashiRuntime"), ".swift")
     runtime_swift = regular_files(HERE, ".swift")
 
-    def objective_c_module():
-        """NashiRuntime and the objects of ObjectiveC, then ObjectiveC, which imports NashiRuntime."""
-        at_once([lambda: swift_library("NashiRuntime", "NashiRuntime", nashi_runtime, []), lambda: compiled(runtime_commands)], threads)
-        swift_library("ObjectiveC", "swiftObjectiveC", runtime_swift + runtime_objects, ["-import-underlying-module"])
-
-    # Foundation is compiled against all the others; the value types, the two modules of the runtime
-    # and the objects of Foundation need nothing of each other.
-    at_once([lambda: value_types(out, third_party, cache, swiftc, clang, triple, unicode, timeout, threads),
-             objective_c_module, lambda: compiled(foundation_commands)], threads)
-    # Foundation's Swift classes take closures from Objective-C as blocks (RunLoop, Timer), and the
-    # driver does not name the Blocks runtime itself (toolchain/README.md, "Left open").
-    swift_library("Foundation", "Foundation", foundation_swift + foundation_objects, ["-import-underlying-module", "-lBlocksRuntime"])
+    # The steps in the order of the serial build. NashiRuntime and the objects of ObjectiveC come
+    # before ObjectiveC, which imports NashiRuntime; Foundation is compiled against all the others,
+    # which need nothing of each other. A Swift compiler holds all the threads, a C compiler one.
+    steps, release = value_types(out, third_party, cache, swiftc, clang, triple, unicode, timeout, threads)
+    try:
+        runtime = [Step(lambda: swift_library("NashiRuntime", "NashiRuntime", nashi_runtime, []), threads)] + compiling(runtime_commands)
+        objective_c_module = Step(lambda: swift_library("ObjectiveC", "swiftObjectiveC", runtime_swift + runtime_objects, ["-import-underlying-module"]),
+                                  threads, runtime)
+        steps += runtime + [objective_c_module]
+        steps += compiling(foundation_commands)
+        # Foundation's Swift classes take closures from Objective-C as blocks (RunLoop, Timer), and the
+        # driver does not name the Blocks runtime itself (toolchain/README.md, "Left open").
+        steps.append(Step(lambda: swift_library("Foundation", "Foundation", foundation_swift + foundation_objects,
+                                                ["-import-underlying-module", "-lBlocksRuntime"]), threads, list(steps)))
+        at_once(steps, threads)
+    finally:
+        release()
 
     os.makedirs(os.path.join(out, "toolchain"))
     os.symlink(os.path.dirname(os.path.dirname(swiftc)), os.path.join(out, "toolchain", "usr"))
