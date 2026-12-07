@@ -14,9 +14,10 @@ tree of the fork are never in git and never inside a worktree. They lie in `$NAS
 | `build` | Applies the series to a copy of the checkout and builds swiftc and the standard library from it, as a background job; installs `objcrt.o`, sets clang up for the target and builds the standard library of the target; keeps the compilers of the last job that ended with status 0. |
 | `rebase` | Applies the series, made on one Swift release, to another, and says of each patch whether it applied ("Tracking upstream" below). |
 | `tests/test_fetch.py` | Tests of `fetch` and `PINS.json`; `make check` runs them. |
-| `tests/test_build.py` | Tests of `build`, with stand-ins for the compiler build, the runtime build and the build of the target's library; `make check` runs them, and through this file the four below. |
+| `tests/test_build.py` | Tests of `build`, with stand-ins for the compiler build, the runtime build and the build of the target's library; `make check` runs them, and through this file the tests below it but those of `fetch`. |
 | `tests/test_target.py` | Tests of the target, with the compiler that `build` kept of the last good build; sources for them in `tests/target/`. |
 | `tests/test_objc4.py` | Tests of the Objective-C runtime of `ThirdParty/objc4`, built with the clang of the build tree; sources in `tests/objc4/`. |
+| `tests/test_messengers.py` | The messenger of the runtime and the forward handler of `Sources/ObjCRuntime` of every architecture, assembled for its own triple by the clang of the build tree on a machine of either: the entry points and their unwind information. |
 | `tests/test_objc_metadata.py` | Tests of the Objective-C metadata swiftc and clang emit for the target and of how an image registers it, with the compilers `build` kept; sources in `tests/objc_metadata/`. |
 | `tests/test_stdlib.py` | Tests of the standard library of the target, with the compilers `build` kept and the triple alone: programs that are compiled, linked and run; sources in `tests/stdlib/`. |
 | `tests/test_dispatch.py` | Tests of the Swift overlay of libdispatch on the target, with the compiler `build` kept and the triple alone; the program in `tests/dispatch/`. |
@@ -76,6 +77,19 @@ checkout, refuses a directory inside a git worktree, and builds nothing.
 
 Exit status: 0; 1 when a repository or a check failed; 2 for a wrong command line or environment;
 3 when the tool could not do its work.
+
+## The architectures
+
+The toolchain is built and judged natively on the machine it runs on (ADR-0060): every job,
+test and target is for `<arch>-nashi-linux-gnu` of that machine, and nothing is cross-compiled
+or emulated. **x86_64** is ported and judged since 2026-12-06 (`M4/objc4-x86_64`): its jobs end
+with status 0 and every test of this directory runs there, each architecture held to its own
+triple and its own expected values where the two differ (the relocation a copied variable takes,
+the dynamic loader a library needs for its thread-local variables, the entry points of the
+Objective-C runtime). **aarch64** is kept: its patches, messenger, forward handler and tests stay,
+`tests/test_messengers.py` assembles its assembly on every machine, but no machine has judged it
+since main `6f5098f4`, the last whose record was made on aarch64. The official toolchain ADR-0003
+pins is the release in the tarball of the machine's architecture.
 
 ## The target
 
@@ -223,8 +237,7 @@ runtime from `objcrt.o`, an object of the runtime that is linked into the image 
   session of its own, and is ended with every process of it when the job is told to stop, when
   the disk runs low, or after 30 minutes; a job whose runtime build fails or is ended so ends
   with status 1 and keeps nothing. The object is built for the
-  architecture of the machine alone, and the port has a messenger for aarch64 alone, so on
-  x86_64 no job ends with status 0 until the port has one.
+  architecture of the machine alone, with that architecture's messenger.
 - **clang** is built unpatched. For it the triple is a Linux triple: alone it emits the
   metadata of the GNU runtime and links no `objcrt.o`. What it needs is a configuration file,
   `<triple>.cfg` in the directory of its executable, which it reads for `-target <triple>`:
