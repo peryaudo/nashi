@@ -2,11 +2,30 @@
 
 Current milestone: M3 (Combine)
 Completed milestones: M0, M1, M2
-Last preflight: 2026-12-06
+Last preflight: 2026-12-07
 Last updated: 2026-12-07 (cycle 64 stopped by the human's order; the port is on main unjudged; cycle 65 is next)
 
 ## In progress
 
+- CYCLE 65 ENDED AT THE SUPERVISOR'S 12-HOUR LIMIT (2026-12-07T20:08Z, no marker, written by the supervising
+  session) with three units in flight; none is lost. Read this before launching anything.
+  (1) `M4/notification-timing-check`: reviewed, its request `000006` was at the queue when the cycle died and the
+  request's process lived on. Read `harness/state/merge-results/000006-M4_notification-timing-check.json` (wait for it
+  if `harness/state/merge-queue/` still holds the request) and handle the result by step 7; do not launch the item
+  again while the request is open.
+  (2) `M4/python-suites-at-once` in shard-2: one commit (`3a976f87`), not yet reviewed, and uncommitted changes of the
+  dead run in `tools/check-scope` and `harness/tests/test_check_scope.py`; a `make check` of that tree was running
+  (`.worktrees/shard-2/.harness/long-run/fix-check`, its status in the file `exit` there when it ends).
+  (3) `M4/probe-parts-build-at-once` in shard-3: one commit (`bdd49e35`), not yet reviewed, and uncommitted changes in
+  `conformance/ProbeKit/Linux/runner.py`, `conformance/ProbeKit/Linux/test_at_once.py` and `tools/conform`; a
+  `make check` of that tree was running (`.worktrees/shard-3/.harness/long-run/check`).
+  For (2) and (3): launch task-loop again on the same id in the same shard, at once, as the first launches of the
+  cycle (item 45: top priority). Do not revert the units and do not discard the uncommitted files: the new run takes
+  the commits in the shard for its own, and its implementer is told that the files above are the unfinished work of the
+  run before it, to be read, finished and committed or undone by path, and that the long runs named above may still
+  hold the shard's build daemon. The measurements of the dead runs are under `.harness/long-run/` of each shard.
+  Cycle 65's usage record is incomplete and names this session as the supervisor: close it by item 43 (ADR-0062).
+  A cycle has 12 hours (`harness/supervisor`): write this section before the eleventh hour when units are in flight.
 - THE HUMAN'S ORDER OF 2026-12-07 (PROMPT_AMENDMENTS item 42; read it first): cycle 64 was killed and the port
   `M4/objc4-x86_64` merged without the queue's verdict, main `1634d8cf` (the supervising session replayed its fifteen
   commits as the gateway does; the merge log's line has `judged: false`). Before that: reviewed (6 findings, 0
@@ -129,8 +148,9 @@ Last updated: 2026-12-07 (cycle 64 stopped by the human's order; the port is on 
 
 ## Next three things
 
-1. `M4/probe-parts-build-at-once` (shard-3) and `M4/python-suites-at-once` (shard-2), at once, top priority (item 45);
-   `M4/notification-timing-check` (shard-1) goes on beside them.
+1. Take up the three units cycle 65 left in flight (first bullet of "In progress"): the result of request `000006`
+   for `M4/notification-timing-check`, and task-loop again on `M4/probe-parts-build-at-once` (shard-3) and
+   `M4/python-suites-at-once` (shard-2), at once, top priority (item 45).
 2. M3's closure (item 44): `M3/retrospective` (task-loop, critical) beside them in a free slot, then, after both speed
    tasks have merged, the planner's M3 completion record, then the compaction of the state files.
 3. Then the product lines of `## M4` by ADR-0057 and ADR-0061. Harness tasks wait at the end of `## M4`.
