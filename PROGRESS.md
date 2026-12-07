@@ -3,26 +3,52 @@
 Current milestone: M3 (Combine)
 Completed milestones: M0, M1, M2
 Last preflight: 2026-12-06
-Last updated: 2026-12-06 (cycle 63, STOPPED by the human for a machine migration)
+Last updated: 2026-12-06 (after cycle 63: migrated to the x86_64 host; cycle 64 is the first there)
 
 ## In progress
 
-- STOPPED at cycle 63 by the human's instruction (machine migration); stop report in `NOTES_FOR_HUMAN.md`. Resume as
-  "How to resume" below says. Nothing was in flight at the stop: both workflows were stopped, no merge request is open,
-  and every daemon was stopped (they start again on demand).
+- NEW HOST since 2026-12-06 (items 40 and 41, ADR-0060, ADR-0061): x86_64, 32 threads, 62 GiB, Ubuntu 24.04, repository
+  at `~/nashi`. Main does NOT build for the target here until `M4/objc4-x86_64` (first line of `## M3`, `task-loop`,
+  critical) has merged: the runtime has no x86_64 messenger, so every build of the build daemon ends at
+  `Sources/ObjCRuntime/build-frameworks` and `tools/conform` runs no probe. Therefore, until that unit has merged:
+  do NOT run step 4's `make check` on main, do NOT launch `burndown` or `compile-fix` for it, write no line to
+  `harness/full-check.jsonl`, and launch ONLY that unit, alone in shard-3 (`harness/shards path 3`), nothing else
+  (not `Combine/fuzz-8`: its fuzzer does not run without the fork's compilers; not `Foundation/Threading`). Its merge
+  is judged by the queue's full `make check`, the first green one on this host. In the cycle in which it has merged, or
+  the first after it: run step 4 in full on main, timed by step (lints, each Python suite, the package build and its
+  suites, each part's stage, build and run for each toolchain, the fuzzers' self-checks, the regression cases), write
+  the figures at the end of the line `M4/probe-run-in-parallel`, and log the line as the first of this host.
+- The port unit: the supervising session started `toolchain/build` on 2026-12-06 in the shared tree
+  (`~/.cache/nashi-toolchain`, fetched for x86_64); it builds the compilers and ends at the runtime, and the unit
+  continues from it (one build at a time; check `toolchain/build --status` first). After its build the measurement of
+  ADR-0060 (e) 3 is made in shard-3 (the BACKLOG line says how; the supervisor runs the holdout set); if it names
+  probes, the supervisor runs `tools/conform --retract-architecture --holdout --adr 60` in the shard and commits the
+  lists under the unit's `Item` trailer. Back to the planner only for ADR-0060 (g).
+- Four shards from cycle 64 (`harness/concurrency.json`: 4 shards, 8 agents), one lane each: shard-0 the Foundation
+  chain, shard-1 the second Foundation lane (opens only when `M4/lists-merge-by-lines` has merged), shard-2 Combine and
+  the fuzzers, shard-3 harness and toolchain tasks. `harness/adjust-concurrency` still rewrites the shards to 1 when it
+  changes the agents: restore the 4 after any run that changed it, until `M4/shards-held` has merged. `NASHI_MEM_MAX`
+  is not set yet (the default is half the machine for each command): the supervising session sets it in `~/.nashi.env`
+  before more than two shards build at once (ADR-0061 (f)).
+- Measured on this host on 2026-12-06 beside a toolchain build of 20 jobs, one after another: the lints and Python
+  suites of `make lint` that need no compiler all pass and take about 15 minutes, of which `oracle/OracleHost/pytests/
+  test_run.py` 315 s, `test_workflow_merge.py` 234 s, `test_merge_request.py` 187 s, `tools/hook-test` 40 s; the oracle
+  answers (`tools/preflight` ok, a cached Combine probe through `harness/oracle-request`); the build daemon answers
+  and builds the package with the official x86_64 toolchain.
 - M3 is NOT complete (planner, ADR-0058): `Combine/fuzz-8` (fuzz-loop, seeds 0 to 99999, `critical: false`, first
   under `## M3`) must run clean on main, then `M3/retrospective`, then the planner again for the completion record (give
   it the full `make check` result, `tools/api-coverage Combine --complete`, and the §3 rows on runtime, toolchain and
   models); no Combine source may change between the clean run and that record. The four carried M1/M2 tasks are now
   `beside:` lines of `## M4`. `fuzz-8` was stopped with the Linux side near seed 78,000; it committed nothing; relaunch
-  it whole (the oracle side is cached).
-- `Foundation/Threading` (area-loop, critical): run 2 and run 3 ended `oracle-refused` (status 4); the causes were
+  it whole (the oracle side is cached), in shard-2, after the port has merged.
+- `Foundation/Threading` (area-loop, critical; launched again only after the port has merged and shard-0 is synced
+  with main): run 2 and run 3 ended `oracle-refused` (status 4); the causes were
   cleared in shard-0 (`4e78c004`, discard of five quarantined probes; `bd2272c4`, five probes returned to their goldened
   source by ADR-0059). Run 4 was stopped at review; its commits (`dd4a9e23` to `0985b5fb`) stay in shard-0 and the next
   run continues from them. The BACKLOG line says what its probe author must do. Until
   `M4/oracle-quarantines-changed-probe` merges, a probe that has a golden is not edited where its runs may disagree.
-- The full check is due at the next cycle: cycle 63's run was stopped before it ended and wrote no line; it is
-  also the check of M3's completion.
+- The full check on main is due as the first bullet says (after the port's merge): cycle 63's run was stopped before
+  it ended and wrote no line. M3's completion check runs its own after `fuzz-8` and the retrospective.
 - Merges now go through `harness/merge-daemon` (item 37, main `e2e3a51e`): workflows return `queued` with a `requestId`;
   read `harness/merge-daemon --result <id>` (exit 3 while none) and record by `harness/CYCLE.md` step 7. No request is
   open at the stop of cycle 63.
@@ -48,8 +74,9 @@ Last updated: 2026-12-06 (cycle 63, STOPPED by the human for a machine migration
   findings it answered: launch it again; the commits stay in the shard.
 - The target has the module `Dispatch`; `Foundation` does not re-export it yet (that is `Foundation/Threading`'s).
   `conformance/TARGET_AREAS.txt` lists `Foundation/RunLoop`, `NSNumber`, `NSError` and `NSString`. The carrier tasks and
-  every Foundation area touch `api-docs/Foundation.json`: never beside one another. An implementing unit adds its own
-  line; its merge is judged by the queue's full `make check` (about 75 minutes); it is launched `critical: true` when it
+  every Foundation area touch `api-docs/Foundation.json`: never beside one another in one worktree, and across shards
+  only as ADR-0061 (c) allows. An implementing unit adds its own
+  line; its merge is judged by the queue's full `make check` (about 75 minutes on the old host); it is launched `critical: true` when it
   reaches `Sources/Foundation/Bridge/`. Before it is launched, read which types of other areas its public probes name
   (ADR-0050 (e)).
 - `Foundation/NotificationCenter` was sent back once (ADR-0050) and waits for NSString, Threading and NSCoding on the
@@ -57,11 +84,13 @@ Last updated: 2026-12-06 (cycle 63, STOPPED by the human for a machine migration
   `Foundation/NSAttributedString` has one failure and the flag `sendback`.
 - ADR-0056: the probe host runs with `SWIFT_DETERMINISTIC_HASHING=1`; `harness/merge-request --retract-chance-passes
   <adr>` exists but no workflow passes it.
-- The oracle stage of `area-loop` commits its area's lines of `conformance/quarantine.txt`: run one area at a time.
-  Never edit the list.
+- The oracle stage of `area-loop` commits its area's lines of `conformance/quarantine.txt`: run one area at a time
+  in a worktree (two shards only after `M4/lists-merge-by-lines`). Never edit the list.
 - State files are over their budgets (`tools/state-budget`): they are pruned at M3's completion.
 - The shared toolchain tree is built from main's patches (Swift 6.4.3); do not start two `toolchain/build` jobs during
-  one `make check`. Runtime: objc4-951.7, aarch64 only. The 20 target-app clones exist only under `shard-0/apps/`.
+  one `make check`. Runtime: objc4-951.7, with a messenger for aarch64 only until the port merges; from cycle 64 no
+  machine judges aarch64 (last main recorded there: `6f5098f4`). The 20 target-app clones exist only under
+  `shard-0/apps/`. The official toolchain is `~/.local/toolchains/swift-6.4.3-RELEASE-ubuntu24.04-x86_64`.
 - A commit on main while the merge queue judges makes its fast-forward fail (`refused`): commit state only when no
   request is open at the daemon.
 - A Fable usage limit stops only the reviewer (`lost` at `review`; resume the run). `API Error: Output blocked by
@@ -73,16 +102,17 @@ Last updated: 2026-12-06 (cycle 63, STOPPED by the human for a machine migration
 
 ## Next three things
 
-1. `Combine/fuzz-8` (fuzz-loop) beside `Foundation/Threading` (area-loop, critical, continues from shard-0), with the
-   full check of step 4.
-2. After a clean `fuzz-8`: `M3/retrospective` (task-loop, critical), then the planner's M3 completion record, then the
-   compaction of the state files.
-3. Then `## M4` by ADR-0057, `M4/oracle-quarantines-changed-probe` as a `beside:` line.
+1. `M4/objc4-x86_64` (task-loop, critical, alone in shard-3), and nothing else until it has merged; then the full
+   check of step 4 on main, timed by step.
+2. Then `Combine/fuzz-8` (fuzz-loop, shard-2) beside `Foundation/Threading` (area-loop, critical, continues from
+   shard-0 after a sync) and the harness tasks of ADR-0061 in shard-3 (`M4/shards-held` first), one at a time.
+3. After a clean `fuzz-8`: `M3/retrospective` (task-loop, critical, shard-3), then the planner's M3 completion record,
+   then the compaction of the state files; then `## M4` by ADR-0057 and ADR-0061.
 
 ## How to resume
 
-After the migration, check that `.worktrees/shard-0` came along with its commits (HEAD `0985b5fb` or later, clean tree),
-that `~/.nashi.env` holds no stop condition the human did not mean, then start the loop. The next cycle is 64.
+The loop runs on the x86_64 host from cycle 64. `~/.nashi.env` loads the credentials and `ORACLE_HOST` from
+`~/.config/nashi/env` (never printed, never copied to the Mac) and holds no stop condition.
 In tmux, at the repository root: `tmux new-window -d -n nashi-supervisor harness/supervisor`.
 The loop starts cycle N+1 in a new window `nashi-cycle-<N+1>`. The per-cycle procedure is `harness/CYCLE.md`.
 To stop, set `STOP_AFTER_MILESTONE` or `STOP_AFTER_DAYS` in `~/.nashi.env`; to stop at once,
