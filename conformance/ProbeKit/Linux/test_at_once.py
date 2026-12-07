@@ -357,6 +357,19 @@ class AtOnce(unittest.TestCase):
         self.assertIn(".build/stages/2 is held by another run of this worktree", message)
         self.assertNotIn(2, {line[1] for line in lines(self.tree, "slots.log")})
 
+    def test_a_cancel_from_the_other_build_before_any_part_is_taken_stops_the_run_as_cancelled(self):
+        one = new_runner(self.tree, True)
+        normalized = runner.Runner.normalized
+
+        def cancelled_meanwhile(this, *arguments):
+            kept = normalized(this, *arguments)
+            this.pool.cancel()
+            return kept
+        with unittest.mock.patch.object(runner.Runner, "normalized", cancelled_meanwhile), unittest.mock.patch("sys.stderr", io.StringIO()):
+            with self.assertRaises(runner.Cancelled):
+                one.run()
+        self.assertFalse(os.path.exists(self.tree.path(".build", "conform", "results", "A")))
+
     def test_a_build_of_the_worktree_that_fails_ends_the_run_before_any_stage_is_built(self):
         self.tree.write("base.mode", "fails")
         message = self.stop_at_once(runner.FAILED)
@@ -428,7 +441,7 @@ class BothBuildsAtOnce(unittest.TestCase):
         made.write("gateway.sleep", "0.6")
         return made
 
-    def run_areas(self, made, at_once):
+    def run_areas(self, made, at_once, prefix=None):
         conform = command()
         listed = frozenset({"Tgt/Area", "Tgt/More"})
         pair = []
@@ -437,7 +450,7 @@ class BothBuildsAtOnce(unittest.TestCase):
             one.launch_allowance, one.part_probes = 2.0, 1
             pair.append(one)
         with unittest.mock.patch("sys.stderr", io.StringIO()):
-            session = conform.run_areas(tuple(pair), listed, None, dict(kinds=(runner.PUBLIC, runner.HOLDOUT), timeout=runner.DEFAULT_TIMEOUT))
+            session = conform.run_areas(tuple(pair), listed, prefix, dict(kinds=(runner.PUBLIC, runner.HOLDOUT), timeout=runner.DEFAULT_TIMEOUT))
         session.close()
         return session
 
@@ -462,6 +475,13 @@ class BothBuildsAtOnce(unittest.TestCase):
         self.assertTrue(mixed)
         self.assertEqual(len(lines(at_once, "base.calls")), 1)
         self.assertEqual(lines(at_once, "slots.violations"), [])
+
+    def test_a_run_of_the_target_alone_empties_what_an_ended_run_left_in_the_toolchains_stage(self):
+        made = self.make()
+        made.write("conformance/ProbeKit/Linux/Stage/probes/left_over.swift", "// a run that was killed left this\n")
+        self.run_areas(made, True, prefix="Tgt/Area")
+        self.assertFalse(os.path.lexists(made.path("conformance", "ProbeKit", "Linux", "Stage", "probes", "left_over.swift")))
+        self.assertEqual(sorted(os.listdir(made.path("conformance", "ProbeKit", "Linux", "Stage"))), ["Stage.swift"])
 
 
 if __name__ == "__main__":

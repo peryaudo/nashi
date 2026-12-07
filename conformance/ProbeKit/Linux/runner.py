@@ -2040,6 +2040,9 @@ class Runner:
                 raise
             if any(stop is not None for stop in stops):
                 raise first_stop(stops)
+            # A part no worker took was left for a cancel of the pool from outside this run.
+            if any(result is None for result in done):
+                raise Cancelled()
             return done
         finally:
             pool.leave()
