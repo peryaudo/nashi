@@ -1534,19 +1534,20 @@ R62).
   does not begin). The first is what [Thm] describes of the call and what the rounding rule
   of the steps from 5 up gives; the second is what steps 0 to 3 showed. While the two probes
   of the common form at step 4 were in S4's form too, nothing told the two apart, R62 asked
-  for the first, and Nashi took it (commit 4639989e: steps 0 to 3 stop, step 4 and above
+  for the first, and Nashi took it in commit 4639989e (steps 0 to 3 stop, step 4 and above
   run; it had stopped step 4 as well from commit 0e1d9bd2 until then). Those two probes are
-  in the common form again, and their goldens of three agreeing runs, which the oracle
-  writes again for that source, record for 0.07 through the call that the body began and the
+  in the common form again, and their goldens of three agreeing runs, which the oracle wrote
+  again for that source (commit dc5dd4e2), record for 0.07 through the call that the body began and the
   call had not returned at the limit, and for 3.5/62 through the property that the block had
   not begun ("Observed", S). R62 chooses only where no golden decides, and here two do: of
   the two behaviors only the second meets them, and a rule stated by step, as RULEBOOK R10
   requires (never by the two inputs), that meets every golden of step 4 is that a thread at
   step 4 is not returned to within the limit, on both routes, as at steps 0 to 3. That is a
   statement about what the gate compares, not about what the simulator always does: in
-  other runs of the same question it returned (the quarantined probes). Should the oracle
-  not write those two goldens as before, the two behaviors are both met again and the choice
-  of R62 is the first.
+  other runs of the same question it returned (the quarantined probes). Nashi takes that rule
+  again (steps 0 to 4 stop, step 5 and above run), as from commit 0e1d9bd2 until 4639989e.
+  Should a later oracle run rewrite those two goldens otherwise, the two behaviors are both
+  met again and the choice of R62 is the first.
   The inputs that would settle the rule are those of S4 with the return of the call
   recorded, on a host whose runs agree; the oracle's did not, twice, and the question is not
   put again (S4). The
@@ -1917,8 +1918,8 @@ Source for S: the public goldens of the oracle run of cycle 63 (iOS 26.2).
   `priority` -1.0. The two probes were rewritten in S4's form for one run (their goldens of
   commit 90ca9e56 then held `entered` `true` with `returned_otherwise` `false`, and
   `began_otherwise` `false`) and restored to the common form after the review of the third
-  run (R48). Their source is again the one the goldens of dd6f21ab name; the golden files
-  hold the records of the rewritten source until the oracle writes them again.
+  run (R48). Their source is again the one the goldens of dd6f21ab name, and the oracle
+  wrote those goldens again for it in commit dc5dd4e2, with the same records as dd6f21ab.
 - S4, the four public cases under their own names (cycle 63, commit 8892d724): 4/62 and
   3.5/62 through the call began their bodies and gave `returned_otherwise` `false`
   (`s4_set_priority_step4`, `s4_set_priority_half_3_5`), and 4/62 and 0.07 through the
@@ -2210,11 +2211,11 @@ Not a statement about Apple's behavior.
   and above returned from (S1 to S3: `s3_set_priority_step3`, `s1_set_priority_step5`,
   `s2_instance_priority_step5`). Of step 4 the goldens of S4's form ("Observed", S4) are met
   by a call that returns `true` and reads 4/62 as well as by one that does not return within
-  the limit, and the code of commit 4639989e takes the first (it runs step 4). The two probes
-  of the common form at step 4 (`s1_set_priority_0_07`, `s2_instance_priority_half_3_5`) are
-  back at the source whose goldens record that the call had not returned and the block had
-  not begun; once the oracle has written those goldens again, a code that runs step 4 fails
-  both, and the rule by step that meets every golden of step 4 is the one of commit 0e1d9bd2:
-  step 4 is not returned to within the limit on either route (X25). The checks of the program
-  `Threads` that 0.07, 3.5/62 and 4/62 return `true` and read 4/62 follow the code. No branch
+  the limit. The two probes of the common form at step 4 (`s1_set_priority_0_07`,
+  `s2_instance_priority_half_3_5`) have goldens again (commit dc5dd4e2) that record that the
+  call had not returned and the block had not begun, which a code that runs step 4 fails, so
+  the code takes the rule by step of commit 0e1d9bd2 again, in place of the choice of commit
+  4639989e: steps 0 to 4 are not returned to within the limit on either route, step 5 and
+  above are (X25). The checks of the program `Threads` that 0.07 is not returned from and
+  that a thread set to 3.5/62 never begins follow the code. No branch
   on 0.07 or 3.5/62 themselves (R10).
