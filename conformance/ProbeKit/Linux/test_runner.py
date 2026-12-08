@@ -46,7 +46,9 @@ KEPT = ("conform: STATUS.json and the lists of passing probes are tracked here a
 # NEEDS_DECLARATION only while another staged source holds PROVIDES_IT; one that holds
 # `NEEDS_FILE <path>` compiles only while that file of the tree exists. In the mode `waves <n>` it
 # compiles as the compiler was seen to: the sources in the order of their paths, n at a time,
-# stopping after the first n that hold an error and naming the errors of those n and of no other.
+# stopping after the first n that hold an error and naming the errors of those n and of no other;
+# `waves <n> frontend` also ends the log of a failed build as swift-build does, with the command line
+# of the failed job (test_settles.py).
 # In the mode `batches <cpus> <jobs>` it compiles as the Swift driver splits a module and as the
 # build runs the parts: the sources in the order of their paths, in max(cpus, ceil(sources / 25))
 # batches of consecutive sources, the first ones one source larger where they do not come out
@@ -115,6 +117,19 @@ if mode.startswith("waves "):
         if named:
             break
     diagnostics = [item for item in diagnostics if item["severity"] != "error" or item["file"] in named]
+frontend_log = None
+if mode.startswith("waves ") and mode.endswith(" frontend") and named:
+    # The end of a log of swift-build whose failed job is of the stage's module: the line before the
+    # job's command line, and the command line, of the stand-in frontend of test_settles.py.
+    import shlex
+    listed = os.path.join(root, "sources-%d.list" % os.getpid())
+    with open(listed, "w") as f:
+        f.write("\n".join(sorted(path for path in files if path.endswith(".swift"))) + "\n")
+    job = [os.path.join(root, "frontend"), "-frontend", "-c", "-filelist", listed] + [word for path in sorted(named) for word in ("-primary-file", os.path.join(root, path))]
+    frontend_log = os.path.join(root, "build-%d.log" % os.getpid())
+    with open(frontend_log, "w") as f:
+        f.write("error: SwiftCompile normal failed with a nonzero exit code\nFailed frontend command:\n%s\n" % shlex.join(
+            job + ["-module-name", "ProbeStage", "-color-diagnostics", "-o", "/out/a.o", "-index-store-path", "/out/index"]))
 if mode.startswith("batches "):
     cpus, jobs = (int(word) for word in mode.split(" ")[1:3])
     order, wrong, named = sorted(sources), {item["file"] for item in diagnostics if item["severity"] == "error"}, set()
@@ -135,6 +150,8 @@ if mode == "stray-in-stage":
     diagnostics.append({"file": os.path.relpath(os.path.join(sealed, "Staged.swift"), root), "line": 1, "column": 1, "severity": "error", "message": "the stage is broken"})
 failed = silent or mode == "no-log" or any(item["severity"] == "error" for item in diagnostics)
 answer = {"id": "x", "build_ok": not failed, "tests_ok": None, "ok": not failed, "diagnostics": diagnostics, "log": "/the/build.log", "tail": ""}
+if frontend_log:
+    answer["log"] = frontend_log
 if mode in ("colored", "colored-fifo") and failed:
     # What tools/build answers where the compiler colors its diagnostics: an empty list.
     log = os.path.join(root, "build.log")

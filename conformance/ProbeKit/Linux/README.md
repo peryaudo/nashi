@@ -30,6 +30,7 @@ the one in the docstring of `tools/gen-registry`, format 2; the build is asked o
 | `test_limits.py` | the same for a build that a signal or the memory limit ended ("Builds that are ended") and for a run built in parts ("Parts"), and tests of the real `harness/limited` against what those two sections say of it |
 | `test_at_once.py`, `test_same_as_serial.py`, `test_same_as_serial_filters.py` | the same for the parts built and run at once ("At once"), each run at once held to the serial run of the same tree, and for the runs of both builds at once in `tools/conform`; apart, so that the self-test runs them at once |
 | `test_shared.py` | the same for the record that the worktrees of one repository share ("Shared with other worktrees"): a fresh worktree with several hundred probes that do not compile, a probe whose source changed since the record, and the record, its directory and its lock as entries that cannot be used |
+| `test_settles.py` | the same for the type-check after a failed build ("The type-check after a failed build"): a run in parts with 1,000 probes that do not compile and a build that names about five a failed build, from nothing, after a change of the package and from the shared record, at once as serially, and frontends that fail, are ended, or are of no source of the stage |
 | `test_build_daemon.py` | runs the tests of tools/build itself that start no compiler (`tools/build --self-test`): the three steps of a build and its answer ("Builds that are ended"). Those that build with Nashi's compilers are run by the daemon itself, as a part of the second step of the first good build of its life |
 | `target.py` | the third step of a build: ProbeKit's core, a stage of the self-probes, and the host for the Nashi target, and the self-probes run in that host ("The Nashi target"). Started by tools/build alone |
 | `test_target.py` | tests of `target.py` against stand-ins for Nashi's compiler and for the host it writes; run by `tools/conform --selftest`, and so by `make check` |
@@ -58,8 +59,10 @@ reaches ("Modules"), and in a session a run that was already made is not made ag
    `tools/gen-registry` write the table of exactly those copies. The bytes copied are the bytes
    hashed for `source_sha256`. Whatever else lies in the stage is removed.
 5. Asks tools/build for a build. When it fails, every probe with an error diagnostic in its
-   staged source or in its row of the table is `build_error` with those diagnostics, and the build
-   is asked for again without them, within the budget of builds stated below. When the compiler places the errors in no
+   staged source or in its row of the table is `build_error` with those diagnostics; when it
+   names any, the stage is type-checked with the command line of the build's failed job, and
+   every probe that type-check names an error in is `build_error` as well ("The type-check after
+   a failed build"). The build is asked for again without them, within the budget of builds stated below. When the compiler places the errors in no
    probe (a declaration of a probe that meets one outside its file, an error of the linker), the
    build is asked for with the runner's own probes alone: if that fails too, the failure is not
    the probes' and ends the run; otherwise the probe that causes it is searched for by halving
@@ -109,9 +112,10 @@ does not hold the word `Combine`, and its entry is kept; a probe of Combine hold
 function's name. In a tree without a manifest, or when SwiftPM does not give the targets or none
 lies at the stage (said on standard error), every probe reaches all of the package.
 
-The compiler stops at the first sources it cannot compile, so one failed build names some of the
+The build stops at the first sources it cannot compile, so one failed build names some of the
 probes that do not compile and not all of them, and how many it names depends on how its jobs
-were scheduled. The runner therefore builds again for as long as a failed build leaves out a
+were scheduled; the type-check that follows it names the rest whose errors a type-check finds
+("The type-check after a failed build"). The runner therefore builds again for as long as a failed build leaves out a
 probe that was staged, and writes `excluded.json` after every failed build, so a run that is
 stopped keeps what it found. After every failed build it prints one line on standard error with
 the number of builds asked for and the number of probes left out so far, and no name.
@@ -236,6 +240,61 @@ nothing is asked for after it. So a run whose builds all succeed is stopped by n
 and a run of one build is stopped exactly when it was before there were parts. When the builds
 are used up as a part is yet to be built, the message says that in place of "the build still
 fails". A build that was ended and is asked for again counts as any build.
+
+### The type-check after a failed build
+
+Why a failed build names few probes, measured on 2026-12-08 with the toolchain's SwiftPM 6.4.3,
+whose build system is swift-build: a package of one module with 800 sources, 200 of which do not
+compile, every fourth in path order, built with `--jobs 32`. The driver made 32 batches of 25
+sources, all started at once; the build named 7 probes, those of the first batch, and no other.
+swift-build stops the whole build at the first command that fails (`hadCommandFailure` of
+swift-build's `BuildOperation.swift` aborts the operation unless the request asks to continue
+after errors, and SwiftPM's request never does: `SwiftBuildSystem.swift` of swiftpm; the native
+build system does the same through llbuild's `cancelAllJobs`, which interrupts the processes that
+run), so the batches that were still running when the first one failed are interrupted and say
+nothing. A failed build therefore names the probes of the batches that end with an error first,
+and how many depends on the size of the batches and on which ends first: on a part of fewer than
+25 sources for every CPU the batches hold one or two sources, and under load from parallel runs
+batches end in an order of their own. The two runs of the kept branch of `Foundation/ValueClasses`
+(ADR-0094) named 930 and 935 probes in 200 builds, under 5 a failed build, where the measurement
+on 23 parts above named about 15 (1,104 in 75 failed builds). Nothing in a later build makes up
+for it: each again names about one batch's worth.
+
+So when a failed build names probes, the runner type-checks the whole stage before it builds
+again. The log of such a build holds, after `Failed frontend command:`, the command line of a
+failed frontend job (swift-build prints it). The runner takes the first whose primary sources all
+lie in the stage, reads the sources of the module from its file list (`-filelist`, or the stage's
+sources among its arguments when it has none), and checks that each staged probe and the table
+are among them; otherwise it says so on standard error and no type-check follows. It then takes
+from the command line what is the job's own (`-c`, the primary sources, the outputs, the index,
+the file list and the style and colors of its diagnostics), and runs it with `-typecheck`,
+`-diagnostic-style llvm`, a file list of every source of the module, and as primary sources a
+share of them for each of as many frontends at once as the build had CPUs (the CPUs of
+`--cpus`, or all), each under `harness/limited`. The flags, the search paths and the sources are
+those of the build that failed, so the errors are the compiler's on this tree and this stage;
+they are placed in probes as the build's are, and every probe they name is left out as one the
+build named, with the diagnostics of the type-check. A probe the build named keeps the build's
+diagnostics. Errors that only a later stage of the compiler finds (in SIL) are not type-check
+errors and are found by the builds as before, and so is everything the search by halving finds.
+The next build is then of what is left: it succeeds, or names what the type-check could not. A
+line on standard error gives the number the type-check added, and no name; its files are below
+`type-check/` of the directory of `excluded.json`.
+
+A frontend that a signal or the memory limit of its scope ended is said on standard error, and
+the type-check names nothing; the builds go on as without it. A frontend that ends with another
+status than 0 or 1, or with 1 and no error, ends the run (status 3) with a message that names the
+file below `type-check/` where what it said is kept. The type-check counts toward the seconds of
+the budget and is no build.
+
+Measured on `tools/conform --filter Foundation/NSURL` (632 probes, 89 of which do not compile,
+all of them tried again after a change of a file of ProbeKit): before, 6 builds (5 failed) of 59
+seconds, 95 seconds in all; with the type-check, 2 builds of 32 seconds with the type-check, 50
+seconds in all, which named 48 probes beside the 41 of the first build; the same 452 of 632
+passed, with the same output of the comparator. In `test_settles.py`, 1,000 of 1,800 probes in
+12 parts that do not compile, with a build that names at most 5 a failed build: without the
+type-check a budget of 40 builds finds at most 200; with it, from nothing, after a change of the
+package and from the shared record alike, 24 builds, two a part, with the verdicts of a build that
+names every error at once.
 
 ## Shared with other worktrees
 

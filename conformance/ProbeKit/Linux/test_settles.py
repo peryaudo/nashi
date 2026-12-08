@@ -1,0 +1,260 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Tests of the type-check that follows a failed build which names probes (README.md, "What a
+run does", step 5): a run in parts with 1,000 probes that do not compile, whose stand-in build
+names about five of them to a failed build, as the builds of the kept branch of
+`Foundation/ValueClasses` did, settles in two builds a part from nothing, after a change of the
+package, and from the shared record, with the verdicts of a build that names every error at
+once; and what a frontend that fails, is ended, or is of no source of the stage does.
+
+Run by `tools/conform --selftest`, and so by `make check`.
+"""
+import contextlib
+import io
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+import unittest
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import runner  # noqa: E402
+import test_at_once as twins  # noqa: E402
+import test_runner as stand  # noqa: E402
+
+# Stands in for swift-frontend in a type-check: every primary source that holds DOES_NOT_COMPILE
+# (or NEEDS_API without Sources/Api.swift) gets the error the stand-in build gives it, on
+# standard error, as `-diagnostic-style llvm` writes it; the status is 1 when it gave an error.
+# It refuses (status 9) a command line that still holds what is the build's job's own. In
+# `frontend.mode`: `status 2` ends with that status and no diagnostic, `signal` kills itself,
+# `elsewhere` gives an error in a file outside the stage and none of the primaries'.
+FRONTEND = r'''#!/usr/bin/env python3
+import json, os, signal, sys
+root = os.getcwd()
+mode = open(os.path.join(root, "frontend.mode")).read().strip() if os.path.exists(os.path.join(root, "frontend.mode")) else ""
+argv = sys.argv[1:]
+with open(os.path.join(root, "frontend.calls"), "a") as f:
+    f.write(json.dumps(argv) + "\n")
+if argv[:2] != ["-frontend", "-typecheck"] or any(word in argv for word in ("-c", "-o", "-primary-file", "-index-store-path", "-color-diagnostics")) \
+        or argv.count("-filelist") != 1 or argv.count("-primary-filelist") != 1 or argv[-6:-4] != ["-diagnostic-style", "llvm"]:
+    sys.exit(9)
+every = open(argv[argv.index("-filelist") + 1]).read().split()
+primaries = open(argv[argv.index("-primary-filelist") + 1]).read().split()
+if not set(primaries) <= set(every):
+    sys.exit(9)
+if mode == "status 2":
+    sys.exit(2)
+if mode == "signal":
+    os.kill(os.getpid(), signal.SIGKILL)
+if mode == "elsewhere":
+    sys.stderr.write("%s:1:1: error: broken elsewhere\n" % os.path.join(root, "Sources", "Thing.swift"))
+    sys.exit(1)
+failed = False
+for path in primaries:
+    text = open(path).read()
+    if "DOES_NOT_COMPILE" in text or ("NEEDS_API" in text and not os.path.exists(os.path.join(root, "Sources", "Api.swift"))):
+        sys.stderr.write("%s:2:5: error: cannot find 'missingAPI' in scope\n" % path)
+        failed = True
+sys.exit(1 if failed else 0)
+'''
+
+AREAS = ["Area%02d" % index for index in range(12)]
+PER_AREA = 150
+# 1,000 of the 1,800 probes do not compile: five of every nine, in every area.
+NAMES = ["Mod/%s/p%03d" % (area, index) for area in AREAS for index in range(PER_AREA)]
+BROKEN = [name for position, name in enumerate(NAMES) if position % 9 < 5][:1000]
+# About what a failed build of the kept branch named: 930 probes in 200 builds.
+NAMED_PER_BUILD = 5
+
+
+def words(path):
+    with open(path) as f:
+        return f.read().split()
+
+
+class Settles(unittest.TestCase):
+    def setUp(self):
+        self.home = os.path.realpath(tempfile.mkdtemp(prefix="nashi-settles-"))
+        self.addCleanup(shutil.rmtree, self.home, True)
+
+    def tree(self, mode, names=NAMES, broken=BROKEN):
+        tree = stand.Tree(self)
+        for name in names:
+            tree.probe(name, extra="DOES_NOT_COMPILE" if name in broken else "")
+        tree.write("frontend", FRONTEND)
+        os.chmod(tree.path("frontend"), 0o755)
+        tree.mode("gateway", mode)
+        return tree
+
+    def run_tree(self, tree, builds=None, record=None):
+        """Runs the tree in parts of one area each. Returns the runner, the stop (None for a
+        run that finished) and what it printed on standard error."""
+        made = tree.new_runner()
+        made.part_probes = PER_AREA
+        made.shared = None if record is None else runner.Shared(record, "toolchain")
+        if builds is not None:
+            made.max_builds = builds
+        printed, stop = io.StringIO(), None
+        with contextlib.redirect_stderr(printed):
+            try:
+                made.run().close()
+            except runner.Stop as caught:
+                stop = caught
+        return made, stop, printed.getvalue()
+
+    def documents(self, tree, names=NAMES):
+        return {name: tree.document(name) for name in names}
+
+    def frontend_calls(self, tree):
+        if not os.path.exists(tree.path("frontend.calls")):
+            return []
+        with open(tree.path("frontend.calls")) as f:
+            return [json.loads(line) for line in f]
+
+    def test_a_run_in_parts_with_a_thousand_probes_that_do_not_compile_settles_in_two_builds_a_part(self):
+        # What a build that names every error at once leaves out, and the verdicts it gives.
+        whole = self.tree("")
+        _, stop, _ = self.run_tree(whole)
+        self.assertIsNone(stop, stop and stop.message)
+        self.assertEqual(len(whole.gateway_calls()), len(AREAS) * 2)
+        expected = self.documents(whole)
+        self.assertEqual(sorted(name for name, document in expected.items() if document.get("status") == "build_error"), sorted(BROKEN))
+
+        # The stand-in names five a failed build at most: without the type-check a budget of 40
+        # builds finds at most 200 of the 1,000.
+        alone = self.tree("waves %d" % NAMED_PER_BUILD)
+        _, stop, _ = self.run_tree(alone, builds=40)
+        self.assertIsNotNone(stop)
+        self.assertEqual(stop.status, runner.FAILED)
+        self.assertIn("after 40 builds", stop.message)
+        found = re.search(r"with (\d+) of the (\d+) probes left out so far", stop.message)
+        self.assertIsNotNone(found, stop.message)
+        self.assertLessEqual(int(found.group(1)), NAMED_PER_BUILD * 40)
+
+        # The same stand-in with the command line of its failed job in the log: from nothing,
+        # one failed build and one that succeeds for every part.
+        fresh = self.tree("waves %d frontend" % NAMED_PER_BUILD)
+        made, stop, printed = self.run_tree(fresh)
+        self.assertIsNone(stop, stop and stop.message)
+        self.assertEqual(len(fresh.gateway_calls()), len(AREAS) * 2)
+        self.assertEqual(made.builds, len(AREAS) * 2)
+        self.assertEqual(printed.count("conform: the type-check of the stage of build "), len(AREAS))
+        self.assertEqual(self.documents(fresh), expected)
+        calls = self.frontend_calls(fresh)
+        # As many frontends at once as the build had CPUs for each part, and every source of the
+        # stage a primary source of one of them, once (the lists are those of the last part).
+        every = words(calls[0][calls[0].index("-filelist") + 1])
+        count = min(len(os.sched_getaffinity(0)), len(every))
+        self.assertEqual(len(calls), len(AREAS) * count)
+        primaries = [path for call in calls[:count] for path in words(call[call.index("-primary-filelist") + 1])]
+        self.assertEqual(sorted(primaries), sorted(every))
+
+        # After a change of the package every entry is tried again: two builds a part.
+        fresh.write("Sources/Api.swift", "// a change of the package\n")
+        made, stop, printed = self.run_tree(fresh)
+        self.assertIsNone(stop, stop and stop.message)
+        self.assertEqual(made.builds, len(AREAS) * 2)
+        self.assertEqual(self.documents(fresh), expected)
+
+        # A fresh worktree with the record of a run of another: two builds a part.
+        record = os.path.join(self.home, "record")
+        main = self.tree("waves %d frontend" % NAMED_PER_BUILD)
+        _, stop, _ = self.run_tree(main, record=record)
+        self.assertIsNone(stop, stop and stop.message)
+        other = self.tree("waves %d frontend" % NAMED_PER_BUILD)
+        made, stop, printed = self.run_tree(other, record=record)
+        self.assertIsNone(stop, stop and stop.message)
+        hinted = re.findall(r"^conform: (\d+) probes that a run of this or another worktree found not to compile", printed, re.M)
+        self.assertEqual((len(hinted), sum(int(count) for count in hinted)), (len(AREAS), len(BROKEN)))
+        self.assertEqual(made.builds, len(AREAS) * 2)
+        self.assertEqual(self.documents(other), expected)
+
+    def replaced(self, text, old, new):
+        self.assertEqual(text.count(old), 1)
+        return text.replace(old, new)
+
+    def small(self, frontend_mode):
+        names = ["Mod/Area/p%02d" % index for index in range(60)]
+        broken = names[::3]
+        tree = self.tree("waves 2 frontend", names=names, broken=broken)
+        if frontend_mode:
+            tree.mode("frontend", frontend_mode)
+        return tree, names, broken
+
+    def test_a_frontend_that_ends_with_another_status_ends_the_run_and_its_output_is_kept(self):
+        tree, _, _ = self.small("status 2")
+        _, stop, _ = self.run_tree(tree)
+        self.assertIsNotNone(stop)
+        self.assertEqual(stop.status, runner.FAILED)
+        self.assertRegex(stop.message, r"\Athe type-check of the stage after build 1 ended with status 2; what it said is in "
+                                       r"\.build/conform/conformance/holdout/type-check/said-\d+\.txt\Z")
+
+    def test_a_frontend_that_is_ended_names_nothing_and_the_builds_go_on_with_the_same_verdicts(self):
+        tree, names, broken = self.small("signal")
+        made, stop, printed = self.run_tree(tree)
+        self.assertIsNone(stop, stop and stop.message)
+        self.assertIn("conform: a frontend of the type-check of the stage of build 1 was ended; the build names what it named\n", printed)
+        self.assertNotIn("more probes that do not compile", printed)
+        self.assertGreater(made.builds, 3)
+        self.assertEqual(sorted(name for name in names if tree.document(name).get("status") == "build_error"), broken)
+
+    def test_an_error_outside_the_stage_names_no_probe(self):
+        tree, names, broken = self.small("elsewhere")
+        made, stop, printed = self.run_tree(tree)
+        self.assertIsNone(stop, stop and stop.message)
+        self.assertNotIn("more probes that do not compile", printed)
+        self.assertGreater(made.builds, 3)
+        self.assertEqual(sorted(name for name in names if tree.document(name).get("status") == "build_error"), broken)
+
+    def test_a_job_that_does_not_compile_the_stage_is_not_type_checked(self):
+        tree, names, broken = self.small("")
+        # The gateway's file list then lacks the stage's table.
+        gateway = tree.path("gateway")
+        with open(gateway) as f:
+            text = f.read()
+        with open(gateway, "w") as f:
+            f.write(self.replaced(text, 'sorted(path for path in files if path.endswith(".swift"))',
+                                 'sorted(path for path in files if path.endswith(".swift") and not path.endswith("RegisteredProbes.swift"))'))
+        made, stop, printed = self.run_tree(tree)
+        self.assertIsNone(stop, stop and stop.message)
+        self.assertIn("conform: the failed job of build 1 does not compile the sources of this stage; no type-check follows it\n", printed)
+        self.assertEqual(self.frontend_calls(tree), [])
+        self.assertEqual(sorted(name for name in names if tree.document(name).get("status") == "build_error"), broken)
+
+    def test_a_log_that_is_no_regular_file_gives_no_type_check(self):
+        tree, names, broken = self.small("")
+        gateway = tree.path("gateway")
+        with open(gateway) as f:
+            text = f.read()
+        with open(gateway, "w") as f:
+            f.write(self.replaced(text, 'if frontend_log:\n    answer["log"] = frontend_log\n', 'if frontend_log:\n    answer["log"] = os.devnull\n'))
+        made, stop, printed = self.run_tree(tree)
+        self.assertIsNone(stop, stop and stop.message)
+        self.assertEqual(self.frontend_calls(tree), [])
+        self.assertEqual(sorted(name for name in names if tree.document(name).get("status") == "build_error"), broken)
+
+
+class SameAsSerial(twins.Twins):
+    """A run at once with the type-check settles what the serial run of the same tree settles."""
+
+    def test_the_type_check_settles_at_once_as_serially(self):
+        def made_with_frontend(made):
+            self.probes(made, rows=False)
+            made.write("frontend", FRONTEND)
+            os.chmod(made.path("frontend"), 0o755)
+            made.mode("gateway", "waves 1 frontend")
+        self.both(made_with_frontend)
+        said = self.run_both(kinds=(runner.PUBLIC, runner.HOLDOUT))
+        self.assertIn("conform: the type-check of the stage of build ", said)
+        self.assertIn("conform: the type-check of the stage of build ", self.serial.errors)
+        self.both(lambda made: made.write("Sources/Api.swift", "// the API\n"))
+        self.run_both(kinds=(runner.PUBLIC, runner.HOLDOUT))
+        self.both(lambda made: os.unlink(made.path("Sources", "Api.swift")))
+        self.run_both(kinds=(runner.PUBLIC, runner.HOLDOUT))
+
+
+if __name__ == "__main__":
+    unittest.main()
