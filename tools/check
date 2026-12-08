@@ -20,7 +20,7 @@ import time
 
 WT = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
 TEST_SUITES = ("UnimplementedTests JSONValueTests ProbeRunLoopTests RecorderTests RegistryTests SnapshotTests VirtualClockTests HostPlanTests HostRunTests "
-               "ApiUsageCollectorTests ApiUsageScanTests ApiUsagePinsTests ApiUsageCommandTests").split()
+               "ApiUsageCollectorTests ApiUsageScanTests ApiUsagePinsTests ApiUsageCommandTests SwiftDeclsTests").split()
 LINT = ["tools/claudemd-check", "tools/lint-integrity", "tools/license-check", "tools/hook-test", "tools/gen-registry --check",
         "tools/conform --target-areas", "tools/clone-apps --check", "tools/readme-check"]
 # The self-tests of the tools and judges, run when a path of TOOL_PATHS changed.

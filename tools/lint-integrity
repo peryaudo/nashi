@@ -9,12 +9,37 @@
  5. Apple-named modules expose no public symbol missing from api-docs/<Module>.json.
  6. Long comment blocks that argue for a workaround are rejected.
  7. PROMPT.md §2.1-§2.3 has the pinned text (--print-section2-hash prints the hash of the file's).
+ 8. No public member of an Apple-named module is a silent stub (§2.3 item 2).
+
+    tools/lint-integrity                         run the self-test, then check this tree (make check)
+    tools/lint-integrity --self-test             run the self-test only
+    tools/lint-integrity --print-section2-hash   print the hash of PROMPT.md §2.1-§2.3
+
+Exit status: 0 nothing found, 1 violations or a failed self-test, 2 the check itself could not run.
+
+What a Swift file declares, its comments and its stubs come from tools/swift-decls (swift-syntax;
+its README states the format, version 1), run once over the Swift files of each module directory
+of Sources/. Checks 5 and 8 read the declarations that other modules can see: types, typealiases,
+associated types, functions and operators, initializers, subscripts, properties, enum cases and
+macros, at file scope, in types and in extensions, named as api-docs names them
+(`Type.member(label:)`). A member passes when api-docs has its name, or the name of the same member
+on a protocol or class its type inherits from: through the inheritance clauses of Sources/, the
+conformances api-docs lists, and the protocols of the standard library in STANDARD_LIBRARY. A
+silent stub is a body, of a function, a subscript or a property accessor, that has no statement
+or gives back one literal, and that neither the body nor the declaration says anything about in a
+comment. Check 6 reads the comments of Swift files from tools/swift-decls and of C, Objective-C
+and C++ files with c_comments; a run of adjacent `//` lines or one `/* */` comment that spans six
+lines or more and argues for a workaround fails; documentation comments (`///`, `/** */`) do not.
 """
 import hashlib
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
+import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMAGE = re.compile(r"\.(png|jpe?g|gif|webp|heic|heif|tiff?|bmp)$", re.I)
@@ -42,43 +67,173 @@ BASH_TIMEOUT_MS = "240000"
 SECTION2_SHA256 = "d3fce05138cd2e79abe42645c163c347da390c9494539f592ec374fb4b64f562"
 HOOK_COMMAND = 'python3 "${CLAUDE_PROJECT_DIR}/.claude/hooks/pretool.py"'
 HOOK_TOOLS = {"Bash", "Write", "Edit", "MultiEdit", "NotebookEdit", "Read", "Grep", "Glob", "WebFetch", "WebSearch"}
-DECLARATION = re.compile(
-    r"^\s*(?:@[\w().:, \"]+\s+)*(?:public|open)\s+(?:(?:final|static|class|override|mutating|nonmutating|convenience|required|indirect|nonisolated|lazy|weak|unowned)\s+)*"
-    r"(?:class|struct|enum|protocol|actor|typealias|func|var|let|case|associatedtype)\s+`?([A-Za-z_][A-Za-z0-9_]*)`?")
+C_FAMILY = (".c", ".h", ".m", ".mm", ".cpp")
+# The fakes of PROMPT.md §8 L6, which §2.3 item 2 exempts from the stub check.
+L6_FAKES = {"CoreLocation", "UserNotifications", "StoreKit", "PhotosUI", "AVFoundation", "MapKit", "WebKit"}
+SWIFT_DECLS_FORMAT = 1
+BUILT = []  # holds True once this process has built tools/swift-decls
+# The requirements of the standard library's protocols that Nashi's types implement, each with the
+# protocols it inherits (swiftlang/swift, stdlib/public/core: Equatable.swift, Hashable.swift,
+# Comparable.swift, OutputStream.swift, Mirror.swift, PlaygroundDisplay.swift, Codable.swift,
+# Integers.swift, Stride.swift, ErrorType.swift, BridgeObjectiveC.swift, AnyHashable.swift).
+STANDARD_LIBRARY = {
+    "Equatable": ([], ["==(_:_:)"]),
+    "Hashable": (["Equatable"], ["hash(into:)", "hashValue"]),
+    "Comparable": (["Equatable"], ["<(_:_:)", "<=(_:_:)", ">(_:_:)", ">=(_:_:)"]),
+    "CustomStringConvertible": ([], ["description"]),
+    "CustomDebugStringConvertible": ([], ["debugDescription"]),
+    "CustomReflectable": ([], ["customMirror"]),
+    "CustomPlaygroundDisplayConvertible": ([], ["playgroundDescription"]),
+    "Encodable": ([], ["encode(to:)"]),
+    "Decodable": ([], ["init(from:)"]),
+    "Codable": (["Encodable", "Decodable"], []),
+    "AdditiveArithmetic": (["Equatable"], ["zero", "+(_:_:)", "+=(_:_:)", "-(_:_:)", "-=(_:_:)"]),
+    "Numeric": (["AdditiveArithmetic"], ["Magnitude", "magnitude", "init(exactly:)", "*(_:_:)", "*=(_:_:)"]),
+    "SignedNumeric": (["Numeric"], ["-(_:)", "negate()"]),
+    "Strideable": (["Comparable"], ["Stride", "distance(to:)", "advanced(by:)"]),
+    "Error": ([], ["_domain", "_code", "_userInfo", "_getEmbeddedNSError()"]),
+    "_ObjectiveCBridgeable": ([], ["_ObjectiveCType", "_bridgeToObjectiveC()", "_forceBridgeFromObjectiveC(_:result:)",
+                                   "_conditionallyBridgeFromObjectiveC(_:result:)", "_unconditionallyBridgeFromObjectiveC(_:)"]),
+    "_HasCustomAnyHashableRepresentation": ([], ["_toCustomAnyHashable()"]),
+}
+# NSObject is declared in Objective-C, where it adopts the protocol NSObject (objc4, runtime/NSObject.h),
+# which Swift names NSObjectProtocol.
+OBJECTIVE_C_INHERITANCE = {"NSObject": ["NSObjectProtocol"]}
+
+
+class CannotCheck(Exception):
+    pass
 
 
 def walk(top, suffixes=None):
-    for base, dirs, files in os.walk(os.path.join(ROOT, top)):
+    return walk_under(ROOT, top, suffixes)
+
+
+def walk_under(root, top, suffixes=None):
+    for base, dirs, files in os.walk(os.path.join(root, top)):
         dirs[:] = [d for d in dirs if d not in {".build", ".git"}]
         for name in sorted(files):
             if suffixes is None or name.endswith(suffixes):
                 yield os.path.join(base, name)
 
 
-def check_sources(errors):
-    for path in walk("Sources", (".swift", ".c", ".h", ".m", ".mm", ".cpp")):
-        relative = os.path.relpath(path, ROOT)
-        with open(path, errors="replace") as f:
-            lines = f.read().splitlines()
-        apple_licensed = relative.startswith("Sources/ObjCRuntime/objc4/")
-        if not apple_licensed and not any("SPDX-License-Identifier: Apache-2.0" in l for l in lines[:3]):
-            errors.append("%s: missing SPDX-License-Identifier: Apache-2.0 header" % relative)
-        run = []
-        for number, line in enumerate(lines + [""], 1):
-            if TEST_DEPENDENCE.search(line) and not apple_licensed:
-                errors.append("%s:%d: Sources/ must not depend on probes, goldens, or test inputs (§2.3.1)" % (relative, number))
-            stripped = line.strip()
-            if stripped.startswith("//") and not stripped.startswith("///"):
-                run.append(stripped)
-                continue
-            if len(run) >= 6 and EXCUSE.search(" ".join(run)):
-                errors.append("%s:%d: long comment justifying a workaround (§2.3.5)" % (relative, number - 1))
+def swift_decls(root, paths):
+    """The report of tools/swift-decls on `paths`, checked against the format of its README."""
+    if not paths:
+        return {}
+    if not BUILT:
+        built = subprocess.run(["bash", "-c", ". harness/env.sh && swift build --product swift-decls"], cwd=ROOT,
+                               stdin=subprocess.DEVNULL, capture_output=True, text=True, errors="replace")
+        if built.returncode != 0:
+            raise CannotCheck("swift build --product swift-decls ended with status %d: %s" % (built.returncode, (built.stdout + built.stderr)[-2000:]))
+        BUILT.append(True)
+    tool = os.path.join(ROOT, ".build", "debug", "swift-decls")
+    done = subprocess.run([tool] + paths, cwd=root, stdin=subprocess.DEVNULL, capture_output=True, text=True, errors="replace")
+    if done.returncode != 0:
+        raise CannotCheck("tools/swift-decls ended with status %d: %s" % (done.returncode, done.stderr.strip()[-2000:]))
+    try:
+        report = json.loads(done.stdout)
+    except ValueError as error:
+        raise CannotCheck("tools/swift-decls gave no JSON: %s" % error)
+    if not isinstance(report, dict) or report.get("format") != SWIFT_DECLS_FORMAT or not isinstance(report.get("files"), list) \
+            or [f.get("path") for f in report["files"] if isinstance(f, dict)] != paths:
+        raise CannotCheck("tools/swift-decls answered in a format other than version %d of its README, or not for the files asked" % SWIFT_DECLS_FORMAT)
+    return {f["path"]: f for f in report["files"]}
+
+
+def c_comments(text):
+    """The comments of C, Objective-C or C++ source: (kind, first line, last line, text); kind is
+    line, block, docLine or docBlock. String and character literals are passed over."""
+    found, i, line, n = [], 0, 1, len(text)
+    while i < n:
+        c = text[i]
+        if c == "\n":
+            line += 1
+            i += 1
+        elif c in "\"'":
+            i += 1
+            while i < n and text[i] != c and text[i] != "\n":
+                i += 2 if text[i] == "\\" else 1
+            i += 1
+        elif text.startswith("//", i):
+            j = text.find("\n", i)
+            j = n if j < 0 else j
+            body = text[i:j]
+            found.append(("docLine" if body.startswith("///") else "line", line, line, body))
+            i = j
+        elif text.startswith("/*", i):
+            j = text.find("*/", i + 2)
+            j = n if j < 0 else j + 2
+            body = text[i:j]
+            kind = "docBlock" if body.startswith("/**") and body != "/**/" else "block"
+            found.append((kind, line, line + body.count("\n"), body))
+            line += body.count("\n")
+            i = j
+        else:
+            i += 1
+    return found
+
+
+def excuses(comments):
+    """The last lines of the runs of comments that argue for a workaround (§2.3 item 5)."""
+    found, run = [], []
+
+    def close():
+        if run and run[-1][1] - run[0][0] + 1 >= 6 and EXCUSE.search(" ".join(t for _, _, t in run)):
+            found.append(run[-1][1])
+    for kind, first, last, text in sorted(comments, key=lambda c: (c[1], c[2])):
+        if kind == "block":
+            close()
+            run = [(first, last, text)]
+            close()
             run = []
+        elif kind == "line":
+            if run and first > run[-1][1] + 1:
+                close()
+                run = []
+            run.append((first, last, text))
+        else:
+            close()
+            run = []
+    close()
+    return found
+
+
+def source_files(root):
+    """Every file of Sources/ checked here, by its module directory."""
+    modules = {}
+    for path in walk_under(root, "Sources", (".swift",) + C_FAMILY):
+        relative = os.path.relpath(path, root)
+        parts = relative.split(os.sep)
+        modules.setdefault(parts[1] if len(parts) > 2 else "", []).append(relative)
+    return modules
+
+
+def check_sources(errors, root=None, reports=None):
+    root = root or ROOT
+    for module, files in sorted(source_files(root).items()):
+        swift = reports[module] if reports is not None else swift_decls(root, [f for f in files if f.endswith(".swift")])
+        for relative in files:
+            with open(os.path.join(root, relative), errors="replace") as f:
+                text = f.read()
+            lines = text.splitlines()
+            apple_licensed = relative.startswith("Sources/ObjCRuntime/objc4/")
+            if not apple_licensed and not any("SPDX-License-Identifier: Apache-2.0" in l for l in lines[:3]):
+                errors.append("%s: missing SPDX-License-Identifier: Apache-2.0 header" % relative)
+            for number, line in enumerate(lines, 1):
+                if TEST_DEPENDENCE.search(line) and not apple_licensed:
+                    errors.append("%s:%d: Sources/ must not depend on probes, goldens, or test inputs (§2.3.1)" % (relative, number))
+            if relative.endswith(".swift"):
+                comments = [(c["kind"], c["line"], c["endLine"], c["text"]) for c in swift[relative]["comments"]]
+            else:
+                comments = c_comments(text)
+            for number in excuses(comments):
+                errors.append("%s:%d: long comment justifying a workaround (§2.3.5)" % (relative, number))
     for top in ("Tests", "conformance/ProbeKit", "fuzz"):
-        for path in walk(top, (".swift",)):
+        for path in walk_under(root, top, (".swift",)):
             with open(path, errors="replace") as f:
                 if "SPDX-License-Identifier: Apache-2.0" not in f.read(300):
-                    errors.append("%s: missing SPDX-License-Identifier: Apache-2.0 header" % os.path.relpath(path, ROOT))
+                    errors.append("%s: missing SPDX-License-Identifier: Apache-2.0 header" % os.path.relpath(path, root))
 
 
 def check_images(errors):
@@ -155,29 +310,75 @@ def check_settings(errors):
                 errors.append(".claude/workflows/%s: agent type %s is not one of the roles" % (name, kind))
 
 
-def check_public_symbols(errors):
-    sources = os.path.join(ROOT, "Sources")
-    if not os.path.isdir(sources):
-        return
-    for module in sorted(os.listdir(sources)):
-        if NASHI_MODULES.match(module) or not os.path.isdir(os.path.join(sources, module)):
-            continue
-        documented = None
-        api_path = os.path.join(ROOT, "api-docs", module + ".json")
-        if os.path.exists(api_path):
-            with open(api_path) as f:
-                documented = {re.split(r"[.(]", s["name"].split(".")[-1])[0] for s in json.load(f)["symbols"]}
-        for path in walk(os.path.join("Sources", module), (".swift",)):
-            with open(path, errors="replace") as f:
-                for number, line in enumerate(f, 1):
-                    m = DECLARATION.match(line)
-                    if not m:
-                        continue
-                    if documented is None:
-                        errors.append("%s:%d: public symbol in a module without api-docs/%s.json (§7.5)" % (os.path.relpath(path, ROOT), number, module))
-                        break
-                    if m.group(1) not in documented:
-                        errors.append("%s:%d: public symbol %s is not in api-docs/%s.json (§7.5)" % (os.path.relpath(path, ROOT), number, m.group(1), module))
+def module_reports(root):
+    """The tools/swift-decls report of each module directory of Sources/, by module."""
+    return {module: swift_decls(root, [f for f in files if f.endswith(".swift")]) for module, files in sorted(source_files(root).items())}
+
+
+def documented(root, module):
+    """The names api-docs/<module>.json gives, and the conformances it lists; None without the file."""
+    path = os.path.join(root, "api-docs", module + ".json")
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path) as f:
+            symbols = json.load(f)["symbols"]
+        names = {s["name"] for s in symbols}
+        conformances = [s["name"].split(":", 1) for s in symbols if s["kind"] == "conformance"]
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise CannotCheck("api-docs/%s.json cannot be read: %s" % (module, error))
+    if any(len(c) != 2 for c in conformances):
+        raise CannotCheck("api-docs/%s.json: a conformance is not named <Type>:<Protocol>" % module)
+    return names, conformances
+
+
+def check_public_symbols(errors, root=None, reports=None):
+    root = root or ROOT
+    reports = module_reports(root) if reports is None else reports
+    apple = [m for m in sorted(reports) if m and not NASHI_MODULES.match(m)]
+    docs = {m: documented(root, m) for m in apple}
+    names = set().union(*(d[0] for d in docs.values() if d))
+    inherits = {t: set(ps) for t, ps in OBJECTIVE_C_INHERITANCE.items()}
+    for protocol, (parents, _) in STANDARD_LIBRARY.items():
+        inherits.setdefault(protocol, set()).update(parents)
+    for d in docs.values():
+        for type_name, protocol in d[1] if d else []:
+            inherits.setdefault(type_name, set()).add(protocol)
+    for files in reports.values():
+        for report in files.values():
+            for entry in report["inheritance"]:
+                inherits.setdefault(entry["type"], set()).update(re.sub(r"^@\w+\s+", "", t) for t in entry["inherits"])
+
+    def ancestors(type_name):
+        seen, todo = set(), [type_name]
+        while todo:
+            for parent in inherits.get(todo.pop(), ()):
+                if parent not in seen:
+                    seen.add(parent)
+                    todo.append(parent)
+        return seen
+
+    def known(declaration):
+        if declaration["name"] in names:
+            return True
+        enclosing = declaration["enclosing"]
+        if not enclosing:
+            return False
+        member = declaration["name"][len(enclosing) + 1:]
+        return any(a + "." + member in names or member in STANDARD_LIBRARY.get(a, ([], []))[1] for a in ancestors(enclosing))
+
+    for module in apple:
+        for path, report in reports[module].items():
+            for declaration in report["declarations"]:
+                if docs[module] is None:
+                    errors.append("%s:%d: public symbol in a module without api-docs/%s.json (§7.5)" % (path, declaration["line"], module))
+                    break
+                if not known(declaration):
+                    errors.append("%s:%d: public symbol %s is not in api-docs/%s.json (§7.5)" % (path, declaration["line"], declaration["name"], module))
+            if module not in L6_FAKES:
+                for stub in report["stubs"]:
+                    errors.append("%s:%d: %s is a silent stub (%s); an unimplemented API calls nashiUnimplemented (§2.3.2)"
+                                  % (path, stub["line"], stub["name"], stub["what"]))
 
 
 def section2_hash():
@@ -199,20 +400,197 @@ def check_prompt(errors):
                       "together with SECTION2_SHA256 in tools/lint-integrity" % found)
 
 
-def main():
-    if sys.argv[1:] == ["--print-section2-hash"]:
+def main(argv):
+    if argv == ["--print-section2-hash"]:
         print(section2_hash())
         return 0
+    if argv not in ([], ["--self-test"]):
+        print("usage: tools/lint-integrity [--self-test | --print-section2-hash]", file=sys.stderr)
+        return 2
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase(SelfTest)
+    result = unittest.TextTestRunner(stream=sys.stderr, verbosity=1).run(suite)
+    if not result.wasSuccessful() or result.skipped or result.testsRun == 0:
+        print("lint-integrity: the self-test failed")
+        return 1
+    if argv:
+        return 0
     errors = []
-    check_prompt(errors)
-    check_sources(errors)
-    check_images(errors)
-    check_settings(errors)
-    check_public_symbols(errors)
+    try:
+        reports = module_reports(ROOT)
+        check_prompt(errors)
+        check_sources(errors, ROOT, reports)
+        check_images(errors)
+        check_settings(errors)
+        check_public_symbols(errors, ROOT, reports)
+    except CannotCheck as error:
+        print("lint-integrity: cannot check: %s" % error)
+        return 2
     for error in errors:
         print("lint-integrity: " + error)
     return 1 if errors else 0
 
 
+class SelfTest(unittest.TestCase):
+    """Each case builds a small tree under Sources/ and api-docs/ and names every error it gives."""
+
+    def setUp(self):
+        self.root = tempfile.mkdtemp(prefix="lint-integrity-")
+        self.addCleanup(shutil.rmtree, self.root)
+
+    def write(self, relative, text):
+        path = os.path.join(self.root, relative)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as f:
+            f.write(text)
+
+    def docs(self, module, *names, conformances=()):
+        symbols = [{"name": n, "kind": "method"} for n in names] + [{"name": c, "kind": "conformance"} for c in conformances]
+        self.write("api-docs/%s.json" % module, json.dumps({"module": module, "symbols": symbols}))
+
+    def swift(self, relative, body):
+        self.write(relative, "// SPDX-License-Identifier: Apache-2.0\n" + body)
+
+    def errors(self):
+        errors = []
+        reports = module_reports(self.root)
+        check_sources(errors, self.root, reports)
+        check_public_symbols(errors, self.root, reports)
+        return errors
+
+    def test_public_members_of_every_kind_are_held_to_api_docs(self):
+        self.docs("Combine", "S", "S.init(x:)", "S.subscript(_:)", "S.==(_:_:)", "S.f(_:)", "S.v", "E", "E.a(_:)", "Top()")
+        self.swift("Sources/Combine/S.swift", "\n".join([
+            "public struct S {",
+            "    public init(x: Int) { nashiUnimplemented(\"S.init(x:)\") }",
+            "    public init(y: Int) { nashiUnimplemented(\"S.init(y:)\") }",
+            "    public subscript(i: Int) -> Int { i }",
+            "    public subscript(at i: Int) -> Int { i }",
+            "    public static func == (a: S, b: S) -> Bool { a.v == b.v }",
+            "    public static func + (a: S, b: S) -> S { a }",
+            "    public var v: Int { 1 + 1 }",
+            "}",
+            "extension S {",
+            "    public func f(_ x: Int) { print(x) }",
+            "    public func g() { print(0) }",
+            "}",
+            "public enum E { case a(Int), b }",
+            "public func Top() { print(1) }",
+            "public func other() { print(2) }",
+            ""]))
+        self.assertEqual(self.errors(), [
+            "Sources/Combine/S.swift:4: public symbol S.init(y:) is not in api-docs/Combine.json (§7.5)",
+            "Sources/Combine/S.swift:6: public symbol S.subscript(at:) is not in api-docs/Combine.json (§7.5)",
+            "Sources/Combine/S.swift:8: public symbol S.+(_:_:) is not in api-docs/Combine.json (§7.5)",
+            "Sources/Combine/S.swift:13: public symbol S.g() is not in api-docs/Combine.json (§7.5)",
+            "Sources/Combine/S.swift:15: public symbol E.b is not in api-docs/Combine.json (§7.5)",
+            "Sources/Combine/S.swift:17: public symbol other() is not in api-docs/Combine.json (§7.5)",
+        ])
+
+    def test_a_member_documented_on_what_its_type_inherits_from_passes(self):
+        self.docs("Foundation", "P", "P.req()", "C", "D", "Q.q", "NSObjectProtocol.isEqual(_:)", conformances=["D:Q"])
+        self.swift("Sources/Foundation/C.swift", "\n".join([
+            "public protocol P { func req() }",
+            "open class C: NSObject, P, CustomStringConvertible {",
+            "    public func req() { print(0) }",
+            "    public var description: String { String(1) }",
+            "    open override func isEqual(_ object: Any?) -> Bool { object == nil }",
+            "    public func notInherited() { print(0) }",
+            "}",
+            "public struct D: Hashable {",
+            "    public var q: Int { 1 + 1 }",
+            "    public func hash(into hasher: inout Hasher) { hasher.combine(q) }",
+            "    public static func == (a: D, b: D) -> Bool { a.q == b.q }",
+            "    public var debugDescription: String { String(2) }",
+            "}",
+            ""]))
+        self.assertEqual(self.errors(), [
+            "Sources/Foundation/C.swift:7: public symbol C.notInherited() is not in api-docs/Foundation.json (§7.5)",
+            "Sources/Foundation/C.swift:13: public symbol D.debugDescription is not in api-docs/Foundation.json (§7.5)",
+        ])
+
+    def test_what_other_modules_cannot_see_is_not_held_to_api_docs(self):
+        self.docs("Combine", "Shown")
+        self.swift("Sources/Combine/A.swift", "\n".join([
+            "struct Hidden { public func f() { print(0) } }",
+            "extension Hidden { public func g() { print(0) } }",
+            "public struct Shown { func h() {} }",
+            "internal extension Shown { func i() {} }",
+            "public extension Shown { private func j() {} }",
+            "func k() {}",
+            ""]))
+        self.swift("Sources/NashiRuntime/N.swift", "public func nashiOwn() {}\n")
+        self.assertEqual(self.errors(), [])
+
+    def test_a_module_without_api_docs_fails_once_per_file(self):
+        self.swift("Sources/UIKit/A.swift", "public struct A {}\npublic struct B {}\n")
+        self.swift("Sources/UIKit/B.swift", "struct C {}\n")
+        self.assertEqual(self.errors(), ["Sources/UIKit/A.swift:2: public symbol in a module without api-docs/UIKit.json (§7.5)"])
+
+    def test_silent_stubs_fail_outside_the_l6_fakes(self):
+        self.docs("Combine", "S", "S.a()", "S.b", "S.c", "S.d", "S.e()", "S.f()", "S.g()")
+        body = "\n".join([
+            "public struct S {",
+            "    public func a() {}",
+            "    public var b: Int { 0 }",
+            "    public var c: Int? {",
+            "        get { nil }",
+            "        set {}",
+            "    }",
+            "    /// D1: always empty.",
+            "    public var d: String { \"\" }",
+            "    public func e() { nashiUnimplemented(\"S.e()\") }",
+            "    public func f() {",
+            "        // D2: nothing to do.",
+            "    }",
+            "    public func g() -> [Int] { return [] }",
+            "}",
+            ""])
+        self.swift("Sources/Combine/S.swift", body)
+        self.swift("Sources/StoreKit/S.swift", body.replace("public struct S", "struct S"))
+        self.assertEqual(self.errors(), [
+            "Sources/Combine/S.swift:3: S.a() is a silent stub (empty body); an unimplemented API calls nashiUnimplemented (§2.3.2)",
+            "Sources/Combine/S.swift:4: S.b is a silent stub (returns a literal); an unimplemented API calls nashiUnimplemented (§2.3.2)",
+            "Sources/Combine/S.swift:6: S.c (get) is a silent stub (returns a literal); an unimplemented API calls nashiUnimplemented (§2.3.2)",
+            "Sources/Combine/S.swift:7: S.c (set) is a silent stub (empty body); an unimplemented API calls nashiUnimplemented (§2.3.2)",
+            "Sources/Combine/S.swift:15: S.g() is a silent stub (returns a literal); an unimplemented API calls nashiUnimplemented (§2.3.2)",
+        ])
+        os.remove(os.path.join(self.root, "Sources/StoreKit/S.swift"))
+        self.swift("Sources/StoreKit/S.swift", body)
+        self.assertNotIn("StoreKit", " ".join(e for e in self.errors() if "silent stub" in e))
+
+    def test_long_excuses_fail_in_line_and_block_comments_of_every_language(self):
+        excuse = ["a", "b", "c", "d", "e", "this is a workaround"]
+        for suffix in (".swift", ".m"):
+            self.swift("Sources/NashiRuntime/Line" + suffix, "".join("// %s\n" % w for w in excuse))
+            self.swift("Sources/NashiRuntime/Block" + suffix, "/* " + "\n   ".join(excuse) + " */\nlet x = 1\n")
+            self.swift("Sources/NashiRuntime/Short" + suffix, "/* " + "\n   ".join(excuse[1:]) + " */\n" + "".join("// %s\n" % w for w in excuse[1:]))
+            self.swift("Sources/NashiRuntime/Apart" + suffix, "".join("// %s\n" % w for w in excuse[:3]) + "\n" + "".join("// %s\n" % w for w in excuse[3:]))
+            self.swift("Sources/NashiRuntime/Doc" + suffix, "/** " + "\n   ".join(excuse) + " */\n" + "".join("/// %s\n" % w for w in excuse))
+            self.swift("Sources/NashiRuntime/Plain" + suffix, "".join("// %s\n" % w for w in excuse[:5] + ["why"]))
+        self.assertEqual(sorted(self.errors()), [
+            "Sources/NashiRuntime/Block.m:7: long comment justifying a workaround (§2.3.5)",
+            "Sources/NashiRuntime/Block.swift:7: long comment justifying a workaround (§2.3.5)",
+            "Sources/NashiRuntime/Line.m:7: long comment justifying a workaround (§2.3.5)",
+            "Sources/NashiRuntime/Line.swift:7: long comment justifying a workaround (§2.3.5)",
+        ])
+
+    def test_c_comments_pass_over_literals(self):
+        self.assertEqual(c_comments('char *s = "/* no // no";\nchar c = \'"\'; // yes\n/* two\n lines */ /**/ /** doc */'), [
+            ("line", 2, 2, "// yes"), ("block", 3, 4, "/* two\n lines */"), ("block", 4, 4, "/**/"), ("docBlock", 4, 4, "/** doc */")])
+
+    def test_a_file_the_parser_refuses_stops_the_check(self):
+        self.swift("Sources/Combine/Bad.swift", "public func (\n")
+        with self.assertRaises(CannotCheck) as raised:
+            self.errors()
+        self.assertIn("Sources/Combine/Bad.swift: the parser reports syntax errors", str(raised.exception))
+
+    def test_malformed_api_docs_stop_the_check(self):
+        self.swift("Sources/Combine/A.swift", "public struct A {}\n")
+        for text in ("{", json.dumps({"symbols": [{"kind": "method"}]}), json.dumps({"symbols": [{"name": "A", "kind": "conformance"}]})):
+            self.write("api-docs/Combine.json", text)
+            with self.assertRaises(CannotCheck):
+                self.errors()
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

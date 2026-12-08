@@ -12,17 +12,17 @@ import ObjectiveC
 import FoundationEssentials
 internal import NashiRuntime
 
-public var NSASCIIStringEncoding: UInt { 1 }
-public var NSUTF8StringEncoding: UInt { 4 }
-public var NSISOLatin1StringEncoding: UInt { 5 }
-public var NSMacOSRomanStringEncoding: UInt { 30 }
-public var NSUnicodeStringEncoding: UInt { 10 }
-public var NSUTF16StringEncoding: UInt { 10 }
-public var NSUTF16BigEndianStringEncoding: UInt { 0x9000_0100 }
-public var NSUTF16LittleEndianStringEncoding: UInt { 0x9400_0100 }
-public var NSUTF32StringEncoding: UInt { 0x8C00_0100 }
-public var NSUTF32BigEndianStringEncoding: UInt { 0x9800_0100 }
-public var NSUTF32LittleEndianStringEncoding: UInt { 0x9C00_0100 }
+public var NSASCIIStringEncoding: UInt { String.Encoding.ascii.rawValue }
+public var NSUTF8StringEncoding: UInt { String.Encoding.utf8.rawValue }
+public var NSISOLatin1StringEncoding: UInt { String.Encoding.isoLatin1.rawValue }
+public var NSMacOSRomanStringEncoding: UInt { String.Encoding.macOSRoman.rawValue }
+public var NSUnicodeStringEncoding: UInt { String.Encoding.unicode.rawValue }
+public var NSUTF16StringEncoding: UInt { String.Encoding.utf16.rawValue }
+public var NSUTF16BigEndianStringEncoding: UInt { String.Encoding.utf16BigEndian.rawValue }
+public var NSUTF16LittleEndianStringEncoding: UInt { String.Encoding.utf16LittleEndian.rawValue }
+public var NSUTF32StringEncoding: UInt { String.Encoding.utf32.rawValue }
+public var NSUTF32BigEndianStringEncoding: UInt { String.Encoding.utf32BigEndian.rawValue }
+public var NSUTF32LittleEndianStringEncoding: UInt { String.Encoding.utf32LittleEndian.rawValue }
 
 extension NSString: NSSecureCoding {}
 

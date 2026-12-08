@@ -82,7 +82,9 @@ open class Operation: NSObject, @unchecked Sendable {
     }
 
     @objc(main)
-    open func main() {}
+    open func main() {
+        // D28: `Operation` itself does nothing in `main()`.
+    }
 
     /// D33: sets `isCancelled` unless the operation has finished (O5).
     @objc(cancel)
@@ -150,11 +152,13 @@ open class Operation: NSObject, @unchecked Sendable {
         @objc(isFinished) get { operationLock.held { finished } }
     }
 
+    /// D30: false by default.
     @objc(concurrent)
     open var isConcurrent: Bool {
         @objc(isConcurrent) get { false }
     }
 
+    /// D30: false by default.
     @objc(asynchronous)
     open var isAsynchronous: Bool {
         @objc(isAsynchronous) get { false }

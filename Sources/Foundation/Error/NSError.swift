@@ -382,6 +382,7 @@ extension CustomNSError {
 
     public var errorCode: Int { _getDefaultErrorCode(self) }
 
+    /// D26: the default dictionary is empty.
     public var errorUserInfo: [String : Any] { [:] }
 }
 

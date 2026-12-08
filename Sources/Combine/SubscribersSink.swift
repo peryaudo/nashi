@@ -49,6 +49,7 @@ extension Subscribers {
             receiveCompletion = { _ in }
         }
 
+        /// The type's name (docs/spec/Combine/Sink.md, "`Subscribers.Sink` text and mirror").
         public var description: String {
             "Sink"
         }

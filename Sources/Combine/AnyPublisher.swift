@@ -4,6 +4,7 @@
 @frozen public struct AnyPublisher<Output, Failure>: CustomStringConvertible, CustomPlaygroundDisplayConvertible where Failure: Error {
     private let base: any Publisher<Output, Failure>
 
+    /// The oracle's text, whatever the wrapped publisher (docs/spec/Combine/Subjects.md).
     public var description: String {
         "AnyPublisher"
     }

@@ -1,0 +1,55 @@
+# tools/swift-decls
+
+Reads Swift sources with swift-syntax (the toolchain's own copy, ADR-0019) and says what other
+modules can see of them, which bodies are silent stubs, and where the comments are. It is the
+reader `tools/lint-integrity` uses for checks 5, 6 and 8, so that no declaration is found by
+searching text.
+
+    swift build --product swift-decls && .build/debug/swift-decls <file.swift>...
+
+The files are read as one module: an extension of a type the files declare and do not make public
+adds nothing public. A file named twice, a path that is not a regular file (a symbolic link, a
+directory, a FIFO), a file that is not UTF-8, or one the parser reports syntax errors in stops the
+run with exit status 1 and one line on standard error; a wrong command line exits 2. On success
+the answer is one JSON object on standard output, exit status 0.
+
+## Format, version 1
+
+```
+{"format": 1, "files": [<file>...]}            one <file> per argument, in the order given
+<file>        {"path", "declarations", "stubs", "inheritance", "comments"}
+declaration   {"name", "kind", "line", "enclosing"}
+stub          {"name", "what", "line"}
+inheritance   {"type", "inherits", "line"}
+comment       {"kind", "line", "endLine", "text"}
+```
+
+- `path` is the argument as given. Lines count from 1.
+- A **declaration** is one other modules can see: written `public` or `open`, or written without
+  an access level as a member of a `public extension`, as a requirement of a public protocol, or
+  as a case of a public enum; every enclosing type is public, and an enclosing extension is not
+  written `private`, `fileprivate`, `internal` or `package`. Nothing inside a body of code counts.
+  Every clause of an `#if` is read. `kind` is `type`, `typealias`, `associatedtype`, `func`,
+  `init`, `subscript`, `var` (also `let`), `case` or `macro`; `line` is that of the declared name.
+- `name` is the way `api-docs` names a symbol: the enclosing types, or the extended type as written
+  without generic arguments (`Subscribers.Demand`, `Optional`), then the name, with the argument
+  labels of a function, initializer, subscript or case with parameters: `S.f(_:x:)`,
+  `S.init(from:)`, `S.subscript(_:)` (a subscript parameter has a label only when written with two
+  names), `S.==(_:_:)` (an operator's parameters have none), `E.c(_:)`. Backticks are dropped.
+  `enclosing` is the part before the last name, empty at file scope.
+- A **stub** is a body of a function, of a subscript's or a property's accessor (or its implicit
+  getter), of a visible declaration, with no comment in it, before the declaration (its
+  documentation among them) or after it on its last line, that has no statement (`what` is
+  `empty body`) or one statement that gives back a literal: `nil`, `true`, `false`, a number with or
+  without `-`, a string without interpolation, `[]`, `[:]` (`what` is `returns a literal`).
+  Initializers are not read. `name` is that of the declaration, with ` (get)`, ` (set)` and the
+  like for an accessor written out.
+- An **inheritance** entry is the clause after the colon of every type and extension, visible or
+  not: `type` is named as above, `inherits` lists each type as written, without generic arguments
+  (one that is not a dotted name, such as `@unchecked Sendable`, as its text).
+- A **comment** is one piece of trivia: `kind` is `line` (`//`), `block` (`/* */`), `docLine`
+  (`///`) or `docBlock` (`/** */`); `endLine` is the line of its last character; `text` is the
+  comment as written. Comments inside string literals are not comments.
+
+The tests are `tools/swift-decls/Tests` (the suite `SwiftDeclsTests`, which `make check` requires)
+and the self-test of `tools/lint-integrity`, which reads this format.

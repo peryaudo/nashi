@@ -58,5 +58,14 @@ let package = Package(
         .executableTarget(name: "api-usage", dependencies: ["ApiUsageCore"], path: "tools/api-usage/Sources/api-usage",
                           swiftSettings: importsSwiftSyntax),
         .testTarget(name: "ApiUsageTests", dependencies: ["ApiUsageCore"], path: "tools/api-usage/Tests", swiftSettings: importsSwiftSyntax),
+        // The public declarations, silent stubs and comments of Swift sources, for tools/lint-integrity.
+        .target(name: "SwiftDeclsCore", path: "tools/swift-decls/Sources/SwiftDeclsCore", swiftSettings: importsSwiftSyntax,
+                linkerSettings: [
+                    .unsafeFlags(["-L", hostLibraries, "-Xlinker", "-rpath", "-Xlinker", hostLibraries]),
+                    .linkedLibrary("SwiftSyntax"), .linkedLibrary("SwiftParser"),
+                ]),
+        .executableTarget(name: "swift-decls", dependencies: ["SwiftDeclsCore"], path: "tools/swift-decls/Sources/swift-decls",
+                          swiftSettings: importsSwiftSyntax),
+        .testTarget(name: "SwiftDeclsTests", dependencies: ["SwiftDeclsCore"], path: "tools/swift-decls/Tests", swiftSettings: importsSwiftSyntax),
     ]
 )

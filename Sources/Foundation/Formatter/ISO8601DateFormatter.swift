@@ -89,6 +89,7 @@ open class ISO8601DateFormatter: Formatter, NSSecureCoding {
         nashiUnimplemented("ISO8601DateFormatter.encode(with:)")
     }
 
+    /// True, as the oracle answered (docs/spec/Foundation/ISO8601DateFormatter.md).
     @objc
     public class var supportsSecureCoding: Bool {
         true
