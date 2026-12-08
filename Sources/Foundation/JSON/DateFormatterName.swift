@@ -9,8 +9,9 @@
 // declares the rest. A string is parsed as CoreFoundation's CFDateFormatter.c does it
 // (swift-corelibs-foundation, Apple's OSS): by ICU with the pattern, the locale with the
 // calendar's identifier, and the time zone of the formatter, strictly, into a cleared calendar
-// whose year is 12000; may leave only whitespace unread; and has a two-digit or missing year read
-// against 1 January 1950 (docs/spec/Foundation/JSONDecoder.md, "What Nashi implements").
+// whose year is 12000 (whose era is 1 under the Chinese calendar and the current one under the
+// Japanese); may leave only whitespace unread; and has a two-digit or missing year read
+// against 1 January 1950 outside those two calendars (docs/spec/Foundation/JSONDecoder.md, "What Nashi implements").
 
 import ObjectiveC
 import FoundationEssentials
@@ -67,9 +68,6 @@ open class DateFormatter: Formatter, @unchecked Sendable {
 
     open func date(from string: String) -> Date? {
         let (pattern, locale, zone, calendar) = monitor.held { (pattern, currentLocale, currentTimeZone, currentCalendar) }
-        if calendar.identifier == .chinese || calendar.identifier == .japanese {
-            nashiUnimplemented("DateFormatter.date(from:) with the Chinese or Japanese calendar")
-        }
         var components = Locale.Components(locale: locale)
         components.calendar = calendar.identifier
         let identifier = Locale(components: components).identifier
@@ -81,23 +79,38 @@ open class DateFormatter: Formatter, @unchecked Sendable {
         }
         defer { udat_close(format) }
         udat_setLenient(format, 0)
-        udat_set2DigitYearStart(format, Self.yearTwelveThousand, &status)
+        let countsEras = calendar.identifier == .chinese || calendar.identifier == .japanese
+        if !countsEras {
+            udat_set2DigitYearStart(format, Self.yearTwelveThousand, &status)
+        }
         guard let parsed = ucal_clone(udat_getCalendar(format), &status), status.rawValue <= U_ZERO_ERROR.rawValue else {
             return nil
         }
         defer { ucal_close(parsed) }
-        ucal_clear(parsed)
-        ucal_set(parsed, UCAL_YEAR, 12000)
+        Self.prepare(parsed, for: calendar.identifier, &status)
         var position: Int32 = 0
         udat_parseCalendar(format, parsed, text, Int32(text.count), &position, &status)
         guard status.rawValue <= U_ZERO_ERROR.rawValue, Self.isWhitespace(text[Int(position)...]) else {
             return nil
         }
-        let milliseconds = Self.resolvingTwoDigitYear(of: parsed, &status)
+        let milliseconds = countsEras ? ucal_getMillis(parsed, &status) : Self.resolvingTwoDigitYear(of: parsed, &status)
         guard status.rawValue <= U_ZERO_ERROR.rawValue else {
             return nil
         }
         return Date(timeIntervalSince1970: milliseconds / 1000)
+    }
+
+    /// Clears the calendar the text is parsed into and sets what CoreFoundation's
+    /// `CFDateFormatterGetAbsoluteTimeFromString` sets: era 1 under the Chinese calendar, the
+    /// current era under the Japanese one, and otherwise the year 12000. ICU counts the Japanese
+    /// eras up to the current one, so the last era it knows stands for the era of now.
+    private static func prepare(_ parsed: UnsafeMutablePointer<UCalendar?>, for identifier: Calendar.Identifier, _ status: inout UErrorCode) {
+        ucal_clear(parsed)
+        switch identifier {
+        case .chinese: ucal_set(parsed, UCAL_ERA, 1)
+        case .japanese: ucal_set(parsed, UCAL_ERA, ucal_getLimit(parsed, UCAL_ERA, UCAL_MAXIMUM, &status))
+        default: ucal_set(parsed, UCAL_YEAR, 12000)
+        }
     }
 
     /// Whether what the parse left is whitespace only, as `CharacterSet.whitespaces` counts it

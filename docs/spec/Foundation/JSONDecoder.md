@@ -226,9 +226,19 @@ public probes pass on the target.
   the Gregorian calendar and of the year 5800 under the Hebrew one, at midnight in the
   formatter's zone (O-FD3; `defaultDate_nil_time_only_parse` and `date_from_year_only` of
   `Foundation/DateFormatter`; here `date_formatted_empty_string_in_struct`).
-- Ended the process: `date(from:)` with the Chinese or the Japanese calendar traps with
-  `nashiUnimplemented`. [CF] parses those by other rules (era 1, or the current era read from
-  the clock, and the formatter's ambiguous-year strategy), which no probe of this area asks.
+- The Chinese and the Japanese calendars [CF]: the calendar is cleared and given era 1
+  (Chinese) or the current era (Japanese), no two-digit start is set, and no year is read
+  against 1950 afterwards; ICU takes a two-digit year of those calendars literally. [CF] reads
+  the current era from the clock; Nashi takes the last era ICU's Japanese calendar knows (Reiwa),
+  which is the era of every clock from 1 May 2019 on, so no clock is read (RULEBOOK R17).
+  `date_formatted_two_digit_year_calendar_japanese` (UTC, `yy-MM-dd`, years 00, 01, 49, 50, 51,
+  99 on 06-15) records 2018-06-15, 2019-06-15, 2067, 2068, 2069 and 2117-06-15: Reiwa year n
+  is Gregorian 2018 + n, the year 00 included. [CF]'s ambiguous-year strategy is a CoreFoundation
+  property `DateFormatter` does not expose; its default leaves the parse as it is, which is all
+  Nashi does.
+- Not probed: the Chinese calendar, which [CF] alone decides here. A probe with
+  `Calendar(identifier: .chinese)`, `en_US_POSIX`, UTC and the patterns `yy-MM-dd`, `U-MM-dd`
+  and `MM-dd` (years 01, 40, 60) would settle it.
 - Not probed, left to `Foundation/DateFormatter`: the calendar's first weekday and minimum days
   in the first week, which the parse does not hand to ICU (a week-of-year pattern with a
   calendar whose first weekday was changed).
