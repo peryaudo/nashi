@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/NSURLQueryItem_init",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "n"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e897e65ed0eed7745b27c38c9fe62efbd09e57137ecd062579e7537cc7e51fc"
+}

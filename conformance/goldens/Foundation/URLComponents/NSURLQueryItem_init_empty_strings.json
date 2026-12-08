@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/NSURLQueryItem_init_empty_strings",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "valueIsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f4413c6d2215cde6a3ab8ee332c7c7679e4aec4828b722519e465467ddb03d3"
+}

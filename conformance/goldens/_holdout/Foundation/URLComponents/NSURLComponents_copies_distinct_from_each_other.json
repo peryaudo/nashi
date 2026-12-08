@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_copies_distinct_from_each_other",
+  "records": [
+    {
+      "key": "firstIsNSURLComponents",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa46a57fc3f6518b046a6f3555e9af4a2b4fd26e7423c3d03be89dd962d29b04"
+}

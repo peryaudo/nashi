@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/NSURLQueryItem_fields_in_components",
+  "records": [
+    {
+      "key": "percentEncodedQuery",
+      "kind": "value",
+      "value": "a%20b=c%26d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cd3dda289363d4a1ce4e06361f6bed8acb785dfe62d2d3c86334b9acb9a23fd"
+}

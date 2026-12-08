@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/ascii_table_query_item_value",
+  "records": [
+    {
+      "key": "encoded",
+      "kind": "value",
+      "value": ["n=a%00b", "n=a%01b", "n=a%02b", "n=a%03b", "n=a%04b", "n=a%05b", "n=a%06b", "n=a%07b", "n=a%08b", "n=a%09b", "n=a%0Ab", "n=a%0Bb", "n=a%0Cb", "n=a%0Db", "n=a%0Eb", "n=a%0Fb", "n=a%10b", "n=a%11b", "n=a%12b", "n=a%13b", "n=a%14b", "n=a%15b", "n=a%16b", "n=a%17b", "n=a%18b", "n=a%19b", "n=a%1Ab", "n=a%1Bb", "n=a%1Cb", "n=a%1Db", "n=a%1Eb", "n=a%1Fb", "n=a%20b", "n=a!b", "n=a%22b", "n=a%23b", "n=a$b", "n=a%25b", "n=a%26b", "n=a'b", "n=a(b", "n=a)b", "n=a*b", "n=a+b", "n=a,b", "n=a-b", "n=a.b", "n=a/b", "n=a0b", "n=a1b", "n=a2b", "n=a3b", "n=a4b", "n=a5b", "n=a6b", "n=a7b", "n=a8b", "n=a9b", "n=a:b", "n=a;b", "n=a%3Cb", "n=a%3Db", "n=a%3Eb", "n=a?b", "n=a@b", "n=aAb", "n=aBb", "n=aCb", "n=aDb", "n=aEb", "n=aFb", "n=aGb", "n=aHb", "n=aIb", "n=aJb", "n=aKb", "n=aLb", "n=aMb", "n=aNb", "n=aOb", "n=aPb", "n=aQb", "n=aRb", "n=aSb", "n=aTb", "n=aUb", "n=aVb", "n=aWb", "n=aXb", "n=aYb", "n=aZb", "n=a%5Bb", "n=a%5Cb", "n=a%5Db", "n=a%5Eb", "n=a_b", "n=a%60b", "n=aab", "n=abb", "n=acb", "n=adb", "n=aeb", "n=afb", "n=agb", "n=ahb", "n=aib", "n=ajb", "n=akb", "n=alb", "n=amb", "n=anb", "n=aob", "n=apb", "n=aqb", "n=arb", "n=asb", "n=atb", "n=aub", "n=avb", "n=awb", "n=axb", "n=ayb", "n=azb", "n=a%7Bb", "n=a%7Cb", "n=a%7Db", "n=a~b", "n=a%7Fb"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b65de47a837f8d7a31fa592d0a9d09391bc7035fa8ca8544182a501f2583671"
+}

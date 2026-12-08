@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/NSURLQueryItem_copy_fields",
+  "records": [
+    {
+      "key": "isNSURLQueryItem",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "n"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "356eac7ff460eb6699bbeea71800ae1de03b336e440f57f7efa6336c470a56a9"
+}

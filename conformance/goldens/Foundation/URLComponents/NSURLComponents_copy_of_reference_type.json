@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_copy_of_reference_type",
+  "records": [
+    {
+      "key": "isReferenceType",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcc8165775debfc12d2b6fe8a45523f687cf465908ce705c470c6ef3accd3d3d"
+}

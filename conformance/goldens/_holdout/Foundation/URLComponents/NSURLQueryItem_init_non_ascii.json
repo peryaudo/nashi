@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/NSURLQueryItem_init_non_ascii",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "é"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "ü x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff222dd289301b49f285dc74904cdfadacf580b4b2ef8d0ea20d379ba78db1a2"
+}

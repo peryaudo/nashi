@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/NSURLQueryItem_init_nil_value",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "n"
+    },
+    {
+      "key": "valueIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "334d2bcb16c533cb4ff075f37e39ce4a59c9da499585a0c7f970419ab67960d4"
+}

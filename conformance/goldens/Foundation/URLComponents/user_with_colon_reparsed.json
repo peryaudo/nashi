@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/user_with_colon_reparsed",
+  "records": [
+    {
+      "key": "reparsed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": "a b"
+    },
+    {
+      "key": "password",
+      "kind": "value",
+      "value": "c@d/é?#[]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eac78393075855e34eb2f8880c2e5702e20f208acbb338145e454de9e4ace7d0"
+}

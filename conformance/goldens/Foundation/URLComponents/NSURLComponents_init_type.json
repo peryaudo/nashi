@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_init_type",
+  "records": [
+    {
+      "key": "isNSURLComponents",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f677f443d2cc0efe95e4400d9af56b98fdeffc31adfd40f4f0df4a25aff3fb4"
+}

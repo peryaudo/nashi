@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/NSURLQueryItem_copy_nil_value",
+  "records": [
+    {
+      "key": "isNSURLQueryItem",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "valueIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d4bc9c5e6162139844006393eeb0be4aa87f75333d41a89e33f0cf1749b4032"
+}

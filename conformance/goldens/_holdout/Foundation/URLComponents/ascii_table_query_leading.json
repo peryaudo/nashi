@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/ascii_table_query_leading",
+  "records": [
+    {
+      "key": "encoded",
+      "kind": "value",
+      "value": ["%00z", "%01z", "%02z", "%03z", "%04z", "%05z", "%06z", "%07z", "%08z", "%09z", "%0Az", "%0Bz", "%0Cz", "%0Dz", "%0Ez", "%0Fz", "%10z", "%11z", "%12z", "%13z", "%14z", "%15z", "%16z", "%17z", "%18z", "%19z", "%1Az", "%1Bz", "%1Cz", "%1Dz", "%1Ez", "%1Fz", "%20z", "!z", "%22z", "%23z", "$z", "%25z", "&z", "'z", "(z", ")z", "*z", "+z", ",z", "-z", ".z", "/z", "0z", "1z", "2z", "3z", "4z", "5z", "6z", "7z", "8z", "9z", ":z", ";z", "%3Cz", "=z", "%3Ez", "?z", "@z", "Az", "Bz", "Cz", "Dz", "Ez", "Fz", "Gz", "Hz", "Iz", "Jz", "Kz", "Lz", "Mz", "Nz", "Oz", "Pz", "Qz", "Rz", "Sz", "Tz", "Uz", "Vz", "Wz", "Xz", "Yz", "Zz", "%5Bz", "%5Cz", "%5Dz", "%5Ez", "_z", "%60z", "az", "bz", "cz", "dz", "ez", "fz", "gz", "hz", "iz", "jz", "kz", "lz", "mz", "nz", "oz", "pz", "qz", "rz", "sz", "tz", "uz", "vz", "wz", "xz", "yz", "zz", "%7Bz", "%7Cz", "%7Dz", "~z", "%7Fz"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "714e3be12bf5ce9fb68391d2eec945dd89a83a1c15297d90bc1fc31ce7d702d3"
+}

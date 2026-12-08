@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/ascii_table_query_item_name",
+  "records": [
+    {
+      "key": "encoded",
+      "kind": "value",
+      "value": ["a%00b=v", "a%01b=v", "a%02b=v", "a%03b=v", "a%04b=v", "a%05b=v", "a%06b=v", "a%07b=v", "a%08b=v", "a%09b=v", "a%0Ab=v", "a%0Bb=v", "a%0Cb=v", "a%0Db=v", "a%0Eb=v", "a%0Fb=v", "a%10b=v", "a%11b=v", "a%12b=v", "a%13b=v", "a%14b=v", "a%15b=v", "a%16b=v", "a%17b=v", "a%18b=v", "a%19b=v", "a%1Ab=v", "a%1Bb=v", "a%1Cb=v", "a%1Db=v", "a%1Eb=v", "a%1Fb=v", "a%20b=v", "a!b=v", "a%22b=v", "a%23b=v", "a$b=v", "a%25b=v", "a%26b=v", "a'b=v", "a(b=v", "a)b=v", "a*b=v", "a+b=v", "a,b=v", "a-b=v", "a.b=v", "a/b=v", "a0b=v", "a1b=v", "a2b=v", "a3b=v", "a4b=v", "a5b=v", "a6b=v", "a7b=v", "a8b=v", "a9b=v", "a:b=v", "a;b=v", "a%3Cb=v", "a%3Db=v", "a%3Eb=v", "a?b=v", "a@b=v", "aAb=v", "aBb=v", "aCb=v", "aDb=v", "aEb=v", "aFb=v", "aGb=v", "aHb=v", "aIb=v", "aJb=v", "aKb=v", "aLb=v", "aMb=v", "aNb=v", "aOb=v", "aPb=v", "aQb=v", "aRb=v", "aSb=v", "aTb=v", "aUb=v", "aVb=v", "aWb=v", "aXb=v", "aYb=v", "aZb=v", "a%5Bb=v", "a%5Cb=v", "a%5Db=v", "a%5Eb=v", "a_b=v", "a%60b=v", "aab=v", "abb=v", "acb=v", "adb=v", "aeb=v", "afb=v", "agb=v", "ahb=v", "aib=v", "ajb=v", "akb=v", "alb=v", "amb=v", "anb=v", "aob=v", "apb=v", "aqb=v", "arb=v", "asb=v", "atb=v", "aub=v", "avb=v", "awb=v", "axb=v", "ayb=v", "azb=v", "a%7Bb=v", "a%7Cb=v", "a%7Db=v", "a~b=v", "a%7Fb=v"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c09d98ef5d1014b2b34336c53507c64d72a78622f95740032df7dbbe8bc43f98"
+}

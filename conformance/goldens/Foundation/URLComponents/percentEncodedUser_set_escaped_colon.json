@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/percentEncodedUser_set_escaped_colon",
+  "records": [
+    {
+      "key": "percentEncodedUser",
+      "kind": "value",
+      "value": "a%3Ab"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "//a%3Ab@h"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "540c853999001e7bd6d61441b588110021b5615dc2e34883dd9133c631cb6fa9"
+}

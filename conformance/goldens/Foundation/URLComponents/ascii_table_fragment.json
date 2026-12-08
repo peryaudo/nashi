@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/ascii_table_fragment",
+  "records": [
+    {
+      "key": "encoded",
+      "kind": "value",
+      "value": ["a%00b", "a%01b", "a%02b", "a%03b", "a%04b", "a%05b", "a%06b", "a%07b", "a%08b", "a%09b", "a%0Ab", "a%0Bb", "a%0Cb", "a%0Db", "a%0Eb", "a%0Fb", "a%10b", "a%11b", "a%12b", "a%13b", "a%14b", "a%15b", "a%16b", "a%17b", "a%18b", "a%19b", "a%1Ab", "a%1Bb", "a%1Cb", "a%1Db", "a%1Eb", "a%1Fb", "a%20b", "a!b", "a%22b", "a%23b", "a$b", "a%25b", "a&b", "a'b", "a(b", "a)b", "a*b", "a+b", "a,b", "a-b", "a.b", "a/b", "a0b", "a1b", "a2b", "a3b", "a4b", "a5b", "a6b", "a7b", "a8b", "a9b", "a:b", "a;b", "a%3Cb", "a=b", "a%3Eb", "a?b", "a@b", "aAb", "aBb", "aCb", "aDb", "aEb", "aFb", "aGb", "aHb", "aIb", "aJb", "aKb", "aLb", "aMb", "aNb", "aOb", "aPb", "aQb", "aRb", "aSb", "aTb", "aUb", "aVb", "aWb", "aXb", "aYb", "aZb", "a%5Bb", "a%5Cb", "a%5Db", "a%5Eb", "a_b", "a%60b", "aab", "abb", "acb", "adb", "aeb", "afb", "agb", "ahb", "aib", "ajb", "akb", "alb", "amb", "anb", "aob", "apb", "aqb", "arb", "asb", "atb", "aub", "avb", "awb", "axb", "ayb", "azb", "a%7Bb", "a%7Cb", "a%7Db", "a~b", "a%7Fb"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95f0a731ef8a2477ad1916ad3c07cbe736b00f3c12ce8321a829f6c46c8e0c78"
+}
