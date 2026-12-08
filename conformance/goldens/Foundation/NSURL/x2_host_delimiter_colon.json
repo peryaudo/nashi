@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/x2_host_delimiter_colon",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e47a368758fe4da17f9e2915e739a45484b8fdd005583c4b4cb726f61a1c7e40"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/x2_host_delimiter_lbracket",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://a%5Bb.example/p"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bbcbed09c1b6ed78ffdaafbb6a58f26c635bca4c265dbfbe0c3825636eb104b"
+}

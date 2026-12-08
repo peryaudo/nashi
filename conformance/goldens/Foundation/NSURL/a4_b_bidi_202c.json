@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/a4_b_bidi_202c",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b.t%E2%80%ACx"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6dbad2591cbe72158e60d7f6cc10caf1667622c8e14b32788f573ceac4b4815b"
+}

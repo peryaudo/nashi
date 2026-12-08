@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/b9_empty_data_no_base_as_url",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5eb3e968660785991de3f156e1612e3000c90e2efb39aa1e35b2bf93c0d57c7"
+}
