@@ -167,15 +167,15 @@ not in its format, lists an area twice, or lists an area without a public probe 
 in every mode that judges.
 
 The history of the list. The list must hold every area that the file held in any commit of the
-history the tree is based on: the commits of the branch main that HEAD holds too (those
-reachable from the merge bases of HEAD and main), or the whole history of HEAD where there is
-no branch main or it shares no commit with HEAD. A line is listed once its unit has merged, so
-the commits a shard holds beside main (a unit that listed an area, was sent back, and was
-reverted there) list nothing, and neither does a commit of main that the tree has not been
-based on yet: a shard that is behind main is not missing the lines main has gained since. A
-tree that is not the top of a git work tree with a commit has no history to be held to. A tree
-that is one (it holds an entry .git) and whose history git cannot read, because git is missing,
-fails, or does not take the tree for a work tree, is exit code 2 and never a list that passed.
+history the tree is based on: every commit HEAD reaches, those of a branch beside main as well
+as those it shares with main (ADR-0072). A line a branch added and took out again is a line
+removed, so the branch stops at its own `make check`, and the verdict of a tip is the same
+before and after harness/land moves main to it. A commit of main that HEAD does not reach is no
+part of the tree's history: a branch that is behind main is not missing the lines main has
+gained since. A tree that is not the top of a git work tree with a commit has no history to be
+held to. A tree that is one (it holds an entry .git) and whose history git cannot read, because
+git is missing, fails, or does not take the tree for a work tree, is exit code 2 and never a
+list that passed.
 
 Unless --root or --results says that the results come from somewhere else, every mode first has
 the Linux probe runner (conformance/ProbeKit/Linux/README.md) build the probes through the build
@@ -642,7 +642,7 @@ GIT_TIMEOUT = 300
 
 def lines_of_history(root):
     """The areas that conformance/TARGET_AREAS.txt held in any commit of the history the tree
-    is based on, each with the first commit found that holds it; None when the tree has no
+    is based on, each with the earliest commit that holds it; None when the tree has no
     history (history_of_list)."""
     history = history_of_list(root)
     return None if history is None else history[0]
@@ -651,8 +651,8 @@ def lines_of_history(root):
 def history_of_list(root):
     """What the history the tree is based on (the docstring of this file, "The history of the
     list") says of conformance/TARGET_AREAS.txt: (the areas the file held in any commit, each
-    with the first commit found that holds it; the first commit found that holds the file, or
-    None when none does). None when the tree is not the top of a git work tree with a
+    with the earliest commit that holds it; the earliest commit that holds the file, or None
+    when none does). None when the tree is not the top of a git work tree with a
     commit, which has no history to hold the list to. A tree that holds an entry .git is the
     top of a work tree: git missing, failing, or not taking it for one is then a ConformError,
     as is git failing on any work tree it has found."""
@@ -683,22 +683,13 @@ def history_of_list(root):
         if claimed:
             raise unreadable("the tree holds an entry .git and git takes it for a part of the work tree above it")
         return None
-    # A name that resolves to nothing is git's exit status 1: a branch without a commit yet, and
-    # no branch main. A name that resolves must then be a commit git can read.
+    # A name that resolves to nothing is git's exit status 1: a branch without a commit yet. A
+    # name that resolves must then be a commit git can read.
     if git("rev-parse", "--verify", "--quiet", "HEAD", ok=(0, 1)).returncode != 0:
         return None
     git("rev-parse", "--verify", "--quiet", "HEAD^{commit}")
-    based = ["HEAD"]
-    if git("rev-parse", "--verify", "--quiet", "refs/heads/main", ok=(0, 1)).returncode == 0:
-        git("rev-parse", "--verify", "--quiet", "refs/heads/main^{commit}")
-        # Exit status 1 is git's answer that the two share no commit.
-        bases = git("merge-base", "--all", "HEAD", "refs/heads/main", ok=(0, 1))
-        if bases.returncode == 0:
-            based = bases.stdout.decode("ascii").split()
-            if not based:
-                raise unreadable("git merge-base named no commit that HEAD and main share")
     held, holder = {}, None
-    for commit in git("log", "--full-history", "--format=%H", *based, "--", TARGET_AREAS).stdout.decode("ascii").split():
+    for commit in git("log", "--full-history", "--reverse", "--format=%H", "HEAD", "--", TARGET_AREAS).stdout.decode("ascii").split():
         if not git("ls-tree", "--name-only", commit, "--", TARGET_AREAS).stdout.strip():
             continue  # the commit took the file away; what it held before is in an earlier one
         holder = holder or commit

@@ -4,7 +4,7 @@ the docstring of tools/conform, "Target areas"; the head of conformance/TARGET_A
 states the format of the list; the docstring of harness/merge-request):
 
 - the list: what it may hold, every kind of entry in its place, an area without a probe, that a
-  line of the history the tree is based on is never removed (`--target-areas`, the ratchet, the
+  line of the history HEAD reaches is never removed (`--target-areas`, the ratchet, the
   gate) and neither is the file, that git failing on a work tree is no list that passed, that
   `make check` runs the check of the list, and that the list of the repository itself passes it;
 - `--baseline` is refused for a listed area, before anything is built;
@@ -305,14 +305,51 @@ class NeverRemoved(Listed):
         self.list(HEAD)
         self.assertRemoved()
 
-    def test_a_line_that_only_a_branch_beside_main_held_is_no_line_of_the_list(self):
-        # A shard holds the commits of a unit that listed its area, was sent back, and was reverted there.
-        self.git("checkout", "-q", "-b", "shard-0")
-        self.commit(HEAD + "M/A\nM/B\n", "list M/B in the shard")
-        self.commit(HEAD + "M/A\n", "revert it")
+    def land(self, branch):
+        """Moves main to the tip of `branch` as harness/land does, fast-forward, and checks the tip out there."""
+        self.git("checkout", "-q", "main")
+        self.git("merge", "-q", "--ff-only", branch)
+
+    def test_a_line_a_branch_added_and_took_out_again_is_removed_before_and_after_it_lands(self):
+        # ADR-0072: the item's own commits are history, not only those it shares with main.
+        self.git("checkout", "-q", "-b", "item/x")
+        self.commit(HEAD + "M/A\nM/B\n", "list M/B on the branch")
+        self.commit(HEAD + "M/A\n", "take it out again")
+        self.assertRemoved("M/B")
+        self.land("item/x")
+        self.assertRemoved("M/B")
+        # Put back by a later commit, the line is held again.
+        self.commit(HEAD + "M/A\nM/B\n", "put it back")
         self.assertHeld()
+
+    def test_a_line_a_branch_only_added_is_held_before_and_after_it_lands(self):
+        self.git("checkout", "-q", "-b", "item/x")
+        self.commit(HEAD + "M/A\nM/B\n", "list M/B on the branch")
+        self.assertHeld()
+        # Its own line is held to on the branch already: taking it out in the tree is a removal.
+        self.list(HEAD + "M/A\n")
+        self.assertRemoved("M/B")
+        self.list(HEAD + "M/A\nM/B\n")
+        self.land("item/x")
+        self.assertHeld()
+        self.list(HEAD + "M/A\n")
+        self.assertRemoved("M/B")
+
+    def test_a_branch_behind_main_is_not_missing_what_main_gained_and_lands_held(self):
+        self.git("branch", "item/x")
+        self.commit(HEAD + "M/A\nM/B\n", "list M/B on main")
+        self.git("checkout", "-q", "item/x")
+        self.assertEqual(self.tree.read(*LIST.split("/")), HEAD + "M/A\n")
+        self.assertHeld()
+        # What the branch shares with main is still held to.
         self.list(HEAD)
         self.assertRemoved()
+        self.list(HEAD + "M/A\n")
+        # Caught up with main by a fast-forward, the tip holds main's line.
+        self.git("merge", "-q", "--ff-only", "main")
+        self.assertHeld()
+        self.list(HEAD + "M/A\n")
+        self.assertRemoved("M/B")
 
     def test_a_line_that_main_gained_after_the_tree_was_based_on_it_is_not_missing_from_the_tree(self):
         self.git("checkout", "-q", "-b", "shard-0")
