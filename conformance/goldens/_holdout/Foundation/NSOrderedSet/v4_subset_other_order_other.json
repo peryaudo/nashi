@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/v4_subset_other_order_other",
+  "records": [
+    {
+      "key": "subset",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b34b5279e144c951b8618d8b00896e42cbf54734ce51cf12c2c586e70604074"
+}

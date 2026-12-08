@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_init_capacity",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "612c89759ec1eb86d499713fbeacd19f0d03831aae580b4b652ee5733c406f4f"
+}

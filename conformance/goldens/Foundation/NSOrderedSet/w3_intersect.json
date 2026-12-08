@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/w3_intersect",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["b", "d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8e0b07cbaec886f55e2f4e3862cea5ba28e58384fbad2055570db591b95188c"
+}

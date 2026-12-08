@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/m16_move_empty",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e3c38b99fd85d78ec224af47fd6514da29098a1bc5df1da432a878c03519c52"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/c5_orderedset_copyitems_false",
+  "records": [
+    {
+      "key": "copies",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "same_as_original",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f28732867b283ad30ca9296eb428490a9c69d3c4a5136cea73f9d30f31edba6c"
+}

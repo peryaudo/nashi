@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/c5_orderedset_immutable_identity",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49bb4aa1b30f9c773c5ab1a446b619185e85d32bac8e3b389da5940ee368e927"
+}

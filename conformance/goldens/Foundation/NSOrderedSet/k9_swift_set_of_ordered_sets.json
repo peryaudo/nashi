@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/k9_swift_set_of_ordered_sets",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67353b03cfafe3762f1835b00831beb0900cdc6d703595f498e118f81b7c53b0"
+}

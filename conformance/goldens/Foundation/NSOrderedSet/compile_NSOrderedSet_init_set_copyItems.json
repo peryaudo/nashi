@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/compile_NSOrderedSet_init_set_copyItems",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3ea16118d678fcacfdeb52da20417947240f1b4493a8b8e9707cfcc4742250c"
+}

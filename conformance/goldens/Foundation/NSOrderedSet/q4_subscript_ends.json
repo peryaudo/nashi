@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/q4_subscript_ends",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": "c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9a610d282786100606d038a59e4d6d69dc3f714cdc2839cc8adb649bc305c28"
+}

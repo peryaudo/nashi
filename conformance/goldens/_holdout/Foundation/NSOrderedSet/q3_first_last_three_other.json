@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/q3_first_last_three_other",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "x"
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": "w"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd4a665b0c2745d74a0b2724a2ed9e45bc63f298de086473c9537a1b3b94eb5a"
+}

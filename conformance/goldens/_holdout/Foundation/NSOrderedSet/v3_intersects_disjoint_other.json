@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/v3_intersects_disjoint_other",
+  "records": [
+    {
+      "key": "intersects",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb989db982e1befb6d1e87fc1cf49f99f46dafdb26ea88fee455d181d6c81d5a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/k6_indexes_ofobjectspassingtest_short",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bc8df0653a65b6c6076b5afe9d5761927220aec6c9b30d866a8b47b6ba79f4b"
+}

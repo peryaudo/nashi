@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/b1_insertion_4",
+  "records": [
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad327ebc0412000995c54c7970735ce2ff4f2059880365a8715f7317f32f8509"
+}

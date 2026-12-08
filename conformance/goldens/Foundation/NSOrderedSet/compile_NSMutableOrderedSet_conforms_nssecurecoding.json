@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_conforms_nssecurecoding",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83706de2f20ab1d50606e950c34df6ed9c041552bff5e7defff8a97fd1672a9a"
+}

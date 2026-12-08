@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/o3_sort_empty_other",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "838e0f55763651a19c7c14aec0ebe91a2ac80656f32fa7cb7e1ec195f1a8b099"
+}

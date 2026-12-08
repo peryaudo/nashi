@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/o2_sortedarray_concurrent",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["2", "7", "9", "40"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca2a051a869bbd92a0b544ff71cafddeb7ee993ff45faa9b658f8d314fc9ef2b"
+}

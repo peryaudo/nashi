@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/s3_stop_at_index_2_other",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1524a02a538e36ce24e12e0281ca72f40f937b58e26d2dd184b4ae63fea86fda"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/compile_NSOrderedSet_init_objects",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b9c8962337bc1fc03e28db0a3ee82b10c469e20b4fd57ac4d7e3918dcdd0dcb"
+}

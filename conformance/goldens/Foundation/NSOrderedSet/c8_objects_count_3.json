@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/c8_objects_count_3",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c457924837302bbedf4c7df3c45879189e9b70276427a9020beadc643ce71a7"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/m13_replace_in_4_0_append",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c", "d", "x"]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "916fc00bea3e0f2526f00f1b384c89372f4953b921f2357dc7bfa2504f60062e"
+}

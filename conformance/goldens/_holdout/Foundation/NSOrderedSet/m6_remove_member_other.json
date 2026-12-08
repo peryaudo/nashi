@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/m6_remove_member_other",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["y", "z"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fda27cf853dbdfd45b11168e0418d687bfb88a9aaf77262c3f4c9be0df841958"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/b3_range_1_2_find_3",
+  "records": [
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60d2ff180d9a3767a5e18014981025d0e68f171c2539c6a51f4428e7c1a8e4ae"
+}

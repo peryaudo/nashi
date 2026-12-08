@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/t3_description_indent_1_other",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [32, 32, 32, 32, 123, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 120, 44, 10, 32, 32, 32, 32, 32, 32, 32, 32, 121, 44, 10, 32, 32, 32, 32, 32, 32, 32, 32, 122, 10, 32, 32, 32, 32, 41, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63657497818a811d9745cfd43d0b3f89ec74405a34a063fa2d8ec8b86f0c79ff"
+}

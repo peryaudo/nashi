@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/o5_inconsistent_comparator",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "311072437120a34264744d8ca664130f43d490f1e06617ddd7c7d68e8ffa2d1e"
+}

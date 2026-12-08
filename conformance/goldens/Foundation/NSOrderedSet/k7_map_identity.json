@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/k7_map_identity",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63438c970c491ffadb0d71985fced759b6c89e396528a59d438a962deba32d4a"
+}

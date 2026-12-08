@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_conforms_nsmutablecopying",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba2afc24d39eaef03af5f25719e119ae7356986276be0be90d3f85a7c88be1c3"
+}

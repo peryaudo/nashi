@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/s2_forward_two_pass",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd90f45ec30741d06e3b6e01ea7f196f0ed6bace4de634c2fff7c64b540970c7"
+}

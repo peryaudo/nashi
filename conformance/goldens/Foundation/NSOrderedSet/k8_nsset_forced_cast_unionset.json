@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/k8_nsset_forced_cast_unionset",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c94116d8638af34d0faf7a30f4d25667fcd9ab58ec2168f64914f190c7f3469"
+}

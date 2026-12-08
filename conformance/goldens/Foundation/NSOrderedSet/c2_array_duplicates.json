@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/c2_array_duplicates",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33efdca9a31d12f009fbe4ed8dd9c2e777a0c49dc99a39e7ce38897f0e60b468"
+}

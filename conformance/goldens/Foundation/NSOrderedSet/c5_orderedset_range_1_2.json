@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/c5_orderedset_range_1_2",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a351eb5b6b028df14ef0f3b9bdfacad94d5eb0bff1b17aab89437ec692488fd"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/c9_capacity_10",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "count_after_adds",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2854b4e1d5e9e1a7d152fc773bfe8091e483ddc5a90c86eccbff88e7e4caaa1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_init_objects_count",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39f9375dc8dad3967b1ab5428029319f208e25c7c8bbe3073bbc7bbd8c4fd810"
+}

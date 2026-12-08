@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/t1_description_mutable_two",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{(\n    a,\n    b\n)}"
+    },
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [123, 40, 10, 32, 32, 32, 32, 97, 44, 10, 32, 32, 32, 32, 98, 10, 41, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92919d918118c151f53224adddc25e628fade6a0c6560ffa5054dd881a7ac722"
+}

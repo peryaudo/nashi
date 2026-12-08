@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/t5_non_ascii_member",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [123, 40, 10, 32, 32, 32, 32, 34, 92, 85, 48, 48, 101, 57, 34, 10, 41, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "757c410c57ca12744e97ab5ec388678171db7d7dc37ed826ef3241f3f3c27a91"
+}

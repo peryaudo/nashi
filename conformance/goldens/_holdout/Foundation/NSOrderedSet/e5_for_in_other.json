@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/e5_for_in_other",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["4", "5", "6", "7"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5571490738ebf7e260bd765ccae2296c68382d9743a71288d162d136866927d9"
+}

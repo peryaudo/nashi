@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/c3_array_copyitems_dup_instance",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "copies",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "454377539b562678e803faffa25a4226e0638cd4640683d4232b0dc5edfb6acd"
+}

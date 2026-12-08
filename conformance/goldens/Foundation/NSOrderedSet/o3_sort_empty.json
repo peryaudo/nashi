@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/o3_sort_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e20da4fd83be3e47d7ad575fc6ae9c05469b88234a878dd49c3f55e873018dcf"
+}

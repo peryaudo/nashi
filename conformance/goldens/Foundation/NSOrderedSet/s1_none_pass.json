@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSOrderedSet/s1_none_pass",
+  "records": [
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b26ff7583b365c79abba6c738745f12c19659ff7341ad7ed86cb59ce4816974e"
+}

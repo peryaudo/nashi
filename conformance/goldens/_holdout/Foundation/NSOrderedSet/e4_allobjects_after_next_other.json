@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/e4_allobjects_after_next_other",
+  "records": [
+    {
+      "key": "all",
+      "kind": "value",
+      "value": ["y", "z"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e760368ebd6686de73347dffb1e39d32f780d8f49c5e339660a9eceff56ee3fa"
+}

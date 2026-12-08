@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/q2_index_of_absent_other",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "730d780c174ae355f4974a7f5b22755f04a3c843b4516b34e8b308ee4a961637"
+}

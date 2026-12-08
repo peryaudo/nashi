@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/k6_sortedarray_default_options",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d76d7895af3ed6f12a609923c651af469f03830ee72944619df625dd437fc24"
+}

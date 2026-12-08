@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/p1_copy_mutable_then_add",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d687d3e26ae085f3e3f08561cbe047ce2ef93a1fb6cdf333e5305de14f3fbec"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/k3_mutable_init_objects",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "516a9f10feab370146b8f50858dba56c382746240775d17ea62ee2b4d7fe3ba8"
+}

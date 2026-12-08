@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSOrderedSet/x1_reverse_orders_agree",
+  "records": [
+    {
+      "key": "enumerator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reversed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "enumerate_reverse",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aecec83aea6e2e0d30f44ce0f8bd63951038f73d6872ae5c9eeb43515566a832"
+}

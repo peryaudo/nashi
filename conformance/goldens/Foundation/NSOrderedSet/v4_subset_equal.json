@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/v4_subset_equal",
+  "records": [
+    {
+      "key": "subset",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41c8d06c5576d4619d788dee0e3bfb19fe72fccda934536edefeb65d615d8cc4"
+}

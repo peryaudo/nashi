@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/r3_reversed_twice_identity",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c9d00b692243ec056535d8826c3a4c46ba13a2b4828c39cc5af6442dbb5beac"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/q6_mutated_member_contains_old_text",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ebfa2e1c54c14ebb18b508720337a62609bd351982b32c7035df4d646314568"
+}

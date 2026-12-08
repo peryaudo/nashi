@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/o2_sortedarray_stable_other",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["12", "14", "35", "31", "33"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f49b9a7ad8cdd3159e2ccb9b4f608b70d18e2cf8dcfac72b35eab8c47bd8c181"
+}

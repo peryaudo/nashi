@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/q1_contains_equal_mutable_string",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed7b06665ceab55273d311fa7110e1e6ad6ed96e1cfdf38c4cd4b0e1087b6a6f"
+}

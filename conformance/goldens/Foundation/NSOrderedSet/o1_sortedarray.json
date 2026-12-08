@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/o1_sortedarray",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    },
+    {
+      "key": "receiver",
+      "kind": "value",
+      "value": ["c", "a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdb5cac435ea1644e38a761ced0af0ba203506c97397be7fa935e9e75564d9dd"
+}

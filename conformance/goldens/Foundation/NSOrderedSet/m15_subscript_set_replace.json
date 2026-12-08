@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/m15_subscript_set_replace",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "x", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdd982736adb39a09b06b96a2ceca0ce1f3edf678a36b36ca08709f7bb27283e"
+}

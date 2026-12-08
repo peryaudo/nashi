@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/k4_sendablemetatype_immutable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de6841ef7bcf68ee4d6e88a34d34f016b737730b1470100a0dd7340acaf53ebe"
+}

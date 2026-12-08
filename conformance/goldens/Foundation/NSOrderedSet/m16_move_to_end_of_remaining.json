@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/m16_move_to_end_of_remaining",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["b", "c", "d", "e", "a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b79ae1bc2769ff51ba7b0db19b27e3f4f32aa176c312757ca0ea96ed051f072"
+}

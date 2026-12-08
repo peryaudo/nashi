@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/v2_isequal_object_immutable_mutable",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "operator",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "624104f7fda8698bfde6140fb098ce8350590b39299939af3d752794a4f359e2"
+}

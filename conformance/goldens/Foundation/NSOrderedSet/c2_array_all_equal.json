@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/c2_array_all_equal",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["x"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93228711f4c7e03365883db17592d10e140b91e3e890dc16d6b72eaa6a01f5bd"
+}

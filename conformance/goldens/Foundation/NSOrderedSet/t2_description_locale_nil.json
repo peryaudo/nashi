@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/t2_description_locale_nil",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{(\n    1.5\n)}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13ffae129ec826343f464cdcee141f3f828bb385a770d4274d31d510b00cf357"
+}

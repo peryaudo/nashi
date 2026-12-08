@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_conforms_nsfastenumeration",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f38dbfc71cc8eb73906c06fed3b419e3d67ab88a2b01f7734f860cecb43c3bf7"
+}

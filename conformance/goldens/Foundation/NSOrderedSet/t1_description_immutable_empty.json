@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/t1_description_immutable_empty",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{(\n)}"
+    },
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [123, 40, 10, 41, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06fabbf9ac7ef19209f8671313c6e2a3383abf0e613861961104236033fd1e7f"
+}

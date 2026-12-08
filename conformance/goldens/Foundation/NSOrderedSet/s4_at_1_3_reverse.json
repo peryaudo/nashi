@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSOrderedSet/s4_at_1_3_reverse",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [3, 1]
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a60ad15595403a52fe2cb90caa563bb3022b708c12ebbcab348ae96aa44a34a6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/c6_set_order_matches_for_in",
+  "records": [
+    {
+      "key": "same_order",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9657de4b21f448e192d5a0611c1f74ad73985bd9041aa57eb204b1da94aaa99"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/m15_subscript_set_append",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c", "x"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7361b3b13d2d020143c9006ee0583d31ed784ee406ab448d512acd8459a146ec"
+}

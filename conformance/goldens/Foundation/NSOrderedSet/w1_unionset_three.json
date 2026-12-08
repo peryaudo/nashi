@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/w1_unionset_three",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["a", "b", "c", "d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8dfbf5b19a126078835469cc90b555eaa007b890d8f4a458de70c9ee703fc17"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/t1_description_immutable_two_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{(\n    x,\n    y,\n    z\n)}"
+    },
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [123, 40, 10, 32, 32, 32, 32, 120, 44, 10, 32, 32, 32, 32, 121, 44, 10, 32, 32, 32, 32, 122, 10, 41, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a340c1f4b233464eb80c98fb04726ec94de4d99d1dc6ba73ae0710c1c9c5586"
+}

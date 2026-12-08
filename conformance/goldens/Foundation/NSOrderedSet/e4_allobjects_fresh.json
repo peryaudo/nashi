@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/e4_allobjects_fresh",
+  "records": [
+    {
+      "key": "all",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c08f3700bef5444ca29e3b477a881fb5bc4b157a8e17a57217416e23f7abb29c"
+}

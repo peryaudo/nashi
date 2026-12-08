@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/v4_subset_of_swift_set",
+  "records": [
+    {
+      "key": "subset",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "077428db3a17c60626a8b7d1d2c5ecfa79c557b442f926d8b3618f777c1d7cf9"
+}

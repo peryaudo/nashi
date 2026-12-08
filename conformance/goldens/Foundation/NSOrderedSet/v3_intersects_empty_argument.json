@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/v3_intersects_empty_argument",
+  "records": [
+    {
+      "key": "intersects",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2492ac0e1cd5699f1e437636b882edda86eebcf0c358d8a9bac6a7cfed4193d9"
+}

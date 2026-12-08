@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/v5_hashvalue_equals_hash",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e5b85783b2f17ebbd856d05e4f9ac86d8e930f8068537086f35cec171aaea34"
+}

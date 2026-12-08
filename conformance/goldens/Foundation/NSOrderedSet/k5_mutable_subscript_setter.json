@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/k5_mutable_subscript_setter",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc24d525f070e5636a845c01c6c5ea1e2b48f4086b95be99bdcb999a751b0265"
+}

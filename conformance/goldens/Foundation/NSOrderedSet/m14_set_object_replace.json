@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/m14_set_object_replace",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "x", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a8d5a65fcd9baf169499f877328e2e6a52af2a184ad9310321a78498054d440"
+}

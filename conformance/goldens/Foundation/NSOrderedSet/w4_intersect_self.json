@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/w4_intersect_self",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "781e2d6d2ad7c630289bc83f582d1b959fd90d237850d25170e1c5cc3475ec69"
+}

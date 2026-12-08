@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSOrderedSet/x1_orders_agree",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["0", "7", "14", "21", "28", "35", "42", "49", "6", "13", "20", "27", "34", "41", "48", "5", "12", "19", "26", "33", "40", "47", "4", "11", "18", "25", "32", "39", "46", "3", "10", "17", "24", "31", "38", "45", "2", "9", "16", "23", "30", "37", "44", "1", "8", "15", "22", "29", "36", "43"]
+    },
+    {
+      "key": "for_in",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "enumerate",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "enumerator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c126efc349207c4144fdc63da2b5920d9239a6988f072b0a20eabf069f520493"
+}

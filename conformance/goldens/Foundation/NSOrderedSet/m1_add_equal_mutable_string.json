@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSOrderedSet/m1_add_equal_mutable_string",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "is_held",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_other",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "628e4124afc7ef1d10cc0455b33e12199c923d70ece1c0d5ce60dd326bd36055"
+}

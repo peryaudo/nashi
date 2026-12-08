@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/q1_contains_absent_other",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8320984b96b08cd1773fb8fa3e7300a67cb6ccbcc2998151fc69363a4354f62d"
+}

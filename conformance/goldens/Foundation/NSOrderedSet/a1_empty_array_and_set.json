@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/a1_empty_array_and_set",
+  "records": [
+    {
+      "key": "array_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "set_count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcb9f269e0b9bc7cf19e54e0f83574e97b636beeba2fea38c7b69297f313e0af"
+}

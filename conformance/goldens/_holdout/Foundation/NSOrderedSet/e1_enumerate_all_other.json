@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/e1_enumerate_all_other",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["7", "8", "9", "10"]
+    },
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ef968bdfe1c85f6aa8745fb0e90464ff4402a2964a0da3fed005f5d56a2e275"
+}

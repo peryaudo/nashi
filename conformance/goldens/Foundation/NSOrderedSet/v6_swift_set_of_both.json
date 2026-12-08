@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/v6_swift_set_of_both",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2225b46e099cb86538bf9cadece39edf77ff3e9d5baccdf54a9e794e1f0062f6"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/c11_numbers_equal_across_types",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "first_double",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9983433c7af7469f1776e9ea925ec8768faf479fcba203cd2a4a73c0e7f5142"
+}

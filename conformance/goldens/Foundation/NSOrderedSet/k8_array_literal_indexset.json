@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/k8_array_literal_indexset",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "335ff6cd07b3568e514dea4c310fb0831f5ea170aa0f5e625224e5a06ae73f8e"
+}

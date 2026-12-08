@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/q4_object_at_identity",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f513b582a0d8d9de4440389181d839784d6c86f26542cbde74b93757ba763b4"
+}

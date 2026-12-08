@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/k9_anyhashable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b400af97636897b6328e37e74dc3bf79aef4e42b3e731aae250bc28c1bf0b554"
+}

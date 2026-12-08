@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/o4_sortrange_2_0",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["d", "c", "b", "a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99d36efeb11f0632b2685234bdebbd4cd8eae583ce08a643c80907f824139701"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/c7_literal",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "as_init_array",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55c1f788cda7b7735a702e9f33b66d637e988cdd59ab727fa14fa4b76ea1a6ec"
+}

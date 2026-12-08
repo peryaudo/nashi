@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/c10_mutable_class_init_object",
+  "records": [
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": "z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bf91402c48501d4f1cb12c1b5a126d9d51b183513bc5f96d041e571b02a15e9"
+}

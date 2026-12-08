@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/q3_first_last_one_identity",
+  "records": [
+    {
+      "key": "first_is_member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "last_is_member",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee7eed15ac902df2a8f31251cafaf38de8378f4d14c1b66332e1ba39918850f8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/c4_array_range_2_3_other",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["g", "h", "i"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eecab46d156e5b9547335d5f6fa1f6d4fecdd51dacb7ac0a5c72f3b0901e119e"
+}

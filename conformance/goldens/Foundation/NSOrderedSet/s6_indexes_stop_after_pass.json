@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/s6_indexes_stop_after_pass",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b55e274b1d5d5c3209b0b9cfdfad6c97eb2a31ab2c193bffed483cf1f2e5a52a"
+}

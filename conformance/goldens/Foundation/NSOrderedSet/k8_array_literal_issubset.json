@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/k8_array_literal_issubset",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a326bc8260aad938cf97ee63ec3154f7fba9c61b925bd785a399d88af7baa7b4"
+}

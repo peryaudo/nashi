@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/c7_literal_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88148871fc5379f5970b2d6243a7b313d48cff86b441331ed1d6476ed992cb70"
+}

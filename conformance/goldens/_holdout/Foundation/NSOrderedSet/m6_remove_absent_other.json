@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/m6_remove_absent_other",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["x", "y", "z"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "daa66d4741faa2d24dbf4c5661d00e9e743717b144a98b8bf28913d6b6483165"
+}

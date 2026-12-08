@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/p1_copy_immutable_other",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8534a86222900fcc57cdf2f4c7781b9961b42e76ed21c79fe66f96c852ce1b14"
+}

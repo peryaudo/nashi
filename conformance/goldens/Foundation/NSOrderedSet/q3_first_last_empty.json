@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/q3_first_last_empty",
+  "records": [
+    {
+      "key": "first_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "last_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d80aaf589939908e49f03697de2a2eb48ab8eb10cf9c1807e96bce745506625"
+}

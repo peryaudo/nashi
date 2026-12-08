@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/v5_hash_empty_and_one",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba84c45dccc2d54462eff8c721e06ee1e73a184410ad2c9ff4c3292b4b10c01f"
+}

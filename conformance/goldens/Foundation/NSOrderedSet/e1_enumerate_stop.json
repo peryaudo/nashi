@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/e1_enumerate_stop",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33ce9d8efcff43a9d783068d39b9dd6a5dc6ee366c7b77627a2401472c614484"
+}

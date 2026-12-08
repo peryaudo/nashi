@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/c10_mutable_class_init_array_other",
+  "records": [
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c7348a3e50475029cd9d3f1f41e1c6990dc40711aea063d783131935c06097d"
+}

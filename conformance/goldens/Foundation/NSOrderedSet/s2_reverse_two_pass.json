@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/s2_reverse_two_pass",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [3, 2]
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a9dab2cd698f872bb70494cf0240663f91f5ea6002376a33add6b15a17be0be"
+}

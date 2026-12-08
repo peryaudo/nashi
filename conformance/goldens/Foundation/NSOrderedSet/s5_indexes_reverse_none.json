@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/s5_indexes_reverse_none",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e69c42ff33e21727cc4c7d4c4133c06d9b7575b8c2bdf7879c45fb0be71b9ee8"
+}

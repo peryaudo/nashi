@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/c5_orderedset_source_changes_later",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d75963a1d784ce2976508e616b2d9ab845ee908eabed7f4910f063363baf338"
+}

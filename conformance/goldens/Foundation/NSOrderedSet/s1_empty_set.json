@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSOrderedSet/s1_empty_set",
+  "records": [
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81003b517b54a734b5d8840ca9773292162fe8925f63ecf203fb0ee64a2e89fb"
+}

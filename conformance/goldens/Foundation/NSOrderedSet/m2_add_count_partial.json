@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/m2_add_count_partial",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37825738d5bfe007556b14d5a81d911f1f66fb5f023e20d02e6a204c3865a65a"
+}

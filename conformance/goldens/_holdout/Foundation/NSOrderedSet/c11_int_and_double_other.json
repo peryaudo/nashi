@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/c11_int_and_double_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22cf2b1ffecde9c23220f9d04f8ab663587fe88d2f012960dd0f2576b9479f12"
+}

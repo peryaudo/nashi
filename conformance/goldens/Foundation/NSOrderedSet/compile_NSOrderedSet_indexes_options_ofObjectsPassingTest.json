@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/compile_NSOrderedSet_indexes_options_ofObjectsPassingTest",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dbe326f4221bc53c95a023b23b884e6edb991d74bb036ec3f3ef36f1596fa20"
+}

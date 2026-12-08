@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/k9_equal_two_immutable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3aba74b4116087dcbe1bf056958f40947faa086638620a6dfa219a2d3aaaeb1f"
+}

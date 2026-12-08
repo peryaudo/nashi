@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/t2_description_locale_posix",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{(\n    1.5\n)}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9dd66de9c529afb0ad93ba1c19acf95b657788a8f2f418bc5112428118ce18a5"
+}

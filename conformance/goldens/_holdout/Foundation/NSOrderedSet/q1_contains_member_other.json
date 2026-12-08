@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/q1_contains_member_other",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdd92d9055c5fd783ff7c559fbc47e9c6135996a9b7ba241f60b844571156fa6"
+}

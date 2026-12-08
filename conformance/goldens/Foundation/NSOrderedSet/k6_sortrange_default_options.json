@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/k6_sortrange_default_options",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63e9baab9d217ee37631aa6e4bd6ce9664bcf049370837b2d03e68240d14487a"
+}

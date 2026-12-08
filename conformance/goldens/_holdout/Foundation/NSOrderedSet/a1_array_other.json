@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/a1_array_other",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["5", "6", "7"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e17097a13b60f8cc40b023a9d04c54cfad3073e6a3ee457027c51a6dbc3e2678"
+}

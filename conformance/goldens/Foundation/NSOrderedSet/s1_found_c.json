@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSOrderedSet/s1_found_c",
+  "records": [
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07f70c8882f0194912f3124e6eadbdaa3acc3227b526733b1091910524c515d0"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/e1_enumerate_all",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    },
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [0, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bc964b428f741648f6d024760100b9cfd595aea77d13646b121aa5557fe26dc"
+}

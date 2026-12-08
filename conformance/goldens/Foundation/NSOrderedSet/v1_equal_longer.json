@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/v1_equal_longer",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4dd152fdb8cf9c2b02f379c52303b26a99db8233d42040b09ad3df4d04e7e77"
+}

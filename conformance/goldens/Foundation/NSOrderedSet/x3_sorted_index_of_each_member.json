@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/x3_sorted_index_of_each_member",
+  "records": [
+    {
+      "key": "agree",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7a993beab5cad05068b646bc2d33ebd0b2f913e0ac84b7e8f560f3e15b41ea6"
+}

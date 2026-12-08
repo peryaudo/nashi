@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/t4_debug_description_equal",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{(\n    a,\n    b\n)}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eba57d98fa21d7ef59461449676a93d515d3a96d856d835f62546712dd096b9d"
+}

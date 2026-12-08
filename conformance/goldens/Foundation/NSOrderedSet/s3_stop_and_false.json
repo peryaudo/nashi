@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSOrderedSet/s3_stop_and_false",
+  "records": [
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4be1a283c7a6535af9385059e66cf8f403660f3ff6ced876b85977f130e66190"
+}

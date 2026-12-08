@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/a2_set_after_changes",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cce5a6688016728834d4b539d797ed3b023da26e56429479ddc78ad3016d75f"
+}

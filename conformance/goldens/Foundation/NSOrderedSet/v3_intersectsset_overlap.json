@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/v3_intersectsset_overlap",
+  "records": [
+    {
+      "key": "intersects",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f77f7451ec42784670f4f52f2c02ef1d4e47bb073cb216b498bb287152c9a6e"
+}

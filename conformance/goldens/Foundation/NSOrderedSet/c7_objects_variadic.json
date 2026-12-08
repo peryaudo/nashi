@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/c7_objects_variadic",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "as_init_array",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b39ec8bdc80a9c2f3a78ccafd537dccd4dad8f2df751491bd237678d47ea21a"
+}

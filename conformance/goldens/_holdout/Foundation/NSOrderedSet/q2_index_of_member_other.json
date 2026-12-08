@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/q2_index_of_member_other",
+  "records": [
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b881945e53e817832a495104fd078d265195958f08001d8ec5dc59d8ec93a3b2"
+}

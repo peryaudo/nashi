@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/t5_empty_string_member",
+  "records": [
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [123, 40, 10, 32, 32, 32, 32, 34, 34, 10, 41, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d096da881c9ef12e61ab8e51e145c8b68b923c34bd0caf9f8743b503e538f6e1"
+}

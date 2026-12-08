@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/m13_replace_in_1_1_grows_other",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["u", "v", "q"]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ebe980fa4ec0a67105564de82656d01035f5d1efa267dda01c6011f1d06f583"
+}

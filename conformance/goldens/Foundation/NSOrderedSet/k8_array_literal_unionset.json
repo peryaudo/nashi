@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/k8_array_literal_unionset",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8260032d45161ec446d7c949393856f806344684c1608daa7b89f913b0b14371"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/v1_equal_same_order_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5f3a203ec3fe7e20c6bdd21bdb9f01e78393128c7e265e4aca7cefbc96baa6b"
+}

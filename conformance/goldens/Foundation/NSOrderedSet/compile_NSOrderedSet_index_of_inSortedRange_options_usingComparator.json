@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/compile_NSOrderedSet_index_of_inSortedRange_options_usingComparator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4dd27f27a1e44c7488133de8ef1e79762644b93e8a54f0aa4b814529ec8c3aee"
+}

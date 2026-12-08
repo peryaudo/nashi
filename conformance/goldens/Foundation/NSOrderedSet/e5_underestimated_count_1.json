@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/e5_underestimated_count_1",
+  "records": [
+    {
+      "key": "underestimated",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "004708b36ef3ef2b1b4c4a09e877182a9322a8b00e1729015d869fa4d67aee7d"
+}

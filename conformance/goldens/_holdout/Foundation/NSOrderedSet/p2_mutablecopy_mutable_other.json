@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/p2_mutablecopy_mutable_other",
+  "records": [
+    {
+      "key": "receiver_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "copy_count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87856e4636723dfb7d6db1b98fdfffb79fc5e63b8dd873c4f0ef8a8a5f2ad5a2"
+}

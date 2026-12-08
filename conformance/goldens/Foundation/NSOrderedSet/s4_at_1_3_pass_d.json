@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSOrderedSet/s4_at_1_3_pass_d",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a25684a52292bd944cbb9924ec60cb5d45e7eb7ad7bc6b41bf01ea08f2f39de8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/r2_reversed_live_or_copy_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f6434cb10593c6ee47b21ebc0203d15ce6c065d4e410acda87e7bc1cd4d48e2"
+}

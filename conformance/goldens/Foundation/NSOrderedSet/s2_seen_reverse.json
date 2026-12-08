@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/s2_seen_reverse",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [3, 2, 1, 0]
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 9223372036854775807
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a954881cae7f975b4c345388063ca7231d5f3ed5296809442b8a6380e28b2954"
+}

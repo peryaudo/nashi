@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/e4_reverse_enumerator",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["c", "b", "a"]
+    },
+    {
+      "key": "further_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "477215f8a408d1ce6402b43bd98aed5a599b2d51122728f51b22b3b158ff5f8d"
+}

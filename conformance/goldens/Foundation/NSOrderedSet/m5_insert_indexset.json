@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/m5_insert_indexset",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "x", "b", "y", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e47dd4d04c647601560f20e9b2773253a525b41af033370f77730f11fa0d6b7"
+}

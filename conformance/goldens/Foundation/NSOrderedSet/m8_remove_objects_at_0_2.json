@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/m8_remove_objects_at_0_2",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["b", "d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8235db582a74f79eb7f406bb61f5ac4bea467e9705d78f4bf4e23e77fffc978a"
+}

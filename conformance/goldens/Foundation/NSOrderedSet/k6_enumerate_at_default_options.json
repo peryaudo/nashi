@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/k6_enumerate_at_default_options",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3bfcd4acf15e9411eff2f4299fd0f2564d25d9eef26d5af5563b02c2bdb66a0"
+}

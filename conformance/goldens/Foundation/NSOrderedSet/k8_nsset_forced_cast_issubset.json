@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/k8_nsset_forced_cast_issubset",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "860019c172d95a7f7e4971711ab0e13f4acf65e8c1808863eac13328f9eb2d06"
+}

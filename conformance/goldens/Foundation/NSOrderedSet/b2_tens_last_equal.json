@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/b2_tens_last_equal",
+  "records": [
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d2bf515da9781572689023b50ff6b19b03768c92e00da97283d6188ac3890d9"
+}

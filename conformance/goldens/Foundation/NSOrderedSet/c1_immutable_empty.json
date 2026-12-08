@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSOrderedSet/c1_immutable_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "first_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "last_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3b9ea5d2ae7bf7a6b11caf6ec808e80defe5558459f612569a1c1b68f16d2e0"
+}

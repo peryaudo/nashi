@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/k8_nsindexset_as_cast",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "053e8bf63373dd9a0b16d6a196bc657a7cdecb814ab70fe0e80b45c1288c82dc"
+}

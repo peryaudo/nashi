@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/q2_index_of_in_empty",
+  "records": [
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76be6848c6001126a88dfe92d64015f6b7ab314b372679f9da3d9bdf35715aae"
+}

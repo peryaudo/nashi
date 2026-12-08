@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/x2_index_of_each_member",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "047eb9f8ce7d5cb5510e1d08340f3e93cf3b96a012f696bc95f69b62ad46132f"
+}

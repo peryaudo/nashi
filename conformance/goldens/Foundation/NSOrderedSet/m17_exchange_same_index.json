@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/m17_exchange_same_index",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a3711a654fd416f4f72e2525f4a800d8b6bcfb3be0f6425f8db04e9112226e8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/m1_add_existing_other",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["x", "y", "z"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0797df5583338bd39a47a15a78b7f266c9b335f646d58851f4b824de01a105a5"
+}

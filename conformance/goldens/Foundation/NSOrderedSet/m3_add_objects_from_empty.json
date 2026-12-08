@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/m3_add_objects_from_empty",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "537728b32e81e5f8f9865ee4119c8754be49915466d53824ebb915fd49695017"
+}

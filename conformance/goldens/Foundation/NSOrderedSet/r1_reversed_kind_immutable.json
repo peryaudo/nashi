@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/r1_reversed_kind_immutable",
+  "records": [
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5920b9c8bea9c2fe78ace42126522e9bd2bf947dd9dd4e5c7fb7baf36efb8147"
+}

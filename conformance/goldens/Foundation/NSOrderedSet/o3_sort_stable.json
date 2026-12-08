@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/o3_sort_stable",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["13", "11", "21", "22"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e28d6eed65f6b6bfef2ac27234871cfe8303ec48d3fc28ad5a6b70b52ec34ed7"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/v2_isequal_object_other_order",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "operator",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8782551705e449edf7f83d184867cb0a965dfff009742ffc8e6caf04d46679a3"
+}

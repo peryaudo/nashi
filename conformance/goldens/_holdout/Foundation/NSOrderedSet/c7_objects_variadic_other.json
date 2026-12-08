@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/c7_objects_variadic_other",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["r", "s", "t"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69ada31140cfff63e6d5bad54e645560679e03ff47117026e5526aad97f6e07b"
+}

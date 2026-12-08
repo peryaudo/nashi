@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/x2_objects_at_all_equals_array",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3b138644007a1a61300bef020db3062a0d32770cd8263d0d56be5f2a0533dbf"
+}

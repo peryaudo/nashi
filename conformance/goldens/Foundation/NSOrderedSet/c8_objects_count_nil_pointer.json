@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/c8_objects_count_nil_pointer",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e894dafb4eb1c2ed05f1bbbd84b38b9c3cad7a8659617bc6b5fb4611162f9a72"
+}

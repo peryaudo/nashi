@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/m11_replace_with_member_elsewhere_other",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["x", "y", "z"]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3773caaf2b1e142e9bb5bf37a3da1d692072c7feaf4c23739a4a3c74d73edfc6"
+}

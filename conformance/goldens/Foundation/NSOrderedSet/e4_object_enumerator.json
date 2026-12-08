@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/e4_object_enumerator",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    },
+    {
+      "key": "further_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4138cb83c050be9cb43f6b9e983a5fd3b8bcee2c4738026eb755274dfcde577"
+}

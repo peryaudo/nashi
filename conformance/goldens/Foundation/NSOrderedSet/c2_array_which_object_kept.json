@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSOrderedSet/c2_array_which_object_kept",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "is_first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_second",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e6ead405aa82696f75995054228339870f079aa45b09835117963b76d34853c"
+}

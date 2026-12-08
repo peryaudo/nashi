@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/r1_reversed_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abf2eb17abb7c5da54c9d8d80b672445866a2d039395024d035a7d5542ebdb24"
+}

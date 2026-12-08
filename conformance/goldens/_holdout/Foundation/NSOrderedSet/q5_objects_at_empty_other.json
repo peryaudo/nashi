@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/q5_objects_at_empty_other",
+  "records": [
+    {
+      "key": "objects",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8a03d274f63293f5a87084eda54d60211f2e6393f14063c89fa3ebc027b95db"
+}

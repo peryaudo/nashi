@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSOrderedSet/s4_at_empty",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc05f791f883e99e8dfc5fae4ff21f793ec986d79c20956518224cbe0813a426"
+}

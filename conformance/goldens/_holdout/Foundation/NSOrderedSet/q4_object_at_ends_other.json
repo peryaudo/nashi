@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/q4_object_at_ends_other",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "u"
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": "x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fe028974f70fd7acaf7a8e1efc4e85ef76ddcff3957329c194741415067ead2"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/b2_tens_insertion_only",
+  "records": [
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "faa15ac826c5bd1679af26667e7138ba29177e7ff1c697f1277391ce19393cba"
+}

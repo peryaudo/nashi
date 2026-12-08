@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/v2_isequal_array",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57519d330368a9f4779d6a7093dd030ffa02024dbb88ca5040cf3c43833ffb93"
+}

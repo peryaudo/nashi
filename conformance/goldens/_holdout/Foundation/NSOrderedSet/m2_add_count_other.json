@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/m2_add_count_other",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["x", "y", "z", "w"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4aa43ec97a7d086eb27d67f0f3e2c9cb5fc174416d8714a1a0e929a6338162c3"
+}

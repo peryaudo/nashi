@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/e4_empty_enumerator",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fc85c058c0527df92bb404d22f05295a23b66cf0b0944e60db4383f2c49f926"
+}

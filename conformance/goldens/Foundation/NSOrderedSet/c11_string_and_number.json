@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/c11_string_and_number",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1c7e2ae9e0aac7f6e1dbf730a9fe94436f9a691cd5d949348659d0857ff8bb2"
+}

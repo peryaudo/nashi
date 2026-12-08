@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/t2_description_locale_german_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{(\n    2,25\n)}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d43d8e125ae5ecbc0ecd3621d6af8365c7cc1da99a9b39275c24ef566e12fe11"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/c6_set_count_and_sorted",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dde0ba637e710014ea542d7d7e2d89e0b442ddbcd21f9f810753914b99bd284"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/c4_array_range_with_copy",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "copies",
+      "kind": "value",
+      "value": [0, 1, 1, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb07b09dccedda54a88bdc43e7ab0d8c9e316f7228dede0ac72137d8b9c15cb6"
+}

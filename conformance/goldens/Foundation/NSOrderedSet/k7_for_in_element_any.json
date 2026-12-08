@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/k7_for_in_element_any",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3924bed32e62429ec9efd87b274108b2d00d8c3135fb4e498734eadd3a3062f"
+}

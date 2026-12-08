@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/b3_empty_set_other",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc2277db6f086b589ff8d490098605ce1feaade38a8ad8a7a1aaab551d2a8000"
+}

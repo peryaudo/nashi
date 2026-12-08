@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/t4_interpolation_equal",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c50a8c706b7adfe745aca796200f36022cd73f30eda32d7b57352261405f0210"
+}

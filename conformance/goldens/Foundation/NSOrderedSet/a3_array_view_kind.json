@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/a3_array_view_kind",
+  "records": [
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "003404595a3588322bcf4f7c38b69f99f8e472e68ccef0e547dde3628f9cb2b7"
+}

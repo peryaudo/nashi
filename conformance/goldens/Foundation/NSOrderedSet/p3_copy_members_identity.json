@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/p3_copy_members_identity",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1bff18a050cfd2823e3af240cc8dc955b23a144b94938410b28a5188a40df20"
+}

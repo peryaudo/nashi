@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/r3_reversed_twice_equal",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28fcab75ca1ae5566f09119f7189bf4a00a16a7ca604e1bf8a44bc11ede83d18"
+}

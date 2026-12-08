@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/e1_enumerate_empty",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "370be629c188b599574a20a2b22ff5d01f8b5021b40690ae0d2e21249e91f3b2"
+}

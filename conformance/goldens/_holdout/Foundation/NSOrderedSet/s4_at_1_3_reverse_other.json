@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/s4_at_1_3_reverse_other",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [3, 2, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae6aa8e559e460d9ae1c2c32f507362e505860252c2c5baed3b9f98e5c6cb9ad"
+}

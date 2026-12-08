@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/s7_concurrent_index",
+  "records": [
+    {
+      "key": "index_passes",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de6b3b18ff9998781e9df02ef53aaae47ca2acc655511c6a4019f3f199485722"
+}

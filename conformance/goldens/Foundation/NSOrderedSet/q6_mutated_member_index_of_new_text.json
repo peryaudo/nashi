@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/q6_mutated_member_index_of_new_text",
+  "records": [
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39af649399c0d7f4b5509bd3596aaf5742389abc42e81412cccfa3f3dd15aed3"
+}

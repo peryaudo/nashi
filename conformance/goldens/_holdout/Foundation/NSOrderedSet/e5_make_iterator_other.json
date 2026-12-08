@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/e5_make_iterator_other",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["3", "2", "1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9119b1d45d95228e671c9d36f82fd1d981cb98a9399f93ab34c9d51385ae1e77"
+}

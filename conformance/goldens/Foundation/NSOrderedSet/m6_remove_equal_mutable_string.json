@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/m6_remove_equal_mutable_string",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "909d45f03cc65d924397cef24aee2864eb70d293850fb7900cc31bcaac22beb1"
+}

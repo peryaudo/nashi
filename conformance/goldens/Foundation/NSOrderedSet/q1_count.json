@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/q1_count",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f589211427d4bd04bdc92fb6f0b24c2dcf93f5682e19a147a6ea519a2db0f41f"
+}

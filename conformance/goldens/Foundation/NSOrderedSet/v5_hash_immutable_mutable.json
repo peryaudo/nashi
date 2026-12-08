@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/v5_hash_immutable_mutable",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90d7d9afc951665e61f37acae549a24439414a89a8f4f4fea285d22d8a65b3ef"
+}

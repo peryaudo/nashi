@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/t4_debug_description_equal_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8dfb4bd425f424852bda59d8dc2c1b9521295791ecf97c5eec5404e903ce4457"
+}

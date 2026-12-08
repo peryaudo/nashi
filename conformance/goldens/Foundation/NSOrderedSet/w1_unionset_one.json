@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/w1_unionset_one",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cea08e8b29d687ab2ccb12b67fb8a551020c89f7cf3b9aa7d6cb7c072ad77e24"
+}

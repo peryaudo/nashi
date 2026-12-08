@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/m15_subscript_set_member_elsewhere",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba45f84d0f04a8399ab5dd8b3713f408b3883c4720af78c0c593cc2495e4ef31"
+}

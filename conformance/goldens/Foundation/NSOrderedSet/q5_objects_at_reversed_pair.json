@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/q5_objects_at_reversed_pair",
+  "records": [
+    {
+      "key": "objects",
+      "kind": "value",
+      "value": ["a", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4eab82273acebb2ce8150172b08ca9ab33c80c0591aa5d684eb70f6e38bc77e"
+}

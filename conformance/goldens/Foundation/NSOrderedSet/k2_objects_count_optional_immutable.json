@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/k2_objects_count_optional_immutable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d69a1b87f41a02e06724803cc70f6bae1fd6af1d724f9babf8dc4b4587382a9"
+}

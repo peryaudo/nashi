@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/r1_reversed_three_other",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["4", "3", "2", "1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ea53944b5e26bdb22fba90142119eccd494f7c5caffcd5e064a9b091ff8d5b4"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/m13_replace_in_1_2_delete_other",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["r"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5473e602eb268015acfacb9c952570b401167258c2734b9df461b5f3262064b"
+}
