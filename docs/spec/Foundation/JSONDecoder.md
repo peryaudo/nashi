@@ -6,6 +6,13 @@ step 2). Every statement is an own-words summary of the cited page; nothing is q
 "Unspecified" marks what the pages do not say; each such item names the public probes that ask
 the oracle. Probe names are relative to `conformance/probes/Foundation/JSONDecoder/`.
 
+The area was first written as a baseline area: this memo, the `api-docs` entries, the probes, and
+their goldens, judged against the toolchain's Foundation. It is now declared for the Nashi target
+under `Sources/Foundation/JSON/` ("What Nashi declares"). "Observed" states what the public
+goldens recorded for the points where the target's decoder, the one of swift-foundation
+(ADR-0041), differs from the oracle, and for the groups around them; an answer is given only
+where a golden is named, and the simulator decides against any page (CLAUDE.md).
+
 ## Sources
 
 Fetched 2026-11-24 from developer.apple.com, one page at a time, 1.5 seconds apart. `J/` stands
@@ -51,6 +58,12 @@ for `https://developer.apple.com/documentation/foundation/jsondecoder/`.
 | [TLDec] | https://developer.apple.com/documentation/combine/topleveldecoder |
 | [EDC] | https://developer.apple.com/documentation/foundation/encoding-and-decoding-custom-types |
 | [UJ] | https://developer.apple.com/documentation/foundation/using-json-with-custom-types |
+| [SF] | https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/JSON/JSONDecoder.swift (Apple's official OSS; read 2026-12-07 in the pinned copy `ThirdParty/swift-foundation`, whose `VERSION` names the tag and commit `5fa10afe`) |
+| [SFS] | https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/JSON/JSONScanner.swift (the same copy) |
+| [DFm] | https://developer.apple.com/documentation/foundation/formatter, https://developer.apple.com/documentation/foundation/dateformatter and its pages `dateformat`, `calendar`, `locale`, `timezone`, `date(from:)`: not fetched again; the declarations are those the entries of `Foundation/DateFormatter` in `api-docs/Foundation.json` hold from these pages |
+
+No page of developer.apple.com was fetched on 2026-12-07: the 35 entries of the area are
+unchanged, and each has a compile probe the oracle built.
 
 ## Scope
 
@@ -79,6 +92,90 @@ Not in this area, and absent from `api-docs` until their own areas add them:
   library and other Foundation areas. The probes use them as inputs and as the means of seeing
   what the decoder did.
 - `JSONEncoder` and `JSONSerialization`: areas of their own. No probe here encodes.
+
+## What Nashi declares
+
+Where the target stood before this unit. `import Foundation` on the target gave the decoder of
+swift-foundation, exported from `FoundationEssentials` (`Sources/Foundation/ValueTypes`,
+ADR-0041). [SF] and [SFS] hold three things only inside the condition that names Apple's
+framework build, which the build for the target does not set:
+
+1. The case `formatted(_:)` of `DateDecodingStrategy`, and the branch of the decoder that reads a
+   string with the formatter and, when the formatter returns no date, throws `dataCorrupted` at
+   the path of the value [SF]. Without the case the enumeration has five cases, and source that
+   writes the pattern `.formatted` does not build.
+2. The underlying error of the `dataCorrupted` error for data that is not valid JSON: inside the
+   condition it is an `NSError` made from the scanner's error, outside it there is none [SF].
+   [SFS] shows what the framework build makes: the Cocoa error domain, the code of
+   `CocoaError.propertyListReadCorrupt`, and a user-info dictionary with the scanner's
+   description under the debug-description key and, when the scanner knows a position, an index
+   under the key `NSJSONSerializationErrorIndex`.
+3. Nothing in the sources, but a consequence of the build: `Decimal` is a Swift structure of
+   that name in swift-foundation, and the oracle's `typeMismatch` for a `Decimal` carries a type
+   that describes itself as `NSDecimal` ("Observed", O-D).
+
+The ten public probes that `conformance/PASSING.txt` does not list are these three points:
+six name the pattern `.formatted` (`init_default_dateDecodingStrategy`,
+`date_strategy_set_get_deferredToDate`, `date_strategy_set_get_secondsSince1970`,
+`date_strategy_set_get_iso8601`, `date_strategy_set_get_formatted`,
+`date_strategy_set_get_custom`), one reads its payload
+(`date_formatted_payload_is_same_formatter`), two ask for the underlying error
+(`decode_invalid_json_underlying_error`, `json5_invalid_underlying_error`), and one records the
+name of the type (`float_convert_decimal_type`).
+
+What is declared, every body `nashiUnimplemented("<name in api-docs>")`:
+
+- `Sources/Foundation/JSON/JSONDecoder.swift`: the 35 entries of the area. An `open` class
+  `JSONDecoder` of the module `Foundation` with its four nested enumerations (6, 3, 2, and 3
+  cases; `formatted(DateFormatter)` among them), the seven properties as computed properties
+  with a getter and a setter, `init()`, `decode(_:from:)`, and the two
+  `decode(_:from:configuration:)`; the availability of `iso8601` (iOS 10.0), `allowsJSON5` and
+  `assumesTopLevelDictionary` (15.0), and the configuration overloads (17.0) as `api-docs`
+  records it; `Sendable` for the class (unchecked) and for each enumeration. The class is not
+  an `NSObject` subclass: [J] lists no `NSObjectProtocol` conformance.
+- Why a class of Nashi's own, and not a change of the exported one: a case cannot be added to
+  an enumeration from another module, and the payload of the case is `DateFormatter`, a class
+  of the module `Foundation`, which `FoundationEssentials` cannot name since `Foundation` is
+  built on it. The enumeration that has the case therefore has to be declared in `Foundation`,
+  and with it the property of its type and the class that has the property.
+- The declaration has the name of a class the module exports. Inside the module the module's
+  own declaration is the one a bare `JSONDecoder` names; that a client of `import Foundation`
+  gets it too, without an ambiguity, rests on the compiler preferring a module's own declaration
+  to one the module re-exports. **No build was run for this memo; the implementer's first build
+  of the public probes decides it**, and if the compiler reports an ambiguity the exported
+  class has to lose its public name in `ThirdParty/swift-foundation` (a change to record in its
+  `README.md`). Code inside the module that means the exported class writes
+  `FoundationEssentials.JSONDecoder`.
+- What the implementation may rest on. Everything [SF] does outside the three points is what
+  the 399 probes of `PASSING.txt` were judged against on Linux, so the class may hand each
+  decode to an instance of the exported class with the same settings and add the three points:
+  `formatted` as [SF]'s branch states it (the string read as any string is, so a number gives
+  the `typeMismatch` of O-F3 and null in an optional gives nil; then the formatter's
+  `date(from:)`; no date gives `dataCorrupted` at the value's path with the description of
+  O-F5), the underlying error of point 2, and the type of point 3. The decoder holds the
+  formatter object itself, not a copy (O-F1, O-F4). Nothing in this may depend on a probe's
+  name or input (PROMPT.md §2.3.1).
+- `Sources/Foundation/JSON/DateFormatterName.swift`: names of the area `Foundation/DateFormatter`
+  that this area does not build without [DFm], each with its entry in `api-docs`: the classes
+  `Formatter` (an `NSObject` subclass with the Objective-C name `NSFormatter`, no member) and
+  `DateFormatter` (`NSDateFormatter`; unchecked `Sendable`, which the payload of a case of a
+  `Sendable` enumeration needs and `api-docs` records), the four properties the public probes
+  of this area set (`dateFormat`, `calendar`, `locale`, `timeZone`), and `date(from:)`, which
+  the strategy calls. No member states a selector. `DateFormatter()` is the initializer the
+  class inherits, so `date_strategy_set_get_formatted`, `date_formatted_payload_is_same_formatter`
+  and `compile_case_DateDecodingStrategy_formatted` need no member of the formatter; the eight
+  probes `date_formatted_basic`, `_time_zone_of_formatter`, `_mismatch`, `_partial_match`,
+  `_number_mismatch`, `_null_optional`, `_invalid_debug_description` and
+  `_formatter_changed_after_assignment` set the four properties and, all but
+  `_number_mismatch`, reach `date(from:)`. Their whole use of the formatter: the Gregorian
+  calendar, the locale `en_US_POSIX`, the time zones `UTC` and `Asia/Tokyo`, and the patterns
+  `yyyy-MM-dd HH:mm`, `yyyy-MM-dd`, `dd.MM.yyyy` and `yyyyMMdd`. `Foundation/DateFormatter`
+  and `Foundation/ISO8601DateFormatter` stand later in `BACKLOG.md` and take the two classes
+  over; until one of them or this unit implements the five members, those eight probes end in
+  the trap.
+
+Not declared: the conformances to `TopLevelDecoder` and `NetworkDecoder` ("Scope"); a
+conformance of `DateFormatter` other than `Sendable`; any member of `Formatter`.
 
 ## Documented behavior
 
@@ -480,7 +577,107 @@ What the `Decoder` handed to a type reports
 - Passing the configuration on to nested values through a container:
   `configuration_value_nested_through_container`, `configuration_value_nested_keyed`.
 
+## Observed
+
+What the public goldens under `conformance/goldens/Foundation/JSONDecoder/` record, by probe.
+Only the groups the target's decoder differs in, or that a class around it has to keep, are
+written out; for every other item of "Unspecified" the golden of the probe named there is the
+answer and is not repeated here. A path is written as the probes record it, the `stringValue`
+of each key between brackets.
+
+O-F: `formatted(_:)`
+- O-F1. A decoder whose strategy was set to `.formatted` of a new formatter reads back as the
+  case `formatted` (`date_strategy_set_get_formatted`), and the payload read back is the same
+  object, by `===` (`date_formatted_payload_is_same_formatter`). The other four set-and-get
+  probes of the date strategy and the default record `deferredToDate`, `secondsSince1970`,
+  `iso8601`, `custom`, and `deferredToDate` for a new decoder.
+- O-F2. Pattern `yyyy-MM-dd HH:mm`, text `2024-02-29 12:34`, read into `[Date]`: 1709210040
+  seconds since 1970 with the formatter's zone `UTC` (`date_formatted_basic`) and 1709177640
+  with `Asia/Tokyo` (`date_formatted_time_zone_of_formatter`): the formatter's zone decides.
+- O-F3. A JSON number in place of the string (pattern `yyyyMMdd`, value `20240229`):
+  `typeMismatch String [Index 0]` (`date_formatted_number_mismatch`). `[null, "2000-01-01"]`
+  into `[Date?]`: nil, then 946684800 (`date_formatted_null_optional`).
+- O-F4. A string the pattern does not match (`29 Feb 2024`), and one it matches only at its
+  start (`2024-02-29 12:34 and more`): both `dataCorrupted [Index 0]`
+  (`date_formatted_mismatch`, `date_formatted_partial_match`). The second is the formatter's
+  answer for that string, which belongs to `Foundation/DateFormatter`. A formatter whose
+  pattern was changed from `yyyy-MM-dd` to `dd.MM.yyyy` after it was assigned, text
+  `2024-02-29`: `dataCorrupted [Index 0]` (`date_formatted_formatter_changed_after_assignment`),
+  so the pattern at the time of the decode is the one used.
+- O-F5. The debug description of that `dataCorrupted` (pattern `yyyy-MM-dd`, text `soon`) is
+  the one `date_formatted_invalid_debug_description` records; it is the text of [SF]'s branch.
+
+O-U: the underlying error
+- O-U1. `[1, 2` with the defaults, and `[1 2]` with `allowsJSON5`, each into `[Int]`:
+  `dataCorrupted`, a coding path of no element, and an underlying error that is not nil
+  (`decode_invalid_json_underlying_error`, `json5_invalid_underlying_error`). The debug
+  description for `decode_invalid_json_debug_description` is the text [SF] writes at that
+  place.
+
+O-D: `Decimal`
+- O-D1. With `convertFromString(positiveInfinity: "inf", negativeInfinity: "-inf", nan: "nan")`,
+  `["nan"]` into `[Decimal]`: `typeMismatch NSDecimal [Index 0]`, the type written with
+  `String(describing:)` (`float_convert_decimal_type`). So the strategy converts no string for
+  `Decimal`, as [SF] has it, and the type the error carries describes itself as `NSDecimal`.
+- O-D2. Numbers into `Decimal` keep the digits of the text: `0.1`, `3.14159`, `100`
+  (`decode_decimal_fraction`); `1234567890.0987654321` and `0.30000000000000004`
+  (`decode_decimal_many_digits`), each as the description of the value.
+
+O-E: errors a class around the exported decoder must hand on unchanged
+- The cases and paths: `keyNotFound count []` (`decode_missing_key`),
+  `keyNotFound count [items/Index 1]` (`decode_missing_key_in_array_path`),
+  `typeMismatch Int [count]` (`decode_type_mismatch_string_for_int`),
+  `typeMismatch Dictionary<String, Any> []` (`decode_type_mismatch_array_for_object`),
+  `typeMismatch Array<Any> []` (`decode_type_mismatch_object_for_array`),
+  `valueNotFound String [name]` (`decode_null_for_nonoptional`), `dataCorrupted []` for empty
+  data (`decode_empty_data`).
+- An error a type's own `init(from:)` throws, or a `custom` date or data function throws, comes
+  out as that error, not wrapped: `other error Refusal` (`decode_error_from_type_passes_through`,
+  `date_custom_throws_own_error`, `data_custom_throws_own_error`,
+  `configuration_value_error_from_type`).
+- The configuration overloads give the errors of `decode(_:from:)`: `dataCorrupted []`
+  (`configuration_value_invalid_json`, `configuration_provider_invalid_json`,
+  `configuration_value_empty_data`), `keyNotFound amount []`
+  (`configuration_value_missing_key`), `typeMismatch Int [amount]`
+  (`configuration_value_type_mismatch`).
+
+O-S: settings
+- A new decoder: `useDefaultKeys`, `deferredToDate`, `base64`, `throw`, a `userInfo` of no
+  entry, `allowsJSON5` false, `assumesTopLevelDictionary` false (the seven `init_default_*`
+  probes). Each strategy and Boolean reads back as set (`*_strategy_set_get_*`, `json5_set_get`,
+  `topLevel_set_get`, `userInfo_set_get`); `convertFromString` reads back with its three strings
+  (`float_strategy_set_get_convert`).
+- Two decoders do not share a setting (`init_instances_independent`); a decoder decodes again
+  after a failed decode and decodes different types in turn (`init_reusable_after_error`,
+  `init_reusable_two_types`); a key strategy, a `userInfo`, and `allowsJSON5` changed between
+  two decodes hold for the second (`key_strategy_changes_between_decodes`,
+  `userInfo_change_between_decodes`, `json5_off_after_on`).
+- Setting `assumesTopLevelDictionary` leaves `allowsJSON5` false
+  (`topLevel_does_not_change_allowsJSON5`).
+
 ## Not probed
+
+Open after "Observed", each with the inputs that would settle it:
+
+- The underlying error of O-U1: whether it is an `NSError`, and its domain, code and user-info
+  keys. A probe that casts `context.underlyingError` with `as NSError` and records `domain`,
+  `code`, and the sorted keys of `userInfo` for `[1, 2` settles it. [SFS] gives what the
+  framework build makes ("What Nashi declares", point 2), and until a golden exists that is
+  what Nashi makes.
+- Whether the underlying error is present for every input that is not valid JSON: only the two
+  inputs of O-U1 are recorded. Empty data, a lone `}`, and bytes that are not UTF-8, each
+  recording `underlyingError != nil`, would tell "always" from "only where the scanner reports a
+  position". [SF] gives it to every error of the scanner.
+- Whether a `dataCorrupted` with a path (a Base64 string, an ISO 8601 string, a formatter's
+  mismatch) has an underlying error; a probe recording `underlyingError == nil` for
+  `["***"]` into `[Data]` settles it. [SF] builds those contexts without one.
+- O-D1: whether the type the error carries is `Decimal` itself. A probe that catches the error
+  and records `type == Decimal.self`, `String(describing: Decimal.self)` and
+  `String(reflecting: Decimal.self)` tells "the type is `Decimal`, and `Decimal` is named
+  `NSDecimal` everywhere" from "the decoder reports another type". Whether a JSON string that
+  is not one of the three names, null, or an array in place of a `Decimal` records the same
+  name is open in the same way (`["x"]`, `[null]`, `[[1]]` into `[Decimal]`).
+- `formatted(_:)` with an empty string (a holdout probe observes it; no public one).
 
 These stay open; the implementation may do whatever the documentation permits (PROMPT.md §3).
 A probe that ends the process gets no golden (PROMPT.md §7.2), and a probe may not depend on
@@ -547,7 +744,6 @@ only store it and compare it, so nothing they record depends on those defaults.
 
 ## Declarations
 
-`Package.swift` has no `Foundation` target, so this is a baseline area (PROMPT_AMENDMENTS
-item 24, ADR-0018): nothing under `Sources/` declares this API, the probes judge the toolchain's
-Foundation on Linux, and the oracle's build of the compile probes decides whether the entries of
-`api-docs` are right.
+`Sources/Foundation/JSON/JSONDecoder.swift` and `Sources/Foundation/JSON/DateFormatterName.swift`
+("What Nashi declares"). The area is listed in `conformance/TARGET_AREAS.txt` by the unit that
+implements them.
