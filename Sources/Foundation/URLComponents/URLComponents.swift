@@ -15,13 +15,16 @@
 
 import ObjectiveC
 import FoundationEssentials
+internal import NashiRuntime
 
 @objc(NSURLComponents)
 open class NSURLComponents: NSObject, NSCopying, SharedInstanceInitializable {
     internal let components: URLComponents
 
-    /// Usable from inline so that a subclass in another module inherits `init()`.
-    @usableFromInline
+    /// Usable from inline so that a subclass in another module inherits `init()`. Not inlined:
+    /// inlined into its allocating entry, the compiler sends `super.init()` past the dynamic
+    /// class instead of `NSURLComponents`, which recurses for a subclass of another module.
+    @usableFromInline @inline(never)
     internal init(components: URLComponents) {
         self.components = components
         super.init()
@@ -37,21 +40,43 @@ open class NSURLComponents: NSObject, NSCopying, SharedInstanceInitializable {
         }
     }
 
+    /// Reached only by an object of a program's own subclass, whose copy the oracle answers with
+    /// an object that is not an `NSURLComponents` (`NSURLComponents_subclass_copy_type`).
     open func copy(with zone: NSZone? = nil) -> Any {
+        nashiUnimplemented("NSURLComponents.copy(with:)")
+    }
+}
+
+/// The class of the objects `NSURLComponents()`, a copy and a conversion make
+/// (`NSURLComponents_class_name`, `bridge_value_to_object_class`).
+@objc(_NSSwiftURLComponents)
+internal final class _NSSwiftURLComponents: NSURLComponents {
+    override func copy(with zone: NSZone? = nil) -> Any {
         _NSSwiftURLComponents(components: components)
     }
 }
 
-/// The class of the objects `NSURLComponents()`, a copy and a conversion make.
-internal final class _NSSwiftURLComponents: NSURLComponents {}
-
 @objc(NSURLQueryItem)
-open class NSURLQueryItem: NSObject, NSCopying {
+open class NSURLQueryItem: NSObject, NSCopying, SharedInstanceInitializable {
     internal let item: URLQueryItem
 
-    public init(name: String, value: String?) {
-        item = URLQueryItem(name: name, value: value)
+    /// Usable from inline so that a subclass in another module inherits `init(name:value:)`; not
+    /// inlined, as `NSURLComponents.init(components:)`.
+    @usableFromInline @inline(never)
+    internal init(item: URLQueryItem) {
+        self.item = item
         super.init()
+    }
+
+    /// The oracle answers an object of a subclass (`NSURLQueryItem_init_class_name`); a subclass
+    /// of the program's own gets an object of its class.
+    public convenience init(name: String, value: String?) {
+        let item = URLQueryItem(name: name, value: value)
+        if Self.self == NSURLQueryItem.self {
+            self.init(shared: unsafeDowncast(_NSSwiftURLQueryItem(item: item), to: Self.self))
+        } else {
+            self.init(item: item)
+        }
     }
 
     open var name: String {
@@ -64,9 +89,14 @@ open class NSURLQueryItem: NSObject, NSCopying {
 
     /// A new object: the oracle's copy is not the receiver (`NSURLQueryItem_copy_identity`).
     open func copy(with zone: NSZone? = nil) -> Any {
-        NSURLQueryItem(name: item.name, value: item.value)
+        _NSSwiftURLQueryItem(item: item)
     }
 }
+
+/// The class of the objects `NSURLQueryItem(name:value:)`, a copy and a conversion make
+/// (`NSURLQueryItem_init_class_name`, `URLQueryItem_bridge_to_object`).
+@objc(_NSSwiftURLQueryItem)
+internal final class _NSSwiftURLQueryItem: NSURLQueryItem {}
 
 extension URLComponents: ReferenceConvertible {
     public typealias ReferenceType = NSURLComponents
@@ -93,7 +123,7 @@ extension URLQueryItem: ReferenceConvertible {
     public typealias ReferenceType = NSURLQueryItem
 
     public func _bridgeToObjectiveC() -> NSURLQueryItem {
-        NSURLQueryItem(name: name, value: value)
+        _NSSwiftURLQueryItem(item: self)
     }
 
     public static func _forceBridgeFromObjectiveC(_ source: NSURLQueryItem, result: inout URLQueryItem?) {

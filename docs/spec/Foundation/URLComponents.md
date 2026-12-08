@@ -442,6 +442,39 @@ the string `https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2F
   set as an item give the query `a%20b=c%26d` (`NSURLQueryItem_fields_in_components`); its copy is
   an `NSURLQueryItem` with the same name and value, a `nil` value included, and not the receiver
   (`NSURLQueryItem_copy_fields`, `NSURLQueryItem_copy_nil_value`, `NSURLQueryItem_copy_identity`).
+- A27 (U27). A value through its object and back is equal to it and keeps its encoded
+  components: `https://u%40x:p%3Aq@example.com:8443/a%20b/c?q=1&r=two%20words#frag%2Fx` with the
+  port 8443 (`bridge_value_round_trip`); the empty value, with `nil` scheme, host and query and
+  the empty path (`bridge_value_round_trip_empty`); and a value built by setters with the port
+  70000, the path `a b` and the items `k` (no value) and `x=y&z`, which reads back
+  `http://h:70000/a%20b?k&x=y%26z` with two items, the first value `nil`
+  (`bridge_value_round_trip_after_setters`). A converted value is an object of a class other
+  than `NSURLComponents`, named `_NSSwiftURLComponents` (`bridge_value_to_object_class`).
+  `NSURLComponents()` converts to the empty value (`bridge_object_init_to_value`); the copy of
+  the object of `ftp://h/p?q#f` converts to a value equal to it (`bridge_object_copy_to_value`).
+  `Any` holding the value casts to `NSURLComponents`, and `Any` holding its object casts to
+  `URLComponents` with the same `string` (`bridge_any_dynamic_cast`). A query item converts to an
+  object with its name and value, `a b&c` and `d=e%`, of a class other than `NSURLQueryItem`
+  (`URLQueryItem_bridge_to_object`); an object with a `nil` value converts to an equal item with a
+  `nil` value (`URLQueryItem_bridge_from_object_nil_value`), and empty strings go through the
+  object and back (`URLQueryItem_bridge_round_trip_empty_strings`).
+- A28 (U28). `NSURLComponents()` is an object of the class `_NSSwiftURLComponents`
+  (`NSURLComponents_class_name`), and `NSURLQueryItem(name:value:)` one of `_NSSwiftURLQueryItem`
+  (`NSURLQueryItem_init_class_name`). The copy of an object of a program's own subclass of
+  `NSURLComponents`, made by its inherited `init()`, is neither of that subclass nor an
+  `NSURLComponents`, and is not the receiver (`NSURLComponents_subclass_copy_type`); what it is
+  the golden does not record (N9). Both answers contradict what U26 reads in [D-ref]: the
+  initializers make objects of other classes, and `copy(with:)`, documented to return a new
+  instance, returns no `NSURLComponents` for that subclass. The oracle run left no golden for
+  `NSURLComponents_subclass_inherited_init` and `NSURLComponents_subclass_designated_init`.
+- A29 (U29). `http://u:a:b@h` parses through `init(string:)` and through
+  `init(string:encodingInvalidCharacters: false)` with the encoded user `u`, the encoded password
+  `a:b` and `string` as given (`init_string_password_unescaped_colon`,
+  `init_encoding_false_password_unescaped_colon`), and through `URL(string:)` with the user `u`,
+  the password `a:b` and `absoluteString` as given (`url_password_unescaped_colon`): both parsers
+  end the user at the first `:`. The escaped `http://u:a%3Ab@h` keeps `a%3Ab` as the encoded
+  password, decoded `a:b` (`init_string_password_escaped_colon`), and `URL(string:)` gives the
+  user `u` and the password `a%3Ab` (`url_password_escaped_colon`).
 
 ## Not probed
 
@@ -449,8 +482,22 @@ No public golden records these; each stays open until a probe with the stated in
 
 - N1 to N4 are now the items U22 to U25, which the oracle run answered (A22 to A25).
 - N5. The units of the ranges when `string` is not ASCII; no input is known that makes it so.
-- N6 to N8 are now the items U27 to U29, which wait for the oracle run. The members of the two
-  classes `api-docs` does not transcribe stay unprobed (see "On the target").
+- N6 to N8 are now the items U27 to U29, which the oracle run answered (A27 to A29). The members
+  of the two classes `api-docs` does not transcribe stay unprobed (see "On the target").
+- N9. What the copy of an object of a program's own subclass of `NSURLComponents` is: A28 shows
+  only what it is not. Settled by a probe that records, of `Sub().copy(with: nil)` with
+  `final class Sub: NSURLComponents {}`, `NSStringFromClass` of the class of the result taken as
+  `AnyObject`, and whether that is `NSNull`. Until then the copy is `nashiUnimplemented`.
+- N10. A program's own subclass of `NSURLComponents` without a copy: its inherited `init()`, a
+  designated initializer of its own that calls `super.init()`, and the conversion of either
+  object to `URLComponents` (`NSURLComponents_subclass_inherited_init`,
+  `NSURLComponents_subclass_designated_init`, no golden). On Linux the designated initializer
+  builds; `super.init()` resolves to the inherited `init()`, which makes a new object of the
+  subclass, so the stored property the initializer set reads `0` afterwards. Settled by a golden
+  of either probe.
+- N11. The copy of an object of a program's own subclass of `NSURLQueryItem`: no probe. It gives
+  an `_NSSwiftURLQueryItem` with the same name and value, the documented copy; settled by a probe
+  like N9's for `NSURLQueryItem(name:value:)` in a subclass.
 
 ## Probes
 
@@ -541,9 +588,15 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
     and value. None of it is observed by a golden yet (U27).
   - Implemented (cycle of the item `Foundation/URLComponents`): an `NSURLComponents` holds a
     `URLComponents` and an `NSURLQueryItem` a `URLQueryItem`; the conversions hand over that value,
-    so an object always converts back to the value it was made from. Ended the process: the
-    unconditional conversion of a `nil` `NSURLQueryItem` to `URLQueryItem` ([OSS-pin] unwraps it
-    by force). The classes' other members are not declared.
+    so an object always converts back to the value it was made from. `NSURLComponents()`,
+    `NSURLQueryItem(name:value:)`, a copy and a conversion make objects of the subclasses
+    `_NSSwiftURLComponents` and `_NSSwiftURLQueryItem`, under those Objective-C names (A26 to
+    A28); `NSStringFromClass(_:)` [D-ref of U28] gives that name, and for a Swift class without
+    one its name qualified by the module. A program's own subclass gets an object of its own
+    class from the inherited initializer. The copy of an object of such a subclass of
+    `NSURLComponents` is `nashiUnimplemented` (N9). Ended the process: the unconditional
+    conversion of a `nil` `NSURLQueryItem` to `URLQueryItem` ([OSS-pin] unwraps it by force).
+    The classes' other members are not declared.
   - Objective-C selectors are not written on the declarations. The Objective-C side of [D-ref-item]
     spells the members `initWithName:value:`, `name`, `value`, and `copyWithZone:` is
     `NSCopying`'s; attaching them is the implementer's, where the target's bridge of `String`
@@ -562,7 +615,9 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
   (A23, A24): the setters keep `:`, the percent-encoded setters accept it, and the parser splits
   the user information at the first `:`. Implemented by adding `:` to the vendored table of the
   user and the password (`ThirdParty/swift-foundation/README.md`, change 7); what the parser's own
-  validation does with it is U29.
+  validation does with it is U29, which the oracle answered (A29): `URLComponents`' parser
+  already ends the user at the first `:`; the vendored parser of `URL(string:)` took the last,
+  and takes the first since `ThirdParty/swift-foundation/README.md`, change 8.
 - T3. Every other public golden of the area is listed in `conformance/PASSING.txt` at the
   baseline, where the judge ran the Linux toolchain's Foundation, not the target's build. The
   area is listed in `conformance/TARGET_AREAS.txt` since the item `Foundation/URLComponents`, so

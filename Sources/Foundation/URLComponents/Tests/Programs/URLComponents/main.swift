@@ -2,7 +2,8 @@
 // The program URLComponents: what the probes of Foundation/URLComponents do not observe of the
 // two classes (docs/spec/Foundation/URLComponents.md, T1, N6 to N8). It prints one line for
 // every check that fails and, last, the number of checks made, which the test states. With the
-// argument `nil-item` it converts a nil NSURLQueryItem, which ends the process.
+// argument `nil-item` it converts a nil NSURLQueryItem, which ends the process; with
+// `subclass-copy` it copies an object of its own subclass, which is not implemented.
 
 import Foundation
 
@@ -29,11 +30,18 @@ if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "nil-item" {
     exit(0)
 }
 
+if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "subclass-copy" {
+    _ = OwnComponents().copy(with: nil)
+    print("returned")
+    exit(0)
+}
+
 // A value through its object and back is the same value, with its encoded components.
 var value = URLComponents(string: "https://u:p%3Aq@example.com:8443/a/b%20c?x=1&y#frag%2Fx")!
 value.port = 99999
 let object = value as NSURLComponents
 check(type(of: object) != NSURLComponents.self, "a converted value is an object of the subclass")
+check(NSStringFromClass(type(of: object)) == "_NSSwiftURLComponents", "the subclass's Objective-C name")
 check((object as URLComponents) == value, "a value through its object and back")
 check((object as URLComponents).percentEncodedFragment == "frag%2Fx", "the encoded fragment is kept")
 check((object as URLComponents).port == 99999, "the port is kept")
@@ -52,11 +60,15 @@ let own = OwnComponents()
 check(type(of: own) == OwnComponents.self, "init() of a subclass makes an object of that subclass")
 check(((own as NSURLComponents) as URLComponents) == URLComponents(), "the subclass's object is the empty value")
 check(type(of: NSURLComponents()) == type(of: object), "init() and a conversion make objects of one class")
+check(NSStringFromClass(OwnComponents.self) == "URLComponents.OwnComponents", "a Swift class is named with its module")
 
 // Items: by name and value, a nil value and the empty one apart.
 let item = URLQueryItem(name: "a b&", value: "%41+é")
 let itemObject = item as NSURLQueryItem
-check(type(of: itemObject) == NSURLQueryItem.self, "a converted item is an NSURLQueryItem")
+check(NSStringFromClass(type(of: itemObject)) == "_NSSwiftURLQueryItem", "a converted item is an object of the subclass")
+check(type(of: NSURLQueryItem(name: "n", value: nil)) == type(of: itemObject), "init(name:value:) and a conversion make objects of one class")
+let itemCopy = itemObject.copy(with: nil) as! NSURLQueryItem
+check(itemCopy !== itemObject && type(of: itemCopy) == type(of: itemObject) && (itemCopy as URLQueryItem) == item, "an item's copy")
 check(itemObject.name == "a b&" && itemObject.value == "%41+é", "the object's name and value")
 check((itemObject as URLQueryItem) == item, "an item through its object and back")
 check(((URLQueryItem(name: "k", value: nil) as NSURLQueryItem) as URLQueryItem).value == nil, "a nil value stays nil")

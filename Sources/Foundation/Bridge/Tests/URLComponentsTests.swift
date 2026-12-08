@@ -13,7 +13,13 @@ private let urlComponentsPrograms = repository.appendingPathComponent("Sources/F
 final class URLComponentsTests: XCTestCase {
     /// A value through its object and back, the copy, a program's own subclass, and items.
     func testConversionsCopiesAndSubclasses() throws {
-        try expectChecks(19, of: try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms))
+        try expectChecks(23, of: try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms))
+    }
+
+    /// The copy of an object of a program's own subclass is not implemented.
+    func testSubclassCopyIsUnimplemented() throws {
+        let program = try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms)
+        try expectUnimplemented("NSURLComponents.copy(with:)", of: program, reaching: "subclass-copy")
     }
 
     /// The unconditional conversion of a nil NSURLQueryItem ends the process in that call.
