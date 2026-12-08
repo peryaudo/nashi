@@ -653,7 +653,9 @@ for value in UInt32(0)...0x2FFFF {
     let category = assigned ? scalar.properties.generalCategory : .unassigned
     let space = category == .spaceSeparator || value == 9 || value == 0x200B
     let line = (0xA...0xD).contains(value) || value == 0x85 || value == 0x2028 || value == 0x2029
+    // The Todhri letters of 16.0, U+105C0 to U+105F3, are in no set on the target (A38, O-Y).
     let letter = [.uppercaseLetter, .lowercaseLetter, .titlecaseLetter, .modifierLetter, .otherLetter, .nonspacingMark, .spacingMark, .enclosingMark].contains(category)
+        && !(0x105C0...0x105F3).contains(value)
     for (set, expected) in [(CharacterSet.whitespaces, space), (.whitespacesAndNewlines, space || line), (.decimalDigits, category == .decimalNumber), (.letters, letter),
                             (CharacterSet(charactersIn: "-"), value == 0x2D), (CharacterSet(charactersIn: String(scalar)), true), (CharacterSet(), false)] {
         let found = text.rangeOfCharacter(from: set, options: .backwards)
