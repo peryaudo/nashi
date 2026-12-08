@@ -251,6 +251,29 @@ Unspecified about the units: confirm with a probe
   or ends the process; a process that ends gets no golden, so only the returning case can be
   recorded.
 
+
+What the implementation takes where the units are still open (none of it is recorded by a golden):
+- The coefficients are the doubles of the tables' decimal text, `fahrenheit` included, as
+  swift-corelibs-foundation (Apple's official OSS, Sources/Foundation/Unit.swift) also writes
+  them; the probe above would settle it.
+- Every read of a predefined class property makes a new object, as corelibs does.
+- `Unit.isEqual` is true for the same object or an equal symbol; `Dimension.isEqual` also needs a
+  `Dimension` on the other side and an equal converter; `UnitConverterLinear.isEqual` compares
+  `coefficient` and `constant` (corelibs, as above). The hash of a unit is that of its symbol and
+  that of a linear converter is that of its coefficient and constant, so equal objects hash
+  alike. `decode_unit_equality` and `hash_non_dimension` agree with this; the other pairs of the
+  list above are not recorded.
+- `Unit.copy(with:)` and `NSMeasurement.copy(with:)` return the receiver (corelibs).
+- `milliseconds`, `microseconds`, `nanoseconds`, `picoseconds` trap as unimplemented, since no
+  cited table gives them.
+- `Dimension.baseUnit()` and the two methods of `UnitConverter` itself stop the process: their
+  pages require a subclass to override them. `baseUnit()` of a subclass of one of the four unit
+  classes stops it too, since the base unit is not of that subclass; a measurement of such a
+  unit still converts, through the base unit of the unit class.
+- The decoder makes its unit by sending `initWithSymbol:converter:` (or `initWithSymbol:`) to
+  the class of `UnitType`, so `init(symbol:)` and `init(symbol:converter:)` stay non-`required`
+  as the pages declare them.
+
 ## Unspecified: confirm with a probe
 
 Each item is followed by the public probes that record it.
@@ -335,6 +358,58 @@ Coding (no member pages)
 - Decoding the encoding of one dimension as a measurement of another:
   `decode_other_dimension_type`.
 
+## Oracle answers
+
+The goldens of the public probes (`conformance/goldens/Foundation/Measurement/`) answer the
+"Unspecified" items above as follows, and the implementation follows them:
+- NaN, the infinities and negative zero are stored as given (`init_nonfinite`,
+  `init_negative_zero`, `value_set_nonfinite`); `unit` is the object passed in
+  (`unit_same_instance`); an empty symbol and a plain unit are accepted (`unit_empty_symbol`,
+  `init_custom_unit`); a copy's `value` is its own (`value_copy_independent`).
+- Converting to an `isEqual` unit keeps the amount exactly (`converted_same_unit`,
+  `convert_same_unit`); 26.2 mi to km and back is exact (`converted_round_trip`); 100 °C is
+  373.15 K (`converted_temperature`); infinity stays infinite and NaN stays NaN
+  (`converted_nonfinite`); 2 km converted to `UnitMass.grams` as a `Measurement<Dimension>` gives
+  2000000 g, through the base amount 2000 (`converted_other_dimension`).
+- The plain `+` and `-` keep the left unit, and two plain units of one symbol are equal
+  (`add_unit_basic`, `add_unit_equal_symbols`, `subtract_unit_equal_symbols`); the dimension `+`
+  keeps an equal unit and otherwise gives the base unit (`add_dimension_same_unit`,
+  `add_dimension_mixed`, `add_dimension_mixed_nonbase`), and two distinct custom units of one
+  symbol and coefficient count as the same unit (`add_dimension_equal_custom_units`); 10 °C +
+  20 K is 303.15 K and 30 °C - 10 K is 293.15 K (`add_dimension_temperature`,
+  `subtract_dimension_temperature`); infinity minus infinity is NaN and an overflow is infinity
+  (`add_unit_infinities`); `x - x` is +0.0 (`subtract_unit_self`).
+- The scalar operators are IEEE arithmetic on the amount (`multiply_left_zero` keeps -0.0,
+  `multiply_left_nonfinite`, `multiply_right_nan`, `divide_by_zero`,
+  `divide_scalar_by_zero_value`), and the two products are bit-identical
+  (`multiply_right_matches_left`).
+- `<` and `==` across units of one dimension compare the base amounts exactly, without a
+  tolerance and whichever side is first (`less_mixed_units`, `less_equal_values`, `less_sorted`,
+  `less_min_max`, `equal_mixed_units`, `equal_mixed_inexact`); NaN is unordered and unequal
+  (`less_nan`, `equal_nan`); `-0.0 == 0.0` (`equal_negative_zero`); two dimensions of different
+  classes and two plain units of different symbols are unequal (`equal_different_dimensions`,
+  `equal_non_dimension`); `<` of one plain unit compares the amounts (`less_non_dimension`); the
+  derived operators agree (`less_derived_operators`, `equal_not_equal_operator`).
+- `description` and `debugDescription` are the amount as Swift's `Double` writes it, a space and
+  the symbol: `5.0 km`, `1e+21 m`, `1.5e-07 m`, `nan m`, `-inf m`, `-0.0 m`, `3.0 ` for an empty
+  symbol (`description_basic`, `description_value_forms`, `description_custom_symbol`,
+  `description_interpolation`, `debug_description_basic`, `debug_description_reflecting`,
+  `debug_description_nonfinite`).
+- The mirror has the children `value` (a `Double`) and `unit` (the symbol as a `String`, not the
+  unit object), in that order, with display style `struct` (`mirror_child_labels`,
+  `mirror_child_values`, `mirror_display_style`).
+- Equal measurements hash alike, across units of one dimension and for plain units of one
+  symbol, also in `Set` and `Dictionary` (`hash_equal_same_unit`, `hash_equal_mixed_units`,
+  `hash_non_dimension`, `hash_set_dedup`, `hash_dictionary_key`).
+- The encoding is `{"unit":{"converter":{"coefficient":..,"constant":..},"symbol":..},"value":..}`
+  for a dimension and has no `converter` for a plain unit (`encode_json_dimension`,
+  `encode_json_temperature`, `encode_json_unit`); decoding needs `value` first and, for a
+  dimension, `converter`, each missing key giving `keyNotFound` of its name
+  (`decode_missing_value`, `decode_missing_converter`); a decoded measurement and its unit equal
+  the originals (`decode_json_dimension`, `decode_json_unit`, `decode_round_trip`,
+  `decode_unit_equality`); the encoding of km decodes as a `UnitMass` of symbol `km` worth 1000
+  kg (`decode_other_dimension_type`).
+
 ## Not probed
 
 A probe that ends the process gets no golden (PROMPT.md §7.2), so these stay open; the
@@ -345,6 +420,10 @@ implementation may do whatever the documentation permits (PROMPT.md §3):
 - `<` for a pair that "cannot be compared" [<], such as two different plain units or two
   dimensions.
 - Encoding a measurement whose unit has a converter that is not linear.
+- The cases of "What the implementation takes" under "The units": each names the inputs that
+  settle it. `baseUnit()` of a subclass of `UnitLength` (and of the other three classes) ends
+  the process here; a probe of a subclass with no members of its own, recording the symbol of
+  its `baseUnit()`, would show whether iOS returns the class's base unit instead.
 
 ## Probes
 
@@ -363,17 +442,16 @@ No probe depends on the locale, the time zone, the clock, or the file system.
 
 ## Declarations
 
-This area is listed for the target by its implementing item. The declarations are in
+`Foundation/Measurement` is listed in `conformance/TARGET_AREAS.txt`. The code is in
 `Sources/Foundation/Measurement/`: `Measurement.swift` (the struct, its operators and
 conformances, and the `_ObjectiveCBridgeable` requirements), `Units.swift` (`Unit`,
-`Dimension`, the converters, the four unit classes) and `NSMeasurement.swift`. Every body is
-`nashiUnimplemented("<Type.member>")` until implemented. The classes carry the Objective-C
-names of the pages' Objective-C side (`NSUnit`, `NSDimension`, `NSUnitConverter`,
-`NSUnitConverterLinear`, `NSUnitLength`, `NSUnitMass`, `NSUnitDuration`, `NSUnitTemperature`,
-`NSMeasurement`). Beyond the page members they declare what the listed conformances require:
-`init?(coder:)` (also on `Dimension`, which has a designated initializer of its own),
-`copy(with:)` for `NSCopying`, and the `isEqual(_:)` and `hash` overrides of `Unit` that
-equality and hashing of units rest on. `Unit.init(symbol:)` and
-`Dimension.init(symbol:converter:)` are not `required` in the declarations; the decoder needs
-to build a unit of `UnitType` from its metatype, which the implementation may provide without a
-new public symbol.
+`Dimension`, the converters, the four unit classes) and `NSMeasurement.swift`. Everything is
+implemented except `init?(coder:)` of every class and the four `UnitDuration` units below a
+second, which are `nashiUnimplemented`. The classes carry the Objective-C names of the pages'
+Objective-C side (`NSUnit`, `NSDimension`, `NSUnitConverter`, `NSUnitConverterLinear`,
+`NSUnitLength`, `NSUnitMass`, `NSUnitDuration`, `NSUnitTemperature`, `NSMeasurement`). Beyond
+the page members they declare what the listed conformances require: `init?(coder:)` (also on
+`Dimension`, which has a designated initializer of its own), `copy(with:)` for `NSCopying`, and
+the `isEqual(_:)` and `hash` overrides of `Unit` and `UnitConverterLinear` that equality and
+hashing of units rest on. The subclasses of `Unit` restate its `@unchecked Sendable`, which the
+compiler requires.

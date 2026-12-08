@@ -20,3 +20,4 @@ Foundation/NSError
 Foundation/NSString
 Foundation/Threading
 Foundation/IndexSet
+Foundation/Measurement
