@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/Context_raw_values",
+  "records": [
+    {
+      "key": "rawValues",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eebfc034fcbb5848ab70d6afc2d6459cec9839d7bb52fb13f45b951344619ffc"
+}

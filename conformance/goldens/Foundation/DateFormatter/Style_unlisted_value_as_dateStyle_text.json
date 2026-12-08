@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/Style_unlisted_value_as_dateStyle_text",
+  "records": [
+    {
+      "key": "dateFormat",
+      "kind": "value",
+      "value": "MMM d, y"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "Jan 2, 2001"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4566e3d0e90d4377ae0c76738380a7ccb1a33bf159b54d9d9108833ca611ccb"
+}

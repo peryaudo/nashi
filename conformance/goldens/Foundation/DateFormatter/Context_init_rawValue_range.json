@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateFormatter/Context_init_rawValue_range",
+  "records": [
+    {
+      "key": "rawValues",
+      "kind": "value",
+      "value": [-1, 0, 1, 2, 3, 4, 5, 6]
+    },
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "rawValueBack",
+      "kind": "value",
+      "value": [-1, 0, 1, 2, 3, 4, 5, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8eed23c4a589fd168b97be6a5824b45db29a68dc159e80efa19b68fbf01fe6e"
+}
