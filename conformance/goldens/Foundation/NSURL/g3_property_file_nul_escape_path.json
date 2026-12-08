@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/g3_property_file_nul_escape_path",
+  "records": [
+    {
+      "key": "path_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "path_utf8",
+      "kind": "value",
+      "value": [47, 110, 97, 115, 104, 105, 47, 97, 0, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58d927966850fad8810a3347e3abdafc6cd3f0ef7ac7edb222e2bfcf61b7d936"
+}

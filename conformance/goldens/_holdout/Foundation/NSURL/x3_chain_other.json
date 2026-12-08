@@ -4,7 +4,7 @@
     {
       "key": "steps",
       "kind": "value",
-      "value": ["file:///probe/x/", "file:///probe/x/y", "file:///probe/x/y.txt", "file:///probe/x/y", "file:///probe/x/"]
+      "value": ["file:///wq/x/", "file:///wq/x/y", "file:///wq/x/y.txt", "file:///wq/x/y", "file:///wq/x/"]
     },
     {
       "key": "endIsEqualToStart",
@@ -14,5 +14,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "2b0606da80fbfe55e3a24d9812a786116fa3e2385b42cfcd2ac0953cc2b847e5"
+  "source_sha256": "a2703afd57f22716b03b77f0e68f3886d5e3933a2f4ce53bec5514f0b14084f7"
 }

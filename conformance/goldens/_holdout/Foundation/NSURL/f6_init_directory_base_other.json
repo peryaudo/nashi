@@ -9,7 +9,7 @@
     {
       "key": "absoluteString",
       "kind": "value",
-      "value": "file:///probe/p/q/r"
+      "value": "file:///wq/p/q/r"
     },
     {
       "key": "baseURL_isNil",
@@ -19,10 +19,10 @@
     {
       "key": "base_absoluteString",
       "kind": "value",
-      "value": "file:///probe/p/"
+      "value": "file:///wq/p/"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ac492be0093e0ecd975f878b0b2f7eb2a790f737e8fe6d73ff0eebbe8915b985"
+  "source_sha256": "439173d3d14aa4688dc6c68758db2dea7cdf6ab0491dbd06008290fef3c03f76"
 }

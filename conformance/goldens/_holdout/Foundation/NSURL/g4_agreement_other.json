@@ -4,7 +4,7 @@
     {
       "key": "property",
       "kind": "value",
-      "value": "/probe/x y/z"
+      "value": "/wq/x y/z"
     },
     {
       "key": "get_result",
@@ -14,30 +14,30 @@
     {
       "key": "get_string",
       "kind": "value",
-      "value": "/probe/x y/z"
+      "value": "/wq/x y/z"
     },
     {
       "key": "get_byteCount",
       "kind": "value",
-      "value": 12
+      "value": 9
     },
     {
       "key": "get_bytes",
       "kind": "value",
-      "value": [47, 112, 114, 111, 98, 101, 47, 120, 32, 121, 47, 122]
+      "value": [47, 119, 113, 47, 120, 32, 121, 47, 122]
     },
     {
       "key": "path",
       "kind": "value",
-      "value": "/probe/x y/z"
+      "value": "/wq/x y/z"
     },
     {
       "key": "url_withUnsafe",
       "kind": "value",
-      "value": "/probe/x y/z"
+      "value": "/wq/x y/z"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "3ad328eda35a36aa81a1d73ccf3203a5e504fd71dc0d832d80dbe14e423525f6"
+  "source_sha256": "9a7509bf41d9dcf758776f4a6704d93b2a8f6b0659a4290661613574ab6f0572"
 }

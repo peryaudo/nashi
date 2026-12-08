@@ -14,7 +14,7 @@
     {
       "key": "path",
       "kind": "value",
-      "value": "/probe/x.tar;y=z"
+      "value": "/wq/x.tar;y=z"
     },
     {
       "key": "pathExtension",
@@ -29,10 +29,10 @@
     {
       "key": "pathComponents",
       "kind": "value",
-      "value": ["/", "probe", "x.tar;y=z"]
+      "value": ["/", "wq", "x.tar;y=z"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "689faee05d492d89585c027319edb7171b8f714e50abd493370bcea81ad84a31"
+  "source_sha256": "8bf6225084ab17c414b2fa18a535008fa3ae612ec791354d68cb9fb73eca516f"
 }

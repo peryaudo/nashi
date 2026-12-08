@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/g3_property_file_soh_escape",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [47, 110, 97, 115, 104, 105, 47, 97, 1, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2127a97f9a011f0a5fb32e6b918f9e7498096399e39bfbae05cdd90d5c9871d6"
+}

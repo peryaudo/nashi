@@ -9,17 +9,17 @@
     {
       "key": "relativeString",
       "kind": "value",
-      "value": "file:///probe/x%20y"
+      "value": "file:///wq/x%20y"
     },
     {
       "key": "path",
       "kind": "value",
-      "value": "/probe/x y"
+      "value": "/wq/x y"
     },
     {
       "key": "pathComponents",
       "kind": "value",
-      "value": ["/", "probe", "x y"]
+      "value": ["/", "wq", "x y"]
     },
     {
       "key": "hasDirectoryPath",
@@ -29,5 +29,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "829dee4275e5d8213dabc36c4114ec87101d8dfb8cd4aa8342d21567246bddaa"
+  "source_sha256": "7553069ae49fbd3637e3db8e0cc05e150d0e4eab78143080c167107a66cfe9af"
 }

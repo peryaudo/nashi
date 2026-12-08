@@ -9,7 +9,7 @@
     {
       "key": "nsurl_pathComponents",
       "kind": "value",
-      "value": ["/", "probe", ".bashrc"]
+      "value": ["/", "wq", ".bashrc"]
     },
     {
       "key": "nsurl_pathExtension",
@@ -24,7 +24,7 @@
     {
       "key": "url_pathComponents",
       "kind": "value",
-      "value": ["/", "probe", ".bashrc"]
+      "value": ["/", "wq", ".bashrc"]
     },
     {
       "key": "url_pathExtension",
@@ -34,5 +34,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "1135075146e4a11f20aae8595b6f29c89e59972ca6a76caee4df49da3161cc13"
+  "source_sha256": "cf79017d07904c16da34366c0e77b2023df57697ba4d37ae85de45709b8309ec"
 }

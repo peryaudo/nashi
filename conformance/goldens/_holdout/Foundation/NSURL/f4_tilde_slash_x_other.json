@@ -9,7 +9,7 @@
     {
       "key": "relativeString",
       "kind": "value",
-      "value": "~/probe/y"
+      "value": "~/wq/y"
     },
     {
       "key": "relativePath_absoluteForm",
@@ -19,7 +19,7 @@
     {
       "key": "relativePath",
       "kind": "value",
-      "value": "~/probe/y"
+      "value": "~/wq/y"
     },
     {
       "key": "baseURL_isNil",
@@ -29,5 +29,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f57ec16ec8c43346d2e76d09e7a4371140984e25d5efdfc56f5f01d7c5b7790f"
+  "source_sha256": "c2c21f3dd7b2ca936c519d74f6b27c674d5835b94b3cab452205565490874d35"
 }

@@ -4,7 +4,7 @@
     {
       "key": "absoluteString",
       "kind": "value",
-      "value": "file:///nashi-probe-absent/probe/y"
+      "value": "file:///nashi-probe-absent/wq/y"
     },
     {
       "key": "hasDirectoryPath",
@@ -14,5 +14,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "52e8317e7f222a5c1e9c043645d9c3f5c2eca04d04d5c576efb94ede8e450f8c"
+  "source_sha256": "374b9c7cc35a0bc73e0e96fa92c32b599aaca324459ab1ac6a0d5301c6a47b53"
 }

@@ -9,12 +9,12 @@
     {
       "key": "nsurl_relativeString",
       "kind": "value",
-      "value": "file:///probe/.zshrc"
+      "value": "file:///wq/.zshrc"
     },
     {
       "key": "nsurl_absoluteString",
       "kind": "value",
-      "value": "file:///probe/.zshrc"
+      "value": "file:///wq/.zshrc"
     },
     {
       "key": "nsurl_baseURL_isNil",
@@ -24,10 +24,10 @@
     {
       "key": "url_absoluteString",
       "kind": "value",
-      "value": "file:///probe/.zshrc"
+      "value": "file:///wq/.zshrc"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "dd713418fb7dc806747041bb97ad00b00c19882b9e5172a76d97b4a71412874b"
+  "source_sha256": "cf22e72c359f3a3a6ef07b1caf9e44a1b4955b567f244f9eaa50c225a1819848"
 }

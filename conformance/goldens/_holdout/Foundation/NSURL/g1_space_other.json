@@ -9,25 +9,25 @@
     {
       "key": "get_string",
       "kind": "value",
-      "value": "/probe/x y"
+      "value": "/wq/x y"
     },
     {
       "key": "get_byteCount",
       "kind": "value",
-      "value": 10
+      "value": 7
     },
     {
       "key": "get_bytes",
       "kind": "value",
-      "value": [47, 112, 114, 111, 98, 101, 47, 120, 32, 121]
+      "value": [47, 119, 113, 47, 120, 32, 121]
     },
     {
       "key": "property_bytes",
       "kind": "value",
-      "value": [47, 112, 114, 111, 98, 101, 47, 120, 32, 121]
+      "value": [47, 119, 113, 47, 120, 32, 121]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "fa169b0dafa6ee68974237ee1c68038e2d25121bedc85c03a29e3f2d815ed701"
+  "source_sha256": "ab78033c1a433d36045e15a51740626772639e77b73e2ebe017009e9c1e1c4e7"
 }

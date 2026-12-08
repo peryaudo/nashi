@@ -4,7 +4,7 @@
     {
       "key": "absoluteString",
       "kind": "value",
-      "value": "file:///probe/e//"
+      "value": "file:///wq/e//"
     },
     {
       "key": "hasDirectoryPath",
@@ -14,10 +14,10 @@
     {
       "key": "path",
       "kind": "value",
-      "value": "/probe/e/"
+      "value": "/wq/e/"
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7f6f611c701bf59ffe0c348d0e4766ba97cf3a9e2508e87c81a2ca243f9b657f"
+  "source_sha256": "8d074ae5f4b99123ddc0597d0f6fd6176229b38a5d6610d84867cee0fda5c0f8"
 }

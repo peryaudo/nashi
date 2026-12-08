@@ -4,25 +4,25 @@
     {
       "key": "absoluteString",
       "kind": "value",
-      "value": "file:///probe/u%CC%88"
+      "value": "file:///wq/u%CC%88"
     },
     {
       "key": "path",
       "kind": "value",
-      "value": "/probe/ü"
+      "value": "/wq/ü"
     },
     {
       "key": "path_utf16",
       "kind": "value",
-      "value": [47, 112, 114, 111, 98, 101, 47, 117, 776]
+      "value": [47, 119, 113, 47, 117, 776]
     },
     {
       "key": "pathComponents",
       "kind": "value",
-      "value": ["/", "probe", "ü"]
+      "value": ["/", "wq", "ü"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7e32dd8777661cfe24366afa0d2924cbbce5e0d488a17d79d017d211234a2930"
+  "source_sha256": "aa7e300726d481d696a2a1098d496f11ff0c849e374325c73dded33259615c6e"
 }
