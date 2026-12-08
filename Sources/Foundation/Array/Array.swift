@@ -169,60 +169,49 @@ extension NSArray {
 // MARK: - The binary search
 
 extension NSArray {
-    /// D29, D30: the comparator gets an element first and the object second (I15). Without
-    /// `.firstEqual` and `.lastEqual` the search, with or without `.insertionIndex`, answers the
-    /// first equal element it meets; it probes a range of n > 1 elements at its start plus the
-    /// greatest power of two below n, a reading of the answers on equal runs (I13, N14); with
-    /// `.lastEqual` and `.insertionIndex` it answers the place after the last equal element (I13).
+    /// D29, D30: the comparator gets an element first and the object second (I15). The search
+    /// narrows a range of n > 1 candidates by probing its start plus the greatest power of two
+    /// below n, then compares the one candidate left; the sweeps of N14 record this order.
+    /// Without `.firstEqual` and `.lastEqual` it answers the first equal element it meets; an
+    /// equal element sends `.firstEqual` left and `.lastEqual` right.
     public func index(of obj: Any, inSortedRange r: NSRange, options opts: NSBinarySearchingOptions = [], usingComparator cmp: (Any, Any) -> ComparisonResult) -> Int {
         guard r.location >= 0, r.length >= 0, r.location <= count, r.length <= count - r.location,
               !(opts.contains(.firstEqual) && opts.contains(.lastEqual)) else {
             nashiUnimplemented("NSArray.index(of:inSortedRange:options:usingComparator:)")
         }
-        let start = r.location, end = r.location + r.length
         let insertion = opts.contains(.insertionIndex)
+        let first = opts.contains(.firstEqual), last = opts.contains(.lastEqual)
         func order(_ index: Int) -> ComparisonResult {
             cmp(object(at: index), obj)
         }
-        /// The first index of the range whose element does not go before the object by `before`.
-        func bound(_ before: (ComparisonResult) -> Bool) -> Int {
-            var low = start, high = end
-            while low < high {
-                let middle = low + (high - low) / 2
-                if before(order(middle)) {
-                    low = middle + 1
-                } else {
-                    high = middle
-                }
-            }
-            return low
+        var low = r.location, size = r.length
+        guard size > 0 else {
+            return insertion ? low : NSNotFound
         }
-        if opts.contains(.firstEqual) || opts.contains(.lastEqual) {
-            let first = bound { $0 == .orderedAscending }
-            guard first < end, order(first) == .orderedSame else {
-                return insertion ? first : NSNotFound
-            }
-            if opts.contains(.firstEqual) {
-                return first
-            }
-            let after = bound { $0 != .orderedDescending }
-            return insertion ? after : after - 1
-        }
-        var low = start, length = end - start
-        while length > 0 {
-            let step = length == 1 ? 0 : 1 << (Int.bitWidth - 1 - (length - 1).leadingZeroBitCount)
-            let probe = low + step
-            switch order(probe) {
-            case .orderedAscending:
-                low = probe + 1
-                length -= step + 1
-            case .orderedDescending:
-                length = step
-            case .orderedSame:
+        // Whether the element just after the candidates compared equal.
+        var equalAfter = false
+        while size > 1 {
+            let probe = low + (1 << (Int.bitWidth - 1 - (size - 1).leadingZeroBitCount))
+            let result = order(probe)
+            if result == .orderedSame && !first && !last {
                 return probe
             }
+            if result == .orderedAscending || (result == .orderedSame && last) {
+                size -= probe - low
+                low = probe
+            } else {
+                size = probe - low
+                equalAfter = result == .orderedSame
+            }
         }
-        return insertion ? low : NSNotFound
+        switch order(low) {
+        case .orderedSame:
+            return last && insertion ? low + 1 : low
+        case .orderedAscending:
+            return (first && equalAfter) || insertion ? low + 1 : NSNotFound
+        case .orderedDescending:
+            return insertion ? low : NSNotFound
+        }
     }
 }
 

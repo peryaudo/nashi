@@ -123,6 +123,25 @@ let traced = nums([1, 5, 5, 5, 5, 5, 5, 5, 5, 9]).index(of: 5, inSortedRange: NS
     return byInt(x, y)
 })
 check(traced == 8 && pairs == [[5, 5]], "i12_trace_none_run8")
+/// The index (-1 for NSNotFound) and the elements the comparator got, in order (N14).
+func trace(_ values: [Int], from start: Int, _ target: Int, _ options: NSBinarySearchingOptions) -> [Int] {
+    var probed: [Int] = []
+    let range = NSRange(location: start, length: values.count - start)
+    let index = nums(values).index(of: target, inSortedRange: range, options: options, usingComparator: { x, y in
+        probed.append((x as! NSNumber).intValue)
+        return byInt(x, y)
+    })
+    return [index == NSNotFound ? -1 : index] + probed
+}
+let evens = [0, 2, 4, 6, 8]
+check(trace(evens, from: 0, 3, []) == [-1, 8, 4, 2, 2], "i12_sweep_distinct_none 5/0/3")
+check(trace(evens, from: 0, 2, .firstEqual) == [1, 8, 4, 2, 0], "i12_sweep_distinct_first 5/0/2")
+check(trace(evens, from: 0, 4, .lastEqual) == [2, 8, 4, 6, 4], "i12_sweep_distinct_last 5/0/4")
+check(trace(evens, from: 0, 9, .insertionIndex) == [5, 8, 8], "i13_sweep_distinct_insertion 5/0/9")
+let runOf4 = [-100, -100, -100, 1, 1, 5, 5, 5, 5, 9, 9, 9, 9]
+check(trace(runOf4, from: 3, 5, .firstEqual) == [5, 9, 5, 5, 1, 1], "i12_sweep_runs_first 1024/3/5")
+check(trace(runOf4, from: 3, 5, .lastEqual) == [8, 9, 5, 9, 5, 5], "i12_sweep_runs_last 1024/3/5")
+check(trace(runOf4, from: 3, 5, []) == [7, 9, 5], "i12_sweep_runs_none 1024/3/5")
 check(strs(["a", "b", "c"]).firstObjectCommon(with: ["c", "b"]) as? String == "b", "q5_common_strings")
 
 // Enumerating (E2, E5, E8).

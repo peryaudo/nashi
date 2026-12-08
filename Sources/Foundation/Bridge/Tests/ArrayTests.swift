@@ -17,7 +17,7 @@ final class ArrayTests: XCTestCase {
     /// descriptions, the path filter, changing a mutable array, the bridging, and the
     /// Objective-C side.
     func testArraysAnswerAsTheOracleDoes() throws {
-        try expectChecks(65, of: try FrameworkBuild.made().program("Arrays", in: arrayPrograms))
+        try expectChecks(72, of: try FrameworkBuild.made().program("Arrays", in: arrayPrograms))
     }
 
     /// The file members wait for the property-list codec, the oracle recorded no text of

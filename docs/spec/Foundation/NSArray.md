@@ -917,9 +917,8 @@ probes that held them were removed.
   9; 8 on 1, 2, 3, 4 then five fives; 6 on twelve fives searched in (2, 7); and on 1, eight
   fives, 9 the answer 8 after a single call of the comparator, with (5, 5) (goldens
   `i12_exact_none_*`, `i13_exact_insertion_*`, `i12_trace_none_run8`,
-  `i13_trace_insertion_run8`). The goldens hold one trace; that the probe sequence is the start
-  of the range plus the greatest power of two below its length is the implementation's reading
-  of these values, not an observation; the sweeps of N14 record the traces that settle it.
+  `i13_trace_insertion_run8`). The probe order behind these answers is recorded by the sweeps
+  of N14, whose answer is stated there.
 - I14. The binary search in a part of that array: the range (2, 3), the three fives: 1 with `[]`
   (`NSNotFound`); 1 with `.insertionIndex` (2); 9 with `.insertionIndex` (5); 5 with
   `.firstEqual` (2). The empty range (0, 0): 5 with `[]` (`NSNotFound`) and with
@@ -1586,6 +1585,20 @@ R62).
   `*_runs_*` (the same four option sets): 5 searched on every run of fives (every start and length) in arrays of
   lengths 1 to 10, between 1s and 9s, whole and sub-range. Any probe-order rule in the implementation is a reading
   of these goldens.
+  Answer (goldens `i12_sweep_distinct_none`, `_first`, `_last`, `i13_sweep_distinct_insertion`,
+  `i12_sweep_runs_none`, `_first`, `_last`, `i13_sweep_runs_insertion`, every key): while more than
+  one candidate is left (at first the whole range), the search compares the candidate at the
+  start of the candidates plus the greatest power of two below their number. An ascending answer
+  keeps that element and the ones after it, a descending one the elements before it; an equal one
+  is answered at once without `.firstEqual` and `.lastEqual` (with or without `.insertionIndex`),
+  goes left with `.firstEqual` and right with `.lastEqual`. The one candidate left is then
+  compared once more, even when it was compared already: equal answers it (the place after it
+  with `.lastEqual` and `.insertionIndex`); ascending answers the place after it with
+  `.insertionIndex`, or with `.firstEqual` when the element after it compared equal, and
+  otherwise `NSNotFound`; descending answers it with `.insertionIndex` and otherwise
+  `NSNotFound`. Lengths beyond 17 (distinct) and 10
+  (runs), and `.firstEqual` or `.lastEqual` together with `.insertionIndex` on the sweeps' inputs,
+  are not probed by a sweep; the sweeps at those lengths and option sets would settle them.
 
 ## Ended the process
 
