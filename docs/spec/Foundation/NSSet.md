@@ -22,7 +22,7 @@ the golden decides, and the statement is then marked so.
 
 This is a baseline area (PROMPT.md §7.6, "Baseline areas"): it is not listed in
 `conformance/TARGET_AREAS.txt`, so the unit is this memo, the `api-docs` entries, the probes and
-their goldens, and nothing under `Sources/`. The BACKLOG line `Foundation/NSSetSources` implements
+their goldens, and nothing under `Sources/`. The BACKLOG line `Foundation/NSSetCarrier` implements
 the classes from this memo and the public probes, and `Foundation/NSSetListing` lists the area.
 
 The reference pages say that a set is an unordered collection of distinct objects, that
@@ -132,7 +132,7 @@ copied; `NSEnumerator`, `NSFastEnumerationIterator` and `NSEnumerationOptions` a
 
 Each entry names a compile probe under `compileProbe`, as the entries of the earlier areas do;
 the probes themselves are the probe author's stage. Nothing is declared under `Sources/`: the
-area is a baseline area, and the declarations are owed by `Foundation/NSSetSources`.
+area is a baseline area, and the declarations are owed by `Foundation/NSSetCarrier` (ADR-0074).
 
 ### Decisions taken from the pages
 
@@ -1106,7 +1106,19 @@ re-read here.
   `t2_control_nul_start`, `_middle`, `_end`, `_two_places`, `_only_two`); U+0001, U+001F and
   U+007F stay as they are inside the quotation marks (`t2_control_raw_01_inside`, `_1f_end`,
   `_7f_start`); U+001B stays as it is while the line break beside it reads `\n`
-  (`t2_control_raw_1b_with_escape`). Measured on the target build, the nine pass.
+  (`t2_control_raw_1b_with_escape`). The kept branch `item/Foundation_NSSetSources` reported
+  these nine passing on its own build; on main, with the toolchain's `NSSet`, all `t2_control_`
+  probes fail (`docs/known-gaps.md`).
+  The twelve later `t2_control_` probes agree with the one-character tables at every unit and
+  add no exception, as their goldens record: every U+0000 is left out, three NULs alone and NULs
+  at the start or between letters as well (`t2_control_nul_three_alone` reads `""`,
+  `_nul_adjacent_at_start` and `_nul_adjacent_before_text` read `"xy"`); a NUL removed beside a
+  tab, a line feed or a quotation mark leaves `\t`, `\n` and `\"` (`_nul_beside_tab`,
+  `_nul_beside_newline`, `_nul_beside_quote`); U+0001 stays raw beside a tab (`\t`), a quotation
+  mark (`\"`) and a backslash (`\\`) (`_raw_01_beside_tab`, `_raw_01_beside_quote`,
+  `_raw_01_beside_backslash`); U+001B and U+000D beside each other both stay raw
+  (`_raw_1b_beside_cr`, as the table gives U+000D alone); beside U+00E9, which reads `\U00e9`, a
+  NUL is left out and U+007F stays raw (`_nul_beside_nonascii`, `_raw_7f_beside_nonascii`).
 - T3 (`t3_`): the members appear in the order of `allObjects`; the separator is a comma, a line
   break and four spaces.
 - T4 (`t4_`): the goldens hold the code units of each nested case; each level adds its own
@@ -1302,19 +1314,23 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   added one by one: the count (1, 13, 30); the `hash` calls of the first member (1, 4, 5), of
   the member just added (1, 2, 1), and of all members added so far (1, 38, 76). So the simulator
   sends `hash` to members already held after they went in, and the member added thirteenth got
-  two calls. This contradicts Nashi's kept hashes: on the target the probe gives 1 call to each
-  member (first and last 1, totals 13 and 30). Three points do not decide after which inserts the
-  table sends `hash` again or to whom (a rule of growth fitted to them would fill the points
-  between, RULEBOOK R68), so Nashi keeps its hashes and the probe fails on the target. The
+  two calls. This contradicts the kept hashes of the kept branch's build, which gave 1 call to
+  each member (first and last 1, totals 13 and 30). The
   public probe `n12_hash_calls_every_insert` records the `hash` calls of every member after each
-  insert from 1 to 45 (a list per insert, in the order the members went in); its golden is the
-  whole answer once the oracle has run it, and no growth rule is to be fitted before then.
-  `n12_isequal_removes_member` and its holdout twin had no golden at the last run; the oracle
-  has not answered them and no result names them as ended or left out, so the memo states no
-  answer for them. The first records, for the `add(_:)` of the third member only, whether the
+  insert from 1 to 45 (a list per insert, in the order the members went in), and its golden is
+  the answer for those 45 inserts: the count after insert n is n; a member gets one `hash` call
+  when it goes in, and the inserts 4, 8, 13, 21 and 34, and only they, send one more `hash` to
+  every member then held, the one just added included (after insert 45 the calls are 6 for
+  members 1 to 4, 5 for 5 to 8, 4 for 9 to 13, 3 for 14 to 21, 2 for 22 to 34, 1 for 35 to
+  45). It agrees with `n12_hash_calls_per_insert` at 1, 13 and 30. Past 45 inserts no golden
+  says when the next such insert comes; no rule is to be fitted to the five (RULEBOOK R68), and
+  a probe of more inserts is what the area lacks for them. On main, with the toolchain's
+  `NSSet`, both `n12_hash_` probes fail (a member gets 2 calls on its insert).
+  `n12_isequal_removes_member` still has no golden after the oracle's run of 2026-12-08, and
+  no result names it as ended, quarantined or left out, so the memo states no answer for it. The first records, for the `add(_:)` of the third member only, whether the
   first member (the remover) was sent `isEqual(_:)`, so a set that never sends it to the first
   member is told apart from one that does and tolerates the removal. `z3_swift_set_repeated` repeats Z3 over 200 sets of two `NSNull()`; its golden records
-  0 sets whose count is not 1 and 200 pairs of equal hash values, and the target gives the same.
+  0 sets whose count is not 1 and 200 pairs of equal hash values, the kept branch reported the same on its build; on main, with the toolchain's `NSSet`, it fails (200 sets whose count is not 1, 0 pairs of equal hash values).
 
 ## Ended the process
 
@@ -1377,7 +1393,7 @@ What the probe files of the area hold; nothing here is a statement about Apple's
 
 Not a statement about Apple's behavior.
 
-- The area is a baseline area; nothing under `Sources/` is written for it. `Foundation/NSSetSources`
+- The area is a baseline area; nothing under `Sources/` is written for it. `Foundation/NSSetCarrier`
   implements `NSNull`, the three set classes and the bridge to `Set` from this memo and the
   public probes; `Foundation/CodingMembers` and `Foundation/KVC` carry the coding and key-value
   members; `Foundation/NSSetListing` lists the area in `conformance/TARGET_AREAS.txt` and is
