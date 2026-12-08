@@ -402,7 +402,7 @@ Each item is asked for `xml` and for `binary` with `options: 0` unless it says o
   `NSMutableArray`, an `NSMutableString` and `NSMutableData`, against the immutable Swift
   equivalents. For XML the two outputs are compared byte for byte; golden
   `w10_mutable_inputs_xml` records both writes succeeding and the bytes equal. For binary the
-  byte comparison is not asked: probe `w10_mutable_inputs_binary`, which recorded success and
+  byte comparison is not asked: the former probe `w10_mutable_inputs_binary`, which recorded success and
   byte equality, gave answers that differed between the oracle's three runs and was quarantined
   (`conformance/quarantine.txt`, "3 runs did not agree"). What varied is not known beyond that
   the record set was not the same in each run; the memo draws no conclusion about the order of

@@ -3,7 +3,7 @@
 import Foundation
 import ProbeKit
 
-func probe_Foundation_PropertyList_w10_mutable_inputs_binary(_ r: Recorder) {
+func probe_Foundation_PropertyList_w10_mutable_inputs_binary_read_back(_ r: Recorder) {
     let m = NSMutableDictionary()
     m.setObject(NSMutableArray(array: ["x", "y"]), forKey: "a" as NSString)
     m.setObject(NSMutableString(string: "text"), forKey: "s" as NSString)
