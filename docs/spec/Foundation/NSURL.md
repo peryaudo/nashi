@@ -13,10 +13,12 @@ quoted. "What Apple's open source shows" summarizes two open-source files and is
 that code only. "Unspecified" marks what the sources do not say; each item states the inputs that
 make the open answers differ and the value that tells them apart. The statements that rest on an
 observation are those of "What the oracle's build refused", "Ended the process" and the lines
-"Answer" added to items K1 to K6, C1, C8, F3, F8, F11, P1, P11, E3, G3, B9 and X2, all from the
+"Answer" added to items K1 to K6, C1, C8, A4, F3, F8, F11, P1, P11, E3, G3, B9 and X2, all from the
 oracle's first run of this area (iOS 26.2), for the six probes that bound the ended cases its
 second run, and for the A4 domain and bidirectional controls, the X2 host domain and
-delimiters and the B9 empty `Data` its third run, each naming the probe whose golden gives it; the
+delimiters and the B9 empty `Data` its third run, and for U+0000 in the string-taking members,
+the non-ASCII extensions of A4 and the domains of F10 and F11 its fourth run, each naming the
+probe whose golden gives it; the
 goldens answer the rest. The goldens of `Foundation/URL` are observations of `URL`, cited only
 where an item compares the two types. Where a documented statement and a golden disagree, the
 golden decides, and the statement is then marked so.
@@ -386,10 +388,10 @@ statement about Apple's behavior.
   ([CF]), which may lack or spell differently some members (`init(string:encodingInvalidCharacters:)`,
   the return types of the factory methods, `customPlaygroundQuickLook`); that is found by
   building, not from this memo, and a probe that fails or does not build there is recorded, not
-  fixed. On the area's Linux run after the oracle's second run, 149 of the 592 public probes
-  fail there (`docs/known-gaps.md`): 75 do not build (among them every probe of
+  fixed. On the area's Linux run after the oracle's fourth run, 180 of the 632 public probes
+  fail there (`docs/known-gaps.md`): 89 do not build (among them every probe of
   `init(scheme:host:path:)`, `init(string:encodingInvalidCharacters:)`, `NSURLFileScheme` and
-  the class method `fileURL(withPath:)`), 8 end the host's process by a signal (the empty path,
+  the class method `fileURL(withPath:)`), 9 end the host's process by a signal (the empty path,
   `f3_init_empty` among them), and the rest record other values than the goldens.
 - An item is a group for reference, not one behavior. Each case an item lists (one input, one
   member) is a behavior with an answer of its own.
@@ -550,6 +552,20 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   string is bytes, not code points). U+0000 for the string-taking members is probed alone, each
   as a call that may end the process: `c3_path_string_nul`, `c3_path_encoding_false_nul`,
   `c3_path_encoding_true_nul`, `a1_nul`, `a4_nul`, `x2_nul`.
+  Answer (fourth run): the three domains equal that of `f8_domain` entry for entry.
+  `fileURL(withPathComponents:)` (`f10_domain`) and both creators from a C string
+  (`f11_init_domain_ascii`, `f11_class_domain_ascii`) percent-encode U+0001 to U+0020,
+  `" # % ; < > ? [ \ ] ^`, U+0060, `{ | }` and U+007F and keep every other byte, none `nil`. Every
+  byte 0x80 to 0xFF ends no process and is percent-encoded as that byte
+  (`f11_init_domain_high`, `f11_class_domain_high`: `file:///na%80b` to `file:///na%FFb`).
+  Answer for U+0000 (fourth run): no call ends the process. `NSURL(string:)` and
+  `init(string:encodingInvalidCharacters: true)` give `http://example.com/a%00b`
+  (`c3_path_string_nul`, `c3_path_encoding_true_nul`); with `false` the result is `nil`
+  (`c3_path_encoding_false_nul`). `appendingPathComponent("a\u{0}b", isDirectory: false)` on
+  `http://example.com/a` gives `http://example.com/a/a%00b` (`a1_nul`),
+  `appendingPathExtension("t\u{0}xt")` on `http://example.com/a/b` gives
+  `http://example.com/a/b.t%00xt` (`a4_nul`), and `init(scheme:host:path:)` with the path
+  `/a\u{0}b` gives `http://example.com/a%00b` (`x2_nul`).
 - F9. `NSURLFileScheme`: its text; whether `NSURL(fileURLWithPath: "/nashi/a", isDirectory:
   false).scheme == NSURLFileScheme`.
 - F10. `fileURL(withPathComponents:)`: `["/", "nashi", "a b"]`, `["nashi", "a"]` (no leading
@@ -665,6 +681,12 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   from `NSURL` and `URL`); the rule for them is the answer those goldens give, not a
   statement made before the run. U+0000 in the extension is probed alone (`a4_nul`, may end the
   process).
+  Answer (`a4_nonascii_domain` and `a4_nonascii_<name>`, fourth run): every non-ASCII code point
+  probed, U+0080 to U+10FFFF with U+00A0, U+00AD, U+2028, U+2029, U+3000, U+FEFF and U+FFFF
+  among them, gives an object from `NSURL`, and both types give the same text, the code point
+  percent-encoded as its UTF-8 bytes (`http://example.com/a/b.t%C3%A9xt` for U+00E9). Unlike the
+  bidirectional controls, none is `nil` from `NSURL`. U+0000 gives `http://example.com/a/b.t%00xt`
+  (`a4_nul`, see F8).
   Answer (`a4_domain`, third run): from `NSURL` the result is `nil` for U+0020 and `/` only; the
   other ASCII code points are kept as they are (`! $ & ' ( ) * + , - . : = @ _ ~`, digits
   and letters) or percent-encoded (U+0001 to U+001F, `" # % ; < > ? [ \ ] ^ { | }`, U+0060,
@@ -941,7 +963,9 @@ the probes named bound the case. Of the other calls marked "May end the process"
 NUL, F11 with bytes that are not UTF-8, E3, B9 with a space) none ended it. B9 with empty
 Data, without and with a base, is probed alone (`b9_empty_data_no_base_as_url`,
 `b9_empty_data_with_base_as_url`), and so is each host delimiter of X2
-(`x2_host_delimiter_<name>`); on the third run none ended it (B9 and X2 give the values).
+(`x2_host_delimiter_<name>`); on the third run none ended it (B9 and X2 give the values). On
+the fourth run neither U+0000 in a string-taking member (F8) nor a byte 0x80 to 0xFF in a C
+string (`f11_init_domain_high`, `f11_class_domain_high`) ended it.
 
 - F3. `NSURL.fileURL(withPath: "")`, the class method whose result is declared `URL` (probe
   `f3_class_empty`, removed). The host reported no exception text. Precondition: the path is not
@@ -976,8 +1000,9 @@ behavior. The counts are the probe author's to add.
   The whole-domain arrays (C3, F8, A1, X2) are public; a holdout probe of those items uses
   another surrounding text than the public one.
 - No probe depends on time, locale, the network, an archiver or key-value coding.
-- Written: 615 public probes after the third run (the 23 of A4, X2 and B9 named in their
-  items added to the 592 below). Before it, 592 public probes, the 68 compile probes and 524 others (9 of them the compile
+- Written: 632 public probes after the fourth run (the 17 of U+0000, the non-ASCII extensions
+  and the F10 and F11 domains named in F8 and A4 added to the 615 below); 615 after the third
+  run (the 23 of A4, X2 and B9 named in their items added to the 592 below). Before it, 592 public probes, the 68 compile probes and 524 others (9 of them the compile
   questions of K4 to K6). After the first run the six compile probes of K2 and the four probes
   of "Ended the process" were removed, and six probes that bound the ended cases were added
   (`f3_init_empty`, `f3_class_dot`, `g3_property_file_nul_escape_path`,
