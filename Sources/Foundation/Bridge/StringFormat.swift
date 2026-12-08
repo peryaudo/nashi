@@ -296,6 +296,8 @@ extension String {
             value = .integer(integer(signed: true, modifier: modifier, word: word))
             style = .decimal
         case UInt8(ascii: "u"):
+            // The String memo's localized unsigned results narrow and sign-extend the
+            // argument before formatting its bits as an unsigned 64-bit value.
             value = .unsigned(UInt64(bitPattern: integer(signed: true, modifier: modifier, word: word)))
             style = .decimal
         case UInt8(ascii: "f"), UInt8(ascii: "F"), UInt8(ascii: "e"), UInt8(ascii: "E"), UInt8(ascii: "g"), UInt8(ascii: "G"):

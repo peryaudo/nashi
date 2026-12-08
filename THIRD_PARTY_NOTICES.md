@@ -199,6 +199,7 @@ without a row of a vendored kind holds recorded adaptations only. `tools/license
 - `Sources/Foundation/UUID/NSUUID.swift`: cites without adapting: `apple/swift` (`stdlib/public/Darwin/Foundation/UUID.swift`)
 - `Sources/Foundation/UUID/UUIDBridging.swift`: cites without adapting: `apple/swift` (`stdlib/public/Darwin/Foundation/UUID.swift`)
 - `Sources/ObjCRuntime/ObjectiveC.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/StringBridge.swift`)
+- `Sources/Foundation/String/StringProtocolMembers.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/Darwin/Foundation/NSStringAPI.swift`)
 - `Sources/ObjCRuntime/build-frameworks`: cites without adapting: `swiftlang/swift` (`utils/availability-macros.def`), `swiftlang/swift-foundation` (`Sources/FoundationEssentials/Data/Representations/Data+LegacyRepresentation.swift`)
 - `Sources/ObjCRuntime/include/objc/objc-api.h`: cites without adapting: `apple-oss-distributions/objc4` (`runtime/objc-api.h`)
 - `Sources/ObjCRuntime/include/objc/objc-sync.h`: cites without adapting: `apple-oss-distributions/objc4` (`runtime/objc-sync.h`)

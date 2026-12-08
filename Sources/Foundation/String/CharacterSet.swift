@@ -6,7 +6,7 @@
 // answers (NSString.md, A19).
 // The newline characters are those of isNewline in Sources/CoreFoundation/CFUniChar.c of
 // swiftlang/swift-corelibs-foundation; the ASCII characters each URL set allows are the masks of
-// URLComponentAllowedMask in swift-foundation (FoundationEssentials/URL/URLParser.swift), which
+// URLComponentAllowedMask in swiftlang/swift-foundation (FoundationEssentials/URL/URLParser.swift), which
 // addingPercentEncoding(withAllowedCharacters:) reads.
 
 public struct CharacterSet: Sendable {

@@ -721,7 +721,8 @@ release 5.4); the sources each part is adapted from are recorded in `THIRD_PARTY
   CFStringNormalize does), Shift JIS, and the numbers of a format with a locale
   (`__CFStringFormatLocalizedNumber`).
 - Encodings: `lengthOfBytes`, `maximumLengthOfBytes` (the length in code units times 3 for
-  UTF-8, 2 for UTF-16 and Shift JIS, 4 for UTF-32, 6 for non-lossy ASCII, 1 for the others),
+  UTF-8, 2 for UTF-16, 4 for UTF-32, 6 for non-lossy ASCII, 1 for the others, Shift JIS among
+  them, as `CFStringGetMaximumSizeForEncoding` in `CFString.c` does),
   `canBeConverted`; Windows Latin 1 from the tables of `CFBuiltinConverters.c`; the encodings
   of one byte per character compose a letter with its marks where that gives one character of
   the encoding. swift-foundation hands what it has no code for to
@@ -818,6 +819,14 @@ that would settle it:
   `_CFStrGetSpecialCaseHandlingLanguageIdentifierForLocale` of `CFString.c` names, so `trv_TW`
   and `azb` do not. A probe recording `"I".folding(options: .caseInsensitive, locale:)` for
   `az_AZ`, `tr`, `trv_TW` and `azb_IR` settles it.
+- X9. `%u` (and `%hu`, `%hhu`, `%lu`) with a locale formats the argument read as signed, as
+  `__CFStringAppendFormatCore` of `CFString.c` reads every integer argument and hands the
+  signed 64-bit value to the number formatter; without a locale `%u` stays the C library's
+  unsigned conversion (`format_32_bit_limits`). A probe recording
+  `String(format: "%u %lu", locale: Locale(identifier: "en_US"), -1 as Int32, UInt.max)` settles it.
+- X10. `maximumLengthOfBytes(using: .shiftJIS)` (and Windows Latin 1) is the length in UTF-16
+  code units, the default of `CFStringGetMaximumSizeForEncoding` in `CFString.c`. A probe
+  recording `"\u{3042}a".maximumLengthOfBytes(using: .shiftJIS)` settles it.
 
 Unspecified: confirm with a probe (target declarations; probes named per item):
 
