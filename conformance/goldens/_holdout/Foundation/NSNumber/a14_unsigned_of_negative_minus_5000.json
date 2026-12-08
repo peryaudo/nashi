@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/a14_unsigned_of_negative_minus_5000",
+  "records": [
+    {
+      "key": "uint64Value",
+      "kind": "value",
+      "value": "18446744073709546616"
+    },
+    {
+      "key": "uintValue",
+      "kind": "value",
+      "value": "18446744073709546616"
+    },
+    {
+      "key": "int64Value",
+      "kind": "value",
+      "value": "-5000"
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "-5000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5091df1664c7f540de61e2911bad2cb81f64ec3fe4dc72caf6dfa6a410431723"
+}

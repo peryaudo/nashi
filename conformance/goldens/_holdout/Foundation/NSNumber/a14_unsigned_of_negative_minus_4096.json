@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/a14_unsigned_of_negative_minus_4096",
+  "records": [
+    {
+      "key": "uint64Value",
+      "kind": "value",
+      "value": "18446744073709547520"
+    },
+    {
+      "key": "uintValue",
+      "kind": "value",
+      "value": "18446744073709547520"
+    },
+    {
+      "key": "int64Value",
+      "kind": "value",
+      "value": "-4096"
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "-4096"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6971c4c638a457669b1108a6198a2396779d64b2984dc80071a82c0138fe07c7"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/a14_unsigned_of_negative_minus_3072",
+  "records": [
+    {
+      "key": "uint64Value",
+      "kind": "value",
+      "value": "18446744073709548544"
+    },
+    {
+      "key": "uintValue",
+      "kind": "value",
+      "value": "18446744073709548544"
+    },
+    {
+      "key": "int64Value",
+      "kind": "value",
+      "value": "-3072"
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "-3072"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34c8085c71b49953ba6adeccc346575aafd149c8842a6c3c698090a47f956540"
+}

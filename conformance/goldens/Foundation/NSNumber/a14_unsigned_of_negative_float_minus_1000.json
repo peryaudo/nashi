@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/a14_unsigned_of_negative_float_minus_1000",
+  "records": [
+    {
+      "key": "uint64Value",
+      "kind": "value",
+      "value": "18446744073709550616"
+    },
+    {
+      "key": "uintValue",
+      "kind": "value",
+      "value": "18446744073709550616"
+    },
+    {
+      "key": "int64Value",
+      "kind": "value",
+      "value": "-1000"
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "-1000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72968a4a0355941e0c150e2c5f2485781126d767d3c400d35508f4e516ca90a1"
+}

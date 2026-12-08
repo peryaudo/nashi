@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/a14_unsigned_of_negative_minus_2048",
+  "records": [
+    {
+      "key": "uint64Value",
+      "kind": "value",
+      "value": "18446744073709549568"
+    },
+    {
+      "key": "uintValue",
+      "kind": "value",
+      "value": "18446744073709549568"
+    },
+    {
+      "key": "int64Value",
+      "kind": "value",
+      "value": "-2048"
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "-2048"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fdcf5c7f9c520818823a2650e858d977b31423104a65951626fb67543271163"
+}

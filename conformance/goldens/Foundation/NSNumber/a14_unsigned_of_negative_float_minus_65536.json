@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/a14_unsigned_of_negative_float_minus_65536",
+  "records": [
+    {
+      "key": "uint64Value",
+      "kind": "value",
+      "value": "18446744073709486080"
+    },
+    {
+      "key": "uintValue",
+      "kind": "value",
+      "value": "18446744073709486080"
+    },
+    {
+      "key": "int64Value",
+      "kind": "value",
+      "value": "-65536"
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "-65536"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd6396ea109ac34d52f39c4862c68b6c51e75c73127e8afc89399168d17b8a78"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/a14_unsigned_of_negative_minus_5",
+  "records": [
+    {
+      "key": "uint64Value",
+      "kind": "value",
+      "value": "18446744073709551611"
+    },
+    {
+      "key": "uintValue",
+      "kind": "value",
+      "value": "18446744073709551611"
+    },
+    {
+      "key": "int64Value",
+      "kind": "value",
+      "value": "-5"
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "-5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5cb532b763778c946be80cc6a32474b9a5318bc74802025b5491ab4895dbd93"
+}
