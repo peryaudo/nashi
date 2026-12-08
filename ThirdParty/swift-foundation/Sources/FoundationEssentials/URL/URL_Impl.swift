@@ -1387,12 +1387,9 @@ extension _URL {
             // The potential re-parse above must preserve the path bytes
             assert(path.count == info.pathRange.count)
             // Nashi: remove_dot_segments of RFC 3986 section 5.2.4 as it stands, on the
-            // receiver's own path, as iOS does (README, change 7).
-            var resolved = removingDotSegments(path)
-            if !hasAuthority && resolved.starts(with: [._slash, ._slash]) {
-                // Keep "//" from reading as an authority
-                resolved.insert(contentsOf: [._slash, ._dot], at: 0)
-            }
+            // receiver's own path, with no "/." written before a leading "//", as iOS does
+            // (README, change 7).
+            let resolved = removingDotSegments(path)
             // + 2 reserves room to prepend "./" if needed
             let newInfo = info.replacingPath(unsafeUninitializedCapacity: resolved.count + 2) { buffer in
                 let resolvedLength = buffer.initialize(fromContentsOf: resolved)

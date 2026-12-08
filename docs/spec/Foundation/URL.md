@@ -739,17 +739,21 @@ probes below on other input text.
   `nashi:///`), an opaque URL is unchanged, and a reference with an empty path keeps its base
   unstandardized.
 
-- N-H2 / N-F2 / N-I2 (probes added after review, goldens pending the oracle). Undecodable text
-  with a valid component before and after it (`pathComponents_invalid_utf8_after_valid_component`,
-  `_before_valid_component`, the `_file_` forms, `lastPathComponent_invalid_utf8_earlier_component`,
-  `pathExtension_invalid_utf8_earlier_component`, `path_property_invalid_utf8_earlier_component`,
-  `_later_component`, `relativePath_invalid_utf8_earlier_component`) tell whether the whole text or
-  one component is emptied. An escape and an invalid character inside one query, fragment, user
-  or password with `encodingInvalidCharacters: true` (`init_string_encoding_true_query_escape_and_space`,
-  `_fragment_`, `_user_`, `_password_`) tell whether the `%` is encoded there as in a path. A
-  standardized path that starts with two slashes and has no authority
-  (`standardized_relative_double_slash_after_dot_dot`, `_absolute_path_`, `_file_no_authority_`)
-  tells whether `/.` is written before it. The values are the oracle's.
+- N-H2 / N-F2 / N-I2 (probes added after review; the oracle answered them on 2026-12-08).
+  Undecodable text empties its own path component and the whole path text: the components of
+  `http://example.com/ok/a%FFb` are `/`, `ok`, `` (`pathComponents_invalid_utf8_after_valid_component`;
+  the `_before_` form gives `/`, ``, `ok`, and the `_file_` forms agree), `lastPathComponent` of
+  `http://example.com/a%FFb/c.txt` is `c.txt` (`lastPathComponent_invalid_utf8_earlier_component`
+  and its `_file_` form), and its `pathExtension` is `` (`pathExtension_invalid_utf8_earlier_component`
+  and its `_file_` form), as are `path` and `relativePath` (`path_property_invalid_utf8_earlier_component`,
+  `_later_component`, `relativePath_invalid_utf8_earlier_component`). With
+  `encodingInvalidCharacters: true` the `%` of an escape is encoded in a query, fragment, user or
+  password as in a path: `http://example.com/?q=a%20b c` gives `http://example.com/?q=a%2520b%20c`
+  (`init_string_encoding_true_query_escape_and_space`; `_fragment_`, `_user_`, `_password_`
+  agree). A standardized path that starts with two slashes and has no authority is written as it
+  is, with no `/.` before it: `a/..//b` and `/a/..//b` give `//b`, and `file:/a/..//b` gives
+  `file:////b` (`standardized_relative_double_slash_after_dot_dot`, `_absolute_path_`,
+  `_file_no_authority_`), so upstream's guard that writes `/.` there is removed (README, change 6).
 
 ## Not probed
 
