@@ -76,7 +76,8 @@ is as upstream has it.
    `FoundationInternationalization/Date+Description.swift` (Nashi's, Apache-2.0) replaces it, as
    upstream's other hooks of that module are replaced, with ICU's date formatter: the constant
    pattern upstream's comment gives for the framework, in GMT, and with a locale the full date
-   and time styles of the locale in the default time zone, neither lenient (A10 to A17).
+   and time styles of the locale in the default time zone, neither lenient, each given the
+   instant rounded to the nearest millisecond (A10 to A17, A25).
 
 Conditions that ask `targetEnvironment(simulator)` or `os(macOS) || os(iOS)` are as upstream has
 them and take the branch of the iOS simulator on the target.

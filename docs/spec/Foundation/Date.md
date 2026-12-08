@@ -537,6 +537,33 @@ Added 2026-12-08, from the goldens of the probes added 2026-12-07
   `ja_JP@calendar=japanese` 30 April 2019 reads 平成31年 and 1 May 2019 令和元年
   (`description_with_locale_japanese_calendar`).
 
+Added 2026-12-08, from the goldens of the 11 probes added the same day
+- A23. `<=` and `>=` through the `Comparable` witness give true with NaN on either side and on
+  both, as A7 records for the concrete operators (`less_or_equal_nan_generic`,
+  `greater_or_equal_nan_generic`). `ClosedRange<Date>` from 0 to 10 contains a NaN date and
+  matches it with `~=` (`closed_range_contains_nan` records true twice); `Range<Date>` over the
+  same bounds does neither (`range_contains_nan` records false twice).
+- A24. `description` of -15805065600 reads 1500-02-19, and -63140688000, -63140601600 and
+  -63140515200 read 0000-02-28, 0000-02-29 and 0000-03-01 (`description_julian_year_zero`): the
+  Julian year 0 has a leap day, as the reading of A12 gives.
+- A25. `description` rounds the instant to the nearest millisecond before it takes the floor of
+  the second: -0.0004 reads 2001-01-01 00:00:00 and 59.9996 reads 2001-01-01 00:01:00
+  (`description_millisecond_below_second`), the readings the probe names for rounding. Nashi
+  rounds the millisecond value it hands ICU, which floors it; it does so for `description(with:)`
+  too, which shares the formatter (see "Not probed").
+- A26. The locale keywords are honoured by `description(with:)` under a UTC default at 13:45:30
+  on 1 January 2001: `en_US@rg=gbzzzz` reads "Monday, 1 January 2001 at 13:45:30 Greenwich Mean
+  Time" (`description_with_locale_keyword_rg`), `en_US@numbers=arab` "Monday, January ١, ٢٠٠١ at
+  ١:٤٥:٣٠ PM Greenwich Mean Time" (`description_with_locale_keyword_numbers`), and
+  `en_US@hours=h23` "Monday, January 1, 2001 at 13:45:30 Greenwich Mean Time"
+  (`description_with_locale_keyword_hours`), each beside the `en_US` text "Monday, January 1,
+  2001 at 1:45:30 PM Greenwich Mean Time". These come from ICU's locale data, as A17 says.
+- A27. A `DateFormatter` made before `NSTimeZone.default` is set reads each zone set later
+  (`nstimezone_default_followed_by_earlier_date_formatter` records true), and after
+  `timeZone = nil` it reads the default as it is then
+  (`nstimezone_default_followed_by_date_formatter_nil_zone` records true): the formatter holds
+  no zone until one is set and reads the default at each read while it holds none.
+
 ## Where the goldens contradict the pages
 
 - [descWith] says the `nil` text carries the offset of a time zone; A16 records `+0000` under a
@@ -588,6 +615,13 @@ Added 2026-12-08, from the goldens of the probes added 2026-12-07
 - `timeIntervalSince(_:)` with no date, which [since] calls undefined: the Swift signature takes
   a `Date` and cannot express it.
 - The current date and time itself, by the section "The clock".
+- The tie of A25, an instant exactly half a millisecond below a second's end, which a binary
+  `Double` from 2001 rarely holds: Nashi rounds half away from zero. Inputs that would settle it:
+  -0.0005 and 0.0005 seconds from 1970 (`Date(timeIntervalSince1970:)`), the `Double` values
+  nearest to half a millisecond on each side of 1970.
+- Whether `description(with:)` rounds to the millisecond as `description` does (A25): one probe
+  of `en_US` under a UTC default at 59.9996 seconds from 2001, which reads 12:01:00 AM under
+  rounding and 12:00:59 AM under flooring.
 
 ## Probes
 
@@ -687,7 +721,7 @@ whose `Date` is [OSS] compiled without the framework parts. This item lists the 
 |---|---|---|
 | `NSDate.swift` | `NSDate`, a subclass of `NSObject` that is `NSCopying`; `copy(with:)` | `compile_class_nsdate`, `compile_conforms_reference_convertible` |
 | `NSTimeZone.swift` | `NSTimeZone`, a subclass of `NSObject`; `class var default: TimeZone { get set }` | the twenty-five public probes that set the default zone |
-| `../Formatter/DateFormatter.swift` | `Formatter` and `DateFormatter` by type, with `DateFormatter.timeZone` only, whose value at creation is `NSTimeZone.default` (A18); the rest of both classes belongs to the area `Foundation/DateFormatter` | `nstimezone_default_followed_by_date_formatter`, `nstimezone_default_followed_by_earlier_date_formatter`, `nstimezone_default_followed_by_date_formatter_nil_zone` (the cross-area probes; see "Probes"); the last needs the `timeZone` setter with `nil` |
+| `../Formatter/DateFormatter.swift` | `Formatter` and `DateFormatter` by type, with `DateFormatter.timeZone` only, which reads `NSTimeZone.default` while no zone is set (A18, A27); the rest of both classes belongs to the area `Foundation/DateFormatter` | `nstimezone_default_followed_by_date_formatter`, `nstimezone_default_followed_by_earlier_date_formatter`, `nstimezone_default_followed_by_date_formatter_nil_zone` (the cross-area probes; see "Probes"); the last needs the `timeZone` setter with `nil` |
 | `DateBridging.swift` | `extension Date: ReferenceConvertible` with `ReferenceType = NSDate` and the four bridging members; `customPlaygroundQuickLook`, deprecated with the message [OSS] gives | `compile_conforms_reference_convertible`, `compile_customPlaygroundQuickLook` |
 
 Not declared: the conformance of `Date` to the standard library's deprecated

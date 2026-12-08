@@ -5,7 +5,8 @@
 // comment of FoundationEssentials/Date.swift names, in GMT; `description(with:)` is the full date
 // and time styles of the locale in the default time zone. The formatter is not lenient, as a
 // date formatter is not by default, so a date ICU's calendar cannot hold, NaN among them, gives
-// the empty string.
+// the empty string. The instant is rounded to the nearest millisecond before ICU, which floors
+// it, formats it (A23).
 
 #if canImport(FoundationEssentials)
 import FoundationEssentials
@@ -43,7 +44,7 @@ private func _formatDate(_ date: Date, localeIdentifier: String, timeZoneIdentif
     guard status.isSuccess else { return nil }
     udat_setLenient(format, UBool.false)
     return _withResizingUCharBuffer { buffer, size, status in
-        udat_format(format, date.udate, buffer, size, nil, &status)
+        udat_format(format, date.udate.rounded(), buffer, size, nil, &status)
     }
 }
 #endif // !FOUNDATION_FRAMEWORK
