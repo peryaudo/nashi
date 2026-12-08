@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_sentences_blank_runs",
+  "records": [
+    {
+      "key": "substrings",
+      "kind": "value",
+      "value": ["Hi there.   ", "Next one?\n", "Last"]
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 12],
+        [12, 22],
+        [22, 26]
+      ]
+    },
+    {
+      "key": "enclosing",
+      "kind": "value",
+      "value": [
+        [0, 12],
+        [12, 22],
+        [22, 26]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43f15bc4a28308d0db284114c3f98be8f8c331a293a3568709b99def721c34aa"
+}

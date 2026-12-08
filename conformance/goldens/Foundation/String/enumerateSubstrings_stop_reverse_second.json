@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_stop_reverse_second",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["cyan", "blue"]
+    },
+    {
+      "key": "lines",
+      "kind": "value",
+      "value": ["c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eaa958f4961df8ce7c4eb3f8aefd68d1221b3a55b29851c6d4d5967152bc11fc"
+}

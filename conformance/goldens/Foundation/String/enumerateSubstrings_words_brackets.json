@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_words_brackets",
+  "records": [
+    {
+      "key": "substrings",
+      "kind": "value",
+      "value": ["one", "two", "three"]
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [1, 4],
+        [7, 10],
+        [13, 18]
+      ]
+    },
+    {
+      "key": "enclosing",
+      "kind": "value",
+      "value": [
+        [0, 7],
+        [7, 13],
+        [13, 20]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41d2d5f172f114a290d5540cae9dbf72d95d2cc6e088c396650b7b78f64e8e4a"
+}

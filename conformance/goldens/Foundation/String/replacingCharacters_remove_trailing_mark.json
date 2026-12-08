@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/replacingCharacters_remove_trailing_mark",
+  "records": [
+    {
+      "key": "removeMark",
+      "kind": "value",
+      "value": ["61", "62"]
+    },
+    {
+      "key": "removeBase",
+      "kind": "value",
+      "value": ["303", "6f"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bb6c60c7bff8b6540827ecceace196393df15bb0303b58d8e4f105bcece51b6"
+}

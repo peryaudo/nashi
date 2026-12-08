@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/data_isoLatin1_lossy_cyrillic_ligature",
+  "records": [
+    {
+      "key": "lossy",
+      "kind": "value",
+      "value": [63, 120, 63, 231]
+    },
+    {
+      "key": "strict",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a40f62ee657b1b181da906ccf7fd8a28f80874678b108b9dd28dad7afeb90fc1"
+}

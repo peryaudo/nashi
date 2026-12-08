@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/canBeConverted_euc_jp_kana",
+  "records": [
+    {
+      "key": "kana",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "accent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "greek",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ascii",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e39167f4ad1bb82edc9a1d324a8e55b3c9db8bd26f5cb1224bc42665d452437a"
+}

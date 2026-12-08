@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/compile_option_mixed_namespaces",
+  "records": [
+    {
+      "key": "compare",
+      "kind": "value",
+      "value": 66
+    },
+    {
+      "key": "enumeration",
+      "kind": "value",
+      "value": 512
+    },
+    {
+      "key": "nsCompare",
+      "kind": "value",
+      "value": 132
+    },
+    {
+      "key": "nsEnumeration",
+      "kind": "value",
+      "value": 1025
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b01f7e087c40e80538f9a81adc850218aa2d136ba97b58c1bcc932414b0fe40"
+}

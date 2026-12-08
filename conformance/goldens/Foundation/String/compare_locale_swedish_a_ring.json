@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/compare_locale_swedish_a_ring",
+  "records": [
+    {
+      "key": "noLocale",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "swedish",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "english",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4baa74d1ef3597e366893e8808b5f0b244eebbe9aa813b3a75b0a3073f40b3e6"
+}
