@@ -129,6 +129,27 @@ class DriverTest(unittest.TestCase):
         self.assertConflict(lines("#", "a", "#"), lines("#", "a", "#", "x"), lines("#", "a", "#", "y", "#"),
                             'the line "#" appears more than once and theirs holds it 3 times, the base 2')
 
+    def test_a_line_theirs_added_after_a_repeated_line_follows_that_occurrence(self):
+        self.assertMerges(lines("# T", "#", "# P1", "#", "# P2", "A/a"), lines("# T", "#", "# P1", "#", "# P2", "A/a", "A/b"),
+                          lines("# T", "#", "# P1", "#", "# P2a", "# P2", "A/a"),
+                          lines("# T", "#", "# P1", "#", "# P2a", "# P2", "A/a", "A/b"))
+
+    def test_theirs_rewriting_both_paragraphs_of_the_header_beside_an_append_of_ours_keeps_each_paragraph_in_place(self):
+        head = lines("# SPDX-License-Identifier: Apache-2.0", "# Intro one.", "# Intro two.", "#", "# Format one.", "# Format two.", "#",
+                     "# Rule one.", "# Rule two.")
+        rewritten = lines("# SPDX-License-Identifier: Apache-2.0", "# Intro one.", "# Intro two.", "#", "# Format new one.",
+                          "# Format new two.", "# Format new three.", "#", "# Rule new one.", "# Rule new two.")
+        self.assertMerges(head + lines("A/a"), head + lines("A/a", "A/b"), rewritten + lines("A/a"), rewritten + lines("A/a", "A/b"))
+
+    def test_a_line_theirs_added_after_a_repeated_line_ours_holds_another_number_of_times_is_a_conflict(self):
+        self.assertConflict(lines("# a", "#", "# b", "#", "A/a"), lines("# a", "#", "# b", "#", "# c", "#", "A/a"),
+                            lines("# a", "#", "# x", "# b", "#", "A/a"),
+                            'theirs added the line "# x" after the line "#", which ours holds 3 times and theirs 2')
+
+    def test_theirs_moving_a_repeated_line_is_a_conflict(self):
+        self.assertConflict(lines("# a", "#", "# b", "#", "A/a"), lines("# a", "#", "# b", "#", "A/a", "A/b"),
+                            lines("#", "# a", "# b", "#", "A/a"), "theirs moved lines the base holds")
+
     # Order
 
     def test_theirs_moving_lines_is_a_conflict(self):

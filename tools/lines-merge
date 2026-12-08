@@ -19,13 +19,18 @@ A line is the text up to and including its newline. For a line that every side h
 The result is ours with the lines theirs removed taken out and the lines only theirs added put in:
 each right after the line it follows in theirs (the nearest earlier line of theirs that the result
 holds once), past the lines ours added there, so that two appends give ours' lines, then theirs'.
-A line ours added stays where ours put it.
+A line ours added stays where ours put it. A line held more than once (a bare `#` of a comment)
+is followed by its occurrence: the line theirs added after the k-th `#` of theirs goes after the
+k-th `#` of the result.
 
 What this rule cannot decide is a conflict, and the driver then merges nothing:
   theirs moved lines the base holds, and ours does not hold them in that order (the result follows
-  ours' order and would drop the move; so the base's order is kept unless ours moved them);
+  ours' order and would drop the move; so the base's order is kept unless ours moved them); the
+  k-th time a repeated line appears counts here as a line of its own;
   a line some side holds more than once (a bare `#` of a comment, say) that theirs holds a
-  different number of times than the base (where to add or which one to remove is not known).
+  different number of times than the base (where to add or which one to remove is not known);
+  a line only theirs added right after such a repeated line that ours holds a different number of
+  times than theirs (which occurrence of ours it follows is not known).
 When ours and theirs are the same, or one of them is the base, the result is the other one, as in
 any merge, and none of the above is looked at.
 
@@ -90,6 +95,21 @@ def shown_line(line):
     return json.dumps(line.decode("utf-8").rstrip("\n"), ensure_ascii=False)
 
 
+def shared_order(side, single, count):
+    """The lines of the side that all three sides hold, in its order; the k-th of a repeated line
+    is (line, k), for each k below the fewest times a side holds it."""
+    seen = collections.Counter()
+    order = []
+    for line in side:
+        fewest = min(c[line] for c in count.values())
+        if single(line) and fewest == 1:
+            order.append((line, 0))
+        elif not single(line) and seen[line] < fewest:
+            order.append((line, seen[line]))
+        seen[line] += 1
+    return order
+
+
 def merge(base, ours, theirs):
     """Returns (the merged lines, the conflicts). The lines are None when there is a conflict."""
     if ours == theirs or theirs == base:
@@ -104,9 +124,7 @@ def merge(base, ours, theirs):
             conflicts.append("the line %s appears more than once and theirs holds it %d times, the base %d" % (
                 shown_line(line), count["theirs"][line], count["base"][line]))
     single = lambda line: line not in repeated
-    shared = set(base) & set(ours) & set(theirs)
-    order = {role: [line for line in side if line in shared and single(line)]
-             for role, side in (("base", base), ("ours", ours), ("theirs", theirs))}
+    order = {role: shared_order(side, single, count) for role, side in (("base", base), ("ours", ours), ("theirs", theirs))}
     if order["theirs"] != order["base"] and order["theirs"] != order["ours"]:
         conflicts.append("theirs moved lines the base holds, and ours does not hold them in that order")
     if conflicts:
@@ -115,14 +133,26 @@ def merge(base, ours, theirs):
     result = [line for line in ours if line not in removed]
     added_by_ours = {line for line in ours if count["base"][line] == 0}
     anchor = None
+    seen = collections.Counter()
     for line in theirs:
         if single(line) and count["base"][line] == 0 and count["ours"][line] == 0:
-            at = result.index(anchor) + 1 if anchor is not None else 0
+            if anchor is None:
+                at = 0
+            elif single(anchor[0]):
+                at = result.index(anchor[0]) + 1
+            elif count["ours"][anchor[0]] == count["theirs"][anchor[0]]:
+                at = [i for i, held in enumerate(result) if held == anchor[0]][anchor[1]] + 1
+            else:
+                return None, ["theirs added the line %s after the line %s, which ours holds %d times and theirs %d" % (
+                    shown_line(line), shown_line(anchor[0]), count["ours"][anchor[0]], count["theirs"][anchor[0]])]
             while at < len(result) and result[at] in added_by_ours:
                 at += 1
             result.insert(at, line)
-        if single(line) and result.count(line) == 1:
-            anchor = line
+        if not single(line):
+            anchor = (line, seen[line])
+        elif result.count(line) == 1:
+            anchor = (line, 0)
+        seen[line] += 1
     return result, []
 
 
