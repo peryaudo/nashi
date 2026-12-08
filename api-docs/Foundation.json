@@ -109831,6 +109831,739 @@
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/init(mantissa:exponent:isnegative:)",
       "area": "Foundation/NumberFormatter",
       "compileProbe": "Foundation/NumberFormatter/compile_NSDecimalNumber_init_mantissa"
+    },
+    {
+      "name": "NSString.EnumerationOptions.byLines",
+      "kind": "property",
+      "declaration": "static var byLines: NSString.EnumerationOptions { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/bylines",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions.byParagraphs",
+      "kind": "property",
+      "declaration": "static var byParagraphs: NSString.EnumerationOptions { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/byparagraphs",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions.byComposedCharacterSequences",
+      "kind": "property",
+      "declaration": "static var byComposedCharacterSequences: NSString.EnumerationOptions { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/bycomposedcharactersequences",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions.byWords",
+      "kind": "property",
+      "declaration": "static var byWords: NSString.EnumerationOptions { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/bywords",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions.bySentences",
+      "kind": "property",
+      "declaration": "static var bySentences: NSString.EnumerationOptions { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/bysentences",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions.reverse",
+      "kind": "property",
+      "declaration": "static var reverse: NSString.EnumerationOptions { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/reverse",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions.substringNotRequired",
+      "kind": "property",
+      "declaration": "static var substringNotRequired: NSString.EnumerationOptions { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/substringnotrequired",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions.localized",
+      "kind": "property",
+      "declaration": "static var localized: NSString.EnumerationOptions { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/localized",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions/init(rawvalue:)",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSString.EnumerationOptions : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSString.EnumerationOptions : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension NSString.EnumerationOptions : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension NSString.EnumerationOptions : OptionSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSString.EnumerationOptions : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSString.EnumerationOptions : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSString.EnumerationOptions : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "NSString.EnumerationOptions:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension NSString.EnumerationOptions : SetAlgebra",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "StringTransform.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stringtransform/init(_:)",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "StringTransform.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stringtransform/init(rawvalue:)",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "StringTransform.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "StringTransform.stripDiacritics",
+      "kind": "property",
+      "declaration": "static let stripDiacritics: StringTransform",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stringtransform/stripdiacritics",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "StringTransform.stripCombiningMarks",
+      "kind": "property",
+      "declaration": "static let stripCombiningMarks: StringTransform",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stringtransform/stripcombiningmarks",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "StringTransform.toLatin",
+      "kind": "property",
+      "declaration": "static let toLatin: StringTransform",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stringtransform/tolatin",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "StringTransform.toXMLHex",
+      "kind": "property",
+      "declaration": "static let toXMLHex: StringTransform",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stringtransform/toxmlhex",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "StringTransform.toUnicodeName",
+      "kind": "property",
+      "declaration": "static let toUnicodeName: StringTransform",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stringtransform/tounicodename",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "StringTransform.latinToKatakana",
+      "kind": "property",
+      "declaration": "static let latinToKatakana: StringTransform",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stringtransform/latintokatakana",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "StringTransform.hiraganaToKatakana",
+      "kind": "property",
+      "declaration": "static let hiraganaToKatakana: StringTransform",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stringtransform/hiraganatokatakana",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "StringTransform.fullwidthToHalfwidth",
+      "kind": "property",
+      "declaration": "static let fullwidthToHalfwidth: StringTransform",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stringtransform/fullwidthtohalfwidth",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "StringTransform:Equatable",
+      "kind": "conformance",
+      "declaration": "extension StringTransform : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stringtransform",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "StringTransform:Hashable",
+      "kind": "conformance",
+      "declaration": "extension StringTransform : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stringtransform",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "StringTransform:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension StringTransform : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stringtransform",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "StringTransform:Sendable",
+      "kind": "conformance",
+      "declaration": "extension StringTransform : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stringtransform",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "StringTransform:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension StringTransform : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stringtransform",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "CharacterSet.urlQueryAllowed",
+      "kind": "property",
+      "declaration": "static var urlQueryAllowed: CharacterSet { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/urlqueryallowed",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "CharacterSet.urlPathAllowed",
+      "kind": "property",
+      "declaration": "static var urlPathAllowed: CharacterSet { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/urlpathallowed",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "CharacterSet.urlUserAllowed",
+      "kind": "property",
+      "declaration": "static var urlUserAllowed: CharacterSet { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/urluserallowed",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "CharacterSet.urlPasswordAllowed",
+      "kind": "property",
+      "declaration": "static var urlPasswordAllowed: CharacterSet { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/urlpasswordallowed",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "CharacterSet.urlHostAllowed",
+      "kind": "property",
+      "declaration": "static var urlHostAllowed: CharacterSet { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/urlhostallowed",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "CharacterSet.urlFragmentAllowed",
+      "kind": "property",
+      "declaration": "static var urlFragmentAllowed: CharacterSet { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/urlfragmentallowed",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "CharacterSet.alphanumerics",
+      "kind": "property",
+      "declaration": "static var alphanumerics: CharacterSet { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/alphanumerics",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "CharacterSet.newlines",
+      "kind": "property",
+      "declaration": "static var newlines: CharacterSet { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/newlines",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "CharacterSet.inverted",
+      "kind": "property",
+      "declaration": "var inverted: CharacterSet { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/inverted",
+      "area": "Foundation/String"
     }
   ]
 }

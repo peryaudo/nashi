@@ -89,6 +89,10 @@ in `api-docs/Foundation.json` because the module that declares them is Foundatio
   `String.CompareOptions` and `String.EnumerationOptions`, and the structs `String.Encoding`,
   `NSString.CompareOptions`, `NSString.EnumerationOptions`, `StringTransform`. The probes use
   their documented constants as inputs; their own members belong to their own areas.
+- Added for the target (2026-12-08, 43 entries, no compile probe of their own; the behavior
+  probes of the members above use each of them): the members of `NSString.EnumerationOptions`
+  and `StringTransform` and the members of `CharacterSet` that the probes pass and the target's
+  Foundation lacks ("Declarations" lists them). With them the area has 84 entries.
 
 Not in this area, and absent from `api-docs` until their own areas add them:
 
@@ -614,7 +618,98 @@ Conventions of the probes:
 
 ## Declarations
 
-This area still judges the toolchain's Foundation on Linux (PROMPT.md §7.6).
-`Sources/Foundation/Bridge/StringMembers.swift` implements a subset on the Nashi target
-for use by other areas. Its default replacement uses `NSString` search, which the
-[ValueClasses](ValueClasses.md) Base64 probes exercise when marking line endings (E2).
+### Linux baseline
+
+Before the move to the target, this was a baseline area (PROMPT.md §7.6). With no
+`Foundation` target in `Package.swift`, the probes judged the Linux toolchain's Foundation.
+The oracle's build checks the names and types in the compile probes.
+
+### The target (item `Foundation/String`, 2026-12-08)
+
+On the target, `Foundation` is Nashi's module, which exports swift-foundation (ADR-0041,
+`ThirdParty/swift-foundation`, tag swift-6.4.3-RELEASE, Apple's official OSS) built without
+`FOUNDATION_FRAMEWORK` and without `FOUNDATION_ICU_STRING_COMPARE`
+(`Sources/ObjCRuntime/build-frameworks`, the options it passes). What each of the 84 entries
+resolves to there:
+
+- From swift-foundation, read in its sources and not declared again (a second declaration would
+  make a call ambiguous): `StringProtocol.capitalized`, `data(using:allowLossyConversion:)` (also
+  on `String` itself, from iOS 18), `components(separatedBy:)` with a string, `lineRange(for:)`,
+  `paragraphRange(for:)` (`FoundationEssentials/String/StringProtocol+Essentials.swift`);
+  `String.init(data:encoding:)`, `init(bytes:encoding:)` (`String+IO.swift`); `String.Encoding`
+  (`String+Encoding.swift`); `String.CompareOptions` (`String+Essentials.swift`), where it is a
+  struct and not the typealias of [S]; `NSString.CompareOptions` is Nashi's alias of it
+  (`Foundation/NSString`, K3 of that memo). The members of `rangeOfCharacter`,
+  `addingPercentEncoding`, `removingPercentEncoding` and the `CompareOptions` alias in those
+  files are behind `FOUNDATION_FRAMEWORK`, and the public `compare(_:options:range:locale:)` of
+  `StringProtocol+Stub.swift` behind `FOUNDATION_ICU_STRING_COMPARE`; they are not built.
+- Already Nashi's: `range(of:options:range:locale:)` and `replacingOccurrences(of:with:options:range:)`
+  (`Sources/Foundation/Bridge/StringMembers.swift`), `init(format:_:)` and `init(format:arguments:)`
+  (`Sources/Foundation/Bridge/StringFormat.swift`), and `CharacterSet` with `init()`,
+  `init(charactersIn:)`, `whitespaces`, `whitespacesAndNewlines`, `decimalDigits`, `letters`
+  (`Foundation/NSString`, D74 of that memo).
+- Declared by this item, each body `nashiUnimplemented("<name>")` with the entry's name
+  (`Sources/Foundation/String/StringProtocolMembers.swift`):
+  - on `StringProtocol`: `components(separatedBy:)` with a `CharacterSet`,
+    `trimmingCharacters(in:)`, `replacingCharacters(in:with:)`,
+    `rangeOfCharacter(from:options:range:)`, `padding(toLength:withPad:startingAt:)`,
+    `addingPercentEncoding(withAllowedCharacters:)`, `removingPercentEncoding`,
+    `caseInsensitiveCompare(_:)`, `compare(_:options:range:locale:)`,
+    `commonPrefix(with:options:)`, `folding(options:locale:)`, `lengthOfBytes(using:)`,
+    `maximumLengthOfBytes(using:)`, `canBeConverted(to:)`, `appending(_:)`,
+    `enumerateLines(invoking:)`, the four normalization properties,
+    `enumerateSubstrings(in:options:_:)`, `applyingTransform(_:reverse:)`;
+  - on `String`: `init(format:locale:_:)`, `init(format:locale:arguments:)`;
+  - `NSString.EnumerationOptions`, a struct conforming to `OptionSet`, `Sendable` and
+    `BitwiseCopyable` (with them `Equatable`, `RawRepresentable`, `SetAlgebra`,
+    `ExpressibleByArrayLiteral`, `SendableMetatype`, as [EnumOpt] lists), with a stored
+    `rawValue: UInt`, `init(rawValue:)` and the eight constants of [EnumOpt]; and the alias
+    `String.EnumerationOptions` of it. The page of each constant gives iOS 2.0 and no value;
+    the raw values are not on the pages.
+  - `StringTransform`, a struct conforming to `Hashable`, `RawRepresentable` and `Sendable`,
+    with a stored `rawValue: String`, `init(_:)`, `init(rawValue:)` (both iOS 2.0, no
+    description) and the eight constants the probes use: `stripDiacritics`,
+    `stripCombiningMarks`, `toLatin`, `toXMLHex`, `toUnicodeName`, `latinToKatakana`,
+    `hiraganaToKatakana`, `fullwidthToHalfwidth` (iOS 9.0; each page names the Core Foundation
+    transform constant it equals, and those of `toXMLHex`, `latinToKatakana`,
+    `hiraganaToKatakana` and `fullwidthToHalfwidth` say the transform can be reversed). The
+    pages declare the constants as `static let`; Nashi declares them as read-only static
+    properties, which a client uses the same way. The other nine constants of [ST] are not
+    declared.
+  - on `CharacterSet`: `urlQueryAllowed`, `urlPathAllowed`, `urlUserAllowed`,
+    `urlPasswordAllowed`, `urlHostAllowed`, `urlFragmentAllowed`, `alphanumerics`, `newlines`
+    (static) and `inverted` (iOS 8.0). Pages, fetched 2026-12-08, each at
+    `https://developer.apple.com/documentation/foundation/characterset/<name in lowercase>`:
+    the six URL sets are the characters a URL allows in the query, path, user, password, host
+    and fragment component; `alphanumerics` is the general categories L*, M* and N*; `newlines`
+    is the newline characters (the page's list of them did not survive the page's rendering);
+    `inverted` is a copy holding every character the receiver does not.
+
+Pages fetched 2026-12-08 for the declarations above, one per request:
+`https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions` and each of
+its constants and `init(rawValue:)`; `https://developer.apple.com/documentation/foundation/stringtransform`,
+its `init(_:)`, `init(rawValue:)` and the eight constants; `https://developer.apple.com/documentation/foundation/characterset`
+and the nine members. `StringTransform.rawValue` and `NSString.EnumerationOptions.rawValue` have
+no page of their own; api-docs cites the requirement of `RawRepresentable`.
+
+Unspecified: confirm with a probe (target declarations; none of them is probed by name yet):
+
+- Y1. The raw values of the eight `NSString.EnumerationOptions` constants: the pages give none.
+  A probe recording `rawValue` of each constant, of `[]`, and of `[.byWords, .reverse]` tells a
+  bit layout (one bit per flag) apart from a numbered kind with flag bits above it.
+- Y2. The `rawValue` of each of the eight `StringTransform` constants: the pages name only the
+  Core Foundation constant each equals. A probe recording `StringTransform.<name>.rawValue` for
+  each tells an ICU transform identifier (such as `Any-Latin`) apart from another spelling.
+- Y3. Which characters `newlines` holds beyond U+000A to U+000D, U+0085, U+2028 and U+2029: a
+  probe recording, for each scalar of U+0000 to U+FFFF, whether `"<scalar>"
+  .rangeOfCharacter(from: .newlines)` is nil, records the set whole (R68).
+- Y4. Which ASCII characters each URL set holds: a probe recording, for each of U+0020 to
+  U+007E, the answer of `addingPercentEncoding(withAllowedCharacters:)` for each of the six
+  sets records them whole; whether any set holds a character above U+007F is told apart by the
+  same probe over U+0080 to U+00FF and a sample above.
+
+Not probed (target declarations): `CharacterSet.alphanumerics` beyond the characters the
+existing probes pass; `inverted` of a set other than `decimalDigits`; equality and hashing of
+`StringTransform` values; `String.EnumerationOptions` values built with `init(rawValue:)` from a
+value no constant has. Each would be settled by a probe recording the member's answer over the
+inputs just named.
