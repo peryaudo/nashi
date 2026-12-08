@@ -36,7 +36,9 @@ the two `NSURLComponents_subclass_*_init_convert` probes were added, left no gol
 three (N9, N10). The fourth run, after the N11 probes and
 `NSURLComponents_subclass_copy_class_name_only` and `NSURLComponents_subclass_upcast` were
 added, left goldens for the N11 probes and the upcast probe, and none for the class-name-only
-probe. The
+probe. The fifth run, after `NSURLQueryItem_subclass_copy_class_name` was changed to mask the
+module, rewrote that probe's golden and again left none for the six `NSURLComponents_subclass_*`
+probes without one (N9, N10). The
 goldens of the probes added for U27 to U30 (`bridge_*`, `URLQueryItem_bridge_*`,
 `NSURLComponents_class_name`, `NSURLQueryItem_init_class_name`,
 `NSURLComponents_subclass_copy_type`, the two `NSURLComponents_subclass_*_init_type` probes,
@@ -586,8 +588,8 @@ No public golden records these; each stays open until a probe with the stated in
   The designated case needs the type `NSCoder` to build; it is declared, without members, in
   `Sources/Foundation/Number/NSCoding.swift` until the line `Foundation/NSCodingSources`.
   `NSURLQueryItem_subclass_copy_class_name` now masks the module and the private-discriminator
-  hash as `NSStringFromClass_local_class` does; its old golden (unmasked, `OracleHost`) is stale
-  (the source hash differs) until the oracle's next run rewrites it. `init?(coder:)` of
+  hash as `NSStringFromClass_local_class` does; the oracle's fifth run rewrote its golden,
+  which records the masked name `_TtCF<mangledModule>70probe_…FC8ProbeKit8RecorderT_L_3Sub`. `init?(coder:)` of
   `NSURLQueryItem` itself stays undeclared ("On the target", T1), so on the target a subclass
   with a designated initializer of its own builds also without writing it; no probe observes
   that compiler diagnostic.
@@ -611,7 +613,8 @@ quarantine after the next oracle run reports. The fourth run's golden of
 (`sameObject`, `upcastIsSub` true), so of the conversion only the step from `NSURLComponents` to
 `URLComponents` stays a candidate; `NSURLComponents_subclass_copy_class_name_only` again has no
 golden, so the stop in the copy probes is at or after `NSStringFromClass(type(of: copied))`; N9 and N10 are Unspecified items the code uses
-without a public golden until then.
+without a public golden until then. The fifth run again left no golden for any of the six and
+brought no report of how they stopped into the worktree, so nothing above changes.
 
 - N12. A class with an `@objc(Name)` attribute, by `NSStringFromClass(_:)`: the Linux toolchain
   has no Objective-C interop and rejects `@objc`, so no probe source builds on both (R41).
