@@ -63,7 +63,7 @@ The exact URL of each symbol is in `api-docs/Foundation.json` under `url`.
 | [SE170] | https://github.com/swiftlang/swift-evolution/blob/main/proposals/0170-nsnumber_bridge.md (Swift evolution proposal SE-0170, implemented in Swift 4.0) |
 | [Ovl] | https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSNumber.swift (the Foundation overlay for `NSNumber` as Apple published it in the Swift repository) |
 
-| [CFN] | https://github.com/swiftlang/swift-corelibs-foundation/blob/main/Sources/CoreFoundation/CFNumber.c and `Sources/CoreFoundation/include/ForFoundationOnly.h` of the same repository (CoreFoundation's number as Apple publishes it; fetched 2026-12-02) |
+| [CFN] | https://github.com/swiftlang/swift-corelibs-foundation/blob/main/Sources/CoreFoundation/CFNumber.c and `Sources/CoreFoundation/include/ForFoundationOnly.h` of the same repository (CoreFoundation's number as Apple publishes it; fetched 2026-12-02, and `CFNumber.c` again 2026-12-07 for A14) |
 | [Sup] | https://developer.apple.com/documentation/foundation/nscoding, https://developer.apple.com/documentation/foundation/nssecurecoding, https://developer.apple.com/documentation/foundation/nslocale, https://developer.apple.com/documentation/foundation/nslocale/init(localeidentifier:) (declarations and availability only; fetched 2026-12-02) |
 
 [CFN] is read for what no page says and no golden shows: which type a number is stored as, how a
@@ -663,6 +663,47 @@ For every item, record each named accessor of the one number; values per "Means 
   Answer (`a13_decimal_beside_string_*`): the two strings are equal for every number but 1e20,
   where `stringValue` is `1e+20`; `true` gives `1` from both.
 
+- A14. `uint64Value` and `uintValue` of a negative floating-point number that has no fraction
+  and that `Int64` holds, other than -1.0 (A1). No page says what an unsigned accessor gives
+  for it: D6 calls it erroneous and D8 invalid. Three answers are open, and A1 does not part
+  the first two, since both give `UInt.max` for -1.0:
+  (a) the bits of the integer the value is, 2^64 minus the magnitude, as A3 shows for the
+  integer -1 read unsigned;
+  (b) what the arithmetic [CFN] publishes leaves: the value becomes an integer of 128 bits
+  whose high word is the floor of the value over 2^64 (here -1) and whose low word is the
+  `double` "value plus 2^64" converted to an unsigned integer. That sum is rounded to a
+  `double` first, and next to 2^64 a `double` is a multiple of 2048 (ties to the even one): a
+  magnitude up to 1024 rounds to 2^64 itself, which the unsigned type does not hold and which
+  A5 shows as `UInt.max`; a larger magnitude gives a multiple of 2048 or, from 2^53 on, of the
+  value's own spacing;
+  (c) anything else (0, a clamp, the bits of the `double`).
+  Record `uint64Value`, `uintValue`, and beside them `int64Value` and `stringValue`, each as a
+  string, one number per probe. The inputs and what (a) and (b) give for each:
+
+  | Input | (a) | (b) |
+  |---|---|---|
+  | `NSNumber(value: Double(-2.0))` | 18446744073709551614 | 18446744073709551615 |
+  | `NSNumber(value: Double(-5.0))` | 18446744073709551611 | 18446744073709551615 |
+  | `NSNumber(value: Float(-1000))` | 18446744073709550616 | 18446744073709551615 |
+  | `NSNumber(value: Double(-1024.0))` | 18446744073709550592 | 18446744073709551615 |
+  | `NSNumber(value: Double(-1025.0))` | 18446744073709550591 | 18446744073709549568 |
+  | `NSNumber(value: Double(-3072.0))` | 18446744073709548544 | 18446744073709547520 |
+  | `NSNumber(value: Double(-9007199254740991.0))` | 18437736874454810625 | 18437736874454810624 |
+  | `NSNumber(value: Double(-2048.0))` | 18446744073709549568 | 18446744073709549568 |
+  | `NSNumber(value: Float(-65536))` | 18446744073709486080 | 18446744073709486080 |
+  | `NSNumber(value: -Double(sign: .plus, exponent: 63, significand: 1))` | 9223372036854775808 | 9223372036854775808 |
+
+  The first seven rows part (a) from (b); -1024.0, -1025.0, and -3072.0 also show where and
+  how (b) rounds (a tie at 1024 and at 3072, the first value past the tie at 1025). The last
+  three rows are controls where (a) and (b) agree and only (c) differs; the last is -2^63, the
+  least value `Int64` holds. A `Float` number is expected to answer as the `double` of the
+  same value does; the two `Float` rows show whether it does. Whether `uintValue` equals
+  `uint64Value` for each is part of the answer. `int64Value` is expected to be the value
+  itself (A5, A7) and `stringValue` its decimal form (S3); they are recorded so that the
+  number read is known to be the number written.
+  Answer: none yet; the probes `a14_*` are written and the oracle has not run them. Until a
+  golden records it, what Nashi does is under N24.
+
 ### S: strings
 
 "By the table" means: the result of the C format D11 names for the type of D2, applied to the
@@ -1121,7 +1162,7 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | `NSNumber.init(value:)` (13) | D2, A2, T1 | A12 (extremes of each type), T2 | T3, C1 to C6, B1 |
 | labelled initializers (13) | K3 (unavailable: they do not build, and nothing can call them) | none | none |
 | literal initializers (3) | K4, T4 | T5 (`true` literal against the Boolean object) | X6 |
-| integer accessors (10) | A1, A2 | A3, A4, A5, A7, A12 | B7, X4 |
+| integer accessors (10) | A1, A2 | A3, A4, A5, A7, A12, A14 | B7, X4 |
 | `boolValue` | D7, A1 | A5, A6, A7 | B7, C6 |
 | `floatValue`, `doubleValue` | A1, A2 | A8, A9, A10, A12 | B7, C5 |
 | `decimalValue` | A11 (integers) | A11 (floating, NaN, extremes) | A13 |
@@ -1249,13 +1290,11 @@ R62).
   types. Inputs: `NSNumber(value: Int(300)) as? Int8`, `NSNumber(value: Double(0.1)) as?
   Float`, `NSNumber(value: Int(-1)) as? UInt`.
 - N24. `uint64Value` and `uintValue` of a negative floating-point value that has no fraction,
-  other than -1.0. A1 shows `UInt.max` for -1.0, which is both the bits of the integer -1 and
-  what [CFN]'s conversion leaves of a `double` that has rounded to 2^64 (A5); the two differ
-  for every other such value below 2^53 in magnitude. Nashi reads a value without a fraction
-  that `Int64` holds as the bits of that integer, and every other value as A5 and A7 show.
-  Inputs: `uint64Value` of `NSNumber(value: Double(-5.0))`, of `NSNumber(value:
-  Float(-1000))`, and of `NSNumber(value: Double(-9007199254740991.0))` (2^64 minus the
-  magnitude, or `UInt.max`).
+  other than -1.0: now item A14 of "Unspecified", with the inputs that part the open answers.
+  It stays here until a golden of the `a14_*` probes records the answer (R70). Nashi reads a
+  value without a fraction that `Int64` holds as the bits of that integer, answer (a) of A14,
+  and every other value as A5 and A7 show; if the goldens show (b) or another answer, the
+  goldens decide and this is what changes.
 
 ## Ended the process
 
@@ -1321,6 +1360,14 @@ public set the 13 `compile_init_<label>`, the 13 `t3_labelled_*`, and
   `bitPattern`. The 13 holdout probes repeat A13, B12, B13, B15, B16, and V14 to V19 with
   other inputs, each beside a public probe of the same item (and, for B, of the same type)
   that observes the same behavior; B14 and B17 have none in the holdout.
+- A14 (cycle of 2026-12-07; not counted in the totals above until the probes are in the
+  manifest): one public probe per row of its table, `a14_unsigned_of_negative_<input>`, each
+  recording `uint64Value`, `uintValue`, `int64Value`, and `stringValue` as strings. The holdout
+  repeats the item with other numbers, each beside a public probe that observes the same
+  behavior: another magnitude up to 1024 (beside -5.0), another magnitude between 1024 and
+  2^53 that is no multiple of 2048 (beside -1025.0), another `Float` below 1024 (beside
+  `Float(-1000)`), and another multiple of 2048 (beside -2048.0). No probe of A14 passes a
+  value with a fraction (A5) or one beyond `Int64` (A7).
 - Means of observation as applied: every number passed to `init(value:)` has its Swift type
   written out (`Double(3.99)` for the `3.99` of A5), except in K1, which asks about untyped
   literals; V9 passes the `MemoryLayout` size of the Swift type of its input and always
