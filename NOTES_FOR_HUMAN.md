@@ -2,6 +2,12 @@
 
 Reports for the human. No reply is awaited. Only what is still live is kept; history is in git and `DECISIONS.md`.
 
+## The process overhaul of 2026-12-07 (ADR-0064)
+
+- **Start the loop with `./dev`.** The profiler is on `0.0.0.0:8765`, without a password: anyone on the network can read the loop's commands and token counts there.
+- **`main` was rewritten once and is not pushed.** `origin/main` is still the old line; `harness/push-main` fails as "behind" until you run `git push --force-with-lease=main:2c2c6a457241f709d5ff1a4650a0321c80af4866 origin main` (and, to keep the old line on the remote, `git push origin backup/main-before-rewrite`). The old line is also in `~/nashi-main-before-rewrite.bundle`.
+- **Not done:** the Swift compiler's own caching (Nashi's toolchain lacks the driver and scanner it needs); the usage-limit marker of the profiler (none was observed, so such waits count as idle); the trial ran the roles as general-purpose agents reading the new definitions, because the session that did the overhaul had loaded the old ones, so the `nashi-*` agent types themselves first run under `./dev`.
+
 ## Environment
 
 - **aarch64** stays supported in the tree and is not tested on any machine; you plan to add CI for it later.
