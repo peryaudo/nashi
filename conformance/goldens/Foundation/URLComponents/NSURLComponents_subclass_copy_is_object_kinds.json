@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_subclass_copy_is_object_kinds",
+  "records": [
+    {
+      "key": "copyIsNSObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copyIsNSNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copyIsNSURLQueryItem",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copyIsNSCopying",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe7ff12185e2562ef55c7b0cf7e92e625a8811f7ca076d89c2aedc277c2a4b71"
+}

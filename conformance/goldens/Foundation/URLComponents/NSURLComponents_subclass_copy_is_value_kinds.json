@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_subclass_copy_is_value_kinds",
+  "records": [
+    {
+      "key": "copyIsNSString",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copyIsNSNumber",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copyIsNSURL",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copyIsNSArray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copyIsNSDictionary",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copyIsNSData",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1481f751c0e49f4d1322079f28a409323375a74ffb845dd85fcab2fee5d53835"
+}
