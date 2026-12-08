@@ -1,3 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
-# Merged by entries, not by lines: tools/api-docs-merge. harness/shards init defines the driver.
+# Merge drivers, which tools/setup defines in the repository's configuration (--register):
+# api-docs merged by entries, not by lines (tools/api-docs-merge);
 api-docs/*.json merge=nashi-api-docs
+# the line lists merged as sets of lines against the base (tools/lines-merge).
+/conformance/quarantine.txt merge=nashi-lines
+/conformance/TARGET_AREAS.txt merge=nashi-lines

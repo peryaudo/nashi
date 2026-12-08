@@ -9,8 +9,7 @@ Usage:
 Every area of a module appends its entries at the end of the one array `symbols`, so a line merge
 reports a conflict whenever two areas touch the file. This driver merges the three documents by
 the entries of `symbols` and writes the result to <ours>. .gitattributes names it for
-api-docs/*.json; its definition is not versioned, so harness/shards init, harness/merge-request, and
-harness/item revert set it with --register before they merge.
+api-docs/*.json; its definition is not versioned, so tools/setup sets it with --register.
 
 An entry is identified by its `name`, `kind`, and `declaration`, together with its `where` clause
 when it has one (two overloads of an operator differ in nothing else). For each identity, with the
@@ -275,8 +274,7 @@ def command(path):
 def register():
     """Defines the driver in the repository's own configuration, which every worktree shares. The
     command names the copy of this tool in the root worktree, which is on main: the same reviewed
-    copy merges in the root worktree, in every shard, and in .worktrees/merge-queue, from whatever
-    directory git runs it."""
+    copy merges in the root worktree and in every item worktree, from whatever directory git runs it."""
     common = git("rev-parse", "--path-format=absolute", "--git-common-dir")
     if common.returncode != 0 or not common.stdout.strip():
         raise Failed("not inside a git repository: %s" % common.stderr.strip())

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0
 # `make setup`: checks what ./dev needs and prints exactly what is missing; installs the git
-# commit-msg hook and the api-docs merge driver. Idempotent.
+# commit-msg hook and the merge drivers of .gitattributes. Idempotent.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 . harness/env.sh
@@ -29,5 +29,6 @@ for name in R2_BUCKET R2_ENDPOINT R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY; do
 done
 git config core.hooksPath harness/git-hooks
 tools/api-docs-merge --register || miss "the api-docs merge driver (tools/api-docs-merge --register failed)"
+tools/lines-merge --register || miss "the line-list merge driver (tools/lines-merge --register failed)"
 [ "$missing" -eq 0 ] && echo "setup: ok"
 exit "$missing"

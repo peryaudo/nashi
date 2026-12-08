@@ -3,16 +3,17 @@
 # that build; the probes of every other area are built with the official toolchain
 # (PROMPT_AMENDMENTS item 31, ADR-0042).
 #
-# Format, which tools/conform reads and checks (`tools/conform --target-areas`, run by `make check`)
-# and harness/merge-request holds a unit to: UTF-8 text in which every line ends with a newline and
-# is empty, a comment that starts with `#`, or exactly `<Module>/<Area>` as the area is spelled
-# under conformance/probes, with nothing before or after it. No area is listed twice.
+# Format, which tools/conform reads and checks (`tools/conform --target-areas`, run by `make check`):
+# UTF-8 text in which every line ends with a newline and is empty, a comment that starts with `#`,
+# or exactly `<Module>/<Area>` as the area is spelled under conformance/probes, with nothing before
+# or after it. No area is listed twice. Git merges the file as a set of lines (tools/lines-merge,
+# .gitattributes), so two items that each add a line land one after the other without a conflict.
 #
-# Only the unit that implements an area under Sources/ adds its line, and that unit is merged
-# through the ordinary gate of the area (`harness/merge-request --area <Module>/<Area>`, never
-# --baseline), which judges it on the target. A line is never removed, and neither is the file:
-# a list of no area is this file with its comments alone. A run that writes conformance/STATUS.json
-# marks there the areas it judged on the target (tools/comparator/README.md, "STATUS.json").
+# Only the item that implements an area under Sources/ adds its line, and that item lands through
+# harness/land, whose `make check` judges the area's probes on the target. A line is never removed,
+# and neither is the file: a list of no area is this file with its comments alone. A run that
+# writes conformance/STATUS.json marks there the areas it judged on the target
+# (tools/comparator/README.md, "STATUS.json").
 Foundation/RunLoop
 Foundation/NSNumber
 Foundation/NSError

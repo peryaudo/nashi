@@ -26,7 +26,7 @@ LINT = ["tools/claudemd-check", "tools/lint-integrity", "tools/license-check", "
 # The self-tests of the tools and judges, run when a path of TOOL_PATHS changed.
 TOOL_PATHS = re.compile(r"(tools/|harness/|\.claude/|Makefile|conformance/ProbeKit/|oracle/|fuzz/)")
 TOOL_TESTS = ["tools/gen-registry --self-test", "tools/clone-apps --self-test", "conformance/ProbeKit/check-suites --self-test",
-              "python3 harness/tests/test_api_docs_merge.py", "python3 harness/tests/test_long_run.py",
+              "python3 harness/tests/test_api_docs_merge.py", "python3 harness/tests/test_lines_merge.py", "python3 harness/tests/test_long_run.py",
               "python3 oracle/OracleHost/pytests/test_run.py", "tools/conform --selftest"]
 TOOLCHAIN_TESTS = ["python3 toolchain/tests/test_fetch.py", "python3 toolchain/tests/test_build.py", "python3 toolchain/acceptance/runner-tests/test_run.py"]
 # A change below these runs the smoke list: probes sampled across all modules.
