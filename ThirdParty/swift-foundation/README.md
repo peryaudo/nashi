@@ -23,8 +23,9 @@ tests, benchmarks and proposals.
 ## What was changed
 
 The target answers `os(iOS)` with true and `os(Linux)` with false, and its availability platform
-is iOS, on glibc and the Linux kernel (`toolchain/README.md`). Three kinds of change follow, in the
-nine files below, and every other file is as upstream has it.
+is iOS, on glibc and the Linux kernel (`toolchain/README.md`). Three kinds of change follow from
+that, and a fourth from the ICU library the target uses; they are in the eleven files below, and
+every other file is as upstream has it.
 
 1. Every `os(Linux)` of a Swift source reads `(os(Linux) || (os(iOS) && canImport(Glibc)))`, the
    condition the standard library of the target uses for the same question (patch 0020 of
@@ -45,6 +46,17 @@ nine files below, and every other file is as upstream has it.
    own declaration, used where the framework is not built, leaves it out, and no other module
    can add it.
    `FoundationEssentials/String/String+Essentials.swift`.
+4. ICU is the official toolchain's library (ADR-0041), which differs from the ICU of iOS, and
+   where the simulator's answer is recorded the target gives it
+   (`docs/spec/Foundation/Calendar.md`, "Answered by the oracle"): a time zone of a fixed offset
+   from GMT describes itself as its identifier, as every other zone does, where upstream writes
+   `GMT (<offset>)`; outside the framework build `dateComponents(_:from:)` of an ICU calendar
+   answers `isRepeatedDay` false when the set asks for it and the calendar is none of the five
+   that `Calendar` itself counts as having repeated days (that ICU has no repeated-day field,
+   upstream's FIXME, and upstream answers nil); and the identifier `vietnamese`, for which that
+   ICU has no type and computes a Gregorian calendar, opens ICU's Chinese calendar.
+   `FoundationInternationalization/TimeZone/TimeZone_GMTICU.swift`,
+   `FoundationInternationalization/Calendar/Calendar_ICU.swift`.
 
 Conditions that ask `targetEnvironment(simulator)` or `os(macOS) || os(iOS)` are as upstream has
 them and take the branch of the iOS simulator on the target.

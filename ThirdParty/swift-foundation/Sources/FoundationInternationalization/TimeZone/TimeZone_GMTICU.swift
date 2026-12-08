@@ -75,7 +75,7 @@ internal final class _TimeZoneGMTICU : _TimeZoneProtocol, @unchecked Sendable {
     }
 
     var debugDescription: String {
-        "GMT (\(offset))"
+        identifier
     }
     
     package func localizedName(for style: TimeZone.NameStyle, locale: Locale?) -> String? {

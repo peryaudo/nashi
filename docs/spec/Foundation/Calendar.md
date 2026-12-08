@@ -554,6 +554,16 @@ Conformances of `Calendar` (no member pages)
   probe was withdrawn. The single addition `date(byAdding:value:to:wrappingComponents:)` with
   the same component answers nil (`date_byAdding_value_calendar_unit`).
 - How far a `.strict` search goes before it gives up, beyond the two cases above.
+- `TimeZone(secondsFromGMT:)` with an offset other than zero, and `TimeZone(identifier: "GMT+8")`:
+  the target describes such a zone as its identifier (`GMT+0800`), which no golden records; a
+  probe recording `description` of both settles it.
+- `isRepeatedDay` of ICU calendars other than `.chinese` (for instance `.hebrew`, `.islamic`,
+  `.dangi`): the target answers false, as `.chinese` does on the simulator; a probe asking each
+  identifier for `[.day, .isRepeatedDay]` at one instant settles it.
+- `.vietnamese` at instants other than the two probed, and its symbols (`monthSymbols`,
+  `eraSymbols`) and `date(from:)`: the target computes the Chinese calendar throughout; a probe of
+  the symbols in en_US and vi_VN and of the lunar new years 1968 to 1985 against `.chinese`
+  settles it.
 - Bridging to and from `NSCalendar`: no golden. Inputs that would settle it: a Gregorian
   calendar (UTC, en_US, `firstWeekday` 2) through `as NSCalendar` and back with `as Calendar`,
   recording equality with the original and the three settings; the same calendar as
@@ -654,22 +664,30 @@ Description text (`description_gregorian`, `debugDescription_gregorian`)
   identifier, the time zone's own `description`, and the two week settings. The probes that use
   other zones (`description_interpolation` with Asia/Jerusalem, `description_changes_with_identifier`,
   `debugDescription_versus_description`) pass on Linux, so the difference lies in the time-zone
-  part of the text for the "UTC" zone. Unspecified: confirm with a probe what
-  `TimeZone(identifier: "UTC")!.description` and its `identifier` read on iOS (expected answers to
-  tell apart: `GMT`, `UTC`, or a longer text), which belongs to an area of `TimeZone`; and whether
-  `TimeZone(identifier: "GMT")` in the calendar gives the same `description` text.
+  part of the text for the "UTC" zone.
+- Answered (`description_utc_timeZone_text`): `TimeZone(identifier: "UTC")` and
+  `TimeZone(identifier: "GMT")` both have the identifier `GMT`, the first describes itself as
+  `GMT`, and a Gregorian calendar (en_US) in the second describes itself with `time zone: GMT`,
+  the same text as in the "UTC" zone. Upstream outside the framework build writes such a zone
+  (a fixed offset from GMT, ICU's) as `GMT (0)`; on the target it describes itself as its
+  identifier, as every other zone does (`ThirdParty/swift-foundation/README.md`, change 4).
 
 `isRepeatedDay` from a Chinese calendar (`component_isRepeatedDay_boundary`)
 - A Chinese calendar in UTC at 2025-08-01T12:00:00Z (775742400) answers month 6, day 8, and
   `isRepeatedDay` false: the flag is set (to false), not nil, when it is asked of a non-Gregorian
   calendar. The Gregorian probe `component_isRepeatedDay_value` records nil for both the flag and
   `value(for: .isRepeatedDay)`.
-- [SFI] fills the flag from ICU's repeated-day field when the component set contains it.
-  Unspecified: confirm with a probe whether any calendar ever answers true: ask
-  `dateComponents([.day, .isRepeatedDay], from:)` of `.gujarati` (UTC, en_US) for each noon from
-  2025-05-15 to 2025-07-15 and record the days with the flag true (none, or the day numbers);
-  and whether `.chinese` answers false or nil for `isRepeatedDay` when the set also omits `.month`
-  and `.day`.
+- [SFI] fills the flag from ICU's repeated-day field when the component set contains it, but
+  only in the framework build: the open ICU has no such field (the FIXME naming
+  swift-foundation-icu issue 62), and outside that build the flag stays nil.
+- Answered (`identifier_gujarati_isRepeatedDay_scan`): `.gujarati` (UTC, en_US) answers a flag,
+  never nil, at each of the 62 noons from 2025-05-15, and true at two of them, whose days are 20
+  and 12 in that order. Answered (`component_isRepeatedDay_chinese_without_month_day`): `.chinese`
+  asked for `[.year, .isRepeatedDay]` at 2025-08-01T12:00:00Z answers year 42 and the flag false.
+- On the target an ICU calendar that is none of `gujarati`, `kannada`, `marathi`, `telugu`,
+  `vikram` (the five `Calendar` itself treats as having repeated days, [SF]) answers false when
+  the set holds `.isRepeatedDay` (change 4 of `ThirdParty/swift-foundation/README.md`); the five
+  still answer nil (see "Left open on the target").
 
 The eleven iOS 26 identifiers (`identifier_<id>_components`, `identifier_<id>_ranges` for `bangla`,
 `gujarati`, `kannada`, `malayalam`, `marathi`, `odia`, `tamil`, `telugu`, `vietnamese`, `vikram`;
@@ -703,17 +721,38 @@ The eleven iOS 26 identifiers (`identifier_<id>_components`, `identifier_<id>_ra
   `hinducal.cpp`; it has no `vietnamese` type. [SFI] maps each identifier to the ICU keyword of
   the same name. Which part differs on Linux (the identifier falling back to another calendar, or
   other values) is not recorded here; the implementer's run on the target shows it.
-- Unspecified: confirm with a probe whether `.vietnamese` is the Chinese calendar or its own
-  (Vietnam keeps the lunar calendar on UTC+7): read era, year, month, day, and `isLeapMonth` of
-  `.vietnamese` and `.chinese` (UTC) at 1985-02-01T12:00:00Z, chosen as a date where the two
-  lunar new years are reported to differ (the probe, not this memo, decides it); equal answers
-  mean the same calendar, different ones a calendar of its own.
-- Unspecified: confirm with a probe what the day range starting at 2 means for `gujarati`,
-  `kannada`, `marathi`, `telugu`: record `dateComponents([.month, .day], from:)` for each noon of
-  the month that holds 2025-06-15 and read whether day 1 is missing (skipped) or present on a date
-  outside the range; and why `kannada`, `marathi`, `telugu` have a month range ending at 12: read
-  `range(of: .month, in: .year)` at noon of 2025-01-15, 2025-09-15, and 2026-03-15 (whether the
-  bound depends on the instant, for instance a year with an added month).
+- Answered (`identifier_vietnamese_versus_chinese_1985`): at 1985-02-01T12:00:00Z (UTC)
+  `.vietnamese` and `.chinese` answer the same: era 78, year 1, month 12, day 12, not a leap
+  month. With `identifier_vietnamese_components` (the same seven values as `.chinese` at
+  2025-06-15) the simulator computes `.vietnamese` as the Chinese calendar at every instant
+  probed. The toolchain's ICU has no type `vietnamese` and falls back to the Gregorian calendar;
+  on the target `.vietnamese` opens ICU's Chinese calendar (change 4), keeping its own
+  identifier.
+- Answered (`identifier_gujarati_days_of_june_2025`): the day of `.gujarati` (UTC, en_US) at
+  the noons from 2025-06-01 to 2025-06-30 reads 6 to 12, 12 again, 13 to 24, then 26 (25 does not
+  occur), 27 to 30, then 1 to 5: a day number may repeat or be skipped, and day 1 occurs on
+  2025-06-26 although the day range at 2025-06-15 starts at 2 (that range belongs to the month
+  that holds 2025-06-15, and its own day 1 is skipped).
+- Answered (`identifier_kannada_month_range_by_instant`): `range(of: .month, in: .year)` of
+  `.kannada` (UTC, en_US) is 1..<13 at noon of 2025-01-15 and 1..<12 at noon of 2025-09-15 and
+  of 2026-03-15: the bound depends on the year that holds the instant.
+
+## Left open on the target
+
+The probes of the nine Hindu identifiers (`bangla`, `gujarati`, `kannada`, `malayalam`,
+`marathi`, `odia`, `tamil`, `telugu`, `vikram`: the `identifier_<id>_components` and
+`identifier_<id>_ranges` probes, `identifier_gujarati_days_of_june_2025`,
+`identifier_gujarati_isRepeatedDay_scan`, `identifier_kannada_month_range_by_instant`; 21 public
+probes) fail on the target as against the toolchain's Foundation. [SFI] hands these calendars to
+ICU, and the toolchain's ICU [ICU] computes them in `hinducal.cpp` with one lunisolar class whose
+regional subclasses differ only by name, one solar class likewise, no repeated-day field, and
+no limits of their own (on the target the four solar ones answer 1947, 4, 2 and the five
+lunisolar ones 2082, 4, 20 at 2025-06-15, and the ranges are nil). The simulator's ICU computes
+each region's calendar differently (the table above). Matching it needs an implementation of
+these calendars of Nashi's own beside ICU, with the era, the start of the year, the month rule
+(new moon or full moon), the solar month rule of each region, repeated and skipped days, and
+the limits the goldens record; no cited source gives those rules, so the goldens are the only
+specification, and the nine calendars are an area of their own (`docs/known-gaps.md`).
 
 ## Declarations
 

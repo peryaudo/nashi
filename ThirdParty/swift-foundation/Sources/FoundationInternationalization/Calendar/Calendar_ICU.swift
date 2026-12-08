@@ -82,7 +82,8 @@ internal final class _CalendarICU: _CalendarProtocol, @unchecked Sendable {
         // TODO: I think this may be a waste; we always override the calendar, the rest is ignored
         let localeIdentifier = locale.identifier
         var localeComponents = Locale.Components(identifier: localeIdentifier)
-        localeComponents.calendar = identifier
+        // The toolchain's ICU has no calendar type "vietnamese" and would compute a Gregorian one.
+        localeComponents.calendar = identifier == .vietnamese ? .chinese : identifier
         let calendarLocale = localeComponents.icuIdentifier
 
         let timeZoneIdentifier = Array(timeZone.identifier.utf16)
@@ -1262,6 +1263,11 @@ internal final class _CalendarICU: _CalendarProtocol, @unchecked Sendable {
             if components.contains(.isRepeatedDay) {
                 let result = ucal_get(ucalendar, UCAL_IS_REPEATED_DAY, &status)
                 dc.isRepeatedDay = result == 0 ? false : true
+            }
+#else
+            let hasRepeatingDays = identifier == .gujarati || identifier == .kannada || identifier == .marathi || identifier == .telugu || identifier == .vikram
+            if components.contains(.isRepeatedDay) && !hasRepeatingDays {
+                dc.isRepeatedDay = false
             }
 #endif
 
