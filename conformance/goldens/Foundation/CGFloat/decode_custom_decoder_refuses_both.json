@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CGFloat/decode_custom_decoder_refuses_both",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["singleValueContainer", "Double"]
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "typeMismatch:refused Double"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bc59e4268cac28f33586a33b3fbfac5412d05a866678053f7331907a37d0aab"
+}

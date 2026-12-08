@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/CGFloat/encode_custom_encoder_calls",
+  "records": [
+    {
+      "key": "tenth",
+      "kind": "value",
+      "value": ["singleValueContainer", "Double:0.1"]
+    },
+    {
+      "key": "integral",
+      "kind": "value",
+      "value": ["singleValueContainer", "Double:3.0"]
+    },
+    {
+      "key": "negativeZero",
+      "kind": "value",
+      "value": ["singleValueContainer", "Double:-0.0"]
+    },
+    {
+      "key": "infinity",
+      "kind": "value",
+      "value": ["singleValueContainer", "Double:inf"]
+    },
+    {
+      "key": "beyondFloat",
+      "kind": "value",
+      "value": ["singleValueContainer", "Double:16777217.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2633ac6369e76e9de73a0da11861c19841524d3717a464eb7966026c8e937a65"
+}

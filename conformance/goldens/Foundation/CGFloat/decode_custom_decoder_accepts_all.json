@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CGFloat/decode_custom_decoder_accepts_all",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["singleValueContainer", "Double"]
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "0.1"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26d51416069bfaf513a5d1b41f124b24a6dea6f14ca9a7a854fa32a44e5b7233"
+}
