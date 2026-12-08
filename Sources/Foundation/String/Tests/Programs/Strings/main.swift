@@ -441,24 +441,29 @@ for options in optionSets {
     check(found, "what is the same with \(options.rawValue) is found whole")
 }
 
-// Case: every scalar value against the standard library, and the rules of words.
+// Case: every scalar value against the standard library, and the rules of words. A character
+// later than the target's Unicode version keeps its case.
 var upper = true, lower = true
 for value in (UInt32(0)...0x1FFFF) {
     guard let scalar = Unicode.Scalar(value) else {
         continue
     }
     let text = "x" + String(scalar)
-    if ns(text).uppercased != text.uppercased() {
+    let assigned = scalar.properties.age.map { $0.major < 16 || ($0.major == 16 && $0.minor == 0) } ?? false
+    if ns(text).uppercased != (assigned ? text.uppercased() : "X" + String(scalar)) {
         upper = false
         print("uppercased \(value)")
     }
-    if ns(text).lowercased != "x" + scalar.properties.lowercaseMapping && value != 0x3A3 {
+    if ns(text).lowercased != "x" + (assigned ? scalar.properties.lowercaseMapping : String(scalar)) && value != 0x3A3 {
         lower = false
         print("lowercased \(value)")
     }
 }
 check(upper, "uppercased")
 check(lower, "lowercased")
+check(ns("\u{A7CE}").lowercased == "\u{A7CE}" && ns("\u{A7CF}").uppercased == "\u{A7CF}", "a character of Unicode 17.0 keeps its case")
+check(ns("\u{A7CE}").rangeOfCharacter(from: .letters).location == NSNotFound, "a character of Unicode 17.0 is no letter")
+check(ns("\u{A7CB}").lowercased == "\u{264}", "a character of Unicode 16.0 is mapped")
 for (text, expected) in [("ΟΔΟΣ ΟΔΟΣ.", "οδος οδος."), ("Σ", "σ"), ("ΑΣ\u{301}", "ας\u{301}"), ("ΑΣ\u{301}Α", "ασ\u{301}α"), ("Α'Σ", "α'ς"), ("1Σ", "1σ"), ("ΑΣ1", "ας1"), ("A\u{1F600}Σ", "a\u{1F600}σ")] {
     check(ns(text).lowercased == expected, "lowercased \(text): \(ns(text).lowercased)")
 }
@@ -621,7 +626,9 @@ for value in UInt32(0)...0x2FFFF {
     }
     // Made of its code units: init(string:) would drop U+FEFF from the start of a String.
     let text = ns(Array(String(scalar).utf16))
-    let category = scalar.properties.generalCategory
+    // A character later than the target's Unicode version is unassigned there.
+    let assigned = scalar.properties.age.map { $0.major < 16 || ($0.major == 16 && $0.minor == 0) } ?? false
+    let category = assigned ? scalar.properties.generalCategory : .unassigned
     let space = category == .spaceSeparator || value == 9 || value == 0x200B
     let line = (0xA...0xD).contains(value) || value == 0x85 || value == 0x2028 || value == 0x2029
     let letter = [.uppercaseLetter, .lowercaseLetter, .titlecaseLetter, .modifierLetter, .otherLetter, .nonspacingMark, .spacingMark, .enclosingMark].contains(category)

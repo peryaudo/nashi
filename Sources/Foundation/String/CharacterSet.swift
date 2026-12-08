@@ -44,7 +44,7 @@ public struct CharacterSet: Sendable {
         case .whitespacesAndNewlines:
             return (scalar >= 0x09 && scalar <= 0x0D) || scalar == 0x85 || scalar == 0x200B || scalar == 0x2028 || scalar == 0x2029 || isSpaceSeparator(scalar)
         case .decimalDigits:
-            return Unicode.Scalar(scalar)?.properties.generalCategory == .decimalNumber
+            return assignedScalar(scalar)?.properties.generalCategory == .decimalNumber
         case .letters:
             return isLetterOrMark(scalar)
         }

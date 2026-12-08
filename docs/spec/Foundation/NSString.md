@@ -315,8 +315,9 @@ comparing, searching, the hash, capitalizing and the range of a composed charact
 follow `Sources/CoreFoundation/CFString.c` of swiftlang/swift-corelibs-foundation, the path
 members follow `Sources/FoundationEssentials/String/String+Path.swift` of
 swiftlang/swift-foundation, and the properties of characters (categories, case mappings,
-canonical decompositions, combining classes, grapheme breaking) are the standard library's.
-CoreFoundation reads its own tables of character properties, which are data files of the
+canonical decompositions, combining classes, grapheme breaking) are the standard library's
+for the characters version 16.0 of the Unicode Character Database assigns; a later character
+is unassigned (O-U, A32). CoreFoundation reads its own tables of character properties, which are data files of the
 system; where one of them differs from the standard library's property the goldens show it
 only for the characters they hold (N18). The two sets that capitalizing and the final sigma
 ask for are held as the oracle recorded them and not taken from the standard library (O-S).
@@ -1822,6 +1823,32 @@ the item names unless stated.
     Character Database (Lu, Ll, Lt for the first; Mn, Me, Cf, Lm, Sk with U+0027 and U+2019
     for the second) they differ only in scalars that version leaves unassigned and in U+1171E,
     which is Mn there and is not passed over.
+- O-U. What A30 to A33 recorded (fourth run).
+  - A30. `init(string:)` of a `String` built from scalars at run time drops one U+FEFF that
+    begins it at every size asked: the mark alone gives length 0 and no `NSMutableString`;
+    the mark and `a` repeated 1 to 16, 20 and 40 times, the mark with `é` 1, 6 and 7 times,
+    with U+65E5 1, 4, 5 and 40 times, and with U+1F600, give the text without the mark
+    (`a30_init_string_mark_a_1_to_16`, `a30_init_string_mark_nichi_40`). Only the first of two
+    or three marks goes (`a30_init_string_two_marks_a`), a mark after `a` stays
+    (`a30_init_string_a_mark`). `NSMutableString(string:)` keeps the mark
+    (`a30_mutable_mark_alone`) and so does `s as NSString` (`a30_cast_mark_a`): the reading of
+    O-S holds for `init(string:)` sent to the class itself and N26 is answered.
+  - A31. A lossy conversion to ASCII, ISO Latin 1 and Mac OS Roman writes the byte 0x3F for
+    the mark wherever it stands (answer (a)), the lossless call is `nil` and
+    `canBeConverted(to:)` false (`a31_lossy_mark_alone`, `a31_lossy_a_mark_b`). The reading of
+    A5 that nothing is written for it is withdrawn.
+  - A32. Each of the 52 scalars has the mappings of version 16.0 of the Unicode Character
+    Database, which added them, and `letters` holds it; the five edges, U+A7CE among them,
+    keep their case and are in no set (`a32_case_letters_A7CB_to_A7CE` and the four others).
+    The standard library of the toolchain Nashi builds with holds version 17.0, which assigns
+    U+A7CE a lowercase partner; so the string class reads the standard library's properties
+    only for scalars that version 16.0 or before assigns (`StringUnicodeData.swift`), and takes
+    a later one as unassigned. The memo's statement that the standard library on the target
+    leaves the 52 unassigned is not shown by these goldens: they record Foundation alone.
+  - A33. The values are those of answer (a), the group of four joined in unsigned 32-bit
+    arithmetic, and the ways of making each text agree (`a33_hash_value_abc`,
+    `a33_hash_value_ideographs_4`, `a33_hash_value_y_acute_abc`,
+    `a33_hash_value_lone_high_surrogate` and the others of A33).
 
 ## Ended the process
 
@@ -1948,11 +1975,9 @@ R62).
   the first units differ, so by it these are not the same, and Nashi answers so (T2 holds
   U+10428 only for `uppercased`). Inputs: `compare(_:options:)` and `range(of:options:)` of
   those two pairs.
-- N26. What `init(string:)` makes of a `String` that begins with U+FEFF is asked in A30, and
-  what a lossy conversion writes for the mark in A31; until a golden answers them Nashi
-  drops one mark from the start of a bridged `String` of any length, keeps the mark of every
-  other argument and of every other way to make a string, and writes `?` for the mark in a
-  lossy conversion as for every other unit the encoding lacks. Still not probed: a literal
+- N26. What `init(string:)` makes of a `String` that begins with U+FEFF and what a lossy
+  conversion writes for the mark are answered in O-U (A30, A31). Still not probed: lengths
+  beyond 40, and a literal
   typed as `NSString` that begins with the mark (`let x: NSString = "\u{FEFF}a"`),
   `init(string:)` given an `NSString` or an `NSMutableString` that begins with it (made with
   `init(characters:length:)`), and `is NSMutableString` of the string
@@ -1960,16 +1985,18 @@ R62).
   `length` and `character(at:)`. The sweeps of A12 and A19, made with
   `init(characters:length:)`, show that the numeric members do not skip U+FEFF and that
   neither whitespace set holds it.
-- N27. The value of `hash` is asked in A33. Nashi computes it as `__CFStrHashCharacters` of
+- N27. The value of `hash` is answered in O-U (A33). Nashi computes it as `__CFStrHashCharacters` of
   `CFString.c` at the pinned release writes it: each group of four code units is joined in
   unsigned 32-bit arithmetic before it is added to the word-sized result. Still not probed:
   the value on another system release (D23 lets it differ; a golden of another runtime
   would show it), and of texts of thousands of units beyond the three lengths of A33.
-- N28. The case mappings and the membership in `letters` of the 52 scalars by which the
-  recorded case sets (O-S) are newer than the standard library's data are asked in A32;
-  until a golden answers, Nashi's mappings and character sets are the standard library's,
-  for which those scalars are unassigned, so it leaves their case unchanged and counts them
-  in neither set. Still not probed for them: case folding (`compare(_:options:)` with
+- N28. The case mappings and the membership in `letters` of the 52 scalars of Unicode 16.0
+  that the recorded case sets (O-S) hold are answered in O-U (A32), and with U+A7CE the
+  version of the target's data. Not probed: every other scalar Unicode 17.0 added (Nashi
+  takes each as unassigned, as the one recorded is); inputs: the three case members,
+  `rangeOfCharacter(from:)` with `.letters`, `.decimalDigits` and `.whitespaces`, and
+  `compare(_:options:)` with `caseInsensitive`, over the scalars whose age is 17.0. Still not
+  probed for the 52: case folding (`compare(_:options:)` with
   `caseInsensitive` of each scalar against each result A32 records for it), canonical
   decompositions (`decomposedStringWithCanonicalMapping` is not of this area; `compare(_:)`
   of each against itself decides nothing), and `.decimalDigits`; and all of these for every

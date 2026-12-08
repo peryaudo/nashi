@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 // Case mapping of UTF-16 text without a locale
 // (https://developer.apple.com/documentation/foundation/nsstring/lowercased, .../uppercased,
-// .../capitalized). The mappings of each character are the standard library's. Where a word
+// .../capitalized). The mappings of each character are the standard library's, for the
+// characters of the target's Unicode version (StringUnicodeData.swift). Where a word
 // begins and when a capital sigma becomes the final form follow CFStringCapitalize in
 // Sources/CoreFoundation/CFString.c and CFUniCharGetConditionalCaseMappingFlags in
 // Sources/CoreFoundation/CFUniChar.c of swiftlang/swift-corelibs-foundation; the oracle's
@@ -65,6 +66,10 @@ private enum CaseMapping {
 private func append(_ value: UInt32, mapped mapping: CaseMapping, to result: inout [UInt16]) {
     guard let scalar = Unicode.Scalar(value) else {
         result.append(UInt16(truncatingIfNeeded: value))
+        return
+    }
+    guard isAssignedOnTarget(scalar) else {
+        result.append(contentsOf: String(scalar).utf16)
         return
     }
     let properties = scalar.properties

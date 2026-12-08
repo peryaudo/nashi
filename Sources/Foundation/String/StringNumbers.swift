@@ -12,7 +12,7 @@ private func isSkipped(_ unit: UInt16) -> Bool {
 }
 
 func isSpaceSeparator(_ scalar: UInt32) -> Bool {
-    scalar == 0x20 || (scalar >= 0xA0 && Unicode.Scalar(scalar)?.properties.generalCategory == .spaceSeparator)
+    scalar == 0x20 || (scalar >= 0xA0 && assignedScalar(scalar)?.properties.generalCategory == .spaceSeparator)
 }
 
 /// The value of a decimal digit of any script that takes one code unit.
@@ -20,7 +20,7 @@ private func digit(_ unit: UInt16) -> Int? {
     if unit >= 0x30 && unit <= 0x39 {
         return Int(unit) - 0x30
     }
-    guard unit >= 0x660, let scalar = Unicode.Scalar(unit), scalar.properties.generalCategory == .decimalNumber, let value = scalar.properties.numericValue else {
+    guard unit >= 0x660, let scalar = assignedScalar(UInt32(unit)), scalar.properties.generalCategory == .decimalNumber, let value = scalar.properties.numericValue else {
         return nil
     }
     return Int(value)

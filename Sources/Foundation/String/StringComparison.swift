@@ -51,7 +51,7 @@ func appendUnits(of scalar: UInt32, to units: inout [UInt16]) {
 
 /// A character that extends the one before it (the Unicode property Grapheme_Extend).
 func isGraphemeExtend(_ scalar: UInt32) -> Bool {
-    guard scalar >= 0x300, let scalar = Unicode.Scalar(scalar) else {
+    guard scalar >= 0x300, let scalar = assignedScalar(scalar) else {
         return false
     }
     return scalar.properties.isGraphemeExtend
@@ -59,7 +59,7 @@ func isGraphemeExtend(_ scalar: UInt32) -> Bool {
 
 /// The canonical decomposition of one character, or nil where it has none.
 func canonicalDecomposition(_ scalar: UInt32) -> [UInt32]? {
-    guard scalar >= 0xC0, let scalar = Unicode.Scalar(scalar) else {
+    guard scalar >= 0xC0, let scalar = assignedScalar(scalar) else {
         return nil
     }
     let decomposed = String(scalar)._nfd.map { $0.value }
@@ -68,7 +68,7 @@ func canonicalDecomposition(_ scalar: UInt32) -> [UInt32]? {
 
 /// The full case folding of one character, or nil where it folds to itself.
 func caseFolding(_ scalar: UInt32) -> [UInt32]? {
-    guard let scalar = Unicode.Scalar(scalar) else {
+    guard let scalar = assignedScalar(scalar) else {
         return nil
     }
     let folded = scalar.properties._caseFolded.unicodeScalars.map { $0.value }
@@ -76,7 +76,7 @@ func caseFolding(_ scalar: UInt32) -> [UInt32]? {
 }
 
 func combiningClass(_ scalar: UInt32) -> UInt8 {
-    Unicode.Scalar(scalar)?.properties.canonicalCombiningClass.rawValue ?? 0
+    assignedScalar(scalar)?.properties.canonicalCombiningClass.rawValue ?? 0
 }
 
 struct ComparisonFlags {

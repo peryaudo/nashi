@@ -12,7 +12,7 @@
 // Library Exception; the record is in THIRD_PARTY_NOTICES.md.
 
 private func category(_ scalar: UInt32) -> Unicode.GeneralCategory? {
-    Unicode.Scalar(scalar)?.properties.generalCategory
+    assignedScalar(scalar)?.properties.generalCategory
 }
 
 /// A character of one of the mark categories.
