@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_empty_data_underlying_error_userinfo",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [
+        "dataCorrupted",
+        "NSCocoaErrorDomain",
+        3840,
+        ["NSDebugDescription"],
+        "Unexpected end of file",
+        "none"
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f6d7eebf6577013e3adb1a1adef431e3baa986e32bdc680a7ce2f158c1d0c99"
+}

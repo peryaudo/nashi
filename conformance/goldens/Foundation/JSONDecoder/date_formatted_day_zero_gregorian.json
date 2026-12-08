@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_day_zero_gregorian",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [978307200.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee4e10c57d3c5c8a97b232062f2ca309d1d9e812d26f83aec74274363a11cda1"
+}

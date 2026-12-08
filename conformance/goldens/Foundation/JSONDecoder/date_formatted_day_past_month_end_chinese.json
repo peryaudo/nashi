@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_day_past_month_end_chinese",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [-144112694400.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [-144112608000.0]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e84653da8de8fd03352e27364689002f9f3cb2a95c28f5b690627edff16f193f"
+}

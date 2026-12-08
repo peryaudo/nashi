@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_day_past_month_end_hebrew",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [1579996800.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [1580083200.0]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    },
+    {
+      "key": "5",
+      "kind": "value",
+      "value": [1585180800.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12b2eb91a77152bbee718023268e06a90d58e80c255bc7299a114b14dda6db38"
+}

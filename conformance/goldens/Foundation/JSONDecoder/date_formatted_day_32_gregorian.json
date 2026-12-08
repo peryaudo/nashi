@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_day_32_gregorian",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [980899200.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a09b56e7d371461c09cedb412810c4029aedda192abb430037e346cecb8ac817"
+}

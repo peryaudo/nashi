@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_day_past_month_end_two_digit_year",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [-620784000.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [-625968000.0]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [2503440000.0]
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": [2498256000.0]
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": [925516800.0]
+    },
+    {
+      "key": "5",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    },
+    {
+      "key": "6",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aac2ea715ecfab9a4dd6ad5a926f20c6660829eb708515b84427ebd5cce9bf83"
+}

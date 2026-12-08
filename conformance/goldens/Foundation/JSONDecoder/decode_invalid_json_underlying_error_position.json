@@ -1,0 +1,61 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_invalid_json_underlying_error_position",
+  "records": [
+    {
+      "key": "input0",
+      "kind": "value",
+      "value": [
+        "dataCorrupted",
+        "NSCocoaErrorDomain",
+        3840,
+        ["NSDebugDescription", "NSJSONSerializationErrorIndex"],
+        "Unexpected character '2' in array around line 1, column 4.",
+        "3"
+      ]
+    },
+    {
+      "key": "input1",
+      "kind": "value",
+      "value": [
+        "dataCorrupted",
+        "NSCocoaErrorDomain",
+        3840,
+        ["NSDebugDescription"],
+        "Unexpected end of file",
+        "none"
+      ]
+    },
+    {
+      "key": "input2",
+      "kind": "value",
+      "value": [
+        "dataCorrupted",
+        "NSCocoaErrorDomain",
+        3840,
+        ["NSDebugDescription", "NSJSONSerializationErrorIndex"],
+        "Unexpected character '}' around line 1, column 1.",
+        "0"
+      ]
+    },
+    {
+      "key": "input3",
+      "kind": "value",
+      "value": [
+        "dataCorrupted",
+        "NSCocoaErrorDomain",
+        3840,
+        ["NSDebugDescription", "NSJSONSerializationErrorIndex"],
+        "Unexpected character '1' in object around line 1, column 6.",
+        "5"
+      ]
+    },
+    {
+      "key": "input4",
+      "kind": "value",
+      "value": ["decoded"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e61fd7761ce37a2ebd7e2f61e4e451b7ba29e6d28ea15a835faaa45551e5bb63"
+}

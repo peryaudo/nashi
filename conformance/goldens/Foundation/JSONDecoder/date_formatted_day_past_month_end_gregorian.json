@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_day_past_month_end_gregorian",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [988588800.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [988675200.0]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [983318400.0]
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": [983404800.0]
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": [983491200.0]
+    },
+    {
+      "key": "5",
+      "kind": "value",
+      "value": [983577600.0]
+    },
+    {
+      "key": "6",
+      "kind": "value",
+      "value": [951782400.0]
+    },
+    {
+      "key": "7",
+      "kind": "value",
+      "value": [951868800.0]
+    },
+    {
+      "key": "8",
+      "kind": "value",
+      "value": [1009756800.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee97d9d8f58da441bb3738369cc7c0a2f435062c52ad1db01b8ce92eb5324af5"
+}
