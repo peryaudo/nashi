@@ -1,0 +1,46 @@
+{
+  "probe": "Foundation/URL/init_filePath_decomposition_14000_17FFF",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [81920, 98303]
+      ]
+    },
+    {
+      "key": "nfdChanged",
+      "kind": "value",
+      "value": [
+        [90401, 90408],
+        [93544, 93546]
+      ]
+    },
+    {
+      "key": "fsChanged",
+      "kind": "value",
+      "value": [
+        [90401, 90408],
+        [93544, 93546]
+      ]
+    },
+    {
+      "key": "fsDiffersFromNFD",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "fsDiffersFromBoth",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unparsed",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d7c66bfc9084dc6922f17c2dc787b5dc67128cb1d1fcdb4c93bf055ca5549d5"
+}
