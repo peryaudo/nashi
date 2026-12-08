@@ -631,22 +631,28 @@ encoding read it in its order, overlapping entries included.
   searches, `count(in:)`, `contains(integersIn:)` and `intersects(integersIn:)` read the same
   maximal ranges.
 
-Not probed in this rule, each taken as the reading that assumes the least, with the input that
-would settle it:
-- A range given to `insert(integersIn:)` whose length does not fit in `Int` (for example
-  `Int.min..<64`): the length is taken modulo 2^64. A probe of `Int.min..<64` and
-  `(Int.min + 1)..<0` would settle it.
-- The 64-bit word when the set holds a negative integer or one at 64 or above only in some of
-  its ranges: the word is used only when every range lies in 0..<64. `insert(-1)` then
-  `insert(integersIn: 0..<3)`, and `IndexSet(integersIn: 60..<70)` then
-  `insert(integersIn: -2..<0)` would settle it.
-- `formUnion(_:)`, `remove(integersIn:)`, `shift(startingAt:by:)` and the searches on a list
-  that overlaps or is out of order (such as -1..<0 then -1..<65): they read its members as plain
-  integers. `formUnion(IndexSet(integer: 3))` and `integerGreaterThan(0)` on that list would
-  settle it.
-- `==` and `hash(into:)` compare the lists as held; `IndexSet([5, 100]) + insert(-1)` against
-  `IndexSet([5, 100]).union(IndexSet(integer: -1))` would settle it.
-- The bridged `NSIndexSet` of such a set.
+Probed in this rule, with the answers to come from the oracle run that follows (the goldens
+decide; the code rests on none of them until then). Each choice the code makes that the earlier
+runs did not settle has a public probe, and the holdout probes of the same behaviors take other
+inputs:
+- A range given to `insert(integersIn:)` whose length does not fit in `Int`:
+  `insert_range_int_min_to_64` and `insert_range_int_min_plus_1_to_0` (holdout twin: `Int.min..<10`).
+- The 64-bit word with a set holding a negative integer or one at 64 or above only in some of its
+  ranges: `insert_range_0_3_into_set_holding_negative_one`,
+  `insert_range_minus_2_to_0_into_set_60_to_70`,
+  `insert_range_minus_2_to_64_into_set_holding_negative_five`.
+- A range ending past 64 given to a non-empty set inside 0..<64:
+  `insert_range_minus_2_end_70_into_set_holding_5`, `insert_range_minus_4_end_80_into_set_5_to_9`.
+- A second `insert(-1)` into a set already holding -1: `insert_negative_one_twice`.
+- A list that overlaps (-1..<0 then -1..<65): `form_union_after_overlapping_insert`,
+  `remove_range_after_overlapping_insert`, `shift_after_overlapping_insert`,
+  `integer_greater_than_after_overlapping_insert`.
+- `==` and `hash(into:)` of `IndexSet([5, 100])` after `insert(-1)` against its union with
+  `IndexSet(integer: -1)`: `equatable_insert_negative_one_against_union`.
+- A decoded range that starts below 0 and ends past 64: `codable_decode_negative_location_end_past_64`
+  and `..._after_member`.
+
+Not probed: the bridged `NSIndexSet` of such a set.
 
 The key order of the encoded form without `.sortedKeys` stays open: the oracle's three runs of
 `codable_json_key_order` did not agree (`quarantine.txt`), so the same probe on the same build
@@ -694,7 +700,7 @@ names the member, and the decode reaches it through that call; it throws no `Dec
 
 ## Probes
 
-369 probes: 299 public and 70 holdout (19.0%).
+435 probes: 348 public and 87 holdout (20.0%).
 
 - Every symbol has one compile probe, `compile_*` (PROMPT.md §7.5 item 2); `api-docs` names it
   under `compileProbe`. A compile probe binds the member to a closure or a local generic
@@ -732,8 +738,11 @@ names the member, and the decode reaches it through that call; it throws no `Dec
 - The holdout is every fourth behavior probe in the order of the members, so each group of
   members has probes in both sets. The probes added for the open points above follow the same split:
   each behavior a new holdout probe observes has a new public probe with other inputs.
-- The probes of "Negative locations and lengths" (under "Not probed") are added in the item of
-  2026-12-08 with their holdout twins; the counts above are those before it.
+- The probes of "Negative locations and lengths" (under "Not probed") were added in the item of
+  2026-12-08 with their holdout twins; the counts above include them and the probes of the
+  review answer (fifteen public, twelve holdout), whose holdout probes cover the list-placing
+  rule, the unsigned search of `contains(_:)`, the out-of-order `formUnion`, the encoding order,
+  `insert(-1)` and the into-a-set cases with other inputs than the public ones.
 - Sets are recorded as the array of their members and range views as arrays of
   `[lowerBound, upperBound]`. No probe depends on the locale, the time zone, the clock, or the
   file system. The JSON encoding probes set `.sortedKeys`.
