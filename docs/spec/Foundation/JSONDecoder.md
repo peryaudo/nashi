@@ -181,8 +181,9 @@ neither declares nor extends.
 
 ## What Nashi implements
 
-Since 2026-12-08 (ADR-0083) the area is listed in `conformance/TARGET_AREAS.txt`, and its 435
-public probes pass on the target.
+Since 2026-12-08 (ADR-0083) the area is listed in `conformance/TARGET_AREAS.txt` and judged
+on the target. It has 457 public probes, each with a golden of the oracle; `make conform
+FILTER=Foundation/JSONDecoder` reports which pass.
 
 - `JSONDecoder` keeps the four strategies as they were set and hands each setting, and every
   decode, to one decoder of swift-foundation that it holds. `userInfo`, `allowsJSON5` and
@@ -855,7 +856,7 @@ defaults of the machine (PROMPT.md §7.1), which rules out a probe of these:
 
 ## Probes
 
-540 probes: 435 public and 105 holdout (19.4%). Each of the 35 entries has one compile probe
+562 probes: 457 public and 105 holdout (18.7%). Each of the 35 entries has one compile probe
 (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). `init()`, the
 three `decode` methods, the seven properties, and the fourteen cases each have at least three
 behavior probes (normal, boundary, interaction); the class entry, the four enumeration entries,
