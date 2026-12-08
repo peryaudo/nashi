@@ -216,8 +216,13 @@ public probes pass on the target.
   remainder rule of that repository's `DateFormatter.date(from:)` [CFD]. ICU parses with the
   pattern, the locale with the calendar's identifier, the formatter's time zone, not lenient
   (`isLenient_default` there), into a cleared calendar whose year is 12000 and whose two-digit
-  years count from the start of the year 12000 of the formatter's calendar in its time zone, the
-  instant of that cleared calendar [CF], not a fixed instant. The text may leave only whitespace unread, as
+  years count from the fixed instant 316516204800 seconds after 1970, midnight UTC of
+  1 January 12000 of the Gregorian calendar [CF], whose year the formatter's calendar and zone
+  count for themselves: under UTC-5 `99-12-31 19:00` is that instant and stays in the year 11999,
+  under UTC+9 `00-01-01 00:00` falls before it and is put in the year 12100, and a Buddhist year
+  `00` is 12600 (`date_formatted_two_digit_year_turn_west`, `_turn_east`,
+  `date_formatted_two_digit_year_calendar_buddhist`); a year outside 12000 to 12099 is not read
+  against 1950 and is returned as ICU gives it. The text may leave only whitespace unread, as
   `CharacterSet.whitespaces` counts it (`date_formatted_partial_match`,
   `date_formatted_format_set_empty`). A parsed year of 12000 to 12099, which a two-digit year or
   no year at all leaves, is read against the default two-digit start, midnight UTC of
