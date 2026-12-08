@@ -106,8 +106,8 @@ extension URLComponents: ReferenceConvertible {
         return value(of: source, "URLComponents._unconditionallyBridgeFromObjectiveC")
     }
 
-    /// The value an object of `_NSSwiftURLComponents` holds. An object of a program's own
-    /// subclass is not implemented: no golden records its conversion (N10).
+    /// The value an object of `_NSSwiftURLComponents` holds. The conversion of an object of a
+    /// program's own subclass is not implemented; the spec memo leaves it open (N10).
     private static func value(of source: NSURLComponents, _ member: String) -> URLComponents {
         guard let source = source as? _NSSwiftURLComponents else {
             nashiUnimplemented(member)
