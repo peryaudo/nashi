@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/debug_description_two_ranges",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "4 indexes"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36382c4165fc0de7a0ec5203892b8b89afe2003b0b2d647f72b63851acdf75dd"
+}

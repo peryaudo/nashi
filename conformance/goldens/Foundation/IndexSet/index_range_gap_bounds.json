@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/IndexSet/index_range_gap_bounds",
+  "records": [
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lowerIsStart",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lowerIsEnd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lowerIsIndexOf4",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lowerIsIndexOf7",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lowerDescription",
+      "kind": "value",
+      "value": "index 7 in a range of 7..<10 [range #2/3]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "057699bda32f28002c37171ac7a2916badc9a75a44a5a33237ac19a468a97176"
+}

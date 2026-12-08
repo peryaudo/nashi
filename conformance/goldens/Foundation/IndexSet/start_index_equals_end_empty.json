@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/start_index_equals_end_empty",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b579004b6e7382c02b8f00e8a2f49034fa97978e14e40c1cd32bc24490eab92b"
+}

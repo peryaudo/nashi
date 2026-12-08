@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/index_range_on_empty_set",
+  "records": [
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lowerIsStart",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6455c247444b77cf2f611e8f605aa445dd21821d266075fc3a4ee2c21e384ae"
+}

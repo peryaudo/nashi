@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/update_with_absent_below",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [0, 4, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06706cc8df1793e0cab4f9a74a11b581b1b076d82fcdba0dbc4465ebbba70119"
+}

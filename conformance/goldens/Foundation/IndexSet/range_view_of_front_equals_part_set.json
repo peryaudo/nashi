@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/range_view_of_front_equals_part_set",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddec68b247d4b743392aff73f600403b43cd0e5f99bbd08bdd2aaf1f132138d0"
+}

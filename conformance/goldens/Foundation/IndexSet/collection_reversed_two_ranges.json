@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/collection_reversed_two_ranges",
+  "records": [
+    {
+      "key": "reversed",
+      "kind": "value",
+      "value": [6, 5, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a807c8f89fa361f45688eb940b42b88d90d052533a1265aabc4ac0eb596906ca"
+}

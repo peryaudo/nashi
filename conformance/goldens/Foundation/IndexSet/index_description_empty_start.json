@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/index_description_empty_start",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "index 0 in a range of 0..<0 [range #0/0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1633f89750346ee2d9c5158807629f839293dcab7a28691e8db869beb42122da"
+}

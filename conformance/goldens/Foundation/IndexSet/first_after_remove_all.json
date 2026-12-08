@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/first_after_remove_all",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "221f7b6be9bef4e641ae22906c58c2a8cab58d90859a54609c6ff083e58852d0"
+}

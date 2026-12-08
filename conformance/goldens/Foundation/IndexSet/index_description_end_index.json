@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/index_description_end_index",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "index 6 in a range of 5..<6 [range #2/2]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d13609b5cb00e771f7f6d23c9754fdbe9814a44d292a9c796c471ccd7f068e82"
+}

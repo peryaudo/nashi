@@ -1,0 +1,22 @@
+{
+  "probe": "Foundation/IndexSet/codable_decode_unsorted_three",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 3],
+        [8, 10],
+        [20, 21]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e596bbb878916b7362bf362c5714f8cad8a95147c93fbd6789c389d0f0d655d4"
+}

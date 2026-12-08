@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/index_description_single_range_last",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "index 22 in a range of 20..<23 [range #1/1]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f8974da0b1c1d2c643bb453c16fcec914ac77430d4c209f9804caf1149c7c66"
+}

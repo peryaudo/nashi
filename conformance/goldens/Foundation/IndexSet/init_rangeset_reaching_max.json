@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexSet/init_rangeset_reaching_max",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "lastIsMaxMinusOne",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88748ad83f290210ba2ab4c3a134c62014893169509d84ce3c41efed278f109b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/index_description_single_range",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "index 4 in a range of 3..<6 [range #1/1]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "451b20474e9967a324a6ecee29b01312ec2a364a76c1ebba7f0048aa879ec0f9"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexSet/insert_absent_member_after_insert",
+  "records": [
+    {
+      "key": "inserted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "memberAfterInsert",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [10, 20]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d9ebc7ba43207b4f4948ce4366e31243cdadaa7fc1c6b394090206499c4e928"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/iterator_before_remove",
+  "records": [
+    {
+      "key": "iterated",
+      "kind": "value",
+      "value": [1, 2, 3, 6]
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": [3, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1958978730612b93f4fb6e77e49db4b7fbbe803470aa8e49266b4c90a12c146"
+}

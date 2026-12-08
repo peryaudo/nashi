@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/IndexSet/codable_decode_overlapping",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [1, 8]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bb27df6947ebea039d87e433f79a765668b4cba1ad879c5b3a2ec3dbedf595a"
+}

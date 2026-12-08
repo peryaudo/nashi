@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/IndexSet/codable_decode_unsorted",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [1, 3],
+        [10, 12]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1217e676af5f04ce232c7d827c0932a55cff195009f6224bcdc1195c05d0553e"
+}

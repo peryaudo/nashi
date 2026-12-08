@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/debug_description_empty",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "0 indexes"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5ddd2927e2aef8cb9b1bd0a579a5f8f799f19a1fe86e3013add0c9f88405129"
+}

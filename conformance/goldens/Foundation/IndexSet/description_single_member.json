@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/description_single_member",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "1 indexes"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1eea7f20d896609cb0b6c26c25a462e665167686da695c7993767d220bfbfc87"
+}

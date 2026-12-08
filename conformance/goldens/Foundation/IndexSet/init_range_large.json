@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/IndexSet/init_range_large",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3000000000000
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 2999999999999
+    },
+    {
+      "key": "rangeCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe6d1c31787c71c57ac353f9ba5c80873e517f99e62f840b24a9e1d8b3157239"
+}

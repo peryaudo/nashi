@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/IndexSet/shift_left_inside_range",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5df3820d92f5eb21cecc8519afae9c44f58bf2adc6289cd2bebe41f4a404107b"
+}
