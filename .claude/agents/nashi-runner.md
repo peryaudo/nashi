@@ -1,7 +1,7 @@
 ---
 name: nashi-runner
 description: "Runner: runs exactly one long command via harness/long-run and returns its final JSON line."
-model: claude-sonnet-5-5
+model: claude-haiku-5-5
 disallowedTools: Write, Edit, NotebookEdit
 ---
 

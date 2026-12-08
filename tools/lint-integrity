@@ -28,13 +28,13 @@ REQUIRED_DENY = [
     "Bash(ssh:*)", "Bash(scp:*)", "Bash(rsync:*)", "Bash(sftp:*)",
     "Bash(swift symbolgraph-extract:*)", "Bash(swift-api-digester:*)", "Bash(gh:*)",
 ]
-FABLE, OPUS, SONNET = "claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5"
-AVAILABLE_MODELS = [FABLE, OPUS, SONNET]
+FABLE, OPUS, SONNET, HAIKU = "claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"
+AVAILABLE_MODELS = [FABLE, OPUS, SONNET, HAIKU]
 # Each role's model is written in one place, the model: field of its agent definition, and is this.
 REQUIRED_MODELS = {
-    "nashi-planner": FABLE, "nashi-spec-author": FABLE, "nashi-reviewer": FABLE,
-    "nashi-probe-author": OPUS, "nashi-implementer": OPUS, "nashi-supervisor": OPUS,
-    "nashi-runner": SONNET,
+    "nashi-planner": FABLE, "nashi-spec-author": OPUS, "nashi-reviewer": FABLE,
+    "nashi-probe-author": SONNET, "nashi-implementer": SONNET, "nashi-supervisor": OPUS,
+    "nashi-runner": HAIKU,
 }
 WORKFLOWS = ["area.js", "fix.js", "nightly.js"]
 BASH_TIMEOUT_MS = "240000"

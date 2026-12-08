@@ -62,10 +62,13 @@ TOKEN_KEYS = ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache
               "cache_creation_1h_tokens")
 # List prices in USD per million tokens (input, output, cache read), from the Claude API price table
 # (platform.claude.com pricing, as cached in Claude Code's claude-api skill, 2026-11-03). A cache write
-# costs 1.25 times the input price for the 5-minute TTL and 2 times for the 1-hour TTL. A model not
+# costs 1.25 times the input price for the 5-minute TTL and 2 times for the 1-hour TTL. Haiku 5.5 is
+# priced by prompt size (input, cache read and cache write together): up to 100K tokens the first
+# row, beyond it the second; its cache read is the general 0.1 times the input price. A model not
 # listed here is counted as unpriced.
 PRICES = {"claude-fable-5-2": (8.0, 40.0, 0.20), "claude-opus-5-5": (4.0, 20.0, 0.20),
-          "claude-sonnet-5-5": (2.0, 10.0, 0.10)}
+          "claude-sonnet-5-5": (2.0, 10.0, 0.10), "claude-haiku-5-5": (0.10, 0.50, 0.01)}
+LONG_PROMPT = {"claude-haiku-5-5": (100_000, (0.50, 2.50, 0.05))}
 COST_PARTS = ("input", "output", "cache_read", "cache_write")
 
 
@@ -74,11 +77,14 @@ def cost(model, usage):
     price = PRICES.get(model)
     if not price:
         return None
+    prompt = usage["input_tokens"] + usage["cache_read_input_tokens"] + usage["cache_creation_input_tokens"]
+    if model in LONG_PROMPT and prompt > LONG_PROMPT[model][0]:
+        price = LONG_PROMPT[model][1]
     hour = min(usage["cache_creation_1h_tokens"], usage["cache_creation_input_tokens"])
     write = (usage["cache_creation_input_tokens"] - hour) * 1.25 + hour * 2.0
     return {"input": usage["input_tokens"] * price[0] / 1e6, "output": usage["output_tokens"] * price[1] / 1e6,
             "cache_read": usage["cache_read_input_tokens"] * price[2] / 1e6, "cache_write": write * price[0] / 1e6}
-MODELS = ("fable", "opus", "sonnet")
+MODELS = ("fable", "opus", "sonnet", "haiku")
 CHILD_TOOLS = {"Agent", "Task", "Workflow"}
 LIMIT = re.compile(r"rate.?limit|usage limit|limit reached", re.I)
 # Category of a command: the first match wins; anything else is "other".
@@ -441,7 +447,7 @@ function roles(r){
   const segs=all.map(([k,v])=>{const n=k.replace("nashi-","");return [n,v,roleColor(n),`${n}: ${dur(v)} (${pct(v,sum)})`]});
   const key=segs.map(([n,,c])=>`<span><i style="background:${c}"></i>${esc(n)}</span>`).join("");
   return `<div class="label">time by role <span class="key">${key}</span></div>${stacked(segs,sum)}`}
-const MODEL_COLORS={fable:"#b279a2",opus:"#4c78a8",sonnet:"#f58518",other:"#8c8c8c"};
+const MODEL_COLORS={fable:"#b279a2",opus:"#4c78a8",sonnet:"#f58518",haiku:"#54a24b",other:"#8c8c8c"};
 const usd=v=>"$"+(v>=100?v.toFixed(0):v.toFixed(2));
 // One bar of cost: rows {name: {input, output, cache_read, cache_write, unpriced}}.
 function costBar(title,rows,color){

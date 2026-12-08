@@ -187,12 +187,12 @@ Each role's model is written in exactly one place, the `model:` field of its def
 | Role | Model | Job |
 |---|---|---|
 | `nashi-planner` | Fable 5.2 | All task decomposition: milestones, fuzz and app results, human requests → `BACKLOG.md` lines, and an ADR for milestone-shaping decisions. Checks a milestone's completion conditions and writes its completion record. Writes only `BACKLOG.md` and `DECISIONS.md` |
-| `nashi-spec-author` | Fable 5.2 | Reads official documentation; writes the spec memo, `api-docs` entries and API declarations. Never reads implementation code |
+| `nashi-spec-author` | Opus 5.5 | Reads official documentation; writes the spec memo, `api-docs` entries and API declarations. Never reads implementation code |
 | `nashi-reviewer` | Fable 5.2 | The one adversarial reviewer of an item. Reads only `git diff main...item/<slug> -- . ':!conformance/goldens'`, assumes it is wrong, lists defects and §2.3 violations. Never fixes |
-| `nashi-probe-author` | Opus 5.5 | Writes public and holdout probes and compile probes from the memo; repairs probes the oracle rejected; answers findings in probes. Never reads implementation code |
-| `nashi-implementer` | Opus 5.5 | Implements and applies review findings. Never reads the holdout. Never edits probes |
+| `nashi-probe-author` | Sonnet 5.5 | Writes public and holdout probes and compile probes from the memo; repairs probes the oracle rejected; answers findings in probes. Never reads implementation code |
+| `nashi-implementer` | Sonnet 5.5 | Implements and applies review findings. Never reads the holdout. Never edits probes |
 | `nashi-supervisor` | Opus 5.5 | Dispatcher (§4.6) |
-| `nashi-runner` | Sonnet 5.5 | Runs exactly one long command via `harness/long-run` and returns its final JSON line. Interprets nothing |
+| `nashi-runner` | Haiku 5.5 | Runs exactly one long command via `harness/long-run` and returns its final JSON line. Interprets nothing |
 
 Each role's standing instructions are in its agent definition, so the system prompt is the same for every task of that role; agents are not told to read sections of this file as a first step. Task-specific content goes at the end of the first user message, which ends with the fixed line `ITEM: <id>`. Nothing volatile (dates, progress, counters) goes into `CLAUDE.md`, an agent definition, or the start of a task message.
 
@@ -241,7 +241,7 @@ A prompt cache must never expire while an agent waits.
 - Only the runner runs long commands: item start with the first build, `land` (with `make check`), `oracle-request`, the nightly, fuzz runs and app builds.
 - Workers never wait across a long command: a worker commits and ends before any long step, and a fresh worker starts after it. Implementers iterate with narrow, fast commands (`make build` of their module, `make conform FILTER=<Module>/<Area>`). If a command of theirs hits the cap they do not retry it; they end with a note and the workflow hands that command to the runner.
 - For every subagent the hook denies Bash with `run_in_background` and any `timeout` above 240000 ms; the settings cap the Bash timeout at 240 s.
-- The Fable roles (planner, spec author, reviewer) run no builds, tests or oracle requests at all (hook-enforced).
+- The planner, the spec author and the reviewer run no builds, tests or oracle requests at all (hook-enforced).
 
 ### 4.8 Builds, caching and resources
 
