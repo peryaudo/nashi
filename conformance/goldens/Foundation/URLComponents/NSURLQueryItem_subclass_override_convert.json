@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLComponents/NSURLQueryItem_subclass_override_convert",
+  "records": [
+    {
+      "key": "built",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "converted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "over-n"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "over-v"
+    },
+    {
+      "key": "equalsOverride",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14d43098047e33a5fc61f3d204cec07a64a011298b1ffd6efd0fb46dc332aa2d"
+}

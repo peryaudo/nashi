@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLComponents/NSURLQueryItem_subclass_convert_nil_value",
+  "records": [
+    {
+      "key": "built",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "converted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "k"
+    },
+    {
+      "key": "valueIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b62d2d87607bea51bda9ddd2840ac71e1b8448de62eebaec4a4084750db9d7a6"
+}

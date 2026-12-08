@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/NSURLQueryItem_subclass_override_built",
+  "records": [
+    {
+      "key": "built",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "overrideName",
+      "kind": "value",
+      "value": "over-n"
+    },
+    {
+      "key": "overrideValue",
+      "kind": "value",
+      "value": "over-v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97a3f248b8037fdff1184cdc7267c2a0f2743ab554eac3544787061c5a497db5"
+}

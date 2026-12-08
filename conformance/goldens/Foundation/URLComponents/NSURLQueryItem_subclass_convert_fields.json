@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLComponents/NSURLQueryItem_subclass_convert_fields",
+  "records": [
+    {
+      "key": "built",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "converted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "n"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "v"
+    },
+    {
+      "key": "equalsPlain",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29ff25168d1bfc4c97a1751b5251c8676d4b067537ca493aea5244d6c450bb1f"
+}

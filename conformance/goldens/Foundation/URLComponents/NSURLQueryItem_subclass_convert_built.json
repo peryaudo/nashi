@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/NSURLQueryItem_subclass_convert_built",
+  "records": [
+    {
+      "key": "built",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isNSURLQueryItem",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a301659b5d63a2015adc2006b2830fec4d67d9ffbe87fbe1357f9822b48d3dd"
+}
