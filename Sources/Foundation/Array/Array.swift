@@ -204,14 +204,14 @@ extension NSArray {
                 equalAfter = result == .orderedSame
             }
         }
-        switch order(low) {
-        case .orderedSame:
+        let result = order(low)
+        if result == .orderedSame {
             return last && insertion ? low + 1 : low
-        case .orderedAscending:
-            return (first && equalAfter) || insertion ? low + 1 : NSNotFound
-        case .orderedDescending:
-            return insertion ? low : NSNotFound
         }
+        if result == .orderedAscending {
+            return (first && equalAfter) || insertion ? low + 1 : NSNotFound
+        }
+        return insertion ? low : NSNotFound
     }
 }
 
