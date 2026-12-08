@@ -726,8 +726,16 @@ For every item, record each named accessor of the one number; values per "Means 
   `uintValue` equals `uint64Value` in both, `int64Value` is the value itself in both, and
   `stringValue` is `-9007199254740994` and `-4.611686018427389e+18`. So answer (a) holds up
   to a magnitude of at least 2^53+2, and the arithmetic [CFN] publishes, answer (b), holds at
-  2^62+1024; where between the two the answer changes is N25 of "Not probed". Nashi gives (a)
-  below a magnitude of 2^54 and (b) from 2^54 on.
+  2^62+1024. The binade probes that followed (oracle run of 2026-12-08), one magnitude per
+  binade from 2^54 to 2^61, place the change at 2^55: -(2^54+4) gives (a), `uint64Value`
+  18428729675200069628 (`a14_unsigned_of_negative_minus_two_pow54_plus_4`), and each of
+  -(2^55+8), -(2^56+16), -(2^57+32), -(2^58+64), -(2^59+128), -(2^60+256), and -(2^61+512)
+  gives (b), 2^64 minus the power of two (18410715276690587648 for -(2^55+8),
+  `a14_unsigned_of_negative_minus_two_pow55_plus_8`, to 16140901064495857664 for
+  -(2^61+512), `a14_unsigned_of_negative_minus_two_pow61_plus_512`); `uintValue` equals
+  `uint64Value` in each. Nashi gives (a) below a magnitude of 2^55 and (b) from 2^55 on. Each
+  binade has one probe, so whether the answer changes inside a binade rather than at its
+  bottom is N25 of "Not probed".
 
 ### S: strings
 
@@ -1314,14 +1322,13 @@ R62).
   casts B10 holds, and the unconditional bridge of D32: written from [Ovl] for all thirteen
   types. Inputs: `NSNumber(value: Int(300)) as? Int8`, `NSNumber(value: Double(0.1)) as?
   Float`, `NSNumber(value: Int(-1)) as? UInt`.
-- N25. Where, between the magnitudes 2^53+2 and 2^62+1024, `uint64Value` and `uintValue` of
-  a negative `double` without a fraction stop giving the bits of the integer (answer (a) of
-  A14) and give what the arithmetic of [CFN] leaves (answer (b)). The two answers part only
-  for a magnitude that is no multiple of 2048, so no value between the two observed ones
-  settles more than its own binade. Nashi takes the least change from the observed side of
-  (a): (a) for a magnitude below 2^54, the binade above the last observed (a), and (b) from
-  there on. Inputs that would settle it, one per binade: -(2^54+4), -(2^55+8), -(2^56+16),
-  -(2^57+32), -(2^58+64), -(2^59+128), -(2^60+256), -(2^61+512), each recording
+- N25. Whether `uint64Value` and `uintValue` of a negative `double` without a fraction
+  change between answers (a) and (b) of A14 anywhere but at the magnitude 2^55: the oracle
+  answered one magnitude per binade (A14), (a) at 2^54+4 and (b) from 2^55+8 on, so the change
+  lies between 2^54+4 and 2^55+8. Nashi takes it at the bottom of the binade, 2^55, the one
+  boundary the observed values share. Inputs that would settle it: -(2^55-4), the greatest
+  magnitude below 2^55 that is no multiple of 2048 (in the binade of 2^54), and a magnitude
+  of the binade of 2^54 above its middle such as -(2^54+2^53+4), each recording
   `uint64Value`, `uintValue`, `int64Value`, and `stringValue`.
 
 ## Ended the process
@@ -1398,7 +1405,10 @@ public set the 13 `compile_init_<label>`, the 13 `t3_labelled_*`, and
   behavior: another magnitude up to 1024 (beside -5.0), another magnitude between 1024 and
   2^53 that is no multiple of 2048 (beside -1025.0), another `Float` below 1024 (beside
   `Float(-1000)`), another multiple of 2048 (beside -2048.0), and two other magnitudes
-  between 2^53 and 2^63 that are no multiple of 2048 (beside -(2^53+2) and -(2^62+1024)). No probe of A14 passes a
+  between 2^53 and 2^63 that are no multiple of 2048 (beside -(2^53+2) and -(2^62+1024)). For
+  N25 (cycle of 2026-12-08, not counted in the totals above) 8 public probes, one per binade
+  from 2^54 to 2^61, `a14_unsigned_of_negative_minus_two_pow<k>_plus_<2^(k-52)>`, record the
+  same four values, each with holdout twins of other magnitudes of the same binade. No probe of A14 passes a
   value with a fraction (A5) or one beyond `Int64` (A7).
 - Means of observation as applied: every number passed to `init(value:)` has its Swift type
   written out (`Double(3.99)` for the `3.99` of A5), except in K1, which asks about untyped
