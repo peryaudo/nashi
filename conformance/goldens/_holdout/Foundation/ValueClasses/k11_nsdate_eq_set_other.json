@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/k11_nsdate_eq_set_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4f96822364cd6dca1b0599cb424e8ab724a7ba5f4ab52a249f6ce0c22b82bbd"
+}

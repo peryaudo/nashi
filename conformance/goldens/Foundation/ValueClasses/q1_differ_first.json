@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/q1_differ_first",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40079ec37f6d7777219320afffc9f14582131e34bd79c7e882f4f0a64be8cdc8"
+}

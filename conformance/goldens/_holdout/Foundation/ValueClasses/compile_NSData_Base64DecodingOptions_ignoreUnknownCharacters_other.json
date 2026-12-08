@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_Base64DecodingOptions_ignoreUnknownCharacters_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9219bae65b51c3b27ba6f8a8073ce4d9e7998022682ded51257d448b854e7ace"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/m4_replace_empty_range",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "673eec6a06b87c86bd61a0c80c44766eba5c127217be49578013892e2824abbe"
+}

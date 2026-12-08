@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/f4_is_directory_atomically_true",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc2e7276ca5545e34e2d78980c377b8e332afbed283ad7c1e839424e14ebd699"
+}

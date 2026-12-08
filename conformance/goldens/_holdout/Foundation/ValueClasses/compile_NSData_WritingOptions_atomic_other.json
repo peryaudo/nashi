@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_WritingOptions_atomic_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4498cf4938f54f01274d56598de2b218b8213991200985ed18515574b54c384c"
+}

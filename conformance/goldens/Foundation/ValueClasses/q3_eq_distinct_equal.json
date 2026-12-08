@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/q3_eq_distinct_equal",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "eq",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b3adbbdcc15be81756c6338bb9305102f7226684586f52961912389e7deb5ec"
+}

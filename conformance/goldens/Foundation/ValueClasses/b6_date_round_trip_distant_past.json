@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/b6_date_round_trip_distant_past",
+  "records": [
+    {
+      "key": "nsdate_exact",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "date_exact",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsdate_value",
+      "kind": "value",
+      "value": -63114076800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50a22ed7ec67bfefe5a8526d400445daf478d5cc77f299352a617ce9677059b2"
+}

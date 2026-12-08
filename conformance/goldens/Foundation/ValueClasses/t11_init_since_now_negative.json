@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/t11_init_since_now_negative",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65a6b95bb92e98ba8f520c4b28de7d96c90577efb1a925166520309f62790f73"
+}

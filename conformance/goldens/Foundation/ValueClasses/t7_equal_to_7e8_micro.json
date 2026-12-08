@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/t7_equal_to_7e8_micro",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "605e32b4749891d56bdc7a1a0b41fdd8fe34e5df389b7b73d3f389e0a7b62baf"
+}

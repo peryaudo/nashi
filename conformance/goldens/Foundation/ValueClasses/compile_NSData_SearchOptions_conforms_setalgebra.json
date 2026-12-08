@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_SearchOptions_conforms_setalgebra",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd3ad717f6f001f299927ab4099e4525745da57b49698a9352751ac09dfa5d17"
+}

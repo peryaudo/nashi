@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_conforms_cvararg",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32e91808c1879094cb79784467a76bb03b47b3a0a16104d6a4cf9538e3695370"
+}

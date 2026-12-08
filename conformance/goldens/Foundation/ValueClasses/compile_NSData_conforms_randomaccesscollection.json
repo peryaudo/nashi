@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_conforms_randomaccesscollection",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65ffe862f801c1b10c3e4bdb48e0fd78a0dd7ca0b55aae42f2407c31d46b81c6"
+}

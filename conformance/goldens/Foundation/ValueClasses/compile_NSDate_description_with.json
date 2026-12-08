@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSDate_description_with",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecb81c6604aa52eb5909eb35f43b32043e8e7daa384764cdc5482a0b8d047311"
+}

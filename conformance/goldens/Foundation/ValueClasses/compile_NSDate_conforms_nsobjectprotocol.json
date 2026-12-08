@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSDate_conforms_nsobjectprotocol",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd6d5ce488d366dbc72524a00c1099faddb78bc0672c94f65a61d4dac59d2cb7"
+}

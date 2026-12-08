@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/t6_compare_7e8_micro",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7af4989651f19ecb112a8a92cf7d283d2b21a8878b827501a136adec00939233"
+}

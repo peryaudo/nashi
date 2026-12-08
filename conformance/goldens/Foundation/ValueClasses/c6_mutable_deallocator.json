@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/ValueClasses/c6_mutable_deallocator",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "bytes_after_append",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    },
+    {
+      "key": "calls_on_return",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "calls_while_alive",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "calls_after",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "same_address",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "block_length",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62c70ced6e3d1eeccc9199bcc9f0f7883cba7d87357ebab4f6330126fe8a47f4"
+}

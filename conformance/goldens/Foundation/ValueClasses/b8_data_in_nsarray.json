@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/b8_data_in_nsarray",
+  "records": [
+    {
+      "key": "is_nsdata",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5bc25d4c50d7896c9175c6bb6c0a5000fe437331cccbe7f93ce6f08893d1d304"
+}

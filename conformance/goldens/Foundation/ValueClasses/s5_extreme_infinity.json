@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/s5_extreme_infinity",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf608556c47ed82fd5a5ea5920911d920a9362b5b3e6c93fa06b7f1192c3f19c"
+}

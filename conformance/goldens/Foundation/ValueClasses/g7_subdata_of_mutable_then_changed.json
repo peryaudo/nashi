@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/g7_subdata_of_mutable_then_changed",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3335d2f005f0e06c0ba3db0cf46bbaf636ba2b8c7288eee83b338127429abfb3"
+}

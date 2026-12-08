@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/e6_ignore_extra_padding",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6015a18a2d5d171daa3ff175199711eb7bee6a5813a611772ed45de5c9ba8c83"
+}

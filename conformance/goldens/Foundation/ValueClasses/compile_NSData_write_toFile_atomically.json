@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_write_toFile_atomically",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5c9a5a91e56a471463d9ef75b4aca7f0c64cdc2acbe75db8c13bbe8418e97fe"
+}

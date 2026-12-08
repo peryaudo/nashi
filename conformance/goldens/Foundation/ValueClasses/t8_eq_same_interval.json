@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/t8_eq_same_interval",
+  "records": [
+    {
+      "key": "eq",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "495875455e18d901ab865f10c2153435ddc696e6a2f7d020c000146e9b3a1891"
+}

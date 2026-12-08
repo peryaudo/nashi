@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/g12_description_40_other",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "{length = 40, bytes = 0xfffefdfc fbfaf9f8 f7f6f5f4 f3f2f1f0 ... dfdedddc dbdad9d8 }"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7f1e3bc44fbb4c3ae398f97d6407ea149202fc4fd5f046f81350c3cf0c86f2e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_SearchOptions_anchored",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42b2f66690aba506831ea5231da48d13bf35dc2f243e39fb31389e30c57dd63c"
+}

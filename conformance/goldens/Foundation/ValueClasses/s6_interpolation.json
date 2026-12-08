@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/s6_interpolation",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2001-01-01 00:00:00 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29adabf222cfce541642242c6f224af11196285b6e496a3a5451e573ebcd7098"
+}

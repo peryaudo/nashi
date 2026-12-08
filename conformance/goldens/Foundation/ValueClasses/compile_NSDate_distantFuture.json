@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSDate_distantFuture",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3cd9631f5d80335b74b5e6e8a32269175859dd74ab85eb06c46f3d96e77cd9b"
+}

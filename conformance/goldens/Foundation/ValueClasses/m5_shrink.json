@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/m5_shrink",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 9, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c8e8add880f7410ac1593ceba8b185f84e9fe04ae1b723a9d336d8bb3122d57"
+}

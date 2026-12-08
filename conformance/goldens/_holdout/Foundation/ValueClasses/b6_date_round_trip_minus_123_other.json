@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/b6_date_round_trip_minus_123_other",
+  "records": [
+    {
+      "key": "nsdate_exact",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "date_exact",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsdate_value",
+      "kind": "value",
+      "value": -123.000001
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0277d284a90c5a4a737ea9f7f5e8209c870410c701fd11adba7172afc56b96ab"
+}

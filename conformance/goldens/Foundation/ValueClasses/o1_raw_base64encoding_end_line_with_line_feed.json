@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/o1_raw_base64encoding_end_line_with_line_feed",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 32
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5f4227eae99a0f43bbdf7fd240e8b20c3f745fb4b7ad59d087d151c64d6132d"
+}

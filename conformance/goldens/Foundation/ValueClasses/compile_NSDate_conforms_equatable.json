@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSDate_conforms_equatable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43649ddab59160098e9ee1abaa2f83aea3baca3decc10e39eceadebd5be7f138"
+}

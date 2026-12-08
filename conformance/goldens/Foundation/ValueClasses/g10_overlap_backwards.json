@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/g10_overlap_backwards",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "location",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed5ad86827ff8bd810daacc9e2de19a36dbd0f923dc07b8843e575de18de252f"
+}

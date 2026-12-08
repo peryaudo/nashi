@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/s7_locale_fr_fr_0",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "lundi 1 janvier 2001 à 09:00:00 heure normale du Japon"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d02c35606909fdeb01515c372b0948e9f74289685e507ef3cf6e618125ee14a"
+}

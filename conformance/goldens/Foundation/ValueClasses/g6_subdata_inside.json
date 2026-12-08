@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/g6_subdata_inside",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db0d17e5b495849a11b408416e4c926a9d1ae315cd5a3c58a04e3cbf1bc8ed52"
+}

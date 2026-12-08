@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/t6_compare_nan_right",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f7f9e8c52cb2d28be16b3c967a61b8885a34a501e556d23849f1f12bd9cb34e"
+}

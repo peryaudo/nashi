@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/m6_reset_past_end",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 0, 0, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40e43ac3ce3cd76739c83d7dd989aa46d96642e538ff51165e9a26a8824ce978"
+}

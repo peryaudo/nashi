@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/g8_anchored_miss",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "location",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7c8ee1f60786378fc9d04bdb698cfaaaacdb6a31b9ce06889353eea845cf35d"
+}

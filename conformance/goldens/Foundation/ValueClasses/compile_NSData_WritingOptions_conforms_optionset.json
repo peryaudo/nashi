@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_WritingOptions_conforms_optionset",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80b75a3246f1d4403f922d8a1a7b60d95d4bc2de3fb76ed945fa99662eef0e17"
+}

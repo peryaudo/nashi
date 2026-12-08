@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/o3_protections_intersect",
+  "records": [
+    {
+      "key": "intersect_pairs",
+      "kind": "value",
+      "value": [false, true, false, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "792d631911b79c57028988191524061573e35e68022728d61b01a49fb7688662"
+}

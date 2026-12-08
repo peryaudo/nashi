@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/t6_compare_infinity_both",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af69bc2ce50cdf7407ebc36388aaf04180229a85defe4b840855ca8d727a7747"
+}

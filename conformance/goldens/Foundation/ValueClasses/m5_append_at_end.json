@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/m5_append_at_end",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 8, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "779a370285cb509a2030eb3ae74fc10e5a18748bbba28854e8bcfbc2c41e09e9"
+}

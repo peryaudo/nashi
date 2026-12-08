@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/ValueClasses/g5_enumerate_bridged_100",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 100]
+      ]
+    },
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": 5050
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89855b7350e4f69641358c277b62eafde9f51300163c4c613364aab3ae5b4b7f"
+}

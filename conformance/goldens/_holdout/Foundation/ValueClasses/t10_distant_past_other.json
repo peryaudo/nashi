@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/t10_distant_past_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": -63114076800.0
+    },
+    {
+      "key": "below_zero",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "957ca62cbf4f84902958cc8762fca17a58d0be4e3011cd9aba77eddeb0530d17"
+}

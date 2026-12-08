@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/k7_range_of_in_default_options",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56f1e29f681838842f8f39043b51bdbce91bb2a02bb160cb4c5069ba10697153"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_ReadingOptions_conforms_sendablemetatype",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a90ba637684f543df5526e43bf683546ee29a689857076cfa67c0204c828a2bc"
+}

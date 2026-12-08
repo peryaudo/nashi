@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_SearchOptions_conforms_sendable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "864f8d7d820175eece4bfd08f76babbf588f89c3f95daea42ed0d4a77550316d"
+}

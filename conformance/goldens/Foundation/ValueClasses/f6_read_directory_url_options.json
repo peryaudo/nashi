@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/ValueClasses/f6_read_directory_url_options",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 256
+    },
+    {
+      "key": "underlying_domain",
+      "kind": "value",
+      "value": "NSPOSIXErrorDomain"
+    },
+    {
+      "key": "underlying_code",
+      "kind": "value",
+      "value": 21
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b377a83e0d4f0303963d6c9945d85d086b28ff902e09c899f8eef04be4b4a18b"
+}

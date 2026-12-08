@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/s8_format_data",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{length = 4, bytes = 0x01020304}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b437f51cce9a1f21e79c29525256190892642013289cc81213fc3519413282e"
+}

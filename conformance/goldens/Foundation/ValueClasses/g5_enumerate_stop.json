@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/ValueClasses/g5_enumerate_stop",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 3]
+      ]
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [0, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "000ad5935769813bf16b8fc2a3c6cd1c1969bcebf813e8b384df282b2bd9245d"
+}

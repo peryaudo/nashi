@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/ValueClasses/f2_write_empty_atomically_false",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "read_non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "read_length",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35fe57d179cfe3edbb569299c38e16654c22cfd454c952664cf6d013b80dae5f"
+}

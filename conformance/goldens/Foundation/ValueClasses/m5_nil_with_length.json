@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/m5_nil_with_length",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 0, 0, 0, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "059934d4a1ba144ec4d7753d056096ba5e0fafc7c8f28a6a6e8a45aa0265b0d0"
+}

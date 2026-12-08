@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/c9_length_0",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6deccf82b8c9dc279da103cf582b10d29d8a625146005c30003db4ec8b3595d2"
+}

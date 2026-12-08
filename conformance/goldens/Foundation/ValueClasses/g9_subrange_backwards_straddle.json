@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/g9_subrange_backwards_straddle",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "location",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee6390db62718088a599d8be40ff1b0aa8f1fbe6983753eabb09aee8a56606b8"
+}

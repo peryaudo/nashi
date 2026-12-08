@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/x4_two_initializers_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "compare",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "equal_hash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2fc1172d306c756491f813491908355886f49c99d73dde4f41f18639ebcc1ec"
+}

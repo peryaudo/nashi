@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/s10_playground_quick_look",
+  "records": [
+    {
+      "key": "is_text",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d4a68f64f421145111f53e59533d593a19766b5c25a8fdb386fb2c1bb2c5ade"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/m8_mutable_bytes_of_copy",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": [66, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55538888514978e0d485d9338eb9eabc3e7ca7bf9fef5d3a698a17e44f167f43"
+}

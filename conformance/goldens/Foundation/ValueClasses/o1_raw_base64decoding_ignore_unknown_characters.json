@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/o1_raw_base64decoding_ignore_unknown_characters",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ede31cc4c77b5b5a7824301cd600ab223f0610aca169c63eb174f8445a0cdee5"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSMutableData_increaseLength_by",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6891038b018e960dd6738bcd5a0d4db5e874f27237c350bb9221c196abd592f0"
+}

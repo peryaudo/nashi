@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/o1_raw_writing_atomic",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6476f972f190f868411f9a0ea047c9c6184b08ae31a0882a151c587d095d33b"
+}

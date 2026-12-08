@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSDate_customPlaygroundQuickLook",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2f5857e83f3bd488a7296bcc65848791348b3d06f284d4ef796e0b875e4a95a"
+}

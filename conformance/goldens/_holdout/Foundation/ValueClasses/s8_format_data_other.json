@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/s8_format_data_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7891f5e5881fb6c14e990560f38dd0e64ed7052073d0bfe0b47ef7e7350df0e"
+}

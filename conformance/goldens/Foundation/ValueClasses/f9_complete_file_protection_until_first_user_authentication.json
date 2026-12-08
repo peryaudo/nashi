@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/f9_complete_file_protection_until_first_user_authentication",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70e4edaa0c93c9783d249eaba376eeb16112e59e54ae6a6fc878b6961f8944d4"
+}

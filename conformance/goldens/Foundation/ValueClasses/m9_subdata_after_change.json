@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/m9_subdata_after_change",
+  "records": [
+    {
+      "key": "subdata",
+      "kind": "value",
+      "value": [9, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55a896c32083a32b08c23a06783ec070dfab9288abe0fcadb62a2735c9a73c05"
+}

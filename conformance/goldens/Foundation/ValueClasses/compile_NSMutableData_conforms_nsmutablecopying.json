@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSMutableData_conforms_nsmutablecopying",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d42fbc48b3b2d0aedcd958af6ad202a6a599021826b633868bcf7b4bb4760d7b"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/t4_adding_0_42",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 42.0
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receiver",
+      "kind": "value",
+      "value": 42.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04fe8d51a19d5ccbd3f872a7ae3e97a805391fd0331b80f433f07f92d908fe85"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/c3_nsmutabledata_empty",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a22ce1f0f6808f595996e832a2f27e05bd46231e8fdb9997f40448dd1f5970b"
+}

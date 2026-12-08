@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/t1_interval_minus_0_25_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": -0.25
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26efa0fb926d01a7bfff409cf3f8f045ea22d82c4efd330843b27c13151d4774"
+}

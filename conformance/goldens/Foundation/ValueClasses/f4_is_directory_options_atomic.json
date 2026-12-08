@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/ValueClasses/f4_is_directory_options_atomic",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 512
+    },
+    {
+      "key": "underlying_domain",
+      "kind": "value",
+      "value": "NSPOSIXErrorDomain"
+    },
+    {
+      "key": "underlying_code",
+      "kind": "value",
+      "value": 21
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb5c36ec62b889fdd6f9423a069b7bb61d1ebb5ed3e7e376ddcd0b0e348a3c4e"
+}

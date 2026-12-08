@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/ValueClasses/q5_mutable_copy_of_mutable",
+  "records": [
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39b5f01d28fe4b098ee381a1e32a8dc500947086efe92b6c77623d272e724a96"
+}

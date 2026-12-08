@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSMutableData_init_length",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "743e7a00370c927c9287723a58af355a38ca7a506ee9f31c81b9740d80f9fd6d"
+}

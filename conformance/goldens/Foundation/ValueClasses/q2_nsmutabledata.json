@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/q2_nsmutabledata",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47433e39f3800b2095a386755ce6114c88ff57e3ea511e9f05795c1b6640f561"
+}

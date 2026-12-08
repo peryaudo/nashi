@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_WritingOptions_withoutOverwriting",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57fdfba0a518f52c6c07b35c25d28b1fb7c99c88ced73cff01c125c3b0c1dbfb"
+}

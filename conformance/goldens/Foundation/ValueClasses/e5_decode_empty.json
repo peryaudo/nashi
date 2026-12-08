@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/e5_decode_empty",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97a687fd9d9aeab35b95c93e202718969f17e3f769b2f8121c177c106a676bea"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/x2_sort_dates_other",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": [-1000000000.0, 0.125, 0.25, 1000000000.0]
+    },
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ff8056d41d67cd7b5ae6d72892e32e6629e9fb5e710f67bef521e47517a9f1e"
+}

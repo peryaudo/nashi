@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/f4_missing_dir_atomically_false_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e45c96834f397fb7c4a313c9a5ba5148510641070d0e48d2590c267997ef534"
+}

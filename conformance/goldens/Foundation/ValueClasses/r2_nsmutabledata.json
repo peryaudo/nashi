@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/ValueClasses/r2_nsmutabledata",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_append",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67c25bee7e50ac2a4997bc17ab044e82d91f23b8034eb7878e6ee28dc12cf94f"
+}

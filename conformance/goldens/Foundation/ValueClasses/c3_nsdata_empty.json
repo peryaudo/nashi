@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/c3_nsdata_empty",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b99af95ea952f188e3ecb1040a29241b22b72422e71cc3ba4df14286360c156e"
+}

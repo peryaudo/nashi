@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_WritingOptions_fileProtectionMask_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98f8f7846d9fcdcfdc35121145b12730fcc68085926411b32d994af6d488b18e"
+}

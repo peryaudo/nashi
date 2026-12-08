@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSMutableData_resetBytes_in",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1db995d8f4bc2fb9de69161d5f45744b1f80ddc320edd2ee3cde2bd23f1ed773"
+}

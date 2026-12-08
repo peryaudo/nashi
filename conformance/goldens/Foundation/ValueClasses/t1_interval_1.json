@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/t1_interval_1",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b27c98bbab88fafa7fe95828d4238f5055c5c0cebac07675045ecb3b8196a58d"
+}

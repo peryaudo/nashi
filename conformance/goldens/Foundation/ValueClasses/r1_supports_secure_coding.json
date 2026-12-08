@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/r1_supports_secure_coding",
+  "records": [
+    {
+      "key": "nsdata",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsmutabledata",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsdate",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a4aca9794ab660aa17b128b29c768f2da495224a400da2c2c9f71522a3fefaf"
+}

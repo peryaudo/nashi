@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_WritingOptions_completeFileProtectionUntilFirstUserAuthentication",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d97ce52236943561912c1323dca5aef87dce95f41b82d5da04cc33888068580"
+}

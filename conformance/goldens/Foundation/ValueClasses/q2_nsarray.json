@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/q2_nsarray",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe663142f2e816af59ef76678e3206bf6591fc3b3e87a0eefc61bde531d69220"
+}

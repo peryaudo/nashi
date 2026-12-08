@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/f7_mapped_if_safe_5_other",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e444661e384b52b5ea2118d58e4a093ad9ecc56563046bbe12e5199e9494d0df"
+}

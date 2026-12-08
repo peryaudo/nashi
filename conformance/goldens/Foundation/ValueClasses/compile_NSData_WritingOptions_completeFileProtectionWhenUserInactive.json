@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_WritingOptions_completeFileProtectionWhenUserInactive",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25c1d32e40f3e8e57f0e98dbaf207bb75ff98ab1d19dbb58ecb439d9e83e4aa6"
+}

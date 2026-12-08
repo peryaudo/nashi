@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_WritingOptions_conforms_rawrepresentable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "746596f8af6874b6bae4f44875d773d2fbf93ea6ba16a000ca39c2b5dd5cfcbb"
+}

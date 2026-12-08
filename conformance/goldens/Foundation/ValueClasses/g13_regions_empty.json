@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/ValueClasses/g13_regions_empty",
+  "records": [
+    {
+      "key": "regions_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "regions",
+      "kind": "value",
+      "value": [
+        []
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f70c482dd3f8d1659e34e8a102e64c922e9d4b8527593c4ae364b51da745a48"
+}

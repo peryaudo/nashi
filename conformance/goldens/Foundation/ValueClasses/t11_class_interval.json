@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/t11_class_interval",
+  "records": [
+    {
+      "key": "within",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "470e6f21544e132f9743ba413fddb9dc95f0f9280646b7a93594a722428be3bd"
+}

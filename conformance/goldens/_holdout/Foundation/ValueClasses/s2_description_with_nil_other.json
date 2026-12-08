@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/s2_description_with_nil_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e047a37ec9e8c8774d04da628a55322bd13377f741d12e458cf01e85c10532b"
+}

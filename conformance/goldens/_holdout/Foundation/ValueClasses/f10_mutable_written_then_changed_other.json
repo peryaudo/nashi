@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/f10_mutable_written_then_changed_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [5, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e93fc8e7cdb4c7621646244a6d661d59651e376c2d1055c800a0eb139bb844a8"
+}

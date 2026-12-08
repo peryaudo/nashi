@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/g11_empty_range_end",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "location",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44b019266f486ac2076b45b64bcd89d48be12e6a281951c7d614a452f39fae2e"
+}

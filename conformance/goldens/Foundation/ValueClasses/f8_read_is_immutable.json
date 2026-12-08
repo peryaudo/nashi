@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/f8_read_is_immutable",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c6042743ca83137a663a8cdacedc827f912e1240363ffced567e5c5328722fe"
+}

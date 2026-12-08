@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/t7_equal_to_infinity_both",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8870498a3d07caa5b386806b1e8971ef313917a032fcc7a372dba0c090130d2f"
+}

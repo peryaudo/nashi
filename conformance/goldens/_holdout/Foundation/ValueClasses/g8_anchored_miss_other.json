@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/g8_anchored_miss_other",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "location",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07643a6f207d9deae6f152937abb75a711fc5f5b5418260cf68adc8d1f208391"
+}

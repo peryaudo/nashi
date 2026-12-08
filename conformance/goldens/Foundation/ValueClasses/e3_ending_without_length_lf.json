@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/e3_ending_without_length_lf",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiYw=="
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c260228d593defa963d8f5b7c1b74ab44882a8c297ba1736fa4e095723a937d8"
+}

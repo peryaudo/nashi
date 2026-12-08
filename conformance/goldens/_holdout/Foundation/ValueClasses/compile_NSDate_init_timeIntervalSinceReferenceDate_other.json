@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSDate_init_timeIntervalSinceReferenceDate_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a18edc530f59cef2cf5170ad09f8f29a2c11a2551e43d46bd186dd383f6a76cf"
+}

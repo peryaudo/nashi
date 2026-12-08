@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/o1_raw_writing_no_file_protection",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 268435456
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5881930f9b5c37769b725193458ac05af6cc28c77e89dcff1a6d37a65959591c"
+}

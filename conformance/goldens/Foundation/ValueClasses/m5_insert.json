@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/m5_insert",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 8, 9, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a35740a98efa3b1672b9f0011d7fbd942a52036ddecc3785ea7dd665e38a5a5"
+}

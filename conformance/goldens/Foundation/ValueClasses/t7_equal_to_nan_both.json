@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/t7_equal_to_nan_both",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a73ab8834e24ccf5c86da866f7754ca97d2ed6756370d29c086f0903f062b200"
+}

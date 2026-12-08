@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/h1_data_and_mutable",
+  "records": [
+    {
+      "key": "equal_hash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48812f952a7efabb7dce6f097bbd627d8c91ff7dae98bf1bb502649039df4841"
+}

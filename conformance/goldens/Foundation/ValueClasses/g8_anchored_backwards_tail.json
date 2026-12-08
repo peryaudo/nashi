@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/g8_anchored_backwards_tail",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "location",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a14e34d33441d197da2e2dcf11a754fb28b18fda569496e626cb999bfa5349a0"
+}

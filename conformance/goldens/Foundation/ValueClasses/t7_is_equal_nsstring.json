@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/t7_is_equal_nsstring",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c40ab12a9950e50ea26de6ee5d62f483023c704792b02846e5e9b7bf2298034"
+}

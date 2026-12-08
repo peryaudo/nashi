@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/ValueClasses/f4_is_directory_options_no_option",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 512
+    },
+    {
+      "key": "underlying_domain",
+      "kind": "value",
+      "value": "NSPOSIXErrorDomain"
+    },
+    {
+      "key": "underlying_code",
+      "kind": "value",
+      "value": 21
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c91faebdfbdfa0b51919b0d0b9637ee5466905f2e943bc6fe3ec4b22f8e703f"
+}

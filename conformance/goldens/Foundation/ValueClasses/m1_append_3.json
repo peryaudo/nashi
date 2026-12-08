@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/m1_append_3",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89680e92fb450983824d396a3f13faee17c1648ac4c7e72960418fbcdff9f391"
+}

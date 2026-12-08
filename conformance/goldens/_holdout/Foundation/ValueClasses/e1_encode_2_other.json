@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/e1_encode_2_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "//4="
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a44a34145e49406dca93b1f125a4d4c77a9edb8b34813418a725e6166ce1eeb2"
+}

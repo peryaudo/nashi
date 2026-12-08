@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/q6_copy_of_bridged",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4402ac2fadab7fc00bff94678d269f29e325cac5272ee0584d5409874ee339b"
+}

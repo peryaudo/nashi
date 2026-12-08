@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/k9_contents_of_file_failable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dca1adb20064eceef8befc094d98e450a77d00b2a2f8358a2f9808471caa372d"
+}

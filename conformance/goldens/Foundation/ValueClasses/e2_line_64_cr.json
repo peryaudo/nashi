@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/e2_line_64_cr",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4v<CR>MDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5f<CR>YGFiYw=="
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bf9f9b2f99fe087117301fcd22f6b8ccab89210f4d8a3be01582d8d68b8f860"
+}

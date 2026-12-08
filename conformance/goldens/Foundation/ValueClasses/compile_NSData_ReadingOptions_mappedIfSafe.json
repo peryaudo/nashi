@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_ReadingOptions_mappedIfSafe",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "902a856c05ca2c16dba0f7aa85bccf9fb134aa08633d289cbd7f2efa978fc950"
+}

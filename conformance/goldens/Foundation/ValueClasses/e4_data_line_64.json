@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/e4_data_line_64",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 140
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30d24f6fb98031a93535d1c489553309aedd93f0ae26470f10db1cb1e7d28653"
+}

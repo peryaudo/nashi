@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/t1_interval_123456789_987654_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 123456789.987654
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b8d21692d27a4725cc502f97d5671e52062260f70386c95851ad8df27e387ab"
+}

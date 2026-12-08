@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/s6_string_describing",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2001-01-01 00:00:00 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e3fca7d1ea8f70a754c94d700a51ccb5bb7f8641291385c4372df6a7578f1d7"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/t4_since_10_5",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 15.0
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fd93adb3316b6e9f8d40f273eb12fa7d2db58d204cf8763d187a679e7da01ec"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/t7_is_equal_date_as_any_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0954ac96d9bb3fa36f97fd70a6569e44e6b15d48ef6d6672176543ee2891c991"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/f6_read_missing_file",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d36a562c345193e21a458defc9e8727a3b020d6c4e0b0db1cd9ee9adf221915"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/b8_date_in_nsarray",
+  "records": [
+    {
+      "key": "is_nsdate",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 6.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "533fa5dc93eb05ac4d6c2233bf7b1833e9383535bd2886aa72863bcb5a36d987"
+}

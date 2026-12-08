@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/m2_length_shrink_grow_other",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [7, 0, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e45122b16c453f212890298d4d7436cb139f21eaacbecfa7b27fd36880eac370"
+}

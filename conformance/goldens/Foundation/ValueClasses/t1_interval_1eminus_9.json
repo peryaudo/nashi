@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/t1_interval_1eminus_9",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bb8c94a9e62d7278921f818e2d6c78e64989a0c85af720c3c04ba1729cb5f5d"
+}

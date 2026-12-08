@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/t3_constant",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 978307200.0
+    },
+    {
+      "key": "is_978307200",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d79c41aa33af0315308ce6b647a9f9446494a714cf98cb9c23f19f1694ba5d1"
+}

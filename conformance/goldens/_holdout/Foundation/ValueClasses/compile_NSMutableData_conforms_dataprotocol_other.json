@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSMutableData_conforms_dataprotocol_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f85267a93f1904c523013500ba262c10a77d7a1b9a5558db1e8ce3623beb40fe"
+}

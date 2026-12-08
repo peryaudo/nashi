@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_Base64EncodingOptions_conforms_optionset",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e75018794f6f9de960c0231c2a6e075ef564656f6e508b83ee5529310b0cbf6d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/e6_ignore_unknown_only",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0de74d3f3cf11c52f0e3782348c2dd0a9c42b37cf5151221a4bc6827178b21c9"
+}

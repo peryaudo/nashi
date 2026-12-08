@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/ValueClasses/f7_uncached_5",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 31
+    },
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": 85
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "977bf845c0d4fcee98bb246a3a4bf6a56e0b70c1ce6f53fa7072eb6be6945197"
+}

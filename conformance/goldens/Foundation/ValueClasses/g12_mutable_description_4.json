@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/g12_mutable_description_4",
+  "records": [
+    {
+      "key": "equal_to_plain",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "{length = 4, bytes = 0x00010203}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0f3743b0ceb2f38772d19c80eeb7ad0ed5c1c4fed075f440be36dfae7732d29"
+}

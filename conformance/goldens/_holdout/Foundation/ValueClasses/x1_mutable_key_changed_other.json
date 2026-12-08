@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/x1_mutable_key_changed_other",
+  "records": [
+    {
+      "key": "by_old",
+      "kind": "value",
+      "value": "z"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e18554203604718042a4e8a53579b21e86ed473f8af11e14032469abc5fd0c0b"
+}

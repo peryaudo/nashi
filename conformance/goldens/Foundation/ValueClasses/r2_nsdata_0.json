@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/r2_nsdata_0",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "743fe6f595602a62325271dfca68ad203f3b0ed4fe15ba84cf09bc070ff0cd46"
+}

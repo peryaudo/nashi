@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/f5_without_overwriting_missing",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a916fc1e8b7bab6f6107cbc53f1f19dd8aacb9f31f7a79866cd4311e4ed86a0"
+}

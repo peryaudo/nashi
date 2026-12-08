@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/m8_mutable_bytes_write",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 66, 4, 5]
+    },
+    {
+      "key": "subdata",
+      "kind": "value",
+      "value": [2, 66, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba62aa7dea71f8819fd6f869db2b7b43f0351145bb0fbdafc0736a91409c3dd3"
+}

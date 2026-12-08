@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/b3_mutable_to_data_then_changed_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 100
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44e8ddc6e5a9414c3e04aadf6570ef4feee3c98f50f020438ad0f52cf9a90644"
+}

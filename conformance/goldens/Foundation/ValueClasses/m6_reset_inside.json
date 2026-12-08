@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/m6_reset_inside",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 0, 0, 0, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f55b293ddeb9ae2b82d646b5b8c369843ce3149ae276c7a97830ac0cfcb712d"
+}

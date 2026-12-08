@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/r2_nsdata_3_other",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [255, 0, 128]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d852827016f78aa59c5eea531864bb0c3448fd65ce14abdd53a4a7c62a051edb"
+}

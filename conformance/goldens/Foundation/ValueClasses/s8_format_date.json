@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/s8_format_date",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2001-01-01 00:00:00 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3aabf8403900909b5339c669b04a3780c3adc95dc28a57a883b9d398a716ca2f"
+}

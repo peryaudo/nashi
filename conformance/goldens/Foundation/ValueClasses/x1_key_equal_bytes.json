@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/x1_key_equal_bytes",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43438b5528f2d118b801340f208e5cfc2b5037bd93a9a352e434c3364cf59d94"
+}

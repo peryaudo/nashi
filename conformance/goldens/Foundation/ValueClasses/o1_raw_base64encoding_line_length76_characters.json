@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/o1_raw_base64encoding_line_length76_characters",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aad51ce30833c10b44b6254ed55b1fab815a1b4c3a3871ee67dfbc36c8603424"
+}

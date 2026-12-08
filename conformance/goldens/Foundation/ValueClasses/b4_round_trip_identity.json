@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/b4_round_trip_identity",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc9540a8d8b25b7611bdf6a0804ed03dac925eaabdb73adfc29408023ad78afa"
+}

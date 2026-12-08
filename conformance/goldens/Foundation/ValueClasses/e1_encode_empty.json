@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/e1_encode_empty",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c31bd4a6f703ea630880b1478a4a8e89445466c075a2813384a0f09820a50028"
+}

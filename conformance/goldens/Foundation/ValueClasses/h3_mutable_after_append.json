@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/h3_mutable_after_append",
+  "records": [
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a836deb30b2722af0cd9626c33e3d15b86175ce1a5d3bd8bca7b210ba41f79d2"
+}

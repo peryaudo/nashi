@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/e6_ignore_space_other",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [65, 66, 67]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bccdd61458b4b8f5f76b223558c724ca0d952da528ddf02b2693c12e49bbd82c"
+}

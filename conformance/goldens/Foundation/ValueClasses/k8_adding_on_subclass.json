@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/k8_adding_on_subclass",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e605cff7a869606a40131d1a439c9f7945d4babc73d4f38437c5c2af0150b855"
+}

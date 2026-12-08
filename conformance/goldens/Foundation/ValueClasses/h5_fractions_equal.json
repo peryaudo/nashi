@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/h5_fractions_equal",
+  "records": [
+    {
+      "key": "equal_hash",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12c0f80a59acb9ee52697e7cf6668af4e01b884025ff130a95cbf2c1deb27738"
+}

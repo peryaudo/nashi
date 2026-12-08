@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/o4_unknown_bit",
+  "records": [
+    {
+      "key": "search",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoding",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebd6877acad1dbf4076f482bc38c44fcd4afb8eeafcae779ad34644122aaa327"
+}

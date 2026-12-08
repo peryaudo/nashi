@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/r2_nsdate_0_5",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c36c06eb17be074f131f7dab5c1e5fab4b2d7d21cca4632ec4b3a5f6ae46c9fb"
+}

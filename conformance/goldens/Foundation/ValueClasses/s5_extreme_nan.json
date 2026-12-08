@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/s5_extreme_nan",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6741d023e93ae8db56559170ae0451166a76fa217fe5a2ebb1e15bcd3c56530f"
+}

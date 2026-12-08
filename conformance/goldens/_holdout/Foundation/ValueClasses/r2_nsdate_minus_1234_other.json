@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/r2_nsdate_minus_1234_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": -1234.000001
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcb288827721f4afc1e6cf7221a30b072e19553ac9ba08fbabf5ce0f082900c4"
+}

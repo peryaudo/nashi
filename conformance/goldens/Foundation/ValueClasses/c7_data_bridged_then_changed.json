@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/c7_data_bridged_then_changed",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "source",
+      "kind": "value",
+      "value": [119, 2, 3, 4, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c94561881376252b0109d14c3b31252005fccd4634189ebdf8b7c5501c16c1a"
+}

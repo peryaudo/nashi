@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_Base64EncodingOptions_lineLength64Characters",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b9daed3a8037bb053d8446e87934d49e2d0111ff09300001ad731f3a51699b0"
+}

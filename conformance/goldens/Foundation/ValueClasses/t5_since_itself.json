@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/t5_since_itself",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7886515b55f338f2f5cc5222ff6b835cc9cf50e730a044c6343afa824bce6f28"
+}

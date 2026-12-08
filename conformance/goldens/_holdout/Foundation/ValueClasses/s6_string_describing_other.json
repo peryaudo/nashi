@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/s6_string_describing_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e2975a0d32b8d756bbec878c32d90b2c73c9ca099385ea7911bc7c9fdabf8a6"
+}

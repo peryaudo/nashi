@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/g12_bridged_description_4",
+  "records": [
+    {
+      "key": "equal_to_plain",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "{length = 4, bytes = 0x00010203}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef774a3d89646263c7a2b246a24a311cc6d957186c39273526e97e9de6104211"
+}

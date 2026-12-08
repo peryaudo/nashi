@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/e6_ignore_empty",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "046544c0be1b26a7538dbf1b84b02e921e44f0f3dadda693519f3da0740cd7f7"
+}

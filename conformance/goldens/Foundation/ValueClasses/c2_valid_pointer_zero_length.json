@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/c2_valid_pointer_zero_length",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cfeca4fc43f634a7671aec0d9f7d91a16087b8ed65d3d8d14a7849b46ed5df8"
+}

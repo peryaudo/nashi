@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/t7_nan_against_itself",
+  "records": [
+    {
+      "key": "is_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_equal_to",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4969159070975a02329bfe4f37ecdac6515fb5c9a39d46794e5ddfa672f1b1fd"
+}

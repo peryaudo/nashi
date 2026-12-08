@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_init_contentsOf",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02287dbdb262bcfc6b2d15807c9d8daa17367c5c2115d02c5ba3a6c98fb387b9"
+}

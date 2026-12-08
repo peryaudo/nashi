@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/e5_decode_no_padding_3_other",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52def251115a796376753df3819cf82c745c9865967c4f88515241c7c386405b"
+}

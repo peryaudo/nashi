@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/b3_data_to_nsdata_then_changed_40_other",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 40
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9f6b0f5bd7793768ace5d62966242800a68d26633d3af950e22986a4f3d4aa5"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/h5_hash_1_75",
+  "records": [
+    {
+      "key": "is_truncation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_floor",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_bit_pattern",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f61c032acff4f09fa056a55705c8390b7f40eb46b9730ebeb26aa9a6452fcec8"
+}

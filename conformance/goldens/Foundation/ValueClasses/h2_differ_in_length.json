@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/h2_differ_in_length",
+  "records": [
+    {
+      "key": "equal_hash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cc44069c8d0f473ac77af887c5d70451b00187d1ea0b3d9ca791355f2d176e4"
+}

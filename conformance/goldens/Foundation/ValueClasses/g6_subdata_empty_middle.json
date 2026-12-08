@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/g6_subdata_empty_middle",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52af612dab8a42edb80051beedaa2965ca829e187681860d59db349edbd4c538"
+}

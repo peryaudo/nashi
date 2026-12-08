@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/g2_get_length_8_other",
+  "records": [
+    {
+      "key": "head",
+      "kind": "value",
+      "value": [9, 8, 7]
+    },
+    {
+      "key": "rest_untouched",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e90a1b2eb9f28594662841c71f83d701628f171fd7da84713de8abf1eea10a23"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/b7_anyhashable_date",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "base_is_date",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "set_count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9d431c928ce26c33e1f10e0ebfb613fedd0dbb7b7a1d208c6b54cd2f4a71e59"
+}

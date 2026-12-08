@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/ValueClasses/q5_mutable_copy_of_nsdata",
+  "records": [
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38a956f4394cd3cd88ccd7d11555902c9b271730d43d29b30913807b24399aa2"
+}

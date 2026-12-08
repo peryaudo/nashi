@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/o1_raw_reading_uncached_read",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f6748cabab9a3310dce2258d165acfa3fc1a6b16ac966e85eb6eb2a2be82621"
+}

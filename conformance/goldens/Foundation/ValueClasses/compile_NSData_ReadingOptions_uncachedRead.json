@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_ReadingOptions_uncachedRead",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31a673021ea2fd27712e05ac13ada802ae2d9e14bf98c107c6e1fb519d230b13"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/m5_grow_other",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [5, 5, 5, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed14c3434862fa6aaa1dcaae5dbdc00f5b5e6471c78eafc1f30249ca737313d1"
+}

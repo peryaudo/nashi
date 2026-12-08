@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/e1_encode_48",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b96c22489e89b80ec8d5a0c0ba2b37d51388293b66801793fb1315b206086d4b"
+}

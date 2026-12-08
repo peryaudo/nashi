@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_init_bytesNoCopy_length_freeWhenDone",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97269381e2e42752ce173a02e80829640f0a8e0ef0a95fc958df361417faf932"
+}

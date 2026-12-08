@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/o4_unknown_bit_other",
+  "records": [
+    {
+      "key": "reading",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "writing",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71a7023d3427926c928e487401be9f3d1fe589e0a2d62f7db45bf624b810f33c"
+}

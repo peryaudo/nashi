@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/g9_subrange_other",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "location",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ea23dc48e56a53b3c79046fde1516073a0967622cb25616559525641a87c50a"
+}

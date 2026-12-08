@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/c2_nil_pointer_zero_length",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d04454fb6ae74ee56a7641e2bf2a2bc28f8764487ad30adaa38a31475f08d1a"
+}

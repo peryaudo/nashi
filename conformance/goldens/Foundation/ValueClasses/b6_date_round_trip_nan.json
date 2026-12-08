@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/ValueClasses/b6_date_round_trip_nan",
+  "records": [
+    {
+      "key": "nsdate_is_nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsdate_is_infinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "date_is_nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "date_is_infinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ecda42970748cbeba58c660510f234eee887f46c2273afdbd6971a5d8b09c0f"
+}

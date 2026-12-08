@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/m10_long_run_other",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 1400
+    },
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": 83558
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b19cb0fabe0995eda0fcf87b6c2ab6bcd2fd1a03b8aacd8c455bf005f9cc354"
+}

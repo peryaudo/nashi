@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/b2_nsdata_to_data_5",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e978e7043c016944cde8bb83e759b835726dee5610f5d963c39b51249469452e"
+}

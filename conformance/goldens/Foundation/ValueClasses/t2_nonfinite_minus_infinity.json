@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/t2_nonfinite_minus_infinity",
+  "records": [
+    {
+      "key": "is_nan",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_infinite",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_negative",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9abfacc891184b6a1f74ea76bed0b5b04d185ab894fe00746abf32fa28b203dc"
+}

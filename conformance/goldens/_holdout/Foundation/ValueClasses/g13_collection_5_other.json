@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/ValueClasses/g13_collection_5_other",
+  "records": [
+    {
+      "key": "start_index",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "end_index",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": [9, 0, 200]
+    },
+    {
+      "key": "for_bytes",
+      "kind": "value",
+      "value": [9, 0, 200]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 200
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fd19cfc13a64636baece1ed425722d90f6d4bff433fbabdf7e016ab57aa304e"
+}

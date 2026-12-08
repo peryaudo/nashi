@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/b9_append_bridged",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37e3aaee7436399f96d5ae1fe68f3c71577c67014a87746b4c3b2dd3836212a2"
+}

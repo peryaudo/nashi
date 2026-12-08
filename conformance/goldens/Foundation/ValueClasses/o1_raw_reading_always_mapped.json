@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/o1_raw_reading_always_mapped",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db72b5ac1bb41c51ca457fb2f2039dd7e8d5c5df54d82a8c1b69c1fe3de3d316"
+}

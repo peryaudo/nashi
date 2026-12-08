@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/ValueClasses/g5_enumerate_6",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 6]
+      ]
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "561d3e7065465753774390edcc00ec2e253469d5f93abdd66fd1a4852a7b9760"
+}

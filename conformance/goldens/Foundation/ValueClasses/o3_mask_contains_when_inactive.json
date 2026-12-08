@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/o3_mask_contains_when_inactive",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1561c2dbd99ff338138f450f698a2eff4011b7b37c32c1ba6261ebbf5149a9d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/h4_set_of_nsdata",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a909543f2380d6df28be23237cc8a3a5c9ad1751da8ddf0406e09e32aa552f57"
+}

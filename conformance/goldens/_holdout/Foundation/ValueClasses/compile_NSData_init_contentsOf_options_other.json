@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_init_contentsOf_options_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efbaf8b428d0d3a4d8f1ec3ca27af67e1a6bd7922f159fc278e44ecef5b6c518"
+}

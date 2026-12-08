@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/s4_far_minus_1e11_other",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "-4337-05-08 04:26:40 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "532ddfb367257ab9dae14e72c4b63a9544c5f9b85afa2623dc691bd648289d2c"
+}

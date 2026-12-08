@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/o3_mask_contains_other",
+  "records": [
+    {
+      "key": "complete",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unless_open",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "105580d412be1611c298b2710a0b0db66a0cb03f1c8cd028dbc6cc6105d7e957"
+}

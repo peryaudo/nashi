@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/h1_two_empty",
+  "records": [
+    {
+      "key": "equal_hash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abecf4e785a26e702501b8d33d5df53432b4074546aa3c5d36cb6f3deaefb027"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/e1_encode_1",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "AA=="
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f5c0dab411333e4c761e19a34ea800dfa7fa66075bc7ff77a2a534dabd894d4"
+}

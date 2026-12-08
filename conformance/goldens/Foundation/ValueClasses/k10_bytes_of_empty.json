@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/k10_bytes_of_empty",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d70991ac852c69f36ba3bfc1789f1ed9bea6a7628c70b28148841139bef31aa"
+}

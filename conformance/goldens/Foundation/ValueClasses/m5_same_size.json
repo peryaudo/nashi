@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/m5_same_size",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 8, 9, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b22525422f50dcc93ff630764508d5630626d7f7825b5378541623ad392c117d"
+}

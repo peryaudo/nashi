@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/s1_description_0",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "2001-01-01 00:00:00 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92960e749ea6a96a2165970bd7fe4e3c107f0e75994d1549462d1f5bc6e92459"
+}

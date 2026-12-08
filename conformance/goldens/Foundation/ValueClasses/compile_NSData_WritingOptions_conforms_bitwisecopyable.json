@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_WritingOptions_conforms_bitwisecopyable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fbc6c72ef3d6d4c7ef800f3a1a830918e0351b072bb7c6c9d2fccd26e252ad1"
+}

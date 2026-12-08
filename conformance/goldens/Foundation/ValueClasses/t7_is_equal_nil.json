@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/t7_is_equal_nil",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e38e0a41cce450f656503a9283e3d46e28add872bb8b109f4e68d2505d907db"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/s7_locale_en_us_700000000",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Thursday, March 9, 2023 at 5:26:40 AM Japan Standard Time"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "296dfb5a5c4d85e1b93a23eda5e6265bf4ea93665b797691ff20c5fa837afb5e"
+}

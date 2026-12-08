@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/m2_length_0",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06e6cc60aaab548f8837c956f3387fc89d9ebe407d202d832c6273185b8b00eb"
+}

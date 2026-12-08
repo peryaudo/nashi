@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/s2_description_with_nil",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2001-01-01 00:00:00 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1231a8405500444e865bd7a149c0cbe516534305abc20a74428c0b521962f61"
+}

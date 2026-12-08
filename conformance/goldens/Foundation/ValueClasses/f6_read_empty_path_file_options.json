@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/ValueClasses/f6_read_empty_path_file_options",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 258
+    },
+    {
+      "key": "underlying_domain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "underlying_code",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e215f6771b94641928f8c92d23e9efa7d4127c03651e59951133c802efe1110"
+}

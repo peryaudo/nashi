@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/g12_bridged_description_100",
+  "records": [
+    {
+      "key": "equal_to_plain",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "{length = 100, bytes = 0x00010203 04050607 08090a0b 0c0d0e0f ... 5c5d5e5f 60616263 }"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9710ee2e572f893edc88e0cbf92b5fdbf352eb789ab25d7f27fbe15999ff25d5"
+}

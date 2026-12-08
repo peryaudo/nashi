@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/f11_mapped_file_init",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f8c42dc0ebb255568f4c66d113a47f78a9166eab4a5d0c4dec459168ab8ea64"
+}

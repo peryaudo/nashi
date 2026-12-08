@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/o2_data_reading_mapped_equals_mapped_if_safe",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8e29cbb272856281182d98c7b31b641a893db4a17ba36739d2fdf821886817b"
+}

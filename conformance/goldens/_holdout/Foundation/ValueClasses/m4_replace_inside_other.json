@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/m4_replace_inside_other",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [0, 3, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37f824295cdcdae93148833484bacc6184a61efeffe88ee848e4a2fc0c3844c2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/q2_nsnull",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78df002fb809696a8ad622a370f308ac9b64612490c2176be0c501341400dc13"
+}

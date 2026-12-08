@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/t9_earlier_nan_argument",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "is_nan",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "432c8166aa0b10b9909947b5b0cc27b1685a7794de0a017f0fe32cae9cfe1796"
+}

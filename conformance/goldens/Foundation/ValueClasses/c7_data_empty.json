@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/c7_data_empty",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "329daefba95616d82c0836c39aa3c28ea99b216d301996cfa4318c1ca216f4bb"
+}

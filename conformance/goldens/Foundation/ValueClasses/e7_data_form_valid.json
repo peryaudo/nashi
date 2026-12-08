@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/e7_data_form_valid",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5be7242aca3db85220ef9cbc42b9825562c1e92f98519d1a6f9452eb212448ba"
+}

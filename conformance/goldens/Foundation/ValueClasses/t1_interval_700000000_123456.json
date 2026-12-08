@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/t1_interval_700000000_123456",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 700000000.123456
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7eef19e7c6875985ce7b196ba824ee3b9977a08b87dad9f2becf4ba0b06d6e09"
+}

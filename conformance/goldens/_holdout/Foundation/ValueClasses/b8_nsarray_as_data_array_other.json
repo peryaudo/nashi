@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/ValueClasses/b8_nsarray_as_data_array_other",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [
+        [1],
+        []
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "787e79ad2f262e57b8d651ebe7454c6a213c6cac1eff78206ead63fd3e0ab719"
+}

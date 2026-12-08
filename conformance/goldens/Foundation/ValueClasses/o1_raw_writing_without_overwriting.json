@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/o1_raw_writing_without_overwriting",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d5a8c8b24b38f02d8207e0ddf02bae6ee0ea9a24600028bcd58c942e9eb94aa"
+}

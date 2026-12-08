@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/k11_nsdata_eq_set",
+  "records": [
+    {
+      "key": "eq",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c0dfb56219bf9e0d358058ab650156c2ee6e6ddeb1df4342245f5260dfc857a"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/t4_adding_minus_10_5",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": -5.0
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receiver",
+      "kind": "value",
+      "value": 5.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7836b66a05182f04544a6314df5df7522c2959f779148660667303ce56b16961"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/e5_decode_unused_bits",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [65]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "219b50b01c104528086a6c0aa3ecb0f7bc31588c05da71d427e16fce44894c26"
+}

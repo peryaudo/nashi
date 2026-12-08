@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/g8_whole",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "location",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d3ad3943b870ad58ec8a2f6ef09825b2bd3f238ee5a325f5ea1001179c54b63"
+}

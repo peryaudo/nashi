@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/t7_equal_to_1_2",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "875d4650046a1af0bde9979d9fb65e4e7d842daac04f933574f9ac91264cee7c"
+}

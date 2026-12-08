@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/b5_nsdata_as_date",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82aff757bb5cefc834f6b458ec48544ea4d207e09636db32b5754894d4ff9729"
+}

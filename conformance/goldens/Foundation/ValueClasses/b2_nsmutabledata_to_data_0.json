@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/b2_nsmutabledata_to_data_0",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "147e312590d847976e2b197f14882b1cf72bfc00c07cf19beb55ae1fcb51d3cf"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_init_base64Encoded_options_string_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a58ba6836e7bee19cc06bfc7f62dcd76f3d78303f6d75448a72a59e1217b92b"
+}

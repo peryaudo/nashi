@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/e6_ignore_unused_bits",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [65]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d8a4ba7b4aa5e70d72e296d5bdb1e2e3c6cf927fa22bdd5aacc35ab2826c0cf"
+}

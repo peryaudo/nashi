@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/o2_atomic_write_equals_atomic",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "215dd234a851e7106c445e39fccffddb45ca02ddf1e70673a79e59bac6e74580"
+}

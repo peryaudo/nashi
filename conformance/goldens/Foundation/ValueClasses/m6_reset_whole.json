@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/m6_reset_whole",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [0, 0, 0, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bf1746f2f34d2ad2201fa101691cb62e272b2210d2879567545cd66260e22a3"
+}

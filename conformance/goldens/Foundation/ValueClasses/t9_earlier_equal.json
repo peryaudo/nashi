@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/t9_earlier_equal",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "is_nan",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "952ef450f48066909f3f7ae4db8433fffb2fa5acdf483385328581bff4d7e1f0"
+}

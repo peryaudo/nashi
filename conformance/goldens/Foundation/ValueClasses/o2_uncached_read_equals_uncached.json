@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/o2_uncached_read_equals_uncached",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4281557a6d3f40a4d37cad75d760db8b043950960eff7cea56dbd4291893cbf"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_dataWithContentsOfMappedFile",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb344d14b58170657b68e7a7eb6d31feb959a5f1d614948663ff5a5ccaf6b2ee"
+}

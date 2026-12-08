@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/e4_data_no_option_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ced96b0c5898765a985c23cada172af79d89719dc3f545c3b2bef88def859fc"
+}

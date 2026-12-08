@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/k7_write_to_url_default_options",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3644c42d16255744dcec62b6dc762285de45db1a0b8ded1485ddbee67303116"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/t4_adding_zero_equal",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c5fea0647731a95e5c2f5d6082f32d9dd4f27817208224dd739a0d487eb1b70"
+}

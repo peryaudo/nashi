@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/c10_inherited_contents_of_file",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef5d0d20ba288c1195d9971c031a32170ee4cdcb2cb1050b63b4aa37d3936fd5"
+}

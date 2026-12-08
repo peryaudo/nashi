@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/f8_mutable_read_is_mutable",
+  "records": [
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ab404ba5e17c1d58424642fbfd574ffed65b092b1ccdc8810528fb759b86fce"
+}

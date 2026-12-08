@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/o4_union_search_other",
+  "records": [
+    {
+      "key": "contains_64",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains_lf",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw_is_union",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af52d3e0f8d2cefb00ebb4d88c22e7034f6333a5b1b9b09d3388308f07d38519"
+}

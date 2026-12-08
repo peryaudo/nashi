@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/h2_differ_at_79",
+  "records": [
+    {
+      "key": "equal_hash",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbbe7683758531718f0c41110c8ec9527dd8a95eb86383d67efe20579a538845"
+}

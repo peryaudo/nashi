@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/f9_complete_file_protection",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb2660635774f1cf6e37b9742d79386581a414eb72b7508a1892ddee65c4b0e0"
+}

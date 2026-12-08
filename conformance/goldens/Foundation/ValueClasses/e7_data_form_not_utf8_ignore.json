@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/e7_data_form_not_utf8_ignore",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c4c84a14dc5527540dca489aaee01b96e5895a39af5ea2ef0375fcbab86572e"
+}

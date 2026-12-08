@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/f11_mapped_file_init_missing",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9cd6ffcd7f9921f1d90145d2771f153923bb18530e8322ba2a32df818fc35060"
+}

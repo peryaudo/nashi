@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/ValueClasses/c5_deallocator_8",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "calls_while_alive",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "calls_after",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "same_address",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "block_length",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c06296fcaf75786c39d9bcd4d622716ea4afbd2b3eeb77d3b3639cdbb3f91fd"
+}

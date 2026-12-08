@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/b8_dictionary",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 7.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "986c5c4118c538fba7e5d923f3620ff1f05fc4839db37b527654ea4a936d1c67"
+}

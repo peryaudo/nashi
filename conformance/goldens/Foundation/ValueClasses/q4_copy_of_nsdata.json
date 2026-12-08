@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/q4_copy_of_nsdata",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f74a56508a37570cf0456609fa87d417c8d8f4fa7e54df9e79bc64224f6a206"
+}

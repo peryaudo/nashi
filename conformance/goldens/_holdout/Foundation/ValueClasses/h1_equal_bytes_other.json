@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/h1_equal_bytes_other",
+  "records": [
+    {
+      "key": "equal_hash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9aa3dde3bdd7212b4ae580c0813e4b9763616a5daec262cdb0bdb2ecec6695d3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/h4_hash_value_nsdate",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72099dd13da9fadb66040fab2712eb9c5c26b51fc232b09d79d4d4dc92472661"
+}

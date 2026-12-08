@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/b9_compare_bridged",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc5628686d3b91a972fe0a0a019847c4d7a8e839502e19f1dd0e6184ea11c77f"
+}

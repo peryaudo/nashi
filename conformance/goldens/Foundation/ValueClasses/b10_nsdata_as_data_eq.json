@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/b10_nsdata_as_data_eq",
+  "records": [
+    {
+      "key": "eq",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09165ee5b4701add83fc3466ad2fbd44078cf944c355fcb896079098121aeab2"
+}

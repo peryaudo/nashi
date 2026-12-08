@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/g3_range_empty_middle",
+  "records": [
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [170, 170, 170, 170, 170, 170, 170, 170]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8beb1ecdd03698903805ce84dac63b062f7a85df2e77df5b17d25995af1093f8"
+}

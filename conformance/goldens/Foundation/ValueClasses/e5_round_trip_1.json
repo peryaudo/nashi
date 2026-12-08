@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/e5_round_trip_1",
+  "records": [
+    {
+      "key": "string_form",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "data_form",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7dd2fa23f7ea4659d83bae0d6f18ea28fb3974398c79bb2f6ca01c2cac3eb9f5"
+}

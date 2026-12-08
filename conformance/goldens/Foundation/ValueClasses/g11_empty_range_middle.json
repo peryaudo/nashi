@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/g11_empty_range_middle",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "location",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c323c9151631d40ee0dbed908df8cac691947b16a3d8032bbc941f2146d20c74"
+}

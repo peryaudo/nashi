@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/t9_earlier_nan_receiver",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "is_nan",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cada9eaad312cf5cf76a93cc5065efb445ff405344f309620bad95a9ff724343"
+}

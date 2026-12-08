@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/x3_chain",
+  "records": [
+    {
+      "key": "written",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "AgMEBQ=="
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7786645d52a9fa03d91e1d96195bdeaa20ed3c074024beff68c47f99d2166870"
+}

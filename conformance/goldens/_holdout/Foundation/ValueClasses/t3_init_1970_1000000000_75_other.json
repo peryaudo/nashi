@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/t3_init_1970_1000000000_75_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 21692800.75
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fad51544da3707a6c2d5a0f4617c546370a5e6565f463e40c8b362fa4fa8a05f"
+}

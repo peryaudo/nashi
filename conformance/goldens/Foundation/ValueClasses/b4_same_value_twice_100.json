@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/b4_same_value_twice_100",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cf54dea5c62cf5642a66bc28826cbdd57eaa2add5f2fdad7ec7a98bddbaefd0"
+}

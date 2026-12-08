@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/s4_far_distant_future",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "4001-01-01 00:00:00 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d0b701f09a8bc3c21a1059b4b1f716edbb8697fb148af0400946bdee92976a6"
+}

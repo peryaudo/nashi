@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/c8_capacity_16_append_20",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4819c461dc09c25d5d0fc5e8f69de5c5cb4a33e5a2074b7a73d84e789ada6265"
+}

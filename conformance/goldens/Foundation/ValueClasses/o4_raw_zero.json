@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/ValueClasses/o4_raw_zero",
+  "records": [
+    {
+      "key": "reading",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "writing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "search",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "encoding",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoding",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd1d080561631499e84dd37b04945d6fece3b0ae3005972184e2e0af11dbbbcd"
+}

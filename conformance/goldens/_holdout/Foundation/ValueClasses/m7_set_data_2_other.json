@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/m7_set_data_2_other",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 1, 2, 3, 5, 8, 13]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a999e0ca0f91d02e45dffa6d289387cacbe2e2d596609c7ff03121d5342363b"
+}

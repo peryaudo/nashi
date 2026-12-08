@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/q1_prefix",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ad98b214213eade4d8d318e01f64702c1f47a91f88a53d72736bac730174da2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/t11_since_now",
+  "records": [
+    {
+      "key": "within",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e6687379d144d5ab9d786c106cbb7246f674489826f5605961f52e63fd59754"
+}

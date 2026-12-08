@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/c1_copies_1",
+  "records": [
+    {
+      "key": "source_overwritten",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4d06ec818be3f2b9bda7e77a29df6a2e8e84d311653c35adec9eb180436b3c0"
+}

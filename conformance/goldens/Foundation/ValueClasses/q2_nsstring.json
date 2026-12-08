@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/q2_nsstring",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fee291fc26b808e57dc56d353c6a2fbca5c8954012de5b0d3ba592b867fbdb57"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/m3_increase_3",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 0, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9834d759c43f58af2cae78b3539f241c339852cd0fce22b7af4ada6aab963b57"
+}

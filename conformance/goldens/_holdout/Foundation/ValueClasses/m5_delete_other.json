@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/m5_delete_other",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fec9f3c1ad58ec241cb959eed375b160ce716c0670784d69bc7b58c7cf8e2b4"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/o4_union_search",
+  "records": [
+    {
+      "key": "contains_backwards",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains_anchored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw_is_union",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a2c204bbc1c6cdfb10f5fba11b15d9430ed906181d745d244f115e3a2750b09"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/m5_empty_whole",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b005a2cee6371a3a37f89a690430babaa8a864cb2659bee5a7f8cf1ef28e534"
+}

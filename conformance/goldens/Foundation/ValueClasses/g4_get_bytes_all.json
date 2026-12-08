@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/g4_get_bytes_all",
+  "records": [
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [5, 6, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75e6454d646284ab702322c9bc45c7079a9142593ddcdb1c84a04b50599c16ca"
+}

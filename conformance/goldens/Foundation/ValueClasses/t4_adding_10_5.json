@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/t4_adding_10_5",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 15.0
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receiver",
+      "kind": "value",
+      "value": 5.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d61276d822426ebaacbac3e0d7ac3cbe6792cfb1fc77105e297b24dfad6f02e0"
+}

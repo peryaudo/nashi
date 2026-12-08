@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/f7_uncached_5_other",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [9, 8, 7, 6, 5, 4, 3, 2, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ab23d204e392a93936a475dfa367d845870c68d75e6e9f208b4d2c03199dd64"
+}

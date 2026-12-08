@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/g12_interpolation_4",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{length = 4, bytes = 0x00010203}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6db9f6cb4be7f18fcdb700e536fc4bce4a0036a954f7c5c349a1dbc3600ebcdc"
+}

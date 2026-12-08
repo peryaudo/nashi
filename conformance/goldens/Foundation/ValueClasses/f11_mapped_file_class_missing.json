@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/f11_mapped_file_class_missing",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8345cd699d1e824fe337faad2ad8fecf795fe752405312538822cb41792d1b09"
+}

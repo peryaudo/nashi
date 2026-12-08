@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/o1_raw_writing_complete_file_protection_when_user_inactive",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 1342177280
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "543a4f859f1473f8a84757f6ac82184c60cf223fe1576483530fe21911de36d8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/h5_same_interval",
+  "records": [
+    {
+      "key": "equal_hash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b4fba2b56b0f85bb28627c5edde898be8580d7ac9c6e5d310db7d9e1cdcd985"
+}

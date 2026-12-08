@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/ValueClasses/t10_distant_past",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": -63114076800.0
+    },
+    {
+      "key": "below_zero",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reads_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals_date",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a79bf6efc4b18a8731b3be95219200b715a66050909395ce690abff5f35e414"
+}

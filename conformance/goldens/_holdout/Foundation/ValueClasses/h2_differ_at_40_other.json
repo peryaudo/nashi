@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/h2_differ_at_40_other",
+  "records": [
+    {
+      "key": "equal_hash",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94f1c675e7cabb67e306432fb37a83b7f007e7fd8f172b85bfdd32bed1d6477c"
+}

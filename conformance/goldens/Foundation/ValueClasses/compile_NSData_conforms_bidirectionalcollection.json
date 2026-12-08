@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_conforms_bidirectionalcollection",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "008f3efbe746db18c360b2bc63f7dd1a3aed74520c4a5a041dc907cf3862c17e"
+}

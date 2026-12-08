@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/t12_copy",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 55.125
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9aac49def67e222bb918b4c4e5bef0785e71979c508c966677c01e035b631192"
+}

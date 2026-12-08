@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/c3_empty_equal",
+  "records": [
+    {
+      "key": "data_equal_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable_equal_data",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6964bcad8332c4624865758715cf09e981563bf6029b995b0331ab58322cb7bf"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/q4_copy_of_mutable_other",
+  "records": [
+    {
+      "key": "copy_bytes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "copy_is_mutable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8999bd73a6ac03693f56d1fb18333883222db5f97f1de4c2440e6ac02af89047"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/q3_ne_different",
+  "records": [
+    {
+      "key": "ne",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f20bbfbc0418fdbcbee8e15b9e63512b1790e0521731548ab70270dc242ac9ad"
+}

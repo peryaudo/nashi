@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/f1_write_to_url_atomically_false_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "listing",
+      "kind": "value",
+      "value": ["h"]
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [0, 0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2d7cee913cb4ec17e9548f455e8cc06686b3b5d4a8500e2c4ffbe11df6bbd74"
+}

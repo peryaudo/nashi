@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/f3_overwrite_atomically_true",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "listing",
+      "kind": "value",
+      "value": ["f"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ed8321617548f40d99b8342a26b0432659cc836286b19aa2f0dd1ae65e0600b"
+}

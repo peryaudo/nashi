@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/g8_backwards",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "location",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8114302ee6c02230b2f94032e5ed205f332585a41f867c2a4e76f16615be5133"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_conforms_randomaccesscollection_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "686af42981fcc5d7dd0150f2f331e11f7fca2df4bae5b0d8e7ed9bad4fb280e3"
+}

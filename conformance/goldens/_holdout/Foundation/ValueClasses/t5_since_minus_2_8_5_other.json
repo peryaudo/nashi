@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/t5_since_minus_2_8_5_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": -10.5
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6865ad3260084742476197f2bd5679490ae982d6f18faab5de7822bd3c8467cb"
+}

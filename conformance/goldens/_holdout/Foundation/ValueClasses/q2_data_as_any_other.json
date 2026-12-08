@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/q2_data_as_any_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abaa1729313405d56d9cc77c6edca97790a633b311c194d3ae8f31b0dd285aa6"
+}

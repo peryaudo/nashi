@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/m9_base64_after_change",
+  "records": [
+    {
+      "key": "base64",
+      "kind": "value",
+      "value": "CQIDBAU="
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f0714a0541993ed367a46579350b2cd62e0642092a8d508f7a4b0d059b58c09"
+}

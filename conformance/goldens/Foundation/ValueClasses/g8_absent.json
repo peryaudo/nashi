@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/g8_absent",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "location",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb9df31d4643e18e9c5b9c230a2e6c950d9859f15771fe9ee7ff86426a0cd330"
+}

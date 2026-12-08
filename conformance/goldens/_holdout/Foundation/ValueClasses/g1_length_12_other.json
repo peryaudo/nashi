@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/g1_length_12_other",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20b8d0ab301b2b35ca19bb183ad3d2937620c53eed09c70932e578e7b6f71b2a"
+}

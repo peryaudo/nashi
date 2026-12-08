@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/e3_exact_line_64",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30b85d47dcc29ffc95b41f797df86c5b44962fba7d511fa0212f112e061cc3b5"
+}

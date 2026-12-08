@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_WritingOptions_completeFileProtectionUnlessOpen",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "742eed23c7f9272b4e92b5babc34c1cac9fb7d01bd30023caa4706540b08757f"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/ValueClasses/f7_mapped_if_safe_5",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 31
+    },
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": 85
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff2c57b9e09015c71a6c93c39b03a63682a99e3caca49a543d03682737532260"
+}

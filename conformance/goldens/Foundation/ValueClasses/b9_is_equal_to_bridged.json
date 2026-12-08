@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/b9_is_equal_to_bridged",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63d9fb84d003685903b180ae24b9f3777becb39f8ca4e39f71cfedb654e542fd"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/e1_encode_3",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "AAEC"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "968b5f069a53d5bfd60f65c75426f55de575c0a9c0d2fdb26d4c3de406ff9704"
+}

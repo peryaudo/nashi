@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/compile_NSData_init_bytesNoCopy_length_deallocator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a1e7c5213e8b914a55e502af27313ad8de1b04d1feb7c177cf83d170a4c3fe8"
+}

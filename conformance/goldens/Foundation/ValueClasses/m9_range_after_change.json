@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/m9_range_after_change",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "location",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e85923e4466167f5a6a340efde8d1e43bd9eb79acaf17ee2879f73ac5e280a9d"
+}

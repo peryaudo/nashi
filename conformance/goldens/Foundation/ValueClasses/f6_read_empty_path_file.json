@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/f6_read_empty_path_file",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb5e735a8f393f06320a08d169a4307ca0a159b14d361119c2b76f9862771c84"
+}

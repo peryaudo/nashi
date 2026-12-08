@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/s7_locale_en_us_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Saturday, February 4, 2012 at 7:13:20 AM Japan Standard Time"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a76e9ba6aa532007b62db60527f0b6bf5905dd533f74601302eb9e927d8bb9b"
+}

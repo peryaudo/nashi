@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/s5_extreme_minus_1e18",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31418ecd0dc5b7ccd6b79b2fc4c7cf4fc38e436bacf8fd27043c382b561f1235"
+}

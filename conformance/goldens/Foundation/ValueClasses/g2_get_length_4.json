@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/g2_get_length_4",
+  "records": [
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 170, 170, 170, 170]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8a27b97dc40d6fdf73a51cdff1c849ca5664f5321213f3cc6064ddcb5a51977"
+}

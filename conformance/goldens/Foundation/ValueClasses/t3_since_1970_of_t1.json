@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/t3_since_1970_of_t1",
+  "records": [
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [978307200.0, 978307201.0, 978307199.0, 978307200.5, 978307200.0, 1678307200.123456, -62135769600.0, 1000000978307200.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4608c087ca9b12f5911788d6a760666e19cef6f3429cdedad6f0b12518d410e7"
+}

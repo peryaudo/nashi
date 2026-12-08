@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/g8_first",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "location",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c217714d8d756b48bc897e35ea0525f11221126151b4f0530634ae67102bb02"
+}

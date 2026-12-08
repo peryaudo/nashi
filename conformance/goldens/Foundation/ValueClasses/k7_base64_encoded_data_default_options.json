@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/k7_base64_encoded_data_default_options",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb86569c1ac12f516e8e5db4e1df50e4b7882782a94fb2330b8069c6201f93c0"
+}

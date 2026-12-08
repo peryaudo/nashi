@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/b5_data_is_nsdata",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdd0f22b09121fa16c2c846e7c67246266f100fd183f4e882e0aecb40db4b888"
+}

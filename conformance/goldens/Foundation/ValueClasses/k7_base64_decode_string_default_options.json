@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/k7_base64_decode_string_default_options",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b35f884047c31109688e8ccc85ec548b5a47014e26c9ab59959d5a854614a8b"
+}

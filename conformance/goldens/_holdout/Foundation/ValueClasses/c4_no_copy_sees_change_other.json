@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/c4_no_copy_sees_change_other",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 153]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d99ba220c746220f9e361c827dc1541fac21402650706174ccfda651f176c4ff"
+}

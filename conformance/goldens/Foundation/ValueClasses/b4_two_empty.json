@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/b4_two_empty",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a44d361025700389498bb7abfbdff950d6913c6329d6a19479094152d15865af"
+}

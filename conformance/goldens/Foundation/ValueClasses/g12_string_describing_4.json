@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/g12_string_describing_4",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{length = 4, bytes = 0x00010203}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "884c58c8db0b507a20ade803f19d4d47bda0c5181efece5a4cfbd002b0317d11"
+}

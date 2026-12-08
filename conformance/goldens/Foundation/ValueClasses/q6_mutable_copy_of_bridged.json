@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/ValueClasses/q6_mutable_copy_of_bridged",
+  "records": [
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value_first",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "object_first",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "copy_first",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c19f525236b2ed69c97b72bc1ef0bbf0836a73e50b79ce63df3b34b8ec505566"
+}

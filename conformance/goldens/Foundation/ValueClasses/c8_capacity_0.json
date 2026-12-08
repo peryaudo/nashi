@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/c8_capacity_0",
+  "records": [
+    {
+      "key": "non_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f554738d02a1397b40c8092a176aeecf5c115896c349a0bac05a2f7ebe7b568a"
+}

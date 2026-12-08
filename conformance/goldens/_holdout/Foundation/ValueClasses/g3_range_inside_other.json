@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/g3_range_inside_other",
+  "records": [
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [40, 50, 60, 170, 170, 170, 170, 170]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbf6d8954d5093497668dddf7e7687b156dcefc2d2303b00157594f3b87e1fba"
+}

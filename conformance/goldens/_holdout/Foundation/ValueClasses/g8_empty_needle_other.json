@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/g8_empty_needle_other",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "location",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3d218f1f1cb76e9a09f92cc518d4a61c128c060876fd1ee129af9e5a62163d3"
+}

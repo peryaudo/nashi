@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/g13_subscript_5",
+  "records": [
+    {
+      "key": "at_0",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "at_last",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f77731e0080854a03aa8ac51307ca467007055c9be7d4b2cdd3cff692f5192c8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/b5_data_any_as_nsdata",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14ce2a4e13c8e3628ca3b2e1cd0aefde6fd8af6dbef14d5b207c7f89d8c64316"
+}

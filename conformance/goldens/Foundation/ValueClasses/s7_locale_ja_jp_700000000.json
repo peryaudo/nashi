@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/s7_locale_ja_jp_700000000",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2023年3月9日 木曜日 5時26分40秒 日本標準時"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e779a318280bee31a55f962f978f0e8b59bbca61cdb0ac35a439f933173df43d"
+}
