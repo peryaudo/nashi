@@ -573,7 +573,8 @@ have their goldens in `conformance/goldens/Foundation/NSAttributedString/` (321 
 `make conform FILTER=Foundation/NSAttributedString` against the toolchain's Foundation
 ([SCF]), 2026-12-07: 306 of the 321 public probes PASS and 15 FAIL, none TRAP. The figure was
 re-taken with all 321 goldens present, the six bounding probes named under "Ended the process"
-among them, and is the same: 306 PASS, 15 FAIL. `docs/known-gaps.md` names the 15; they stay out of `conformance/PASSING.txt` and are
+among them, and is the same: 306 PASS, 15 FAIL. Taken again on 2026-12-08 after the oracle's
+latest answers, with the same 15 failing probes. `docs/known-gaps.md` names the 15; they stay out of `conformance/PASSING.txt` and are
 owed by the later `area` item.
 
 ## A domain to be recorded whole
