@@ -1,0 +1,1037 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Foundation/ValueClasses
+
+Spec memo for the classes `NSData` and `NSMutableData` (creating from bytes, with and without a
+copy, reading the bytes and the length, ranges, searching, appending, replacing and resizing,
+`isEqual`, hashing and copying, the hexadecimal description, Base64, writing to and reading from
+files), for the five option sets nested in `NSData` that those members take, for the class
+`NSDate` (the time interval since the reference date and since 1970, comparing, `isEqual`,
+`hash`, `description`, the current time, the two distant dates, the legacy members), for the
+constant `NSTimeIntervalSince1970`, and for the bridges `Data as NSData` and `Date as NSDate`
+in both directions (PROMPT.md §7.6 step 2). `NSURL` is the area `Foundation/NSURL`.
+
+Every statement under "Documented behavior" is an own-words summary of the cited source; nothing
+is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
+make the open answers differ and the value that tells them apart. **No statement of this memo
+rests on an observation yet**: the oracle has not run the area, no golden exists, and nothing
+here is an oracle answer (R70). Where the memo names what the oracle found for another area
+(`Foundation/NSArray`), that is a fact about that area's classes only and a reason to keep a
+case apart, not an answer. Where a documented statement and a golden later disagree, the golden
+decides, and the statement is then marked so.
+
+This is a baseline area (PROMPT.md §7.6, "Baseline areas"): it is not listed in
+`conformance/TARGET_AREAS.txt`, so the unit is this memo, the `api-docs` entries, the probes and
+their goldens, and nothing under `Sources/`. The classes reach the target through the later
+items `Foundation/ValueClassesSources` and `Foundation/ValueClassesListing` (ADR-0055).
+
+In short, the pages say: a data object wraps a buffer of bytes without type; creation copies the
+bytes unless a member named "no copy" is used, and a mutable data object copies even then; which
+members raise on a range outside the bytes; that searching answers `{NSNotFound, 0}` for a miss
+and for an empty needle; that two data objects are equal when length and bytes agree; that the
+description is a hexadecimal rendering; how the Base64 line options combine; that an atomic
+write goes through an auxiliary file; that a failed read or write answers `nil`, `false` or
+throws, by the form used; that the length of a mutable data object can be set and that new bytes
+are zero; how the replacing members grow and shrink it. A date object is an immutable number of
+seconds from 00:00:00 UTC on 1 January 2001; comparison and equality are exact to the fraction;
+`earlierDate` and `laterDate` answer the receiver on a tie; `description(with:)` with no locale
+gives year-month-day, time and a zone offset. The overlay's open source shows how the two value
+types bridge. No source gives the exact text of `NSData.description`, the value of any `hash`,
+the raw values of the option constants, the error of a failed read or write, what the members do
+at the edges no exception is stated for (an empty range at the end, a `nil` pointer with length
+0, a negative length), whether a copy is the same object, how `NSDate.description` renders the
+zone, fractions and far years, the two distant dates' values, or what a date of a non-finite
+interval does.
+
+## Sources
+
+Fetched 2026-12-07, one page at a time, more than one second apart. The developer.apple.com
+reference pages were read as the page data the documentation site renders
+(`https://developer.apple.com/tutorials/data/documentation/<path>.json` for the page
+`https://developer.apple.com/documentation/<path>`); the archived guide was read as the HTML
+pages named; the open source was read as the files named, at the tag named. The exact URL of
+each symbol is in `api-docs/Foundation.json` under `url`.
+
+| Tag | Source |
+|---|---|
+| [ND] | https://developer.apple.com/documentation/foundation/nsdata (overview: a static byte buffer, the size limit, bridging to `Data`, atomic writes and their caution for public directories; lists of members and conformances) |
+| [NDm] | the member pages under [ND] that `api-docs` lists for `NSData`: `init(bytes:length:)`, `init(bytesnocopy:length:)`, `init(bytesnocopy:length:deallocator:)`, `init(bytesnocopy:length:freewhendone:)`, `init(data:)`, `init(contentsoffile:)`, `init(contentsoffile:options:)`, `init(contentsof:)`, `init(contentsof:options:)`, `init(contentsofurl:)-5gfaw`, `init(contentsofurl:)-8xwu9`, `init(contentsofurl:options:)-2ansm`, `init(contentsofurl:options:)-39obs`, `init(contentsofmappedfile:)`, `datawithcontentsofmappedfile(_:)`, `init(base64encoded:options:)-3ksry`, `init(base64encoded:options:)-4t5yq`, `init(base64encodedstring:options:)`, `init(base64encodeddata:options:)`, `init(base64encoding:)`, `init(coder:)`, `length`, `bytes`, `getbytes(_:)`, `getbytes(_:length:)`, `getbytes(_:range:)`, `enumeratebytes(_:)`, `subdata(with:)`, `range(of:options:in:)`, `isequal(to:)`, `description`, `write(tofile:atomically:)`, `write(tofile:options:)`, `write(to:atomically:)`, `write(to:options:)`, `base64encodedstring(options:)`, `base64encodeddata(options:)`, `base64encoding()`, and the list page `nsdata-implementations` |
+| [RO] | https://developer.apple.com/documentation/foundation/nsdata/readingoptions and its pages `mappedifsafe`, `uncached`, `alwaysmapped`, `datareadingmapped`, `mappedread`, `uncachedread`, `init(rawvalue:)` |
+| [WO] | https://developer.apple.com/documentation/foundation/nsdata/writingoptions and its pages `atomic`, `withoutoverwriting`, `nofileprotection`, `completefileprotection`, `completefileprotectionunlessopen`, `completefileprotectionuntilfirstuserauthentication`, `completefileprotectionwhenuserinactive`, `fileprotectionmask`, `atomicwrite`, `init(rawvalue:)` |
+| [SO] | https://developer.apple.com/documentation/foundation/nsdata/searchoptions and its pages `backwards`, `anchored`, `init(rawvalue:)` |
+| [BE] | https://developer.apple.com/documentation/foundation/nsdata/base64encodingoptions and its pages `linelength64characters`, `linelength76characters`, `endlinewithcarriagereturn`, `endlinewithlinefeed`, `base64urlalphabet`, `omitpaddingcharacter`, `init(rawvalue:)` |
+| [BD] | https://developer.apple.com/documentation/foundation/nsdata/base64decodingoptions and its pages `ignoreunknowncharacters`, `init(rawvalue:)` |
+| [NM] | https://developer.apple.com/documentation/foundation/nsmutabledata (overview: a dynamic byte buffer, which inherited initializers copy; lists of members and conformances) |
+| [NMm] | the member pages under [NM]: `init(capacity:)`, `init(length:)`, `length`, `mutablebytes`, `append(_:length:)`, `append(_:)`, `increaselength(by:)`, `replacebytes(in:withbytes:)`, `replacebytes(in:withbytes:length:)`, `resetbytes(in:)`, `setdata(_:)` |
+| [NT] | https://developer.apple.com/documentation/foundation/nsdate (overview: a point in time independent of calendar and zone, the reference date, subclassing notes; lists of members and conformances) |
+| [NTm] | the member pages under [NT]: `init()`, `init(timeintervalsincereferencedate:)`, `init(timeintervalsince1970:)`, `init(timeintervalsincenow:)`, `init(timeinterval:since:)`, `init(timeinterval:sincedate:)-758u9` and `-7wnfb`, `init(coder:)`, `timeintervalsincereferencedate-swift.property`, `timeintervalsincereferencedate-swift.type.property`, `timeintervalsince1970`, `timeintervalsincenow`, `timeintervalsince(_:)`, `addingtimeinterval(_:)`, `compare(_:)`, `isequal(to:)`, `earlierdate(_:)`, `laterdate(_:)`, `distantfuture`, `distantpast`, `now`, `description`, `description(with:)`, `customplaygroundquicklook`, `addtimeinterval(_:)`, `init(string:)`, `date(with:)`, `date(withnaturallanguagestring:)`, `date(withnaturallanguagestring:locale:)`, `date(withcalendarformat:timezone:)`, `description(withcalendarformat:timezone:locale:)`, and the list page `nsdate-implementations` |
+| [T70] | https://developer.apple.com/documentation/foundation/nstimeintervalsince1970 |
+| [OE] | https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:) |
+| [OH] | https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash |
+| [WFT] | https://developer.apple.com/documentation/swift/working-with-foundation-types (bridged value types have the functionality of their reference types; casting with `as`) |
+| [RC] | https://developer.apple.com/documentation/foundation/referenceconvertible |
+| [G-DO] | https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/BinaryData/Concepts/DataObjects.html (archived "Binary Data Programming Guide", "Data Objects") |
+| [G-WB] | https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/BinaryData/Tasks/WorkingBinaryData.html ("Working With Binary Data": creating, accessing and comparing, copying, saving) |
+| [G-WM] | https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/BinaryData/Tasks/WorkingMutableData.html ("Working With Mutable Binary Data": the primitive methods, appending, replacing) |
+| [OSS-D] | https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/Data.swift (Apple's Swift overlay of Foundation, the last tag that holds it: the bridging conformance of `Data`, the representations of a `Data`, `init(referencing:)`, the custom `AnyHashable` form of `NSData`) |
+| [OSS-DP] | https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSData+DataProtocol.swift (`NSData` as a `DataProtocol`: `startIndex`, `endIndex`, the byte subscript, `regions`) |
+| [OSS-T] | https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/Date.swift (the bridging conformance of `Date`, the custom `AnyHashable` form of `NSDate`) |
+| [OSS-NT] | https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSDate.swift (`customPlaygroundQuickLook`) |
+
+The guide [G-*] was last updated in 2013 and written for Objective-C; it names the methods by
+their selectors (`dataWithBytes:length:` is `init(bytes:length:)`, `subdataWithRange:` is
+`subdata(with:)`, `isEqualToData:` is `isEqual(to:)`, `setLength:` is the setter of `length`,
+`replaceBytesInRange:withBytes:` is `replaceBytes(in:withBytes:)`). Its statements about release
+describe memory management and are not taken as behavior. The open source [OSS-*] is of Swift
+5.4; what the installed overlay does today may differ, so every statement that rests on it alone
+is also an item under "Unspecified" until a golden confirms it.
+
+## Scope
+
+### The declarations
+
+215 entries of `api-docs/Foundation.json` carry `"area": "Foundation/ValueClasses"` and are
+added by this unit. The entries of the three classes themselves were added earlier by
+`Foundation/Data` (`NSData`, `NSMutableData`) and `Foundation/Date` (`NSDate`) by type only;
+this unit removes their flag `"membersTranscribed": false` now that their members are entries,
+and leaves their area and compile probes as they are (as `Foundation/NSCoding` did for the two
+protocols).
+
+- `NSData` [ND], 42 members.
+  - 20 initializers and one class method: `init(bytes:length:)`, `init(bytesNoCopy:length:)`,
+    `init(bytesNoCopy:length:deallocator:)`, `init(bytesNoCopy:length:freeWhenDone:)`,
+    `init(data:)`; `init(contentsOfFile:)`, `init(contentsOfFile:options:)`,
+    `init(contentsOf:)`, `init(contentsOf:options:)`; `init(contentsOfURL:)` (two pages: one
+    declaration with `convenience`, one without) and `init(contentsOfURL:options:)` (two, the
+    same way), which only the list page "NSData Implementations" names; the deprecated
+    `init(contentsOfMappedFile:)` and `dataWithContentsOfMappedFile(_:)`;
+    `init(base64Encoded:options:)` (two: one taking a `String`, one a `Data`),
+    `init(base64EncodedString:options:)`, `init(base64EncodedData:options:)`, the deprecated
+    `init(base64Encoding:)`; `init(coder:)`.
+  - `length`, `bytes`; the deprecated `getBytes(_:)`, `getBytes(_:length:)`,
+    `getBytes(_:range:)`, `enumerateBytes(_:)`; `subdata(with:)`, `range(of:options:in:)`;
+    `isEqual(to:)`; `description`; `write(toFile:atomically:)`, `write(toFile:options:)`,
+    `write(to:atomically:)`, `write(to:options:)`; `base64EncodedString(options:)`,
+    `base64EncodedData(options:)`, the deprecated `base64Encoding()`.
+  - `startIndex`, `endIndex`, `subscript(_:)` and `regions`, recorded as requirements of
+    `Collection` and `DataProtocol` with the URL of [OSS-DP]: they have no page under [ND], and
+    the open source gives their declarations and bodies whole (R6).
+  - 15 conformances: `BidirectionalCollection`, `CVarArg`, `Collection`,
+    `CustomDebugStringConvertible`, `CustomStringConvertible`, `DataProtocol`, `Equatable`,
+    `Hashable`, `NSCoding`, `NSCopying`, `NSMutableCopying`, `NSObjectProtocol`,
+    `NSSecureCoding`, `RandomAccessCollection`, `Sequence`.
+- The five option sets, each of kind `struct`, with its constants, `init(rawValue:)` and the 8
+  conformances `BitwiseCopyable`, `Equatable`, `ExpressibleByArrayLiteral`, `OptionSet`,
+  `RawRepresentable`, `Sendable`, `SendableMetatype`, `SetAlgebra`:
+  - `NSData.ReadingOptions` [RO]: `mappedIfSafe`, `uncached`, `alwaysMapped`, and the
+    deprecated names `dataReadingMapped`, `mappedRead`, `uncachedRead`.
+  - `NSData.WritingOptions` [WO]: `atomic`, `withoutOverwriting`, `noFileProtection`,
+    `completeFileProtection`, `completeFileProtectionUnlessOpen`,
+    `completeFileProtectionUntilFirstUserAuthentication`,
+    `completeFileProtectionWhenUserInactive`, `fileProtectionMask`, and the deprecated
+    `atomicWrite`.
+  - `NSData.SearchOptions` [SO]: `backwards`, `anchored`.
+  - `NSData.Base64EncodingOptions` [BE]: `lineLength64Characters`, `lineLength76Characters`,
+    `endLineWithCarriageReturn`, `endLineWithLineFeed`.
+  - `NSData.Base64DecodingOptions` [BD]: `ignoreUnknownCharacters`.
+- `NSMutableData` [NM], 11 members: `init(capacity:)`, `init(length:)`; `length` with a setter;
+  `mutableBytes`; `append(_:length:)`, `append(_:)`, `increaseLength(by:)`;
+  `replaceBytes(in:withBytes:)`, `replaceBytes(in:withBytes:length:)`, `resetBytes(in:)`,
+  `setData(_:)`; and 17 conformances: the 15 of `NSData`, `Sendable` and `SendableMetatype`,
+  which [NM] lists and [ND] does not.
+- `NSDate` [NT], 30 members: `init()`, `init(timeIntervalSinceReferenceDate:)`,
+  `init(timeIntervalSince1970:)`, `init(timeIntervalSinceNow:)`, `init(timeInterval:since:)`,
+  `init(timeInterval:sinceDate:)` (two pages with one declaration, which only the list page
+  "NSDate Implementations" names; one entry), `init(coder:)`; `timeIntervalSinceReferenceDate`
+  (two: the instance property and the class property), `timeIntervalSince1970`,
+  `timeIntervalSinceNow`, `timeIntervalSince(_:)`, `addingTimeInterval(_:)`; `compare(_:)`,
+  `isEqual(to:)`, `earlierDate(_:)`, `laterDate(_:)`; the class properties `distantFuture`,
+  `distantPast`, `now`; `description`, `description(with:)`; the deprecated
+  `customPlaygroundQuickLook`; the seven deprecated legacy members `addTimeInterval(_:)`,
+  `init(string:)`, `date(with:)`, `date(withNaturalLanguageString:)`,
+  `date(withNaturalLanguageString:locale:)`, `date(withCalendarFormat:timeZone:)`,
+  `description(withCalendarFormat:timeZone:locale:)`; and 11 conformances: `CVarArg`,
+  `CustomDebugStringConvertible`, `CustomStringConvertible`, `Equatable`, `Hashable`,
+  `NSCoding`, `NSCopying`, `NSObjectProtocol`, `NSSecureCoding`, `Sendable`,
+  `SendableMetatype`.
+- `NSTimeIntervalSince1970`, kind `property` [T70] (a global, as `NSNotFound` is recorded).
+- 16 entries of the bridges, from the open source alone, without a compile probe and with an
+  empty availability, as the earlier bridges are recorded (`Foundation/Bridge`,
+  `Foundation/NSNumber`): for `Data` [OSS-D] and for `Date` [OSS-T] the conformance to
+  `_ObjectiveCBridgeable`, `_ObjectiveCType`, `_bridgeToObjectiveC()`,
+  `_forceBridgeFromObjectiveC(_:result:)`, `_conditionallyBridgeFromObjectiveC(_:result:)`,
+  `_unconditionallyBridgeFromObjectiveC(_:)`; for `NSData` and `NSDate` the conformance to
+  `_HasCustomAnyHashableRepresentation` and `_toCustomAnyHashable()`. They are what the
+  compiler calls for `as`; no probe calls one by name (PROMPT.md §2.3a). `_ObjectiveCType` is
+  not written out in either file; it is the type the compiler infers from
+  `_bridgeToObjectiveC()`.
+
+Each of the other 199 entries names a compile probe of its own under `compileProbe`; the probes
+themselves are the probe author's stage.
+
+### Decisions taken from the pages
+
+- Availability and deprecation are as each page gives them. iOS 2.0 for the classes and most
+  members; 4.0 for `range(of:options:in:)`, `SearchOptions`, and three protection constants;
+  5.0 for `alwaysMapped` and two protection constants; 6.0 for `withoutOverwriting`; 7.0 for
+  `enumerateBytes(_:)`, the deallocator initializer and the Base64 members and option sets
+  (the two deprecated Base64 members: 4.0, deprecated in 7.0); 13.0 for `NSDate.now`; 17.0 for
+  `completeFileProtectionWhenUserInactive`. The deprecated option names carry the page's
+  "deprecated in 27.3". The seven legacy members of `NSDate` and the two mapped-file members
+  are deprecated since 8.0 (`addTimeInterval(_:)` since 4.0) and their pages list no macOS,
+  tvOS or watchOS for some; the entries hold the platforms the pages list.
+- The declarations are the Swift declarations of the pages. Several take or return the value
+  type where the class would be expected: `init(data:)`, `isEqual(to:)`, `append(_:)`,
+  `setData(_:)` and `range(of:options:in:)` take a `Data`; `subdata(with:)` and
+  `base64EncodedData(options:)` return one; `compare(_:)`, `isEqual(to:)`,
+  `timeIntervalSince(_:)`, `earlierDate(_:)`, `laterDate(_:)` and `init(timeInterval:since:)`
+  take a `Date`; `earlierDate(_:)`, `laterDate(_:)`, `distantFuture`, `distantPast` and `now`
+  return one. `addingTimeInterval(_:)` returns `Self`. `bytes` is a non-optional
+  `UnsafeRawPointer` although its page speaks of `nil` for an empty object (K10).
+- `isEqual(_:)`, `hash`, `copy()`, `mutableCopy()`, `copy(with:)`, `mutableCopy(with:)`,
+  `encode(with:)` and `supportsSecureCoding` get no entry here: they are the members of
+  `NSObject`, `NSObjectProtocol`, `NSCopying`, `NSMutableCopying`, `NSCoding` and
+  `NSSecureCoding` (`Foundation/Root`, `Foundation/NSCoding`), which the classes override or
+  satisfy. Their behavior on these classes is specified here (groups Q, H, R).
+- Not in `api-docs`: `Copyable` and `Escapable`, which [ND] and [NT] list; the compiler derives
+  them. The seven `SetAlgebra` members the page [WO] lists with the parameter type
+  `Data.WritingOptions` (`contains(_:)`, `insert(_:)`, ...) are the protocol's own members and
+  get no entry, as for the other option sets of the module.
+- Not used: `base64URLAlphabet` and `omitPaddingCharacter` of `Base64EncodingOptions`, whose
+  pages give iOS 26.4; `Foundation/Data` left them out for the same reason and no entry is
+  added.
+
+### Not in this area
+
+- `compressed(using:)`, `decompressed(using:)`, `NSMutableData.compress(using:)`,
+  `decompress(using:)`, `NSData.CompressionAlgorithm` and the four compression error constants
+  ([ND], [NM]): they need four codecs and a decision on each (PROMPT.md §2.2); they are not
+  transcribed and belong to an area of their own. `docs/known-gaps.md` names them.
+- `init(SRAbsoluteTime:)` and `srAbsoluteTime` of `NSDate` (SensorKit), the conformances to
+  `CKRecordValue` and `CKRecordValueProtocol` (CloudKit), `NSPurgeableData`, and the
+  notification `NSSystemClockDidChange`.
+- `Data` and `Date` themselves (`Foundation/Data`, `Foundation/Date`), `Data(referencing:)`
+  among them; `NSURL` (`Foundation/NSURL`); `NSCalendarDate`, which one deprecated member
+  returns and no entry declares; toll-free bridging with `CFData` and `CFDate`.
+- The property-list and archive formats: this area observes only that the classes archive and
+  come back (group R); the formats are `Foundation/NSCoding` and `Foundation/PropertyList`.
+
+### Entries shared with Foundation/Data and Foundation/Date (to be settled)
+
+While this unit was open, `Foundation/Data` and `Foundation/Date` landed entries for 25 of the
+symbols this unit had added. On rebasing, `api-docs/Foundation.json` keeps their entries as they
+are on `main`, so 190 entries (186 with a compile probe) now carry this area, not 215. Where the
+two sides disagreed, `main`'s value stands and this unit's is recorded here, to be settled:
+
+- Area and compile probe. `main` gives these entries the area of `Foundation/Data` or
+  `Foundation/Date` and, where it names one, that area's compile probe; this unit had given
+  `"area": "Foundation/ValueClasses"` and the compile probe in parentheses (under
+  `Foundation/ValueClasses/`): `NSData.init(bytes:length:)` (`compile_NSData_init_bytes_length`),
+  `NSData.length` (`compile_NSData_length`), `NSData.bytes` (`compile_NSData_bytes`),
+  `NSData:NSCopying` (`compile_NSData_conforms_nscopying`), `NSData:NSMutableCopying`
+  (`compile_NSData_conforms_nsmutablecopying`), `NSData.ReadingOptions`,
+  `NSData.WritingOptions`, `NSData.SearchOptions`, `NSData.Base64EncodingOptions`,
+  `NSData.Base64DecodingOptions` (`compile_NSData_<name>` each), `NSMutableData.append(_:length:)`
+  (`compile_NSMutableData_append_length`), `NSMutableData.replaceBytes(in:withBytes:)`
+  (`compile_NSMutableData_replaceBytes_in_withBytes`), `NSDate:NSCopying`
+  (`compile_NSDate_conforms_nscopying`); and, with no compile probe, the five `Data` bridging
+  entries (`Data:_ObjectiveCBridgeable`, `_bridgeToObjectiveC()`,
+  `_forceBridgeFromObjectiveC(_:result:)`, `_conditionallyBridgeFromObjectiveC(_:result:)`,
+  `_unconditionallyBridgeFromObjectiveC(_:)`), the five `Date` bridging entries of the same
+  names, `NSData:_HasCustomAnyHashableRepresentation` and `NSData._toCustomAnyHashable()`. The
+  probes named here stay in the tree; api-docs no longer names them.
+- The five option sets: `main` marks them `"membersTranscribed": false`; this unit had no flag.
+- The source of the five `Date` bridging entries: `main` cites
+  https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Date.swift ;
+  this unit cited
+  https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/Date.swift .
+
+The removal of `"membersTranscribed": false` from `NSData`, `NSMutableData` and `NSDate`
+(above) is kept: `main` had not changed those three entries.
+
+## Documented behavior
+
+### Data objects
+
+- D1. A data object wraps a buffer of bytes and gives it object behavior; it knows nothing of
+  what the bytes mean and swaps no byte order. `NSData` is immutable, `NSMutableData` can be
+  changed after creation. The possible size is bounded only by a theoretical limit of about
+  8 exabytes [ND], [NM], [G-DO].
+- D2. The two classes are abstract faces of a class cluster: an object is an instance of a
+  private subclass [G-WB]. `bytes` and `length` are the primitives of `NSData`, `mutableBytes`
+  and the setter of `length` those of `NSMutableData`; the other members rest on them [G-WB],
+  [G-WM].
+
+### Creating
+
+- D3. `init(bytes:length:)` copies `length` bytes from the buffer; the object owns the copy and
+  the caller keeps the original [NDm], [G-WB]. The pointer is optional in the declaration; no
+  page says what `nil` means.
+- D4. `init(bytesNoCopy:length:)` does not copy; the object takes the buffer, which must come
+  from `malloc`, and frees it when it is deallocated. `init(bytesNoCopy:length:freeWhenDone:)`
+  does the same when the flag is true and neither copies nor frees when it is false.
+  `init(bytesNoCopy:length:deallocator:)` calls the given block with the buffer and its length
+  when the object is deallocated; the block's default is `nil`. `length` must not exceed the
+  buffer [NDm], [G-WB].
+- D5. On `NSMutableData` the three no-copy initializers copy the bytes at once and then free
+  the buffer [NM], [G-WB].
+- D6. `init(data:)` makes an object with the contents of the given `Data` [NDm].
+- D7. `NSMutableData(capacity:)` answers an object of length 0 that can hold that many bytes;
+  the capacity is a hint, memory is taken as needed and later growth is not limited by it; a
+  capacity above four memory pages may be rounded up to a page. `NSMutableData(length:)`
+  answers an object of that many zero bytes. Both are failable [NMm].
+
+### Reading
+
+- D8. `length` is the number of bytes [NDm].
+- D9. `bytes` points to the contents; the pointer stays valid until the object is deallocated,
+  and for a mutable object also only until it is changed. For an object of length 0 the page
+  says the property is `nil` [NDm] (the Swift type has no `nil`: K10).
+- D10. `getBytes(_:length:)` copies from the start as many bytes as the smaller of its argument
+  and `length`. `getBytes(_:range:)` copies the bytes of the range and raises a range exception
+  when the range is not inside the bytes. The deprecated `getBytes(_:)` copies all bytes
+  [NDm].
+- D11. `enumerateBytes(_:)` calls the block once for each contiguous region, with a pointer to
+  the region, the region's range in the data, and a stop flag the block may set to end the
+  enumeration; an object whose bytes are contiguous gets one call [NDm].
+- D12. `subdata(with:)` answers the bytes of the range as a `Data` and raises a range exception
+  when the range is not inside the bytes [NDm].
+- D13. `range(of:options:in:)` answers the range of the first occurrence of the given bytes
+  inside the search range, or of the last with `.backwards`; with `.anchored` only an
+  occurrence at the start of the search range counts (at its end with `.backwards` too). It
+  answers `{NSNotFound, 0}` when nothing is found and when the needle is empty, and raises a
+  range exception when the search range is not inside the bytes. The page's sentence on what
+  the answered location is relative to can be read two ways (G9) [NDm], [SO].
+- D14. `description` is a string with a hexadecimal rendering of the contents "in a property
+  list format"; the page gives no example [NDm].
+- D15. As a `DataProtocol` an `NSData` has `startIndex` 0 and `endIndex` `length`; its
+  subscript answers the byte at a position by enumerating the regions; `regions` holds one
+  `Data` per region of `enumerateBytes(_:)`, each without a copy [OSS-DP].
+
+### Equality, hashing, copying
+
+- D16. `isEqual(to:)` is true when both hold the same number of bytes and each position holds
+  the same byte [NDm], [G-WB].
+- D17. `isEqual(_:)` answers false for `nil`; objects that are equal must have equal `hash`
+  values; the hash of a mutable object must not change while it is in a collection, which for
+  an object hashed by its contents means it must not be changed there [OE], [OH].
+- D18. Both classes adopt `NSCopying` and `NSMutableCopying`: `copy()` gives a read-only
+  object, `mutableCopy()` a mutable one, from either class [G-WB].
+
+### Changing a mutable data object
+
+- D19. The setter of `length` extends or truncates; bytes added by extending are zero. Any
+  change of length makes earlier `bytes` and `mutableBytes` pointers invalid.
+  `increaseLength(by:)` adds that many zero bytes [NMm], [G-WM].
+- D20. `mutableBytes` points to the object's own bytes and may be written through when the
+  length is not 0; for length 0 the pointer may or may not be null and may differ between
+  releases [NMm].
+- D21. `append(_:length:)` appends that many bytes from the buffer, `append(_:)` the contents
+  of a `Data` [NMm], [G-WM].
+- D22. `replaceBytes(in:withBytes:)` overwrites the range with bytes from the buffer (as many
+  as the range is long); it raises a range exception when the location of the range is not
+  inside the bytes and grows the object when the new bytes need it [NMm].
+- D23. `replaceBytes(in:withBytes:length:)` replaces the range with `length` bytes; when the
+  two lengths differ the object is resized and the bytes after the range move. A `nil` buffer
+  with length 0 deletes the range; an empty range with a positive length inserts [NMm].
+- D24. `resetBytes(in:)` sets the bytes of the range to zero; it raises a range exception when
+  the location is not inside the bytes and grows the object when needed [NMm].
+- D25. `setData(_:)` replaces the whole contents with those of the given `Data` [NMm].
+
+### Base64
+
+- D26. `base64EncodedString(options:)` and `base64EncodedData(options:)` (the same text as
+  UTF-8 bytes) insert no line ending by default. With `lineLength64Characters` or
+  `lineLength76Characters` a line ending follows each line of that length; it is carriage
+  return plus line feed unless the options name one: `endLineWithCarriageReturn`,
+  `endLineWithLineFeed`, or both [NDm], [BE].
+- D27. The decoding initializers answer `nil` when the input cannot be decoded. By default a
+  character outside the alphabet, a line break included, makes the input undecodable;
+  `ignoreUnknownCharacters` skips such characters [NDm], [BD].
+- D28. The deprecated `base64Encoding()` equals `base64EncodedString(options:)` without
+  options; the deprecated `init(base64Encoding:)` decodes as
+  `init(base64EncodedString:options:)` does but ignores unknown characters [NDm].
+
+### Files
+
+- D29. `write(toFile:atomically:)` and `write(to:atomically:)` write the bytes and answer
+  whether they succeeded. With the flag true the bytes go to an auxiliary file first, which is
+  renamed to the destination only if the write succeeded, so the destination holds either all
+  the bytes or what it held before. Only file URLs are supported, and the URL form then equals
+  the path form. A tilde in a path is not expanded [ND], [NDm].
+- D30. `write(toFile:options:)` and `write(to:options:)` do the same and throw on failure;
+  `.atomic` equals the true flag; `.withoutOverwriting` makes the write fail with an error
+  when the destination exists and cannot be combined with `.atomic`; the file-protection
+  constants choose when the file is readable on a locked device, and `fileProtectionMask` is
+  the mask the system uses to read those constants out of a set [NDm], [WO].
+- D31. `init(contentsOfFile:)` and `init(contentsOf:)` answer `nil` when the file cannot be
+  read (a malformed URL or a missing file among the reasons); the forms with `options` throw
+  instead; the path form without options equals the form with empty options. The path is
+  absolute [NDm], [G-WB].
+- D32. `.mappedIfSafe` and `.alwaysMapped` are hints to map the file (the second wins when
+  both are given), `.uncached` a hint to keep the file out of the file-system cache;
+  `dataReadingMapped` is the old name of `mappedIfSafe`, `mappedRead` of `dataReadingMapped`,
+  `uncachedRead` of `uncached` [RO].
+- D33. The deprecated `init(contentsOfMappedFile:)` and `dataWithContentsOfMappedFile(_:)` read
+  a file by mapping it; the class method answers `nil` when no object could be made [NDm].
+
+### Date objects
+
+- D34. A date object is immutable and holds one point in time as an interval in seconds from
+  the absolute reference date, 00:00:00 UTC on 1 January 2001, independent of calendar and
+  time zone [NT].
+- D35. `init(timeIntervalSinceReferenceDate:)` is a designated initializer and makes the date
+  that many seconds from the reference date, earlier for a negative number. The instance
+  property `timeIntervalSinceReferenceDate` is that interval and the primitive a subclass
+  overrides. `init()` is the other designated initializer and makes the current time [NTm].
+- D36. `init(timeIntervalSince1970:)` counts from 00:00:00 UTC on 1 January 1970, and
+  `timeIntervalSince1970` is the interval from then; `NSTimeIntervalSince1970` is the number of
+  seconds between the two reference dates [NTm], [T70]. (By the calendar that is 11,323 days,
+  978,307,200 seconds; the page does not print the number: T3.)
+- D37. `init(timeInterval:since:)` makes the date that many seconds after the given one;
+  `init(timeIntervalSinceNow:)` that many after the current time;
+  `addingTimeInterval(_:)` answers a new date that many seconds after the receiver, whose
+  representation may differ from the receiver's [NTm].
+- D38. `timeIntervalSince(_:)` is the receiver's time minus the argument's, negative when the
+  receiver is earlier; `timeIntervalSinceNow` is the same against the current time. The class
+  property `timeIntervalSinceReferenceDate` is the current time as an interval; `now` equals
+  `NSDate()` and does not change after it is read [NTm].
+- D39. `compare(_:)` answers `.orderedSame` when the two are exactly equal,
+  `.orderedDescending` when the receiver is later, `.orderedAscending` when it is earlier, and
+  sees differences below a second. `isEqual(to:)` is true only for exactly equal dates
+  [NTm].
+- D40. `earlierDate(_:)` and `laterDate(_:)` answer the earlier and the later of the two,
+  decided with `timeIntervalSince(_:)`, and the receiver when both are the same time [NTm].
+- D41. `distantFuture` and `distantPast` are dates centuries away, meant as "never" and "long
+  ago" [NTm].
+- D42. `description` is a text for debugging. `description(with:)` with `nil` formats as
+  `description` does, and its page gives that format as year-month-day, a space, the time as
+  hours:minutes:seconds, a space and the zone offset from UTC as a sign and four digits; with
+  an `NSLocale` it formats for that locale [NTm].
+- D43. The legacy members: `init(string:)` and `date(with:)` read the format of D42, all fields
+  required, the offset with its sign; `description(withCalendarFormat:timeZone:locale:)`
+  formats with conversion specifiers, a `nil` format meaning the format of D42 and a `nil`
+  zone the default zone; `date(withCalendarFormat:timeZone:)` answers an `NSCalendarDate`; the
+  two natural-language members read colloquial English phrases with the user's defaults and
+  are discouraged; `addTimeInterval(_:)` is the old `addingTimeInterval(_:)` [NTm].
+- D44. `customPlaygroundQuickLook` is the `.text` case holding the date formatted by a
+  `DateFormatter` of medium date style and short time style [OSS-NT].
+- D45. A subclass must override the instance property `timeIntervalSinceReferenceDate` and
+  `init(timeIntervalSinceReferenceDate:)`, in terms of the absolute reference date, and the
+  copying and coding protocols; comparisons with other dates then work [NT].
+
+### Bridging
+
+- D46. `Data` bridges to `NSData` and `NSMutableData`, `Date` to `NSDate`; a value and its
+  reference type have the same functionality and are cast into each other with `as`
+  [ND], [NM], [NT], [WFT], [RC].
+- D47. `Data` to `NSData` [OSS-D]: an empty value gives `NSData()`; a value whose bytes the
+  value holds inline (up to 14 bytes on a 64-bit host in that source) gives a new object with
+  a copy of the bytes; a larger value gives an object of a private subclass that shares the
+  value's storage, whose `copy()` is itself and whose `mutableCopy()` is a new
+  `NSMutableData` with a copy of the bytes.
+- D48. `NSData` to `Data` [OSS-D]: the three bridging functions all answer
+  `Data(referencing:)` of the object, which for length 0 is the empty value and otherwise
+  wraps `copy()` of the object, so a later change of a mutable source is not seen; the
+  conditional cast never fails; a `nil` reference bridged unconditionally is the empty value.
+- D49. `Date` to `NSDate` makes `NSDate(timeIntervalSinceReferenceDate:)` of the value's
+  interval; `NSDate` to `Date` makes the value from the object's
+  `timeIntervalSinceReferenceDate`, never fails, and so works for a subclass too [OSS-T].
+- D50. In an `AnyHashable` an `NSData` stands as the `Data` it bridges to and an `NSDate` as
+  the `Date` it bridges to [OSS-D], [OSS-T].
+
+## Means of observation
+
+What a probe needs in order to record these behaviors on both platforms; nothing here is a
+statement about Apple's behavior.
+
+- **Record Swift values only.** `Bool`, `Int`, `String`, `Double`, and arrays and string-keyed
+  dictionaries of them. Bytes are recorded as an array of `Int` (0 to 255) read with
+  `getBytes(_:length:)` into a buffer the probe owns, or from the `Data` a member answers;
+  never a pointer, an address, an `NSData`, a `Data` or an `NSDate` handed to the recorder. A
+  `Double` is rounded to 6 decimals by the recorder (R22), so an interval whose exact value is
+  the question is also recorded as a `Bool` (`ti == expected`), and a non-finite one as
+  `isNaN` and `isInfinite`.
+- **The usual data.** "The bytes 1 to n" is an `NSData` made with `init(bytes:length:)` from
+  a Swift `[UInt8]` inside `withUnsafeBytes`; a mutable one is `NSMutableData` made the same
+  way. Items of group B say which objects come from `as` instead.
+- **`NSNotFound`** is recorded as the `Bool` `location == NSNotFound`, never as the number.
+- **Hash values** are recorded as equalities between two hashes or against a value the item
+  names, never as numbers.
+- **Identity** is observed with `===` on two objects that are both alive; every object whose
+  identity matters is kept in a constant to the end of the probe (R67). Identity is asked only
+  of data objects, never of `NSDate` objects (N7).
+- **Class and mutability** are recorded through `is NSMutableData`, and, because a class
+  cluster may answer that for an object that cannot be changed, also through independence:
+  the bytes of one object after the other was changed.
+- **Deallocators.** The flag a deallocator block sets lives in an object the probe holds; the
+  data object is made and released inside an `autoreleasepool` the probe drains, and the flag
+  is read after it (R67). A buffer handed to a no-copy initializer comes from `malloc`.
+- **Files.** A probe makes a directory of its own under `NSTemporaryDirectory()`, named by a
+  constant of the probe, removes it first if it is there and again at the end, and names files
+  inside it. No path, URL or error text is recorded: a path is absolute and differs by host
+  (R20). An error is recorded as `(error as NSError).domain`, `.code`, and for
+  `userInfo[NSUnderlyingErrorKey]` the same two; a directory listing as the sorted names.
+- **Time.** No probe records the current time. The members that read the clock are recorded
+  only as a `Bool` relation with a wide margin (T11). A description is recorded only after the
+  probe has set `NSTimeZone.default` to a named zone that is not UTC and has no daylight time
+  (`Asia/Tokyo`), and it restores the earlier value before it ends (R20).
+- **May end the process.** Items so marked can raise an Objective-C exception, which Swift
+  cannot catch, or trap. Each such call is alone in its probe, made after every other value of
+  its case has been recorded, and handled by R64 if it ends the process. The calls the pages
+  say raise are not made at all (N1).
+- **Building on Linux.** A baseline probe is built on Linux against the toolchain's Foundation.
+  Members that module lacks or spells differently are found by building, not from this memo.
+- An item is a group for reference, not one behavior. Each case an item lists (one input, one
+  member on one kind of receiver) is a behavior with an answer of its own (R19).
+
+## Unspecified: confirm with a probe
+
+### K: what the compiler decides
+
+Each spelling below is alone in a compile probe, so that a refused one fails nothing else. When
+the oracle's build refuses one, the entry is corrected from the diagnostic (R28) and the fact is
+recorded in a section "What the oracle's build refused".
+
+- K1. `NSData(contentsOfURL:)` and `NSData(contentsOfURL:options:)`: the list page names them,
+  twice each, without text. Open: they build, or only `init(contentsOf:)` and
+  `init(contentsOf:options:)` do. (The like spelling of `NSArray` was refused by the oracle's
+  build; a fact of that class.)
+- K2. `NSData(base64EncodedString:options:)` and `NSData(base64EncodedData:options:)` beside
+  the two `init(base64Encoded:options:)`: all four build, or only the two with the short
+  label.
+- K3. `NSDate(timeInterval:sinceDate:)` beside `init(timeInterval:since:)`.
+- K4. `NSMutableData` as `Sendable`, and `NSDate` as `Sendable`: a function generic over
+  `T: Sendable` takes the class without a diagnostic, or not. `NSData` is not listed as
+  `Sendable`; no probe can show a missing conformance, so that side stays with the page.
+- K5. The deprecated members each build with a warning or are refused: `getBytes(_:)`,
+  `base64Encoding()`, `init(base64Encoding:)`, `init(contentsOfMappedFile:)`,
+  `dataWithContentsOfMappedFile(_:)`, the three old names of `ReadingOptions`,
+  `WritingOptions.atomicWrite`, `customPlaygroundQuickLook`, and the seven legacy members of
+  `NSDate`. `date(withCalendarFormat:timeZone:)` is called without naming its result type.
+- K6. The requirement members of [OSS-DP]: `startIndex`, `endIndex`, the `Int` subscript
+  answering a `UInt8`, and `regions` as `[Data]`, each on a value typed `NSData`.
+- K7. The default arguments: `options:` may be left out of the two reading initializers, the
+  two writing methods, the Base64 members and `range(of:in:)`; `deallocator:` may be left
+  out, which then is the spelling of `init(bytesNoCopy:length:)` and must not be ambiguous.
+- K8. The result types of "Decisions taken from the pages": `subdata(with:)` and
+  `base64EncodedData(options:)` assign to a `Data`, `earlierDate(_:)`, `laterDate(_:)`,
+  `distantFuture`, `distantPast`, `now` to a `Date`, `addingTimeInterval(_:)` on a subclass
+  of the probe to that subclass, `dataWithContentsOfMappedFile(_:)` to an `Any?`.
+- K9. The failable initializers: `NSMutableData(capacity:)` and `NSMutableData(length:)`
+  assign to an optional and need unwrapping; `NSData(contentsOfFile:)` likewise;
+  `NSData(bytes:length:)` and `NSData(data:)` do not.
+- K10. `bytes` assigns to a non-optional `UnsafeRawPointer`, for an empty object too (the
+  value of that pointer is N4).
+- K11. `NSData` and `NSDate` values compare with `==` and enter a `Set` without any
+  declaration of the probe (`Equatable`, `Hashable`); `NSDate` values do not order with `<`
+  (no page lists `Comparable`; not probed, a refusal cannot be a probe).
+
+### C: creating data
+
+- C1. `init(bytes:length:)` copies: after the source array is overwritten the object still
+  holds the first bytes. Inputs: 4 bytes; 1 byte; 300 bytes.
+- C2. `NSData(bytes: nil, length: 0)` and `NSData(bytes: p, length: 0)` with a valid pointer:
+  `length`. Open: an empty object, or the process ends for the `nil` one. May end the process.
+- C3. `NSData()` and `NSMutableData()`: `length` 0, equal to each other by `isEqual(_:)`.
+- C4. `init(bytesNoCopy:length:freeWhenDone:)` with `false` on `NSData`: after a byte of the
+  buffer is changed, the object's bytes. Open: the change is seen (no copy, D4), or not.
+  The probe frees the buffer after the object is gone.
+- C5. `init(bytesNoCopy:length:deallocator:)` on `NSData`: the block has not run while the
+  object lives; after the pool is drained it has run exactly once, its pointer equals the
+  buffer's (`Bool`) and its length is the given length. Inputs: 8 bytes; 0 bytes with a valid
+  buffer (open: the block runs for an empty object, or never).
+- C6. The same initializer on `NSMutableData` (D5): whether the block has run when the
+  initializer returns, while the object still lives, and how often it has run after the pool
+  is drained (once). Open: run at once (the copy of D5), or only at deallocation. The buffer
+  is not touched by the probe after the call.
+- C7. `init(data:)` with a `Data` of 5 bytes and with the empty `Data`: bytes and length; with
+  a `Data` made by `as` from an `NSMutableData` that is changed afterwards: unchanged, or not.
+- C8. `NSMutableData(capacity:)` with 0, 16 and 100000: non-`nil`, `length` 0; then 20 bytes
+  appended to the one of capacity 16: `length` 20 and the bytes (the capacity is no limit,
+  D7). With -1: May end the process; open: `nil`, an empty object, or the process ends.
+- C9. `NSMutableData(length:)` with 0, 1 and 4096: non-`nil`, `length`, every byte 0 (the sum
+  of the bytes).
+- C10. The inherited initializers on the subclass: `NSMutableData(bytes:length:)`,
+  `NSMutableData(data:)` and `NSMutableData(contentsOfFile:)` each answer an object that
+  `is NSMutableData` and that `append` extends.
+
+### G: reading data
+
+- G1. `length` of 0, 1 and 70000 bytes.
+- G2. `getBytes(_:length:)` into a buffer of 8 bytes preset to 0xAA from an object of 4
+  bytes: with length 4, 2, 0 and 8, the buffer afterwards. Open for 8: the first 4 bytes
+  are copied and the rest untouched (D10), or more is written.
+- G3. `getBytes(_:range:)` with a range inside (1, 2), the whole range, the empty range at 0
+  and the empty range in the middle: the buffer. The empty range at the end (`length`, 0), and
+  on an empty object (0, 0): open: nothing is copied, or the process ends. May end the
+  process.
+- G4. The deprecated `getBytes(_:)`: a buffer of exactly `length` bytes receives all (K5).
+- G5. `enumerateBytes(_:)` on an object of 6 bytes: the number of calls, each range, the bytes
+  read through the pointer. On an empty object: open: no call, or one call with an empty
+  range. Setting the stop flag in the first call: no later call. On a `Data` of 100 bytes
+  bridged with `as`: the number of calls and the ranges.
+- G6. `subdata(with:)`: a range inside; the whole range; the empty range at 0 and in the
+  middle (count 0). The empty range at the end and on an empty object: open: an empty `Data`,
+  or the process ends. May end the process.
+- G7. `subdata(with:)` of an `NSMutableData`, which is changed afterwards: the `Data` keeps
+  the old bytes, or shows the new ones.
+- G8. `range(of:options:in:)` in the bytes `1 2 3 1 2 3 1 2` over the whole range: the needle
+  `1 2` with no option (first), `.backwards` (last), `.anchored`, both; the needle `2 3` with
+  `.anchored` (a miss although present); the needle `3 1 2` with `.anchored` and `.backwards`
+  (a hit at the end); a needle that is absent; the empty needle (a miss, D13); a needle equal
+  to the whole; a needle longer than the whole. Recorded: `location == NSNotFound`, and
+  otherwise location and length.
+- G9. The same data, search range (2, 5), needle `1 2`: the location. Open: 3, counted from
+  the start of the data, or 1, counted from the start of the search range. With `.backwards`
+  and a needle that straddles the end of the search range (`1 2` in the range (2, 5) ends at
+  5, the occurrence at 6 lies outside): found at 3, or a miss.
+- G10. Overlapping occurrences: the needle `7 7` in `7 7 7` forwards (0) and backwards (1, or
+  0).
+- G11. The empty search range in the middle and at the end, with a non-empty needle: a miss,
+  or the process ends for the one at the end. May end the process.
+- G12. `description` of data of 0, 1, 4, 5, 8, 9, 16, 24, 32, 33 and 1024 bytes (the byte at
+  index i is i modulo 256, plus one object of the single byte 0x0a and one of 0xff). Open: the
+  bracket characters; lower or upper case digits; whether bytes are grouped and by how many;
+  whether the length is printed; whether a long object is cut and at which count; whether an
+  empty object prints brackets alone. `debugDescription`, `String(describing:)` and `"\(x)"`
+  of the 4-byte object: equal to `description`, or not. The same of an `NSMutableData` and of
+  a bridged `Data` of 4 and of 100 bytes: the same text as the plain object of those bytes, or
+  not.
+- G13. The collection face [OSS-DP]: `startIndex`, `endIndex`, `count`, the subscript at 0
+  and at the last index, `Array(data)`, the bytes of `for` over the object, `regions.count`
+  and the bytes of each region, for objects of 0 and of 5 bytes; `first` and `last`; the
+  subscript at `endIndex` is not made (N1).
+
+### Q: equality and copying of data
+
+- Q1. `isEqual(to:)`: equal bytes; one byte different at the start, at the end; a prefix (a
+  different length); two empty objects.
+- Q2. `isEqual(_:)`: an `NSData` against an `NSData`, an `NSMutableData`, and a `Data` passed
+  as `Any`, all of the same bytes (open for each: true, or false for the mixed kinds); against
+  `nil` (false, D17), an `NSString` of the same UTF-8 bytes, an `NSNull`, an `NSArray` of the
+  byte values; an `NSMutableData` against an `NSData` (the other direction).
+- Q3. `==` between two `NSData` constants of equal bytes that are distinct objects, and `!=`
+  of different bytes: `==` follows `isEqual(_:)`, or identity.
+- Q4. `copy()` of an `NSData` made from bytes: `===` the receiver, or a new object; equal by
+  `isEqual(_:)`. `copy()` of an `NSMutableData`: not identical; after the original is
+  appended to, the copy's bytes are the old ones; whether the copy `is NSMutableData`.
+- Q5. `mutableCopy()` of an `NSData` and of an `NSMutableData`: `is NSMutableData`, not
+  identical, equal; after the copy is appended to, the original is unchanged, and the other
+  way for the mutable original.
+- Q6. `copy()` and `mutableCopy()` of an object bridged from a `Data` of 100 bytes (D47):
+  identical to the receiver for `copy()`, or not; the mutable copy independent of the value.
+
+### H: hashes
+
+- H1. Two distinct `NSData` of equal bytes: equal `hash`. An `NSData` and an `NSMutableData`
+  of equal bytes: equal, or not (it follows Q2 when that is true). Two empty objects.
+- H2. How much of the contents the hash reads. Two objects of 200 bytes that differ only in
+  byte 0; only in byte 79; only in byte 80; only in byte 199; and two that share the first
+  200 bytes and differ in length (200 and 201): for each pair whether the hashes are equal.
+  Open: the whole contents are hashed, or a prefix and perhaps the length.
+- H3. An `NSMutableData` before and after a byte is appended: the hash changed, or not.
+- H4. `hashValue == hash` for an `NSData` and for an `NSDate`; a `Set<NSData>` of three
+  objects, two of equal bytes: count 2.
+- H5. `NSDate.hash`: equal for two objects of the same interval. For the intervals 0, 1,
+  1.25, 1.75, -1.25, 86400 and 700000000.5: whether `hash == Int(ti)` (truncation), whether
+  `hash == Int(ti.rounded(.down))`, whether `hash == Int(bitPattern: UInt(ti.bitPattern))`,
+  and whether the hashes of 1.25 and 1.75 are equal. Open: the hash is the integer part of the
+  interval, a function of all its bits, or something else; the four `Bool`s of each input tell
+  those apart without recording a number.
+
+### M: changing a mutable data object
+
+Each case records `length` and the bytes afterwards. The receiver is the bytes 1 to 5 unless
+said.
+
+- M1. `append(_:length:)` with 3 bytes; with length 0 and a valid pointer; onto an empty
+  object. `append(_:)` with a `Data` of 3 bytes; with the empty `Data`; with the receiver
+  itself bridged (`m.append(m as Data)`): the contents doubled once, or not.
+- M2. The setter of `length`: to 8 (three zero bytes, D19); to 2; to 0; to its own value; to 2
+  and then to 5: the last three bytes are zero, or the old 3, 4, 5 return. A negative value is
+  not set (N3).
+- M3. `increaseLength(by:)` with 3; with 0; on an empty object. With -1: open: the object
+  shrinks, nothing happens, or the process ends. May end the process.
+- M4. `replaceBytes(in:withBytes:)`: the range (1, 2) with two new bytes; the whole range;
+  the empty range at 2 (nothing changes, or not). The range (3, 4), which starts inside and
+  reaches 2 bytes past the end, with four new bytes: open: `length` 7 with the new bytes at
+  3 to 6 (grown, D22), or the process ends. The range (5, 2), whose location is the length:
+  open: appended (`length` 7), or the process ends. Both: May end the process.
+- M5. `replaceBytes(in:withBytes:length:)`: the range (1, 2) with 2 bytes (same size); with 4
+  bytes (grows to 7, the tail 4, 5 moved); with 1 byte (shrinks to 4); with `nil` and 0
+  (deletes, `length` 3, D23); the empty range (2, 0) with 2 bytes (inserts); the empty range
+  (0, 0) with 2 bytes (prepends); the whole range with `nil` and 0 (empties). The empty range
+  at the end (5, 0) with 2 bytes: open: appends, or the process ends. The range (1, 2) with
+  `nil` and length 3: open: three zero bytes are put in, or the process ends. Both: May end
+  the process.
+- M6. `resetBytes(in:)`: the range (1, 3) (zeros there, the rest kept); the whole range; the
+  empty range (2, 0). The range (3, 4), past the end by 2: open: `length` 7, bytes 3 to 6
+  zero (D24), or the process ends. The range (5, 3) at the length: open: three zero bytes
+  appended, or the process ends. Both: May end the process.
+- M7. `setData(_:)` with a `Data` of 2 bytes; with the empty `Data`; with the receiver itself
+  bridged (unchanged, or not).
+- M8. `mutableBytes`: a byte written through it shows in `getBytes` and in `subdata(with:)`;
+  written through the `mutableBytes` of a `mutableCopy()`, the original keeps its byte. The
+  pointer of an empty object is not read (D20).
+- M9. The inherited members on a mutable receiver after a change: `isEqual(to:)`,
+  `range(of:options:in:)`, `subdata(with:)` and `base64EncodedString()` all see the new
+  bytes.
+- M10. A long run: 1000 times `append` of one byte to `NSMutableData(capacity: 4)`: `length`
+  1000 and the sum of the bytes.
+
+### E: Base64
+
+- E1. `base64EncodedString()` of the empty object (`""`, or not), of 1, 2 and 3 bytes (the
+  padding), of the 256 bytes 0 to 255 (the alphabet, in one string), of 48 and of 57 bytes
+  (no line ending without an option, D26).
+- E2. Line options on 100 bytes: `lineLength64Characters` alone and `lineLength76Characters`
+  alone (the ending is CR LF, D26); each with `endLineWithLineFeed`, with
+  `endLineWithCarriageReturn`, with both. The text is recorded with CR and LF replaced by
+  visible marks.
+- E3. Open cases of the line options: an input whose text is exactly one line long (48 bytes
+  with 64, 57 bytes with 76): a line ending after it, or none; both length options together:
+  lines of 64, of 76, or none; an ending option without a length option: ignored, or not.
+- E4. `base64EncodedData(options:)`: its bytes are the UTF-8 bytes of the string of the same
+  options, for no option and for `lineLength64Characters`.
+- E5. Decoding with no option, by both `init(base64Encoded:options:)` forms: the texts of E1
+  come back to their bytes; `""` (open: an empty object, or `nil`); text with a line break
+  inside (`nil`, D27); with a space; with `-` and `_` in place of `+` and `/`; with the
+  padding missing (`QQ`, `QUI`); with one `=` too many; with `=` in the middle; of a length
+  not a multiple of 4 (`QUJDR`); with unused bits set in the last character (`QR==`): open
+  for each: `nil`, or the bytes recorded.
+- E6. The same texts with `ignoreUnknownCharacters`: the line break and the space are skipped
+  (D27); for the others open as in E5; a text of unknown characters only (`"\n \n"`): empty,
+  or `nil`.
+- E7. The `Data` forms: `init(base64Encoded:)` of the UTF-8 bytes of a valid text; of bytes
+  that are not UTF-8 (0xff 0xfe): `nil`, or not.
+- E8. The deprecated pair (K5): `base64Encoding()` equals `base64EncodedString()`;
+  `init(base64Encoding:)` of a text with a line break decodes (D28).
+
+### F: files
+
+- F1. `write(toFile:atomically:)` with `false` and with `true`, of 5 bytes: the result `true`,
+  the directory listing (one name: no auxiliary file is left, D29), and
+  `NSData(contentsOfFile:)` of the path: its bytes. The same with `write(to:atomically:)` and
+  a file URL, read back with `NSData(contentsOf:)`.
+- F2. An empty object written: the file exists with size 0 and reads back as a non-`nil`
+  object of length 0, or as `nil`.
+- F3. Writing 2 bytes over a file of 5, with and without the atomic flag: the file then holds
+  2 bytes.
+- F4. A destination whose directory does not exist: `write(toFile:atomically:)` answers
+  `false` for both flags; `write(toFile:options:)` throws: domain and code, and those of the
+  underlying error. A destination that is an existing directory: the same readings.
+- F5. `.withoutOverwriting`: onto a missing file (written); onto an existing file: throws,
+  domain and code, and the file keeps its old bytes. `[.atomic, .withoutOverwriting]` onto a
+  missing file: open: written, throws (domain and code), or the process ends. May end the
+  process.
+- F6. Reading a missing file: `init(contentsOfFile:)` and `init(contentsOf:)` answer `nil`;
+  the forms with `options` throw: domain and code, and those of the underlying error.
+  Reading a directory: the same readings. Reading with the empty path `""`: `nil`, and what
+  the throwing form throws.
+- F7. The reading options: `.mappedIfSafe`, `.alwaysMapped`, `.uncached`, and the first two
+  together, on a file of 5 bytes and on a file of 100000 bytes: the bytes equal those
+  written (length, first and last byte, sum).
+- F8. What is read is immutable or not: `NSData(contentsOfFile:)` cast with
+  `as? NSMutableData` is `nil`, or not; `NSMutableData(contentsOfFile:)` is mutable (C10).
+- F9. The protection options on a missing file, each alone: `noFileProtection`,
+  `completeFileProtection`, `completeFileProtectionUnlessOpen`,
+  `completeFileProtectionUntilFirstUserAuthentication`,
+  `completeFileProtectionWhenUserInactive`: the write succeeds and reads back, or throws
+  (domain and code).
+- F10. An `NSMutableData` written, then changed: the file keeps the bytes written.
+- F11. The deprecated mapped-file members (K5): both read a file of 5 bytes; both answer
+  `nil` for a missing file.
+- The errors: each failure has a domain and a code no page gives and no rule generates; this
+  group records them for the kinds of failure named (missing directory, destination is a
+  directory, destination exists, missing file, directory read, empty path) and for no other.
+  The failure kinds a file system can produce are not a domain a page bounds, so they cannot
+  be recorded whole (R68); a kind not listed here is "Not probed" (N8).
+
+### O: the option sets
+
+- O1. The raw value of every constant of the five option sets, the deprecated names among
+  them. No page gives a number, and no rule generates them: the domain (the 22 constants) is
+  recorded whole, in public probes (R68).
+- O2. The old names equal the new ones: `dataReadingMapped == mappedIfSafe`,
+  `mappedRead == mappedIfSafe`, `uncachedRead == uncached` (D32), `atomicWrite == atomic`
+  (open).
+- O3. `fileProtectionMask` against each of the five protection constants: whether the mask
+  contains it, and whether two protection constants intersect.
+- O4. The set algebra of one set: `[.backwards, .anchored]` contains each, its raw value is
+  the union; `init(rawValue:)` with 0 is empty and with a bit no constant has keeps the bit.
+
+### T: dates
+
+- T1. `NSDate(timeIntervalSinceReferenceDate:)` and the property back, for 0, 1, -1, 0.5,
+  1e-9, 700000000.123456, -63114076800 and 1e15: the value, and `==` with the input.
+- T2. Non-finite intervals: `.nan`, `.infinity`, `-.infinity`: the property's `isNaN` and
+  `isInfinite`; open: kept as given, or changed. May end the process.
+- T3. `NSTimeIntervalSince1970`: the value (D36 gives it by its meaning only).
+  `timeIntervalSince1970` of the dates of T1 equals the interval plus the constant (`Bool`),
+  and `NSDate(timeIntervalSince1970:)` of 0, of 978307200, of 0.1 and of -0.1: the reference
+  interval, and whether it equals the input minus the constant exactly.
+- T4. `init(timeInterval:since:)` with (10, the date 5), (-10, the date 5), (0.25, the date
+  1e9) and (0, a date): the interval. `addingTimeInterval(_:)` with the same pairs: the
+  interval of the result; the receiver unchanged; with 0: a date equal to the receiver.
+- T5. `timeIntervalSince(_:)`: (10, 4), (4, 10), a date and itself, and two dates 1e-7 apart
+  near 7e8: the value.
+- T6. `compare(_:)`, recorded as the raw value of the result: (1, 2), (2, 1), (1, 1); (0,
+  1e-9); (7e8, 7e8 + 1e-6); a date and the `Date` bridged from it. With a NaN date on either
+  side and on both, and +infinity against +infinity: open: which of the three results. May end
+  the process.
+- T7. `isEqual(to:)`: the pairs of T6. `isEqual(_:)`: against an `NSDate` of the same
+  interval that is another object (true, or not), a `Date` of the same interval passed as
+  `Any`, `nil` (false, D17), an `NSNumber` of the same number, an `NSString` of the
+  description, an `NSNull`. A NaN date against itself: true, or false.
+- T8. `==` between two `NSDate` constants of the same interval; `!=` of different ones.
+- T9. `earlierDate(_:)` and `laterDate(_:)`: (1, 2) and (2, 1): the interval of the answer;
+  equal dates (the interval; which object is not observable through a `Date`); a NaN date as
+  the receiver and as the argument: open: the receiver's interval, the argument's. May end the
+  process.
+- T10. `distantFuture` and `distantPast`: the interval of each (open: the page says
+  "centuries"); that the past is below 0 and the future above; two reads are equal; whether
+  each equals `Date.distantFuture` and `Date.distantPast`.
+- T11. The clock, as relations only, each `Bool` with a margin of 10 seconds:
+  `NSDate().timeIntervalSinceReferenceDate`, `NSDate.now.timeIntervalSinceReferenceDate` and
+  the class property `NSDate.timeIntervalSinceReferenceDate` each lie within the margin of
+  `Date().timeIntervalSinceReferenceDate`; `NSDate().timeIntervalSinceNow` lies in
+  (-10, 10); `NSDate(timeIntervalSinceNow: 1000).timeIntervalSinceNow` lies in (990, 1010);
+  `NSDate(timeIntervalSinceNow: -1000)` is earlier than `NSDate()` by `compare(_:)`.
+- T12. `copy()` of an `NSDate`: equal to the receiver, same interval. Identity is not asked
+  (N7).
+- T13. A subclass of the probe (one stored `Double`, the two overrides of D45): `compare(_:)`
+  against a plain date both ways, `isEqual(to:)`, `timeIntervalSince1970`,
+  `timeIntervalSince(_:)`, `earlierDate(_:)`, `addingTimeInterval(_:)` (the interval, and
+  whether the result is of the subclass), `description`, `hash` against the plain date's
+  (`Bool`), and the `Date` it bridges to: each follows the overridden property, or not. The
+  number of times the property is read is not recorded.
+
+### S: describing a date
+
+With the default zone set to `Asia/Tokyo` (see "Means of observation").
+
+- S1. `description` of the interval 0. Open: the fields and separators of D42; and the zone:
+  the text shows the time in UTC with the offset `+0000`, or in the default zone with `+0900`.
+- S2. `description(with: nil)` of the same date: equal to `description` (D42), or not.
+- S3. Fractions: the intervals 0.5, 0.999999, -0.5 and -0.000001: open: the fraction is
+  dropped toward the earlier second, toward zero, rounded, or printed.
+- S4. Far dates: -63114076800 (year 1), -63145612800 (a year before it), -1e11 (before year
+  0), 253402300800 (year 10000), 1e12, `distantPast`, `distantFuture`: the text. Open: the
+  width and sign of the year, the calendar used before 1582.
+- S5. Extremes: 1e18, -1e18, `Double.greatestFiniteMagnitude`, NaN, +infinity: the text,
+  open. May end the process.
+- S6. `debugDescription`, `String(describing:)` and `"\(d)"` of the interval 0: equal to
+  `description`, or not.
+- S7. `description(with:)` with `Locale(identifier: "en_US")`, `"fr_FR"` and `"ja_JP"` for
+  the intervals 0 and 700000000: the text. Open: everything but that it is localized; it also
+  shows which zone is used.
+- S8. `String(format: "%@", d)` and of an `NSData` of 4 bytes: equal to `description`
+  (`CVarArg`).
+- S9. The legacy members, if K5 builds them: `NSDate(string:)` of
+  `2001-03-24 10:45:32 +0600` and of `2001-01-01 00:00:00 +0000`: the interval; of a text
+  without the offset and of `""`: `nil`, or not.
+  `description(withCalendarFormat: nil, timeZone: TimeZone(identifier: "UTC"), locale: nil)`
+  of the interval 0, and with the format `%Y/%m/%d`: the text.
+  `date(with:)` of the first text: the interval of the result cast to `NSDate`.
+- S10. `customPlaygroundQuickLook` (K5): the case is `.text` (`Bool`); its text is not
+  recorded (N6).
+
+### B: bridging
+
+- B1. `Data` to `NSData` with `as`, for values of 0, 1, 14, 15 and 100 bytes (both sides of
+  the inline bound of D47): `length` and the bytes.
+- B2. `NSData` to `Data` with `as`, for objects of 0, 5 and 100 bytes: `count` and the bytes.
+  `NSMutableData` to `Data` the same.
+- B3. A change after bridging does not cross. An `NSMutableData` bridged to a `Data`, then a
+  byte appended and a byte overwritten through `mutableBytes`: the value's bytes are the old
+  ones (D48), or not. A `var` `Data` of 100 bytes bridged to an `NSData`, then the value
+  changed: the object's bytes are the old ones, or not; the same for 5 bytes.
+- B4. Identity across the bridge, for a `Data` of 100 bytes and one of 5: bridging the same
+  value twice gives the same object, or two; `(ns as Data) as NSData === ns` for an `NSData`
+  made from bytes, or not. Two empty values bridged: the same object, or not.
+- B5. Dynamic casts: `(d as AnyObject) is NSData`; `is NSMutableData` (open); an `NSData`
+  held as `Any` cast with `as? Data` (succeeds, D48); an `NSMutableData` held as `Any` cast
+  with `as? Data`; an immutable `NSData` cast with `as? NSMutableData` (`nil`, or not); a
+  `Data` held as `Any` cast with `as? NSData`; a `Date` held as `Any` cast with `as? NSDate`
+  and an `NSDate` held as `Any` cast with `as? Date`; an `NSData` cast with `as? Date` and an
+  `NSDate` with `as? Data` (`nil`).
+- B6. `Date` to `NSDate` and back, for 0, -1.5, 0.1, 700000000.123456, 1e15,
+  `Date.distantPast` and `Date.distantFuture`: the interval on the other side equals the
+  source exactly (`Bool`) and its value. NaN and +infinity: `isNaN`, `isInfinite` on the other
+  side. May end the process.
+- B7. `AnyHashable`: `AnyHashable(ns) == AnyHashable(d)` for equal bytes and
+  `AnyHashable(nsdate) == AnyHashable(date)` for the same interval (true by D50, or not);
+  `AnyHashable(ns).base is Data`, `is NSData`; a `Set<AnyHashable>` of both forms: count 1.
+- B8. Inside collections: `[d] as NSArray` holds an element that `is NSData`;
+  `NSArray(object: ns) as? [Data]` is non-`nil` with the bytes; `[date] as NSArray` and
+  `NSArray(object: nsdate) as? [Date]` the same; a `[String: Any]` holding a `Data` and a
+  `Date` cast to `NSDictionary` and read back with `as? NSData` and `as? NSDate`.
+- B9. The members that take the value type receive a bridged reference: `isEqual(to:)` with
+  `ns2 as Data`; `compare(_:)` with `nsdate2 as Date`; `append(_:)` with `ns as Data`.
+- B10. `Equatable` across: `(d as NSData) == ns` for equal bytes; `(ns as Data) == d`.
+
+### R: archiving
+
+- R1. `NSData.supportsSecureCoding`, `NSMutableData.supportsSecureCoding` and
+  `NSDate.supportsSecureCoding`: the `Bool`.
+- R2. A round trip through `NSKeyedArchiver.archivedData(withRootObject:requiringSecureCoding:)`
+  with `true` and `NSKeyedUnarchiver.unarchivedObject(ofClass:from:)`: an `NSData` of 5
+  bytes and of 0 bytes (the bytes), an `NSMutableData` (the bytes; whether what comes back
+  `is NSMutableData` and can be appended to), an `NSDate` of 0.5 (the interval, exactly).
+  The archive's bytes are not recorded here.
+
+### X: together
+
+- X1. An `NSData` as a dictionary key: two distinct objects of equal bytes set in an
+  `NSMutableDictionary` leave count 1; an `NSMutableData` used as a key and changed
+  afterwards: the entry is still found by an `NSData` of the old bytes (the key was copied),
+  or not.
+- X2. An `NSArray` of five `NSDate` objects sorted with `sortedArray(comparator:)` calling
+  `compare(_:)`: the intervals ascending; `index(of:)` of a distinct date of an equal
+  interval: found.
+- X3. A chain: bytes to `NSMutableData`, append, `subdata`, Base64 text, decode, write, read,
+  `isEqual(to:)` with the `subdata`: true.
+- X4. Two dates made through the 1970 initializer and the reference initializer for the same
+  moment (978307200 and 0): `isEqual(to:)`, `compare(_:)`, equal hashes.
+
+## Boundaries and interactions of each symbol
+
+Where the three kinds of case of §7.6 step 4 lie for each symbol; the item names are those
+above. Conformances are with the member that shows them.
+
+| Symbols | Normal | Boundary | Interaction |
+|---|---|---|---|
+| `NSData.init(bytes:length:)` | C1 | C2, C3 | Q1, B4 |
+| `init(bytesNoCopy:length:)`, `init(bytesNoCopy:length:freeWhenDone:)`, `init(bytesNoCopy:length:deallocator:)` | C4, C5 | C5 (0 bytes), K7 | C6, C10 |
+| `NSData.init(data:)` | C7 | C7 (empty) | C7 (bridged source), C10 |
+| `init(contentsOfFile:)`, `init(contentsOf:)` and the forms with `options`; `init(contentsOfURL:)` forms | F1, F7 | F2, F6 | F8, F10, K1 |
+| `init(contentsOfMappedFile:)`, `dataWithContentsOfMappedFile(_:)` | F11 | F11 (missing) | K5 |
+| the four Base64 initializers, `init(base64Encoding:)` | E5 | E5 (`""`, padding), E7 | E6, E8, K2 |
+| `NSData.init(coder:)`, `NSData:NSCoding`, `NSData:NSSecureCoding` | R2 | R2 (0 bytes) | R1, R2 (mutable) |
+| `NSData.length` | G1 | G1 (0), C3 | M2 |
+| `NSData.bytes` | C4 | K10 | M8 |
+| `getBytes(_:)`, `getBytes(_:length:)`, `getBytes(_:range:)` | G2, G3, G4 | G2 (0, 8), G3 (empty ranges) | M8, M9 |
+| `enumerateBytes(_:)` | G5 | G5 (empty) | G5 (bridged), G13 |
+| `subdata(with:)` | G6 | G6 (empty ranges) | G7, X3 |
+| `range(of:options:in:)`, `NSData.SearchOptions` and its members | G8 | G9, G10, G11 | M9, O1, O4 |
+| `NSData.isEqual(to:)`, `NSData:Equatable`, `NSData:NSObjectProtocol` | Q1 | Q1 (empty) | Q2, Q3, B9, B10 |
+| `NSData.description`, `NSData:CustomStringConvertible`, `NSData:CustomDebugStringConvertible`, `NSData:CVarArg` | G12 | G12 (0 and 1024 bytes) | G12 (bridged), S8 |
+| the four `write` methods, `NSData.WritingOptions` and its members | F1 | F2, F4, F5 | F3, F9, F10, O1 to O3 |
+| `NSData.ReadingOptions` and its members | F7 | O1, O2 | F7 (two options) |
+| `base64EncodedString(options:)`, `base64EncodedData(options:)`, `base64Encoding()`, `NSData.Base64EncodingOptions` and its members | E1, E2 | E1 (empty), E3 | E4, E8, X3 |
+| `NSData.Base64DecodingOptions` and its members | E6 | E6 (unknown only) | O1, O4 |
+| `NSData.startIndex`, `endIndex`, `subscript(_:)`, `regions`, and `NSData` as `Sequence`, `Collection`, `BidirectionalCollection`, `RandomAccessCollection`, `DataProtocol` | G13 | G13 (empty) | G5, K6 |
+| `NSData:Hashable` | H1 | H2 | H3, H4, X1 |
+| `NSData:NSCopying`, `NSData:NSMutableCopying` | Q4, Q5 | Q6 | X1 |
+| `NSMutableData.init(capacity:)`, `init(length:)` | C8, C9 | C8 (0, -1), C9 (0) | M10 |
+| `NSMutableData.length` | M2 | M2 (0, same) | M2 (shrink and grow) |
+| `NSMutableData.mutableBytes` | M8 | D20 (N4) | M8 (copy) |
+| `append(_:length:)`, `append(_:)` | M1 | M1 (0, empty) | M1 (itself), M10, B9 |
+| `increaseLength(by:)` | M3 | M3 (0, -1) | M2 |
+| `replaceBytes(in:withBytes:)`, `replaceBytes(in:withBytes:length:)` | M4, M5 | M4 and M5 (empty ranges, the end) | M9 |
+| `resetBytes(in:)` | M6 | M6 (empty, the end) | M9 |
+| `setData(_:)` | M7 | M7 (empty) | M7 (itself) |
+| the conformances of `NSMutableData` | as the rows of `NSData`, on a mutable receiver: G12, G13, Q2, Q5, H1, R2 | H3 | K4, M9 |
+| `NSDate.init()`, `now`, `timeIntervalSinceNow`, `init(timeIntervalSinceNow:)`, the class property `timeIntervalSinceReferenceDate` | T11 | T11 (negative offset) | T11 (against `Date()`) |
+| `init(timeIntervalSinceReferenceDate:)`, the instance property | T1 | T1 (0, 1e-9, 1e15), T2 | T13, B6 |
+| `init(timeIntervalSince1970:)`, `timeIntervalSince1970`, `NSTimeIntervalSince1970` | T3 | T3 (0, -0.1) | X4 |
+| `init(timeInterval:since:)`, `init(timeInterval:sinceDate:)`, `addingTimeInterval(_:)`, `addTimeInterval(_:)` | T4 | T4 (0) | T13, K3, K5, K8 |
+| `timeIntervalSince(_:)` | T5 | T5 (itself, 1e-7) | T13 |
+| `compare(_:)` | T6 | T6 (1e-9, NaN) | X2, B9, T13 |
+| `NSDate.isEqual(to:)`, `NSDate:Equatable`, `NSDate:NSObjectProtocol` | T7 | T7 (NaN) | T8, B10, X4 |
+| `earlierDate(_:)`, `laterDate(_:)` | T9 | T9 (equal, NaN) | T13 |
+| `distantFuture`, `distantPast` | T10 | S4 | B6 |
+| `NSDate.description`, `description(with:)`, `NSDate:CustomStringConvertible`, `NSDate:CustomDebugStringConvertible`, `NSDate:CVarArg` | S1, S2, S7 | S3, S4, S5 | S6, S8, T13 |
+| `NSDate:Hashable` | H5 | H5 (negative, fraction) | H4, X4 |
+| `NSDate:NSCopying`, `NSDate.init(coder:)`, `NSDate:NSCoding`, `NSDate:NSSecureCoding` | T12, R2 | R1 | T13 |
+| `NSDate:Sendable`, `NSDate:SendableMetatype`, `NSMutableData:Sendable`, `NSMutableData:SendableMetatype` | K4 | K4 | K4 |
+| the legacy members of `NSDate`, `customPlaygroundQuickLook` | S9, S10 | S9 (`""`) | K5 |
+| the eight conformances of each option set | O4 | O4 (0, unknown bit) | O2, O3 |
+| the bridges (`as`, the 16 entries without a compile probe) | B1, B2, B6 | B1 (0, 14, 15), B6 (extremes) | B3, B4, B5, B7, B8 |
+
+## Not probed
+
+Each case is left unobserved on purpose; the inputs that would settle it are named.
+
+- N1. The exceptions the pages document: a range not inside the bytes in `getBytes(_:range:)`,
+  `subdata(with:)` and the search range of `range(of:options:in:)` (D10, D12, D13); a range
+  whose location lies beyond the length in `replaceBytes(in:withBytes:)` and
+  `resetBytes(in:)` (D22, D24); the subscript of G13 at or beyond `endIndex`. Swift cannot
+  catch them. Inputs: the bytes 1 to 5 with the range (4, 2), and with the location 6.
+- N2. Buffers shorter than the stated length (`init(bytes:length:)` with a length above the
+  buffer, `getBytes` into a buffer too small, `append(_:length:)` beyond the buffer): the
+  pages make them the caller's error, and the result is memory outside the probe.
+- N3. Negative lengths other than C8 and M3: `init(bytes:length:)`, the setter of `length`,
+  `init(length:)`, `append(_:length:)`. Inputs: -1 in each.
+- N4. The value of `bytes` and of `mutableBytes` for an empty object (D9, D20), and any
+  address: host state (R67). Inputs: whether the pointer of `NSData()` equals that of
+  another empty object.
+- N5. Sizes that cost memory or time: the 8-exabyte limit (D1), a capacity near `Int.max`,
+  page rounding above four pages (D7), whether a large read is mapped (D32) and what happens
+  to mapped data when its file is changed or removed. Inputs: `NSMutableData(length:)` with
+  `Int.max`; a mapped read followed by a truncation of the file.
+- N6. What depends on the user's settings or the host's locale: the two natural-language
+  members, `description(with:)` given a dictionary, the text of `customPlaygroundQuickLook`,
+  `description(withCalendarFormat:timeZone:locale:)` with a `nil` zone, and any
+  `localizedDescription` of an error. Inputs: each under a fixed set of defaults, which a
+  probe cannot set.
+- N7. Identity of `NSDate` objects (`NSDate(timeIntervalSinceReferenceDate: 0) === ` another
+  of the same interval, `copy() === ` the receiver, `addingTimeInterval(0) === ` the
+  receiver, which object `earlierDate(_:)` answers on a tie): it may follow how the host's
+  architecture represents small objects, and D40's "the receiver" is not visible through the
+  `Date` the member returns.
+- N8. File cases outside group F: a URL that is not a file URL in the reading and writing
+  members (it could reach the network, R20); relative paths and a tilde (they depend on the
+  working directory and the home directory); permissions, a full disk, a symbolic link as the
+  destination, a write interrupted in the middle (D29's guarantee), what the protection
+  options do on a locked device, and every error they would produce.
+- N9. Concurrency: reading one `NSData` or `NSDate` from several threads, and changing an
+  `NSMutableData` while another thread reads it.
+- N10. `mutableCopy()` sent to an `NSDate` (the class does not adopt `NSMutableCopying`), and
+  a `nil` passed through Objective-C where a `Date` or `Data` parameter is not optional
+  (D39's undefined case): neither can be written in a Swift probe without ending the process
+  or leaving the public API.
+- N11. The compression members and SensorKit members ("Not in this area").
+
+## Ended the process
+
+None recorded: the oracle has not run the area. The calls marked "May end the process" (C2,
+C8 with -1, G3, G6, G11, M3 with -1, M4, M5, M6, F5, T2, T6, T9, S5, B6) are each alone in a
+public probe; a call that ends the oracle host's process is recorded here by its call, the
+receiver's type and state, the inputs, a precondition stated as a general property, and the
+public probes that bound it (R64), without the crash text or a source-file name (R66).
+
+## Probes
+
+The probe files are the probe author's stage; nothing here is a statement about Apple's
+behavior.
+
+- Public probes go to `conformance/probes/Foundation/ValueClasses/`: the 199 compile probes
+  the `api-docs` entries name, and the probes of the items above. A probe's name begins with
+  the item it observes in lower case (`g8_`, `s3_`); each case an item lists has its own
+  probe; every item of "Unspecified" has at least one public probe whose inputs make the
+  answers it leaves open differ (R59); the 22 raw values of O1 are all in public probes
+  (R68).
+- The holdout, in `conformance/holdout/Foundation/ValueClasses/`, holds about one probe in
+  five; each observes a case a public probe observes with other inputs (R60); no call marked
+  "May end the process" is in the holdout.
+- This section is brought to the files (counts by group, what has no probe and why) by the
+  unit that writes them.
+
+## For the implementer
+
+Not a statement about Apple's behavior.
+
+- The area is a baseline area; nothing under `Sources/` is written for it. The classes reach
+  the target through `Foundation/ValueClassesSources` and `Foundation/ValueClassesListing`,
+  which are judged by the goldens of these probes; `init(coder:)` and `encode(with:)` come
+  with the coding members (ADR-0055).
+- The documented exceptions of N1 are preconditions the pages state; an implementation traps
+  on them as the pages word them (a range not inside the bytes, a location beyond the
+  length), never on the inputs of a probe (PROMPT.md §2.3 item 1).
+- Until a golden answers an item of "Unspecified", the statements that rest on the open
+  source alone (D15, D44, D47 to D50) are the best source and still open; where a source and
+  a golden disagree the golden decides.
+- The bridge entries (`_ObjectiveCBridgeable` on `Data` and `Date`, the custom `AnyHashable`
+  form on the classes) are in `api-docs` so that the unit that declares them finds them
+  there; the file that implements them names [OSS-D] and [OSS-T] (PROMPT.md §2.3a).
