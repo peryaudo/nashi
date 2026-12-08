@@ -819,16 +819,24 @@ that would settle it:
   `_CFStrGetSpecialCaseHandlingLanguageIdentifierForLocale` of `CFString.c` names, so `trv_TW`
   and `azb` do not. A probe recording `"I".folding(options: .caseInsensitive, locale:)` for
   `az_AZ`, `tr`, `trv_TW` and `azb_IR` settles it.
-- X9. `%u` (and `%hu`, `%hhu`, `%lu`) with a locale formats the argument read as signed, as
-  `__CFStringAppendFormatCore` of `CFString.c` reads every integer argument and hands the
-  signed 64-bit value to the number formatter; without a locale `%u` stays the C library's
-  unsigned conversion (`format_32_bit_limits`). A probe recording
-  `String(format: "%u %lu", locale: Locale(identifier: "en_US"), -1 as Int32, UInt.max)` settles it.
-  Probe: `format_locale_unsigned_negative`.
-- X10. `maximumLengthOfBytes(using: .shiftJIS)` (and Windows Latin 1) is the length in UTF-16
-  code units, the default of `CFStringGetMaximumSizeForEncoding` in `CFString.c`. A probe
-  recording `"\u{3042}a".maximumLengthOfBytes(using: .shiftJIS)` settles it.
-  Probe: `maximumLengthOfBytes_shift_jis`.
+- X9. `%u` (and `%hu`, `%hhu`, `%lu`) with a locale: `__CFStringAppendFormatCore` of
+  `CFString.c` reads every integer argument as signed and hands the signed 64-bit value to the
+  number formatter; without a locale `%u` stays the C library's unsigned conversion
+  (`format_32_bit_limits`).
+  Oracle answers: the simulator contradicts the signed reading. With `en_US`, `%u` of
+  `-1 as Int32` and `%lu` of `UInt.max` are both written `18,446,744,073,709,551,615`, grouped
+  by the locale; `%u` of `7 as Int32` is `7`; without a locale `%u` of `-1 as Int32` is
+  `4294967295` (`format_locale_unsigned_negative`). Nashi reads the argument as signed at the
+  size the modifier names and formats those 64 bits as unsigned.
+  Not probed: whether `%hu` or `%hhu` of a negative argument with a locale is also 2^64 - 1 or
+  the value at its own size; a probe recording
+  `String(format: "%hu %hhu", locale: Locale(identifier: "en_US"), -1 as Int32, -1 as Int32)`
+  settles it.
+- X10. `maximumLengthOfBytes(using:)` for Shift JIS and Windows Latin 1: Nashi took the length in
+  UTF-16 code units, the default of `CFStringGetMaximumSizeForEncoding` in `CFString.c`.
+  Oracle answers: the simulator contradicts that for Shift JIS. It is twice the UTF-16 length
+  for Shift JIS (`"\u{3042}a"` gives 4, `"abc"` 6) and the UTF-16 length for Windows Latin 1
+  (`"\u{3042}a"` gives 2) (`maximumLengthOfBytes_shift_jis`).
 
 Unspecified: confirm with a probe (target declarations; probes named per item):
 

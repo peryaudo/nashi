@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/maximumLengthOfBytes_shift_jis",
+  "records": [
+    {
+      "key": "kanaAndAscii",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "ascii",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "windowsLatin1",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d872ea5e79ff6232e3a19045a65c0e2f7902bad4bccc1fe3722638b6c8de974"
+}

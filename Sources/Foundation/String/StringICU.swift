@@ -380,6 +380,7 @@ enum ICU {
 
     enum NumberValue {
         case integer(Int64)
+        case unsigned(UInt64)
         case double(Double)
     }
 
@@ -405,6 +406,9 @@ enum ICU {
         case .integer(let number):
             isInteger = true
             negative = number < 0
+        case .unsigned:
+            isInteger = true
+            negative = false
         case .double(let number):
             isInteger = false
             negative = number < 0
@@ -472,6 +476,9 @@ enum ICU {
         guard var written = filled({ buffer, capacity, status in
             switch value {
             case .integer(let number): return swift_unum_formatInt64(formatter, number, buffer, capacity, nil, &status)
+            case .unsigned(let number):
+                let digits = String(number)
+                return swift_unum_formatDecimal(formatter, digits, Int32(digits.utf8.count), buffer, capacity, nil, &status)
             case .double(let number): return swift_unum_formatDouble(formatter, number, buffer, capacity, nil, &status)
             }
         }) else {
