@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: Apache-2.0
+// L3: contains on a set whose one member is NSString a, asked with "a".
+import Foundation
+import ProbeKit
+
+/// An NSString of a Swift string.
+private func str(_ s: String) -> NSString { NSString(string: s) }
+
+func probe_Foundation_NSSet_l3_string_swift_string(_ r: Recorder) {
+    let s = NSSet(array: [str("a")])
+    r.record("contains", s.contains("a"))
+}

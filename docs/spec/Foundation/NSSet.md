@@ -1018,23 +1018,34 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 ## Ended the process
 
 Nothing yet: the area has not run on the oracle. The calls marked "May end the process" are C9
-(a negative capacity, three classes), M3 (`remove(_:)` of an absent object, two cases), V3
+(a negative capacity, the two classes that have `init(capacity:)`), M3 (`remove(_:)` of an absent object, two cases), V3
 (`@count`), V5 (two cases) and Z9. For each that ends the oracle host's process, this section
 records only that the process ended, the precondition as a property of the receiver and the
 inputs, and the probes that bound the case; the probe is then removed.
 
 ## Probes
 
-What the probe files of the area hold; nothing here is a statement about Apple's behavior. The
-probes are the probe author's stage and do not exist when this memo is first written.
+What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
-- Public probes go to `conformance/probes/Foundation/NSSet/`: the 116 compile probes the
-  `api-docs` entries name, and the probes of the items above. Each probe's name begins with the
-  item it observes in lower case (`c1_`, `t2_`), and each case that an item lists has its own
-  probe; every item of "Unspecified" has at least one public probe.
-- The holdout takes about a fifth of the probes; each holdout probe has a public probe that
-  observes the same case of the same item with other inputs, and no item and no case is
-  observed by the holdout alone.
+- Public probes are in `conformance/probes/Foundation/NSSet/`: 611 files, the 116 compile probes
+  the `api-docs` entries name (`compile_<Class>_<member>`, `compile_<Class>_conforms_<protocol>`)
+  and 495 probes of the items above. Each probe's name begins with the item it observes in lower
+  case (`c1_`, `t2_`), each case an item lists has a probe of its own, and every item of
+  "Unspecified" has at least one public probe. The four `t2_quoting_` probes and
+  `t2_quoting_beyond_ascii` record the domain of T2 whole, one table per probe, keyed by the code
+  point (`U+0041`).
+- The calls marked "May end the process" are each alone in a probe and come after a `before`
+  record: `c9_mutableset_capacity_negative`, `c9_countedset_capacity_negative`,
+  `m3_remove_absent`, `m3_remove_on_empty`, `v3_value_forkey_at_count`,
+  `v5_value_forkey_unknown`, `v5_setvalue_unknown`, `z9_null_value_forkey`.
+- K3's opposite case, `k3_sendable_nsset`, is expected not to build on the oracle; the
+  diagnostics of that build are its answer, and the probe is then removed.
+- The holdout, `conformance/holdout/Foundation/NSSet/`, holds 162 files (about a fifth of the
+  773): 37 compile probes that reach a declaration by a direct call with a typed result, or
+  require a conformance of a value, and 125 probes of items K2, K4 to K10, C1 to C13, L1 to L8,
+  A1 to A3, E1 to E9, Q1 to Q10, W1 to W4, T1, T4 to T8, V1, V2, V4, M1 to M12, B2 to B11, B13,
+  R1, R3, R5, Z2, Z3, Z5 to Z8, X2, X3 and X5. Each observes a case that a public probe of the
+  same item observes with other inputs; no item and no case is observed by the holdout alone.
 
 ## For the implementer
 
