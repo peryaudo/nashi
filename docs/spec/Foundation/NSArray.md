@@ -650,7 +650,12 @@ statement about Apple's behavior.
 - **Building on Linux.** A baseline probe is built on Linux against the toolchain's Foundation.
   Members that module may lack or spell differently (`#selector` with `sortedArray(using:)`,
   `sortedArrayHint`, `pathsMatchingExtensions(_:)`, the deprecated members, `Comparator`) are
-  found with `harness/build-request`, not from this memo.
+  found with `harness/build-request`, not from this memo. The probes using `#selector` of
+  `NSString.compare(_:)`, `NSString.caseInsensitiveCompare(_:)` and `NSNumber.compare(_:)` stay
+  as they are: they record what the simulator does, and where the target's Foundation lacks an
+  Objective-C `compare:` the missing member belongs to the areas Foundation/NSString and
+  Foundation/NSNumber, not to a change of these probes. Probes that need `NSNull`, keyed
+  archiving, property-list files or the root class's key-value coding wait for those areas.
 - An item is a group for reference, not one behavior. Each case an item lists (one input, one
   member on one kind of receiver) is a behavior with an answer of its own; PROMPT.md §7.1 and
   RULEBOOK R19 apply to the case, not to the item.
@@ -1089,7 +1094,9 @@ probes that held them were removed.
   `description(withLocale:indent:)` is called only when a locale is given.
 - T9. What Swift's protocols show: `String(describing: a)` and `"\(a)"` against `a.description`
   (two `Bool`s); `a.debugDescription` against `a.description` (a `Bool`);
-  `String(reflecting: a)` against `a.description` (a `Bool`).
+  `String(reflecting: a)` against `a.description` (a `Bool`); the text and UTF-16 units of
+  `a.debugDescription` and of `String(reflecting: a)` for the strings `a`, `b` (probes
+  `t9_debug_description_text`, `t9_reflecting_text`).
 - T10. `customMirror` of an empty array, of the strings `a`, `b`, `c` and of an `NSMutableArray`
   of two: the number of children, the `displayStyle` as a string made by the probe from the
   enum's case (or `"nil"`), the labels of the children (each a string or `"nil"`), whether the
