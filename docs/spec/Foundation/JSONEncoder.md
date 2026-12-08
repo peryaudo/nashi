@@ -487,12 +487,25 @@ oracle; the oracle's answers are the goldens the sections above cite.
   need to answer only for the patterns, offsets and dates the nine probes and the holdout
   probes of the same group give, and whatever they are not made to answer stays a trap of
   `nashiUnimplemented`, never a made-up string (PROMPT.md §2.3 item 2).
-- T3. The other 323 public probes name only types swift-foundation holds (`Data`, `Date`,
-  `Decimal`, `URL`, `UUID`, `Locale`, `Calendar`, `TimeZone`) and the standard library. Whether
+- T3. The other 322 public probes, all but the nine of T2 and the one of T5, name only types
+  swift-foundation holds (`Data`, `Date`, `Decimal`, `URL`, `UUID`, `Locale`, `Calendar`,
+  `TimeZone`) and the standard library. Whether
   each passes on the target is what the area's gate prints; this memo predicts none of it. The
   differences of the target's build from the toolchain's that could reach this area are those
   `docs/known-gaps.md` lists under "Foundation on the target" (the branches the sources take
   where they ask for iOS; a type of swift-foundation described with its module's name).
+- T5. `float_cgfloat_infinity` names `CGFloat` (`[CGFloat.infinity]` encoded under
+  `convertToString`), the public probe that settles the "Unspecified" item on `CGFloat`
+  (R59); it stays. `CGFloat` is not on the target: swift-foundation does not declare it,
+  nothing under `Sources/` does, and `api-docs/` has no entry for it, so the probe fails to
+  build there ("cannot find 'CGFloat' in scope"). Declaring it first needs entries in
+  `api-docs/Foundation.json` for the structure and the members and conformances its page gives
+  (https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct; among them
+  `BinaryFloatingPoint` and `Codable`), spec work not yet done. What this area needs of it:
+  the static `infinity`, and that `JSONEncoder` treats a `CGFloat` as its golden shows (the
+  strategy applied to it, or not). Until the declaration exists the area is not listed for the
+  target, because listing it makes this probe and the DateFormatter probes of T2 that are in
+  `conformance/PASSING.txt` ratchet failures.
 - T4. The order of unsorted keys stays undecided (see "Not probed"; `docs/known-gaps.md`,
   2026-11-24): no probe observes it and the target may give any order.
 
@@ -537,5 +550,7 @@ https://developer.apple.com/documentation/foundation/dateformatter and below it 
 - Not probed in this area: the getters before an assignment and after assigning `nil`. They give
   the documented defaults (the user's locale, the system's time zone [loc], [tz]) and the
   locale's calendar; `Foundation/DateFormatter` holds the probes that settle them.
-- Still missing on the target: `CGFloat`, which `float_cgfloat_infinity` names (T3 missed it);
-  nothing under `Sources/` declares it yet.
+- Still missing on the target: `CGFloat` (T5). With the area listed for the target the public
+  probes stood at 322 of 332 before the change above: the nine DateFormatter / `formatted(_:)`
+  probes of T2 and `float_cgfloat_infinity` failed, eight of the ten being in
+  `conformance/PASSING.txt`.
