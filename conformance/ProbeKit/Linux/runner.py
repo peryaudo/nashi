@@ -903,6 +903,48 @@ class Runner:
         self.pool.check()
         return process.returncode, out, err.decode("utf-8", "replace")
 
+    def tools_at_once(self, commands, timeout, cwd=None):
+        """Runs tools without input, all at once, with no thread of this process for any of
+        them: each writes its standard error to a file of its own and its standard output to
+        nothing. Returns (status, standard error) of each, in order. Every one is killed when
+        one cannot be started, when the run stops, or when they have not all ended within
+        `timeout` seconds of the first start."""
+        started, said = [], []
+        deadline = time.monotonic() + timeout
+        try:
+            for argv in commands:
+                err = tempfile.TemporaryFile()
+                said.append(err)
+                try:
+                    process = subprocess.Popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=err, cwd=cwd, start_new_session=True)
+                except OSError as error:
+                    raise Stop(FAILED, "%s cannot be run (%s)" % (argv[0], type(error).__name__))
+                started.append(process)
+                if self.pool is not None:
+                    self.pool.started(process)
+            for argv, process in zip(commands, started):
+                try:
+                    process.wait(timeout=max(0, deadline - time.monotonic()))
+                except subprocess.TimeoutExpired:
+                    raise Stop(FAILED, "%s gave no answer within %d seconds" % (one_line(" ".join(argv[:3])), timeout))
+        finally:
+            for process in started:
+                if self.pool is not None:
+                    self.pool.ended(process)
+                if process.poll() is None:
+                    Pool.end(process)
+                    process.wait()
+            answers = []
+            for process, err in zip(started, said):
+                err.seek(0)
+                answers.append((process.returncode, err.read().decode("utf-8", "replace")))
+                err.close()
+            for err in said[len(started):]:
+                err.close()
+        if self.pool is not None:
+            self.pool.check()
+        return answers
+
     def discover(self):
         """Every probe of the tree, by the table of tools/gen-registry, with its source."""
         listing = os.path.join(self.sealed, "table.json")
@@ -1636,23 +1678,9 @@ class Runner:
             mine = os.path.join(work, "primary-%d" % index)
             self.replace(mine, ("\n".join(sources[index::count]) + "\n").encode())
             commands.append(self.limiter + base + ["-diagnostic-style", "llvm", "-filelist", every, "-primary-filelist", mine])
-        done = [None] * count
-
-        def one(index):
-            try:
-                done[index] = self.tool(commands[index], TYPE_CHECK_TIMEOUT, cwd=self.root)
-            except Stop as stop:
-                done[index] = stop
-        threads = [threading.Thread(target=one, args=(index,)) for index in range(count)]
-        for thread in threads:
-            thread.start()
-        for thread in threads:
-            thread.join()
-        stops = [outcome for outcome in done if isinstance(outcome, Stop)]
-        if stops:
-            raise first_stop(stops)
+        done = self.tools_at_once(commands, TYPE_CHECK_TIMEOUT, cwd=self.root)
         items, ended = [], False
-        for index, (status, _, err) in enumerate(done):
+        for index, (status, err) in enumerate(done):
             lines = [COLOR.sub("", line) for line in err.splitlines()]
             if status < 0 or status in (128 + 9, 128 + 15) or any(LIMIT_REACHED.match(line) or KILLED.search(line) for line in lines):
                 ended = True
