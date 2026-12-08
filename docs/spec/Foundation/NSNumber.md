@@ -1316,7 +1316,7 @@ case bound it (RULEBOOK R64).
 
 ## Probes
 
-553 probes: 435 public and 118 holdout (21.3%). Of the probes first written, those that call a
+567 probes: 445 public and 122 holdout (21.5%). Of the probes first written, those that call a
 labelled initializer did not build in the oracle's first run (K3) and were removed: in the
 public set the 13 `compile_init_<label>`, the 13 `t3_labelled_*`, and
 `c1_compare_labelled_and_init_value`, and in the holdout the probes that called them. The two
@@ -1360,8 +1360,10 @@ public set the 13 `compile_init_<label>`, the 13 `t3_labelled_*`, and
   `bitPattern`. The 13 holdout probes repeat A13, B12, B13, B15, B16, and V14 to V19 with
   other inputs, each beside a public probe of the same item (and, for B, of the same type)
   that observes the same behavior; B14 and B17 have none in the holdout.
-- A14 (cycle of 2026-12-07; not counted in the totals above until the probes are in the
-  manifest): one public probe per row of its table, `a14_unsigned_of_negative_<input>`, each
+- A14 (cycle of 2026-12-07; 10 public and 4 holdout probes, counted in the totals above): one
+  public probe per row of its table, `a14_unsigned_of_negative_<input>` with `<input>` one of
+  `minus_2`, `minus_5`, `float_minus_1000`, `minus_1024`, `minus_1025`, `minus_3072`,
+  `minus_two_pow53_minus_1`, `minus_2048`, `float_minus_65536`, and `minus_two_pow63`, each
   recording `uint64Value`, `uintValue`, `int64Value`, and `stringValue` as strings. The holdout
   repeats the item with other numbers, each beside a public probe that observes the same
   behavior: another magnitude up to 1024 (beside -5.0), another magnitude between 1024 and
