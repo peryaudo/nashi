@@ -241,16 +241,25 @@ public probes pass on the target.
   `date_formatted_two_digit_year_calendar_japanese` (UTC, `yy-MM-dd`, years 00, 01, 49, 50, 51,
   99 on 06-15) records 2018-06-15, 2019-06-15, 2067, 2068, 2069 and 2117-06-15: Reiwa year n
   is Gregorian 2018 + n, the year 00 included. Why the simulator accepts year 0 is not explained by [CF]'s
-  sources (a strict ICU parse rejects it); the public probes `date_formatted_japanese_year_zero_y`
-  (`y-MM-dd`, 0, 1, 2, 31, 32) and `..._yyyy` (`yyyy-MM-dd`, 0000 to 0032) record whether year 0
-  is accepted outside the two-digit rule and whether it reads as 2018 or fails (they await the
-  oracle's first run). [CF]'s ambiguous-year strategy is a CoreFoundation
+  sources: ICU's strict Japanese calendar holds the year to 1 and up, and the toolchain's
+  Foundation, which runs [CF] on that ICU, returns nil for year 0. The public probes
+  `date_formatted_japanese_year_zero_y` (`y-MM-dd`; 0, 1, 2, 31, 32 on 06-15) and `..._yyyy`
+  (`yyyy-MM-dd`; 0000, 0001, 0002, 0031, 0032) record 2018-06-15, 2019, 2020, 2049 and
+  2050-06-15 for both: year 0 is accepted with every year width and is the year before the
+  era's first. Nashi resolves the era and year leniently to their Gregorian year and has the
+  strict calendar check that year with every other field, so a day the month lacks still fails.
+  Not probed: year 0 of an era other than the current one (a `G` pattern), whose Gregorian year
+  differs from year 1's in being a leap year or not (Heisei 0 is 1988), with `02-29`. [CF]'s ambiguous-year strategy is a CoreFoundation
   property `DateFormatter` does not expose; its default leaves the parse as it is, which is all
   Nashi does.
 - The Chinese calendar [CF] alone decides here; the public probes
   `date_formatted_two_digit_year_calendar_chinese_yy` (`yy-MM-dd`), `..._chinese_U`
   (`U-MM-dd`) and `..._chinese_noyear` (`MM-dd`) use `Calendar(identifier: .chinese)`,
-  `en_US_POSIX` and UTC, years 01, 40, 60 on 06-15, and record what the simulator answers (they await the oracle's first run).
+  `en_US_POSIX` and UTC, years 01, 40, 60 on 06-15. The simulator agrees with [CF]: `yy` years
+  01, 40 and 60 are years of the first sixty-year cycle, taken literally (-145333526400,
+  -144103708800, -143471001600); `U` refuses a number for each (the error `dataCorrupted` at
+  `[Index 0]`), as a strict ICU parse does; and `MM-dd` falls in year 1 of cycle 1
+  (`06-15` -145333526400, `01-01` -145347436800).
 - Not probed, left to `Foundation/DateFormatter`: the calendar's first weekday and minimum days
   in the first week, which the parse does not hand to ICU (a week-of-year pattern with a
   calendar whose first weekday was changed).
@@ -552,8 +561,10 @@ What the `Decoder` handed to a type reports
   `date_formatted_two_digit_year_start_minutes_utc` (`49-12-31 23:58`, `23:59`, `50-01-01
   00:00`, `00:01`), `..._east` (UTC+9, `50-01-01 08:58` to `09:01`) and `..._west` (UTC-5,
   `49-12-31 18:58` to `19:01`, the branch where the start year in the zone is 1949). The
-  instant is settled by where each pair turns from 2049/1949 to 1950. These three await the
-  oracle's first run.
+  instant is settled by where each pair turns from 2049/1949 to 1950. All three turn exactly at
+  1950-01-01T00:00:00Z: the two minutes before it read as 2049-12-31 23:58 and 23:59 UTC
+  (2524607880, 2524607940) and the instant itself and the minute after as -631152000 and
+  -631151940, in UTC, at `09:00` in UTC+9 and at `19:00` in UTC-5.
 - `formatted`: a formatter whose `dateFormat` was never set, and one set to the empty string,
   for an empty text and for others (whether a date, which one, or the error):
   `date_formatted_format_unset` (UTC; `""`, `2024-01-01`, `x`, and the `dateFormat` it reads),

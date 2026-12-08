@@ -11,8 +11,9 @@
 // (swift-corelibs-foundation, Apple's OSS): by ICU with the pattern, the locale with the
 // calendar's identifier, and the time zone of the formatter, strictly, into a cleared calendar
 // whose year is 12000, two-digit years counted from 1 January 12000 UTC (whose era is 1 under the Chinese calendar and the current one under the
-// Japanese); may leave only whitespace unread; and has a two-digit or missing year read
-// against 1 January 1950 outside those two calendars (docs/spec/Foundation/JSONDecoder.md, "What Nashi implements").
+// Japanese); may leave only whitespace unread; has a Japanese year 0 read as the year before
+// the era's first; and has a two-digit or missing year read against 1 January 1950 outside
+// those two calendars (docs/spec/Foundation/JSONDecoder.md, "What Nashi implements").
 
 import ObjectiveC
 import FoundationEssentials
@@ -89,7 +90,12 @@ open class DateFormatter: Formatter, @unchecked Sendable {
         guard status.rawValue <= U_ZERO_ERROR.rawValue, Self.isWhitespace(text[Int(position)...]) else {
             return nil
         }
-        let milliseconds = countsEras ? ucal_getMillis(parsed, &status) : Self.resolvingTwoDigitYear(of: parsed, &status)
+        let milliseconds: Double
+        switch calendar.identifier {
+        case .japanese: milliseconds = Self.resolvingEraYear(of: parsed, &status)
+        case .chinese: milliseconds = ucal_getMillis(parsed, &status)
+        default: milliseconds = Self.resolvingTwoDigitYear(of: parsed, &status)
+        }
         guard status.rawValue <= U_ZERO_ERROR.rawValue else {
             return nil
         }
@@ -107,6 +113,23 @@ open class DateFormatter: Formatter, @unchecked Sendable {
         case .japanese: ucal_set(parsed, UCAL_ERA, ucal_getLimit(parsed, UCAL_ERA, UCAL_MAXIMUM, &status))
         default: ucal_set(parsed, UCAL_YEAR, 12000)
         }
+    }
+
+    /// The instant of a parse under the Japanese calendar, where the simulator reads year 0 of an
+    /// era as the year before its first (`date_formatted_japanese_year_zero_y`) and ICU's strict
+    /// calendar holds the year to 1 and up: the era and year are resolved leniently to their
+    /// Gregorian year, which the strict calendar then checks together with every other field.
+    private static func resolvingEraYear(of parsed: UnsafeMutablePointer<UCalendar?>, _ status: inout UErrorCode) -> Double {
+        guard let lenient = ucal_clone(parsed, &status) else {
+            return .nan
+        }
+        defer { ucal_close(lenient) }
+        ucal_setAttribute(lenient, UCAL_LENIENT, 1)
+        let year = ucal_get(lenient, UCAL_EXTENDED_YEAR, &status)
+        ucal_clearField(parsed, UCAL_ERA)
+        ucal_clearField(parsed, UCAL_YEAR)
+        ucal_set(parsed, UCAL_EXTENDED_YEAR, year)
+        return ucal_getMillis(parsed, &status)
     }
 
     /// Whether what the parse left is whitespace only, as `CharacterSet.whitespaces` counts it
