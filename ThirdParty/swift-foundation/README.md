@@ -373,9 +373,13 @@ Files added: `Sources/Foundation/DateBridging.swift`.
 
 ### `url-userinfo-colon`
 
-The characters the user and the password may hold unescaped (`URLComponentAllowedMask.user`
-and `.password`) are upstream's set plus `:`, the `userinfo` set of RFC 3986 that the comment
-above the table names. The iOS simulator keeps `:` unescaped when a user or password is set
-and accepts it in `percentEncodedUser` and `percentEncodedPassword`
-(`docs/spec/Foundation/URLComponents.md`, T2 and A22 to A24).
+A table `URLComponentAllowedMask.userinfo`, upstream's user and password set plus `:` (the
+`userinfo` set of RFC 3986 that the comment above the tables names), which `RFC3986Parser` uses
+in place of `.user` and `.password` to percent-encode and to validate a user and a password: the
+`user` and `password` setters of `URLComponents`, its `percentEncodedUser` and
+`percentEncodedPassword` setters, and its parser. The iOS simulator keeps `:` unescaped there
+(`docs/spec/Foundation/URLComponents.md`, T2 and A22 to A24, A29). The tables `.user` and
+`.password` stay as upstream has them, so `addingPercentEncoding(withAllowedCharacters:)` with
+`.urlUserAllowed` or `.urlPasswordAllowed` still escapes `:` (`Foundation/String`,
+`percent_add_user_set` and `percent_add_password_set`).
 `FoundationEssentials/URL/URLParser.swift`.

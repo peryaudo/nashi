@@ -198,9 +198,9 @@ internal struct RFC3986Parser {
         case .scheme:
             fatalError("Scheme cannot be percent-encoded.")
         case .user:
-            return string.addingPercentEncoding(forURLComponent: .user, skipAlreadyEncoded: skipAlreadyEncoded)
+            return string.addingPercentEncoding(forURLComponent: .userinfo, skipAlreadyEncoded: skipAlreadyEncoded)
         case .password:
-            return string.addingPercentEncoding(forURLComponent: .password, skipAlreadyEncoded: skipAlreadyEncoded)
+            return string.addingPercentEncoding(forURLComponent: .userinfo, skipAlreadyEncoded: skipAlreadyEncoded)
         case .host:
             return percentEncodeHost(string, skipAlreadyEncoded: skipAlreadyEncoded)
         case .port:
@@ -419,11 +419,11 @@ internal struct RFC3986Parser {
     }
 
     private static func validate(user: some StringProtocol, percentEncodingAllowed: Bool = true) -> Bool {
-        return validate(string: user, component: .user, percentEncodingAllowed: percentEncodingAllowed)
+        return validate(string: user, component: .userinfo, percentEncodingAllowed: percentEncodingAllowed)
     }
 
     private static func validate(password: some StringProtocol, percentEncodingAllowed: Bool = true) -> Bool {
-        return validate(string: password, component: .password, percentEncodingAllowed: percentEncodingAllowed)
+        return validate(string: password, component: .userinfo, percentEncodingAllowed: percentEncodingAllowed)
     }
 
     /// Validates an IP-literal host string that has leading and trailing brackets.
@@ -1129,8 +1129,12 @@ internal struct URLComponentAllowedMask: RawRepresentable {
     static let scheme           = Self(rawValue: 0x07fffffe07fffffe03ff680000000000)
 
     // user and password use the same allowed character set.
-    static let user             = Self(rawValue: 0x47fffffe87fffffe2fff7fd200000000)
-    static let password         = Self(rawValue: 0x47fffffe87fffffe2fff7fd200000000)
+    static let user             = Self(rawValue: 0x47fffffe87fffffe2bff7fd200000000)
+    static let password         = Self(rawValue: 0x47fffffe87fffffe2bff7fd200000000)
+
+    // Nashi: `userinfoAllowed` above, the user/password set + ":", which URLComponents'
+    // user and password setters and its parser keep (README, `url-userinfo-colon`).
+    static let userinfo         = Self(rawValue: 0x47fffffe87fffffe2fff7fd200000000)
 
     // hostIPvFuture is the user/password set + ":"
     static let hostIPvFuture    = Self(rawValue: 0x47fffffe87fffffe2fff7fd200000000)
