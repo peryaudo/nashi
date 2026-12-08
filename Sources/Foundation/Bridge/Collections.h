@@ -79,6 +79,11 @@ NSUInteger _NashiTableFind(const NashiTable *_Nonnull table, id _Nonnull key, Na
 // Moves the entries into a table of the size `index`, in the order of their buckets.
 __attribute__((visibility("hidden")))
 void _NashiTableResize(NashiTable *_Nonnull table, NSUInteger index);
+// Gives `table`, which has no buckets, the empty buckets of the smallest size that holds `count`
+// entries, and YES; NO, with the table left without buckets, when no size holds that many or the
+// memory for them is not to be had.
+__attribute__((visibility("hidden")))
+BOOL _NashiTableReserve(NashiTable *_Nonnull table, NSUInteger count);
 // Makes `copy`, a table without buckets, one of the smallest size that holds the entries of `table`, with them, in the
 // order of their buckets, without sending them a message.
 __attribute__((visibility("hidden")))

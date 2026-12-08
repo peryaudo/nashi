@@ -186,7 +186,10 @@ do {
     let grown = NSMutableSet(capacity: 1)
     for i in 0..<5 { grown.add(num(i)) }
     check(grown.count == 5, "a set grows beyond its capacity")
-    let hinted = NSMutableSet(capacity: Int(Int32.max)), hintedCounted = NSCountedSet(capacity: Int.max)
+    let sized = NSMutableSet(capacity: 20), unsized = NSMutableSet()
+    for i in 0...6 { sized.add(num(i)); unsized.add(num(i)) }
+    check(ints(sized.allObjects) == [0, 5, 2, 4, 1, 6, 3] && ints(unsized.allObjects) == [0, 3, 6, 2, 5, 1, 4], "a capacity sizes the first table of a mutable set (N13)")
+    let hinted = NSMutableSet(capacity: Int.max), hintedCounted = NSCountedSet(capacity: Int.max)
     hinted.add(num(1)); hintedCounted.add(num(1))
     check(hinted.count == 1 && hintedCounted.count == 1 && hintedCounted.count(for: num(1)) == 1, "a capacity beyond any table is a hint that sizes none")
     check(NSSet() === NSSet() && NSSet(array: []) === NSSet() && NSMutableSet() !== NSMutableSet(), "the empty immutable set is one object")

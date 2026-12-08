@@ -1341,14 +1341,20 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   member is told apart from one that does and tolerates the removal. `z3_swift_set_repeated` repeats Z3 over 200 sets of two `NSNull()`; its golden records
   0 sets whose count is not 1 and 200 pairs of equal hash values, the kept branch reported the same on its build; on main, with the toolchain's `NSSet`, it fails (200 sets whose count is not 1, 0 pairs of equal hash values).
 - N13. Whether the capacity of `NSMutableSet.init(capacity:)` and `NSCountedSet.init(capacity:)`
-  sizes the table the members go into, and so their order (D15, D16): the goldens record only
-  counts (C9). The build takes the capacity as a hint that sizes no table, as CoreFoundation's
-  `CFSetCreateMutable` takes it (swiftlang/swift-corelibs-foundation at swift-6.4.3-RELEASE,
-  Sources/CoreFoundation/CFSet.c), which also leaves a capacity of any size an empty set without
-  memory. Settled by `allObjects` of `NSMutableSet(capacity: 20)` after the integers 0 to 6 are
-  added, beside that of `NSMutableSet()` given the same members.
-  Probes `n13_capacity_20_order` and `n13_default_order` record the two orders (no golden yet;
-  the oracle's next run writes them, and until then no answer is stated here).
+  sizes the table the members go into, and so their order (D15, D16). For `NSMutableSet` the
+  oracle answers that it does: `n13_capacity_20_order` records 0, 5, 2, 4, 1, 6, 3 for the
+  integers 0 to 6 added one by one to `NSMutableSet(capacity: 20)`, and `n13_default_order`
+  records 0, 3, 6, 2, 5, 1, 4 for the same members added to `NSMutableSet()`. The two orders
+  are those of tables of 41 and of 7 buckets, so the capacity contradicts CoreFoundation's
+  `CFSetCreateMutable`, which takes it as a hint that sizes no table
+  (swiftlang/swift-corelibs-foundation at swift-6.4.3-RELEASE, Sources/CoreFoundation/CFSet.c).
+  The build gives a mutable set of capacity n the smallest of its table sizes whose capacity is n
+  or more (D15: the number sizes the first allocation); one point is recorded, so other capacities follow that reading of D15 and are not separately
+  observed. A capacity no table in memory holds leaves the set without a table, to grow as any
+  set does; no page or golden says what such a capacity does, and a probe would have to ask for
+  more memory than a device has. Still unsettled: whether `NSCountedSet.init(capacity:)` sizes its
+  table (the build sizes none); settled by `allObjects` of `NSCountedSet(capacity: 20)` after the
+  integers 0 to 6 are added, beside that of `NSCountedSet()` given the same members.
 
 ## Ended the process
 

@@ -305,7 +305,6 @@ static id newImmutable(const id *objects, NSUInteger count) {
 
 static id newMutable(const id *objects, NSUInteger count) {
     _NashiMutableSet *set = [[_NashiMutableSet alloc] initWithCapacity:count];
-    _NashiTableResize(&set->_table, _NashiTableHolding(count));
     for (NSUInteger index = 0; index < count; index++) {
         addMember(&set->_table, objects[index], "NSSet.init(objects:count:)");
     }
@@ -746,20 +745,22 @@ static NSSet *adding(NSSet *set, const id *others, NSUInteger otherCount) {
     return [super init];
 }
 
-// The capacity is a hint (D15) that sizes no table, as CoreFoundation's mutable sets take it
-// (swiftlang/swift-corelibs-foundation at swift-6.4.3-RELEASE,
-// Sources/CoreFoundation/CFSet.c, CFSetCreateMutable); the oracle's process ended for a
-// negative one (C9).
+// The capacity sizes the first table (D15): the smallest that holds that many members, as the
+// oracle's order shows (N13); a capacity no table in memory holds leaves the set without one, to
+// grow as any set does. The oracle's process ended for a negative one (C9).
 - (instancetype)initWithCapacity:(NSUInteger)numItems {
     if ((NSInteger)numItems < 0) {
         NASHI_UNIMPLEMENTED("NSMutableSet.init(capacity:)");
     }
-    return [super initWithCapacity:numItems];
+    self = [super initWithCapacity:numItems];
+    if (numItems > 0) {
+        _NashiTableReserve(&_table, numItems);
+    }
+    return self;
 }
 
 - (instancetype)initWithObjects:(const id *)objects count:(NSUInteger)cnt {
     self = [self initWithCapacity:cnt];
-    _NashiTableResize(&_table, _NashiTableHolding(cnt));
     for (NSUInteger index = 0; index < cnt; index++) {
         addMember(&_table, objects[index], "NSSet.init(objects:count:)");
     }

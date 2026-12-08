@@ -164,6 +164,24 @@ void _NashiTableResize(NashiTable *table, NSUInteger index) {
     free(oldHashes);
 }
 
+BOOL _NashiTableReserve(NashiTable *table, NSUInteger count) {
+    NSUInteger index = _NashiHashTableIndexHolding(count), buckets = index == NSNotFound ? 0 : hashTableBuckets[index];
+    if (buckets == 0) {
+        return NO;
+    }
+    id *keys = calloc(buckets, sizeof(id));
+    void **values = calloc(buckets, sizeof(void *));
+    NSUInteger *hashes = calloc(buckets, sizeof(NSUInteger));
+    if (keys == NULL || values == NULL || hashes == NULL) {
+        free(keys);
+        free(values);
+        free(hashes);
+        return NO;
+    }
+    *table = (NashiTable){.size = index, .changes = table->changes + 1, .keys = keys, .values = values, .hashes = hashes};
+    return YES;
+}
+
 void _NashiTableCopy(NashiTable *copy, const NashiTable *table) {
     *copy = (NashiTable){.count = table->count};
     makeBuckets(copy, _NashiTableHolding(table->count));
