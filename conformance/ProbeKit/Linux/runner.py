@@ -125,6 +125,14 @@ extension ProbeHostStage {
 """
 # What git keeps in the stage's directory; everything else there is one run's and goes with it.
 STAGE_KEPT = (".gitignore", "Stage.swift")
+# The record of the sources of probes found not to compile that the worktrees of one repository
+# share (README.md, "Shared with other worktrees"): its format, where it lies below the main
+# checkout, git's common directory's parent, and how long git may take to say where that is.
+SHARED_FORMAT = 1
+SHARED_PARTS = (".build", "conform", "conformance", "holdout", "shared")
+GIT_TIMEOUT = 60
+# The runner of a real build asks git for the record; a runner with stand-ins shares none unless given one.
+ASK_GIT = object()
 # The parts of a run built and run at once (README.md, "At once"): the variable that keeps the serial
 # run, how many parts at once at most (the slots, below the worktree, of the builds of stages of
 # tools/build), and where in a slot the stage and the host of each build are.
@@ -427,6 +435,106 @@ class Budget:
             return self.launches
 
 
+class Shared:
+    """The record, shared by every worktree of the repository, of the sources of probes that a
+    build of some run named as not compiling, for one kind of build (README.md, "Shared with
+    other worktrees"). It decides no verdict: a probe it holds with the source it has now is
+    staged first, as one an earlier run of the worktree left out, and is left out only when a
+    build of this run names it."""
+
+    def __init__(self, directory, kind):
+        self.directory = directory
+        self.path = os.path.join(directory, "not-compiled-%s.json" % kind)
+        self.lock_path = os.path.join(directory, "lock")
+        self.usable = True
+        self.mutex = threading.Lock()
+
+    def give_up(self, why):
+        self.usable = False
+        sys.stderr.write("conform: %s; this run shares no record of probes that do not compile with other worktrees\n" % why)
+
+    def locked(self, act):
+        """`act()` with the record's lock held, or None when the record cannot be used."""
+        with self.mutex:
+            if not self.usable:
+                return None
+            try:
+                os.makedirs(self.directory, exist_ok=True)
+            except OSError as error:
+                self.give_up("the directory of the shared record cannot be made (%s)" % type(error).__name__)
+                return None
+            mode = os.lstat(self.directory).st_mode
+            if not stat.S_ISDIR(mode):
+                self.give_up("the directory of the shared record is %s" % kind_of(mode))
+                return None
+            try:
+                handle = os.open(self.lock_path, os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC, 0o644)
+            except OSError as error:
+                self.give_up("the lock of the shared record cannot be opened (%s)" % type(error).__name__)
+                return None
+            try:
+                if not stat.S_ISREG(os.fstat(handle).st_mode):
+                    self.give_up("the lock of the shared record is not a regular file")
+                    return None
+                fcntl.flock(handle, fcntl.LOCK_EX)
+                return act()
+            finally:
+                os.close(handle)
+
+    def read(self):
+        """What the record holds: by probe, the digests of the sources found not to compile, each
+        with the roots of the worktrees whose builds found it. A record that is not there holds
+        nothing; one that cannot be used is said so and is written again by the next change."""
+        if not os.path.lexists(self.path):
+            return {}
+        what = "the shared record of probes that do not compile"
+        try:
+            record = strict_json(read_regular(self.path, what), what)
+            if not isinstance(record, dict) or sorted(record) != ["format", "probes"] or not same(record["format"], SHARED_FORMAT) \
+                    or not isinstance(record["probes"], dict) \
+                    or not all(PROBE_ID.match(identifier) and isinstance(found, dict) and found
+                               and all(DIGEST.match(digest) and isinstance(roots, list) and roots and len(set(roots)) == len(roots)
+                                       and all(isinstance(root, str) and os.path.isabs(root) for root in roots)
+                                       for digest, roots in found.items())
+                               for identifier, found in record["probes"].items()):
+                raise ValueError("%s is not in the runner's format" % what)
+        except ValueError as error:
+            sys.stderr.write("conform: %s; it is ignored and written again\n" % error)
+            return {}
+        return {identifier: {digest: set(roots) for digest, roots in found.items()} for identifier, found in record["probes"].items()}
+
+    def known(self):
+        """The digests of the sources the record holds, by probe."""
+        return {identifier: set(found) for identifier, found in (self.locked(self.read) or {}).items()}
+
+    def note(self, root, failed, compiled):
+        """What a build of the worktree at `root` found, probes by id with their digests: `failed`
+        did not compile, and `compiled` did. A source that compiled loses the mark of this
+        worktree, and the probe loses the marks of worktrees that are gone, whatever their source; the
+        marks of other worktrees stay, for their trees may differ from this one."""
+        def change():
+            held = self.read()
+            for identifier, digest in compiled.items():
+                for source, roots in held.get(identifier, {}).items():
+                    roots -= {other for other in roots if (other == root and source == digest) or not os.path.isdir(other)}
+            for identifier, digest in failed.items():
+                held.setdefault(identifier, {}).setdefault(digest, set()).add(root)
+            probes = {identifier: {digest: sorted(roots) for digest, roots in sorted(found.items()) if roots} for identifier, found in sorted(held.items())}
+            record = {"format": SHARED_FORMAT, "probes": {identifier: found for identifier, found in probes.items() if found}}
+            temporary = None
+            try:
+                handle, temporary = tempfile.mkstemp(dir=self.directory, prefix=".tmp-")
+                with os.fdopen(handle, "wb") as f:
+                    f.write((json.dumps(record, indent=1, sort_keys=True) + "\n").encode())
+                os.replace(temporary, self.path)
+            except OSError as error:
+                if temporary is not None and os.path.lexists(temporary):
+                    os.unlink(temporary)
+                self.give_up("the shared record cannot be written (%s)" % type(error).__name__)
+        if failed or compiled:
+            self.locked(change)
+
+
 class Pool:
     """The slots of the builds of stages of one tools/conform process (README.md, "At once"): at
     most `size` parts are built and run at once, each in a slot of its own, shared by the runs of
@@ -640,6 +748,8 @@ class Runner:
         # runner last kept of the list, and what the list holds of the other probes.
         self.signatures = None
         self.owners, self.lists, self.normal = {}, {}, None
+        # The record of probes that do not compile shared with the other worktrees (Shared), None for none.
+        self.shared = ASK_GIT if self.real_build else None
 
     # ---- files the runner owns ----
 
@@ -1075,6 +1185,25 @@ class Runner:
     def list_path(self):
         return os.path.join(self.root, *self.kept_parts(), "excluded.json")
 
+    def shared_record(self):
+        """The record shared with the other worktrees of the repository, below its main
+        checkout, which git names as the parent of its common directory; None when there is
+        none, which is said on standard error once."""
+        if self.shared is ASK_GIT:
+            self.shared = None
+            argv = ["git", "-C", self.root, "rev-parse", "--path-format=absolute", "--git-common-dir"]
+            try:
+                status, out, err = self.tool(argv, GIT_TIMEOUT)
+            except Stop as stop:
+                status, out, err = None, b"", stop.message
+            common = out.decode("utf-8", "replace").strip("\n")
+            if status != 0 or not os.path.isabs(common) or "\n" in common:
+                sys.stderr.write("conform: git does not say where the repository of this tree is (%s); this run shares no record of probes "
+                                 "that do not compile with other worktrees\n" % one_line(err.strip() or "status %s" % status))
+            else:
+                self.shared = Shared(os.path.join(os.path.dirname(common), *SHARED_PARTS), self.kind)
+        return self.shared
+
     def write_stage(self, probes):
         """Copies the probes into the stage, has tools/gen-registry write their table, and
         returns the stage's token. A file that has not changed is left as it is, so that the
@@ -1506,6 +1635,15 @@ class Runner:
         # the batches, and the ones the compiler starts with hold the pending probes alone.
         trusted = {identifier: entry for identifier, entry in kept.items() if not still or identifier in doubted}
         excluded = {identifier: entry for identifier, entry in kept.items() if identifier not in trusted}
+        # What a run of this or another worktree found not to compile with the source each
+        # probe has now is tried as `pending` is, and the list of this worktree keeps none of it.
+        shared = self.shared_record()
+        known = shared.known() if shared is not None else {}
+        hinted = {probe.id for probe in probes if probe.digest in known.get(probe.id, ()) and probe.id not in kept and probe.id not in pending}
+        if hinted:
+            sys.stderr.write("conform: %d probes that a run of this or another worktree found not to compile with the source they have now "
+                             "are tried as the probes an earlier run left out are\n" % len(hinted))
+        pending |= hinted
         ahead = [probe for probe in probes if probe.id in pending]
         moved = self.first_from < len(ahead) < len(probes) - len(excluded)
         for probe in probes:
@@ -1523,6 +1661,8 @@ class Runner:
             if blamed:
                 by_id = {probe.id: probe for probe in staged}
                 excluded.update((identifier, (detail, found(by_id[identifier], True))) for identifier, detail in blamed.items())
+                if shared is not None:
+                    shared.note(self.root, {identifier: by_id[identifier].digest for identifier in blamed}, {})
             elif not trusted:
                 probe, detail, placed = self.culprit(staged, own, stray)
                 excluded[probe.id] = (detail, found(probe, placed))
@@ -1530,7 +1670,7 @@ class Runner:
             excluded.update(again)
             trusted = {}
             pending -= set(excluded)
-            keep(elsewhere | pending)
+            keep(elsewhere | (pending - hinted))
             failed()
             if again:
                 sys.stderr.write("conform: %d of them were not named by this build and stay left out as an earlier run found them, "
@@ -1544,6 +1684,12 @@ class Runner:
         # The build succeeded with whatever of them was still staged.
         trusted = {}
         keep(elsewhere)
+        if shared is not None:
+            # What this build leaves out on an error in the probe, found by this run or kept from an earlier one, is in the record as well.
+            by_id = {probe.id: probe for probe in probes}
+            placed = {identifier: by_id[identifier].digest for identifier, (_, where) in excluded.items()
+                      if any(one != keys(by_id[identifier])[1] for one in where.split(OR))}
+            shared.note(self.root, placed, {probe.id: probe.digest for probe in staged})
         excluded = {identifier: detail for identifier, (detail, _) in excluded.items()}
         try:
             mode = os.stat(self.host).st_mode

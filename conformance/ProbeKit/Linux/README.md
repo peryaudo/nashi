@@ -29,6 +29,7 @@ the one in the docstring of `tools/gen-registry`, format 2; the build is asked o
 | `test_pending.py` | the same for what a change of the package does to the list of probes that do not compile ("What a run does"), against manifests that the real SwiftPM reads |
 | `test_limits.py` | the same for a build that a signal or the memory limit ended ("Builds that are ended") and for a run built in parts ("Parts"), and tests of the real `harness/limited` against what those two sections say of it |
 | `test_at_once.py`, `test_same_as_serial.py`, `test_same_as_serial_filters.py` | the same for the parts built and run at once ("At once"), each run at once held to the serial run of the same tree, and for the runs of both builds at once in `tools/conform`; apart, so that the self-test runs them at once |
+| `test_shared.py` | the same for the record that the worktrees of one repository share ("Shared with other worktrees"): a fresh worktree with several hundred probes that do not compile, a probe whose source changed since the record, and the record, its directory and its lock as entries that cannot be used |
 | `test_build_daemon.py` | runs the tests of tools/build itself that start no compiler (`tools/build --self-test`): the three steps of a build and its answer ("Builds that are ended"). Those that build with Nashi's compilers are run by the daemon itself, as a part of the second step of the first good build of its life |
 | `target.py` | the third step of a build: ProbeKit's core, a stage of the self-probes, and the host for the Nashi target, and the self-probes run in that host ("The Nashi target"). Started by tools/build alone |
 | `test_target.py` | tests of `target.py` against stand-ins for Nashi's compiler and for the host it writes; run by `tools/conform --selftest`, and so by `make check` |
@@ -171,6 +172,10 @@ What a run does with a probe of the list depends on what has changed since the l
   A line on standard error gives the number staged first, and no name. A build
   that fails without an error placed in a probe (the search by halving) moves none.
 
+A probe that a run of this or another worktree of the repository found not to compile with the
+source it has now is tried as in the last case too, when `excluded.json` says nothing of it
+("Shared with other worktrees").
+
 A run that does not build the holdout keeps what the list says of a holdout probe while that
 probe's own signature fits or nothing in the tree has changed; otherwise it keeps only the id,
 and the next run that builds the probe tries it again as in the last case. So does a run under
@@ -231,6 +236,55 @@ nothing is asked for after it. So a run whose builds all succeed is stopped by n
 and a run of one build is stopped exactly when it was before there were parts. When the builds
 are used up as a part is yet to be built, the message says that in place of "the build still
 fails". A build that was ended and is asked for again counts as any build.
+
+## Shared with other worktrees
+
+A fresh item worktree has no `excluded.json`, and a run of it finds the probes that do not
+compile from nothing: they lie among the others, and a failed build names those of the first
+batches of the compiler only, a few at a time. On a tree of Foundation with 268 to 885 such
+probes that took more than the 200 builds of the budget (ADR-0085). So the runs of every
+worktree of a repository share a record of what their builds named, keyed by each probe's
+source: `<main>/.build/conform/conformance/holdout/shared/not-compiled-<kind>.json`, where
+`<main>` is the parent of the directory `git rev-parse --path-format=absolute --git-common-dir`
+gives for the tree (the main checkout, for every worktree of it) and `<kind>` is `toolchain` or
+`target`, the build the runner is of (tools/conform, "Target areas"), whose probes compile or
+not on sources of their own.
+
+The record is `{"format": 1, "probes"}`: `probes` maps the id of a probe to an object that maps
+the SHA-256 of a source of it (the bytes `source_sha256` is of) to the roots of the worktrees,
+absolute paths, whose builds named that source as not compiling. After every failed build the
+runner adds the probes it named with their sources and its root; after the build that succeeds
+it adds every probe that build leaves out on an error placed in the probe, those `excluded.json`
+kept from an earlier run included, and it takes its root from the sources of the probes that
+build compiled and, of those probes, every root that is no longer a directory, whatever its
+source. The marks of other worktrees that are
+there stay: their trees may differ from this one, and a probe an item makes compile still does
+not compile on main. A source with no root and a probe with no source leave the record. It is
+read and written under `flock` of `lock` beside it, and written in one step. Probes found by
+halving are not in it: they are of the build they were found in.
+
+What the record says decides no verdict. A probe of the build of which `excluded.json` says
+nothing (no entry, none to try again) and whose source as it is now the record holds is tried as
+a probe an earlier run left out on something that has changed ("What a run does", last case): it
+is staged first, and it is left out only when a build of this run names it, so a probe that
+compiles in this tree runs, and its verdict is that of a run that finds every probe again. A
+probe whose source has changed since the record is not in it and is staged where it lies. The
+worktree's `excluded.json` lists none of these probes in `earlier`: the record goes on holding
+them. A line on standard error gives their number, and no name.
+
+A record that cannot be read, is not a regular file (a link, a FIFO, a directory), or is not of
+this format is said on standard error, ignored, and written again by the next change, as
+`excluded.json` is. When the directory cannot be made or is not a directory (a link included),
+the lock cannot be opened or is not a regular file, the record cannot be written, or git does not
+name the repository of the tree, standard error says so once and the run shares nothing; it is
+then a run of the worktree alone, judged the same. A runner given a stand-in for tools/build
+shares a record only when it is given one (`shared`), so that the tests share nothing with the
+repository.
+
+Measured in a fresh worktree (`tools/conform --filter Foundation/NSURL`, 632 probes):
+from nothing, 89 of them were left out in 16 builds and 192 seconds. In `test_shared.py`, 289 of
+1,000 probes that do not compile, with a build that names the errors of 25 sources at a time:
+from nothing the budget of 40 builds there is used up; with the record of a run of main, 17 builds.
 
 ## Builds that are ended
 
