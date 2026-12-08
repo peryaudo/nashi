@@ -295,7 +295,7 @@ without a selector is not reachable from Objective-C and a subclass cannot overr
   (D71, K11); `Sources/Foundation/Bridge/StringMembers.swift`: `init(stringLiteral:)` with the
   three literal conformances; `Sources/Foundation/Bridge/StringCodeUnits.swift`:
   `String.init(utf16CodeUnits:count:)`, which the probes of A34 write the second text of a
-  comparison with, as the `String` of the object `init(characters:length:)` makes of the same
+  comparison with (its own behavior is A36), as the `String` of the object `init(characters:length:)` makes of the same
   units (the overlay of swiftlang/swift, release 5.4,
   `stdlib/public/Darwin/Foundation/NSStringAPI.swift`).
 - `NSRange` with `init()`, `init(location:length:)`, its two fields and `NSNotFound`
@@ -1514,6 +1514,48 @@ stated here is a way to choose inputs, not a statement about Apple's behavior.
   longer texts. One applies the case members and `caseInsensitive` to a word of five 17.0
   letters, the other applies the three sets to a 17.0 scalar between two hyphens.
   Answered in O-V: (a) for all 4803.
+- A35. Composed character sequences and canonical order for every scalar Unicode 17.0 added
+  (N28, with A34). The cut at 16.0 also decides, for each 17.0 scalar, whether it extends the
+  sequence before it and its combining class in the canonical order a non-literal comparison
+  uses. Unicode 17.0 makes 42 of the 4803 marks (U+1ACF to U+1ADD, U+1AE0 to U+1AEB, U+10EFA,
+  U+10EFB, U+11B60 to U+11B67, U+1E6E3, U+1E6E6, U+1E6EE, U+1E6EF, U+1E6F5) and gives 34 of
+  them a class other than 0 (230; 220 for U+1ADD, U+1AE6, U+10EFA, U+10EFB; 234 for U+1AEB),
+  and none of the 4803 a canonical decomposition (`UnicodeData.txt` of Unicode 17.0,
+  swiftlang/swift, `utils/gen-unicode-data/Data/17/UnicodeData.txt`), so a decomposition
+  decides nothing here and no probe asks for one. Whole, over the domain of A34, each probe
+  one member, records by runs as A34 does, receivers made by `init(characters:length:)`:
+  `rangeOfComposedCharacterSequence(at: 0)` and `(at: 1)` of `"a"`, `c`
+  (`a35_age17_composed_at_0_after_a`, `a35_age17_composed_at_1_after_a`);
+  `rangeOfComposedCharacterSequences(for:)` of the first unit of `c`, `"a"`
+  (`a35_age17_composed_sequences_c_then_a`); and the raw value of `compare(_:)` of `"a"`, `c`,
+  `m` against `"a"`, `m`, `c` for `m` U+0334 (class 1) and U+0301 (class 230)
+  (`a35_age17_reorder_overlay`, `a35_age17_reorder_acute`). Open answers, each scalar on its
+  own: (a) the target's data predates 17.0 for it as in O-V: `c` stands alone ((0, 1) at 0,
+  (1, length of `c`) at 1) and the two texts compare unequal; (b) the 17.0 properties: each of
+  the 42 marks joins `"a"` ((0, 1 + length of `c`)), and with U+0334 the 34 of a class other
+  than 0 compare `orderedSame`, with U+0301 only the five of class 220 or 234; (c) a mix, e.g.
+  the sequences of 17.0 but the classes not. Holdout: two probes, one the canonical order
+  against U+0323 (class 220) after `"z"`, the other the composed sequences of `c` between two
+  `"z"`.
+- A36. `String.init(utf16CodeUnits:count:)`, the overlay initializer that A34 uses
+  only with well-formed units of 17.0 scalars. The page says it makes a string of the first `count` units of
+  the buffer; it says nothing of a text that starts with a mark, a lone surrogate, or a
+  leading U+FEFF, where the bridging of O-S and A30 surprised. Each probe records the code
+  units of the result: `"abc"`, all three (`a36_utf16_units_abc`); U+0301 first, then `"a"`
+  (`a36_utf16_units_mark_first`), and alone (`a36_utf16_units_mark_alone`); U+FEFF first
+  (`a36_utf16_units_bom_first`); the pair of U+1F600 (`a36_utf16_units_pair`), and its high
+  half alone by a count of 1 (`a36_utf16_units_count_splits_pair`); a lone high surrogate
+  first (`a36_utf16_units_lone_high`) and a lone low surrogate last
+  (`a36_utf16_units_lone_low_last`); a count of 2 of four units
+  (`a36_utf16_units_count_short`) and of 0 of three (`a36_utf16_units_count_zero`). Two more
+  record whether the result equals, and has the code units of, the `String` of
+  `init(characters:length:)` of the same units, U+0301 first and a lone high surrogate first
+  (`a36_utf16_units_mark_first_equals_characters`,
+  `a36_utf16_units_lone_high_equals_characters`). Open answers: (a) the units as given, each
+  lone surrogate and a leading U+0301 or U+FEFF kept; (b) a lone surrogate replaced by U+FFFD;
+  (c) a leading mark or U+FEFF dropped or changed, as a decoding with a byte-order mark would;
+  the equality probes tell apart whether the two ways agree. Holdout: two probes, U+0300 first
+  before `"zy"`, and a lone low surrogate first before `"x"` with a count of 2 of three units.
 
 
 ## Boundaries and interactions of each symbol
@@ -1601,7 +1643,9 @@ properties and estimates; A22 the two classes; A26 the two range functions; A27 
 searching and replacing members; A30 both `init(string:)` and the cast (the boundary: a mark
 first, at each size of the `String`); A31 `data(using:allowLossyConversion:)` and
 `canBeConverted(to:)`; A32 the three case members and `CharacterSet.letters`; A33 `hash`; A34 the three case members, `compare(_:options:)`
-with `caseInsensitive`, and `rangeOfCharacter(from:)` with three sets.
+with `caseInsensitive`, and `rangeOfCharacter(from:)` with three sets; A35 the two
+composed-sequence members and `compare(_:)`; A36 `String.init(utf16CodeUnits:count:)`, whose
+compile probe is `compile_String_init_utf16CodeUnits_count`.
 
 ## Observed
 

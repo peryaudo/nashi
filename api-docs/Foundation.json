@@ -49637,7 +49637,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/string/init(utf16codeunits:count:)",
       "area": "Foundation/String",
-      "compileProbe": null
+      "compileProbe": "Foundation/NSString/compile_String_init_utf16CodeUnits_count"
     }
   ]
 }
