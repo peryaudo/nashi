@@ -1511,10 +1511,7 @@ stated here is a way to choose inputs, not a statement about Apple's behavior.
   target's data predates 17.0 for it, as for U+A7CE); (b) the 17.0 properties: a partner
   for the cased letters (U+A7CE and U+A7CF, U+16EA0 and U+16EBB), `letters` for the
   letters and ideographs, `decimalDigits` for U+11DE0 to U+11DE9; (c) a mix, e.g. sets
-  known but case not, or the other way around. Holdout: two probes put 17.0 scalars inside
-  longer texts. One applies the case members and `caseInsensitive` to a word of five 17.0
-  letters, the other applies the three sets to a 17.0 scalar between two hyphens.
-  Answered in O-V: (a) for all 4803.
+  known but case not, or the other way around. Answered in O-V: (a) for all 4803.
 - A35. Composed character sequences and canonical order for every scalar Unicode 17.0 added
   (N28, with A34). The cut at 16.0 also decides, for each 17.0 scalar, whether it extends the
   sequence before it and its combining class in the canonical order a non-literal comparison
@@ -1535,9 +1532,7 @@ stated here is a way to choose inputs, not a statement about Apple's behavior.
   (1, length of `c`) at 1) and the two texts compare unequal; (b) the 17.0 properties: each of
   the 42 marks joins `"a"` ((0, 1 + length of `c`)), and with U+0334 the 34 of a class other
   than 0 compare `orderedSame`, with U+0301 only the five of class 220 or 234; (c) a mix, e.g.
-  the sequences of 17.0 but the classes not. Holdout: two probes, one the canonical order
-  against U+0323 (class 220) after `"z"`, the other the composed sequences of `c` between two
-  `"z"`. Answered in O-W: (a) for all 4803.
+  the sequences of 17.0 but the classes not. Answered in O-W: (a) for all 4803.
 - A36. `String.init(utf16CodeUnits:count:)`, the overlay initializer that A34 uses
   only with well-formed units of 17.0 scalars. The page says it makes a string of the first `count` units of
   the buffer; it says nothing of a text that starts with a mark, a lone surrogate, or a
@@ -1555,9 +1550,7 @@ stated here is a way to choose inputs, not a statement about Apple's behavior.
   `a36_utf16_units_lone_high_equals_characters`). Open answers: (a) the units as given, each
   lone surrogate and a leading U+0301 or U+FEFF kept; (b) a lone surrogate replaced by U+FFFD;
   (c) a leading mark or U+FEFF dropped or changed, as a decoding with a byte-order mark would;
-  the equality probes tell apart whether the two ways agree. Holdout: two probes, U+0300 first
-  before `"zy"`, and a lone low surrogate first before `"x"` with a count of 2 of three units.
-  Answered in O-W: (b), and the two ways agree.
+  the equality probes tell apart whether the two ways agree. Answered in O-W: (b), and the two ways agree.
 
 
 ## Boundaries and interactions of each symbol
