@@ -264,9 +264,12 @@ Unspecified about the units: confirm with a probe
 - Whether `UnitConverterLinear` overrides `isEqual`: two converters with one coefficient and
   constant are equal (`equal_length_mass_same_symbol`).
 - `UnitLength(symbol:)` with no converter: whether it compiles (a diagnostic) and, if so, what
-  `converter` it has.
+  `converter` it has. A probe that does not compile has no golden, and one that compiles would
+  break the build on whichever side rejects it, so no probe records this; every probe names
+  the designated `init(symbol:converter:)` instead. The oracle's build diagnostic for any probe
+  that calls `init(symbol:)` on a `Dimension` class is where it would show.
 - `Unit.copy(with:)` and `NSMeasurement.copy(with:)`: `===` of the copy and the original is
-  true or false.
+  true or false (`unit_copy_identity`, `nsmeasurement_copy_identity`).
 - `Dimension.baseUnit()` called on `Dimension` itself: whether it returns (and then its symbol)
   or ends the process; a process that ends gets no golden, so only the returning case can be
   recorded.
@@ -436,17 +439,16 @@ implementation may do whatever the documentation permits (PROMPT.md §3):
 - `<` for a pair that "cannot be compared" [<], such as two different plain units or two
   dimensions.
 - Encoding a measurement whose unit has a converter that is not linear.
-- Equality of plain units of different classes, and of a plain unit and a dimension, with one
-  symbol: `Unit(symbol: "m").isEqual(UnitLength.meters)` and the reverse, and two distinct
-  direct subclasses of `Unit` of one symbol, would settle whether the same-class test the
-  dimension goldens show also holds there.
-- `Unit.copy(with:)` and `NSMeasurement.copy(with:)`: `===` of the copy and the original.
-- `baseUnit()` of a subclass of `UnitMass`, `UnitDuration` or `UnitTemperature`: a probe like
-  `unit_base_unit_subclass` for each would show whether they do as `UnitLength` does.
+
+Equality of plain units across classes, copy identity and `baseUnit()` of the other unit
+subclasses return a value and are recorded: `equal_plain_unit_class`,
+`equal_plain_unit_measurement`, `unit_copy_identity`, `nsmeasurement_copy_identity`,
+`unit_base_unit_subclass_mass`, `_duration`, `_temperature`, `unit_subclass_convert_mass`,
+`_duration`, `_temperature`.
 
 ## Probes
 
-156 probes: 126 public and 30 holdout (19.2%). Every member and operator of `Measurement` has
+179 probes: 148 public and 31 holdout (17.3%). Every member and operator of `Measurement` has
 one compile probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under
 `compileProbe`) and at least three behavior probes (normal, boundary, interaction). The nine
 class entries (`Unit`, `Dimension`, the unit classes, the converters, `NSMeasurement`) and the
