@@ -940,8 +940,9 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   like). A probe recording `StringTransform.<name>.rawValue` for each settles it.
   Probe: `stringTransform_raw_values` records the constants, the ones beyond the eight
   included, so the domain is recorded whole (R68); the oracle's run of it decides the names.
-  The probe also names `toNumericName`, which [ST] (fetched 2026-12-08) does not list, so it
-  cannot build until that line goes; the golden recorded so far holds only the eight below.
+  The probe does not name `toNumericName`: [ST] (fetched 2026-12-08) does not list it. The
+  golden recorded so far holds only the eight below; the oracle run of the probe now records
+  all sixteen constants.
   Not probed yet: the raw values of `latinToArabic`, `latinToCyrillic`, `latinToGreek`,
   `latinToHangul`, `latinToHebrew`, `latinToHiragana`, `latinToThai` and `mandarinToLatin`;
   Nashi takes the Core Foundation names of `CFStringTransform.c`
