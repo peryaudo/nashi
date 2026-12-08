@@ -7,8 +7,9 @@ step 2). Every statement is an own-words summary of the cited page; nothing is q
 the oracle. Probe names are relative to `conformance/probes/Foundation/JSONDecoder/`.
 
 The area was first written as a baseline area: this memo, the `api-docs` entries, the probes, and
-their goldens, judged against the toolchain's Foundation. It is now declared for the Nashi target
-under `Sources/Foundation/JSON/` ("What Nashi declares"). "Observed" states what the public
+their goldens, judged against the toolchain's Foundation. On the Nashi target the class is
+swift-foundation's, with the changes to the vendored copy that "What Nashi declares" lists
+(ADR-0091); Nashi's module declares none of the area. "Observed" states what the public
 goldens recorded for the points where the target's decoder, the one of swift-foundation
 (ADR-0041), differs from the oracle, and for the groups around them; an answer is given only
 where a golden is named, and the simulator decides against any page (CLAUDE.md).
@@ -97,27 +98,46 @@ Not in this area, and absent from `api-docs` until their own areas add them:
 
 ## What Nashi declares
 
-Where the target stood before this unit. `import Foundation` on the target gave the decoder of
-swift-foundation, exported from `FoundationEssentials` (`Sources/Foundation/ValueTypes`,
-ADR-0041). [SF] and [SFS] hold three things only inside the condition that names Apple's
-framework build, which the build for the target does not set:
+Since ADR-0091 (2026-12-08) Nashi declares nothing of this area in its own module. The one
+`JSONDecoder` is swift-foundation's class [SF], exported from `FoundationEssentials`
+(`Sources/Foundation/ValueTypes`, ADR-0041), which carries the ABI name `Foundation`
+(README `foundation-abi-name`, ADR-0087). A second class of that name in Nashi's module
+`Foundation` would have the same mangled name `Foundation.JSONDecoder`: the compiler stops
+("Remangling failed") and the symbols would collide when linked. Rule (ADR-0091 (c)): while
+FoundationEssentials carries the ABI name `Foundation`, Nashi's module declares no type and no
+global whose name a public declaration of FoundationEssentials or FoundationInternationalization
+has. So `Sources/Foundation/JSON/JSONDecoder.swift`, which held a forwarding class with a second
+set of the four strategy enumerations (ADR-0089 (a), now amended), is deleted, and no other file
+under `Sources/` declares a `JSONDecoder`, a `JSONDecoder.*` type, or an extension that adds one
+of the 35 entries.
 
-1. The case `formatted(_:)` of `DateDecodingStrategy`, and the branch of the decoder that reads a
-   string with the formatter and, when the formatter returns no date, throws `dataCorrupted` at
-   the path of the value [SF]. Without the case the enumeration has five cases, and source that
-   writes the pattern `.formatted` does not build.
+[SF] and [SFS] hold three things only inside the condition that names Apple's framework build
+(`FOUNDATION_FRAMEWORK`), which the build for the target does not set. Each is a change to the
+vendored copy, recorded in `ThirdParty/swift-foundation/README.md`:
+
+1. The case `formatted(_:)` of `DateDecodingStrategy` [dateFmt] and its branch in the decoder,
+   which reads the value as a string, hands it to the formatter's `date(from:)`, and throws
+   `dataCorrupted` at the path of the value when no date comes back [SF]. Both conditions in
+   `FoundationEssentials/JSON/JSONDecoder.swift` read
+   `(FOUNDATION_FRAMEWORK && !NO_FORMATTERS) || NASHI_DATE_FORMATTER`, the flag and the README
+   entry `json-date-formatter` that `Foundation/JSONEncoder` added for the encoder's case
+   (ADR-0086); the entry then names both files. The payload type is the `DateFormatter` that the
+   build compiles into FoundationEssentials from `Sources/Foundation/ValueTypes/Essentials/`
+   (Nashi's, Apache-2.0, ADR-0086), the one `DateFormatter` of the target. Without the case the
+   enumeration has five cases and source that writes the pattern `.formatted` does not build.
 2. The underlying error of the `dataCorrupted` error for data that is not valid JSON: inside the
    condition it is an `NSError` made from the scanner's error, outside it there is none [SF].
    [SFS] shows what the framework build makes: the Cocoa error domain, the code of
    `CocoaError.propertyListReadCorrupt`, and a user-info dictionary with the scanner's
    description under the debug-description key and, when the scanner knows a position, an index
-   under the key `NSJSONSerializationErrorIndex`.
+   under the key `NSJSONSerializationErrorIndex`. README change `jsondecoder-framework-build`.
 3. Nothing in the sources, but a consequence of the build: `Decimal` is a Swift structure of
    that name in swift-foundation, and the oracle's `typeMismatch` for a `Decimal` carries a type
-   that describes itself as `NSDecimal` ("Observed", O-D).
+   that describes itself as `NSDecimal` ("Observed", O-D). README change
+   `jsondecoder-framework-build`.
 
-The ten public probes that `conformance/PASSING.txt` does not list are these three points:
-six name the pattern `.formatted` (`init_default_dateDecodingStrategy`,
+Before these changes, ten public probes failed on the target, all from the three points: six
+name the pattern `.formatted` (`init_default_dateDecodingStrategy`,
 `date_strategy_set_get_deferredToDate`, `date_strategy_set_get_secondsSince1970`,
 `date_strategy_set_get_iso8601`, `date_strategy_set_get_formatted`,
 `date_strategy_set_get_custom`), one reads its payload
@@ -125,57 +145,49 @@ six name the pattern `.formatted` (`init_default_dateDecodingStrategy`,
 (`decode_invalid_json_underlying_error`, `json5_invalid_underlying_error`), and one records the
 name of the type (`float_convert_decimal_type`).
 
-What was declared, every body `nashiUnimplemented("<name in api-docs>")` until the unit of
-"What Nashi implements":
+What the forwarding class did beyond handing on, and where it now stands. ADR-0091 (a) keeps such
+behavior only where a public probe observes it, as a listed change to the vendored class.
 
-- `Sources/Foundation/JSON/JSONDecoder.swift`: the 35 entries of the area. An `open` class
-  `JSONDecoder` of the module `Foundation` with its four nested enumerations (6, 3, 2, and 3
-  cases; `formatted(DateFormatter)` among them), the seven properties as computed properties
-  with a getter and a setter, `init()`, `decode(_:from:)`, and the two
-  `decode(_:from:configuration:)`; the availability of `iso8601` (iOS 10.0), `allowsJSON5` and
-  `assumesTopLevelDictionary` (15.0), and the configuration overloads (17.0) as `api-docs`
-  records it; `Sendable` for the class (unchecked) and for each enumeration. The class is not
-  an `NSObject` subclass: [J] lists no `NSObjectProtocol` conformance.
-- Why a class of Nashi's own, and not a change of the exported one: a case cannot be added to
-  an enumeration from another module, and the payload of the case is `DateFormatter`, a class
-  of the module `Foundation`, which `FoundationEssentials` cannot name since `Foundation` is
-  built on it. The enumeration that has the case therefore has to be declared in `Foundation`,
-  and with it the property of its type and the class that has the property.
-- The declaration has the name of a class the module exports. Inside the module the module's
-  own declaration is the one a bare `JSONDecoder` names; that a client of `import Foundation`
-  gets it too, without an ambiguity, rests on the compiler preferring a module's own declaration
-  to one the module re-exports. The implementer's first build decided it: the public probes
-  compile against the module's own class, with no ambiguity. Code inside the module that means the exported class writes
-  `FoundationEssentials.JSONDecoder`.
-- What the implementation may rest on. Everything [SF] does outside the three points is what
-  the 399 probes of `PASSING.txt` were judged against on Linux, so the class may hand each
-  decode to an instance of the exported class with the same settings and add the three points:
-  `formatted` as [SF]'s branch states it (the string read as any string is, so a number gives
-  the `typeMismatch` of O-F3 and null in an optional gives nil; then the formatter's
-  `date(from:)`; no date gives `dataCorrupted` at the value's path with the description of
-  O-F5), the underlying error of point 2, and the type of point 3. The decoder holds the
-  formatter object itself, not a copy (O-F1, O-F4). Nothing in this may depend on a probe's
-  name or input (PROMPT.md §2.3.1).
-- `Sources/Foundation/Formatter/DateFormatter.swift`: names of the area `Foundation/DateFormatter`
-  that this area does not build without [DFm] (the one declaration of the class, which also
-  holds the `timeZone` of `Foundation/Date`: the zone set, else `NSTimeZone.default` as it is at
-  the read), each with its entry in `api-docs`: the class
-  `DateFormatter` (`NSDateFormatter`; a subclass of the `Formatter` that
-  `Sources/Foundation/Formatter/Formatter.swift` declares for `Foundation/ISO8601DateFormatter`;
-  unchecked `Sendable`, which the payload of a case of a
-  `Sendable` enumeration needs and `api-docs` records), the four properties the public probes
-  of this area set (`dateFormat`, `calendar`, `locale`, `timeZone`), and `date(from:)`, which
-  the strategy calls. No member states a selector. `DateFormatter()` is the initializer the
-  class inherits, so `date_strategy_set_get_formatted`, `date_formatted_payload_is_same_formatter`
-  and `compile_case_DateDecodingStrategy_formatted` need no member of the formatter; the eight
-  probes `date_formatted_basic`, `_time_zone_of_formatter`, `_mismatch`, `_partial_match`,
-  `_number_mismatch`, `_null_optional`, `_invalid_debug_description` and
-  `_formatter_changed_after_assignment` set the four properties and, all but
-  `_number_mismatch`, reach `date(from:)`. Their whole use of the formatter: the Gregorian
-  calendar, the locale `en_US_POSIX`, the time zones `UTC` and `Asia/Tokyo`, and the patterns
-  `yyyy-MM-dd HH:mm`, `yyyy-MM-dd`, `dd.MM.yyyy` and `yyyyMMdd`. `Foundation/DateFormatter`
-  takes the class over; this unit implements the five members as far as "What Nashi
-  implements" states.
+- The four strategies read back as set. [SF] stores each strategy in its options and its getter
+  returns the stored value, `formatted` with the same formatter object (O-F1, O-F4,
+  `date_strategy_set_get_formatted`, `date_formatted_payload_is_same_formatter`); the forwarding
+  class kept them only because it handed `formatted` on as a `custom` function. Nothing to add.
+- Settings changed inside a decode. [SF] reads its options once when a decode starts and builds
+  the reader from that copy, so a setting changed from a `custom` function does not reach the
+  running decode (`date_custom_changes_strategy_during_decode`). Nothing to add.
+- `userInfo` and `assumesTopLevelDictionary`. [SF] keeps `assumesTopLevelDictionary` as an entry
+  of `userInfo` under its own key, so a decoder that sets it hands one more entry to the type
+  it decodes. The public probes never set both: `userInfo_count_seen_by_type` sets two entries
+  and records two, which [SF] gives as well. Whether the oracle shows that key in `userInfo` or
+  in `decoder.userInfo` is not recorded ("Not probed").
+- The lock of the forwarding class around its settings, and any check of use from several
+  threads: no public probe uses a decoder from more than one thread ("Not probed"), and [SF]
+  guards its options with its own lock. Dropped.
+
+So the vendored class needs no change for this area beyond points 1 to 3. Should the
+implementer's run show a public probe that the forwarding class passed and [SF] fails, the
+behavior is added in [SF] under `NASHI_DATE_FORMATTER` or a condition of its own, with a README
+entry, and stated here; nothing may depend on a probe's name or input (PROMPT.md §2.3.1).
+
+`DateFormatter`. The members of `Foundation/DateFormatter` this area does not build or pass
+without [DFm] are declared on the one class in `Sources/Foundation/ValueTypes/Essentials/`, each
+with its `api-docs` entry (area `Foundation/DateFormatter`): the class (`NSDateFormatter`, a
+subclass of the `Formatter` declared beside it; unchecked `Sendable`, which the payload of a case
+of a `Sendable` enumeration needs), the four properties the public probes set (`dateFormat`,
+`calendar`, `locale`, `timeZone`), and `date(from:)`, which the branch of point 1 calls.
+`date(from:)` moves there from the branch's `Sources/Foundation/Formatter/DateFormatter.swift`
+with the parse stated under "What Nashi implements" (ADR-0089 (b)); a second `DateFormatter`
+declared in Nashi's module would be the same clash as above. Being compiled into
+FoundationEssentials, the parse may name only what that module and the modules it imports
+declare (ICU's date format through `_FoundationICU`, ADR-0086), not a type of Nashi's module
+`Foundation`. `DateFormatter()` is the initializer the class inherits, so
+`date_strategy_set_get_formatted`, `date_formatted_payload_is_same_formatter` and
+`compile_case_DateDecodingStrategy_formatted` need no member of the formatter; the eight probes
+`date_formatted_basic`, `_time_zone_of_formatter`, `_mismatch`, `_partial_match`,
+`_number_mismatch`, `_null_optional`, `_invalid_debug_description` and
+`_formatter_changed_after_assignment` set the four properties and, all but `_number_mismatch`,
+reach `date(from:)`. The probes of the two-digit year, the missing fields and the calendars
+(listed under "What Nashi implements") reach it with other patterns, calendars and zones.
 
 Not declared: the conformances to `TopLevelDecoder` and `NetworkDecoder` ("Scope"); a
 conformance of `DateFormatter` other than `Sendable`; `Formatter` itself, which this area
@@ -187,15 +199,17 @@ Since 2026-12-08 (ADR-0089) the area is listed in `conformance/TARGET_AREAS.txt`
 on the target. It has 457 public probes, each with a golden of the oracle; `make conform
 FILTER=Foundation/JSONDecoder` reports which pass.
 
-- `JSONDecoder` keeps the four strategies as they were set and hands each setting, and every
-  decode, to one decoder of swift-foundation that it holds. `userInfo`, `allowsJSON5` and
-  `assumesTopLevelDictionary` are that decoder's own, so a type decoded by a decoder that never
-  set `assumesTopLevelDictionary` sees only the entries it was given
-  (`userInfo_count_seen_by_type` records two). `formatted(_:)` reaches that decoder as a
-  `custom` function: the value read as a string, then the formatter's `date(from:)` at the time
-  of the decode; no date is `dataCorrupted` at the value's path with [SF]'s text (O-F1 to
-  O-F5). A setting changed inside a decode does not reach that decode
-  (`date_custom_changes_strategy_during_decode`).
+- Since ADR-0091, `JSONDecoder` is [SF]'s class: the four strategies, `userInfo`, `allowsJSON5`
+  and `assumesTopLevelDictionary` are its own options, read once when a decode starts, so a
+  setting changed inside a decode does not reach that decode
+  (`date_custom_changes_strategy_during_decode`), and a type decoded by a decoder that never set
+  `assumesTopLevelDictionary` sees only the entries it was given (`userInfo_count_seen_by_type`
+  records two). `formatted(_:)` is [SF]'s own case and branch, compiled under
+  `NASHI_DATE_FORMATTER` (README `json-date-formatter`): the value read as a string, then the
+  formatter's `date(from:)` at the time of the decode; no date is `dataCorrupted` at the value's
+  path with [SF]'s text (O-F1 to O-F5). The strategy reads back as set, `formatted` with the same
+  formatter object. Before ADR-0091 a forwarding class of Nashi's module did this, handing
+  `formatted` on as a `custom` function (ADR-0089 (a), amended).
 - Point 2: [SF]'s scanner error becomes the underlying error as a `CocoaError` with the code and
   user info [SFS] gives the framework build's `NSError`. `CocoaError` states that domain and code
   to the runtime, and Nashi's `_getErrorDefaultUserInfo` adds its user info, so the bridged
@@ -857,6 +871,12 @@ defaults of the machine (PROMPT.md §7.1), which rules out a probe of these:
 
 - The nesting depth at which decoding fails or the process ends.
 - Using one decoder from several threads at once, which `Sendable` permits.
+- `userInfo` after `assumesTopLevelDictionary` is set: a decoder with no entries set, then
+  `assumesTopLevelDictionary = true`; record `decoder.userInfo.count` and, in a type that
+  decodes itself, `decoder.userInfo.count` and the sorted raw values of its keys. The open
+  answers: 0 and 0 (the setting is kept apart from `userInfo`, as the documentation's two
+  properties suggest), or 1 and 1 with a key of the decoder's own (as [SF] keeps it), or a
+  count that differs between the two reads.
 - `formatted(_:)` with a formatter left at its default locale, calendar, or time zone.
 - The text of the underlying error of a `dataCorrupted` context; only whether there is one is
   recorded.
@@ -904,6 +924,12 @@ only store it and compare it, so nothing they record depends on those defaults.
 
 ## Declarations
 
-`Sources/Foundation/JSON/JSONDecoder.swift` and `Sources/Foundation/Formatter/DateFormatter.swift`
-("What Nashi declares"). The area is listed in `conformance/TARGET_AREAS.txt` by the unit that
-implements them.
+None under `Sources/Foundation/` for the 35 entries: they are swift-foundation's declarations in
+`ThirdParty/swift-foundation/Sources/FoundationEssentials/JSON/JSONDecoder.swift`, with the
+case `formatted(_:)` under the condition of README `json-date-formatter` (ADR-0091).
+`Sources/Foundation/JSON/JSONDecoder.swift` is deleted. The `DateFormatter` members the area needs
+(class, `dateFormat`, `calendar`, `locale`, `timeZone`, `date(from:)`) are the one class's in
+`Sources/Foundation/ValueTypes/Essentials/DateFormatter.swift`; the branch's
+`Sources/Foundation/Formatter/DateFormatter.swift` is merged into it and removed. The area is
+listed in `conformance/TARGET_AREAS.txt`; every public probe passes on the target, and a probe
+that fails against the toolchain's Foundation is recorded in `docs/known-gaps.md`.
