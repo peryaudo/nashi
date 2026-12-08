@@ -264,8 +264,8 @@ Comparing [eq]
 - The five option sets are structs nested in `NSData` with `init(rawValue:)` over `UInt`, and
   conform to `OptionSet`, `Sendable` and `BitwiseCopyable`. The pages give no raw value (N9).
   `NSData.WritingOptions` lists, beside `atomic` and `withoutOverwriting`, the file-protection
-  constants and `fileProtectionMask`; `NSData.ReadingOptions` lists three legacy names. Those
-  are not used by this area.
+  constants and `fileProtectionMask`, whose raw values N9 records; `NSData.ReadingOptions` lists
+  three legacy names, not used by this area.
 
 ## What Nashi declares
 
@@ -343,7 +343,8 @@ vendored sources is listed in `ThirdParty/swift-foundation/README.md` (items 4 t
   `file_read_missing`: 260).
 - `isEqual(_:)` of `NSData` takes any `NSData`, of either class, and any `Data` (which casts to
   `NSData`), and compares length and bytes; `hash` is made of the bytes, so equal objects have
-  one hash (N16).
+  one hash (N16). Neither rests on a golden yet (N16 and N17 are not answered), and the value
+  and extent of `hash` are owed to N17's goldens.
 
 ## Observed
 
@@ -510,7 +511,11 @@ an implementation follows them (PROMPT.md §3).
   1, 2, 8; 1, 2; 1, 2, 16, 32; 1; 1, 2.
   Probes: `option_raw_values_reading`, `option_raw_values_writing`,
   `option_raw_values_base64_encoding`, `option_raw_values_base64_decoding`,
-  `option_raw_values_search`, all public.
+  `option_raw_values_search`, all public. The file-protection constants of
+  `NSData.WritingOptions` (`noFileProtection`, `completeFileProtection`,
+  `completeFileProtectionUnlessOpen`, `completeFileProtectionUntilFirstUserAuthentication`,
+  `fileProtectionMask`) are declared by Nashi too, so their raw values are recorded whole in
+  `option_raw_values_writing_file_protection`, public; no golden of it is on the branch yet.
 - N10. Names of types as text: `String(reflecting: Data.self)`,
   `String(reflecting: Data.ReadingOptions.self)` and the same for the other four option sets,
   `String(reflecting: Data.Deallocator.self)`. On the target the value type and the structs
@@ -556,6 +561,17 @@ an implementation follows them (PROMPT.md §3).
   and an `NSData` with a `Data` of the same bytes.
   Probes: `nsdata_is_equal_same_bytes`, `nsdata_hash_same_bytes`,
   `nsdata_is_equal_different_bytes`, `nsmutabledata_is_equal_nsdata`.
+- N17. The value of `hash` (of `NSObjectProtocol`) on an `NSData`: the number for fixed bytes
+  (empty, `[1, 2, 3]`, the bytes 1 to 14, the bytes 0 to 99, and an `NSMutableData` of the
+  same 100 bytes), and how many bytes it reads: two objects of 100 bytes that differ only at
+  index 79, and at index 80; of 14 bytes and of 1000 bytes that differ in the last byte; of 100
+  and 101 bytes of the value 1. The pages give no algorithm. A hash of every byte makes all four
+  differing pairs differ; one of the first k bytes makes alike the pairs that differ at an index
+  of k or more, so the 79, 80 and 1000 pairs tell 80 (as [OV] states for `Data`) from fewer and
+  from all; a hash that ignores the length and reads only a prefix makes the 100/101 pair alike.
+  Probes: `nsdata_hash_value_small`, `nsdata_hash_value_100`, `nsdata_hash_100_differ_at_79`,
+  `nsdata_hash_100_differ_at_80`, `nsdata_hash_14_differ_last`, `nsdata_hash_1000_differ_last`,
+  `nsdata_hash_differ_length`.
 
 ## Answered by the oracle run
 
@@ -614,26 +630,12 @@ records, except where noted.
   (`enumerate_bytes_slice_of_slice`), and `150..<350` of 400 gives 200 bytes starting with 0
   (`enumerate_bytes_slice_150_350_of_400`).
 - N13: the first run's probes of a write to a mapped 100-byte file ended the process and were
-  removed ("Ended the process"). One step short, the read alone gives 100 bytes, `[0, 1, 2]`
-  first and 99 last (`file_read_mapped_100_read_only`, `file_read_mapped_if_safe_100_read_only`);
-  the same write while a second value shares the bytes gives `[200, 1, 2]` to the written value
-  and leaves `[0, 1, 2]` in the other value and in the file, 100 bytes
-  (`file_read_mapped_100_shared_then_mutate`, `file_read_mapped_if_safe_100_shared_then_mutate`);
-  a 14-byte file written in place gives the value `[200, 2, ..., 14]` and leaves the file
-  `[1, ..., 14]` (`file_read_mapped_14_then_mutate`).
+  removed ("Ended the process"). The answers of the probes that bound it are not on the branch:
+  their goldens await the oracle run that the harness commits.
 - N14: `anyhashable_nsdata_equals_data` equal; `nsdata_cast_to_data_from_anyobject` the bytes
   `[1, 2, 3]`.
-- N15: for 1000 bytes the write through the closure reaches the reference: value and reference
-  both read 9 first and 7 last, `length` 1000 (`init_referencing_large_with_unsafe_mutable_bytes`,
-  `bridge_from_nsdata_large_with_unsafe_mutable_bytes`); for 3 bytes it does not: value
-  `[9, 2, 3]`, reference `[1, 2, 3]` (`init_referencing_small_with_unsafe_mutable_bytes`).
-- N16: by the bytes. Two objects made apart are not identical and are equal both ways
-  (`nsdata_is_equal_same_bytes`) with the same hash (`nsdata_hash_same_bytes`); a differing last
-  byte or length is not equal and two empty objects are (`nsdata_is_equal_different_bytes`); an
-  `NSMutableData` and an `NSData` of the same bytes are equal both ways with the same hash, and
-  an `NSData` is equal to a `Data` of its bytes (`nsmutabledata_is_equal_nsdata`). Nashi's
-  `hash` is made of all the bytes; the goldens record only that equal objects share it, not its
-  value, so how many bytes iOS hashes is not on record.
+- N15, N16, N17: not answered yet. Their goldens are not on the branch and await the oracle run
+  that the harness commits; until then no answer is stated here and nothing rests on one.
 
 ## Unspecified: confirm with a probe
 
@@ -776,11 +778,10 @@ probe was removed; the precondition is stated as a property, and the probes of N
 
 ## Probes
 
-676 probes: 546 public and 130 holdout (19.2%).
+685 probes: 554 public and 131 holdout (19.1%).
 
-- The probes added on 2026-12-08 for N13, N15 and N16: twelve public, and three holdout probes
-  of the same behaviors with other inputs (the `.mappedIfSafe` read of 14 bytes, the closure
-  write into a value of 500 bytes, `isEqual(_:)` and `hash` of 1000 bytes).
+- The probes added on 2026-12-08 for N13, N15 and N16: twelve public and three holdout. For N9
+  and N17: eight public and one holdout.
 
 - Every `api-docs` entry has a compile probe, `compile_*` (PROMPT.md §7.5 item 2), named under
   `compileProbe`; there are 88, all public since `api-docs` names them. A compile probe binds
