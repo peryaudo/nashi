@@ -583,9 +583,10 @@ Added 2026-12-08, from the goldens of the 11 probes added the same day
   between `Date` and `NSDate` is not probed. What [OSS] states: to Objective-C makes an `NSDate`
   of the same interval from 2001; the conditional conversion reads that interval back and always
   succeeds; the forced and the unconditional ones go through it (the unconditional one with
-  `nil` ends the process). A probe of `Date(timeIntervalSinceReferenceDate: 12.5) as NSDate`
-  and back, and of `nil as NSDate?` through the unconditional member, would settle them once
-  `NSDate` has its interval members.
+  `nil` ends the process). The target implements exactly that. A probe of
+  `Date(timeIntervalSinceReferenceDate: 12.5) as NSDate` and back, of a NaN date the same way,
+  and of `nil as NSDate?` through the unconditional member would settle them; a probe that reads
+  the interval of the `NSDate` waits for `NSDate`'s own area.
 - `NSTimeZone.default` itself (until 2026-12-07; the probes added then are under "Probes"): no probe of this area records what it reads before anything is
   set (the system's zone, by [TZ], which R20 forbids recording) or whether a value set is the
   value read. The probes of A17 only show that a value set changes the text and that the value
@@ -714,12 +715,13 @@ unless the goldens of `description_ignores_default_time_zone` and
 Since `M4/foundation-value-types` (ADR-0041) the target's `Foundation` exports swift-foundation,
 whose `Date` is [OSS] compiled without the framework parts. This item lists the area in
 `conformance/TARGET_AREAS.txt`; what [OSS] leaves to the framework build is declared under
-`Sources/Foundation/Date/`; `NSDate.copy(with:)` and `NSTimeZone.default` are implemented
-(A18, A19), the bridging members and `customPlaygroundQuickLook` stay traps:
+`Sources/Foundation/Date/`; `NSDate.copy(with:)`, `NSTimeZone.default` (A18, A19) and the
+bridging members (as [OSS] states them, "Not probed") are implemented, `customPlaygroundQuickLook`
+stays a trap:
 
 | File | Declares | Needed by |
 |---|---|---|
-| `NSDate.swift` | `NSDate`, a subclass of `NSObject` that is `NSCopying`; `copy(with:)` | `compile_class_nsdate`, `compile_conforms_reference_convertible` |
+| `NSDate.swift` | `NSDate`, a subclass of `NSObject` that is `NSCopying`; `copy(with:)`; the instant it holds, not public, the current one for `NSDate()` [NSDate] | `compile_class_nsdate`, `compile_conforms_reference_convertible` |
 | `NSTimeZone.swift` | `NSTimeZone`, a subclass of `NSObject`; `class var default: TimeZone { get set }` | the twenty-five public probes that set the default zone |
 | `../Formatter/DateFormatter.swift` | `Formatter` and `DateFormatter` by type, with `DateFormatter.timeZone` only, which reads `NSTimeZone.default` while no zone is set (A18, A27); the rest of both classes belongs to the area `Foundation/DateFormatter` | `nstimezone_default_followed_by_date_formatter`, `nstimezone_default_followed_by_earlier_date_formatter`, `nstimezone_default_followed_by_date_formatter_nil_zone` (the cross-area probes; see "Probes"); the last needs the `timeZone` setter with `nil` |
 | `DateBridging.swift` | `extension Date: ReferenceConvertible` with `ReferenceType = NSDate` and the four bridging members; `customPlaygroundQuickLook`, deprecated with the message [OSS] gives | `compile_conforms_reference_convertible`, `compile_customPlaygroundQuickLook` |
@@ -735,7 +737,15 @@ names. The first three change behavior of [OSS] as it is built for the target, w
 says where it parts from the framework:
 
 - A7: `<=` and `>=` must answer as the default of `Comparable` does. [OSS] declares both with
-  the `Double` comparison.
+  the `Double` comparison. Taking them out also changes the comparisons [OSS]'s own code makes
+  on dates: the concrete `<=` and `>=`, and `max`, `ClosedRange.contains` and the like, which go
+  through the witness that A23 records. No golden says what the framework's own code does with
+  a NaN date (the precondition of `DateInterval(start:end:)`, the validity of a date for the
+  calendar, the Gregorian cutover, the time-zone rules), so the code of the package keeps
+  upstream's `Double` comparison through helpers of its own; only the client sees the defaults.
+  The construction of a `Range` or `ClosedRange` from dates inside [OSS] (`DateInterval.range`,
+  the search range of a recurrence) checks its bounds with the witness and so no longer ends
+  the process for a NaN bound; no public path is known to hand it one.
 - A10 to A15: `description`. [OSS] says in a comment that the framework's text comes from a
   fixed pattern of extended year, month, day, hour, minute and second with the literal `+0000`,
   and outside the framework it formats with the C library instead, answers a fixed
@@ -752,9 +762,11 @@ says where it parts from the framework:
   sister library through an underscored SPI property; whether the target's build can reach it
   is for the implementer to find, and the probes only need a value set to be the zone A17
   formats in and the value read first to be settable again.
-- The two compile probes need only the declarations; the bridging members and
-  `customPlaygroundQuickLook` may stay traps (`customPlaygroundQuickLook` is deprecated and does
-  not count in the coverage; the bridging members wait for the members of `NSDate`).
+- The two compile probes need only the declarations; `customPlaygroundQuickLook` may stay a
+  trap (it is deprecated and does not count in the coverage). The bridging members may not:
+  with the conformance, every `Date` that crosses to Objective-C (into an `NSDictionary`, as
+  `Dictionary.fileCreationDate()` reads it back) goes through them, so they have the bodies
+  [OSS] gives, and `NSDate` keeps the instant they carry.
 - Nothing may branch on the probed instants (§2.3.1): the calendar of A11 and A12 is one rule,
   and the texts of A17 come from locale data.
 - A new directory under `Sources/Foundation/` may need naming where the framework's sources

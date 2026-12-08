@@ -25,7 +25,7 @@ tests, benchmarks and proposals.
 The target answers `os(iOS)` with true and `os(Linux)` with false, and its availability platform
 is iOS, on glibc and the Linux kernel (`toolchain/README.md`). Three kinds of change follow from
 that, a fourth from the ICU library the target uses, and a fifth from the calendars that ICU
-lacks, in the eleven files below; a sixth, in two files and one added file, makes `Date` behave
+lacks, in the eleven files below; a sixth, in twelve files and one added file, makes `Date` behave
 as the simulator does (`docs/spec/Foundation/Date.md`, "For the implementer"). Every other file
 is as upstream has it.
 
@@ -69,8 +69,18 @@ is as upstream has it.
    `FoundationInternationalization/Calendar/Calendar_ICU.swift`.
 6. `Date`: the operators `<=` and `>=` are taken out of `FoundationEssentials/Date.swift`, so
    that the defaults of `Comparable` answer, which give true with NaN on either side as the
-   simulator does (A7 of the memo); the comparisons of the C-library text of `description` with
-   the distant dates compare the intervals instead. `description` and `description(with:)`
+   simulator does (A7 of the memo). The package's own code keeps upstream's comparison of the
+   intervals: `Date` gains the package members `isAtOrBefore(_:)`, `isAtOrAfter(_:)` and
+   `later(_:_:)` (the standard library's `max` with upstream's `>=`), which every call of `<=`,
+   `>=` and `max` on dates in both modules now makes, as do `isValidForEnumeration`, `capped` and
+   the validity guard of `Calendar.compare(_:to:toGranularity:)` in place of
+   `ClosedRange.contains`; the comparisons of the C-library text of `description` with the
+   distant dates compare the intervals as well. Files: `FoundationEssentials/Date.swift`,
+   `DateInterval.swift`, `Calendar/Calendar.swift`, `Calendar/Calendar_Enumerate.swift`,
+   `Calendar/Calendar_Gregorian.swift`, `Calendar/Calendar_Recurrence.swift`;
+   `FoundationInternationalization/Calendar/Calendar_ICU.swift`,
+   `Formatting/Date/Date+AnchoredRelativeFormatStyle.swift`, `Formatting/Date/DateFormatStyle.swift`,
+   `TimeZone/TimeZone_ICUResource.swift`, `TimeZone/TimeZone_SingleDSTRule.swift`. `description` and `description(with:)`
    (`FoundationEssentials/Calendar/Date+Locale.swift`) call `_dateDescription(_:locale:)`, a
    `dynamic package` function whose body is upstream's C-library text, and the added file
    `FoundationInternationalization/Date+Description.swift` (Nashi's, Apache-2.0) replaces it, as

@@ -178,7 +178,7 @@ extension Date.AnchoredRelativeFormatStyle : DiscreteFormatStyle {
                     return nil
                 }
 
-                guard movingDown ? date <= lastDateRoundedToLargest : date >= lastDateRoundedToLargest && date > referenceDate else {
+                guard movingDown ? date.isAtOrBefore(lastDateRoundedToLargest) : date.isAtOrAfter(lastDateRoundedToLargest) && date > referenceDate else {
                     return nil
                 }
                 

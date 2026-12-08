@@ -503,7 +503,7 @@ internal final class _TimeZoneICUResource: Sendable {
     // Returns: offsets in seconds
     func getOffset(date: Date, local: Bool, nonExistingTimePolicy: TimeZone.DaylightSavingTimePolicy = .former, duplicatedTimePolicy: TimeZone.DaylightSavingTimePolicy = .former) throws(TimeZone.Error) -> (rawOffset: Int, dstSavings: Int) {
         // Check if we should use final zone first
-        if let finalZone, let finalStartDate, date >= finalStartDate {
+        if let finalZone, let finalStartDate, date.isAtOrAfter(finalStartDate) {
             return try finalZone.rawAndDaylightSavingTimeOffset(for: date, local: local, duplicatedTimePolicy: duplicatedTimePolicy, nonExistingTimePolicy: nonExistingTimePolicy)
         }
         
@@ -560,7 +560,7 @@ internal final class _TimeZoneICUResource: Sendable {
     func nextTransition(after base: Date) -> Date? {
         // Check if we should use final zone first
         if let finalZone {
-            if let finalStartDate, base >= finalStartDate {
+            if let finalStartDate, base.isAtOrAfter(finalStartDate) {
                 // Delegate to final zone for future transitions
                 if finalZone.useDaylight {
                     // Use the final zone to get the next DST transition, or nil if there's no more transitions in final zone

@@ -476,11 +476,11 @@ extension Calendar {
                         dates[idx] += startDateNanoseconds
                     }
                 }
-                dates = dates.filter { $0 >= self.start }
+                dates = dates.filter { $0.isAtOrAfter(self.start) }
                 
                 if let limit = recurrence.end.date {
                     let hadDates = !dates.isEmpty
-                    dates = dates.filter { $0 <= limit }
+                    dates = dates.filter { $0.isAtOrBefore(limit) }
                     if hadDates && dates.isEmpty {
                         // In the case that the filter removed all dates, we are
                         // certain that it'll do the same for future iterations.
@@ -521,7 +521,7 @@ extension Calendar {
                         if let upperBound = self.upperBound {
                             let outOfRange = switch upperBound.inclusive {
                                 case true:  date > upperBound.bound
-                                case false: date >= upperBound.bound
+                                case false: date.isAtOrAfter(upperBound.bound)
                             }
                             if outOfRange {
                                 finished = true

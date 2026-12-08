@@ -418,11 +418,30 @@ extension Date {
 
     // aka __CFCalendarValidateAndCapTimeRange
     package var capped: Date {
-        return max(min(self, Date.validCalendarRange.upperBound), Date.validCalendarRange.lowerBound)
+        return Date.later(min(self, Date.validCalendarRange.upperBound), Date.validCalendarRange.lowerBound)
     }
     
     package var isValidForEnumeration: Bool {
-        Date.validCalendarRange.contains(self)
+        Date.validCalendarRange.lowerBound.isAtOrBefore(self) && isAtOrBefore(Date.validCalendarRange.upperBound)
+    }
+}
+
+// Nashi: upstream's `<=` and `>=` of `Date` compare the intervals, false with NaN; the client's
+// are the defaults of `Comparable`, true with NaN (A7 of docs/spec/Foundation/Date.md), and are
+// also what `max`, `ClosedRange` and the other generic code use. The code of the package calls
+// these where upstream's code calls `<=`, `>=`, `max` or `ClosedRange.contains` on dates.
+extension Date {
+    package func isAtOrBefore(_ other: Date) -> Bool {
+        timeIntervalSinceReferenceDate <= other.timeIntervalSinceReferenceDate
+    }
+
+    package func isAtOrAfter(_ other: Date) -> Bool {
+        timeIntervalSinceReferenceDate >= other.timeIntervalSinceReferenceDate
+    }
+
+    /// `max(x, y)` as the standard library writes it, with upstream's `>=`.
+    package static func later(_ x: Date, _ y: Date) -> Date {
+        y.isAtOrAfter(x) ? y : x
     }
 }
 

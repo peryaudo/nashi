@@ -1741,7 +1741,7 @@ internal final class _CalendarICU: _CalendarProtocol, @unchecked Sendable {
         let diff = preOffset - nextOffset
 
         // gmt offset before the transition > gmt offset after the transition => backward dst transition
-        if diff > 0 && date >= nextDSTTransition && date < (nextDSTTransition + Double(diff)) {
+        if diff > 0 && date.isAtOrAfter(nextDSTTransition) && date < (nextDSTTransition + Double(diff)) {
             return DateInterval(start: nextDSTTransition, duration: Double(diff))
         }
 

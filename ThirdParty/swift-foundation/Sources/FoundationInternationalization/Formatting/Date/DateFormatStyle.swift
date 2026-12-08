@@ -1364,7 +1364,7 @@ extension Calendar {
         for (component, multitude) in updateSchedule.updateIntervals {
             if let next = self.advance(input, isLower ? .backward : .forward, by: multitude, component) {
                 if let prev = bound {
-                    bound = isLower ? max(next, prev) : min(next, prev)
+                    bound = isLower ? Date.later(next, prev) : min(next, prev)
                 } else {
                     bound = next
                 }
@@ -1395,7 +1395,7 @@ extension Calendar {
 
             switch direction {
             case .forward:
-                return max(Date(udate: floored + increment), date)
+                return Date.later(Date(udate: floored + increment), date)
             case .backward:
                 return min(Date(udate: floored), date)
             }

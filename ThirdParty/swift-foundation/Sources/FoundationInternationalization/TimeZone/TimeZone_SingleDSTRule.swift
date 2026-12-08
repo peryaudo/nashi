@@ -449,7 +449,7 @@ internal final class _TimeZoneSingleDSTRule: Sendable {
 
         case .previous:
             // Choose the transition that comes last (closer to base date)
-            return max(stdStart, dstStart)
+            return Date.later(stdStart, dstStart)
         }
     }
 
@@ -479,7 +479,7 @@ internal final class _TimeZoneSingleDSTRule: Sendable {
             let currentYearDate = startDateForRuleInYear(baseYear, rule: rule, previousRawOffset: previousRawOffset, previousDSTOffset: previousDSTOffset)
 
             // If current year transition is after base (or equal with inclusive), returns the current year
-            if currentYearDate > base || (inclusive && currentYearDate >= base) {
+            if currentYearDate > base || (inclusive && currentYearDate.isAtOrAfter(base)) {
                 return currentYearDate
             } else if baseYear + 1 <= _TimeZoneSingleDSTRule.MAX_YEAR { // currentYearDate <= base
                 // Current year's transition has passed, try year + 1

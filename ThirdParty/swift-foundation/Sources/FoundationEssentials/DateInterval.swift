@@ -30,7 +30,7 @@ public struct DateInterval : Comparable, Hashable, Codable, Sendable {
             return start + duration
         }
         set {
-            precondition(newValue >= start, "Reverse intervals are not allowed")
+            precondition(newValue.isAtOrAfter(start), "Reverse intervals are not allowed")
             duration = newValue.timeIntervalSinceReferenceDate - start.timeIntervalSinceReferenceDate
         }
     }
@@ -55,7 +55,7 @@ public struct DateInterval : Comparable, Hashable, Codable, Sendable {
     ///
     /// - Precondition: `end >= start`
     public init(start: Date, end: Date) {
-        precondition(end >= start, "Reverse intervals are not allowed")
+        precondition(end.isAtOrAfter(start), "Reverse intervals are not allowed")
         self.start = start
         duration = end.timeIntervalSince(start)
     }

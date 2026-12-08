@@ -983,7 +983,7 @@ package final class _CalendarGregorian: _CalendarProtocol, @unchecked Sendable {
                             throw GregorianCalendarError.notAdvancing(test, prev)
                         }
                         prev = test
-                    } while test <= date
+                    } while test.isAtOrBefore(date)
                 }
                 return month
 
@@ -1014,7 +1014,7 @@ package final class _CalendarGregorian: _CalendarProtocol, @unchecked Sendable {
                         throw GregorianCalendarError.notAdvancing(test, prev)
                     }
                     prev = test
-                } while test <= date
+                } while test.isAtOrBefore(date)
 
                 return week
 
@@ -2285,14 +2285,14 @@ package final class _CalendarGregorian: _CalendarProtocol, @unchecked Sendable {
 
         let kCutoverMonthRollbackDays = 10
         let attemptDayOfMonth: Int
-        if date >= gregorianStartDate {
+        if date.isAtOrAfter(gregorianStartDate) {
             attemptDayOfMonth = day - kCutoverMonthRollbackDays
         } else {
             attemptDayOfMonth = day
         }
         let monthStartDate = date - Double((attemptDayOfMonth - 1) * kSecondsInDay)
         let monthEndDateForCutoverMonth = monthStartDate + Double((monthLen - kCutoverMonthRollbackDays) * kSecondsInDay)
-        if monthStartDate < gregorianStartDate && monthEndDateForCutoverMonth >= gregorianStartDate {
+        if monthStartDate < gregorianStartDate && monthEndDateForCutoverMonth.isAtOrAfter(gregorianStartDate) {
             // this month is the cutover month
             return (attemptDayOfMonth, monthStartDate, monthLen - kCutoverMonthRollbackDays, true)
         }
@@ -2339,7 +2339,7 @@ package final class _CalendarGregorian: _CalendarProtocol, @unchecked Sendable {
         let diff = preOffset - nextOffset
 
         // gmt offset before the transition > gmt offset after the transition => backward dst transition
-        if diff > 0 && date >= nextDSTTransition && date < (nextDSTTransition + Double(diff)) {
+        if diff > 0 && date.isAtOrAfter(nextDSTTransition) && date < (nextDSTTransition + Double(diff)) {
             return DateInterval(start: nextDSTTransition, duration: Double(diff))
         }
 
@@ -3155,7 +3155,7 @@ package final class _CalendarGregorian: _CalendarProtocol, @unchecked Sendable {
                     curr = newStart
 
                     if component == .nanosecond {
-                        let (diffInNano, overflow) = end >= start ? diff.addingReportingOverflow(diffsInNano) : diff.subtractingReportingOverflow(diffsInNano)
+                        let (diffInNano, overflow) = end.isAtOrAfter(start) ? diff.addingReportingOverflow(diffsInNano) : diff.subtractingReportingOverflow(diffsInNano)
 
                         if overflow {
 #if canImport(os)

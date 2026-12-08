@@ -878,7 +878,7 @@ public struct Calendar : Hashable, Equatable, Sendable {
         let fallback: ComparisonResult = date1 == date2 ? .orderedSame : (date1 > date2 ? .orderedDescending : .orderedAscending)
 
         // Ensure we are within the valid calendrical calculation range, or fall back to simple numeric comparison
-        guard Date.validCalendarRange.contains(date1) && Date.validCalendarRange.contains(date2) else {
+        guard date1.isValidForEnumeration && date2.isValidForEnumeration else {
             return fallback
         }
 

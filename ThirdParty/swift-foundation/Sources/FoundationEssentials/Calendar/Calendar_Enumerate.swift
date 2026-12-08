@@ -1392,7 +1392,7 @@ extension Calendar {
     // MARK: Create Next Helpers -
 
     private func verifyAdvancingResult(_ next: Date, previous: Date, direction: Calendar.SearchDirection) throws {
-        if (direction == .forward && next <= previous) || (direction == .backward && next >= previous) {
+        if (direction == .forward && next.isAtOrBefore(previous)) || (direction == .backward && next.isAtOrAfter(previous)) {
             // We are not advancing. Bail out of the loop
             throw CalendarEnumerationError.notAdvancing(next, previous)
         }
