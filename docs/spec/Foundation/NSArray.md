@@ -889,7 +889,13 @@ probes that held them were removed.
   run at the end); `1, 5, 5, 9` (count 4, even run); `1, 5, 5, 5, 5, 5, 5, 9` in the range (1, 6)
   and `1, 3, 5, 5, 5, 5, 5, 7, 9` in the range (2, 5) (sub-ranges).
   Answer for 5 with `[.insertionIndex, .lastEqual]`: 5, the place after the last equal element
-  (golden `i13_insertion_last_5`); D29 is marked.
+  (golden `i13_insertion_last_5`); D29 is marked. Answer for 5 with `[]`: one of 2, 3, 4
+  (golden `i12_find_5_any`); for 5 with `.insertionIndex` alone: 4, one past the middle
+  element of the seven (golden `i13_insertion_present_5`). The twelve `i12_any_run_*` and
+  `i13_ins_run_*` probes have no golden in this tree yet, so the oracle's bisection order is
+  shown by those two goldens only; the target's search takes the middle index
+  `low + (high - low) / 2` of the range left and answers the first equal element it meets (with
+  `.insertionIndex` the place after it), which the twelve goldens will confirm or refute.
 - I14. The binary search in a part of that array: the range (2, 3), the three fives: 1 with `[]`
   (`NSNotFound`); 1 with `.insertionIndex` (2); 9 with `.insertionIndex` (5); 5 with
   `.firstEqual` (2). The empty range (0, 0): 5 with `[]` (`NSNotFound`) and with
@@ -1631,7 +1637,15 @@ Not a statement about Apple's behavior.
   is judged by the goldens of these probes. The carrier leaves `nashiUnimplemented` the file
   members (they wait for Foundation/PropertyList), `init(coder:)` and `encode(with:)` (NSCoder),
   the root class's key-value coding the key-value members send on to (Foundation/KVC), and
-  `debugDescription` (T9).
+  `debugDescription`: T9 records only that it differs from `description`
+  (`t9_debug_description`), and no probe records its text, so any text would be made up
+  (RULEBOOK R9, R68). The probe the area lacks: the text of `debugDescription` of `["a", "b"]`
+  with the object address it may contain masked by the probe, so that the oracle's runs agree.
+- Measured on the target without the area's line (ADR-0055 (b) 4) at the carrier's last commit:
+  every public probe with a golden passes except those that need a type or member of another
+  area (`NSNull`, `NSSet`, the coder classes, the property-list file members, the root class's
+  key-value coding, `#selector` of `compare:`, an open `description`) and the two T9 probes of
+  `debugDescription`; the count decides nothing.
 - The documented exceptions of N1 are preconditions the pages state; an implementation traps on
   them as the pages word them (an index not below the count, a range whose end exceeds the
   count), never on the inputs of a probe (RULEBOOK R10, R64).
