@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/x5_insert_index0",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "Xabcdef"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da1e40474d1517ccd207dbb862befb2dba310c98564db933e0cd498721723705"
+}

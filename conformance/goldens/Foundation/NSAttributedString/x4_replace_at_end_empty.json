@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/x4_replace_at_end_empty",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abcdefX"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3431196c6f157e52f7b24d76b9e884a492879948cbaff9e4d52153eeecd8f562"
+}

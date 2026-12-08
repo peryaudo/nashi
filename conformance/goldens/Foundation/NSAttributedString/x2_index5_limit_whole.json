@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/x2_index5_limit_whole",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8ebf8d0b7f8ed10b3ca8e821cd4815af04d23dcc66f9caa527b251040658127"
+}

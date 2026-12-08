@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/x1_attributes_index5",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": ["k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3e96eddbdab7f2efb7b5766045e3a20cccc5f09b901bd2ac0f2527e75385c78"
+}
