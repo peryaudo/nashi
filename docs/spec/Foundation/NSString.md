@@ -238,7 +238,12 @@ here (D1 to D6, D60) and is probed in this area like that of the 148. The types
   `contains(_:)`, `union(_:)`, `intersection(_:)`, `init(_:)` from a range expression,
   `init(_:in:)`, and the `Range` initializers that take an `NSRange`): no entry (RULEBOOK R6),
   and probes do not call them (R29). The functions of [Rf] cover the same ground.
-- The toll-free bridging to `CFString` [S], [M]: CoreFoundation.
+- The toll-free bridging to `CFString` [S], [M]: CoreFoundation. With it go `CFStringGetTypeID()`
+  and `CFGetTypeID(_:)`: CoreFoundation has no area, no `api-docs` file and no memo, and Nashi
+  declares the two functions in no header, so no probe of this area can call them (R29); the
+  numbers they answer are not documented. Nashi's answers to them, which the standard library
+  needs before it hashes a bridged `String`, are checked by the target test of
+  `Foundation/Bridge`, not by probes.
 - Subclassing `NSString` or `NSMutableString` ([S], subclassing notes).
 - Bridging of collections that hold strings (`[String] as NSArray`): `Foundation/NSArray` and
   `Foundation/NSDictionary`. X3 below asks only what a single string does inside `AnyHashable`.
