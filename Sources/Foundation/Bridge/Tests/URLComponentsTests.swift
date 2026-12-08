@@ -16,19 +16,20 @@ final class URLComponentsTests: XCTestCase {
         try expectChecks(27, of: try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms))
     }
 
-    /// The copy of an object of a program's own subclass is not implemented: no golden records
-    /// what it is (N9).
-    func testSubclassCopyIsUnimplemented() throws {
+    /// The copy of an object of a program's own subclass is a null reference: as `Any` a nil
+    /// `AnyObject?`, taken as `AnyObject` the null reference itself, of no class (A33).
+    func testSubclassCopyIsANullReference() throws {
         let program = try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms)
-        try expectUnimplemented("NSURLComponents.copy(with:)", of: program, reaching: "subclass-copy")
+        let ended = try execute([program.path, "subclass-copy"], seconds: 120)
+        XCTAssertTrue(ended.status == 0 && !ended.signalled, "status \(ended.status)")
+        XCTAssertEqual(ended.output, "returned\n[true, false, false, true]\n[false, false, false, false, false]\n")
+        XCTAssertEqual(ended.errors, "")
     }
 
-    /// NSNull, NSURL and NSData are declared by name only: making one is not implemented.
-    func testReferenceClassInitializersAreUnimplemented() throws {
+    /// NSURL is declared by name only: making one is not implemented.
+    func testURLObjectInitializerIsUnimplemented() throws {
         let program = try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms)
-        try expectUnimplemented("NSNull.init()", of: program, reaching: "null-init")
         try expectUnimplemented("NSURL.init()", of: program, reaching: "url-init")
-        try expectUnimplemented("NSData.init()", of: program, reaching: "data-init")
     }
 
     /// The conversion of an object of a program's own subclass is not implemented, by each of

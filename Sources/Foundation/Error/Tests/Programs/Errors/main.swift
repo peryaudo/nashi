@@ -458,6 +458,10 @@ do {
     same(place("h\u{E9}llo-9".range(of: "9"), in: "h\u{E9}llo-9"), [6, 7], "after a character of two code units")
     same(place(text.range(of: "a", range: text.index(after: text.startIndex)..<text.endIndex), in: text), [2, 3], "inside a range")
     check(text.range(of: "a-a", range: text.index(after: text.startIndex)..<text.index(before: text.endIndex)) == nil, "an occurrence that passes the end of the range")
+    same(place("abcabc".range(of: "bc", options: .backwards), in: "abcabc"), [4, 6], "backwards: the last occurrence")
+    same(place(text.range(of: "a-a", options: .backwards), in: text), [2, 5], "backwards: the last of overlapping occurrences")
+    same(place(text.range(of: "a", options: .backwards, range: text.startIndex..<text.index(before: text.endIndex)), in: text), [2, 3], "backwards inside a range")
+    check("abc".range(of: "x", options: .backwards) == nil && "abc".range(of: "", options: .backwards) == nil, "backwards: no occurrence, an empty string")
     let part = text.dropFirst(2)
     check(part.range(of: "a-a") == part.startIndex..<part.endIndex && part.range(of: "a" as Substring) == part.startIndex..<part.index(after: part.startIndex),
           "of a Substring, and with one")

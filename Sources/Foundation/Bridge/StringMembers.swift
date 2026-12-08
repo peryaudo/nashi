@@ -41,20 +41,20 @@ extension StringProtocol {
         return result + self[range.upperBound...]
     }
 
-    /// The first occurrence of `aString` inside the range, or nil. A character matches a
-    /// character as `==` of Character says; an empty string occurs nowhere. A search with
-    /// options or with a locale is not implemented.
+    /// The first occurrence of `aString` inside the range, or with `.backwards` the last, or nil.
+    /// A character matches a character as `==` of Character says; an empty string occurs nowhere.
+    /// A search with another option or with a locale is not implemented.
     public func range<T>(of aString: T, options mask: String.CompareOptions = [], range searchRange: Range<Self.Index>? = nil,
                          locale: Locale? = nil) -> Range<Self.Index>? where T: StringProtocol {
-        guard mask.isEmpty, locale == nil else {
+        guard mask.isSubset(of: .backwards), locale == nil else {
             nashiUnimplemented("StringProtocol.range(of:options:range:locale:)")
         }
         let range = searchRange ?? startIndex..<endIndex
         guard !aString.isEmpty else {
             return nil
         }
-        var start = range.lowerBound
-        while start < range.upperBound {
+        let starts = indices[range]
+        for start in mask.contains(.backwards) ? Array(starts.reversed()) : Array(starts) {
             var end = start
             var wanted = aString.startIndex
             while wanted < aString.endIndex, end < range.upperBound, self[end] == aString[wanted] {
@@ -64,7 +64,6 @@ extension StringProtocol {
             if wanted == aString.endIndex {
                 return start..<end
             }
-            formIndex(after: &start)
         }
         return nil
     }

@@ -3,10 +3,10 @@
 // two classes (docs/spec/Foundation/URLComponents.md, T1, N6 to N8). It prints one line for
 // every check that fails and, last, the number of checks made, which the test states. With the
 // argument `nil-item` it converts a nil NSURLQueryItem, which ends the process; with
-// `subclass-copy` it copies an object of its own subclass, which is not implemented; with
+// `subclass-copy` it prints what the copy of an object of its own subclass is; with
 // `subclass-convert`, `tagged-convert`, `subclass-force` or `subclass-conditional` it converts
-// such an object to URLComponents, and with `null-init`, `url-init` or `data-init` it makes an
-// NSNull, NSURL or NSData, which are not implemented.
+// such an object to URLComponents, and with `url-init` it makes an NSURL, which are not
+// implemented.
 
 import Foundation
 
@@ -58,14 +58,18 @@ if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "nil-item" {
 }
 
 if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "subclass-copy" {
-    _ = OwnComponents().copy(with: nil)
+    let receiver = OwnComponents()
+    var value: Any = receiver.copy(with: nil)
+    let copied = receiver.copy(with: nil) as AnyObject
     print("returned")
+    print([withUnsafeBytes(of: &value) { $0.load(as: UInt.self) == 0 }, unsafeBitCast(value as AnyObject, to: UInt.self) == 0, value is NSURLComponents, unsafeBitCast(copied, to: UInt.self) == 0])
+    print([copied is NSObject, copied is NSURLComponents, copied is NSCopying, copied is NSNull, copied === receiver])
+    withExtendedLifetime((receiver, value, copied)) {}
     exit(0)
 }
 
-for (argument, make) in [("null-init", { _ = NSNull() }), ("url-init", { _ = NSURL() }), ("data-init", { _ = NSData() })] as [(String, () -> Void)]
-    where CommandLine.arguments.count == 2 && CommandLine.arguments[1] == argument {
-    make()
+if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "url-init" {
+    _ = NSURL()
     print("returned")
     exit(0)
 }

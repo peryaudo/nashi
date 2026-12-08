@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// The reference types of URLComponents and URLQueryItem and the conversion between each value
-// and its object, declared from
+// The Swift subclass of NSURLComponents (include/Foundation/NSURLComponents.h), the reference
+// type of URLQueryItem, and the conversion between each value and its object, declared from
 // https://developer.apple.com/documentation/foundation/nsurlcomponents,
 // https://developer.apple.com/documentation/foundation/nsurlqueryitem and its member pages,
 // https://developer.apple.com/documentation/foundation/nscopying/copy(with:) and
@@ -11,14 +11,17 @@
 // (Sources/FoundationEssentials/URL/URLComponents.swift, the part built for Apple's framework),
 // as is the name of the subclass `NSURLComponents()` answers with.
 //
-// An object holds its value: an `NSURLComponents` the structure, an `NSURLQueryItem` the item.
+// An object holds its value: an `_NSSwiftURLComponents` the structure, an `NSURLQueryItem` the item.
 
 import ObjectiveC
 import FoundationEssentials
 internal import NashiRuntime
 
-@objc(NSURLComponents)
-open class NSURLComponents: NSObject, NSCopying {
+/// The class of the objects `NSURLComponents()`, a copy and a conversion make
+/// (`NSURLComponents_class_name`, `bridge_value_to_object_class`); the head, NSURLComponents.m,
+/// allocates it.
+@objc(_NSSwiftURLComponents)
+internal final class _NSSwiftURLComponents: NSURLComponents {
     internal let components: URLComponents
 
     internal init(components: URLComponents) {
@@ -26,27 +29,11 @@ open class NSURLComponents: NSObject, NSCopying {
         super.init()
     }
 
-    /// The oracle answers an object of the class `_NSSwiftURLComponents`, which adds no storage
-    /// (`NSURLComponents_class_name`); a subclass of the program's own keeps its class.
-    public override init() {
+    override init() {
         components = URLComponents()
         super.init()
-        if type(of: self) == NSURLComponents.self {
-            object_setClass(self, _NSSwiftURLComponents.self)
-        }
     }
 
-    /// Reached only by an object of a program's own subclass: no golden records what that copy is
-    /// (docs/spec/Foundation/URLComponents.md, N9).
-    open func copy(with zone: NSZone? = nil) -> Any {
-        nashiUnimplemented("NSURLComponents.copy(with:)")
-    }
-}
-
-/// The class of the objects `NSURLComponents()`, a copy and a conversion make
-/// (`NSURLComponents_class_name`, `bridge_value_to_object_class`).
-@objc(_NSSwiftURLComponents)
-internal final class _NSSwiftURLComponents: NSURLComponents {
     override func copy(with zone: NSZone? = nil) -> Any {
         _NSSwiftURLComponents(components: components)
     }

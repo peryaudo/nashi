@@ -44,7 +44,8 @@ probes without one (N9, N10). A later run answered
 `NSURLComponents_subclass_copy_is_object_kinds` and `NSURLComponents_subclass_copy_is_value_kinds`
 and left no golden for `NSURLComponents_subclass_copy_null_reference` (N9). The run after it
 answered `NSURLComponents_subclass_copy_any_kinds` (N9) and `NSObject_description_class_kinds`
-(A32). The
+(A32). The run after that answered `NSURLComponents_subclass_copy_any_payload_zero` and
+`NSURLComponents_subclass_copy_optional_is_nil` (A33). The
 goldens of the probes added for U27 to U30 (`bridge_*`, `URLQueryItem_bridge_*`,
 `NSURLComponents_class_name`, `NSURLQueryItem_init_class_name`,
 `NSURLComponents_subclass_copy_type`, the two `NSURLComponents_subclass_*_init_type` probes,
@@ -545,7 +546,7 @@ the string `https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2F
   `NSURLComponents`, and is not the receiver (`NSURLComponents_subclass_copy_type`), nor an
   object of `NSObject` or of nine other classes and protocols
   (`NSURLComponents_subclass_copy_is_object_kinds`, `NSURLComponents_subclass_copy_is_value_kinds`);
-  what it is no golden records (N9). Both answers contradict what U26 reads in [D-ref]: the
+  its goldens fit a null reference (A33). Both answers contradict what U26 reads in [D-ref]: the
   initializers make objects of other classes, and `copy(with:)`, documented to return a new
   instance, returns no `NSURLComponents` for that subclass. The oracle run left no golden for
   `NSURLComponents_subclass_inherited_init` and `NSURLComponents_subclass_designated_init`. The
@@ -618,19 +619,19 @@ No public golden records these; each stays open until a probe with the stated in
   record `false` in the two goldens), besides not `Sub`, not `NSURLComponents` and not the
   receiver (A28). Taken as `Any`, without a cast to `AnyObject`, the copy casts to `AnyObject?`
   and is no `Int`, `String`, `URLComponents` or `NSURLComponents`
-  (`NSURLComponents_subclass_copy_any_kinds`). No golden records what it is. A null reference
-  in an `Any`, which the target answered before, ends the target's host by signal 11 in that
-  probe's casts, so it is not an answer the goldens allow on the target. Not implemented: the
-  goldens say only what the copy is not, so `copy(with:)` of a program's own subclass is
-  `nashiUnimplemented("NSURLComponents.copy(with:)")` until a public golden records what it is.
-  Added for N9, through calls that never use the copy's class: `NSURLComponents_subclass_copy_any_payload_zero`
-  (whether the first word of the `Any` holding the copy is zero) and `NSURLComponents_subclass_copy_optional_is_nil`
-  (whether `copied as? AnyObject` is `nil`); their goldens say whether the copy is a null reference.
-  A golden of `NSURLComponents_subclass_copy_null_reference`, or of a probe that reads the class
-  of the copy (receiver: `final class Sub: NSURLComponents {}` made by `Sub()`; input:
-  `copy(with: nil)`) and completes on the oracle, would settle it. The two probes test `NSNull`,
-  `NSURL` and `NSData` by type, so the target declares the three classes by name, each
-  `init()` `nashiUnimplemented` until its own area declares its members.
+  (`NSURLComponents_subclass_copy_any_kinds`). Added for N9, through calls that never use the
+  copy's class: `NSURLComponents_subclass_copy_any_payload_zero` and
+  `NSURLComponents_subclass_copy_optional_is_nil`, which the oracle answered: the copy is a
+  null reference, a nil `AnyObject?` inside the `Any` (A33). A null `AnyObject` put into an
+  `Any` by Swift code, which the target answered before, ended the target's host by signal 11
+  in these probes, so the target's `copy(with:)` is the Objective-C method A33 describes. Still
+  open: the class of the object `copied as? AnyObject` gives for that `Any` (the target's is
+  `NSNull`), and what `NSURLComponents_subclass_copy_null_reference` records (the target records
+  `true`); a golden of that probe, or of one that records `copied as? AnyObject is NSNull` for
+  `let copied: Any = Sub().copy(with: nil)`, would settle them. The probes test `NSURL` by type,
+  so the target declares that class by name, its `init()` `nashiUnimplemented` until its own
+  area declares its members; `NSNull` and `NSData` are those of `Foundation/NSSet` and
+  `Foundation/Data`.
 - N10. A program's own subclass of `NSURLComponents` without a copy: its inherited `init()`, a
   designated initializer of its own that calls `super.init()`, and the conversion of either
   object to `URLComponents` (`NSURLComponents_subclass_inherited_init`,
@@ -680,6 +681,29 @@ No public golden records these; each stays open until a probe with the stated in
   `NSURLQueryItem` itself stays undeclared ("On the target", T1), so on the target a subclass
   with a designated initializer of its own builds also without writing it; no probe observes
   that compiler diagnostic.
+- A33 (U28, N9). The copy of an object of a program's own subclass of `NSURLComponents`
+  (receiver: `final class Sub: NSURLComponents {}` made by `Sub()`; input: `copy(with: nil)`),
+  held as `Any`: the first word of the `Any` is zero
+  (`NSURLComponents_subclass_copy_any_payload_zero`), the value casts to `AnyObject?` and to no
+  `Int`, `String`, `URLComponents` or `NSURLComponents` (`NSURLComponents_subclass_copy_any_kinds`),
+  and `copied as? AnyObject` is not `nil` (`NSURLComponents_subclass_copy_optional_is_nil`).
+  Taken as `AnyObject` straight from the call, it is of none of the classes and protocols of A28.
+  The goldens do not record the class of the object `as? AnyObject` gives. They fit a null `id`
+  returned by the Objective-C method `copyWithZone:`: Apple's Swift standard library
+  (https://github.com/swiftlang/swift, `stdlib/public/core/BridgeObjectiveC.swift`,
+  `_bridgeAnyObjectToAny`) turns a null `id` that an Objective-C method declared non-null
+  returns as `Any` into a nil `AnyObject?` inside the `Any`, whose first word is zero.
+  Implemented: as in Apple's framework, where [OSS-objc] extends an Objective-C `NSURLComponents`
+  from Swift, the head is a class of Objective-C
+  (`Sources/Foundation/URLComponents/include/Foundation/NSURLComponents.h`, `NSURLComponents.m`):
+  allocating the head itself gives an object of the Swift subclass `_NSSwiftURLComponents`,
+  which holds the value and copies it, and the head's `copyWithZone:` returns nil. A program's
+  call of `copy(with:)` is then the imported Objective-C method, and the compiler bridges its
+  result as it does on iOS: as `Any` through `_bridgeAnyObjectToAny`, and `as AnyObject` straight
+  from the call as the null reference itself, so every is-check of A28 is false on the target.
+  On the target the `as? AnyObject` of the `Any` gives the runtime's placeholder of an absent
+  value, `NSNull` (`stdlib/public/stubs/OptionalBridgingHelper.mm` of the same repository);
+  which object it is on the oracle is not recorded (N9).
 
 ## Ended the process
 
@@ -806,18 +830,19 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
     encoded components (scheme, encoded user, password, host, path, query, fragment, and the
     port), a `nil` object converts to an empty `URLComponents`, and a query item converts by name
     and value. None of it is observed by a golden yet (U27).
-  - Implemented (cycle of the item `Foundation/URLComponents`): an `NSURLComponents` holds a
+  - Implemented (cycle of the item `Foundation/URLComponents`): an `_NSSwiftURLComponents` holds a
     `URLComponents` and an `NSURLQueryItem` a `URLQueryItem`; the conversions hand over that value,
     so an object always converts back to the value it was made from. `NSURLComponents()`,
     `NSURLQueryItem(name:value:)`, a copy and a conversion make objects of the subclasses
     `_NSSwiftURLComponents` and `_NSSwiftURLQueryItem`, under those Objective-C names (A26 to
-    A28): `init()` and `init(name:value:)` are the designated initializers and set the class of an
-    object made for exactly `NSURLComponents` or `NSURLQueryItem` to the subclass, which adds no
-    storage; `NSStringFromClass(_:)` [D-ref of U28] gives that name, for a top-level Swift class without
+    A28): allocating the Objective-C head `NSURLComponents` itself gives an object of
+    `_NSSwiftURLComponents`, which holds the value (A33); `init(name:value:)` is the designated
+    initializer of `NSURLQueryItem` and sets the class of an object made for exactly that class to
+    the subclass, which adds no storage; `NSStringFromClass(_:)` [D-ref of U28] gives that name, for a top-level Swift class without
     one its name qualified by the module, and for any other Swift class the runtime's mangled
     `_Tt` name (A30). A program's own subclass gets an object of its own
     class from the inherited initializer and from a designated initializer of its own. The copy of an object of such a subclass of
-    `NSURLComponents` is not implemented (N9); that of such a subclass of `NSURLQueryItem`
+    `NSURLComponents` is a null reference (A33); that of such a subclass of `NSURLQueryItem`
     is the receiver (N11). A conversion of an `NSURLQueryItem` reads its `name` and `value`
     properties, so a subclass's overrides decide the item (N13). Ended the process: the unconditional
     conversion of a `nil` `NSURLQueryItem` to `URLQueryItem` ([OSS-pin] unwraps it by force).
