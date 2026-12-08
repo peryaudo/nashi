@@ -14,8 +14,7 @@ Every statement under "Documented behavior" is an own-words summary of the cited
 is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
 make the open answers differ and the value that tells them apart. The only oracle observations
 written here are those of "What the oracle's build refused" and "Ended the process" (the
-oracle's first run of this area, and its second run of the six probes added to bound the cases
-that ended the process), and the documented statements the goldens contradict, each marked
+oracle's first run of this area), and the documented statements the goldens contradict, each marked
 "contradicted by" with the probe whose golden shows it; every other answer is in the golden of
 the probe that observes it and is not restated here (RULEBOOK R70). Where a documented statement
 and a golden disagree, the golden decides.
@@ -534,7 +533,9 @@ for X3, `NSMutableAttributedString` for X4 and X5). Each bounding probe builds t
 and stops one step short of the removed call by changing only the index or range. The six
 bounding probes added after the first run (`x1_attributes_index5`, `x1_attribute_index5`,
 `x1_attributes_index0`, `x2_index5_limit_whole`, `x4_replace_at_end_empty`, `x5_insert_index0`)
-each returned on the oracle's second run; their goldens hold what they returned.
+have no golden in `conformance/goldens/Foundation/NSAttributedString/` yet. Not probed: whether
+each returns, and what it answers, stays open until an oracle run records their goldens; until
+then a bound below that names one of them is the input that would settle it, not an answer.
 
 - X1. `attributes(at: 6, effectiveRange: nil)` (probe `x1_attributes_at_length`, removed) and
   `attribute(k, at: 6, effectiveRange: nil)` (probe `x1_attribute_at_length`, removed).
@@ -569,8 +570,11 @@ each returned on the oracle's second run; their goldens hold what they returned.
 ## Linux results
 
 `make conform FILTER=Foundation/NSAttributedString` against the toolchain's Foundation
-([SCF]), 2026-12-07: 306 of the 321 public probes PASS and 15 FAIL, none TRAP or without a
-golden. `docs/known-gaps.md` names the 15; they stay out of `conformance/PASSING.txt` and are
+([SCF]), 2026-12-07: 306 of the 321 public probes PASS and 15 FAIL, none TRAP. The six bounding
+probes named under "Ended the process" have no golden yet (`x1_attributes_index5`,
+`x1_attribute_index5`, `x1_attributes_index0`, `x2_index5_limit_whole`,
+`x4_replace_at_end_empty`, `x5_insert_index0`); their Linux results are owed by the run that
+follows the oracle's recording of them. `docs/known-gaps.md` names the 15; they stay out of `conformance/PASSING.txt` and are
 owed by the later `area` item.
 
 ## A domain to be recorded whole
@@ -645,7 +649,8 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   `u1_substring_splits_pair`. The cells that ended the process have no probe now; "Ended the
   process" names the removed probes and the probes that bound each case (`x1_attributes_index5`,
   `x1_attribute_index5`, `x1_attributes_index0`, `x2_index5_limit_whole`,
-  `x4_replace_at_end_empty`, `x5_insert_index0` were added for that). The column "Returns" is
+  `x4_replace_at_end_empty`, `x5_insert_index0` were added for that and still await their
+goldens). The column "Returns" is
   held by `a1_attributes_last_index`, `l1_longest_last_index`, `s3_substring_empty_at_end`,
   `x4_whole_range_returns`, `u28_insert_at_length` and `u17_enumerate_whole`. The cells of the
   column "Ends the process (documented)" have no probe: the pages say each raises, and a probe
