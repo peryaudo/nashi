@@ -622,8 +622,26 @@ statement about Apple's behavior.
 
 ## Probes
 
-Written by the probe author: one public probe or more per case of each item above, and the
-holdout probes kept apart. Until then the area has none.
+Public probes are in `conformance/probes/Foundation/NSIndexSet/`: 74 compile probes (one per
+entry that names a `compileProbe`: `compile_<Type>_<member>`, conformances as
+`compile_<Type>_conforms_<protocol>`) and 213 probes of behavior. A behavior probe is named by the
+item it answers: the letter and number of the item (`c2_`, `q3_`, `s5_`, `g4_`, `m2_`, `h1_`,
+`b7_` and so on, with K for what the compiler decides) and the case. Every case an item lists has
+a probe of its own. The calls the items mark "may end the process" are each alone in their probe
+(`c2_index_notfound`, `c2_index_negative`, `c3_range_end_at_notfound`,
+`c3_range_negative_location`, the eight `n2_` probes, `m1_add_negative`, `m1_add_notfound`,
+`m4_remove_negative`, `m4_remove_notfound`, `h3_left_past_zero`, `h4_right_to_notfound_by1`,
+`h4_right_to_notfound_by2`, `h6_negative_argument`, `x3_mutate_during_enumerate`), made after the
+values of their case that cannot end it; the probes one step short of them are the cases that
+precede them in the same item. K3 (`k3_indexesInRange_*`) and K5 (`k5_nsindexset_sendable`,
+`compile_NSMutableIndexSet_conforms_sendable`) are the probes whose build the oracle may refuse;
+each stands alone so a refusal costs one probe. The uncast spelling of K4 (an `NSIndexSet` where
+`IndexSet` is the parameter) is not written: it would stop the whole build.
+
+Holdout probes exist; each observes a behavior that a public probe above also observes with
+other inputs. Nothing else of them is stated here.
+
+No golden exists yet; no statement above rests on an observation.
 
 ## For the implementer
 
