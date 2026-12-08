@@ -60,6 +60,8 @@ for `https://developer.apple.com/documentation/foundation/jsondecoder/`.
 | [UJ] | https://developer.apple.com/documentation/foundation/using-json-with-custom-types |
 | [SF] | https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/JSON/JSONDecoder.swift (Apple's official OSS; read 2026-12-07 in the pinned copy `ThirdParty/swift-foundation`, whose `VERSION` names the tag and commit `5fa10afe`) |
 | [SFS] | https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/JSON/JSONScanner.swift (the same copy) |
+| [CF] | https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFDateFormatter.c (Apple's official OSS; read 2026-12-08 in the toolchain's checkout at that tag, commit `8ddfb63`): the default two-digit start, `CFDateFormatterGetAbsoluteTimeFromString`, `__CFDateFormatterHandleAmbiguousYear` |
+| [CFD] | https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/Foundation/DateFormatter.swift (the same checkout): `date(from:)` gives nil when more than whitespace is left |
 | [DFm] | https://developer.apple.com/documentation/foundation/formatter, https://developer.apple.com/documentation/foundation/dateformatter and its pages `dateformat`, `calendar`, `locale`, `timezone`, `date(from:)`: not fetched again; the declarations are those the entries of `Foundation/DateFormatter` in `api-docs/Foundation.json` hold from these pages |
 
 No page of developer.apple.com was fetched on 2026-12-07: the 35 entries of the area are
@@ -178,7 +180,7 @@ conformance of `DateFormatter` other than `Sendable`; any member of `Formatter`.
 
 ## What Nashi implements
 
-Since 2026-12-08 (ADR-0083) the area is listed in `conformance/TARGET_AREAS.txt`, and its 429
+Since 2026-12-08 (ADR-0083) the area is listed in `conformance/TARGET_AREAS.txt`, and its 435
 public probes pass on the target.
 
 - `JSONDecoder` keeps the four strategies as they were set and hands each setting, and every
@@ -207,22 +209,26 @@ public probes pass on the target.
   string until set and after `nil`; `locale`, `timeZone` and `calendar` are what was set, and
   otherwise the current locale, the current time zone, and the locale's calendar (the public
   goldens `dateFormat_default`, `dateFormat_set_nil`, `locale_set_nil`, `timeZone_set_nil` and
-  `calendar_set_nil` of `Foundation/DateFormatter`). `date(from:)` parses with ICU: the pattern,
-  the locale with the calendar's identifier, the formatter's time zone, not lenient
-  (`isLenient_default` there), the whole string or nothing (`date_formatted_partial_match`). A
-  field the text does not hold comes from midnight of 1 January 2000 in the formatter's zone
-  (`defaultDate_nil_time_only_parse` and `date_from_year_only` there; here
-  `date_formatted_empty_string_in_struct`: an empty string with `yyyyMMdd` in `Asia/Tokyo` is
-  946652400, while `date_from_empty_string` there is nil for `yyyy-MM-dd`). A two-digit year
-  counts from 31 December 1949 (`docs/spec/Foundation/DateFormatter.md`, [2d] there; `twoDigitStartDate_default_year_49`
-  and `twoDigitStartDate_default_year_50` there).
-- Asked here as well, since the decoder's parse depends on them (see "Unspecified"): the
-  instant of the default two-digit start, which the implementation takes as midnight UTC of
-  31 December 1949; the instant missing fields come from under the Hebrew calendar, taken as the
-  same instant as under the Gregorian; a dateFormat never set, and one set to the empty string,
-  which the implementation reads as 1 January 2000 for an empty text; and a pattern ICU refuses
-  (an unterminated quote), for which `date(from:)` is taken to give nil. Until their goldens
-  exist these are assumptions, not observations.
+  `calendar_set_nil` of `Foundation/DateFormatter`). `date(from:)` follows
+  `CFDateFormatterGetAbsoluteTimeFromString` and `__CFDateFormatterHandleAmbiguousYear` of
+  `Sources/CoreFoundation/CFDateFormatter.c` in swift-corelibs-foundation [CF], with the
+  remainder rule of that repository's `DateFormatter.date(from:)` [CFD]. ICU parses with the
+  pattern, the locale with the calendar's identifier, the formatter's time zone, not lenient
+  (`isLenient_default` there), into a cleared calendar whose year is 12000 and whose two-digit
+  years count from the year 12000. The text may leave only whitespace unread, as
+  `CharacterSet.whitespaces` counts it (`date_formatted_partial_match`,
+  `date_formatted_format_set_empty`). A parsed year of 12000 to 12099, which a two-digit year or
+  no year at all leaves, is read against the default two-digit start, midnight UTC of
+  1 January 1950 [CF], taken in the formatter's calendar and zone: its last two digits in the
+  century of the start year, the next century when they are smaller than the start year's, and
+  on the start year itself the next century when the date falls before the start instant
+  (O-FD1, O-FD2). So a field the text does not hold comes from 1 January of the year 2000 under
+  the Gregorian calendar and of the year 5800 under the Hebrew one, at midnight in the
+  formatter's zone (O-FD3; `defaultDate_nil_time_only_parse` and `date_from_year_only` of
+  `Foundation/DateFormatter`; here `date_formatted_empty_string_in_struct`).
+- Ended the process: `date(from:)` with the Chinese or the Japanese calendar traps with
+  `nashiUnimplemented`. [CF] parses those by other rules (era 1, or the current era read from
+  the clock, and the formatter's ambiguous-year strategy), which no probe of this area asks.
 - Not probed, left to `Foundation/DateFormatter`: the calendar's first weekday and minimum days
   in the first week, which the parse does not hand to ICU (a week-of-year pattern with a
   calendar whose first weekday was changed).
@@ -507,8 +513,9 @@ What the `Decoder` handed to a type reports
   `date_formatted_time_zone_of_formatter`, `date_formatted_mismatch`,
   `date_formatted_partial_match`, `date_formatted_number_mismatch`,
   `date_formatted_null_optional`, `date_formatted_invalid_debug_description`.
-- `formatted`: what an empty string gives (a date or the error). No public probe observes it
-  yet, so the item is still open.
+- `formatted`: what an empty string gives (a date or the error):
+  `date_formatted_empty_string_in_struct`, `date_formatted_format_unset`,
+  `date_formatted_format_set_empty` (O-FD3, O-FD4).
 - The next five probes decode each text alone as `["<text>"]` into `[Date]` and record it
   under its two-digit index and the text, not under `outcome`.
 - `formatted`: the year a two-digit year gives on either side of the century boundary
@@ -518,6 +525,7 @@ What the `Decoder` handed to a type reports
   31 December 1949 in UTC, in the formatter's zone, or elsewhere (`yy-MM-dd HH:mm` in the fixed
   zone UTC+9, every hour of 31 December 49 and the hours either side; midnight UTC falls at
   09:00 there, midnight in the zone at 00:00): `date_formatted_two_digit_year_start_instant`.
+  Answered by O-FD2: neither; the start year is 1950.
 - `formatted`: a formatter whose `dateFormat` was never set, and one set to the empty string,
   for an empty text and for others (whether a date, which one, or the error):
   `date_formatted_format_unset` (UTC; `""`, `2024-01-01`, `x`, and the `dateFormat` it reads),
@@ -525,10 +533,11 @@ What the `Decoder` handed to a type reports
   Midnight of 1 January 2000 gives 946684800 in UTC and 946652400 in `Asia/Tokyo`.
 - `formatted`: a pattern ICU refuses, an unterminated quote (`yyyy-MM-dd 'T`), for texts with
   and without the letter and the quote (the error for all, or a date for some):
-  `date_formatted_invalid_pattern`.
+  `date_formatted_invalid_pattern` (O-FD5).
 - `formatted`: the instant missing fields come from under the Hebrew calendar (`HH:mm` in UTC,
   `00:00` and `12:30`); 946684800 and 946729800 tell "1 January 2000, as under the Gregorian"
-  from any other start: `date_formatted_missing_fields_hebrew`.
+  from any other start: `date_formatted_missing_fields_hebrew`. Answered by O-FD3: another
+  start.
 - `formatted`: whether the decoder keeps the formatter object or a copy of its settings:
   `date_formatted_formatter_changed_after_assignment`,
   `date_formatted_payload_is_same_formatter`.
@@ -677,6 +686,29 @@ O-F: `formatted(_:)`
 - O-F5. The debug description of that `dataCorrupted` (pattern `yyyy-MM-dd`, text `soon`) is
   the one `date_formatted_invalid_debug_description` records; it is the text of [SF]'s branch.
 
+O-FD: the parse of `formatted(_:)`; each text decoded alone as `["<text>"]` into `[Date]`,
+seconds since 1970
+- O-FD1. `yy-MM-dd` in UTC, June 1 of the years 00, 48, 49, 50, 51, 99: 959817600,
+  2474582400, 2506118400, -618105600, -586569600, 928195200, that is 2000, 2048, 2049, 1950,
+  1951, 1999 (`date_formatted_two_digit_year_sides`).
+- O-FD2. `yy-MM-dd HH:mm` in UTC+9: `49-12-30 23:00` is 2524485600, every hour of `49-12-31`
+  is 2049 (2524489200 to 2524572000), and `50-01-01 00:00` is 2524575600, 1 January 2050
+  (`date_formatted_two_digit_year_start_instant`). The default start is thus not 31 December
+  1949, which [2d] of `Foundation/DateFormatter` states and the simulator contradicts: in a
+  start year of 1949, 31 December 49 at or after the start would be 1949. It is later than
+  midnight of 1 January 1950 in UTC+9 and, by O-FD1, not later than 1 June 1950 in UTC; [CF]
+  gives midnight UTC of 1 January 1950, which both goldens agree with.
+- O-FD3. `HH:mm` under the Hebrew calendar in UTC: `00:00` is 2200003200 and `12:30` is
+  2200048200, 19 September 2039, the first day of the Hebrew year 5800
+  (`date_formatted_missing_fields_hebrew`), not 1 January 2000.
+- O-FD4. A `dateFormat` never set reads as `""`, and in UTC `""` is 946684800 while
+  `2024-01-01` and `x` are `dataCorrupted [Index 0]` (`date_formatted_format_unset`). Set to
+  `yyyy` and then `""` in `Asia/Tokyo` it reads as `""`; `""` and a single space are both
+  946652400 and `2024` is `dataCorrupted [Index 0]` (`date_formatted_format_set_empty`).
+- O-FD5. `yyyy-MM-dd 'T` (an unterminated quote) in UTC: `2024-01-01 T` and `2024-01-01` are
+  1704067200; `2024-01-01 'T` and `2024-01-01 ` (a trailing space) are
+  `dataCorrupted [Index 0]` (`date_formatted_invalid_pattern`). The pattern is not refused.
+
 O-U: the underlying error
 - O-U1. `[1, 2` with the defaults, and `[1 2]` with `allowsJSON5`, each into `[Int]`:
   `dataCorrupted`, a coding path of no element, and an underlying error that is not nil
@@ -756,6 +788,9 @@ answer. Those of the underlying error, of `Decimal` and of the empty string are 
   `decode_decimal_null` (`[null]`), `decode_decimal_from_array` (`[[1]]`).
 - `formatted(_:)` with an empty string: `date_formatted_empty_string_in_struct` (pattern
   `yyyyMMdd`, zone `Asia/Tokyo`, `{"day": ""}` into a structure with a `Date` member).
+- Not probed: whitespace other than a space after the parsed text (a tab, U+00A0, U+200B,
+  U+3000 after `yyyy-MM-dd` text), which the implementation accepts as [CFD] does; and a year of
+  12000 to 12099 written out under `yyyyy`, which [CF] reads like a two-digit year.
 - A moderate depth: `decode_nested_depth_300` (300 nested arrays read by a type that decodes
   itself from its first element) records the depth or the error.
 - Changing a setting from inside a `custom` function while a decode is running:
