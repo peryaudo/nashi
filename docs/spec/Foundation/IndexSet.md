@@ -180,7 +180,11 @@ Text and encoded forms
   `codable_decode_wrong_shape_error`; the order of the keys without `.sortedKeys`:
   `codable_json_key_order`, and what the form without `.sortedKeys` holds apart from that
   order (its keys, values, and length in bytes): `codable_json_unsorted_contents`; decoding ranges that overlap or come in descending order:
-  `codable_decode_overlapping`, `codable_decode_unsorted`, and a holdout probe.
+  `codable_decode_overlapping`, `codable_decode_unsorted`, and a holdout probe; decoding a
+  range whose length is negative, whose location is negative, or whose end passes `Int.max`
+  (whether it throws, with which kind of `DecodingError`, or what set it gives):
+  `codable_decode_negative_length`, `codable_decode_negative_location`,
+  `codable_decode_overflowing_end`.
 - The children of the custom mirror: their labels `mirror_children`, the type and contents of
   the first child's value `mirror_child_value`, its text `mirror_child_text` and a holdout
   probe, the display style `mirror_display_style`, and the children for an empty set
@@ -447,8 +451,6 @@ implementation may do whatever the documentation permits (PROMPT.md §3):
 - A `RangeView` subscript outside `startIndex..<endIndex`.
 - `shift(startingAt:by:)` with a negative amount larger than the start, which would move
   members below zero.
-- Decoding an object whose ranges have a negative `location` or `length`: [IS] calls a negative
-  integer an error, and a negative length cannot form a `Range`.
 
 The implementation takes, for these, the behavior that assumes the least: it does not trap on
 any of them. A negative integer is held and moved by plain integer arithmetic, as any other
@@ -456,8 +458,13 @@ any of them. A negative integer is held and moved by plain integer arithmetic, a
 oracle's process survived it); an index is used as the integer and range it carries, and a
 subscript of a `RangeView` traps as an array does. A decoded range whose `length` is negative
 or whose end overflows throws `DecodingError.dataCorrupted`, since it cannot form a
-`Range<Int>` (a probe decoding location 1 length -1 would settle it); a negative `location`
-is held as other negatives are.
+`Range<Int>`; a negative `location` is held as other negatives are. Those three decodes are
+no longer open: the public probes `codable_decode_negative_length` (location 1, length -1),
+`codable_decode_negative_location` (location -1, length 3) and
+`codable_decode_overflowing_end` (location `Int.max - 1`, length 4) record whether each
+throws, the kind of `DecodingError`, or the set it gives. They have no goldens yet; if the
+oracle's process ends on one, it is recorded under "Ended the process" and this paragraph
+states the implementation's choice for it again.
 
 The key order of the encoded form without `.sortedKeys` stays open: the oracle's three runs of
 `codable_json_key_order` did not agree (`quarantine.txt`), so the same probe on the same build
@@ -470,7 +477,7 @@ the documentation permits.
 
 ## Probes
 
-361 probes: 291 public and 70 holdout (19.4%).
+364 probes: 294 public and 70 holdout (19.2%).
 
 - Every symbol has one compile probe, `compile_*` (PROMPT.md §7.5 item 2); `api-docs` names it
   under `compileProbe`. A compile probe binds the member to a closure or a local generic
