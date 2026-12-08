@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_subclass_copy_optional_is_nil",
+  "records": [
+    {
+      "key": "castIsNil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57dd789e8269f2966eb73f48497687e98e8d1eb38bcf98a50e3704a4d11d0bdd"
+}
