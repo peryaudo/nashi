@@ -271,7 +271,9 @@ FILTER=Foundation/JSONDecoder` reports which pass.
   (`yyyy-MM-dd`; 0000, 0001, 0002, 0031, 0032) record 2018-06-15, 2019, 2020, 2049 and
   2050-06-15 for both: year 0 is accepted with every year width and is the year before the
   era's first. Nashi resolves the era and year leniently to their Gregorian year and has the
-  strict calendar check that year with every other field, so a day the month lacks is not refused by the era form (see the leap-day golden below).
+  strict calendar check that year with every other field but the day of the month, which is
+  checked against the most days a month of the calendar has and counted on past the month's
+  end (see the leap-day golden below).
   Explicit eras (`G y-MM-dd`, `en_US_POSIX`, UTC) are recorded by the public probes
   `date_formatted_japanese_era_ordinary` (ordinary years of several eras),
   `..._era_year_zero` (year 0 of Heisei, Reiwa, Taisho, Meiji), `..._era_past_end` (years past an
@@ -290,7 +292,14 @@ FILTER=Foundation/JSONDecoder` reports which pass.
     February (573091200, 699321600, 1582934400); of Heisei 1 (1989), Reiwa 0 (2018) and Reiwa 1
     (2019), years without the day, it is 1 March (604713600, 1519862400, 1551398400). So the
     era form is lenient about a day the month lacks, and the earlier statement that such a day
-    fails is withdrawn for `G y-MM-dd`.
+    fails is withdrawn for `G y-MM-dd`. ICU's strict calendar, which [CF] parses into, refuses
+    such a day; the simulator does not, here and under the Gregorian calendar
+    (`date_from_day_past_month_end` of `Foundation/DateFormatter`: `2001-02-30` is 2 March).
+    Nashi sets a parsed day from 1 to the most days a month of the calendar has to the first,
+    has the strict calendar check the rest, and adds the days past the first to the instant,
+    under every calendar. Not probed in this area: a day past the month's end under the
+    Gregorian, Hebrew or Chinese calendar through `formatted(_:)` (for example `2001-02-30`,
+    `yyyy-MM-dd`), and day 32 or day 0 under any calendar.
   [CF]'s ambiguous-year strategy is a CoreFoundation
   property `DateFormatter` does not expose; its default leaves the parse as it is, which is all
   Nashi does.

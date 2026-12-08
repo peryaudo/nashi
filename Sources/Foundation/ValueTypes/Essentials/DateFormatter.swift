@@ -139,16 +139,49 @@ open class DateFormatter: Formatter {
         guard status.rawValue <= U_ZERO_ERROR.rawValue, Self.isWhitespace(text[Int(position)...]) else {
             return nil
         }
+        let daysPastFirst = Self.movingDayToFirst(parsed, &status)
         let milliseconds: Double
         switch calendar.identifier {
-        case .japanese: milliseconds = Self.resolvingEraYear(of: parsed, &status)
-        case .chinese: milliseconds = swift_ucal_getMillis(parsed, &status)
-        default: milliseconds = Self.resolvingTwoDigitYear(of: parsed, &status)
+        case .japanese: milliseconds = Self.resolvingEraYear(of: parsed, daysPastFirst, &status)
+        case .chinese: milliseconds = Self.instant(of: parsed, daysPastFirst, &status)
+        default: milliseconds = Self.resolvingTwoDigitYear(of: parsed, daysPastFirst, &status)
         }
         guard status.rawValue <= U_ZERO_ERROR.rawValue else {
             return nil
         }
         return Date(timeIntervalSince1970: milliseconds / 1000)
+    }
+
+    /// The simulator checks a parsed day of the month against the most days a month of the
+    /// calendar has, not against its own month's length, and counts a day past the month's end
+    /// on into the next (`date_formatted_japanese_era_leap_day` here, `date_from_day_past_month_end`
+    /// of `Foundation/DateFormatter`); ICU's strict calendar refuses that day. So a day in that
+    /// range is set to the first and the days past it, which a lenient copy counts, are returned.
+    private static func movingDayToFirst(_ parsed: UnsafeMutablePointer<UCalendar?>, _ status: inout UErrorCode) -> Int32 {
+        guard swift_ucal_isSet(parsed, UCAL_DATE) != 0, let first = swift_ucal_clone(parsed, &status) else {
+            return 0
+        }
+        defer { swift_ucal_close(first) }
+        swift_ucal_setAttribute(first, UCAL_LENIENT, 1)
+        let instant = swift_ucal_getMillis(first, &status)
+        swift_ucal_set(first, UCAL_DATE, 1)
+        let daysPastFirst = swift_ucal_getFieldDifference(first, instant, UCAL_DATE, &status)
+        guard (0..<swift_ucal_getLimit(parsed, UCAL_DATE, UCAL_MAXIMUM, &status)).contains(daysPastFirst) else {
+            return 0
+        }
+        swift_ucal_set(parsed, UCAL_DATE, 1)
+        return daysPastFirst
+    }
+
+    /// The instant of the parsed calendar, which the strict calendar checks, `days` days on.
+    private static func instant(of parsed: UnsafeMutablePointer<UCalendar?>, _ days: Int32, _ status: inout UErrorCode) -> Double {
+        guard let moved = swift_ucal_clone(parsed, &status) else {
+            return .nan
+        }
+        defer { swift_ucal_close(moved) }
+        swift_ucal_setMillis(moved, swift_ucal_getMillis(parsed, &status), &status)
+        swift_ucal_add(moved, UCAL_DATE, days, &status)
+        return swift_ucal_getMillis(moved, &status)
     }
 
     /// Clears the calendar the text is parsed into and sets what CoreFoundation's
@@ -168,7 +201,7 @@ open class DateFormatter: Formatter {
     /// era as the year before its first (`date_formatted_japanese_year_zero_y`) and ICU's strict
     /// calendar holds the year to 1 and up: the era and year are resolved leniently to their
     /// Gregorian year, which the strict calendar then checks together with every other field.
-    private static func resolvingEraYear(of parsed: UnsafeMutablePointer<UCalendar?>, _ status: inout UErrorCode) -> Double {
+    private static func resolvingEraYear(of parsed: UnsafeMutablePointer<UCalendar?>, _ daysPastFirst: Int32, _ status: inout UErrorCode) -> Double {
         guard let lenient = swift_ucal_clone(parsed, &status) else {
             return .nan
         }
@@ -178,7 +211,7 @@ open class DateFormatter: Formatter {
         swift_ucal_clearField(parsed, UCAL_ERA)
         swift_ucal_clearField(parsed, UCAL_YEAR)
         swift_ucal_set(parsed, UCAL_EXTENDED_YEAR, year)
-        return swift_ucal_getMillis(parsed, &status)
+        return instant(of: parsed, daysPastFirst, &status)
     }
 
     /// Whether what the parse left is whitespace only, as `CharacterSet.whitespaces` counts it
@@ -193,10 +226,10 @@ open class DateFormatter: Formatter {
     /// year's last two digits in the century of the start year, or the next century when they
     /// come before it; on the start year itself, the next century when the date falls before
     /// the start instant.
-    private static func resolvingTwoDigitYear(of parsed: UnsafeMutablePointer<UCalendar?>, _ status: inout UErrorCode) -> Double {
+    private static func resolvingTwoDigitYear(of parsed: UnsafeMutablePointer<UCalendar?>, _ daysPastFirst: Int32, _ status: inout UErrorCode) -> Double {
         let year = swift_ucal_get(parsed, UCAL_YEAR, &status)
         guard (12000...12099).contains(year) else {
-            return swift_ucal_getMillis(parsed, &status)
+            return instant(of: parsed, daysPastFirst, &status)
         }
         guard let start = swift_ucal_clone(parsed, &status) else {
             return .nan
@@ -213,10 +246,10 @@ open class DateFormatter: Formatter {
             resolved = century + 100 + twoDigits
         } else {
             swift_ucal_set(parsed, UCAL_YEAR, startYear)
-            resolved = swift_ucal_getMillis(parsed, &status) >= twoDigitStart ? startYear : startYear + 100
+            resolved = instant(of: parsed, daysPastFirst, &status) >= twoDigitStart ? startYear : startYear + 100
         }
         swift_ucal_set(parsed, UCAL_YEAR, resolved)
-        return swift_ucal_getMillis(parsed, &status)
+        return instant(of: parsed, daysPastFirst, &status)
     }
 }
 
