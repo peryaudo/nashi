@@ -1884,3 +1884,10 @@ R62).
   membership for them. Inputs: `lowercased`, `uppercased` and `capitalized` of each of those
   scalars, and `rangeOfCharacter(from:)` with `.letters` and
   `.decimalDigits` over the scalars the standard library leaves unassigned.
+- N29. The numbers `CFStringGetTypeID()` and `CFGetTypeID(_:)` answer (Not in this area): no
+  page documents them and no golden records them. Nashi numbers its CoreFoundation types
+  from 1 in its own order, and `CFGetTypeID(_:)` of every string, of Foundation's class or a
+  subclass, answers the number of the string type; that agreement is all the standard
+  library needs. Inputs that settle the value, in a CoreFoundation area: `CFStringGetTypeID()`,
+  and `CFGetTypeID(_:)` of `"a" as NSString`, of `NSMutableString(string: "a")` and of a
+  subclass of `NSString`.
