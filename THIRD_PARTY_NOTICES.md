@@ -100,6 +100,7 @@ says it holds an adaptation, or names this file, needs a line of the first form.
 - `Sources/Foundation/Calendar/Internationalization/HinduCalendars.swift`: adapted from ICU (Apple, Hindu calendars): `icu/icu4c/source/i18n/hinducal.cpp`, `icu/icu4c/source/i18n/hinducal.h`
 - `Sources/Foundation/Calendar/Internationalization/HinduCalendarEngine.swift`: adapted from ICU (Apple, Hindu calendars): `icu/icu4c/source/i18n/calendar.cpp`, `icu/icu4c/source/i18n/hinducal.cpp`, `icu/icu4c/source/i18n/unicode/calendar.h`
 
+- `Sources/Foundation/Array/Array.swift`: cites without adapting: `swiftlang/swift`
 - `Sources/Foundation/Array/NSArray.m`: cites without adapting: `swiftlang/swift-corelibs-foundation`
 - `Sources/Foundation/Bridge/Bridging.swift`: cites without adapting: `swiftlang/swift`
 - `Sources/Foundation/Bridge/NSString.m`: cites without adapting: `swiftlang/swift`
@@ -107,6 +108,7 @@ says it holds an adaptation, or names this file, needs a line of the first form.
 - `Sources/Foundation/Bridge/StandardLibrary.m`: cites without adapting: `swiftlang/swift`
 - `Sources/Foundation/Calendar/CalendarBridging.swift`: cites without adapting: `swiftlang/swift-foundation`
 - `Sources/Foundation/Date/DateBridging.swift`: cites without adapting: `swiftlang/swift-foundation`
+- `Sources/Foundation/Dictionary/Dictionary.swift`: cites without adapting: `swiftlang/swift`
 - `Sources/Foundation/Error/ErrorBridging.swift`: cites without adapting: `swiftlang/swift`
 - `Sources/Foundation/Error/ErrorSupport.m`: cites without adapting: `swiftlang/swift`
 - `Sources/Foundation/Error/NSError.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation`
