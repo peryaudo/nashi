@@ -44865,6 +44865,2005 @@
       "url": "https://developer.apple.com/documentation/foundation/nspropertylisterrormaximum-swift.var",
       "area": "Foundation/PropertyList",
       "compileProbe": "Foundation/PropertyList/compile_constant_NSPropertyListErrorMaximum"
+    },
+    {
+      "name": "NSOrderedSet",
+      "kind": "class",
+      "declaration": "class NSOrderedSet",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet"
+    },
+    {
+      "name": "NSOrderedSet.init(objects:count:)",
+      "kind": "init",
+      "declaration": "convenience init(objects: UnsafePointer<AnyObject>, count cnt: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/init(objects:count:)-3ny0m",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_init_objects_count"
+    },
+    {
+      "name": "NSOrderedSet.init(array:)",
+      "kind": "init",
+      "declaration": "convenience init(array: [Any])",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/init(array:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_init_array"
+    },
+    {
+      "name": "NSOrderedSet.init(array:copyItems:)",
+      "kind": "init",
+      "declaration": "convenience init(array set: [Any], copyItems flag: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/init(array:copyitems:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_init_array_copyItems"
+    },
+    {
+      "name": "NSOrderedSet.init(array:range:copyItems:)",
+      "kind": "init",
+      "declaration": "convenience init(array set: [Any], range: NSRange, copyItems flag: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/init(array:range:copyitems:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_init_array_range_copyItems"
+    },
+    {
+      "name": "NSOrderedSet.init(object:)",
+      "kind": "init",
+      "declaration": "convenience init(object: Any)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/init(object:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_init_object"
+    },
+    {
+      "name": "NSOrderedSet.init(objects:count:)",
+      "kind": "init",
+      "declaration": "init(objects: UnsafePointer<AnyObject>?, count cnt: Int)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/init(objects:count:)-2ai32",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_init_objects_count_2"
+    },
+    {
+      "name": "NSOrderedSet.init(orderedSet:)",
+      "kind": "init",
+      "declaration": "convenience init(orderedSet set: NSOrderedSet)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/init(orderedset:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_init_orderedSet"
+    },
+    {
+      "name": "NSOrderedSet.init(orderedSet:copyItems:)",
+      "kind": "init",
+      "declaration": "convenience init(orderedSet set: NSOrderedSet, copyItems flag: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/init(orderedset:copyitems:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_init_orderedSet_copyItems"
+    },
+    {
+      "name": "NSOrderedSet.init(orderedSet:range:copyItems:)",
+      "kind": "init",
+      "declaration": "convenience init(orderedSet set: NSOrderedSet, range: NSRange, copyItems flag: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/init(orderedset:range:copyitems:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_init_orderedSet_range_copyItems"
+    },
+    {
+      "name": "NSOrderedSet.init(set:)",
+      "kind": "init",
+      "declaration": "convenience init(set: Set<AnyHashable>)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/init(set:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_init_set"
+    },
+    {
+      "name": "NSOrderedSet.init(set:copyItems:)",
+      "kind": "init",
+      "declaration": "convenience init(set: Set<AnyHashable>, copyItems flag: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/init(set:copyitems:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_init_set_copyItems"
+    },
+    {
+      "name": "NSOrderedSet.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/init()",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_init"
+    },
+    {
+      "name": "NSOrderedSet.count",
+      "kind": "property",
+      "declaration": "var count: Int { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/count",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_count"
+    },
+    {
+      "name": "NSOrderedSet.contains(_:)",
+      "kind": "method",
+      "declaration": "func contains(_ object: Any) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/contains(_:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_contains"
+    },
+    {
+      "name": "NSOrderedSet.enumerateObjects(at:options:using:)",
+      "kind": "method",
+      "declaration": "func enumerateObjects(at s: IndexSet, options opts: NSEnumerationOptions = [], using block: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Void)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/enumerateobjects(at:options:using:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_enumerateObjects_at_options_using"
+    },
+    {
+      "name": "NSOrderedSet.enumerateObjects(_:)",
+      "kind": "method",
+      "declaration": "func enumerateObjects(_ block: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Void)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/enumerateobjects(_:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_enumerateObjects"
+    },
+    {
+      "name": "NSOrderedSet.enumerateObjects(options:using:)",
+      "kind": "method",
+      "declaration": "func enumerateObjects(options opts: NSEnumerationOptions = [], using block: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Void)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/enumerateobjects(options:using:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_enumerateObjects_options_using"
+    },
+    {
+      "name": "NSOrderedSet.firstObject",
+      "kind": "property",
+      "declaration": "var firstObject: Any? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/firstobject",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_firstObject"
+    },
+    {
+      "name": "NSOrderedSet.lastObject",
+      "kind": "property",
+      "declaration": "var lastObject: Any? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/lastobject",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_lastObject"
+    },
+    {
+      "name": "NSOrderedSet.object(at:)",
+      "kind": "method",
+      "declaration": "func object(at idx: Int) -> Any",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/object(at:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_object_at"
+    },
+    {
+      "name": "NSOrderedSet.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript(idx: Int) -> Any { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/subscript(_:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_subscript"
+    },
+    {
+      "name": "NSOrderedSet.objects(at:)",
+      "kind": "method",
+      "declaration": "func objects(at indexes: IndexSet) -> [Any]",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/objects(at:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_objects_at"
+    },
+    {
+      "name": "NSOrderedSet.index(of:)",
+      "kind": "method",
+      "declaration": "func index(of object: Any) -> Int",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/index(of:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_index_of"
+    },
+    {
+      "name": "NSOrderedSet.index(of:inSortedRange:options:usingComparator:)",
+      "kind": "method",
+      "declaration": "func index(of object: Any, inSortedRange range: NSRange, options opts: NSBinarySearchingOptions = [], usingComparator cmp: (Any, Any) -> ComparisonResult) -> Int",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/index(of:insortedrange:options:usingcomparator:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_index_of_inSortedRange_options_usingComparator"
+    },
+    {
+      "name": "NSOrderedSet.index(ofObjectAt:options:passingTest:)",
+      "kind": "method",
+      "declaration": "func index(ofObjectAt s: IndexSet, options opts: NSEnumerationOptions = [], passingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/index(ofobjectat:options:passingtest:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_index_ofObjectAt_options_passingTest"
+    },
+    {
+      "name": "NSOrderedSet.index(ofObjectPassingTest:)",
+      "kind": "method",
+      "declaration": "func index(ofObjectPassingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/index(ofobjectpassingtest:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_index_ofObjectPassingTest"
+    },
+    {
+      "name": "NSOrderedSet.index(_:ofObjectPassingTest:)",
+      "kind": "method",
+      "declaration": "func index(_ opts: NSEnumerationOptions = [], ofObjectPassingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/index(_:ofobjectpassingtest:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_index_ofObjectPassingTest_2"
+    },
+    {
+      "name": "NSOrderedSet.indexes(ofObjectsAt:options:passingTest:)",
+      "kind": "method",
+      "declaration": "func indexes(ofObjectsAt s: IndexSet, options opts: NSEnumerationOptions = [], passingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/indexes(ofobjectsat:options:passingtest:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_indexes_ofObjectsAt_options_passingTest"
+    },
+    {
+      "name": "NSOrderedSet.indexes(ofObjectsPassingTest:)",
+      "kind": "method",
+      "declaration": "func indexes(ofObjectsPassingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/indexes(ofobjectspassingtest:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_indexes_ofObjectsPassingTest"
+    },
+    {
+      "name": "NSOrderedSet.indexes(options:ofObjectsPassingTest:)",
+      "kind": "method",
+      "declaration": "func indexes(options opts: NSEnumerationOptions = [], ofObjectsPassingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/indexes(options:ofobjectspassingtest:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_indexes_options_ofObjectsPassingTest"
+    },
+    {
+      "name": "NSOrderedSet.objectEnumerator()",
+      "kind": "method",
+      "declaration": "func objectEnumerator() -> NSEnumerator",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/objectenumerator()",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_objectEnumerator"
+    },
+    {
+      "name": "NSOrderedSet.reverseObjectEnumerator()",
+      "kind": "method",
+      "declaration": "func reverseObjectEnumerator() -> NSEnumerator",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/reverseobjectenumerator()",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_reverseObjectEnumerator"
+    },
+    {
+      "name": "NSOrderedSet.reversed",
+      "kind": "property",
+      "declaration": "@NSCopying var reversed: NSOrderedSet { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/reversed",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_reversed"
+    },
+    {
+      "name": "NSOrderedSet.isEqual(to:)",
+      "kind": "method",
+      "declaration": "func isEqual(to other: NSOrderedSet) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/isequal(to:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_isEqual_to"
+    },
+    {
+      "name": "NSOrderedSet.intersects(_:)",
+      "kind": "method",
+      "declaration": "func intersects(_ other: NSOrderedSet) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/intersects(_:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_intersects"
+    },
+    {
+      "name": "NSOrderedSet.intersectsSet(_:)",
+      "kind": "method",
+      "declaration": "func intersectsSet(_ set: Set<AnyHashable>) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/intersectsset(_:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_intersectsSet"
+    },
+    {
+      "name": "NSOrderedSet.isSubset(of:)",
+      "kind": "method",
+      "declaration": "func isSubset(of other: NSOrderedSet) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/issubset(of:)-7brc",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_isSubset_of"
+    },
+    {
+      "name": "NSOrderedSet.isSubset(of:)",
+      "kind": "method",
+      "declaration": "func isSubset(of set: Set<AnyHashable>) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/issubset(of:)-8zx9x",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_isSubset_of_2"
+    },
+    {
+      "name": "NSOrderedSet.sortedArray(comparator:)",
+      "kind": "method",
+      "declaration": "func sortedArray(comparator cmptr: (Any, Any) -> ComparisonResult) -> [Any]",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/sortedarray(comparator:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_sortedArray_comparator"
+    },
+    {
+      "name": "NSOrderedSet.sortedArray(options:usingComparator:)",
+      "kind": "method",
+      "declaration": "func sortedArray(options opts: NSSortOptions = [], usingComparator cmptr: (Any, Any) -> ComparisonResult) -> [Any]",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/sortedarray(options:usingcomparator:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_sortedArray_options_usingComparator"
+    },
+    {
+      "name": "NSOrderedSet.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/description",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_description"
+    },
+    {
+      "name": "NSOrderedSet.description(withLocale:)",
+      "kind": "method",
+      "declaration": "func description(withLocale locale: Any?) -> String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/description(withlocale:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_description_withLocale"
+    },
+    {
+      "name": "NSOrderedSet.description(withLocale:indent:)",
+      "kind": "method",
+      "declaration": "func description(withLocale locale: Any?, indent level: Int) -> String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/description(withlocale:indent:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_description_withLocale_indent"
+    },
+    {
+      "name": "NSOrderedSet.array",
+      "kind": "property",
+      "declaration": "var array: [Any] { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/array",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_array"
+    },
+    {
+      "name": "NSOrderedSet.set",
+      "kind": "property",
+      "declaration": "var set: Set<AnyHashable> { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/set",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_set"
+    },
+    {
+      "name": "NSOrderedSet.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/init(coder:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_init_coder"
+    },
+    {
+      "name": "NSOrderedSet.init(objects:)",
+      "kind": "init",
+      "declaration": "convenience init(objects elements: Any...)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/init(objects:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_init_objects"
+    },
+    {
+      "name": "NSOrderedSet.init(arrayLiteral:)",
+      "kind": "init",
+      "declaration": "required convenience init(arrayLiteral elements: Any...)",
+      "requirementOf": "ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/init(arrayliteral:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_init_arrayLiteral"
+    },
+    {
+      "name": "NSOrderedSet.makeIterator()",
+      "kind": "method",
+      "declaration": "func makeIterator() -> NSFastEnumerationIterator",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/makeiterator()",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_makeIterator"
+    },
+    {
+      "name": "NSOrderedSet.underestimatedCount",
+      "kind": "property",
+      "declaration": "@nonobjc var underestimatedCount: Int { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/underestimatedcount",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_underestimatedCount"
+    },
+    {
+      "name": "NSOrderedSet:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSOrderedSet : CVarArg",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_conforms_cvararg"
+    },
+    {
+      "name": "NSOrderedSet:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSOrderedSet : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_conforms_customdebugstringconvertible"
+    },
+    {
+      "name": "NSOrderedSet:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSOrderedSet : CustomStringConvertible",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_conforms_customstringconvertible"
+    },
+    {
+      "name": "NSOrderedSet:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSOrderedSet : Equatable",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_conforms_equatable"
+    },
+    {
+      "name": "NSOrderedSet:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension NSOrderedSet : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_conforms_expressiblebyarrayliteral"
+    },
+    {
+      "name": "NSOrderedSet:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSOrderedSet : Hashable",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_conforms_hashable"
+    },
+    {
+      "name": "NSOrderedSet:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSOrderedSet : NSCoding",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_conforms_nscoding"
+    },
+    {
+      "name": "NSOrderedSet:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSOrderedSet : NSCopying",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_conforms_nscopying"
+    },
+    {
+      "name": "NSOrderedSet:NSFastEnumeration",
+      "kind": "conformance",
+      "declaration": "extension NSOrderedSet : NSFastEnumeration",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_conforms_nsfastenumeration"
+    },
+    {
+      "name": "NSOrderedSet:NSMutableCopying",
+      "kind": "conformance",
+      "declaration": "extension NSOrderedSet : NSMutableCopying",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_conforms_nsmutablecopying"
+    },
+    {
+      "name": "NSOrderedSet:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSOrderedSet : NSObjectProtocol",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_conforms_nsobjectprotocol"
+    },
+    {
+      "name": "NSOrderedSet:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSOrderedSet : NSSecureCoding",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_conforms_nssecurecoding"
+    },
+    {
+      "name": "NSOrderedSet:Sequence",
+      "kind": "conformance",
+      "declaration": "extension NSOrderedSet : Sequence",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSOrderedSet_conforms_sequence"
+    },
+    {
+      "name": "NSMutableOrderedSet",
+      "kind": "class",
+      "declaration": "class NSMutableOrderedSet",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet"
+    },
+    {
+      "name": "NSMutableOrderedSet.init(capacity:)",
+      "kind": "init",
+      "declaration": "init(capacity numItems: Int)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/init(capacity:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_init_capacity"
+    },
+    {
+      "name": "NSMutableOrderedSet.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/init()",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_init"
+    },
+    {
+      "name": "NSMutableOrderedSet.add(_:)",
+      "kind": "method",
+      "declaration": "func add(_ object: Any)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/add(_:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_add"
+    },
+    {
+      "name": "NSMutableOrderedSet.add(_:count:)",
+      "kind": "method",
+      "declaration": "func add(_ objects: UnsafePointer<AnyObject>?, count: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/add(_:count:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_add_count"
+    },
+    {
+      "name": "NSMutableOrderedSet.addObjects(from:)",
+      "kind": "method",
+      "declaration": "func addObjects(from array: [Any])",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/addobjects(from:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_addObjects_from"
+    },
+    {
+      "name": "NSMutableOrderedSet.insert(_:at:)",
+      "kind": "method",
+      "declaration": "func insert(_ object: Any, at idx: Int)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/insert(_:at:)-7qg51",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_insert_at"
+    },
+    {
+      "name": "NSMutableOrderedSet.insert(_:at:)",
+      "kind": "method",
+      "declaration": "func insert(_ objects: [Any], at indexes: IndexSet)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/insert(_:at:)-3ncnm",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_insert_at_2"
+    },
+    {
+      "name": "NSMutableOrderedSet.remove(_:)",
+      "kind": "method",
+      "declaration": "func remove(_ object: Any)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/remove(_:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_remove"
+    },
+    {
+      "name": "NSMutableOrderedSet.removeObject(at:)",
+      "kind": "method",
+      "declaration": "func removeObject(at idx: Int)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/removeobject(at:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_removeObject_at"
+    },
+    {
+      "name": "NSMutableOrderedSet.removeObjects(at:)",
+      "kind": "method",
+      "declaration": "func removeObjects(at indexes: IndexSet)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/removeobjects(at:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_removeObjects_at"
+    },
+    {
+      "name": "NSMutableOrderedSet.removeObjects(in:)",
+      "kind": "method",
+      "declaration": "func removeObjects(in array: [Any])",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/removeobjects(in:)-8h2kh",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_removeObjects_in"
+    },
+    {
+      "name": "NSMutableOrderedSet.removeObjects(in:)",
+      "kind": "method",
+      "declaration": "func removeObjects(in range: NSRange)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/removeobjects(in:)-9jkis",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_removeObjects_in_2"
+    },
+    {
+      "name": "NSMutableOrderedSet.removeAllObjects()",
+      "kind": "method",
+      "declaration": "func removeAllObjects()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/removeallobjects()",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_removeAllObjects"
+    },
+    {
+      "name": "NSMutableOrderedSet.replaceObject(at:with:)",
+      "kind": "method",
+      "declaration": "func replaceObject(at idx: Int, with object: Any)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/replaceobject(at:with:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_replaceObject_at_with"
+    },
+    {
+      "name": "NSMutableOrderedSet.replaceObjects(at:with:)",
+      "kind": "method",
+      "declaration": "func replaceObjects(at indexes: IndexSet, with objects: [Any])",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/replaceobjects(at:with:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_replaceObjects_at_with"
+    },
+    {
+      "name": "NSMutableOrderedSet.replaceObjects(in:with:count:)",
+      "kind": "method",
+      "declaration": "func replaceObjects(in range: NSRange, with objects: UnsafePointer<AnyObject>?, count: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/replaceobjects(in:with:count:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_replaceObjects_in_with_count"
+    },
+    {
+      "name": "NSMutableOrderedSet.setObject(_:at:)",
+      "kind": "method",
+      "declaration": "func setObject(_ obj: Any, at idx: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/setobject(_:at:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_setObject_at"
+    },
+    {
+      "name": "NSMutableOrderedSet.moveObjects(at:to:)",
+      "kind": "method",
+      "declaration": "func moveObjects(at indexes: IndexSet, to idx: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/moveobjects(at:to:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_moveObjects_at_to"
+    },
+    {
+      "name": "NSMutableOrderedSet.exchangeObject(at:withObjectAt:)",
+      "kind": "method",
+      "declaration": "func exchangeObject(at idx1: Int, withObjectAt idx2: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/exchangeobject(at:withobjectat:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_exchangeObject_at_withObjectAt"
+    },
+    {
+      "name": "NSMutableOrderedSet.sort(comparator:)",
+      "kind": "method",
+      "declaration": "func sort(comparator cmptr: (Any, Any) -> ComparisonResult)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/sort(comparator:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_sort_comparator"
+    },
+    {
+      "name": "NSMutableOrderedSet.sort(options:usingComparator:)",
+      "kind": "method",
+      "declaration": "func sort(options opts: NSSortOptions = [], usingComparator cmptr: (Any, Any) -> ComparisonResult)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/sort(options:usingcomparator:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_sort_options_usingComparator"
+    },
+    {
+      "name": "NSMutableOrderedSet.sortRange(_:options:usingComparator:)",
+      "kind": "method",
+      "declaration": "func sortRange(_ range: NSRange, options opts: NSSortOptions = [], usingComparator cmptr: (Any, Any) -> ComparisonResult)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/sortrange(_:options:usingcomparator:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_sortRange_options_usingComparator"
+    },
+    {
+      "name": "NSMutableOrderedSet.intersect(_:)",
+      "kind": "method",
+      "declaration": "func intersect(_ other: NSOrderedSet)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/intersect(_:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_intersect"
+    },
+    {
+      "name": "NSMutableOrderedSet.intersectSet(_:)",
+      "kind": "method",
+      "declaration": "func intersectSet(_ other: Set<AnyHashable>)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/intersectset(_:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_intersectSet"
+    },
+    {
+      "name": "NSMutableOrderedSet.minus(_:)",
+      "kind": "method",
+      "declaration": "func minus(_ other: NSOrderedSet)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/minus(_:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_minus"
+    },
+    {
+      "name": "NSMutableOrderedSet.minusSet(_:)",
+      "kind": "method",
+      "declaration": "func minusSet(_ other: Set<AnyHashable>)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/minusset(_:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_minusSet"
+    },
+    {
+      "name": "NSMutableOrderedSet.union(_:)",
+      "kind": "method",
+      "declaration": "func union(_ other: NSOrderedSet)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/union(_:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_union"
+    },
+    {
+      "name": "NSMutableOrderedSet.unionSet(_:)",
+      "kind": "method",
+      "declaration": "func unionSet(_ other: Set<AnyHashable>)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/unionset(_:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_unionSet"
+    },
+    {
+      "name": "NSMutableOrderedSet.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript(idx: Int) -> Any { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsorderedset/subscript(_:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_subscript"
+    },
+    {
+      "name": "NSMutableOrderedSet.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/init(coder:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_init_coder"
+    },
+    {
+      "name": "NSMutableOrderedSet.init(objects:count:)",
+      "kind": "init",
+      "declaration": "convenience init(objects: UnsafePointer<AnyObject>, count cnt: Int)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset/init(objects:count:)",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_init_objects_count"
+    },
+    {
+      "name": "NSMutableOrderedSet:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSMutableOrderedSet : CVarArg",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_conforms_cvararg"
+    },
+    {
+      "name": "NSMutableOrderedSet:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSMutableOrderedSet : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_conforms_customdebugstringconvertible"
+    },
+    {
+      "name": "NSMutableOrderedSet:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSMutableOrderedSet : CustomStringConvertible",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_conforms_customstringconvertible"
+    },
+    {
+      "name": "NSMutableOrderedSet:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSMutableOrderedSet : Equatable",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_conforms_equatable"
+    },
+    {
+      "name": "NSMutableOrderedSet:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension NSMutableOrderedSet : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_conforms_expressiblebyarrayliteral"
+    },
+    {
+      "name": "NSMutableOrderedSet:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSMutableOrderedSet : Hashable",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_conforms_hashable"
+    },
+    {
+      "name": "NSMutableOrderedSet:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSMutableOrderedSet : NSCoding",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_conforms_nscoding"
+    },
+    {
+      "name": "NSMutableOrderedSet:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSMutableOrderedSet : NSCopying",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_conforms_nscopying"
+    },
+    {
+      "name": "NSMutableOrderedSet:NSFastEnumeration",
+      "kind": "conformance",
+      "declaration": "extension NSMutableOrderedSet : NSFastEnumeration",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_conforms_nsfastenumeration"
+    },
+    {
+      "name": "NSMutableOrderedSet:NSMutableCopying",
+      "kind": "conformance",
+      "declaration": "extension NSMutableOrderedSet : NSMutableCopying",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_conforms_nsmutablecopying"
+    },
+    {
+      "name": "NSMutableOrderedSet:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSMutableOrderedSet : NSObjectProtocol",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_conforms_nsobjectprotocol"
+    },
+    {
+      "name": "NSMutableOrderedSet:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSMutableOrderedSet : NSSecureCoding",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_conforms_nssecurecoding"
+    },
+    {
+      "name": "NSMutableOrderedSet:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSMutableOrderedSet : Sendable",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_conforms_sendable"
+    },
+    {
+      "name": "NSMutableOrderedSet:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSMutableOrderedSet : SendableMetatype",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_conforms_sendablemetatype"
+    },
+    {
+      "name": "NSMutableOrderedSet:Sequence",
+      "kind": "conformance",
+      "declaration": "extension NSMutableOrderedSet : Sequence",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset",
+      "area": "Foundation/NSOrderedSet",
+      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_conforms_sequence"
     }
   ]
 }
