@@ -4,13 +4,16 @@
 
 fix.js and area.js are run under node with stand-ins for agent(), parallel(), phase() and
 workflow() (which runs the named workflow of the same directory). The reviewer's stand-in returns
-the scenario's findings; the runner's stand-in runs harness/findings-holdout for real, as the
-runner runs it (in DIR, through bash), in a scratch root whose item worktree has a holdout probe.
+the scenario's findings and writes them (or the scenario's other text) to the findings file its
+prompt names, as the reviewer does (harness/review-findings.md); the runner's stand-in runs
+harness/findings-holdout for real, as the runner runs it (in DIR, through bash), in a scratch root
+whose item worktree has a holdout probe.
 Every prompt an implementer gets is checked for that probe's name. harness/findings-holdout itself
 is run on scratch worktrees, where a holdout file shares its name with a public probe.
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -20,6 +23,8 @@ HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
 WORKFLOWS = os.path.join(ROOT, ".claude", "workflows")
 SCRIPT = os.path.join(HARNESS, "findings-holdout")
+CONTRACT = os.path.join(HARNESS, "review-findings.md")
+FINDINGS_FILE = "conformance/holdout/.review-findings.json"
 SECRET = "zq_hidden_probe_7"
 HOLDOUT_PROBE = "conformance/holdout/Foundation/NSSet/%s.swift" % SECRET
 TWIN = "p_twin_count"
@@ -28,8 +33,8 @@ DRIVER = r"""
 const fs = require('fs')
 const path = require('path')
 const { spawnSync } = require('child_process')
-const [file, scenarioText, argsText] = process.argv.slice(2)
-const scenario = JSON.parse(scenarioText)
+const [file, scenarioFile, argsText] = process.argv.slice(2)
+const scenario = JSON.parse(fs.readFileSync(scenarioFile, 'utf8'))
 const events = []
 let reviews = 0
 async function agent(prompt, opts) {
@@ -49,7 +54,14 @@ async function agent(prompt, opts) {
     return { exit: 0, json: '', tail: '' }
   }
   events.push({ type, prompt })
-  if (type === 'nashi-reviewer') return { findings: ++reviews === 1 ? scenario.findings : [] }
+  if (type === 'nashi-reviewer') {
+    const findings = ++reviews === 1 ? scenario.findings : []
+    const file = (prompt.match(/write the findings of your answer to (\S+), /) || [])[1]
+    if (!file) throw new Error('the reviewer prompt names no findings file')
+    const text = reviews === 1 && 'written' in scenario ? scenario.written : JSON.stringify(findings)
+    try { fs.writeFileSync(path.join(scenario.root, file), text) } catch (error) { events.push({ type: 'unwritten', file }) }
+    return { findings }
+  }
   if (type === 'nashi-probe-author') return { summary: 's', areas: [] }
   if (type === 'nashi-implementer') return { summary: 's', probeFindings: [] }
   return 'done'
@@ -87,17 +99,24 @@ def write(path, text):
         f.write(text)
 
 
-def fnv1a(data):
-    h = 0x811C9DC5
-    for byte in data:
-        h = ((h ^ byte) * 0x01000193) & 0xFFFFFFFF
-    return "%08x" % h
+def digest_of(findings):
+    """The digest of harness/review-findings.md, computed here on its own."""
+    text = json.dumps(findings, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    h = 0xCBF29CE484222325
+    for char in text:
+        for unit in ([ord(char)] if ord(char) < 0x10000 else [0xD800 + ((ord(char) - 0x10000) >> 10), 0xDC00 + ((ord(char) - 0x10000) & 0x3FF)]):
+            h = ((h ^ unit) * 0x100000001B3) & 0xFFFFFFFFFFFFFFFF
+    return "%016x" % h
 
 
-def encode(findings):
-    """As fix.js encodes: encodeURIComponent with !'()* escaped too."""
-    from urllib.parse import quote
-    return quote(json.dumps(findings), safe="-_.~")
+def contract_example():
+    """The findings, canonical text and digest of the example of harness/review-findings.md."""
+    with open(CONTRACT) as f:
+        text = f.read()
+    m = re.search(r"The findings `([^`]+)` have the canonical text\s+`([^`]+)`.*?the digest `([0-9a-f]{16})`", text, re.S)
+    if not m:
+        raise AssertionError("harness/review-findings.md has no example")
+    return json.loads(m.group(1)), m.group(2), m.group(3)
 
 
 class Scratch(unittest.TestCase):
@@ -118,15 +137,31 @@ class Scratch(unittest.TestCase):
         write(os.path.join(self.wt, "conformance/holdout/Foundation/NSSet/%s.swift" % TWIN), "// probe\n")
         write(os.path.join(self.wt, "conformance/probes/Foundation/NSArray/%s.swift" % TWIN.upper()), "// probe\n")
 
-    def check(self, findings, cwd=None, checksum=None):
-        encoded = encode(findings)
-        return subprocess.run([SCRIPT, checksum or fnv1a(encoded.encode()), encoded], cwd=cwd or self.wt,
-                              capture_output=True, text=True, timeout=60)
+    def check(self, findings, cwd=None):
+        ran = self.check_text(json.dumps(findings), cwd)
+        ran.expected_digest = digest_of(findings)
+        return ran
 
-    def run_workflow(self, path, args, findings=FINDINGS):
+    def check_text(self, text, cwd=None, argv=()):
+        """Writes text (str or bytes; None writes nothing) as the findings file of cwd's worktree,
+        where its directory is a directory, and runs the script there with argv."""
+        cwd = cwd or self.wt
+        top = subprocess.run(["git", "-C", cwd, "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+        target = os.path.join(top.stdout.strip(), FINDINGS_FILE)
+        if text is not None and top.returncode == 0 and os.path.isdir(os.path.dirname(target)) and not os.path.islink(os.path.dirname(target)):
+            with open(target, "wb") as f:
+                f.write(text.encode("utf-8") if isinstance(text, str) else text)
+        return subprocess.run([SCRIPT, *argv], cwd=cwd, capture_output=True, text=True, timeout=60)
+
+    def run_workflow(self, path, args, findings=FINDINGS, written=None):
         driver = os.path.join(self.root, "driver.js")
         write(driver, DRIVER)
-        ran = subprocess.run(["node", driver, path, json.dumps({"root": self.root, "findings": findings}), json.dumps(args)],
+        scenario = {"root": self.root, "findings": findings}
+        if written is not None:
+            scenario["written"] = written
+        scenario_file = os.path.join(self.root, "scenario.json")
+        write(scenario_file, json.dumps(scenario))
+        ran = subprocess.run(["node", driver, path, scenario_file, json.dumps(args)],
                              capture_output=True, text=True, timeout=60)
         if ran.returncode != 0:
             raise AssertionError("node could not run %s (exit %d): %s" % (path, ran.returncode, ran.stderr[-2000:]))
@@ -161,7 +196,7 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                 self.assertEqual(handed, [FINDINGS[0], FINDINGS[2], FINDINGS[3], FINDINGS[4]])
                 checks = [e for e in out["events"] if "findings-holdout" in (e.get("command") or "")]
                 self.assertEqual([e["dir"] for e in checks], [".worktrees/Foundation_NSSet"])
-                self.assertTrue(checks[0]["command"].startswith("../../harness/findings-holdout "))
+                self.assertEqual(checks[0]["command"], "../../harness/findings-holdout")
 
     def test_findings_without_a_holdout_name_reach_the_implementer(self):
         clean = [FINDINGS[1], FINDINGS[4]]
@@ -205,6 +240,70 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                 self.assertFalse(any("must-fix review findings" in p for p in prompts(out, "nashi-implementer")))
                 self.assertFalse(any("Answer these findings" in p for p in prompts(out, "nashi-probe-author")))
 
+    def assert_held_back(self, findings, held):
+        """Both workflows land with findings, the held ones going to the probe author alone and the
+        others with where=code to the implementer, through the short fixed command."""
+        for path, args in self.cases():
+            with self.subTest(workflow=os.path.basename(path)):
+                out = self.run_workflow(path, args, findings)
+                self.assertEqual(out["result"]["status"], "landed", out["result"])
+                self.assert_no_leak(out)
+                review = [p for p in prompts(out, "nashi-implementer") if "must-fix review findings" in p]
+                self.assertEqual(len(review), 1)
+                self.assertEqual(json.loads(review[0].split("\n")[1]),
+                                 [f for i, f in enumerate(findings) if i not in held and f["where"] != "probe"])
+                authors = [p for p in prompts(out, "nashi-probe-author") if "Answer these findings" in p]
+                self.assertEqual(len(authors), 1)
+                self.assertEqual(json.loads(authors[0].split("\n")[1]),
+                                 [f for i, f in enumerate(findings) if i in held or f["where"] == "probe"])
+                checks = [e["command"] for e in out["events"] if "findings-holdout" in (e.get("command") or "")]
+                self.assertEqual(checks, ["../../harness/findings-holdout"])
+
+    def test_a_finding_of_several_kilobytes_naming_a_holdout_probe_is_held_back(self):
+        long = dict(FINDINGS[0], problem="the count drifts; " * 400 + "it fails %s at the end" % SECRET)
+        self.assertGreater(len(long["problem"]), 6000)
+        self.assert_held_back([FINDINGS[1], long], {1})
+
+    def test_findings_of_more_than_200_kilobytes_with_one_naming_a_holdout_probe_are_held_back(self):
+        findings = [dict(FINDINGS[1], line=i, problem="%d: %s" % (i, "an off-by-one in the loop. " * 160)) for i in range(60)]
+        findings[37] = dict(findings[37], problem=findings[37]["problem"] + " see " + SECRET.upper())
+        self.assertGreater(len(json.dumps(findings)), 200 * 1024)
+        self.assert_held_back(findings, {37})
+
+    def test_findings_the_script_read_that_differ_from_the_reviewers_answer_end_the_run_stuck(self):
+        stale = [FINDINGS[1], FINDINGS[4]]
+        variants = {
+            "stale": json.dumps(stale), "fewer": json.dumps(FINDINGS[:-1]), "reordered": json.dumps(FINDINGS[::-1]),
+            "one changed": json.dumps(FINDINGS[:3] + [dict(FINDINGS[3], problem="see nothing")] + FINDINGS[4:]),
+            "a key more": json.dumps(FINDINGS[:1] + [dict(FINDINGS[1], note="x")] + FINDINGS[2:]),
+        }
+        for path, args in self.cases():
+            for name, written in variants.items():
+                with self.subTest(workflow=os.path.basename(path), written=name):
+                    out = self.run_workflow(path, args, FINDINGS, written=written)
+                    self.assertEqual(out["result"]["status"], "stuck", out["result"])
+                    self.assertFalse(any("must-fix review findings" in p for p in prompts(out, "nashi-implementer")))
+                    self.assertFalse(any("Answer these findings" in p for p in prompts(out, "nashi-probe-author")))
+
+    def test_a_workflow_that_takes_the_answer_without_its_digest_is_caught(self):
+        path = os.path.join(WORKFLOWS, "fix.js")
+        with open(path) as f:
+            source = f.read()
+        mutated = source.replace("answer.digest === digest(canonical(findings)) && ", "")
+        self.assertNotEqual(mutated, source)
+        copy = os.path.join(self.root, "fix.js")
+        write(copy, mutated)
+        out = self.run_workflow(copy, FIX_ARGS, FINDINGS, written=json.dumps([FINDINGS[1], FINDINGS[4], FINDINGS[1], FINDINGS[1], FINDINGS[1]]))
+        self.assertEqual(out["result"]["status"], "landed")
+        with self.assertRaises(AssertionError):
+            self.assert_no_leak(out)
+
+    def test_the_workflow_digest_agrees_with_the_contract_example(self):
+        findings, _, _ = contract_example()
+        out = self.run_workflow(os.path.join(WORKFLOWS, "fix.js"), FIX_ARGS, [dict(findings[0], file="a.swift", mustFix=True)])
+        self.assertEqual(out["result"]["status"], "landed", out["result"])
+        self.assertEqual(len([p for p in prompts(out, "nashi-implementer") if "must-fix review findings" in p]), 1)
+
     def test_a_workflow_that_hands_every_code_finding_to_the_implementer_is_caught(self):
         path = os.path.join(WORKFLOWS, "fix.js")
         with open(path) as f:
@@ -220,9 +319,14 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
 
 class FindingsHoldoutScriptTest(Scratch):
     def answer(self, ran):
+        """The script's answer without its digest, which must be that of the findings checked."""
         self.assertEqual(ran.returncode, 0, ran.stderr)
         self.assertEqual(ran.stderr, "")
-        return json.loads(ran.stdout)
+        out = json.loads(ran.stdout)
+        self.assertRegex(out.pop("digest"), r"\A[0-9a-f]{16}\Z")
+        if hasattr(ran, "expected_digest"):
+            self.assertEqual(json.loads(ran.stdout)["digest"], ran.expected_digest)
+        return out
 
     def test_the_indexes_of_findings_that_name_a_holdout_probe(self):
         findings = FINDINGS + [
@@ -265,32 +369,49 @@ class FindingsHoldoutScriptTest(Scratch):
         self.assertEqual(ran.stdout, "")
         self.assertIn(words, ran.stderr)
 
-    def test_a_wrong_checksum_is_refused(self):
-        encoded = encode(FINDINGS)
-        good = fnv1a(encoded.encode())
-        self.refused(self.check(FINDINGS, checksum="%08x" % (int(good, 16) ^ 1)), "checksum")
-        garbled = encoded[:-1] + ("A" if encoded[-1] != "A" else "B")
-        ran = subprocess.run([SCRIPT, good, garbled], cwd=self.wt, capture_output=True, text=True, timeout=60)
-        self.refused(ran, "checksum")
+    def test_the_digest_is_that_of_the_findings_read(self):
+        findings, text, expected = contract_example()
+        ran = self.check(findings)
+        self.assertEqual(self.answer(ran), {"count": 1, "holdout": []})
+        self.assertEqual(json.loads(ran.stdout)["digest"], expected)
+        self.assertEqual(digest_of(findings), expected)
+        self.assertEqual(json.dumps(json.loads(text), sort_keys=True, separators=(",", ":"), ensure_ascii=False), text)
+        digests = {json.loads(self.check(variant).stdout)["digest"] for variant in
+                   (FINDINGS, FINDINGS[::-1], FINDINGS[:-1], FINDINGS[:2] + [dict(FINDINGS[2], line=2)] + FINDINGS[3:],
+                    FINDINGS[:1] + [dict(FINDINGS[1], problem=CLEAN + " ")] + FINDINGS[2:], FINDINGS + [{}])}
+        self.assertEqual(len(digests), 6)
+        spaced = self.check_text(json.dumps(FINDINGS, indent=2))
+        self.assertEqual(spaced.returncode, 0, spaced.stderr)
+        self.assertEqual(json.loads(spaced.stdout)["digest"], digest_of(FINDINGS))
 
-    def test_bad_command_lines_are_refused(self):
-        for argv in ([], ["00000000"], ["0000000", "%5B%5D"], ["0000000G", "%5B%5D"], ["00000000", "[]"],
-                     ["00000000", ""], ["00000000", "%5B%5D", "more"], ["ABCDEF01", "%5B%5D"]):
+    def test_every_argument_is_refused(self):
+        for argv in (["00000000"], ["0000000", "%5B%5D"], ["00000000", "%5B%5D"], [""], [FINDINGS_FILE], ["--", "x"]):
             with self.subTest(argv=argv):
-                ran = subprocess.run([SCRIPT, *argv], cwd=self.wt, capture_output=True, text=True, timeout=60)
-                self.refused(ran, "usage")
+                self.refused(self.check_text(json.dumps(FINDINGS), argv=argv), "usage")
 
     def test_malformed_findings_are_refused(self):
         for text, words in (("[", "not JSON"), ("{}", "array of objects"), ('["a"]', "array of objects"),
-                            ("[1]", "array of objects"), ("null", "array of objects")):
+                            ("[1]", "array of objects"), ("null", "array of objects"), ("", "not JSON"),
+                            (b"\xff[]", "not JSON"), ('[{"problem": "a", "problem": "b"}]', "not JSON"),
+                            ('[{"a": {"k": 1, "k": 2}}]', "a key appears twice")):
             with self.subTest(text=text):
-                from urllib.parse import quote
-                encoded = quote(text, safe="-_.~")
-                ran = subprocess.run([SCRIPT, fnv1a(encoded.encode()), encoded], cwd=self.wt, capture_output=True, text=True, timeout=60)
-                self.refused(ran, words)
-        encoded = "%FF%5B%5D"
-        ran = subprocess.run([SCRIPT, fnv1a(encoded.encode()), encoded], cwd=self.wt, capture_output=True, text=True, timeout=60)
-        self.refused(ran, "not JSON")
+                self.refused(self.check_text(text), words)
+
+    def test_a_missing_or_odd_findings_file_is_refused(self):
+        target = os.path.join(self.wt, FINDINGS_FILE)
+        self.refused(self.check_text(None), "cannot read %s" % FINDINGS_FILE)
+        elsewhere = os.path.join(self.root, "elsewhere.json")
+        write(elsewhere, json.dumps(FINDINGS))
+        makers = {
+            "symlink": lambda: os.symlink(elsewhere, target),
+            "directory": lambda: os.makedirs(target),
+            "fifo": lambda: os.mkfifo(target),
+        }
+        for kind, make in makers.items():
+            with self.subTest(kind=kind):
+                make()
+                self.refused(self.check_text(None), "%s is not a regular file" % FINDINGS_FILE)
+                (shutil.rmtree if kind == "directory" else os.remove)(target)
 
     def test_a_missing_or_odd_holdout_directory_is_refused(self):
         holdout = os.path.join(self.wt, "conformance", "holdout")

@@ -1,22 +1,24 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""harness/findings-holdout <checksum> <findings>: which review findings name a holdout probe (§7.4).
+"""harness/findings-holdout: which review findings name a holdout probe (§7.4).
 
 The runner step of .claude/workflows/fix.js before it hands review findings to the implementer;
-the runner may read the holdout, the implementer may not. <findings> is a JSON array of finding
-objects, percent-encoded (only letters, digits and "%-._~"); <checksum> is the FNV-1a 32-bit hash
-of the bytes of <findings>, as 8 lowercase hex digits, so that a command copied wrongly is refused.
+the runner may read the holdout, the implementer may not. It takes no argument: the findings are
+those the reviewer wrote to the findings file of the current directory's worktree, in the form
+harness/review-findings.md (version 1) states, the contract this script and fix.js share.
 
 A finding names a holdout probe when one of its strings holds, case ignored and not inside a longer
-identifier, the name of a probe of conformance/holdout/ of the current directory's worktree (the
-<name> of conformance/holdout/<Module>/<Area>/<name>.swift) that no public probe of
-conformance/probes/ also has (case ignored; a public name is no secret), or quotes a path below
-conformance/holdout/ or goldens/_holdout/ down to an entry, <Module>/<Area>/<name> with each part
-starting with a letter, digit or "_". The bare directory names are public and hold nothing back.
-Prints one JSON line, {"count": <findings>, "holdout": [<index of each finding that names one>]},
-which names no probe, and exits 0. Exits 2, printing why to stderr, on a malformed command line,
-a wrong checksum, a missing holdout or public probe directory, or an entry of either with the
-.swift suffix that is not a regular file (a symlink, directory, FIFO) or whose name is hidden.
+identifier, the name of a probe of conformance/holdout/ of the worktree (the <name> of
+conformance/holdout/<Module>/<Area>/<name>.swift) that no public probe of conformance/probes/ also
+has (case ignored; a public name is no secret), or quotes a path below conformance/holdout/ or
+goldens/_holdout/ down to an entry, <Module>/<Area>/<name> with each part starting with a letter,
+digit or "_". The bare directory names are public and hold nothing back.
+Prints one JSON line, {"count": <findings>, "holdout": [<index of each finding that names one>],
+"digest": <digest of the findings read>}, which names no probe, and exits 0. Exits 2, printing why
+to stderr, on an argument, a findings file that is missing, not a regular file, not UTF-8, not JSON,
+with a key twice in one object, or not an array of objects, a missing holdout or public probe
+directory, or an entry of either with the .swift suffix that is not a regular file (a symlink,
+directory, FIFO) or whose name is hidden.
 """
 import json
 import os
@@ -24,13 +26,12 @@ import re
 import stat
 import subprocess
 import sys
-import urllib.parse
 
 HOLDOUT = os.path.join("conformance", "holdout")
 PUBLIC = os.path.join("conformance", "probes")
+FINDINGS = os.path.join(HOLDOUT, ".review-findings.json")
 PART = r"/[A-Za-z0-9_][^/\s]*"
 QUOTED_PATH = re.compile(r"(?:conformance/holdout|goldens/_holdout)" + PART * 3, re.I)
-ENCODED = re.compile(r"[A-Za-z0-9%._~-]+")
 
 
 def fail(message):
@@ -38,12 +39,43 @@ def fail(message):
     sys.exit(2)
 
 
-def fnv1a(data):
-    h = 0x811C9DC5
-    for byte in data:
-        h = ((h ^ byte) * 0x01000193) & 0xFFFFFFFF
-    return "%08x" % h
+def canonical(findings):
+    """The canonical text of harness/review-findings.md: keys sorted, no spaces, no \\u escapes."""
+    return json.dumps(findings, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
 
+
+def digest(text):
+    """FNV-1a 64 over the UTF-16 code units of text, as 16 lowercase hex digits."""
+    data = text.encode("utf-16-le", "surrogatepass")
+    h = 0xCBF29CE484222325
+    for i in range(0, len(data), 2):
+        h = ((h ^ (data[i] | data[i + 1] << 8)) * 0x100000001B3) & 0xFFFFFFFFFFFFFFFF
+    return "%016x" % h
+
+
+def unique_keys(pairs):
+    keys = [key for key, _ in pairs]
+    if len(set(keys)) != len(keys):
+        raise ValueError("a key appears twice in one object")
+    return dict(pairs)
+
+
+def read_findings(top):
+    path = os.path.join(top, FINDINGS)
+    try:
+        if not stat.S_ISREG(os.lstat(path).st_mode):
+            fail("%s is not a regular file" % FINDINGS)
+        with open(path, "rb") as f:
+            raw = f.read()
+    except OSError as error:
+        fail("cannot read %s: %s" % (FINDINGS, error.strerror))
+    try:
+        findings = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_keys)
+    except (ValueError, UnicodeDecodeError) as error:
+        fail("the findings are not JSON: %s" % error)
+    if not isinstance(findings, list) or not all(isinstance(f, dict) for f in findings):
+        fail("the findings are not a JSON array of objects")
+    return findings
 
 def probe_names(top, below):
     """The lowercased <name> of every <name>.swift below <top>/<below>, which must be a directory."""
@@ -101,23 +133,16 @@ def names_one(finding, pattern):
 
 
 def main(argv):
-    if len(argv) != 2 or not re.fullmatch(r"[0-9a-f]{8}", argv[0]) or not ENCODED.fullmatch(argv[1]):
-        fail("usage: harness/findings-holdout <8 hex digits> <percent-encoded JSON array>")
-    checksum, encoded = argv
-    if fnv1a(encoded.encode("ascii")) != checksum:
-        fail("the checksum does not match the findings: the command was not copied as given")
-    try:
-        findings = json.loads(urllib.parse.unquote(encoded, errors="strict"))
-    except (ValueError, UnicodeDecodeError) as error:
-        fail("the findings are not JSON: %s" % error)
-    if not isinstance(findings, list) or not all(isinstance(f, dict) for f in findings):
-        fail("the findings are not a JSON array of objects")
+    if argv:
+        fail("usage: harness/findings-holdout (no argument; the findings are read from %s)" % FINDINGS)
     top = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
     if top.returncode != 0:
         fail("not in a worktree: %s" % top.stderr.strip())
-    pattern = holdout_pattern(top.stdout.strip())
+    top = top.stdout.strip()
+    pattern = holdout_pattern(top)
+    findings = read_findings(top)
     holdout = [i for i, finding in enumerate(findings) if names_one(finding, pattern)]
-    print(json.dumps({"count": len(findings), "holdout": holdout}))
+    print(json.dumps({"count": len(findings), "holdout": holdout, "digest": digest(canonical(findings))}))
 
 
 if __name__ == "__main__":

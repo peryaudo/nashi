@@ -57,13 +57,21 @@ async function probes(findings, phase) {
 
 // The indexes of the findings that name a holdout probe, or null when the check gave no answer. The
 // runner checks, since it may read the holdout; the root checkout's script runs in the worktree, as
-// commit-goldens does. The findings travel percent-encoded, with a checksum the script verifies.
-const fnv1a = text => [...text].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 0x01000193) >>> 0, 0x811c9dc5).toString(16).padStart(8, '0')
+// commit-goldens does. The findings reach it in the file the reviewer wrote, and the answer counts
+// only with the digest of exactly these findings (harness/review-findings.md, version 1).
+const FINDINGS_FILE = `${wt}/conformance/holdout/.review-findings.json`
+const canonical = v => Array.isArray(v) ? '[' + v.map(canonical).join(',') + ']'
+  : v !== null && typeof v === 'object' ? '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canonical(v[k])).join(',') + '}'
+  : String(JSON.stringify(v))
+const digest = text => {
+  let h = 0xcbf29ce484222325n
+  for (let i = 0; i < text.length; i++) h = ((h ^ BigInt(text.charCodeAt(i))) * 0x100000001b3n) & 0xffffffffffffffffn
+  return h.toString(16).padStart(16, '0')
+}
 async function namingHoldout(findings, phase) {
-  const encoded = encodeURIComponent(JSON.stringify(findings)).replace(/[!'()*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase())
-  const ran = await run(wt, `../../harness/findings-holdout ${fnv1a(encoded)} ${encoded}`, phase)
+  const ran = await run(wt, '../../harness/findings-holdout', phase)
   const answer = ran && ran.exit === 0 ? parsed(ran) : null
-  const valid = answer && answer.count === findings.length && Array.isArray(answer.holdout)
+  const valid = answer && answer.count === findings.length && answer.digest === digest(canonical(findings)) && Array.isArray(answer.holdout)
     && answer.holdout.every(i => Number.isInteger(i) && i >= 0 && i < findings.length)
   return valid ? answer.holdout : null
 }
@@ -97,11 +105,15 @@ if (kind === 'fuzz' || kind === 'app') {
 
 for (let attempt = 1; attempt <= 2; attempt++) {
   phase('Review')
-  const review = await agent(`Review the item's diff.\nITEM: ${id}`, { agentType: 'nashi-reviewer', schema: REVIEW, phase: 'Review', label: `review ${attempt}: ${id}` })
-  const must = ((review && review.findings) || []).filter(f => f.mustFix)
-  // A finding that names a holdout probe goes to the probe author alone (§7.4).
-  const named = must.length ? await namingHoldout(must, 'Review') : []
-  if (!named) return result('stuck', 'the check of the review findings for holdout probe names gave no valid answer', { forPlanner })
+  const review = await agent(`Review the item's diff. Before you answer, write the findings of your answer to ${FINDINGS_FILE}, replacing what is there, as harness/review-findings.md states.\nITEM: ${id}`,
+    { agentType: 'nashi-reviewer', schema: REVIEW, phase: 'Review', label: `review ${attempt}: ${id}` })
+  const findings = (review && review.findings) || []
+  const must = findings.filter(f => f.mustFix)
+  // A finding that names a holdout probe goes to the probe author alone (§7.4); the script checks
+  // every finding of the review, so each must-fix one keeps its index there.
+  const held = must.length ? await namingHoldout(findings, 'Review') : []
+  if (!held) return result('stuck', 'the check of the review findings for holdout probe names gave no valid answer', { forPlanner })
+  const named = must.flatMap((f, i) => held.includes(findings.indexOf(f)) ? [i] : [])
   const inProbes = must.filter((f, i) => f.where === 'probe' || named.includes(i))
   const inCode = must.filter((f, i) => f.where !== 'probe' && !named.includes(i))
   if (inProbes.length) {
