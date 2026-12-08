@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // The program URLs: the rules by which URL on the target differs from upstream swift-foundation
 // outside Apple's framework build (ThirdParty/swift-foundation/README.md, `url-oracle-behavior`;
-// ADR-0087),
+// ADR-0090),
 // one or more checks for each, on input text of its own. Every expected value follows from the
 // rule the memo docs/spec/Foundation/URL.md states in the group named beside it (O-A to O-I,
 // N-A to N-I), or from the Unicode data of the standard library in the same process. It prints

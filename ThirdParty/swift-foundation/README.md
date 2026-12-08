@@ -171,7 +171,7 @@ build defines `NASHI_DATE_FORMATTER` for FoundationEssentials, which also compil
 
 ### `url-oracle-behavior`
 
-Behavior of `URL` that the oracle's goldens of `Foundation/URL` contradict (ADR-0087,
+Behavior of `URL` that the oracle's goldens of `Foundation/URL` contradict (ADR-0090,
 `docs/spec/Foundation/URL.md`), each place marked `Nashi:`: the parser ends the user at the
 first colon, refuses a relative reference with a colon before its first slash whether or not
 it needs encoding, and escapes the `%` of an escape in a component it encodes

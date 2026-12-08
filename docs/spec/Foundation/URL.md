@@ -108,7 +108,7 @@ Nothing else is declared: the other 81 entries are members the exported structur
 second declaration of a member of a structure of another module would not replace it for a
 client of `import Foundation`.
 
-Where the behavior is changed (ADR-0087). The groups O-A to O-I and N-A to N-I are changed in
+Where the behavior is changed (ADR-0090). The groups O-A to O-I and N-A to N-I are changed in
 the copy itself, `ThirdParty/swift-foundation` (its README, `url-oracle-behavior`): O-A and O-C take the rules
 of [SF-S]; O-B keeps the appended text's slashes under a not-directory hint; O-D hashes the
 relative string alone; O-E and N-E decompose file system text with the HFS Plus set of the copy's
@@ -153,7 +153,7 @@ relative string and the base (O-D); its parser in [SF-P] splits at the first col
 standardizing uses the same RFC 1808 option as [SF-I], so O-I is not explained by it.
 
 How the goal's `Sources/Foundation/` and these bodies in `ThirdParty/swift-foundation` were
-reconciled is decided by ADR-0087: the 39 behavior probes of "Observed" call members whose bodies
+reconciled is decided by ADR-0090: the 39 behavior probes of "Observed" call members whose bodies
 are in that copy, so the changes of behavior are made there as its README's change `url-oracle-behavior`, and only
 the members the exported structure lacks are declared under `Sources/Foundation/` (points 1 and
 the `decomposedStringWithCanonicalMapping` declaration above). Each change rests on [SF] (official
@@ -791,7 +791,7 @@ probes below on other input text.
 
 The area is not yet listed in `conformance/TARGET_AREAS.txt`; the unit that makes its probes
 pass on the target adds the line. With the line added for one run (`make conform
-FILTER=Foundation/URL`, 2026-12-08, after the changes of ADR-0087 and the bitmap-based
+FILTER=Foundation/URL`, 2026-12-08, after the changes of ADR-0090 and the bitmap-based
 decomposition above), 1432 of the 1438 public probes pass on the target, the 41 of "Observed" and
 the 72 of "Settled by the second run" among them; the six that fail are the six below. Listing it now makes six probes of `PASSING.txt` fail on the
 target (`make conform FILTER=Foundation/URL` with the line, 2026-12-08): the five
