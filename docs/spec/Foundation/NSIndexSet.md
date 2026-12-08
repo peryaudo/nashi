@@ -620,15 +620,56 @@ statement about Apple's behavior.
 - No member of this area answers one datum per point of a domain that no rule generates; nothing
   here has to be recorded whole.
 
+## What the oracle's build refused
+
+The oracle's first run left no golden for these probes, which the build did not accept (RULEBOOK
+R28); no diagnostic text is kept in the repository, so the memo states only that they were
+removed. K3: `NSIndexSet(indexesInRange:)` and `NSMutableIndexSet(indexesInRange:)` (probes
+`k3_indexesInRange_immutable`, `k3_indexesInRange_mutable`, `compile_NSIndexSet_init_indexesInRange`,
+`compile_NSIndexSet_init_indexesInRange_2`, removed): the Swift spelling is `init(indexesIn:)`,
+which has goldens (`c3_`, `compile_NSIndexSet_init_indexesIn`); the two entries
+`NSIndexSet.init(indexesInRange:)` are removed from `api-docs`. K5: `NSIndexSet` and
+`NSMutableIndexSet` where `Sendable` is required (`k5_nsindexset_sendable`,
+`compile_NSMutableIndexSet_conforms_sendable`, removed), as for the mutable collections of the
+earlier areas; the entry `NSMutableIndexSet:Sendable` is removed. `SendableMetatype` has goldens
+(`k5_nsindexset_sendablemetatype`, `compile_NSMutableIndexSet_conforms_sendablemetatype`).
+
+## Ended the process
+
+Each case below produced no golden on the area's first run, which is how the run showed that the
+oracle host's process ended (RULEBOOK R64). The probe was removed; the nearest other inputs and
+the call one step short are public probes with goldens.
+
+- C2. `NSIndexSet(index: NSNotFound)` (probe `c2_index_notfound`, removed). Precondition: the
+  index is less than `NSNotFound`. Bounded by `c2_index_values` (0, 5, `NSNotFound - 1`).
+- C3. `NSIndexSet(indexesIn: NSRange(location: NSNotFound - 1, length: 2))` (probe
+  `c3_range_end_at_notfound`, removed). Precondition: the range ends at or below `NSNotFound`
+  (location + length <= `NSNotFound`). Bounded by `c3_range_values` (`(NSNotFound - 1, 1)`,
+  `(NSNotFound - 3, 3)`).
+- M1. `add(NSNotFound)` on an empty `NSMutableIndexSet` (probe `m1_add_notfound`, removed).
+  Precondition: the index is less than `NSNotFound`. Bounded by `m1_add_top`
+  (`NSNotFound - 1`) and `m1_add_negative`.
+- H4. `shiftIndexesStarting(at: 0, by: 2)` on `{NSNotFound - 2}` (probe
+  `h4_right_to_notfound_by2`, removed). Precondition: no shifted index reaches `NSNotFound`.
+  Bounded by `h4_right_to_notfound_by1` (same set, by 1: last is `NSNotFound - 1`).
+
+## Not stable
+
+S6. The result of `indexes(options: .concurrent, passingTest:)` on 0..<100 with `$0 % 3 == 0`
+(probe `s6_concurrent_indexes`, quarantined: three oracle runs did not agree) is itself an
+oracle observation: the result of a concurrent search is not a stable value. The public probe
+`s6_concurrent_indexes_subset` records only properties (every member passes; at most 34
+members). `s6_concurrent_calls` and `s6_concurrent_index_is_50` have goldens.
+
 ## Probes
 
-Public probes are in `conformance/probes/Foundation/NSIndexSet/`: 74 compile probes (one per
+Public probes are in `conformance/probes/Foundation/NSIndexSet/`: 71 compile probes (one per
 entry that names a `compileProbe`: `compile_<Type>_<member>`, conformances as
-`compile_<Type>_conforms_<protocol>`) and 213 probes of behavior. A behavior probe is named by the
+`compile_<Type>_conforms_<protocol>`) and 211 probes of behavior. A behavior probe is named by the
 item it answers: the letter and number of the item (`c2_`, `q3_`, `s5_`, `g4_`, `m2_`, `h1_`,
 `b7_` and so on, with K for what the compiler decides) and the case. Every case an item lists has
 a probe of its own. The calls the items mark "may end the process" are each alone in their probe
-(`c2_index_notfound`, `c2_index_negative`, `c3_range_end_at_notfound`,
+(`c2_index_negative`,
 `c3_range_negative_location`, the eight `n2_` probes, `m1_add_negative`, `m1_add_notfound`,
 `m4_remove_negative`, `m4_remove_notfound`, `h3_left_past_zero`, `h4_right_to_notfound_by1`,
 `h4_right_to_notfound_by2`, `h6_negative_argument`, `x3_mutate_during_enumerate`), made after the

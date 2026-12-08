@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// K3: whether NSMutableIndexSet(indexesInRange:) builds and what it holds.
+// S6: members of the result of indexes(options: .concurrent), checked as a property.
 import Foundation
 import ProbeKit
 
@@ -34,7 +34,9 @@ private func gi(_ s: NSIndexSet, _ maxc: Int, _ range: NSRange?) -> (n: Int, buf
     return (n, buf, [rg.location, rg.length])
 }
 
-func probe_Foundation_NSIndexSet_k3_indexesInRange_mutable(_ r: Recorder) {
-    let s = NSMutableIndexSet(indexesInRange: R(3, 2))
-    r.record("indexes", ix(s))
+func probe_Foundation_NSIndexSet_s6_concurrent_indexes_subset(_ r: Recorder) {
+    let s = NSIndexSet(indexesIn: R(0, 100))
+    let v = s.indexes(options: .concurrent, passingTest: { i, _ in i % 3 == 0 })
+    r.record("allPassing", v.allSatisfy { $0 % 3 == 0 })
+    r.record("atMostAll", v.count <= 34)
 }

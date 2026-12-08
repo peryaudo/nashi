@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// C3: init(indexesIn:) whose last index would be NSNotFound; may end the process.
+// S5: index(in:options:) and indexes(in:options:) over (3, 4) with .reverse.
 import Foundation
 import ProbeKit
 
@@ -34,9 +34,12 @@ private func gi(_ s: NSIndexSet, _ maxc: Int, _ range: NSRange?) -> (n: Int, buf
     return (n, buf, [rg.location, rg.length])
 }
 
-func probe_Foundation_NSIndexSet_c3_range_end_at_notfound(_ r: Recorder) {
-    let s = NSIndexSet(indexesIn: R(NSNotFound - 1, 2))
-    r.record("count", s.count)
-    r.record("first", nb(s.firstIndex))
-    r.record("last", nb(s.lastIndex))
+func probe_Foundation_NSIndexSet_s5_in_reverse_3_4(_ r: Recorder) {
+    let s = mk([1, 4, 6, 9])
+    var o: [Int] = []
+    let v = s.index(in: R(3, 4), options: .reverse, passingTest: { i, _ in o.append(i); return true })
+    let w = s.indexes(in: R(3, 4), options: .reverse, passingTest: { _, _ in true })
+    r.record("seen", o)
+    r.record("answer", nb(v))
+    r.record("indexes", Array(w))
 }

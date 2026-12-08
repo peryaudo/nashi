@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// H4: {NSNotFound-2} shifted by 2; may end the process.
+// E3: enumerate(options: .reverse) stopped at the second index.
 import Foundation
 import ProbeKit
 
@@ -34,9 +34,9 @@ private func gi(_ s: NSIndexSet, _ maxc: Int, _ range: NSRange?) -> (n: Int, buf
     return (n, buf, [rg.location, rg.length])
 }
 
-func probe_Foundation_NSIndexSet_h4_right_to_notfound_by2(_ r: Recorder) {
-    let m = mk([NSNotFound - 2])
-    m.shiftIndexesStarting(at: 0, by: 2)
-    r.record("count", m.count)
-    r.record("last", nb(m.lastIndex))
+func probe_Foundation_NSIndexSet_e3_enumerate_stop_reverse(_ r: Recorder) {
+    let s = mk([1, 4, 6, 9])
+    var o: [Int] = []
+    s.enumerate(options: .reverse) { i, stop in o.append(i); if o.count == 2 { stop.pointee = true } }
+    r.record("seen", o)
 }

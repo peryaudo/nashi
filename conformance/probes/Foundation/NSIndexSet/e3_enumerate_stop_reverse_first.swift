@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// K3: whether NSIndexSet(indexesInRange:) builds and what it holds.
+// E3: enumerate(options: .reverse) stopped at the first index.
 import Foundation
 import ProbeKit
 
@@ -34,7 +34,9 @@ private func gi(_ s: NSIndexSet, _ maxc: Int, _ range: NSRange?) -> (n: Int, buf
     return (n, buf, [rg.location, rg.length])
 }
 
-func probe_Foundation_NSIndexSet_k3_indexesInRange_immutable(_ r: Recorder) {
-    let s = NSIndexSet(indexesInRange: R(0, 2))
-    r.record("indexes", ix(s))
+func probe_Foundation_NSIndexSet_e3_enumerate_stop_reverse_first(_ r: Recorder) {
+    let s = mk([2, 3, 8])
+    var o: [Int] = []
+    s.enumerate(options: .reverse) { i, stop in o.append(i); stop.pointee = true }
+    r.record("seen", o)
 }

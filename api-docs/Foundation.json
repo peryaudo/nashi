@@ -41927,42 +41927,6 @@
       "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_init_coder"
     },
     {
-      "name": "NSIndexSet.init(indexesInRange:)",
-      "kind": "init",
-      "declaration": "init(indexesInRange range: NSRange)",
-      "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/nsindexset/init(indexesinrange:)-67dvw",
-      "area": "Foundation/NSIndexSet",
-      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_init_indexesInRange"
-    },
-    {
-      "name": "NSIndexSet.init(indexesInRange:)",
-      "kind": "init",
-      "declaration": "convenience init(indexesInRange range: NSRange)",
-      "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/nsindexset/init(indexesinrange:)-n2eh",
-      "area": "Foundation/NSIndexSet",
-      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_init_indexesInRange_2"
-    },
-    {
       "name": "NSIndexSet.underestimatedCount",
       "kind": "property",
       "declaration": "@nonobjc var underestimatedCount: Int { get }",
@@ -42537,24 +42501,6 @@
       "url": "https://developer.apple.com/documentation/foundation/nsmutableindexset",
       "area": "Foundation/NSIndexSet",
       "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_conforms_nssecurecoding"
-    },
-    {
-      "name": "NSMutableIndexSet:Sendable",
-      "kind": "conformance",
-      "declaration": "extension NSMutableIndexSet : Sendable",
-      "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/nsmutableindexset",
-      "area": "Foundation/NSIndexSet",
-      "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_conforms_sendable"
     },
     {
       "name": "NSMutableIndexSet:SendableMetatype",

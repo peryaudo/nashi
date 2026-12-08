@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// C2: init(index:) with NSNotFound; may end the process.
+// S5: the same pair over (0, 10) with .reverse and a block that passes only index 4 or more.
 import Foundation
 import ProbeKit
 
@@ -34,8 +34,12 @@ private func gi(_ s: NSIndexSet, _ maxc: Int, _ range: NSRange?) -> (n: Int, buf
     return (n, buf, [rg.location, rg.length])
 }
 
-func probe_Foundation_NSIndexSet_c2_index_notfound(_ r: Recorder) {
-    let s = NSIndexSet(index: NSNotFound)
-    r.record("count", s.count)
-    r.record("first", nb(s.firstIndex))
+func probe_Foundation_NSIndexSet_s5_in_reverse_0_10(_ r: Recorder) {
+    let s = mk([1, 4, 6, 9])
+    var o: [Int] = []
+    let v = s.index(in: R(0, 10), options: .reverse, passingTest: { i, _ in o.append(i); return i >= 4 })
+    let w = s.indexes(in: R(0, 10), options: .reverse, passingTest: { i, _ in i >= 6 })
+    r.record("seen", o)
+    r.record("answer", nb(v))
+    r.record("indexes", Array(w))
 }
