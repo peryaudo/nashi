@@ -39,21 +39,8 @@ def limited_module():
 limited = limited_module()
 
 
-def daemon_module():
-    """tools/build, for the line it writes of a build whose second step failed."""
-    path = os.path.join(REPO, "harness", "build-daemon")
-    loader = importlib.machinery.SourceFileLoader("build_daemon_for_runner", path)
-    module = importlib.util.module_from_spec(importlib.util.spec_from_loader("build_daemon_for_runner", loader))
-    here = os.getcwd()
-    os.chdir(REPO)  # the daemon asks git for the worktree it is started in
-    try:
-        loader.exec_module(module)
-    finally:
-        os.chdir(here)
-    return module
-
-
-TARGET_LINE = daemon_module().TARGET_LINE % "Sources/ObjCRuntime/build-frameworks ended with status 3"
+# The line tools/build writes of a build whose step for the Nashi target failed.
+TARGET_LINE = "tools/build: error: Sources/ObjCRuntime/build-frameworks ended with status 3"
 MEMORY_LINE = limited.MEMORY_LINE % (8366456832, 1, "8366456832 bytes")
 REACHED = ("the kernel killed 1 of its processes at the memory limit of its scope, 8366456832 bytes "
            "(harness/limited; the scope's memory.peak was 8366456832 bytes)")
@@ -64,7 +51,7 @@ ENDED = "the build was ended, not failed by the compiler: %s. It was asked for %
 PROGRESS = "$ swift build\nBuilding for debugging...\n[109 / 495] ProbeStage\n[110 / 495] ProbeStage\n"
 
 # Stands before the stand-in for tools/build. It notes the CPUs the runner has asked
-# of harness/limited for this build, and, as `ended.mode` says, answers as tools/build does
+# for this build with (--cpus), and, as `ended.mode` says, answers as tools/build does
 # for a build that was ended: `kind` is what the log shows of it, `above` the CPUs asked for with
 # which the build is no longer ended (a build with every CPU always is), `when` a word in the name
 # of a staged file without which the build is not ended. With `quote` it leaves the build to the
@@ -80,15 +67,15 @@ BEFORE = r'''#!/usr/bin/env python3
 import json, os, subprocess, sys
 root = os.getcwd()
 stage = os.path.join(root, "conformance", "ProbeKit", "Linux", "Stage")
-request = os.path.join(root, ".harness", "limited", "cpus")
-cpus = open(request).read() if os.path.exists(request) else None
+cpus = sys.argv[sys.argv.index("--cpus") + 1] + "\n" if "--cpus" in sys.argv else None
+passed = [word for index, word in enumerate(sys.argv[1:], 1) if word != "--cpus" and sys.argv[index - 1] != "--cpus"]
 with open(os.path.join(root, "ended.calls"), "a") as f:
     f.write(json.dumps(cpus) + "\n")
 mode = json.load(open(os.path.join(root, "ended.mode"))) if os.path.exists(os.path.join(root, "ended.mode")) else {}
 files = sorted(os.path.relpath(os.path.join(base, name), stage) for base, _, names in os.walk(stage) for name in names)
 log = os.path.join(root, "ended.log")
 if mode.get("quote"):
-    done = subprocess.run([os.path.join(root, "gateway")] + sys.argv[1:], stdout=subprocess.PIPE)
+    done = subprocess.run([os.path.join(root, "gateway")] + passed, stdout=subprocess.PIPE)
     answer = json.loads(done.stdout)
     if not answer["build_ok"]:
         with open(log, "w") as f:
@@ -105,7 +92,7 @@ if mode.get("kind") == "target":
     sys.exit(3)
 ended = "kind" in mode and (cpus is None or int(cpus) > mode.get("above", 0)) and any(mode.get("when", "") in name for name in files)
 if not ended:
-    os.execv(os.path.join(root, "gateway"), [os.path.join(root, "gateway")] + sys.argv[1:])
+    os.execv(os.path.join(root, "gateway"), [os.path.join(root, "gateway")] + passed)
 with open(os.path.join(root, "gateway.calls"), "a") as f:
     f.write(json.dumps(files) + "\n")
 diagnostics = []
@@ -141,9 +128,6 @@ if sys.argv[1:] == ["--limits"]:
     path = os.path.join(os.getcwd(), "limits.json")
     sys.stdout.write(open(path).read() if os.path.exists(path) else "")
     sys.exit(0 if os.path.exists(path) else 2)
-root = os.path.dirname(os.path.abspath(sys.argv[0]))
-with open(os.path.join(root, "limiter.ran"), "a") as f:
-    f.write(json.dumps(os.path.lexists(os.path.join(root, ".harness", "limited", "cpus"))) + "\n")
 os.execvp(sys.argv[1], sys.argv[1:])
 '''
 
@@ -196,13 +180,12 @@ class LimitsCase(unittest.TestCase):
         return {identifier: self.tree.document(identifier, held).get("status", "ok") for identifier in identifiers}
 
     def assertNothingLeft(self, identifiers):
-        """A run that stopped left no result, no stage, and no request to harness/limited."""
+        """A run that stopped left no result and no stage."""
         for identifier in identifiers:
             for public in (False, True):
                 with self.assertRaises(FileNotFoundError):
                     self.tree.result(identifier, public=public)
         self.assertEqual(os.listdir(self.tree.runner.stage), [])
-        self.assertFalse(os.path.lexists(self.tree.path(*runner.CPUS_REQUEST)))
 
 
 def staged(*names):
@@ -233,17 +216,6 @@ class Ended(LimitsCase):
             self.assertEqual(printed, "conform: build 1 was ended, not failed by the compiler (%s); it is asked for again with 3 CPUs for its compile jobs\n" % shown, kind)
             self.assertEqual(self.statuses(self.ids), {identifier: "ok" for identifier in self.ids}, kind)
             self.assertEqual(self.excluded()["probes"], {}, kind)
-            self.assertFalse(os.path.lexists(self.tree.path(*runner.CPUS_REQUEST)), kind)
-
-    def test_the_request_for_fewer_cpus_is_there_for_the_builds_and_not_for_the_host(self):
-        self.ended(kind="memory", above=3)
-        stop, _, calls, cpus = self.run_once()
-        self.assertEqual((stop, cpus), (None, [None, "3\n"]))
-        with open(self.tree.path("limiter.ran")) as f:
-            ran = [json.loads(line) for line in f]
-        # Every launch of the host, of the self-check and of the probes, after the build that had the request.
-        self.assertGreater(len(ran), 4)
-        self.assertEqual(set(ran), {False})
 
     def test_a_build_that_is_ended_again_is_asked_for_a_second_time_with_one_cpu(self):
         self.ended(kind="memory", above=1)
@@ -449,35 +421,6 @@ class Ended(LimitsCase):
         self.assertEqual(stop.status, runner.LIMITED)
         self.assertIn("It was asked for once", stop.message)
         self.assertEqual(cpus, [None])
-
-    def test_the_request_an_earlier_run_left_is_taken_away_before_the_first_build(self):
-        os.makedirs(self.tree.path(*runner.CPUS_REQUEST[:-1]))
-        with open(self.tree.path(*runner.CPUS_REQUEST), "w") as f:
-            f.write("1\n")
-        stop, _, calls, cpus = self.run_once()
-        self.assertEqual((stop, cpus), (None, [None]))
-        self.assertFalse(os.path.lexists(self.tree.path(*runner.CPUS_REQUEST)))
-        # A link there is removed and not written through.
-        target = self.tree.write("elsewhere", "kept\n")
-        os.symlink(target, self.tree.path(*runner.CPUS_REQUEST))
-        self.ended(kind="memory", above=3)
-        stop, _, calls, cpus = self.run_once()
-        self.assertEqual((stop, cpus), (None, [None, "3\n"]))
-        with open(target) as f:
-            self.assertEqual(f.read(), "kept\n")
-
-    def test_something_in_the_way_of_the_request_stops_the_run_and_names_it(self):
-        os.makedirs(self.tree.path(*runner.CPUS_REQUEST))
-        self.ended(kind="memory", above=3)
-        stop, _, calls, cpus = self.run_once()
-        # Before any build: harness/limited starts none beside it.
-        self.assertEqual((stop.status, stop.message), (runner.FAILED, ".harness/limited/cpus is a directory, where the runner keeps a file; remove it"))
-        self.assertEqual(cpus, [])
-        os.rmdir(self.tree.path(*runner.CPUS_REQUEST))
-        os.rmdir(self.tree.path(*runner.CPUS_REQUEST[:-1]))
-        self.tree.write("/".join(runner.CPUS_REQUEST[:-1]), "a file\n")
-        stop, _, calls, cpus = self.run_once()
-        self.assertEqual((stop.status, stop.message), (runner.FAILED, ".harness/limited is a regular file, where the runner keeps a directory"))
 
     def test_a_limiter_that_does_not_say_what_it_gives_stops_the_run(self):
         self.ended(kind="memory", above=3)
@@ -818,7 +761,7 @@ class Text(unittest.TestCase):
         self.assertIn("Every line `harness/limited` writes of its own starts with `harness/limited: `.", self.readme)
         self.assertIn("`%s`; every other says why the\ncommand was not run" % limited.FALLBACK_LINE, self.readme)
 
-    def test_the_line_of_the_build_daemon_for_the_target_is_that_of_the_readme_and_says_error(self):
+    def test_the_line_of_a_build_that_failed_for_the_target_is_that_of_the_readme_and_says_error(self):
         self.assertIn("`%s`" % TARGET_LINE.replace("Sources/ObjCRuntime/build-frameworks ended with status 3", "<what failed>"), self.readme)
         self.assertIsNotNone(runner.SAYS_ERROR.search(TARGET_LINE))
         self.assertFalse(TARGET_LINE.startswith(runner.LIMITER_SAYS))
@@ -826,8 +769,7 @@ class Text(unittest.TestCase):
         self.assertIsNone(runner.DIAGNOSTIC.match(TARGET_LINE))
 
     def test_the_request_and_the_status_are_those_of_the_readme(self):
-        self.assertEqual("/".join(runner.CPUS_REQUEST), "/".join(limited.REQUEST))
-        self.assertIn("into `%s` of the worktree,\none positive integer and a newline" % "/".join(runner.CPUS_REQUEST), self.readme)
+        self.assertIn("gives the number for the next build to tools/build as `--cpus <n>`", self.readme)
         self.assertEqual((runner.LIMITED, runner.ENDED_RETRIES), (6, 2))
         self.assertIn("\n| 6 | a build was ended by a signal or by the memory limit of its scope", self.readme)
         self.assertIn("A build that was ended is asked for again, at most twice, each time with half the CPUs of the build before", self.readme)
@@ -836,7 +778,7 @@ class Text(unittest.TestCase):
 
 
 def scope_available():
-    return limited.scope_available()
+    return limited.scope_available(int(limited.machine_memory() * limited.CEILING))
 
 
 class Limited(unittest.TestCase):
@@ -854,20 +796,13 @@ class Limited(unittest.TestCase):
         done = subprocess.run([LIMITED] + arguments, cwd=self.directory, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=120)
         return done.returncode, done.stdout, done.stderr
 
-    def ask(self, text):
-        os.makedirs(os.path.join(self.directory, *limited.REQUEST[:-1]), exist_ok=True)
-        with open(os.path.join(self.directory, *limited.REQUEST), "w") as f:
-            f.write(text)
-
     def test_it_says_what_it_gives(self):
         with open("/proc/meminfo") as f:
             total = [int(line.split()[1]) for line in f if line.startswith("MemTotal:")][0]
-        self.assertEqual(self.call(["--limits"]), (0, json.dumps({"cpus": self.cores, "memory_max": total * 1024 // 2}, sort_keys=True) + "\n", ""))
+        ceiling = int(total * 1024 * limited.CEILING)
+        self.assertEqual(self.call(["--limits"]), (0, json.dumps({"cpus": self.cores, "memory_max": min(limited.RUN_MEMORY, ceiling)}, sort_keys=True) + "\n", ""))
         for given, memory in (("3G", 3 * 1024 ** 3), ("7K", 7168), ("5M", 5 * MIB), ("1T", 1024 ** 4), ("123456", 123456)):
             self.assertEqual(json.loads(self.call(["--limits"], NASHI_MEM_MAX=given)[1])["memory_max"], memory, given)
-        self.assertEqual(json.loads(self.call(["--limits"], NASHI_CPUS="1")[1])["cpus"], 1)
-        # More than there are is all there are.
-        self.assertEqual(json.loads(self.call(["--limits"], NASHI_CPUS="4096")[1])["cpus"], self.cores)
 
     def test_a_limit_that_cannot_be_used_is_refused_and_nothing_runs(self):
         ran = os.path.join(self.directory, "ran")
@@ -875,9 +810,6 @@ class Limited(unittest.TestCase):
                                   ({"NASHI_MEM_MAX": "0"}, "NASHI_MEM_MAX is '0', not a number of bytes"),
                                   ({"NASHI_MEM_MAX": "nan"}, "NASHI_MEM_MAX is 'nan', not a number of bytes"),
                                   ({"NASHI_MEM_MAX": "1e9"}, "NASHI_MEM_MAX is '1e9', not a number of bytes"),
-                                  ({"NASHI_CPUS": "0"}, "NASHI_CPUS is '0', not a positive integer"),
-                                  ({"NASHI_CPUS": "-2"}, "NASHI_CPUS is '-2', not a positive integer"),
-                                  ({"NASHI_CPUS": "2.5"}, "NASHI_CPUS is '2.5', not a positive integer"),
                                   ({"NASHI_TASKS_MAX": "many"}, "NASHI_TASKS_MAX is 'many', not a positive integer")):
             for arguments in (["touch", ran], ["--limits"]):
                 status, out, err = self.call(arguments, **environment)
@@ -885,60 +817,6 @@ class Limited(unittest.TestCase):
                 self.assertIn("harness/limited: " + text, err)
         self.assertEqual(self.call([]), (2, "", "harness/limited: usage: harness/limited <command> [args...]\n"))
         self.assertFalse(os.path.exists(ran))
-
-    def test_the_request_of_the_working_directory_holds_and_one_that_is_none_is_refused(self):
-        self.ask("1\n")
-        self.assertEqual(json.loads(self.call(["--limits"])[1])["cpus"], 1)
-        status, out, err = self.call([sys.executable, "-c", "import os; print(len(os.sched_getaffinity(0)))"])
-        self.assertEqual((status, out), (0, "1\n"), err)
-        # The smaller of the request and the variable holds, and never more than there are.
-        self.ask("3\n")
-        self.assertEqual(json.loads(self.call(["--limits"], NASHI_CPUS="2")[1])["cpus"], min(2, self.cores))
-        self.ask("4096\n")
-        self.assertEqual(json.loads(self.call(["--limits"])[1])["cpus"], self.cores)
-        ran = os.path.join(self.directory, "ran")
-        for text in ("", "1", "0\n", "-1\n", "two\n", "1.5\n", "1\n\n", " 1\n", "1" * 40 + "\n", "nan\n"):
-            self.ask(text)
-            for arguments in (["touch", ran], ["--limits"]):
-                status, out, err = self.call(arguments)
-                self.assertEqual((status, out), (2, ""), repr(text))
-                self.assertRegex(err, r"\Aharness/limited: \.harness/limited/cpus is .*; remove it\n\Z|\Aharness/limited: \.harness/limited/cpus is .*not a positive integer\n\Z")
-        path = os.path.join(self.directory, *limited.REQUEST)
-        for make in (lambda: os.mkdir(path), lambda: os.symlink(os.path.join(self.directory, "elsewhere"), path), lambda: os.mkfifo(path)):
-            os.unlink(path) if os.path.islink(path) or not os.path.isdir(path) else os.rmdir(path)
-            with open(os.path.join(self.directory, "elsewhere"), "w") as f:
-                f.write("1\n")
-            make()
-            status, out, err = self.call(["touch", ran])
-            self.assertEqual((status, out, err), (2, "", "harness/limited: .harness/limited/cpus is not a regular file; remove it\n"))
-        self.assertFalse(os.path.exists(ran))
-
-    def test_swift_build_is_told_the_jobs_when_fewer_cpus_are_given_than_there_are(self):
-        """SwiftPM's build system does not count the CPUs it may run on, so the bound reaches
-        it as `--jobs`: for `swift build` and `swift test`, and for nothing else."""
-        if self.cores < 2:
-            self.skipTest("with one CPU there is no fewer to give")
-        tools = os.path.join(self.directory, "bin")
-        os.mkdir(tools)
-        for name in ("swift", "other"):
-            with open(os.path.join(tools, name), "w") as f:
-                f.write("#!/bin/sh\necho \"$@\"\n")
-            os.chmod(os.path.join(tools, name), 0o755)
-        path = tools + os.pathsep + os.environ["PATH"]
-        cases = ((["swift", "build"], "build --jobs 1"), (["swift", "test", "--skip-build", "--filter", "x"], "test --jobs 1 --skip-build --filter x"),
-                 ([os.path.join(tools, "swift"), "build", "--build-tests"], "build --jobs 1 --build-tests"),
-                 (["swift", "build", "-j", "3"], "build -j 3"), (["swift", "build", "-j3"], "build -j3"), (["swift", "build", "--jobs", "3"], "build --jobs 3"),
-                 (["swift", "build", "--jobs=3"], "build --jobs=3"), (["swift", "package", "dump-package"], "package dump-package"), (["swift"], ""),
-                 (["other", "build"], "build"))
-        for command, printed in cases:
-            status, out, err = self.call(command, PATH=path, NASHI_CPUS="1")
-            self.assertEqual((status, out), (0, printed + "\n"), command)
-            status, out, err = self.call(command, PATH=path)
-            self.assertEqual((status, out), (0, " ".join(command[1:]) + "\n"), command)
-        self.ask("1\n")
-        self.assertEqual(self.call(["swift", "build"], PATH=path)[:2], (0, "build --jobs 1\n"))
-        self.assertEqual(limited.with_jobs(["swift", "build"], 2, 6), ["swift", "build", "--jobs", "2"])
-        self.assertEqual(limited.with_jobs(["swift", "build"], 6, 6), ["swift", "build"])
 
     def test_the_command_is_run_as_it_is_and_nothing_is_added_to_what_it_prints(self):
         status, out, err = self.call(["sh", "-c", "echo out; echo err >&2; exit 7"])

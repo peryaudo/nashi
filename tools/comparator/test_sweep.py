@@ -407,6 +407,8 @@ class NotAGate(unittest.TestCase):
 
     def gate_files(self):
         yield os.path.join(ROOT, "Makefile")
+        for name in ("check", "nightly", "build"):
+            yield os.path.join(ROOT, "tools", name)
         harness = os.path.join(ROOT, "harness")
         for name in sorted(os.listdir(harness)):
             path = os.path.join(harness, name)
@@ -416,9 +418,10 @@ class NotAGate(unittest.TestCase):
     def reaching(self, text):
         return [line for line in text.splitlines() if self.REACHES.search(line) and not line.lstrip().startswith("#")]
 
-    def test_neither_make_check_nor_the_merge_queue_nor_tools_conform_runs_the_sweep(self):
+    def test_neither_make_check_nor_landing_nor_tools_conform_runs_the_sweep(self):
         files = list(self.gate_files())
-        self.assertIn(os.path.join(ROOT, "harness", "merge-request"), files)
+        self.assertIn(os.path.join(ROOT, "harness", "land"), files)
+        self.assertIn(os.path.join(ROOT, "tools", "check"), files)
         for path in files:
             with self.subTest(path=os.path.relpath(path, ROOT)):
                 with open(path, encoding="utf-8", errors="replace") as f:

@@ -1606,12 +1606,14 @@ class SelfTest(unittest.TestCase):
         self.assertEqual((stopped.exception.code, err.getvalue()), (2, "clone-apps: error: --root is not a directory\n"))
 
     def test_make_check_runs_the_self_test_and_the_check_of_the_real_tree(self):
-        environment = {k: v for k, v in os.environ.items() if k not in ("MAKEFLAGS", "MFLAGS", "MAKELEVEL")}
-        planned = subprocess.run(["make", "--no-print-directory", "-n", "-C", ROOT, "check"], text=True,
-                                 capture_output=True, stdin=subprocess.DEVNULL, timeout=120, env=environment)
-        self.assertEqual((planned.returncode, planned.stderr), (0, ""))
-        commands = [line.split() for line in planned.stdout.splitlines() if "clone-apps" in line]
-        self.assertEqual(commands, [["tools/clone-apps", "--self-test"], ["tools/clone-apps", "--check"]])
+        # tools/check is `make check`: the check of the real tree with every run, the self-test with the tools' tests.
+        with open(os.path.join(ROOT, "tools", "check"), encoding="utf-8") as f:
+            text = f.read()
+        self.assertEqual(text.count('"tools/clone-apps --check"'), 1)
+        self.assertEqual(text.count('"tools/clone-apps --self-test"'), 1)
+        self.assertLess(text.index("LINT = ["), text.index('"tools/clone-apps --check"'))
+        self.assertLess(text.index('"tools/clone-apps --check"'), text.index("TOOL_TESTS = ["))
+        self.assertLess(text.index("TOOL_TESTS = ["), text.index('"tools/clone-apps --self-test"'))
 
 
 if __name__ == "__main__":

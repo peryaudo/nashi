@@ -33,7 +33,7 @@ SECRET = "withheld_name"
 # are where git tracks any one of them.
 RECORD = ("conformance/STATUS.json", "conformance/PASSING.txt", "conformance/goldens/_%s/PASSING.txt" % HELD)
 KEPT = ("conform: STATUS.json and the lists of passing probes are tracked here and were left as they are; "
-        "harness/merge-request records them on main\n")
+        "tools/nightly records them on main\n")
 
 # Stands in for tools/build --json. It "compiles" the stage by reading it: a staged
 # source that holds DOES_NOT_COMPILE gets an error, one that holds ROW_ERROR gets an error in its
@@ -622,7 +622,7 @@ class Launch(RunnerCase):
         with open(self.tree.path("limited.calls")) as f:
             self.assertEqual(set(f.read().split()), {self.tree.path(".build", "debug", "ProbeHost")})
         self.assertEqual(runner.Runner(self.tree.root).limiter, [self.tree.path("harness", "limited")])
-        self.assertEqual(runner.Runner(self.tree.root).gateway, [self.tree.path("harness", "build-request")])
+        self.assertEqual(runner.Runner(self.tree.root).gateway, [self.tree.path("tools", "build")])
 
     def test_a_failed_self_check_stops_the_run_and_writes_nothing(self):
         self.tree.probe("Mod/Area/fine")
@@ -913,22 +913,22 @@ class Build(RunnerCase):
             self.assertIn("One run asks for at most 200 builds, counting those of the search by halving, and for none once\n"
                           "3600 seconds have passed since it asked for the first; a build already asked for is waited for.", f.read())
 
-    def test_the_tests_of_the_judges_cannot_build_through_the_build_daemon(self):
+    def test_the_tests_of_the_judges_cannot_build_through_the_real_gateway(self):
         """Under tools/conform --selftest a runner that was given no stand-in for the gateway
         stops before it touches the tree; the same runner outside the tests goes on to the build."""
         import unittest.mock
         self.tree.probe("Mod/Area/fine")
         self.tree.write("tools/build", "#!/bin/sh\necho asked >> \"$(dirname \"$0\")/asked\"\nexit 4\n")
-        os.chmod(self.tree.path("harness", "build-request"), 0o755)
+        os.chmod(self.tree.path("tools", "build"), 0o755)
         real = runner.Runner(self.tree.root, registry=self.tree.runner.registry, limiter=[])
-        self.assertEqual(real.gateway, [self.tree.path("harness", "build-request")])
+        self.assertEqual(real.gateway, [self.tree.path("tools", "build")])
         with unittest.mock.patch.dict(os.environ, {runner.SELFTEST: "1"}):
             with self.assertRaises(runner.Stop) as caught:
                 real.run()
             self.assertEqual(caught.exception.status, runner.FAILED)
             self.assertIn("a test of the judges asked for a build through tools/build (NASHI_CONFORM_SELFTEST is set)", caught.exception.message)
             self.assertFalse(os.path.exists(self.tree.path(".build")))
-            self.assertFalse(os.path.exists(self.tree.path("harness", "asked")))
+            self.assertFalse(os.path.exists(self.tree.path("tools", "asked")))
             # A stand-in for the gateway is what a test is to use, and it runs.
             self.tree.run()
             self.assertNotIn("status", self.tree.document("Mod/Area/fine"))
@@ -937,7 +937,7 @@ class Build(RunnerCase):
             with self.assertRaises(runner.Stop) as caught:
                 real.run()
         self.assertEqual((caught.exception.status, caught.exception.message), (runner.FAILED, "tools/build did not answer"))
-        self.assertTrue(os.path.exists(self.tree.path("harness", "asked")))
+        self.assertTrue(os.path.exists(self.tree.path("tools", "asked")))
 
     def test_a_list_of_excluded_probes_that_cannot_be_used_is_ignored_and_replaced(self):
         self.tree.probe("Mod/Area/broken", extra="DOES_NOT_COMPILE")

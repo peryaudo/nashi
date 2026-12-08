@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Tests of tools/api-docs-merge, the merge driver of api-docs/<Module>.json, and of the places that
-register it, run by `make check` through test_merge_request.py.
+"""Tests of tools/api-docs-merge, the merge driver of api-docs/<Module>.json, run by `make check`
+(tools/check).
 
 DriverTest hands the real driver three files, as git does, one case of its docstring at a time.
-RegisterTest runs `--register` in throwaway repositories. The other classes build a repository
-with a root worktree on main and a shard worktree on shard-0 whose main holds the driver, the
-repository's own .gitattributes, and an api-docs file, and run the real harness/merge-request,
-harness/item, and harness/shards there: what cycle 13 could not do (replay two units that append to
-the same file, revert one of them, merge main back into the shard) and what must stay refused (the
-same entry changed differently).
+RegisterTest runs `--register` in throwaway repositories, and the two classes after it rebase an
+item's worktree onto main, as harness/land does, in a repository whose path the shell or git would
+take apart.
 """
 import json
 import os
@@ -21,9 +18,6 @@ import unittest
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DRIVER = os.path.join(REPO, "tools", "api-docs-merge")
-MERGE_REQUEST = os.path.join(REPO, "harness", "merge-request")
-ITEM = os.path.join(REPO, "harness", "item")
-SHARDS = os.path.join(REPO, "harness", "shards")
 ATTRIBUTES = os.path.join(REPO, ".gitattributes")
 DOC = "api-docs/Foundation.json"
 KEY = "merge.nashi-api-docs.driver"
@@ -483,7 +477,7 @@ class DriverTest(unittest.TestCase):
 
 class Fixture(unittest.TestCase):
     """A repository whose main holds the driver, the repository's .gitattributes, and an api-docs file,
-    with a shard worktree. Nothing registers the driver: that is left to the script under test."""
+    with an item worktree. Nothing registers the driver: that is left to the test."""
 
     ROOT_NAME = "repo"
     WITH_ATTRIBUTES = True
@@ -493,8 +487,8 @@ class Fixture(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         base = os.path.realpath(self.tmp.name)
         self.root = os.path.join(base, self.ROOT_NAME)
-        self.shard = os.path.join(self.root, ".worktrees", "shard-0")
-        self.mq = os.path.join(self.root, ".worktrees", "merge-queue")
+        self.shard = os.path.join(self.root, ".worktrees", "U_a")
+        self.mq = os.path.join(self.root, ".worktrees", "U_b")
         self.env = {
             "PATH": os.environ["PATH"], "HOME": base, "LC_ALL": "C.UTF-8",
             "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
@@ -506,7 +500,6 @@ class Fixture(unittest.TestCase):
         self.git(self.root, "init", "-q", "-b", "main")
         self.write(self.root, "Makefile", "check:\n\t@true\n")
         self.write(self.root, ".gitignore", ".worktrees/\nharness/state/\n")
-        self.write(self.root, "harness/critical-paths.txt", "# globs\ncrit/**\n")
         self.write(self.root, "harness/push-main", "#!/bin/sh\nexit 0\n")
         os.chmod(os.path.join(self.root, "harness/push-main"), 0o755)
         shutil.copy(DRIVER, os.path.join(self.root, "tools", "api-docs-merge"))
@@ -518,7 +511,7 @@ class Fixture(unittest.TestCase):
             tracked.append(".gitattributes")
         self.git(self.root, "add", "--", *tracked)
         self.git(self.root, "commit", "-q", "-m", "base")
-        self.git(self.root, "worktree", "add", "-q", "-b", "shard-0", self.shard, "main")
+        self.git(self.root, "worktree", "add", "-q", "-b", "U_a", self.shard, "main")
         self.clock = 1700000000
 
     def git(self, cwd, *args):
@@ -555,16 +548,12 @@ class Fixture(unittest.TestCase):
         symbols = json.loads(self.read(self.shard))["symbols"]
         return self.commit(unit, {DOC: text(symbols + list(entries))})
 
-    def request(self, unit):
-        proc = subprocess.run([sys.executable, MERGE_REQUEST, "--item", unit, "--reviewers", "1", "--json"],
-                              cwd=self.shard, env=self.env, capture_output=True, text=True, timeout=300)
-        self.assertIn(proc.returncode, (0, 1), proc.stdout + proc.stderr)
-        result = json.loads(proc.stdout)
-        self.assertEqual(proc.returncode, 0 if result["merged"] else 1)
-        return result
-
-    def revert(self, unit):
-        return subprocess.run([ITEM, "revert", unit], cwd=self.shard, env=self.env, capture_output=True, text=True, timeout=300)
+    def rebase(self):
+        """Registers the driver and rebases the worktree onto main, as harness/land does."""
+        proc = subprocess.run([DRIVER, "--register"], cwd=self.root, env=self.env, capture_output=True, text=True, timeout=60)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.git(self.shard, "rebase", "-q", "main")
+        self.assertClean(self.shard)
 
     def on_main(self):
         return self.git(self.root, "show", "main:" + DOC)
@@ -579,14 +568,6 @@ class Fixture(unittest.TestCase):
     def assertClean(self, top):
         self.assertEqual(self.git(top, "status", "--porcelain", "--untracked-files=no"), "")
         self.assertEqual(self.git(top, "ls-files", "--unmerged"), "")
-
-    def assertMerged(self, result):
-        self.assertEqual((result["merged"], result["status"], result["shard_synced"]), (True, "merged", True), result)
-        self.assertEqual(self.git(self.root, "rev-parse", "main").strip(), result["main"])
-        self.assertEqual(self.git(self.shard, "rev-list", "--count", "HEAD..main").strip(), "0", "main was not merged back into the shard")
-        for top in (self.root, self.shard, self.mq):
-            self.assertClean(top)
-
 
 class RegisterTest(Fixture):
     def register(self, cwd, tool=DRIVER):
@@ -696,11 +677,10 @@ class OddRootTest(Fixture):
 
     def test_the_driver_runs_from_a_root_whose_path_the_shell_would_split(self):
         self.append("U/a", C)
-        self.append("U/b", D)
-        self.assertMerged(self.request("U/b"))
-        self.assertMerged(self.request("U/a"))
-        self.assertEqual(self.on_main(), text([A, B, D, C]))
-
+        symbols = json.loads(self.read(self.root))["symbols"]
+        self.commit("U/b", {DOC: text(symbols + [D])}, top=self.root)
+        self.rebase()
+        self.assertEqual(self.read(self.shard), text([A, B, D, C]))
 
 class PercentRootTest(Fixture):
     """Git expands %O, %A, %B, %P, and %% in the whole command, the path of the driver included."""
@@ -709,325 +689,10 @@ class PercentRootTest(Fixture):
 
     def test_the_driver_runs_from_a_root_whose_path_git_would_expand(self):
         self.append("U/a", C)
-        self.append("U/b", D)
-        self.assertMerged(self.request("U/b"))
-        self.assertMerged(self.request("U/a"))
-        self.assertEqual(self.on_main(), text([A, B, D, C]))
-        proc = self.revert("U/a")
-        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-
-
-class MergeQueueTest(Fixture):
-    def test_two_units_that_append_to_one_file_merge_first_then_second(self):
-        self.append("U/a", C)
-        self.append("U/b", D, entry("e"))
-        self.assertEqual(self.config(self.root), [])
-        self.assertMerged(self.request("U/a"))
-        self.assertEqual(self.config(self.root), [registered(self.root)])
-        self.assertEqual(self.on_main(), text([A, B, C]))
-        self.assertMerged(self.request("U/b"))
-        self.assertEqual(self.on_main(), text([A, B, C, D, entry("e")]))
-        self.assertEqual(self.read(self.shard), text([A, B, C, D, entry("e")]))
-
-    def test_two_units_that_append_to_one_file_merge_second_then_first(self):
-        self.append("U/a", C)
-        self.append("U/b", D, entry("e"))
-        first = self.request("U/b")
-        self.assertMerged(first)
-        self.assertEqual(self.on_main(), text([A, B, D, entry("e")]))
-        # The shard still holds both units; main came back into it without a conflict.
-        self.assertEqual(self.read(self.shard), text([A, B, C, D, entry("e")]))
-        self.assertMerged(self.request("U/a"))
-        self.assertEqual(self.on_main(), text([A, B, D, entry("e"), C]))
-        self.assertEqual(sorted(self.names(self.read(self.shard))), ["a", "b", "c", "d", "e"])
-
-    def test_three_units_in_the_order_last_first_middle(self):
-        self.append("U/a", C)
-        self.append("U/b", D)
-        self.append("U/c", entry("e"))
-        for unit in ("U/c", "U/a", "U/b"):
-            self.assertMerged(self.request(unit))
-        self.assertEqual(self.on_main(), text([A, B, entry("e"), C, D]))
-
-    def test_a_unit_of_several_commits_on_the_file_is_replayed_whole(self):
-        self.append("U/a", C)
-        self.append("U/b", D)
-        self.append("U/a", entry("e"))
-        symbols = json.loads(self.read(self.shard))["symbols"]
-        self.commit("U/b", {DOC: text([dict(s, deprecated=True) if s["name"] == "d" else s for s in symbols])})
-        self.assertMerged(self.request("U/b"))
-        self.assertEqual(self.on_main(), text([A, B, entry("d", deprecated=True)]))
-        self.assertMerged(self.request("U/a"))
-        self.assertEqual(self.on_main(), text([A, B, entry("d", deprecated=True), C, entry("e")]))
-
-    def test_the_same_entry_added_differently_is_still_lost(self):
-        before = self.commit("U/x", {DOC: text([A, B, C])}, top=self.root)
-        self.append("U/b", entry("c", deprecated=True), D)
-        result = self.request("U/b")
-        self.assertEqual((result["merged"], result["status"], result["judged"]), (False, "lost", False), result)
-        self.assertIn("the unit's commits do not apply to main on their own", result["reason"])
-        self.assertIn('api-docs-merge: api-docs/Foundation.json: conflict: the entry {"name": "c", "kind": "method", '
-                      '"declaration": "func c()"} is added in ours and added in theirs, differently', result["detail"])
-        self.assertEqual(self.git(self.root, "rev-parse", "main").strip(), before)
-        self.assertEqual(self.on_main(), text([A, B, C]))
-        self.assertClean(self.mq)
-        self.assertEqual(self.git(self.mq, "rev-parse", "HEAD").strip(), before)
-        # Asked again it is lost again, and nothing has changed.
-        self.assertEqual(self.request("U/b")["status"], "lost")
-        self.assertEqual(self.git(self.root, "rev-parse", "main").strip(), before)
-
-    def test_an_entry_changed_on_main_and_differently_by_the_unit_is_still_lost(self):
-        self.commit("U/a", {DOC: text([A, entry("b", deprecated=True)])})
-        self.commit("U/b", {DOC: text([A, entry("b", deprecated=True, area="Foundation/Y")])})
-        result = self.request("U/b")
-        self.assertEqual((result["status"], result["judged"]), ("lost", False), result)
-        self.assertIn("conflict: the entry", result["detail"])
-        self.assertClean(self.mq)
-
-    def test_a_file_the_driver_cannot_read_is_lost_and_never_merged_by_lines(self):
-        self.append("U/a", C)
-        broken = self.read(self.shard).replace('"func c()"', '"func c()",\n      "declaration": "func c()"')
-        self.commit("U/a", {DOC: broken})
-        other = self.commit("U/x", {DOC: text([A, B, D])}, top=self.root)
-        result = self.request("U/a")
-        self.assertEqual((result["status"], result["judged"]), ("lost", False), result)
-        self.assertIn('the key "declaration" appears twice in one object', result["detail"])
-        self.assertEqual(self.git(self.root, "rev-parse", "main").strip(), other)
-        self.assertClean(self.mq)
-        # The driver refused the file, which is no conflict, and the result does not call it one.
-        self.assertFailedNotConflicted(result, "git cherry-pick failed with status 128")
-
-    def assertFailedNotConflicted(self, result, failure):
-        self.assertEqual((result["merged"], result["status"], result["judged"]), (False, "lost", False), result)
-        self.assertTrue(result["reason"].startswith("not judged (lost): " + failure), result)
-        self.assertIn("the merge driver of api-docs", result["reason"])
-        self.assertNotIn("do not apply to main", result["reason"])
-        self.assertNotIn("conflict:", result.get("detail", ""))
-        self.assertNotIn("without a readable trailer", result["reason"])
-
-    def break_driver(self, how):
-        tool = os.path.join(self.root, "tools", "api-docs-merge")
-        os.chmod(tool, 0o644) if how == "not executable" else os.unlink(tool)
-
-    def restore_driver(self):
-        tool = os.path.join(self.root, "tools", "api-docs-merge")
-        shutil.copy(DRIVER, tool)
-        os.chmod(tool, 0o755)
-        self.assertClean(self.root)
-
-    def test_a_driver_that_is_missing_or_cannot_be_run_is_a_failure_of_git_and_no_conflict(self):
-        self.append("U/a", C)
-        other = self.commit("U/x", {DOC: text([A, B, D])}, top=self.root)
-        for how in ("not executable", "missing"):
-            with self.subTest(driver=how):
-                self.break_driver(how)
-                result = self.request("U/a")
-                self.assertFailedNotConflicted(result, "git cherry-pick failed with status 128")
-                self.assertEqual(self.git(self.root, "rev-parse", "main").strip(), other)
-                self.assertClean(self.mq)
-                self.assertEqual(self.git(self.mq, "rev-parse", "HEAD").strip(), other)
-        # Nothing was left behind: with the driver back the same request merges.
-        self.restore_driver()
-        self.assertMerged(self.request("U/a"))
-        self.assertEqual(self.on_main(), text([A, B, D, C]))
-
-    def test_a_driver_that_fails_while_a_revert_is_read_is_a_failure_and_no_stray_commit(self):
-        subprocess.run([DRIVER, "--register"], cwd=self.shard, env=self.env, check=True, timeout=60)
-        # A commit that names no unit, a unit's commit on the same file, and git's revert of the first.
-        self.write(self.shard, DOC, text([A, B, C]))
-        self.git(self.shard, "commit", "-q", "-m", "stray", "--", DOC)
-        stray = self.git(self.shard, "rev-parse", "HEAD").strip()
-        self.append("U/b", D)
-        self.git(self.shard, "revert", "--no-edit", stray)
-        self.assertEqual(self.read(self.shard), text([A, B, D]))
-        self.break_driver("missing")
-        result = self.request("U/b")
-        self.assertFailedNotConflicted(result, "git merge-tree failed with status 128")
-        self.assertEqual(self.on_main(), text([A, B]))
-        self.restore_driver()
-        self.assertMerged(self.request("U/b"))
-        self.assertEqual(self.on_main(), text([A, B, D]))
-
-    def test_the_queue_is_lost_when_the_driver_cannot_be_registered(self):
-        if os.geteuid() == 0:
-            self.skipTest("root writes a read-only configuration")
-        self.append("U/a", C)
-        os.makedirs(os.path.join(self.root, "harness", "state"))
-        os.chmod(os.path.join(self.root, ".git"), 0o555)
-        self.addCleanup(os.chmod, os.path.join(self.root, ".git"), 0o755)
-        result = self.request("U/a")
-        self.assertEqual((result["status"], result["judged"]), ("lost", False), result)
-        self.assertIn("the merge driver of api-docs could not be registered", result["reason"])
-        self.assertIn("status 3", result["reason"])
-        self.assertEqual(self.on_main(), text([A, B]))
-
-
-class WithoutTheAttributeTest(Fixture):
-    """The same repository without the .gitattributes line: git merges the file by lines, as in cycle 13."""
-
-    WITH_ATTRIBUTES = False
-
-    def test_the_second_unit_is_lost_and_the_revert_fails_without_the_attribute(self):
-        first = self.append("U/a", C)
-        self.append("U/b", D)
-        state = self.git(self.shard, "rev-parse", "HEAD")
-        proc = self.revert("U/a")
-        self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
-        self.assertEqual(proc.stderr.splitlines()[-1], "item: could not revert %s cleanly; the shard needs attention" % first)
-        self.assertEqual(self.git(self.shard, "rev-parse", "HEAD"), state)
-        result = self.request("U/b")
-        self.assertEqual((result["status"], result["judged"]), ("lost", False), result)
-        self.assertIn("the unit's commits do not apply to main on their own", result["reason"])
-        self.assertEqual(self.on_main(), text([A, B]))
-
-
-class ItemRevertTest(Fixture):
-    def test_reverting_the_first_unit_leaves_the_second_unit_s_entries(self):
-        self.append("U/a", C)
-        self.append("U/b", D)
-        self.append("U/a", entry("e"))
-        self.assertEqual(self.config(self.root), [])
-        proc = self.revert("U/a")
-        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        self.assertEqual(proc.stdout.splitlines()[-1], "item: reverted 2 commits of U/a")
-        self.assertEqual(self.config(self.root), [registered(self.root)])
-        self.assertEqual(self.read(self.shard), text([A, B, D]))
-        self.assertClean(self.shard)
-        self.assertEqual(self.git(self.shard, "show", "HEAD:" + DOC), text([A, B, D]))
-        # What is left is the second unit alone, and it merges.
-        self.assertMerged(self.request("U/b"))
-        self.assertEqual(self.on_main(), text([A, B, D]))
-
-    def test_reverting_the_second_unit_leaves_the_first_unit_s_entries(self):
-        self.append("U/a", C)
-        self.append("U/b", D)
-        proc = self.revert("U/b")
-        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        self.assertEqual(self.read(self.shard), text([A, B, C]))
-
-    def test_reverting_a_unit_after_its_sibling_merged(self):
-        self.append("U/a", C)
-        self.append("U/b", D)
-        self.assertMerged(self.request("U/b"))
-        proc = self.revert("U/a")
-        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        self.assertEqual(self.read(self.shard), text([A, B, D]))
-        self.assertEqual(self.git(self.shard, "diff", "--stat", "main", "HEAD"), "")
-
-    def test_an_entry_another_unit_changed_cannot_be_reverted(self):
-        first = self.append("U/a", C)
-        self.commit("U/b", {DOC: text([A, B, entry("c", deprecated=True)])})
-        state = (self.git(self.shard, "rev-parse", "HEAD"), self.git(self.shard, "status", "--porcelain", "--untracked-files=all"))
-        for _ in range(2):
-            proc = self.revert("U/a")
-            self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
-            lines = proc.stderr.splitlines()
-            self.assertEqual(lines[-1], "item: could not revert %s cleanly; the shard needs attention" % first)
-            self.assertIn('api-docs-merge: api-docs/Foundation.json: conflict: the entry {"name": "c", "kind": "method", '
-                          '"declaration": "func c()"} is changed in ours and removed in theirs', lines)
-            self.assertNotIn("item: reverted", proc.stdout)
-            self.assertEqual((self.git(self.shard, "rev-parse", "HEAD"), self.git(self.shard, "status", "--porcelain", "--untracked-files=all")), state)
-            self.assertClean(self.shard)
-            self.assertEqual(self.read(self.shard), text([A, B, entry("c", deprecated=True)]))
-
-    def assertFailedNotConflicted(self, proc, sha, head):
-        self.assertEqual(proc.returncode, 3, proc.stdout + proc.stderr)
-        last = proc.stderr.splitlines()[-1]
-        self.assertTrue(last.startswith("item: git merge-tree failed with status 128 on %s: " % sha), proc.stderr)
-        self.assertNotIn("could not revert", proc.stderr)
-        self.assertNotIn("conflict:", proc.stderr)
-        self.assertNotIn("item: reverted", proc.stdout)
-        self.assertEqual(self.git(self.shard, "rev-parse", "HEAD"), head)
-        self.assertClean(self.shard)
-
-    def test_a_driver_that_is_missing_or_cannot_be_run_fails_the_revert_and_is_no_conflict(self):
-        first = self.append("U/a", C)
-        self.append("U/b", D)
-        head = self.git(self.shard, "rev-parse", "HEAD")
-        tool = os.path.join(self.root, "tools", "api-docs-merge")
-        for how in ("not executable", "missing"):
-            with self.subTest(driver=how):
-                os.chmod(tool, 0o644) if how == "not executable" else os.unlink(tool)
-                self.assertFailedNotConflicted(self.revert("U/a"), first, head)
-        # Nothing was left behind: with the driver back the same revert is made.
-        shutil.copy(DRIVER, tool)
-        os.chmod(tool, 0o755)
-        proc = self.revert("U/a")
-        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        self.assertEqual(self.read(self.shard), text([A, B, D]))
-
-    def test_a_file_the_driver_cannot_read_fails_the_revert_and_is_no_conflict(self):
-        first = self.append("U/a", C)
-        broken = text([A, B, C, D]).replace('"func d()"', '"func d()",\n      "declaration": "func d()"')
-        self.commit("U/b", {DOC: broken})
-        head = self.git(self.shard, "rev-parse", "HEAD")
-        proc = self.revert("U/a")
-        self.assertFailedNotConflicted(proc, first, head)
-        self.assertIn('the key "declaration" appears twice in one object', proc.stderr)
-        self.assertEqual(self.read(self.shard), broken)
-
-    @unittest.skipIf(os.geteuid() == 0, "root writes a read-only configuration")
-    def test_a_revert_stops_when_the_driver_cannot_be_registered(self):
-        self.append("U/a", C)
-        head = self.git(self.shard, "rev-parse", "HEAD")
-        os.chmod(os.path.join(self.root, ".git"), 0o555)
-        self.addCleanup(os.chmod, os.path.join(self.root, ".git"), 0o755)
-        proc = self.revert("U/a")
-        self.assertEqual(proc.returncode, 3, proc.stdout + proc.stderr)
-        self.assertEqual(proc.stderr.splitlines()[-1], "item: the merge driver of api-docs (tools/api-docs-merge --register) could not be registered")
-        self.assertEqual(self.git(self.shard, "rev-parse", "HEAD"), head)
-
-    def test_listing_and_showing_a_unit_define_nothing(self):
-        self.append("U/a", C)
-        for command in ("commits", "diff"):
-            proc = subprocess.run([ITEM, command, "U/a"], cwd=self.shard, env=self.env, capture_output=True, text=True, timeout=60)
-            self.assertEqual(proc.returncode, 0, proc.stderr)
-        self.assertEqual(self.config(self.root), [])
-
-
-class ShardsInitTest(Fixture):
-    """harness/shards with what it reads beside it: env.sh, the toolchain's version, and the number of shards."""
-
-    def setUp(self):
-        super().setUp()
-        for name in ("shards", "env.sh"):
-            shutil.copy(os.path.join(REPO, "harness", name), os.path.join(self.root, "harness", name))
-        self.write(self.root, "toolchain/SWIFT_VERSION", "0.0\n")
-        self.write(self.root, "harness/concurrency.json", '{"shards": 2}\n')
-        self.git(self.root, "add", "--", "harness/shards", "harness/env.sh", "toolchain/SWIFT_VERSION", "harness/concurrency.json")
-        self.git(self.root, "commit", "-q", "-m", "harness")
-        self.git(self.shard, "merge", "-q", "--ff-only", "main")
-
-    def init(self, cwd):
-        script = os.path.join(cwd, "harness", "shards")
-        return subprocess.run([script, "init"], cwd=cwd, env=self.env, capture_output=True, text=True, timeout=120)
-
-    def test_init_defines_the_driver_and_does_so_again_from_a_shard(self):
-        expected = [registered(self.root)]
-        self.assertEqual(self.config(self.root), [])
-        proc = self.init(self.root)
-        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        self.assertEqual(proc.stdout.splitlines(), [os.path.join(self.root, ".worktrees", "shard-%d" % n) for n in (0, 1)])
-        self.assertEqual(self.config(self.root), expected)
-        self.git(self.root, "config", KEY, "false")
-        proc = self.init(self.shard)
-        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
-        self.assertEqual(self.config(os.path.join(self.root, ".worktrees", "shard-1")), expected)
-        # With the definition init made, main with one unit's entries merges into a shard that holds another's.
-        self.append("U/a", C)
-        self.commit("U/x", {DOC: text([A, B, D])}, top=self.root)
-        self.git(self.shard, "merge", "-q", "--no-edit", "main")
-        self.assertEqual(self.read(self.shard), text([A, B, C, D]))
-
-    @unittest.skipIf(os.geteuid() == 0, "root writes a read-only configuration")
-    def test_init_fails_when_the_driver_cannot_be_registered(self):
-        os.chmod(os.path.join(self.root, ".git"), 0o555)
-        self.addCleanup(os.chmod, os.path.join(self.root, ".git"), 0o755)
-        proc = self.init(self.root)
-        self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
-        self.assertEqual(proc.stderr.splitlines()[-1], "shards: the merge driver of api-docs (tools/api-docs-merge --register) could not be registered")
-        self.assertEqual(proc.stdout, "")
-
+        symbols = json.loads(self.read(self.root))["symbols"]
+        self.commit("U/b", {DOC: text(symbols + [D])}, top=self.root)
+        self.rebase()
+        self.assertEqual(self.read(self.shard), text([A, B, D, C]))
 
 del Fixture  # a base class only: it has no tests of its own to load
 

@@ -1150,8 +1150,8 @@ class Contract(unittest.TestCase):
             self.request = f.read()
 
     def test_make_check_runs_these_tests(self):
-        with open(os.path.join(REPO, "Makefile")) as f:
-            self.assertRegex(f.read(), r"(?m)^\tpython3 oracle/OracleHost/pytests/test_run\.py$")
+        with open(os.path.join(REPO, "tools", "check")) as f:
+            self.assertEqual(f.read().count('"python3 oracle/OracleHost/pytests/test_run.py"'), 1)
         with open(os.path.join(REPO, "oracle", "OracleHost", "pytests", "test_run.py")) as f:
             self.assertIn('unittest.main(module=None, argv=[sys.argv[0], "__main__", "test_daemon"])', f.read())
 

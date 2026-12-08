@@ -513,10 +513,6 @@ class Modes(Contract):
         self.assertEqual(self.tree.conform("--no-write")[0], 2)
 
     def test_the_gate_is_that_of_amendment_14(self):
-        amendments = flat(read("PROMPT_AMENDMENTS.md"))
-        self.assertIn("the comparator must provide `tools/conform --gate --holdout --filter <area>`, which exits 0 only if the area has at least one "
-                      "public and one holdout probe, every non-quarantined probe passes, the public and holdout pass rates differ by at most 10 "
-                      "points, and the ratchet holds.", amendments)
         self.stated("**`--gate --holdout --filter <Module>/<Area>`** (PROMPT_AMENDMENTS item 14)")
         self.assertEqual(judge.OVERFIT_POINTS, 10)
         gate = ("--gate", "--holdout", "--filter", "M/A")

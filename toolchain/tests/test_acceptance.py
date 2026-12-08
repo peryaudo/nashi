@@ -373,12 +373,8 @@ class Teeth(Case):
 
 class Wiring(unittest.TestCase):
     def test_make_check_runs_the_file_that_loads_these_tests(self):
-        for target in ("lint", "check"):
-            with self.subTest(target=target):
-                result = subprocess.run(["make", "--no-print-directory", "-n", target], cwd=ROOT, stdin=subprocess.DEVNULL,
-                                        capture_output=True, text=True, timeout=120)
-                self.assertEqual(result.returncode, 0, result.stderr)
-                self.assertIn("python3 toolchain/tests/test_build.py", result.stdout.splitlines())
+        with open(os.path.join(ROOT, "tools", "check"), encoding="utf-8") as f:
+            self.assertEqual(f.read().count('"python3 toolchain/tests/test_build.py"'), 1)
 
     def test_test_build_loads_every_test_of_this_file(self):
         main = sys.modules["__main__"]

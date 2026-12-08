@@ -709,15 +709,14 @@ class SelfTest(unittest.TestCase):
         self.assertEqual(os.listdir(self.root), ["conformance"])
 
     def test_make_check_runs_the_check_over_the_real_tree(self):
-        with open(os.path.join(ROOT, "Makefile"), encoding="utf-8") as f:
-            self.assertEqual(f.read().splitlines().count("\ttools/gen-registry --check"), 1)
-        # What make itself says it would run for `check`, in order: the self-test, then the real tree.
-        environment = {k: v for k, v in os.environ.items() if k not in ("MAKEFLAGS", "MFLAGS", "MAKELEVEL")}
-        planned = subprocess.run(["make", "--no-print-directory", "-n", "-C", ROOT, "check"], text=True,
-                                 capture_output=True, stdin=subprocess.DEVNULL, timeout=120, env=environment)
-        self.assertEqual((planned.returncode, planned.stderr), (0, ""))
-        commands = [line.split() for line in planned.stdout.splitlines() if "gen-registry" in line]
-        self.assertEqual(commands, [["tools/gen-registry", "--self-test"], ["tools/gen-registry", "--check"]])
+        # tools/check is `make check`: the check of the real tree with every run, the self-test with the tools' tests.
+        with open(os.path.join(ROOT, "tools", "check"), encoding="utf-8") as f:
+            text = f.read()
+        self.assertEqual(text.count('"tools/gen-registry --check"'), 1)
+        self.assertEqual(text.count('"tools/gen-registry --self-test"'), 1)
+        self.assertLess(text.index("LINT = ["), text.index('"tools/gen-registry --check"'))
+        self.assertLess(text.index('"tools/gen-registry --check"'), text.index("TOOL_TESTS = ["))
+        self.assertLess(text.index("TOOL_TESTS = ["), text.index('"tools/gen-registry --self-test"'))
 
     def test_a_failure_this_tool_did_not_foresee_has_its_own_status(self):
         self.put("conformance/probes/A/B/c.swift")

@@ -686,15 +686,12 @@ class Building(Case):
         with open(os.path.join(self.build, "nashi-hello", "hello.swift")) as f:
             self.assertIn("print(", f.read())
 
-    def test_the_build_is_upstreams_script_with_bounded_jobs_and_one_link_job(self):
+    def test_the_build_is_upstreams_script_with_a_job_for_each_core_and_one_link_job(self):
         status, text = self.run_to_end()
         self.assertEqual(status, 0, text)
         (call,) = self.calls()
         argv = call["argv"]
-        cores = len(os.sched_getaffinity(0))
-        with open("/proc/meminfo") as f:
-            memory = int(re.search(r"MemTotal:\s+([0-9]+) kB", f.read()).group(1)) * 1024
-        jobs = max(1, min(cores, memory // (3 * GIB)))
+        jobs = len(os.sched_getaffinity(0))
         self.assertEqual(argv[argv.index("--jobs") + 1], str(jobs))
         self.assertEqual(argv.count("--jobs"), 1)
         self.assertFalse([a for a in argv if a.startswith("-j")], argv)
@@ -715,7 +712,7 @@ class Building(Case):
         argv = self.calls()[0]["argv"]
         self.assertEqual(argv[argv.index("--jobs") + 1], "1")
 
-    def test_the_build_runs_in_a_cgroup_that_bounds_memory_and_cpu(self):
+    def test_the_build_runs_in_a_cgroup_that_bounds_memory(self):
         if not scope_available():
             self.skipTest("no systemd user scope on this machine: harness/limited falls back to ulimit")
         status, text = self.run_to_end("--jobs", "1")
@@ -724,10 +721,8 @@ class Building(Case):
         with open("/proc/meminfo") as f:
             memory = int(re.search(r"MemTotal:\s+([0-9]+) kB", f.read()).group(1)) * 1024
         self.assertRegex(limits["memory.max"] or "", r"\A[0-9]+\Z")
-        self.assertLessEqual(int(limits["memory.max"]), memory - 2 * GIB + 4096)
+        self.assertLessEqual(int(limits["memory.max"]), memory * 9 // 10)
         self.assertGreater(int(limits["memory.max"]), 0)
-        quota, period = (limits["cpu.max"] or "max 1").split()
-        self.assertEqual(int(quota), int(period))
 
     def test_a_build_that_fails_ends_with_exit_1_and_its_status(self):
         status, text = self.run_to_end(exit=7)
@@ -2739,8 +2734,6 @@ class Patches(Case):
             self.skipTest("no systemd user scope on this machine: harness/limited falls back to ulimit")
         self.assertEqual(call["limits"], self.calls()[0]["limits"])
         self.assertRegex(call["limits"]["memory.max"] or "", r"\A[0-9]+\Z")
-        quota, period = (call["limits"]["cpu.max"] or "max 1").split()
-        self.assertEqual(int(quota), int(period))
 
     def test_a_runtime_build_is_stopped_when_less_than_a_tenth_of_the_disk_is_free(self):
         self.assertEqual(self.run_to_end(mark="a")[0], 0)

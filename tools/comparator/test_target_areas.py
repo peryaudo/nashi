@@ -37,10 +37,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(REPO, "conformance", "ProbeKit", "Linux"))
-sys.path.insert(0, os.path.join(REPO, "harness", "tests"))
 import judge  # noqa: E402
 import runner  # noqa: E402
-import test_merge_request as queue  # noqa: E402
 import test_runner as stand  # noqa: E402
 from test_conform import CONFORM, GATE, HOLDOUT, Case  # noqa: E402
 
@@ -478,23 +476,13 @@ class MakeCheck(unittest.TestCase):
 
     COMMAND = "tools/conform --target-areas"
 
-    def make(self, *arguments):
-        environment = {name: value for name, value in os.environ.items() if name not in ("MAKEFLAGS", "MFLAGS", "MAKELEVEL", "NASHI_CHECK_FULL", "FULL")}
-        done = subprocess.run(["make", "-n", "--no-print-directory", "-C", REPO] + list(arguments), env=environment, stdin=subprocess.DEVNULL,
-                              text=True, capture_output=True, timeout=120)
-        self.assertEqual(done.returncode, 0, done.stderr)
-        return done.stdout.splitlines()
-
-    def test_the_recipe_of_the_lint_runs_it_and_no_scope_leaves_it_out(self):
-        with open(os.path.join(REPO, "Makefile"), encoding="utf-8") as f:
+    def test_every_run_of_the_check_names_it(self):
+        # tools/check is `make check`: the command is one of the lints of every run, never of the tools' tests alone.
+        with open(os.path.join(REPO, "tools", "check"), encoding="utf-8") as f:
             text = f.read()
-        recipe = text[text.index("\nlint:\n"):text.index("\n\n", text.index("\nlint:\n"))].split("\n")
-        # The command alone: no `reached` or `apart` before it turns it into a line that only names it.
-        self.assertEqual([line for line in recipe if "--target-areas" in line], ["\t" + self.COMMAND])
-        self.assertIn("check: scope lint test", text.split("\n"))
-        for arguments in (("lint",), ("check", "FULL=1"), ("check",)):
-            with self.subTest(arguments=arguments):
-                self.assertEqual(self.make(*arguments).count(self.COMMAND), 1)
+        self.assertEqual(text.count('"%s"' % self.COMMAND), 1)
+        self.assertLess(text.index("LINT = ["), text.index('"%s"' % self.COMMAND))
+        self.assertLess(text.index('"%s"' % self.COMMAND), text.index("TOOL_TESTS = ["))
 
     def test_the_head_of_the_list_says_so(self):
         with open(os.path.join(REPO, *LIST.split("/")), encoding="utf-8") as f:
@@ -1027,19 +1015,18 @@ class TheRunnerOfTheTarget(unittest.TestCase):
         # Everything that may name a holdout probe lies below a path the hooks close (RULEBOOK R56).
         self.assertIn(os.path.join("conformance", stand.HELD), target.sealed)
 
-    def test_the_stage_and_the_host_are_where_the_build_daemon_builds_them(self):
+    def test_the_stage_and_the_host_are_where_tools_build_builds_them(self):
         made = command()
-        daemon = {}
-        with open(os.path.join(REPO, "harness", "build-daemon")) as f:
+        with open(os.path.join(REPO, "tools", "build")) as f:
             source = f.read()
-        for name in ("TARGET_OUT", "STAGE_DIR", "STAGE_TABLE", "PROBES_OUT"):
-            line = [line for line in source.splitlines() if line.startswith(name + " = ")]
-            self.assertEqual(len(line), 1, name)
-            exec(line[0], {"os": os}, daemon)
-        self.assertEqual(os.path.join(*made.TARGET_STAGE), os.path.join(daemon["TARGET_OUT"], daemon["STAGE_DIR"]))
-        self.assertEqual(os.path.join(*made.TARGET_HOST), os.path.join(daemon["TARGET_OUT"], daemon["PROBES_OUT"], "bin", "ProbeHost"))
-        # The table the runner writes into its stage is the file that tells the daemon a stage is there.
-        self.assertEqual(daemon["STAGE_TABLE"], os.path.join(*TABLE))
+        self.assertEqual(source.count('TARGET_OUT = os.path.join(WT, ".build", "nashi-target")\n'), 1)
+        self.assertEqual(made.TARGET_STAGE, (".build", "nashi-target", "stage"))
+        self.assertEqual(made.TARGET_HOST, (".build", "nashi-target", "probes", "bin", "ProbeHost"))
+        self.assertEqual(source.count('stage or os.path.join(TARGET_OUT, "stage"), made or os.path.join(TARGET_OUT, "probes")'), 1)
+        self.assertIn('os.path.join(made, "bin", "ProbeHost")', source)
+        # The table the runner writes into its stage is the file that tells tools/build a stage is there.
+        table = [line for line in source.splitlines() if line.startswith("STAGE_TABLE = ")]
+        self.assertEqual(table, ['STAGE_TABLE = os.path.join(%s)' % ", ".join('"%s"' % part for part in TABLE)])
 
     def test_the_self_probes_left_out_are_those_the_target_has_no_part_of_probekit_for(self):
         made = command()
@@ -1052,119 +1039,6 @@ class TheRunnerOfTheTarget(unittest.TestCase):
         tree = stand.Tree(self)
         keys = [made.AreaRunner(tree.root, {"M/A"}, on_target, gateway=["none"]).session_key([], {}, (runner.PUBLIC,), 1.0, "UTC", []) for on_target in (False, True)]
         self.assertNotEqual(keys[0], keys[1])
-
-
-class MergeQueue(unittest.TestCase):
-    """harness/merge-request and the list, in the throwaway repository of test_merge_request.py with
-    its stand-in for tools/conform (BaselineGateTest)."""
-
-    git, write, commit, request = queue.MergeRequestTest.git, queue.MergeRequestTest.write, queue.MergeRequestTest.commit, queue.MergeRequestTest.request
-    main_sha, on_main, checks_run = queue.MergeRequestTest.main_sha, queue.MergeRequestTest.on_main, queue.MergeRequestTest.checks_run
-    assertMerged, assertSendback, assertLost = queue.MergeRequestTest.assertMerged, queue.MergeRequestTest.assertSendback, queue.MergeRequestTest.assertLost
-    gates_run = queue.BaselineGateTest.gates_run
-    RECORD, CONFORM = queue.BaselineGateTest.RECORD, queue.BaselineGateTest.CONFORM
-    AREA = "Foundation/RunLoop"
-
-    def setUp(self):
-        queue.BaselineGateTest.setUp(self)
-
-    def on_main_first(self, text):
-        """Main holds the list with `text` before the unit is made."""
-        self.write(self.root, LIST, text)
-        self.git(self.root, "add", "--", LIST)
-        self.git(self.root, "commit", "-q", "-m", "the list")
-        self.git(self.shard, "merge", "-q", "--ff-only", "main")
-
-    def assertNotJudged(self):
-        self.assertEqual((self.checks_run(), self.gates_run()), (0, []))
-        self.assertFalse(os.path.exists(self.push_log))
-
-    def test_a_unit_that_lists_its_area_is_judged_by_the_ordinary_gate_of_that_area(self):
-        self.on_main_first(HEAD)
-        self.commit("U/a", {LIST: HEAD + self.AREA + "\n", "a.txt": "the implementation\n"})
-        result = self.request("U/a", extra=["--area", self.AREA])
-        self.assertMerged(result)
-        self.assertEqual(self.gates_run(), ["--gate --holdout --filter " + self.AREA, self.RECORD])
-        self.assertEqual((result["target_area"], result["baseline"], self.checks_run()), (self.AREA, False, 1))
-        self.assertEqual(self.on_main(LIST), HEAD + self.AREA + "\n")
-
-    def test_the_unit_that_creates_the_list_with_a_line_is_held_to_the_same(self):
-        self.commit("U/a", {LIST: HEAD + self.AREA + "\n"})
-        before = self.main_sha()
-        self.assertLost(self.request("U/a"), before)
-        self.assertNotJudged()
-        self.assertMerged(self.request("U/a", extra=["--area", self.AREA]))
-
-    def test_a_unit_that_lists_an_area_is_refused_for_any_other_request(self):
-        self.on_main_first(HEAD)
-        self.commit("U/a", {LIST: HEAD + self.AREA + "\n"})
-        before = self.main_sha()
-        for extra in ([], ["--area", self.AREA, "--baseline"], ["--area", "Foundation/Timer"], ["--area", "Foundation/Timer", "--baseline"],
-                      ["--area", self.AREA + "/"], ["--area", "Foundation"]):
-            with self.subTest(extra=extra):
-                result = self.request("U/a", extra=extra)
-                self.assertLost(result, before)
-                self.assertEqual(result["reason"], "not judged (lost): the unit lists %s in %s, so it is judged by the ordinary gate of that area on the "
-                                                   "Nashi target: ask again with --area %s and without --baseline (PROMPT_AMENDMENTS.md item 31)"
-                                 % (self.AREA, LIST, self.AREA))
-                self.assertNotJudged()
-        self.assertEqual(self.on_main(LIST), HEAD)
-
-    def test_a_unit_that_lists_more_than_one_area_is_sent_back(self):
-        self.on_main_first(HEAD + "Foundation/NSObject\n")
-        self.commit("U/a", {LIST: HEAD + "Foundation/NSObject\n%s\nFoundation/Timer\n" % self.AREA})
-        before = self.main_sha()
-        result = self.request("U/a", extra=["--area", self.AREA])
-        self.assertSendback(result, before)
-        self.assertIn("the unit adds 2 lines to %s (%s, Foundation/Timer)" % (LIST, self.AREA), result["reason"])
-        self.assertNotJudged()
-
-    def test_a_unit_that_removes_a_line_is_sent_back_whatever_it_asks_for(self):
-        listed = HEAD + "Foundation/NSObject\n%s\n" % self.AREA
-        changes = ({LIST: HEAD + self.AREA + "\n"}, {LIST: HEAD + "# Foundation/NSObject\n%s\n" % self.AREA}, {LIST: HEAD + "Foundation/NSObject \n%s\n" % self.AREA},
-                   {LIST: HEAD + "Foundation/Timer\n%s\n" % self.AREA}, {LIST: ""}, None)
-        for change in changes:
-            for extra in ([], ["--area", "Foundation/NSObject"], ["--area", "Foundation/Timer"], ["--area", self.AREA, "--baseline"]):
-                with self.subTest(change=change, extra=extra):
-                    queue.BaselineGateTest.setUp(self)
-                    self.on_main_first(listed)
-                    if change is None:
-                        self.commit("U/a", {}, removed=[LIST])
-                    else:
-                        self.commit("U/a", change)
-                    before = self.main_sha()
-                    result = self.request("U/a", extra=extra)
-                    self.assertSendback(result, before)
-                    self.assertTrue(result["reason"].startswith("the unit removes Foundation/NSObject"), result["reason"])
-                    self.assertIn("a line of that list is never removed (PROMPT_AMENDMENTS.md item 31)", result["reason"])
-                    self.assertNotJudged()
-                    self.assertEqual(self.on_main(LIST), listed)
-
-    def test_a_unit_that_leaves_the_lines_as_they_are_is_judged_as_before(self):
-        self.on_main_first(HEAD + self.AREA + "\n")
-        self.commit("U/a", {LIST: "# other comments\n\n%s\n" % self.AREA})
-        result = self.request("U/a")
-        self.assertMerged(result)
-        self.assertIsNone(result["target_area"])
-        self.commit("U/b", {"b.txt": "unit\n"})
-        result = self.request("U/b", extra=["--area", "Foundation/IndexSet", "--baseline"])
-        self.assertMerged(result)
-        self.assertIsNone(result["target_area"])
-        self.assertEqual(self.gates_run(), ["--gate --holdout --baseline --filter Foundation/IndexSet", self.RECORD])
-
-    def test_a_repository_without_the_list_is_judged_as_before(self):
-        self.commit("U/a", {"a.txt": "unit\n"})
-        result = self.request("U/a", extra=["--area", "Foundation/IndexSet"])
-        self.assertMerged(result)
-        self.assertIsNone(result["target_area"])
-
-    def test_the_merge_log_records_the_area_a_unit_listed(self):
-        self.on_main_first(HEAD)
-        self.commit("U/a", {LIST: HEAD + self.AREA + "\n"})
-        self.request("U/a", extra=["--area", self.AREA])
-        with open(os.path.join(self.root, "harness", "state", "merge-log.jsonl")) as f:
-            entries = [json.loads(line) for line in f]
-        self.assertEqual([(entry["item"], entry["status"], entry["target_area"]) for entry in entries], [("U/a", "merged", self.AREA)])
 
 
 if __name__ == "__main__":

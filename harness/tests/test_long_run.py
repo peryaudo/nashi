@@ -61,22 +61,21 @@ class LongRunTest(unittest.TestCase):
         self.assertEqual(self.run_it("show", "none").returncode, 2)
         self.assertEqual(self.run_it("start", "a").returncode, 2)
 
-    def test_every_agent_that_may_wait_names_the_script(self):
-        # The two helpers run one harness/step command and nothing else (PROMPT_AMENDMENTS item 37 (c)):
-        # the step itself returns within four minutes, and a run that goes on is waited for by another helper.
-        helpers = {"nashi-helper.md", "nashi-helper-critical.md"}
+    def test_the_runner_names_the_script_and_a_wait_stays_inside_a_tool_call(self):
+        # Only the runner runs long commands; every other role is told to keep its calls under four minutes.
         for path in sorted(glob.glob(os.path.join(AGENTS, "nashi-*.md"))):
             with open(path) as f:
                 text = f.read()
-            if os.path.basename(path) in helpers:
-                self.assertNotIn("harness/long-run", text, path)
-                continue
-            self.assertIn("harness/long-run", text, path)
-            self.assertIn("four minutes", text, path)
-        with open(os.path.join(os.path.dirname(AGENTS), "..", "harness", "step")) as f:
-            wait = int(re.search(r"(?m)^DEFAULT_WAIT = ([0-9]+)$", f.read()).group(1))
-        self.assertLess(wait + 30, 4 * 60, "a step waits so long that the call of its helper outlasts four minutes")
-
+            if os.path.basename(path) == "nashi-runner.md":
+                self.assertIn("harness/long-run start", text)
+                self.assertIn("harness/long-run wait", text)
+            if os.path.basename(path) != "nashi-supervisor.md":
+                self.assertIn("four minutes", text, path)
+        with open(os.path.join(HARNESS, "long-run")) as f:
+            script = f.read()
+        wait = int(re.search(r'seconds="\$\{1:-([0-9]+)\}"', script).group(1))
+        self.assertIn('[ "$seconds" -le %d ] || seconds=%d' % (wait, wait), script)
+        self.assertLess(wait + 30, 4 * 60, "a wait lasts so long that the call outlasts four minutes")
 
 if __name__ == "__main__":
     unittest.main()
