@@ -184,6 +184,18 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                 self.assertEqual(json.loads(review[0].split("\n")[1]), [FINDINGS[1], twin])
                 self.assertFalse(any("Answer these findings" in p for p in prompts(out, "nashi-probe-author")))
 
+    def test_a_code_finding_naming_only_the_holdout_directories_reaches_the_implementer(self):
+        bare = {"file": "harness/findings-holdout", "line": 30, "mustFix": True, "where": "code",
+                "problem": "the walk of conformance/holdout/ and conformance/goldens/_holdout skips a symlink"}
+        for path, args in self.cases():
+            with self.subTest(workflow=os.path.basename(path)):
+                out = self.run_workflow(path, args, [FINDINGS[1], bare])
+                self.assertEqual(out["result"]["status"], "landed")
+                review = [p for p in prompts(out, "nashi-implementer") if "must-fix review findings" in p]
+                self.assertEqual(len(review), 1)
+                self.assertEqual(json.loads(review[0].split("\n")[1]), [FINDINGS[1], bare])
+                self.assertFalse(any("Answer these findings" in p for p in prompts(out, "nashi-probe-author")))
+
     def test_a_failed_check_ends_the_run_stuck_before_any_finding_is_handed_on(self):
         shutil.rmtree(os.path.join(self.wt, "conformance", "holdout"))
         for path, args in self.cases():
@@ -219,9 +231,12 @@ class FindingsHoldoutScriptTest(Scratch):
             {"problem": "goldens/_holdout/Foundation/NSSet/a.json"}, {"notes": ["x", {"deep": SECRET}]}, {SECRET: 1},
             {"problem": "%s fails" % TWIN}, {"problem": "%s fails" % TWIN.upper()},
             {"problem": "conformance/holdout/Foundation/NSSet/%s.swift" % TWIN},
+            {"problem": "conformance/holdout"}, {"problem": "conformance/holdout/ and conformance/goldens/_holdout/"},
+            {"problem": "conformance/holdout/Foundation/NSSet/"}, {"problem": "goldens/_holdout/<Module>/<Area>/<name>.json"},
+            {"problem": "conformance/holdout/*/*/*.swift"}, {"problem": "CONFORMANCE/HOLDOUT/Foundation/NSSet/b.swift"},
         ]
         out = self.answer(self.check(findings))
-        self.assertEqual(out, {"count": len(findings), "holdout": [0, 2, 3, 8, 9, 10, 11, 12, 15]})
+        self.assertEqual(out, {"count": len(findings), "holdout": [0, 2, 3, 8, 9, 10, 11, 12, 15, 21]})
 
     def test_the_output_names_no_probe(self):
         ran = self.check(FINDINGS)
