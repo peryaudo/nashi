@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_no_calendar_hour_twenty_four_lenient_false",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c90a6b643bca8c08a28d341ab0f754ce246edda698d3173c6d204135fa831c8"
+}

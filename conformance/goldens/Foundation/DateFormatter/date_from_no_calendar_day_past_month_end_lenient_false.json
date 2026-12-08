@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_no_calendar_day_past_month_end_lenient_false",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "340a4bc49fe7b3d4a996881758776b65fbb3e87cf77719a7cd5db3af51cd26cc"
+}

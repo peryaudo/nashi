@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/date_from_no_calendar_month_thirteen_lenient_unassigned",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2715a2412c4fda667e69bae31a85aad966bf73172a882b02bc55d93b3bfaed68"
+}
