@@ -170,9 +170,10 @@ extension NSArray {
 
 extension NSArray {
     /// D29, D30: the comparator gets an element first and the object second (I15). Without
-    /// `.firstEqual` and `.lastEqual` the search answers the first equal element it meets, and
-    /// with `.insertionIndex` the place after it (I13); with `.lastEqual` and `.insertionIndex`
-    /// the place after the last equal element (I13).
+    /// `.firstEqual` and `.lastEqual` the search, with or without `.insertionIndex`, answers the
+    /// first equal element it meets; it probes a range of n > 1 elements at its start plus the
+    /// greatest power of two below n, a reading of the answers on equal runs (I13, N14); with
+    /// `.lastEqual` and `.insertionIndex` it answers the place after the last equal element (I13).
     public func index(of obj: Any, inSortedRange r: NSRange, options opts: NSBinarySearchingOptions = [], usingComparator cmp: (Any, Any) -> ComparisonResult) -> Int {
         guard r.location >= 0, r.length >= 0, r.location <= count, r.length <= count - r.location,
               !(opts.contains(.firstEqual) && opts.contains(.lastEqual)) else {
@@ -207,16 +208,18 @@ extension NSArray {
             let after = bound { $0 != .orderedDescending }
             return insertion ? after : after - 1
         }
-        var low = start, high = end
-        while low < high {
-            let middle = low + (high - low) / 2
-            switch order(middle) {
+        var low = start, length = end - start
+        while length > 0 {
+            let step = length == 1 ? 0 : 1 << (Int.bitWidth - 1 - (length - 1).leadingZeroBitCount)
+            let probe = low + step
+            switch order(probe) {
             case .orderedAscending:
-                low = middle + 1
+                low = probe + 1
+                length -= step + 1
             case .orderedDescending:
-                high = middle
+                length = step
             case .orderedSame:
-                return insertion ? middle + 1 : middle
+                return probe
             }
         }
         return insertion ? low : NSNotFound
@@ -268,12 +271,12 @@ extension NSArray {
         (0..<count).map { object(at: $0) }
     }
 
-    /// D45: one hash per element, each of four bytes (S8), the low half of the element's hash in
-    /// the order of the bytes of the machine.
+    /// D45: one hash per element in the array's order, each the low four bytes of the element's
+    /// hash, least significant first (S8).
     public var sortedArrayHint: Data {
         var hint = Data()
         for index in 0..<count {
-            withUnsafeBytes(of: UInt32(truncatingIfNeeded: (object(at: index) as AnyObject).hash)) { hint.append(contentsOf: $0) }
+            withUnsafeBytes(of: UInt32(truncatingIfNeeded: (object(at: index) as AnyObject).hash).littleEndian) { hint.append(contentsOf: $0) }
         }
         return hint
     }

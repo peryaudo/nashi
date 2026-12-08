@@ -16,7 +16,7 @@ area refused some spellings at build time ("What the oracle's build refused") an
 process on some calls ("Ended the process"). The statements that rest on an observation are
 those two sections, the answers they give to K1, K2, K6, K7 and M13, and every sentence that
 says "the oracle answered", "Answer" or names a golden (in D13, D21, D27, D29, D50 and the
-items F8, G7, I7, I13, T6, T8 and T10); everything else rests on the cited pages. Where the memo names what the
+items F8, G7, G8, G9, I7, I13, S8, T6, T8 and T10); everything else rests on the cited pages. Where the memo names what the
 oracle found for `Foundation/NSDictionary`, it says so, and that is a fact about the dictionary
 classes only; for arrays it is a reason to keep a case apart, not an answer. Where a documented
 statement and a golden later disagree, the golden decides (RULEBOOK R2), and the statement is
@@ -371,7 +371,8 @@ the probe author's stage.
   with `.firstEqual`, the highest with `.lastEqual`; an object that is not found answers
   `NSNotFound`. With `.insertionIndex` the answer is where the object would be inserted to keep
   the order: for an object that is found, with neither of the other options an index that
-  equals a matching element's or is one greater, with `.firstEqual` the lowest index of the
+  equals a matching element's or is one greater (the simulator answers the matching element's
+  index, item I13, golden `i13_insertion_present_5`), with `.firstEqual` the lowest index of the
   equal elements, with `.lastEqual` the highest index of the equal elements (as the page words
   it); for an object that is not found, the index of the least element greater than it, or the
   end of the array (of the range) when it is greater than all [NAm]. The simulator contradicts
@@ -809,9 +810,11 @@ probes that held them were removed.
   `index(of:)` as a `Bool` "found" for each. And an element whose `isEqual(_:)` always answers
   `false`, searched for with itself: whether `contains(_:)` finds it (whether identity is tried
   before equality) and whether `indexOfObjectIdentical(to:)` does (0 by D23).
-
-### I: finding an index
-
+  Answer: found with the always-`false` elements and the always-`true` searched object, not
+  found the other way round (the searched object receives the call, as in G7); the never-equal
+  element is found by itself, `contains(_:)` answering `true` and `indexOfObjectIdentical(to:)`
+  0 (goldens `g8_elements_false_searched_true`, `g8_elements_true_searched_false`,
+  `g8_never_equal_itself`).
 - G9. The identity shortcut and the receiver of `isEqual(_:)` in the members that search or
   compare by equality other than `contains(_:)` and `index(of:)` (G7, G8 settle only those two).
   `isEqual(to:)`/`isEqual(_:)` on two arrays holding the same never-equal object, and on
@@ -820,7 +823,25 @@ probes that held them were removed.
   never-equal element searched by itself (`g8_remove_*`) and with counting boxes, whose counts
   also show the walk direction (`g7_remove_*`); `firstObjectCommon(with:)` with the same
   never-equal object in both arrays and with counting boxes (`g8_firstObjectCommon_*`,
-  `g7_firstObjectCommon_receiver`). The implementation's shortcut is judged by these goldens.
+  `g7_firstObjectCommon_receiver`).
+  Answer: identity is tried before `isEqual(_:)` in each. `isEqual(to:)` and `isEqual(_:)`,
+  either way round, answer `true` for two arrays holding the same never-equal object without
+  any `isEqual(_:)` call, and `false` for distinct never-equal objects, the receiver's element
+  asked once and the argument's never (`g8_isEqualToArray_never_equal_self`,
+  `g8_isEqualToArray_two_never_equal`); with counting boxes, equal arrays ask each element of
+  the receiver once and none of the argument, and a differing first element ends the comparison
+  after one call (`g7_isEqualToArray_receiver`, `g7_isEqualToArray_first_differs`).
+  `remove(_:)` and `remove(_:in:)` remove a never-equal element searched by itself
+  (`g8_remove_never_equal_self`, `g8_remove_in_never_equal_self`); with counting boxes the
+  searched object receives one call per element of the array or of the range (4 and 3) and no
+  element any, and both equal elements go (`g7_remove_receiver`, `g7_remove_in_receiver`).
+  `firstObjectCommon(with:)` finds the same never-equal object in both arrays
+  (`g8_firstObjectCommon_never_equal_self`); with the boxes 1, 2 against a box 2, each element
+  of the receiver receives one call and the argument's element none, and the answer is the
+  receiver's box 2 (`g7_firstObjectCommon_receiver`). Which of the two elements receives the
+  call when the receiver's walk meets several elements of the argument is not observed.
+
+### I: finding an index
 
 - I1. `index(of:)` on the strings `a`, `b`, `a`, `b`: for `"b"` (1, the lowest, by D21), for
   `"a"` (0), for `"z"` (`NSNotFound`, as a `Bool`); on an empty array (`NSNotFound`). Once:
@@ -890,6 +911,15 @@ probes that held them were removed.
   show the midpoint sequence.
   Answer for 5 with `[.insertionIndex, .lastEqual]`: 5, the place after the last equal element
   (golden `i13_insertion_last_5`); D29 is marked.
+  Answer for 5 with `.insertionIndex` alone: 4 (golden `i13_insertion_present_5`), the index of
+  an equal element, not the place after it. On the equal runs, with `[]` and with
+  `.insertionIndex` alike: 2 on 1, 5, 5, 9; 4 on 0, 1, six fives, 8, 9; 4 on eight fives then
+  9; 8 on 1, 2, 3, 4 then five fives; 6 on twelve fives searched in (2, 7); and on 1, eight
+  fives, 9 the answer 8 after a single call of the comparator, with (5, 5) (goldens
+  `i12_exact_none_*`, `i13_exact_insertion_*`, `i12_trace_none_run8`,
+  `i13_trace_insertion_run8`). The goldens hold one trace; that the probe sequence is the start
+  of the range plus the greatest power of two below its length is the implementation's reading
+  of these values, not an observation (see "Not probed", N14).
 - I14. The binary search in a part of that array: the range (2, 3), the three fives: 1 with `[]`
   (`NSNotFound`); 1 with `.insertionIndex` (2); 9 with `.insertionIndex` (5); 5 with
   `.firstEqual` (2). The empty range (0, 0): 5 with `[]` (`NSNotFound`) and with
@@ -1042,8 +1072,14 @@ probes that held them were removed.
   for the empty array.
   The content of the `Data` is not stated by D45 and `count` alone was recorded in the first
   goldens; the bytes are recorded for objects of known `hash` (1, 2, 3; 0x123456789; 0x01020304;
-  -2; 30, 10, 20 in this order) in `s8_hint_bytes_*`. Until those goldens exist the width, the
-  byte order and the order of the elements in the hint are unobserved.
+  -2; 30, 10, 20 in this order) in `s8_hint_bytes_*`.
+  Answer: four bytes per element, in the array's order (30, 10, 20 stays in that order), each the
+  low 32 bits of the element's `hash`, least significant byte first: 1, 2, 3 give
+  `01 00 00 00 02 00 00 00 03 00 00 00`; 0x01020304 gives `04 03 02 01`; 0x123456789 gives
+  `89 67 45 23`; -2 gives `fe ff ff ff` (goldens `s8_hint_bytes_small`, `s8_hint_bytes_order`,
+  `s8_hint_bytes_wide`, `s8_hint_bytes_negative`, `s8_hint_bytes_unsorted`). The simulator is
+  little-endian, so whether the order is the machine's or always least significant first is not
+  observed.
 - S9. `sortedArray(_:context:hint:)`: an `NSMutableArray` of the numbers 1 to 20 in order, its
   `sortedArrayHint` taken, then 0 appended and 21 inserted at index 3: the result with that hint
   (0 to 21 in order) and whether it equals what `sortedArray(_:context:)` answers (a `Bool`).
@@ -1541,6 +1577,12 @@ R62).
   bridging takes an immutable copy (D70), so no call through the documented declarations reaches
   the object itself. What a caller receives is W5. It would be settled only by sending the
   message through the Objective-C runtime, which these probes do not do.
+
+- N14. The order in which the binary search probes a range, beyond the two traces of I13, which record one call: the
+  comparator calls with `[]` and `.insertionIndex` on distinct numbers for range lengths 1 to 17
+  (each length's first probe and the sequence down to an absent object), and with `.firstEqual`
+  and `.lastEqual`, would settle it. The result does not depend on it except on equal runs, whose
+  recorded answers I13 states.
 
 ## Ended the process
 

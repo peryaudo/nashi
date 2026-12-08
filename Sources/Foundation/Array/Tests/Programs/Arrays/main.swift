@@ -33,6 +33,13 @@ final class CopyBox: NSObject, NSCopying {
     override var hash: Int { value }
 }
 
+/// An object whose hash is the value it is made with.
+final class Hashed: NSObject {
+    let value: Int
+    init(_ value: Int) { self.value = value }
+    override var hash: Int { value }
+}
+
 /// An object with a value to sort by and a tag to tell equal values apart.
 final class Tagged: NSObject {
     let value: Int
@@ -97,6 +104,25 @@ let sorted = nums([1, 3, 5, 5, 5, 7, 9])
 let whole = NSRange(location: 0, length: 7)
 check(sorted.index(of: 5, inSortedRange: whole, options: .lastEqual, usingComparator: byInt) == 4, "i12_find_5_last")
 check(sorted.index(of: 4, inSortedRange: whole, options: .insertionIndex, usingComparator: byInt) == 2, "i13_insertion_absent_4")
+check(sorted.index(of: 5, inSortedRange: whole, options: .insertionIndex, usingComparator: byInt) == 4, "i13_insertion_present_5")
+let equalRuns: [([Int], NSRange, Int, String)] = [
+    ([1, 5, 5, 9], NSRange(location: 0, length: 4), 2, "len2"),
+    ([0, 1, 5, 5, 5, 5, 5, 5, 8, 9], NSRange(location: 0, length: 10), 4, "len6"),
+    ([5, 5, 5, 5, 5, 5, 5, 5, 9], NSRange(location: 0, length: 9), 4, "len8_start"),
+    ([1, 2, 3, 4, 5, 5, 5, 5, 5], NSRange(location: 0, length: 9), 8, "len5_end"),
+    ([5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5], NSRange(location: 2, length: 7), 6, "len10_sub"),
+]
+check(equalRuns.allSatisfy { run in
+    [[], NSBinarySearchingOptions.insertionIndex].allSatisfy {
+        nums(run.0).index(of: 5, inSortedRange: run.1, options: $0, usingComparator: byInt) == run.2
+    }
+}, "i12_exact_none_* and i13_exact_insertion_*")
+var pairs: [[Int]] = []
+let traced = nums([1, 5, 5, 5, 5, 5, 5, 5, 5, 9]).index(of: 5, inSortedRange: NSRange(location: 0, length: 10), options: [], usingComparator: { x, y in
+    pairs.append([(x as! NSNumber).intValue, (y as! NSNumber).intValue])
+    return byInt(x, y)
+})
+check(traced == 8 && pairs == [[5, 5]], "i12_trace_none_run8")
 check(strs(["a", "b", "c"]).firstObjectCommon(with: ["c", "b"]) as? String == "b", "q5_common_strings")
 
 // Enumerating (E2, E5, E8).
@@ -142,6 +168,9 @@ let stable = tagged.sortedArray(options: .stable, usingComparator: { x, y in
 })
 check(stable.map { ($0 as! Tagged).tag } == [0, 2, 4, 6, 1, 3, 5, 7], "s2_stable_tags")
 check(nums([1, 2, 3]).sortedArrayHint.count == 12, "s8_hint_three")
+check([UInt8](NSArray(array: [Hashed(30), Hashed(10), Hashed(20)]).sortedArrayHint) == [30, 0, 0, 0, 10, 0, 0, 0, 20, 0, 0, 0], "s8_hint_bytes_unsorted")
+check([UInt8](NSArray(array: [Hashed(0x1_2345_6789)]).sortedArrayHint) == [0x89, 0x67, 0x45, 0x23], "s8_hint_bytes_wide")
+check([UInt8](NSArray(array: [Hashed(-2)]).sortedArrayHint) == [0xfe, 0xff, 0xff, 0xff], "s8_hint_bytes_negative")
 let toSort = NSMutableArray(array: [3, 1, 2])
 toSort.sort(comparator: byInt)
 check(ints(toSort) == [1, 2, 3], "sort(comparator:)")
