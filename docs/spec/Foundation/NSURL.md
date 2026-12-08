@@ -14,7 +14,8 @@ that code only. "Unspecified" marks what the sources do not say; each item state
 make the open answers differ and the value that tells them apart. The statements that rest on an
 observation are those of "What the oracle's build refused", "Ended the process" and the lines
 "Answer" added to items K1 to K6, C1, C8, F3, F8, F11, P1, P11, E3, G3, B9 and X2, all from the
-oracle's first run of this area (iOS 26.2), each naming the probe whose golden gives it; the
+oracle's first run of this area (iOS 26.2) and, for the six probes that bound the ended cases,
+its second run, each naming the probe whose golden gives it; the
 goldens answer the rest. The goldens of `Foundation/URL` are observations of `URL`, cited only
 where an item compares the two types. Where a documented statement and a golden disagree, the
 golden decides, and the statement is then marked so.
@@ -384,7 +385,11 @@ statement about Apple's behavior.
   ([CF]), which may lack or spell differently some members (`init(string:encodingInvalidCharacters:)`,
   the return types of the factory methods, `customPlaygroundQuickLook`); that is found by
   building, not from this memo, and a probe that fails or does not build there is recorded, not
-  fixed.
+  fixed. On the area's Linux run after the oracle's second run, 149 of the 592 public probes
+  fail there (`docs/known-gaps.md`): 75 do not build (among them every probe of
+  `init(scheme:host:path:)`, `init(string:encodingInvalidCharacters:)`, `NSURLFileScheme` and
+  the class method `fileURL(withPath:)`), 8 end the host's process by a signal (the empty path,
+  `f3_init_empty` among them), and the rest record other values than the goldens.
 - An item is a group for reference, not one behavior. Each case an item lists (one input, one
   member) is a behavior with an answer of its own.
 
@@ -506,9 +511,11 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   process ends; `./` or `.` relative to the working directory, as `URL` gives; an empty
   relative string.
   Answer: the two initializers with `isDirectory:` give an empty relative string, a `nil`
-  `relativePath` and no base (`f3_empty_not_directory`, `f3_empty_directory`);
-  `init(fileURLWithPath: "")` is the `f3_init_empty` probe. `NSURL.fileURL(withPath: "")` ended
-  the process (see "Ended the process").
+  `relativePath` and no base (`f3_empty_not_directory`, `f3_empty_directory`), and so does
+  `init(fileURLWithPath: "")` without the flag (`f3_init_empty`). The simulator thus returns an
+  object where D8 forbids the empty path. `NSURL.fileURL(withPath: "")` ended the process (see
+  "Ended the process"); on the nearest other input, `NSURL.fileURL(withPath: ".")`, the result
+  has the relative string `./`, the relative path `.` and a base (`f3_class_dot`).
 - F4. A path starting with a tilde, unexpanded: `~/x` and `~` with `isDirectory: false`:
   `relativeString`, `relativePath`, whether a base exists (expanded to a home directory, or
   kept as a relative path named `~`).
@@ -698,7 +705,9 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   URLs of G1 it is recorded with them; for each input of this item it is alone in its probe.
   Answer: `getFileSystemRepresentation` answers `false` only for `%00` in the path
   (`g3_get_file_nul_escape`); the property returns for every input but that one, which ended
-  the process (see "Ended the process").
+  the process (see "Ended the process"). On that receiver `path` is not `nil` and holds the
+  decoded NUL byte, `/nashi/a`, 0, `b` (`g3_property_file_nul_escape_path`); with `%01` instead
+  the property returns the bytes `/nashi/a`, 1, `b` (`g3_property_file_soh_escape`).
 - G4. Agreement: the string from `fileSystemRepresentation`, from
   `getFileSystemRepresentation`, from `path`, and from `URL.withUnsafeFileSystemRepresentation`
   for the URL of G1 (four strings).
@@ -808,7 +817,8 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   `absoluteString`s), an invalid scheme (`1x`, empty). "Is nil" and `absoluteString`. The
   encoding domain of the path is recorded whole as in F8, one array of 127 entries.
   Answer for the paths that do not start with `/`: the empty path and `a` ended the process (see
-  "Ended the process").
+  "Ended the process"). The path `/` gives `http://example.com/` (`x2_path_root`) and `/a` gives
+  `http://example.com/a` (`x2_path_slash_a`), neither `nil`.
 - X3. A chain: `fileURL(withPath:isDirectory:)`, bridged to `NSURL`, `appendingPathComponent`,
   `appendingPathExtension`, `deletingPathExtension`, `deletingLastPathComponent`: after each
   step `absoluteString`, and at the end `isEqual` to the start.
