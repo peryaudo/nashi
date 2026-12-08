@@ -1903,7 +1903,11 @@ Cycle 61:
   process (P10).
 - Q25: a barrier on an empty queue had not run when `waitUntilAllOperationsAreFinished()`
   returned and ran afterwards, off the main thread, with `OperationQueue.current` not the queue
-  (`q25_barrier_empty`). Q26: two barriers on a suspended empty queue are not counted, ran
+  (`q25_barrier_empty`). The first of these is a race, not a documented order: nothing
+  orders the barrier's thread against the return of the wait on an empty queue, and Nashi's
+  barrier, started on a Dispatch thread at once, has been seen to finish first (`make check`
+  of Foundation/RetiredRuleReference recorded `ran_at_wait_return` `true`); the record breaks
+  "Making a race impossible, not unlikely" above and is left to a probe change. Q26: two barriers on a suspended empty queue are not counted, ran
   while the queue was suspended, in the order added (`q26_barriers_suspended`). Q27: a barrier
   behind two operations of a suspended queue never ran once `cancelAllOperations()` was called;
   neither operation ran `main()` and both are cancelled (`q27_barrier_cancel_all`).
