@@ -24,18 +24,20 @@ copies earlier lines: a message (message.id, else requestId, else uuid) is count
 first file that holds it, with the largest value of each count. Lines whose message.model is
 "<synthetic>" are errors written by Claude Code, not requests.
 
-Time categories, per agent, each second counted once (priority B, A, then C to F):
-  A  LLM generation: from the line before an assistant message to that message's last line.
-  B  Usage-limit wait. Marker: an assistant line with "isApiErrorMessage": true and model
-     "<synthetic>" whose "error" or text names a limit (rate_limit, usage limit, limit reached),
-     or a system line with subtype "api_error"; the wait runs to the next real assistant line.
-     No such line existed in this host's transcripts when this was written (the one synthetic
-     line was error "authentication_failed"), so the marker is the documented shape, unobserved.
-  C build, D test, E simulator/oracle, F other: the time of tool calls (tool_use to its
-     tool_result; parallel calls as the union of their intervals), by COMMANDS below. Agent and
-     Workflow calls are left out: the children count that time. An agent of type nashi-runner
-     runs one command, and all its time outside A and B takes that command's category;
-     harness/land is split into C and D by the "phases" seconds of its final JSON line.
+Time categories, per agent, each second counted once (priority: usage-limit wait, LLM generation,
+then build, test, simulator/oracle, other commands):
+  llm     LLM generation: from the line before an assistant message to that message's last line.
+  wait    Usage-limit wait. Marker: an assistant line with "isApiErrorMessage": true and model
+          "<synthetic>" whose "error" or text names a limit (rate_limit, usage limit, limit reached),
+          or a system line with subtype "api_error"; the wait runs to the next real assistant line.
+          No such line existed in this host's transcripts when this was written (the one synthetic
+          line was error "authentication_failed"), so the marker is the documented shape, unobserved.
+  build, test, oracle (simulator/oracle), other (other commands): the time of tool calls
+          (tool_use to its tool_result; parallel calls as the union of their intervals), by
+          COMMANDS below. Agent and Workflow calls are left out: the children count that time.
+          An agent of type nashi-runner runs one command, and all its time outside LLM generation
+          and usage-limit waits takes that command's category; harness/land is split into build
+          and test by the "phases" seconds of its final JSON line.
 Time between a session's turns is not counted, so an idle supervisor costs nothing here; for the
 same reason a limit wait of the supervisor that leaves no marker cannot be told from idling.
 
@@ -55,24 +57,24 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.expanduser("~/.cache/nashi-profiler")
 SAMPLE_S, KEEP_S, EXPIRY_S, RUNNING_S, RECENT = 5, 24 * 3600, 300, 360, 10
-CATS = ["A", "B", "C", "D", "E", "F"]
+CATS = ["llm", "wait", "build", "test", "oracle", "other"]
 TOKEN_KEYS = ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")
 MODELS = ("fable", "opus", "sonnet")
 CHILD_TOOLS = {"Agent", "Task", "Workflow"}
 LIMIT = re.compile(r"rate.?limit|usage limit|limit reached", re.I)
-# Category of a command: the first match wins; anything else is F.
+# Category of a command: the first match wins; anything else is "other".
 COMMANDS = [
-    ("E", re.compile(r"oracle-request|oracle/|xcodebuild|simctl")),
-    ("D", re.compile(r"make (check|test|conform|lint)|tools/conform|swift test|hook-test|check-suites|"
-                     r"test_\w+\.py|nightly|fuzz")),
-    ("C", re.compile(r"make build|tools/build|swift build|swiftc|clang|cmake|ninja|build-frameworks|"
-                     r"build-module|toolchain/build|harness/item start|nashi build|apps/")),
+    ("oracle", re.compile(r"oracle-request|oracle/|xcodebuild|simctl")),
+    ("test", re.compile(r"make (check|test|conform|lint)|tools/conform|swift test|hook-test|check-suites|"
+                        r"test_\w+\.py|nightly|fuzz")),
+    ("build", re.compile(r"make build|tools/build|swift build|swiftc|clang|cmake|ninja|build-frameworks|"
+                         r"build-module|toolchain/build|harness/item start|nashi build|apps/")),
 ]
 PHASES = re.compile(r'"phases"\s*:\s*(\{[^{}]*\})')
 
 
 def category(command):
-    return next((cat for cat, rx in COMMANDS if rx.search(command)), "F")
+    return next((cat for cat, rx in COMMANDS if rx.search(command)), "other")
 
 
 def epoch(stamp):
@@ -181,7 +183,7 @@ class Agent:
         for b in blocks:
             if b.get("type") == "tool_use":
                 name, given = b.get("name"), b.get("input") if isinstance(b.get("input"), dict) else {}
-                cat = "F"
+                cat = "other"
                 if name == "Bash":
                     self.command = str(given.get("command"))
                     self.runner = self.runner or self.command
@@ -191,8 +193,8 @@ class Agent:
     def segments(self, now):
         """[(start, end, category)], no two overlapping."""
         live = self.last is not None and now - self.last < RUNNING_S
-        marks = [(m[0], m[1], "A") for m in self.messages.values()]
-        marks += [(s, e or (now if live else s), "B") for s, e in self.waits]
+        marks = [(m[0], m[1], "llm") for m in self.messages.values()]
+        marks += [(s, e or (now if live else s), "wait") for s, e in self.waits]
         if self.role == "nashi-runner" and self.first:
             end = now if live and self.open_tools else self.last
             command = self.runner or ""
@@ -201,7 +203,7 @@ class Agent:
                 build = float(p.get("build_s") or 0)
                 rest = sum(float(p.get(k) or 0) for k in ("unit_s", "probes_s", "lint_s"))
                 cut = self.first + (end - self.first) * (build / (build + rest) if build + rest else 0)
-                marks += [(self.first, cut, "C"), (cut, end, "D")]
+                marks += [(self.first, cut, "build"), (cut, end, "test")]
             else:
                 marks.append((self.first, end, category(command)))
         else:
@@ -211,7 +213,7 @@ class Agent:
         events = sorted([(s, 1, cat) for s, e, cat in marks if e > s] + [(e, -1, cat) for s, e, cat in marks if e > s])
         active, out, at = dict.fromkeys(CATS, 0), [], None
         for t, change, cat in events:
-            top = next((c for c in ("B", "A", "C", "D", "E", "F") if active[c]), None)
+            top = next((c for c in ("wait", "llm", "build", "test", "oracle", "other") if active[c]), None)
             if top and t > at:
                 out.append((at, t, top))
             active[cat] += change
@@ -362,6 +364,7 @@ table{border-collapse:collapse;margin-top:4px} td,th{padding:1px 8px;text-align:
 th{font-weight:500;color:#555} td:first-child,th:first-child{text-align:left}
 .key span{display:inline-block;margin-right:12px} .key i{display:inline-block;width:10px;height:10px;margin-right:4px}
 svg{display:block;width:100%}
+.label{color:#555;margin-top:6px} .label .key span{margin:0 0 0 10px} .model{margin-top:2px}
 </style></head><body>
 <h1>Nashi profiler</h1>
 <div class="key" id="key"></div>
@@ -372,28 +375,47 @@ A usage-limit wait of the supervisor that leaves no marker in its transcript can
 <h2>Totals</h2><div id="total"></div>
 <h2>Loops, most recent first</h2><div id="loops"></div>
 <script>
-const CATS={A:["LLM generation","#4c78a8"],B:["Usage-limit wait","#d62728"],C:["Build","#f2a33a"],
-  D:["Test","#59a14f"],E:["Simulator/oracle","#9467bd"],F:["Other commands","#8c8c8c"]};
-const KEYS=["input_tokens","output_tokens","cache_read_input_tokens","cache_creation_input_tokens"];
-document.getElementById("key").innerHTML=Object.entries(CATS).map(([k,[n,c]])=>`<span><i style="background:${c}"></i>${k}. ${n}</span>`).join("");
+const CATS={llm:["LLM generation","#4c78a8"],wait:["Usage-limit wait","#d62728"],build:["Build","#f2a33a"],
+  test:["Test","#59a14f"],oracle:["Simulator/oracle","#9467bd"],other:["Other commands","#8c8c8c"]};
+const KEYS={input_tokens:["input","#4c78a8"],output_tokens:["output","#e15759"],
+  cache_read_input_tokens:["cache read","#76b7b2"],cache_creation_input_tokens:["cache creation","#edc948"]};
+const ROLES={supervisor:"#4c78a8",planner:"#f58518","spec-author":"#54a24b","probe-author":"#b279a2",
+  implementer:"#e45756",reviewer:"#72b7b2",runner:"#eeca3b"};
+const SPARE=["#ff9da6","#9d755d","#bab0ac","#17becf","#bcbd22"];
+const roleColor=role=>{if(ROLES[role])return ROLES[role];let h=0;for(const c of role)h=(h*31+c.charCodeAt(0))>>>0;return SPARE[h%SPARE.length]};
+document.getElementById("key").innerHTML=Object.values(CATS).map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join("");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function dur(s){s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+" h ":"")+(h||m?m+" min ":"")+s%60+" s"}
 const num=n=>n.toLocaleString("en-US");
-function bar(r,scale){
-  const sum=Object.values(r.times).reduce((a,b)=>a+b,0),max=Math.max(sum,r.wall,1)*(scale||1);let x=0,out="";
-  for(const k in CATS){const w=r.times[k]/max*1000;if(w>0)out+=`<rect x="${x}" y="2" width="${w}" height="16" fill="${CATS[k][1]}"><title>${k}. ${CATS[k][0]}: ${dur(r.times[k])} (${(100*r.times[k]/sum).toFixed(1)}%)</title></rect>`;x+=w}
+const pct=(v,sum)=>(100*v/sum).toFixed(1)+"%";
+// segs: [[label, value, color, hover text]]; width of the whole bar = total/max.
+function stacked(segs,max,extra){
+  let x=0,out="";
+  for(const [,v,c,t] of segs){const w=v/max*1000;if(w>0)out+=`<rect x="${x}" y="2" width="${w}" height="16" fill="${c}"><title>${esc(t)}</title></rect>`;x+=w}
+  return `<svg viewBox="0 0 1000 20" preserveAspectRatio="none" height="20">${out}${extra||""}</svg>`}
+function bar(r){
+  const sum=Object.values(r.times).reduce((a,b)=>a+b,0),max=Math.max(sum,r.wall,1);
+  const segs=Object.entries(CATS).map(([k,[n,c]])=>[n,r.times[k],c,`${n}: ${dur(r.times[k])} (${pct(r.times[k],sum)})`]);
   const wx=Math.min(999,r.wall/max*1000);
-  out+=`<rect x="${wx-1}" y="0" width="2" height="20" fill="#000"><title>wall clock: ${dur(r.wall)}</title></rect>`;
-  return `<svg viewBox="0 0 1000 20" preserveAspectRatio="none" height="20">${out}</svg>
-    <div class="dim">${Object.keys(CATS).filter(k=>r.times[k]>0).map(k=>k+" "+dur(r.times[k])).join(" · ")} — agent time ${dur(sum)}, wall clock ${dur(r.wall)}</div>`}
-function models(r){
-  const rows=Object.entries(r.models).map(([m,v])=>{const all=v.input_tokens+v.cache_read_input_tokens+v.cache_creation_input_tokens;
-    return `<tr><td>${m}</td>${KEYS.map(k=>`<td title="${v[k]} tokens">${num(v[k])}</td>`).join("")}<td>${all?(100*v.cache_read_input_tokens/all).toFixed(1)+"%":"–"}</td><td>${v.requests}</td><td class="${v.expiries?"red":""}">${v.expiries}</td></tr>`}).join("");
-  const ex=r.expiries.map(e=>`<div class="red" title="${esc(e.command)}">cache expiry: ${esc(e.role)} ${esc(e.agent)} waited ${dur(e.gap)} after: ${esc(e.command.slice(0,110))||"(no command)"}</div>`).join("");
-  return (rows?`<table><tr><th>model</th><th>input</th><th>output</th><th>cache read</th><th>cache creation</th><th>cache-read ratio</th><th>requests</th><th>cache expiries</th></tr>${rows}</table>`:"")+ex}
+  const tick=`<rect x="${wx-1}" y="0" width="2" height="20" fill="#000"><title>wall clock: ${dur(r.wall)}</title></rect>`;
+  return `<div class="label">time by category</div>${stacked(segs,max,tick)}
+    <div class="dim">agent time ${dur(sum)}, wall clock ${dur(r.wall)}</div>`}
 function roles(r){
   const all=Object.entries(r.by_role||{}).sort((a,b)=>b[1]-a[1]),sum=all.reduce((a,b)=>a+b[1],0);
-  return sum?`<div class="dim">time by role: ${all.map(([k,v])=>`${esc(k.replace("nashi-",""))} ${(100*v/sum).toFixed(0)}% (${dur(v)})`).join(" · ")}</div>`:""}
+  if(!sum)return "";
+  const segs=all.map(([k,v])=>{const n=k.replace("nashi-","");return [n,v,roleColor(n),`${n}: ${dur(v)} (${pct(v,sum)})`]});
+  const key=segs.map(([n,,c])=>`<span><i style="background:${c}"></i>${esc(n)}</span>`).join("");
+  return `<div class="label">time by role <span class="key">${key}</span></div>${stacked(segs,sum)}`}
+function models(r){
+  const list=Object.entries(r.models);
+  const totals=list.map(([,v])=>Object.keys(KEYS).reduce((a,k)=>a+v[k],0)),max=Math.max(1,...totals);
+  const key=Object.values(KEYS).map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join("");
+  const rows=list.map(([m,v],i)=>{
+    const all=v.input_tokens+v.cache_read_input_tokens+v.cache_creation_input_tokens;
+    const segs=Object.entries(KEYS).map(([k,[n,c]])=>[n,v[k],c,`${m} ${n}: ${num(v[k])} tokens (${pct(v[k],totals[i]||1)})`]);
+    return `<div class="model"><span>${esc(m)}</span> <span class="dim">${num(totals[i])} tokens · cache-read ratio ${all?pct(v.cache_read_input_tokens,all):"–"} · ${v.requests} requests · </span><span class="${v.expiries?"red":"dim"}">${v.expiries} cache expiries</span>${stacked(segs,max)}</div>`}).join("");
+  const ex=r.expiries.map(e=>`<div class="red" title="${esc(e.command)}">cache expiry: ${esc(e.role)} ${esc(e.agent)} waited ${dur(e.gap)} after: ${esc(e.command.slice(0,110))||"(no command)"}</div>`).join("");
+  return (rows?`<div class="label">tokens by model <span class="key">${key}</span></div>${rows}`:"")+ex}
 function row(r){
   const u=r.util?` · avg CPU ${r.util.cpu.toFixed(0)}%, memory ${r.util.mem.toFixed(0)}%`:"";
   const when=r.start?` <span class="dim">${new Date(r.start*1000).toLocaleString()}${r.running?" · running":""}${u}</span>`:`<span class="dim">${u}</span>`;
