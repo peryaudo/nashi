@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/u35_mutable_string_insert",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "axybcd"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "k=1", "k=1", "k=1", "j=2", "j=2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d646d900958a6b0708c65b8f0f7dae175568d875e534fb7ee3ec56894dac0600"
+}

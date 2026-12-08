@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/q1_equal_same_content",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b32413af5c116ac488cf6913cf58823b43baa435b5bad90d11ebbec559a17a1"
+}

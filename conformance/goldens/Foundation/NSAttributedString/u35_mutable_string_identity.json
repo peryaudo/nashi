@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u35_mutable_string_identity",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8bce0bebb56482262caf5c4081f5da39895f39c5bcc91f102eb7e2900b69f54"
+}

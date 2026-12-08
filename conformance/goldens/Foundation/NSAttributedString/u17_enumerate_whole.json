@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSAttributedString/u17_enumerate_whole",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 6]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10356607d6c104dcad9a4c9612432538babde52509a4450f985282bb76654d3d"
+}

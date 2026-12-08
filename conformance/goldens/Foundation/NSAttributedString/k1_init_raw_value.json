@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/k1_init_raw_value",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "abc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acc83b7c9f9ea4b18dce82bdecc6d4528e046b31cc078f8197be358082d01f07"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u7_swift_struct",
+  "records": [
+    {
+      "key": "x",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e4bcc6241478860ee113abe16b336ffadb20113b00069c7bcf389cff2045de1"
+}

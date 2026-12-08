@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/compile_NSAttributedString_EnumerationOptions_conforms_setalgebra",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64f879bf5a30a80120f78ed6829e58e4d5ef0174431824ff271c5d0fe89a3974"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/m9_mutable_string_keeps_attributes",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["", "k=1", "k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f623d14725bf4b036d51b1cdfe921592f28b26d73bbe2a58dc86353d120f21dc"
+}

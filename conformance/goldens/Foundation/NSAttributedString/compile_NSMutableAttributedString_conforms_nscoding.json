@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_conforms_nscoding",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de993f71dbc8ffa42d745505264730937256d283c135c800de2ce84adc8853af"
+}

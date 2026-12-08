@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u36_end_without_begin",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "k=1", "k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9d2aad9b10474a775e4186c9c5ebb33ae201952614bf9b52d53abd3687b5373"
+}

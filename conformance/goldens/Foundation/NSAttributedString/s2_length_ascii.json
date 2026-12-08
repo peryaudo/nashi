@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/s2_length_ascii",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9b2feb81e4d686ec2204312a8f0898549fbf174ecb98457e096e59ee83e0462"
+}

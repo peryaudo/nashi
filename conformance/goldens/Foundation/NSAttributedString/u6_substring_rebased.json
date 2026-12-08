@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u6_substring_rebased",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e017b73b04c54983cd9bf2310c9854387c667051686cf8a4a89dc867b5aa1ea"
+}

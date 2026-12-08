@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/c3_init_attributed_cells",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abcd"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["", "k=1", "k=1", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e345d99ae6ee1507024c1ad4aaca25114cf649b63f7009e4ec77d63dd0492327"
+}

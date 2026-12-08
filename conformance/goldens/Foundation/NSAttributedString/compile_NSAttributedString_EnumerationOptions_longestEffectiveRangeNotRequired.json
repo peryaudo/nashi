@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/compile_NSAttributedString_EnumerationOptions_longestEffectiveRangeNotRequired",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e23ed375baa5c571f1317737c2a2716c69405f2a62528be73d28b92a693b7a89"
+}

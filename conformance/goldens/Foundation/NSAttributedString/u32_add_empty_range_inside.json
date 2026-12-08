@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u32_add_empty_range_inside",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "k=1", "k=1", "k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e69649ce073c6226fe26c50d8d0cee0d7c2146f83e4c77a8418322f6238c276"
+}

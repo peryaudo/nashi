@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u8_plain_count",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69e151f8e11255cc6f2bed639fff216492ab078715ab9f4f78a9bb58e644c426"
+}

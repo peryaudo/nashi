@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u36_visible_before_end_other",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": ["x=4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "944e1ed5c04bab3211287418e785692fd01142e77097d45cb4c9b50af2a9e9f6"
+}

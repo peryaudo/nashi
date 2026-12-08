@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/s3_substring_whole_text",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abcdef"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c97fd0095968e1b27902a62fe2cf4d546b8765f9ddaeb3a1cb95242598b90deb"
+}

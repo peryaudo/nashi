@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/m4_add_dictionary_other",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["x=1", "x=1,y=5,z=6", "y=5,z=6", "y=5,z=6", "y=5,z=6", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75b636def6456d1b5cf00142cf24e00d59d0dc84b30b64f30a74058daeb8eab7"
+}

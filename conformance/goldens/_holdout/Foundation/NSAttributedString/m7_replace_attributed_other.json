@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/m7_replace_attributed_other",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abPQg"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["x=3", "x=3", "x=5,y=4", "x=5,y=4", "x=3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90c12197c768b0e5aae402fa18d16fb6d7888746cb7f27bb021984fa789a08ca"
+}

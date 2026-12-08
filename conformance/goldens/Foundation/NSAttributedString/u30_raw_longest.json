@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u30_raw_longest",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 1048576
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d11b775363082716fb0085a7fb7809376742fb3d1e5c2dfa17202161840bfbd6"
+}

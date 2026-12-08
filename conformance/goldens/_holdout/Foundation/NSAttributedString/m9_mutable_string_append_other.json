@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/m9_mutable_string_append_other",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "pqrstu"
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50a485554809925ccf757955e99c54fd3c3554158dedb890875018efb95d42b5"
+}

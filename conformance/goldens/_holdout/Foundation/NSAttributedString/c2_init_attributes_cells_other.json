@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/c2_init_attributes_cells_other",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["x=9,y=8,z=7", "x=9,y=8,z=7"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48a530e4145ceddd7c1ab4c79b7b4d24fe9a21f5ea249c9c2daa017c17e484b7"
+}

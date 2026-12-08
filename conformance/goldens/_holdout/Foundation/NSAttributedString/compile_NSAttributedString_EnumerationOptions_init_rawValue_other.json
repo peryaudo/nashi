@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/compile_NSAttributedString_EnumerationOptions_init_rawValue_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb6ffd92725be456d0c7caacb0fe072ba15308babe1c5800a6883200247094ef"
+}

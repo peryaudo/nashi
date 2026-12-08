@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/a4_attribute_present_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "11"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e739e6fdf5f553e18eb792146d1b5af0611c443fac8e47913fcbcdfc606cf59"
+}

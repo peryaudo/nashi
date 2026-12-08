@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u11_number_int_double",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f07dd1bbf3663ce052a6dd4f6568cacc74039693ec214ba762c957442ad6d1a5"
+}

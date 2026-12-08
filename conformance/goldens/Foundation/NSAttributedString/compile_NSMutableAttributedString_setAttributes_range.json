@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_setAttributes_range",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5be906d67057f2248160d00a14afe753e77a24bf992da6032f8d120dea1fc9e"
+}

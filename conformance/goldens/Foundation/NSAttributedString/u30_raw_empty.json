@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u30_raw_empty",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "652ff643c11d7d3db6d05d3ddd025e2da1cc1b232a4d3b3b7cebc559d70c8f3c"
+}

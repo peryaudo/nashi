@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/c3_init_attributed_isequal",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa90ba88299a8b482ff5934a487c0beac7a25c961b463af52b8f9151a42777d6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u25_copy_mutable_class",
+  "records": [
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1d7e2b83e241d0f4a7e067a398b20b082ceb58cefcbc5c93c8c729409ee07e2"
+}

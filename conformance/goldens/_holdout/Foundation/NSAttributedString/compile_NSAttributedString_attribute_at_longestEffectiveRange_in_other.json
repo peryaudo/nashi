@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/compile_NSAttributedString_attribute_at_longestEffectiveRange_in_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a82494fc08e9a878eae42fec2d14828ba7a5f79612ea612e3a569e1f43307223"
+}

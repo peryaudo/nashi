@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/u28_insert_at_length",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abcdXY"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "k=1", "k=1", "k=1", "j=2", "j=2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce86b3a93a9181be1d23d57b0a5ffab96fe68194fec571058b7c62096cfa6c39"
+}

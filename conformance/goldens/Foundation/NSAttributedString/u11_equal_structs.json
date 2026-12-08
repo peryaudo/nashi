@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u11_equal_structs",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bc18832e126647d2484386bcf9fb808bcd408dc701cb339272ef32c833b0736"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u22_mutable_string_values",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56d7b1033853c13a3668d046e188960c93e5320b6d7c782c698b9d332575994f"
+}

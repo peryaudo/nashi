@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u38_normalization_as_attribute",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b4785386089b3cf3bff9b9334c9b01020add7b66aaa1b0e8932b3dd631dc85f"
+}

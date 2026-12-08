@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/x1_attributes_empty_index0",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6a4a8c7b76b39fba3edc82b6784cb73d5f0feef84ed66af1eca59747bd12097"
+}

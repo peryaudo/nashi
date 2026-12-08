@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/compile_NSAttributedString_Key_conforms_rawrepresentable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e2afbcfe2f8c33cc8fdab48206cdc728f0dcbb2744b216a724d3df451b874e8"
+}

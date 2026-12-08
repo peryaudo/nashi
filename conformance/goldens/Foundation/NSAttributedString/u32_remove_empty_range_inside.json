@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u32_remove_empty_range_inside",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "k=1", "k=1", "k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a797064652450612d996b5c2b7479ab1a7ea08b1a2f5ed8ff86414649ffd5a28"
+}

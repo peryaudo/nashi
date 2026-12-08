@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/e1_attributes_stop_second",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecae5d7f1557e9be7a51ce94be488b0638fdb02065cf92b93c466d2c23b57918"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u11_equal_mutable_strings",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e03540e8d8ea31830d11c8f38ddb611fff041e07905099570f5d1777bb97dde"
+}

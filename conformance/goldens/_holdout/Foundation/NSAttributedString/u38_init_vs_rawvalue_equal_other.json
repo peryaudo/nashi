@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u38_init_vs_rawvalue_equal_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "048696f74f5add5f90383f3adf4c92fc61fa9db798bd37c837afca4b47916d54"
+}

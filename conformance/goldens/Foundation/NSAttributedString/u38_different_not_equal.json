@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u38_different_not_equal",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0670666838948a6e8fe7d6015af31b4fbff3668d2c7d239b618674b3b908823c"
+}

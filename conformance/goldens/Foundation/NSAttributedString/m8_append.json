@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/m8_append",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abXY"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "k=1", "j=2", "j=2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2bcc5ece7b413386c3ab1ebd462e1a915198732d99c9dc1259cbd453745edfc"
+}

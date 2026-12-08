@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/a2_range_one_add",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [2, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1f2440689885bec0e65c31a5e5e56a23d757b0a7575e70fdeb8ea47da78f0e9"
+}

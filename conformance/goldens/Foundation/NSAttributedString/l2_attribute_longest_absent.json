@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/l2_attribute_longest_absent",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [4, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73c08f684ae8bbe26d6c036bc49be711a2c3d9b70022e546c213b7879f5bc7f0"
+}

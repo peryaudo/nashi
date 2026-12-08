@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u24_hash_with_without_attribute",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f0e180bc7f4450b5d824ba78fe58570c8970a53ff5bdbc191a05b944008671f"
+}

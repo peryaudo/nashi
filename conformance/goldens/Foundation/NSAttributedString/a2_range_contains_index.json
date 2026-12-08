@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/a2_range_contains_index",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e43661760f8a118ccacf52ac67e0bbd307d70e31908ed8358a92ee582be68a2"
+}

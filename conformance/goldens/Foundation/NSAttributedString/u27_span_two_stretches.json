@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u27_span_two_stretches",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "k=1", "k=1", "k=1", "j=2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4535993c3abc03a59037d91b631561f8736a6703fbdfcb7b74ecb649060e4abc"
+}

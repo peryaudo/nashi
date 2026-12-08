@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u28_append_empty",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64286eb4f325c397613cca4d041449126a21c6594305863ac77d4a44e4e9b7db"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_mutableString",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bded16cbe2920bea1cfdbed5a8be90808272b0e374c6e0c8a76c7b8f500183ef"
+}

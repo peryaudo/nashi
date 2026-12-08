@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/m2_replace_takes_first",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abXYf"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["", "", "k=1", "k=1", "k=2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71046a648bbef2ac7a6ac7c33eaad2498800042f3e700b84c0169cf1e4c15658"
+}

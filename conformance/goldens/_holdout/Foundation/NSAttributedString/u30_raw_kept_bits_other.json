@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u30_raw_kept_bits_other",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e307b5368d5821ab2bed76b350083d5878cb0eafb8c3f22360c84728c2fba5af"
+}

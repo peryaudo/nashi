@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/a2_range_single_stretch",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdb287688bb029dc5146fa2b432b2758d19fbd914d452e4ccd5b43a04ed37bb5"
+}

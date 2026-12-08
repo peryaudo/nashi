@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/m9_mutable_string_append",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abcdxy"
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6d2ee40dab93d0bcfdcfa88c2987ff2723b79101ee28318102316bde36f0359"
+}

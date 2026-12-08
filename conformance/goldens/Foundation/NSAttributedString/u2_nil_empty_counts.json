@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/u2_nil_empty_counts",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff80b58524e665220157704cf666ebefdf4bb358b98e654d190849d00f1b2fc7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/a1_attributes_two_names",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": ["j=2", "k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8cc9f43449a83faf365943b785ba35d3bf48f0e09f1cae3656634ed35e1995a"
+}

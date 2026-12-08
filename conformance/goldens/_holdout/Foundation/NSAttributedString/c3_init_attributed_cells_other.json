@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/c3_init_attributed_cells_other",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "mnopqr"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["x=5", "x=5", "x=5,y=6", "y=6", "y=6", "y=6"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ae4d37de32132db361317e28ef07d864a14913fdf7d9a23748f932a16f32b1e"
+}

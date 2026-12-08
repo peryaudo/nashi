@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/c6_made_up_name_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "17"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b0ecb299dbce684a936e415a63a30765f306f8e0ac7aa332b9560fa38df558a"
+}

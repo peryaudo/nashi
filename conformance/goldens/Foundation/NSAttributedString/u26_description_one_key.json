@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u26_description_one_key",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "ab{\n    k = v;\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ba60e6d67ee53498d413c2160fc13db0e8cd77cceefc7c92a42eb1d165833e8"
+}

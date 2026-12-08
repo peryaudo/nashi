@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/m4_add_one_other",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["x=6", "x=6", "x=6", "x=6,y=7", "x=6,y=7", "x=6,y=7", "x=6"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7dd49fb6c7f2ed781c039a755d1d80cd8fae6a0db2995a499d7489b86277e58"
+}

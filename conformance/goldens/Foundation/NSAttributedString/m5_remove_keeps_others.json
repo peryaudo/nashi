@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/m5_remove_keeps_others",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["j=2", "j=2", "j=2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a040196a839b7a7ab64c0cd5ba8e1ae859cac2c98e0ea121f07ffebf02c61551"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u28_append_plain",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "k=1", "", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e5d3ab906fada9cb29be634cb165b44d99f02cbf81de9bf463da5124210e5b6"
+}

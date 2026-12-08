@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u31_set_nil_other",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["", "", "", "", "x=2,y=3", "x=2,y=3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fec010c4b0e8324b62c7c6d6959e36a32fd17e1d9c705f3e4350345e9283e8a5"
+}

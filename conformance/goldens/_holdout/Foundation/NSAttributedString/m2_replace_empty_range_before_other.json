@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/m2_replace_empty_range_before_other",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["x=5", "x=5", "x=5", "x=5", "x=5", "x=5", "", "", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd1b08c4f6ae1e8abe6494c696617e6524d6b64443fb79e5e27d2185a743dbb2"
+}

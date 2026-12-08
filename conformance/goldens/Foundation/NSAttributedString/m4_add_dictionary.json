@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/m4_add_dictionary",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["i=3,j=2", "i=3,j=2,k=1", "k=1", "k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0aa235af4a9eac5fe83db269bd95d297b0d9411a3dc3cf42dace6a13b68e45d3"
+}

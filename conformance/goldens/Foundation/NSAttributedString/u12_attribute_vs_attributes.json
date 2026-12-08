@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/u12_attribute_vs_attributes",
+  "records": [
+    {
+      "key": "attribute",
+      "kind": "value",
+      "value": [0, 4]
+    },
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "967476388aac8090b866ada4cc79b6dc14c5636ef083f84bbaac20b059897713"
+}

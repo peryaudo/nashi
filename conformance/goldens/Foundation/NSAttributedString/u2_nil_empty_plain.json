@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSAttributedString/u2_nil_empty_plain",
+  "records": [
+    {
+      "key": "nil_empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil_plain",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty_plain",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29df545d97d5073e026dcdbaab3a509ebbcacaaf6dcd897d26deff7d545c256c"
+}

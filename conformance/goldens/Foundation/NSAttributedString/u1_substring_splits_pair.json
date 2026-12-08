@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/u1_substring_splits_pair",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91c2d5c3e1a840a2bdcdda82cc1c14f28f8c369ffad80aee9fafd99798b47847"
+}

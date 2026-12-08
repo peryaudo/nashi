@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSAttributedString/u19_not_required_attribute_other",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 8]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e52dc726af25c811e00294cb46152046899f8fc2130be7de753d5b434acae6c"
+}

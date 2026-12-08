@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/l2_attribute_longest_present_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "6"
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [2, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2119f7e21b3dd5c4636a144f295867feafe03927db20d485ecc731adbc5f4f8"
+}

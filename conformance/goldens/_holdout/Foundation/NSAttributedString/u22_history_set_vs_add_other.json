@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u22_history_set_vs_add_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b29b1bb05c5dd32c2664db9e4a2a4e586014f918a1a0cb2ab8182adee109d89b"
+}

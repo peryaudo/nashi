@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u15_enumerate_absent_stretches",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["0+2:nil", "2+2:1", "4+2:nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7e39773ef97e1fc1db5c596fc49000e68a902197942f0e44b6de7df6343de9b"
+}

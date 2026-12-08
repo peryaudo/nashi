@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u25_copy_mutable_independent_other",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "pqrst"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d33dd827f2e0c1630a53c20d17ca674c49d160975b2f30db640159a242d4cca4"
+}

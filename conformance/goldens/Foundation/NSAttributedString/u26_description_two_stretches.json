@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u26_description_two_stretches",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "ab{\n    k = v;\n}cd{\n    k = w;\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8817301aed95b09a7e0879c6166a4b68fa5704feda9ca2c2dea441314858de9"
+}

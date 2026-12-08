@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u7_object_identity",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51426b992d0a0dcd2e2cc9950da15866efd8ea9354c916566bf1c4c9c03fee09"
+}

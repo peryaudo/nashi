@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/u4_copy_of_mutable_snapshot",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abcd"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "k=1", "", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6739a0a787667f1ec3d4f21dda8139116825f2b99f855ea79996774ad76e632e"
+}

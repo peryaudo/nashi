@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u31_set_nil_isequal_empty",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65161fa1d69120dd685354c39461a60678847ce992748216b289b53c5b9979f3"
+}

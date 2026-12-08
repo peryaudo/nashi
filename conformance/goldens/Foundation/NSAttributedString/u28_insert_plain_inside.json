@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u28_insert_plain_inside",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "k=1", "", "", "k=1", "k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72940cb1c5b489cd7548069771683dce3126f82eb20fcb66e22cd589a503e922"
+}

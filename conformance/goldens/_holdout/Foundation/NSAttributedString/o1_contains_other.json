@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/o1_contains_other",
+  "records": [
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "longest",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "164e7daa1ad0fb9a1f970b8439b92a0712f1dfb4370caa2030a096198f6ff5e9"
+}

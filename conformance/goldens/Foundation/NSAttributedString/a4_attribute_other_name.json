@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/a4_attribute_other_name",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e7c44264b847f71e6fca477e19b7cc4d8f518b3e1184a4f7316a6514f83ab2e"
+}

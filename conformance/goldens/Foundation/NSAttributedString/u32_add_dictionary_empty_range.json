@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u32_add_dictionary_empty_range",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "k=1", "k=1", "k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e665eba3b49e9b5ed919647066f0ab24dfc098d250b15084dd57cc2f06b904e"
+}

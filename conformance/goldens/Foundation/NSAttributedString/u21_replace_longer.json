@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/NSAttributedString/u21_replace_longer",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 2],
+        [4, 2],
+        [6, 2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d210f2924da569d1c23959d6e156fd26f9d0e0a373bd1e92b0994effcb87dd5"
+}

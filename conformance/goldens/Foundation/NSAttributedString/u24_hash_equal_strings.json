@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u24_hash_equal_strings",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30e0e257cf2682b17e612f174f712f8dfa22432d95eacfed3c3b225beb70a88b"
+}

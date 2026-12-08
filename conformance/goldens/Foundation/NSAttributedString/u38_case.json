@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u38_case",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0914691f460c901061c5a8c58bd6dd153ef524ca2265e750fde405d3a7116fee"
+}

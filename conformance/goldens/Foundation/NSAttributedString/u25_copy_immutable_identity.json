@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u25_copy_immutable_identity",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05fa9298f52c2d1b3b32353a1e3a21eefaa9f754f9922c8177562ef8b864a5fe"
+}

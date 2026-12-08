@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u8_plain_effective_range_other",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25ce46a66a27d3fe03ffcaa9688fa01be3c0c362fd7a398f6902925fda782423"
+}

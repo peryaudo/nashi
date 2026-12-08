@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/m7_replace_attributed_empty_range",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abXcd"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["", "", "j=2", "", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39009f7a3ee507010e312e2e39c27cda2f97ccf7cf21df3d62e51adcf1238929"
+}

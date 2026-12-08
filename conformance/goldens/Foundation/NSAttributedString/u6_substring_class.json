@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u6_substring_class",
+  "records": [
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "722fa0db5dc6f2bba99618970a52a91ad8a9752ab837a98db43b0ad5cfe5d5b8"
+}

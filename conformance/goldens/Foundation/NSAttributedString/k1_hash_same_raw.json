@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/k1_hash_same_raw",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99ec7fbcfd389ac64bcc7982a0335660ae2c9f937b09a07e8cbd34959e1d9017"
+}

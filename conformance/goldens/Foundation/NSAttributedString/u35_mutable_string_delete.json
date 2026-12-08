@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/u35_mutable_string_delete",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "ad"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "j=2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5393586f55d04b779672be183d152fa332d2d8514d6d91f8b04f63683e83338"
+}

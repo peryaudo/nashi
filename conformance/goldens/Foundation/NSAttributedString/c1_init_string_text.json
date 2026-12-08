@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/c1_init_string_text",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abc def"
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ec83d7e9986a1f7d9343fe23be531494e57228fa8798584763bfb32d63e522b"
+}

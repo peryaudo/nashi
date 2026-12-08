@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/u35_mutable_string_replace",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "aXYZd"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "k=1", "k=1", "k=1", "j=2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adc1dbbbcc03fdcb6ba3bed12805cc45a957921b0f0db845b432da12f973634f"
+}

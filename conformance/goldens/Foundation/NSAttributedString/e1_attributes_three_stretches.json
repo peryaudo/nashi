@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/e1_attributes_three_stretches",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["0+2:k=1", "2+2:k=2", "4+2:k=3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c753e13648a736be20c02b596bcbe5e8196cbe028ac2621545464ad024b3e2f"
+}

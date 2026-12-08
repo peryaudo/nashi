@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u10_absent_longest_range",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ea44630d90fcfc284bcc2c0d2fd7a093dbe1d2bc5bc90bd131231545bf5a300"
+}

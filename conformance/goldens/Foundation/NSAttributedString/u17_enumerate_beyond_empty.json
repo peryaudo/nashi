@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u17_enumerate_beyond_empty",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bc2b77a50dd22613ac989a98c237954efa85a9dc52ac74ac6d1148336a9163d"
+}

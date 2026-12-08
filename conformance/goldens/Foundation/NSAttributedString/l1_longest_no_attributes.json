@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/l1_longest_no_attributes",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c43d73747e9d99092d21c2373faca4d0894bbedb57eec8cfccc2ff43b792a016"
+}

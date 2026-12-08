@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/m3_set_replaces",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "j=2", "j=2", "k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "414a77d6b44c932cdc5e4d8ef46e569dc0658dffc5bc205f256f88d47f3fab17"
+}

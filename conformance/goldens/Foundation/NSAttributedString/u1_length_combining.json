@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u1_length_combining",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45f3e412139104fea1161554f1e6fd06ff3f5f08dda42d543445f2af266db11d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/compile_NSAttributedString_enumerateAttributes_in_options_using",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19d907e7173ed9aab5cd03a256df8fd8aa11f4a78cebcc3f92f1b37225056346"
+}

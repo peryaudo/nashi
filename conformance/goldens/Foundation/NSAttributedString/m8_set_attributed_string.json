@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/m8_set_attributed_string",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "XYZ"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["", "j=2", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e09647c5be1703b9f5b981b016728848bd6f18439226d036b26471724e431b21"
+}

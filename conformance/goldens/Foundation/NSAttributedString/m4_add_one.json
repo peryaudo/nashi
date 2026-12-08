@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/m4_add_one",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "j=2,k=1", "j=2,k=1", "k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d397c82a3384630326506bce43cdb66928e75aab948b36d9be7b9c8061eb9f61"
+}

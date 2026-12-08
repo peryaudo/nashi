@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u27_into_empty",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c96386115b06dd66c91867e80792c7153477c8733fb548052e7e7eebb5fc3195"
+}

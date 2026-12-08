@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/m3_set_whole",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["j=4,k=3", "j=4,k=3", "j=4,k=3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aad304da62567b7602de1f6d552ce6dca38976312891c2754a7d6d11a5462b4a"
+}

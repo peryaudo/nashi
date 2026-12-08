@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u1_index_unit",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["", "", "", "k=1", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff83fa99de703d1a98c788543931748bcadf04eaeef9478ca71e3c7e50f2f88b"
+}

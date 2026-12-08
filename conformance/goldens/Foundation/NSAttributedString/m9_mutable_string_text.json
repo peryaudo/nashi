@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/m9_mutable_string_text",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "abcd"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae872f6283ccb3ed7b68e53e4941b34d52e4232644d4e5157c7c8e02591cda3f"
+}

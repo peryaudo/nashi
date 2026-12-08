@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u30_raw_reverse",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f38289ccae5c44dd0d0e9a7d0836ba6a55de34f8683dc7869722dd9a7415cbb1"
+}

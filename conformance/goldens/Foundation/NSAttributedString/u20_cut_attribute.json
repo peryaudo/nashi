@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSAttributedString/u20_cut_attribute",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [2, 2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efcd2223b9cd5ac4a7c973e7323e85c3a98f3f0a9005da94ef3965a9e1bce5c4"
+}

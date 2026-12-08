@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u36_nested",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["", "j=2,k=1", "j=2", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a5fcb8065298a9d6819ad148209fcb90dac38ac6c403755f9bd13c92857f6d9"
+}

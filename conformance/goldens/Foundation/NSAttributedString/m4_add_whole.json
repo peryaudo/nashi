@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/m4_add_whole",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "k=1", "k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "664ecf9d0fd4db04cbb3c7b748fedf3389b1c01e42ad2543e1aa9f9455109eab"
+}

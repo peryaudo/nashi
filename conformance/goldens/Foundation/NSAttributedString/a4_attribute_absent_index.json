@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/a4_attribute_absent_index",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2759e3158c4eb7e4cb0fe650a89c1c9c06ed9c80afefff206fb0b168353526a1"
+}

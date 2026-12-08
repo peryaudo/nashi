@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/c5_not_nsstring",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40b39578bab8d041783e4931c3abb74b0d1e8b32c198f77eefeec745bf2711e4"
+}

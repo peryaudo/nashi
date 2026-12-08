@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u23_isequal_attributed",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7076976a1716d4a26e7d93f972cbc1badd7ae645b0cf4c5e3c9147d7edbd0a18"
+}

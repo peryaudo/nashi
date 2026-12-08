@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/u29_insert_self",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "aabb"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "k=1", "k=1", "k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "241ebffd383dca463ff3db63773f905290cec0fa58d50c458e88f6b9591f2172"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/m10_begin_end",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["", "k=1", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74fd7706245d2d3c0eb65b336e8ab020f79a647be1dffbab50149d61801babf6"
+}

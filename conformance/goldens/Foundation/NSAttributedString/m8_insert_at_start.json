@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/m8_insert_at_start",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "Xabc"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["j=2", "k=1", "k=1", "k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "040825d87bf8d036d05620c58b9e55ac5d5ad072c8c95b10b25589fa92a46676"
+}

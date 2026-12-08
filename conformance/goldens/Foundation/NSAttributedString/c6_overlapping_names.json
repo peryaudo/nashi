@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/c6_overlapping_names",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "k=1", "j=2,k=1", "j=2", "j=2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09d8b57fe5253e18c646b1bad8bfc7e6d80a85816f67fdac5c18cf2b91b3fe14"
+}

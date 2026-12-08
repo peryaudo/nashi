@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/l1_longest_last_index",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [3, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cba0d92956016a06cb3baad503fc992be7bce3c6995367a0dd21ee7ffdde3e1"
+}

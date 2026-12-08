@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/s3_substring_middle_other",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "vwx"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["x=3", "", "y=4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e3badd660a11fd2831a5158bb68665fd180c97f74a336569303ff0dbcd49d35"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/c4_immutable_class",
+  "records": [
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3136db5b2d9a0c0a617ab6603bf8f48a8bfec240ba2da3316928cb462f0c0fa"
+}

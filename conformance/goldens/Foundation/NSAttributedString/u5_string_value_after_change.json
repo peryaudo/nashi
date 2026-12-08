@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u5_string_value_after_change",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "abcd"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e88a3c257b5d52bc77087017c68808caf71586f73aca6db478231bf34508ae2"
+}

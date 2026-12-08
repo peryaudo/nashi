@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/a3_nil_pointer",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": ["k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94af8be024abdfdf352a21230b47aa0ae71200b38e48561e0a27a47e0b521cee"
+}

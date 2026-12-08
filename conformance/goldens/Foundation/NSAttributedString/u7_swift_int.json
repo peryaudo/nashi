@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u7_swift_int",
+  "records": [
+    {
+      "key": "int",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e04941407bb955e84d3a2b152b3650a3f80b41340af5c0072b996ea0075a194e"
+}

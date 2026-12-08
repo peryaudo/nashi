@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/s3_substring_middle",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "bcde"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["", "k=1", "k=1", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0712bc0838e01b6f2455fab154032a7dcb0a1ec11e82a5a77c05ec4ced471f0"
+}

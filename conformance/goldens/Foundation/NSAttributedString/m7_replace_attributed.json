@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/m7_replace_attributed",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "aXYZd"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "j=2", "j=2", "j=2", "k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3efe1af1b9d166675955d2953b29d2653dbf19b966a735d82b9b33cb2a7283da"
+}

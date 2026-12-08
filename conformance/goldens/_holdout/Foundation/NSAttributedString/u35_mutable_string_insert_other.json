@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/u35_mutable_string_insert_other",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abcPdef"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["x=1", "x=1", "x=1", "x=1", "y=2", "y=2", "y=2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9995c37ec50c01f6a52e5bdb1df616ac8976e7651ec51a3606a9bede2a410fc"
+}

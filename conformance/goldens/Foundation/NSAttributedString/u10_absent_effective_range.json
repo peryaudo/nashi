@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/u10_absent_effective_range",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b9266f3358440a27ac70fff4d6b215a59e4640095b619b9d5d9803622bd9c47"
+}

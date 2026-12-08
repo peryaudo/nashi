@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u6_substring_whole_isequal",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51139a8a01aae28f9e22364571356ae29ea2dc72dbd52654a41e10604a2fe547"
+}

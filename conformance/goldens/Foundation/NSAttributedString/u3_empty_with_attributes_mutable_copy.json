@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u3_empty_with_attributes_mutable_copy",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": [""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d080beb6b36d758d7f31adbf9707ec852bec430e18cb848c1bd98311656893da"
+}

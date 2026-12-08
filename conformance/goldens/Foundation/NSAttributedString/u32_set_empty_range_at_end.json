@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u32_set_empty_range_at_end",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "k=1", "k=1", "k=1", "k=1", "k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56fe0db4403cd436ea6301e0961fc30775b928c911ac40fb0ea639a0386ea727"
+}

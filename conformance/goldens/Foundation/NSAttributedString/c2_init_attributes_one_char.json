@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/c2_init_attributes_one_char",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": ["k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0563a37d181fe75e7bfedd3a2c2ce4287a0b58d298cbb908c55ae11b3a605baa"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/a6_walk_effective",
+  "records": [
+    {
+      "key": "covered",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f567d68af5fde09f336ecdb6b5f0ae75858e033ddb89dcd04e0275165fe888df"
+}

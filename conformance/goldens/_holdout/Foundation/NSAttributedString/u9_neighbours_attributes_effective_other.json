@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u9_neighbours_attributes_effective_other",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86f793042161b85102388bf173f2947a8d0e022ebcdbc107dbc65b6fe0f48a37"
+}

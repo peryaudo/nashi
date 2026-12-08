@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/NSAttributedString/u19_attributes_split_by_other_names",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 1],
+        [1, 1],
+        [2, 2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf25e79fa4c059c1223dcab02d114c3f5113e1aa99c7033b02ba67c873ad1616"
+}

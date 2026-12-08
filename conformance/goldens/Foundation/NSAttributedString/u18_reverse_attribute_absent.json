@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u18_reverse_attribute_absent",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["4+2:nil", "2+2:1", "0+2:nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e8f0f3649117e0389955c5ca7d0336a39ddd2d1e14b96e1bd8c45bdc2f80652"
+}

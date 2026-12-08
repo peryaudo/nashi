@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/c1_mutable_init_string_cells",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["", "", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcb47ab97a612657668a8cd089b28fd9cdc2e7b2f1dbe1869850cd719f6f7cc1"
+}

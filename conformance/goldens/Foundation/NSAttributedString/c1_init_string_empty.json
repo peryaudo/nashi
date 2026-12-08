@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/c1_init_string_empty",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abda6c09713f2c9137fb73a9d5ef721a6c4457e4c775500bae6d3fcaeddf3d70"
+}

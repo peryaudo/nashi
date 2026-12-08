@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/c3_mutable_init_attributed",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["", "", "k=4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3b79c1dcc9e28f3a12a888f7ab9b74d6514bb906f9fa20aedccc07d10742bf5"
+}

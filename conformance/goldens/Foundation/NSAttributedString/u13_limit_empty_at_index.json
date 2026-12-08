@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u13_limit_empty_at_index",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [2, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "126c9fe362cd1696abbf561d8e8e3456843ea37ee625e5fb6af7d2bdbb3f6538"
+}

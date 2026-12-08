@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u37_kept_dictionary",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": ["k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad7fd617ad46e793ba707fc690c198b41506cc0c15f1497b998c36bb4e176513"
+}

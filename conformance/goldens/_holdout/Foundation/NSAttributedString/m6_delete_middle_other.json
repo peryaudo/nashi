@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/m6_delete_middle_other",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abgh"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["x=1", "x=1", "y=2", "y=2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9be68387a651c1304d79e540ab2f4317dddeb656f64ab24b7b6dfff1b275d920"
+}

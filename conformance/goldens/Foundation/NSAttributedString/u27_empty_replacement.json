@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/u27_empty_replacement",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "ad"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "j=2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "003a36941cc9a6eefd507d8896186bc13d9d43b364365623d8909378fe008b69"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u16_empty_range_inside",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43d87d96209bd1c9e3ba8a9dd9bbd87e9aba0809073735b21e6efcc86bfe513b"
+}

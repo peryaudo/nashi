@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u21_delete_handed_string",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "cdef"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c514cc2226ab3cdc43c5b3640e05dcf02dbf8fc221d9f1adbb0070872fe79251"
+}

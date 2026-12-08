@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_replaceCharacters_in_with_String",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff7fa39952e4d49e57783c118e4eb6a8d894c8146e7c5ab20617c88ba18dd98e"
+}

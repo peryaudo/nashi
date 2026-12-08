@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u34_remove_effective_range",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23c0ced2e780bd1d94a73a0e4628e2f951edb67966cbb572ca97acd4ba0b1629"
+}

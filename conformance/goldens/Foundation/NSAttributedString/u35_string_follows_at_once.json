@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u35_string_follows_at_once",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abcZ"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8218beabf0daa92c760cb13da660b0af04f211fe72de35748c7fef6f01ab95d6"
+}

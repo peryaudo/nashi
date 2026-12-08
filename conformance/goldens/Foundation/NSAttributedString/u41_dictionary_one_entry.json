@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u41_dictionary_one_entry",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b43769169d4c62dfc757ce56267f375a382cafd729d4a59e0bbe445c6d34e5f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/l1_longest_dictionary",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": ["j=2", "k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3936de71377bee68c1042daae17d8b0abbb7d41f29cc84d79bca5f80818ea8f"
+}

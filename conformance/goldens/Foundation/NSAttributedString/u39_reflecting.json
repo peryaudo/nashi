@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u39_reflecting",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "__C.NSAttributedStringKey(_rawValue: k)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bceb9c773928e21745cf1862e65ba48aa5f6dc2a6ea71faef2c9611de2b6306"
+}

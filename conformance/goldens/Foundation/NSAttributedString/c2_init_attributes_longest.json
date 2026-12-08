@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/c2_init_attributes_longest",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4465a6e8ba4cfd0d6016e43521a11c6e816ddb3fe6f07cab2444ab0ff844664e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/u38_empty_key",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd0e6264f46dafea8cd1f131006d1b08383e1284680f3b21f254d6d5a0f90c85"
+}

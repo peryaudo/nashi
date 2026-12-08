@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/l2_attribute_longest_clipped",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [2, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f61c73c3f4f18a43f75b845e27ffb5e8c1082dd424d213aa17d3b9bd28545f9c"
+}

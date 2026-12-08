@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/m8_set_attributed_string_other",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "PQRST"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["y=2", "y=2", "", "", "z=3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "420fe605f72e5a4df5bd44a56819ed167093f663c427fade32f82987585053d5"
+}

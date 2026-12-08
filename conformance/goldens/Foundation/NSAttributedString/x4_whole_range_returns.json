@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/x4_whole_range_returns",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["j=2", "j=2", "j=2", "j=2", "j=2", "j=2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ab12e5c96ea19946260fd8dfe374861d4faed601b97e96da12c0e05058441ac"
+}

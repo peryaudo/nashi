@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u39_describing",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "NSAttributedStringKey(_rawValue: k)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abdf5c5225cc09289ed06297174e4083dedb3df1e0b07890efc9f38c81174b5f"
+}

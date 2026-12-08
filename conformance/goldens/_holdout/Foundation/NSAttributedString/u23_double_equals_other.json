@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u23_double_equals_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c5e569da78129bd8a414b98807622213b2198b0d49be01119acf15672bb7ea0"
+}

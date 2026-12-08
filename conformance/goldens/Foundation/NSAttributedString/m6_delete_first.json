@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/m6_delete_first",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "bc"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["j=2", "j=2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b48a7b564ddcdd8c54545a50c271a9f7f652753e345ee77edb75092cea81fbe1"
+}

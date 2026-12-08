@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u22_number_int_double",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bdf81ec66c8e13fe277aeb7e274ea9ff507caba8824ec49de1282898c94e64e"
+}

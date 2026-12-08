@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/l2_attribute_longest_absent_start",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "765cf5ebbd4a790dd7f922a1a9f8eaffe497ff915a965a7f6c4397c0cc085d26"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u25_mutable_copy_equal",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "936e66391d724dfd2016b0345124e4c2d58ab605666a4fba2452629529dba360"
+}

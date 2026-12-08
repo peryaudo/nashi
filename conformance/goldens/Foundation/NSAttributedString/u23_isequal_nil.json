@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u23_isequal_nil",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "604f9fc775ed24648c8c4f0f4395e6c2efde1fa18e574652759d756070b3a6f6"
+}

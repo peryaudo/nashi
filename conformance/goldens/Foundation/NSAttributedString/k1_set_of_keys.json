@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/k1_set_of_keys",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d95c6bb339141efd313ddf099180e2bbdc97c8ec448612127124a8fb471a7265"
+}

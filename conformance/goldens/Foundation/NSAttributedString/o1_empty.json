@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/o1_empty",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal_reverse",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a99b78291483d270c5c836a73809b87980942c9fcafde2a9aada1cf02c439b0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u34_remove_joins_longest_other",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37255ddaf24666c581caa54932a128668064e4a37404e84aaf7f6ae6a43b08a0"
+}

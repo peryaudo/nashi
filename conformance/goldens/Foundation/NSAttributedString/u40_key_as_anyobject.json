@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u40_key_as_anyobject",
+  "records": [
+    {
+      "key": "nsstring",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c477657a22f47ed18792a53591cac7c4a410a8d435a5a6eff9c047f3079681ed"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/o1_distinct",
+  "records": [
+    {
+      "key": "disjoint",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f47634f3739426eef0d8ac505a3d5cb9e2a46771bc6c2c9e6033a7289a80d5c"
+}

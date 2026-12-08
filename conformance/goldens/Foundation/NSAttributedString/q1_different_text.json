@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/q1_different_text",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65174f61e35b8909cecbeba1bb577eff42d247546bd9358d49c454eef73c47ee"
+}

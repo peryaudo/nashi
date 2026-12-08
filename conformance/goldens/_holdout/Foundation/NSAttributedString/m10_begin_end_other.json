@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/m10_begin_end_other",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abcdZ"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["x=2", "x=2", "", "", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc86dd06be1d1c366fedea5fba6f0c35e46dd69e929a58bc06ea455b0af50703"
+}

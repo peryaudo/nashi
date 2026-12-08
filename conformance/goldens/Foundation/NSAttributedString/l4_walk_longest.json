@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSAttributedString/l4_walk_longest",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1d7c7ad462e8b6bedac3f90a0f82886be142979d3ac36bbfd5d07f6a386d368"
+}

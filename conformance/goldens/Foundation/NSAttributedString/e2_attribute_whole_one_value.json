@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/e2_attribute_whole_one_value",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["0+6:4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11aa9110b1dc0d0fff9edb9e19377d4ba5d0516a2b3ddb5e762725777e70c110"
+}

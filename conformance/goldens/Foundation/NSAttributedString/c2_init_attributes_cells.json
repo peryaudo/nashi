@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/c2_init_attributes_cells",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["j=2,k=1", "j=2,k=1", "j=2,k=1", "j=2,k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b989bf9a530f6447c48e6a7555e66805030f2de3fe4d9b78a9dd0cc98a59aed"
+}

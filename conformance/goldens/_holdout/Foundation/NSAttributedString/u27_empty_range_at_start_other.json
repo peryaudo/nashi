@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u27_empty_range_at_start_other",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["x=2", "x=2", "x=2", "x=2", "x=2", "y=3", "y=3", "y=3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0eef3fd113ba7b4ec3b9404c108b504b1b4144a12aa84ef9c0b865dbce346ff"
+}

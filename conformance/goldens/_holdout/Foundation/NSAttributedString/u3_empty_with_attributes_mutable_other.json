@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u3_empty_with_attributes_mutable_other",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc6391ff34e20f294e165be7442d29e151b17dc4ef8a7d9d1e5b72aeb81461c7"
+}

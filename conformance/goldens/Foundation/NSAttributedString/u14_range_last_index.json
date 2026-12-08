@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u14_range_last_index",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcff5702b7f3da08adca9aca2e48889bb3707bc747b64ace71c2bcd4a0fc3fd4"
+}

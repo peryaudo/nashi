@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/e4_change_attributes_inside",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["j=9,k=1", "j=9,k=1", "j=9,k=2", "j=9,k=2", "j=9,k=3", "j=9,k=3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9c394ad9860f92cb6b28d218dca2e115bdef43d3be56f7d9fea4dc9e542566d"
+}

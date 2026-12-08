@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u38_init_vs_rawvalue_hash",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb4fe818b3f9b1afe14fcf883936096fbcd9c75fb45c8a0be471201d7eaa30c2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/s1_string_ignores_attributes",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abcd"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a4b4807eff8a57284e3bffd5023d192d76bf9943891696fc80f3c969180f7b1"
+}

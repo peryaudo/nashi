@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/u22_immutable_vs_mutable",
+  "records": [
+    {
+      "key": "immutable_to_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable_to_immutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "572ea670d282c218a14fbd2c5d8ab4e75522d7ad2f97f075c5ec528189092385"
+}

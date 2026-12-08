@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u15_enumerate_absent_whole",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["0+3:nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29ddc9dc8ef351ba0a472dfe933f5261271170617c99a1aecad11fb2004657b3"
+}

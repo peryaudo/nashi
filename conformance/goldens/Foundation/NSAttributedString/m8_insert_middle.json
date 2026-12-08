@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/m8_insert_middle",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abXYcd"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "k=1", "j=2", "j=2", "", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97c206480dfeea2e1b13160054234ea2f03bd24d31e66eaffc22bb1b08b1bd2c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u33_add_overwrites_other",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["5", "5", "6", "6", "6", "6", "5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a06bb52a978c924d4dbf83e5e83dc1b4a1b76ecf171faf4730b782db57883545"
+}

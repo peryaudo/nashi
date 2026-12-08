@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u33_add_keeps_other",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["3", "3", "3", "3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b4c2fe491bdadaad0acb62024ab7d5009809439d17188bb90fc983f6a9e0d70"
+}

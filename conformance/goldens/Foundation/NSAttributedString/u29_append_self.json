@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/u29_append_self",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abab"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "", "k=1", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b811de4eceb84586d7c4e8da82cb1edfad1ae99cf116ca378e2067c2a034335d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/k2_raw_value_unicode",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43915655c540a7a3521a1ab2ecf2cd7f9c67bbf266101ebc6e969d2e25ba0893"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u13_limit_outside_index",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [2, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9af93f49e739a23af23af11798111c90b2f68e61a00a62383b3f6148cda65999"
+}

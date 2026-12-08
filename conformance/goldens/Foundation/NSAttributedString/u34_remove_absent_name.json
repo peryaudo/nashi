@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u34_remove_absent_name",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["", "k=1", "k=1", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a617c936b281794582b5a6f61207a38548a36719c4e59e1e557197c2abd04c3"
+}

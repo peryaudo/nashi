@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/a5_range_present",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [1, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6acde52b59724cd10cd8671d91e5869126a6b69b20286804c279e1e95084abd3"
+}

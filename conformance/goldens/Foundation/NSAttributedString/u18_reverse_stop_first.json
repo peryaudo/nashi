@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSAttributedString/u18_reverse_stop_first",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [4, 2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a22b7127121c344514f8d04e630946288b735588b04dd3750a5f3f2154ed4f5"
+}

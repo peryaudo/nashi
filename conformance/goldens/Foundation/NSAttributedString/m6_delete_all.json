@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/m6_delete_all",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3113c5a7b3172748bc4e4ee50f59e081cc98cdc2c950752b32a4cf1ae4baeba"
+}

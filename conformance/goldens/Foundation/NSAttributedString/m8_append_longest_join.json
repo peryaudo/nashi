@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/m8_append_longest_join",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07cbe6bdb5e52e176210d5c1bec467afe8b4e2db8824b8db3a6e4ddef6d1ca43"
+}

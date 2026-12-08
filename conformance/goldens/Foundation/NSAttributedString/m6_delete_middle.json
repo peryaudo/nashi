@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/m6_delete_middle",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "af"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "j=2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f67e28de6b70edda66a7ba76be69c90e456b545d5669ea3b019d61016b7e2ed7"
+}

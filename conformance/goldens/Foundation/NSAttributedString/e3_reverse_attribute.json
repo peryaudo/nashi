@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/e3_reverse_attribute",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["4+2:3", "2+2:2", "0+2:1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e38728e26fabe456c8c995c4acd8fbe21a7ce84faff241889a58dc5c7e2033d8"
+}

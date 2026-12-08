@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/l1_longest_clipped_other",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [5, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ae9254e90a9052bd2bbe68e85a04565aa109dc2b6a76fa2d39a2438e7c6fbf9"
+}

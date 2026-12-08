@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/m2_replace_outside_kept",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "", "", "", "", "", "j=2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6000424c78af095fe47c122d4c4cdcb35f819f577629e426bf51c584c2a03cb7"
+}

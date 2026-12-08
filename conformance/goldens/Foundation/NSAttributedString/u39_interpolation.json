@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u39_interpolation",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "NSAttributedStringKey(_rawValue: k)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a4572a61b8079cab0c77391719cce0e2678b59e3291e918b54d6b452cea3081"
+}

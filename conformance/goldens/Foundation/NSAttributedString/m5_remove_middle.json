@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/m5_remove_middle",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "", "", "k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb8db9fd9fe1c374083331e637e3b385fc8357f67a1bf68ffdb3106618e65ddb"
+}

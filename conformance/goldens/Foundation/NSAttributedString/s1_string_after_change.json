@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/s1_string_after_change",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "aXYZd"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46c34929087e877a579c19dfa610cd8256b176bff88baad4ffef3b8a0ebc5b4f"
+}

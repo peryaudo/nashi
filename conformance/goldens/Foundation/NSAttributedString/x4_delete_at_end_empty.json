@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/x4_delete_at_end_empty",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abcdef"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7efbf612454eaac4d85f1993a054bbe3f2665ee6e34b5c7f1489184b09c09fe9"
+}

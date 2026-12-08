@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/k3_made_up_keys_dictionary",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0aa788e248776a0e38be40e06085230d53410b76656f434d0d7c792ccc340d0b"
+}

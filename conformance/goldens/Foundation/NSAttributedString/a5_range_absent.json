@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/a5_range_absent",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [4, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0548b1a3797bdb5c0d343b966868d761be7a7d43c259bee6ddbf2ed32defe04"
+}

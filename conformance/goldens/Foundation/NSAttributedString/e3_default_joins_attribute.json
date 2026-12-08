@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSAttributedString/e3_default_joins_attribute",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 4]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "301051e1eb95d033fb393215ffb3d197dba68e5790ba19b4f83755fe46837110"
+}

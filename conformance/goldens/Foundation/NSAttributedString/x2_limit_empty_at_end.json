@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/x2_limit_empty_at_end",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9b313546e43f9747bb82969c0ffbc0131101025c59202f78133ec9bdc85f977"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/m8_insert_middle_other",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abcdPQRef"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["", "", "", "x=1", "y=2", "y=2", "y=2", "x=1", "x=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff947901b91cf7edcc6e9e996f059bb8b808ca9f7f09a10f90af3c1dbf82497d"
+}

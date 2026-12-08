@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u25_copy_mutable_independent",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d47f4195879e1398172a594ce6ffdcbbf9251ce8940be21b6d0422cec264498"
+}

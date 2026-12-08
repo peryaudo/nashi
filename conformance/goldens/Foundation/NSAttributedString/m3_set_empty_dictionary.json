@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/m3_set_empty_dictionary",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["", "", "k=1", "k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1418d574ca10cfb359d466970ca7407b6eaf893e0a91aecc48d77e6efe401ce7"
+}

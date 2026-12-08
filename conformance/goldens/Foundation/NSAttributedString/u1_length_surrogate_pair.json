@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u1_length_surrogate_pair",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d13700e5641dad8d2b7748ad65131eb47160b00da6d9e55f1361f1477ae53d2"
+}

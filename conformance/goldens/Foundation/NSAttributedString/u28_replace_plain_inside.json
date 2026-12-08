@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u28_replace_plain_inside",
+  "records": [
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k=1", "", "", "k=1", "k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84a29a7a4d906f87b77df450eb987fbe627db49682c433133a87c6f642f9ef4b"
+}

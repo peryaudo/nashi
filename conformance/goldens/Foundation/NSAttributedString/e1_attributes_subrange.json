@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/e1_attributes_subrange",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["2+2:k=1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a841270931fa5c03afb1c1e8e1b759cbefe210bc6b51108cc2fe27f4ed8d1a9"
+}

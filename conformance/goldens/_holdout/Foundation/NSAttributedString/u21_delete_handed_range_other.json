@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/NSAttributedString/u21_delete_handed_range_other",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 3],
+        [0, 3],
+        [3, 2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cbfd9557b49d4a407820c92db790d65ec83e5b7bf92e47dcdeed2a074716a9f"
+}

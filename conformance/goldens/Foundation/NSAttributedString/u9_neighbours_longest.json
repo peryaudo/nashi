@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u9_neighbours_longest",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7073f7e7eeaf2c8931849f991c616105020a6225db5ec525720278043e37ca5c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/o1_union",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b2718701c085cac2dc6930c866486df52f2c67bcdc4e09af2a080cc7cab3e54"
+}
