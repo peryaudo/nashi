@@ -369,10 +369,29 @@ open class Thread: NSObject {
         }
     }
 
+    /// Before `start()` the value is kept as set and goes onto the scale when the thread starts
+    /// (T13, A5, S2). On the calling thread it is the class method; on another running thread
+    /// it goes onto the scale as the class method puts it, and that thread runs on. A value
+    /// that is no number changes nothing (X29).
     @objc(threadPriority)
     open var threadPriority: Double {
         get { threadLock.held { storedPriority } }
-        @objc(setThreadPriority:) set { threadLock.held { storedPriority = newValue } }
+        @objc(setThreadPriority:) set {
+            guard !newValue.isNaN else {
+                return
+            }
+            if Thread.current === self {
+                _ = Thread.setThreadPriority(newValue)
+                return
+            }
+            threadLock.held {
+                if executing && !finished {
+                    storedPriority = (min(newValue, 1.0) * priorityScale).rounded() / priorityScale
+                } else {
+                    storedPriority = newValue
+                }
+            }
+        }
     }
 
     /// The text of `description`, which ThreadingSupport.m answers with (A2): the address, the
