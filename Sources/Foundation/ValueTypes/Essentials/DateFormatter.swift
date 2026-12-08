@@ -76,8 +76,7 @@ open class DateFormatter: Formatter {
         // ICU floors to the millisecond, so adding half a millisecond rounds to the nearest one,
         // a tie toward +infinity. As CFDateFormatterCreateStringWithAbsoluteTime
         // (swift-corelibs-foundation, CFDateFormatter.c) does, the 1970 offset is added in seconds
-        // before scaling (goldens of Foundation/JSONEncoder date_formatted_fraction_* and
-        // Foundation/DateFormatter/string_from_fraction_*).
+        // before scaling (docs/spec/Foundation/JSONEncoder.md, "Implementation on the target").
         let instant = (date.timeIntervalSinceReferenceDate + 978_307_200) * 1000 + 0.5
         var buffer = [UChar](repeating: 0, count: 64)
         var length = swift_udat_format(format, instant, &buffer, Int32(buffer.count), nil, &status)
