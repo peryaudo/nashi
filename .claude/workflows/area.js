@@ -41,4 +41,5 @@ if (oracle.exit !== 0 && oracle.exit !== 1) return result('stuck', `oracle-refus
 const committed = await run('goldens', wt, `../../harness/commit-goldens ${milestone} ${id}`, 'Oracle')
 if (!committed || committed.exit !== 0) return result('stuck', `the goldens could not be committed: ${committed ? committed.tail.slice(-300) : 'no answer'}`)
 
+// The review and its findings are fix.js's: a finding that names a holdout probe goes to the probe author alone.
 return await workflow('fix', { id, kind, goal, milestone, started: true, baseline })

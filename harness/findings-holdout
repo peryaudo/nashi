@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""harness/findings-holdout <checksum> <findings>: which review findings name a holdout probe (§7.4).
+
+The runner step of .claude/workflows/fix.js before it hands review findings to the implementer;
+the runner may read the holdout, the implementer may not. <findings> is a JSON array of finding
+objects, percent-encoded (only letters, digits and "%-._~"); <checksum> is the FNV-1a 32-bit hash
+of the bytes of <findings>, as 8 lowercase hex digits, so that a command copied wrongly is refused.
+
+A finding names a holdout probe when one of its strings holds, case ignored and not inside a longer
+identifier, the name of a probe of conformance/holdout/ of the current directory's worktree (the
+<name> of conformance/holdout/<Module>/<Area>/<name>.swift), or quotes one of the holdout paths.
+Prints one JSON line, {"count": <findings>, "holdout": [<index of each finding that names one>]},
+which names no probe, and exits 0. Exits 2, printing why to stderr, on a malformed command line,
+a wrong checksum, a missing holdout directory, or an entry of it with the .swift suffix that is
+not a regular file (a symlink, directory, FIFO) or whose name is hidden.
+"""
+import json
+import os
+import re
+import stat
+import subprocess
+import sys
+import urllib.parse
+
+HOLDOUT = os.path.join("conformance", "holdout")
+QUOTED_PATH = re.compile(r"conformance/holdout|goldens/_holdout", re.I)
+ENCODED = re.compile(r"[A-Za-z0-9%._~-]+")
+
+
+def fail(message):
+    sys.stderr.write("findings-holdout: %s\n" % message)
+    sys.exit(2)
+
+
+def fnv1a(data):
+    h = 0x811C9DC5
+    for byte in data:
+        h = ((h ^ byte) * 0x01000193) & 0xFFFFFFFF
+    return "%08x" % h
+
+
+def holdout_pattern(top):
+    root = os.path.join(top, HOLDOUT)
+    try:
+        if not stat.S_ISDIR(os.lstat(root).st_mode):
+            fail("%s is not a directory" % HOLDOUT)
+    except OSError as error:
+        fail("cannot read %s: %s" % (HOLDOUT, error.strerror))
+    names = set()
+
+    def unreadable(error):
+        fail("cannot read below %s: %s" % (HOLDOUT, error.strerror))
+
+    for directory, dirs, files in os.walk(root, onerror=unreadable):
+        for entry in dirs + files:
+            if not entry.lower().endswith(".swift"):
+                continue
+            mode = os.lstat(os.path.join(directory, entry)).st_mode
+            if entry.startswith("."):
+                fail("a hidden name with the .swift suffix is below %s" % HOLDOUT)
+            if not stat.S_ISREG(mode):
+                fail("an entry with the .swift suffix below %s is not a regular file" % HOLDOUT)
+            names.add(entry[: -len(".swift")])
+    words = "|".join(re.escape(name) for name in sorted(names, key=len, reverse=True))
+    return re.compile(r"(?<![A-Za-z0-9_])(?:%s)(?![A-Za-z0-9_])" % words, re.I) if names else None
+
+
+def strings(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, list):
+        for item in value:
+            yield from strings(item)
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            yield key
+            yield from strings(item)
+    elif value is not None:
+        yield json.dumps(value)
+
+
+def names_one(finding, pattern):
+    for text in strings(finding):
+        if QUOTED_PATH.search(text):
+            return True
+        if pattern and pattern.search(text):
+            return True
+    return False
+
+
+def main(argv):
+    if len(argv) != 2 or not re.fullmatch(r"[0-9a-f]{8}", argv[0]) or not ENCODED.fullmatch(argv[1]):
+        fail("usage: harness/findings-holdout <8 hex digits> <percent-encoded JSON array>")
+    checksum, encoded = argv
+    if fnv1a(encoded.encode("ascii")) != checksum:
+        fail("the checksum does not match the findings: the command was not copied as given")
+    try:
+        findings = json.loads(urllib.parse.unquote(encoded, errors="strict"))
+    except (ValueError, UnicodeDecodeError) as error:
+        fail("the findings are not JSON: %s" % error)
+    if not isinstance(findings, list) or not all(isinstance(f, dict) for f in findings):
+        fail("the findings are not a JSON array of objects")
+    top = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
+    if top.returncode != 0:
+        fail("not in a worktree: %s" % top.stderr.strip())
+    pattern = holdout_pattern(top.stdout.strip())
+    holdout = [i for i, finding in enumerate(findings) if names_one(finding, pattern)]
+    print(json.dumps({"count": len(findings), "holdout": holdout}))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

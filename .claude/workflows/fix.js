@@ -55,6 +55,19 @@ async function probes(findings, phase) {
   return null
 }
 
+// The indexes of the findings that name a holdout probe, or null when the check gave no answer. The
+// runner checks, since it may read the holdout; the root checkout's script runs in the worktree, as
+// commit-goldens does. The findings travel percent-encoded, with a checksum the script verifies.
+const fnv1a = text => [...text].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 0x01000193) >>> 0, 0x811c9dc5).toString(16).padStart(8, '0')
+async function namingHoldout(findings, phase) {
+  const encoded = encodeURIComponent(JSON.stringify(findings)).replace(/[!'()*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase())
+  const ran = await run(wt, `../../harness/findings-holdout ${fnv1a(encoded)} ${encoded}`, phase)
+  const answer = ran && ran.exit === 0 ? parsed(ran) : null
+  const valid = answer && answer.count === findings.length && Array.isArray(answer.holdout)
+    && answer.holdout.every(i => Number.isInteger(i) && i >= 0 && i < findings.length)
+  return valid ? answer.holdout : null
+}
+
 async function implement(task, phase) {
   const done = await worker('nashi-implementer', task, phase)
   if (done && done.cappedCommand) await run(wt, done.cappedCommand, phase)
@@ -86,13 +99,17 @@ for (let attempt = 1; attempt <= 2; attempt++) {
   phase('Review')
   const review = await agent(`Review the item's diff.\nITEM: ${id}`, { agentType: 'nashi-reviewer', schema: REVIEW, phase: 'Review', label: `review ${attempt}: ${id}` })
   const must = ((review && review.findings) || []).filter(f => f.mustFix)
-  const inProbes = must.filter(f => f.where === 'probe')
+  // A finding that names a holdout probe goes to the probe author alone (§7.4).
+  const named = must.length ? await namingHoldout(must, 'Review') : []
+  if (!named) return result('stuck', 'the check of the review findings for holdout probe names gave no valid answer', { forPlanner })
+  const inProbes = must.filter((f, i) => f.where === 'probe' || named.includes(i))
+  const inCode = must.filter((f, i) => f.where !== 'probe' && !named.includes(i))
   if (inProbes.length) {
     const ended = await probes(inProbes, 'Review')
     if (ended) return ended
   }
-  if (must.length > inProbes.length) {
-    const ended = await implement(`Apply these must-fix review findings and commit. Report under probeFindings any you cannot settle without changing a probe.\n${JSON.stringify(must.filter(f => f.where !== 'probe'))}`, 'Review')
+  if (inCode.length) {
+    const ended = await implement(`Apply these must-fix review findings and commit. Report under probeFindings any you cannot settle without changing a probe.\n${JSON.stringify(inCode)}`, 'Review')
     if (ended) return ended
   }
   phase('Land')
