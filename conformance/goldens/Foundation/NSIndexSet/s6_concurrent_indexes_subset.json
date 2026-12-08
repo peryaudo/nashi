@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/s6_concurrent_indexes_subset",
+  "records": [
+    {
+      "key": "allPassing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "atMostAll",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "492f2af3646b6af045491e7d3942d210fd7793f0bac34bb31faca03333ab2af5"
+}

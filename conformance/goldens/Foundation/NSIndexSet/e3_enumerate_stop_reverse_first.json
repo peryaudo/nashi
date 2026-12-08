@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/e3_enumerate_stop_reverse_first",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79b09f3f29c31a98671e7d8d3a07b2a6f80d9db87d2d9586a173659b5d4b0886"
+}

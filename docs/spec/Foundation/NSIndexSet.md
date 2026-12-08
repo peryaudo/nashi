@@ -11,9 +11,9 @@ behaviour is `Foundation/NSCoding`'s.
 
 Every statement under "Documented behavior" is an own-words summary of the cited source; nothing
 is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
-make the open answers differ and the value that tells them apart. No statement of this memo rests
-on an observation yet: the oracle has not run this area, and every item under "Unspecified" is
-an open question until a golden of `conformance/goldens/Foundation/NSIndexSet/` answers it. Where
+make the open answers differ and the value that tells them apart. The oracle has run the area
+twice; the goldens of `conformance/goldens/Foundation/NSIndexSet/` answer the items, and the
+answers this memo states are under "What the goldens answered", each with its probe. Where
 the memo names what the oracle found for `Foundation/NSSet` or `Foundation/IndexSet`, it says so,
 and that is a fact about that area only; here it is a reason to keep a case apart, not an
 answer.
@@ -669,20 +669,53 @@ entry that names a `compileProbe`: `compile_<Type>_<member>`, conformances as
 item it answers: the letter and number of the item (`c2_`, `q3_`, `s5_`, `g4_`, `m2_`, `h1_`,
 `b7_` and so on, with K for what the compiler decides) and the case. Every case an item lists has
 a probe of its own. The calls the items mark "may end the process" are each alone in their probe
-(`c2_index_negative`,
-`c3_range_negative_location`, the eight `n2_` probes, `m1_add_negative`, `m1_add_notfound`,
+(`c2_index_negative`, `c3_range_negative_location`, the eight `n2_` probes, `m1_add_negative`,
 `m4_remove_negative`, `m4_remove_notfound`, `h3_left_past_zero`, `h4_right_to_notfound_by1`,
-`h4_right_to_notfound_by2`, `h6_negative_argument`, `x3_mutate_during_enumerate`), made after the
-values of their case that cannot end it; the probes one step short of them are the cases that
-precede them in the same item. K3 (`k3_indexesInRange_*`) and K5 (`k5_nsindexset_sendable`,
-`compile_NSMutableIndexSet_conforms_sendable`) are the probes whose build the oracle may refuse;
-each stands alone so a refusal costs one probe. The uncast spelling of K4 (an `NSIndexSet` where
-`IndexSet` is the parameter) is not written: it would stop the whole build.
+`h6_negative_argument`, `x3_mutate_during_enumerate`), made after the values of their case that
+cannot end it; the probes one step short of them are the cases that precede them in the same
+item. The probes whose build the oracle refused and those whose process ended are removed and
+named under "What the oracle's build refused" and "Ended the process". The uncast spelling of
+K4 (an `NSIndexSet` where `IndexSet` is the parameter) is not written: it would stop the whole
+build.
 
 Holdout probes exist; each observes a behavior that a public probe above also observes with
 other inputs. Nothing else of them is stated here.
 
-No golden exists yet; no statement above rests on an observation.
+Every public probe has a golden except `s6_concurrent_indexes`, which is quarantined ("Not
+stable").
+
+## What the goldens answered
+
+Each answer below is what the named golden records, for those inputs only.
+
+- S2. On `{1, 4, 6, 9}`, `.reverse` has the block see 9, 6, 4, 1 (`s2_order_reverse`).
+- S5. With `.reverse` and a range, the search starts at the top of the range and answers the first
+  passing index it meets, calling the block no further: on `{1, 4, 6, 9}` with (0, 10) and the test
+  `>= 4`, the block saw only 9 and the answer is 9 (`s5_in_reverse_0_10`); with (3, 4) and a test
+  that always passes, the block saw only 6 and the answer is 6 (`s5_in_reverse_3_4`). Without
+  `.reverse`, the same range (3, 4) gives seen 4 and answer 4 (`s5_in_3_4`). The `indexes` variant
+  with `.reverse` gives the passing indexes of the range: (6, 9) for `>= 6` in (0, 10), and (4, 6)
+  in (3, 4).
+- E3. The stop flag ends `enumerate`: set at the second index of `{1, 4, 6}`, the block saw 1, 4
+  (`e3_enumerate_stop`); with `.reverse` on `{1, 4, 6, 9}`, set at the second call, it saw 9, 6
+  (`e3_enumerate_stop_reverse`); set at the first call on `{2, 3, 8}` with `.reverse`, it saw 8
+  only (`e3_enumerate_stop_reverse_first`).
+- S6. The result of `indexes(options: .concurrent, passingTest:)` on 0..<100 with `$0 % 3 == 0`
+  holds only passing indexes and at most 34 of them (`s6_concurrent_indexes_subset`); its exact
+  content is not stable ("Not stable").
+
+## On Linux
+
+Built against the toolchain's Foundation (`make conform FILTER=Foundation/NSIndexSet` on the item
+branch after the oracle's second run): 254 of 282 public probes pass, 27 fail and one is
+quarantined. Of the 27, three ended the process with signal 4 (`e4_enumerate_in_7_1`,
+`s5_in_5_1`, `x4_count_equals_enumerated_7_1`: on `{1, 4, 6, 9}`, a one-index range that
+holds no index of the set and lies between two of its indexes); by the first
+letter of the memo item they are b 7, c 1, e 1, h 1, i 2, n 1, p 1, s 1, t 11, x 1 (`t` the
+descriptions, which on Linux give only the class name and address; `b` the bridge's identity and
+class of the bridged object). They are listed in `docs/known-gaps.md`. The five probes added
+after the first run (`s5_in_reverse_*`, `e3_enumerate_stop_reverse*`,
+`s6_concurrent_indexes_subset`) pass on Linux.
 
 ## For the implementer
 
