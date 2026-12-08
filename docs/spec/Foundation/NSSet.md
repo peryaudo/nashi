@@ -393,3 +393,658 @@ area is a baseline area, and the declarations are owed by `Foundation/NSSetSourc
   appears there as `<null>`. That is a statement about the text an array gives for the element
   in Objective-C; what `description` of the object answers in Swift is item Z5.
 
+## Means of observation
+
+What a probe needs in order to record these behaviors on both platforms; nothing here is a
+statement about Apple's behavior.
+
+- **Record Swift values only.** `Bool`, `Int`, `String`, `Double`, and arrays and string-keyed
+  dictionaries of them. Never hand an `NSSet`, an `NSString`, an `NSNumber`, an `NSNull`, an
+  `AnyHashable`, a `Set<AnyHashable>` or a value of type `Any` to the recorder. A member is
+  recorded by converting it in the probe: `as? String` for a string, `(x as? NSNumber)?.intValue`
+  or `.doubleValue` for a number, `is NSNull` as a `Bool`; an absent value as `nil` through an
+  optional, or, where an item asks, as a `Bool` "is nil" first.
+- **Order.** The order of members is undefined (D18). Wherever an item does not ask about order,
+  a probe sorts what it records (strings by `<`, numbers by value). The items that ask about
+  order (A2) record it as it comes; an order that varies between the oracle's runs is
+  quarantined there and not elsewhere (PROMPT.md §7.2). Agreement between two orders (A1) is
+  recorded as a `Bool` computed in the probe, not as the orders.
+- **Sets made for order items.** Only sets made with `init(array:)` or `add(_:)` from `NSString`
+  or `NSNumber` members are used where order is recorded, never one bridged from a Swift `Set`,
+  whose order follows Swift's per-process hashing.
+- **Hash values** are recorded as equalities between two hashes, never as numbers.
+- **Identity** is observed with `===` on two `AnyObject`s that are both alive at that point; every
+  object whose identity matters is kept in a constant to the end of the probe. Where an item
+  asks which of two equal objects a set holds, the two are `NSMutableString`s of the same text
+  (equal, not identical) or two instances of the probe's own class, and the answer is the pair
+  of `Bool`s "is the first", "is the second".
+- **The probe's own classes.** A member class of the probe is a `final class` inheriting from
+  `NSObject`, with `isEqual(_:)` and `hash` overridden to compare and hash one stored integer;
+  where an item copies members it adopts `NSCopying` with a counter of `copy(with:)` calls kept
+  in the instance, and its `copy(with:)` answers a new instance or `self` as the item says.
+  Counters of `isEqual(_:)` and `hash` calls, where an item asks who was asked, are kept in the
+  instance too, never in a global. No probe records the name of such a class.
+- **Class and mutability** of a result are recorded only through `isKind(of:)` or `is` with a
+  public class the probe names (`NSSet`, `NSMutableSet`, `NSCountedSet`, `NSMutableString`,
+  `NSNumber`, `NSString`, `NSNull`), never through `type(of:)` or a class name, which give
+  private class names.
+- **Results of type `Set<AnyHashable>`** are recorded as their count and their members converted
+  and sorted. Arguments of that type are written as Swift set literals or made with
+  `as! Set<AnyHashable>` from an `NSSet` the probe built, as the item says; the two ways are
+  different cases.
+- **Booleans and numbers stored as members.** `true` placed where the API takes `Any` becomes an
+  `NSNumber`; an item that cares records both `intValue` and whether `as? Bool` succeeds.
+- **Text** that a set produces is recorded as the string, and also as the array of its UTF-16
+  code units where an item involves anything outside ASCII or any white space. Text outside
+  ASCII is written in the probe with `\u{...}` escapes. A description of a set with more than
+  one member depends on the order; such a probe records the description only where the item
+  asks for it, and otherwise a set of one member.
+- **Locales** are passed explicitly (`Locale(identifier: "en_US_POSIX")`, `"de_DE"`, or `nil`);
+  nothing depends on the user's locale or time zone.
+- **Errors** are recorded as `domain` and `code` of `error as NSError`, never their text; whether
+  a call threw is recorded as a `Bool` under its own key before anything that depends on it.
+- **Blocks.** The number of calls of a block is counted in a local variable; with `.concurrent`
+  the probe guards its collection with an `NSLock` and records only counts and sorted contents,
+  never the thread or the order.
+- **May end the process.** Items so marked can raise an Objective-C exception, which Swift cannot
+  catch, or trap. Each such call is alone in its probe, made after every other value of its case
+  has been recorded. If it ends the process, the memo records only that the process ended, the
+  precondition and the bounding probes, never the text of the failure. The calls that the pages
+  say raise are not made at all (see "Not probed").
+- **Building on Linux.** A baseline probe is built on Linux against the toolchain's Foundation.
+  Members that module may lack or spell differently are found by building, not from this memo.
+- An item is a group for reference, not one behavior. Each case an item lists (one input, one
+  member on one kind of receiver) is a behavior with an answer of its own, and a probe of its
+  own.
+
+## What the oracle's build refused
+
+Nothing yet: the area has not been built on the oracle. The spellings whose build is in doubt
+are the items of group K, each in a compile probe of its own.
+
+## Unspecified: confirm with a probe
+
+### K: what the compiler decides
+
+- K1. Whether `NSNull()` builds (no page for the initializer; `NSObject` gives `init()`), and
+  whether `let n: NSNull = NSNull()` then `is NSNull` at run time (a `Bool`).
+- K2. Whether these build, each in its own probe: `let s: NSSet = ["a", "b"]`;
+  `let s: NSSet = [1, "a", 2.5]` (members of different types, which the declaration of [Ov]
+  with `Any...` allows); `let s: NSSet = []`; `let m: NSMutableSet = ["a"]`;
+  `let c: NSCountedSet = ["a", "a"]`. For the last two, whether the object
+  `isKind(of: NSMutableSet.self)` and `isKind(of: NSCountedSet.self)` at run time, and for the
+  counted one `count` and `count(for: "a")`.
+- K3. Whether a value of each class can be passed where `Sendable` is required (a generic
+  function of the probe with `T: Sendable`): `NSMutableSet`, `NSCountedSet`, `NSNull`, each in
+  its own compile probe; and, as the opposite case, `NSSet`, for which [NS] lists no `Sendable`
+  (a probe that would not build is not kept; the diagnostics of the oracle's build are the
+  answer).
+- K4. Which `init(objects:count:)` a call resolves to and whether both build: a call passing an
+  `UnsafePointer<AnyObject>` from `withUnsafeBufferPointer` of an `[AnyObject]`; a call passing
+  `nil` with count 0 (the designated form alone accepts it); the same two calls on
+  `NSMutableSet` and on `NSCountedSet`.
+- K5. Which `init(set:)` a call resolves to and whether each builds: with a Swift set literal
+  `["a", "b"]`; with a `Set<String>` variable; with an `NSSet` variable; with an `NSMutableSet`
+  variable; the same on `NSMutableSet(set:)` and `NSCountedSet(set:)`.
+- K6. Whether a counted set and a mutable set can be made with the initializers of their
+  superclasses, each in its own probe: `NSCountedSet()`, `NSCountedSet(object:)`,
+  `NSCountedSet(objects: "a", "a")`, `NSCountedSet(set:copyItems:)`, `NSMutableSet(array:)`,
+  `NSMutableSet(object:)`, `NSMutableSet(objects:)`, `NSMutableSet(set:copyItems:)`; for each
+  that builds, `isKind(of:)` of the class named and `count`.
+- K7. Whether `for x in s` builds on an `NSSet` with `x` of type `Any`; whether
+  `for x in s.objectEnumerator()` does; whether `s.map { $0 }`, `s.filter { _ in true }` and
+  `Array(s)` build and give `[Any]` (the counts).
+- K8. Whether `s.contains("a")` builds on an `NSSet` without an ambiguity between the member of
+  the class and the members `Sequence` gives; whether `s.contains(where: { _ in true })` builds.
+- K9. Whether the results bind to their documented types without a cast:
+  `let r: Set<AnyHashable> = s.adding("a")`, `let o: Set<AnyHashable> = s.objects(passingTest:
+  { _, _ in true })`, `let v: Any = s.value(forKey: "k")`, `let a: [Any] = s.allObjects`.
+- K10. Whether `m.union(["a", "b"])`, `m.minus(["a"])`, `m.intersect(["a"])` and
+  `m.setSet(["a"])` build with literals; whether passing an `NSSet` variable to them builds
+  without a cast, with `as Set<AnyHashable>`, or only with `as!`.
+- K11. Whether `NSSet.supportsSecureCoding` and `NSNull.supportsSecureCoding` build and what
+  each answers (a `Bool`).
+
+### C: creating
+
+- C1. `NSSet()` and `NSMutableSet()`: `count` (0, or not), `allObjects.count`, whether
+  `anyObject()` is `nil`.
+- C2. `init(object:)` with a string, with `NSNull()`, with an `NSArray`: `count`; whether
+  `anyObject()` is `===` to the object passed (for the `NSArray` and for an `NSMutableString`).
+- C3. `init(array:)` with two equal objects that are not identical (two `NSMutableString`s of
+  `a`; two instances of the probe's class with the same integer): `count`; which of the two the
+  set holds (`anyObject() === first`, `=== second`, two `Bool`s). The same for
+  `init(objects:)`, the literal, and `init(objects:count:)`.
+- C4. `init(array:)` with objects that may or may not be equal as members, `count` for each
+  pair: `NSNumber(value: 1)` and `NSNumber(value: 1.0)`; `NSNumber(value: 1)` and
+  `NSNumber(value: true)`; `NSNumber(value: 0.0)` and `NSNumber(value: -0.0)`; two
+  `NSNumber(value: Double.nan)`; `NSNumber(value: 1)` and the string `"1"`; an `NSString` and an
+  `NSMutableString` of `a`; `"\u{e9}"` and `"e\u{301}"` as `NSString`s; `"a"` and `"A"`; two
+  `NSNull()`; two empty `NSArray`s; an `NSArray` and an `NSMutableArray` of the same strings; an
+  `NSSet` and an `NSMutableSet` of the same strings.
+- C5. `init(objects:count:)`: with a buffer of three distinct strings and count 3, 2, 1 and 0
+  (`count`, the sorted members); with a `nil` pointer and count 0 on the designated form
+  (`count`); with a buffer holding the same object three times (`count`).
+- C6. `init(set:)`: from a Swift `Set<String>` of three; from an empty Swift set; from an
+  `NSSet` (whether the result is `===` to the source; `isEqual(_:)` with it); from an
+  `NSMutableSet`, then the source gets another member (the count of the new set); from an
+  `NSCountedSet` holding `a` twice (`count`). Whether `NSSet(set:)` `isKind(of:
+  NSMutableSet.self)`; whether `NSMutableSet(set:)` does.
+- C7. `init(set:copyItems:)` on a set of two instances of the probe's copying class. With
+  `true`: the number of `copy(with:)` calls on each; whether the member of the new set is `===`
+  to the original (a class whose copy is a new instance) and when `copy(with:)` answers `self`.
+  With `false`: the number of calls (0, or not) and `===`. With `true` on a set holding an
+  `NSMutableString`: whether the member of the new set `isKind(of: NSMutableString.self)`, and
+  its text after the original string is appended to. With `true` on a set holding an
+  `NSMutableArray` that holds an `NSMutableString`: `isKind(of: NSMutableArray.self)` of the
+  first level and `isKind(of: NSMutableString.self)` of the second (D12).
+- C8. `init(objects:)` with no argument, with three distinct strings, with `1, "a", 2.5, true`
+  (the count; for each member whether it `is NSNumber` or `is NSString`).
+- C9. `NSMutableSet(capacity:)` with 0, 1 and 1000: `count` (0); then 5 members added to the set
+  of capacity 1: `count`. `NSCountedSet(capacity:)` with 0 and 1000: `count`. With -1, each
+  class in its own probe: the count, or the call ends the process. May end the process (for
+  `NSMutableDictionary(capacity: -1)` the oracle's process ended,
+  `docs/spec/Foundation/NSDictionary.md`; that is not a fact about sets).
+- C10. Whether two empty immutable sets are one object: `NSSet() === NSSet()`;
+  `NSSet() === NSSet(array: [])`; and that two `NSMutableSet()` are not (`===`, a `Bool` each).
+- C11. `NSCountedSet(array:)` with `a, b, a, a`: `count` (2: the distinct objects, D17),
+  `count(for: "a")` (3 if each occurrence raises the counter, 1 if the array is treated as
+  `NSSet(array:)` treats it), `count(for: "b")`. With an empty array. `NSCountedSet(set:)` with
+  a Swift set of two: `count`, `count(for:)` of each (1). `NSCountedSet(set:)` given another
+  counted set that holds `a` three times, passed as `as! Set<AnyHashable>`: `count(for: "a")`
+  (3, or 1).
+- C12. `NSSet(array:)` of the integers 0 to 9999 as `NSNumber`s: `count`; of 10000 copies of one
+  string: `count`.
+- C13. A value of a Swift struct of the probe (`Hashable`, not a class, not bridged) as a
+  member: `NSSet(array: [P(1), P(1), P(2)])`: `count` (2 when the boxes compare by the struct's
+  `==`, 3 when by identity); whether `anyObject() as? P` gives a struct back. The same with a
+  struct that is not `Hashable`: `count` for two values with equal fields.
+
+### L: membership
+
+- L1. `contains(_:)` and `member(_:)` on a set of the strings `a`, `b`, `c`: with `b` (present),
+  with `z` (absent), with the empty string, on an empty set. `contains` a `Bool`, `member` as
+  "is nil" and the text.
+- L2. Which object `member(_:)` answers: the set holds an `NSMutableString` of `a`; asked with
+  another `NSMutableString` of `a`: whether the result is `===` to the member held, and whether
+  it is `===` to the argument (two `Bool`s; D21 says the first).
+- L3. Membership across classes, `contains` on a set of one member, a `Bool` each: the member
+  `NSNumber(value: 1)` asked with `NSNumber(value: 1.0)`, `NSNumber(value: true)`,
+  `NSNumber(value: Int8(1))`, the Swift `1`, the Swift `1.0`, the Swift `true`, the string `"1"`;
+  the member `NSString` `a` asked with the Swift `"a"`, an `NSMutableString` of `a`, `"A"`; the
+  member `"\u{e9}"` asked with `"e\u{301}"`; the member `NSNull()` asked with `NSNull()`; the
+  member `NSNumber(value: Double.nan)` asked with the same object and with another `NSNumber`
+  of NaN.
+- L4. Who is asked. A set of one instance of the probe's class (integer 1), asked `contains`
+  with another instance of the same integer: the counts of `hash` and of `isEqual(_:)` calls on
+  the member and on the argument after the one call (four integers; they tell whether the
+  argument or the member receives `isEqual(_:)`, and whether the member's hash is read again or
+  was kept from insertion). Asked with an instance of another integer whose `hash` is made the
+  same: `contains` (`false`), and the same four counts. Asked with the very object that is the
+  member: the counts (whether identity is tried before `isEqual(_:)`).
+- L5. Two instances of the probe's class with the same `hash` and `isEqual(_:)` answering
+  `false`: both added: `count` (2). Two instances with equal integers added: `count` (1).
+- L6. `anyObject()`: on a set of one member, `===` to it; on a set of the numbers 1 to 8,
+  whether the object is a member (`contains`), whether two calls answer the same object
+  (`===`), whether it is `===` to `allObjects[0]` and to the first object of
+  `objectEnumerator()`; after that object is removed from a mutable set, whether the next
+  answer is another member.
+- L7. `count(for:)` of a counted set: for an object never added (0, or not); for a member added
+  once, three times; asked with an equal object that is not identical; asked with
+  `NSNumber(value: 1.0)` when `NSNumber(value: 1)` was added twice (L3 decides whether they are
+  one member; here the counter).
+- L8. `contains` and `member` on a counted set holding `a` three times: `true`, and one object.
+  `allObjects.count` of that set (1 when each object appears once, 3 when repeated).
+
+### A: the members and their order
+
+- A1. For a set of the numbers 1 to 8 made with `init(array:)`: whether the order of
+  `allObjects` equals the order of `objectEnumerator()`, of `for`-`in`, of
+  `enumerateObjects(_:)`, of `objectEnumerator().allObjects`, and of a second read of
+  `allObjects` (a `Bool` each, computed in the probe). The same for a set of the strings `a` to
+  `h`, and for an `NSMutableSet` and an `NSCountedSet` of the same members.
+- A2. The order itself, recorded as it comes: `allObjects` of the set of the `NSNumber`s 1 to 8
+  made from the array in ascending order, and from the array in descending order (whether the
+  two orders are equal, a `Bool`, and each order); of the strings `a` to `h`; of a mutable set
+  to which the numbers were added one by one; of that set after 3 is removed and added again.
+  An order that varies between runs is quarantined (PROMPT.md §7.2).
+- A3. `allObjects` is a copy taken at the call: an `NSMutableSet` of three, its `allObjects`
+  kept, then a member added and one removed: the kept array's count (3). `allObjects` of an
+  empty set: the count (0 by D18).
+
+### E: enumerating
+
+- E1. `enumerateObjects(_:)` on a set of the numbers 1 to 5: the number of calls and the sorted
+  members passed. On an empty set: the number of calls (0). On a counted set holding `a` three
+  times and `b` once: the number of calls (2, or 4).
+- E2. The stop flag: set to `true` in the first call, on a set of five: the number of calls (1).
+  Set in the third call: the number of calls (3). For `enumerateObjects(options: [], using:)`
+  the same.
+- E3. The options. `enumerateObjects(options: .reverse, using:)` on the set of A1: the number of
+  calls, the sorted members, and whether the order is the reverse of the order of
+  `enumerateObjects(_:)`, the same as it, or neither (two `Bool`s). With `.concurrent`: the
+  number of calls and the sorted members, collected under a lock. With `[.concurrent,
+  .reverse]`: the same two. With `.concurrent` and the stop flag set in every call: whether the
+  number of calls is at least 1 and at most 5 (a `Bool`; the number itself is not recorded).
+- E4. `objectEnumerator()` on a set of three: the number of non-`nil` answers of `nextObject()`
+  (3); the answer after that, twice ("is nil"); `allObjects.count` of a new enumerator (3);
+  `allObjects.count` after one `nextObject()` (2), then `nextObject()` ("is nil"). On an empty
+  set: the first `nextObject()` ("is nil"). On a counted set holding `a` three times: the
+  number of answers (1 by D23).
+- E5. An enumerator outlives the variable of its set (D23): the enumerator made inside a scope
+  whose set is not referenced afterwards; the number of answers outside the scope.
+- E6. `for`-`in` and `makeIterator()`: the number of elements of a set of three and of an empty
+  set; two iterators of one set advanced in turn (each gives 3). `NSFastEnumerationIterator(s)`
+  made directly: the number of elements. On a counted set holding `a` three times: the number
+  of elements (1, or 3).
+- E7. `underestimatedCount` of an empty set, of a set of three, of a mutable set of three, of a
+  counted set holding `a` three times and `b` once (each an integer: 0, the count, or something
+  else).
+- E8. `objects(passingTest:)` on the numbers 1 to 6 with a test for even numbers: the count and
+  sorted members; with a test that answers `false` always (count 0); `true` always (count 6); on
+  an empty set (the number of calls of the block, 0). With the stop flag set in the first call
+  and the block answering `true`: the result's count (1 when the object of the stopping call is
+  kept, 0 when dropped) and the number of calls. For `objects(options:passingTest:)` with `[]`,
+  `.reverse` and `.concurrent`: the count and sorted members.
+- E9. `objects(passingTest:)` on a counted set holding `a` three times with a test answering
+  `true`: the number of calls and the result's count.
+
+### Q: equality, hash, copying
+
+- Q1. `isEqual(to:)` of the set `{"a", "b"}` with the Swift sets `["a", "b"]`, `["b", "a"]`,
+  `["a"]`, `["a", "b", "c"]`, `["a", "B"]`, `[]`; of an empty set with `[]`; of
+  `{NSNumber(value: 1)}` with `[1]`, `[1.0]`, `[true]`, `["1"]` as `Set<AnyHashable>`. Each a
+  `Bool`.
+- Q2. `isEqual(_:)` and `==` of an `NSSet` with: an `NSMutableSet` of the same members; an
+  `NSArray` of the same members; `nil` (`isEqual(nil)`); itself; a set whose members are equal
+  `NSMutableString`s where the receiver has `NSString`s. Each a `Bool`.
+- Q3. Counted sets and equality: a counted set holding `a` once and `b` once against the
+  `NSSet` `{a, b}`, in both directions of `isEqual(_:)`; a counted set holding `a` twice against
+  the `NSSet` `{a}`, in both directions; two counted sets holding `a` once and twice; two
+  holding `a` twice each. Each a `Bool` (they tell whether equality reads the counters).
+- Q4. Hashes, each a `Bool`: whether `hash` of two equal sets (one immutable, one mutable) is
+  equal; whether `hash` of `{a}` equals `hash` of `{b}` (same count, other member); whether
+  `hash` of the empty set equals that of `{a}`; whether `hash` of a mutable set changes when it
+  gets a second member; whether `hash` of a counted set holding `a` twice equals that of the
+  `NSSet` `{a}`.
+- Q5. `copy()` of an `NSSet` made with `init(array:)`: whether it is `===` to the original.
+  `copy()` of an `NSMutableSet`: whether it is `===`, whether it `isKind(of:
+  NSMutableSet.self)`, its count after the original gets another member, whether its member is
+  `===` to the original's (an `NSMutableString` member).
+- Q6. `mutableCopy()` of an `NSSet` and of an `NSMutableSet`: whether it is `===`, whether it
+  `isKind(of: NSMutableSet.self)`, the original's count after the copy gets another member.
+- Q7. `copy()` and `mutableCopy()` of a counted set holding `a` three times: whether each
+  `isKind(of: NSCountedSet.self)`, `isKind(of: NSMutableSet.self)`; `count`; where it is a
+  counted set, `count(for: "a")` (3, or 1); the copy's counter after the original gets `a` once
+  more.
+- Q8. `isSubset(of:)`, a `Bool` each: `{a}` of `["a", "b"]`; `{a, b}` of `["a", "b"]`; `{a, c}`
+  of `["a", "b"]`; the empty set of `["a"]` and of `[]`; `{a}` of `[]`;
+  `{NSNumber(value: 1)}` of `[1.0]` as `Set<AnyHashable>`; a counted set holding `a` three
+  times of `["a"]`.
+- Q9. `intersects(_:)`, a `Bool` each: `{a, b}` with `["b", "c"]`; with `["c"]`; with `[]`; the
+  empty set with `["a"]` and with `[]`; a set with its own members; a counted set holding `a`
+  twice with `["a"]`.
+- Q10. Sets in Swift's hashed collections: a Swift `Set<NSSet>` of two equal `NSSet`s that are
+  not one object: its count (1 when `Hashable` follows `isEqual(_:)` and `hash`); an
+  `NSDictionary` with an `NSSet` key looked up with an equal `NSSet` that is another object
+  (found or not).
+
+### W: deriving new sets
+
+- W1. `adding(_:)` on `{a, b}`: with `c` (the result's count 3, sorted members; the receiver's
+  count still 2); with `a` (count 2); on an empty set (count 1); with `NSNull()` (count, and
+  whether the result contains `AnyHashable(NSNull())`).
+- W2. `addingObjects(from:)` with a Swift set: disjoint, overlapping, empty, equal to the
+  receiver; on an empty receiver. With an array: `["c", "c", "a"]` (count 3), an empty array.
+  Each the count and sorted members.
+- W3. On an `NSMutableSet` receiver: the result is a value apart: after `adding(_:)` the
+  receiver gets another member; the result's count (unchanged). On a counted set holding `a`
+  three times: `adding("a")` (count 1) and `adding("b")` (count 2).
+- W4. `adding(_:)` with a member the probe can tell apart: the receiver holds the `NSNumber` 1,
+  the argument is `NSNumber(value: 1.0)`: the result's count (C4 decides 1 or 2) and, when 1,
+  whether the one element `as? Int` and `as? Double` succeed.
+
+### T: text
+
+- T1. `description` of a set of one member, as text and as code units, for each member: the
+  strings `a`, `a b`, the empty string, `1`, `a-b`, `a"b`, `\u{e9}`, a string with a line break;
+  the numbers 1, 2.5, `true`, -0.0; `NSNull()`; an instance of the probe's class with
+  `description` overridden to a fixed text. Of an empty set. They tell the brackets, the
+  indentation, when a string is quoted and how it is escaped.
+- T2. Which characters make a string member quoted, and how each is written: one text per point
+  of a domain that no stated rule generates, so the domain is recorded whole. A set of one
+  one-character string, for every code unit from U+0000 to U+007F (128 cases), and for U+0080,
+  U+00A0, U+00FF, U+0100, U+2028, U+FFFD and one character outside the basic plane (U+1F600):
+  the description as code units. An implementation holds these answers as recorded, never a
+  rule guessed from a sample of them.
+- T3. `description` of a set of two or more members: for the set of A2's strings, whether the
+  members appear in the order of `allObjects` (a `Bool` computed from the positions of each
+  member's text) and the separator between two members (the code units between the first two
+  members' texts).
+- T4. Nested collections, each as the one member of a set: a set of one string; an empty set;
+  an array of two strings; a dictionary of one entry; a set holding a set holding a string (the
+  indentation of each level, as code units).
+- T5. `description(withLocale:)`: with `nil`, whether the text equals `description` (a `Bool`)
+  for a set of one string and for the nested set of T4; with `Locale(identifier: "de_DE")` and
+  `Locale(identifier: "en_US_POSIX")` on a set of the one number 1234.5 (the texts; whether the
+  locale changes the separators); with the dictionary `["NSDecimalSeparator": ","]` as the
+  locale on the same set; with a member of the probe's class that implements
+  `description(withLocale:)` as an `@objc` method answering one fixed text while `description`
+  answers another (which of the two texts appears, D33).
+- T6. The mutable classes: whether `description` of an `NSMutableSet` of one string equals that
+  of the `NSSet` of the same string (a `Bool`, and the text). `description` of a counted set
+  holding `a` once, and holding `a` three times (the text as code units: whether and how the
+  counter is shown), and of an empty counted set.
+- T7. Swift's own renderings of a set of one string: `String(describing:)`, `"\(s)"`,
+  `debugDescription`, `String(reflecting:)`: whether each equals `description` (a `Bool` each)
+  and the text where it does not.
+- T8. `customMirror` of a set of two strings, of an empty set, of a mutable set: `displayStyle`
+  recorded as a string made in the probe (`set`, `class`, `collection`, `nil` or another name),
+  the number of children, and the sorted children's values converted with `as? String` (D34).
+
+### V: the key-value members
+
+- V1. `value(forKey: "k")` on a set of three `NSDictionary` members with `k` → 1, 2, 1: whether
+  the result `is NSSet`, whether it `isKind(of: NSMutableSet.self)`, its count (2) and sorted
+  members. With one member lacking `k`: the count (D30: the member adds nothing) and whether
+  any member of the result `is NSNull`. With every member lacking `k`: whether the result `is
+  NSSet` and its count (0).
+- V2. `value(forKey:)` on an empty set: whether the result `is NSSet` and its count. On a set of
+  the strings `a`, `bb`, `cc` with the key `length`: the sorted numbers (1, 2). On a counted set
+  of dictionaries holding one dictionary twice: the result's count and whether it `isKind(of:
+  NSCountedSet.self)`.
+- V3. `value(forKey:)` with keys that the set itself could answer instead of its members:
+  `"count"` on a set of two dictionaries without that key (an empty set by D30, or the number
+  2); `"@count"` on the same set (a number, a set, or the call ends the process; may end the
+  process, alone in its probe).
+- V4. `setValue(_:forKey:)` on a set of two `NSMutableDictionary` members: after `setValue(7,
+  forKey: "k")`, the value of `k` in each (7); after `setValue(nil, forKey: "k")`, whether each
+  lacks `k`. On an empty set: nothing to record but that the call returns (a `Bool` recorded
+  after it).
+- V5. `value(forKey:)` with a key no member answers, on a set of one `NSNumber` (key `"zzz"`):
+  the result, or the call ends the process. May end the process, alone in its probe.
+  `setValue(_:forKey:)` on a set of one `NSString`: the same.
+
+### M: changing a mutable set
+
+- M1. `add(_:)`: an absent object (count +1), a present one (count unchanged), `NSNull()`, the
+  same object twice. With an equal object that is not identical (two `NSMutableString`s of
+  `a`): the count (1) and which object the set holds afterwards (`member` `===` first, `===`
+  second).
+- M2. `add(_:)` on a counted set: `a` three times: `count` (1), `count(for: "a")` (3 by D39).
+  With equal objects that are not identical added in turn: which object `member(_:)` answers
+  (the first added, or the last) and the counter (2).
+- M3. `remove(_:)` on an `NSMutableSet`: a present object (count -1, `contains` `false`); an
+  absent object (count unchanged, or the call ends the process; may end the process, alone in
+  its probe); on an empty set (the same); with an equal object that is not identical (removed,
+  by D2); with `NSNumber(value: 1.0)` when `NSNumber(value: 1)` is the member (L3).
+- M4. `remove(_:)` on a counted set holding `a` three times: after one call `count(for:)` (2)
+  and `contains` (`true`); after three calls `count(for:)` (0), `contains` (`false`), `count`
+  (0); after a fourth call the same three values (D40: nothing happens). `remove` of an object
+  never added: `count` unchanged.
+- M5. `removeAllObjects()`: on a set of three (count 0), on an empty set, on a counted set
+  holding `a` three times (`count` 0, `count(for: "a")` 0); then `add("a")` on the counted set:
+  `count(for: "a")` (1: the old counter is gone).
+- M6. `addObjects(from:)`: `["c", "c", "a"]` to `{a, b}` (count 3); an empty array; to an empty
+  set. On a counted set holding `a` once: `["a", "a", "b"]`: `count(for: "a")` (3 when each
+  occurrence counts, 2 or 1 otherwise) and `count(for: "b")`.
+- M7. `union(_:)`: disjoint, overlapping, empty, equal to the receiver, with the receiver's own
+  contents (`m.union(m as! Set<AnyHashable>)`): the count and sorted members. On a counted set
+  holding `a` twice: `union(["a", "b"])`: `count(for: "a")` (3 by D41, 2 when present members
+  are skipped as D38 says) and `count(for: "b")`. With the argument made from another counted
+  set holding `a` three times (`as! Set<AnyHashable>`): `count(for: "a")` (5, 3, or 2).
+- M8. `minus(_:)`: overlapping, disjoint, empty, equal to the receiver (count 0). On a counted
+  set holding `a` three times: `minus(["a"])`: `count(for: "a")` (2 by D41, 0 when the object
+  is taken out whole) and `contains`. `intersect(_:)`: overlapping, disjoint (count 0), empty
+  (count 0), equal to the receiver. On a counted set holding `a` three times and `b` once:
+  `intersect(["a"])`: `count(for: "a")` (1 by D41 when the Swift set counts as one instance, 3
+  when the counter is kept), `count(for: "b")` (0), `count`.
+- M9. `setSet(_:)`: on `{a, b}` with `["c"]` (the members), with `[]` (count 0), with the
+  receiver's own contents. On a counted set holding `a` three times: `setSet(["a", "b"])`:
+  `count(for: "a")` (1 by D38, 3 or 4 when counters survive).
+- M10. A copy taken before a change does not follow it: `copy()` of an `NSMutableSet`, an
+  `allObjects` array and a Swift `Set` cast from it (`as! Set<String>`), all taken before
+  `add(_:)` and `removeAllObjects()`: the count of each afterwards.
+- M11. An immutable set is not a mutable one: `NSSet(array:) as? NSMutableSet` ("is nil");
+  `NSSet(array:).isKind(of: NSMutableSet.self)`; `NSMutableSet().isKind(of: NSSet.self)`;
+  `NSCountedSet().isKind(of: NSMutableSet.self)` when K6 builds, else with
+  `NSCountedSet(capacity: 0)`.
+- M12. A member changed while inside a set, in the one way that keeps the case bounded: an
+  instance of the probe's class whose integer, and so whose `hash`, is changed after insertion
+  into a set of one member. `count` (1); `contains` asked with the changed object itself, with
+  a new instance of the old integer, and with a new instance of the new integer (three
+  `Bool`s). D2 forbids the change; the answers tell whether the set keeps the hash it read at
+  insertion. A result that varies between the oracle's runs is quarantined.
+
+### B: bridging
+
+- B1. `["a", "b"] as NSSet` (from `Set<String>`): the count; whether `anyObject()` `is
+  NSString`; `contains("a")`; whether it `isKind(of: NSMutableSet.self)`.
+- B2. An `NSSet` of `NSString` members cast with `as? Set<String>` (succeeds; the sorted
+  members), `as? Set<Int>` ("is nil"), `as? Set<AnyHashable>` (the count), `as? Set<NSString>`
+  (the count), `as? Set<NSObject>` (the count). An `NSSet` of a string and a number cast `as?
+  Set<String>` ("is nil" by D45) and `as? Set<AnyHashable>` (the count).
+- B3. An `NSSet` of `NSNumber(value: 1.5)` cast `as? Set<Int>` and `as? Set<Double>`; one of
+  `NSNumber(value: true)` cast `as? Set<Bool>` and `as? Set<Int>`; one of `NSNumber(value: 1)`
+  cast `as? Set<Bool>`, `as? Set<Double>`, `as? Set<Int8>`: "is nil" for each, and the value
+  where not.
+- B4. An `NSMutableSet` cast `as! Set<String>`, then the mutable set changed (a member added,
+  one removed): the Swift set's count and sorted members (unchanged by D44).
+- B5. `Set<String>` bridged to `NSSet` and back with `as! Set<String>`: equal to the original
+  (`==`, a `Bool`). An immutable `NSSet` cast to `Set<NSString>` and back to `NSSet`: whether
+  the result is `===` to the first (D44, D45: the copy is the same object and is wrapped).
+- B6. `Set<AnyHashable>` with the elements `1` and `"1"` bridged: the count (2). A
+  `Set<AnyHashable>` built from `AnyHashable(1)` and `AnyHashable(1.0)`: its count in Swift,
+  and the count of the `NSSet` it bridges to.
+- B7. An `NSSet` holding `NSNumber(value: 1)` cast `as! Set<AnyHashable>`: `contains` with
+  `AnyHashable(1)`, `AnyHashable(1.0)`, `AnyHashable(true)`, `AnyHashable(Int8(1))`,
+  `AnyHashable("1")`: a `Bool` each.
+- B8. Strings that differ as `NSString` and not as `String` (D45): an `NSSet` made with
+  `init(array:)` from the `NSString`s `"\u{e9}"` and `"e\u{301}"`: its count (C4); cast `as!
+  Set<String>`: the count (1 by D45 when the `NSSet` holds 2); cast `as? Set<String>`: "is
+  nil" and the count; cast `as! Set<NSString>`: the count.
+- B9. A Swift set `Set<P>` where `P` is a `Hashable` struct of the probe (not a class, not
+  bridged) cast `as NSSet`: the count; whether `anyObject() as? P` gives the struct back;
+  `contains(P(1))`; `member(P(1)) as? P` and its stored integer; back with `as? Set<P>`: the
+  count.
+- B10. A Swift set bridged to `NSSet` and an `NSSet` of the same members made with
+  `init(array:)`: `isEqual(_:)` in both directions; whether their hashes are equal;
+  `isEqual(to:)` of the second with the Swift set. Each a `Bool`.
+- B11. `AnyHashable` of sets (D45): whether `AnyHashable(NSSet(array: ["a"]))` is `==` to
+  `AnyHashable(Set<AnyHashable>(["a"]))` and to `AnyHashable(Set<String>(["a"]))`; whether `AnyHashable(nsset).base is NSSet` and `is
+  Set<AnyHashable>`. Each a `Bool`.
+- B12. `copy()` of a set bridged from a Swift set: whether `===`, and its count. `mutableCopy()`
+  of it: `isKind(of: NSMutableSet.self)` and the count after a member is added.
+- B13. A counted set holding `a` three times cast `as! Set<String>`: the count (1). A Swift set
+  cast `as NSSet as? NSCountedSet`: "is nil".
+
+### R: archiving
+
+- R1. `NSKeyedArchiver.archivedData(withRootObject:requiringSecureCoding: true)` of an `NSSet`
+  of the strings `a`, `b` and the number 1, and `NSKeyedUnarchiver.unarchivedObject(ofClasses:
+  [NSSet.self, NSString.self, NSNumber.self], from:)`: whether the round trip `isEqual(_:)` the
+  original; whether the result `isKind(of: NSMutableSet.self)`. Of an empty set: the count.
+- R2. The same for an `NSMutableSet` source, unarchived with `NSSet.self` among the classes and
+  with `NSMutableSet.self` among them: for each, "is nil", and whether the result `isKind(of:
+  NSMutableSet.self)`.
+- R3. A counted set holding `a` three times and `b` once, unarchived with `NSCountedSet.self`
+  among the classes: `isKind(of: NSCountedSet.self)`, `count`, `count(for: "a")` (3, or 1),
+  `count(for: "b")`. Unarchived with only `NSSet.self`, `NSString.self`: "is nil", or the class
+  and count of what comes back; the error's domain and code when the throwing form throws.
+- R4. Unarchiving R1's archive with `ofClasses: [NSSet.self, NSString.self]` (numbers not
+  allowed): whether it throws, and the error's domain and code.
+- R5. `init(coder:)` reached through `unarchivedObject(ofClass: NSSet.self, from:)` of the
+  archive of a set of two strings: the count and sorted members.
+- R6. `NSNull`: `archivedData(withRootObject: NSNull(), requiringSecureCoding: true)` and
+  `unarchivedObject(ofClass: NSNull.self, from:)`: "is nil"; whether the result is `===` to
+  `NSNull()` (D46). An `NSSet` holding `NSNull()` and a string, round trip with `NSNull.self`
+  among the classes: the count and whether it `contains(NSNull())`.
+
+### Z: NSNull
+
+- Z1. `NSNull() === NSNull()` (one object by D46, or two); the same for two objects kept in
+  constants made at different points of the probe; `NSNull().isKind(of: NSNull.self)`;
+  `NSNull() is NSObject`.
+- Z2. `isEqual(_:)` of `NSNull()` with `NSNull()`, with `nil`, with `NSNumber(value: 0)`, with
+  `NSNumber(value: false)`, with the empty string, with an empty `NSArray`; `NSNull() ==
+  NSNull()`. Each a `Bool` (D47 gives the ones with `nil` and `false`).
+- Z3. Whether `hash` of two `NSNull()` is equal; whether `NSNull().hashValue` of two is equal;
+  the count of a Swift `Set<NSNull>` of two; `AnyHashable(NSNull()) == AnyHashable(NSNull())`.
+  Each a `Bool` or a count.
+- Z4. `copy()` of `NSNull()`: whether it `is NSNull` and whether it is `===` to `NSNull()`.
+  `copy(with: nil)` the same.
+- Z5. `description`, `debugDescription`, `String(describing:)`, `"\(NSNull())"` and
+  `String(reflecting:)` of `NSNull()`: each text as code units (D48 gives `<null>` for the
+  element of an array in the guide's sample); `description` of an `NSArray` and of an `NSSet`
+  whose one member is `NSNull()`, as code units.
+- Z6. As a member and as a value: an `NSSet` made from an array of three `NSNull()`: `count`
+  (1); an `NSArray` of two: `count` (2) and whether its two elements are `===`; an
+  `NSDictionary` whose value is `NSNull()`: whether the value read back `is NSNull` and is
+  `===` to `NSNull()`; `index(of: NSNull())` in an `NSArray` holding a string and `NSNull()`.
+- Z7. Through Swift's casts: `(NSNull() as Any) is NSNull`; `NSNull() as Any as? Int` and `as?
+  String` ("is nil"); an `Optional<Int>.none` placed in an `[Any]` and bridged with `as
+  NSArray`: whether the element `is NSNull` and is `===` to `NSNull()`.
+- Z8. `JSONSerialization.jsonObject(with:)` of the text `[null]`: whether the element `is
+  NSNull` and is `===` to `NSNull()`; `JSONSerialization.data(withJSONObject: [NSNull()])` as a
+  string.
+- Z9. `NSNull().value(forKey: "x")`: an answer, or the call ends the process. May end the
+  process, alone in its probe.
+
+### X: together
+
+- X1. Sets and arrays: `NSSet(array: a as! [Any])` of an `NSArray` with repeats (the count);
+  `NSArray(array: s.allObjects)` sorted with `sortedArray(using: #selector(NSString.compare(_:)))`
+  (the texts); `NSMutableArray` to which `s.allObjects` is added (the count).
+- X2. A set of sets: an `NSSet` made from an array holding an `NSSet` `{a}` and an
+  `NSMutableSet` `{a}`: its count (1 by Q2 when they are equal with equal hashes).
+- X3. Counting words: a counted set made by `add(_:)` of each word of `the cat and the hat and
+  the bat` split at spaces: `count` (5) and `count(for:)` of `the`, `and`, `cat`, `dog`.
+- X4. A set as the value of a dictionary and inside an array, compared with `isEqual(_:)` to
+  the same structure holding an equal mutable set: a `Bool` each.
+- X5. `NSSet(array: d.allKeys)` of an `NSDictionary` of three string keys, `isSubset(of:)` a
+  Swift set of four strings that includes them, and `intersects(_:)` a disjoint one: a `Bool`
+  each.
+
+## Boundaries and interactions of each symbol
+
+Where the three kinds of case of §7.6 step 4 lie for each symbol; the item names are those above.
+
+| Symbols | Normal | Boundary | Interaction |
+|---|---|---|---|
+| `NSSet` (the class, its 14 conformances) | C8 | C1, C10 | B10, Q10 |
+| `init()` (`NSSet`, `NSMutableSet`) | C1 | C10 | Q6 |
+| `init(object:)` | C2 | C2 (`NSNull()`) | L6 |
+| `init(objects:count:)` (three) | C5 | C5 (count 0, `nil`), K4 | C3 |
+| `init(objects:)` | C8 | C8 (no argument) | C3 |
+| `init(array:)` (`NSSet`) | C3 | C12, C10 | C4, X1 |
+| `init(set:)` (both of `NSSet`) | C6 | C6 (empty) | K5, C6 (counted) |
+| `init(set:copyItems:)` | C7 | C7 (`self` copies) | C7 (two levels) |
+| `init(arrayLiteral:)` | K2 | K2 (`[]`) | C3 |
+| `init(coder:)` (`NSSet`, `NSMutableSet`) | R5 | R1 (empty) | R2, R4 |
+| `count` | C1, M1 | C12 | L8, M4 |
+| `allObjects` | A1 | A3 (empty) | A3, X1 |
+| `anyObject()` | L6 | C1 | L6 (after removal) |
+| `contains(_:)` | L1 | L1 (empty) | L3, L4, K8 |
+| `member(_:)` | L1 | L1 (absent) | L2, M1 |
+| `objectEnumerator()` (`NSSet`) | E4 | E4 (empty, exhausted) | E5, A1 |
+| `enumerateObjects(_:)`, `enumerateObjects(options:using:)` | E1 | E1 (empty), E2 | E3 |
+| `objects(passingTest:)`, `objects(options:passingTest:)` | E8 | E8 (none, stop) | E9 |
+| `isSubset(of:)` | Q8 | Q8 (empty) | Q8 (counted), X5 |
+| `intersects(_:)` | Q9 | Q9 (empty) | Q9 (counted), X5 |
+| `isEqual(to:)` | Q1 | Q1 (empty) | B10, Q3 |
+| `adding(_:)` | W1 | W1 (empty, present) | W3, W4 |
+| `addingObjects(from:)` (both) | W2 | W2 (empty) | W3 |
+| `value(forKey:)` | V1 | V2 (empty), V1 (all `nil`) | V3, V2 (counted) |
+| `setValue(_:forKey:)` | V4 | V4 (`nil`, empty) | V5 |
+| `description` | T1 | T1 (empty), T2 | T3, T4, T6 |
+| `description(withLocale:)` | T5 | T5 (`nil`) | T5 (the probe's member) |
+| `makeIterator()`, `underestimatedCount` | E6, E7 | E6 (empty), E7 (empty) | E6 (counted), K7 |
+| `customMirror` | T8 | T8 (empty) | T7 |
+| `NSMutableSet` (the class, its 16 conformances) | M1 | M11 | Q5, K3 |
+| `init(capacity:)` (`NSMutableSet`) | C9 | C9 (0, -1) | C9 (grows) |
+| `add(_:)` (`NSMutableSet`) | M1 | M1 (present) | M1 (equal objects), M12 |
+| `addObjects(from:)` | M6 | M6 (empty) | M6 (counted) |
+| `remove(_:)` (`NSMutableSet`) | M3 | M3 (absent, empty) | M3 (equal objects), L6 |
+| `removeAllObjects()` | M5 | M5 (empty) | M5 (counted), M10 |
+| `union(_:)` | M7 | M7 (empty) | M7 (counted, own contents) |
+| `minus(_:)` | M8 | M8 (empty, all) | M8 (counted) |
+| `intersect(_:)` | M8 | M8 (disjoint, empty) | M8 (counted) |
+| `setSet(_:)` | M9 | M9 (empty) | M9 (counted, own contents) |
+| `NSCountedSet` (the class, its 16 conformances) | X3 | K6 | Q3, Q7, R3 |
+| `init(capacity:)` (`NSCountedSet`) | C9 | C9 (0, -1) | M2 |
+| `init(array:)`, `init(set:)` (`NSCountedSet`) | C11 | C11 (empty) | C11 (a counted source) |
+| `add(_:)` (`NSCountedSet`) | M2 | M2 (once) | M2 (equal objects), M5 |
+| `remove(_:)` (`NSCountedSet`) | M4 | M4 (absent, past zero) | M5 |
+| `count(for:)` | L7 | L7 (never added) | L7 (other classes), Q7 |
+| `objectEnumerator()` (`NSCountedSet`) | E4 | E4 (three times one object) | A1 |
+| `NSNull` (the class, its 11 conformances) | Z1 | Z2 | Z6, K3 |
+| `NSNull.init()` | K1, Z1 | Z3 | Z6, Z7, Z8 |
+| `NSNull.init(coder:)` | R6 | R6 (identity) | R6 (inside a set) |
+
+## Not probed
+
+Each case is left unobserved on purpose; the inputs that would settle it are named.
+
+- N1. The exceptions the sources document: `init(set:copyItems: true)` with a member that does
+  not adopt `NSCopying` (D12); changing a set while an enumerator or a `for`-`in` loop runs
+  over it (D23); the three key-value observing members (outside the area). Each would end the
+  process; the sources say what happens. A `nil` member cannot be passed from Swift where the
+  parameter is not optional.
+- N2. A member whose `hash` disagrees with its `isEqual(_:)` (equal objects with different
+  hashes): whether the set finds it depends on the table's layout. It would be settled by two
+  instances of the probe's class with equal integers and different hashes, added to one set,
+  and its count. Only the bounded case M12 is probed.
+- N3. A set that holds itself (a mutable set added to itself, directly or through an array): its
+  description, hash and `isEqual(_:)` may not end. It would be settled by a timeout, which a
+  probe cannot record.
+- N4. Several threads changing one `NSMutableSet` at once: no page says whether the class may be
+  shared; [MS] lists `Sendable`. It would be settled by two threads adding distinct members and
+  the final count.
+- N5. Any timing (D6, the complexity notes of [NSm] and [SwS]), and the description of very
+  large or deeply nested sets.
+- N6. A set or the null object passed as a `CVarArg` (formatting with `%@`): the area that takes
+  the format members.
+- N7. A forced cast `as! Set<T>` of an `NSSet` with a member that is not a `T` (D45: each member
+  is cast by force): it would end the process; `as?` on the same inputs is B2 and B3.
+- N8. A subclass of `NSSet` or `NSMutableSet` written by the probe with the primitives of D5: it
+  would be settled by a subclass overriding the three (or five) primitives and the answers of
+  the derived members (`contains(_:)`, `allObjects`, `isEqual(to:)`) on it.
+- N9. `init(objects:count:)` with a count larger than the buffer, or a `nil` pointer with a
+  count above 0: memory outside the probe's buffer would be read.
+- N10. Toll-free bridging to `CFSet`, `CFMutableSet` and `CFNull`: Core Foundation.
+- N11. The order of members of a set bridged from a Swift `Set`: it follows Swift's per-process
+  hashing and has no answer that holds between runs.
+
+## Ended the process
+
+Nothing yet: the area has not run on the oracle. The calls marked "May end the process" are C9
+(a negative capacity, three classes), M3 (`remove(_:)` of an absent object, two cases), V3
+(`@count`), V5 (two cases) and Z9. For each that ends the oracle host's process, this section
+records only that the process ended, the precondition as a property of the receiver and the
+inputs, and the probes that bound the case; the probe is then removed.
+
+## Probes
+
+What the probe files of the area hold; nothing here is a statement about Apple's behavior. The
+probes are the probe author's stage and do not exist when this memo is first written.
+
+- Public probes go to `conformance/probes/Foundation/NSSet/`: the 116 compile probes the
+  `api-docs` entries name, and the probes of the items above. Each probe's name begins with the
+  item it observes in lower case (`c1_`, `t2_`), and each case that an item lists has its own
+  probe; every item of "Unspecified" has at least one public probe.
+- The holdout takes about a fifth of the probes; each holdout probe has a public probe that
+  observes the same case of the same item with other inputs, and no item and no case is
+  observed by the holdout alone.
+
+## For the implementer
+
+Not a statement about Apple's behavior.
+
+- The area is a baseline area; nothing under `Sources/` is written for it. `Foundation/NSSetSources`
+  implements `NSNull`, the three set classes and the bridge to `Set` from this memo and the
+  public probes; `Foundation/CodingMembers` and `Foundation/KVC` carry the coding and key-value
+  members; `Foundation/NSSetListing` lists the area in `conformance/TARGET_AREAS.txt` and is
+  judged by the goldens of these probes.
+- The answers of T2 are a table recorded whole; hold them as the goldens give them.
+- A statement of this memo marked [Ov] describes the overlay as published for Swift 5.4; where a
+  golden of the item named beside it disagrees, the golden decides.
