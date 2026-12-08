@@ -14,7 +14,9 @@ the `api-docs` entries, the probes and their goldens, judged against the toolcha
 with nothing under `Sources/`. The unit of 2026-12-07 brings it to the Nashi target
 (`conformance/TARGET_AREAS.txt`, PROMPT_AMENDMENTS item 31); what the area has there and what
 it lacks is "On the target", and what is declared for it is "Declarations". The pages, the
-entries, the probes and the goldens are unchanged by that unit; no page was fetched for it.
+entries, the probes and the goldens of this area are unchanged by that unit, and no page was
+fetched for this memo; the `CGFloat` the unit declares has its own memo, whose Sources table
+lists the pages its `api-docs` entries cite (`docs/spec/Foundation/CGFloat.md`).
 
 ## Sources
 

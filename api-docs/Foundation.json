@@ -51419,7 +51419,7 @@
         "watchOS": "1.0"
       },
       "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swift/strideable",
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/distance(to:)",
       "area": "Foundation/CGFloat",
       "compileProbe": "Foundation/CGFloat/compile_distance_to"
     },
@@ -51438,28 +51438,9 @@
         "watchOS": "1.0"
       },
       "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swift/strideable",
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/advanced(by:)",
       "area": "Foundation/CGFloat",
       "compileProbe": "Foundation/CGFloat/compile_advanced_by"
-    },
-    {
-      "name": "CGFloat.init(floatLiteral:)",
-      "kind": "init",
-      "declaration": "init(floatLiteral value: Double)",
-      "requirementOf": "ExpressibleByFloatLiteral",
-      "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "1.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swift/expressiblebyfloatliteral",
-      "area": "Foundation/CGFloat",
-      "compileProbe": "Foundation/CGFloat/compile_init_floatLiteral"
     },
     {
       "name": "CGFloat.init(integerLiteral:)",
@@ -51476,7 +51457,7 @@
         "watchOS": "1.0"
       },
       "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swift/expressiblebyintegerliteral",
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/init(integerliteral:)",
       "area": "Foundation/CGFloat",
       "compileProbe": "Foundation/CGFloat/compile_init_integerLiteral"
     },
@@ -51495,7 +51476,7 @@
         "watchOS": "1.0"
       },
       "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swift/hashable",
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/hash(into:)",
       "area": "Foundation/CGFloat",
       "compileProbe": "Foundation/CGFloat/compile_hash_into"
     },
@@ -51514,7 +51495,7 @@
         "watchOS": "1.0"
       },
       "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swift/customstringconvertible",
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/description",
       "area": "Foundation/CGFloat",
       "compileProbe": "Foundation/CGFloat/compile_description"
     },
@@ -51533,7 +51514,7 @@
         "watchOS": "1.0"
       },
       "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swift/customreflectable",
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/custommirror",
       "area": "Foundation/CGFloat",
       "compileProbe": "Foundation/CGFloat/compile_customMirror"
     },
@@ -51685,6 +51666,25 @@
       "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
       "area": "Foundation/CGFloat",
       "compileProbe": "Foundation/CGFloat/compile_significandBitPattern"
+    },
+    {
+      "name": "CGFloat.init(floatLiteral:)",
+      "kind": "init",
+      "declaration": "init(floatLiteral value: CGFloat.NativeType)",
+      "requirementOf": "ExpressibleByFloatLiteral",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/init(floatliteral:)",
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_init_floatLiteral"
     }
   ]
 }

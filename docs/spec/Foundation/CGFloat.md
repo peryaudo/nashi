@@ -20,12 +20,25 @@ Fetched 2026-12-08 from developer.apple.com (the DocC data of each page), one pa
 | [CSC] | https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/customstringconvertible-implementations |
 | [CR] | https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/customreflectable-implementations |
 | [H] | https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/hashable-implementations |
+| [FL] | https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/init(floatliteral:) |
+| [IL] | https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/init(integerliteral:) |
+| [S] | https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/strideable-implementations |
 | [BFP] | https://developer.apple.com/documentation/swift/binaryfloatingpoint |
 | [FP] | https://developer.apple.com/documentation/swift/floatingpoint |
 
-The members that come from the standard-library protocols ([FP], [BFP], `Strideable`,
-`Numeric`, ...) are documented on the protocol pages; the `api-docs` entries of those members
-carry `requirementOf` and the protocol page's URL.
+Where [C] has a page of its own for a member, the member's `api-docs` entry cites that page and
+takes its declaration from it: `init(floatLiteral:)` [FL] (whose parameter is
+`CGFloat.NativeType`), `init(integerLiteral:)` [IL], `advanced(by:)` and `distance(to:)` [S],
+`description` [CSC], `customMirror` [CR], `hash(into:)` and `hashValue` [H], and the members
+[C] lists directly. [C] has no member page for any other requirement of its conformances (its
+"Default Implementations" lists only the six collections cited above); the entries of those
+members carry `requirementOf` and cite the protocol page that states the requirement ([FP],
+[BFP], `Numeric`, `SignedNumeric`, `AdditiveArithmetic`, `Strideable`, `Equatable`,
+`Comparable`, `Encodable`, `Decodable`). Each such declaration is the requirement as that page
+states it with `Self` written `CGFloat`, and its associated types bound as the oracle records
+them in `type_aliases`: `RawSignificand` and `RawExponent` `UInt`, `Exponent` `Int`,
+`Magnitude` and `Stride` `CGFloat`. `init(_: Float80)` is [BFP]'s requirement of that name.
+Their availability is [C]'s.
 
 ## Scope
 

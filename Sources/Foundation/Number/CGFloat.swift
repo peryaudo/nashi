@@ -128,7 +128,7 @@ extension CGFloat: BinaryFloatingPoint {
     public func distance(to other: CGFloat) -> CGFloat { CGFloat(native.distance(to: other.native)) }
     public func advanced(by amount: CGFloat) -> CGFloat { CGFloat(native.advanced(by: amount.native)) }
 
-    public init(floatLiteral value: Double) {
+    public init(floatLiteral value: NativeType) {
         native = value
     }
 
