@@ -1533,6 +1533,29 @@ stated here is a way to choose inputs, not a statement about Apple's behavior.
   the 42 marks joins `"a"` ((0, 1 + length of `c`)), and with U+0334 the 34 of a class other
   than 0 compare `orderedSame`, with U+0301 only the five of class 220 or 234; (c) a mix, e.g.
   the sequences of 17.0 but the classes not. Answered in O-W: (a) for all 4803.
+- A37. The other half of the cut at 16.0 (N28, with A34 and A35). Where the target's data
+  stops matters also for scalars of age 16.0 or earlier whose properties Unicode 17.0
+  changed. The domain is every scalar of age 16.0 or earlier for which `Data/16` and `Data/17`
+  of swiftlang/swift (`utils/gen-unicode-data`, the 16 files from the `release/6.2` branch)
+  differ in `UnicodeData.txt`, `SpecialCasing.txt`, `CaseFolding.txt` or
+  `DerivedCoreProperties.txt`: 696 scalars in 73 ranges, written in each probe. They are
+  U+A7D3 and U+A7D5 (17.0 gives them the uppercase partners U+A7D2 and U+A7D4), U+0295
+  (Lowercase and Cased added), 8 cuneiform signs (a field of UnicodeData changed), 671
+  Indic_Conjunct_Break consonants of the Myanmar, Khmer, Tai Tham, Balinese, Sundanese,
+  Javanese and other blocks, and the 14 linkers (for example U+1039, U+17D2, U+1B44) that
+  become Extend and Linker. Probes, recorded by runs over the whole domain as in A34 and A35:
+  `a37_age16_changed_case_sets` (the three case members, `capitalized` of two, the three
+  sets and `caseInsensitive` against the lowercased and uppercased result, as A34; and, over
+  U+0295 and U+A7D2 to U+A7D5, every pair that compares equal with `caseInsensitive`);
+  `a37_age16_changed_composed_at_0_after_a`, `a37_age16_changed_composed_at_1_after_a`,
+  `a37_age16_changed_composed_sequences_c_then_a`, `a37_age16_changed_reorder_overlay` and
+  `a37_age16_changed_reorder_acute` (as A35); and two probes of the conjunct rule:
+  `rangeOfComposedCharacterSequence(at: 0)` of U+0915, U+094D, `c`
+  (`a37_age16_changed_incb_linker_then_c`) and of U+0915, `c`, U+0915
+  (`a37_age16_changed_incb_c_between`). Open answers, each scalar on its own: (a) the
+  properties of 16.0 (U+A7D3 and U+A7D5 keep their case and compare unequal to U+A7D2 and
+  U+A7D4 as the target's data does for them; no conjunct joining); (b) the 17.0 properties;
+  (c) a mix. Not yet answered: no golden stands until the oracle runs these.
 - A36. `String.init(utf16CodeUnits:count:)`, the overlay initializer that A34 uses
   only with well-formed units of 17.0 scalars. The page says it makes a string of the first `count` units of
   the buffer; it says nothing of a text that starts with a mark, a lone surrogate, or a
