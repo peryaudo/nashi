@@ -681,18 +681,19 @@ resolves to there:
     declared.
   - on `CharacterSet`: `urlQueryAllowed`, `urlPathAllowed`, `urlUserAllowed`,
     `urlPasswordAllowed`, `urlHostAllowed`, `urlFragmentAllowed`, `alphanumerics`, `newlines`
-    (static) and `inverted` (iOS 8.0). Pages, fetched 2026-12-08, each at
+    (static), `inverted` and `contains(_:)` (iOS 8.0). Pages, fetched 2026-12-08, each at
     `https://developer.apple.com/documentation/foundation/characterset/<name in lowercase>`:
     the six URL sets are the characters a URL allows in the query, path, user, password, host
     and fragment component; `alphanumerics` is the general categories L*, M* and N*; `newlines`
     is the newline characters (the page's list of them did not survive the page's rendering);
-    `inverted` is a copy holding every character the receiver does not.
+    `inverted` is a copy holding every character the receiver does not; `contains(_:)` tells
+    whether the set holds a scalar.
 
 Pages fetched 2026-12-08 for the declarations above, one per request:
 `https://developer.apple.com/documentation/foundation/nsstring/enumerationoptions` and each of
 its constants and `init(rawValue:)`; `https://developer.apple.com/documentation/foundation/stringtransform`,
 its `init(_:)`, `init(rawValue:)` and the eight constants; `https://developer.apple.com/documentation/foundation/characterset`
-and the nine members. `StringTransform.rawValue` and `NSString.EnumerationOptions.rawValue` have
+and the ten members. `StringTransform.rawValue` and `NSString.EnumerationOptions.rawValue` have
 no page of their own; api-docs cites the requirement of `RawRepresentable`.
 
 How the target's members work (2026-12-08). Each member works on the UTF-16 code units of the
@@ -760,9 +761,10 @@ Answered by the oracle run (public goldens), as the implementation uses them:
 - E6. Lossy ISO Latin 1 writes `?` for U+0159 and U+4E2D (`data_iso_latin1_lossy`); a lossy
   conversion to Windows Latin 1 or Shift JIS writes `?` too (not probed, Core Foundation's
   substitute for Latin 1 taken).
-- E7. A locale is Turkic when its identifier begins with `tr` or `az`: capital I folds to
-  dotless small i (`folding_locale_turkish`, `range_locale_turkish`); `de_DE` orders `"\u{E4}"`
-  before `"z"` and `sv_SE` after it (`compare_locale`).
+- E7. With `tr_TR`, capital I folds to dotless small i and a case-insensitive search for U+0131
+  finds the I at UTF-16 offset 1 of `"DIYARBAKIR"`; with `en_US` and without a locale it does neither
+  (`folding_locale_turkish`, `range_locale_turkish`); which other locales do so is X8.
+  `de_DE` orders `"\u{E4}"` before `"z"` and `sv_SE` after it (`compare_locale`).
 - E8. A format with a locale groups the integer digits and uses the locale's digits and
   separators (`format_locale_integer_grouping`, `format_locale_digits`,
   `format_locale_decimal_separator`), and `%@` of a number uses the locale
@@ -811,6 +813,11 @@ that would settle it:
 - X7. `newlines` holds U+000A to U+000D, U+0085, U+2028 and U+2029 (`isNewline` of
   `CFUniChar.c`); `alphanumerics` the categories L*, M* and N*; `inverted` the complement, a
   lone surrogate included. The oracle confirms `newlines` over U+0000 to U+FFFF (Y3).
+- X8. Which locales have the Turkic casing of i beyond `tr_TR` (E7): Nashi takes those whose
+  language code is `tr` or `az`, the languages
+  `_CFStrGetSpecialCaseHandlingLanguageIdentifierForLocale` of `CFString.c` names, so `trv_TW`
+  and `azb` do not. A probe recording `"I".folding(options: .caseInsensitive, locale:)` for
+  `az_AZ`, `tr`, `trv_TW` and `azb_IR` settles it.
 
 Unspecified: confirm with a probe (target declarations; probes named per item):
 
@@ -840,9 +847,9 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   U+000D, U+0085, U+2028 and U+2029, through `rangeOfCharacter(from:)`
   (`characterSet_newlines_range_of_whole_bmp`) and through `contains`
   (`characterSet_newlines_whole_bmp`); U+10000, U+1F600, U+E0001 and U+10FFFF are not members
-  (`characterSet_newlines_astral_sample`). The last two probes call `CharacterSet.contains(_:)`,
-  which `api-docs/Foundation.json` does not list, so Nashi does not declare it and they do not
-  build on Linux; `contains` is held by the spec, not the implementation.
+  (`characterSet_newlines_astral_sample`). The last two probes call `CharacterSet.contains(_:)`
+  (iOS 8.0, https://developer.apple.com/documentation/foundation/characterset/contains(_:),
+  fetched 2026-12-08: whether the set holds the scalar), which Nashi declares and api-docs lists.
 - Y4. Which ASCII characters each URL set holds beyond the probed ones (E4): a probe recording,
   for each of U+0020 to U+007E, the answer of `addingPercentEncoding(withAllowedCharacters:)` for
   each of the six sets records them whole; whether any set holds a character above U+007F is

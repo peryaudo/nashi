@@ -476,11 +476,11 @@ extension String {
 
 // MARK: Engines
 
-/// Whether the locale's language has the Turkic casing of the letter i
-/// (_CFStrGetSpecialCaseHandlingLanguageIdentifierForLocale in CFString.c).
+/// Whether the locale's language is Turkish or Azerbaijani, which have the Turkic casing of the
+/// letter i (_CFStrGetSpecialCaseHandlingLanguageIdentifierForLocale in CFString.c).
 private func isTurkic(_ locale: Locale) -> Bool {
-    let identifier = locale.identifier
-    return identifier.hasPrefix("tr") || identifier.hasPrefix("az")
+    let language = locale.language.languageCode?.identifier
+    return language == "tr" || language == "az"
 }
 
 /// Where a comparison with a locale begins in a text when the difference was found at
