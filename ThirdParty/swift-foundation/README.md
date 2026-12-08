@@ -18,8 +18,7 @@ Of the repository at that commit, and nothing else:
 
 Not taken: the CMake and SwiftPM files, `Sources/FoundationMacros` (the plugin of `#Predicate`,
 `#Expression` and `#bundle`, a program for the compiler's host), the documentation catalogs,
-tests, benchmarks and proposals; since 2026-12-08, `Sources/FoundationEssentials/NotificationCenter`
-(item 8 below).
+tests, benchmarks and proposals.
 
 ## What was changed
 
@@ -27,14 +26,6 @@ The target answers `os(iOS)` with true and `os(Linux)` with false, and its avail
 is iOS, on glibc and the Linux kernel (`toolchain/README.md`). The changes below follow from
 that, from the ICU library the target uses, from the calendars that ICU lacks, and from what the
 simulator answers; each names the files it changes, and every other file is as upstream has it.
-
-8. `Foundation/Data` (2026-12-08, the memo's N10). `build-frameworks` compiles
-   FoundationEssentials with the ABI name `Foundation`, so its types describe themselves as those
-   of iOS do (`Foundation.Data`). Two declarations would then have the symbols of Nashi's module
-   Foundation: the directory `NotificationCenter` (upstream's class `NotificationCenter` where
-   the framework is not built, and its message API nested in it) is left out, since Nashi's
-   module declares the class and shadows this one; `NSDebugDescriptionErrorKey` is `public`
-   instead of `package` (`Error/CocoaError.swift`) and Nashi's module declares it no more.
 
 Conditions that ask `targetEnvironment(simulator)` or `os(macOS) || os(iOS)` are as upstream has
 them and take the branch of the iOS simulator on the target.
@@ -157,3 +148,14 @@ Nashi's added file `Data/Data+NashiBridging.swift` (Apache-2.0) gives the module
 compiled with the same package name, the `package` members its conversion between `Data` and
 `NSData` needs: the storage and range of a value that is not inline, and a value over the bytes
 of a reference, made as the overlay's `__DataStorage(immutableReference:offset:)` is.
+
+### `foundation-abi-name`
+
+`Foundation/Data` (2026-12-08, the memo's N10). `build-frameworks` compiles
+FoundationEssentials with the ABI name `Foundation`, so its types describe themselves as those
+of iOS do (`Foundation.Data`). Two declarations would then have the symbols of Nashi's module
+Foundation: the directory `FoundationEssentials/NotificationCenter` (upstream's class
+`NotificationCenter` where the framework is not built, and its message API nested in it) is
+left out, removed on 2026-12-08, since Nashi's module declares the class and shadows this one;
+`NSDebugDescriptionErrorKey` is `public` instead of `package` (`Error/CocoaError.swift`) and
+Nashi's module declares it no more.
