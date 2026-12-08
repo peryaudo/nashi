@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/v5_setvalue_unknown_empty",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea3c8f0127b519f7aca8f967ed8c250b97fb8d879079db5cb12186d7d6668a0d"
+}

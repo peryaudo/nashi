@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/v5_value_forkey_number_answered",
+  "records": [
+    {
+      "key": "is_nsset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4ca24b93fb9a04193174558eeb22610a3be141ca171e0ec9d69eee948807fc1"
+}

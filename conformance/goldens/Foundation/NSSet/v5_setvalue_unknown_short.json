@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/v5_setvalue_unknown_short",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "member",
+      "kind": "value",
+      "value": "a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96f764d9111794e23b7c5e5168d62fd553ede5850b58484292fd6f555b726387"
+}

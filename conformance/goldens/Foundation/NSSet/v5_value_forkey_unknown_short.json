@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/v5_value_forkey_unknown_short",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e90d3236f74465518493b416e57e1a1927c13934b674eafeef4f6c1253f7c697"
+}
