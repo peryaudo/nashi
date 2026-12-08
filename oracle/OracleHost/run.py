@@ -42,6 +42,9 @@ STATUSES = ("golden", "quarantined", "build_error", "crash", "timeout", "error")
 BUNDLE_ID = "dev.nashi.OracleHost"
 APP_NAME = "OracleHost"
 QUARANTINE_NOTE = "oracle: %d runs did not agree" % RUNS
+# What a refused golden of a quarantined probe tells the probe author (ADR-0059, ADR-0075).
+REPAIR_UNDER_NEW_NAME = ("a quarantined probe is never edited in place: discard it with tools/conform --discard %s, "
+                         "and give up what it asked or ask it under a new name (ADR-0059, ADR-0075)")
 PROBE_ID = re.compile(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*/[A-Za-z0-9_]+\Z")
 DIAGNOSTIC = re.compile(r"(?P<path>/[^:\n]*):(?P<line>\d+):(?P<column>\d+): (?P<kind>error|warning|note): ")
 UNPLACED_ERROR = re.compile(r"(<unknown>:0: )?error: ")
@@ -1169,7 +1172,8 @@ def write_golden(out, probe, data):
     is in; when it cannot be removed, the error says so and carries the golden written."""
     if probe.id in quarantined(out)[1]:
         raise ValueError("%s lists %s as quarantined, and this run would give it a golden; the list changes only by the "
-                         "quarantine rules of PROMPT.md §7.2" % (os.path.join(out, "conformance", "quarantine.txt"), probe.id))
+                         "quarantine rules of PROMPT.md §7.2; %s" % (os.path.join(out, "conformance", "quarantine.txt"), probe.id,
+                                                                     REPAIR_UNDER_NEW_NAME % probe.id))
     earlier = None
     if probe.holdout:
         other = golden_file(out, probe.id, False)
@@ -1485,7 +1489,7 @@ def execute(args, probes_out, held):
             outcome = "the %d runs agreed" % RUNS
             found = []
             said = "the %d runs agreed, and %s lists the probe as quarantined; the list changes only by the quarantine rules " \
-                   "of PROMPT.md §7.2" % (RUNS, os.path.join(args.out, "conformance", "quarantine.txt"))
+                   "of PROMPT.md §7.2; %s" % (RUNS, os.path.join(args.out, "conformance", "quarantine.txt"), REPAIR_UNDER_NEW_NAME % probe.id)
         elif probe in agreed and probe.holdout and places[1] in found:
             outcome = "the %d runs agreed" % RUNS
             found = [places[1]]

@@ -1936,6 +1936,8 @@ class LeftOver(OracleRunCase):
         self.assertEqual(self.run_oracle(a, b), 4, self.stderr)
         self.assertEqual(self.statuses(), {a: "error", b: "golden"})
         self.assertIn("the 3 runs agreed, and %s lists the probe as quarantined" % listing, self.entry(a)["detail"])
+        self.assertIn("discard it with tools/conform --discard Foundation/Data/listed, and give up what it asked or ask it under a new name",
+                      self.entry(a)["detail"])
         self.assertEqual(self.written(), sorted([self.golden(b), "conformance/quarantine.txt"]))
         self.assertEqual(self.quarantine_lines(), ["Foundation/Data/listed oracle: 3 runs did not agree"])
 

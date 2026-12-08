@@ -14,6 +14,8 @@ const RUN = { type: 'object', properties: { exit: { type: 'integer' }, json: { t
 const run = (name, dir, command, phase) => agent(`Run one command and report how it ended.\nNAME: ${slug}-${name}\nDIR: ${dir}\nRUN: ${command}\nITEM: ${id}`,
   { agentType: 'nashi-runner', schema: RUN, effort: 'low', phase, label: `run: ${command.slice(0, 40)}` })
 const baseline = kind === 'baseline'
+// What the probe author is told of a quarantined probe, here and after every oracle step of fix.js.
+const QUARANTINED = 'A probe listed in conformance/quarantine.txt is never edited in place: the oracle refuses a golden for an id the list holds. Discard it with `tools/conform --discard <Module>/<Area>/<name>`, commit what the tool changed, and give up what it asked or ask it under a new name (ADR-0059, ADR-0075).'
 
 phase('Start')
 const started = await run('start', '.', `harness/item start ${id}`, 'Start')
@@ -26,12 +28,13 @@ await parallel([
   async () => {
     await agent(`Write the spec memo, the api-docs entries and the API declarations of the area, and commit.${baseline ? ' This is a baseline area: write nothing under Sources/.' : ''}\nGoal of the item: ${goal}\nMilestone (for commit subjects): M${milestone}\nITEM: ${id}`,
       { agentType: 'nashi-spec-author', phase: 'Spec and probes', label: `spec: ${id}` })
-    await agent(`Write the compile probes and the public and holdout probes of the area from its spec memo, and commit.\nGoal of the item: ${goal}\nMilestone (for commit subjects): M${milestone}\nITEM: ${id}`,
+    await agent(`Write the compile probes and the public and holdout probes of the area from its spec memo, and commit.\n${QUARANTINED}\nGoal of the item: ${goal}\nMilestone (for commit subjects): M${milestone}\nITEM: ${id}`,
       { agentType: 'nashi-probe-author', phase: 'Spec and probes', label: `probes: ${id}` })
   },
 ])
 
 phase('Oracle')
+// A probe this request quarantines is not repaired in place afterwards (QUARANTINED): the daemon would refuse its golden.
 const oracle = await run('oracle', wt, `harness/oracle-request --area ${id}`, 'Oracle')
 if (!oracle) return result('stuck', 'the oracle run gave no answer')
 if (oracle.exit === 6) return result('waiting-for-oracle', 'the Mac is unreachable')

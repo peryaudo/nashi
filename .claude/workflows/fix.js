@@ -37,13 +37,16 @@ let step = 0
 const run = (dir, command, phase) => agent(`Run one command and report how it ended.\nNAME: ${slug}-${++step}\nDIR: ${dir}\nRUN: ${command}\nITEM: ${id}`,
   { agentType: 'nashi-runner', schema: RUN, effort: 'low', phase, label: `run: ${command.slice(0, 40)}` })
 const worker = (agentType, task, phase) => agent(`${task}\nMilestone (for commit subjects): M${milestone}\nITEM: ${id}`, { agentType, schema: WORK, phase, label: `${agentType.replace('nashi-', '')}: ${id}` })
+// What the probe author is told of a quarantined probe, the same text as in area.js.
+const QUARANTINED = 'A probe listed in conformance/quarantine.txt is never edited in place: the oracle refuses a golden for an id the list holds. Discard it with `tools/conform --discard <Module>/<Area>/<name>`, commit what the tool changed, and give up what it asked or ask it under a new name (ADR-0059, ADR-0075).'
 const parsed = ran => { try { return JSON.parse(ran.json) } catch { return null } }
 
 // Probe findings go to a fresh probe author, then the oracle answers, then a fresh implementer (who may not edit probes).
 // Returns a result to end the run with, or null to go on.
 async function probes(findings, phase) {
-  const authored = await worker('nashi-probe-author', `Answer these findings in the probes or the spec memo of the item (repair, add, or say why not), and commit.\n${JSON.stringify(findings)}`, phase)
+  const authored = await worker('nashi-probe-author', `Answer these findings in the probes or the spec memo of the item (repair, add, or say why not), and commit.\n${QUARANTINED}\n${JSON.stringify(findings)}`, phase)
   for (const area of (authored && authored.areas) || []) {
+    // A probe this request quarantines is not repaired in place afterwards (QUARANTINED): the daemon would refuse its golden.
     const oracle = await run(wt, `harness/oracle-request --area ${area}`, phase)
     if (!oracle) return result('stuck', 'the oracle run gave no answer')
     if (oracle.exit === 6) return result('waiting-for-oracle', 'the Mac is unreachable')
