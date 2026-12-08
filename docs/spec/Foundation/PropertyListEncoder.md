@@ -607,6 +607,12 @@ probe sources and [OSS-D], [OSS-S]; nothing was built.
   which the probes cannot supply. No probe is changed for it: the read-back through
   `PropertyListSerialization` is how the binary output is observed ("After the second
   review"), and dropping it would lose what those probes check.
+- Answer to review: the 261 build failures ("cannot find type PropertyListSerialization") are
+  this dependency and no probe error; the 21 probes that do not name it pass alone. The BACKLOG
+  line of the listing item lacks the `after=Foundation/PropertyListListing` asked for above,
+  which only the planner can add (probes and memo cannot). While `Foundation/PropertyList` is
+  marked stuck, this area stays unlisted. No probe or golden changes: the area's probes pass
+  under the official toolchain, and the encoder itself comes from swift-foundation.
 - The two names of the format must be one type, in whichever direction the alias runs:
   `compile_outputFormat` binds the key path of `outputFormat` under both, and the helper hands
   a `PropertyListSerialization.PropertyListFormat` to the property. [alias] and [PF] make the
