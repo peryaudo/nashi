@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateFormatter/twoDigitStartDate_set_nil_then_year_50",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "date",
+      "kind": "value",
+      "value": -1605657600.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5b2d44131de107ef933d1a98c98e4750e41fca4f27fbc735a4ef8c9d37b6ef8"
+}
