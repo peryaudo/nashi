@@ -1,11 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
-// The class DateFormatter and its enumerations Style and Behavior, from
-// https://developer.apple.com/documentation/foundation/dateformatter and the pages of its members
-// and cases (docs/spec/Foundation/DateFormatter.md, "Declarations"). Behavior.behavior10_0 is
-// macOS-only and left out. The pages give no raw value of a case, so each enumeration conforms
-// to RawRepresentable by hand and both of its members wait for the implementer. Only the coding
-// members carry a selector, since Date, Locale, TimeZone and Calendar convert to no
-// Objective-C object on the target.
+// The class DateFormatter, from https://developer.apple.com/documentation/foundation/dateformatter
+// and the pages of its members (docs/spec/Foundation/DateFormatter.md). Its enumerations Style
+// and Behavior are those of include/Foundation/NSDateFormatter.h. Only the coding members carry a
+// selector, since Date, Locale, TimeZone and Calendar convert to no Objective-C object on the
+// target.
+//
+// The formatter keeps what was assigned, as Apple's swiftlang/swift-corelibs-foundation keeps it
+// (Sources/Foundation/DateFormatter.swift at the pin of ICUDateFormatter.swift), and makes the
+// ICU format of ICUDateFormatter.swift from it when a text is asked for after a change. A
+// property nobody assigned reads what that format uses.
 
 import ObjectiveC
 @_spi(SwiftCorelibsFoundation) import FoundationEssentials
@@ -13,37 +16,16 @@ internal import NashiRuntime
 
 @objc(NSDateFormatter)
 open class DateFormatter: Formatter, @unchecked Sendable {
-    public enum Style: RawRepresentable, Sendable {
-        case none
-        case short
-        case medium
-        case long
-        case full
+    public typealias Style = __NSDateFormatterStyle
 
-        public init?(rawValue: UInt) {
-            nashiUnimplemented("DateFormatter.Style.init(rawValue:)")
-        }
+    public typealias Behavior = __NSDateFormatterBehavior
 
-        public var rawValue: UInt {
-            nashiUnimplemented("DateFormatter.Style.rawValue")
-        }
-    }
-
-    public enum Behavior: RawRepresentable, Sendable {
-        case `default`
-        case behavior10_4
-
-        public init?(rawValue: UInt) {
-            nashiUnimplemented("DateFormatter.Behavior.init(rawValue:)")
-        }
-
-        public var rawValue: UInt {
-            nashiUnimplemented("DateFormatter.Behavior.rawValue")
-        }
-    }
+    private let monitor = ThreadingMonitor()
+    private var state = DateFormatterState()
 
     public override init() {
-        nashiUnimplemented("DateFormatter.init()")
+        super.init()
+        state.formatterBehavior = DateFormatter.behaviorLock.held { DateFormatter.storedDefaultBehavior }
     }
 
     @objc(initWithCoder:)
@@ -56,210 +38,251 @@ open class DateFormatter: Formatter, @unchecked Sendable {
         nashiUnimplemented("DateFormatter.encode(with:)")
     }
 
+    /// A new formatter with the same settings.
     open override func copy(with zone: NSZone? = nil) -> Any {
-        nashiUnimplemented("DateFormatter.copy(with:)")
+        let copy = DateFormatter()
+        copy.state = monitor.held { state.copy() }
+        return copy
+    }
+
+    private func held<T>(_ body: (inout DateFormatterState) throws -> T) rethrows -> T {
+        try monitor.held { try body(&state) }
     }
 
     open func string(from date: Date) -> String {
-        nashiUnimplemented("DateFormatter.string(from:)")
+        held { $0.formatter().string(from: date) }
     }
 
     open func date(from string: String) -> Date? {
-        nashiUnimplemented("DateFormatter.date(from:)")
+        let text = Array(string.utf16)
+        let (date, used) = held { $0.formatter().parse(text) }
+        guard let date, DateFormatter.isWhiteSpace(text[used...]) else { return nil }
+        return date
     }
 
+    /// U: the error of a text that holds no date is NSCocoaErrorDomain 2048 and leaves the range
+    /// as it was (`getObjectValue_failure_throws`, `getObjectValue_failure_range`).
     open func getObjectValue(_ obj: AutoreleasingUnsafeMutablePointer<AnyObject?>?, for string: String, range rangep: UnsafeMutablePointer<NSRange>?) throws {
-        nashiUnimplemented("DateFormatter.getObjectValue(_:for:range:)")
+        let text = Array(string.utf16)
+        let range = rangep.map { $0.pointee.location..<($0.pointee.location + $0.pointee.length) } ?? 0..<text.count
+        guard range.lowerBound >= 0, range.upperBound <= text.count else {
+            fatalError("DateFormatter.getObjectValue(_:for:range:): the range \(range) lies outside a text of \(text.count) UTF-16 code units")
+        }
+        let (date, used) = held { $0.formatter().parse(Array(text[range])) }
+        guard let date else {
+            throw NSError(domain: NSCocoaErrorDomain, code: 2048, userInfo: nil)
+        }
+        rangep?.pointee.length = used
+        obj?.pointee = date as AnyObject
     }
 
+    /// The text a new formatter of behavior 10.4 with the two styles gives [ls].
     open class func localizedString(from date: Date, dateStyle dstyle: DateFormatter.Style, timeStyle tstyle: DateFormatter.Style) -> String {
-        nashiUnimplemented("DateFormatter.localizedString(from:dateStyle:timeStyle:)")
+        let formatter = DateFormatter()
+        formatter.formatterBehavior = .behavior10_4
+        formatter.dateStyle = dstyle
+        formatter.timeStyle = tstyle
+        return formatter.string(from: date)
     }
 
     open func setLocalizedDateFormatFromTemplate(_ dateFormatTemplate: String) {
-        nashiUnimplemented("DateFormatter.setLocalizedDateFormatFromTemplate(_:)")
+        if let format = DateFormatter.dateFormat(fromTemplate: dateFormatTemplate, options: 0, locale: locale) {
+            dateFormat = format
+        }
     }
 
     open class func dateFormat(fromTemplate tmplate: String, options opts: Int, locale: Locale?) -> String? {
-        nashiUnimplemented("DateFormatter.dateFormat(fromTemplate:options:locale:)")
+        ICUDateFormatter.pattern(fromTemplate: tmplate, localeIdentifier: locale?.identifier ?? "")
+    }
+
+    private static let behaviorLock = ThreadingMonitor()
+    nonisolated(unsafe) private static var storedDefaultBehavior = Behavior.behavior10_4
+
+    /// U: on iOS `default` stands for `behavior10_4`, which is what reads back after it is
+    /// assigned (`defaultFormatterBehavior_set_other_value`, `formatterBehavior_set_default_case`).
+    private static func stored(_ behavior: Behavior) -> Behavior {
+        behavior == .default ? .behavior10_4 : behavior
     }
 
     open class var defaultFormatterBehavior: DateFormatter.Behavior {
-        get { nashiUnimplemented("DateFormatter.defaultFormatterBehavior") }
-        set { nashiUnimplemented("DateFormatter.defaultFormatterBehavior") }
-    }
-
-    open var dateStyle: DateFormatter.Style {
-        get { nashiUnimplemented("DateFormatter.dateStyle") }
-        set { nashiUnimplemented("DateFormatter.dateStyle") }
-    }
-
-    open var timeStyle: DateFormatter.Style {
-        get { nashiUnimplemented("DateFormatter.timeStyle") }
-        set { nashiUnimplemented("DateFormatter.timeStyle") }
-    }
-
-    open var dateFormat: String! {
-        get { nashiUnimplemented("DateFormatter.dateFormat") }
-        set { nashiUnimplemented("DateFormatter.dateFormat") }
-    }
-
-    open var formattingContext: Formatter.Context {
-        get { nashiUnimplemented("DateFormatter.formattingContext") }
-        set { nashiUnimplemented("DateFormatter.formattingContext") }
-    }
-
-    open var calendar: Calendar! {
-        get { nashiUnimplemented("DateFormatter.calendar") }
-        set { nashiUnimplemented("DateFormatter.calendar") }
-    }
-
-    open var defaultDate: Date? {
-        get { nashiUnimplemented("DateFormatter.defaultDate") }
-        set { nashiUnimplemented("DateFormatter.defaultDate") }
-    }
-
-    open var locale: Locale! {
-        get { nashiUnimplemented("DateFormatter.locale") }
-        set { nashiUnimplemented("DateFormatter.locale") }
-    }
-
-    private var zone: TimeZone?
-
-    /// Reads `NSTimeZone.default` as it is at each read until a zone is set, and again once `nil`
-    /// is set (docs/spec/Foundation/Date.md, A23).
-    open var timeZone: TimeZone! {
-        get { zone ?? TimeZone._default }
-        set { zone = newValue }
-    }
-
-    open var twoDigitStartDate: Date? {
-        get { nashiUnimplemented("DateFormatter.twoDigitStartDate") }
-        set { nashiUnimplemented("DateFormatter.twoDigitStartDate") }
-    }
-
-    open var gregorianStartDate: Date? {
-        get { nashiUnimplemented("DateFormatter.gregorianStartDate") }
-        set { nashiUnimplemented("DateFormatter.gregorianStartDate") }
+        get { behaviorLock.held { storedDefaultBehavior } }
+        set { behaviorLock.held { storedDefaultBehavior = stored(newValue) } }
     }
 
     open var formatterBehavior: DateFormatter.Behavior {
-        get { nashiUnimplemented("DateFormatter.formatterBehavior") }
-        set { nashiUnimplemented("DateFormatter.formatterBehavior") }
+        get { held { $0.formatterBehavior } }
+        set { held { $0.formatterBehavior = DateFormatter.stored(newValue) } }
+    }
+
+    open var dateStyle: DateFormatter.Style {
+        get { held { $0.dateStyle } }
+        set { held { $0.setDateStyle(newValue) } }
+    }
+
+    open var timeStyle: DateFormatter.Style {
+        get { held { $0.timeStyle } }
+        set { held { $0.setTimeStyle(newValue) } }
+    }
+
+    open var dateFormat: String! {
+        get { held { $0.dateFormat } }
+        set { held { $0.setDateFormat(newValue) } }
+    }
+
+    open var formattingContext: Formatter.Context {
+        get { held { $0.formattingContext } }
+        set { held { $0.formattingContext = newValue } }
+    }
+
+    open var calendar: Calendar! {
+        get { held { $0.calendar } }
+        set { held { $0.assignedCalendar = newValue } }
+    }
+
+    open var defaultDate: Date? {
+        get { held { $0.defaultDate } }
+        set { held { $0.defaultDate = newValue } }
+    }
+
+    open var locale: Locale! {
+        get { held { $0.locale } }
+        set { held { $0.assignedLocale = newValue } }
+    }
+
+    open var timeZone: TimeZone! {
+        get { held { $0.timeZone } }
+        set { held { $0.assignedTimeZone = newValue } }
+    }
+
+    open var twoDigitStartDate: Date? {
+        get { held { $0.twoDigitStartDate } }
+        set { held { $0.assignedTwoDigitStartDate = newValue } }
+    }
+
+    open var gregorianStartDate: Date? {
+        get { held { $0.gregorianStartDate } }
+        set { held { $0.assignedGregorianStartDate = newValue } }
     }
 
     open var isLenient: Bool {
-        get { nashiUnimplemented("DateFormatter.isLenient") }
-        set { nashiUnimplemented("DateFormatter.isLenient") }
+        get { held { $0.isLenient } }
+        set { held { $0.assignedLenient = newValue } }
     }
 
     open var doesRelativeDateFormatting: Bool {
-        get { nashiUnimplemented("DateFormatter.doesRelativeDateFormatting") }
-        set { nashiUnimplemented("DateFormatter.doesRelativeDateFormatting") }
+        get { held { $0.doesRelativeDateFormatting } }
+        set { held { $0.setRelative(newValue) } }
     }
 
     open var generatesCalendarDates: Bool {
-        get { nashiUnimplemented("DateFormatter.generatesCalendarDates") }
-        set { nashiUnimplemented("DateFormatter.generatesCalendarDates") }
+        get { held { $0.generatesCalendarDates } }
+        set { held { $0.generatesCalendarDates = newValue } }
     }
 
     open var amSymbol: String! {
-        get { nashiUnimplemented("DateFormatter.amSymbol") }
-        set { nashiUnimplemented("DateFormatter.amSymbol") }
+        get { held { $0.dayPeriod(0) } }
+        set { held { $0.setDayPeriod(0, newValue) } }
     }
 
     open var pmSymbol: String! {
-        get { nashiUnimplemented("DateFormatter.pmSymbol") }
-        set { nashiUnimplemented("DateFormatter.pmSymbol") }
+        get { held { $0.dayPeriod(1) } }
+        set { held { $0.setDayPeriod(1, newValue) } }
     }
 
     open var weekdaySymbols: [String]! {
-        get { nashiUnimplemented("DateFormatter.weekdaySymbols") }
-        set { nashiUnimplemented("DateFormatter.weekdaySymbols") }
+        get { held { $0.symbols(.weekdays) } }
+        set { held { $0.setSymbols(.weekdays, newValue) } }
     }
 
     open var shortWeekdaySymbols: [String]! {
-        get { nashiUnimplemented("DateFormatter.shortWeekdaySymbols") }
-        set { nashiUnimplemented("DateFormatter.shortWeekdaySymbols") }
+        get { held { $0.symbols(.shortWeekdays) } }
+        set { held { $0.setSymbols(.shortWeekdays, newValue) } }
     }
 
     open var veryShortWeekdaySymbols: [String]! {
-        get { nashiUnimplemented("DateFormatter.veryShortWeekdaySymbols") }
-        set { nashiUnimplemented("DateFormatter.veryShortWeekdaySymbols") }
+        get { held { $0.symbols(.veryShortWeekdays) } }
+        set { held { $0.setSymbols(.veryShortWeekdays, newValue) } }
     }
 
     open var standaloneWeekdaySymbols: [String]! {
-        get { nashiUnimplemented("DateFormatter.standaloneWeekdaySymbols") }
-        set { nashiUnimplemented("DateFormatter.standaloneWeekdaySymbols") }
+        get { held { $0.symbols(.standaloneWeekdays) } }
+        set { held { $0.setSymbols(.standaloneWeekdays, newValue) } }
     }
 
     open var shortStandaloneWeekdaySymbols: [String]! {
-        get { nashiUnimplemented("DateFormatter.shortStandaloneWeekdaySymbols") }
-        set { nashiUnimplemented("DateFormatter.shortStandaloneWeekdaySymbols") }
+        get { held { $0.symbols(.shortStandaloneWeekdays) } }
+        set { held { $0.setSymbols(.shortStandaloneWeekdays, newValue) } }
     }
 
     open var veryShortStandaloneWeekdaySymbols: [String]! {
-        get { nashiUnimplemented("DateFormatter.veryShortStandaloneWeekdaySymbols") }
-        set { nashiUnimplemented("DateFormatter.veryShortStandaloneWeekdaySymbols") }
+        get { held { $0.symbols(.veryShortStandaloneWeekdays) } }
+        set { held { $0.setSymbols(.veryShortStandaloneWeekdays, newValue) } }
     }
 
     open var monthSymbols: [String]! {
-        get { nashiUnimplemented("DateFormatter.monthSymbols") }
-        set { nashiUnimplemented("DateFormatter.monthSymbols") }
+        get { held { $0.symbols(.months) } }
+        set { held { $0.setSymbols(.months, newValue) } }
     }
 
     open var shortMonthSymbols: [String]! {
-        get { nashiUnimplemented("DateFormatter.shortMonthSymbols") }
-        set { nashiUnimplemented("DateFormatter.shortMonthSymbols") }
+        get { held { $0.symbols(.shortMonths) } }
+        set { held { $0.setSymbols(.shortMonths, newValue) } }
     }
 
     open var veryShortMonthSymbols: [String]! {
-        get { nashiUnimplemented("DateFormatter.veryShortMonthSymbols") }
-        set { nashiUnimplemented("DateFormatter.veryShortMonthSymbols") }
+        get { held { $0.symbols(.veryShortMonths) } }
+        set { held { $0.setSymbols(.veryShortMonths, newValue) } }
     }
 
     open var standaloneMonthSymbols: [String]! {
-        get { nashiUnimplemented("DateFormatter.standaloneMonthSymbols") }
-        set { nashiUnimplemented("DateFormatter.standaloneMonthSymbols") }
+        get { held { $0.symbols(.standaloneMonths) } }
+        set { held { $0.setSymbols(.standaloneMonths, newValue) } }
     }
 
     open var shortStandaloneMonthSymbols: [String]! {
-        get { nashiUnimplemented("DateFormatter.shortStandaloneMonthSymbols") }
-        set { nashiUnimplemented("DateFormatter.shortStandaloneMonthSymbols") }
+        get { held { $0.symbols(.shortStandaloneMonths) } }
+        set { held { $0.setSymbols(.shortStandaloneMonths, newValue) } }
     }
 
     open var veryShortStandaloneMonthSymbols: [String]! {
-        get { nashiUnimplemented("DateFormatter.veryShortStandaloneMonthSymbols") }
-        set { nashiUnimplemented("DateFormatter.veryShortStandaloneMonthSymbols") }
+        get { held { $0.symbols(.veryShortStandaloneMonths) } }
+        set { held { $0.setSymbols(.veryShortStandaloneMonths, newValue) } }
     }
 
     open var quarterSymbols: [String]! {
-        get { nashiUnimplemented("DateFormatter.quarterSymbols") }
-        set { nashiUnimplemented("DateFormatter.quarterSymbols") }
+        get { held { $0.symbols(.quarters) } }
+        set { held { $0.setSymbols(.quarters, newValue) } }
     }
 
     open var shortQuarterSymbols: [String]! {
-        get { nashiUnimplemented("DateFormatter.shortQuarterSymbols") }
-        set { nashiUnimplemented("DateFormatter.shortQuarterSymbols") }
+        get { held { $0.symbols(.shortQuarters) } }
+        set { held { $0.setSymbols(.shortQuarters, newValue) } }
     }
 
     open var standaloneQuarterSymbols: [String]! {
-        get { nashiUnimplemented("DateFormatter.standaloneQuarterSymbols") }
-        set { nashiUnimplemented("DateFormatter.standaloneQuarterSymbols") }
+        get { held { $0.symbols(.standaloneQuarters) } }
+        set { held { $0.setSymbols(.standaloneQuarters, newValue) } }
     }
 
     open var shortStandaloneQuarterSymbols: [String]! {
-        get { nashiUnimplemented("DateFormatter.shortStandaloneQuarterSymbols") }
-        set { nashiUnimplemented("DateFormatter.shortStandaloneQuarterSymbols") }
+        get { held { $0.symbols(.shortStandaloneQuarters) } }
+        set { held { $0.setSymbols(.shortStandaloneQuarters, newValue) } }
     }
 
     open var eraSymbols: [String]! {
-        get { nashiUnimplemented("DateFormatter.eraSymbols") }
-        set { nashiUnimplemented("DateFormatter.eraSymbols") }
+        get { held { $0.symbols(.eras) } }
+        set { held { $0.setSymbols(.eras, newValue) } }
     }
 
     open var longEraSymbols: [String]! {
-        get { nashiUnimplemented("DateFormatter.longEraSymbols") }
-        set { nashiUnimplemented("DateFormatter.longEraSymbols") }
+        get { held { $0.symbols(.longEras) } }
+        set { held { $0.setSymbols(.longEras, newValue) } }
+    }
+
+    /// Whether the code units are only spaces (general category Zs) and tabs, the white space
+    /// Apple's swift-corelibs-foundation lets follow a parsed date (DateFormatter.swift,
+    /// `date(from:)`, with CharacterSet.whitespaces).
+    private static func isWhiteSpace(_ units: ArraySlice<UInt16>) -> Bool {
+        String(decoding: units, as: UTF16.self).unicodeScalars.allSatisfy { $0 == "\t" || $0.properties.generalCategory == .spaceSeparator }
     }
 }

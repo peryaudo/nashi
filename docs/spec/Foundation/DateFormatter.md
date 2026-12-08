@@ -764,3 +764,65 @@ target lacks cannot pass until that type is there):
 - `NSObject`'s `isEqual(_:)`, `hash`, `description`, `debugDescription` and `copy()`, reached
   through the class's `copy(with:)`, for the `equal_*`, `hash_*`, `copy_*` and description
   probes; `CVarArg` and `NSObjectProtocol` come from `NSObject` on the target.
+
+## Implementation
+
+The item Foundation/DateFormatter implements the area for the target and lists it in
+`conformance/TARGET_AREAS.txt`. The formatter keeps what was assigned and makes an ICU date
+format from all of it when a text is next asked for, set up as Apple's
+swiftlang/swift-corelibs-foundation sets up a `CFDateFormatter` (`Sources/CoreFoundation/CFDateFormatter.c`
+and `Sources/Foundation/DateFormatter.swift` at swift-6.4.3-RELEASE; THIRD_PARTY_NOTICES.md, row
+CFDateFormatter): `Sources/Foundation/Formatter/DateFormatter.swift`,
+`DateFormatterState.swift`, `ICUDateFormatter.swift`, and the header
+`include/Foundation/NSDateFormatter.h` for the two enumerations.
+
+Oracle answers the implementation uses, each with the public probe that records it:
+
+- `Style` and `Behavior` keep a raw value no case has (`Style_init_rawValue_large`,
+  `Style_init_rawValue_unlisted`, `Style_unlisted_value_as_dateStyle`,
+  `Behavior_init_rawValue_unlisted`, `Behavior_init_rawValue_large`): they are enumerations of
+  the header that Swift imports as open. A style above `full` formats as `full`
+  (CFDateFormatter.c); no probe formats with one.
+- Assigning `Behavior.default`, to a formatter or to the type property, reads back
+  `behavior10_4` (`formatterBehavior_set_default_case`, `defaultFormatterBehavior_set_other_value`).
+- `Formatter.Context` has the raw values 0 through 5 in the order of [FC]: 0 for `unknown` is
+  the oracle's (`formattingContext_default`), the rest are swift-corelibs-foundation's
+  (`Sources/Foundation/Formatter.swift`), which declares the cases in that order with raw type
+  `Int`. `dynamic` capitalizes as `unknown` does (`formattingContext_dynamic_fr_FR`).
+- The week fields follow the locale's week rules, not the assigned calendar's first weekday and
+  minimum days in the first week (`calendar_first_weekday_used_for_week_fields`).
+- `isLenient` that nobody assigned leaves the calendar of the format as ICU makes it; with an
+  assigned calendar that calendar is a new one, which takes a day past the month's end and hour
+  24 without leniency (`date_from_day_past_month_end`, `date_from_hour_twenty_four`), while the
+  strict parse still refuses month 13 (`date_from_month_thirteen`).
+- A format assigned before relative formatting is switched on leaves an empty pattern: the text
+  is empty and `dateFormat` still reads the format (`doesRelativeDateFormatting_distant_date_with_dateFormat`).
+- Assigning `nil` to `twoDigitStartDate` gives the default again (`twoDigitStartDate_set_nil`).
+- `getObjectValue(_:for:range:)` throws an error of domain `NSCocoaErrorDomain` and code 2048
+  and leaves the object and the range as they were when the text holds no date
+  (`getObjectValue_failure_throws`, `getObjectValue_failure_leaves_object`,
+  `getObjectValue_failure_range`); after a success the range keeps its location and its length
+  is the part of the text that was read, text after the date included
+  (`getObjectValue_subrange_in`, `getObjectValue_range_with_trailing_text`).
+
+Ended the process:
+
+- `getObjectValue(_:for:range:)` with a range that does not lie inside the text.
+- A calendar the toolchain's ICU does not list among its calendar types (`.vietnamese`):
+  `nashiUnimplemented("DateFormatter.calendar")` when a text is made with it.
+
+Not probed (R62):
+
+- A format assigned after relative formatting was switched on. The implementation follows
+  CFDateFormatter.c, where the format is then used; a probe that sets
+  `doesRelativeDateFormatting = true` before `dateFormat = "yyyy-MM-dd"` and records the text
+  settles it.
+- `Formatter.Context(rawValue:)` of 6 and of -1, and the raw values of the five cases after
+  `unknown` (the probe named under `Formatter.Context` above).
+- A style above `full` used to format: a probe that sets `dateStyle` to `Style(rawValue: 5)!`
+  and records the text and `dateFormat`.
+
+Gaps on Linux: the six `coding_round_trip_*` probes need `NSKeyedArchiver` and the seven
+`getObjectValue_*` probes that name `NSDate` need that class; neither is on the target yet
+(see "Declarations"). Until `NSDate` is, the object `getObjectValue(_:for:range:)` stores is the
+`Date` boxed as an object.
