@@ -159,7 +159,7 @@ without a row of a vendored kind holds recorded adaptations only. `tools/license
 - `Sources/Foundation/Error/include/Foundation/NSError.h`: cites without adapting: `swiftlang/swift` (`stdlib/public/runtime/DynamicCast.cpp`, `stdlib/public/runtime/ErrorObject.mm`)
 - `Sources/Foundation/Measurement/NSMeasurement.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/Foundation/NSMeasurement.swift`)
 - `Sources/Foundation/Measurement/Units.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/Foundation/Unit.swift`)
-- `Sources/Foundation/Root/Description.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/Foundation/NSObject.swift`)
+- `Sources/Foundation/Root/Description.swift`: cites without adapting: `apple-oss-distributions/objc4` (`runtime/objc-runtime-new.mm`), `swiftlang/swift-corelibs-foundation` (`Sources/Foundation/NSObject.swift`)
 - `Sources/Foundation/RunLoop/RunLoopClock.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/CoreFoundation/CFRunLoop.c`)
 - `Sources/Foundation/Set/NSSet.m`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/SetBridging.swift`)
 - `Sources/Foundation/Set/include/Foundation/NSNull.h`: cites without adapting: `swiftlang/swift` (`stdlib/public/stubs/OptionalBridgingHelper.mm`)
