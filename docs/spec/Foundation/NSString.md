@@ -21,7 +21,9 @@ recorded. Where [Or] and a page disagree, [Or] decides (R2).
 The area was a baseline unit (PROMPT_AMENDMENTS item 24) until this run. It is now implemented
 under `Sources/Foundation/`: "What Nashi declares" lists the declarations, "Observed" the
 answers of [Or], and "A: asked after the run" the items that those answers leave open or that
-RULEBOOK R68 asks to be recorded whole before the implementation can hold them.
+RULEBOOK R68 asks to be recorded whole before the implementation can hold them. A30 to A33
+were added after the third run for four points that "Not probed" had held (N26 to N28): no
+golden answers them yet, and nothing in this memo states an answer for them.
 
 The reference pages are uneven. The path members come with tables of examples; the searching and
 comparing members name their options and say which shorter member forwards to which longer one;
@@ -629,7 +631,15 @@ statement about Apple's behavior.
   `floatValue` with `String(x)` where the digits beyond that, an infinity, a NaN, or the sign of
   zero decide the item.
 - An encoding is passed as one of the constants of [Enc], and recorded as an `Int`.
-- Hash values are recorded as equalities between two hashes, never as the value (D23).
+- Hash values are recorded as equalities between two hashes (D23). A33 alone records the
+  value, with `String(x)`, since it is word-sized and the recorder keeps integers only within
+  ±2^53. D23 lets the value change with the system release: such a golden holds for the
+  pinned runtime only.
+- Where an item says the text is made with `init(characters:length:)`, the probe builds an
+  array of `unichar` (a pair of surrogates for a scalar beyond the basic plane) and never
+  passes the text through a `String`: `init(string:)` of a bridged `String` changes a text
+  that begins with U+FEFF (O-S), and a `String` replaces a lone surrogate (B4). A probe of
+  A31 to A33 does not make its receiver with `NSString(string: String(scalar))`.
 - Identity is observed with `===` on two objects that are both alive at that point (RULEBOOK
   R67); the items that use it say so.
 - A character set is built in the probe from the characters the item names
@@ -1390,6 +1400,89 @@ stated here is a way to choose inputs, not a statement about Apple's behavior.
   `lowercased` of `"I"` (no locale: `"I"` and `"i"`). Whole for the final sigma (N19): for
   every scalar `c` of the ranges of A11, the code unit that U+03A3 becomes in `lowercased` of
   `c`, U+03A3; of U+0391, `c`, U+03A3; and of U+0391, U+03A3, `c`, recorded as runs.
+- A30. `init(string:)` of a bridged `String` that begins with U+FEFF (O-S, N26). O-S has two
+  answers, both indirect (`is NSMutableString` of the mark alone, and the sigma after a mark);
+  no golden holds the content of such an object. Each case records `length`, the code units
+  by `character(at:)`, and `is NSMutableString`. The `String` is built at run time from
+  scalars (not a literal typed as `NSString`), and its `utf16` and `utf8` counts are recorded
+  beside the answer. The texts: the mark alone; the mark and then `a` repeated n times for
+  every n from 1 to 16 and for 20 and 40; two marks; two marks and `a`; three marks and `a`;
+  the mark and U+00E9 repeated 1, 6 and 7 times; the mark and U+65E5 repeated 1, 4, 5 and 40
+  times; the mark and U+1F600; `a` and the mark; `a`, the mark, `b`; and the mark with `a`
+  in a `String` whose storage was first reserved for 64 units (`reserveCapacity`). The same
+  texts with `NSMutableString(string:)`, and the mark alone, the mark with `a` and the mark
+  with 40 `a` through `s as NSString`. Open answers, and the case that parts them: (a) one
+  mark is dropped at every length (length is the `utf16` count less 1 everywhere); (b) every
+  mark at the start is dropped (two marks and `a` has length 1, not 2); (c) the mark is
+  dropped only up to some size of the `String`, and then whether the size is counted in
+  UTF-8 bytes or in UTF-16 units (the mark with 12 and with 13 `a`; with 6 and 7 of U+00E9;
+  with 4 and 5 of U+65E5); (d) the form of the storage decides and not the size (the
+  reserved `String` against the plain one of the same text); (e) the mark is kept and the
+  two answers of O-S have another cause (length equal to the `utf16` count everywhere).
+  Hypothesis for choosing the sizes, from Apple's open source and not a statement about the
+  simulator: `_bridgeToObjectiveCImpl` in `stdlib/public/core/StringBridge.swift` of
+  swiftlang/swift
+  (https://github.com/swiftlang/swift/blob/main/stdlib/public/core/StringBridge.swift, read
+  2026-12-07) treats a `String` held in the small inline form apart from every other: on the
+  main branch only small ASCII text of at most 11 units is handed to CoreFoundation as
+  bytes, every other small text is first copied into the library's own storage class, and a
+  comment there gives as one reason that CoreFoundation would otherwise delete a mark. Which
+  release of that file the simulator's runtime holds is not known. The small form holds at
+  most 15 UTF-8 bytes, of which the mark takes 3, which is why 12 and 13 units of ASCII after
+  the mark are both asked. A mark that is not first (the last two texts) is open the same
+  way: kept, or dropped.
+- A31. Lossy conversion of U+FEFF (A5, D45, N26). The whole sweep of A5 made the text with
+  `init(string:)`, which had removed the mark, so the point U+FEFF of that table is without
+  an answer. The receivers are made with `init(characters:length:)`: the unit 0xFEFF alone;
+  `a`, the mark; the mark, `a`; `a`, the mark, `b`. For each, `length` and the code units
+  first (open: `init(characters:length:)` keeps the mark at the start, as the sweeps of A12
+  and A19 took for granted), then for each of `NSASCIIStringEncoding`,
+  `NSISOLatin1StringEncoding` and `NSMacOSRomanStringEncoding`: the bytes of
+  `data(using:allowLossyConversion:)` with `true`, whether the same call with `false` is
+  `nil`, and `canBeConverted(to:)`. Open answers for the lossy bytes: (a) the byte 0x3F for
+  the mark, as for other characters the encoding lacks; (b) nothing written for it (the data
+  of the mark alone is empty and of `a`, mark, `b` is two bytes); (c) `nil`; (d) the answer
+  depends on the place of the mark (first against inside or last). The lossless call tells
+  apart "the encoding lacks it" (`nil`, and `canBeConverted` false) from "the mark is not
+  counted as content" (data without it, and true).
+- A32. Case and `CharacterSet.letters` for the scalars the standard library's tables do not
+  hold (O-S, N28). The case sets O-S recorded hold 52 scalars as cased letters that the
+  standard library on the target leaves unassigned: U+1C89 and U+1C8A, U+A7CB to U+A7CD,
+  U+A7DA to U+A7DC, U+10D50 to U+10D65, U+10D70 to U+10D85. What each maps to is one datum
+  for each scalar and no rule known to this memo gives it, so the domain is recorded whole
+  (R68): for every one of the 52 scalars `c`, with the receiver made by
+  `init(characters:length:)`, the `utf16` code units of `lowercased`, of `uppercased` and of
+  `capitalized` of `c` alone; of `capitalized` of `c`, `c` (the second place of a word); of
+  `uppercased` of the `lowercased` result and of `lowercased` of the `uppercased` result
+  (which shows a partner outside the 52 without this memo naming one); and whether
+  `rangeOfCharacter(from: .letters)` of `c` alone finds it, with the range. Open answers,
+  each scalar on its own: the three members leave `c` as it is, or give another scalar, or
+  more than one; `.letters` holds it or does not. Hypothesis for reading the records, not
+  for the implementation: a scalar the case sets call cased has a partner in at least one
+  direction, and `letters` holds what the case sets hold. Nothing is assumed about which
+  scalar the partner is. The five scalars that follow the ranges and are still
+  unassigned for the standard library are asked the same way, so that the records show the
+  edge: U+1C8B, U+A7CE, U+A7DD, U+10D66 and U+10D86 (open: unchanged and in no set).
+- A33. The value of `hash` (D23, C12, A10, N27). Every earlier probe records an equality of
+  two hashes; this one records the value, as `String(x.hash)`. The texts, of ASCII: the
+  empty text, `a`, `abc`, `abcd`, `abcde`, `hello world`, the 26 small letters, and one
+  letter repeated 96, 97 and 200 times (A10 holds where a long text is read). Outside ASCII:
+  U+00E9 alone; `caf` and U+00E9; U+65E5 U+672C U+8A9E U+5B57 (four units of great value in
+  one group); U+00FD and `abc`; `a`, U+00FD, `bc`; U+00FC and `abc` (one below it); U+1F600
+  (a pair); U+65E5 repeated 96 and 97 times; and a lone U+D800. Each text is made three
+  ways and the three values are recorded apart: `init(characters:length:)`, an
+  `NSMutableString` appended to from that object, and (but for the lone surrogate)
+  `init(string:)` of a `String`; for `abc`, the 26 letters and the four ideographs also
+  `s as NSString`. Open answers and the texts that part them: (a) the value is that of
+  `__CFStrHashCharacters` of `Sources/CoreFoundation/CFString.c` of
+  swiftlang/swift-corelibs-foundation as written, where each group of four units is joined
+  in unsigned 32-bit arithmetic before it is added to the word-sized sum; (b) the same
+  function with the group joined at word size: equal to (a) for every ASCII text here,
+  different for the four ideographs and for U+00FD first in a group, equal again for U+00FC
+  first; (c) another function: different already for `abc`. Also open: that the ways of
+  making the object agree in value (A10 has equalities for one repeated letter only), and
+  that the value is the same in a second launch (the oracle's repeated run shows it; if it
+  is not, no golden can hold the value and the item falls back to N27).
 
 
 ## Boundaries and interactions of each symbol
@@ -1474,7 +1567,9 @@ initializers from bytes and data, `data(using:allowLossyConversion:)` and
 `hash`; A11 and A29 the case members; A12 to A15 the six numeric properties; A16 and A17 the
 path members; A18 the two composed-sequence members; A20 and A21 the four encoding
 properties and estimates; A22 the two classes; A26 the two range functions; A27 and A28 the
-searching and replacing members.
+searching and replacing members; A30 both `init(string:)` and the cast (the boundary: a mark
+first, at each size of the `String`); A31 `data(using:allowLossyConversion:)` and
+`canBeConverted(to:)`; A32 the three case members and `CharacterSet.letters`; A33 `hash`.
 
 ## Observed
 
@@ -1714,7 +1809,7 @@ the item names unless stated.
     code units of such an object: N26. The earlier readings of U+FEFF first in a `String` (A5: nothing
     written for it in a lossy conversion; A12: skipped by the numeric members) are answered by
     the same behavior and do not show what those members do with the character: the whole
-    sweeps of A12 show that the numeric members do not skip it, and A5 is open under N26.
+    sweeps of A12 show that the numeric members do not skip it, and A5 is asked again in A31.
   - The characters of case. For every scalar `c` of the three ranges, `a`, `c`, `b` keeps the
     small `b` exactly where U+0391, `c`, U+03A3 gives the final sigma, and `c`, `b` keeps it
     exactly where U+0391, U+03A3, `c` gives U+03C3; `c`, U+03A3 gives the final sigma exactly
@@ -1853,37 +1948,34 @@ R62).
   the first units differ, so by it these are not the same, and Nashi answers so (T2 holds
   U+10428 only for `uppercased`). Inputs: `compare(_:options:)` and `range(of:options:)` of
   those two pairs.
-- N26. What `init(string:)` makes of a `String` that begins with U+FEFF, beyond the two
-  answers of O-S. Nashi drops one mark from the start of a bridged `String` of any length and
-  keeps the mark of every other argument and of every other way to make a string. Not
-  observed: the length and the code units of the object (`NSString(string: "\u{FEFF}")`,
-  `"\u{FEFF}a"`, `"\u{FEFF}\u{FEFF}a"`, the mark before 40 units of text), read with
-  `length` and `character(at:)`; the same for `NSMutableString(string:)`, for a typed literal
-  that begins with the mark, for `init(string:)` given an `NSString` or an `NSMutableString`
-  that begins with it, and for `"\u{FEFF}a" as NSString`; and `is NSMutableString` of the
-  string `init(bytes:length:encoding:)` makes of the three bytes of the mark. Every
-  earlier reading of U+FEFF had it first in such a `String`. The sweeps of A12 and A19, made
-  with `init(characters:length:)`, have since settled two of them: the numeric members do not
-  skip U+FEFF and neither whitespace set holds it. The third is open: no golden shows what a
-  lossy conversion to ASCII, ISO Latin 1 or Mac OS Roman writes for U+FEFF (A5), and Nashi
-  writes `?` as for every other unit the encoding lacks. Inputs that settle it: the members
-  of A5 on `"a\u{FEFF}"` and on U+FEFF alone made with `init(characters:length:)`.
-- N27. The value of `hash`. Every probe records an equality of two hashes (D23). Nashi
-  computes the value as `__CFStrHashCharacters` of `CFString.c` at the pinned release writes
-  it: each group of four code units is joined in unsigned 32-bit arithmetic before it is
-  added to the word-sized result. Inputs that settle whether the simulator's value is that
-  one: `hash` of ASCII text, of text whose group of four overflows 32 bits (four CJK
-  characters) and of text with a unit from U+00FD upward first in a group, below and above
-  96 units.
-- N28. Case mappings, case folding, decompositions and the sets `letters` and `decimalDigits`
-  for the scalars by which the recorded case sets (O-S) are newer than the standard library's
-  data: U+1C89 and U+1C8A, U+A7CB to U+A7CD, U+A7DA to U+A7DC, U+10D50 to U+10D65, U+10D70
-  to U+10D85. The tables of A11 and A29 hold them as cased letters; the mappings and the two
-  character sets are the standard library's, for which they are unassigned, so Nashi leaves
-  their case unchanged and counts them in neither set. No golden records a mapping or a
-  membership for them. Inputs: `lowercased`, `uppercased` and `capitalized` of each of those
-  scalars, and `rangeOfCharacter(from:)` with `.letters` and
-  `.decimalDigits` over the scalars the standard library leaves unassigned.
+- N26. What `init(string:)` makes of a `String` that begins with U+FEFF is asked in A30, and
+  what a lossy conversion writes for the mark in A31; until a golden answers them Nashi
+  drops one mark from the start of a bridged `String` of any length, keeps the mark of every
+  other argument and of every other way to make a string, and writes `?` for the mark in a
+  lossy conversion as for every other unit the encoding lacks. Still not probed: a literal
+  typed as `NSString` that begins with the mark (`let x: NSString = "\u{FEFF}a"`),
+  `init(string:)` given an `NSString` or an `NSMutableString` that begins with it (made with
+  `init(characters:length:)`), and `is NSMutableString` of the string
+  `init(bytes:length:encoding:)` makes of the three UTF-8 bytes of the mark; each read with
+  `length` and `character(at:)`. The sweeps of A12 and A19, made with
+  `init(characters:length:)`, show that the numeric members do not skip U+FEFF and that
+  neither whitespace set holds it.
+- N27. The value of `hash` is asked in A33. Nashi computes it as `__CFStrHashCharacters` of
+  `CFString.c` at the pinned release writes it: each group of four code units is joined in
+  unsigned 32-bit arithmetic before it is added to the word-sized result. Still not probed:
+  the value on another system release (D23 lets it differ; a golden of another runtime
+  would show it), and of texts of thousands of units beyond the three lengths of A33.
+- N28. The case mappings and the membership in `letters` of the 52 scalars by which the
+  recorded case sets (O-S) are newer than the standard library's data are asked in A32;
+  until a golden answers, Nashi's mappings and character sets are the standard library's,
+  for which those scalars are unassigned, so it leaves their case unchanged and counts them
+  in neither set. Still not probed for them: case folding (`compare(_:options:)` with
+  `caseInsensitive` of each scalar against each result A32 records for it), canonical
+  decompositions (`decomposedStringWithCanonicalMapping` is not of this area; `compare(_:)`
+  of each against itself decides nothing), and `.decimalDigits`; and all of these for every
+  other scalar the standard library leaves unassigned, of which this memo has no list that
+  an official source gives. Inputs: `rangeOfCharacter(from:)` with `.letters` and
+  `.decimalDigits`, and the three case members, over every scalar of the ranges of A11.
 - N29. The numbers `CFStringGetTypeID()` and `CFGetTypeID(_:)` answer (Not in this area): no
   page documents them and no golden records them. Nashi numbers its CoreFoundation types
   from 1 in its own order, and `CFGetTypeID(_:)` of every string, of Foundation's class or a
