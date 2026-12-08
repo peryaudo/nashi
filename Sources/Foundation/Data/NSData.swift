@@ -28,10 +28,10 @@ open class NSData: NSObject, NSCopying, NSMutableCopying {
     }
 
     @objc(initWithBytes:length:)
-    public convenience init(bytes: UnsafeRawPointer?, length: Int) {
+    public init(bytes: UnsafeRawPointer?, length: Int) {
         precondition(length >= 0, "NSData.init(bytes:length:): the length is negative")
         precondition(bytes != nil || length == 0, "NSData.init(bytes:length:): no bytes for a length above 0")
-        self.init()
+        super.init()
         replace(at: 0, removing: count, with: bytes, count: length)
     }
 
@@ -140,6 +140,11 @@ open class NSMutableData: NSData {
     public override init() {
         super.init()
         replace(at: 0, removing: 0, with: nil, count: 0)
+    }
+
+    @objc(initWithBytes:length:)
+    public override init(bytes: UnsafeRawPointer?, length: Int) {
+        super.init(bytes: bytes, length: length)
     }
 
     /// The bytes of the range are replaced by as many from `bytes`; a range that ends past the

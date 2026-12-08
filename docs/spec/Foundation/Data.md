@@ -278,9 +278,10 @@ it" says what each does since.
   `copy(with:)` and `mutableCopy(with:)` of its conformances to `NSCopying` and
   `NSMutableCopying`, whose traps carry the names `api-docs` already has for the requirements
   (`NSCopying.copy(with:)`, `NSMutableCopying.mutableCopy(with:)`). `init(bytes:length:)` is
-  declared as a convenience initializer, so that `NSData()` stays the inherited `init()` of
-  `NSObject` and `NSMutableData(bytes:length:)` is inherited; [NSm] shows the initializer
-  without that word, and nothing a probe of this area does tells the two apart.
+  a designated initializer, as [NSm] shows it (without `convenience`), beside the `init()`
+  `NSData` overrides from `NSObject`; `NSMutableData` overrides both, so a subclass can chain
+  to `super.init(bytes:length:)`. No compile probe yet pins the initializer kind (a subclass
+  of `NSData` that calls `super.init(bytes:length:)` from a designated initializer would).
 - The class `NSMutableData`, a subclass of `NSData`, with `replaceBytes(in:withBytes:)`
   (`replaceBytesInRange:withBytes:`) and `append(_:length:)` (`appendBytes:length:`).
 - `NSData.ReadingOptions`, `WritingOptions`, `Base64EncodingOptions`, `Base64DecodingOptions`
