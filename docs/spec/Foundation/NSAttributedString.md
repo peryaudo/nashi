@@ -13,10 +13,12 @@ deleting, inserting and appending characters; `isEqual(to:)`), for the option se
 Every statement under "Documented behavior" is an own-words summary of the cited source; nothing
 is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
 make the open answers differ and the value that tells them apart. The only oracle observations
-written here are those of "What the oracle's build refused" and "Ended the process", both from
-the oracle's first run of this area; every other answer is in the golden of the probe that
-observes it and is not restated here (RULEBOOK R70). Where a documented statement and a golden
-disagree, the golden decides, and the statement is then marked so.
+written here are those of "What the oracle's build refused" and "Ended the process" (the
+oracle's first run of this area, and its second run of the six probes added to bound the cases
+that ended the process), and the documented statements the goldens contradict, each marked
+"contradicted by" with the probe whose golden shows it; every other answer is in the golden of
+the probe that observes it and is not restated here (RULEBOOK R70). Where a documented statement
+and a golden disagree, the golden decides.
 
 This is a baseline area (PROMPT.md §7.6 "Baseline areas"): the area is not listed in
 `conformance/TARGET_AREAS.txt`, so the unit is this memo, the `api-docs` entries, the probes and
@@ -199,7 +201,9 @@ that index; `len` is the value of `length`.
 
 - L1. `attributes(at:longestEffectiveRange:in:)` answers the attributes of the index and, when
   the range pointer is given, the largest range containing the index over which the attributes
-  and values are the same as at the index, cut down to `rangeLimit` [ASm], [G-A].
+  and values are the same as at the index, cut down to `rangeLimit` [ASm], [G-A]. "Containing
+  the index" is contradicted by `u13_limit_outside_index` and `x2_limit_empty_at_end`: with a
+  `rangeLimit` that does not contain the index, the answered range does not contain it either.
 - L2. `attribute(_:at:longestEffectiveRange:in:)` answers the value of the named attribute, or
   `nil`; its range is the full range over which the named attribute has the same value as at the
   index, or, when the attribute is absent at the index, the full range over which it is absent;
@@ -295,13 +299,16 @@ that index; `len` is the value of `length`.
 The pages say an exception is raised (a range exception unless noted) when:
 
 - X1. the index of `attributes(at:effectiveRange:)` or `attribute(_:at:effectiveRange:)` lies
-  beyond the end of the characters [ASm];
+  beyond the end of the characters [ASm]; contradicted by `x1_attributes_empty_index0`: index 0
+  of an empty string returned;
 - X2. the index, or any part of `rangeLimit`, of either `longestEffectiveRange` member lies
   beyond the end [ASm];
 - X3. any part of the range of `attributedSubstring(from:)` lies beyond the end [ASm];
 - X4. any part of the range of `replaceCharacters(in:with:)` (both), `deleteCharacters(in:)`,
   `setAttributes(_:range:)`, `addAttribute(_:value:range:)`, `addAttributes(_:range:)` or
-  `removeAttribute(_:range:)` lies beyond the end [MSm];
+  `removeAttribute(_:range:)` lies beyond the end [MSm]; contradicted for
+  `addAttribute(_:value:range:)` by `x4_add_beyond_empty`: the empty range at location 7 of a
+  six-character string returned;
 - X5. the index of `insert(_:at:)` lies beyond the end [MSm];
 - X6. (an invalid-argument exception) the name or the value of `addAttribute(_:value:range:)`,
   or the dictionary of `addAttributes(_:range:)`, is `nil` [MSm]. The Swift declarations take
@@ -312,8 +319,11 @@ how a probe treats X1 to X5.
 
 ## Unspecified: confirm with a probe
 
-Not probed: no golden exists yet for any item below. Each item gives the inputs and the
-recorded value that tell the open answers apart. In the inputs, `k` and `j` are keys made with
+Each item below has public probes (named under "Boundaries and interactions of each symbol")
+with goldens from the oracle's runs; the answers are in those goldens and are not restated here
+(RULEBOOK R70). This baseline item writes nothing under `Sources/` and so uses no answer; the
+later `area` item that implements the area states each answer it uses with its probe (R63).
+Each item gives the inputs and the recorded value that tell the open answers apart. In the inputs, `k` and `j` are keys made with
 made-up raw values, and a string written `"abcdef"` has `len` 6 under every candidate unit.
 
 ### Characters and creation
@@ -521,7 +531,10 @@ the receiver and the inputs, and the probes named bound the case. In X1, X2 and 
 is `NSAttributedString(string: "abcdef", attributes: [k: 1])`, an immutable string of length 6
 with one attribute over the whole of it; in X3 to X5 it is the plain string `"abcdef"` (immutable
 for X3, `NSMutableAttributedString` for X4 and X5). Each bounding probe builds the same receiver
-and stops one step short of the removed call by changing only the index or range.
+and stops one step short of the removed call by changing only the index or range. The six
+bounding probes added after the first run (`x1_attributes_index5`, `x1_attribute_index5`,
+`x1_attributes_index0`, `x2_index5_limit_whole`, `x4_replace_at_end_empty`, `x5_insert_index0`)
+each returned on the oracle's second run; their goldens hold what they returned.
 
 - X1. `attributes(at: 6, effectiveRange: nil)` (probe `x1_attributes_at_length`, removed) and
   `attribute(k, at: 6, effectiveRange: nil)` (probe `x1_attribute_at_length`, removed).
@@ -552,6 +565,13 @@ and stops one step short of the removed call by changing only the index or range
   Precondition: the range ends at or before the length when it is not empty. Bounded by
   `u17_enumerate_whole` (the range (0, 6)); the empty ranges (6, 0) and (7, 0)
   (`u17_enumerate_at_end_empty`, `u17_enumerate_beyond_empty`) returned.
+
+## Linux results
+
+`make conform FILTER=Foundation/NSAttributedString` against the toolchain's Foundation
+([SCF]), 2026-12-07: 306 of the 321 public probes PASS and 15 FAIL, none TRAP or without a
+golden. `docs/known-gaps.md` names the 15; they stay out of `conformance/PASSING.txt` and are
+owed by the later `area` item.
 
 ## A domain to be recorded whole
 
