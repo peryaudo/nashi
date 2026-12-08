@@ -18,7 +18,7 @@ final class SetTests: XCTestCase {
     /// the descriptions, the key-value members, changing, counting, the bridging in both
     /// directions, the null object, and the Objective-C side.
     func testSetsAnswerAsTheOracleDoes() throws {
-        try expectChecks(220, of: try FrameworkBuild.made().program("Sets", in: setPrograms))
+        try expectChecks(224, of: try FrameworkBuild.made().program("Sets", in: setPrograms))
     }
 
     /// The primitive members no subclass overrides, a negative capacity, a nil member, the

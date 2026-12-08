@@ -109,7 +109,7 @@ static BOOL addAbsent(NashiTable *table, id object) {
             return NO;
         }
         [object retain];
-        if (_NashiTableInsert(table, &place, object, (void *)(uintptr_t)1)) {
+        if (_NashiSetTableInsert(table, &place, object, (void *)(uintptr_t)1)) {
             return YES;
         }
         [object release];
@@ -138,7 +138,7 @@ static void addCounted(NashiTable *table, id object, const char *api) {
             return;
         }
         [object retain];
-        if (_NashiTableInsert(table, &place, object, (void *)(uintptr_t)1)) {
+        if (_NashiSetTableInsert(table, &place, object, (void *)(uintptr_t)1)) {
             return;
         }
         [object release];
@@ -148,7 +148,7 @@ static void addCounted(NashiTable *table, id object, const char *api) {
 // Takes the member of a bucket out and lets it go once the table is whole again.
 static void removeBucket(NashiTable *table, NSUInteger bucket) {
     id member = table->keys[bucket];
-    _NashiTableRemove(table, bucket);
+    _NashiSetTableRemove(table, bucket);
     [member release];
 }
 

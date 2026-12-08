@@ -8,7 +8,8 @@
 // (swiftlang/swift-corelibs-foundation at swift-6.4.3-RELEASE,
 // Sources/CoreFoundation/CFBasicHash.c, __CFBasicHashAddValue and __CFBasicHashRemoveValue).
 // The table neither retains nor releases: what it holds is the caller's. It keeps the hash of
-// each key, so that it is made again without sending the keys a message.
+// each key: a dictionary's table is made again without sending the keys a message, a set's table
+// asks them again when it grows, as the oracle's sets do (docs/spec/Foundation/NSSet.md, N12).
 
 #import <Foundation/NSRange.h>
 #import "Collections.h"
@@ -169,6 +170,18 @@ void _NashiTableCopy(NashiTable *copy, const NashiTable *table) {
     placeEntries(copy, table->keys, table->values, table->hashes, _NashiTableBuckets(table));
 }
 
+// Puts the entry into the bucket `available`, which is free.
+static void store(NashiTable *table, NSUInteger available, id key, void *value, NSUInteger hash) {
+    if (table->keys[available] == Deleted) {
+        table->deleted--;
+    }
+    table->keys[available] = key;
+    table->values[available] = value;
+    table->hashes[available] = hash;
+    table->count++;
+    table->changes++;
+}
+
 BOOL _NashiTableInsert(NashiTable *table, const NashiTablePlace *place, id key, void *value) {
     if (place->changes != table->changes) {
         return NO;
@@ -180,23 +193,70 @@ BOOL _NashiTableInsert(NashiTable *table, const NashiTablePlace *place, id key, 
     } else if (available == NSNotFound) {
         _NashiTableResize(table, table->size);
         available = emptyBucket(table, place->hash);
-    } else if (table->keys[available] == Deleted) {
-        table->deleted--;
     }
-    table->keys[available] = key;
-    table->values[available] = value;
-    table->hashes[available] = place->hash;
-    table->count++;
-    table->changes++;
+    store(table, available, key, value, place->hash);
     return YES;
 }
 
-void _NashiTableRemove(NashiTable *table, NSUInteger bucket) {
+// Sends `hash` to every key of the table, in the order of the buckets, and then to `key`, and
+// makes the table again at the size `index` by the answers; NO, with the table as it was, when
+// an answer changed it. `*keyHash` gets the answer of `key`.
+static BOOL rehash(NashiTable *table, NSUInteger index, id key, NSUInteger *keyHash) {
+    NSUInteger buckets = _NashiTableBuckets(table), changes = table->changes;
+    NSUInteger *hashes = allocated(buckets, sizeof(NSUInteger));
+    for (NSUInteger bucket = 0; bucket < buckets; bucket++) {
+        id stored = table->keys[bucket];
+        if (_NashiTableLive(stored)) {
+            [stored retain];
+            hashes[bucket] = [stored hash];
+            [stored release];
+            if (table->changes != changes) {
+                free(hashes);
+                return NO;
+            }
+        }
+    }
+    NSUInteger answer = [key hash];
+    if (table->changes != changes) {
+        free(hashes);
+        return NO;
+    }
+    free(table->hashes);
+    table->hashes = hashes;
+    _NashiTableResize(table, index);
+    *keyHash = answer;
+    return YES;
+}
+
+BOOL _NashiSetTableInsert(NashiTable *table, const NashiTablePlace *place, id key, void *value) {
+    if (place->changes != table->changes) {
+        return NO;
+    }
+    NSUInteger available = place->available, hash = place->hash;
+    BOOL grows = table->count == _NashiTableBuckets(table) || table->count > hashTableCapacities[table->size];
+    if (_NashiTableBuckets(table) == 0) {
+        _NashiTableResize(table, _NashiTableHolding(1));
+        available = emptyBucket(table, hash);
+    } else if (grows || available == NSNotFound) {
+        if (!rehash(table, grows ? _NashiTableHolding(table->count + 1) : table->size, key, &hash)) {
+            return NO;
+        }
+        available = emptyBucket(table, hash);
+    }
+    store(table, available, key, value, hash);
+    return YES;
+}
+
+void _NashiSetTableRemove(NashiTable *table, NSUInteger bucket) {
     table->keys[bucket] = Deleted;
     table->values[bucket] = NULL;
     table->count--;
     table->deleted++;
     table->changes++;
+}
+
+void _NashiTableRemove(NashiTable *table, NSUInteger bucket) {
+    _NashiSetTableRemove(table, bucket);
     NSUInteger buckets = _NashiTableBuckets(table);
     if (table->size > 2 && table->count < hashTableCapacities[table->size - 2]) {
         _NashiTableResize(table, _NashiTableHolding(table->count));

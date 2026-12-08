@@ -107,6 +107,18 @@ do {
     m.remove(num(3))
     m.add(num(3))
     check(ints(m.allObjects) == [5, 1, 6, 2, 7, 3, 8, 4], "a member removed and added again takes its bucket back")
+    let seven = NSMutableSet()
+    for n in 1...7 { seven.add(num(n)) }
+    check(ints(seven.allObjects) == [7, 3, 6, 2, 5, 1, 4] && ints(NSSet(array: (1...7).map(num)).allObjects) == [5, 1, 6, 2, 7, 3, 4], "a mutable set fills its table of seven buckets, a set made at once takes a larger one")
+    let many = NSMutableSet()
+    for n in 1...34 { many.add(num(n)) }
+    let full = ints(many.allObjects)
+    for n in 1...29 { many.remove(num(n)) }
+    check(ints(many.allObjects) == full.filter { $0 > 29 }, "removing members leaves the buckets of the others as they were")
+    let boxes = (1...14).map { Box($0) }
+    let grown = NSMutableSet()
+    for box in boxes { grown.add(box) }
+    check(boxes.map(\.hashes) == [4, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 1], "growing the table at the 4th, 8th and 13th member sends hash again to every member, the new one included")
     let s = set(["a", "b", "c", "d", "e"])
     let order = strings(s.allObjects)
     var forIn: [String] = []

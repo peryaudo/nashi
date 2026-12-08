@@ -138,6 +138,8 @@ static long meddlerDeallocs;
 @property (nonatomic) STMeddling meddling;
 @property (nonatomic, unsafe_unretained) NSMutableSet *set;
 @property (nonatomic, strong) id victim;
+// Whether the next hash it is sent removes the victim from the set.
+@property (nonatomic) BOOL hashRemovesVictim;
 @end
 
 @implementation STMeddler
@@ -150,6 +152,10 @@ static long meddlerDeallocs;
 
 - (NSUInteger)hash {
     _hashes += 1;
+    if (_hashRemovesVictim) {
+        _hashRemovesVictim = NO;
+        [_set removeObject:_victim];
+    }
     return 7;
 }
 
@@ -199,7 +205,7 @@ static void reentrancyChecks(void) {
     for (NSUInteger number = 0; number < 5; number++) {
         hashes += meddlers[number].hashes;
     }
-    CHECK(hashes == 5, "each member is sent hash once when it goes in, and growing the table sends none");
+    CHECK(hashes == 9, "each member is sent hash when it goes in, and the four held at the growth at the 4th once more");
 
     STMeddler *first = meddlers[0], *victim = meddlers[3];
     first.meddling = STRemoveVictim;
@@ -234,6 +240,21 @@ static void reentrancyChecks(void) {
     CHECK([set count] == 24 && [set member:meddlers[4]] == nil && whole(set),
           "a member removed by isEqual: during removeObject: leaves the set whole, without either");
     second.victim = nil;
+
+    NSMutableSet *small = [[NSMutableSet alloc] init];
+    STMeddler *held[3];
+    for (NSUInteger number = 0; number < 3; number++) {
+        held[number] = [[STMeddler alloc] initWithNumber:number];
+        held[number].set = small;
+        [small addObject:held[number]];
+    }
+    held[0].victim = held[2];
+    held[0].hashRemovesVictim = YES;
+    STMeddler *fourth = [[STMeddler alloc] initWithNumber:3];
+    [small addObject:fourth];
+    CHECK([small count] == 3 && [small member:held[2]] == nil && [small member:fourth] == fourth && whole(small),
+          "a member removed by hash while the table grows leaves the set whole, with the new member");
+    held[0].victim = nil;
 
     NSCountedSet *counted = [[NSCountedSet alloc] init];
     char name[] = "member a";

@@ -49,7 +49,7 @@ typedef struct {
     NSUInteger changes;
     id _Nullable *_Nullable keys;
     void *_Nullable *_Nullable values;
-    // The hash of each bucket's key, as the key answered it when it went in.
+    // The hash of each bucket's key, as the key last answered it to the table.
     NSUInteger *_Nullable hashes;
 } NashiTable;
 
@@ -87,6 +87,17 @@ void _NashiTableCopy(NashiTable *_Nonnull copy, const NashiTable *_Nonnull table
 // nothing when the table changed since that search, which the caller then makes again.
 __attribute__((visibility("hidden")))
 BOOL _NashiTableInsert(NashiTable *_Nonnull table, const NashiTablePlace *_Nonnull place, id _Nonnull key, void *_Nullable value);
+// _NashiTableInsert as the oracle's sets grow (docs/spec/Foundation/NSSet.md, A2 table size and
+// N12): the table grows when it is full or holds more entries than its size's capacity, to the
+// smallest size that holds one more, and is made again by sending `hash` to every key it holds
+// and to `key` once more (a table without buckets gets its first ones without a message); a table
+// that an answer changed is left as it was, and NO.
+__attribute__((visibility("hidden")))
+BOOL _NashiSetTableInsert(NashiTable *_Nonnull table, const NashiTablePlace *_Nonnull place, id _Nonnull key, void *_Nullable value);
+// Takes the entry of a bucket out and leaves the buckets as they are, as the oracle's mutable sets
+// do (docs/spec/Foundation/NSSet.md, A2 table size). The caller reads the entry first.
+__attribute__((visibility("hidden")))
+void _NashiSetTableRemove(NashiTable *_Nonnull table, NSUInteger bucket);
 // Takes the entry of a bucket out; a table far larger than its entries need, or one with many
 // deleted buckets, is made again. The caller reads the entry first.
 __attribute__((visibility("hidden")))
