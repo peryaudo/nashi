@@ -72,10 +72,31 @@ UnicodeData.txt) must have lines that account for each source it names, no more 
 twice; a file that says "adapted", "adaptation", or "ported", or names THIRD_PARTY_NOTICES,
 must be recorded as adapted. A line that reads like either form in any other way (indented,
 another bullet, other spacing or case), a name that is not a row of kind adapted, an upstream
-path or a source given twice, and a file recorded twice for one row or as citing twice fail."""
+path or a source given twice, and a file recorded twice for one row or as citing twice fail.
+
+Package.swift is read through SwiftPM (`swift package dump-package`, which runs the manifest), not
+by searching its text. A dependency by URL (`.package(url:)`, `.package(name:url:)`) or by
+registry identity needs a row of kind `package` named by its identity (the last component of the
+URL, without `.git`); a dependency by path (`.package(path:)`) must be a directory
+`ThirdParty/<name>` with a row of kind vendored or vendored-apple-oss; a `pkgConfig:` of a system
+library target needs a row of kind system or system-optional. Every library a target links
+(`.linkedLibrary("<name>")`, or `-l<name>` among its unsafe flags) needs exactly one line of
+THIRD_PARTY_NOTICES.md in the form
+
+    - linked library `<name>`: <row>
+
+whose row is not of kind test-only or adapted; a line for a library nothing links, a library
+given twice, and a line nearly in that form fail. A manifest SwiftPM cannot read stops the check.
+
+The license file of a vendored directory (any of LICENSE_FILES but NOTICE) must state the license
+its row declares: every text of LICENSE_TEXTS for each part of the expression (`<id>` or
+`<id> WITH <exception>`), in one file; an expression of another form or with a part that has no
+text there fails. The same holds for LICENSE at the root (Apache-2.0) and for OFL.txt beside the
+test fonts (OFL-1.1)."""
 import contextlib
 import hashlib
 import io
+import json
 import os
 import re
 import shutil
@@ -190,6 +211,33 @@ FILE_MARKERS = (
 )
 VERSION_KEYS = ("repository", "tag", "commit", "tree")
 LICENSE_FILES = ("LICENSE", "LICENSE.txt", "LICENSE.md", "COPYING", "COPYING.txt", "LICENCE", "APPLE_LICENSE", "NOTICE")
+# What the text of each license, and of each exception, states (the title or the first sentence of
+# its canonical text, spdx.org/licenses), word by word so that this file carries none of them.
+LICENSE_TEXTS = {
+    "Apache-2.0": [notice_text("Apache", "License"), notice_text("Version", "2.0")],
+    "Swift-exception": [notice_text("Runtime", "Library", "Exception")],
+    "LLVM-exception": [notice_text("LLVM", "Exceptions", "to", "the", "Apache", "2.0", "License")],
+    "MIT": [notice_text("Permission", "is", "hereby", "granted,", "free", "of", "charge")],
+    "BSD-2-Clause": [notice_text("Redistribution", "and", "use", "in", "source", "and", "binary", "forms")],
+    "BSD-3-Clause": [notice_text("Redistribution", "and", "use", "in", "source", "and", "binary", "forms"), ENDORSEMENT_CLAUSE],
+    "ISC": [notice_text("Permission", "to", "use,", "copy,", "modify,", "and/or", "distribute"),
+            notice_text("this", "permission", "notice", "appear", "in", "all", "copies")],
+    "0BSD": [notice_text("Permission", "to", "use,", "copy,", "modify,", "and/or", "distribute")],
+    "Zlib": [notice_text("This", "software", "is", "provided", "as-is,", "without", "any", "express", "or", "implied")],
+    "BSL-1.0": [notice_text("Boost", "Software", "License", "Version", "1.0")],
+    "MPL-2.0": [notice_text("Mozilla", "Public", "License", "Version", "2.0")],
+    "APSL-2.0": [notice_text(*APSL_NAME.upper().split()), notice_text("Version", "2.0")],
+    "OFL-1.1": [notice_text("SIL", "OPEN", "FONT", "LICENSE", "Version", "1.1")],
+    "Unicode-3.0": [notice_text("UNICODE", "LICENSE", "V3")],
+    "Unicode-DFS-2016": [notice_text("UNICODE,", "INC.", "LICENSE", "AGREEMENT", "DATA", "FILES", "AND", "SOFTWARE")],
+    "CC0-1.0": [notice_text("CC0", "1.0", "Universal")],
+    "Unlicense": [notice_text("This", "is", "free", "and", "unencumbered", "software", "released", "into", "the", "public", "domain")],
+    "IJG": [notice_text("Independent", "JPEG", "Group")],
+    "FTL": [notice_text("The", "FreeType", "Project", "LICENSE")],
+}
+LINKED_FORM = "- linked library `<name>`: <row>"
+LINKED_LINE = re.compile(r"- linked library `([^`]+)`: (\S(?:.*\S)?)")
+LINKED_LIKE = re.compile(r"(?i)linked[\s_-]*librar")
 
 
 class CannotCheck(Exception):
@@ -574,6 +622,108 @@ def regular_file(path, shown, errors):
         return f.read()
 
 
+def states(content, expression):
+    """Whether the text states the license expression; None when this tool knows no text for it."""
+    parts = expression.split(" WITH ")
+    if len(parts) > 2 or any(not p or " " in p for p in parts) or any(p not in LICENSE_TEXTS for p in parts):
+        return None
+    return all(text.search(content) for part in parts for text in LICENSE_TEXTS[part])
+
+
+def license_file_states(path, shown, expression, errors, names=None):
+    """Reports unless one of the license files at `path` (a directory with `names`, or one file) states `expression`."""
+    found = []
+    for name in names or [""]:
+        file_path = os.path.join(path, name) if name else path
+        if os.path.lexists(file_path):
+            content = regular_file(file_path, os.path.join(shown, name) if name else shown, errors)
+            if content is not None:
+                found.append(content)
+    if not found:
+        return
+    stated = [states(content, expression) for content in found]
+    if None in stated:
+        errors.append("%s: tools/license-check knows no text of the license %r; LICENSE_TEXTS names what each license states" % (shown, expression))
+    elif not any(stated):
+        errors.append("%s: no license file states %s, the license THIRD_PARTY_NOTICES.md declares" % (shown, expression))
+
+
+def manifest(root):
+    """Package.swift as SwiftPM reads it (`swift package dump-package`)."""
+    with tempfile.TemporaryDirectory() as scratch:
+        done = subprocess.run(["bash", "-c", '. harness/env.sh && swift package dump-package --package-path "$1" --scratch-path "$2"', "dump", root, scratch],
+                              cwd=ROOT, stdin=subprocess.DEVNULL, capture_output=True, text=True, errors="replace")
+    if done.returncode != 0:
+        raise CannotCheck("swift package dump-package ended with status %d: %s" % (done.returncode, done.stderr.strip()[-2000:]))
+    try:
+        dumped = json.loads(done.stdout)
+    except ValueError as error:
+        raise CannotCheck("swift package dump-package gave no JSON: %s" % error)
+    if not isinstance(dumped, dict) or not isinstance(dumped.get("dependencies"), list) or not isinstance(dumped.get("targets"), list):
+        raise CannotCheck("swift package dump-package gave no dependencies and targets")
+    return dumped
+
+
+def package_dependencies(root, rows, errors):
+    """The dependencies and linked libraries of Package.swift against THIRD_PARTY_NOTICES.md."""
+    dumped = manifest(root)
+    try:
+        for dependency in dumped["dependencies"]:
+            (kind, (entry,)), = dependency.items()
+            if kind in ("sourceControl", "registry"):
+                name = entry["identity"]
+                if name not in rows or rows[name]["kind"] != "package":
+                    errors.append("SwiftPM dependency %s is not recorded with kind package" % name)
+            elif kind == "fileSystem":
+                where = os.path.relpath(entry["path"], root)
+                parts = where.split(os.sep)
+                if len(parts) != 2 or parts[0] != "ThirdParty":
+                    errors.append("SwiftPM dependency by path %s is not a directory ThirdParty/<name>" % where)
+                elif parts[1] not in rows or not rows[parts[1]]["kind"].startswith("vendored"):
+                    errors.append("SwiftPM dependency by path %s is not recorded with kind vendored or vendored-apple-oss" % where)
+            else:
+                raise CannotCheck("Package.swift: a dependency of the kind %r, which this tool does not read" % kind)
+        linked = []
+        for target in dumped["targets"]:
+            if target.get("pkgConfig") is not None:
+                name = target["pkgConfig"]
+                if name not in rows or not rows[name]["kind"].startswith("system"):
+                    errors.append("pkg-config dependency %s is not recorded with kind system" % name)
+            for setting in target.get("settings", []):
+                kind = setting["kind"]
+                if "linkedLibrary" in kind:
+                    linked.append(kind["linkedLibrary"]["_0"])
+                elif "unsafeFlags" in kind:
+                    flags = kind["unsafeFlags"]["_0"]
+                    for index, flag in enumerate(flags):
+                        if flag == "-l" and index + 1 < len(flags):
+                            linked.append(flags[index + 1])
+                        elif flag.startswith("-l") and len(flag) > 2:
+                            linked.append(flag[2:])
+    except (KeyError, TypeError, ValueError, AttributeError) as error:
+        raise CannotCheck("swift package dump-package gave a manifest this tool cannot read (%s: %s)" % (type(error).__name__, error))
+    recorded = {}
+    with open(os.path.join(root, "THIRD_PARTY_NOTICES.md")) as f:
+        for number, line in enumerate(f, 1):
+            line = line.rstrip("\n")
+            m = LINKED_LINE.fullmatch(line)
+            if not m:
+                if LINKED_LIKE.search(line) and line.lstrip().startswith(("-", "*", "+")):
+                    errors.append("THIRD_PARTY_NOTICES.md:%d: a line about a linked library must be in the form %s" % (number, LINKED_FORM))
+                continue
+            library, row = m.groups()
+            if library in recorded:
+                errors.append("THIRD_PARTY_NOTICES.md:%d: the library %s is given twice" % (number, library))
+            recorded[library] = row
+            if row not in rows or rows[row]["kind"] in ("test-only", "adapted"):
+                errors.append("THIRD_PARTY_NOTICES.md:%d: the library %s is given to %s, which is not a row of a kind that may be linked" % (number, library, row))
+            if library not in linked:
+                errors.append("THIRD_PARTY_NOTICES.md:%d: no target of Package.swift links the library %s" % (number, library))
+    for library in dict.fromkeys(linked):
+        if library not in recorded:
+            errors.append("Package.swift links the library %s, which THIRD_PARTY_NOTICES.md does not record (%s)" % (library, LINKED_FORM))
+
+
 def check(root):
     errors = []
     rows = notices(root, errors)
@@ -602,6 +752,7 @@ def check(root):
     if os.path.isdir(fonts) and any(f.lower().endswith((".ttf", ".otf", ".ttc")) for f in os.listdir(fonts)):
         if not os.path.exists(os.path.join(fonts, "OFL.txt")):
             errors.append("conformance/fonts/ holds fonts without OFL.txt")
+        license_file_states(os.path.join(fonts, "OFL.txt"), "conformance/fonts/OFL.txt", "OFL-1.1", errors)
         if not any(r["license"] == "OFL-1.1" and r["kind"] == "test-only" for r in rows.values()):
             errors.append("the test fonts are not recorded as OFL-1.1 test-only")
     third_party = os.path.join(root, "ThirdParty")
@@ -616,24 +767,19 @@ def check(root):
                 errors.append("ThirdParty/%s must have kind vendored or vendored-apple-oss" % name)
             if not any(os.path.exists(os.path.join(path, f)) for f in LICENSE_FILES):
                 errors.append("ThirdParty/%s has no license file" % name)
+            elif name in rows and rows[name]["kind"].startswith("vendored") and name not in apsl:  # apsl_directory reads APPLE_LICENSE
+                license_file_states(path, "ThirdParty/%s" % name, rows[name]["license"], errors, [f for f in LICENSE_FILES if f != "NOTICE"])
     for name, row in rows.items():
         if row["kind"].startswith("vendored") and not os.path.isdir(os.path.join(third_party, name)):
             errors.append("%s is recorded as vendored but ThirdParty/%s does not exist" % (name, name))
-    with open(os.path.join(root, "Package.swift")) as f:
-        manifest = f.read()
-    for url in re.findall(r"\.package\(\s*url:\s*\"([^\"]+)\"", manifest):
-        name = url.rstrip("/").split("/")[-1].removesuffix(".git")
-        if name not in rows or rows[name]["kind"] != "package":
-            errors.append("SwiftPM dependency %s is not recorded with kind package" % name)
-    for name in re.findall(r"pkgConfig:\s*\"([^\"]+)\"", manifest):
-        if name not in rows or not rows[name]["kind"].startswith("system"):
-            errors.append("pkg-config dependency %s is not recorded with kind system" % name)
+    package_dependencies(root, rows, errors)
     for required in ("LICENSE", "NOTICE"):
         if not os.path.exists(os.path.join(root, required)):
             errors.append("%s is missing" % required)
     with open(os.path.join(root, "LICENSE")) as f:
         if "Apache License" not in f.read(200):
             errors.append("LICENSE is not the Apache License")
+    license_file_states(os.path.join(root, "LICENSE"), "LICENSE", "Apache-2.0", errors)
     for name in sorted(apsl):
         if os.path.isdir(os.path.join(third_party, name)):
             apsl_directory(root, name, rows[name], errors)
@@ -695,6 +841,9 @@ MIT_NOTICE = " * Permission is hereby granted, free of charge, to any person\n"
 BSD_NOTICE = " * Redistribution and use in source and binary forms, with or without\n"
 BSD_ENDORSE = " * 3. Neither the name of the holder may be used to endorse or\n *    promote products derived from this software\n"
 LLVM_WHAT = "the Apache License with LLVM Exceptions header"
+APACHE_TEXT = "                                 Apache License\n                           Version 2.0, January 2004\n"
+SWIFT_EXCEPTION_TEXT = "\n## Runtime Library Exception to the Apache 2.0 License: ##\n"
+LLVM_EXCEPTION_TEXT = "\n---- LLVM Exceptions to the Apache 2.0 License ----\n"
 
 
 OBJC4_NOTICE = "Fixture\n\nobjc4 (ThirdParty/objc4/): Apple Public " + "Source License Version 2.0\n"
@@ -715,7 +864,12 @@ class SelfTest(unittest.TestCase):
         self.git("init", "-q")
         self.rows = [OBJC4_ROW]
         self.given = []
-        self.write("LICENSE", "                                 Apache License\n")
+        self.write("LICENSE", "                                 Apache License\n                           Version 2.0, January 2004\n")
+        # A tree's manifest is read by SwiftPM only in the cases that are about it (real_manifest).
+        patcher = unittest.mock.patch.object(sys.modules[__name__], "manifest", lambda root: {"dependencies": [], "targets": []})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+        self.manifest_patch = patcher
         self.write("NOTICE", "Fixture\n\nobjc4 (ThirdParty/objc4/): Apple Public " + "Source License Version 2.0\n")
         self.write("Package.swift", "// swift-tools-version:6.0\n")
         self.write("Sources/Own.swift", "// " + SPDX + "Apache-2.0\nlet own = 1\n")
@@ -792,7 +946,7 @@ class SelfTest(unittest.TestCase):
         places = ("Sources/Runtime/copied.mm", "copied.h", "ThirdParty/objc4.h", "ThirdParty/objc4x/copied.h", "thirdparty/objc4/copied.h",
                   "ThirdParty/OBJC4/copied.h", "ThirdParty/objc4 /copied.h", "tools/.hidden")
         self.rows.append(("objc4x", "1", "MIT", "vendored", "https://example.org/x", "x"))
-        self.write("ThirdParty/objc4x/LICENSE", "MIT\n")
+        self.write("ThirdParty/objc4x/LICENSE", MIT_NOTICE)
         for place in places:
             for text, what in marks.items():
                 with self.subTest(place=place, text=text):
@@ -838,7 +992,9 @@ class SelfTest(unittest.TestCase):
         self.rows.append(("libother", "1", "APSL-2.0", "vendored-apple-oss", "https://github.com/apple-oss-distributions/libother", "x"))
         self.write("ThirdParty/libother/APPLE_LICENSE", "license\n")
         self.write("ThirdParty/libother/a.c", MARKED)
-        self.assertEqual(self.errors(), ["libother: APSL-2.0 is accepted only for ThirdParty/objc4/", "ThirdParty/libother/a.c" + MARKED_ERROR])
+        self.assertEqual(self.errors(), ["libother: APSL-2.0 is accepted only for ThirdParty/objc4/",
+                                         "ThirdParty/libother: no license file states APSL-2.0, the license THIRD_PARTY_NOTICES.md declares",
+                                         "ThirdParty/libother/a.c" + MARKED_ERROR])
 
     def test_objc4_recorded_with_another_kind_is_not_an_apsl_directory(self):
         self.rows = [OBJC4_ROW[:3] + ("vendored",) + OBJC4_ROW[4:]]
@@ -848,7 +1004,8 @@ class SelfTest(unittest.TestCase):
 
     def test_objc4_recorded_with_another_license_is_not_an_apsl_directory(self):
         self.rows = [OBJC4_ROW[:2] + ("MIT",) + OBJC4_ROW[3:]]
-        self.assertEqual(self.errors(), ["ThirdParty/objc4/APPLE_LICENSE: carries the APSL license text" + ONLY,
+        self.assertEqual(self.errors(), ["ThirdParty/objc4: no license file states MIT, the license THIRD_PARTY_NOTICES.md declares",
+                                         "ThirdParty/objc4/APPLE_LICENSE: carries the APSL license text" + ONLY,
                                          "ThirdParty/objc4/runtime/objc.mm" + MARKED_ERROR])
 
     def test_directory_without_row_fails(self):
@@ -999,7 +1156,7 @@ class SelfTest(unittest.TestCase):
 
     def test_apache_with_exception_elsewhere_fails(self):
         self.rows.append(("objc4x", "1", "MIT", "vendored", "https://example.org/x", "x"))
-        self.write("ThirdParty/objc4x/LICENSE", "MIT\n")
+        self.write("ThirdParty/objc4x/LICENSE", MIT_NOTICE)
         lines = {
             "// " + SPDX + WITH_LLVM + "\n": WITH_LLVM,
             "// " + SPDX + "Apache-2.0 WITH Swift-exception\n": "Apache-2.0 WITH Swift-exception",
@@ -1034,8 +1191,8 @@ class SelfTest(unittest.TestCase):
     def test_apache_with_exception_is_accepted_where_a_row_or_the_list_gives_it(self):
         self.rows.append(("llvmish", "1", WITH_LLVM, "vendored", "https://example.org/l", "x"))
         self.rows.append(("objc4x", "1", "MIT", "vendored", "https://example.org/x", "x"))
-        self.write("ThirdParty/llvmish/LICENSE", "license\n")
-        self.write("ThirdParty/objc4x/LICENSE", "MIT\n")
+        self.write("ThirdParty/llvmish/LICENSE", APACHE_TEXT + LLVM_EXCEPTION_TEXT)
+        self.write("ThirdParty/objc4x/LICENSE", MIT_NOTICE)
         self.write("ThirdParty/llvmish/a.h", LLVM_HEADER + "// " + SPDX + WITH_LLVM + "\n")
         self.assertEqual(self.errors(), [])
         self.write("ThirdParty/llvmish/b.h", "// " + SPDX + "Apache-2.0 WITH Swift-exception\n")
@@ -1095,7 +1252,7 @@ class SelfTest(unittest.TestCase):
     def test_file_list_gives_only_licenses_that_may_be_given(self):
         where = "ThirdParty/objc4/runtime/llvm-a.h"
         self.rows.append(("objc4x", "1", "MIT", "vendored", "https://example.org/x", "x"))
-        self.write("ThirdParty/objc4x/LICENSE", "MIT\n")
+        self.write("ThirdParty/objc4x/LICENSE", MIT_NOTICE)
         for license_id in ("GPL-2.0-only", "Apache-2.0", "APSL-2.0", "MPL-2.0", "LGPL-2.1-only", "OFL-1.1", "ncsa", "NCSA OR MIT", "Unknown"):
             with self.subTest(license_id):
                 self.write(where, "// " + SPDX + license_id + "\n")
@@ -1685,6 +1842,129 @@ class SelfTest(unittest.TestCase):
         self.errors()
         self.write("copied.h", MARKED)
         self.assertEqual(self.run_main(["--root", self.root]), (1, "license-check: copied.h" + MARKED_ERROR + "\n"))
+
+    # Package.swift, through SwiftPM.
+
+    def real_manifest(self, text):
+        self.manifest_patch.stop()
+        self.addCleanup(self.manifest_patch.start)
+        self.write("Package.swift", "// swift-tools-version:5.9\nimport PackageDescription\n" + text)
+
+    def test_dependencies_of_the_manifest_are_read_through_swiftpm(self):
+        self.real_manifest("""let package = Package(name: "T",
+    dependencies: [
+        .package(name: "Foo", url: "https://example.com/a/foo-bar.git", from: "1.0.0"),
+        .package(
+            url: "https://example.com/b/baz", exact: "2.0.0"),
+        .package(path: "ThirdParty/vend"),
+        .package(path: "elsewhere/p"),
+    ],
+    targets: [
+        .target(name: "A", linkerSettings: [.linkedLibrary("z"), .unsafeFlags(["-lm", "-l", "q", "-L", "/x"])]),
+        .target(name: "B", swiftSettings: [.unsafeFlags(["-lw"])]),
+        .systemLibrary(name: "C", pkgConfig: "libpng"),
+    ])
+""")
+        self.write("ThirdParty/vend/LICENSE", MIT_NOTICE)
+        self.rows.append(("vend", "1", "MIT", "package", "https://example.org/v", "x"))
+        unrecorded = "Package.swift links the library %s, which THIRD_PARTY_NOTICES.md does not record (" + LINKED_FORM + ")"
+        self.assertEqual(self.errors(), [
+            "ThirdParty/vend must have kind vendored or vendored-apple-oss",
+            "SwiftPM dependency foo-bar is not recorded with kind package",
+            "SwiftPM dependency baz is not recorded with kind package",
+            "SwiftPM dependency by path ThirdParty/vend is not recorded with kind vendored or vendored-apple-oss",
+            "SwiftPM dependency by path elsewhere/p is not a directory ThirdParty/<name>",
+            "pkg-config dependency libpng is not recorded with kind system",
+        ] + [unrecorded % name for name in ("z", "m", "q", "w")])
+        self.rows[-1] = ("vend", "1", "MIT", "vendored", "https://example.org/v", "x")
+        self.rows += [("foo-bar", "1", "MIT", "package", "https://example.com/a/foo-bar.git", "x"),
+                      ("baz", "2", "MIT", "package", "https://example.com/b/baz", "x"),
+                      ("libpng", "1", "Zlib", "system", "https://example.org/png", "x")]
+        self.given += ["- linked library `%s`: libpng\n" % name for name in ("z", "m", "q", "w")]
+        self.write("Package.swift", "// swift-tools-version:5.9\nimport PackageDescription\nlet package = Package(name: \"T\",\n"
+                   "    dependencies: [.package(name: \"Foo\", url: \"https://example.com/a/foo-bar.git\", from: \"1.0.0\"),\n"
+                   "        .package(url: \"https://example.com/b/baz\", exact: \"2.0.0\"), .package(path: \"ThirdParty/vend\")],\n"
+                   "    targets: [.target(name: \"A\", linkerSettings: [.linkedLibrary(\"z\"), .unsafeFlags([\"-lm\", \"-l\", \"q\"])]),\n"
+                   "        .target(name: \"B\", swiftSettings: [.unsafeFlags([\"-lw\"])]), .systemLibrary(name: \"C\", pkgConfig: \"libpng\")])\n")
+        self.assertEqual(self.errors(), [])
+
+    def test_a_manifest_swiftpm_cannot_read_stops_the_check(self):
+        self.real_manifest("let package = 1 +\n")
+        with self.assertRaises(CannotCheck) as raised:
+            self.errors()
+        self.assertIn("swift package dump-package ended with status", str(raised.exception))
+        self.remove("Package.swift")
+        with self.assertRaises(CannotCheck):
+            self.errors()
+
+    def linking(self, *libraries):
+        targets = [{"name": "A", "settings": [{"tool": "linker", "kind": {"linkedLibrary": {"_0": name}}} for name in libraries]}]
+        self.manifest_patch.stop()
+        patcher = unittest.mock.patch.object(sys.modules[__name__], "manifest", lambda root: {"dependencies": [], "targets": targets})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_every_linked_library_has_one_line_and_every_line_a_library(self):
+        self.rows += [("tool", "1", "Apache-2.0", "toolchain", "https://example.org/t", "x"),
+                      ("fonts", "1", "OFL-1.1", "test-only", "https://example.org/f", "x")]
+        self.linking("a", "b", "c", "a")
+        self.given += ["- linked library `a`: tool\n", "- linked library `b`: fonts\n", "- linked library `b`: tool\n",
+                       "- linked library `d`: tool\n", "- linked library `e`: nothing\n",
+                       "- Linked library `c`: tool\n", "* linked library `c`: tool\n", "- linked library c: tool\n"]
+        line = lambda index: self.given_at(index).split(":")[1]
+        self.assertEqual(self.errors(), [
+            "THIRD_PARTY_NOTICES.md:%s: the library b is given to fonts, which is not a row of a kind that may be linked" % line(1),
+            "THIRD_PARTY_NOTICES.md:%s: the library b is given twice" % line(2),
+            "THIRD_PARTY_NOTICES.md:%s: no target of Package.swift links the library d" % line(3),
+            "THIRD_PARTY_NOTICES.md:%s: the library e is given to nothing, which is not a row of a kind that may be linked" % line(4),
+            "THIRD_PARTY_NOTICES.md:%s: no target of Package.swift links the library e" % line(4),
+        ] + ["THIRD_PARTY_NOTICES.md:%s: a line about a linked library must be in the form %s" % (line(i), LINKED_FORM) for i in (5, 6, 7)]
+          + ["Package.swift links the library c, which THIRD_PARTY_NOTICES.md does not record (%s)" % LINKED_FORM])
+        self.given = ["- linked library `a`: tool\n", "- linked library `b`: tool\n", "- linked library `c`: tool\n"]
+        self.assertEqual(self.errors(), [])
+
+    # License files against the declared license.
+
+    def test_the_license_file_of_a_vendored_directory_states_its_license(self):
+        declared = "ThirdParty/v: no license file states %s, the license THIRD_PARTY_NOTICES.md declares"
+        unknown = "ThirdParty/v: tools/license-check knows no text of the license %r; LICENSE_TEXTS names what each license states"
+        swift = "Apache-2.0 WITH Swift-exception"
+        for license_id, files, expected in (
+                ("MIT", {"LICENSE": MIT_NOTICE}, []),
+                ("MIT", {"LICENSE": APACHE_TEXT}, [declared % "MIT"]),
+                ("MIT", {"NOTICE": MIT_NOTICE}, []),
+                ("MIT", {"NOTICE": MIT_NOTICE, "LICENSE.txt": APACHE_TEXT}, [declared % "MIT"]),
+                ("MIT", {"COPYING": APACHE_TEXT, "LICENSE.md": MIT_NOTICE}, []),
+                (swift, {"LICENSE.txt": APACHE_TEXT + SWIFT_EXCEPTION_TEXT}, []),
+                (swift, {"LICENSE.txt": APACHE_TEXT}, [declared % swift]),
+                (swift, {"LICENSE.txt": APACHE_TEXT + LLVM_EXCEPTION_TEXT}, [declared % swift]),
+                (WITH_LLVM, {"LICENSE.txt": APACHE_TEXT + LLVM_EXCEPTION_TEXT}, []),
+                ("Apache-2.0", {"LICENSE": "                                 Apache License\n  Version 1.1\n"}, [declared % "Apache-2.0"]),
+                ("BSD-3-Clause", {"LICENSE": BSD_NOTICE}, [declared % "BSD-3-Clause"]),
+                ("BSD-3-Clause", {"LICENSE": BSD_NOTICE + BSD_ENDORSE}, []),
+                ("ICU", {"LICENSE": MIT_NOTICE}, [unknown % "ICU"]),
+                ("MIT OR Apache-2.0", {"LICENSE": MIT_NOTICE}, [unknown % "MIT OR Apache-2.0", "v: license 'MIT OR Apache-2.0' is not on the allowlist"])):
+            with self.subTest(license_id=license_id, files=sorted(files)):
+                self.rows = [OBJC4_ROW, ("v", "1", license_id, "vendored", "https://example.org/v", "x")]
+                shutil.rmtree(self.path("ThirdParty/v"), ignore_errors=True)
+                for name, text in files.items():
+                    self.write("ThirdParty/v/" + name, text)
+                self.assertEqual(sorted(self.errors()), sorted(expected))
+        self.write("ThirdParty/v/LICENSE", "")
+        os.remove(self.path("ThirdParty/v/LICENSE"))
+        os.symlink("../objc4/APPLE_LICENSE", self.path("ThirdParty/v/LICENSE"))
+        self.assertIn("ThirdParty/v/LICENSE is not a regular file", self.errors())
+
+    def test_the_root_license_and_the_font_license_state_theirs(self):
+        self.write("LICENSE", "                                 Apache License\n  Version 1.1\n")
+        self.assertEqual(self.errors(), ["LICENSE: no license file states Apache-2.0, the license THIRD_PARTY_NOTICES.md declares"])
+        self.write("LICENSE", APACHE_TEXT)
+        self.rows.append(("fonts", "1", "OFL-1.1", "test-only", "https://example.org/f", "x"))
+        self.write("conformance/fonts/A.ttf", "font")
+        self.write("conformance/fonts/OFL.txt", "a font license\n")
+        self.assertEqual(self.errors(), ["conformance/fonts/OFL.txt: no license file states OFL-1.1, the license THIRD_PARTY_NOTICES.md declares"])
+        self.write("conformance/fonts/OFL.txt", "SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n")
+        self.assertEqual(self.errors(), [])
 
     def test_unknown_arguments_are_refused(self):
         for argv in (["--bogus"], ["--root"], ["--root", self.root, "x"], ["--self-test", "x"], [self.root]):
