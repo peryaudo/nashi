@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Date/bridge_nsdate_round_trip_extremes",
+  "records": [
+    {
+      "key": "negativeZeroSignIsMinus",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinity",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "largestKept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leastNonzeroKept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distantPast",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7038f23b922d264807ed4999df5b5a22273997cef5fabb5f690fc87e1298a00"
+}

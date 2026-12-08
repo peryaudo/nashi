@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/description_millisecond_below_second",
+  "records": [
+    {
+      "key": "beforeReference",
+      "kind": "value",
+      "value": "2001-01-01 00:00:00 +0000"
+    },
+    {
+      "key": "afterReference",
+      "kind": "value",
+      "value": "2001-01-01 00:01:00 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30e2a086d6a27e6ffa7334951e8e186b02ce3d8bb610007f001fd118372c24a3"
+}

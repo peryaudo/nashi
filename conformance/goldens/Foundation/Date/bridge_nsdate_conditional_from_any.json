@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/bridge_nsdate_conditional_from_any",
+  "records": [
+    {
+      "key": "succeeded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": -3.75
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d24dddeef7488e4f3e9ae36d3c977ee60c253117ad0cc3a391189a04d216fbe8"
+}

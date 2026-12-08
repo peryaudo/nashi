@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/description_with_locale_keyword_numbers",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": "Monday, January 1, 2001 at 1:45:30 PM Greenwich Mean Time"
+    },
+    {
+      "key": "keyword",
+      "kind": "value",
+      "value": "Monday, January ١, ٢٠٠١ at ١:٤٥:٣٠ PM Greenwich Mean Time"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d2262ca5ab28373a245f97fd721f8b4581ce92376440664e0846e53c6047820"
+}

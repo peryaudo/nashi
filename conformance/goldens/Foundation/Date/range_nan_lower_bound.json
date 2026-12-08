@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/range_nan_lower_bound",
+  "records": [
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "containsFive",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c8ddbabf82870dd8b3a92d726242c7c636ab62b4c13689d9a02223a660771ce"
+}

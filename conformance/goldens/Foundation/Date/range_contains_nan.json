@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/range_contains_nan",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pattern",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d3c2452d89caca2238cb62563ad545fbb89eadc55e757acb68cacd98c7e96b3"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/bridge_nsdate_optional_nil",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "someInterval",
+      "kind": "value",
+      "value": 7.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a86ec6f1ae89e6b7b2a4f48a5b57bde5b6a750d4b4b4f957b73ef88ecb2dd07"
+}

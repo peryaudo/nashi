@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/bridge_nsdate_round_trip_other",
+  "records": [
+    {
+      "key": "since1970",
+      "kind": "value",
+      "value": -86400.125
+    },
+    {
+      "key": "fromAny",
+      "kind": "value",
+      "value": 42.0625
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aaf9e2c44766c743dc39758ccd77452d9d862b1637b230a12dec37f2f94370ab"
+}

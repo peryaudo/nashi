@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/bridge_nsdate_array",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "intervals",
+      "kind": "value",
+      "value": [1.0, -2.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "caf461544edef96e1df6d399e43b929f327dbe2b7460e6aedab2525621c0393e"
+}

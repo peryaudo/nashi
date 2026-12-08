@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/bridge_nsdate_round_trip",
+  "records": [
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": 12.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6730bf282d78786008f2e20bd057063c2c5a998d2b2347f3b4585adfee8cfced"
+}

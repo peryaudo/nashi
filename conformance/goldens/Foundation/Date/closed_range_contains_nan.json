@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/closed_range_contains_nan",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pattern",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc752c5f9cb1948381b8c2d6f9fd1c4eb14240a5be3e15caf5ff7902e918a5ed"
+}

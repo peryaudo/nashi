@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/nstimezone_default_followed_by_date_formatter_nil_zone",
+  "records": [
+    {
+      "key": "nilZoneIsDefault",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "179885aa264e57e91309c6a45a9fbaa76b5e1e625448fa95cf5bd0563f87712e"
+}

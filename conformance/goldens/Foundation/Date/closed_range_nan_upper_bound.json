@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/closed_range_nan_upper_bound",
+  "records": [
+    {
+      "key": "containsFive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "containsMinusOne",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "506537297105f54c1944b86fb69bab808abf1ac17e402f2884c2a441fff21158"
+}

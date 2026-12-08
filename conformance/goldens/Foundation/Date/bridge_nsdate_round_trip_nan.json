@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/bridge_nsdate_round_trip_nan",
+  "records": [
+    {
+      "key": "isNaN",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f01f5764a6f02db8c13fe1530105ed10205c139fa68cee5e7b20c218a6f74666"
+}
