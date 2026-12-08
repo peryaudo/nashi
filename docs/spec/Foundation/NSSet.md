@@ -11,13 +11,14 @@ between Swift's `Set` and `NSSet`, members included (PROMPT.md §7.6 step 2). `N
 
 Every statement under "Documented behavior" is an own-words summary of the cited source; nothing
 is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
-make the open answers differ and the value that tells them apart. No statement of this memo rests
-on an observation: the area has not run on the oracle when this is written, and no golden of the
-area exists. "What the oracle's build refused" and "Ended the process" are empty for that reason
-and are filled from the area's first run. Where the memo names what the oracle found for
-`Foundation/NSDictionary` or `Foundation/NSArray`, it says so, and that is a fact about those
-classes only; for sets it is a reason to keep a case apart, not an answer. Where a documented
-statement and a golden later disagree, the golden decides, and the statement is then marked so.
+make the open answers differ and the value that tells them apart. The statements that rest on an
+observation are those of "What the oracle's build refused", "Ended the process" and "What the
+first run answered", all from the oracle's first run of this area (the goldens of
+`conformance/goldens/Foundation/NSSet/`); each names the public probes whose goldens it rests
+on. Where the memo names what the oracle found for `Foundation/NSDictionary` or
+`Foundation/NSArray`, it says so, and that is a fact about those classes only; for sets it is a
+reason to keep a case apart, not an answer. Where a documented statement and a golden disagree,
+the golden decides, and the statement is then marked so.
 
 This is a baseline area (PROMPT.md §7.6, "Baseline areas"): it is not listed in
 `conformance/TARGET_AREAS.txt`, so the unit is this memo, the `api-docs` entries, the probes and
@@ -99,7 +100,7 @@ copied; `NSEnumerator`, `NSFastEnumerationIterator` and `NSEnumerationOptions` a
 
 ### The declarations
 
-116 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSSet"`:
+114 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSSet"`:
 
 - `NSSet`, kind `class` [NS]; 34 members: the initializers `init()`, `init(object:)`,
   `init(objects:count:)` (two: the designated one, whose pointer is optional, and a `convenience`
@@ -119,10 +120,11 @@ copied; `NSEnumerator`, `NSFastEnumerationIterator` and `NSEnumerationOptions` a
   `NSObjectProtocol`, `NSSecureCoding`, `Sequence`.
 - `NSMutableSet`, kind `class` [MS]; 12 members: `init()`, `init(capacity:)`, `init(coder:)`,
   `init(objects:count:)`; `add(_:)`, `addObjects(from:)`, `remove(_:)`, `removeAllObjects()`,
-  `union(_:)`, `minus(_:)`, `intersect(_:)`, `setSet(_:)`; and 16 conformances: the 14 of
-  `NSSet`, `Sendable` and `SendableMetatype`.
+  `union(_:)`, `minus(_:)`, `intersect(_:)`, `setSet(_:)`; and 15 conformances: the 14 of
+  `NSSet` and `SendableMetatype` (the page's `Sendable` is refused by the compiler and has no
+  entry, K3).
 - `NSCountedSet`, kind `class` [CS]; 7 members: `init(capacity:)`, `init(array:)`, `init(set:)`;
-  `add(_:)`, `remove(_:)`, `count(for:)`, `objectEnumerator()`; and the same 16 conformances.
+  `add(_:)`, `remove(_:)`, `count(for:)`, `objectEnumerator()`; and the same 15 conformances.
 - `NSNull`, kind `class` [NN]; 2 members: `init(coder:)` and `init()` (see the decisions below);
   and 11 conformances: `CVarArg`, `CustomDebugStringConvertible`, `CustomStringConvertible`,
   `Equatable`, `Hashable`, `NSCoding`, `NSCopying`, `NSObjectProtocol`, `NSSecureCoding`,
@@ -175,7 +177,9 @@ area is a baseline area, and the declarations are owed by `Foundation/NSSetSourc
   `NSMutableArray` the oracle's build refused the `Sendable` conformance
   (`docs/spec/Foundation/NSDictionary.md` and `NSArray.md`, "What the oracle's build refused");
   for sets that is item K3, and each `Sendable` compile probe stands apart from everything else
-  so that a refusal costs one probe and corrects one entry.
+  so that a refusal costs one probe and corrects one entry. The oracle's build refused it for
+  `NSMutableSet` and `NSCountedSet` ("What the oracle's build refused"); those two entries are
+  removed, and `NSNull:Sendable` stays.
 - `NSEnumerator`, `NSFastEnumerationIterator`, `NSEnumerationOptions` are entries of
   `Foundation/NSDictionary`; the members here that take or return them rest on those entries.
   `NSCoder`, `ObjCBool`, `Mirror`, `Set` and `AnyHashable` are used as the types of parameters
@@ -257,6 +261,9 @@ area is a baseline area, and the declarations are owed by `Foundation/NSSetSourc
   With `false` the new set holds the same objects. With `true` the first level below the set
   becomes immutable; with `false` it keeps its mutability; deeper levels keep theirs either way
   [NSm], [G-Cp]. The new set itself has the mutability of the class it was made as [G-Cp].
+  The golden of `c7_copyitems_true_two_levels` disagrees with the clause on deeper levels: the
+  object read at the second level is neither an `NSMutableString` nor the original (C7); the
+  golden decides.
 - D13. `init(objects:)` and `init(arrayLiteral:)` have no text; both hand their arguments, as an
   array, to `init(array:)` [Ov], so D10 applies.
 - D14. `init(coder:)` of `NSSet`, of `NSMutableSet` and of `NSNull` has no text [NSm], [MSm],
@@ -459,10 +466,28 @@ statement about Apple's behavior.
 
 ## What the oracle's build refused
 
-Nothing yet: the area has not been built on the oracle. The spellings whose build is in doubt
-are the items of group K, each in a compile probe of its own.
+The oracle's first build of this area (RULEBOOK R28) refused these spellings. Each is a fact of
+the compiler, not of the pages, and the compiler decides what source can use. The probes were
+removed; nothing else of their items depended on them.
+
+- K3. `NSSet`, `NSMutableSet` and `NSCountedSet` where `Sendable` is required (probes
+  `k3_sendable_nsset`, `k3_sendable_nsmutableset`, `k3_sendable_nscountedset`,
+  `compile_NSMutableSet_conforms_sendable`, `compile_NSCountedSet_conforms_sendable`, removed):
+  refused, the conformance of `NSSet` to `Sendable` being unavailable and the two subclasses
+  inheriting it, as `NSMutableDictionary` and `NSMutableArray` do. The pages [MS] and [CS] list
+  the conformance; the entries `NSMutableSet:Sendable` and `NSCountedSet:Sendable` are removed.
+  `SendableMetatype` keeps its entries and compile probes for both classes, and `NSNull` builds
+  where `Sendable` is required (`k3_sendable_nsnull`, `compile_NSNull_conforms_sendable`).
+- K10. An `NSSet` variable passed to `union(_:)` of an `NSMutableSet` without a cast, and with
+  `as Set<AnyHashable>` (probes `k10_union_nsset_plain`, `k10_union_nsset_as`, removed):
+  refused, `NSSet` not being convertible to `Set<AnyHashable>` without a forced cast. The form
+  with `as!` builds (`k10_union_nsset_forced`), and literals build for the four members
+  (`k10_union_literal`, `k10_minus_literal`, `k10_intersect_literal`, `k10_setset_literal`).
 
 ## Unspecified: confirm with a probe
+
+The items stay as worded before the oracle's first run; their answers are under "What the first
+run answered".
 
 ### K: what the compiler decides
 
@@ -925,6 +950,243 @@ are the items of group K, each in a compile probe of its own.
   Swift set of four strings that includes them, and `intersects(_:)` a disjoint one: a `Bool`
   each.
 
+## What the first run answered
+
+The answers of each item of "Unspecified" as the goldens of the oracle's first run record them
+(RULEBOOK R59, R63, R70). Each is named by the prefix of its public probes (`c4_` is every public
+probe whose name begins so); the golden of each named probe holds the values, and where this
+summary and a golden differ, the golden decides. One run is one observation: an order or a count
+that a later run of the oracle answers otherwise is quarantined under PROMPT.md §7.2, not
+re-read here.
+
+- K1 (`k1_`): `NSNull()` builds and `is NSNull`.
+- K2 (`k2_`): all five literals build. `["a", "b"]` has 2 members, `[1, "a", 2.5]` 3, `[]` 0;
+  the mutable literal is an `NSMutableSet` of 1; the counted literal `["a", "a"]` is an
+  `NSCountedSet` with `count` 1 and `count(for: "a")` 2.
+- K3 (`k3_sendable_nsnull`, "What the oracle's build refused"): `NSNull` passes where `Sendable`
+  is required; `NSSet`, `NSMutableSet` and `NSCountedSet` are refused.
+- K4 (`k4_`): the call with a pointer and the call with `nil` and count 0 build on all three
+  classes; each result is of the class named, with 3 and 0 members. Which declaration was
+  chosen is not observable from the goldens.
+- K5 (`k5_`): a set literal, a `Set<String>` variable, an `NSSet` variable and an
+  `NSMutableSet` variable all build with `init(set:)` of the three classes; each result is of
+  the class named.
+- K6 (`k6_`): all eight build and give the class named. `NSCountedSet()` 0 members,
+  `(object:)` 1, `(objects: "a", "a")` 1 with `count(for: "a")` 2, `(set:copyItems:)` 2;
+  `NSMutableSet(array:)` 2, `(object:)` 1, `(objects:)` 2, `(set:copyItems:)` 2.
+- K7 (`k7_`): `for`-`in` over the set and over `objectEnumerator()`, `map`, `filter` and
+  `Array(s)` build; each gives 3 elements for a set of three.
+- K8 (`k8_`): `contains("a")` and `contains(where:)` build without ambiguity; both `true`.
+- K9 (`k9_`): the four results bind to their documented types without a cast.
+- K10 (`k10_`): the four members build with literals and give the expected members; an `NSSet`
+  variable builds only with `as!` ("What the oracle's build refused").
+- K11 (`k11_`): both build; both answer `true`.
+- C1 (`c1_`): `count` 0, `allObjects.count` 0, `anyObject()` `nil`, for both classes.
+- C2 (`c2_`): one member each; the string reads back as `a`, the null object `is NSNull`, and
+  `anyObject()` is `===` to the `NSArray` and to the `NSMutableString` passed.
+- C3 (`c3_`): one member, and the set holds the first of the two equal objects, for
+  `init(array:)`, `init(objects:)`, the literal and `init(objects:count:)`, with strings and with
+  instances of the probe's class.
+- C4 (`c4_`): one member for `1` and `1.0`, `1` and `true`, `0.0` and `-0.0`, two NaN, an
+  `NSString` and an `NSMutableString`, two `NSNull()`, two empty arrays, an array and a mutable
+  array, a set and a mutable set; two members for the number `1` and the string `"1"`, for
+  `"\u{e9}"` and `"e\u{301}"`, and for `"a"` and `"A"`.
+- C5 (`c5_`): counts 3, 2, 1 and 0 hold the first that many strings of the buffer; the `nil`
+  pointer gives 0; the same object three times gives 1.
+- C6 (`c6_`): 3 from a Swift set of three, 0 from an empty one. From an `NSSet` the result is
+  another object and `isEqual(_:)` to it. From an `NSMutableSet` the result keeps 2 members after
+  the source gets a third; from a counted set holding `a` twice, 1 member. `NSSet(set:)` is not
+  an `NSMutableSet`; `NSMutableSet(set:)` is.
+- C7 (`c7_`): with `true`, each of two members gets one `copy(with:)` and the set holds the
+  copies; a member whose copy is `self` gets one call and is held itself. With `false`, no call
+  and the originals. With `true` an `NSMutableString` member becomes an object that is not an
+  `NSMutableString`, whose text stays `a` after the original is appended to. In the two-level
+  case the first level is not an `NSMutableArray`, and the object read at the second level is
+  neither an `NSMutableString` nor the original string (see D12).
+- C8 (`c8_`): no argument 0; three strings 3; `1, "a", 2.5, true` gives 3 members, two numbers
+  and one string (`true` and `1` are one member).
+- C9 (`c9_`): capacities 0, 1 and 1000 give 0 members; the set of capacity 1 holds the 5 added;
+  -1 ended the process for both classes ("Ended the process").
+- C10 (`c10_`): `NSSet() === NSSet()` and `NSSet() === NSSet(array: [])` are `true`; two
+  `NSMutableSet()` are two objects.
+- C11 (`c11_`): `a, b, a, a` gives `count` 2, `count(for: "a")` 3, `count(for: "b")` 1; the empty
+  array 0; a Swift set of two gives 2 with counters 1. A counted set holding `a` three times
+  passed `as! Set<AnyHashable>` gives `count(for: "a")` 1.
+- C12 (`c12_`): 10000 for the numbers 0 to 9999, 1 for 10000 copies of one string.
+- C13 (`c13_`): `P(1), P(1), P(2)` of a `Hashable` struct gives 2, and `anyObject() as? P` gives
+  a struct back; two equal values of a struct that is not `Hashable` give 2.
+- L1 (`l1_`): `b` is found (`member` reads `b`); `z`, the empty string and any object on an empty
+  set are not (`false`, `nil`).
+- L2 (`l2_`): `member(_:)` answers the object held, not the argument.
+- L3 (`l3_`): `true` for the member `NSNumber(value: 1)` asked with `1.0`, `true`, `Int8(1)`, the
+  Swift `1`, `1.0` and `true`; for `a` asked with the Swift `"a"` and an `NSMutableString`; for
+  `NSNull()`; for NaN asked with the same object and with another NaN. `false` for `"1"`, for
+  `"A"`, and for `"e\u{301}"` against `"\u{e9}"`.
+- L4 (`l4_`): with an equal instance, `true`; the argument receives one `isEqual(_:)` and the
+  member none, and no `hash` call is counted on either. With an unequal instance of the same
+  hash, `false`, with the same four counts. With the member itself, `true`, with no `hash` and
+  no `isEqual(_:)` call.
+- L5 (`l5_`): same hash and unequal gives 2; equal integers give 1.
+- L6 (`l6_`): `anyObject()` is the one member of a set of one; on the numbers 1 to 8 it is a
+  member, the same object on two calls, `allObjects[0]` and the first object of
+  `objectEnumerator()`; after it is removed, the next answer is another member.
+- L7 (`l7_`): never added 0; added once 1, three times 3; two equal `NSMutableString`s added and
+  asked with a third give 2; `count(for: 1.0)` after `1` was added twice gives 2.
+- L8 (`l8_`): `contains` `true` and `member` reads `a`; `allObjects.count` 1.
+- A1 (`a1_`): every order agrees with `allObjects` (`true` for each of the five reads, for
+  numbers, strings, a mutable and a counted set).
+- A2 (`a2_`): the numbers 1 to 8 from the ascending and the descending array come out in one
+  order, 5, 1, 6, 2, 7, 3, 8, 4; the mutable set filled one by one and the same set after 3 is
+  removed and added again give that order too; the strings `a` to `h` come out g, c, h, d, e, a,
+  f, b.
+- A3 (`a3_`): the kept array has 3 members (`a`, `b`, `c`); an empty set gives 0.
+- E1 (`e1_`): 5 calls with 1 to 5; 0 on an empty set; 2 on the counted set (one per object).
+- E2 (`e2_`): 1 and 3 calls, for both forms.
+- E3 (`e3_`): `.reverse` gives 8 calls with every member in the same order as
+  `enumerateObjects(_:)` (not the reverse), for numbers and strings; `.concurrent` and
+  `[.concurrent, .reverse]` give 8 calls with every member; the stop flag in every concurrent
+  call gives between 1 and 5 calls.
+- E4 (`e4_`): 3 answers, then `nil` twice; a new enumerator's `allObjects` 3, after one
+  `nextObject()` 2 and then `nil`; `nil` at once on an empty set; 1 answer on the counted set.
+- E5 (`e5_`): 3 answers.
+- E6 (`e6_`): 3 and 0 elements; two iterators 3 each; `NSFastEnumerationIterator(s)` 3; the
+  counted set 1.
+- E7 (`e7_`): 0, 3, 3, and 2 for the counted set (the distinct objects).
+- E8 (`e8_`): the even test gives 2, 4, 6 (also with `[]`, `.reverse`, `.concurrent`); `false`
+  always 0; `true` always 6; no call on an empty set; with the stop flag in the first call, 1
+  call and the object of that call kept.
+- E9 (`e9_`): 1 call and 1 member.
+- Q1 (`q1_`): `true` for `["a", "b"]`, `["b", "a"]`, the two empty sets, and `{1}` with `[1]`
+  and `[1.0]`; `false` for `["a"]`, `["a", "b", "c"]`, `["a", "B"]`, `[]`, and `{1}` with
+  `[true]` and `["1"]`.
+- Q2 (`q2_`): equal to a mutable set of the same members and to one of equal
+  `NSMutableString`s, by `isEqual(_:)` and `==`; equal to itself; not equal to an `NSArray` of
+  the same members or to `nil`.
+- Q3 (`q3_`): a counted set holding `a` and `b` once each equals `{a, b}` both ways; one holding
+  `a` twice does not equal `{a}` either way; counted sets holding `a` once and twice differ, and
+  two holding it twice are equal. Equality reads the counters.
+- Q4 (`q4_`): equal hashes for two equal sets, for `{a}` and `{b}`, and for the counted set and
+  `{a}`; different hashes for the empty set and `{a}`; the hash of a mutable set changes with a
+  second member.
+- Q5 (`q5_`): `copy()` of an `NSSet` is the same object. `copy()` of an `NSMutableSet` is another
+  object, not an `NSMutableSet`, keeps 1 member after the original grows, and holds the
+  original's member itself.
+- Q6 (`q6_`): `mutableCopy()` of either class is another object and an `NSMutableSet`; the
+  original keeps 2 members when the copy gets a third.
+- Q7 (`q7_`): `copy()` and `mutableCopy()` of the counted set are both `NSCountedSet`s (and
+  `NSMutableSet`s) with `count` 1 and `count(for: "a")` 3, which stays 3 when the original gets
+  `a` once more.
+- Q8 (`q8_`): `true` for `{a}` and `{a, b}` of `["a", "b"]`, the empty set of `["a"]` and of
+  `[]`, and `{1}` of `[1.0]`; `false` for `{a, c}`, for `{a}` of `[]`, and for the counted set
+  holding `a` three times of `["a"]`.
+- Q9 (`q9_`): `true` for `["b", "c"]`, the set's own members, and the counted set with `["a"]`;
+  `false` for `["c"]`, `[]`, and the empty set with `["a"]` and with `[]`.
+- Q10 (`q10_`): the Swift `Set<NSSet>` of two equal objects has 1 element; the dictionary finds
+  its key with an equal set.
+- W1 (`w1_`): `c` gives `a, b, c` and the receiver keeps 2; `a` gives 2; the empty receiver 1;
+  `NSNull()` gives 3 members, the null object among them.
+- W2 (`w2_`): disjoint 4, overlapping 3, empty 2, equal 2, on an empty receiver 2;
+  `["c", "c", "a"]` 3; an empty array 2.
+- W3 (`w3_`): the result of `adding("c")` keeps `a, b, c` after the receiver gets `d`; on the
+  counted set `adding("a")` 1 member, `adding("b")` 2.
+- W4 (`w4_`): 1 member; `as? Int` and `as? Double` of its `base` both give `nil`.
+- T1 (`t1_`): a set of one member reads `{(`, a line break, four spaces, the member, a line
+  break, `)}`; an empty set reads `{(`, a line break, `)}`. `a`, `1`, the numbers, the null object
+  (`<null>`) and the probe's member appear bare; `a b`, the empty string, `a-b`, `a"b`, `\u{e9}`
+  and the string with a line break appear in double quotes with the escapes the goldens record.
+  `true` reads `1`, `-0.0` reads `-0`, 2.5 reads `2.5`.
+- T2 (`t2_quoting_`): the tables of the four ASCII probes and `t2_quoting_beyond_ascii` are the
+  answer, one per point; hold them as recorded.
+- T3 (`t3_`): the members appear in the order of `allObjects`; the separator is a comma, a line
+  break and four spaces.
+- T4 (`t4_`): the goldens hold the code units of each nested case; each level adds its own
+  indentation, as recorded.
+- T5 (`t5_`): with `nil` the text equals `description` (string and nested set). `de_DE` gives
+  `1.234,5`, the dictionary gives `1234,5`, `en_US_POSIX` gives `1234.5`, equal to
+  `description`. A member that answers `description(withLocale:)` is shown by that text.
+- T6 (`t6_`): the mutable set reads as the immutable one; a counted set holding `a` once and
+  three times reads the same, with no counter; an empty counted set reads as an empty set.
+- T7 (`t7_`): all four renderings equal `description`.
+- T8 (`t8_`): `displayStyle` is `set` in the three cases; 2 children (`a`, `b`), 0, 2.
+- V1 (`v1_`): an `NSSet`, not an `NSMutableSet`, of 1 and 2; a member lacking the key adds
+  nothing (2 members, no `NSNull`); all lacking gives an empty `NSSet`.
+- V2 (`v2_`): an empty `NSSet` for an empty receiver; `length` gives 1 and 2; the counted set
+  gives 1 member and the result is not an `NSCountedSet`.
+- V3 (`v3_`): `"count"` gives an empty `NSSet` (D30); `"@count"` gives the number 2, not a set.
+- V4 (`v4_`): 7 in each member; after `nil` each lacks the key; the call on an empty set returns.
+- V5: both calls ended the process ("Ended the process").
+- M1 (`m1_`): 3 after an absent object, 2 after a present one, 2 with the null object among
+  them, 1 after the same object twice; with an equal object the set keeps the first.
+- M2 (`m2_`): `count` 1, `count(for: "a")` 3; with equal objects `member(_:)` answers the first
+  added and the counter is 2.
+- M3 (`m3_`): a present object leaves 1 and is gone; an absent object leaves 2 and an empty set
+  stays 0, without ending the process; an equal object and `NSNumber(value: 1.0)` for the member
+  `1` both remove it (0).
+- M4 (`m4_`): after one call 2 and `true`; after three 0, `false`, 0; after four the same; an
+  object never added leaves `count` 2.
+- M5 (`m5_`): 0 for a set of three, an empty set and the counted set (counter 0); `add("a")`
+  afterwards gives counter 1.
+- M6 (`m6_`): 3 (`a`, `b`, `c`); 2 for an empty array; `c`, `d` on an empty set; on the counted
+  set `count(for: "a")` 3, `count(for: "b")` 1.
+- M7 (`m7_`): disjoint 4, overlapping 3, empty 2, equal 2, own contents 2; on the counted set
+  `count(for: "a")` 3 and `count(for: "b")` 1; with the counted argument `count(for: "a")` 3.
+- M8 (`m8_`): `minus` overlapping leaves `a`, disjoint 2, empty 2, equal 0; on the counted set
+  `count(for: "a")` 2 and `contains` `true`. `intersect` overlapping leaves `b`, disjoint 0,
+  empty 0, equal 2; on the counted set `count(for: "a")` 1, `count(for: "b")` 0, `count` 1.
+- M9 (`m9_`): `c`; 0; `a`, `b`; on the counted set both counters 1.
+- M10 (`m10_`): the copy, the array and the Swift set each keep 2.
+- M11 (`m11_`): `as? NSMutableSet` is `nil`; an `NSSet` is not an `NSMutableSet`; an
+  `NSMutableSet` is an `NSSet`; an `NSCountedSet` is an `NSMutableSet`.
+- M12 (`m12_`): `count` 1; `contains` is `false` for the changed object, the old integer and the
+  new integer.
+- B1 (`b1_`): 2 members, an `NSString` member, `contains("a")`, not an `NSMutableSet`.
+- B2 (`b2_`): `Set<String>` gives `a, b`; `Set<Int>` `nil`; `Set<AnyHashable>`, `Set<NSString>`,
+  `Set<NSObject>` 2 each; the mixed set gives `nil` as `Set<String>` and 2 as `Set<AnyHashable>`.
+- B3 (`b3_`): 1.5 is `nil` as `Int` and 1.5 as `Double`; `true` succeeds as `Bool` and as `Int`;
+  `1` succeeds as `Bool`, `Double` and `Int8`.
+- B4 (`b4_`): the Swift set keeps `a, b`.
+- B5 (`b5_`): the round trip is `==`; the immutable set comes back as the same object.
+- B6 (`b6_`): `1` and `"1"` give 2; `AnyHashable(1)` and `AnyHashable(1.0)` give 1 in Swift and
+  1 as an `NSSet`.
+- B7 (`b7_`): `true` for `AnyHashable(1)`, `(1.0)` and `(Int8(1))`; `false` for `(true)` and
+  `("1")`.
+- B8 (`b8_`): the `NSSet` has 2; `as! Set<String>` 1; `as? Set<String>` succeeds with 1;
+  `as! Set<NSString>` 2.
+- B9 (`b9_`): 2; the struct comes back; `contains` `true`; `member` gives the integer 1; back to
+  `Set<P>` 2.
+- B10 (`b10_`): equal both ways, equal hashes, and `isEqual(to:)` `true`.
+- B11 (`b11_`): `==` to both `AnyHashable` sets; the base is both an `NSSet` and a
+  `Set<AnyHashable>`.
+- B12 (`b12_`): `copy()` is the same object with 2; `mutableCopy()` is an `NSMutableSet` with 3
+  after an add, the source keeping 2.
+- B13 (`b13_`): 1; the cast to `NSCountedSet` is `nil`.
+- R1 (`r1_`): the round trip is equal and not an `NSMutableSet`; the empty set comes back with 0.
+- R2 (`r2_`): with either class allowed, not `nil`, an `NSMutableSet`, 2 members.
+- R3 (`r3_`): with `NSCountedSet` allowed, an `NSCountedSet` of 2 with counters 3 and 1; with
+  only `NSSet` and `NSString`, no throw, and an `NSCountedSet` of 2 comes back.
+- R4 (`r4_`): no throw, and a result that is not `nil`.
+- R5 (`r5_`): `a`, `b`.
+- R6 (`r6_`): the null object comes back as `NSNull()` itself; the set comes back with 2 members,
+  the null object among them.
+- Z1 (`z1_`): one object, also when made at different points; an `NSNull` and an `NSObject`.
+- Z2 (`z2_`): equal to `NSNull()` (also by `==`); not equal to `nil`, `0`, `false`, the empty
+  string, the empty array.
+- Z3 (`z3_`): equal hashes and hash values, a `Set<NSNull>` of 1, equal `AnyHashable`s.
+- Z4 (`z4_`): both copies are the null object itself.
+- Z5 (`z5_`): each of the five renderings is `<null>`. In an `NSArray` the element appears in
+  double quotes, `"<null>"`; in an `NSSet` it appears bare.
+- Z6 (`z6_`): 1 member; an array of 2 identical elements; the dictionary value is the null
+  object; `index(of:)` 1.
+- Z7 (`z7_`): `is NSNull`; both casts `nil`; `Optional<Int>.none` bridges to the null object
+  itself.
+- Z8 (`z8_`): the element is the null object itself; writing gives `[null]`.
+- Z9 (`z9_`): did not end the process; the answer is the null object, not `nil`.
+- X1 (`x1_`): 3; `a, b, c`; 4.
+- X2 (`x2_`): 1.
+- X3 (`x3_`): 5; `the` 3, `and` 2, `cat` 1, `dog` 0.
+- X4 (`x4_`): `true`, `true`.
+- X5 (`x5_`): subset `true`, intersects `false`.
+
 ## Boundaries and interactions of each symbol
 
 Where the three kinds of case of §7.6 step 4 lie for each symbol; the item names are those above.
@@ -960,8 +1222,8 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | `description(withLocale:)` | T5 | T5 (`nil`) | T5 (the probe's member) |
 | `makeIterator()`, `underestimatedCount` | E6, E7 | E6 (empty), E7 (empty) | E6 (counted), K7 |
 | `customMirror` | T8 | T8 (empty) | T7 |
-| `NSMutableSet` (the class, its 16 conformances) | M1 | M11 | Q5, K3 |
-| `init(capacity:)` (`NSMutableSet`) | C9 | C9 (0, -1) | C9 (grows) |
+| `NSMutableSet` (the class, its 15 conformances) | M1 | M11 | Q5, K3 |
+| `init(capacity:)` (`NSMutableSet`) | C9 | C9 (0; -1 ends the process) | C9 (grows) |
 | `add(_:)` (`NSMutableSet`) | M1 | M1 (present) | M1 (equal objects), M12 |
 | `addObjects(from:)` | M6 | M6 (empty) | M6 (counted) |
 | `remove(_:)` (`NSMutableSet`) | M3 | M3 (absent, empty) | M3 (equal objects), L6 |
@@ -970,8 +1232,8 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | `minus(_:)` | M8 | M8 (empty, all) | M8 (counted) |
 | `intersect(_:)` | M8 | M8 (disjoint, empty) | M8 (counted) |
 | `setSet(_:)` | M9 | M9 (empty) | M9 (counted, own contents) |
-| `NSCountedSet` (the class, its 16 conformances) | X3 | K6 | Q3, Q7, R3 |
-| `init(capacity:)` (`NSCountedSet`) | C9 | C9 (0, -1) | M2 |
+| `NSCountedSet` (the class, its 15 conformances) | X3 | K6 | Q3, Q7, R3 |
+| `init(capacity:)` (`NSCountedSet`) | C9 | C9 (0; -1 ends the process) | M2 |
 | `init(array:)`, `init(set:)` (`NSCountedSet`) | C11 | C11 (empty) | C11 (a counted source) |
 | `add(_:)` (`NSCountedSet`) | M2 | M2 (once) | M2 (equal objects), M5 |
 | `remove(_:)` (`NSCountedSet`) | M4 | M4 (absent, past zero) | M5 |
@@ -998,7 +1260,7 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   description, hash and `isEqual(_:)` may not end. It would be settled by a timeout, which a
   probe cannot record.
 - N4. Several threads changing one `NSMutableSet` at once: no page says whether the class may be
-  shared; [MS] lists `Sendable`. It would be settled by two threads adding distinct members and
+  shared; [MS] lists `Sendable`, which the compiler refuses (K3). It would be settled by two threads adding distinct members and
   the final count.
 - N5. Any timing (D6, the complexity notes of [NSm] and [SwS]), and the description of very
   large or deeply nested sets.
@@ -1017,35 +1279,55 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 
 ## Ended the process
 
-Nothing yet: the area has not run on the oracle. The calls marked "May end the process" are C9
-(a negative capacity, the two classes that have `init(capacity:)`), M3 (`remove(_:)` of an absent object, two cases), V3
-(`@count`), V5 (two cases) and Z9. For each that ends the oracle host's process, this section
-records only that the process ended, the precondition as a property of the receiver and the
-inputs, and the probes that bound the case; the probe is then removed.
+Each case below ended the oracle host's process on the area's first run (RULEBOOK R64, R66). The
+probe was removed; the precondition is stated as a property of the receiver and the inputs, and
+the probes named bound the case. The other calls marked "May end the process" did not end it
+and have goldens: M3 (`m3_remove_absent`, `m3_remove_on_empty`), V3
+(`v3_value_forkey_at_count`) and Z9 (`z9_null_value_forkey`).
+
+- C9. `NSMutableSet(capacity: -1)` and `NSCountedSet(capacity: -1)`, each class itself (probes
+  `c9_mutableset_capacity_negative` and `c9_countedset_capacity_negative`, removed).
+  Precondition: the capacity is not negative; the parameter is an `Int` and no page gives a
+  meaning to a negative one. Bounded by `c9_mutableset_capacity_0` and
+  `c9_countedset_capacity_0` (the nearest input, 0, which is also the call one step short of a
+  negative count), `c9_mutableset_capacity_1`, `c9_mutableset_capacity_1000` and
+  `c9_countedset_capacity_1000`.
+- V5. `value(forKey: "zzz")` on an immutable `NSSet` made with `init(array:)` from one
+  `NSNumber` (probe `v5_value_forkey_unknown`, removed), and `setValue(7, forKey: "zzz")` on an
+  immutable `NSSet` made the same way from one `NSString` (probe `v5_setvalue_unknown`,
+  removed). Precondition: every member answers the key under key-value coding (D30, D31: the
+  set sends the message on to each member); a member that has no value for the key ends the
+  call. Bounded by `v5_value_forkey_unknown_short` and `v5_setvalue_unknown_short` (the same
+  sets made, one step short of the call), `v5_value_forkey_number_answered` (the same receiver
+  with a key its member answers), `v5_value_forkey_unknown_empty` and
+  `v5_setvalue_unknown_empty` (the same key on a set with no member to ask), and V1, V2 and V4
+  (members that answer every key, `NSDictionary` and `NSMutableDictionary`).
 
 ## Probes
 
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
-- Public probes are in `conformance/probes/Foundation/NSSet/`: 611 files, the 116 compile probes
+- Public probes are in `conformance/probes/Foundation/NSSet/`: 605 files, the 114 compile probes
   the `api-docs` entries name (`compile_<Class>_<member>`, `compile_<Class>_conforms_<protocol>`)
-  and 495 probes of the items above. Each probe's name begins with the item it observes in lower
+  and 491 probes of the items above. Each probe's name begins with the item it observes in lower
   case (`c1_`, `t2_`), each case an item lists has a probe of its own, and every item of
-  "Unspecified" has at least one public probe. The four `t2_quoting_` probes and
+  "Unspecified" has at least one public probe (RULEBOOK R59), except the cases the oracle's first
+  run answered without a golden: the spellings of K3 and K10 that did not build ("What the
+  oracle's build refused") and the calls of C9 and V5 that ended the process ("Ended the
+  process"), whose probes were removed. The four `t2_quoting_` probes and
   `t2_quoting_beyond_ascii` record the domain of T2 whole, one table per probe, keyed by the code
   point (`U+0041`).
-- The calls marked "May end the process" are each alone in a probe and come after a `before`
-  record: `c9_mutableset_capacity_negative`, `c9_countedset_capacity_negative`,
-  `m3_remove_absent`, `m3_remove_on_empty`, `v3_value_forkey_at_count`,
-  `v5_value_forkey_unknown`, `v5_setvalue_unknown`, `z9_null_value_forkey`.
-- K3's opposite case, `k3_sendable_nsset`, is expected not to build on the oracle; the
-  diagnostics of that build are its answer, and the probe is then removed.
-- The holdout, `conformance/holdout/Foundation/NSSet/`, holds 162 files (about a fifth of the
-  773): 37 compile probes that reach a declaration by a direct call with a typed result, or
-  require a conformance of a value, and 125 probes of items K2, K4 to K10, C1 to C13, L1 to L8,
-  A1 to A3, E1 to E9, Q1 to Q10, W1 to W4, T1, T4 to T8, V1, V2, V4, M1 to M12, B2 to B11, B13,
-  R1, R3, R5, Z2, Z3, Z5 to Z8, X2, X3 and X5. Each observes a case that a public probe of the
-  same item observes with other inputs; no item and no case is observed by the holdout alone.
+- The other calls marked "May end the process" are each alone in a probe and come after a
+  `before` record: `m3_remove_absent`, `m3_remove_on_empty`, `v3_value_forkey_at_count`,
+  `z9_null_value_forkey`.
+- The five `v5_` probes bound the V5 calls that ended the process; they were added after the
+  first run and have no golden until the oracle's next run of the area.
+- The holdout, `conformance/holdout/Foundation/NSSet/`, holds 162 files (21.1% of the 767): 37
+  compile probes that reach a declaration by a direct call with a typed result, or require a
+  conformance of a value, and 125 probes of items K2, K4 to K10, C1 to C13, L1 to L8, A1 to A3,
+  E1 to E9, Q1 to Q10, W1 to W4, T1, T4 to T8, V1, V2, V4, M1 to M12, B2 to B11, B13, R1, R3,
+  R5, Z2, Z3, Z5 to Z8, X2, X3 and X5. Each observes a case that a public probe of the same item
+  observes with other inputs; no item and no case is observed by the holdout alone.
 
 ## For the implementer
 
