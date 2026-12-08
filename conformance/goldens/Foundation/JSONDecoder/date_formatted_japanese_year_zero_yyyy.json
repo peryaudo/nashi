@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_japanese_year_zero_yyyy",
+  "records": [
+    {
+      "key": "000",
+      "kind": "value",
+      "value": [1529020800.0]
+    },
+    {
+      "key": "001",
+      "kind": "value",
+      "value": [1560556800.0]
+    },
+    {
+      "key": "002",
+      "kind": "value",
+      "value": [1592179200.0]
+    },
+    {
+      "key": "003",
+      "kind": "value",
+      "value": [2507328000.0]
+    },
+    {
+      "key": "004",
+      "kind": "value",
+      "value": [2538864000.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e1bd5d09b8d8e1b414a1359eeb67f5bb76685ed1a3ff1e26197d1813300a4e9"
+}
