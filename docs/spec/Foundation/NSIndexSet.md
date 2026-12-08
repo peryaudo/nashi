@@ -641,11 +641,6 @@ them as checks:
 - `indexGreaterThanIndex(Int.max)` wraps as `indexLessThanIndex(Int.min)` does
   (`n2_less_than_index_intmin`) and answers the first index; the input is
   `indexGreaterThanIndex(NSNotFound)` on `{2, 3}`.
-- A left shift drops an index it would move below 0, the only rule `h3_left_past_zero` (empty
-  after `{2, 3}` at 2 by -5) is one datum of; the inputs that settle it are `{1, 6, 9}` at 6
-  by -7 (dropped: `{2}`; clamped: `{0, 2}`; public probe `h3_left_past_zero_keeps_below`) and
-  `{1, 4, 5}` at 4 by -6 (holdout twin); both await an oracle run, and the implementation's rule
-  is not to be relied on until their goldens exist.
 - A negative start index moves nothing for a negative delta either, as for a positive one
   (`h6_negative_argument`); the input is `{1, 2}` at -3 by -1.
 - `getIndexes` with a negative `maxCount` copies nothing and leaves the range; the input is
@@ -773,7 +768,9 @@ The implementation also uses these answers of the goldens, each for the inputs i
   `g6_empty_set`, the last step of `g1_page_chain`).
 - H1 to H6. A shift at an absent index moves the indexes above it (`h1_shift_at_absent`); a left
   shift first deletes the stretch below the start (`h2_left_deletes`, `h2_left_wide`);
-  `{2, 3}` at 2 by -5 is empty (`h3_left_past_zero`); `{NSNotFound - 2}` at 0 by 1 ends at
+  `{2, 3}` at 2 by -5 is empty (`h3_left_past_zero`), and an index a left shift would move
+  below 0 is dropped, not clamped: `{1, 6, 9}` at 6 by -7 is `{2}`
+  (`h3_left_past_zero_keeps_below`, oracle run of 2026-12-08); `{NSNotFound - 2}` at 0 by 1 ends at
   `NSNotFound - 1` (`h4_right_to_notfound_by1`); `{1, 2}` at -1 by 1 is unchanged
   (`h6_negative_argument`).
 - I3, I4. The iterator reads the live set (`i3_iterator_live`: 1, 3, 9); `underestimatedCount`
@@ -820,6 +817,10 @@ class of the bridged object). They are listed in `docs/known-gaps.md`. The five 
 after the first run (`s5_in_reverse_*`, `e3_enumerate_stop_reverse*`,
 `s6_concurrent_indexes_subset`) pass on Linux.
 
+After the getIndexes compile probe was restored and `h3_left_past_zero_keeps_below` added and
+recorded by the oracle, the same run (2026-12-08) printed 255 of 283 PASS, 27 FAIL and 1
+QUARANTINED; the 27 are the same, and the new probe passes on Linux.
+
 ## On the target
 
 `Sources/Foundation/IndexSets/` declares `NSIndexSet`, `NSMutableIndexSet`, `NSIndexSetIterator`
@@ -847,6 +848,12 @@ respelled (below), the same run in the worktree (2026-12-08) printed 276 of 282 
 `compile_NSIndexSet_init_coder` passes, the four `NSArray` probes FAIL (they do not build), the
 respelled getIndexes probe is NO_GOLDEN until the oracle records it again, and
 `s6_concurrent_indexes` is quarantined.
+
+After the probe text of `compile_NSIndexSet_getIndexes_maxCount_inIndexRange` was restored and
+the oracle recorded `h3_left_past_zero_keeps_below`, the same run in the worktree (2026-12-08)
+printed 277 of 283 PASS, 5 FAIL and 1 QUARANTINED: the four `NSArray` probes and the getIndexes
+compile probe do not build (the target declares no `NSRangePointer`, which `api-docs` holds no
+entry for), and `h3_left_past_zero_keeps_below` passes.
 
 Answers to the review of these six (the first answer below is withdrawn: the probe text the
 golden was recorded from is restored, so `compile_NSIndexSet_getIndexes_maxCount_inIndexRange`
