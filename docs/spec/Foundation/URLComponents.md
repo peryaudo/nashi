@@ -623,6 +623,9 @@ No public golden records these; each stays open until a probe with the stated in
   probe's casts, so it is not an answer the goldens allow on the target. Not implemented: the
   goldens say only what the copy is not, so `copy(with:)` of a program's own subclass is
   `nashiUnimplemented("NSURLComponents.copy(with:)")` until a public golden records what it is.
+  Added for N9, through calls that never use the copy's class: `NSURLComponents_subclass_copy_any_payload_zero`
+  (whether the first word of the `Any` holding the copy is zero) and `NSURLComponents_subclass_copy_optional_is_nil`
+  (whether `copied as? AnyObject` is `nil`); their goldens say whether the copy is a null reference.
   A golden of `NSURLComponents_subclass_copy_null_reference`, or of a probe that reads the class
   of the copy (receiver: `final class Sub: NSURLComponents {}` made by `Sub()`; input:
   `copy(with: nil)`) and completes on the oracle, would settle it. The two probes test `NSNull`,
