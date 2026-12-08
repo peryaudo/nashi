@@ -3,7 +3,7 @@
 
 The Swift fork of Nashi (PROMPT.md §6.1): pins, patches and scripts. The sources and the build
 tree of the fork are never in git and never inside a worktree. They lie in `$NASHI_TOOLCHAIN_DIR`
-(default `~/.cache/nashi-toolchain`), one checkout shared by main and every shard.
+(default `~/.cache/nashi-toolchain`), one checkout shared by the root checkout and every item worktree.
 
 | File | What it is |
 | --- | --- |
@@ -551,8 +551,8 @@ toolchain/build --status      # one line: running (exit 4), the exit line of the
 `build` needs a checkout that passes `toolchain/fetch --check` and never writes to it. It makes
 `$NASHI_TOOLCHAIN_DIR/swift-nashi`, a copy of the `swift` checkout with the patch series applied
 (below), runs upstream's `utils/build-script` of that copy with the other repositories taken from
-the checkout, and leaves the build tree in `$NASHI_TOOLCHAIN_DIR/build`, shared by main and every
-shard like the checkout. What is built:
+the checkout, and leaves the build tree in `$NASHI_TOOLCHAIN_DIR/build`, shared by the root checkout and
+every item worktree like the checkout. What is built:
 cmark, LLVM with clang and lld for AArch64 and X86, and swiftc with the standard library of the
 Linux host, then the Objective-C runtime and the standard library of the target ("The standard
 library of the target" above), as a release build with assertions in the compiler; no tests are run, and no early
