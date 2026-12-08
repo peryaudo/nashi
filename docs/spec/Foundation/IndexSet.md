@@ -178,7 +178,8 @@ Text and encoded forms
 - The encoded form (keys and layout) of `Encodable`: `codable_json_encoding`; that a decode of
   another shape fails: `codable_decode_wrong_shape`; with which kind of `DecodingError`:
   `codable_decode_wrong_shape_error`; the order of the keys without `.sortedKeys`:
-  `codable_json_key_order`; decoding ranges that overlap or come in descending order:
+  `codable_json_key_order`, and what the form without `.sortedKeys` holds apart from that
+  order (its keys, values, and length in bytes): `codable_json_unsorted_contents`; decoding ranges that overlap or come in descending order:
   `codable_decode_overlapping`, `codable_decode_unsorted`, and a holdout probe.
 - The children of the custom mirror: their labels `mirror_children`, the type and contents of
   the first child's value `mirror_child_value`, its text `mirror_child_text` and a holdout
@@ -452,11 +453,17 @@ or whose end overflows throws `DecodingError.dataCorrupted`, since it cannot for
 is held as other negatives are.
 
 The key order of the encoded form without `.sortedKeys` stays open: the oracle's three runs of
-`codable_json_key_order` did not agree. The implementation writes `location` before `length`.
+`codable_json_key_order` did not agree (`quarantine.txt`), so the same probe on the same build
+gave more than one order and no single order is the oracle's answer. A probe of the order alone
+cannot be made deterministic, so `codable_json_unsorted_contents` records instead what does not
+depend on it: the keys and values of each object of the form without `.sortedKeys`, each
+object's keys sorted after decoding, and the form's length in bytes (which also shows whether
+it has whitespace). The implementation writes `location` before `length`, one of the orders
+the documentation permits.
 
 ## Probes
 
-359 probes: 289 public and 70 holdout (19.5%).
+361 probes: 291 public and 70 holdout (19.4%).
 
 - Every symbol has one compile probe, `compile_*` (PROMPT.md §7.5 item 2); `api-docs` names it
   under `compileProbe`. A compile probe binds the member to a closure or a local generic
@@ -464,8 +471,11 @@ The key order of the encoded form without `.sortedKeys` stays open: the oracle's
   stops the run. The generic members are called from a function that is itself generic over
   `RangeExpression` with `Bound == Int`, which only a declaration with the documented
   constraint accepts. The conformances of each type and the requirement members share one
-  compile probe, except `RangeView: Equatable`, which has its own. No compile probe binds
-  `ReferenceType` to `NSIndexSet` yet. All 66 compile probes are public, since `api-docs`
+  compile probe, except `RangeView: Equatable`, which has its own. `IndexSet` has a second
+  one, `compile_conformances_IndexSet_unbridged`, which asks for every conformance but
+  `ReferenceConvertible`, so that the target can show those build while the class
+  `NSIndexSet` is missing; `compile_conformances_IndexSet` still asks for all of them. No compile probe binds
+  `ReferenceType` to `NSIndexSet` yet. All 67 compile probes are public, since `api-docs`
   names them.
 - What the compile probes cannot show, since both are invisible to a source that must build
   on the Mac and on Linux alike: a call with a `Range<Int>` also type-checks against the
@@ -523,6 +533,9 @@ module `Foundation` is Nashi's own and swift-foundation, which it exports, holds
   the bridging protocol; both need the class `NSIndexSet`, which the target does not have and
   which is the area `Foundation/NSIndexSet` (the item's goal excludes the bridge). Until then
   `compile_conformances_IndexSet`, which asks for `ReferenceConvertible` together with the
-  other protocols, cannot build on the target (`docs/known-gaps.md`).
+  other protocols, cannot build on the target (`docs/known-gaps.md`). It stays as it is (a probe
+  is never loosened); `tools/conform` judges a probe that does not compile as `build_error` of
+  that probe alone, so the area's other probes still build, and
+  `compile_conformances_IndexSet_unbridged` checks the other conformances on the target.
 - Every declared member is implemented, written from this memo and the goldens; nothing is
   adapted from swift-corelibs-foundation. The set is held as its maximal ranges, ascending.
