@@ -58,7 +58,26 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE = os.path.expanduser("~/.cache/nashi-profiler")
 SAMPLE_S, KEEP_S, EXPIRY_S, RUNNING_S, RECENT = 5, 24 * 3600, 300, 360, 10
 CATS = ["llm", "wait", "build", "test", "oracle", "other"]
-TOKEN_KEYS = ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")
+TOKEN_KEYS = ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens",
+              "cache_creation_1h_tokens")
+# List prices in USD per million tokens (input, output, cache read), from the Claude API price table
+# (platform.claude.com pricing, as cached in Claude Code's claude-api skill, 2026-11-03). A cache write
+# costs 1.25 times the input price for the 5-minute TTL and 2 times for the 1-hour TTL. A model not
+# listed here is counted as unpriced.
+PRICES = {"claude-fable-5-2": (8.0, 40.0, 0.20), "claude-opus-5-5": (4.0, 20.0, 0.20),
+          "claude-sonnet-5-5": (2.0, 10.0, 0.10)}
+COST_PARTS = ("input", "output", "cache_read", "cache_write")
+
+
+def cost(model, usage):
+    """{part: USD} of one request, or None when the model has no price."""
+    price = PRICES.get(model)
+    if not price:
+        return None
+    hour = min(usage["cache_creation_1h_tokens"], usage["cache_creation_input_tokens"])
+    write = (usage["cache_creation_input_tokens"] - hour) * 1.25 + hour * 2.0
+    return {"input": usage["input_tokens"] * price[0] / 1e6, "output": usage["output_tokens"] * price[1] / 1e6,
+            "cache_read": usage["cache_read_input_tokens"] * price[2] / 1e6, "cache_write": write * price[0] / 1e6}
 MODELS = ("fable", "opus", "sonnet")
 CHILD_TOOLS = {"Agent", "Task", "Workflow"}
 LIMIT = re.compile(r"rate.?limit|usage limit|limit reached", re.I)
@@ -177,6 +196,9 @@ class Agent:
             self.order.append(key)
         entry[1] = max(entry[1], ts)
         usage = message.get("usage") if isinstance(message.get("usage"), dict) else {}
+        split = usage.get("cache_creation") if isinstance(usage.get("cache_creation"), dict) else {}
+        if isinstance(split.get("ephemeral_1h_input_tokens"), int):
+            usage = dict(usage, cache_creation_1h_tokens=split["ephemeral_1h_input_tokens"])
         for k in TOKEN_KEYS:
             if isinstance(usage.get(k), int):
                 entry[3][k] = max(entry[3][k], usage[k])
@@ -283,21 +305,14 @@ class Profiler:
         self.machine, self.lock = Machine(), threading.Lock()
 
     def summary(self, name, agents, now, since=None):
-        times, models, expiries, by_role, by_model = dict.fromkeys(CATS, 0.0), {}, [], {}, {}
+        times, models, expiries, by_role, by_cost = dict.fromkeys(CATS, 0.0), {}, [], {}, {}
         first = min((a.first for a in agents if a.first), default=None)
         last = max((a.last for a in agents if a.last), default=None)
         for a in agents:
-            counts = {}
-            for _, _, model, _ in a.messages.values():
-                m = next((x for x in MODELS if x in model), None)
-                if m:
-                    counts[m] = counts.get(m, 0) + 1
-            main = max(counts, key=counts.get) if counts else "other"
             for s, e, cat in a.segments(now):
                 if since is None or e > since:
                     times[cat] += e - max(s, since or s)
                     by_role[a.role] = by_role.get(a.role, 0.0) + e - max(s, since or s)
-                    by_model[main] = by_model.get(main, 0.0) + e - max(s, since or s)
             for start, _, model, usage in a.messages.values():
                 if since is None or start >= since:
                     m = next((x for x in MODELS if x in model), "other")
@@ -305,6 +320,13 @@ class Profiler:
                     row["requests"] += 1
                     for k in TOKEN_KEYS:
                         row[k] += usage[k]
+                    paid = cost(model, usage)
+                    mine = by_cost.setdefault(m, dict.fromkeys(COST_PARTS + ("unpriced",), 0))
+                    if paid is None:
+                        mine["unpriced"] += 1
+                    else:
+                        for k, v in paid.items():
+                            mine[k] += v
             for x in a.expiries:
                 if since is None or x["at"] >= since:
                     model = next((m[2] for m in a.messages.values() if m[0] >= x["at"]), "")
@@ -316,7 +338,7 @@ class Profiler:
         end = now if running else last
         return {"name": name, "times": times, "models": models, "expiries": expiries, "start": start,
                 "end": end, "running": running, "wall": (end - start) if start and end else 0,
-                "by_role": by_role, "by_model": by_model,
+                "by_role": by_role, "by_cost": by_cost,
                 "util": self.machine.average(start, end) if start and end else None}
 
     def data(self):
@@ -342,7 +364,7 @@ class Profiler:
             recent = loops[:RECENT]
             since = min((l["start"] for l in recent), default=None)
             total = {"name": f"most recent {len(recent)} loops", "times": dict.fromkeys(CATS, 0.0), "models": {},
-                     "expiries": [], "wall": 0, "by_role": {}, "by_model": {}}
+                     "expiries": [], "wall": 0, "by_role": {}, "by_cost": {}}
             for l in recent:
                 total["wall"] += l["wall"]
                 total["expiries"] += l["expiries"]
@@ -350,8 +372,10 @@ class Profiler:
                     total["times"][c] += l["times"][c]
                 for role, seconds in l["by_role"].items():
                     total["by_role"][role] = total["by_role"].get(role, 0.0) + seconds
-                for m, seconds in l["by_model"].items():
-                    total["by_model"][m] = total["by_model"].get(m, 0.0) + seconds
+                for m, row in l["by_cost"].items():
+                    mine = total["by_cost"].setdefault(m, dict.fromkeys(row, 0))
+                    for k, v in row.items():
+                        mine[k] += v
                 for m, row in l["models"].items():
                     mine = total["models"].setdefault(m, dict.fromkeys(row, 0))
                     for k, v in row.items():
@@ -415,14 +439,16 @@ function roles(r){
   const key=segs.map(([n,,c])=>`<span><i style="background:${c}"></i>${esc(n)}</span>`).join("");
   return `<div class="label">time by role <span class="key">${key}</span></div>${stacked(segs,sum)}`}
 const MODEL_COLORS={fable:"#b279a2",opus:"#4c78a8",sonnet:"#f58518",other:"#8c8c8c"};
+const usd=v=>"$"+(v>=100?v.toFixed(0):v.toFixed(2));
 function modelShare(r){
-  const all=Object.entries(r.by_model||{}).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]),sum=all.reduce((a,b)=>a+b[1],0);
-  if(!sum)return "";
-  const segs=all.map(([m,v])=>{const t=(r.models||{})[m];
-    const more=t?` · ${num(t.output_tokens)} output tokens · ${num(t.requests)} requests`:"";
-    return [m,v,MODEL_COLORS[m]||"#8c8c8c",`${m}: ${dur(v)} of agent time (${pct(v,sum)})${more}`]});
-  const key=segs.map(([n,v,c])=>`<span><i style="background:${c}"></i>${esc(n)} ${pct(v,sum)}</span>`).join("");
-  return `<div class="label">agent time by model <span class="key">${key}</span></div>${stacked(segs,sum)}`}
+  const all=Object.entries(r.by_cost||{}).map(([m,c])=>[m,c,c.input+c.output+c.cache_read+c.cache_write])
+    .filter(e=>e[2]>0||e[1].unpriced).sort((a,b)=>b[2]-a[2]),sum=all.reduce((a,b)=>a+b[2],0);
+  if(!all.length)return "";
+  const unpriced=all.reduce((a,b)=>a+b[1].unpriced,0);
+  const segs=all.map(([m,c,v])=>[m,v,MODEL_COLORS[m]||"#8c8c8c",
+    `${m}: ${usd(v)} (${pct(v,sum||1)}) · input ${usd(c.input)} · output ${usd(c.output)} · cache read ${usd(c.cache_read)} · cache write ${usd(c.cache_write)}${c.unpriced?` · ${c.unpriced} requests unpriced`:""}`]);
+  const key=segs.map(([n,v,c])=>`<span><i style="background:${c}"></i>${esc(n)} ${pct(v,sum||1)}</span>`).join("");
+  return `<div class="label">usage by model at API list price: ${usd(sum)}${unpriced?` (+${unpriced} unpriced requests)`:""} <span class="key">${key}</span></div>${stacked(segs,sum||1)}`}
 function models(r){
   const list=Object.entries(r.models);
   const totals=list.map(([,v])=>Object.keys(KEYS).reduce((a,k)=>a+v[k],0)),max=Math.max(1,...totals);
