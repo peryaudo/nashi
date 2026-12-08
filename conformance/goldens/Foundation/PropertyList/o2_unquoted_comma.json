@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/PropertyList/o2_unquoted_comma",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          },
+          {
+            "string": "b"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e32f8abe2efdccf120afa38107cbfd1a17f2b78cbbd209b6e576ad35951c39b5"
+}

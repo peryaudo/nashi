@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/l5_obsolete_read_failure_empty",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Cannot parse a NULL or zero-length data"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22ec7ab474ab1ffe70931a9f8dd6d32ebdcb605c4affdfe529915ffcd06fdba9"
+}

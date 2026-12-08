@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/PropertyList/e1_write_error_bridging",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 3851
+    },
+    {
+      "key": "is_cocoa_error",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cocoa_code",
+      "kind": "value",
+      "value": 3851
+    },
+    {
+      "key": "cocoa_userinfo_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nserror_userinfo_count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33bec004a53d8d26f923bba84d29a67db566269737000cc580385a2810a22727"
+}

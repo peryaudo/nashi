@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/x7_key_u0001",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>a\u0001b</key>\n\t<string>v</string>\n</dict>\n</plist>\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "465c3683859512f8ff26e3d806f9bf100b257f7f492d163d309584b411a1ce5e"
+}

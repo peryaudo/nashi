@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_MutabilityOptions_conforms_rawrepresentable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04758e04b37829ea01e9a654e6cb90ce87bc3656facd7587fcc20c9cbec85045"
+}

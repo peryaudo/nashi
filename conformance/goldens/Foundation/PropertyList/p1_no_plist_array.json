@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p1_no_plist_array",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc456d181eca070896fa0da90a40dc0888c1088e10e2f69783d27616357663b2"
+}

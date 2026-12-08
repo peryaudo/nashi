@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/o4_data_even_with_spaces",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "data": "01020304"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94e2be76cdb493d4d54e464527959caf316f2dc68edab194a1e9ac268dfb1ae9"
+}

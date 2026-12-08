@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/x8_integer_uint8_max",
+  "records": [
+    {
+      "key": "element",
+      "kind": "value",
+      "value": "<integer>255</integer>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9e9e94b2a7dc5240392ebd36572376462399120b148ed611a8d72e61eadb1bb"
+}

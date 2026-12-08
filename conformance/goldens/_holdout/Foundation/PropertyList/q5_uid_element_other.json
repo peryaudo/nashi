@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/q5_uid_element_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "other": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80ffed805933bb2277096951601532009ccbc577783922eb16eb42fe56445d8a"
+}

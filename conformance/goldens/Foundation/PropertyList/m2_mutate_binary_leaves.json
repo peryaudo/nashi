@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/PropertyList/m2_mutate_binary_leaves",
+  "records": [
+    {
+      "key": "root_mutable_cast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root_count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "array_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "dictionary_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "str!"
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": "010203"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cc378b29ab0a22a2a2c369275ef124ed0aeb0e61db767693c2eeeb965931eb0"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/PropertyList/s1_write_binary_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 60
+    },
+    {
+      "key": "error_set",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "written_length",
+      "kind": "value",
+      "value": 60
+    },
+    {
+      "key": "count_equals_length",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals_direct",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e345f9fa7f5346d89e72627551249d9238c47b2f52dccac58cad644b1a970cc8"
+}

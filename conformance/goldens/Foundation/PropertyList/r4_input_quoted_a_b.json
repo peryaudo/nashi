@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/r4_input_quoted_a_b",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "string": "a b"
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5966e8fd308892db2d55ce10e95b026bed9b24f537889974153c14eefcd7084"
+}

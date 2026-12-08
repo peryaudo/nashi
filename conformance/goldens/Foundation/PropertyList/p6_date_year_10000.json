@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p6_date_year_10000",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "date": 252423993600.0
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "963510c6542fb6d6f1b12a7d163dd091e27c3ee6ec7832909b5a4b9023faa669"
+}

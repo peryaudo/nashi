@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/o6_dictionary_quoted_key",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "a b": {
+            "string": "c"
+          }
+        }
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "145516c517a932f59e92b0bb32105b17429ecb703c9a1f83abac8984c638fcf7"
+}

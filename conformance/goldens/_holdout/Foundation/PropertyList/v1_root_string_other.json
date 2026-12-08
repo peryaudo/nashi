@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/v1_root_string_other",
+  "records": [
+    {
+      "key": "openStep",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74750afe2c408d392896f99edfc3e05e62a86a72d34b7df81b41d0b5697cb78b"
+}

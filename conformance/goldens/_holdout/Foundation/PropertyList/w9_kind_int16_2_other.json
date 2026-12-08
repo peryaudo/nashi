@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/w9_kind_int16_2_other",
+  "records": [
+    {
+      "key": "xml_element",
+      "kind": "value",
+      "value": "<integer>2</integer>"
+    },
+    {
+      "key": "binary_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "binary_hex",
+      "kind": "value",
+      "value": "62706c6973743030100208000000000000010100000000000000010000000000000000000000000000000a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26cb94c91d2f64851a0fd395a6b2e5b59cfe4d09650b43040cd978368beef600"
+}

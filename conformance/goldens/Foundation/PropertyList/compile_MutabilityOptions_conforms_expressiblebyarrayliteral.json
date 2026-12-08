@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_MutabilityOptions_conforms_expressiblebyarrayliteral",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb89dab44de989f75eba146f2bf44a1e9079d7dab8387c9c30ae20fcd66fa7dc"
+}

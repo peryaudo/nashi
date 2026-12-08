@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/w9_kind_uint8_7_other",
+  "records": [
+    {
+      "key": "xml_element",
+      "kind": "value",
+      "value": "<integer>7</integer>"
+    },
+    {
+      "key": "binary_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "binary_hex",
+      "kind": "value",
+      "value": "62706c6973743030100708000000000000010100000000000000010000000000000000000000000000000a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43d2a89645929d5f3c4b79f3cef092b82816ce8a984641701498818211cf496c"
+}

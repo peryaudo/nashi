@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p11_whitespace_dict",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "a": {
+            "string": "x"
+          }
+        }
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1465f7f1c1e1476774a6af12f9ff1a9b13b86433f1d0a1699e3dc67708515ef"
+}

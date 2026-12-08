@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/o2_unquoted_dot",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a.b"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70bbf32bea93ca5968752e9ec72f9942a3f9cb0e2b5fc2c24e54261ee0af88bd"
+}

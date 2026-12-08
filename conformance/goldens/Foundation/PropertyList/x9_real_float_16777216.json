@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/x9_real_float_16777216",
+  "records": [
+    {
+      "key": "element",
+      "kind": "value",
+      "value": "<real>16777216</real>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce8f5992a8a93742a721e46020352d793e611cb06dfb8eb82db86821357d3762"
+}

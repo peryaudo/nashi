@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/r7_trailing_x",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9ad595d16283d8adaff93effee6a550443e0f7ced4ed0135e877d59d634b406"
+}

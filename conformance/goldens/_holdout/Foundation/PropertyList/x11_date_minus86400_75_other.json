@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/x11_date_minus86400_75_other",
+  "records": [
+    {
+      "key": "element",
+      "kind": "value",
+      "value": "<date>2000-12-30T23:59:59Z</date>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03d6efec00b64f0bd02a954eccbbfa7f24fcf73c2462c193c6adf7f8cae881c3"
+}

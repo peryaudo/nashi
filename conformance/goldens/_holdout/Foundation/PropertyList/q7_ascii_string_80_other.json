@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/q7_ascii_string_80_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "z"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ddbf1f93ab3710858117a3aaf8cb543e793e4e330eb6818b9e2030098c37d31"
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/r7_trailing_y_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c139524e867d9214371376d2a27bad1fb57a1a5f64a9089d3b5d8a2c8f7c5e7a"
+}

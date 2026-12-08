@@ -1,0 +1,49 @@
+{
+  "probe": "Foundation/PropertyList/r6_round_trip_non_finite_binary",
+  "records": [
+    {
+      "key": "ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [
+        {
+          "double": "NaN",
+          "int64": 0,
+          "number": "real"
+        },
+        {
+          "double": "+Infinity",
+          "int64": 9223372036854775807,
+          "number": "real"
+        },
+        {
+          "double": "-Infinity",
+          "int64": -9223372036854775808,
+          "number": "real"
+        },
+        {
+          "double": "NaN",
+          "int64": 0,
+          "number": "real"
+        }
+      ]
+    },
+    {
+      "key": "signs_minus",
+      "kind": "value",
+      "value": [false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfc15798312a8cfecc527a5fd595a5fd52e6b4d9b9376d98c15e2541f4ff63f8"
+}

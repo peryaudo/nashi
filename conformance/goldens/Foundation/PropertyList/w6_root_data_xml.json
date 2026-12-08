@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/w6_root_data_xml",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<data>\nAQID\n</data>\n</plist>\n"
+    },
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": {
+        "data": "010203"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0725fd078363868c3eb0f94326476dc89afa52fa457f99910a2f57aba516b78"
+}

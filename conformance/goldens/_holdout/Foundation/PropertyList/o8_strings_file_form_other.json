@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/o8_strings_file_form_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "k": {
+            "string": "v"
+          }
+        }
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f9841275a15e61635cec483fff993cb8c4362e0d84af5223db5ff059fd6a58a"
+}

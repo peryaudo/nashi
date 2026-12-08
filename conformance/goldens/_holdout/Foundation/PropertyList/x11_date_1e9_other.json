@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/x11_date_1e9_other",
+  "records": [
+    {
+      "key": "element",
+      "kind": "value",
+      "value": "<date>2032-09-09T01:46:40Z</date>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7783a46a17ce8136893a20dcfb27e6d532785b031fac7cdf7ceb6ac21e7d4037"
+}

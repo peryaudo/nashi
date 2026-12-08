@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p8_string_named_entities",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "<>&\"'"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1197993562268d9a250dc2a5c77d74a777371f429685adddbb8ec3a27b3d9d99"
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/o4_data_line_feed_inside",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "data": "0102"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9710f9bc0d28434bdb08f3117bb908645852918763a7ab8ff9cb375166466da5"
+}

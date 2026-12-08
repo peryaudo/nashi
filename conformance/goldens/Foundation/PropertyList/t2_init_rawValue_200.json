@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/PropertyList/t2_init_rawValue_200",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "raw_back",
+      "kind": "value",
+      "value": 200
+    },
+    {
+      "key": "is_openStep",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_xml",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_binary",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee3c8d7672638eb3fd996d31d0da338a24fe068ead0f76b74dbd2429ce7ae7e8"
+}

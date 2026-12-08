@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/x8_integer_42_other",
+  "records": [
+    {
+      "key": "element",
+      "kind": "value",
+      "value": "<integer>42</integer>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5349870c85ad465de09c51714efb0f764b62c98415537ff9aa2dbdc11a2bb49"
+}

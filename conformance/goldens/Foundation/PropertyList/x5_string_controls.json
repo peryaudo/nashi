@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/x5_string_controls",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<string>a\tb\nc\rd</string>\n</array>\n</plist>\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b50cc6d5ce777e864f1af9bf89bf3920d780fc2e33307527cfad1316ba0d114e"
+}

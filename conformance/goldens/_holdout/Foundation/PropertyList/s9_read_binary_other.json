@@ -1,0 +1,49 @@
+{
+  "probe": "Foundation/PropertyList/s9_read_binary_other",
+  "records": [
+    {
+      "key": "stream_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stream_value",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "k": {
+            "double": 9.0,
+            "int64": 9,
+            "number": "integer"
+          }
+        }
+      }
+    },
+    {
+      "key": "stream_format",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "data_value",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "k": {
+            "double": 9.0,
+            "int64": 9,
+            "number": "integer"
+          }
+        }
+      }
+    },
+    {
+      "key": "data_format",
+      "kind": "value",
+      "value": "binary"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee3d298bacd98722022dd33920757f78b7e7c402a136852a29e314ee5bd4a976"
+}

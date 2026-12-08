@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/PropertyList/w4_nsnull_dictionary_depth2_binary_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error_domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "error_code",
+      "kind": "value",
+      "value": 3851
+    },
+    {
+      "key": "error_is_read_corrupt",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_read_unknown_version",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_read_stream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_write_stream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error_is_write_invalid",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_userinfo_keys",
+      "kind": "value",
+      "value": ["NSDebugDescription"]
+    },
+    {
+      "key": "error_debug_description",
+      "kind": "value",
+      "value": "Property list invalid for format: 200 (property lists cannot contain objects of type 'CFNull')"
+    },
+    {
+      "key": "error_localized_description",
+      "kind": "value",
+      "value": "The data couldn’t be written because of an error in the destination for the data."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53c282ecab6fb6b96281513dc94055c0420dd836ade1fd91d5cbe5b7a3406862"
+}

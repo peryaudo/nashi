@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/PropertyList/p3_integer_uint32_max_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "double": 4294967295.0,
+            "int64": 4294967295,
+            "number": "integer"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    },
+    {
+      "key": "uint64",
+      "kind": "value",
+      "value": 4294967295
+    },
+    {
+      "key": "objctype",
+      "kind": "value",
+      "value": "q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49c68d47e2cfe2b8546e081ebc984d32ee9d3fd5a38b1d338c13219237fede71"
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/o3_quoted_escape_n",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a\nb"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "442915e4a9c8e4c64e239438a9d32b3e001c212a2a98ec7c3944d2f632c8cd11"
+}

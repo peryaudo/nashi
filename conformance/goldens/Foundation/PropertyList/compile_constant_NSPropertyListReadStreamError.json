@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_constant_NSPropertyListReadStreamError",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd98a6fbe8b6b0c3c2136be5b161829b81081b55873ed1f143042d77d44f1b59"
+}

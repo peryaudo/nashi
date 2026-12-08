@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/r4_input_bplist",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "string": "bplist"
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f128e3406c4bb9bf545be8a9f7aaf9a102d939661c6e3a0ad3486a3e8b3c4f0"
+}

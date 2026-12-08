@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/x10_real_minus_infinity",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<real>-infinity</real>\n</array>\n</plist>\n"
+    },
+    {
+      "key": "element",
+      "kind": "value",
+      "value": "<real>-infinity</real>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96f1951dc4e27e71e2d3d26b7bab0322af56b8790e7be3a7fc27aa4b4b033bee"
+}

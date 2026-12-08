@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/PropertyList/p8_string_comment_inside",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error_domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "error_code",
+      "kind": "value",
+      "value": 3840
+    },
+    {
+      "key": "error_is_read_corrupt",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error_is_read_unknown_version",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_read_stream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_write_stream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_write_invalid",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_userinfo_keys",
+      "kind": "value",
+      "value": ["NSDebugDescription", "kCFPropertyListOldStyleParsingError"]
+    },
+    {
+      "key": "error_debug_description",
+      "kind": "value",
+      "value": "Encountered improper CDATA opening at line 5"
+    },
+    {
+      "key": "error_localized_description",
+      "kind": "value",
+      "value": "The data couldn’t be read because it isn’t in the correct format."
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a127c975e71e495bbe0295307a949a719c733b46f8aa7c5e5e13b42ab3648ebd"
+}

@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/PropertyList/o1_dictionary_of_words_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "a key": {
+            "string": "value"
+          },
+          "b": {
+            "string": "c d"
+          }
+        }
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e8fcadbdcd91f7cc632823f409bad4d6ef7ee365c2902715b6448af76a19fdb"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/x11_date_distant_future",
+  "records": [
+    {
+      "key": "element",
+      "kind": "value",
+      "value": "<date>4001-01-01T00:00:00Z</date>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d40115e00991ef399eac93037c03161fb1cd6abf127b6bf06266fc1b7b75d653"
+}

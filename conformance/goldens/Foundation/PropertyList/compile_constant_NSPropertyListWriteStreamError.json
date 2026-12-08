@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_constant_NSPropertyListWriteStreamError",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d22bc6be3a2094beb2d39d0868d96da6105fc6821e7ed0927bc524457845f40f"
+}

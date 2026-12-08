@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_type_WriteOptions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b891e888c3662d9b40ee3f9bbc6a7212810e12d10770415bd66e61d6b69981a2"
+}

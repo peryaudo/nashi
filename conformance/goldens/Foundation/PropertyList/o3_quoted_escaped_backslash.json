@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/o3_quoted_escaped_backslash",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a\\b"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a7db16e1fc89a8435dbabad9387dba3f3fc2f2af9bf16c43de90e136eabcacc"
+}

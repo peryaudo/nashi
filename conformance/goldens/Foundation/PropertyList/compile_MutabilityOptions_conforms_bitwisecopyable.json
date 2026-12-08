@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_MutabilityOptions_conforms_bitwisecopyable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddd7dd3f435e777dc9db5c2f5fec0c09edffed00614be7d16a24ba166e310418"
+}

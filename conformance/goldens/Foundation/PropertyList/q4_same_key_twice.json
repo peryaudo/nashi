@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/q4_same_key_twice",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "k": {
+            "string": "p"
+          }
+        }
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c279f0e9e1266c15921aaceb2c2235d911f2147d7e0f93b24917ab52ad23c02"
+}

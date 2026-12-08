@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p8_string_self_closed",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": ""
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f31fb565e079d45474ba3456b8509f06dec6f206582cdf776ccb7a65955909f"
+}

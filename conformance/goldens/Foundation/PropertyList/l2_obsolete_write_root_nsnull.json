@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/l2_obsolete_write_root_nsnull",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Property list invalid for format: 100 (property lists cannot contain objects of type 'CFNull')"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f1210cd800ca1d582f960ee0385ce519b9df91a78a4c25445995a8f9108c8c3"
+}

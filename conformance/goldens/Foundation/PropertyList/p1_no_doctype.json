@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p1_no_doctype",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "785ccce77c4266dbe2dd88d5af544a3c3d0173e7f72d14bf0f4f851e854f4f36"
+}

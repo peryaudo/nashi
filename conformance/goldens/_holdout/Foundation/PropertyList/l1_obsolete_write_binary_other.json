@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/l1_obsolete_write_binary_other",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equals_direct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a46f705b3e48feba7d7aeb437e5d47aaf1053806c58a56a17c357c0753e83e0d"
+}

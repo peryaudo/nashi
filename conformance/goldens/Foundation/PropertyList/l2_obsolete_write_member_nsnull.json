@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/l2_obsolete_write_member_nsnull",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Property list invalid for format: 100 (property lists cannot contain objects of type 'CFNull')"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d80dba64c07660777ee644696208b491ab864cc97dc116e983bab71e151bdc2b"
+}

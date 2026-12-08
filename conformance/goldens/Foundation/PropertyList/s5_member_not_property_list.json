@@ -1,0 +1,73 @@
+{
+  "probe": "Foundation/PropertyList/s5_member_not_property_list",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "error_set",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error_domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "error_code",
+      "kind": "value",
+      "value": 3851
+    },
+    {
+      "key": "error_is_read_corrupt",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_read_unknown_version",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_read_stream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_write_stream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error_is_write_invalid",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_userinfo_keys",
+      "kind": "value",
+      "value": ["NSDebugDescription"]
+    },
+    {
+      "key": "error_debug_description",
+      "kind": "value",
+      "value": "Property list invalid for format: 200 (property lists cannot contain objects of type 'CFNull')"
+    },
+    {
+      "key": "error_localized_description",
+      "kind": "value",
+      "value": "The data couldn’t be written because of an error in the destination for the data."
+    },
+    {
+      "key": "written_length",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7486b72805b1a245449e67eeb8634a6d4dc8b6b4d09403135b81df1561369875"
+}

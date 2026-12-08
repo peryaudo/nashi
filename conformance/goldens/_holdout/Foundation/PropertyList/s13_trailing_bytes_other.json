@@ -1,0 +1,42 @@
+{
+  "probe": "Foundation/PropertyList/s13_trailing_bytes_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          },
+          {
+            "string": "b"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "has_bytes_available",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e649d89b56ba1cc6421d058dcf7969f0a9d97bd2adc4574174870dad15687b84"
+}

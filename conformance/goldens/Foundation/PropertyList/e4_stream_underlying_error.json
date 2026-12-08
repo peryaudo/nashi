@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/PropertyList/e4_stream_underlying_error",
+  "records": [
+    {
+      "key": "stream_made",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "has_underlying",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "underlying_domain",
+      "kind": "value",
+      "value": "NSPOSIXErrorDomain"
+    },
+    {
+      "key": "underlying_code",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "589e562df1d0929d59175b1ea11d526d6ac1970d758774af7f1ddfc194f98b9e"
+}

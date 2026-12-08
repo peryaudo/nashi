@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/PropertyList/p9_dict_same_key_twice",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "a": {
+            "double": 2.0,
+            "int64": 2,
+            "number": "integer"
+          }
+        }
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f0477ecb23b1f43ee2c85c312bfa8ab93318c903094db7bd0cebfb9f8c2e864"
+}

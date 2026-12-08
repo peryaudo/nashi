@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/PropertyList/m1_levels_xml_empty_values_mutable_containers_and_leaves_other",
+  "records": [
+    {
+      "key": "ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archive_ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "array_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dictionary_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "data_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string_archiver_class_is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string_archiver_class_is_immutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "data_archiver_class_is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "data_archiver_class_is_immutable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3aa8fc17ca825451d348b257487092305132ab888480347757fc73785dc0563"
+}

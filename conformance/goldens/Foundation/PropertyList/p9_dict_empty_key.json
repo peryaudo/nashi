@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p9_dict_empty_key",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "": {
+            "string": "x"
+          }
+        }
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07be50b40001b8193d61a49a774ad5448e219342a0d4b8d188a81f19955f048e"
+}

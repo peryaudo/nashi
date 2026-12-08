@@ -1,0 +1,46 @@
+{
+  "probe": "Foundation/PropertyList/p4_real_nan_mixed",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "double": "NaN",
+            "int64": 0,
+            "number": "real"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    },
+    {
+      "key": "is_nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_infinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sign_minus",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55122e0284cb0aa7a78fd0b83d274c260cc2cc945956c79bc2cceb6c61ac6fef"
+}

@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/w6_root_date_xml",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<date>2001-01-01T00:16:40Z</date>\n</plist>\n"
+    },
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": {
+        "date": 1000.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bdada47d408270be41c124c0f3b0d9925bf0dcf8ee7bcbdfe835f382ffe03c7"
+}

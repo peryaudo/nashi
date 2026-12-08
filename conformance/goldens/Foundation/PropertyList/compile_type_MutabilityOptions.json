@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_type_MutabilityOptions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ded2349278f78748a90d13b8ce09c033f099a6e717903328bb2f377a8fd049c"
+}

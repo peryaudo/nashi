@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/o4_data_empty",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "data": ""
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e837086d49f5b44e832d4638734a5170adeff493b503ac8fd7acd938b9c0500"
+}

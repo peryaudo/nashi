@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/PropertyList/r6_round_trip_strings_data_xml",
+  "records": [
+    {
+      "key": "ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [
+        {
+          "string": "a"
+        },
+        {
+          "string": ""
+        },
+        {
+          "string": "aaaaaaaaaaaaaaaa"
+        },
+        {
+          "string": "é"
+        },
+        {
+          "string": "😀"
+        },
+        {
+          "string": "abc"
+        },
+        {
+          "data": ""
+        },
+        {
+          "data": "000102030405060708090a0b0c0d0e0f"
+        }
+      ]
+    },
+    {
+      "key": "signs_minus",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d7c89a6c9739358b036a1ceef41852eafc233c325d1a50f603ac23c55b9d742"
+}

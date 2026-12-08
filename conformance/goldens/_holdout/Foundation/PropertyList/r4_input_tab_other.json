@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/r4_input_tab_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "dict": {}
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0718bdc11ae6919d20f6240cb2f2d6b08e6a34f28180e23ff7c5c415db407ea"
+}

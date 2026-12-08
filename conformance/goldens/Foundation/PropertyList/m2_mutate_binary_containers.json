@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/m2_mutate_binary_containers",
+  "records": [
+    {
+      "key": "root_mutable_cast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root_count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "array_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "dictionary_count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03eac2004e8dc10cf7cfbb1d6a896821cc51db424885efcc639c76b4bb338bc0"
+}

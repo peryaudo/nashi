@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p6_date_canonical",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "date": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d7f6ef8f23e384ab1f3af74b26f99ab0d6ac3f56579fe0d2e8e3623503f003d"
+}

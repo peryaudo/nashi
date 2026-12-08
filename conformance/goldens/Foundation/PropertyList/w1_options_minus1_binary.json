@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/w1_options_minus1_binary",
+  "records": [
+    {
+      "key": "base_ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal_to_options_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 65
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13fbe2a8815464642c5e4c7355871cea3cfccacaa46fc079631e2ab19e9960b0"
+}

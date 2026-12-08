@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_constant_NSPropertyListReadCorruptError",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f3cc08c1f78812b7cb4418a310cc412a3c7be59a0ced1b122c46c513b9de7a1"
+}

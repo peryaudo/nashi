@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p8_string_raw_u0001",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a\u0001b"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd9a812de20c16a9475f1abaccce9a44213c2f4c1e271c9248207589bfc3c8fb"
+}

@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/PropertyList/w5_number_key_7_binary_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error_domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "error_code",
+      "kind": "value",
+      "value": 3851
+    },
+    {
+      "key": "error_is_read_corrupt",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_read_unknown_version",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_read_stream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_write_stream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error_is_write_invalid",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_userinfo_keys",
+      "kind": "value",
+      "value": ["NSDebugDescription"]
+    },
+    {
+      "key": "error_debug_description",
+      "kind": "value",
+      "value": "Property list invalid for format: 200 (property list dictionaries may only have keys which are CFStrings, not 'CFNumber')"
+    },
+    {
+      "key": "error_localized_description",
+      "kind": "value",
+      "value": "The data couldn’t be written because of an error in the destination for the data."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "555c52c67fc6d67d878aa20c553cc495e4a7598495e1ddc95cd70f8d65505ada"
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p6_date_leap_day_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "date": 604672496.0
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdfa6ed3d93ea99ff0e4c4dda8e7906a3a69a47f604c1a95140428abf4aa69b9"
+}

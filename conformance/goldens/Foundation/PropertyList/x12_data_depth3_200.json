@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/x12_data_depth3_200",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<array>\n\t\t<array>\n\t\t\t<data>\n\t\t\tAAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUm\n\t\t\tJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xN\n\t\t\tTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0\n\t\t\tdXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqb\n\t\t\tnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHC\n\t\t\tw8TFxsc=\n\t\t\t</data>\n\t\t</array>\n\t</array>\n</array>\n</plist>\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54a200bb3a5da0be318c6afa8b26b4ae598ad37adbae66b8fa411c1fe123e3f1"
+}

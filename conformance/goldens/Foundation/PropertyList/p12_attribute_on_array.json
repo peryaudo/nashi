@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p12_attribute_on_array",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb76e71e5ee73580a58552ecf103ed58be51149f13a21469e7a2bbc3cd3f81c5"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/x8_integer_int64_min",
+  "records": [
+    {
+      "key": "element",
+      "kind": "value",
+      "value": "<integer>-9223372036854775808</integer>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0573247f92c9778df3e7741ccde858b8e44456ae6d47561a3a660894f97e5fe"
+}

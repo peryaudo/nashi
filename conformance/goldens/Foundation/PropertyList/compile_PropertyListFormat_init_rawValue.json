@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_PropertyListFormat_init_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a2ef54631a07cbbfbeb0fe9c4227de2f5cc71eb676db4faab718d195d6ea0f8"
+}

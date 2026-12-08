@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/v2_array_of_one_double",
+  "records": [
+    {
+      "key": "openStep",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26be573731c6e94fd1280a7071d531b41c4c5a0613a07adbe7fbba7c7eb290bf"
+}

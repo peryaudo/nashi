@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/o2_unquoted_colon",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a:b"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af8a75791a3610aac656fe1c9556b2d7c9d53cef5770046913452a50f07c8354"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/v8_int8_min_other",
+  "records": [
+    {
+      "key": "openStep",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce1cf51db01855fb3113b5ae04d2decff728ca6e050866a76b6dc91528fd803a"
+}

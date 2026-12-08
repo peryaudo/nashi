@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/PropertyList/o1_array_of_quoted",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "San Francisco"
+          },
+          {
+            "string": "New York"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09f9e5ced745dc874ae7c9949dfac9c1c2791dd416769a716970b7b6c554a3f3"
+}

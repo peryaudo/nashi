@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/v8_nan",
+  "records": [
+    {
+      "key": "openStep",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78bfbb83013a140f6bc368f3ce40f802a624b8b7901f9d11a1d558a35ea5b6cc"
+}

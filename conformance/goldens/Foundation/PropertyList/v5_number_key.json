@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/v5_number_key",
+  "records": [
+    {
+      "key": "openStep",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd8dafee386b7cde693987ed6b7abdda74edef403e7f1337d0082206c28c9490"
+}

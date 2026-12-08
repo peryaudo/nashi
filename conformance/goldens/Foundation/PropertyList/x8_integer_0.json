@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/x8_integer_0",
+  "records": [
+    {
+      "key": "element",
+      "kind": "value",
+      "value": "<integer>0</integer>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "605a7606e6d784a3b73fb94c7137813c50c0d6681f1d5fc49d27477f179ff45a"
+}

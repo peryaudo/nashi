@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/b5_fifteen_ints",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c6973743030af100f0102030405060708090a0b0c0d0e0f100110021003100410051006100710081009100a100b100c100d100e100f081a1c1e20222426282a2c2e303234360000000000000101000000000000001000000000000000000000000000000038"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0303ade319a161c1a05f9c9ffa5b1d02995c12e5e7d9e138cc88fe6b0281f00f"
+}

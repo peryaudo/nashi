@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/o3_quoted_unicode_U_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "A"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27077466355b0204b1f46b3067cae16aafbe8de75828847c4a0b357b9c79052b"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/PropertyList/b8_three_hundred_strings",
+  "records": [
+    {
+      "key": "ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 2636
+    },
+    {
+      "key": "offset_size",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "reference_size",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "object_count",
+      "kind": "value",
+      "value": 301
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bd699244986489618c39fbec716991ccafcb5c8371f161bbe6dc67ac0de57bd"
+}

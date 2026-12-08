@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/l5_obsolete_read_failure_binary_truncated",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Unexpected character b at line 1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8592688aa9b1f7d630c39ca70dc979edea0b3fe8da0241a892dd670aaa47a6dc"
+}

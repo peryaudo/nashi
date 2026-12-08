@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p8_string_hex_0",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "\u0000"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14e0b79828e0bdb65c221783cdad3e626c6d699d08e331d4cfefd6c6fe354cf8"
+}

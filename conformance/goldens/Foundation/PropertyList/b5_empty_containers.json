@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/b5_empty_containers",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c6973743030a20102a0d0080b0c000000000000010100000000000000030000000000000000000000000000000d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d6a811772f86a74fd4054ccd8613ef205b092df9a0f4ef39cd79716d404fe62"
+}

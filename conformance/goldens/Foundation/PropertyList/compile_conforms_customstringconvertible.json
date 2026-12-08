@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_conforms_customstringconvertible",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85c7bb719ee5d8985c039e080bee8a46fb818822e0eb72e9c95d895a88c5ccec"
+}

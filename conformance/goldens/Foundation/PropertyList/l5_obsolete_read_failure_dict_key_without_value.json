@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/l5_obsolete_read_failure_dict_key_without_value",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Value missing for key inside <dict> at line 8"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "059f77de3e5b6d500d8e2c91d10fd8467de8df729a1d1c8aa0062f236fa5f0e2"
+}

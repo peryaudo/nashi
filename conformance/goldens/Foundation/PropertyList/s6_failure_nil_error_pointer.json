@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/s6_failure_nil_error_pointer",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "went_on",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfd0c1315588c77a86e0de78d6fb2b86cea646529b060897d6d6c2af0f098787"
+}

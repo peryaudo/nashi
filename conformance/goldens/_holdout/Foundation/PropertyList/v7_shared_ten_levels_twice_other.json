@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/v7_shared_ten_levels_twice_other",
+  "records": [
+    {
+      "key": "openStep",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa6e2462edbcc58503538ff2d3bb4703d7cd1036842b841a1d477a9471c587f0"
+}

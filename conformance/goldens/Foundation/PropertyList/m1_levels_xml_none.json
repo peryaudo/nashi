@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/PropertyList/m1_levels_xml_none",
+  "records": [
+    {
+      "key": "ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archive_ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "array_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dictionary_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "data_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string_archiver_class_is_mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string_archiver_class_is_immutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "data_archiver_class_is_mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "data_archiver_class_is_immutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9fd410c5bd97c621b2134864ebd62700470cd145bc2bc05df9b7c5da24bb01b"
+}

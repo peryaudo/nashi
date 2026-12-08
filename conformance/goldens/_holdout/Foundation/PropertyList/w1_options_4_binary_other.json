@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/w1_options_4_binary_other",
+  "records": [
+    {
+      "key": "base_ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal_to_options_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 65
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85f2edbb9ee9fec3157427a167c9becd39a75bb8374de25575132644a2f0c940"
+}

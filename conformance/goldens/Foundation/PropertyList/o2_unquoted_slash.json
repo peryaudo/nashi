@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/o2_unquoted_slash",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a/b"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45072fc2a88d9dad51cda5ba5e216ade1ab77a4a0b8a9a2b36c848ef15020806"
+}

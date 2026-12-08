@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/PropertyList/m1_levels_openstep_none",
+  "records": [
+    {
+      "key": "ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archive_ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "array_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dictionary_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "data_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string_archiver_class_is_mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string_archiver_class_is_immutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "data_archiver_class_is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "data_archiver_class_is_immutable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74e40a38ca2e6af2ee7b568ae33a6c75cc0e3a69447fbe738273755732b18c29"
+}

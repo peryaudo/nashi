@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/b4_date_0_5",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c6973743030333fe0000000000000080000000000000101000000000000000100000000000000000000000000000011"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a3381af9aad155ddcd578935ac7e788a1c9c624f430ea63a012c896e1b669b2"
+}

@@ -1,0 +1,54 @@
+{
+  "probe": "Foundation/PropertyList/r6_round_trip_reals_xml_other",
+  "records": [
+    {
+      "key": "ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [
+        {
+          "double": 2.5,
+          "int64": 2,
+          "number": "real"
+        },
+        {
+          "double": 0.001,
+          "int64": 0,
+          "number": "real"
+        },
+        {
+          "double": 3.14159,
+          "int64": 3,
+          "number": "real"
+        },
+        {
+          "double": 1e+20,
+          "int64": 9223372036854775807,
+          "number": "real"
+        },
+        {
+          "double": 1.1,
+          "int64": 1,
+          "number": "real"
+        }
+      ]
+    },
+    {
+      "key": "signs_minus",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f560739fbaf8cebedcb2070996c89e7f9a1e9a167ee8ded99514584d341d1c54"
+}

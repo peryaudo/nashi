@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/o9_utf16_big_endian",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68475abdc1c50b5bafa047782907301e3e9937c97461497e50425fbe01dbf847"
+}

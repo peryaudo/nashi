@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/w9_kind_nsnumber_int8_1",
+  "records": [
+    {
+      "key": "xml_element",
+      "kind": "value",
+      "value": "<integer>1</integer>"
+    },
+    {
+      "key": "binary_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "binary_hex",
+      "kind": "value",
+      "value": "62706c6973743030100108000000000000010100000000000000010000000000000000000000000000000a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e2861127ad7bad7f19e67d955763fa9840cd8c561e4830b1c7a00889b50e4de"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/q8_shared_identity_mutable_containers",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "same_object",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f20d2f8e7e66261edf79ef595240774ae9e7f571e3d05654dc3854ebcc77b4a"
+}

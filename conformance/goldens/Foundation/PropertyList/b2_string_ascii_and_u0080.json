@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/b2_string_ascii_and_u0080",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c6973743030640061006200630080080000000000000101000000000000000100000000000000000000000000000011"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "faeddaae4f41411c9238fa4e4a58d9a47dc4106aa38e70ad32d3d5ac7cdbc0ae"
+}

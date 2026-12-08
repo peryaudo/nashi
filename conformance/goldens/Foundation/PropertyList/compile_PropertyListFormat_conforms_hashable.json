@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_PropertyListFormat_conforms_hashable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66251fb7374f04293d4f07c90dc5a5b9fe984ba119e59ae811d120ea27f240c0"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/v3_root_own_object",
+  "records": [
+    {
+      "key": "openStep",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ac9827321fafe549065b67dfd971baf14b23cc2c77eb11be4e3617a2f4864b6"
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/o5_array_one",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95593ca4e4e280e0389b74ab24ca2958ef2717e572d163381ea6321e8be84364"
+}

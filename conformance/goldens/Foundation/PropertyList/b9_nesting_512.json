@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/b9_nesting_512",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 2604
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30debc0338694a1bb796e360a3c5cbce723acc4f4fc23008490a9626975fedd9"
+}

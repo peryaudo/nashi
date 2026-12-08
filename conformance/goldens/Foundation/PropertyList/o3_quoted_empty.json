@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/o3_quoted_empty",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": ""
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85efb903fdb92216dbff9ae7e13104aac6dfbad7a3eb5d26128044de24b9ee76"
+}

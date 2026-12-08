@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/e1_read_error_bridging_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "365c8bb53ed37dbeac2b0958a39c34e289636d30b5b75fb9b5e41d54d4e89a79"
+}

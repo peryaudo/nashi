@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/v2_empty_dictionary",
+  "records": [
+    {
+      "key": "openStep",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "381fdf1b96b383755bac1aef6b8fc185f7a1361fbeb07244839f302d25a1af04"
+}

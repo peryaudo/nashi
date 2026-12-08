@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/r4_input_hello",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "string": "hello"
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fff7e370cfe7c19ebc2f453a345c3858c4f67b82855b9bc22a46af2a1f1e13fe"
+}

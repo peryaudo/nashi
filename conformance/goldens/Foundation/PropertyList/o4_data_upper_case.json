@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/o4_data_upper_case",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "data": "abcd"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "945ec05acf4dd9ced5886f751b1d2a8c3ae66f463b620d8d388d0f8b0ae25415"
+}

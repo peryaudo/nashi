@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/m3_keys_xml",
+  "records": [
+    {
+      "key": "ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "key_archiver_class_is_mutable",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "key_archiver_class_is_immutable",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2647f3573c29eff3cc26610ede8e80265da0396c06668aba38354df200a78d84"
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p11_comments_dict_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "a": {
+            "string": "x"
+          }
+        }
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7866a3df4406e3168aa03ad8815bc84bf02616d1146893179d03eb483f5b3d8"
+}

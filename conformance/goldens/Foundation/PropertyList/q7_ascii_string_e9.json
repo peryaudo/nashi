@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/q7_ascii_string_e9",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "aéb"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c38fda0874339e288800fcf9c2f70a53f1aea5ea6dcaf12c56e2f0caac0a6b43"
+}

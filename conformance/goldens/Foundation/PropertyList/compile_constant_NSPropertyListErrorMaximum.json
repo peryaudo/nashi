@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_constant_NSPropertyListErrorMaximum",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7cccedd15f9c065dbeecd75f3663f0b382818881fcfd381095b972fef072b3e"
+}

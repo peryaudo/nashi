@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/b2_string_16_letters",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c69737430305f10106161616161616161616161616161616108000000000000010100000000000000010000000000000000000000000000001b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a29805e912f940a62be9ac14eeef0ce5506443cfcbda494b660f1f1f2771049c"
+}

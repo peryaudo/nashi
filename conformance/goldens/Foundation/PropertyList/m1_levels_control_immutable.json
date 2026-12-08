@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/PropertyList/m1_levels_control_immutable",
+  "records": [
+    {
+      "key": "archive_ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root_mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "array_mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dictionary_mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "data_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string_archiver_class_is_mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string_archiver_class_is_immutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "data_archiver_class_is_mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "data_archiver_class_is_immutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8608ad36f3d71875c9475d8351143ef742c8cd24314f5a2b34baef2530ff1323"
+}

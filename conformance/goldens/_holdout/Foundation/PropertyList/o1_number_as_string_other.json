@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/PropertyList/o1_number_as_string_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "-3"
+          },
+          {
+            "string": "2.5"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "753958158d2594fa71a2f39119bf83ba62854f3d316e5c34e4632e3536123b69"
+}

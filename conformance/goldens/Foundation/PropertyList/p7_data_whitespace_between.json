@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p7_data_whitespace_between",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "data": "0102030405"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcd55e21fb8d2aa50e167d027cb11bd2e21df09fd163be88bf996b18326f0e11"
+}

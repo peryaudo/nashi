@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/v9_argument_unchanged_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "p",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "n",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee168f892c14127207d24779fd3eee3c7a0bc8637def1809bdc369815b17a003"
+}

@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/PropertyList/p3_integer_7_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "double": 7.0,
+            "int64": 7,
+            "number": "integer"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    },
+    {
+      "key": "uint64",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "objctype",
+      "kind": "value",
+      "value": "q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c65b8bda54a66834561c690a4fd7253044b3694fdba4b8cf0da839d33d563028"
+}

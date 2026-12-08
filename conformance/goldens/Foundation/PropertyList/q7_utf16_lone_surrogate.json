@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/q7_utf16_lone_surrogate",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a�"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "277fe0eba0073123d57fcd4f2fdfefc60c7b691237898a20af5d3732425fdc95"
+}

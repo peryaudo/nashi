@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_propertyList_with_stream",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4499f28361595b19d0a9779220b3ae175c3d534b009d3e8b10b1e2f9c4f89949"
+}

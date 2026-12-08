@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p12_attribute_on_array_two_line_feeds",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff6af45a14fbc426d0107b81411fb039d45fe3552014daaaf5f7642161320959"
+}

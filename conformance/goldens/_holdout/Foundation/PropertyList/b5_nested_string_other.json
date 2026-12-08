@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/b5_nested_string_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c6973743030a101a1025178080a0c000000000000010100000000000000030000000000000000000000000000000e"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f4fb41ac0c71da7e224b90f00d13fd21d3c4a46d6ba5ee78c7deba4c6a9a02d"
+}

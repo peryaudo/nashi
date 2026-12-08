@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/x6_string_u000b",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d225554462d38223f3e0a3c21444f435459504520706c697374205055424c494320222d2f2f4170706c652f2f44544420504c49535420312e302f2f454e222022687474703a2f2f7777772e6170706c652e636f6d2f445444732f50726f70657274794c6973742d312e302e647464223e0a3c706c6973742076657273696f6e3d22312e30223e0a3c61727261793e0a093c737472696e673e610b623c2f737472696e673e0a3c2f61727261793e0a3c2f706c6973743e0a"
+    },
+    {
+      "key": "read_back_ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "read_back_units",
+      "kind": "value",
+      "value": [97, 11, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "669aa35c14ed42a73003b64e9fb51616fb2233cf432ab43d664951378c036f22"
+}

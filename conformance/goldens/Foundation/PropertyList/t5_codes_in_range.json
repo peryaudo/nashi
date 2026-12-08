@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/PropertyList/t5_codes_in_range",
+  "records": [
+    {
+      "key": "read_corrupt",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "read_unknown_version",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "read_stream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "write_stream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "write_invalid",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9cb7517e17464a39fe496efea0f709fbfbd2b35ca5b8e1b4eee1dd1403a503d"
+}

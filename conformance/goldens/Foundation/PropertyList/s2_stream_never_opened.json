@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/s2_stream_never_opened",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "error_set",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ac69b3321a9e0bb0f792cc9e453c5f25b2d3cd0578a5577abf6c3d353383a21"
+}

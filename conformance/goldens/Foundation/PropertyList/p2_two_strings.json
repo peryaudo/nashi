@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/PropertyList/p2_two_strings",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error_domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "error_code",
+      "kind": "value",
+      "value": 3840
+    },
+    {
+      "key": "error_is_read_corrupt",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error_is_read_unknown_version",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_read_stream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_write_stream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_write_invalid",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_userinfo_keys",
+      "kind": "value",
+      "value": ["NSDebugDescription", "kCFPropertyListOldStyleParsingError"]
+    },
+    {
+      "key": "error_debug_description",
+      "kind": "value",
+      "value": "Encountered unexpected element at line 4 (plist can only include one object)"
+    },
+    {
+      "key": "error_localized_description",
+      "kind": "value",
+      "value": "The data couldn’t be read because it isn’t in the correct format."
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9b649ca69ed292f027e32470c8c429f2213a21487645119eab38aafcd926eba"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/PropertyList/x13_utf8_no_bom",
+  "records": [
+    {
+      "key": "ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first_three",
+      "kind": "value",
+      "value": "3c3f78"
+    },
+    {
+      "key": "decodes_utf8",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "has_cr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "last_byte",
+      "kind": "value",
+      "value": 10
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e032c9966535311c01f942c0b0c9ce9557c0c8c0c595a08da100734798b449b2"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/s3_stream_closed",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "error_set",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b87ce8eb192de8a45c2136ba0bc18ca272558a88d10c9fb49452bba99707a9ca"
+}

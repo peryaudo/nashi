@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/m2_mutate_openstep_empty_values_other",
+  "records": [
+    {
+      "key": "root_mutable_cast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root_count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "array_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dictionary_count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dcfd15fa578462cbfcd51091b9a4fd84dc67c0b9761b368e492712e096d6fa2"
+}

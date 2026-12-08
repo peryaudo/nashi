@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p12_attribute_on_dict",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "a": {
+            "string": "b"
+          }
+        }
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a22e9eaa7e3b1e7a1327a05f0a94c08caf55636ee5ddb5e01943d572c2f37fc0"
+}

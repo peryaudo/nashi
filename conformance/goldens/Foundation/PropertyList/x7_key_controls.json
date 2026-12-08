@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/x7_key_controls",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>a\tb\nc\rd</key>\n\t<string>v</string>\n</dict>\n</plist>\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9146012a5ee5d120d7f0abbb368a6eeb411f5b3be5d44b4f7438caf868584762"
+}

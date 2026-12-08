@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_PropertyListFormat_xml",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1929ce8a00d3a78e8bb136af5320190f5b244ab1b97310ce6da58ea96659d50b"
+}

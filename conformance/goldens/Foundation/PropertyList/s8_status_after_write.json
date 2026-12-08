@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/s8_status_after_write",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 46
+    },
+    {
+      "key": "error_set",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e31cb35c8580bc8423b06c3b76fb01238e99c6d9c4b0bdf2a333fdebd4eb3a8f"
+}

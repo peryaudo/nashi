@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/PropertyList/q4_array_key",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error_domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "error_code",
+      "kind": "value",
+      "value": 3840
+    },
+    {
+      "key": "error_is_read_corrupt",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error_is_read_unknown_version",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_read_stream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_write_stream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_write_invalid",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_userinfo_keys",
+      "kind": "value",
+      "value": ["NSDebugDescription", "kCFPropertyListOldStyleParsingError"]
+    },
+    {
+      "key": "error_debug_description",
+      "kind": "value",
+      "value": "Unexpected character b at line 1"
+    },
+    {
+      "key": "error_localized_description",
+      "kind": "value",
+      "value": "The data couldn’t be read because it isn’t in the correct format."
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f833d40b016d90e2467caec73424dcca8a8dfafa6d84f480a3dc40630222de99"
+}

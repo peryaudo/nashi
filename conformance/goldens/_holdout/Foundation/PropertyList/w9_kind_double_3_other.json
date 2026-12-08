@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/w9_kind_double_3_other",
+  "records": [
+    {
+      "key": "xml_element",
+      "kind": "value",
+      "value": "<real>3</real>"
+    },
+    {
+      "key": "binary_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "binary_hex",
+      "kind": "value",
+      "value": "62706c6973743030234008000000000000080000000000000101000000000000000100000000000000000000000000000011"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a9ac6f56dc83f9808a685cb2b6a61f37f76384e70a3c648bb7f1b425bba9d25"
+}

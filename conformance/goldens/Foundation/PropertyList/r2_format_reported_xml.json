@@ -1,0 +1,37 @@
+{
+  "probe": "Foundation/PropertyList/r2_format_reported_xml",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          },
+          {
+            "string": "b"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    },
+    {
+      "key": "nil_format_ok",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77dbc5c39832472ee6e0c63dec7ef09108f03281826d9e773fa66c2963cafb6e"
+}

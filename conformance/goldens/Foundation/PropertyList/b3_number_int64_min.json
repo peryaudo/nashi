@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/b3_number_int64_min",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c6973743030138000000000000000080000000000000101000000000000000100000000000000000000000000000011"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d20e42f02c70c53dd9091565c66a95f6a303aba3c13a8605283e8469855f035b"
+}

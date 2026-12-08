@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/PropertyList/p3_integer_plus_zero_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "double": 0.0,
+            "int64": 0,
+            "number": "integer"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    },
+    {
+      "key": "uint64",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "objctype",
+      "kind": "value",
+      "value": "i"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "275b2509a99aea95efc551038a963f68c6dc0f6c8d056260d16c0e3713ac11fd"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/x12_data_dictionary_1",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>d</key>\n\t<data>\n\tAA==\n\t</data>\n</dict>\n</plist>\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebfe158d506b288feeb0ba1f842ae9093cb6d7b2cd84299e51432d781dfd2113"
+}

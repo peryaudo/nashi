@@ -1,0 +1,46 @@
+{
+  "probe": "Foundation/PropertyList/p4_real_1_5",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "double": 1.5,
+            "int64": 1,
+            "number": "real"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    },
+    {
+      "key": "is_nan",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_infinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sign_minus",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bd1918d1586a8728e2bc1d4ce2ed62e3178997bb4b58120c0b5267bfc547472"
+}

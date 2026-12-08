@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/PropertyList/s1_write_xml",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 299
+    },
+    {
+      "key": "error_set",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "written_length",
+      "kind": "value",
+      "value": 299
+    },
+    {
+      "key": "count_equals_length",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals_direct",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cf2c2a07ed15d1ac36c681c242fa27e3bd72ed5531659e5161584bf0259c96e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_PropertyListFormat_conforms_sendable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e563e33e94dd12cb863a772a5d541ab096885d536c79fbfe5667b5e46228e69"
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/r2_format_reported_xml_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "z"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8f2c823c4ea61ef79b0236e02ecf7a9beceb83a496f7c0ed657b1bc9ab403db"
+}

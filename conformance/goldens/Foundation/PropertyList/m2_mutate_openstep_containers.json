@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/m2_mutate_openstep_containers",
+  "records": [
+    {
+      "key": "root_mutable_cast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root_count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "array_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "dictionary_count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c644773c950d9649db494a9d89e19feb024d5583f6bc12f694f19248dc310f3"
+}

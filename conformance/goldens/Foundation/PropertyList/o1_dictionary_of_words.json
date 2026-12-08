@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/PropertyList/o1_dictionary_of_words",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "city": {
+            "string": "Vinci"
+          },
+          "name": {
+            "string": "Leonardo"
+          }
+        }
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26ed57b9b0480a1cadb98f4c750cba3f714d895f0b627fb78e329c6f8c246cc8"
+}

@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/PropertyList/w2_openstep_invalid",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error_domain",
+      "kind": "value",
+      "value": "Foundation._GenericObjCError"
+    },
+    {
+      "key": "error_code",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "error_is_read_corrupt",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_read_unknown_version",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_read_stream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_write_stream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_write_invalid",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_userinfo_keys",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "error_debug_description",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error_localized_description",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Foundation._GenericObjCError error 0.)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c9c10365b016b213ced6ff27b4f2534e4d420067b085b537ffddc61c4b74f19"
+}

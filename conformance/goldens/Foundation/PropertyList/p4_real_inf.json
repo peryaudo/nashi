@@ -1,0 +1,46 @@
+{
+  "probe": "Foundation/PropertyList/p4_real_inf",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "double": "+Infinity",
+            "int64": 9223372036854775807,
+            "number": "real"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    },
+    {
+      "key": "is_nan",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_infinite",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sign_minus",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb817b4fcff619000d9c29079718a90d27ef6e8de3205f059c443bcf68e26527"
+}

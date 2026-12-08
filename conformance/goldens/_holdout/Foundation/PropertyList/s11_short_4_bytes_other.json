@@ -1,0 +1,89 @@
+{
+  "probe": "Foundation/PropertyList/s11_short_4_bytes_other",
+  "records": [
+    {
+      "key": "stream_threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stream_error_domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "stream_error_code",
+      "kind": "value",
+      "value": 3840
+    },
+    {
+      "key": "stream_error_is_read_corrupt",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stream_error_is_read_unknown_version",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stream_error_is_read_stream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stream_error_is_write_stream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stream_error_is_write_invalid",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stream_error_userinfo_keys",
+      "kind": "value",
+      "value": ["NSDebugDescription"]
+    },
+    {
+      "key": "stream_error_debug_description",
+      "kind": "value",
+      "value": "stream had too few bytes"
+    },
+    {
+      "key": "stream_error_localized_description",
+      "kind": "value",
+      "value": "The data couldn’t be read because it isn’t in the correct format."
+    },
+    {
+      "key": "stream_format",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "data_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "data_value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "ab"
+          }
+        ]
+      }
+    },
+    {
+      "key": "data_format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "905729b9c8d3171cca9ae18a606fbe9948ac96ab032d9c1f16aea935a28a2244"
+}

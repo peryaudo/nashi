@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/r4_input_line_feed",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "dict": {}
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be1d3ea0f143dc18f9301866b362e0d3fde3f48da9f1aa4ccb4adc67797239ea"
+}

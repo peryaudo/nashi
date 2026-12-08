@@ -1,0 +1,36 @@
+{
+  "probe": "Foundation/PropertyList/l4_obsolete_read_binary_other",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "k": {
+            "double": 9.0,
+            "int64": 9,
+            "number": "integer"
+          }
+        }
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5ad7b62341c0390b06a88278851f31989ffc6842c47a0ed849cc537353b87f1"
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/o2_unquoted_hyphen",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a-b"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b995b6164cc1c0dce9ef9448c487e82d089fdaab7e6d8a172e28d062746509a"
+}

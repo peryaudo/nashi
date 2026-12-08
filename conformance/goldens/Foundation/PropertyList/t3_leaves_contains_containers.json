@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/t3_leaves_contains_containers",
+  "records": [
+    {
+      "key": "leaves_contains_containers",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "containers_contains_leaves",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c2eba44e7f346882cd41a0c8079b8a8bceb1c5ceb465f36acf6dd506fd134e8"
+}

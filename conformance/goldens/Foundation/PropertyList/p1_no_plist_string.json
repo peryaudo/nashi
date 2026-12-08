@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/p1_no_plist_string",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "string": "a"
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b39a42de24014eaa3e007305cacc9229d3343f7416454a8b1a9f89b9e549099c"
+}

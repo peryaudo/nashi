@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/PropertyList/p3_integer_hex_lower_x",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "double": 31.0,
+            "int64": 31,
+            "number": "integer"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    },
+    {
+      "key": "uint64",
+      "kind": "value",
+      "value": 31
+    },
+    {
+      "key": "objctype",
+      "kind": "value",
+      "value": "q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5bb3ca01b1de504171a87a2d1c783057f0d346f9e3fdf544a5eb5b2a0846685"
+}

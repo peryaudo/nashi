@@ -1,0 +1,37 @@
+{
+  "probe": "Foundation/PropertyList/r2_format_reported_openstep",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          },
+          {
+            "string": "b"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    },
+    {
+      "key": "nil_format_ok",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d5aaa3ecd63148707ebb17cb9316702542d739003a30e035170184c0212cf37"
+}

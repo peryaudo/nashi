@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/PropertyList/r5_kinds_real_1_5",
+  "records": [
+    {
+      "key": "xml_ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "xml_as_int",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "xml_as_double",
+      "kind": "value",
+      "value": 1.5
+    },
+    {
+      "key": "xml_as_bool",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "xml_as_string",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "xml_as_date",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "xml_as_data",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "xml_kind",
+      "kind": "value",
+      "value": "real"
+    },
+    {
+      "key": "binary_ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "binary_as_int",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "binary_as_double",
+      "kind": "value",
+      "value": 1.5
+    },
+    {
+      "key": "binary_as_bool",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "binary_as_string",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "binary_as_date",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "binary_as_data",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "binary_kind",
+      "kind": "value",
+      "value": "real"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3411e594da09109bd7b1c72a316ba2fa7506406975db18c2acd72071e25c10bd"
+}

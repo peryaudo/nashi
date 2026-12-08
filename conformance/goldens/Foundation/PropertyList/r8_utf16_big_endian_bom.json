@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/r8_utf16_big_endian_bom",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "é"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "832367a0d574511c06d6f25ac1a8de28d4e18da32c25f02ebe3ad46bd6cf2352"
+}

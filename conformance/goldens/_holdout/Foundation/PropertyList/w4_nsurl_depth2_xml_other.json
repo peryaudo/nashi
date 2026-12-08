@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/PropertyList/w4_nsurl_depth2_xml_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error_domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "error_code",
+      "kind": "value",
+      "value": 3851
+    },
+    {
+      "key": "error_is_read_corrupt",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_read_unknown_version",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_read_stream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_write_stream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error_is_write_invalid",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_userinfo_keys",
+      "kind": "value",
+      "value": ["NSDebugDescription"]
+    },
+    {
+      "key": "error_debug_description",
+      "kind": "value",
+      "value": "Property list invalid for format: 100 (property lists cannot contain objects of type 'CFURL')"
+    },
+    {
+      "key": "error_localized_description",
+      "kind": "value",
+      "value": "The data couldn’t be written because of an error in the destination for the data."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bab8f886ad136170489076841e4c00578d84a22d0e034e8e5a10e527276d5d1"
+}

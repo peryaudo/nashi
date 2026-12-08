@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/PropertyList/o5_array_trailing_comma",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          },
+          {
+            "string": "b"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5941bf8db343e51c14dabae535dfb6c0159c8ea7415b2dd991132f223dfb8d30"
+}

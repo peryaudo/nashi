@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/PropertyList/p3_integer_minus_space_5",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "double": -5.0,
+            "int64": -5,
+            "number": "integer"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    },
+    {
+      "key": "uint64",
+      "kind": "value",
+      "value": 18446744073709551611
+    },
+    {
+      "key": "objctype",
+      "kind": "value",
+      "value": "q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a959e473a6d7dbdef4f2c47f5023db38fe5f1a3f55e4e676c022d459cec44720"
+}

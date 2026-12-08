@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/q1_header_cut_to_bplist",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "string": "bplist"
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c34606ce8100995a100cc10825e833fbb91858e936b3c58ace7d51f8759b53f"
+}

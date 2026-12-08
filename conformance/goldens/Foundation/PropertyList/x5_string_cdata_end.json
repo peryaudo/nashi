@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/x5_string_cdata_end",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<string>x]]&gt;y</string>\n</array>\n</plist>\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9d48f11a667ddc9ade91b8ac9532587ce38312fc46e4bd48d79e348c328bc2f"
+}

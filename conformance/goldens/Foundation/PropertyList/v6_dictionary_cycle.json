@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/v6_dictionary_cycle",
+  "records": [
+    {
+      "key": "openStep",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e71d1a83ecf5926021995c97e28c155506ab1d59d474bbc7876526f3cd393e13"
+}

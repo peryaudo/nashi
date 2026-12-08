@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/v4_nsurl_dictionary_depth1",
+  "records": [
+    {
+      "key": "openStep",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc2ab5e9dc9dd74a6ab1e86b7a227c22f55a91c3899627f50f075a74447192c4"
+}

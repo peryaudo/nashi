@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/b5_sixteen_ints_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c6973743030af10100102030405060708090a0b0c0d0e0f10100110021003100410051006100710081009100a100b100c100d100e100f1010081b1d1f21232527292b2d2f3133353739000000000000010100000000000000110000000000000000000000000000003b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b83466c03981d6eaa6c78006f68c8c68cff566bc38efc65217b711181ec499e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/x9_real_greatest",
+  "records": [
+    {
+      "key": "element",
+      "kind": "value",
+      "value": "<real>1.7976931348623157e+308</real>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "089263cd7f1253408dce4406f15e16f33ce1d0c3c227bb061f7cdd30d7403ff9"
+}

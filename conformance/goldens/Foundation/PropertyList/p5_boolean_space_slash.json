@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/PropertyList/p5_boolean_space_slash",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "double": 1.0,
+            "int64": 1,
+            "number": "true"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12b297d08f1669ada5fa4ca8ae5902c8325646948dc21d303065ffb0d1f89f49"
+}

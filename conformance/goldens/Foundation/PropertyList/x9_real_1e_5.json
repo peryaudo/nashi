@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/x9_real_1e_5",
+  "records": [
+    {
+      "key": "element",
+      "kind": "value",
+      "value": "<real>1.0000000000000001e-05</real>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b238f5055a19982e32b063b689085a19429abbc17ccc380fb03bff3c3b2e9dc5"
+}

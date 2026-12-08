@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p6_date_hour_24",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "date": 86400.0
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc6f4cd1b6581037493f04ddd10f85862fbf759fd20184984cc5f592ff45d8e7"
+}

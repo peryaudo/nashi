@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/x10_real_float_infinity_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<real>+infinity</real>\n</array>\n</plist>\n"
+    },
+    {
+      "key": "element",
+      "kind": "value",
+      "value": "<real>+infinity</real>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3238e390690dadee4d8186866dec587bdd3194ad8c1f8424a27ae68d07138ace"
+}

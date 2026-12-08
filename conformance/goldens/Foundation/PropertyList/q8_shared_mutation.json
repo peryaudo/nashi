@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/q8_shared_mutation",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "first_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "second_count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "841882b85fd28f196936885da6d6a69cda148ae12f1508e0053e38a9b79b1c7a"
+}

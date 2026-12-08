@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/q8_shared_identity_no_options_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "same_object",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c761f9ef0b4f924aaeeb038e15ffa77a730d532d26c81b088fe9a693387745f"
+}

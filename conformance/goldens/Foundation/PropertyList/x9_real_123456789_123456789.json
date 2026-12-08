@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/x9_real_123456789_123456789",
+  "records": [
+    {
+      "key": "element",
+      "kind": "value",
+      "value": "<real>123456789.12345679</real>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5ad5b7c0cc00261189e6490ecdece0f9e4fe7bc6aba2ddd040db3b7452f6468"
+}

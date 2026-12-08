@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/o7_comment_block_before",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5d03318c68785820695c3c0e0c346dc3cc8119d75df750001da4cf8f41f647c"
+}

@@ -1,0 +1,37 @@
+{
+  "probe": "Foundation/PropertyList/r2_format_reported_binary",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          },
+          {
+            "string": "b"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "nil_format_ok",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62d4b0ae9f26d445b05e9b7238f761f2f194cabd9eea113544e2d5c2a5273874"
+}

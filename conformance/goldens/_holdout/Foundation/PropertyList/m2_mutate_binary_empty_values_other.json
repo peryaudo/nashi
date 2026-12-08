@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/PropertyList/m2_mutate_binary_empty_values_other",
+  "records": [
+    {
+      "key": "root_mutable_cast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root_count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "array_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dictionary_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "q!"
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": "03"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "289ad6d5e49e07c705b093ecba414d590d533b41313be2a86ac7ca905f6a17e3"
+}

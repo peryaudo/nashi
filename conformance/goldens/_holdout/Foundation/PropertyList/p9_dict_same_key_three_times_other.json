@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p9_dict_same_key_three_times_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "k": {
+            "string": "r"
+          }
+        }
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8000275cc487875842afe02a44947a1f3081d3398ce9242f50c7798b4b9d096a"
+}

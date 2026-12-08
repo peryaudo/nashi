@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/x8_integer_minus129_other",
+  "records": [
+    {
+      "key": "element",
+      "kind": "value",
+      "value": "<integer>-129</integer>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "711bf89e2e1fe64d496f98ad1abf7bde7b8a8254b235fa4ce2b078ecb8754d6d"
+}

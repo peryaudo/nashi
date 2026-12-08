@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/PropertyList/q6_width_int1_ff",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "double": 255.0,
+            "int64": 255,
+            "number": "integer"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abed23134309b19e8775103ee28e8a497295ea9fdf845f9bfe7578f48d5e9806"
+}

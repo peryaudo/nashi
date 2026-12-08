@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/b7_equal_dictionaries_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c6973743030a20104d10203516b5176d10203080b0e10120000000000000101000000000000000500000000000000000000000000000015"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba8de3b62a003fd4dd39386ad0a9575dd994fc60d6e9bf3af717b5a649af22fc"
+}

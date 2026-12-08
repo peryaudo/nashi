@@ -1,0 +1,83 @@
+{
+  "probe": "Foundation/PropertyList/s4_buffer_capacity_10",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "error_set",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error_domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "error_code",
+      "kind": "value",
+      "value": 3851
+    },
+    {
+      "key": "error_is_read_corrupt",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_read_unknown_version",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_read_stream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_write_stream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error_is_write_invalid",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_userinfo_keys",
+      "kind": "value",
+      "value": ["NSDebugDescription", "NSUnderlyingError"]
+    },
+    {
+      "key": "error_debug_description",
+      "kind": "value",
+      "value": "Property list writing could not be completed because the stream had an unknown error."
+    },
+    {
+      "key": "error_localized_description",
+      "kind": "value",
+      "value": "The data couldn’t be written because of an error in the destination for the data."
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "bytes_changed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "prefix",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aad8807ba8568e0040062a7f9490f589203772213ee23b377b302a524256f579"
+}

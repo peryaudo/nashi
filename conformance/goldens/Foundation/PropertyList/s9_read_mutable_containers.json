@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/s9_read_mutable_containers",
+  "records": [
+    {
+      "key": "root_mutable_cast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root_count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "array_count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd8101b752d5e1be504c0f223a4b05adec2b08d2f72824e42a67a995b93f377c"
+}

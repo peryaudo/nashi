@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/q5_marker_set",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "other": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26de2305e429b44459d5380d58dbcb675f9d0989bdd183877f5db53fead6caa5"
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p6_date_leading_minus",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "date": -126290966400.0
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d579c3b0653a6231f5030472da0280817ce708a93e3d20a4e85fc24e429ffb03"
+}

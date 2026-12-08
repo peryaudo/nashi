@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/b5_one_pair",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c6973743030d10102516b5176080b0d000000000000010100000000000000030000000000000000000000000000000f"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0412eed05ba96fa9433636b964d267e9ef6ffa35c1438afa51f7fd392c8477ee"
+}

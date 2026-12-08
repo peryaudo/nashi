@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/PropertyList/b1_header_trailer",
+  "records": [
+    {
+      "key": "ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "header",
+      "kind": "value",
+      "value": "bplist00"
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 42
+    },
+    {
+      "key": "trailer",
+      "kind": "value",
+      "value": "0000000000000101000000000000000100000000000000000000000000000009"
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c6973743030a0080000000000000101000000000000000100000000000000000000000000000009"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ede8e8a7d19c1baf1266cf4b7b660252efdc71262f42c3a04a173e95203ecee5"
+}

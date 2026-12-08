@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_PropertyListFormat_conforms_equatable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a7a4021217cbf4fafdc5f15789b84a5e7c53c52c7a58a13eed839478646dec6"
+}

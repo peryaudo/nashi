@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/PropertyList/p3_integer_minus_hex",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "double": -16.0,
+            "int64": -16,
+            "number": "integer"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    },
+    {
+      "key": "uint64",
+      "kind": "value",
+      "value": 18446744073709551600
+    },
+    {
+      "key": "objctype",
+      "kind": "value",
+      "value": "q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e79b0faeaf7e0fe2a421d4a731d2028798db0f65585502f7a8c9d1aae36a9a7"
+}

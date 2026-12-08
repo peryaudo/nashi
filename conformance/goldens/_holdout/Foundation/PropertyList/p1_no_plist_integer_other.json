@@ -1,0 +1,27 @@
+{
+  "probe": "Foundation/PropertyList/p1_no_plist_integer_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "double": 4.0,
+        "int64": 4,
+        "number": "integer"
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb2961cf90dcee34546dfc0bebc6a605036751eaa1834ebef5cf445d0e973116"
+}

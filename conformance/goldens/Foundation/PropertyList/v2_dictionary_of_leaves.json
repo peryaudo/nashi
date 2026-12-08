@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/v2_dictionary_of_leaves",
+  "records": [
+    {
+      "key": "openStep",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3a86736108f14d235fe5d9731c7a7de877481e450ab5e1cb6596360dcd14f43"
+}

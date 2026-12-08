@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p12_attribute_on_dict_two_line_feeds",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "a": {
+            "string": "b"
+          }
+        }
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c24976ec66ad5cceec2c699c080df1248d9eac7e5167e88a70de169f5aeeef09"
+}

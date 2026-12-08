@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/o1_number_as_string",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "birth": {
+            "string": "1564"
+          }
+        }
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba7d528b163826a7d5d2a7c70b9256a7f704ad3743399ba100061f3289e90ddf"
+}

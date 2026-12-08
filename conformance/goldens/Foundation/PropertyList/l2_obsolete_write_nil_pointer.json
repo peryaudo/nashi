@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/l2_obsolete_write_nil_pointer",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "went_on",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "564089621269968d2ef47e65e6a0a40ae618d8dfc813cf2ea76753ac69448dc4"
+}

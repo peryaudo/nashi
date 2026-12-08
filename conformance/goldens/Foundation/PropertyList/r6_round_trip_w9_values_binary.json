@@ -1,0 +1,84 @@
+{
+  "probe": "Foundation/PropertyList/r6_round_trip_w9_values_binary",
+  "records": [
+    {
+      "key": "ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [
+        {
+          "double": 1.0,
+          "int64": 1,
+          "number": "integer"
+        },
+        {
+          "double": 1.0,
+          "int64": 1,
+          "number": "real"
+        },
+        {
+          "double": 1.5,
+          "int64": 1,
+          "number": "real"
+        },
+        {
+          "double": 1.0,
+          "int64": 1,
+          "number": "true"
+        },
+        {
+          "double": 1.0,
+          "int64": 1,
+          "number": "true"
+        },
+        {
+          "double": 1.0,
+          "int64": 1,
+          "number": "integer"
+        },
+        {
+          "double": 1.5,
+          "int64": 1,
+          "number": "real"
+        },
+        {
+          "double": 1.0,
+          "int64": 1,
+          "number": "integer"
+        },
+        {
+          "double": 1.8446744073709552e+19,
+          "int64": -1,
+          "number": "integer"
+        },
+        {
+          "double": 1.5,
+          "int64": 1,
+          "number": "real"
+        },
+        {
+          "double": 1.0,
+          "int64": 1,
+          "number": "integer"
+        }
+      ]
+    },
+    {
+      "key": "signs_minus",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "806e83b65d50488233bbbe74192676492bd70e30d194e6ab765c0074ed0bb2c3"
+}

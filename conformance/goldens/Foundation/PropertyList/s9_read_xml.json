@@ -1,0 +1,51 @@
+{
+  "probe": "Foundation/PropertyList/s9_read_xml",
+  "records": [
+    {
+      "key": "stream_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stream_value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          },
+          {
+            "string": "b"
+          }
+        ]
+      }
+    },
+    {
+      "key": "stream_format",
+      "kind": "value",
+      "value": "xml"
+    },
+    {
+      "key": "data_value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          },
+          {
+            "string": "b"
+          }
+        ]
+      }
+    },
+    {
+      "key": "data_format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afa709f4c68c5133c43227ad347895ee84d3549655bc9db1f521f5c8e388c174"
+}

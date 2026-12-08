@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/o6_dictionary_empty",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "dict": {}
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbffcf81a9e54b009fcba50fca8db107f40ef920730e8a37a98b0f0fd148c6fd"
+}

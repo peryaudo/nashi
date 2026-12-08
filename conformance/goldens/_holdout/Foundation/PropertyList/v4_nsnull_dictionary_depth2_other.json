@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/v4_nsnull_dictionary_depth2_other",
+  "records": [
+    {
+      "key": "openStep",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ba37d2d49c2bf9c0400f1bb1f0ae9f96be7d246b75f934b98f308030ba7f357"
+}

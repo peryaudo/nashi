@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/b10_root_object_other",
+  "records": [
+    {
+      "key": "ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root_index",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "root_offset",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04594ef6086da81cab258052022520314d4745eb7361eebd8ab3aa8e9b58f022"
+}

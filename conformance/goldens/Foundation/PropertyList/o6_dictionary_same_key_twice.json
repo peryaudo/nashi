@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/o6_dictionary_same_key_twice",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "a": {
+            "string": "2"
+          }
+        }
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a33d933ffa4cba6b74127d9b8cbbf24a7759320f77d3ba4c29401fca33dc7608"
+}

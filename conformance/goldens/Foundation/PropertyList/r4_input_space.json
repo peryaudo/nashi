@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/r4_input_space",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "dict": {}
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ec2fe73b6ccaa291b1b27465b5f8008d9ee76397996d133cfc3ef0bdf666bc0"
+}

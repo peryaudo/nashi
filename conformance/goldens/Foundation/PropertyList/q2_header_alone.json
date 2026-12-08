@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/q2_header_alone",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "string": "bplist00"
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "645aad82aa056ef05f81f3a2c9097f7849baeddda08925dc3bc79b37b0243462"
+}

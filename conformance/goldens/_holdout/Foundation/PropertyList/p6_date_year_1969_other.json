@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p6_date_year_1969_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "date": -992490140.0
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d0e6e62f46a3bde3adbd6d9d7d7fccfa18d132c90ae2b53f80fe8c1c490ce98"
+}

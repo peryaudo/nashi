@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/PropertyList/p5_boolean_self_closed",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "double": 1.0,
+            "int64": 1,
+            "number": "true"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5807f9928579a9b164a6d273bbd369124b15e3c8503cd1b905377fe956a3508"
+}

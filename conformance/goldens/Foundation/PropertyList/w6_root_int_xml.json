@@ -1,0 +1,27 @@
+{
+  "probe": "Foundation/PropertyList/w6_root_int_xml",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<integer>42</integer>\n</plist>\n"
+    },
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": {
+        "double": 42.0,
+        "int64": 42,
+        "number": "integer"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "765b28dc2dd5a1a31a33070b47e4dc420407af5ee476fc6de461b4e0efd880b4"
+}

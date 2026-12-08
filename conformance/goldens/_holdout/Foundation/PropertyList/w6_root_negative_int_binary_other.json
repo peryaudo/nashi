@@ -1,0 +1,27 @@
+{
+  "probe": "Foundation/PropertyList/w6_root_negative_int_binary_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c697374303013fffffffffffffffb080000000000000101000000000000000100000000000000000000000000000011"
+    },
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": {
+        "double": -5.0,
+        "int64": -5,
+        "number": "integer"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9d07bfc6b690fb82bed954b33385db671300f6d7bb2a535834ab872f509f815"
+}

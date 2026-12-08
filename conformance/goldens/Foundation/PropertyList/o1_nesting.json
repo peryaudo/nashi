@@ -1,0 +1,46 @@
+{
+  "probe": "Foundation/PropertyList/o1_nesting",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "inner": {
+            "dict": {
+              "k": {
+                "string": "v"
+              }
+            }
+          },
+          "list": {
+            "array": [
+              {
+                "string": "a"
+              },
+              {
+                "string": "b c"
+              },
+              {
+                "data": "00ff"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9baedb9b1c45c3393f572d52aa1258c824fef6567711650bdbe882f972f2445e"
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p8_string_hex_263a_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "☺"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8481506a42bf755c0cfee29879236a82671113a1d176f8a73377e51b25811460"
+}

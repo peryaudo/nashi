@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/b3_number_minus0",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c6973743030238000000000000000080000000000000101000000000000000100000000000000000000000000000011"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "094736066106c9615c4d4053289e6f146ab71e53c376bf94a6eef68ac139a8f3"
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/r2_format_reported_binary_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "z"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89f3362204ce75d1948a915fc814ae8d471878a8999bef9cb6954602d44e8f2c"
+}

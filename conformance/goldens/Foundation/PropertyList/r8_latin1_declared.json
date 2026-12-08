@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/r8_latin1_declared",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "é"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28433ec643a358ef87e011528caff68192b6d38a4c929eb394407179bc5705b9"
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/r7_leading_spaces",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73ae6f731dea3244ef1286fa165a693c60f6fcec64d1b88b7ad364ee2922b882"
+}

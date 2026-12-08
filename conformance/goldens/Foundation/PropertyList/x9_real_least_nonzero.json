@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/x9_real_least_nonzero",
+  "records": [
+    {
+      "key": "element",
+      "kind": "value",
+      "value": "<real>4.9406564584124654e-324</real>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44d06c3ab6d70579d41f6d7f6926166fa91fabcac2515de35accb3ce3c352387"
+}

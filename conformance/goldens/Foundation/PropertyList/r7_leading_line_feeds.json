@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/r7_leading_line_feeds",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2dfb8e877ce657f4a09f80bc8d8c35916f65e765f2111555afafa6d8ba0e6812"
+}

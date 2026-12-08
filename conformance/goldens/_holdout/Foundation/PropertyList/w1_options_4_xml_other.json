@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/w1_options_4_xml_other",
+  "records": [
+    {
+      "key": "base_ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal_to_options_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 301
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6f103a21fbc5e1b9dd4e47eca5c3f61306bf49537c31fafebae54883fee9671"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_conforms_nsobjectprotocol",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26923ca3f8bf3e472db4d05fe6317c0601c49f136e01e79baec3b6e4e2e2d454"
+}

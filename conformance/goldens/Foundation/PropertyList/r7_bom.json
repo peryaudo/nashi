@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/r7_bom",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29866786b58dcd1f647f07edc406e9d73257ebe116329cbc7eb4b81b67ee5ea3"
+}

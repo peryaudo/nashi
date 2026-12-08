@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/o9_utf16_little_endian",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9ea7f60bfb9b620ab7e6b8484f56b4a822ff5c04a90dfd50fb9610bb200371f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/w8_insertion_order_six_keys_xml_other",
+  "records": [
+    {
+      "key": "both_ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "255aec3a2b79754828418bbddba9706c5acc08b4f02630cab23cec83a7f11afd"
+}

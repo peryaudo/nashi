@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/v2_array_of_leaves_other",
+  "records": [
+    {
+      "key": "openStep",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "facdec24eb797cfc6bf8a477c8943d32cafc0b19d24af109687780431ef6567f"
+}

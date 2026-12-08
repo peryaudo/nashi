@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/t3_union",
+  "records": [
+    {
+      "key": "union",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "intersection",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29553b0d6452718f2157e069c4b7dee7d6e48e472b14e76cc3b7d70973ef335c"
+}

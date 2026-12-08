@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/t4_rawValue_max",
+  "records": [
+    {
+      "key": "raw_back",
+      "kind": "value",
+      "value": 18446744073709551615
+    },
+    {
+      "key": "contains_containers",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains_leaves",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aac2c06bf1dcd640873edcb6a74cda7dbc9ce074a52f820dfe1a590364471c05"
+}

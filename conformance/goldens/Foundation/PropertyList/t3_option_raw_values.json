@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/t3_option_raw_values",
+  "records": [
+    {
+      "key": "mutableContainers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mutableContainersAndLeaves",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b05cf7421ed022a213397b003b109aee8d8f5e3beb357e1fe7a0ef5516f6516"
+}

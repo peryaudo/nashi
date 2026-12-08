@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/v8_infinity",
+  "records": [
+    {
+      "key": "openStep",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf3eeace069cc36cef420263fcdbcaaa401f5c93c9c8beb3110f41f2f14c2795"
+}

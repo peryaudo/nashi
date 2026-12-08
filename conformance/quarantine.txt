@@ -10,3 +10,4 @@ Foundation/Threading/a4_priority_mapping_gap oracle: 3 runs did not agree
 Foundation/Threading/a5_priority_instance_gap oracle: 3 runs did not agree
 Foundation/IndexSet/codable_json_key_order oracle: 3 runs did not agree
 Foundation/NSIndexSet/s6_concurrent_indexes oracle: 3 runs did not agree
+Foundation/PropertyList/w10_mutable_inputs_binary oracle: 3 runs did not agree

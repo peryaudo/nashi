@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/x8_integer_minus1",
+  "records": [
+    {
+      "key": "element",
+      "kind": "value",
+      "value": "<integer>-1</integer>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54903a1625e32b4a6099f7699fd5da2658266e6f8b9439fe69aa753c33f4b684"
+}

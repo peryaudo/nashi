@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p8_string_cdata",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "<x>&"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fc8196289fa9c218d7242c5f78344d99b4fb77b3ba3f3fb0766407ce68450d2"
+}

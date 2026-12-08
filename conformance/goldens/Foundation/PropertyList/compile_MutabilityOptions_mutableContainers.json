@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_MutabilityOptions_mutableContainers",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2160be86eb13c56a35a3a4c2858803298ccdec605926e1f991e11d1a13374eda"
+}

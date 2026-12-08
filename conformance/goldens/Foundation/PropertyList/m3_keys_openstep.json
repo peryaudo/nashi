@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/m3_keys_openstep",
+  "records": [
+    {
+      "key": "ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "key_archiver_class_is_mutable",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "key_archiver_class_is_immutable",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a922a1eb32b0d9618959d2213c96d2242c67111883584f618abb80293f36d4fe"
+}

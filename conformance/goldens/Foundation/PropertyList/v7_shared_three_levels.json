@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/v7_shared_three_levels",
+  "records": [
+    {
+      "key": "openStep",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8fb6127bd09934237107ea04ede675808245b991919a80ce9f0cd385a3a5361"
+}

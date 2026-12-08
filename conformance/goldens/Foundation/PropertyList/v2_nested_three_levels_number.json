@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/v2_nested_three_levels_number",
+  "records": [
+    {
+      "key": "openStep",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c9be1aaa795274d6ba43ac0e0eab85786be63c51ea3aea4ca85d97abd88cb1a"
+}

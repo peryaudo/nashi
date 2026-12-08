@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/t1_format_raw_values",
+  "records": [
+    {
+      "key": "openStep",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": 100
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": 200
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d319582c5614dca1b33b84d3908d26136e479e5cdbe83891451183c8f24bf6c"
+}

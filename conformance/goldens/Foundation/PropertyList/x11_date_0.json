@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/x11_date_0",
+  "records": [
+    {
+      "key": "element",
+      "kind": "value",
+      "value": "<date>2001-01-01T00:00:00Z</date>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f67f9db742f90834d62dc443abd910c35eac37969b7b266b18067d515440e5ce"
+}

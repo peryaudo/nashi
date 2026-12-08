@@ -1,0 +1,37 @@
+{
+  "probe": "Foundation/PropertyList/o6_dictionary_nested_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "o": {
+            "dict": {
+              "i": {
+                "array": [
+                  {
+                    "string": "x"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d83eca2c14cc0166d2743d01d47abe3cd3f12d1a3c39bf7573738445ffa9b0e7"
+}

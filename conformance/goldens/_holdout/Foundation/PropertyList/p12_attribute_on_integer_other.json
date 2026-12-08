@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/PropertyList/p12_attribute_on_integer_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "double": 5.0,
+            "int64": 5,
+            "number": "integer"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7572e92a4755f99c62716762a3f478c540730868d0ebbd38671265afd9296cfd"
+}

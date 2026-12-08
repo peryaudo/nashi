@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p1_neither",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35787606172d4dd7278082ea0534e49ead92a7213a88f951eb99c89f9ece9e39"
+}

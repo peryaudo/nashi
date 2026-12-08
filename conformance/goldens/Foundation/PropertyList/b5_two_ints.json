@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/b5_two_ints",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c6973743030a2010210011002080b0d000000000000010100000000000000030000000000000000000000000000000f"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "459efe9def3de6344eff53754e59877dcd6f657a1410b2d4c35fb52368c36675"
+}

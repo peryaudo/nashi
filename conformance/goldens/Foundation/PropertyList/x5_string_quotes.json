@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/x5_string_quotes",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<string>say \"hi\" and 'bye'</string>\n</array>\n</plist>\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78edb7bbae4165b30bf076a28e6fbc4bee6d5c41ebff459f34a3b14f6b6f71a4"
+}

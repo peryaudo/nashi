@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/PropertyList/r6_round_trip_dates_binary",
+  "records": [
+    {
+      "key": "ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [
+        {
+          "date": 0.0
+        },
+        {
+          "date": 0.5
+        },
+        {
+          "date": 0.999
+        },
+        {
+          "date": 59.999
+        },
+        {
+          "date": -0.5
+        },
+        {
+          "date": -1.0
+        },
+        {
+          "date": 86399.0
+        },
+        {
+          "date": 252423993600.0
+        },
+        {
+          "date": -63113904000.0
+        },
+        {
+          "date": -63145526400.0
+        },
+        {
+          "date": -100000000000.0
+        },
+        {
+          "date": -63114076800.0
+        },
+        {
+          "date": 63113904000.0
+        }
+      ]
+    },
+    {
+      "key": "signs_minus",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5112f6a9606879737241346a5b6f2f5c77af2898bc46eaad965b787669fa600e"
+}

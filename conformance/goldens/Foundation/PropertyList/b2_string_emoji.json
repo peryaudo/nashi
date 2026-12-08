@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/b2_string_emoji",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c697374303062d83dde0008000000000000010100000000000000010000000000000000000000000000000d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6843b5508be1b229ce0a33e8ce115c7c51a02d466fa20f2f2b3198ad5e325ae0"
+}

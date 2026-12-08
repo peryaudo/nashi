@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/l5_obsolete_read_failure_less_than_other",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Malformed data byte group at line 1; invalid hex"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4efdcb6b3b528bef56900c9af431d0468beb4a37f408e12a9d46e966987df58a"
+}

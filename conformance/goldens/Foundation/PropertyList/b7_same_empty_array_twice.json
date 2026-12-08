@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/b7_same_empty_array_twice",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c6973743030a20101a0a0080b0c000000000000010100000000000000030000000000000000000000000000000d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d0bb3010267e8ab4de672c5c8eb7efb5aa20eff81fb1f8332a49917a6eaf213"
+}

@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/PropertyList/o7_comment_between_entries",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "a": {
+            "string": "b"
+          },
+          "d": {
+            "string": "e"
+          }
+        }
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db499b7c77b8051e3082f9a4e92232f0d0972fd4913f75d77b4056a3bf6611f2"
+}

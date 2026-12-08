@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/PropertyList/q6_width_real8",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "double": 1.5,
+            "int64": 1,
+            "number": "real"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33a6604b5707afeed02cff0c2d1022c78d09959d404aa6e913b74dc0e88d755b"
+}

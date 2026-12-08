@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_type_ReadOptions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9450de31ef7eda6e8d63662e3053b2416b4f326b4f37499d4558eb397c558af9"
+}

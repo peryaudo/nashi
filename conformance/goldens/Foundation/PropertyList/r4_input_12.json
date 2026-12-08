@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/r4_input_12",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "string": "12"
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab0b3670142f7a9a392dd009269b3082067bb5752bae3209a445decd771b0dce"
+}

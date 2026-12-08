@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/w9_kind_true",
+  "records": [
+    {
+      "key": "xml_element",
+      "kind": "value",
+      "value": "<true/>"
+    },
+    {
+      "key": "binary_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "binary_hex",
+      "kind": "value",
+      "value": "62706c697374303009080000000000000101000000000000000100000000000000000000000000000009"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb69c42dbefc7c9df5b91e0908dd55b1d0c20eff4086abad9b9c8cf2757bcb74"
+}

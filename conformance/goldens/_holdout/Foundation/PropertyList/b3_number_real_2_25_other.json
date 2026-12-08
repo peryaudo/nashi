@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/b3_number_real_2_25_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c6973743030234002000000000000080000000000000101000000000000000100000000000000000000000000000011"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cffe517bb5cfebf491148f2e6cf60d6a6f5a3f0032c2d6ae8d6e672dfce586f5"
+}

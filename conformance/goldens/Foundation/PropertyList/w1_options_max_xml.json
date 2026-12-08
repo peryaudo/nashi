@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/w1_options_max_xml",
+  "records": [
+    {
+      "key": "base_ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal_to_options_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 301
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ebb46660a3679dd1b08509727977a36b3f413bf0458debbd8f137bcd19ba798"
+}

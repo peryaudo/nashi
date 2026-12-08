@@ -1,0 +1,37 @@
+{
+  "probe": "Foundation/PropertyList/s14_half_read_stream_other",
+  "records": [
+    {
+      "key": "read_by_probe",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "p"
+          },
+          {
+            "string": "q"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c5dfc758e92b8c0c74a625bd673506fbda23da0562e7426b9e7b57ca800b2a6"
+}

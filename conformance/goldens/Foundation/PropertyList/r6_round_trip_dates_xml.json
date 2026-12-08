@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/PropertyList/r6_round_trip_dates_xml",
+  "records": [
+    {
+      "key": "ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [
+        {
+          "date": 0.0
+        },
+        {
+          "date": 0.0
+        },
+        {
+          "date": 0.0
+        },
+        {
+          "date": 59.0
+        },
+        {
+          "date": -1.0
+        },
+        {
+          "date": -1.0
+        },
+        {
+          "date": 86399.0
+        },
+        {
+          "date": 252423993600.0
+        },
+        {
+          "date": -63113904000.0
+        },
+        {
+          "date": -63145526400.0
+        },
+        {
+          "date": -100000000000.0
+        },
+        {
+          "date": -63114076800.0
+        },
+        {
+          "date": 63113904000.0
+        }
+      ]
+    },
+    {
+      "key": "signs_minus",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d819f9a86dfeaca2f163c2e3caf2411d2d4ff6f451a803d5f896bf5d8ddbad3c"
+}

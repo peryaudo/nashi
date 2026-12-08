@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/b3_number_float_0_5_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c6973743030223f00000008000000000000010100000000000000010000000000000000000000000000000d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1da77b20dd02193c44b3e0a8b0172e4464bd7be0679e2d24def7f34ff8a2b694"
+}

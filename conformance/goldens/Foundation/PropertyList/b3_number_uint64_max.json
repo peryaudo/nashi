@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/b3_number_uint64_max",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c6973743030140000000000000000ffffffffffffffff080000000000000101000000000000000100000000000000000000000000000019"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17ea76bb3cf93f551e9e277bb2c665d29d5fc70e83b160290263ea7192405fbb"
+}

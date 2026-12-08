@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/PropertyList/e1_read_error_bridging",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 3840
+    },
+    {
+      "key": "is_cocoa_error",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cocoa_code",
+      "kind": "value",
+      "value": 3840
+    },
+    {
+      "key": "cocoa_userinfo_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nserror_userinfo_count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d45f48e934d89a00485679fca6b33312e270eb41f07cebad3e754f3c255d9020"
+}

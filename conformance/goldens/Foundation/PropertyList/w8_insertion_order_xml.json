@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/w8_insertion_order_xml",
+  "records": [
+    {
+      "key": "both_ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eaf998b412603c7453cbd70f35317880da3ebb6ab231c37aa46be06557a02e5a"
+}

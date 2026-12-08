@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/PropertyList/s8_two_writes",
+  "records": [
+    {
+      "key": "first_count",
+      "kind": "value",
+      "value": 210
+    },
+    {
+      "key": "first_error_set",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "second_count",
+      "kind": "value",
+      "value": 50
+    },
+    {
+      "key": "second_error_set",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "total",
+      "kind": "value",
+      "value": 260
+    },
+    {
+      "key": "sum_of_counts",
+      "kind": "value",
+      "value": 260
+    },
+    {
+      "key": "equals_concatenation",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "700ec8e37578099774bcfabb4ff07e6363c2fc4aadc4a3ce7b2387ca571f9fd2"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/x10_real_nan",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<real>nan</real>\n</array>\n</plist>\n"
+    },
+    {
+      "key": "element",
+      "kind": "value",
+      "value": "<real>nan</real>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49120e3a8d169b675354075cf597502a9a9f7f12129c8be77c4f55999f1bec3f"
+}

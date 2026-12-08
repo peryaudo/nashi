@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/b6_equal_strings_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c6973743030a201015162080b000000000000010100000000000000020000000000000000000000000000000d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac0f75010ef094cda0e1498490340e40118af4660863d1800c576b71f3821484"
+}

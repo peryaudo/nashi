@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/w9_kind_float_1_5",
+  "records": [
+    {
+      "key": "xml_element",
+      "kind": "value",
+      "value": "<real>1.5</real>"
+    },
+    {
+      "key": "binary_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "binary_hex",
+      "kind": "value",
+      "value": "62706c6973743030223fc0000008000000000000010100000000000000010000000000000000000000000000000d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12f2e77264517f4951729c18ad31f621f17c74c65a30257cce77d4b66c9a805c"
+}

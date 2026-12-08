@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/v8_float",
+  "records": [
+    {
+      "key": "openStep",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbb942840a0b4c5033f9b2fa752b5a412aa9676ac2e88b5a37ae759fc05965a1"
+}

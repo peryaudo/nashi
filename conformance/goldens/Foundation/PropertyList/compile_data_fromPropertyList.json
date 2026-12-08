@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_data_fromPropertyList",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3749abdd563282c8a46f4908349b78850daf415f4f52667ad2ea83dc6e53ee3"
+}

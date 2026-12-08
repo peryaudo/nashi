@@ -1,0 +1,27 @@
+{
+  "probe": "Foundation/PropertyList/w6_root_true_xml",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<true/>\n</plist>\n"
+    },
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": {
+        "double": 1.0,
+        "int64": 1,
+        "number": "true"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f33aa726129304542e89033d4b0c845de012f2679af26cdd832faf86dc32f993"
+}

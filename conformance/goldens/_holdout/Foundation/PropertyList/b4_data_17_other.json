@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/b4_data_17_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c69737430304f1011000102030405060708090a0b0c0d0e0f1008000000000000010100000000000000010000000000000000000000000000001c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7702ff327c8692cdeeebc6eff43f656f064d1a7c5c468f5ab026fe5f6593c60c"
+}

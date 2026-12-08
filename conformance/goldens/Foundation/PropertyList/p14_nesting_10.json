@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/p14_nesting_10",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "depth",
+      "kind": "value",
+      "value": 10
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b3d8ed27d9ac870d96dd2b1f50f90b32070c40336cfa5283fdf670fec659177"
+}

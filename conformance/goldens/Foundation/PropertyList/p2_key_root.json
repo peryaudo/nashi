@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/p2_key_root",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "string": "k"
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e598ca7072d65b128d825a944686d7dfa0139af3f70bf2b096b1e1f3acaff98d"
+}

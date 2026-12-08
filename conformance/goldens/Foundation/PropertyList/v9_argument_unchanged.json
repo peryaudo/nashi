@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/v9_argument_unchanged",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "third_value",
+      "kind": "value",
+      "value": "v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc6e8616e454b42b2e1dfe61fd55bedcf500cd2ba2e54395afa55496d0252ed2"
+}

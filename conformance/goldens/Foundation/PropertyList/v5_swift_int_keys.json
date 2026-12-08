@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/v5_swift_int_keys",
+  "records": [
+    {
+      "key": "openStep",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b7d4c930151a3409b0189d1a8a3029c94b533b5258cb636027841461da9a857"
+}

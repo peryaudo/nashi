@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/w6_root_date_binary",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c697374303033408f400000000000080000000000000101000000000000000100000000000000000000000000000011"
+    },
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": {
+        "date": 1000.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b0d425d57bd6ad953ba6b3a9d265fa852190b807bef9fe4b409e0ab99114f0b"
+}

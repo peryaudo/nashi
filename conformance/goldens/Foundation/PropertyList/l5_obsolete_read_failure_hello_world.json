@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/l5_obsolete_read_failure_hello_world",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Unexpected character h at line 1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94948a8b44aebf5bb312ac071cbe2c80fcef38c1977f736a3fba753e0f0cf315"
+}

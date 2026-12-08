@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/r7_second_plist",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "898ca0ec643f87c3e0a82edd599d1bf3f02ab0a76369d1cd52fb0e2c5b1d2b01"
+}

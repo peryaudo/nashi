@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p8_string_line_feeds_tabs",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "\n\ta\tb\n"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3379b10dd5fb5b0c44066d9bd1fa615800c1557f9c534581ce02f93c49e3de14"
+}

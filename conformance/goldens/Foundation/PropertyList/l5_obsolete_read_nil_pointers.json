@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/l5_obsolete_read_nil_pointers",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "went_on",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74ec251b359252146064311fefd8222f2ed2ffda5f2859fcf8e263288269a87f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/l2_obsolete_write_member_nsurl_other",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Property list invalid for format: 200 (property lists cannot contain objects of type 'CFURL')"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5d1a2e13432eb49d290cc9fe5009c3497045bea0b35508adbc7f5c09e287157"
+}

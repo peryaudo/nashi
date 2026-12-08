@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_MutabilityOptions_mutableContainersAndLeaves",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c338f86ed1ace94d3f7f187a396f8499d8f12fb24cc9fc7ae2b59c03da70f0c2"
+}

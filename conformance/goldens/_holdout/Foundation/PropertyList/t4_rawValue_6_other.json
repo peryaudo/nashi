@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/t4_rawValue_6_other",
+  "records": [
+    {
+      "key": "raw_back",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "contains_containers",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "contains_leaves",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d56a9ae9d007649fb938fad69ce999f36f9c0826af759649bb10f7561dad78ee"
+}

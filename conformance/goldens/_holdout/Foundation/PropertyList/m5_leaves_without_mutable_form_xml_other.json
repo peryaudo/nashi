@@ -1,0 +1,44 @@
+{
+  "probe": "Foundation/PropertyList/m5_leaves_without_mutable_form_xml_other",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "double": -8.0,
+            "int64": -8,
+            "number": "integer"
+          },
+          {
+            "double": 0.0,
+            "int64": 0,
+            "number": "false"
+          }
+        ]
+      }
+    },
+    {
+      "key": "leaves",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "double": -8.0,
+            "int64": -8,
+            "number": "integer"
+          },
+          {
+            "double": 0.0,
+            "int64": 0,
+            "number": "false"
+          }
+        ]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c1cd9c4fa93cd9032ec0df8a57815e348379825f4b467111e1cfc8832d2de47"
+}

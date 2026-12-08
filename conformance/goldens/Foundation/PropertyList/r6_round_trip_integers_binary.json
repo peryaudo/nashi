@@ -1,0 +1,64 @@
+{
+  "probe": "Foundation/PropertyList/r6_round_trip_integers_binary",
+  "records": [
+    {
+      "key": "ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [
+        {
+          "double": 0.0,
+          "int64": 0,
+          "number": "integer"
+        },
+        {
+          "double": -1.0,
+          "int64": -1,
+          "number": "integer"
+        },
+        {
+          "double": 9.223372036854776e+18,
+          "int64": 9223372036854775807,
+          "number": "integer"
+        },
+        {
+          "double": -9.223372036854776e+18,
+          "int64": -9223372036854775808,
+          "number": "integer"
+        },
+        {
+          "double": 1.8446744073709552e+19,
+          "int64": -1,
+          "number": "integer"
+        },
+        {
+          "double": -128.0,
+          "int64": -128,
+          "number": "integer"
+        },
+        {
+          "double": 255.0,
+          "int64": 255,
+          "number": "integer"
+        }
+      ]
+    },
+    {
+      "key": "signs_minus",
+      "kind": "value",
+      "value": [false, true, false, true, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c36da9b015c0ceac4387fca6bea303f6f4d7e750ee100e822d3d5f450e20fbee"
+}

@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/o1_data",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "data": "0fbd7771c2735ae0"
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1eda8d9856980f0100892fd834b610ffb870a727bca4e102ea7cab6461ba04b"
+}

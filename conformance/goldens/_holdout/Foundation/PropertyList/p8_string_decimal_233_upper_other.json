@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p8_string_decimal_233_upper_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "éx"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b59fcb3553161aa6196e14139b2fc6072e4c4721c61d145918b8d575272de332"
+}

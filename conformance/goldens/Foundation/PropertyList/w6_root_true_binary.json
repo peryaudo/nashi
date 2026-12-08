@@ -1,0 +1,27 @@
+{
+  "probe": "Foundation/PropertyList/w6_root_true_binary",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": "62706c697374303009080000000000000101000000000000000100000000000000000000000000000009"
+    },
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": {
+        "double": 1.0,
+        "int64": 1,
+        "number": "true"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c6e01f6b2d88039d1cf8d200bc9993ad4840a504fb3c755f3ad3ebda0f56e02"
+}

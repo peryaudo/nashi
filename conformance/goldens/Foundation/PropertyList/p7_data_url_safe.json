@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p7_data_url_safe",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "data": ""
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac54dab9f388d6e2406a267e1670368c4fbddb523f63f610949483296fe67351"
+}

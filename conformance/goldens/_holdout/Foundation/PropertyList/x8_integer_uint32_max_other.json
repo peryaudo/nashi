@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/x8_integer_uint32_max_other",
+  "records": [
+    {
+      "key": "element",
+      "kind": "value",
+      "value": "<integer>4294967295</integer>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b2e4a5f6a2ec28003789dca8999b91438ba8d2b2fe21e89562e0f93fd2c6a56"
+}

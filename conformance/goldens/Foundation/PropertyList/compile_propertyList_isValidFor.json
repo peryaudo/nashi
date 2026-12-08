@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_propertyList_isValidFor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9299a02644c4123075fe0c1740a2568e0aaf21ec06ef074400f653525f8cbc6d"
+}

@@ -1,0 +1,56 @@
+{
+  "probe": "Foundation/PropertyList/s11_short_6_bytes",
+  "records": [
+    {
+      "key": "stream_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stream_value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          },
+          {
+            "string": "b"
+          }
+        ]
+      }
+    },
+    {
+      "key": "stream_format",
+      "kind": "value",
+      "value": "openStep"
+    },
+    {
+      "key": "data_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "data_value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          },
+          {
+            "string": "b"
+          }
+        ]
+      }
+    },
+    {
+      "key": "data_format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c090a120609674d03fee0ffc504d5cce20b5fae98e6f56bb48e4d7ed8b8362f6"
+}

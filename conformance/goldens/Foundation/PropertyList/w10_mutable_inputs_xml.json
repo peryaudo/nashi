@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/w10_mutable_inputs_xml",
+  "records": [
+    {
+      "key": "both_ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d83f1c140173a312407175cd1aa7b03b890e8f95485b9947d4e866e0cb392119"
+}

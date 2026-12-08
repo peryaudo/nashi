@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/v3_root_swift_struct",
+  "records": [
+    {
+      "key": "openStep",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "binary",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9d8efed757f02fbae246fc9d68189e80cf17999698643ccea840f5e20195ca9"
+}

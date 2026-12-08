@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/r4_input_abc_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "string": "abc"
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "469847a0538782e07a3dc8959bb732f4eb6afa57b536ce717c0af6bac85e8864"
+}

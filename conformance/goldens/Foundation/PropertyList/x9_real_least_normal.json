@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/x9_real_least_normal",
+  "records": [
+    {
+      "key": "element",
+      "kind": "value",
+      "value": "<real>2.2250738585072014e-308</real>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "770774647badf0d3feaf9abe2f0c08b4fc5c0cf7ce987c0accaf23fb109d0f83"
+}

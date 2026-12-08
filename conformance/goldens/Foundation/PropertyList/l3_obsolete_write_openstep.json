@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/l3_obsolete_write_openstep",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hex",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Property list format kCFPropertyListOpenStepFormat not supported for writing"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0d25fafb3628fdc3fbac9947ff901c8af6f097c5d74ced4b5756d057ef85b79"
+}

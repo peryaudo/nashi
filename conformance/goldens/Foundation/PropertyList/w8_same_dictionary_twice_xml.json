@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/w8_same_dictionary_twice_xml",
+  "records": [
+    {
+      "key": "both_ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24ace741b4754d43428b2f213b5d3b413442dfe4510202dba1c1e4bc4bc6d969"
+}

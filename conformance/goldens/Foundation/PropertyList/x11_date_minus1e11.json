@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/x11_date_minus1e11",
+  "records": [
+    {
+      "key": "element",
+      "kind": "value",
+      "value": "<date>-1168-02-16T14:13:20Z</date>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ad5dd9b7dbc223d0ad5204e5e25e75342d3b0e9b98546df09c05258ac8c81d2"
+}

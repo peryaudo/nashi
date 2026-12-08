@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/x3_key_order",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key></key>\n\t<integer>1</integer>\n\t<key>10</key>\n\t<integer>1</integer>\n\t<key>9</key>\n\t<integer>1</integer>\n\t<key>B</key>\n\t<integer>1</integer>\n\t<key>a</key>\n\t<integer>1</integer>\n\t<key>a b</key>\n\t<integer>1</integer>\n\t<key>b</key>\n\t<integer>1</integer>\n\t<key>ä</key>\n\t<integer>1</integer>\n</dict>\n</plist>\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88e0964dccd94f9d5bad8a531fdfb3830e494b17f0bcec7caa7b04f59da4c2f0"
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p7_data_no_padding_2_other",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "data": ""
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9482fc95ac1b3341029a7b4903c7a30435263251f5935f781ee85d1be6062a3"
+}

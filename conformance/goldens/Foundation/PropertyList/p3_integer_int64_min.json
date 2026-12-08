@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/PropertyList/p3_integer_int64_min",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "double": -9.223372036854776e+18,
+            "int64": -9223372036854775808,
+            "number": "integer"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    },
+    {
+      "key": "uint64",
+      "kind": "value",
+      "value": 9223372036854775808
+    },
+    {
+      "key": "objctype",
+      "kind": "value",
+      "value": "q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe30651c190188a81dafc91b72409fc8b54f6a15264a961108f856d9c6b683ee"
+}

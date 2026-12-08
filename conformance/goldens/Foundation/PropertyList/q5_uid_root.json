@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/q5_uid_root",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "other": true
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9759e245090cd7dffeea84f5d1eda72245098079d8e6e16be173085cdaa2ee5e"
+}

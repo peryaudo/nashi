@@ -1,0 +1,51 @@
+{
+  "probe": "Foundation/PropertyList/s9_read_openstep",
+  "records": [
+    {
+      "key": "stream_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stream_value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          },
+          {
+            "string": "b"
+          }
+        ]
+      }
+    },
+    {
+      "key": "stream_format",
+      "kind": "value",
+      "value": "openStep"
+    },
+    {
+      "key": "data_value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          },
+          {
+            "string": "b"
+          }
+        ]
+      }
+    },
+    {
+      "key": "data_format",
+      "kind": "value",
+      "value": "openStep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c4cb403ca9630fffcf3e3e3eb75c086cb9a1d023bf4e1789b6342ebc6a8615f"
+}

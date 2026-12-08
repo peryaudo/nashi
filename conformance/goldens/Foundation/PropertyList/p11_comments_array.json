@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p11_comments_array",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d93af7ab299e680062f6c4b84aab8e8e7509b3e600601fbe94f14fcacb1f364d"
+}

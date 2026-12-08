@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/t5_range_bounds",
+  "records": [
+    {
+      "key": "minimum",
+      "kind": "value",
+      "value": 3840
+    },
+    {
+      "key": "maximum",
+      "kind": "value",
+      "value": 4095
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c007b5787142c7f8059fc23a63ad178df1d0cb2cb7d5b48938df9e495a348576"
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/r7_trailing_whitespace",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41760d7006e80345cdfacfc454ba01d030a5ef94b28060cde9724725385c4638"
+}

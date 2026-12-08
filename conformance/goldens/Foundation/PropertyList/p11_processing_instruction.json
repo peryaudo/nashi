@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/p11_processing_instruction",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "a"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6352eb7bd9a71c779db7c775fa22c58a4836447dfcafadb69a426a972066af07"
+}

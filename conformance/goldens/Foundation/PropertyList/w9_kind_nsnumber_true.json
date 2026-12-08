@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/w9_kind_nsnumber_true",
+  "records": [
+    {
+      "key": "xml_element",
+      "kind": "value",
+      "value": "<true/>"
+    },
+    {
+      "key": "binary_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "binary_hex",
+      "kind": "value",
+      "value": "62706c697374303009080000000000000101000000000000000100000000000000000000000000000009"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0d6ac66dd46218cd9fe2374bbd512299e3784b407302e2ee9cfcc141f28b2ee"
+}

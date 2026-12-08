@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/PropertyList/r8_utf8_no_declaration",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "array": [
+          {
+            "string": "é"
+          }
+        ]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcf5e5e32f072be67ecf3163f659dbb1e52fcb40eb88318da7e760f6be4a07e9"
+}
