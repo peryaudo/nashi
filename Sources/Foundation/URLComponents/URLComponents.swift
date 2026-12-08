@@ -137,11 +137,11 @@ extension URLQueryItem: ReferenceConvertible {
     }
 
     public static func _forceBridgeFromObjectiveC(_ source: NSURLQueryItem, result: inout URLQueryItem?) {
-        result = source.item
+        result = item(of: source)
     }
 
     public static func _conditionallyBridgeFromObjectiveC(_ source: NSURLQueryItem, result: inout URLQueryItem?) -> Bool {
-        result = source.item
+        result = item(of: source)
         return true
     }
 
@@ -149,6 +149,12 @@ extension URLQueryItem: ReferenceConvertible {
         guard let source else {
             fatalError("URLQueryItem._unconditionallyBridgeFromObjectiveC(_:): the object must not be nil")
         }
-        return source.item
+        return item(of: source)
+    }
+
+    /// Read through `name` and `value`, which a program's own subclass may override
+    /// (`NSURLQueryItem_subclass_override_convert`).
+    private static func item(of source: NSURLQueryItem) -> URLQueryItem {
+        URLQueryItem(name: source.name, value: source.value)
     }
 }

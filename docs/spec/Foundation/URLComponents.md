@@ -625,9 +625,16 @@ public observers, and N10 stays open.
   `NSURLQueryItem_subclass_override_convert` (a subclass overriding `name` and `value`: the
   recorded name tells stored from overridden apart). Steps short of the conversion, recording
   `built` before it: `NSURLQueryItem_subclass_convert_built` and
-  `NSURLQueryItem_subclass_override_built`. If the oracle leaves no golden for a convert probe
-  while the `built` probe has one, the conversion ends the process; the author records it here
-  after the oracle's report. No golden exists yet, so nothing is settled.
+  `NSURLQueryItem_subclass_override_built`. The oracle's sixth run answered it: the conversion
+  returns (every convert probe records `converted`); a plain subclass converts to its name and
+  value, equal to the plain item (`NSURLQueryItem_subclass_convert_fields`: `n`, `v`), a `nil`
+  value staying `nil` (`NSURLQueryItem_subclass_convert_nil_value`); a subclass overriding
+  `name` and `value` converts to what the overrides return, not to the stored text
+  (`NSURLQueryItem_subclass_override_convert`: `over-n`, `over-v`, equal to
+  `URLQueryItem(name: "over-n", value: "over-v")`). Implemented: the three conversions from
+  `NSURLQueryItem` build the item from the object's `name` and `value` properties.
+  The same run left no golden for `NSURLComponents_subclass_copy_null_reference` (N9 stays
+  open); the oracle job's report of how it stopped is not in the worktree.
 
 - N12. A class with an `@objc(Name)` attribute, by `NSStringFromClass(_:)`: the Linux toolchain
   has no Objective-C interop and rejects `@objc`, so no probe source builds on both (R41).
@@ -727,7 +734,8 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
     `_Tt` name (A30). A program's own subclass gets an object of its own
     class from the inherited initializer and from a designated initializer of its own. The copy of an object of such a subclass of
     `NSURLComponents` is `nashiUnimplemented` (N9); that of such a subclass of `NSURLQueryItem`
-    is the receiver (N11). Ended the process: the unconditional
+    is the receiver (N11). A conversion of an `NSURLQueryItem` reads its `name` and `value`
+    properties, so a subclass's overrides decide the item (N13). Ended the process: the unconditional
     conversion of a `nil` `NSURLQueryItem` to `URLQueryItem` ([OSS-pin] unwraps it by force).
     The classes' other members are not declared.
   - Objective-C selectors are not written on the declarations. The Objective-C side of [D-ref-item]
