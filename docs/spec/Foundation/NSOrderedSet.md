@@ -83,7 +83,7 @@ describes the result as one index and `NSNotFound`, where the declared result is
 
 ### The declarations
 
-111 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSOrderedSet"`:
+110 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSOrderedSet"`:
 
 - `NSOrderedSet`, kind `class` [OS]; 50 members: the initializers `init()`, `init(objects:count:)`
   (two: the designated one taking an optional pointer, iOS 5.0, and a `convenience` one taking a
@@ -116,8 +116,9 @@ describes the result as one index and `NSNotFound`, where the declared result is
   `sortRange(_:options:usingComparator:)`; `intersect(_:)`, `intersectSet(_:)`, `minus(_:)`,
   `minusSet(_:)`, `union(_:)`, `unionSet(_:)`; `subscript(_:)` with a getter and a setter (the
   page of the subscript under [OS] gives both declarations; the entry cites that page, as
-  `NSMutableArray.subscript(_:)` of `Foundation/NSArray` does); and 15 conformances: the 13 of
-  `NSOrderedSet` and `Sendable`, `SendableMetatype`.
+  `NSMutableArray.subscript(_:)` of `Foundation/NSArray` does); and 14 conformances: the 13 of
+  `NSOrderedSet` and `SendableMetatype`. `Sendable` is not declared: the oracle's build refused it
+  (K4 under "Refused by the oracle's build").
 
 Every entry names a compile probe under `compileProbe` (`Foundation/NSOrderedSet/compile_<Type>`
 for a class, `compile_<Type>_<member>` with the argument labels joined by `_` for a member, a
@@ -142,13 +143,13 @@ themselves are the probe author's stage.
   is ambiguous is K2, and the compiler's answer corrects the entries.
 - Parameters of type `IndexSet` and `Set<AnyHashable>` are kept as the pages spell them. A probe
   passes an `NSIndexSet` or an `NSSet` there only through a cast, as K8 asks.
-- `Sendable` and `SendableMetatype` are listed for `NSMutableOrderedSet` and not for
-  `NSOrderedSet`. For `NSMutableSet`, `NSMutableDictionary`, `NSMutableArray` and
-  `NSMutableIndexSet` the oracle's build refused the `Sendable` conformance their pages list
-  (`docs/spec/Foundation/NSSet.md` and `docs/spec/Foundation/NSIndexSet.md`, "What the oracle's
-  build refused"); for ordered sets that is item K4, and the compile probe of
-  `NSMutableOrderedSet:Sendable` stands alone so that a refusal costs one probe and corrects one
-  entry.
+- [MOS] lists `Sendable` and `SendableMetatype` for `NSMutableOrderedSet`, and [OS] lists
+  neither for `NSOrderedSet`. Only `SendableMetatype` is an entry: the `Sendable` entry was
+  removed after the oracle's build refused it (K4). For `NSMutableSet`, `NSMutableDictionary`,
+  `NSMutableArray` and `NSMutableIndexSet` the oracle's build refused the `Sendable` conformance
+  their pages list (`docs/spec/Foundation/NSSet.md` and `docs/spec/Foundation/NSIndexSet.md`,
+  "What the oracle's build refused"); for ordered sets that is item K4, and its compile probe
+  stood alone, so the refusal cost one probe and removed one entry.
 - [OS] lists `Copyable` and `Escapable`; neither is an entry, as in the earlier areas.
 - `NSEnumerationOptions`, `NSSortOptions`, `NSBinarySearchingOptions`, `ComparisonResult`,
   `NSRange`, `NSNotFound`, `ObjCBool`, `NSEnumerator`, `NSFastEnumerationIterator`, `NSCoder`,
