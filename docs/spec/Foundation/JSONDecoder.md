@@ -240,7 +240,11 @@ public probes pass on the target.
   which is the era of every clock from 1 May 2019 on, so no clock is read (RULEBOOK R17).
   `date_formatted_two_digit_year_calendar_japanese` (UTC, `yy-MM-dd`, years 00, 01, 49, 50, 51,
   99 on 06-15) records 2018-06-15, 2019-06-15, 2067, 2068, 2069 and 2117-06-15: Reiwa year n
-  is Gregorian 2018 + n, the year 00 included. [CF]'s ambiguous-year strategy is a CoreFoundation
+  is Gregorian 2018 + n, the year 00 included. Why the simulator accepts year 0 is not explained by [CF]'s
+  sources (a strict ICU parse rejects it); the public probes `date_formatted_japanese_year_zero_y`
+  (`y-MM-dd`, 0, 1, 2, 31, 32) and `..._yyyy` (`yyyy-MM-dd`, 0000 to 0032) record whether year 0
+  is accepted outside the two-digit rule and whether it reads as 2018 or fails (they await the
+  oracle's first run). [CF]'s ambiguous-year strategy is a CoreFoundation
   property `DateFormatter` does not expose; its default leaves the parse as it is, which is all
   Nashi does.
 - The Chinese calendar [CF] alone decides here; the public probes
