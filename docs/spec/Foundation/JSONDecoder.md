@@ -216,13 +216,16 @@ public probes pass on the target.
   946652400, while `date_from_empty_string` there is nil for `yyyy-MM-dd`). A two-digit year
   counts from 31 December 1949 (`docs/spec/Foundation/DateFormatter.md`, [2d] there; `twoDigitStartDate_default_year_49`
   and `twoDigitStartDate_default_year_50` there).
-- Not probed, left to `Foundation/DateFormatter`, with the inputs that settle each: the instant
-  of the default two-digit start, taken as midnight UTC (a text of 31 December 1949 with a
-  two-digit year, in a zone east of UTC); the instant missing fields come from under a calendar
-  other than the Gregorian, taken as the same instant (a pattern without a year under the
-  Hebrew calendar); a pattern ICU refuses, for which `date(from:)` gives nil (an unterminated
-  quote); the calendar's first weekday and minimum days in the first week, which the parse does
-  not hand to ICU (a week-of-year pattern with a calendar whose first weekday was changed).
+- Asked here as well, since the decoder's parse depends on them (see "Unspecified"): the
+  instant of the default two-digit start, which the implementation takes as midnight UTC of
+  31 December 1949; the instant missing fields come from under the Hebrew calendar, taken as the
+  same instant as under the Gregorian; a dateFormat never set, and one set to the empty string,
+  which the implementation reads as 1 January 2000 for an empty text; and a pattern ICU refuses
+  (an unterminated quote), for which `date(from:)` is taken to give nil. Until their goldens
+  exist these are assumptions, not observations.
+- Not probed, left to `Foundation/DateFormatter`: the calendar's first weekday and minimum days
+  in the first week, which the parse does not hand to ICU (a week-of-year pattern with a
+  calendar whose first weekday was changed).
 
 ## Documented behavior
 
@@ -506,6 +509,26 @@ What the `Decoder` handed to a type reports
   `date_formatted_null_optional`, `date_formatted_invalid_debug_description`.
 - `formatted`: what an empty string gives (a date or the error). No public probe observes it
   yet, so the item is still open.
+- The next five probes decode each text alone as `["<text>"]` into `[Date]` and record it
+  under its two-digit index and the text, not under `outcome`.
+- `formatted`: the year a two-digit year gives on either side of the century boundary
+  (`yy-MM-dd` in UTC, June of the years 00, 48, 49, 50, 51 and 99):
+  `date_formatted_two_digit_year_sides`.
+- `formatted`: the instant where the default two-digit century starts, whether midnight of
+  31 December 1949 in UTC, in the formatter's zone, or elsewhere (`yy-MM-dd HH:mm` in the fixed
+  zone UTC+9, every hour of 31 December 49 and the hours either side; midnight UTC falls at
+  09:00 there, midnight in the zone at 00:00): `date_formatted_two_digit_year_start_instant`.
+- `formatted`: a formatter whose `dateFormat` was never set, and one set to the empty string,
+  for an empty text and for others (whether a date, which one, or the error):
+  `date_formatted_format_unset` (UTC; `""`, `2024-01-01`, `x`, and the `dateFormat` it reads),
+  `date_formatted_format_set_empty` (`Asia/Tokyo`, `yyyy` then `""`; `""`, `2024`, a space).
+  Midnight of 1 January 2000 gives 946684800 in UTC and 946652400 in `Asia/Tokyo`.
+- `formatted`: a pattern ICU refuses, an unterminated quote (`yyyy-MM-dd 'T`), for texts with
+  and without the letter and the quote (the error for all, or a date for some):
+  `date_formatted_invalid_pattern`.
+- `formatted`: the instant missing fields come from under the Hebrew calendar (`HH:mm` in UTC,
+  `00:00` and `12:30`); 946684800 and 946729800 tell "1 January 2000, as under the Gregorian"
+  from any other start: `date_formatted_missing_fields_hebrew`.
 - `formatted`: whether the decoder keeps the formatter object or a copy of its settings:
   `date_formatted_formatter_changed_after_assignment`,
   `date_formatted_payload_is_same_formatter`.
@@ -752,7 +775,7 @@ defaults of the machine (PROMPT.md §7.1), which rules out a probe of these:
 
 ## Probes
 
-533 probes: 429 public and 104 holdout (19.5%). Each of the 35 entries has one compile probe
+540 probes: 435 public and 105 holdout (19.4%). Each of the 35 entries has one compile probe
 (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). `init()`, the
 three `decode` methods, the seven properties, and the fourteen cases each have at least three
 behavior probes (normal, boundary, interaction); the class entry, the four enumeration entries,
@@ -762,7 +785,8 @@ a holdout probe observes also has a public probe with other inputs, among them
 `container_super_decoder_named_key`, `decode_utf16_big_endian_bom_object`,
 `decode_trailing_decimal_point_in_object`, `decode_trailing_comma_object_nested`,
 `decode_float_underflow_negative`, `key_snake_collision_struct_camel_first`,
-`date_formatted_empty_string_in_struct`, and `container_nested_unkeyed_plain_decode`.
+`date_formatted_empty_string_in_struct`, `date_formatted_two_digit_year_start_instant`, and
+`container_nested_unkeyed_plain_decode`.
 
 How the probes are written:
 
@@ -784,7 +808,8 @@ How the probes are written:
 
 No probe depends on the clock, the file system, or the default locale or time zone: every
 `DateFormatter` that formats or parses is given the `en_US_POSIX` locale, the Gregorian
-calendar, and a named time zone, and dates are recorded as seconds since 1970 or since the
+calendar (the Hebrew one in `date_formatted_missing_fields_hebrew`, which asks about it), and a
+named time zone or a fixed offset from GMT, and dates are recorded as seconds since 1970 or since the
 reference date. Two probes, `date_strategy_set_get_formatted` and
 `date_formatted_payload_is_same_formatter`, create a `DateFormatter()` with its defaults; they
 only store it and compare it, so nothing they record depends on those defaults.
