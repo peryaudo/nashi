@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/s5_bound_minus_1e13",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "-314880-02-02 06:13:20 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43ebe51c6de7b8859e34012d88b9e250436ea329ecf422e9898bfcaee5c73715"
+}

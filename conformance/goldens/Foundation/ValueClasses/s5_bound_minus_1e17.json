@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/s5_bound_minus_1e17",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6405f0888ef62b8fa0dcd7f18d4088d289b06ba4c7d9f059e1d6a16cdf48f0e2"
+}
