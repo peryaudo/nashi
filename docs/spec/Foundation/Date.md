@@ -110,7 +110,8 @@ Not in this area, and absent from `api-docs` until their own areas add them:
   AppIntents, CloudKit, CoreVideo, and Charts.
 - `Copyable`, `Escapable`, `SendableMetatype` [D]: marker protocols every such struct has; no
   entry and no probe.
-- The members of `NSDate` other than `copy(with:)`, and bridging with `as`.
+- The members of `NSDate` other than `copy(with:)`. Bridging with `as` is probed (added
+  2026-12-08, "Unspecified") only by converting back to `Date` and reading `Date`'s own members.
   `ReferenceConvertible` is checked only for the conformance and for `ReferenceType` being
   `NSDate`.
 - The members of `NSTimeZone` other than `default`, and its conformances [NSTZ].
@@ -237,6 +238,20 @@ The clock
   `since_now_bracketed`, `init_since_now_zero_bracketed`, `init_since_now_offset_bracketed`.
 - Non-finite values through the clock members: `since_now_nonfinite`, `init_since_now_nonfinite`.
 
+Bridging to `NSDate` ([D] says only that it bridges; [OSS] gives the conversions as one
+`NSDate` of the same interval from 2001 and back)
+- Whether the interval survives `as NSDate` and `as Date` exactly: `bridge_nsdate_round_trip`
+  (12.5), `bridge_nsdate_equal_after_round_trip` (`==` and the hash against the original),
+  `bridge_nsdate_round_trip_extremes` (negative zero's sign, infinity, the largest finite and
+  the least nonzero `Double`, `distantPast`), `bridge_nsdate_round_trip_nan` (whether NaN comes
+  back NaN or is replaced).
+- The conditional conversion from `Any` holding an `NSDate` (`as? Date`, which succeeds under
+  [OSS]): `bridge_nsdate_conditional_from_any`; `nil` and a value through `NSDate?` to
+  `Date?`: `bridge_nsdate_optional_nil`; an array `[Date]` to `[NSDate]` and back:
+  `bridge_nsdate_array`. The unconditional member with `nil` has no Swift spelling a probe
+  may write (it is reached when Objective-C hands Swift a `nil` it declared non-optional), so
+  no probe reaches it; `bridge_nsdate_optional_nil` is the nearest input.
+
 Comparison
 - NaN on either side of each operator, and `!=`: `equal_nan`, `less_nan`, `greater_nan`,
   `less_or_equal_nan`, `greater_or_equal_nan`.
@@ -247,6 +262,14 @@ Comparison
   and `~=` with a NaN date (`closed_range_contains_nan`: true under "not (right < left)", false
   under the `Double` comparison), and the same for `Range<Date>` (`range_contains_nan`: false
   under both, recorded as the interaction with `<`).
+- A range whose bound is a NaN date, built by the client: `Range` and `ClosedRange` check
+  `lowerBound <= upperBound` through the witness when they are made, so under the `Double`
+  comparison the construction ends the process and under "not (right < left)" it does not.
+  `range_nan_lower_bound` (NaN to 10: `isEmpty`, `contains` of 5) and
+  `closed_range_nan_upper_bound` (0 to NaN: `contains` of 5 and of -1). Both are one step past
+  the readings `less_or_equal_nan_generic` records true, which say the check passes on the
+  oracle; `closed_range_contains_nan` and `range_contains_nan` are the same ranges with finite
+  bounds.
 - Negative zero against zero, the infinities, and neighbouring `Double` values (whether equality
   is exact or has a tolerance): `equal_negative_zero`, `less_negative_zero`,
   `less_or_equal_equal_values`, `greater_or_equal_equal_values`, `equal_infinities`,
@@ -579,14 +602,11 @@ Added 2026-12-08, from the goldens of the 11 probes added the same day
   the text case of `PlaygroundQuickLook` holding what a `DateFormatter` of medium date style and
   short time style gives for the date, so in the defaults of locale and time zone, which no
   probe may depend on (R20). Its declaration on the target is a trap.
-- The four bridging members of "Scope" and `NSDate.copy(with:)`: no probe calls them, and `as`
-  between `Date` and `NSDate` is not probed. What [OSS] states: to Objective-C makes an `NSDate`
-  of the same interval from 2001; the conditional conversion reads that interval back and always
-  succeeds; the forced and the unconditional ones go through it (the unconditional one with
-  `nil` ends the process). The target implements exactly that. A probe of
-  `Date(timeIntervalSinceReferenceDate: 12.5) as NSDate` and back, of a NaN date the same way,
-  and of `nil as NSDate?` through the unconditional member would settle them; a probe that reads
-  the interval of the `NSDate` waits for `NSDate`'s own area.
+- The four bridging members of "Scope" are not called by name (they are underscored, §2.3a);
+  `as` between `Date` and `NSDate`, which goes through them, is probed since 2026-12-08 (the
+  `bridge_nsdate_*` probes of "Unspecified"). Still not probed: the unconditional member with
+  `nil`, which [OSS] has end the process and which no Swift spelling reaches, and the interval
+  read from the `NSDate` itself, which waits for `NSDate`'s own area.
 - `NSTimeZone.default` itself (until 2026-12-07; the probes added then are under "Probes"): no probe of this area records what it reads before anything is
   set (the system's zone, by [TZ], which R20 forbids recording) or whether a value set is the
   value read. The probes of A17 only show that a value set changes the text and that the value
@@ -597,13 +617,24 @@ Added 2026-12-08, from the goldens of the 11 probes added the same day
 - Where `description` turns from text to the empty string between 1e14 and 1e15 and between
   -1e14 and -1e15 (A21): the reading there is ICU's range; inputs that would refute it are the
   instants next to 1.8388e14 - 978307200 and -1.8430e14 - 978307200 seconds from 2001.
-- `DateInterval(start:end:)` and `Calendar.nextDate(after:matching:matchingPolicy:)` with a NaN
-  date, which would show whether those types compare dates through the `Comparable` witness:
-  they belong to the areas of `DateInterval` and `Calendar`, whose memos and `api-docs` entries
-  this item does not write; the witness itself is probed here (`less_or_equal_nan_generic`,
-  `greater_or_equal_nan_generic`, `closed_range_contains_nan`, `range_contains_nan`).
-  `DateInterval(start:end:)` states a precondition that the end is not before the start, so a
-  NaN probe there must first be one step short of the call (R64).
+- What [OSS]'s own code does with a NaN date: the precondition of `DateInterval(start:end:)`,
+  `DateInterval.range`, `Calendar.compare(_:to:toGranularity:)`, the search range of
+  `Calendar.nextDate(after:matching:matchingPolicy:)` and of `Calendar.RecurrenceRule`, the
+  calendar's range of valid dates, the Gregorian cutover, and the rules of `TimeZone`. Every one
+  is a member of `DateInterval`, `Calendar` or `TimeZone`, whose memos and `api-docs` entries
+  this item does not write (a probe may call only members its area's `api-docs` lists), so the
+  probes belong to those areas. What this area can reach is probed: the witness
+  (`less_or_equal_nan_generic`, `greater_or_equal_nan_generic`), the standard library's ranges
+  made and searched with a NaN bound or value (`closed_range_contains_nan`, `range_contains_nan`,
+  `range_nan_lower_bound`, `closed_range_nan_upper_bound`), and the calendar and zone rules as
+  `description` and `description(with:)` meet NaN (`description_nan`,
+  `description_with_nil_nan`, `description_with_locale_nonfinite`). Inputs for those areas:
+  `DateInterval(start: Date(timeIntervalSinceReferenceDate: .nan), duration: 10)` and its
+  `range` (one step short of `init(start:end:)`, whose precondition may end the process, R64),
+  then `init(start:end:)` with NaN start and end 10; `Calendar(identifier: .gregorian)` in UTC,
+  `compare` of NaN against 0 at `.day`; `nextDate(after:)` from NaN for hour 0;
+  `TimeZone(identifier: "Europe/Berlin")!.secondsFromGMT(for:)` and `isDaylightSavingTime(for:)`
+  of NaN.
 - `description(with:)` with a locale beyond the rows of A17 and A22 (which answer dates before
   the cutover, years before 1, five-digit years, NaN and the infinities, and
   `ja_JP@calendar=japanese`): another calendar (`th_TH`, `fa_IR`), another numbering system
@@ -626,7 +657,7 @@ Added 2026-12-08, from the goldens of the 11 probes added the same day
 
 ## Probes
 
-348 probes: 282 public and 66 holdout (19.0%). Every entry of `api-docs` has one compile probe
+358 probes: 291 public and 67 holdout (18.7%). Every entry of `api-docs` has one compile probe
 (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`), 50 in all, each
 public, except the five bridging entries of "Scope": their names are underscored, not public
 API, and a probe may not call them (PROMPT.md §2.3a), so they stay without one. Every member, operator, and conformance other than those under "Not probed" has at
@@ -703,6 +734,16 @@ Added 2026-12-08, 11 public, for the open questions of the review (each listed u
   `nstimezone_default_followed_by_date_formatter` they touch only `DateFormatter()` and the
   `timeZone` getter and setter, and they stay here for the reason given for it.
 
+Added 2026-12-08, 9 public and 1 holdout, for the review's findings on bridging and on NaN
+bounds (each listed under "Unspecified: confirm with a probe"):
+- `as` between `Date` and `NSDate`, `Any`, `NSDate?` and `[NSDate]`, always read back as `Date`
+  (`bridge_nsdate_round_trip`, `bridge_nsdate_round_trip_nan`,
+  `bridge_nsdate_round_trip_extremes`, `bridge_nsdate_equal_after_round_trip`,
+  `bridge_nsdate_conditional_from_any`, `bridge_nsdate_optional_nil`, `bridge_nsdate_array`).
+- `Range` and `ClosedRange` made with a NaN bound (`range_nan_lower_bound`,
+  `closed_range_nan_upper_bound`).
+- The holdout probe observes the round trip and the conversion from `Any` with other inputs.
+
 No probe depends on the locale default, the network, random numbers, or the file system. Twenty-five
 public and seven holdout probes set `NSTimeZone.default` [TZ] to a zone they name and put the
 earlier value back before they return (`compile_nstimezone_default` names the setter and never
@@ -745,7 +786,10 @@ says where it parts from the framework:
   upstream's `Double` comparison through helpers of its own; only the client sees the defaults.
   The construction of a `Range` or `ClosedRange` from dates inside [OSS] (`DateInterval.range`,
   the search range of a recurrence) checks its bounds with the witness and so no longer ends
-  the process for a NaN bound; no public path is known to hand it one.
+  the process for a NaN bound; no public path of this area hands it one (they are members of
+  `DateInterval` and `Calendar`; "Not probed" gives the inputs for those areas). A range the
+  client makes with a NaN bound goes through the same witness (`range_nan_lower_bound`,
+  `closed_range_nan_upper_bound`).
 - A10 to A15: `description`. [OSS] says in a comment that the framework's text comes from a
   fixed pattern of extended year, month, day, hour, minute and second with the literal `+0000`,
   and outside the framework it formats with the C library instead, answers a fixed
