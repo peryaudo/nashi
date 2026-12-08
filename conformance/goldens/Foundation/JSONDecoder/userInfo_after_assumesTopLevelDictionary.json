@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/JSONDecoder/userInfo_after_assumesTopLevelDictionary",
+  "records": [
+    {
+      "key": "decoder_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "decoder_keys",
+      "kind": "value",
+      "value": ["_NSAssumesTopLevelDictionaryJSON5"]
+    },
+    {
+      "key": "seen_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "seen_keys",
+      "kind": "value",
+      "value": ["_NSAssumesTopLevelDictionaryJSON5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa12a9d9c5370a4174752958586d5eadc30d59c1910a25a0c347419fb91a9a51"
+}
