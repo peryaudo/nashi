@@ -51685,6 +51685,43 @@
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/init(floatliteral:)",
       "area": "Foundation/CGFloat",
       "compileProbe": "Foundation/CGFloat/compile_init_floatLiteral"
+    },
+    {
+      "name": "CGFloat._cVarArgEncoding",
+      "kind": "property",
+      "declaration": "var _cVarArgEncoding: [Int] { get }",
+      "requirementOf": "CVarArg",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/VarArgs.swift",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat._cVarArgAlignment",
+      "kind": "property",
+      "declaration": "var _cVarArgAlignment: Int { get }",
+      "requirementOf": "_CVarArgAligned",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/VarArgs.swift",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "Double.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ value: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "2.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/double/init(_:)-7ag2w",
+      "area": "Foundation/CGFloat"
     }
   ]
 }

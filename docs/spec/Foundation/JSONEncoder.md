@@ -556,8 +556,9 @@ https://developer.apple.com/documentation/foundation/dateformatter and below it 
   single-value container, as swift-corelibs-foundation's `Sources/Foundation/CGFloat.swift`
   (Apple's official OSS) does; that this reaches the float strategy is what the golden of
   `float_cgfloat_infinity` shows (`["+inf"]`, error `none`). Its entries are in
-  `api-docs/Foundation.json` under the area `Foundation/CGFloat`, which has no probes yet.
-- Not declared: the initializers from `NSNumber`, `CVarArg`, and the conformances of other
+  `api-docs/Foundation.json` under the area `Foundation/CGFloat`, whose memo
+  (`docs/spec/Foundation/CGFloat.md`) and probes cover the rest of the type.
+- Not declared: the initializers from `NSNumber` and the conformances of other
   frameworks the page lists (`Animatable`, `VectorArithmetic`, `CVAttachmentValueRepresentable`).
 - FoundationInternationalization is compiled with the frameworks' `include` and `lib`
   directories too, since the module FoundationEssentials it imports now imports ObjectiveC.

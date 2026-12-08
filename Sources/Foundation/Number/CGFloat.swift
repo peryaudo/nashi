@@ -166,3 +166,9 @@ extension CGFloat: CVarArg, _CVarArgPassedAsDouble, _CVarArgAligned {
     public var _cVarArgEncoding: [Int] { native._cVarArgEncoding }
     public var _cVarArgAlignment: Int { native._cVarArgAlignment }
 }
+
+extension Double {
+    public init(_ other: CGFloat) {
+        self = other.native
+    }
+}

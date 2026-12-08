@@ -42,10 +42,15 @@ Their availability is [C]'s.
 
 ## Scope
 
-In this area: the 93 `api-docs` entries of `Foundation/CGFloat` (the struct, its conformances,
+In this area: the 97 `api-docs` entries of `Foundation/CGFloat` (the struct, its conformances,
 type aliases, initializers, properties, operators and methods). Three were added with this memo
 because [C] and [H] name them: `CGFloat:CVarArg`, `CGFloat.hashValue`, and
-`CGFloat.init(nan:signaling:)`.
+`CGFloat.init(nan:signaling:)`. Three more were added when `convert_implicit_double` got its
+golden: `Double.init(_:)` taking a `CGFloat`, which the page
+https://developer.apple.com/documentation/swift/double/init(_:)-7ag2w lists among `Double`'s
+initializers (iOS 2.0), and the `CVarArg` requirements `CGFloat._cVarArgEncoding` and
+`CGFloat._cVarArgAlignment`, cited from the Swift standard library's `VarArgs.swift` (Apple's
+official OSS) because Nashi declares them publicly. None of the three has a compile probe yet.
 
 Not in this area:
 
@@ -154,6 +159,14 @@ golden named after each answer):
   (`compile_significandBitPattern`, `writable` false), and
   `init(sign:exponentBitPattern:significandBitPattern:)` takes a `UInt` significand
   (`compile_init_sign_exponentBitPattern_significandBitPattern`). Nashi passes the three.
+
+- The compiler converts a `CGFloat` to a `Double` and back where the context asks for the other
+  type, in initializations, arguments and mixed arithmetic, without changing the bits
+  (`convert_implicit_double`: `asDouble`, `argument`, `argumentBack` 4591870180066957722,
+  `backBits` 4599075939470750515, `sumBits` and `mixedBits` 4599075939470750516, `equal` true).
+  On Linux the compiler applies the conversion to Nashi's `Foundation.CGFloat` too, but it
+  builds it from a non-generic `Double.init(_: CGFloat)` and reports the standard library's
+  `Double` as broken when that is missing; Nashi declares it, and the probe passes.
 
 Where Nashi differs from these answers:
 
