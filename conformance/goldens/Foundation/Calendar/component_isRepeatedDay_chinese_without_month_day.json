@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/component_isRepeatedDay_chinese_without_month_day",
+  "records": [
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 42
+    },
+    {
+      "key": "flag",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96f8a78924be0a0f3ad4914ab58e983f889788de6e3dc5174ab429874969d705"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_gujarati_isRepeatedDay_scan",
+  "records": [
+    {
+      "key": "trueDays",
+      "kind": "value",
+      "value": [20, 12]
+    },
+    {
+      "key": "nilCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21b004cd959ccc6987d6ef81ca9a827816e7f0ed30c0afae2941406472a4f3ba"
+}

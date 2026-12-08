@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/Calendar/identifier_vietnamese_versus_chinese_1985",
+  "records": [
+    {
+      "key": "vietnamese_era",
+      "kind": "value",
+      "value": 78
+    },
+    {
+      "key": "vietnamese_year",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "vietnamese_month",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "vietnamese_day",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "vietnamese_isLeapMonth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "chinese_era",
+      "kind": "value",
+      "value": 78
+    },
+    {
+      "key": "chinese_year",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "chinese_month",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "chinese_day",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "chinese_isLeapMonth",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "958554881e9731622f719f63104b01d8a56ce6613668d43a38003fc611a818d0"
+}

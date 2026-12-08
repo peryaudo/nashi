@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/description_utc_timeZone_text",
+  "records": [
+    {
+      "key": "utcIdentifier",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "utcDescription",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "gmtIdentifier",
+      "kind": "value",
+      "value": "GMT"
+    },
+    {
+      "key": "gmtCalendarDescription",
+      "kind": "value",
+      "value": "gregorian (gregorian) locale: en_US time zone: GMT firstWeekday: 1 minDaysInFirstWeek: 1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "841cd626ae29b325be683405478a684aad23d020b461bc6cd3c12d256ff2e73d"
+}
