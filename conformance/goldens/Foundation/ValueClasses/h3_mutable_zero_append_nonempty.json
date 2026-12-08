@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/h3_mutable_zero_append_nonempty",
+  "records": [
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a7159aac81a68e3e5419889dfd65c7d868e3ab8dc606e82f2841b5c104b62a0"
+}

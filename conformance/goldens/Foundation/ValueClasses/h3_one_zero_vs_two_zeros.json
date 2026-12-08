@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/h3_one_zero_vs_two_zeros",
+  "records": [
+    {
+      "key": "equal_hash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6376745416aa9fb66fd9f3d69952a1cf67bf5e456f04a7df4c5347205da88230"
+}

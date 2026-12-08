@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/h3_empty_vs_one_zero",
+  "records": [
+    {
+      "key": "equal_hash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f7692edb81bd7bbafbd483a5f9a5caed36f4e301b92275a0c46553170c12327"
+}
