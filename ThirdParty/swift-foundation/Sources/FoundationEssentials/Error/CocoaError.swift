@@ -280,6 +280,6 @@ internal let NSFilePathErrorKey = "NSFilePath"
 internal let NSURLErrorKey = "NSURL"
 internal let NSSourceFilePathErrorKey = "NSSourceFilePathErrorKey"
 internal let NSDestinationFilePathErrorKey = "NSDestinationFilePath"
-// Nashi: public, as the one constant of Nashi's module Foundation (README, change 11).
+// Nashi: public, as the one constant of Nashi's module Foundation (README, `foundation-abi-name`).
 public let NSDebugDescriptionErrorKey: String = "NSDebugDescription"
 #endif

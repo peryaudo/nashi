@@ -319,7 +319,8 @@ Not declared, because [SF] already gives it to the target: every other symbol of
 ## How Nashi implements it
 
 Since 2026-12-08 the area is listed in `conformance/TARGET_AREAS.txt`. What changed in the
-vendored sources is listed in `ThirdParty/swift-foundation/README.md` (changes 7 to 11).
+vendored sources is listed in `ThirdParty/swift-foundation/README.md` (`data-legacy-abi`,
+`data-option-aliases`, `cocoa-error-domain`, `data-nashi-bridging`, `foundation-abi-name`).
 
 - The representation. `Sources/ObjCRuntime/build-frameworks` compiles FoundationEssentials with
   `DATA_LEGACY_ABI`, which upstream's `Package.swift` defines for iOS, and the file of that
@@ -650,7 +651,7 @@ records, except where noted.
   is compiled with the ABI name `Foundation` (2026-12-08), its `NotificationCenter` directory is
   left out and its `NSDebugDescriptionErrorKey` is the module's one public constant, so that no
   symbol is both its and Nashi's module Foundation's (`ThirdParty/swift-foundation/README.md`,
-  change 11).
+  `foundation-abi-name`).
 - N11: of 100 bytes, a difference at index 79 changes the hash and one at 80 does not
   (`hash_100_differ_at_79`, `hash_100_differ_at_80`); 14 bytes hash all their bytes
   (`hash_14_differ_last`); the 80 count from a slice's start (`hash_slice_differ_at_89`: differs,
