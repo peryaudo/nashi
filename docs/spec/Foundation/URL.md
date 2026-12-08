@@ -739,6 +739,18 @@ probes below on other input text.
   `nashi:///`), an opaque URL is unchanged, and a reference with an empty path keeps its base
   unstandardized.
 
+- N-H2 / N-F2 / N-I2 (probes added after review, goldens pending the oracle). Undecodable text
+  with a valid component before and after it (`pathComponents_invalid_utf8_after_valid_component`,
+  `_before_valid_component`, the `_file_` forms, `lastPathComponent_invalid_utf8_earlier_component`,
+  `pathExtension_invalid_utf8_earlier_component`, `path_property_invalid_utf8_earlier_component`,
+  `_later_component`, `relativePath_invalid_utf8_earlier_component`) tell whether the whole text or
+  one component is emptied. An escape and an invalid character inside one query, fragment, user
+  or password with `encodingInvalidCharacters: true` (`init_string_encoding_true_query_escape_and_space`,
+  `_fragment_`, `_user_`, `_password_`) tell whether the `%` is encoded there as in a path. A
+  standardized path that starts with two slashes and has no authority
+  (`standardized_relative_double_slash_after_dot_dot`, `_absolute_path_`, `_file_no_authority_`)
+  tells whether `/.` is written before it. The values are the oracle's.
+
 ## Not probed
 
 - N-J. The value of `customPlaygroundQuickLook`: not asked, because the member is deprecated
