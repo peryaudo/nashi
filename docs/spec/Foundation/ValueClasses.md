@@ -428,7 +428,8 @@ The removal of `"membersTranscribed": false` from `NSData`, `NSMutableData` and 
   copying and coding protocols; comparisons with other dates then work [NT]. The oracle's run
   showed that NSDate's own `init(timeIntervalSinceReferenceDate:)` is abstract: an override
   that forwards to it ends the process ("Ended the process", T13), so a subclass's
-  initializers end in `NSDate.init()`.
+  initializers end in `NSDate.init()`. A subclass of that form is made, and the members of
+  T13 then follow its overridden property (the `t13_subclass_` goldens).
 
 ### Bridging
 
@@ -660,9 +661,9 @@ are in "What the oracle's build refused".
   `String(describing:)`, `"\(x)"`, the mutable object and the bridged value give the same
   text as `description`; `debugDescription` does not, being `<00010203>` (golden
   `g12_debug_description_4`).
-  The count at which the cut begins lies between 25 and 32; the lengths 25 to 31 are each in a
-  public probe of their own (`g12_description_25` to `g12_description_31`), whose goldens
-  settle it.
+  The cut begins at 25 bytes: 24 bytes print whole (golden `g12_description_24`), and 25 bytes
+  and each length to 31 print the first 16 and the last 8 bytes in the cut form (goldens
+  `g12_description_25` to `g12_description_31`). So an object of more than 24 bytes is cut.
 - G13. The collection face [OSS-DP]: `startIndex`, `endIndex`, `count`, the subscript at 0
   and at the last index, `Array(data)`, the bytes of `for` over the object, `regions.count`
   and the bytes of each region, for objects of 0 and of 5 bytes; `first` and `last`; the
@@ -797,7 +798,8 @@ said.
   `NSPOSIXErrorDomain` 17, and the file keeps its bytes (golden
   `f5_without_overwriting_existing`). `[.atomic, .withoutOverwriting]` ends the process
   ("Ended the process"); the probe was removed, and `.atomic` alone onto a missing file is the
-  public probe `f5_atomic_missing`.
+  public probe `f5_atomic_missing`, which does not throw and leaves the file with the three
+  bytes 1, 2, 3 (golden `f5_atomic_missing`).
 - F6. Reading a missing file: `init(contentsOfFile:)` and `init(contentsOf:)` answer `nil`;
   the forms with `options` throw: domain and code, and those of the underlying error.
   Reading a directory: the same readings. Reading with the empty path `""`: `nil`, and what
@@ -885,7 +887,18 @@ said.
   `super.init(timeIntervalSinceReferenceDate:)`, ended the process at construction ("Ended the
   process"). The probes now end the subclass's initializers in `super.init()`, the nearest
   form; `t13_subclass_declared` declares the subclass and makes no object of it (one step
-  short of the construction). No golden answers T13 yet.
+  short of the construction).
+  Answer (the `t13_subclass_` goldens, the subclass made with 10): it is made, and every
+  member follows the overridden property. `compare(_:)` against the plain date 20 answers -1,
+  and the plain date against it 1 (`t13_subclass_compare`); `isEqual(to:)` the date 10 and the
+  plain date 10's `isEqual` of it are true (`t13_subclass_is_equal_to`); the hash equals the
+  plain date 10's (`t13_subclass_hash`); `timeIntervalSince1970` is 978307210
+  (`t13_subclass_since_1970`); `timeIntervalSince(_:)` the date 4 is 6
+  (`t13_subclass_since`); `earlierDate(_:)` answers the interval 10 (`t13_subclass_earlier`);
+  `addingTimeInterval(5)` gives 15 and an object of the subclass (`t13_subclass_adding`);
+  `description` is `2001-01-01 00:00:10 +0000`, equal to the plain date's
+  (`t13_subclass_description`); the bridged `Date` has the interval 10
+  (`t13_subclass_bridged`); `t13_subclass_declared` records that the class is a subclass.
 
 ### S: describing a date
 
@@ -904,6 +917,14 @@ With the default zone set to `Asia/Tokyo` (see "Means of observation").
   toward the earlier second). The public probes `s3_fraction_0_25`, `_0_4`, `_0_6`, `_0_75`,
   `_0_9`, `_0_9994`, `_0_9999994`, `_30_75`, `_minus_0_25`, `_minus_0_4`, `_minus_0_6`,
   `_minus_0_75` and `_minus_30_75`, each alone, give the inputs at which those rules part.
+  Answer (their goldens): 0.25, 0.4, 0.6, 0.75, 0.9 and 0.9994 print the second 0;
+  0.9999994 prints the second 1; 30.75 prints `00:00:30`; -0.25, -0.4, -0.6 and -0.75 print
+  `23:59:59` of the day before, and -30.75 prints `23:59:29`. Rounding half toward the earlier
+  second is ruled out (0.6 and 0.75 print 0). The goldens fit one rule: the interval is first
+  rounded to a unit finer than the second, then cut toward the earlier second. 0.999999 and
+  -0.000001 reaching the whole second bound the unit below by 2 microseconds; 0.9994 staying
+  in second 0 bounds it above by 1.2 milliseconds. Which unit in between is open ("Not
+  probed", N12).
 - S4. Far dates: -63114076800 (year 1), -63145612800 (a year before it), -1e11 (before year
   0), 253402300800 (year 10000), 1e12, `distantPast`, `distantFuture`: the text. Open: the
   width and sign of the year, the calendar used before 1582.
@@ -1083,6 +1104,10 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   (D39's undefined case): neither can be written in a Swift probe without ending the process
   or leaving the public API.
 - N11. The compression members and SensorKit members ("Not in this area").
+- N12. The unit to which `NSDate.description` rounds before it cuts to the second (S3): the
+  goldens bound it between 2 microseconds and 1.2 milliseconds. Inputs that would settle it:
+  the intervals 0.9996, 0.99996 and 0.999996, each alone; the second each prints tells whether
+  the unit is at least 0.8 milliseconds, 80 microseconds and 8 microseconds.
 
 ## Ended the process
 
@@ -1113,8 +1138,8 @@ S5, B6) did not end it and have goldens.
   initializer does not forward to NSDate's own `init(timeIntervalSinceReferenceDate:)`, which
   is abstract; D45 asks the subclass to override it. The probes were repaired, not removed: the
   initializers now end in `super.init()`, the nearest form, and `t13_subclass_declared` stands
-  one step short of the construction. If that form also ends the process, it is recorded here
-  and T13 moves to "Not probed".
+  one step short of the construction. The oracle's second run made the subclass of that form
+  and answered every T13 probe (T13).
 
 ## Probes
 
@@ -1126,7 +1151,7 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   process on three calls; those 31 probes were removed ("What the oracle's build refused",
   "Ended the process"). After that run the area gained the lengths 25 to 31 of G12, thirteen
   fractions of S3, `f5_atomic_missing` and `t13_subclass_declared`, and the nine T13 probes
-  took the form of "Ended the process"; these have no golden until the oracle runs them. Each probe's name begins with the
+  took the form of "Ended the process"; the oracle's second run answered all of them. Each probe's name begins with the
   item it observes in lower case (`g8_`, `s3_`), and each case an item lists has its own probe;
   every item of "Unspecified" has at least one public probe whose inputs make the answers it
   leaves open differ (RULEBOOK R59), except E8 and S9, whose members do not build, and the
@@ -1171,9 +1196,8 @@ Not a statement about Apple's behavior.
   on them as the pages word them (a range not inside the bytes, a location beyond the
   length), never on the inputs of a probe (PROMPT.md §2.3 item 1).
 - The goldens of the area answer the items of "Unspecified" their probes observe; the items
-  above that say "Answer" restate the ones this memo needed to settle, and T13, the cut of
-  G12 between 25 and 32 bytes and the rule of S3 wait for the goldens of the probes added
-  after the first run. The statements that rest on the open source alone (D15, D44, D47 to
+  above that say "Answer" restate the ones this memo needed to settle, T13, the cut of G12 at
+  25 bytes and the rule of S3 among them; the unit of S3's rounding is open (N12). The statements that rest on the open source alone (D15, D44, D47 to
   D50) are checked by the goldens of B, G12 and S10; where a source and a golden disagree the
   golden decides.
 - The bridge entries (`_ObjectiveCBridgeable` on `Data` and `Date`, the custom `AnyHashable`
