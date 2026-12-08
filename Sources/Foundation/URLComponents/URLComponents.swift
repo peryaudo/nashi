@@ -36,10 +36,11 @@ open class NSURLComponents: NSObject, NSCopying {
         }
     }
 
-    /// Reached only by an object of a program's own subclass, whose copy the oracle answers with
-    /// an object that is not an `NSURLComponents` (`NSURLComponents_subclass_copy_type`).
+    /// Reached only by an object of a program's own subclass. The oracle's copy is no object of a
+    /// class rooted in `NSObject` (`NSURLComponents_subclass_copy_is_object_kinds`); the target
+    /// answers a null reference (docs/spec/Foundation/URLComponents.md, N9).
     open func copy(with zone: NSZone? = nil) -> Any {
-        nashiUnimplemented("NSURLComponents.copy(with:)")
+        unsafeBitCast(0 as UInt, to: AnyObject.self)
     }
 }
 

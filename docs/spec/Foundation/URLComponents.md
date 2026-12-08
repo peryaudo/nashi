@@ -40,7 +40,9 @@ three (N9, N10). The fourth run, after the N11 probes and
 added, left goldens for the N11 probes and the upcast probe, and none for the class-name-only
 probe. The fifth run, after `NSURLQueryItem_subclass_copy_class_name` was changed to mask the
 module, rewrote that probe's golden and again left none for the six `NSURLComponents_subclass_*`
-probes without one (N9, N10). The
+probes without one (N9, N10). A later run answered
+`NSURLComponents_subclass_copy_is_object_kinds` and `NSURLComponents_subclass_copy_is_value_kinds`
+and left no golden for `NSURLComponents_subclass_copy_null_reference` (N9). The
 goldens of the probes added for U27 to U30 (`bridge_*`, `URLQueryItem_bridge_*`,
 `NSURLComponents_class_name`, `NSURLQueryItem_init_class_name`,
 `NSURLComponents_subclass_copy_type`, the two `NSURLComponents_subclass_*_init_type` probes,
@@ -529,8 +531,10 @@ the string `https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2F
   (`NSURLComponents_class_name`), and `NSURLQueryItem(name:value:)` one of `_NSSwiftURLQueryItem`
   (`NSURLQueryItem_init_class_name`). The copy of an object of a program's own subclass of
   `NSURLComponents`, made by its inherited `init()`, is neither of that subclass nor an
-  `NSURLComponents`, and is not the receiver (`NSURLComponents_subclass_copy_type`); what it is
-  the golden does not record (N9). Both answers contradict what U26 reads in [D-ref]: the
+  `NSURLComponents`, and is not the receiver (`NSURLComponents_subclass_copy_type`), nor an
+  object of `NSObject` or of nine other classes and protocols
+  (`NSURLComponents_subclass_copy_is_object_kinds`, `NSURLComponents_subclass_copy_is_value_kinds`);
+  what it is no golden records (N9). Both answers contradict what U26 reads in [D-ref]: the
   initializers make objects of other classes, and `copy(with:)`, documented to return a new
   instance, returns no `NSURLComponents` for that subclass. The oracle run left no golden for
   `NSURLComponents_subclass_inherited_init` and `NSURLComponents_subclass_designated_init`. The
@@ -579,13 +583,25 @@ No public golden records these; each stays open until a probe with the stated in
   (no golden: the oracle's third run left none). ProbeKit writes no golden for a probe that
   stops (`conformance/ProbeKit/README.md`), so the run did not record the probe's end; which of
   its statements stopped it is not recorded, and the copy itself returned in
-  `NSURLComponents_subclass_copy_type`. The copy stays `nashiUnimplemented`; settling N9 needs the
+  `NSURLComponents_subclass_copy_type`. Settling N9 needed the
   oracle job's report of how that probe stopped, or a probe that records the class through a
   call the oracle completes.
   Added: `NSURLComponents_subclass_copy_is_object_kinds` and `NSURLComponents_subclass_copy_is_value_kinds`
   record only `is` checks on the copy (the call `NSURLComponents_subclass_copy_type` shows the oracle
   completes), so the golden tells what the copy is without using its class name. `NSURLComponents_subclass_copy_null_reference`
   keeps its place; if the oracle leaves it without a golden again, only the oracle's quarantine retires it.
+  The oracle answered both: the copy is none of `NSObject`, `NSNull`, `NSURLQueryItem`,
+  `NSCopying`, `NSString`, `NSNumber`, `NSURL`, `NSArray`, `NSDictionary`, `NSData` (every
+  record `false` in the two goldens), besides not `Sub`, not `NSURLComponents` and not the
+  receiver (A28). No golden records what it is. Implemented, not observed: the target's copy
+  answers a null reference, the one result that is no object of a class rooted in `NSObject`
+  and on which the retired probes that read its class (`NSStringFromClass(type(of: copied))`)
+  cannot finish, which agrees with their having no golden. The other candidate the goldens
+  leave, an object of a class not rooted in `NSObject`, has a class those probes could name.
+  `NSURLComponents_subclass_copy_null_reference` settles which when it has a golden
+  (`copyIsNullReference` is `true` for the null reference). The two probes test `NSNull`,
+  `NSURL` and `NSData` by type, so the target declares the three classes by name, each
+  `init()` `nashiUnimplemented` until its own area declares its members.
 - N10. A program's own subclass of `NSURLComponents` without a copy: its inherited `init()`, a
   designated initializer of its own that calls `super.init()`, and the conversion of either
   object to `URLComponents` (`NSURLComponents_subclass_inherited_init`,
@@ -772,7 +788,7 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
     one its name qualified by the module, and for any other Swift class the runtime's mangled
     `_Tt` name (A30). A program's own subclass gets an object of its own
     class from the inherited initializer and from a designated initializer of its own. The copy of an object of such a subclass of
-    `NSURLComponents` is `nashiUnimplemented` (N9); that of such a subclass of `NSURLQueryItem`
+    `NSURLComponents` is a null reference (N9); that of such a subclass of `NSURLQueryItem`
     is the receiver (N11). A conversion of an `NSURLQueryItem` reads its `name` and `value`
     properties, so a subclass's overrides decide the item (N13). Ended the process: the unconditional
     conversion of a `nil` `NSURLQueryItem` to `URLQueryItem` ([OSS-pin] unwraps it by force).
