@@ -415,6 +415,10 @@ Each item is asked for `xml` and for `binary` with `options: 0` unless it says o
   readings equal with lengths equal, readings equal with lengths differing, and readings
   unequal. The read-back answers are themselves stable across runs or not; a second quarantine
   of the new probe would say they are not.
+  The byte comparison for binary is asked on an input without dictionary keys, so no key order
+  is involved: public `w10_mutable_array_root_binary_bytes` records both writes succeeding and the
+  bytes of a mutable array of three mutable strings equal or not to those of the immutable
+  equivalent; the holdout probe of the same behavior uses other strings.
 
 ### X. The bytes of XML output
 
