@@ -5,16 +5,17 @@ Spec memo for the class `PropertyListEncoder` (PROMPT.md §7.6 step 2). Every st
 own-words summary of the cited page; nothing is quoted. "Unspecified" marks what the pages do
 not say; each such item names the public probes that ask the oracle. Probe names are relative
 to `conformance/probes/Foundation/PropertyListEncoder/`; holdout probes are counted but never
-named here (RULEBOOK R56). The pinned oracle is iOS 26.2 (`oracle/ORACLE_ENV.json`). The oracle
-has written goldens for the first 259 public probes; the statements marked "Observed" below are
-taken from those goldens and name the one they rest on (RULEBOOK R1). The probes added after
-the first review (see "After the first review") have no golden yet, and the items that name
-them are open until the oracle has run them.
+named here (RULEBOOK R56). The pinned oracle is iOS 26.2 (`oracle/ORACLE_ENV.json`). Each of
+the 280 public probes has a golden; the statements marked "Observed" are taken from those
+goldens and name the one they rest on (RULEBOOK R1). An item of "Unspecified" without such a
+statement is answered by the goldens of the probes it names and by nothing in this memo.
 
-`Foundation/PropertyListEncoder` is a baseline area (PROMPT_AMENDMENTS item 24): `Package.swift`
-has no `Foundation` target, `import Foundation` in a probe is the toolchain's module, and this
-unit is the memo, the `api-docs` entries, the probes, and their goldens. Nothing is written
-under `Sources/` (RULEBOOK R61).
+The area was written as a baseline area (PROMPT_AMENDMENTS item 24), judged against the
+toolchain's Foundation. Since 2026-12-07 it is being brought to the Nashi target
+(`conformance/TARGET_AREAS.txt`, ADR-0042): "What Nashi declares" says where the eight symbols
+come from there, and "For the implementer" what the probes need of the target beyond them. The
+sections "Linux, before the oracle" and the two "After ... review" sections are the record of
+the baseline unit and are kept as written.
 
 ## Sources
 
@@ -43,7 +44,20 @@ The pages of `Encoder`, `EncodableWithConfiguration`, `EncodingConfigurationProv
 `CodingUserInfoKey` were read for `docs/spec/Foundation/JSONEncoder.md` (its tags [Enc], [EWC],
 [ECP], [CUK]); what is taken from them here is what that memo says of them.
 
-Where a golden and a page disagree, the golden will decide (RULEBOOK R2).
+Read 2026-12-07 for the target, Apple's official open sources (PROMPT.md §2.1 item 4), each at
+the tag `swift-6.4.3-RELEASE`:
+
+| Tag | Source |
+|---|---|
+| [OSS-E] | swiftlang/swift-foundation, `Sources/FoundationEssentials/PropertyList/PlistEncoder.swift`, https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/PropertyList/PlistEncoder.swift (the copy under `ThirdParty/swift-foundation/`, whose `VERSION` names that tag) |
+| [OSS-D] | the same repository, `Sources/FoundationEssentials/PropertyList/PlistDecoder.swift`, https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/PropertyList/PlistDecoder.swift |
+| [OSS-S] | swiftlang/swift-corelibs-foundation, `Sources/Foundation/PropertyListSerialization.swift`, https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/Foundation/PropertyListSerialization.swift |
+
+[alias] and [PF] were fetched again on 2026-12-07 for the direction of the type alias (see
+"For the implementer").
+
+Where a golden and a page disagree, the golden decides (RULEBOOK R2); the same holds between a
+golden and an open source.
 
 ## Scope
 
@@ -337,7 +351,8 @@ the documentation permits (PROMPT.md §3):
   no outcome.
 - One encoder used from several threads at once, which `Sendable` permits.
 - Whether `PropertyListEncoder` can be subclassed: [E] shows `class` and says nothing about
-  `open`.
+  `open`. [OSS-E] declares it `open`. A probe would be a subclass that overrides
+  `encode(_:)`; it builds or it does not, and a probe that does not build gets no golden.
 - The conformances to `TopLevelEncoder` and `NetworkEncoder` (see "Scope").
 - A format made from a raw value that no case has: `init(rawValue:)` of the enumeration is
   failable [PF], so there is no such value to assign.
@@ -482,9 +497,115 @@ Two findings, neither marked must-fix.
   failing read-back probe beside passing `binary_bytes_*` probes of the same kinds may
   have its cause in `PropertyListSerialization`.
 
-## Declarations: none
+## Observed after the reviews
 
-`Package.swift` has no `Foundation` target, so this baseline area has no declarations
-(PROMPT_AMENDMENTS item 24, RULEBOOK R61). The declarations with
-`nashiUnimplemented("PropertyListEncoder.<member>")` bodies are due when `Sources/Foundation`
-becomes a target, and the area is then judged by the gate of item 14.
+The goldens of the probes the reviews added, read 2026-12-07. Each line names its golden and
+says no more than that golden records (RULEBOOK R70).
+
+- U1: `init_default_output_format` records the case `binary` and the raw value 200.
+- U3: `format_openstep_error_underlying_array` records that the underlying error of the
+  `invalidValue` is a `CocoaError` with the code 3852. [OSS-E] throws the code
+  `propertyListWriteInvalid` there, and `Sources/FoundationEssentials/Error/ErrorCodes.swift`
+  of the same repository gives that code the raw value 3852; the pages
+  https://developer.apple.com/documentation/foundation/cocoaerror/propertylistwriteinvalid and
+  https://developer.apple.com/documentation/foundation/nspropertylistwriteinvaliderror-swift.var
+  (fetched 2026-12-07) name the code and do not print its number. The outer description is
+  the one of U6, so the two errors differ only below the context.
+- U6: `top_level_error_underlying_int` records that the underlying error is itself an
+  `invalidValue` with an empty path, whose description names the static type of the value
+  (`Int`) and the kind of fragment it became (a number). `top_level_error_underlying_nil`
+  records the same for a nil `Int?`: the type is written `Optional<Int>` and the kind is a
+  string, which agrees with U8.
+- U8, U9: `nil_array_optionals` records a string element with the text `$null` where the nil
+  stood, so the guess of U9 at the marker was right and its two probes ask the right question.
+- U18: `xml_double_infinity` records the two infinities as real elements with the texts
+  `+infinity` and `-infinity`, and no error.
+- U43: `error_underlying_from_value` records that the underlying error is the probe's own
+  error and carries the number the probe threw (7).
+- U42, with U5: `configuration_instance_top_level_int` records no error and an XML document
+  whose only element is the integer. The configuration overload therefore does not refuse a
+  value that is no container, where `encode(_:)` does (`top_level_error_details_int`).
+
+The texts of the descriptions are one sentence per kind of fragment (boolean, number, string,
+date) and one for a value that encoded nothing, with the type's name set in; [OSS-E] has the
+five and the goldens of the `top_level_error_underlying_*` probes record those they reach. No
+table has to be recorded whole (RULEBOOK R68 does not apply): the kinds are four and the rule
+is the sentence.
+
+## What Nashi declares
+
+Nothing is declared by this unit, and no body is `nashiUnimplemented`: every one of the eight
+symbols of the area is declared and implemented on the target already.
+
+- The module `Foundation` of the target exports swift-foundation's `FoundationEssentials`
+  (ADR-0041, `ThirdParty/swift-foundation/README.md`), and [OSS-E] is one of its sources. It
+  declares the class, `init()`, `encode(_:)`, the two `encode(_:configuration:)` overloads,
+  `outputFormat`, `userInfo` (with `@preconcurrency`) and the conformance to `Sendable`, with
+  the signatures of the eight `api-docs` entries. The entries are unchanged.
+- The class is `open` there and its four members other than `init()` are `open` too; [E]
+  shows `class` and does not say (see "Not probed").
+- [OSS-E] states the availability of the conformance to `Sendable` as iOS 16.0, and [E] lists
+  the conformance without a version of its own; `api-docs` keeps the class's 8.0. No probe can
+  tell the two apart on a target whose deployment version is above both.
+- `PropertyListDecoder.PropertyListFormat`, the type of `outputFormat`, is on the target an
+  enumeration of its own with the cases `xml` (100), `binary` (200) and `openStep` (1),
+  declared in [OSS-D]; that file makes it an alias of
+  `PropertyListSerialization.PropertyListFormat` only in the build of Apple's framework. It
+  belongs to the area of `PropertyListDecoder` and has no `api-docs` entry yet.
+
+## For the implementer
+
+What [OSS-E] does, stated so that it can be held against the goldens; where a golden is named
+it records the same.
+
+- A new encoder writes the binary format (`init_default_output_format`) and has no user info.
+- `encode(_:)` encodes the value into a tree first. A tree that is a boolean, a number, a
+  string or a date is refused, each with its own sentence, and so is a value that encoded
+  nothing; data as the whole value is not among the refused kinds in [OSS-E], and
+  `top_level_data` and `top_level_data_binary` hold what the oracle does with it. Every error
+  that leaves the call, the value's own included, is wrapped once: `invalidValue` with the
+  value, an empty path, one fixed description and the caught error as the underlying error
+  (U6, U43).
+- `openStep` throws a `CocoaError` of the write-invalid code before anything is encoded, and
+  it is wrapped the same way (U3).
+- The overload that takes a configuration value has no check of the kind of the tree
+  (`configuration_instance_top_level_int`); the overload that takes a provider type calls it
+  with the provider's static configuration.
+- The format is read once, when a call begins.
+
+What the probes need of the target that this area does not hold. It was found by reading the
+probe sources and [OSS-D], [OSS-S]; nothing was built.
+
+- 259 of the 280 public probes name `PropertyListSerialization.PropertyListFormat` (the helper
+  that makes an encoder takes the format under that name), and 199 of them also call
+  `PropertyListSerialization.propertyList(from:options:format:)` and
+  `data(fromPropertyList:format:options:)` to read binary output back (see "Probes"). The 21
+  that name neither are the seven compile probes except `compile_outputFormat`, which is among
+  the 259, and `configuration_instance_openstep`, the four `format_openstep_encode_*`,
+  the four `top_level_error_details_*`, `init_default_user_info`,
+  `init_reference_semantics_user_info`, `userinfo_assign_whole_dictionary`,
+  `userinfo_int_value`, `userinfo_same_raw_value` and `userinfo_set_and_read_back`.
+- `PropertyListSerialization` is the area `Foundation/PropertyList` (ADR-0055 (e)); its class,
+  its two methods and the codec behind them are that area's, and this unit declares none of
+  it, so that the class and its `api-docs` entries exist once. Until that class is on main for
+  the target, the 259 probes do not build there and the area cannot be listed. The dependency
+  goes one way: no probe of this area is needed by that one.
+- The two names of the format must be one type, in whichever direction the alias runs:
+  `compile_outputFormat` binds the key path of `outputFormat` under both, and the helper hands
+  a `PropertyListSerialization.PropertyListFormat` to the property. [alias] and [PF] make the
+  enumeration `PropertyListSerialization`'s and the decoder's name the alias; on the target
+  the enumeration is the decoder's ([OSS-D]), and [OSS-S] shows the other direction, the alias
+  inside `PropertyListSerialization`. Either satisfies every probe of this area; which one
+  the target takes is decided in `Foundation/PropertyList`, where a probe that prints the
+  type's name would tell them apart.
+- A read-back probe that fails while the `binary_bytes_*` probes of the same kinds pass has
+  its cause in the reader or the XML writer of `PropertyListSerialization` ("After the second
+  review"): the digits of a real, the line breaks of data, the words for the infinities and
+  the order of the keys in that text are all the writer's.
+- The probes also use `Data`, `Date`, `URL`, `UUID`, `Decimal` (parsed with the locale
+  `en_US_POSIX`), `CocoaError` (the underlying error of U3 is found with a cast to it) and
+  `String(data:encoding:)`, all of which the target exports from swift-foundation
+  (`docs/known-gaps.md`, "Foundation on the target").
+- [OSS-E] is Apple's code under `ThirdParty/swift-foundation/`. If a golden disagrees with it,
+  the change is made there and recorded in that directory's README, as its three earlier
+  changes are; nothing of the encoder is copied into `Sources/Foundation/`.
