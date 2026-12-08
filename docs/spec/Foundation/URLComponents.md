@@ -566,9 +566,35 @@ No public golden records these; each stays open until a probe with the stated in
   keeps its reading (the conversion returns the empty value) until the oracle job's report of
   how the probes stopped, which belongs under an "Ended the process" section with the removal of
   the probes under PROMPT.md §7.2, settles it. The four probes without a golden stay until then.
-- N11. The copy of an object of a program's own subclass of `NSURLQueryItem`: no probe. It gives
-  an `_NSSwiftURLQueryItem` with the same name and value, the documented copy; settled by a probe
-  like N9's for `NSURLQueryItem(name:value:)` in a subclass.
+- N11. A program's own subclass of `NSURLQueryItem` (`final class Sub: NSURLQueryItem {}`, and a
+  `Sub` with a designated `init(tag:)` that calls `super.init(name:value:)` and writes the
+  required `init?(coder:)`): the class of the object its inherited initializer and its own make,
+  its `name` and `value`, and the class and fields of its copy. Public probes, none run by the
+  oracle yet: `NSURLQueryItem_subclass_inherited_init_type`, `..._inherited_init_fields`,
+  `..._inherited_init_nil_value`, `..._designated_init_type`, `..._designated_init_fields`,
+  `..._copy_type`, `..._copy_class_name`, `..._copy_fields`; the type probes stop before any read
+  and the class-name probe records no field, as the step-short variants of N9. Until the oracle
+  has run them the code's reading (the class of an object made for a subclass is the subclass;
+  the copy is an `_NSSwiftURLQueryItem` with the same fields) is unobserved; for the sibling
+  class the oracle contradicted the same reading (A28), so none of it is assumed. The holdout
+  set covers the copy's fields with other inputs.
+
+## Ended the process
+
+For the area's `NSURLComponents` subclass probes with no golden after the oracle's third run
+(`NSURLComponents_subclass_copy_class_name`, `..._inherited_init`, `..._designated_init`,
+`..._inherited_init_convert`, `..._designated_init_convert`), the oracle job's report of how each
+stopped is not in the worktree, so no stopping call is recorded here as observed. The calls the
+`_type` goldens (A28) leave as candidates: the conversion `s as NSURLComponents as URLComponents`
+of an object of a program's own subclass (receiver type: a final subclass of `NSURLComponents`
+with no copy of its own or with a designated `init(tag:)`; inputs: none; precondition: none can
+be given), and, for the copy probe, `NSStringFromClass(type(of: copied))` or `copied is NSNull` on
+the result of `copy(with: nil)`. Probes one step short and at the nearest other inputs, which the
+oracle can complete: `NSURLComponents_subclass_copy_class_name_only` (class name only, no
+`NSNull` test), `NSURLComponents_subclass_upcast` (`s as NSURLComponents` with no value
+conversion), and the existing `_type` probes. Whether the five probes stay is for the §7.2
+quarantine after the next oracle run reports; N9 and N10 are Unspecified items the code uses
+without a public golden until then.
 
 - N12. A class with an `@objc(Name)` attribute, by `NSStringFromClass(_:)`: the Linux toolchain
   has no Objective-C interop and rejects `@objc`, so no probe source builds on both (R41).
