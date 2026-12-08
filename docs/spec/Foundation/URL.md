@@ -586,9 +586,45 @@ probes; nothing here is a rule the oracle was seen to follow beyond them.
 
 ## Not probed
 
-No public golden records these. Each line gives inputs that tell the open answers apart; the
-probe author of the unit adds them where the implementation has to choose (R59, R70), and until
-a golden exists nothing here is an oracle answer.
+No public golden records these. Each line gives inputs that tell the open answers apart; until
+a golden exists nothing here is an oracle answer. The public probes written for them in this
+unit (72, R59) are, by line:
+
+- N-A: `appendingPathExtension_arabic_letter_mark`, `_left_to_right_mark`,
+  `_embedding_and_override_marks`, `_isolate_marks` (each mark of the range recorded, R68),
+  `_space_file_string`, `_right_to_left_mark_file_string`, `_non_ascii_file_string`,
+  `_space_filePath`, `_right_to_left_mark_filePath`, `_non_ascii_filePath`,
+  `_double_slash_root`, `_file_root`, `_space_before_dot`, `_slash_after_dot`.
+- N-B: `appending_path_hint_not_directory_double_trailing_slash`, `_trailing_slash_file`,
+  `appendingPathComponent_isDirectory_false_double_trailing_slash`, `_trailing_slash_file`.
+- N-C: `deletingLastPathComponent_double_dot_twice`, `_root_double_dot`, `_root_single_dot`,
+  `_relative_segment_double_dot`, `_relative_segment_single_dot`, `_file_double_dot_last`,
+  `_root_double_slash`, `_trailing_double_slash`.
+- N-D: `hash_filePath_relative_different_base`, `hash_query_reference_different_base`.
+- N-E: `init_filePath_hangul_syllable`, `_angstrom_sign`, `_ligature`,
+  `appending_path_non_ascii_file`, `path_property_file_encoded_non_ascii`,
+  `lastPathComponent_file_encoded_non_ascii`, `pathComponents_file_encoded_non_ascii` (these
+  three record Unicode scalar values, so composed and decomposed text differ in the golden),
+  `path_property_file_invalid_utf8`, `lastPathComponent_file_invalid_utf8`,
+  `init_fileSystemRepresentation_two_invalid_bytes`, `_truncated_sequence`.
+- N-F: `init_string_digit_start_no_colon`, `_digit_scheme_after_dot_slash`,
+  `_underscore_before_slash_then_colon`, `_digit_start_colon_opaque`,
+  `_scheme_starting_with_minus`, `_scheme_with_tilde`, `_scheme_with_space`, the last three
+  also as `init_string_encoding_false_*`; `init_string_encoding_true_path_escape_query_space`,
+  `_path_space_query_escape`, `_path_escape_fragment_space`, `_path_space_fragment_escape`,
+  `_user_escape_path_space`, `_user_space_path_escape`.
+- N-G: `user_method_false_colon_in_password`, `password_property_colon_inside`,
+  `URLComponents_colon_in_password`.
+- N-H: `lastPathComponent_invalid_utf8`, `pathComponents_invalid_utf8`,
+  `pathExtension_invalid_utf8`, `path_property_relative_to_invalid_utf8_base`.
+- N-I: `standardized_relative_up_to_empty`, `_relative_double_dot_only`,
+  `_relative_single_dot_only`, `_relative_dot_slash`, `_relative_climb_past_start`,
+  `_file_no_authority`, `_scheme_empty_authority` (`nashi://`), `_opaque_mailto`,
+  `_query_reference_to_base`, `_fragment_reference_to_base`; each records the relative string,
+  the absolute string and the base.
+
+The holdout tree gains 18 probes for these lines, each running the statements of one of the
+public probes above on other input text.
 
 - N-A. Path extension. (a) The other marks [SF-T] lists (U+061C, U+200E, U+202A to U+202E,
   U+2066 to U+2069) inside an argument, on `http://example.com/a/b`: appended percent-encoded as
