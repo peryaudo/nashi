@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Data/init_referencing_large_append",
+  "records": [
+    {
+      "key": "valueFirst",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "valueCount",
+      "kind": "value",
+      "value": 1001
+    },
+    {
+      "key": "referenceFirst",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "referenceLength",
+      "kind": "value",
+      "value": 1000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d70c9dd14ada096b7137de7f6309f5bdfdff44b730618f554260bc57e29f7df4"
+}

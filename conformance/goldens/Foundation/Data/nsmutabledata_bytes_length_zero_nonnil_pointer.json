@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/nsmutabledata_bytes_length_zero_nonnil_pointer",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bytesIsNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lengthAfterAppend",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f4bae41bbca9f347f7110ec2f25ddb68046a306065bba04cbc4f4943f108552"
+}

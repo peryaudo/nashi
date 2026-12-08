@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Data/nsdata_mutable_copy_of_bridged_slice",
+  "records": [
+    {
+      "key": "isMutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyLength",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "copyFirst",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "copyFirstAfter",
+      "kind": "value",
+      "value": 99
+    },
+    {
+      "key": "valueFirst",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "objectLength",
+      "kind": "value",
+      "value": 30
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d56bc6159371ce1d403744363b4c0dc26028948eef12b042277d7e470362af66"
+}

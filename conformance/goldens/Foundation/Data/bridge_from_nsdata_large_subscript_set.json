@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Data/bridge_from_nsdata_large_subscript_set",
+  "records": [
+    {
+      "key": "valueFirst",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "valueCount",
+      "kind": "value",
+      "value": 1000
+    },
+    {
+      "key": "referenceFirst",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "referenceLength",
+      "kind": "value",
+      "value": 1000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2aa4d47e0d4b28ce0dbc7041e3b037a3d189743ae5cd839610d88d6168306e23"
+}

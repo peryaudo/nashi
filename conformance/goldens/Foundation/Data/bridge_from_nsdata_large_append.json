@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Data/bridge_from_nsdata_large_append",
+  "records": [
+    {
+      "key": "valueFirst",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "valueCount",
+      "kind": "value",
+      "value": 1001
+    },
+    {
+      "key": "referenceFirst",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "referenceLength",
+      "kind": "value",
+      "value": 1000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b87b656cc8fd6f2c93d915eedb448a0ae5e9be3a8e08ee59aa91d17ed3b3b67"
+}
