@@ -533,9 +533,8 @@ for X3, `NSMutableAttributedString` for X4 and X5). Each bounding probe builds t
 and stops one step short of the removed call by changing only the index or range. The six
 bounding probes added after the first run (`x1_attributes_index5`, `x1_attribute_index5`,
 `x1_attributes_index0`, `x2_index5_limit_whole`, `x4_replace_at_end_empty`, `x5_insert_index0`)
-have no golden in `conformance/goldens/Foundation/NSAttributedString/` yet. Not probed: whether
-each returns, and what it answers, stays open until an oracle run records their goldens; until
-then a bound below that names one of them is the input that would settle it, not an answer.
+have their goldens in `conformance/goldens/Foundation/NSAttributedString/` (321 goldens for the
+321 public probes); a bound below that names one of them rests on that recorded golden.
 
 - X1. `attributes(at: 6, effectiveRange: nil)` (probe `x1_attributes_at_length`, removed) and
   `attribute(k, at: 6, effectiveRange: nil)` (probe `x1_attribute_at_length`, removed).
@@ -558,7 +557,9 @@ then a bound below that names one of them is the input that would settle it, not
   Precondition: for the members that change characters, the location of the range is not
   beyond the length, even when the range is empty. Bounded by `x4_delete_at_end_empty` and
   `x4_replace_at_end_empty` (the range (6, 0)). `addAttribute` with the range (7, 0)
-  (`x4_add_beyond_empty`) returned, so this precondition is not one of the attribute members.
+  (`x4_add_beyond_empty`) returned, so this precondition does not hold for `addAttribute`. For
+  `setAttributes`, `addAttributes`, `removeAttribute` and `replaceCharacters(in:with:)` taking an
+  attributed string the range (7, 0) is not probed; whether it returns stays open.
 - X5. `insert("X", at: -1)` (probe `x5_insert_minus1`, removed). Precondition: the index is not
   negative. Bounded by `x5_insert_index0` (index 0) and `u28_insert_at_length` (index equal to the
   length).
@@ -570,11 +571,9 @@ then a bound below that names one of them is the input that would settle it, not
 ## Linux results
 
 `make conform FILTER=Foundation/NSAttributedString` against the toolchain's Foundation
-([SCF]), 2026-12-07: 306 of the 321 public probes PASS and 15 FAIL, none TRAP. The six bounding
-probes named under "Ended the process" have no golden yet (`x1_attributes_index5`,
-`x1_attribute_index5`, `x1_attributes_index0`, `x2_index5_limit_whole`,
-`x4_replace_at_end_empty`, `x5_insert_index0`); their Linux results are owed by the run that
-follows the oracle's recording of them. `docs/known-gaps.md` names the 15; they stay out of `conformance/PASSING.txt` and are
+([SCF]), 2026-12-07: 306 of the 321 public probes PASS and 15 FAIL, none TRAP. The figure was
+re-taken with all 321 goldens present, the six bounding probes named under "Ended the process"
+among them, and is the same: 306 PASS, 15 FAIL. `docs/known-gaps.md` names the 15; they stay out of `conformance/PASSING.txt` and are
 owed by the later `area` item.
 
 ## A domain to be recorded whole
@@ -649,8 +648,8 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   `u1_substring_splits_pair`. The cells that ended the process have no probe now; "Ended the
   process" names the removed probes and the probes that bound each case (`x1_attributes_index5`,
   `x1_attribute_index5`, `x1_attributes_index0`, `x2_index5_limit_whole`,
-  `x4_replace_at_end_empty`, `x5_insert_index0` were added for that and still await their
-goldens). The column "Returns" is
+  `x4_replace_at_end_empty`, `x5_insert_index0` were added for that; their goldens are
+recorded). The column "Returns" is
   held by `a1_attributes_last_index`, `l1_longest_last_index`, `s3_substring_empty_at_end`,
   `x4_whole_range_returns`, `u28_insert_at_length` and `u17_enumerate_whole`. The cells of the
   column "Ends the process (documented)" have no probe: the pages say each raises, and a probe
