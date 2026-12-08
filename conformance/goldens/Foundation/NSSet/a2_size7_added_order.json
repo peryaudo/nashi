@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/a2_size7_added_order",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["7", "3", "6", "2", "5", "1", "4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e74f299ca78578bc6efb675c01ce45d6ee2b8128360c82295ebe9ed363269c9d"
+}

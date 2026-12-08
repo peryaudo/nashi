@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/a2_size8_immutable_order",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["5", "1", "6", "2", "7", "3", "8", "4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de0a0aa2f6930cf84213f49852867d7e3688c3628eea3ab3ca628d9f0f496239"
+}
