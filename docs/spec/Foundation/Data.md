@@ -405,8 +405,8 @@ O7. The bridge and `init(referencing:)`.
 
 ## N: asked with the declarations
 
-Unspecified: confirm with a probe. No golden decides these; each names inputs that tell the
-open answers apart. An address is never recorded, only a comparison of two addresses or with
+Unspecified: confirm with a probe. No golden decides these yet; each names inputs that tell
+the open answers apart, and the public probes written for it on 2026-12-07 follow the item. An address is never recorded, only a comparison of two addresses or with
 zero as a Bool. Until a golden exists, [SF] and [OV] are the only statement of the behavior and
 an implementation follows them (PROMPT.md §3).
 
@@ -414,62 +414,84 @@ an implementation follows them (PROMPT.md §3).
   `NSMutableData()` and `Data() as NSData`: record whether `UInt(bitPattern: n.bytes)` is 0.
   [NSm] says nil and declares a non-optional pointer; [SF] returns a fixed non-null placeholder
   from the bridged subclass when the storage has no bytes.
+  Probes: `nsdata_bytes_zero_length`, `nsmutabledata_bytes_zero_length`, `bridge_empty_bytes`.
 - N2. `init(bytes:length:)`: that it copies (overwrite the source after the call and read the
   object: old or new bytes); a `nil` pointer with length 0 (`length` 0, or the process ends);
   whether `NSData(bytes: p, length: 3) is NSMutableData`, and the same for
   `NSMutableData(bytes: p, length: 3)`.
+  Probes: `nsdata_init_bytes_length_copies`, `nsdata_init_nil_zero_length`, `nsdata_init_class`.
 - N3. `replaceBytes(in:withBytes:)`: a range inside the content (3 bytes, range `(1, 2)`, two
   new bytes: the result and `length`); a range that starts inside and ends past the end
   (3 bytes, `(2, 3)`: `length` 5 with the three new bytes, or 3); an empty range at the end
   (`(3, 0)`: unchanged or not); a range whose location is past the end is the exception the
   page names, which ends a process that does not catch it, so only its bounding inputs
   (`(3, 0)`, `(2, 1)`) can be recorded.
+  Probes: `nsmutabledata_replace_inside`, `nsmutabledata_replace_past_end`,
+  `nsmutabledata_replace_empty_at_end`, `nsmutabledata_replace_last_byte`.
 - N4. `append(_:length:)`: three bytes to an empty object and to one with content (`length`
   and the bytes); a length of 0; whether `bytes` of the object compares equal before and after
   an append of 4096 bytes is not asked, since both answers are permitted.
+  Probes: `nsmutabledata_append_to_empty`, `nsmutabledata_append_to_content`,
+  `nsmutabledata_append_zero_length`.
 - N5. Copies of the classes: whether `n.copy()` of an `NSData` made by `init(bytes:length:)` is
   the same object (`===`); whether `copy()` of an `NSMutableData` answers `is NSMutableData`
   with false and keeps its bytes when the original is changed afterwards; whether
   `mutableCopy()` of an `NSData` is an `NSMutableData` whose change leaves the original alone.
+  Probes: `nsdata_copy_identity`, `nsmutabledata_copy_immutable`, `nsdata_mutable_copy`.
 - N6. The object a value converts to: whether `(Data([1, 2, 3]) as NSData) is NSMutableData`,
   for 3 bytes and for 100; whether two conversions of the same empty value give the same
   object (`===`), and the same question for 100 bytes; whether `(d as NSData).copy()` is the
   same object as `d as NSData`, for a 100-byte value made by `Data(repeating:count:)` and for
   one made by `init(bytesNoCopy:count:deallocator:)` with `.none`, where [SF] says the two
   differ.
+  Probes: `bridge_result_is_mutable`, `bridge_empty_same_object`, `bridge_large_same_object`,
+  `bridge_copy_identity_repeating`, `bridge_copy_identity_no_copy_none`.
 - N7. A round trip: `startIndex` and the bytes of `(d[10..<20] as NSData) as Data` for a
   100-byte `d` ([SF]: 0 and the slice's bytes); whether the bytes of `(d as NSData) as Data`
   are at the same address as those of `d` for 100 bytes (taken over or copied).
+  Probes: `bridge_round_trip_slice_start_index`, `bridge_round_trip_same_address`.
 - N8. What `init(referencing:)` holds: for a 1000-byte `NSData`, whether the value's bytes are
   at the address of the reference's `bytes` (held or copied), and the same for `as Data`; for
   an `NSMutableData` of 1000 bytes, the value's bytes after the reference is changed (the
   3-byte case is on record in O7, where the inline form of O1 would copy in any case).
+  Probes: `init_referencing_large_same_address`, `bridge_from_nsdata_large_same_address`,
+  `init_referencing_large_mutable_later_change`.
 - N9. The raw values of the constants this area uses. They are one number per constant and no
   rule gives them, so the domain is recorded whole (RULEBOOK R68): `mappedIfSafe`, `uncached`,
   `alwaysMapped`; `atomic`, `withoutOverwriting`; `lineLength64Characters`,
   `lineLength76Characters`, `endLineWithCarriageReturn`, `endLineWithLineFeed`;
   `ignoreUnknownCharacters`; `backwards`, `anchored`. [SF] states them for its own structs as
   1, 2, 8; 1, 2; 1, 2, 16, 32; 1; 1, 2.
+  Probes: `option_raw_values_reading`, `option_raw_values_writing`,
+  `option_raw_values_base64_encoding`, `option_raw_values_base64_decoding`,
+  `option_raw_values_search`, all public.
 - N10. Names of types as text: `String(reflecting: Data.self)`,
   `String(reflecting: Data.ReadingOptions.self)` and the same for the other four option sets,
   `String(reflecting: Data.Deallocator.self)`. On the target the value type and the structs
   come from the module `FoundationEssentials` and describe themselves with it
   (`docs/known-gaps.md`); what iOS prints is not on record.
+  Probes: `type_name_data`, `type_name_option_sets`, `type_name_deallocator`.
 - N11. The limit of O2: two buffers of 100 bytes that differ only at index 79, and two that
   differ only at index 80 (same hash or not, each); two buffers of 14 bytes that differ in the
   last byte; a slice `10..<110` of a 200-byte buffer against the same slice with the byte at
   index 89 changed and with the byte at index 90 changed (whether the 80 count from the
   slice's start). A "same hash: true" is an answer; "false" for one pair is one too, since two
   different inputs of the hasher collide with negligible chance.
+  Probes: `hash_100_differ_at_79`, `hash_100_differ_at_80`, `hash_14_differ_last`,
+  `hash_slice_differ_at_89`, `hash_slice_differ_at_90`.
 - N12. The buffer `enumerateBytes(_:)` passes for a slice that does not start at 0, beyond the
   one input of O4: the slice `10..<20` of the 40 bytes 0 to 39 (the bytes 0 to 9, or 10 to 19);
   the slice `0..<3` of six bytes; the slice `4..<6` of the slice `2..<6` of the bytes 1 to 6;
   the slice `30..<40` of 40 bytes, where the buffer [SF] describes would end before the
   slice's own bytes begin.
+  Probes: `enumerate_bytes_slice_10_20_of_40`, `enumerate_bytes_slice_0_3_of_6`,
+  `enumerate_bytes_slice_of_slice`, `enumerate_bytes_slice_30_40_of_40`.
 - N13. O5 with a file of 100 bytes: the value after a write to its first byte and the file read
   again, or the end of the process; the same with `.mappedIfSafe`.
+  Probes: `file_read_mapped_100_then_mutate`, `file_read_mapped_if_safe_100_then_mutate`.
 - N14. `AnyHashable(n) == AnyHashable(d)` and `(n as AnyObject) as? Data` for an `NSData` `n`
   and a `Data` `d` with the same three bytes ([OV]: equal; the bytes).
+  Probes: `anyhashable_nsdata_equals_data`, `nsdata_cast_to_data_from_anyobject`.
 
 ## Unspecified: confirm with a probe
 
@@ -592,18 +614,30 @@ implementation may do whatever the documentation permits (PROMPT.md §3):
 
 ## Probes
 
-580 probes: 466 public and 114 holdout (19.7%).
+663 probes: 536 public and 127 holdout (19.2%).
 
 - Every `api-docs` entry has a compile probe, `compile_*` (PROMPT.md §7.5 item 2), named under
-  `compileProbe`; there are 78, all public since `api-docs` names them. A compile probe binds
+  `compileProbe`; there are 88, all public since `api-docs` names them. A compile probe binds
   the member to a closure, a key path, or a local generic function of the documented type and
   records one value. The 18 conformances of `Data` and three requirement members share
   `compile_conformances_Data`; `Data.Iterator`, its two conformances, and `next()` share
   `compile_type_Iterator`; the two reference classes share `compile_reference_classes`.
-- The entries added on 2026-12-07 are the exception until their probes are written: the five
-  option sets below `NSData` name the `compile_typealias_*` probes, which bind both names of
-  each type; the five members of the reference classes, the two conformances of `NSData` and
-  the five bridging entries have no compile probe yet, and the items of "N" have no probe.
+- The entries added on 2026-12-07: the five option sets below `NSData` name the
+  `compile_typealias_*` probes, which bind both names of each type; the five members of the
+  reference classes have one compile probe each (`compile_NSData_*`, `compile_NSMutableData_*`);
+  the two conformances of `NSData` share `compile_conformances_NSData`. The five bridging
+  entries are not public API (their names begin with an underscore), so no probe calls them by
+  name (PROMPT.md §2.3a); each compile probe uses the cast the member serves:
+  `compile_bridge_as_NSData` (`as NSData`, for the conformance and `_bridgeToObjectiveC()`),
+  `compile_bridge_unconditional_from` (`as Data` of an `NSData`),
+  `compile_bridge_conditional_from` (`as? Data`) and `compile_bridge_force_from` (`as! Data`).
+  For that reason `tools/api-coverage` counts fewer than three behavior probes for them; their
+  behavior is observed through the casts by the `bridge_*` probes and N6, N7, N8 and N14.
+- The behavior probes of the five reference members, written on 2026-12-07, beside the items of
+  "N": `nsdata_init_bytes_length_basic` and `nsdata_init_bytes_length_partial` (normal and a
+  length shorter than the source), `nsdata_length_large`, `nsmutabledata_bytes_after_append`,
+  `nsmutabledata_replace_then_bridge` and `nsmutabledata_append_after_referencing`
+  (interactions with the conversion and with `init(referencing:)`).
 - What the compile probes cannot show: a call that fits a documented overload may also fit
   another declaration, so `compile_init_contiguous` builds as well against the sequence
   initializer of `RangeReplaceableCollection`, `compile_resetBytes` against the generic
@@ -625,7 +659,12 @@ implementation may do whatever the documentation permits (PROMPT.md §3):
   a capacity above four memory pages, a file of tens of thousands of bytes, white space after
   valid Base-64 padding without the ignore option, NUL bytes under `.ignoreUnknownCharacters`,
   and slices of buffers of some hundred bytes through `enumerateBytes(_:)`, the raw
-  `withUnsafeBytes(_:)`, and the iterator. Those public twins are still to be written.
+  `withUnsafeBytes(_:)`, and the iterator. Their public twins were written on 2026-12-07 with
+  other inputs: `init_capacity_40000`, `file_write_40000_round_trip`,
+  `init_base64_string_padding_then_space`, `init_base64_data_ignore_unknown_nul_pair`,
+  `enumerate_bytes_slice_150_350_of_400`, `with_unsafe_bytes_raw_slice_200_260_of_400` and
+  `iterator_slice_120_270_of_400`. The holdout probes added on 2026-12-07 cover members and
+  items of "N" whose behavior a public probe listed above also observes with other inputs.
 - Bytes are recorded as arrays of integers, ranges as `[lowerBound, upperBound]`, an absent value
   as `null`. Values wider than a byte are written and read as little-endian explicitly.
 - The `file_*` probes need a place to write. They take it from

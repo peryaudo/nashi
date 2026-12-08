@@ -49654,7 +49654,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdata/init(bytes:length:)",
-      "area": "Foundation/Data"
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_NSData_init_bytes_length"
     },
     {
       "name": "NSData.length",
@@ -49671,7 +49672,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdata/length",
-      "area": "Foundation/Data"
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_NSData_length"
     },
     {
       "name": "NSData.bytes",
@@ -49688,7 +49690,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdata/bytes",
-      "area": "Foundation/Data"
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_NSData_bytes"
     },
     {
       "name": "NSMutableData.replaceBytes(in:withBytes:)",
@@ -49705,7 +49708,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutabledata/replacebytes(in:withbytes:)",
-      "area": "Foundation/Data"
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_NSMutableData_replaceBytes"
     },
     {
       "name": "NSMutableData.append(_:length:)",
@@ -49722,7 +49726,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutabledata/append(_:length:)",
-      "area": "Foundation/Data"
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_NSMutableData_append_length"
     },
     {
       "name": "NSData:NSCopying",
@@ -49739,7 +49744,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdata",
-      "area": "Foundation/Data"
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_conformances_NSData"
     },
     {
       "name": "NSData:NSMutableCopying",
@@ -49756,7 +49762,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdata",
-      "area": "Foundation/Data"
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_conformances_NSData"
     },
     {
       "name": "NSData.ReadingOptions",
@@ -49860,7 +49867,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/Data.swift",
-      "area": "Foundation/Data"
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_bridge_as_NSData"
     },
     {
       "name": "Data._bridgeToObjectiveC()",
@@ -49869,7 +49877,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/Data.swift",
-      "area": "Foundation/Data"
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_bridge_as_NSData"
     },
     {
       "name": "Data._forceBridgeFromObjectiveC(_:result:)",
@@ -49878,7 +49887,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/Data.swift",
-      "area": "Foundation/Data"
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_bridge_force_from"
     },
     {
       "name": "Data._conditionallyBridgeFromObjectiveC(_:result:)",
@@ -49887,7 +49897,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/Data.swift",
-      "area": "Foundation/Data"
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_bridge_conditional_from"
     },
     {
       "name": "Data._unconditionallyBridgeFromObjectiveC(_:)",
@@ -49896,7 +49907,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/Data.swift",
-      "area": "Foundation/Data"
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_bridge_unconditional_from"
     }
   ]
 }
