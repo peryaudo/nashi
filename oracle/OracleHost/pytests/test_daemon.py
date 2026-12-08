@@ -98,6 +98,8 @@ class DaemonCase(test_run.OracleRunCase):
             os.makedirs(os.path.dirname(os.path.join(self.main, relative)), exist_ok=True)
             shutil.copy(os.path.join(REPO, relative), os.path.join(self.main, relative))
         shutil.copytree(os.path.join(REPO, "oracle", "OracleHost", "Sources"), os.path.join(self.main, "oracle", "OracleHost", "Sources"))
+        for name in ("judge.py", "compare.py"):  # the reader of the lists of passing probes (ADR-0059)
+            self.write("tools/comparator/" + name, self.read(os.path.join(REPO, "tools", "comparator", name)))
         self.write("toolchain/SWIFT_VERSION", b"6.4.3\n")
         self.write(".gitignore", b".worktrees/\noracle/results/\noracle/cache/\noracle/queue/\nharness/state/\n")
         self.write("tools/r2", FAKE_R2.encode())
@@ -583,6 +585,142 @@ class OtherSet(DaemonCase):
         self.assertTrue(os.path.islink(stale))
         self.assertEqual(self.read(elsewhere), b"of an earlier run\n")
         self.assertFalse(os.path.lexists(self.golden_file(a)))
+
+
+class ChangedProbe(DaemonCase):
+    """ADR-0059, oracle/OracleHost/README.md "What is written": a probe edited after its golden whose
+    three runs now disagree is quarantined, and the golden of the earlier source goes, unless a list
+    of passing probes names it, the golden is of this same source or says of none, or the golden
+    is in the other set. Each refusal fails its own probe only."""
+
+    CHANGED = "the golden of an earlier oracle run, made from another source of this probe, was removed; this source has no golden (ADR-0059)"
+    LINE = "%s oracle: 3 runs did not agree"
+
+    def goldened_then_edited(self, identifier, held=False):
+        """A probe with the golden of its first source, edited since, whose runs now disagree."""
+        self.probe(identifier, held)
+        self.assertEqual(self.ask(identifier), 0, self.stderr + self.daemon_log())
+        first = self.read(self.golden_file(identifier, held))
+        path = os.path.join(self.root, "conformance", HELD if held else "probes", identifier + ".swift")
+        source = self.read(path) + b"// the record changed\n"
+        self.write(os.path.relpath(path, self.root), source)
+        self.sources[identifier] = digest(source)
+        # The stand-in host counts a probe's launches across jobs: the first job's three agreed.
+        self.machine.setdefault("probes", {})[identifier] = {"values": [1, 1, 1, 1, 2, 1]}
+        return first
+
+    def quarantine_text(self, worktree=None):
+        path = os.path.join(worktree or self.root, "conformance", "quarantine.txt")
+        return self.read(path).decode() if os.path.lexists(path) else None
+
+    def test_the_golden_of_the_earlier_source_goes_and_the_line_is_appended_in_both_sets(self):
+        for held, identifier in ((False, "Foundation/Data/edited"), (True, "Foundation/Data/edited_held")):
+            with self.subTest(held=held):
+                self.goldened_then_edited(identifier, held)
+                self.assertEqual(self.ask(identifier), 1, self.stderr + self.daemon_log())
+                self.assertEqual(self.probe_entry(identifier)["status"], "quarantined")
+                self.assertEqual(self.probe_entry(identifier)["detail"], self.CHANGED + "\nthe 3 runs did not record the same")
+                self.assertNotIn("golden", self.probe_entry(identifier))
+                self.assertFalse(os.path.lexists(self.golden_file(identifier, held)))
+                self.assertFalse(os.path.lexists(self.golden_file(identifier, not held)))
+                self.assertIn(self.LINE % identifier + "\n", self.quarantine_text())
+                self.assertEqual("holdout_result" in self.public, held)
+
+    def test_the_replay_from_the_cache_does_the_same_in_another_worktree(self):
+        a = "Foundation/Data/edited"
+        first = self.goldened_then_edited(a)
+        self.assertEqual(self.ask(a), 1, self.stderr + self.daemon_log())
+        launches = len(self.launches())
+        other = self.worktree("shard-1")
+        for relative, data in (("conformance/probes/%s.swift" % a, self.read(os.path.join(self.root, "conformance", "probes", a + ".swift"))),
+                               (self.golden(a), first)):
+            os.makedirs(os.path.dirname(os.path.join(other, relative)), exist_ok=True)
+            with open(os.path.join(other, relative), "wb") as f:
+                f.write(data)
+        self.assertEqual(self.ask(a, worktree=other), 1, self.stderr + self.daemon_log())
+        self.assertEqual((self.probe_entry(a)["status"], self.probe_entry(a)["cached"]), ("quarantined", True))
+        self.assertEqual(self.probe_entry(a)["detail"].split("\n")[0], self.CHANGED)
+        self.assertFalse(os.path.lexists(self.golden_file(a, worktree=other)))
+        self.assertEqual(self.quarantine_text(other), self.LINE % a + "\n")
+        self.assertEqual(len(self.launches()), launches)
+        # Asked again where the line stands and the golden is gone, the replay changes nothing.
+        self.assertEqual(self.ask(a, worktree=other), 1, self.stderr + self.daemon_log())
+        self.assertEqual(self.probe_entry(a)["detail"], "the 3 runs did not record the same")
+        self.assertEqual(self.quarantine_text(other), self.LINE % a + "\n")
+
+    def test_each_refusal_holds_for_its_own_probe_and_names_it(self):
+        listed = "Foundation/Data/listed"
+        same = "Foundation/Data/same_source"
+        unreadable = "Foundation/Data/no_digest"
+        moved = "Foundation/Data/moved_back"
+        for identifier in (listed, same, unreadable):
+            self.goldened_then_edited(identifier)
+        golden = {identifier: self.read(self.golden_file(identifier)) for identifier in (listed, same)}
+        with open(os.path.join(self.root, "conformance", "PASSING.txt"), "w") as f:
+            f.write(listed + "\n")
+        with open(self.golden_file(same), "wb") as f:  # as if an earlier run had agreed for this source
+            golden[same] = document(same, self.sources[same], 1)
+            f.write(golden[same])
+        with open(self.golden_file(unreadable), "wb") as f:
+            golden[unreadable] = b'{"probe": "%s", "records": []}\n' % unreadable.encode()
+            f.write(golden[unreadable])
+        self.probe(moved, held=True)
+        public = self.golden_file(moved)
+        with open(public, "wb") as f:
+            golden[moved] = document(moved, "0" * 64, 1)
+            f.write(golden[moved])
+        self.machine["probes"][moved] = {"values": [1, 2, 1]}
+        edited = "Foundation/Data/edited"
+        self.goldened_then_edited(edited)
+        plain = self.probe("Foundation/Data/unstable")
+        self.machine["probes"][plain] = {"values": [1, 2, 2]}
+        steady = self.probe("Foundation/Data/steady")
+        self.assertEqual(self.ask(listed, same, unreadable, moved, edited, plain, steady), 4, self.stderr + self.daemon_log())
+        self.assertEqual({p["id"]: p["status"] for p in self.result["probes"]},
+                         {listed: "error", same: "error", unreadable: "error", moved: "error", edited: "quarantined", plain: "quarantined",
+                          steady: "golden"})
+        reasons = {listed: "a list of passing probes names", same: "for this same source", unreadable: "does not name this probe and a source_sha256",
+                   moved: "a golden of an earlier run is there for the same id in the other set"}
+        for identifier, reason in reasons.items():
+            detail = self.probe_entry(identifier)["detail"]
+            self.assertTrue(detail.startswith("no quarantine line was appended: "), detail)
+            self.assertIn(reason, detail)
+            path = public if identifier == moved else self.golden_file(identifier)
+            self.assertIn(path, detail)
+            self.assertEqual(self.read(path), golden[identifier])
+            for other in reasons:
+                if other != identifier:
+                    self.assertNotIn(other, detail)
+        self.assertFalse(os.path.lexists(self.golden_file(moved, True)))
+        self.assertFalse(os.path.lexists(self.golden_file(edited)))
+        self.assertEqual(self.read(self.golden_file(steady)), document(steady, self.sources[steady], 1))
+        self.assertEqual(sorted(self.quarantine_text().splitlines()), sorted([self.LINE % edited, self.LINE % plain]))
+
+    def test_a_public_probe_refused_for_a_holdout_golden_is_named_only_in_the_protected_result(self):
+        q = "Foundation/Data/moved_out"
+        self.probe(q)
+        stale = self.golden_file(q, True)
+        os.makedirs(os.path.dirname(stale))
+        with open(stale, "wb") as f:
+            f.write(document(q, "0" * 64, 1))
+        a = self.probe("Foundation/Data/count")
+        self.machine["probes"] = {q: {"values": [1, 2, 1]}}
+        self.assertEqual(self.ask(q, a), 4, self.stderr + self.daemon_log())
+        self.assertIn("holdout_result", self.public)
+        self.assertNotIn("_" + HELD, self.stdout)
+        self.assertIn(stale, self.probe_entry(q)["detail"])
+        self.assertEqual(self.probe_entry(a)["status"], "golden")
+        self.assertIsNone(self.quarantine_text())
+
+    def test_unreadable_lists_of_passing_probes_refuse_and_remove_nothing(self):
+        a = "Foundation/Data/edited"
+        first = self.goldened_then_edited(a)
+        with open(os.path.join(self.root, "conformance", "PASSING.txt"), "w") as f:
+            f.write("not an id\n")
+        self.assertEqual(self.ask(a), 4, self.stderr + self.daemon_log())
+        self.assertIn("PASSING.txt:1: 'not' is not a probe id", self.probe_entry(a)["detail"])
+        self.assertEqual(self.read(self.golden_file(a)), first)
+        self.assertIsNone(self.quarantine_text())
 
 
 class Screenshots(DaemonCase):

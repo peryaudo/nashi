@@ -62,7 +62,11 @@ The daemon holds `harness/state/oracle.lock`, which holds its process id.
 6. Appends the quarantine lines to the worktree's `conformance/quarantine.txt`, then writes the
    goldens to `conformance/goldens/<id>.json`, for a holdout probe
    `conformance/goldens/_holdout/<id>.json`, with the writers of `run.py` and so by its rules on
-   entries that are in the way. When the quarantine lines cannot be written, no golden is.
+   entries that are in the way. When the quarantine lines cannot be written, no golden is. A
+   quarantined probe whose golden in its own set was made from another source, and which no list
+   of passing probes names, loses that golden after its line is written (ADR-0059; the rule and
+   its refusals, each of which fails only its own probe, are in `oracle/OracleHost/README.md`,
+   "What is written").
 
 ## Cache
 

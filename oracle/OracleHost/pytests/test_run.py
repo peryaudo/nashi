@@ -1985,6 +1985,40 @@ class LeftOver(OracleRunCase):
                 with open(held_place, "rb") as f:
                     self.assertEqual(f.read(), b"held\n")
 
+    def test_the_quarantine_writer_takes_the_place_of_a_golden_of_another_source_only(self):
+        """ADR-0059: run.quarantine with `replacing` appends the line beside a golden of another
+        source, which the caller removes, and refuses a golden of this source, one without a
+        source, and a golden of the other set; nothing is appended when it refuses."""
+        run = load_source("nashi_oracle_run_under_test", os.path.join(os.path.dirname(HERE), "run.py"))
+        identifier = "Foundation/Data/count"
+        source = hashlib.sha256(b"now").hexdigest()
+        cases = (("of another source", False, document(identifier, hashlib.sha256(b"before").hexdigest(), 1), None),
+                 ("of this source", False, document(identifier, source, 1), "for this same source"),
+                 ("of no source", False, b'{"probe": "Foundation/Data/count"}\n', "does not name this probe and a source_sha256"),
+                 ("of another probe", False, document("Foundation/Data/other", hashlib.sha256(b"before").hexdigest(), 1),
+                  "does not name this probe and a source_sha256"),
+                 ("not JSON", False, b"{", "cannot say of which source it is"),
+                 ("in the other set", True, document(identifier, hashlib.sha256(b"before").hexdigest(), 1), "in the other set"))
+        for what, other_set, body, refused in cases:
+            with self.subTest(what):
+                self.reset()
+                place = os.path.join(self.out, self.golden(identifier, other_set))
+                os.makedirs(os.path.dirname(place))
+                with open(place, "wb") as f:
+                    f.write(body)
+                if refused is None:
+                    self.assertEqual(run.changed_golden(self.out, identifier, False, source), place)
+                    run.quarantine(self.out, [identifier], {identifier: (False, source)})
+                    self.assertEqual(self.quarantine_lines(), ["%s oracle: 3 runs did not agree" % identifier])
+                else:
+                    with self.assertRaisesRegex(ValueError, re.escape(place) + ".*" + refused):
+                        run.quarantine(self.out, [identifier], {identifier: (False, source)})
+                    self.assertEqual(self.written(), [self.golden(identifier, other_set)])
+                with open(place, "rb") as f:
+                    self.assertEqual(f.read(), body)
+        self.reset()
+        self.assertIsNone(run.changed_golden(self.out, identifier, False, source))
+
     def test_the_container_keeps_neither_plan_nor_output_and_what_is_not_the_runs_stays(self):
         a = self.probe("Foundation/Data/count")
         b = self.probe("Foundation/Data/crashes")

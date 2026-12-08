@@ -624,14 +624,7 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
     twins = sorted({area_of(probe_id).casefold() for ids in spelled.values() if len(ids) > 1 for probe_id in ids})
     if twins:
         raise ConformError("probe ids of the public set and the holdout differ only in case, in: %s" % ", ".join(twins))
-    listed = {}
-    for kind in (PUBLIC, HOLDOUT):
-        listed[kind] = read_id_list(root, PASSING_FILES[kind], secret=kind == HOLDOUT)
-        if listed[kind] is None:
-            if status is not None and (kind == PUBLIC or any(HOLDOUT in by_set for by_set in status.values())):
-                raise ConformError("%s is missing though STATUS.json records a run that wrote it; the ratchet cannot be checked without it"
-                                   % "/".join(PASSING_FILES[kind]))
-            listed[kind] = set()
+    listed = passing_lists(root, status)
     sets = [PUBLIC, HOLDOUT] if holdout or mode == "ratchet" else [PUBLIC]
     report = Report()
     report.baseline = baseline
@@ -764,6 +757,21 @@ def is_counts(value):
     if any(type(v) is not int or v < 0 for v in value.values()):
         return False
     return value["total"] > 0 and value["total"] == sum(value[result.lower()] for result in RESULTS)
+
+
+def passing_lists(root, status):
+    """The ids of both lists of passing probes, by set, given the counts `read_status` read. A list
+    that is missing is empty unless STATUS.json records a run that wrote it; then it is an error,
+    since what the list held cannot be told. harness/oracle-daemon reads the lists with this too."""
+    listed = {}
+    for kind in (PUBLIC, HOLDOUT):
+        listed[kind] = read_id_list(root, PASSING_FILES[kind], secret=kind == HOLDOUT)
+        if listed[kind] is None:
+            if status is not None and (kind == PUBLIC or any(HOLDOUT in by_set for by_set in status.values())):
+                raise ConformError("%s is missing though STATUS.json records a run that wrote it; the ratchet cannot be checked without it"
+                                   % "/".join(PASSING_FILES[kind]))
+            listed[kind] = set()
+    return listed
 
 
 def read_status(root):

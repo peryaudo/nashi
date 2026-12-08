@@ -1204,11 +1204,73 @@ def write_golden(out, probe, data):
     return written, os.path.relpath(earlier, out)
 
 
-def quarantine(out, identifiers):
+SOURCE_DIGEST = re.compile(r"[0-9a-f]{64}\Z")
+CHANGED = ("the golden of an earlier oracle run, made from another source of this probe, was removed; "
+           "this source has no golden (ADR-0059)")
+
+
+def golden_entry(out, identifier, holdout):
+    """The path of the probe's golden in one set, or None when there is none. Every directory on
+    the way must be a real directory spelled exactly so, and the golden a regular file spelled
+    exactly so; anything else may hide a golden and raises ValueError naming the entry."""
+    parts = identifier.split("/")
+    directory = out
+    for name in ["conformance", "goldens"] + (["_holdout"] if holdout else []) + parts[:2]:
+        directory = enter(directory, name, False)
+        if directory is None:
+            return None
+    name = parts[2] + ".json"
+    twins = [entry for entry in os.listdir(directory) if entry.lower() == name.lower() and entry != name]
+    if twins:
+        raise ValueError("%s: %s is there in another letter case" % (os.path.join(directory, twins[0]), name))
+    path = os.path.join(directory, name)
+    if not os.path.lexists(path):
+        return None
+    if not stat.S_ISREG(os.lstat(path).st_mode):
+        raise ValueError("%s: in the place of a golden and not a regular file" % path)
+    return path
+
+
+def changed_golden(out, identifier, holdout, source):
+    """For a probe of this source whose runs did not agree: the path of the golden in its own set
+    that an earlier oracle run made from another source, which this outcome supersedes (ADR-0059),
+    or None when the probe has no golden. Raises OtherSet for a golden of the id in the other set,
+    and ValueError naming the golden for one of this same source or one that does not say of
+    which source of this probe it is: no outcome of this source supersedes those."""
+    try:
+        other = golden_entry(out, identifier, not holdout)
+    except ValueError as error:
+        raise OtherSet("%s; it stands where the golden of the same id in the other set of probes would be" % error)
+    if other is not None:
+        raise OtherSet("%s: a golden of an earlier run is there for the same id in the other set of probes; %s" % (other, OTHER_SET))
+    path = golden_entry(out, identifier, holdout)
+    if path is None:
+        return None
+    data = read_regular(path, "the golden")
+    try:
+        golden = strict_json(data, "the golden")
+    except ValueError as error:
+        raise ValueError("%s: %s, so it cannot say of which source it is" % (path, error))
+    digest = golden.get("source_sha256") if isinstance(golden, dict) else None
+    if not isinstance(golden, dict) or golden.get("probe") != identifier or not isinstance(digest, str) or not SOURCE_DIGEST.match(digest):
+        raise ValueError("%s: the golden does not name this probe and a source_sha256 of 64 hexadecimal digits" % path)
+    if digest == source:
+        raise ValueError("%s: a golden of an earlier run is there for this same source, whose %d runs did not agree now; one source "
+                         "with two outcomes is a contradiction between oracle runs (PROMPT.md §2.3)" % (path, RUNS))
+    return path
+
+
+def quarantine(out, identifiers, replacing=None):
     """Appends the probes to conformance/quarantine.txt, each once. A golden that an earlier
     run left for one of them says the opposite of this outcome, and no tool may remove it:
-    nothing is appended then, and the error names the golden."""
+    nothing is appended then, and the error names the golden. `replacing` maps each probe whose
+    golden of another source the caller removes after the line is written (ADR-0059) to its set
+    and source; for those, changed_golden decides instead."""
+    replacing = replacing or {}
     for identifier in identifiers:
+        if identifier in replacing:
+            changed_golden(out, identifier, *replacing[identifier])
+            continue
         for holdout in (False, True):
             if os.path.lexists(golden_file(out, identifier, holdout)):
                 raise ValueError("%s: a golden of an earlier run is there for a probe whose %d runs did not agree; a golden "

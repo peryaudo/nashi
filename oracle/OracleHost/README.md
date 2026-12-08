@@ -325,6 +325,25 @@ What an earlier run left (RULEBOOK R57):
   holdout golden as the run does, returning the golden written and the golden removed. The daemon
   calls it for every probe of status `golden`, whether its outcome is new or replayed from the
   cache, which holds only outcomes whose three runs agreed for that source in that environment.
+- A probe edited after its golden (ADR-0059). The daemon, writing an outcome `quarantined`
+  (new or replayed from the cache) into the worktree that asked, quarantines the probe and
+  removes its golden when all of these hold: the golden is in the probe's own set, it is a
+  regular file reached as above, it is a JSON object whose `probe` is the id and whose
+  `source_sha256` (64 hexadecimal digits) differs from the source that ran, no golden of the id is
+  in the other set, and neither `conformance/PASSING.txt` nor the holdout's list names the probe
+  (read as the comparator reads them, `passing_lists` of `tools/comparator/judge.py`). The line
+  is appended first (`quarantine` of `run.py` with `replacing`, which checks the golden again with
+  `changed_golden`), then the golden is removed; the probe is `quarantined` and its `detail` starts
+  with the line `CHANGED` of `run.py`; when the removal fails, the line stays and the probe is
+  `error` naming the golden. Every other case stays refused as above: a golden of this same
+  source, one that does not say of which source of this probe it is, a probe a list names, a
+  golden in the other set, a list that cannot be read. A refusal makes only that probe `error`,
+  with a `detail` that starts `no quarantine line was appended:` and names its golden; the other
+  probes of the job get their lines, goldens, and removals, so the result names every refused
+  probe. A public probe refused for a golden in the holdout makes the result one of the holdout
+  ("Result" of `oracle/README.md`). Only a `quarantine.txt` that cannot be appended to still holds
+  back every golden and line of the job. `harness/commit-goldens` commits the removal beside the
+  line. `run.py` itself, on the Mac, writes into an `--out` of its own and does not do this.
 
 Nothing is written through an entry that is not what it should be. A component of a golden's path
 that is a symbolic link or not a directory, a golden's name taken by something that is not a

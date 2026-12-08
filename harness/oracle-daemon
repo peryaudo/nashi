@@ -206,6 +206,80 @@ def run_module():
     return module
 
 
+def judge_module():
+    """tools/comparator/judge.py of the daemon's own tree, the reader of the lists of passing probes."""
+    directory = os.path.join(ROOT, "tools", "comparator")
+    if directory not in sys.path:
+        sys.path.insert(0, directory)
+    try:
+        import judge
+    except ImportError as error:
+        raise ValueError("tools/comparator/judge.py, which reads the lists of passing probes, cannot be loaded (%s)" % error)
+    return judge
+
+
+def passing(worktree):
+    """The ids of both lists of passing probes of the worktree, as the comparator reads them."""
+    judge = judge_module()
+    try:
+        listed = judge.passing_lists(worktree, judge.read_status(worktree))
+    except judge.ConformError as error:
+        raise ValueError(str(error))
+    return listed[judge.PUBLIC] | listed[judge.HOLDOUT]
+
+
+def superseded(run, worktree, probe, listed):
+    """The golden of another source that the quarantine of this disagreeing probe removes, or None
+    (ADR-0059); raises ValueError, or run.OtherSet when the golden in the way is of the other set.
+    `listed` gives the ids of the lists of passing probes, read once and only when asked."""
+    path = run.changed_golden(worktree, probe.id, probe.holdout, probe.digest)
+    if path is not None and probe.id in listed():
+        raise ValueError("%s: a golden of another source is there for a probe that a list of passing probes names; it stays under "
+                         "the ratchet (PROMPT.md §2.3 item 4)" % path)
+    return path
+
+
+def quarantine_into(run, worktree, probes, seen):
+    """Appends the lines of the disagreeing probes and removes the goldens of other sources they
+    supersede. A probe that cannot be quarantined fails alone, naming why; returns why no golden
+    can be written at all when the list itself cannot be appended to, else None."""
+    lists = []
+
+    def listed():
+        if not lists:
+            lists.append(passing(worktree))
+        return lists[0]
+
+    removing = {}
+    for probe in probes:
+        try:
+            removing[probe.id] = superseded(run, worktree, probe, listed)
+        except run.OtherSet as error:
+            seen["holdout"] = seen["holdout"] or not probe.holdout
+            probe.fail("no quarantine line was appended: %s" % error)
+        except (ValueError, OSError) as error:
+            probe.fail("no quarantine line was appended: %s" % error)
+    kept = [probe for probe in probes if probe.status == "quarantined"]
+    if not kept:
+        return None
+    try:
+        run.quarantine(worktree, [probe.id for probe in kept],
+                       {probe.id: (probe.holdout, probe.digest) for probe in kept if removing[probe.id] is not None})
+    except (ValueError, OSError) as error:
+        return "the quarantine list cannot be appended to, so no golden was written: %s" % error
+    for probe in kept:
+        if removing[probe.id] is None:
+            continue
+        try:
+            os.remove(removing[probe.id])
+        except OSError as error:
+            probe.fail("the quarantine line was appended, and %s, the golden of another source, could not be removed (%s)"
+                       % (removing[probe.id], type(error).__name__))
+            continue
+        probe.detail = "\n".join(part for part in (run.CHANGED, probe.detail) if part)
+    return None
+
+
 def shown(relative):
     """A path for a diagnostic; one below the holdout is named down to its area only (PROMPT.md §7.4)."""
     parts = relative.split("/")
@@ -533,13 +607,7 @@ def run_probes(run, job, scratch, seen):
             raise Refused(EXIT_FAILED, "what the Mac sent back is not an archive (%s)" % type(error).__name__)
 
     # Into the requesting worktree, cached and new alike: the quarantine lines before any golden.
-    disagreeing = [probe for probe in probes if probe.status == "quarantined"]
-    blocked = None
-    if disagreeing:
-        try:
-            run.quarantine(worktree, [probe.id for probe in disagreeing])
-        except (ValueError, OSError) as error:
-            blocked = "the quarantine list cannot be appended to, so no golden was written: %s" % error
+    blocked = quarantine_into(run, worktree, [probe for probe in probes if probe.status == "quarantined"], seen)
     for probe in probes:
         if blocked is not None and probe.status in ("golden", "quarantined"):
             probe.fail(blocked)
