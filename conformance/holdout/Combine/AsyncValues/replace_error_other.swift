@@ -317,6 +317,7 @@ func probe_Combine_AsyncValues_replace_error_other(_ r: Recorder) {
         var iterator = Step.watched(subject.value.replaceError(with: -2), requests).values.makeAsyncIterator()
         await Step.next(&iterator, out)
         await Step.next(&iterator, out)
+        await gate.pass()
         await Step.next(&iterator, out)
         out.add("done")
     }
@@ -328,6 +329,7 @@ func probe_Combine_AsyncValues_replace_error_other(_ r: Recorder) {
         return halt("the second request", [("requests", requests), ("outcomes", out)])
     }
     subject.value.send(completion: .failure(.second))
+    gate.open()
     guard run.wait({ out.has("done") }) else {
         return halt("the last outcome", [("requests", requests), ("outcomes", out)])
     }
