@@ -6,9 +6,9 @@
 // `BuiltInUnicodeScalarSet` reads for `.canonicalDecomposable`), into its decomposition by the
 // standard library's normalization form D, and each run of combining marks is put in the order of
 // their canonical combining classes, as `_decomposed` of `String+Internals.swift` does for file
-// system text. The set is the oracle's: the init_filePath_decomposition_* probes of Foundation/URL
-// record which scalars from U+0080 to U+2FFFF the oracle's decomposition changes
-// (docs/spec/Foundation/URL.md, N-E (a)), and the standard library's form D changes two more.
+// system text. The set is the oracle's: the memo docs/spec/Foundation/URL.md records which
+// scalars from U+0080 to U+2FFFF the oracle's decomposition changes (N-E (a)), and the standard
+// library's form D changes two more.
 
 @_spi(_Unicode) import Swift
 internal import _FoundationCShims

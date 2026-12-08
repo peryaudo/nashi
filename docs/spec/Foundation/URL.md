@@ -799,7 +799,11 @@ target (`make conform FILTER=Foundation/URL` with the line, 2026-12-08): the fiv
 `Foundation/PropertyListSources`) and `compile_URL_reference_type` needs `NSURL`
 (`Foundation/NSURLImplementation`), so the line waits for those two items. Until then the probes are built with the official toolchain,
 and neither the 41 probes of "Observed" nor the 72 of "Settled by the second run" are listed in
-`conformance/PASSING.txt` (`docs/known-gaps.md`). No process-stopping call
+`conformance/PASSING.txt` (`docs/known-gaps.md`). Meanwhile `make check` holds each rule of
+README change 7 and the declaration of `decomposedStringWithCanonicalMapping` through the unit
+test `URLTests.testTheChangedRulesHold` (`Sources/Foundation/Bridge/Tests/URLTests.swift`), which
+builds and runs the program `Sources/Foundation/URL/Tests/Programs/URLs` on the target: 153 checks
+of the rules of O-A to O-I and N-A to N-I on input text of its own. No process-stopping call
 is known for the area: no golden of it records one, so no trap message and no crash record
 belongs in this memo. One domain of this area has one datum per point that no rule
 generates (R68): the set of scalars that the file system text of `URL(filePath:)` leaves
