@@ -701,8 +701,14 @@ For every item, record each named accessor of the one number; values per "Means 
   `uint64Value` for each is part of the answer. `int64Value` is expected to be the value
   itself (A5, A7) and `stringValue` its decimal form (S3); they are recorded so that the
   number read is known to be the number written.
-  Answer: none yet; the probes `a14_*` are written and the oracle has not run them. Until a
-  golden records it, what Nashi does is under N24.
+  Answer (`a14_unsigned_of_negative_*`, oracle run of 2026-12-07): (a) for every row, the
+  `Float` rows as the `double` of the same value: `uint64Value` is 2^64 minus the magnitude
+  (18446744073709551614 for -2.0, 18446744073709550591 for -1025.0, 18446744073709548544 for
+  -3072.0, 18437736874454810625 for -9007199254740991.0, 9223372036854775808 for -2^63), and
+  `uintValue` equals `uint64Value` in each. `int64Value` is the value itself, and
+  `stringValue` its decimal form (`-9.223372036854776e+18` for -2^63, as S3 has it). The
+  simulator contradicts the arithmetic [CFN] publishes, answer (b), for the seven rows where
+  (a) and (b) differ: no row shows the rounding of "value plus 2^64" to a multiple of 2048.
 
 ### S: strings
 
@@ -1289,12 +1295,6 @@ R62).
   casts B10 holds, and the unconditional bridge of D32: written from [Ovl] for all thirteen
   types. Inputs: `NSNumber(value: Int(300)) as? Int8`, `NSNumber(value: Double(0.1)) as?
   Float`, `NSNumber(value: Int(-1)) as? UInt`.
-- N24. `uint64Value` and `uintValue` of a negative floating-point value that has no fraction,
-  other than -1.0: now item A14 of "Unspecified", with the inputs that part the open answers.
-  It stays here until a golden of the `a14_*` probes records the answer (R70). Nashi reads a
-  value without a fraction that `Int64` holds as the bits of that integer, answer (a) of A14,
-  and every other value as A5 and A7 show; if the goldens show (b) or another answer, the
-  goldens decide and this is what changes.
 
 ## Ended the process
 

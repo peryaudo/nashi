@@ -385,7 +385,7 @@ open class NSNumber: NSValue, SharedInstanceInitializable, @unchecked Sendable {
 
     /// The low 64 bits of `value` as CoreFoundation makes a signed integer of 128 bits of it:
     /// the high word is the floor of the value over 2^64, and the low word what is left. A
-    /// value without a fraction that the signed integer of 64 bits holds is those bits exactly.
+    /// value without a fraction that the signed integer of 64 bits holds is those bits exactly (A14).
     private static func lowWord(_ value: Double) -> UInt64 {
         if let whole = Int64(exactly: value) {
             return UInt64(bitPattern: whole)
