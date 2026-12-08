@@ -6,9 +6,12 @@
 // classes of the Objective-C layer. They lie in this target because it is the one of Foundation
 // that the package holds; they share its one build of the modules (FrameworkBuild.swift).
 //
-// The tests of that build itself give build-frameworks a small stand-in for
-// the two source trees, with --third-party, so that each of its runs takes seconds; everything
-// else of those runs is the real build, with Nashi's compilers and the ICU of the toolchain.
+// The tests of that build itself give build-frameworks a small stand-in for the two source trees
+// of the value types, with --third-party, and for the parts of Foundation, with --foundation, so
+// that each of its runs takes seconds and no source of Sources/Foundation asks the stand-in for a
+// declaration; everything else of those runs is the real build, with Nashi's compilers and the ICU
+// of the toolchain. The sources of Foundation are built against the real modules: by the one build
+// of the target, and by a run that takes those modules as it made them (--value-types).
 
 import Foundation
 import XCTest
@@ -167,6 +170,68 @@ final class ValueTypesTests: XCTestCase {
         XCTAssertEqual(try stand.answer(), "10 20 76\n")
     }
 
+    /// A source of Foundation builds when it names a declaration of swift-foundation that no
+    /// source of Foundation named before (`Data.Base64DecodingOptions.ignoreUnknownCharacters`,
+    /// `Locale.current`, and `getCFUniCharBitmapDataArray` of the C module _FoundationCShims,
+    /// when this test was written): the build of Sources/Foundation as it is with those sources
+    /// added, against the modules of the value types as the build of the target made them, says
+    /// nothing, and a client of it runs the sources.
+    func testAFoundationSourceThatNamesAFurtherDeclarationBuilds() throws {
+        let frameworks = try FrameworkBuild.made()
+        let top = frameworks.directory.appendingPathComponent("further")
+        let foundation = top.appendingPathComponent("foundation")
+        try FileManager.default.createDirectory(at: top, withIntermediateDirectories: true)
+        try FileManager.default.copyItem(at: repository.appendingPathComponent("Sources/Foundation"), to: foundation)
+        let further = foundation.appendingPathComponent("Further/Further.swift")
+        try FileManager.default.createDirectory(at: further.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try ("import FoundationEssentials\n"
+             + "public func further() -> String { String(decoding: Data(base64Encoded: \"TmFz aGk=\", options: .ignoreUnknownCharacters) ?? Data(), as: UTF8.self) }\n")
+            .write(to: further, atomically: true, encoding: .utf8)
+        try ("internal import _FoundationCShims\nimport FoundationEssentials\n"
+             + "public func shimmed() -> Bool { getCFUniCharBitmapDataArray().pointee._numPlanes > 0 }\n"
+             + "public func current() -> Bool { !Locale.current.identifier.isEmpty }\n")
+            .write(to: further.deletingLastPathComponent().appendingPathComponent("Shimmed.swift"), atomically: true, encoding: .utf8)
+        let out = top.appendingPathComponent("out")
+        let ended = try execute([buildFrameworks, "--out", out.path, "--foundation", foundation.path, "--value-types", frameworks.built.path])
+        XCTAssertEqual(ended.status, 0, ended.everything)
+        XCTAssertFalse(ended.signalled)
+        XCTAssertEqual(ended.everything, "")
+        XCTAssertEqual(try clientAnswer(of: out, printing: "further(), shimmed(), current()", in: top), "Nashi true true\n")
+    }
+
+    /// A directory named for --foundation or --value-types must be one, not a file or a link to
+    /// one; that of --value-types must hold the value types an earlier run made; and --value-types
+    /// builds none, so --third-party and --official-swiftc do not go with it. Nothing is built.
+    func testTheDirectoriesOfFoundationAndOfTheValueTypesAreChecked() throws {
+        let frameworks = try FrameworkBuild.made()
+        let top = frameworks.directory.appendingPathComponent("directories")
+        let out = top.appendingPathComponent("out")
+        let file = top.appendingPathComponent("file")
+        let linked = top.appendingPathComponent("linked")
+        let unbuilt = top.appendingPathComponent("unbuilt")
+        try FileManager.default.createDirectory(at: unbuilt, withIntermediateDirectories: true)
+        try "".write(to: file, atomically: true, encoding: .utf8)
+        try FileManager.default.createSymbolicLink(at: linked, withDestinationURL: frameworks.built)
+        let foundation = repository.appendingPathComponent("Sources/Foundation").path
+        let cases: [(arguments: [String], status: Int32, said: String)] = [
+            (["--foundation", file.path], 1, "--foundation \(file.path) is not a directory"),
+            (["--foundation", top.appendingPathComponent("absent").path], 1, "--foundation \(top.appendingPathComponent("absent").path) is not a directory"),
+            (["--foundation", linked.path], 1, "--foundation \(linked.path) is not a directory"),
+            (["--value-types", file.path], 1, "--value-types \(file.path) is not a directory"),
+            (["--value-types", linked.path], 1, "--value-types \(linked.path) is not a directory"),
+            (["--value-types", unbuilt.path], 1, "--value-types \(unbuilt.path) holds no build of the value types"),
+            (["--value-types", frameworks.built.path, "--third-party", foundation], 2, "--value-types builds no value types"),
+            (["--value-types", frameworks.built.path, "--official-swiftc", frameworks.flags.swiftc], 2, "--value-types builds no value types"),
+        ]
+        for (arguments, status, said) in cases {
+            let ended = try execute([buildFrameworks, "--out", out.path] + arguments)
+            XCTAssertEqual(ended.status, status, "\(arguments): \(ended.everything)")
+            XCTAssertTrue(ended.errors.contains(said), "\(arguments): \(ended.errors)")
+            XCTAssertEqual(ended.output, "", "\(arguments)")
+            XCTAssertFalse(FileManager.default.fileExists(atPath: out.path), "\(arguments)")
+        }
+    }
+
     /// What is no regular file among the sources, and a module without sources, fail the build
     /// with their names.
     func testSourcesThatAreNotFilesFailTheBuild() throws {
@@ -213,108 +278,62 @@ final class ValueTypesTests: XCTestCase {
 
 }
 
-/// A small stand-in for ThirdParty/: the directories and the module names build-frameworks
-/// expects, with sources of a few lines, and an output directory of its own.
+/// Compiles a client of the module Foundation that `out`, an output directory of build-frameworks,
+/// holds, which prints `expression`, in `top`; runs it and answers what it printed.
+private func clientAnswer(of out: URL, printing expression: String, in top: URL) throws -> String {
+    let flags = try JSONDecoder().decode(FrameworkBuild.Flags.self, from: Data(contentsOf: out.appendingPathComponent("flags.json")))
+    let source = top.appendingPathComponent("client.swift")
+    try "import Foundation\nprint(\(expression))\n".write(to: source, atomically: true, encoding: .utf8)
+    let program = top.appendingPathComponent("client")
+    let compiled = try execute([flags.swiftc, "-target", flags.triple] + flags.swiftc_flags + [source.path] + flags.link_flags + ["-o", program.path])
+    guard compiled.status == 0, compiled.everything.isEmpty else {
+        throw TestFailure(description: "the client was not compiled:\n\(compiled.everything)")
+    }
+    let ran = try execute([program.path], seconds: 120)
+    guard ran.status == 0, !ran.signalled, ran.errors.isEmpty else {
+        throw TestFailure(description: "the client ended with status \(ran.status):\n\(ran.everything)")
+    }
+    return ran.output
+}
+
+/// A small stand-in for ThirdParty/ and for Sources/Foundation: the directories and the module
+/// names build-frameworks expects, with sources of a few lines that name nothing of each other but
+/// what they declare themselves, and an output directory of its own.
 private final class StandIn {
     static let imports = "import _FoundationCShims\nimport _FoundationCollections\n"
     let top: URL
     var thirdParty: URL { top.appendingPathComponent("third-party") }
+    var foundation: URL { top.appendingPathComponent("foundation") }
     var out: URL { top.appendingPathComponent("out") }
     var essentials: URL { thirdParty.appendingPathComponent("swift-foundation/Sources/FoundationEssentials/Inner/Essential.swift") }
     var shimHeader: URL { thirdParty.appendingPathComponent("swift-foundation/Sources/_FoundationCShims/include/three.h") }
 
     init(name: String) throws {
         top = try FrameworkBuild.made().directory.appendingPathComponent("stand-in-\(name)")
-        let foundation = thirdParty.appendingPathComponent("swift-foundation/Sources")
+        let sources = thirdParty.appendingPathComponent("swift-foundation/Sources")
         let files: [(URL, String)] = [
             (thirdParty.appendingPathComponent("swift-collections/Sources/One/Collected.swift"), "public func collected() -> Int { 1 }\n"),
-            (foundation.appendingPathComponent("_FoundationCShims/shim.c"), "#include \"three.h\"\nint shim_unused(void) { return shim_three(); }\n"),
+            (sources.appendingPathComponent("_FoundationCShims/shim.c"), "#include \"three.h\"\nint shim_unused(void) { return shim_three(); }\n"),
             (shimHeader, "static inline int shim_three(void) { return 3; }\n"),
-            // With the module of the five option sets of NSData that Data's aliases name.
-            (foundation.appendingPathComponent("_FoundationCShims/include/options.h"),
-             ["Reading", "Writing", "Base64Encoding", "Base64Decoding", "Search"].map { "typedef enum __attribute__((flag_enum, enum_extensibility(open))) NSData\($0)Options : unsigned long { NSData\($0)None = 0 } NSData\($0)Options;\n" }.joined()),
-            (foundation.appendingPathComponent("_FoundationCShims/include/module.modulemap"),
-             "module _FoundationCShims {\n    header \"three.h\"\n    export *\n}\nmodule _NashiDataOptions {\n    header \"options.h\"\n    export *\n}\n"),
+            (sources.appendingPathComponent("_FoundationCShims/include/module.modulemap"), "module _FoundationCShims {\n    header \"three.h\"\n    export *\n}\n"),
             (essentials, StandIn.imports + "public func essential() -> Int { Int(shim_three()) + 3 + collected() }\n"),
-            // With what Foundation's own sources name of the two modules (Sources/Foundation/RunLoop,
-            // Sources/Foundation/Number, Sources/Foundation/Error, Sources/Foundation/Bridge,
-            // Sources/Foundation/String, Sources/Foundation/Dictionary, Sources/Foundation/Formatter,
-            // Sources/Foundation/Calendar, Sources/Foundation/Date, Sources/Foundation/Data,
-            // Sources/Foundation/ValueTypes).
-            (foundation.appendingPathComponent("FoundationEssentials/Other.swift"),
-             "import _NashiDataOptions\npublic func other() -> Int { essential() }\npublic typealias TimeInterval = Double\n"
-             + "public struct Date: Hashable, Sendable, CustomStringConvertible, CustomDebugStringConvertible {\n    public var timeIntervalSinceReferenceDate: TimeInterval\n"
-             + "    public init(timeIntervalSinceReferenceDate: TimeInterval) { self.timeIntervalSinceReferenceDate = timeIntervalSinceReferenceDate }\n"
-             + "    public init() { self.init(timeIntervalSinceReferenceDate: 0) }\n"
-             + "    public var description: String { \"\" }\n    public var debugDescription: String { \"\" }\n"
-             + "    public static var distantFuture: Date { Date(timeIntervalSinceReferenceDate: 63_113_904_000) }\n"
-             + "    public static var distantPast: Date { Date(timeIntervalSinceReferenceDate: -63_114_076_800) }\n    public var timeIntervalSinceNow: TimeInterval { timeIntervalSinceReferenceDate }\n}\n"
-             + "public enum ComparisonResult: Int, Sendable {\n    case orderedAscending = -1\n    case orderedSame\n    case orderedDescending\n}\n"
-             + "public struct Locale: Sendable {\n    public init(identifier: String) {}\n}\n"
-             + "public struct TimeZone: Sendable {\n    public let identifier: String\n    public init?(identifier: String) { self.identifier = identifier }\n"
-             + "    @_spi(SwiftCorelibsFoundation) public static var _default: TimeZone {\n        get { TimeZone(identifier: \"GMT\")! }\n        set {}\n    }\n}\n"
-             + "public struct Decimal: Sendable {\n    public init(_ value: Int64) {}\n    public init(_ value: UInt64) {}\n"
-             + "    public init?(string: String, locale: Locale? = nil) { return nil }\n    public static var nan: Decimal { Decimal(0 as Int64) }\n}\n"
-             + "public protocol LocalizedError: Error {\n    var errorDescription: String? { get }\n    var failureReason: String? { get }\n"
-             + "    var recoverySuggestion: String? { get }\n    var helpAnchor: String? { get }\n}\n"
-             + "extension String {\n    public struct CompareOptions: OptionSet, Sendable {\n        public let rawValue: UInt\n"
-             + "        public init(rawValue: UInt) { self.rawValue = rawValue }\n"
-             + "        public static let caseInsensitive = CompareOptions(rawValue: 1)\n        public static let literal = CompareOptions(rawValue: 2)\n"
-             + "        public static let backwards = CompareOptions(rawValue: 4)\n        public static let anchored = CompareOptions(rawValue: 8)\n"
-             + "        public static let numeric = CompareOptions(rawValue: 64)\n        public static let diacriticInsensitive = CompareOptions(rawValue: 128)\n"
-             + "        public static let widthInsensitive = CompareOptions(rawValue: 256)\n        public static let forcedOrdering = CompareOptions(rawValue: 512)\n"
-             + "        public static let regularExpression = CompareOptions(rawValue: 1024)\n    }\n}\n"
-             + "public let NSDebugDescriptionErrorKey = \"NSDebugDescription\"\n"
-             + "public struct Data: Hashable, Sendable, Sequence, CustomStringConvertible, CustomDebugStringConvertible {\n    var bytes: [UInt8]\n"
-             + "    public init() { bytes = [] }\n    public init<S: Sequence>(_ elements: S) where S.Element == UInt8 { bytes = Array(elements) }\n"
-             + "    public var isEmpty: Bool { bytes.isEmpty }\n    public func makeIterator() -> IndexingIterator<[UInt8]> { bytes.makeIterator() }\n"
-             + "    public var description: String { \"\" }\n    public var debugDescription: String { \"\" }\n"
-             + "    public func withUnsafeBytes<R>(_ body: (UnsafeRawBufferPointer) throws -> R) rethrows -> R { try bytes.withUnsafeBytes(body) }\n"
-             + "    public enum Deallocator {\n        case custom((UnsafeMutableRawPointer, Int) -> Void)\n    }\n"
-             + "    public typealias ReadingOptions = NSDataReadingOptions\n    public typealias WritingOptions = NSDataWritingOptions\n"
-             + "    public typealias Base64EncodingOptions = NSDataBase64EncodingOptions\n    public typealias Base64DecodingOptions = NSDataBase64DecodingOptions\n"
-             + "    public typealias SearchOptions = NSDataSearchOptions\n"
-             + "    package struct _BridgedStorage {\n        package let range: Range<Int>\n        package let base: UnsafeRawPointer?\n        package let copyWillRetain: Bool\n    }\n"
-             + "    package var _bridgedStorage: _BridgedStorage? { nil }\n"
-             + "    package init(_referencing bytes: UnsafeRawPointer, count: Int, owner: AnyObject) { self.bytes = Array(UnsafeRawBufferPointer(start: bytes, count: count)) }\n}\n"
-             + "public struct URL: Sendable {}\n"
-             + "public struct Calendar: Hashable, Sendable, CustomStringConvertible, CustomDebugStringConvertible {\n"
-             + "    public enum Identifier: Sendable {\n        case gregorian\n        package var cfCalendarIdentifier: String { \"gregorian\" }\n    }\n"
-             + "    public var description: String { \"\" }\n    public var debugDescription: String { \"\" }\n}\n"
-             + "public struct FileAttributeKey: RawRepresentable, Sendable {\n    public let rawValue: String\n    public init(rawValue: String) { self.rawValue = rawValue }\n"
-             + "    public static let size = FileAttributeKey(rawValue: \"size\")\n"
-             + "    public static let type = FileAttributeKey(rawValue: \"type\")\n"
-             + "    public static let creationDate = FileAttributeKey(rawValue: \"creationDate\")\n"
-             + "    public static let modificationDate = FileAttributeKey(rawValue: \"modificationDate\")\n"
-             + "    public static let posixPermissions = FileAttributeKey(rawValue: \"posixPermissions\")\n"
-             + "    public static let ownerAccountID = FileAttributeKey(rawValue: \"ownerAccountID\")\n"
-             + "    public static let ownerAccountName = FileAttributeKey(rawValue: \"ownerAccountName\")\n"
-             + "    public static let groupOwnerAccountID = FileAttributeKey(rawValue: \"groupOwnerAccountID\")\n"
-             + "    public static let groupOwnerAccountName = FileAttributeKey(rawValue: \"groupOwnerAccountName\")\n"
-             + "    public static let extensionHidden = FileAttributeKey(rawValue: \"extensionHidden\")\n"
-             + "    public static let immutable = FileAttributeKey(rawValue: \"immutable\")\n"
-             + "    public static let appendOnly = FileAttributeKey(rawValue: \"appendOnly\")\n"
-             + "    public static let systemFileNumber = FileAttributeKey(rawValue: \"systemFileNumber\")\n"
-             + "    public static let systemNumber = FileAttributeKey(rawValue: \"systemNumber\")\n"
-             + "    public static let hfsTypeCode = FileAttributeKey(rawValue: \"hfsTypeCode\")\n"
-             + "    public static let hfsCreatorCode = FileAttributeKey(rawValue: \"hfsCreatorCode\")\n"
-             + "}\n"
-             + "public struct FileAttributeType: RawRepresentable, Sendable {\n    public let rawValue: String\n    public init(rawValue: String) { self.rawValue = rawValue }\n}\n"),
-            // Imported `internal`, as every source of swift-foundation does, with the ICU helpers of
-            // its ICU+Enums.swift and ICU+Foundation.swift that Sources/Foundation/Calendar/Internationalization uses.
-            (foundation.appendingPathComponent("FoundationInternationalization/International.swift"),
-             "import FoundationEssentials\ninternal import _FoundationICU\npublic func international() -> Int { essential() * 2 }\n"
-             + "extension UBool {\n    static let `true` = UBool(1)\n    static let `false` = UBool(0)\n    var boolValue: Bool { self != 0 }\n}\n"
-             + "extension UErrorCode {\n    var isSuccess: Bool { rawValue <= U_ZERO_ERROR.rawValue }\n}\n"
-             // ICU writes all four bytes of the version: the pointer is to the whole tuple, as one to
-             // its first element alone may be to a copy of that element (it was on x86_64).
-             + "public func unicodeVersion() -> Int { var version = UVersionInfo(0, 0, 0, 0); withUnsafeMutableBytes(of: &version) { u_getVersion($0.baseAddress!.assumingMemoryBound(to: UInt8.self)) }; return Int(version.0) }\n"
-             + "public struct NumberFormatStyleConfiguration {\n    public struct Precision {\n        public static func fractionLength(_ length: Int) -> Precision { Precision() }\n    }\n}\n"
-             + "public struct IntegerFormatStyle<Value: BinaryInteger> {\n    public init(locale: Locale) {}\n    public func format(_ value: Value) -> String { \"\" }\n}\n"
-             + "public struct FloatingPointFormatStyle<Value: BinaryFloatingPoint> {\n    public init(locale: Locale) {}\n"
-             + "    public func precision(_ precision: NumberFormatStyleConfiguration.Precision) -> Self { self }\n    public func format(_ value: Value) -> String { \"\" }\n}\n"
-             + "extension Decimal {\n    public struct FormatStyle {\n        public init(locale: Locale) {}\n"
-             + "        public func precision(_ precision: NumberFormatStyleConfiguration.Precision) -> Self { self }\n        public func format(_ value: Decimal) -> String { \"\" }\n    }\n}\n"),
+            (sources.appendingPathComponent("FoundationEssentials/Other.swift"), "public func other() -> Int { essential() }\n"),
+            (sources.appendingPathComponent("FoundationInternationalization/International.swift"),
+             "import FoundationEssentials\npublic func international() -> Int { essential() * 2 }\n"),
+            // Compiled into FoundationInternationalization, as the ICU calendars of Sources/Foundation
+            // are, and imports ICU `internal`, as every source of swift-foundation does. ICU writes all
+            // four bytes of the version: the pointer is to the whole tuple, as one to its first element
+            // alone may be to a copy of that element (it was on x86_64).
+            (foundation.appendingPathComponent("Calendar/Internationalization/Version.swift"),
+             "internal import _FoundationICU\n"
+             + "public func unicodeVersion() -> Int { var version = UVersionInfo(0, 0, 0, 0); withUnsafeMutableBytes(of: &version) { u_getVersion($0.baseAddress!.assumingMemoryBound(to: UInt8.self)) }; return Int(version.0) }\n"),
+            // A part of Foundation with a header, its module map, an Objective-C source, and the
+            // Swift source that exports the value types again.
+            (foundation.appendingPathComponent("Root/include/Foundation.modulemap"),
+             "module Foundation [system] {\n  umbrella header \"Foundation/Foundation.h\"\n  export *\n}\n"),
+            (foundation.appendingPathComponent("Root/include/Foundation/Stand.h"), "int stand_in_unused(void);\n"),
+            (foundation.appendingPathComponent("Root/Stand.m"), "#include <Foundation/Stand.h>\nint stand_in_unused(void) { return 0; }\n"),
+            (foundation.appendingPathComponent("Root/ValueTypes.swift"), "@_exported import FoundationEssentials\n@_exported import FoundationInternationalization\n"),
         ]
         for (file, text) in files {
             try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
@@ -323,7 +342,7 @@ private final class StandIn {
     }
 
     func run(_ more: [String] = []) throws -> Ended {
-        try execute([buildFrameworks, "--out", out.path, "--third-party", thirdParty.path] + more)
+        try execute([buildFrameworks, "--out", out.path, "--third-party", thirdParty.path, "--foundation", foundation.path] + more)
     }
 
     /// Runs the build, which must succeed without a word.
@@ -336,18 +355,6 @@ private final class StandIn {
 
     /// What a client of the module Foundation of this build prints.
     func answer() throws -> String {
-        let flags = try JSONDecoder().decode(FrameworkBuild.Flags.self, from: Data(contentsOf: out.appendingPathComponent("flags.json")))
-        let source = top.appendingPathComponent("client.swift")
-        try "import Foundation\nprint(essential(), international(), unicodeVersion())\n".write(to: source, atomically: true, encoding: .utf8)
-        let program = top.appendingPathComponent("client")
-        let compiled = try execute([flags.swiftc, "-target", flags.triple] + flags.swiftc_flags + [source.path] + flags.link_flags + ["-o", program.path])
-        guard compiled.status == 0, compiled.everything.isEmpty else {
-            throw TestFailure(description: "the client was not compiled:\n\(compiled.everything)")
-        }
-        let ran = try execute([program.path], seconds: 120)
-        guard ran.status == 0, !ran.signalled, ran.errors.isEmpty else {
-            throw TestFailure(description: "the client ended with status \(ran.status):\n\(ran.everything)")
-        }
-        return ran.output
+        try clientAnswer(of: out, printing: "essential(), international(), unicodeVersion()", in: top)
     }
 }

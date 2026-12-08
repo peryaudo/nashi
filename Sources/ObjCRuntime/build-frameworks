@@ -4,6 +4,7 @@
 
     Sources/ObjCRuntime/build-frameworks --out <dir> [--swiftc <swiftc>] [--timeout <seconds>]
                                          [--third-party <dir>] [--official-swiftc <swiftc>]
+                                         [--foundation <dir>] [--value-types <earlier>]
     Sources/ObjCRuntime/build-frameworks --threads
 
 The package (Package.swift) is still built with the official toolchain, which has no
@@ -15,7 +16,7 @@ is. <swiftc> is the swiftc of Nashi's toolchain, with the clang of the target be
 <dir> is created, or emptied of what an earlier run made, and afterwards holds
 
     include/objc/            the headers of Sources/ObjCRuntime/include/objc
-    include/Foundation/      the headers of every Sources/Foundation/<part>/include/Foundation, and
+    include/Foundation/      the headers of every <foundation>/<part>/include/Foundation, and
                              Foundation.h, written here: it includes each of them
     include/module.modulemap the module maps of the two (the *.modulemap files beside the headers)
     include/<Module>.swiftmodule   NashiRuntime, ObjectiveC, Foundation, and the modules of the
@@ -26,8 +27,8 @@ is. <swiftc> is the swiftc of Nashi's toolchain, with the clang of the target be
     lib/libswiftObjectiveC.so      the module's own library: Sources/ObjCRuntime/*.swift, *.m and
                              the assembly of the machine, which hold what the root class needs
                              beyond the runtime library of the toolchain, libobjc
-    lib/libFoundation.so     Sources/Foundation/<part>/*.m, the assembly of the machine, and
-                             Sources/Foundation/<part>/*.swift
+    lib/libFoundation.so     <foundation>/<part>/*.m, the assembly of the machine, and
+                             <foundation>/<part>/*.swift
     lib/lib_FoundationCollections.so, lib/libFoundationEssentials.so,
     lib/libFoundationInternationalization.so, lib/lib_FoundationICU.so   the value types
 
@@ -39,7 +40,7 @@ that reaches toolchain/ by a link shares both with the tree the link leads to):
 swift-collections/Sources as the one module _FoundationCollections, and of swift-foundation/Sources
 the C sources of _FoundationCShims, FoundationEssentials and FoundationInternationalization, each
 from every *.swift file below its directory (and FoundationInternationalization also from the
-*.swift files of Sources/Foundation/Calendar/Internationalization), with the options upstream's CMake files state for a
+*.swift files of <foundation>/Calendar/Internationalization), with the options upstream's CMake files state for a
 toolchain build and with library evolution, but for the availability macros: upstream gives every
 `FoundationPreview <version>` one OS version, since its builds outside Apple's platforms check no
 availability, and the target checks that of iOS, so each is the iOS version that introduces the
@@ -47,6 +48,11 @@ declarations (FOUNDATION_AVAILABILITY below). ICU is not built: the headers and 
 (_FoundationICU, built of swift-foundation-icu) are copied from the official toolchain of the
 release toolchain/SWIFT_VERSION names, the one whose swiftc is <official-swiftc>, by default the
 first swiftc on PATH.
+
+<foundation> is the directory of Foundation's parts, by default Sources/Foundation. With
+--value-types the value types are not built: the modules, the libraries and the C modules of them
+are taken as they are from <earlier>, the output directory of an earlier run (with neither
+--third-party nor --official-swiftc, which name what builds them); everything else is built.
 
 That build is made by every run: nothing of an earlier one is kept. The C sources are compiled
 through ccache when it is installed, which shares one cache among all worktrees.
@@ -117,8 +123,9 @@ ASSEMBLY_NAMES = {"aarch64": "arm64", "x86_64": "x86_64"}
 VALUE_TYPE_MODULES = ("_FoundationCollections", "FoundationEssentials", "FoundationInternationalization")
 VALUE_TYPE_LIBRARIES = VALUE_TYPE_MODULES + ("_FoundationICU",)
 # Nashi's own sources compiled into a module of the value types, beside swift-foundation's: they
-# use its package-internal declarations (the ICU calendars of Sources/Foundation/Calendar).
-NASHI_VALUE_TYPE_SOURCES = {"FoundationInternationalization": ("Foundation", "Calendar", "Internationalization")}
+# use its package-internal declarations (the ICU calendars of Sources/Foundation/Calendar), as
+# directories below <foundation>.
+NASHI_VALUE_TYPE_SOURCES = {"FoundationInternationalization": ("Calendar", "Internationalization")}
 ICU_HEADERS, SHIM_HEADERS = "_foundation_unicode", "_FoundationCShims"
 # The options of swift-foundation's CMakeLists.txt files (the top one, Sources/FoundationEssentials
 # and Sources/FoundationInternationalization) for a build on Linux.
@@ -332,9 +339,8 @@ def regular_files(directory, suffix):
     return found
 
 
-def parts(framework):
-    """The directories of a framework's parts that hold sources (Sources/Foundation/<part>)."""
-    top = os.path.join(SOURCES, framework)
+def parts(top):
+    """The directories of a framework's parts that hold sources (<foundation>/<part>)."""
     return [os.path.join(top, name) for name in sorted(os.listdir(top))
             if stat.S_ISDIR(os.lstat(os.path.join(top, name)).st_mode) and not name.startswith(".")]
 
@@ -358,7 +364,7 @@ def empty(out):
         f.write("made by Sources/ObjCRuntime/build-frameworks\n")
 
 
-def stage_headers(include):
+def stage_headers(include, foundation_sources):
     """Put the headers and module maps together; the Objective-C sources of Foundation by part."""
     maps = []
     objc = os.path.join(include, "objc")
@@ -370,7 +376,7 @@ def stage_headers(include):
     foundation = os.path.join(include, "Foundation")
     os.makedirs(foundation)
     names = {}
-    for part in parts("Foundation"):
+    for part in parts(foundation_sources):
         part_include = os.path.join(part, "include")
         if not os.path.isdir(part_include):
             continue
@@ -388,7 +394,7 @@ def stage_headers(include):
         f.write("".join("#include <Foundation/%s>\n" % name for name in sorted(names)))
         f.write("\n#endif\n")
     if not names:
-        raise Failed("no header of Foundation was found below %s" % os.path.join(SOURCES, "Foundation"))
+        raise Failed("no header of Foundation was found below %s" % foundation_sources)
     with open(os.path.join(include, "module.modulemap"), "w") as out:
         for path in maps:
             with open(path) as f:
@@ -446,7 +452,7 @@ def official_unicode(official):
     return headers, library
 
 
-def value_type_steps(third_party, work, swiftc, clang, triple, threads):
+def value_type_steps(third_party, foundation_sources, work, swiftc, clang, triple, threads):
     """The commands that build the modules of the value types into `work`: a list of stages, in
     order, each a list of commands that need nothing of each other. A module is compiled whole and
     linked by one command, with `threads` threads."""
@@ -496,7 +502,7 @@ def value_type_steps(third_party, work, swiftc, clang, triple, threads):
         directory = os.path.join(foundation, name)
         stages.append([])
         sources = [os.path.join(directory, source) for source in tree_files(directory, ".swift")]
-        sources += regular_files(os.path.join(SOURCES, *NASHI_VALUE_TYPE_SOURCES[name]), ".swift") if name in NASHI_VALUE_TYPE_SOURCES else []
+        sources += regular_files(os.path.join(foundation_sources, *NASHI_VALUE_TYPE_SOURCES[name]), ".swift") if name in NASHI_VALUE_TYPE_SOURCES else []
         module(stages[-1], name, sources, options + previews, linked)
     return stages
 
@@ -536,7 +542,7 @@ def put(entry, out):
     shutil.rmtree(staging)
 
 
-def value_types(out, third_party, swiftc, clang, triple, unicode, timeout, threads):
+def value_types(out, third_party, foundation_sources, swiftc, clang, triple, unicode, timeout, threads):
     """The steps that build the modules and the libraries of the value types below `out`/obj and
     then put them into `out`/include and `out`/lib."""
     headers, library = unicode
@@ -552,7 +558,7 @@ def value_types(out, third_party, swiftc, clang, triple, unicode, timeout, threa
             shutil.copyfile(os.path.join(source, name), os.path.join(work, "include", directory, name))
     shutil.copyfile(library, os.path.join(work, "lib", "lib_FoundationICU.so"))
     steps, before = [], []
-    for stage in value_type_steps(third_party, work, swiftc, clang, triple, threads):
+    for stage in value_type_steps(third_party, foundation_sources, work, swiftc, clang, triple, threads):
         made = [Step(lambda step=step: run(step, timeout), compiler_weight(step, threads), before) for step in stage]
         steps += made
         before = made
@@ -567,6 +573,38 @@ def value_types(out, third_party, swiftc, clang, triple, unicode, timeout, threa
     return steps
 
 
+def taken_value_types(out, earlier):
+    """The step that puts the modules and the libraries of the value types of `earlier`, the
+    output directory of an earlier run, into `out`/include and `out`/lib, as they are."""
+    def take():
+        work = os.path.join(out, "obj", "value-types-build")
+        for name in VALUE_TYPE_MODULES:
+            os.makedirs(os.path.join(work, "include"), exist_ok=True)
+            shutil.copyfile(os.path.join(earlier, "include", name + ".swiftmodule"), os.path.join(work, "include", name + ".swiftmodule"))
+        for directory in (ICU_HEADERS, SHIM_HEADERS):
+            for name in tree_files(os.path.join(earlier, "include", directory)):
+                os.makedirs(os.path.dirname(os.path.join(work, "include", directory, name)), exist_ok=True)
+                shutil.copyfile(os.path.join(earlier, "include", directory, name), os.path.join(work, "include", directory, name))
+        os.makedirs(os.path.join(work, "lib"))
+        for name in VALUE_TYPE_LIBRARIES:
+            shutil.copyfile(os.path.join(earlier, "lib", "lib%s.so" % name), os.path.join(work, "lib", "lib%s.so" % name))
+            shutil.copymode(os.path.join(earlier, "lib", "lib%s.so" % name), os.path.join(work, "lib", "lib%s.so" % name))
+        put(work, out)
+        shutil.rmtree(work)
+    return [Step(take, 1)]
+
+
+def directory_named(path, option):
+    """`path` made absolute, which must name a directory itself, not a link to one."""
+    path = os.path.abspath(path)
+    try:
+        if stat.S_ISDIR(os.lstat(path).st_mode):
+            return path
+    except FileNotFoundError:
+        pass
+    raise Failed("%s %s is not a directory" % (option, path))
+
+
 def compiler_weight(command, threads):
     """The threads a compiler command holds: those it is given with -j or -num-threads, otherwise one."""
     for flag in ("-j", "-num-threads"):
@@ -575,20 +613,25 @@ def compiler_weight(command, threads):
     return 1
 
 
-def build(out, swiftc, timeout, third_party, official):
+def build(out, swiftc, timeout, third_party, official, foundation_sources, earlier):
     machine = platform.machine()
     triple = "%s-nashi-linux-gnu" % machine
     clang = os.path.join(os.path.dirname(swiftc), "clang")
     for tool in (swiftc, clang):
         if not (os.path.isfile(tool) and os.access(tool, os.X_OK)):
             raise NoToolchain("%s is not an executable file" % tool)
-    unicode = official_unicode(official)
+    foundation_sources = directory_named(foundation_sources, "--foundation")
+    if earlier is not None:
+        earlier = directory_named(earlier, "--value-types")
+        if not entry_files(earlier):
+            raise Failed("--value-types %s holds no build of the value types" % earlier)
+    unicode = None if earlier is not None else official_unicode(official)
     threads = allowed_threads()
     empty(out)
     include, lib, objects = (os.path.join(out, name) for name in ("include", "lib", "obj"))
     os.makedirs(lib)
     os.makedirs(objects)
-    stage_headers(include)
+    stage_headers(include, foundation_sources)
     if machine not in ASSEMBLY_NAMES:
         raise Failed("the Nashi target has no architecture %s (it has %s)" % (machine, ", ".join(sorted(ASSEMBLY_NAMES))))
 
@@ -618,7 +661,7 @@ def build(out, swiftc, timeout, third_party, official):
 
     runtime_commands, runtime_objects = objective_c(HERE, "ObjectiveC")
     foundation_swift, foundation_commands, foundation_objects = [], [], []
-    for part in parts("Foundation"):
+    for part in parts(foundation_sources):
         foundation_swift += regular_files(part, ".swift")
         commands, made = objective_c(part, "Foundation-%s" % os.path.basename(part))
         foundation_commands += commands
@@ -629,7 +672,10 @@ def build(out, swiftc, timeout, third_party, official):
     # The steps in the order of the serial build. NashiRuntime and the objects of ObjectiveC come
     # before ObjectiveC, which imports NashiRuntime; Foundation is compiled against all the others,
     # which need nothing of each other. A Swift compiler holds all the threads, a C compiler one.
-    steps = value_types(out, third_party, swiftc, clang, triple, unicode, timeout, threads)
+    if earlier is not None:
+        steps = taken_value_types(out, earlier)
+    else:
+        steps = value_types(out, third_party, foundation_sources, swiftc, clang, triple, unicode, timeout, threads)
     runtime = [Step(lambda: swift_library("NashiRuntime", "NashiRuntime", nashi_runtime, []), threads)] + compiling(runtime_commands)
     objective_c_module = Step(lambda: swift_library("ObjectiveC", "swiftObjectiveC", runtime_swift + runtime_objects, ["-import-underlying-module"]),
                               threads, runtime)
@@ -661,13 +707,17 @@ def main():
     parser.add_argument("--out", help="the directory to build into")
     parser.add_argument("--swiftc", help="the swiftc of Nashi's toolchain (default: the one toolchain/build kept)")
     parser.add_argument("--timeout", type=int, default=900, help="seconds each compiler may take")
-    parser.add_argument("--third-party", default=os.path.join(PINNED, "ThirdParty"), help="the directory that holds swift-foundation and swift-collections")
+    parser.add_argument("--third-party", help="the directory that holds swift-foundation and swift-collections (default: ThirdParty/)")
     parser.add_argument("--official-swiftc", help="the swiftc of the official toolchain, whose ICU is used (default: the first on PATH)")
+    parser.add_argument("--foundation", default=os.path.join(SOURCES, "Foundation"), help="the directory of the parts of Foundation (default: Sources/Foundation)")
+    parser.add_argument("--value-types", help="the output directory of an earlier run, whose value types are taken instead of built")
     args = parser.parse_args()
     if args.threads and len(sys.argv) != 2:
         parser.error("--threads takes no other argument")
     if not args.threads and args.out is None:
         parser.error("the following arguments are required: --out")
+    if args.value_types is not None and (args.third_party is not None or args.official_swiftc is not None):
+        parser.error("--value-types builds no value types: --third-party and --official-swiftc name what builds them")
     if args.timeout < 1:
         parser.error("--timeout must be at least 1")
     try:
@@ -675,7 +725,7 @@ def main():
             print(allowed_threads())
             return 0
         swiftc = os.path.abspath(args.swiftc) if args.swiftc else kept_swiftc()
-        build(os.path.abspath(args.out), swiftc, args.timeout, args.third_party, args.official_swiftc)
+        build(os.path.abspath(args.out), swiftc, args.timeout, os.path.join(PINNED, "ThirdParty") if args.third_party is None else args.third_party, args.official_swiftc, args.foundation, args.value_types)
     except NoToolchain as error:
         print("build-frameworks: %s" % error, file=sys.stderr)
         return NO_TOOLCHAIN
