@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/enumerate_bytes_slice_of_slice",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "sizes",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "055c8c5ed36862cdefea9114b52918042ab0361614513caef2d3a5b63de136ee"
+}

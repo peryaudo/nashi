@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_NSMutableData_append_length",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8190e1f1676a330d67c6bf17989d7995cff7d2cd98391da273d9fe54db73ed7f"
+}

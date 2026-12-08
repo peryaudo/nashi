@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/option_raw_values_search",
+  "records": [
+    {
+      "key": "backwards",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "anchored",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc0a20cc78475b3d3a9923adaf4b7df8eb875f9767e1a5f58c312ea16d9e9292"
+}

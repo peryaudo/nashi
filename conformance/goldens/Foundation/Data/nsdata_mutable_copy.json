@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/nsdata_mutable_copy",
+  "records": [
+    {
+      "key": "isMutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyLength",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "originalLength",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb3daa87bdc6398211357c05d5ee2047abbdac4d1aa462f8fddd49f406d2fc7d"
+}

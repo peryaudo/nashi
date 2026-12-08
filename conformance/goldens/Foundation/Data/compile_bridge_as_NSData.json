@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_bridge_as_NSData",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0bac11847f7146383601199937d33fe63063e3f41cccd57aedac7453781b565"
+}

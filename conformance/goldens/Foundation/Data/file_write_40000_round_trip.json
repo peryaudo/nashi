@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/file_write_40000_round_trip",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 40000
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ac0ab3d63f63d8422d261637d36b534ead4e659c62d1e85704477acd5dac32a"
+}

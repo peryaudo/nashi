@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_bridge_force_from",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bd2d65b371432435e0e22bb59b60d622d4c4e18617835624db852b3ba995038"
+}

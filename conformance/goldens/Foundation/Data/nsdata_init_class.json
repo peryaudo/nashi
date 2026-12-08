@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/nsdata_init_class",
+  "records": [
+    {
+      "key": "nsDataIsMutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsMutableDataIsMutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "005a9c49264277cc84a8d8095fe26cceb1f29e974c370c8b8f860dee347d4cf3"
+}

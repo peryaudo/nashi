@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_NSMutableData_replaceBytes",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f55d4fb001156436ccf53c6ae2a3135859600bf9c37f296a0753bff3a05dfa6"
+}

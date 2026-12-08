@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Data/option_raw_values_base64_encoding",
+  "records": [
+    {
+      "key": "lineLength64Characters",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "lineLength76Characters",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "endLineWithCarriageReturn",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "endLineWithLineFeed",
+      "kind": "value",
+      "value": 32
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "682b5ea0d213baa092114d8e71a152526455b663c8855ea99cbe96b29e638a61"
+}

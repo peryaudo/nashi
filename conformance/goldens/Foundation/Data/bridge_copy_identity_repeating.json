@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/bridge_copy_identity_repeating",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d4825041e36a364c0160a7f9563704f290c5db87b28e9f38395f1b02715b98a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/bridge_large_same_object",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c31da025863602c7795981c59a87ad08c2011e3a52d27cd5f3604a217dcca07"
+}

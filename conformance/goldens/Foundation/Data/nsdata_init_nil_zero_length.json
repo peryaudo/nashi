@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/nsdata_init_nil_zero_length",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "385e3f1966a10067414d94041be98ec0a20d4d39aea3c5fc0f6cd0296abd6104"
+}

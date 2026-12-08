@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/bridge_copy_identity_no_copy_none",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copyLength",
+      "kind": "value",
+      "value": 100
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba257036cf270df9d0bb67cce46a6bdd370143ced08816cd1c08b108c73c03fa"
+}

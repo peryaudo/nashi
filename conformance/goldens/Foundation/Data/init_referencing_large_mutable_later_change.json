@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/init_referencing_large_mutable_later_change",
+  "records": [
+    {
+      "key": "valueFirst",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1000
+    },
+    {
+      "key": "referenceFirst",
+      "kind": "value",
+      "value": 9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36fafabb58981c792ecb41dabc8dc0e81638ef5eec6a4212eb66e1d2cecae296"
+}

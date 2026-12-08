@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/init_referencing_large_same_address",
+  "records": [
+    {
+      "key": "sameAddress",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1cdc4c1b86240921b49116625791c32554108672057f1a56850f2ea23d9cad9"
+}

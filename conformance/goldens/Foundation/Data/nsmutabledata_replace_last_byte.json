@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/nsmutabledata_replace_last_byte",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47e44e655a0bfc2894a59bdd836baf51ac876b4adfb49334da494b574a9f6dff"
+}

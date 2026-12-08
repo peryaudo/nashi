@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Data/type_name_option_sets",
+  "records": [
+    {
+      "key": "reading",
+      "kind": "value",
+      "value": "__C.NSDataReadingOptions"
+    },
+    {
+      "key": "writing",
+      "kind": "value",
+      "value": "__C.NSDataWritingOptions"
+    },
+    {
+      "key": "base64Encoding",
+      "kind": "value",
+      "value": "__C.NSDataBase64EncodingOptions"
+    },
+    {
+      "key": "base64Decoding",
+      "kind": "value",
+      "value": "__C.NSDataBase64DecodingOptions"
+    },
+    {
+      "key": "search",
+      "kind": "value",
+      "value": "__C.NSDataSearchOptions"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64deb3b596086a24a29cd2610ec58cecea7d703a15b0382bc1ffe705a47b8973"
+}

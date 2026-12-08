@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/anyhashable_nsdata_equals_data_large",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec06f992d2a3c088fc1c60af38681ff091e2d0bdb2f8bcda8b0fe331fbab64c7"
+}

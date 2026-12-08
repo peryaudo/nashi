@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/bridge_round_trip_same_address",
+  "records": [
+    {
+      "key": "sameAddress",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1971cc987df597b945497817f8878a3a36dcaf94b6bbc24d7938534ab43ddea4"
+}

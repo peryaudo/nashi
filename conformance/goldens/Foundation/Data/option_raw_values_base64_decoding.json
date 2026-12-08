@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/option_raw_values_base64_decoding",
+  "records": [
+    {
+      "key": "ignoreUnknownCharacters",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "059be8f553e85484b088f703968c7fa89b84f95bcf0d18d176f2e86786d950d8"
+}

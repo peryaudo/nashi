@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/nsmutabledata_bytes_after_append",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c05e7ae3afc6319af97f1a2ee11bb7e8b3388cde749d4c0d91821fccd1eb019c"
+}

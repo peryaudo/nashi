@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/nsdata_length_large",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 1000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64f55e23a3d45dfca9397c1dd22df7dede840867a47e90fa4c70fcfad640f871"
+}

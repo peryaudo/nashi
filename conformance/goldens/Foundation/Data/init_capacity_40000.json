@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/init_capacity_40000",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1cf09a822bf9978e80b801e6915dcc8a76d42bc09de2fb1ef1dfed434ef5348"
+}

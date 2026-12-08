@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/bridge_empty_bytes",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bytesIsNull",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0025f201808166bb1db353b6c00ac50d5d61613bc6a0aac7004941116b7139ed"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/nsdata_copy_identity",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4328afca70642f984842de2e17c7004259b813bfed49ebc3b51e9c7112c9b899"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/bridge_from_nsdata_large_same_address",
+  "records": [
+    {
+      "key": "sameAddress",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4c23f944c81cca035f4f79916da52cffc18d14896631a8e2c0bb51e7b0126a4"
+}

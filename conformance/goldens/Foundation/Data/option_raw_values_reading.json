@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/option_raw_values_reading",
+  "records": [
+    {
+      "key": "mappedIfSafe",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "uncached",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "alwaysMapped",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "214a99b1174d44a37a9e6e61a7c75afc9f38567403f2923d6a55001c7b3c0b26"
+}

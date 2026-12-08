@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/nsdata_cast_to_data_from_anyobject",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f781aec466f6828e970a27de2fa36a14cd513f0bef3b081cbaca1b68db511af"
+}

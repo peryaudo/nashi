@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/enumerate_bytes_slice_150_350_of_400",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "sizes",
+      "kind": "value",
+      "value": [200]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62bbd1ff43250ec421137e7c72a1310bf26d4b8cab67fab013edc18fb3047454"
+}

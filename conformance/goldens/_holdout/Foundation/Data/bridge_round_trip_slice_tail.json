@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/bridge_round_trip_slice_tail",
+  "records": [
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [90, 91, 92, 93, 94, 95, 96, 97, 98, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5bda4f548244dcb272a42fd668a9d9766b3edd21e6ff6955600833641b2cbce9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_bridge_unconditional_from",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f1da2150665001188cfb25ff7d12024d21f70bdab7c3bd7fae178b8f1e08e66"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/nsdata_bytes_zero_length",
+  "records": [
+    {
+      "key": "emptyInitBytesIsNull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nilInitBytesIsNull",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4233d89add5e9d190970a40bc074b03093694b481c7235a57bb74dfc11ae0226"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/nsmutabledata_append_to_empty",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20843427bbbd724c058c6918f74268e6dbc09704f5118edb57ac89c68d57f18f"
+}

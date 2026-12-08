@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_NSData_bytes",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5133bfc53b1959129e3b360b23f0c59d7283ebbf3cdd7b6798ef3b41bf9f4169"
+}

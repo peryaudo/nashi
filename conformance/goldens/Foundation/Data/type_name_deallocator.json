@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/type_name_deallocator",
+  "records": [
+    {
+      "key": "deallocator",
+      "kind": "value",
+      "value": "Foundation.Data.Deallocator"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f281d6f2276a8a9ab64a9c0345e8d8f2b60b20daee91a45dd7b2987e6987614b"
+}

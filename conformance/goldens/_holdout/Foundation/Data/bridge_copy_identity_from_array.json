@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/bridge_copy_identity_from_array",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "177d9cb0dc890822212276f74281f4a0bf7c898825d2c5991d7f3c14bdd1bd50"
+}

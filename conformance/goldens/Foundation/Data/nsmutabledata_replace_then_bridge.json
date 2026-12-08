@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/nsmutabledata_replace_then_bridge",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": [1, 8, 9, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec13dc91251eb162700d6c888bf4d42eedfe371a296c80b04424555e0bee235a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/compile_NSData_length",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d7f69ded5dfbee05d7eb9269e651518ea91b0f464cd764ea9ece65804e16832"
+}

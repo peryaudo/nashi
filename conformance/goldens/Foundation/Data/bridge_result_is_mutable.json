@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/bridge_result_is_mutable",
+  "records": [
+    {
+      "key": "smallIsMutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "largeIsMutable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07e84f70541edccae92680991658c7f1a330a68afc0684803e09fd52e2f29a41"
+}

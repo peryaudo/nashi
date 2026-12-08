@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/hash_100_differ_at_79",
+  "records": [
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afd99693ae7999d1733a371d38adf2039e9a780bce3a7bb7cc6b1af0ea756dda"
+}

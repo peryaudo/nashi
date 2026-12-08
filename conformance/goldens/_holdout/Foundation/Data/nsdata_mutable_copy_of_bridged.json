@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Data/nsdata_mutable_copy_of_bridged",
+  "records": [
+    {
+      "key": "isMutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyFirst",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "valueFirst",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "objectFirst",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c8036b2e29b01a07b0d76b9e2a12622cd90fc322dc5da69b099af3017fc2760"
+}

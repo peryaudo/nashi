@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/type_name_data",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": "Foundation.Data"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d89b788c57da0a71f0ed841a9b76717df31902f572616f65b8d7c87c052928c"
+}

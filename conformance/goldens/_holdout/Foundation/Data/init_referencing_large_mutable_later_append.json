@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/init_referencing_large_mutable_later_append",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1000
+    },
+    {
+      "key": "valueLast",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "referenceLength",
+      "kind": "value",
+      "value": 1001
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb50e5ef3054751f9513bf3ed51782c3b6e3c35d419f9fbe198440fb471f8ced"
+}

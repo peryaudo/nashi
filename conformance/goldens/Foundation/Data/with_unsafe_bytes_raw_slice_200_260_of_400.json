@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/with_unsafe_bytes_raw_slice_200_260_of_400",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 60
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 200
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1957fad302d01d3e46d98a775382c99219b76ed889b755ba49487d42947f2fe5"
+}

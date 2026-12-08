@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Data/bridge_empty_same_object",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "771e32b8e5080fddb82f2ae7327999e1e76b196e3c9bdbf743223d6711c9e91a"
+}

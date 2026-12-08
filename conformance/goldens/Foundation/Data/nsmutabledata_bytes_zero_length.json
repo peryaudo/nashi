@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/nsmutabledata_bytes_zero_length",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bytesIsNull",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e754f7bf38e61ec691c57b303097855ee6145524bb0376c8aa49f0cdf17378f"
+}

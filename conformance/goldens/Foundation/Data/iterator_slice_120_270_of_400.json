@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/iterator_slice_120_270_of_400",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 150
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 120
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 13
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0aff6da36c4462e7dd3b50386f2fa6710a483e1193bddff618662321b0a54431"
+}

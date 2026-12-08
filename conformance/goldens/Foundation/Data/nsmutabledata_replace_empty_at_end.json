@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/nsmutabledata_replace_empty_at_end",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee4957e3def89907b6eaff4cd1d045a94b225f902c694c28868e3b8cb961aea6"
+}

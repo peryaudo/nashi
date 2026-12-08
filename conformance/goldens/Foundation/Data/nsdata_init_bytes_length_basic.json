@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/nsdata_init_bytes_length_basic",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ca85ab663d1a1af9b51faf770b87c8cd430e06cb64e8e774274a18545ccdc9e"
+}
