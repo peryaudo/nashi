@@ -555,15 +555,16 @@ Conformances of `Calendar` (no member pages)
   the same component answers nil (`date_byAdding_value_calendar_unit`).
 - How far a `.strict` search goes before it gives up, beyond the two cases above.
 - `TimeZone(secondsFromGMT:)` with an offset other than zero, and `TimeZone(identifier: "GMT+8")`:
-  the target describes such a zone as its identifier (`GMT+0800`), which no golden records; a
-  probe recording `description` of both settles it.
-- `isRepeatedDay` of ICU calendars other than `.chinese` (for instance `.hebrew`, `.islamic`,
-  `.dangi`): the target answers false, as `.chinese` does on the simulator; a probe asking each
-  identifier for `[.day, .isRepeatedDay]` at one instant settles it.
-- `.vietnamese` at instants other than the two probed, and its symbols (`monthSymbols`,
-  `eraSymbols`) and `date(from:)`: the target computes the Chinese calendar throughout; a probe of
-  the symbols in en_US and vi_VN and of the lunar new years 1968 to 1985 against `.chinese`
-  settles it.
+  now probed, no golden yet (`description_nonzero_gmt_offset_timeZone` records identifier,
+  description, and offset of four such zones; `description_nonzero_gmt_offset_calendar` the
+  calendar's description with two of them).
+- `isRepeatedDay` of ICU calendars other than `.chinese`: now probed, no golden yet
+  (`component_isRepeatedDay_other_icu_calendars` at one instant for nine identifiers,
+  `component_isRepeatedDay_other_icu_calendars_scan` over 400 days for `.hebrew`, `.islamic`,
+  `.dangi`).
+- `.vietnamese` beyond the two instants probed: now probed, no golden yet
+  (`identifier_vietnamese_symbols` in en_US and vi_VN against `.chinese`,
+  `identifier_vietnamese_lunar_new_years` for 1968 to 1985, `identifier_vietnamese_date_from_components`).
 - Bridging to and from `NSCalendar`: no golden. Inputs that would settle it: a Gregorian
   calendar (UTC, en_US, `firstWeekday` 2) through `as NSCalendar` and back with `as Calendar`,
   recording equality with the original and the three settings; the same calendar as
@@ -753,6 +754,15 @@ these calendars of Nashi's own beside ICU, with the era, the start of the year, 
 (new moon or full moon), the solar month rule of each region, repeated and skipped days, and
 the limits the goldens record; no cited source gives those rules, so the goldens are the only
 specification, and the nine calendars are an area of their own (`docs/known-gaps.md`).
+
+Added for the rules of the nine Hindu calendars (R68): per identifier, public
+`identifier_<id>_year_2025_components` (year, month, day arrays at the noon of each of the 365
+days of 2025 in UTC, en_US, which gives every month start and the repeated and skipped days),
+`identifier_<id>_year_2025_repeated_days` (the day indexes whose `isRepeatedDay` is true and the
+count of nil answers), and `identifier_<id>_ranges_by_month_2025` (both ranges at the noon of
+each Gregorian month's first day); the holdout repeats behaviors of these with other inputs. No golden exists
+for them until the oracle runs; they are the data the rules (era, start of year, month rule,
+limits) must be derived from, so an implementation cannot rest on the single 2025-06-15 sample.
 
 ## Declarations
 
