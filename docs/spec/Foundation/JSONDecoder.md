@@ -175,8 +175,10 @@ with its `api-docs` entry (area `Foundation/DateFormatter`): the class (`NSDateF
 subclass of the `Formatter` declared beside it; unchecked `Sendable`, which the payload of a case
 of a `Sendable` enumeration needs), the four properties the public probes set (`dateFormat`,
 `calendar`, `locale`, `timeZone`), and `date(from:)`, which the branch of point 1 calls.
-`date(from:)` moves there from the branch's `Sources/Foundation/Formatter/DateFormatter.swift`
-with the parse stated under "What Nashi implements" (ADR-0089 (b)); a second `DateFormatter`
+`date(from:)` moved there from the branch's `Sources/Foundation/Formatter/DateFormatter.swift`,
+which is removed, with the parse stated under "What Nashi implements" (ADR-0089 (b)), calling
+ICU by the `swift_` names FoundationEssentials sees (Foundation is no longer compiled with
+`ImportMacroAliases` for it, ADR-0089 as amended); a second `DateFormatter`
 declared in Nashi's module would be the same clash as above. Being compiled into
 FoundationEssentials, the parse may name only what that module and the modules it imports
 declare (ICU's date format through `_FoundationICU`, ADR-0086), not a type of Nashi's module
@@ -240,8 +242,11 @@ FILTER=Foundation/JSONDecoder` reports which pass.
   `00` is 12600 (`date_formatted_two_digit_year_turn_west`, `_turn_east`,
   `date_formatted_two_digit_year_calendar_buddhist`); a year outside 12000 to 12099 is not read
   against 1950 and is returned as ICU gives it. The text may leave only whitespace unread, as
-  `CharacterSet.whitespaces` counts it (`date_formatted_partial_match`,
-  `date_formatted_format_set_empty`). A parsed year of 12000 to 12099, which a two-digit year or
+  `CharacterSet.whitespaces` counts it [CFD] (`date_formatted_partial_match`,
+  `date_formatted_format_set_empty`); being compiled into FoundationEssentials, the parse asks
+  that module's own whitespace set of CoreFoundation's members (`BuiltInUnicodeScalarSet`, the
+  tab and the space separators U+0020, U+00A0, U+1680, U+2000 to U+200B, U+202F, U+205F,
+  U+3000), the set Nashi's `CharacterSet.whitespaces` also holds. A parsed year of 12000 to 12099, which a two-digit year or
   no year at all leaves, is read against the default two-digit start, midnight UTC of
   1 January 1950 [CF], taken in the formatter's calendar and zone: its last two digits in the
   century of the start year, the next century when they are smaller than the start year's, and
@@ -931,5 +936,6 @@ case `formatted(_:)` under the condition of README `json-date-formatter` (ADR-00
 (class, `dateFormat`, `calendar`, `locale`, `timeZone`, `date(from:)`) are the one class's in
 `Sources/Foundation/ValueTypes/Essentials/DateFormatter.swift`; the branch's
 `Sources/Foundation/Formatter/DateFormatter.swift` is merged into it and removed. The area is
-listed in `conformance/TARGET_AREAS.txt`; every public probe passes on the target, and a probe
-that fails against the toolchain's Foundation is recorded in `docs/known-gaps.md`.
+listed in `conformance/TARGET_AREAS.txt` and judged on the target; that the probes failing
+against the toolchain's Foundation are judged there alone is recorded in `docs/known-gaps.md`.
+`make conform FILTER=Foundation/JSONDecoder` reports which pass.

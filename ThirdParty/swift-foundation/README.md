@@ -162,12 +162,13 @@ Nashi's module declares it no more.
 
 ### `json-date-formatter`
 
-The case `formatted(_:)` of `JSONEncoder.DateEncodingStrategy` and its branch in the encoder
+The case `formatted(_:)` of `JSONEncoder.DateEncodingStrategy` and its branch in the encoder,
+and the case `formatted(_:)` of `JSONDecoder.DateDecodingStrategy` and its branch in the decoder,
 are compiled under `(FOUNDATION_FRAMEWORK && !NO_FORMATTERS) || NASHI_DATE_FORMATTER`; the
 build defines `NASHI_DATE_FORMATTER` for FoundationEssentials, which also compiles Nashi's
-`DateFormatter` (`Sources/Foundation/ValueTypes/Essentials`), the payload of the case
-(ADR-0086).
-`FoundationEssentials/JSON/JSONEncoder.swift`.
+`DateFormatter` (`Sources/Foundation/ValueTypes/Essentials`), the payload of both cases
+(ADR-0086, ADR-0091). Nothing else of the two files changes for this.
+`FoundationEssentials/JSON/JSONEncoder.swift`, `FoundationEssentials/JSON/JSONDecoder.swift`.
 
 ### `url-oracle-behavior`
 

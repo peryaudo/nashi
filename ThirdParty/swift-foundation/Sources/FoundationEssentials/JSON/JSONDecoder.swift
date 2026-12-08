@@ -92,7 +92,7 @@ open class JSONDecoder {
         @available(macOS 10.12, iOS 10.0, watchOS 3.0, tvOS 10.0, *)
         case iso8601
 
-#if FOUNDATION_FRAMEWORK && !NO_FORMATTERS
+#if (FOUNDATION_FRAMEWORK && !NO_FORMATTERS) || NASHI_DATE_FORMATTER
         /// Decode the `Date` as a string parsed by the given formatter.
         case formatted(DateFormatter)
 #endif // FOUNDATION_FRAMEWORK
@@ -712,7 +712,7 @@ extension JSONDecoderImpl: Decoder {
             }
             return date
 
-#if FOUNDATION_FRAMEWORK && !NO_FORMATTERS
+#if (FOUNDATION_FRAMEWORK && !NO_FORMATTERS) || NASHI_DATE_FORMATTER
         case .formatted(let formatter):
             let string = try self.unwrapString(from: mapValue, for: codingPathNode, additionalKey)
             guard let date = formatter.date(from: string) else {

@@ -33,7 +33,6 @@ inside it, where they show as a diff against the release placed there unmodified
 | llvm-project (LLDB) | swift-6.4.3-RELEASE (commit fb5f84d903a3b4e7aea15cd5666598a46f56c833, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH LLVM-exception | adapted | https://github.com/swiftlang/llvm-project | Which numbers and strings iOS holds in a tagged pointer (the string lengths, the alphabet of 64 characters, the integer widths), from LLDB's data formatters `lldb/source/Plugins/Language/ObjC/NSString.cpp` and `lldb/source/Plugins/Language/ObjC/Cocoa.cpp` (ADR-0052) |
 | swift-foundation (Data+Bridging) | swift-6.4.3-RELEASE, the vendored release of the row swift-foundation | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-foundation | The object a `Data` converts to and the conversions back, from `Sources/FoundationEssentials/Data/Data+Bridging.swift` (ADR-0087) |
 | swift-foundation (String+Path) | swift-6.4.3-RELEASE, the vendored release of the row swift-foundation | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-foundation | The characters a path extension may not hold, from `Sources/FoundationEssentials/String/String+Path.swift` (ADR-0052) |
-| swift-foundation (JSONDecoder) | swift-6.4.3-RELEASE, the vendored release of the row swift-foundation | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-foundation | How the date strategy `formatted(_:)` decodes a date and the error it throws when the formatter gives none, from `Sources/FoundationEssentials/JSON/JSONDecoder.swift` (ADR-0052) |
 | Unicode Character Database | the mappings taken equal those of version 15.0.0 | Unicode-3.0 | adapted | https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt | The `<wide>` and `<narrow>` decomposition mappings of U+FF00 to U+FFEF, for the option `widthInsensitive` (ADR-0052) |
 | ICU (Apple, Hindu calendars) | ICU-76142.2 | Unicode-3.0 | adapted | https://github.com/apple-oss-distributions/ICU | The nine Hindu calendars of iOS (`bangla`, `gujarati`, `kannada`, `malayalam`, `marathi`, `odia`, `tamil`, `telugu`, `vikram`): their astronomy and tables, their rules, and the generic machinery of ICU's `Calendar` that drives them, from `hinducal.cpp`, `astro.cpp` and `calendar.cpp`; the toolchain's ICU computes these identifiers otherwise (ADR-0083) |
 | BIZ-UDGothic | 1.05 | OFL-1.1 | test-only | Ubuntu package fonts-morisawa-bizud-gothic 1.05-2 (upstream https://github.com/googlefonts/morisawa-biz-ud-gothic) | Test fonts (Regular/Bold) in `conformance/fonts/` |
@@ -88,7 +87,7 @@ says it holds an adaptation, or names this file, needs a line of the first form.
 - `Sources/Foundation/Bridge/HashTable.m`: adapted from swift-corelibs-foundation (CFBasicHash): `Sources/CoreFoundation/CFBasicHash.c`
 - `Sources/Foundation/Formatter/ISO8601Pattern.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/CoreFoundation/CFDateFormatter.c`
 - `Sources/Foundation/Formatter/ICUDateFormat.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/CoreFoundation/CFDateFormatter.c`
-- `Sources/Foundation/Formatter/DateFormatter.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/CoreFoundation/CFDateFormatter.c`, `Sources/Foundation/DateFormatter.swift`
+- `Sources/Foundation/ValueTypes/Essentials/DateFormatter.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/CoreFoundation/CFDateFormatter.c`, `Sources/Foundation/DateFormatter.swift`
 - `Sources/Foundation/Bridge/NumberBridging.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSNumber.swift`
 - `Sources/Foundation/Number/NSNumber.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSNumber.swift`
 - `Sources/Foundation/Notification/Notification.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/Notification.swift`
@@ -97,7 +96,6 @@ says it holds an adaptation, or names this file, needs a line of the first form.
 - `Sources/Foundation/Data/NSData.swift`: adapted from swift-foundation (Data+Bridging): `Sources/FoundationEssentials/Data/Data+Bridging.swift`
 - `Sources/Foundation/Notification/ObjectIdentity.swift`: adapted from llvm-project (LLDB): `lldb/source/Plugins/Language/ObjC/NSString.cpp`, `lldb/source/Plugins/Language/ObjC/Cocoa.cpp`
 - `Sources/Foundation/String/StringPaths.swift`: adapted from swift-foundation (String+Path): `Sources/FoundationEssentials/String/String+Path.swift`
-- `Sources/Foundation/JSON/JSONDecoder.swift`: adapted from swift-foundation (JSONDecoder): `Sources/FoundationEssentials/JSON/JSONDecoder.swift`
 - `Sources/Foundation/String/StringWidthTable.swift`: adapted from Unicode Character Database: `UnicodeData.txt`
 - `Sources/Foundation/Calendar/Internationalization/HinduAstronomy.swift`: adapted from ICU (Apple, Hindu calendars): `icu/icu4c/source/i18n/astro.cpp`, `icu/icu4c/source/i18n/astro.h`
 - `Sources/Foundation/Calendar/Internationalization/HinduCalendars.swift`: adapted from ICU (Apple, Hindu calendars): `icu/icu4c/source/i18n/hinducal.cpp`, `icu/icu4c/source/i18n/hinducal.h`
@@ -167,11 +165,12 @@ state; https://github.com/swiftlang/swift-corelibs-foundation, the files
 `Sources/CoreFoundation/CFDateFormatter.c` and `Sources/Foundation/DateFormatter.swift`.
 Nothing of it is vendored or linked. Adapted from it, rewritten in Swift:
 
-* `Sources/Foundation/Formatter/DateFormatter.swift`, the method `date(from:)`: how a string is
-  parsed with ICU into a cleared calendar (its year or era, the two-digit start counted from
-  it) and the default two-digit start, from `CFDateFormatterGetAbsoluteTimeFromString`; the
-  reading of an ambiguous year, from `__CFDateFormatterHandleAmbiguousYear`; and that only
-  whitespace may be left unread, from `DateFormatter.date(from:)`.
+* `Sources/Foundation/ValueTypes/Essentials/DateFormatter.swift`, the method `date(from:)`: how
+  a string is parsed with ICU into a cleared calendar (its year or era, the two-digit start
+  counted from it) and the default two-digit start, from
+  `CFDateFormatterGetAbsoluteTimeFromString`; the reading of an ambiguous year, from
+  `__CFDateFormatterHandleAmbiguousYear`; and that only whitespace may be left unread, from
+  `DateFormatter.date(from:)`.
 
 swift (the Swift compiler and standard library), tag swift-5.4-RELEASE, Apache-2.0 WITH
 Swift-exception, Copyright Apple Inc. and the Swift project authors, with the years its files
@@ -191,12 +190,6 @@ then. Nothing of it is vendored or linked. Adapted from it, rewritten in Swift:
 swift-foundation, the row above: `Sources/Foundation/String/StringPaths.swift` takes the list
 of characters a path extension may not hold from
 `Sources/FoundationEssentials/String/String+Path.swift` of the vendored release.
-
-swift-foundation, the row above: `Sources/Foundation/JSON/JSONDecoder.swift`, the member
-`parsed(by:)`, takes how the date strategy `formatted(_:)` decodes (the value read as a string,
-then the formatter's date of it) and the error and description it throws when the formatter
-gives no date from the case `formatted` of `Sources/FoundationEssentials/JSON/JSONDecoder.swift`
-of the vendored release, the branch of the framework build.
 
 Unicode Character Database, `UnicodeData.txt`, Unicode-3.0, Copyright Unicode, Inc.;
 https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt, described by

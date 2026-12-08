@@ -95,7 +95,7 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   Sources/CoreFoundation/CFDateFormatter.c and
   Sources/Foundation/DateFormatter.swift at tag swift-6.4.3-RELEASE, for
   how DateFormatter.date(from:) parses a string and reads a two-digit
-  year (Sources/Foundation/Formatter/DateFormatter.swift).
+  year (Sources/Foundation/ValueTypes/Essentials/DateFormatter.swift).
   swift (https://github.com/swiftlang/swift), Copyright Apple Inc. and
   the Swift project authors. Apache License, Version 2.0, with the
   Runtime Library Exception (Apache-2.0 WITH Swift-exception).
@@ -122,9 +122,7 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   characters a path extension may not hold (Sources/Foundation/String/
   StringPaths.swift); Sources/FoundationEssentials/Data/Data+Bridging.swift,
   for the conversion between Data and NSData (Sources/Foundation/Data/
-  NSData.swift); Sources/FoundationEssentials/JSON/JSONDecoder.swift, for
-  how the date strategy formatted(_:) decodes and the error it throws
-  (Sources/Foundation/JSON/JSONDecoder.swift).
+  NSData.swift).
 
 Data adapted into Nashi's own files under Sources/:
   Unicode Character Database (UnicodeData.txt,

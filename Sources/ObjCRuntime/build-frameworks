@@ -495,7 +495,8 @@ def value_type_steps(third_party, foundation_sources, work, swiftc, clang, tripl
     # The objects of the C module go to the linker alone: a compiler with -num-threads takes its inputs for sources.
     # FoundationEssentials also holds Nashi's own sources of ESSENTIALS_SOURCES, the classes its
     # declarations name that swift-foundation leaves to Apple's framework build (the payload of
-    # JSONEncoder.DateEncodingStrategy.formatted(_:)); they import ObjectiveC from `out`.
+    # formatted(_:) of JSONEncoder.DateEncodingStrategy and JSONDecoder.DateDecodingStrategy);
+    # they import ObjectiveC from `out`.
     # Their classes carry Apple's Objective-C names, which the compiler takes from a module that
     # does not import Foundation only under -disable-objc-attr-requires-foundation-module.
     # FoundationInternationalization imports FoundationEssentials, and with it ObjectiveC.
@@ -707,15 +708,12 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     steps += compiling(foundation_commands)
     # Foundation's Swift classes take closures from Objective-C as blocks (RunLoop, Timer), and the
     # driver does not name the Blocks runtime itself (toolchain/README.md, "Left open"). The
-    # formatters call ICU, whose module map names no library to link, and names its functions by
-    # macros that rename them, which Swift sees with ImportMacroAliases, as for
-    # FoundationInternationalization; DateFormatter parses with it. It is of the package of the
+    # formatters call ICU, whose module map names no library to link. It is of the package of the
     # value types, whose `package` members the conversion of Data reads
     # (ThirdParty/swift-foundation/README.md).
     steps.append(Step(lambda: swift_library("Foundation", "Foundation", foundation_swift + foundation_objects,
                                             ["-import-underlying-module", "-lBlocksRuntime", "-l_FoundationICU",
-                                             "-package-name", "SwiftFoundation",
-                                             "-enable-experimental-feature", "ImportMacroAliases"]), threads, list(steps)))
+                                             "-package-name", "SwiftFoundation"]), threads, list(steps)))
     at_once(steps, threads)
 
     os.makedirs(os.path.join(out, "toolchain"))
