@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
-// Two classes of the area Foundation/DateFormatter, declared here as far as the area
-// Foundation/JSONDecoder names them (docs/spec/Foundation/JSONDecoder.md, "What Nashi declares"):
-// the payload type of `JSONDecoder.DateDecodingStrategy.formatted(_:)`, its superclass, the four
+// The class of the area Foundation/DateFormatter, declared here as far as the area
+// Foundation/JSONDecoder names it (docs/spec/Foundation/JSONDecoder.md, "What Nashi declares"):
+// the payload type of `JSONDecoder.DateDecodingStrategy.formatted(_:)` (its superclass is
+// declared in Formatter/Formatter.swift), the four
 // properties the public probes of the decoder set, and the one method the strategy reads a
 // string with. Declared from https://developer.apple.com/documentation/foundation/formatter,
 // https://developer.apple.com/documentation/foundation/dateformatter and the pages of the five
@@ -17,10 +18,6 @@ import ObjectiveC
 import FoundationEssentials
 internal import _FoundationICU
 internal import NashiRuntime
-
-@objc(NSFormatter)
-open class Formatter: NSObject {
-}
 
 @objc(NSDateFormatter)
 open class DateFormatter: Formatter, @unchecked Sendable {
