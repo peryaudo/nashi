@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_two_digit_year_start_minutes_east",
+  "records": [
+    {
+      "key": "00 50-01-01 08:58",
+      "kind": "value",
+      "value": [2524607880.0]
+    },
+    {
+      "key": "01 50-01-01 08:59",
+      "kind": "value",
+      "value": [2524607940.0]
+    },
+    {
+      "key": "02 50-01-01 09:00",
+      "kind": "value",
+      "value": [-631152000.0]
+    },
+    {
+      "key": "03 50-01-01 09:01",
+      "kind": "value",
+      "value": [-631151940.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "260aff47c852bdb9f630b96ded011ae2bf53d8d92c8f40672160915c550f2b94"
+}

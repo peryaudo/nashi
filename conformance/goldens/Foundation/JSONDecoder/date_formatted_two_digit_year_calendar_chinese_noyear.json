@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_two_digit_year_calendar_chinese_noyear",
+  "records": [
+    {
+      "key": "00 06-15",
+      "kind": "value",
+      "value": [-145333526400.0]
+    },
+    {
+      "key": "01 01-01",
+      "kind": "value",
+      "value": [-145347436800.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8978dd5895466f611206e19b83efe5cf5160e3d896632f7f28f7a3adfb088a4c"
+}

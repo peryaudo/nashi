@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_two_digit_year_start_minutes_west",
+  "records": [
+    {
+      "key": "00 49-12-31 18:58",
+      "kind": "value",
+      "value": [2524607880.0]
+    },
+    {
+      "key": "01 49-12-31 18:59",
+      "kind": "value",
+      "value": [2524607940.0]
+    },
+    {
+      "key": "02 49-12-31 19:00",
+      "kind": "value",
+      "value": [-631152000.0]
+    },
+    {
+      "key": "03 49-12-31 19:01",
+      "kind": "value",
+      "value": [-631151940.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1644581f822b9a8f2fb3db3ad38de898cf50a582f94565e46399a209c368d3a"
+}
