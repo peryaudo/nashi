@@ -530,7 +530,8 @@ No public golden records these; each stays open until a probe with the stated in
 - N9. What the copy of an object of a program's own subclass of `NSURLComponents` is: A28 shows
   only what it is not. Settled by a probe that records, of `Sub().copy(with: nil)` with
   `final class Sub: NSURLComponents {}`, `NSStringFromClass` of the class of the result taken as
-  `AnyObject`, and whether that is `NSNull`. Until then the copy is `nashiUnimplemented`.
+  `AnyObject`, and whether that is `NSNull`: that probe is `NSURLComponents_subclass_copy_class_name`
+  (no golden until the oracle runs it). Until then the copy is `nashiUnimplemented`.
 - N10. A program's own subclass of `NSURLComponents` without a copy: its inherited `init()`, a
   designated initializer of its own that calls `super.init()`, and the conversion of either
   object to `URLComponents` (`NSURLComponents_subclass_inherited_init`,
@@ -546,7 +547,10 @@ No public golden records these; each stays open until a probe with the stated in
   `NSURLComponents_subclass_inherited_init` adds to its `…_type` probe) or, in the designated
   case, also the read of `tag`. Settled by a probe that converts the object of a subclass to
   `URLComponents` and records only whether the conversion returned, before any read of the
-  value.
+  value: `NSURLComponents_subclass_inherited_init_convert` and
+  `NSURLComponents_subclass_designated_init_convert` record `built` before and `converted` after
+  the conversion, and no `tag` read, so a golden with `built` only names the conversion as the
+  call that ended the process. They need an oracle run; the two older probes stay until then.
 - N11. The copy of an object of a program's own subclass of `NSURLQueryItem`: no probe. It gives
   an `_NSSwiftURLQueryItem` with the same name and value, the documented copy; settled by a probe
   like N9's for `NSURLQueryItem(name:value:)` in a subclass.
