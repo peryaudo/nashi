@@ -744,6 +744,20 @@ For every item, record each named accessor of the one number; values per "Means 
   -(2^55-4) and -(2^55+8) are the neighbours of the change on either side where (a) and (b)
   part: the change lies at 2^55. Nashi gives (a) below a magnitude of 2^55 and (b) from 2^55
   on.
+  Review of 2026-12-08 (R68, R60): all binade probes above sit at most 1024 above the power
+  of two, so "value plus 2^64" there always rounds up to 2^64 minus the power of two and the
+  public set cannot tell round-to-nearest-even of the sum from a ceiling or from clearing
+  everything below the leading power of two. Six public probes now cover the rounding down
+  and the ties in the answer-(b) regime, `a14_unsigned_of_negative_minus_<m>` with `<m>`:
+  `two_pow56_plus_1040` (remainder past 1024, rounds down by one multiple of 2048),
+  `two_pow56_plus_4096_plus_16` (offset above 2048 in a low binade),
+  `two_pow60_plus_two_pow59_plus_256` (a magnitude with two bits set), `two_pow61_plus_3584`
+  (remainder 1536, rounds down), `two_pow62_plus_5120` (a tie, even neighbour above), and
+  `two_pow62_plus_7168` (a tie, even neighbour below). Under (b) with ties to even they give
+  2^64 - 2^56 - 2048, 2^64 - 2^56 - 4096, 2^64 - 2^60 - 2^59, 2^64 - 2^61 - 4096, 2^64 - 2^62
+  - 4096, and 2^64 - 2^62 - 8192; the oracle answers them. The holdout twins
+  (`..._two_pow61_plus_1536`, `..._two_pow62_plus_3072`, and the others) now each have a
+  public probe of the same regime with other inputs. Each records the same four values.
 
 ### S: strings
 
