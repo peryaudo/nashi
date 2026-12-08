@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/IndexSet/insert_negative_one_twice",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [-1, 0],
+        [-1, 0]
+      ]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [false, false, false, true, false, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [-1, -1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e70e38aac2b9ebb50605c65525ec5e6f53f07461f891069edc8c2ae8cad9575"
+}

@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/IndexSet/insert_range_minus_3_to_1_into_set_65_to_67",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [-3, 1],
+        [65, 67]
+      ]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": -3
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 66
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [-3, -2, -1, 0, 65, 66]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5231cf904edf9079136d124aef4d8d428fc58109a54d1bc9a52b6f29a5e7114a"
+}

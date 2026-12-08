@@ -1,0 +1,46 @@
+{
+  "probe": "Foundation/IndexSet/equatable_insert_negative_one_against_union",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "aRanges",
+      "kind": "value",
+      "value": [
+        [5, 6],
+        [-1, 0],
+        [100, 101]
+      ]
+    },
+    {
+      "key": "bRanges",
+      "kind": "value",
+      "value": [
+        [5, 6],
+        [-1, 0],
+        [100, 101]
+      ]
+    },
+    {
+      "key": "aMembers",
+      "kind": "value",
+      "value": [5, -1, 100]
+    },
+    {
+      "key": "bMembers",
+      "kind": "value",
+      "value": [5, -1, 100]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "694bc5e18aace89c99857e5e5fc2917d77c190383e40dd57a76b8fbe5a8336ca"
+}

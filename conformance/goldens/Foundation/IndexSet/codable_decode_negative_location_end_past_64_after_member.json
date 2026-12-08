@@ -1,0 +1,46 @@
+{
+  "probe": "Foundation/IndexSet/codable_decode_negative_location_end_past_64_after_member",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [5, 6],
+        [-3, 77]
+      ]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 81
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 76
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false]
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [5, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e752a62ddc8cdd4487caec35e43486e9514da5abfca5b9c64102825f61c569c"
+}

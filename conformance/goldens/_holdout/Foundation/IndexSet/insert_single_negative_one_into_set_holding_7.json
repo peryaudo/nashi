@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/IndexSet/insert_single_negative_one_into_set_holding_7",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [-1, 0],
+        [7, 8]
+      ]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [false, false, false, true, false, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [-1, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5738cb1c8f77d0bdbd269b60de54a6bfb011a4364cc4d50270de90fd95f5432b"
+}
