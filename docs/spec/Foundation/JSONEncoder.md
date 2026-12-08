@@ -345,14 +345,12 @@ the documentation permits (PROMPT.md §3):
 - Misuse of the encoder a value is handed: a second value written into a single-value
   container, or a container of another kind asked for after one was written to. The pages of
   this area name no outcome, and no oracle run has shown one; it stays open until a probe asks.
-- `.formatted` with a formatter whose calendar the target's ICU date format does not hold
-  (on the toolchain checked, any identifier whose opened calendar type differs from the one
-  asked for). The simulator gives text in that calendar; Nashi traps with
-  `nashiUnimplemented("DateFormatter.string(from:)")`. Public probes
-  `date_formatted_calendar_*` (buddhist, japanese, republicOfChina, iso8601, islamicCivil,
-  hebrew, chinese, persian, coptic) format one date (1_000_000_000 s, UTC, pattern `G y-MM-dd`,
-  `en_US_POSIX`) under each of those identifiers; their goldens settle which the target must
-  serve and what text the simulator writes. Identifiers not listed stay unprobed.
+- `.formatted` with a formatter whose calendar is a case of `Calendar.Identifier` that neither
+  the Gregorian probes nor `date_formatted_calendar_*` name (among them `islamic`,
+  `islamicTabular`, `islamicUmmAlQura`, `indian`, `ethiopicAmeteMihret`,
+  `ethiopicAmeteAlem`). Nashi hands the identifier to ICU as for the probed ones and traps when
+  ICU's date format opens another calendar type ("Implementation on the target"). A probe of
+  the shape of `date_formatted_calendar_hebrew` per identifier would settle the text.
 - The order of keys without `.sortedKeys`, of a struct or of a dictionary with several keys.
   Oracle observation: the three oracle runs of `encode_struct_key_order_unsorted` did not agree
   and it is quarantined (`conformance/quarantine.txt`), so the order varies per run. Every other
@@ -489,20 +487,23 @@ oracle; the oracle's answers are the goldens the sections above cite.
     (`compile_DateEncodingStrategy_formatted`), and the enumeration stays `Sendable` with the
     class as a payload (`compile_type_DateEncodingStrategy`).
 - T2. `DateFormatter` is not on the target (`docs/known-gaps.md`, "Foundation on the target":
-  the `Formatter` classes are not in swift-foundation). Nine public probes of this area name
-  it: `compile_DateEncodingStrategy_formatted`, `date_set_and_read_back`,
+  the `Formatter` classes are not in swift-foundation). Twenty-two public probes of this area
+  name it: `compile_DateEncodingStrategy_formatted`, `date_set_and_read_back`,
   `date_read_back_formatter`, `date_formatted_basic`, `date_formatted_milliseconds`, `date_formatted_fraction_rounds` (whether a fraction beyond the pattern's digits is rounded or cut),
   `date_formatted_slashes`, `date_formatted_time_zone`, `date_formatted_empty_pattern`,
-  `date_formatted_formatter_changed_later`. They use `DateFormatter()`, the setters of
-  `locale` (always `en_US_POSIX`), `calendar` (always Gregorian), `timeZone` (a fixed offset
+  `date_formatted_formatter_changed_later`, the three of the fraction ties
+  (`date_formatted_fraction_tie_after_1970`, `date_formatted_fraction_tie_before_1970`,
+  `date_formatted_fraction_negative_rounds`) and the nine `date_formatted_calendar_*`. They use
+  `DateFormatter()`, the setters of `locale` (always `en_US_POSIX`), `calendar` (Gregorian, or
+  in `date_formatted_calendar_*` the identifier the name gives), `timeZone` (a fixed offset
   from GMT) and `dateFormat`, and through the strategy `string(from:)`. The class and those
   members are declared by this unit ("Declarations"); what each does is specified in
   `docs/spec/Foundation/DateFormatter.md` and judged in full by the area
   `Foundation/DateFormatter`, which is not listed for the target. For this area the members
-  need to answer only for the patterns, offsets and dates the nine probes and the holdout
+  need to answer only for the patterns, offsets, calendars and dates these probes and the holdout
   probes of the same group give, and whatever they are not made to answer stays a trap of
   `nashiUnimplemented`, never a made-up string (PROMPT.md §2.3 item 2).
-- T3. The other 322 public probes, all but the nine of T2 and the one of T5, name only types
+- T3. The other 322 public probes, all but the twenty-two of T2 and the one of T5, name only types
   swift-foundation holds (`Data`, `Date`, `Decimal`, `URL`, `UUID`, `Locale`, `Calendar`,
   `TimeZone`) and the standard library. Whether
   each passes on the target is what the area's gate prints; this memo predicts none of it. The
@@ -558,6 +559,13 @@ https://developer.apple.com/documentation/foundation/dateformatter and below it 
   date format does not hold: ICU then opens its default calendar without an error, so
   `string(from:)` compares the opened calendar's type (`ucal_getType`) with the identifier asked
   for and traps when they differ.
+- Calendars other than Gregorian: the goldens (iOS simulator) of `date_formatted_calendar_*`,
+  1_000_000_000 s since 1970 under `G y-MM-dd`, `en_US_POSIX`, GMT, record `BE 2544-09-09`
+  (buddhist), `Heisei 13-09-09` (japanese), `Minguo 90-09-09` (republicOfChina),
+  `AD 2001-09-09` (iso8601), `AH 1422-06-20` (islamicCivil), `AM 5761-12-21` (hebrew),
+  `78 18-07-22` (chinese), `AP 1380-06-18` (persian) and `ERA1 1717-13-04` (coptic). The
+  target's ICU opens each of the nine calendars and writes the same text, so none of them traps
+  there (`make conform FILTER=Foundation/JSONEncoder` printed 345/345 PASS on 2026-12-08).
 - A fraction of a second beyond what the pattern shows is rounded, not cut: the golden of
   `date_formatted_fraction_rounds` (iOS simulator) records `["02.000"]` for 1.9996 s and
   `["02.568"]` for 2.5678 s under `ss.SSS`, and `["03.12"]` for 3.1234 s under `ss.SS`. ICU
