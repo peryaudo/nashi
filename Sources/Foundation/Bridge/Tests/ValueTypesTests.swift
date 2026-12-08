@@ -234,7 +234,8 @@ private final class StandIn {
             (essentials, StandIn.imports + "public func essential() -> Int { Int(shim_three()) + 3 + collected() }\n"),
             // With what Foundation's own sources name of the two modules (Sources/Foundation/RunLoop,
             // Sources/Foundation/Number, Sources/Foundation/Error, Sources/Foundation/Bridge,
-            // Sources/Foundation/String, Sources/Foundation/Dictionary, Sources/Foundation/Formatter).
+            // Sources/Foundation/String, Sources/Foundation/Dictionary, Sources/Foundation/Formatter,
+            // Sources/Foundation/Calendar).
             (foundation.appendingPathComponent("FoundationEssentials/Other.swift"),
              "public func other() -> Int { essential() }\npublic typealias TimeInterval = Double\n"
              + "public struct Date: Sendable {\n    public var timeIntervalSinceReferenceDate: TimeInterval\n"
@@ -258,6 +259,9 @@ private final class StandIn {
              + "public struct Data: Sendable {\n    var bytes: [UInt8]\n    public init(_ bytes: [UInt8]) { self.bytes = bytes }\n"
              + "    public func withUnsafeBytes<R>(_ body: (UnsafeRawBufferPointer) throws -> R) rethrows -> R { try bytes.withUnsafeBytes(body) }\n}\n"
              + "public struct URL: Sendable {}\n"
+             + "public struct Calendar: Hashable, Sendable, CustomStringConvertible, CustomDebugStringConvertible {\n"
+             + "    public enum Identifier: Sendable {\n        case gregorian\n        package var cfCalendarIdentifier: String { \"gregorian\" }\n    }\n"
+             + "    public var description: String { \"\" }\n    public var debugDescription: String { \"\" }\n}\n"
              + "public struct FileAttributeKey: RawRepresentable, Sendable {\n    public let rawValue: String\n    public init(rawValue: String) { self.rawValue = rawValue }\n"
              + "    public static let size = FileAttributeKey(rawValue: \"size\")\n"
              + "    public static let type = FileAttributeKey(rawValue: \"type\")\n"
@@ -277,8 +281,12 @@ private final class StandIn {
              + "    public static let hfsCreatorCode = FileAttributeKey(rawValue: \"hfsCreatorCode\")\n"
              + "}\n"
              + "public struct FileAttributeType: RawRepresentable, Sendable {\n    public let rawValue: String\n    public init(rawValue: String) { self.rawValue = rawValue }\n}\n"),
+            // Imported `internal`, as every source of swift-foundation does, with the ICU helpers of
+            // its ICU+Enums.swift and ICU+Foundation.swift that Sources/Foundation/Calendar/Internationalization uses.
             (foundation.appendingPathComponent("FoundationInternationalization/International.swift"),
-             "import FoundationEssentials\nimport _FoundationICU\npublic func international() -> Int { essential() * 2 }\n"
+             "import FoundationEssentials\ninternal import _FoundationICU\npublic func international() -> Int { essential() * 2 }\n"
+             + "extension UBool {\n    static let `true` = UBool(1)\n    static let `false` = UBool(0)\n    var boolValue: Bool { self != 0 }\n}\n"
+             + "extension UErrorCode {\n    var isSuccess: Bool { rawValue <= U_ZERO_ERROR.rawValue }\n}\n"
              // ICU writes all four bytes of the version: the pointer is to the whole tuple, as one to
              // its first element alone may be to a copy of that element (it was on x86_64).
              + "public func unicodeVersion() -> Int { var version = UVersionInfo(0, 0, 0, 0); withUnsafeMutableBytes(of: &version) { u_getVersion($0.baseAddress!.assumingMemoryBound(to: UInt8.self)) }; return Int(version.0) }\n"
