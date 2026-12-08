@@ -582,6 +582,10 @@ No public golden records these; each stays open until a probe with the stated in
   `NSURLComponents_subclass_copy_type`. The copy stays `nashiUnimplemented`; settling N9 needs the
   oracle job's report of how that probe stopped, or a probe that records the class through a
   call the oracle completes.
+  Added: `NSURLComponents_subclass_copy_is_object_kinds` and `NSURLComponents_subclass_copy_is_value_kinds`
+  record only `is` checks on the copy (the call `NSURLComponents_subclass_copy_type` shows the oracle
+  completes), so the golden tells what the copy is without using its class name. `NSURLComponents_subclass_copy_null_reference`
+  keeps its place; if the oracle leaves it without a golden again, only the oracle's quarantine retires it.
 - N10. A program's own subclass of `NSURLComponents` without a copy: its inherited `init()`, a
   designated initializer of its own that calls `super.init()`, and the conversion of either
   object to `URLComponents` (`NSURLComponents_subclass_inherited_init`,
