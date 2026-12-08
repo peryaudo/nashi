@@ -585,10 +585,9 @@ No public golden records these; each stays open until a probe with the stated in
   `copy(with:)` answers the receiver, and `_NSSwiftURLQueryItem` overrides it with a new object.
   The designated case needs the type `NSCoder` to build; it is declared, without members, in
   `Sources/Foundation/Number/NSCoding.swift` until the line `Foundation/NSCodingSources`.
-  `NSURLQueryItem_subclass_copy_class_name` records the unmasked name, which holds the host's
-  module name (`OracleHost` in the golden; the Linux host's is `ProbeStage`), so it cannot pass on
-  Linux whatever the implementation does; masking the module as
-  `NSStringFromClass_local_class` does belongs to the probe's author. `init?(coder:)` of
+  `NSURLQueryItem_subclass_copy_class_name` now masks the module and the private-discriminator
+  hash as `NSStringFromClass_local_class` does; its old golden (unmasked, `OracleHost`) is stale
+  (the source hash differs) until the oracle's next run rewrites it. `init?(coder:)` of
   `NSURLQueryItem` itself stays undeclared ("On the target", T1), so on the target a subclass
   with a designated initializer of its own builds also without writing it; no probe observes
   that compiler diagnostic.
