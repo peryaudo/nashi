@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// E8: the deprecated base64Encoding() against base64EncodedString().
+// G12: description of an NSData of 25 bytes, byte i being i modulo 256.
 import Foundation
 import ProbeKit
 
@@ -12,8 +12,6 @@ private func nsd(_ b: [UInt8]) -> NSData {
 /// n bytes, the byte at index i being i modulo 256.
 private func mod256(_ n: Int) -> [UInt8] { (0..<n).map { UInt8(truncatingIfNeeded: $0) } }
 
-func probe_Foundation_ValueClasses_e8_base64_encoding_equal(_ r: Recorder) {
-    let d = nsd(mod256(100))
-    r.record("equal", d.base64Encoding() == d.base64EncodedString())
-    r.record("text", d.base64Encoding())
+func probe_Foundation_ValueClasses_g12_description_25(_ r: Recorder) {
+    r.record("description", nsd(mod256(25)).description)
 }

@@ -18,16 +18,17 @@ private func inTokyo(_ r: Recorder, _ body: () -> Void) {
     NSTimeZone.default = saved
 }
 
-/// A subclass of the probe: one stored interval and the two overrides the page asks for.
+/// A subclass of the probe: one stored interval and the two overrides the page asks for; its
+/// initializers end in NSDate.init(), not in the abstract init(timeIntervalSinceReferenceDate:).
 private final class ProbeDate: NSDate, @unchecked Sendable {
     private let stored: TimeInterval
     required override init(timeIntervalSinceReferenceDate ti: TimeInterval) {
         stored = ti
-        super.init(timeIntervalSinceReferenceDate: ti)
+        super.init()
     }
     required init?(coder: NSCoder) {
         stored = 0
-        super.init(timeIntervalSinceReferenceDate: 0)
+        super.init()
     }
     override var timeIntervalSinceReferenceDate: TimeInterval { stored }
 }

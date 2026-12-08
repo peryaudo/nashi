@@ -12,12 +12,16 @@ in both directions (PROMPT.md §7.6 step 2). `NSURL` is the area `Foundation/NSU
 
 Every statement under "Documented behavior" is an own-words summary of the cited source; nothing
 is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
-make the open answers differ and the value that tells them apart. **No statement of this memo
-rests on an observation yet**: the oracle has not run the area, no golden exists, and nothing
-here is an oracle answer (R70). Where the memo names what the oracle found for another area
+make the open answers differ and the value that tells them apart. The oracle's first run of the
+area refused some spellings at build time ("What the oracle's build refused") and ended its
+process on some calls ("Ended the process"); every other probe of that run has a golden, and the
+goldens are the answers of the items whose probes they are. The statements that rest on an
+observation are those two sections, and every sentence that says "the oracle answered",
+"Answer" or names a golden (in K1 to K5, C8, G12, M3, E8, F5, T4, T13, S3 and S9); everything
+else rests on the cited pages. Where the memo names what the oracle found for another area
 (`Foundation/NSArray`), that is a fact about that area's classes only and a reason to keep a
-case apart, not an answer. Where a documented statement and a golden later disagree, the golden
-decides, and the statement is then marked so.
+case apart, not an answer. Where a documented statement and a golden disagree, the golden
+decides (RULEBOOK R2), and the statement is then marked so.
 
 This is a baseline area (PROMPT.md §7.6, "Baseline areas"): it is not listed in
 `conformance/TARGET_AREAS.txt`, so the unit is this memo, the `api-docs` entries, the probes and
@@ -178,7 +182,9 @@ themselves are the probe author's stage.
   `completeFileProtectionWhenUserInactive`. The deprecated option names carry the page's
   "deprecated in 27.3". The seven legacy members of `NSDate` and the two mapped-file members
   are deprecated since 8.0 (`addTimeInterval(_:)` since 4.0) and their pages list no macOS,
-  tvOS or watchOS for some; the entries hold the platforms the pages list.
+  tvOS or watchOS for some; the entries hold the platforms the pages list, except those the
+  oracle's build refused, which carry `null` for every platform ("What the oracle's build
+  refused").
 - The declarations are the Swift declarations of the pages. Several take or return the value
   type where the class would be expected: `init(data:)`, `isEqual(to:)`, `append(_:)`,
   `setData(_:)` and `range(of:options:in:)` take a `Data`; `subdata(with:)` and
@@ -412,12 +418,17 @@ The removal of `"membersTranscribed": false` from `NSData`, `NSMutableData` and 
   formats with conversion specifiers, a `nil` format meaning the format of D42 and a `nil`
   zone the default zone; `date(withCalendarFormat:timeZone:)` answers an `NSCalendarDate`; the
   two natural-language members read colloquial English phrases with the user's defaults and
-  are discouraged; `addTimeInterval(_:)` is the old `addingTimeInterval(_:)` [NTm].
+  are discouraged; `addTimeInterval(_:)` is the old `addingTimeInterval(_:)` [NTm]. None of
+  these seven builds for iOS ("What the oracle's build refused"), so this statement has no
+  observable part.
 - D44. `customPlaygroundQuickLook` is the `.text` case holding the date formatted by a
   `DateFormatter` of medium date style and short time style [OSS-NT].
 - D45. A subclass must override the instance property `timeIntervalSinceReferenceDate` and
   `init(timeIntervalSinceReferenceDate:)`, in terms of the absolute reference date, and the
-  copying and coding protocols; comparisons with other dates then work [NT].
+  copying and coding protocols; comparisons with other dates then work [NT]. The oracle's run
+  showed that NSDate's own `init(timeIntervalSinceReferenceDate:)` is abstract: an override
+  that forwards to it ends the process ("Ended the process", T13), so a subclass's
+  initializers end in `NSDate.init()`.
 
 ### Bridging
 
@@ -484,30 +495,71 @@ statement about Apple's behavior.
 - An item is a group for reference, not one behavior. Each case an item lists (one input, one
   member on one kind of receiver) is a behavior with an answer of its own (R19).
 
+## What the oracle's build refused
+
+The oracle's first build of this area (RULEBOOK R28) refused these spellings, each alone in its
+compile probe or in a probe that called it. Each is a fact of the compiler, not of the pages,
+and the compiler decides what source can use (RULEBOOK R2). The probes that held them were
+removed, and no probe calls them. Each entry named below carries `null` availability for every
+platform, `"deprecated": false`, and no compile probe, the form `Foundation/NSArray` and
+`Foundation/NSDictionary` use for their like, unless it is said to be removed.
+
+- Renamed in Swift, the old spelling unavailable: `NSData(contentsOfURL:)` (both entries) and
+  `NSData(contentsOfURL:options:)` (both entries), refused with the new names
+  `init(contentsOf:)` and `init(contentsOf:options:)`, on `NSData` and on `NSMutableData`
+  alike; `NSData(base64EncodedString:options:)` and `NSData(base64EncodedData:options:)`,
+  refused with the new name `init(base64Encoded:options:)`; `NSDate(timeInterval:sinceDate:)`,
+  refused with the new name `init(timeInterval:since:)`. Each new name has an entry and probes
+  of its own (F, E5, T4).
+- Unavailable in iOS: `base64Encoding()` and `init(base64Encoding:)` of `NSData` (the
+  diagnostic names `base64EncodedString(options:)` and `init(base64Encoded:options:)` as the
+  replacements), and `addTimeInterval(_:)` of `NSDate` (the diagnostic names
+  `addingTimeInterval(_:)`).
+- Not declared at all for the iOS build: `NSDate(string:)`, `NSDate.date(with:)`,
+  `NSDate.date(withNaturalLanguageString:)`, `NSDate.date(withNaturalLanguageString:locale:)`,
+  `date(withCalendarFormat:timeZone:)` and `description(withCalendarFormat:timeZone:locale:)`:
+  each call is refused as passing arguments to a member that takes none, or as calling the
+  `description` property, so no declaration of these names is visible to an iOS app.
+- `NSMutableData` where `Sendable` is required: refused, the conformance of `NSData` to
+  `Sendable` being unavailable and `NSMutableData` inheriting it, as for `NSMutableArray`. The
+  entry `NSMutableData:Sendable` is removed; `NSMutableData:SendableMetatype`, `NSDate:Sendable`
+  and `NSDate:SendableMetatype` keep their entries and compile probes, which built.
+
 ## Unspecified: confirm with a probe
 
 ### K: what the compiler decides
 
-Each spelling below is alone in a compile probe, so that a refused one fails nothing else. When
-the oracle's build refuses one, the entry is corrected from the diagnostic (R28) and the fact is
-recorded in a section "What the oracle's build refused".
+Each spelling below is alone in a compile probe, so that a refused one fails nothing else. The
+oracle's build refused some; the entries are corrected from the diagnostics (R28) and the facts
+are in "What the oracle's build refused".
 
 - K1. `NSData(contentsOfURL:)` and `NSData(contentsOfURL:options:)`: the list page names them,
   twice each, without text. Open: they build, or only `init(contentsOf:)` and
   `init(contentsOf:options:)` do. (The like spelling of `NSArray` was refused by the oracle's
   build; a fact of that class.)
+  Answer: none of the four builds ("What the oracle's build refused"); `init(contentsOf:)` and
+  `init(contentsOf:options:)` build (their compile probes have goldens).
 - K2. `NSData(base64EncodedString:options:)` and `NSData(base64EncodedData:options:)` beside
   the two `init(base64Encoded:options:)`: all four build, or only the two with the short
   label.
+  Answer: only the two with the short label build ("What the oracle's build refused").
 - K3. `NSDate(timeInterval:sinceDate:)` beside `init(timeInterval:since:)`.
+  Answer: only `init(timeInterval:since:)` builds ("What the oracle's build refused").
 - K4. `NSMutableData` as `Sendable`, and `NSDate` as `Sendable`: a function generic over
   `T: Sendable` takes the class without a diagnostic, or not. `NSData` is not listed as
   `Sendable`; no probe can show a missing conformance, so that side stays with the page.
+  Answer: `NSMutableData` is refused as `Sendable` ("What the oracle's build refused");
+  `NSDate` builds as `Sendable` (golden `compile_NSDate_conforms_sendable`).
 - K5. The deprecated members each build with a warning or are refused: `getBytes(_:)`,
   `base64Encoding()`, `init(base64Encoding:)`, `init(contentsOfMappedFile:)`,
   `dataWithContentsOfMappedFile(_:)`, the three old names of `ReadingOptions`,
   `WritingOptions.atomicWrite`, `customPlaygroundQuickLook`, and the seven legacy members of
   `NSDate`. `date(withCalendarFormat:timeZone:)` is called without naming its result type.
+  Answer: `base64Encoding()`, `init(base64Encoding:)`, `addTimeInterval(_:)` and the six other
+  legacy members of `NSDate` (`init(string:)`, `date(with:)`, the two natural-language
+  members, `date(withCalendarFormat:timeZone:)`, `description(withCalendarFormat:timeZone:locale:)`)
+  are refused ("What the oracle's build refused"); every other member of the list builds, and
+  its compile probe has a golden.
 - K6. The requirement members of [OSS-DP]: `startIndex`, `endIndex`, the `Int` subscript
   answering a `UInt8`, and `regions` as `[Data]`, each on a value typed `NSData`.
 - K7. The default arguments: `options:` may be left out of the two reading initializers, the
@@ -549,6 +601,7 @@ recorded in a section "What the oracle's build refused".
 - C8. `NSMutableData(capacity:)` with 0, 16 and 100000: non-`nil`, `length` 0; then 20 bytes
   appended to the one of capacity 16: `length` 20 and the bytes (the capacity is no limit,
   D7). With -1: May end the process; open: `nil`, an empty object, or the process ends.
+  Answer for -1: the process ends ("Ended the process"); the probe was removed.
 - C9. `NSMutableData(length:)` with 0, 1 and 4096: non-`nil`, `length`, every byte 0 (the sum
   of the bytes).
 - C10. The inherited initializers on the subclass: `NSMutableData(bytes:length:)`,
@@ -597,6 +650,19 @@ recorded in a section "What the oracle's build refused".
   of the 4-byte object: equal to `description`, or not. The same of an `NSMutableData` and of
   a bridged `Data` of 4 and of 100 bytes: the same text as the plain object of those bytes, or
   not.
+  Answer (the `g12_` goldens): the text is `{length = N, bytes = 0x…}`, braces around it, the
+  length printed in decimal, the bytes in lower-case hexadecimal digits with no separator up
+  to 24 bytes (golden `g12_description_24`); the empty object gives `{length = 0, bytes = 0x}`.
+  At 32, 33, 100 and 1024 bytes the bytes are cut: the first 16 bytes in four groups of four,
+  each group followed by a space, then `... `, then the last 8 bytes in two groups of four,
+  each followed by a space, before the closing brace (goldens `g12_description_32`,
+  `g12_description_33`, `g12_description_1024`, `g12_bridged_description_100`).
+  `String(describing:)`, `"\(x)"`, the mutable object and the bridged value give the same
+  text as `description`; `debugDescription` does not, being `<00010203>` (golden
+  `g12_debug_description_4`).
+  The count at which the cut begins lies between 25 and 32; the lengths 25 to 31 are each in a
+  public probe of their own (`g12_description_25` to `g12_description_31`), whose goldens
+  settle it.
 - G13. The collection face [OSS-DP]: `startIndex`, `endIndex`, `count`, the subscript at 0
   and at the last index, `Array(data)`, the bytes of `for` over the object, `regions.count`
   and the bytes of each region, for objects of 0 and of 5 bytes; `first` and `last`; the
@@ -652,6 +718,7 @@ said.
   not set (N3).
 - M3. `increaseLength(by:)` with 3; with 0; on an empty object. With -1: open: the object
   shrinks, nothing happens, or the process ends. May end the process.
+  Answer for -1: the process ends ("Ended the process"); the probe was removed.
 - M4. `replaceBytes(in:withBytes:)`: the range (1, 2) with two new bytes; the whole range;
   the empty range at 2 (nothing changes, or not). The range (3, 4), which starts inside and
   reaches 2 bytes past the end, with four new bytes: open: `length` 7 with the new bytes at
@@ -706,6 +773,7 @@ said.
   that are not UTF-8 (0xff 0xfe): `nil`, or not.
 - E8. The deprecated pair (K5): `base64Encoding()` equals `base64EncodedString()`;
   `init(base64Encoding:)` of a text with a line break decodes (D28).
+  Answer: neither member builds for iOS ("What the oracle's build refused"); E8 has no probe.
 
 ### F: files
 
@@ -724,6 +792,12 @@ said.
   domain and code, and the file keeps its old bytes. `[.atomic, .withoutOverwriting]` onto a
   missing file: open: written, throws (domain and code), or the process ends. May end the
   process.
+  Answer: onto a missing file the write succeeds (golden `f5_without_overwriting_missing`);
+  onto an existing file it throws `NSCocoaErrorDomain` 516 with the underlying
+  `NSPOSIXErrorDomain` 17, and the file keeps its bytes (golden
+  `f5_without_overwriting_existing`). `[.atomic, .withoutOverwriting]` ends the process
+  ("Ended the process"); the probe was removed, and `.atomic` alone onto a missing file is the
+  public probe `f5_atomic_missing`.
 - F6. Reading a missing file: `init(contentsOfFile:)` and `init(contentsOf:)` answer `nil`;
   the forms with `options` throw: domain and code, and those of the underlying error.
   Reading a directory: the same readings. Reading with the empty path `""`: `nil`, and what
@@ -773,6 +847,8 @@ said.
 - T4. `init(timeInterval:since:)` with (10, the date 5), (-10, the date 5), (0.25, the date
   1e9) and (0, a date): the interval. `addingTimeInterval(_:)` with the same pairs: the
   interval of the result; the receiver unchanged; with 0: a date equal to the receiver.
+  The old label `sinceDate:` and `addTimeInterval(_:)` do not build ("What the oracle's build
+  refused"); their two probes were removed and T4 is observed through the new spellings only.
 - T5. `timeIntervalSince(_:)`: (10, 4), (4, 10), a date and itself, and two dates 1e-7 apart
   near 7e8: the value.
 - T6. `compare(_:)`, recorded as the raw value of the result: (1, 2), (2, 1), (1, 1); (0,
@@ -805,6 +881,11 @@ said.
   whether the result is of the subclass), `description`, `hash` against the plain date's
   (`Bool`), and the `Date` it bridges to: each follows the overridden property, or not. The
   number of times the property is read is not recorded.
+  The first form of the subclass, whose initializers forwarded to
+  `super.init(timeIntervalSinceReferenceDate:)`, ended the process at construction ("Ended the
+  process"). The probes now end the subclass's initializers in `super.init()`, the nearest
+  form; `t13_subclass_declared` declares the subclass and makes no object of it (one step
+  short of the construction). No golden answers T13 yet.
 
 ### S: describing a date
 
@@ -815,6 +896,14 @@ With the default zone set to `Asia/Tokyo` (see "Means of observation").
 - S2. `description(with: nil)` of the same date: equal to `description` (D42), or not.
 - S3. Fractions: the intervals 0.5, 0.999999, -0.5 and -0.000001: open: the fraction is
   dropped toward the earlier second, toward zero, rounded, or printed.
+  Answer for the first four inputs (the `s3_` goldens): 0.5 and -0.000001 print the second
+  0 (`00:00:00`), 0.999999 prints the second 1, -0.5 prints `23:59:59` of the day before; no
+  fraction is printed. That fits none of the four answers alone (neither a plain cut toward
+  the earlier second, nor toward zero, nor rounding half up) and fits more than one rule
+  (rounding half toward the earlier second; or rounding to a finer unit first and then cutting
+  toward the earlier second). The public probes `s3_fraction_0_25`, `_0_4`, `_0_6`, `_0_75`,
+  `_0_9`, `_0_9994`, `_0_9999994`, `_30_75`, `_minus_0_25`, `_minus_0_4`, `_minus_0_6`,
+  `_minus_0_75` and `_minus_30_75`, each alone, give the inputs at which those rules part.
 - S4. Far dates: -63114076800 (year 1), -63145612800 (a year before it), -1e11 (before year
   0), 253402300800 (year 10000), 1e12, `distantPast`, `distantFuture`: the text. Open: the
   width and sign of the year, the calendar used before 1582.
@@ -833,6 +922,8 @@ With the default zone set to `Asia/Tokyo` (see "Means of observation").
   `description(withCalendarFormat: nil, timeZone: TimeZone(identifier: "UTC"), locale: nil)`
   of the interval 0, and with the format `%Y/%m/%d`: the text.
   `date(with:)` of the first text: the interval of the result cast to `NSDate`.
+  Answer: none of these members builds for iOS ("What the oracle's build refused"); the seven
+  `s9_` probes were removed and S9 has no probe.
 - S10. `customPlaygroundQuickLook` (K5): the case is `.text` (`Bool`); its text is not
   recorded (N6).
 
@@ -995,23 +1086,54 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 
 ## Ended the process
 
-None recorded: the oracle has not run the area. The calls marked "May end the process" (C2,
-C8 with -1, G3, G6, G11, M3 with -1, M4, M5, M6, F5, T2, T6, T9, S5, B6) are each alone in a
-public probe; a call that ends the oracle host's process is recorded here by its call, the
-receiver's type and state, the inputs, a precondition stated as a general property, and the
-public probes that bound it (R64), without the crash text or a source-file name (R66).
+Each case below ended the oracle host's process on the area's first run (RULEBOOK R64, R66). The
+precondition is stated as a property of the receiver and the inputs, and the probes named bound
+the case. The other calls marked "May end the process" (C2, G3, G6, G11, M4, M5, M6, T2, T6, T9,
+S5, B6) did not end it and have goldens.
+
+- C8. `NSMutableData(capacity: -1)`, the class itself (probe `c8_capacity_negative`, removed).
+  Precondition: the capacity is not negative; the parameter is an `Int`, no page gives a
+  meaning to a negative one, and the class takes it as an unsigned count far above the size
+  limit of D1. Bounded by `c8_capacity_0` (the nearest input, 0), `c8_capacity_16` and
+  `c8_capacity_100000`.
+- M3. `increaseLength(by: -1)` on an `NSMutableData` of the five bytes 1 to 5 made with
+  `init(bytes:length:)` (probe `m3_increase_negative`, removed). Precondition: the extra length
+  is not negative; it is taken as an unsigned count far above the size limit of D1. Bounded by
+  `m3_increase_0` (the nearest input, 0), `m3_increase_3` and `m3_increase_on_empty`; the
+  setter of `length` (M2) is the way to shrink.
+- F5. `write(toFile:options: [.atomic, .withoutOverwriting])` of an `NSData` of three bytes onto
+  a missing file in an empty directory (probe `f5_atomic_without_overwriting_missing`,
+  removed). Precondition: the options do not hold `.atomic` and `.withoutOverwriting`
+  together, whatever the destination. Bounded by `f5_atomic_missing` (`.atomic` alone, the same
+  receiver and destination, one step short) and `f5_without_overwriting_missing`
+  (`.withoutOverwriting` alone).
+- T13. A subclass of `NSDate` of the probe whose override of `init(timeIntervalSinceReferenceDate:)`
+  forwards to `super.init(timeIntervalSinceReferenceDate:)`, constructed with the interval 10
+  (all nine public `t13_subclass_` probes in their first form). Precondition: a subclass's
+  initializer does not forward to NSDate's own `init(timeIntervalSinceReferenceDate:)`, which
+  is abstract; D45 asks the subclass to override it. The probes were repaired, not removed: the
+  initializers now end in `super.init()`, the nearest form, and `t13_subclass_declared` stands
+  one step short of the construction. If that form also ends the process, it is recorded here
+  and T13 moves to "Not probed".
 
 ## Probes
 
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
-- Public probes are in `conformance/probes/Foundation/ValueClasses/`: the 199 compile probes the
-  `api-docs` entries name, and 513 probes of the items above. Each probe's name begins with the
+- Public probes are in `conformance/probes/Foundation/ValueClasses/`: the 182 compile probes the
+  `api-docs` entries name, and 521 probes of the items above (703 in all). The oracle's first
+  run refused 17 compile probes and 11 probes that called the refused spellings, and ended its
+  process on three calls; those 31 probes were removed ("What the oracle's build refused",
+  "Ended the process"). After that run the area gained the lengths 25 to 31 of G12, thirteen
+  fractions of S3, `f5_atomic_missing` and `t13_subclass_declared`, and the nine T13 probes
+  took the form of "Ended the process"; these have no golden until the oracle runs them. Each probe's name begins with the
   item it observes in lower case (`g8_`, `s3_`), and each case an item lists has its own probe;
   every item of "Unspecified" has at least one public probe whose inputs make the answers it
-  leaves open differ (RULEBOOK R59): K (18, beside the compile probes, which hold K1 to K6 and
-  the declarations of K8), C (26), G (65), Q (21), H (21), M (44), E (55), F (49), O (32), T (85),
-  S (37), B (50), R (5) and X (5). The 22 raw values of O1 are each in a public probe of their
+  leaves open differ (RULEBOOK R59), except E8 and S9, whose members do not build, and the
+  inputs that ended the process (C8 with -1, M3 with -1, F5 with both options), which that
+  section answers: K (18, beside the compile probes, which hold K1 to K6 and the declarations
+  of K8), C (25), G (72), Q (21), H (21), M (43), E (53), F (49), O (32), T (84), S (43),
+  B (50), R (5) and X (5). The 22 raw values of O1 are each in a public probe of their
   own (R68), as are the four old option names of O2, so that a name that does not build fails
   nothing else; `completeFileProtectionWhenUserInactive` is kept apart from the other four
   constants of O3 for the same reason. Every call marked "May end the process" is alone in a
@@ -1022,8 +1144,8 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   two open answers apart. G5's stop flag is set on an `NSMutableData` built by three appends,
   the receiver most likely to be held in more than one region; the number of calls is recorded
   whatever the layout.
-- The holdout, in `conformance/holdout/Foundation/ValueClasses/`, holds 184 probes (20.5% of
-  896): 54 compile probes that reach a declaration in another form than its public compile probe
+- The holdout, in `conformance/holdout/Foundation/ValueClasses/`, holds 184 probes (20.7% of
+  887): 54 compile probes that reach a declaration in another form than its public compile probe
   (an unapplied reference, a key path, an option-set literal, an existential metatype), and 130
   probes of the groups K (1), C (8), G (18), Q (8), H (7), M (14), E (13), F (13), O (3),
   T (18), S (9), B (13), R (2) and X (3). Each holdout probe has a public probe that observes the
@@ -1048,9 +1170,12 @@ Not a statement about Apple's behavior.
 - The documented exceptions of N1 are preconditions the pages state; an implementation traps
   on them as the pages word them (a range not inside the bytes, a location beyond the
   length), never on the inputs of a probe (PROMPT.md §2.3 item 1).
-- Until a golden answers an item of "Unspecified", the statements that rest on the open
-  source alone (D15, D44, D47 to D50) are the best source and still open; where a source and
-  a golden disagree the golden decides.
+- The goldens of the area answer the items of "Unspecified" their probes observe; the items
+  above that say "Answer" restate the ones this memo needed to settle, and T13, the cut of
+  G12 between 25 and 32 bytes and the rule of S3 wait for the goldens of the probes added
+  after the first run. The statements that rest on the open source alone (D15, D44, D47 to
+  D50) are checked by the goldens of B, G12 and S10; where a source and a golden disagree the
+  golden decides.
 - The bridge entries (`_ObjectiveCBridgeable` on `Data` and `Date`, the custom `AnyHashable`
   form on the classes) are in `api-docs` so that the unit that declares them finds them
   there; the file that implements them names [OSS-D] and [OSS-T] (PROMPT.md §2.3a).

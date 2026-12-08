@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// F5: write(toFile:options: [.atomic, .withoutOverwriting]) onto a missing file. May end the process; alone.
+// F5: write(toFile:options: [.atomic]) onto a missing file, the call one step short of [.atomic, .withoutOverwriting].
 import Foundation
 import ProbeKit
 
@@ -49,12 +49,12 @@ private func recordError(_ r: Recorder, _ prefix: String, _ error: Error?) {
     r.record(prefix + "underlying_code", u?.code)
 }
 
-func probe_Foundation_ValueClasses_f5_atomic_without_overwriting_missing(_ r: Recorder) {
-    let dir = freshDir("nashi_probe_ValueClasses_f5_atomic_without_overwriting_missing")
+func probe_Foundation_ValueClasses_f5_atomic_missing(_ r: Recorder) {
+    let dir = freshDir("nashi_probe_ValueClasses_f5_atomic_missing")
       let path = inside(dir, "f")
       var thrown: Error? = nil
       do {
-          try nsd([1, 2, 3]).write(toFile: path, options: [.atomic, .withoutOverwriting])
+          try nsd([1, 2, 3]).write(toFile: path, options: [.atomic])
       } catch {
           thrown = error
       }
