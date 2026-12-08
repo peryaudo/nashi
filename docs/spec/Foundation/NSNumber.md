@@ -755,7 +755,15 @@ For every item, record each named accessor of the one number; values per "Means 
   (remainder 1536, rounds down), `two_pow62_plus_5120` (a tie, even neighbour above), and
   `two_pow62_plus_7168` (a tie, even neighbour below). Under (b) with ties to even they give
   2^64 - 2^56 - 2048, 2^64 - 2^56 - 4096, 2^64 - 2^60 - 2^59, 2^64 - 2^61 - 4096, 2^64 - 2^62
-  - 4096, and 2^64 - 2^62 - 8192; the oracle answers them. The holdout twins
+  - 4096, and 2^64 - 2^62 - 8192. Answer (oracle run of 2026-12-08): each gives exactly that,
+  `uint64Value` 18374686479671621632 (`a14_unsigned_of_negative_minus_two_pow56_plus_1040`),
+  18374686479671619584 (`..._two_pow56_plus_4096_plus_16`), 16717361816799281152
+  (`..._two_pow60_plus_two_pow59_plus_256`), 16140901064495853568
+  (`..._two_pow61_plus_3584`), 13835058055282159616 (`..._two_pow62_plus_5120`), and
+  13835058055282155520 (`..._two_pow62_plus_7168`); `uintValue` equals `uint64Value` and
+  `int64Value` is the value itself in each. So from 2^55 on the sum "value plus 2^64" is
+  rounded to the nearest `double`, ties to the even one, and neither a ceiling nor a clearing
+  of the low bits holds. The holdout twins
   (`..._two_pow61_plus_1536`, `..._two_pow62_plus_3072`, and the others) now each have a
   public probe of the same regime with other inputs. Each records the same four values.
 
@@ -1425,7 +1433,11 @@ public set the 13 `compile_init_<label>`, the 13 `t3_labelled_*`, and
   each with holdout twins of other magnitudes of the same binade, and 2 more public probes,
   `a14_unsigned_of_negative_minus_two_pow55_minus_4` and
   `a14_unsigned_of_negative_minus_two_pow54_plus_two_pow53_plus_4`, record them inside the
-  binade of 2^54. No probe of A14 passes a value with a fraction (A5) or one beyond `Int64`
+  binade of 2^54. For the rounding of answer (b) (review of 2026-12-08, not counted in the
+  totals above) 6 more public probes, `a14_unsigned_of_negative_minus_two_pow56_plus_1040`,
+  `..._two_pow56_plus_4096_plus_16`, `..._two_pow60_plus_two_pow59_plus_256`,
+  `..._two_pow61_plus_3584`, `..._two_pow62_plus_5120`, and `..._two_pow62_plus_7168`, record
+  the same four values. No probe of A14 passes a value with a fraction (A5) or one beyond `Int64`
   (A7).
 - Means of observation as applied: every number passed to `init(value:)` has its Swift type
   written out (`Double(3.99)` for the `3.99` of A5), except in K1, which asks about untyped
