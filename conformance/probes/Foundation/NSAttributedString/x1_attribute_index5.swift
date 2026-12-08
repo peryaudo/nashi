@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// X1: attributes(at: -1) of "abcdef" with k: the attributes (may end the process).
+// X1: attribute(k, at: 5) of "abcdef" with k=1 on the whole: the value (the bound short of index 6, which ended the process).
 import Foundation
 import ProbeKit
 
@@ -16,12 +16,7 @@ private func show(_ v: Any?) -> String {
     return "other"
 }
 
-/// A dictionary of attributes as "name=value" texts sorted by name.
-private func entries(_ d: [NSAttributedString.Key: Any]) -> [String] {
-    d.map { "\($0.key.rawValue)=\(show($0.value))" }.sorted()
-}
-
-func probe_Foundation_NSAttributedString_x1_attributes_index_minus1(_ r: Recorder) {
+func probe_Foundation_NSAttributedString_x1_attribute_index5(_ r: Recorder) {
     let s = NSAttributedString(string: "abcdef", attributes: [key("k"): num(1)])
-    r.record("attributes", entries(s.attributes(at: -1, effectiveRange: nil)))
+    r.record("value", show(s.attribute(key("k"), at: 5, effectiveRange: nil)))
 }

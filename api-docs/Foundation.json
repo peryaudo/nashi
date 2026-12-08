@@ -43965,24 +43965,6 @@
       "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_conforms_nssecurecoding"
     },
     {
-      "name": "NSMutableAttributedString:Sendable",
-      "kind": "conformance",
-      "declaration": "extension NSMutableAttributedString : Sendable",
-      "availability": {
-        "iOS": "3.2",
-        "iPadOS": "3.2",
-        "macCatalyst": "13.1",
-        "macOS": "10.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring",
-      "area": "Foundation/NSAttributedString",
-      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_conforms_sendable"
-    },
-    {
       "name": "NSMutableAttributedString:SendableMetatype",
       "kind": "conformance",
       "declaration": "extension NSMutableAttributedString : SendableMetatype",

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// X2: attributes(at: 6, longestEffectiveRange:in: whole) of "abcdef" with k: the range (may end the process).
+// X2: attributes(at: 5, longestEffectiveRange:in: 0,6) of "abcdef" with k=1 on the whole: the range (the bound short of index 6, which ended the process).
 import Foundation
 import ProbeKit
 
@@ -15,9 +15,9 @@ private func rg(_ location: Int, _ length: Int) -> NSRange { NSRange(location: l
 /// A range as [location, length].
 private func pair(_ range: NSRange) -> [Int] { [range.location, range.length] }
 
-func probe_Foundation_NSAttributedString_x2_index_at_length(_ r: Recorder) {
+func probe_Foundation_NSAttributedString_x2_index5_limit_whole(_ r: Recorder) {
     let s = NSAttributedString(string: "abcdef", attributes: [key("k"): num(1)])
     var got = rg(-1, -1)
-    _ = s.attributes(at: 6, longestEffectiveRange: &got, in: rg(0, 6))
+    _ = s.attributes(at: 5, longestEffectiveRange: &got, in: rg(0, 6))
     r.record("range", pair(got))
 }

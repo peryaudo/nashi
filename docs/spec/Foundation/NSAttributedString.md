@@ -12,10 +12,10 @@ deleting, inserting and appending characters; `isEqual(to:)`), for the option se
 
 Every statement under "Documented behavior" is an own-words summary of the cited source; nothing
 is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
-make the open answers differ and the value that tells them apart. No golden of this area exists
-at the time of writing, so nothing in this memo is an oracle answer: every item of "Unspecified"
-and of "Ends the process" is not probed yet, and stays so until a golden that is cited by its
-probe id records the answer (RULEBOOK R70). Where a documented statement and a golden later
+make the open answers differ and the value that tells them apart. The only oracle observations
+written here are those of "What the oracle's build refused" and "Ended the process", both from
+the oracle's first run of this area; every other answer is in the golden of the probe that
+observes it and is not restated here (RULEBOOK R70). Where a documented statement and a golden
 disagree, the golden decides, and the statement is then marked so.
 
 This is a baseline area (PROMPT.md §7.6 "Baseline areas"): the area is not listed in
@@ -62,7 +62,7 @@ taken; it is not evidence of what iOS answers, and no statement below rests on i
 
 ### The declarations
 
-73 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSAttributedString"`:
+72 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSAttributedString"`:
 
 - `NSAttributedString`, kind `class` [AS]; 14 members: `init(string:)`,
   `init(string:attributes:)`, `init(attributedString:)`, `init(coder:)` [ASc]; `string`, `length`,
@@ -88,7 +88,8 @@ taken; it is not evidence of what iOS answers, and no statement below rests on i
   `NSAttributedString`); `deleteCharacters(in:)`, `setAttributes(_:range:)`,
   `addAttribute(_:value:range:)`, `addAttributes(_:range:)`, `removeAttribute(_:range:)`,
   `append(_:)`, `insert(_:at:)`, `setAttributedString(_:)`, `beginEditing()`, `endEditing()`
-  [MSm]; and 12 conformances: the 10 of `NSAttributedString`, `Sendable` and `SendableMetatype`.
+  [MSm]; and 11 conformances: the 10 of `NSAttributedString` and `SendableMetatype` (the
+  `Sendable` that [MS] lists did not build, see "What the oracle's build refused").
 
 Each entry names a compile probe under `compileProbe`; each such probe exists ("Probes").
 
@@ -112,8 +113,9 @@ Each entry names a compile probe under `compileProbe`; each such probe exists ("
 - [MS] lists `Sendable` and `SendableMetatype` among the conformances of the mutable class while
   [AS] lists neither for the immutable one. The entries copy the pages. `Foundation/NSDictionary`
   met the same on its mutable class and the oracle's build refused `Sendable` there; the compile
-  probes of the two conformances decide here too, and a refused one is corrected in `api-docs`
-  from the diagnostic (PROMPT.md §7.5 step 2).
+  probes of the two conformances decided here too. The oracle's build refused `Sendable` and
+  accepted `SendableMetatype`; the entry of the refused one was removed from `api-docs` with its
+  compile probe (PROMPT.md §7.5 step 2; see "What the oracle's build refused").
 - [AS] also lists `Copyable` and `Escapable` (implicit for every class; no earlier area records
   them), `NSItemProviderReading`, `NSItemProviderWriting`, `NSPasteboardReading` and
   `NSPasteboardWriting` (UIKit's and AppKit's data transfer). None has an entry here.
@@ -478,9 +480,18 @@ made-up raw values, and a string written `"abcdef"` has `len` 6 under every cand
 - U41. A dictionary with two keys of the same raw value made by the two initializers has one
   entry (follows from K1).
 
+## What the oracle's build refused
+
+- `NSMutableAttributedString:Sendable` (compile probe
+  `compile_NSMutableAttributedString_conforms_sendable`, removed with its `api-docs` entry). The
+  oracle's first run reported a build error at the use of `NSMutableAttributedString.self` as a
+  `Sendable` type: the conformance of `NSAttributedString` to `Sendable` is marked unavailable on
+  iOS, and the subclass inherits that. So neither class is `Sendable` on iOS, whatever [MS] lists;
+  `SendableMetatype` of the mutable class built (its golden).
+
 ## Ends the process
 
-Not probed. The pages say X1 to X5 raise an Objective-C exception. A Swift probe cannot catch
+The pages say X1 to X5 raise an Objective-C exception. A Swift probe cannot catch
 one, so what a probe can record of such a call is that the process ended (the result `TRAP`),
 never a message. For each precondition the probes come in pairs that bound it, the last input
 that returns and the first that does not (RULEBOOK R66); the first of each pair is an ordinary
@@ -497,6 +508,50 @@ value probe, the second a probe of one call. With `len` 6 (`"abcdef"`):
 
 A range whose location is `NSNotFound`, and one whose location plus length overflows `Int`, are
 further inputs of X3 and X4 with a small cost; each is one call on a six-character string.
+
+The cells of the column "Open" that ended the oracle's process are listed under "Ended the
+process"; the others returned, and their goldens hold what they returned.
+
+## Ended the process
+
+Each case below ended the oracle host's process on the area's first run, with an uncaught
+Objective-C exception (`NSRangeException` for all but one, `NSInvalidArgumentException` for the
+deletion) (RULEBOOK R64, R66). The probe was removed; the precondition is stated as a property of
+the receiver and the inputs, and the probes named bound the case. In X1, X2 and U17 the receiver
+is `NSAttributedString(string: "abcdef", attributes: [k: 1])`, an immutable string of length 6
+with one attribute over the whole of it; in X3 to X5 it is the plain string `"abcdef"` (immutable
+for X3, `NSMutableAttributedString` for X4 and X5). Each bounding probe builds the same receiver
+and stops one step short of the removed call by changing only the index or range.
+
+- X1. `attributes(at: 6, effectiveRange: nil)` (probe `x1_attributes_at_length`, removed) and
+  `attribute(k, at: 6, effectiveRange: nil)` (probe `x1_attribute_at_length`, removed).
+  Precondition: the index is less than the length; an index equal to the length is beyond the
+  end. Bounded by `x1_attributes_index5` and `x1_attribute_index5` (index 5).
+  `x1_attributes_empty_index0` (index 0 of an empty string, equal to its length) returned all
+  the same, so the precondition holds for a non-empty receiver only; for an empty one none
+  can be given from these inputs.
+- X1. `attributes(at: -1, effectiveRange: nil)` (probe `x1_attributes_index_minus1`, removed).
+  Precondition: the index is not negative. Bounded by `x1_attributes_index0` (index 0).
+- X2. `attributes(at: 6, longestEffectiveRange:in: (0, 6))` (probe `x2_index_at_length`,
+  removed). Precondition: the index is less than the length of the receiver. Bounded by
+  `x2_index5_limit_whole` (index 5, the same limit); `x2_limit_empty_at_end` (index 5 with the
+  limit (6, 0)) returned.
+- X3. `attributedSubstring(from: (7, 0))` (probe `x3_substring_beyond_empty`, removed).
+  Precondition: the location of the range is not beyond the length, even when the range is
+  empty. Bounded by `s3_substring_empty_at_end` (the range (6, 0)).
+- X4. `deleteCharacters(in: (7, 0))` (probe `x4_delete_beyond_empty`, removed) and
+  `replaceCharacters(in: (7, 0), with: "X")` (probe `x4_replace_beyond_empty`, removed).
+  Precondition: for the members that change characters, the location of the range is not
+  beyond the length, even when the range is empty. Bounded by `x4_delete_at_end_empty` and
+  `x4_replace_at_end_empty` (the range (6, 0)). `addAttribute` with the range (7, 0)
+  (`x4_add_beyond_empty`) returned, so this precondition is not one of the attribute members.
+- X5. `insert("X", at: -1)` (probe `x5_insert_minus1`, removed). Precondition: the index is not
+  negative. Bounded by `x5_insert_index0` (index 0) and `u28_insert_at_length` (index equal to the
+  length).
+- U17. `enumerateAttributes(in: (0, 7))` (probe `u17_enumerate_beyond_end`, removed).
+  Precondition: the range ends at or before the length when it is not empty. Bounded by
+  `u17_enumerate_whole` (the range (0, 6)); the empty ranges (6, 0) and (7, 0)
+  (`u17_enumerate_at_end_empty`, `u17_enumerate_beyond_empty`) returned.
 
 ## A domain to be recorded whole
 
@@ -520,13 +575,13 @@ item (`u27`) means every probe whose name begins with it.
 | `init(coder:)`, `:NSCoding`, `:NSSecureCoding`, `:CVarArg` (both classes) | compile probe only: archiving is out of scope and no page gives `CVarArg` a behavior for this class | | |
 | `string` | `s1_string_ignores_attributes` | `c1_init_string_empty` | `s1_string_after_change`, `u5`, `u35_string_follows_at_once` |
 | `length` | `s2_length_ascii` | `c1_init_string_empty`, `u1_length_combining` | `s2_length_after_append`, `u1_index_unit` |
-| `attributedSubstring(from:)` | `s3_substring_middle` | `s3_substring_empty_at_end`, `s3_substring_empty_inside`, `x3_substring_beyond_empty`, `u1_substring_splits_pair` | `u6` |
-| `attributes(at:effectiveRange:)` | `a1_attributes_two_names`, `a2_range_one_add` | `a1_attributes_last_index`, `a1_attributes_index0`, `x1_attributes_at_length`, `x1_attributes_empty_index0`, `x1_attributes_index_minus1` | `u9`, `u14`, `u37`, `u34_remove_effective_range` |
-| `attribute(_:at:effectiveRange:)` | `a4_attribute_present`, `a5_range_present` | `a4_attribute_absent_index`, `x1_attribute_at_length` | `a6_walk_effective`, `u10_absent_effective_range` |
+| `attributedSubstring(from:)` | `s3_substring_middle` | `s3_substring_empty_at_end`, `s3_substring_empty_inside`, `u1_substring_splits_pair` | `u6` |
+| `attributes(at:effectiveRange:)` | `a1_attributes_two_names`, `a2_range_one_add` | `a1_attributes_last_index`, `a1_attributes_index0`, `x1_attributes_index5`, `x1_attributes_index0`, `x1_attributes_empty_index0` | `u9`, `u14`, `u37`, `u34_remove_effective_range` |
+| `attribute(_:at:effectiveRange:)` | `a4_attribute_present`, `a5_range_present` | `a4_attribute_absent_index`, `x1_attribute_index5` | `a6_walk_effective`, `u10_absent_effective_range` |
 | `attributes(at:longestEffectiveRange:in:)` | `l1_longest_clipped`, `l1_longest_dictionary` | `l1_longest_last_index`, `u13`, `x2` | `l4_walk_longest`, `u12`, `u34_remove_joins_longest` |
 | `attribute(_:at:longestEffectiveRange:in:)` | `l2_attribute_longest_present` | `l2_attribute_longest_clipped`, `l2_attribute_longest_absent_start` | `u12`, `u10_absent_longest_range`, `u11` |
 | `enumerateAttribute(_:in:options:using:)` | `e2_attribute_values` | `u16_empty_string`, `u17_enumerate_beyond_empty` | `u15`, `u19_attribute_ignores_other_names`, `u20_cut_attribute`, `e3_reverse_attribute` |
-| `enumerateAttributes(in:options:using:)` | `e1_attributes_three_stretches` | `u16_empty_range_inside`, `u17_enumerate_beyond_end`, `u17_enumerate_at_end_empty` | `e4_change_attributes_inside`, `u21`, `u18_reverse_stop_first` |
+| `enumerateAttributes(in:options:using:)` | `e1_attributes_three_stretches` | `u16_empty_range_inside`, `u17_enumerate_whole`, `u17_enumerate_at_end_empty` | `e4_change_attributes_inside`, `u21`, `u18_reverse_stop_first` |
 | `isEqual(to:)`, `:Equatable`, `:Hashable` (both classes) | `q1_equal_same_content`, `u24_hash_equal_strings` | `q1_both_empty` | `u22`, `u23_double_equals`, `u24_hash_with_without_attribute` |
 | `:NSCopying`, `:NSMutableCopying` (both classes) | `u25_mutable_copy_class`, `u25_copy_mutable_class` | `u3_empty_with_attributes_mutable_copy` | `u25_copy_mutable_independent`, `u25_mutable_copy_independent` |
 | `Key`, `init(_:)`, `init(rawValue:)`, `rawValue`, `:Equatable`, `:Hashable`, `:RawRepresentable` | `k1` | `k2_raw_value_unicode`, `u38_empty_key`, `u38_normalization`, `u38_case` | `u38_init_vs_rawvalue_equal`, `u41`, `u40`, `u39` |
@@ -534,15 +589,15 @@ item (`u27`) means every probe whose name begins with it.
 | `EnumerationOptions`, `reverse`, `longestEffectiveRangeNotRequired`, `init(rawValue:)`, `rawValue`, `:OptionSet`, `:SetAlgebra`, `:ExpressibleByArrayLiteral`, `:Equatable`, `:RawRepresentable` | `o1_contains`, `o1_union` | `o1_empty`, `u30` | `e3_reverse_attributes`, `u19_not_required_attribute` |
 | `NSMutableAttributedString` (the class) | `c1_mutable_init_string_cells`, `c2_mutable_init_attributes`, `c3_mutable_init_attributed` | `u27_into_empty` | `u22_immutable_vs_mutable`, `u6_substring_class` |
 | `mutableString` | `m9_mutable_string_text` | `u35_mutable_string_set_empty` | `m9_mutable_string_append`, `m9_mutable_string_keeps_attributes`, `u35` |
-| `replaceCharacters(in:with:)` (a `String`) | `m2_replace_takes_first`, `m2_replace_outside_kept` | `u27`, `x4_replace_beyond_empty` | `u21_replace_longer`, `u3` |
+| `replaceCharacters(in:with:)` (a `String`) | `m2_replace_takes_first`, `m2_replace_outside_kept` | `u27`, `x4_replace_at_end_empty` | `u21_replace_longer`, `u3` |
 | `replaceCharacters(in:with:)` (an `NSAttributedString`) | `m7_replace_attributed` | `m7_replace_attributed_empty_range` | `u28_replace_plain_inside` |
-| `deleteCharacters(in:)` | `m6_delete_middle`, `m6_delete_first` | `m6_delete_all`, `x4_delete_at_end_empty`, `x4_delete_beyond_empty` | `u21_delete_handed_range`, `u21_delete_handed_string` |
+| `deleteCharacters(in:)` | `m6_delete_middle`, `m6_delete_first` | `m6_delete_all`, `x4_delete_at_end_empty` | `u21_delete_handed_range`, `u21_delete_handed_string` |
 | `setAttributes(_:range:)` | `m3_set_replaces`, `m3_set_whole` | `m3_set_empty_dictionary`, `u31`, `u32_set_empty_range_inside`, `u32_set_empty_range_at_end` | `u22_history_set_vs_add`, `u41_attributes_one_entry`, `x4_whole_range_returns` |
 | `addAttribute(_:value:range:)` | `m4_add_one`, `m4_add_whole` | `u32_add_empty_range_inside`, `u32_add_empty_range_at_end`, `x4_add_beyond_empty` | `u33_add_overwrites`, `u33_add_keeps_other`, `u7`, `u11` |
 | `addAttributes(_:range:)` | `m4_add_dictionary` | `u33_add_empty_dictionary`, `u32_add_dictionary_empty_range`, `u32_add_dictionary_empty_range_at_end` | `e4_change_attributes_inside` (through `addAttribute`), `u33` |
 | `removeAttribute(_:range:)` | `m5_remove_middle`, `m5_remove_keeps_others` | `u32_remove_empty_range_inside`, `u32_remove_empty_range_at_end`, `u34_remove_absent_name` | `u34_remove_joins_longest`, `u25_mutable_copy_independent` |
 | `append(_:)` | `m8_append` | `u28_append_empty` | `u29_append_self`, `m8_append_longest_join`, `u28_append_plain` |
-| `insert(_:at:)` | `m8_insert_middle` | `m8_insert_at_start`, `u28_insert_at_length`, `x5_insert_minus1` | `u29_insert_self`, `u28_insert_plain_inside` |
+| `insert(_:at:)` | `m8_insert_middle` | `m8_insert_at_start`, `u28_insert_at_length`, `x5_insert_index0` | `u29_insert_self`, `u28_insert_plain_inside` |
 | `setAttributedString(_:)` | `m8_set_attributed_string` | `u28_set_empty` | `m8_set_attributed_string` (the receiver's own attributes are gone) |
 | `beginEditing()`, `endEditing()` | `m10_begin_end` | `m10_begin_end_empty`, `u36_end_without_begin` | `u36_visible_before_end`, `u36_nested` |
 
@@ -550,31 +605,34 @@ item (`u27`) means every probe whose name begins with it.
 
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
-- Public probes are in `conformance/probes/Foundation/NSAttributedString/`: the 73 compile probes
-  the `api-docs` entries name, and 252 probes of the items above. Each probe's name begins with
+- Public probes are in `conformance/probes/Foundation/NSAttributedString/`: the 72 compile probes
+  the `api-docs` entries name, and 249 probes of the items above. Each probe's name begins with
   the item it observes in lower case (`c1_`, `u27_`); the enumeration probes `e3_reverse_*` also
   observe U18 and `e3_default_joins_*` U19. By group: C (16), S (8), A (13), L (10), E (13),
-  Q (6), M (26), K (7), O (4), U (136) and X (13). Every item of "Unspecified" has at least one
-  public probe whose inputs make the answers it leaves open differ (RULEBOOK R59). Items without
+  Q (6), M (26), K (7), O (4), U (135) and X (11). Every item of "Unspecified" has at least one
+  public probe whose inputs make the answers it leaves open differ (RULEBOOK R59). The compile
+  probe of `NSMutableAttributedString:Sendable` and nine probes of single calls were removed
+  after the oracle's first run ("What the oracle's build refused", "Ended the process"). Items without
   a probe of their own: L3 (bounded by `l1_longest_last_index` and the `x2_` probes), M1 (the
   primitives are observed through M2 and M3), M11 (no probe changes a value after setting it),
   P1 (observed through U25), Q2 (through U23), O2 (through U30) and X6 (no Swift call can pass
   `nil`).
-- "Ends the process": every cell of the column "Open, record which" has a probe that holds that
-  one call: `x1_attributes_at_length`, `x1_attribute_at_length`, `x1_attributes_empty_index0`,
-  `x1_attributes_index_minus1`, `x2_limit_empty_at_end`, `x2_index_at_length`,
-  `x3_substring_beyond_empty`, `x4_replace_beyond_empty`, `x4_delete_beyond_empty`,
-  `x4_add_beyond_empty`, `x4_delete_at_end_empty`, `x5_insert_minus1`, the four
-  `u32_*_at_end` probes, `u17_enumerate_beyond_end`, `u17_enumerate_at_end_empty` and
-  `u17_enumerate_beyond_empty`; so do the other calls that may end the process, `u13_` (both),
-  `u36_end_without_begin` and `u1_substring_splits_pair`. The column "Returns" is held by
-  `a1_attributes_last_index`, `l1_longest_last_index`, `s3_substring_empty_at_end`,
+- "Ends the process": each cell of the column "Open, record which" that returned on the
+  oracle's first run has a probe that holds that one call: `x1_attributes_empty_index0`,
+  `x2_limit_empty_at_end`, `x4_add_beyond_empty`, `x4_delete_at_end_empty`, the four
+  `u32_*_at_end` probes, `u17_enumerate_at_end_empty` and `u17_enumerate_beyond_empty`; so do
+  the other calls that may end the process, `u13_` (both), `u36_end_without_begin` and
+  `u1_substring_splits_pair`. The cells that ended the process have no probe now; "Ended the
+  process" names the removed probes and the probes that bound each case (`x1_attributes_index5`,
+  `x1_attribute_index5`, `x1_attributes_index0`, `x2_index5_limit_whole`,
+  `x4_replace_at_end_empty`, `x5_insert_index0` were added for that). The column "Returns" is
+  held by `a1_attributes_last_index`, `l1_longest_last_index`, `s3_substring_empty_at_end`,
   `x4_whole_range_returns`, `u28_insert_at_length` and `u17_enumerate_whole`. The cells of the
   column "Ends the process (documented)" have no probe: the pages say each raises, and a probe
   of one would only end the host's process; the inputs `NSNotFound` and an overflowing range
   have none either.
-- The holdout, in `conformance/holdout/Foundation/NSAttributedString/`, holds 82 probes (20.1% of
-  407): 14 compile probes that reach a declaration in another form than its public compile
+- The holdout, in `conformance/holdout/Foundation/NSAttributedString/`, holds 82 probes (20.3% of
+  403): 14 compile probes that reach a declaration in another form than its public compile
   probe (a direct call in place of a function reference), and 68 probes of the groups C (4),
   S (2), A (4), L (3), E (5), Q (2), M (13), K (1), O (1) and U (33). Each holdout probe has a
   public probe that observes the same case of the same item with other inputs (RULEBOOK R60);
