@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_two_digit_year_sides",
+  "records": [
+    {
+      "key": "00 00-06-01",
+      "kind": "value",
+      "value": [959817600.0]
+    },
+    {
+      "key": "01 48-06-01",
+      "kind": "value",
+      "value": [2474582400.0]
+    },
+    {
+      "key": "02 49-06-01",
+      "kind": "value",
+      "value": [2506118400.0]
+    },
+    {
+      "key": "03 50-06-01",
+      "kind": "value",
+      "value": [-618105600.0]
+    },
+    {
+      "key": "04 51-06-01",
+      "kind": "value",
+      "value": [-586569600.0]
+    },
+    {
+      "key": "05 99-06-01",
+      "kind": "value",
+      "value": [928195200.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64693621da4ebdf81014ce478c8ab8e83c49e0393411409e8f34b2e6eb6f25bc"
+}

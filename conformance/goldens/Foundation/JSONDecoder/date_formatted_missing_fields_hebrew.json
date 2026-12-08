@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_missing_fields_hebrew",
+  "records": [
+    {
+      "key": "00 00:00",
+      "kind": "value",
+      "value": [2200003200.0]
+    },
+    {
+      "key": "01 12:30",
+      "kind": "value",
+      "value": [2200048200.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86307cbf9de70ef3ca4e07e8051cca2467a5a09e4596e46ceb67013c1381b41b"
+}

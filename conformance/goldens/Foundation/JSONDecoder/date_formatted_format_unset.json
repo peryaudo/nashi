@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_format_unset",
+  "records": [
+    {
+      "key": "dateFormat",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "00 ",
+      "kind": "value",
+      "value": [946684800.0]
+    },
+    {
+      "key": "01 2024-01-01",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    },
+    {
+      "key": "02 x",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb95dd4c59c1ac759b685f1bf74e2f1864e7ed048fc94b008595b548b206fd40"
+}

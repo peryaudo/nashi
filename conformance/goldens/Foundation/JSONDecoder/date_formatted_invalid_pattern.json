@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_invalid_pattern",
+  "records": [
+    {
+      "key": "00 2024-01-01 T",
+      "kind": "value",
+      "value": [1704067200.0]
+    },
+    {
+      "key": "01 2024-01-01 'T",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    },
+    {
+      "key": "02 2024-01-01 ",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    },
+    {
+      "key": "03 2024-01-01",
+      "kind": "value",
+      "value": [1704067200.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "594b346b8c9fe28e005821310398a7612f3a3aac3722ca71602eb17a25779f4f"
+}
