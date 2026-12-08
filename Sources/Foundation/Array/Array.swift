@@ -65,6 +65,17 @@ extension NSArray: CustomReflectable {
 
 extension NSArray: NSSecureCoding {}
 
+extension NSArray: _HasCustomAnyHashableRepresentation {
+    /// The Array of the elements as AnyHashable, as NSString is its String
+    /// (stdlib/public/Darwin/Foundation/NSArray.swift of swiftlang/swift, release 5.4); an array
+    /// put in a Swift Set or used as a key comes back as an NSArray of the bridged elements
+    /// (C7 of docs/spec/Foundation/NSSet.md).
+    @nonobjc
+    public func _toCustomAnyHashable() -> AnyHashable? {
+        AnyHashable(self as! [AnyHashable])
+    }
+}
+
 // MARK: - Reading by an index set
 
 extension NSArray {
