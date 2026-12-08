@@ -245,12 +245,11 @@ Symbols [sym]
   list or menu (`listItem`), and the start and the middle of a sentence. No page gives a raw
   value.
 - Oracle answer (golden `formattingContext_default`): a new formatter's context is `unknown`
-  and its raw value is 0. The raw values of the other five cases are recorded by no golden.
-  Unspecified: confirm with a probe. A probe that records `rawValue` of each case and
-  `init(rawValue:)` of 0 through 6 and of -1 tells apart whether the cases count up from 0 in
-  the order of [FC], take some other numbers, and which numbers give `nil`.
-  Public probes `Context_raw_values` (the six raw values) and `Context_init_rawValue_range`
-  (`init(rawValue:)` of -1 through 6) record it.
+  and its raw value is 0.
+- Oracle answer (golden `Context_raw_values`): the six cases have the raw values 0 through 5 in
+  the order of [FC].
+- Oracle answer (golden `Context_init_rawValue_range`): `init(rawValue:)` gives a value, not
+  `nil`, for each of -1 through 6, and that value reads back the raw value it was made from.
 
 `Style`, `Behavior` [St], [Be], [raw]
 - Enumerations with `init?(rawValue: UInt)`; `rawValue` is the requirement of
@@ -779,29 +778,37 @@ swiftlang/swift-corelibs-foundation sets up a `CFDateFormatter` (`Sources/CoreFo
 and `Sources/Foundation/DateFormatter.swift` at swift-6.4.3-RELEASE; THIRD_PARTY_NOTICES.md, row
 CFDateFormatter): `Sources/Foundation/Formatter/DateFormatter.swift`,
 `DateFormatterState.swift`, `ICUDateFormatter.swift`, and the header
-`include/Foundation/NSDateFormatter.h` for the two enumerations.
+`include/Foundation/NSDateFormatter.h` for the two enumerations, and
+`include/Foundation/NSFormatter.h` with `FormatterContext.swift` for `Formatter.Context`.
 
 Oracle answers the implementation uses, each with the public probe that records it:
 
 - `Style` and `Behavior` keep a raw value no case has (`Style_init_rawValue_large`,
   `Style_init_rawValue_unlisted`, `Style_unlisted_value_as_dateStyle`,
   `Behavior_init_rawValue_unlisted`, `Behavior_init_rawValue_large`): they are enumerations of
-  the header that Swift imports as open. A style above `full` formats as `full`
-  (CFDateFormatter.c); no probe formats with one.
+  the header that Swift imports as open.
+- A date style whose raw value (5) no case has reads back 5 and formats as `medium`: `dateFormat`
+  reads "MMM d, y" and the text is "Jan 2, 2001" (`Style_unlisted_value_as_dateStyle_text`).
+  This contradicts the comment of CFDateFormatter.c's `__ResetUDateFormat`, which makes `full`
+  the style of an unknown value, and agrees with its `__CreateCFDateFormatter`, which makes
+  such a value `medium`; the implementation takes `medium` for both styles.
 - Assigning `Behavior.default`, to a formatter or to the type property, reads back
   `behavior10_4` (`formatterBehavior_set_default_case`, `defaultFormatterBehavior_set_other_value`).
-- `Formatter.Context` has the raw values 0 through 5 in the order of [FC]: 0 for `unknown` is
-  the oracle's (`formattingContext_default`), the rest are swift-corelibs-foundation's
-  (`Sources/Foundation/Formatter.swift`), which declares the cases in that order with raw type
-  `Int`. `dynamic` capitalizes as `unknown` does (`formattingContext_dynamic_fr_FR`).
+- `Formatter.Context` has the raw values 0 through 5 in the order of [FC]
+  (`Context_raw_values`) and keeps a raw value no case has, -1 and 6 among them
+  (`Context_init_rawValue_range`): an enumeration of the header that Swift imports as open.
+  `dynamic` capitalizes as `unknown` does (`formattingContext_dynamic_fr_FR`).
 - The week fields follow the locale's week rules, not the assigned calendar's first weekday and
   minimum days in the first week (`calendar_first_weekday_used_for_week_fields`).
 - `isLenient` that nobody assigned leaves the calendar of the format as ICU makes it; with an
   assigned calendar that calendar is a new one, which takes a day past the month's end and hour
   24 without leniency (`date_from_day_past_month_end`, `date_from_hour_twenty_four`), while the
   strict parse still refuses month 13 (`date_from_month_thirteen`).
-- A format assigned before relative formatting is switched on leaves an empty pattern: the text
-  is empty and `dateFormat` still reads the format (`doesRelativeDateFormatting_distant_date_with_dateFormat`).
+- An assigned format and relative formatting together leave an empty pattern, whichever was set
+  first: the text is empty and `dateFormat` still reads the format
+  (`doesRelativeDateFormatting_distant_date_with_dateFormat`,
+  `doesRelativeDateFormatting_set_before_dateFormat`). This contradicts CFDateFormatter.c,
+  where a format assigned after the flag is used.
 - Assigning `nil` to `twoDigitStartDate` gives the default again (`twoDigitStartDate_set_nil`).
 - `getObjectValue(_:for:range:)` throws an error of domain `NSCocoaErrorDomain` and code 2048
   and leaves the object and the range as they were when the text holds no date
@@ -818,14 +825,18 @@ Ended the process:
 
 Not probed (R62):
 
-- A format assigned after relative formatting was switched on. The implementation follows
-  CFDateFormatter.c, where the format is then used; a probe that sets
-  `doesRelativeDateFormatting = true` before `dateFormat = "yyyy-MM-dd"` and records the text
-  settles it.
-- `Formatter.Context(rawValue:)` of 6 and of -1, and the raw values of the five cases after
-  `unknown` (the probe named under `Formatter.Context` above).
-- A style above `full` used to format: a probe that sets `dateStyle` to `Style(rawValue: 5)!`
-  and records the text and `dateFormat`.
+- A time style whose raw value no case has, used to format: the implementation takes `medium`,
+  as for the date style. A probe that sets `timeStyle` to `Style(rawValue: 5)!` with
+  `dateStyle = .none` and records the text and `dateFormat` settles it.
+- A `Formatter.Context` whose raw value no case has (-1 or 6), assigned to `formattingContext`:
+  the implementation capitalizes as for `unknown`. A probe that assigns
+  `Formatter.Context(rawValue: 6)!` to a `fr_FR` formatter with the pattern "MMMM" and records
+  the text and the read-back raw value settles it.
+- An assigned format, relative formatting and a style together, and relative formatting
+  switched off again after a format: the implementation leaves the format out while the flag
+  is on and uses it once it is off. Probes that set `dateStyle = .medium`, `dateFormat`, and the
+  flag, and one that sets the format, the flag, then `false`, each recording the text, settle
+  them.
 
 Gaps on Linux: the six `coding_round_trip_*` probes need `NSKeyedArchiver` and the seven
 `getObjectValue_*` probes that name `NSDate` need that class; neither is on the target yet

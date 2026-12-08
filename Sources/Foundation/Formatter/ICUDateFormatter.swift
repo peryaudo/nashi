@@ -26,10 +26,11 @@ struct ICUDateFormatSettings {
     var calendarIdentifier: String?
     var isLenient: Bool?
     var relative = false
+    /// The assigned format. Relative formatting leaves it out, whichever of the two was set
+    /// first, and the pattern is then the empty one
+    /// (`doesRelativeDateFormatting_distant_date_with_dateFormat`,
+    /// `doesRelativeDateFormatting_set_before_dateFormat`).
     var format: String?
-    /// The pattern is the empty one: the format was assigned before relative formatting was
-    /// switched on, which leaves it out (`doesRelativeDateFormatting_distant_date_with_dateFormat`).
-    var formatLeftOut = false
     var twoDigitStartDate: Date?
     var defaultDate: Date?
     var gregorianStartDate: Date?
@@ -134,7 +135,7 @@ final class ICUDateFormatter {
         setCalendarProperties(locale: locale)
         applySymbols()
         if let format = settings.format {
-            pattern = settings.formatLeftOut ? "" : format
+            pattern = settings.relative ? "" : format
             applyPattern(pattern)
         } else {
             pattern = readPattern()
@@ -149,13 +150,15 @@ final class ICUDateFormatter {
         swift_udat_close(format)
     }
 
+    /// A raw value that is no style's formats as the medium style, as CFDateFormatter.c's
+    /// `__CreateCFDateFormatter` makes it (`Style_unlisted_value_as_dateStyle_text`).
     private static func icuStyle(_ style: UInt) -> UDateFormatStyle {
         switch style {
         case 0: UDAT_NONE
         case 1: UDAT_SHORT
-        case 2: UDAT_MEDIUM
         case 3: UDAT_LONG
-        default: UDAT_FULL
+        case 4: UDAT_FULL
+        default: UDAT_MEDIUM
         }
     }
 

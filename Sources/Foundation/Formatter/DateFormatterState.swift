@@ -16,10 +16,7 @@ struct DateFormatterState {
     var dateStyle: DateFormatter.Style = .none { didSet { made = nil } }
     var timeStyle: DateFormatter.Style = .none { didSet { made = nil } }
     private var format: String? { didSet { made = nil } }
-    /// The format was assigned before relative formatting was switched on; see
-    /// ICUDateFormatSettings.formatLeftOut.
-    private var formatLeftOut = false { didSet { made = nil } }
-    private(set) var doesRelativeDateFormatting = false { didSet { made = nil } }
+    var doesRelativeDateFormatting = false { didSet { made = nil } }
     var assignedLocale: Locale? { didSet { made = nil } }
     var assignedTimeZone: TimeZone? { didSet { made = nil } }
     var assignedCalendar: Calendar? { didSet { made = nil } }
@@ -54,12 +51,6 @@ struct DateFormatterState {
 
     mutating func setDateFormat(_ newFormat: String?) {
         format = newFormat
-        formatLeftOut = false
-    }
-
-    mutating func setRelative(_ relative: Bool) {
-        formatLeftOut = relative && format != nil
-        doesRelativeDateFormatting = relative
     }
 
     var dateFormat: String {
@@ -122,7 +113,6 @@ struct DateFormatterState {
             isLenient: assignedLenient,
             relative: doesRelativeDateFormatting,
             format: format,
-            formatLeftOut: formatLeftOut,
             twoDigitStartDate: twoDigitStartDate,
             defaultDate: defaultDate,
             gregorianStartDate: assignedGregorianStartDate,

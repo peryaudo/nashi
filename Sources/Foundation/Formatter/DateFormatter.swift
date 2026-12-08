@@ -171,7 +171,7 @@ open class DateFormatter: Formatter, @unchecked Sendable {
 
     open var doesRelativeDateFormatting: Bool {
         get { held { $0.doesRelativeDateFormatting } }
-        set { held { $0.setRelative(newValue) } }
+        set { held { $0.doesRelativeDateFormatting = newValue } }
     }
 
     open var generatesCalendarDates: Bool {
