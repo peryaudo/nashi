@@ -664,6 +664,11 @@ are in "What the oracle's build refused".
   `String(describing:)`, `"\(x)"`, the mutable object and the bridged value give the same
   text as `description`; `debugDescription` does not, being `<00010203>` (golden
   `g12_debug_description_4`).
+  Open (recorded, not yet answered by a golden): the rule that generates the `debugDescription`
+  text. The public probes `g12_debug_description_{0,5,8,9,24,25,1024}`,
+  `g12_mutable_debug_description_4` and `g12_bridged_debug_description_{4,100}` record it over
+  the lengths used for `description`, with an `equal` flag against `description`, so the
+  brackets, grouping, cut and mutable or bridged receivers are told apart by the goldens.
   The cut begins at 25 bytes: 24 bytes print whole (golden `g12_description_24`), and 25 bytes
   and each length to 31 print the first 16 and the last 8 bytes in the cut form (goldens
   `g12_description_25` to `g12_description_31`). So an object of more than 24 bytes is cut.
