@@ -127,6 +127,17 @@ if CommandLine.arguments.count > 1 {
         let op = Operation()
         queue.addOperation(op)
         OperationQueue().addOperation(op)
+    case "add-same-in-array":
+        let queue = OperationQueue()
+        queue.isSuspended = true
+        let op = Operation()
+        queue.addOperations([op, op], waitUntilFinished: false)
+    case "add-queued-in-array":
+        let queue = OperationQueue()
+        queue.isSuspended = true
+        let op = Operation()
+        queue.addOperation(op)
+        OperationQueue().addOperations([Operation(), op], waitUntilFinished: false)
     case "block-after-finish":
         let op = BlockOperation {}
         op.start()
@@ -303,6 +314,51 @@ do {
     check(shared["began3"] == 0 && !stoppedOnStep3.isFinished, "a thread set to the half below step 3 never begins")
     check(shared["began4"] == 0 && !stoppedByProperty.isFinished, "a thread set to the half below step 4 never begins")
 
+    // The property on a running thread (X29): set from another thread it goes onto the scale and
+    // the thread runs on, whatever the step; set on the calling thread it is the class method;
+    // a value that is no number changes nothing, before `start()` and after.
+    let running = Thread {
+        shared["running"] = 1
+        _ = shared.wait { shared["setFromMain"] == 2 }
+        shared.append(String(Thread.threadPriority()), to: "fromMain")
+        Thread.current.threadPriority = 0.25
+        shared.append(String(Thread.threadPriority()), to: "fromMain")
+        Thread.current.threadPriority = .nan
+        shared.append(String(Thread.threadPriority()), to: "fromMain")
+        shared["fromMainDone"] = 1
+    }
+    running.start()
+    check(shared.wait { shared["running"] == 1 }, "the running thread reports")
+    running.threadPriority = 0.75
+    let setOnRunning = running.threadPriority
+    running.threadPriority = .nan
+    let nanOnRunning = running.threadPriority
+    running.threadPriority = 0.0
+    let zeroOnRunning = running.threadPriority
+    running.threadPriority = 0.75
+    shared["setFromMain"] = 2
+    check(shared.wait { shared["fromMainDone"] == 1 }, "a running thread set from another thread runs on")
+    check(setOnRunning == 47.0 / 62 && nanOnRunning == 47.0 / 62 && zeroOnRunning == 0, "a running thread's property goes onto the scale: \(setOnRunning) \(nanOnRunning) \(zeroOnRunning)")
+    check(shared.list("fromMain") == [47.0, 16.0, 16.0].map { String($0 / 62) }, "the property on the thread itself is the class method: \(shared.list("fromMain"))")
+
+    let stoppedBySelf = Thread {
+        shared["enteredSelf0"] = 1
+        Thread.current.threadPriority = 0.0
+        shared["returnedSelf0"] = 1
+    }
+    stoppedBySelf.start()
+    let unsetByNaN = Thread { shared.append(String(Thread.threadPriority()), to: "nanBeforeStart") }
+    unsetByNaN.threadPriority = 0.25
+    unsetByNaN.threadPriority = .nan
+    let keptBeforeStart = unsetByNaN.threadPriority
+    unsetByNaN.start()
+    check(keptBeforeStart == 0.25, "a priority that is no number set before start() changes nothing: \(keptBeforeStart)")
+    check(shared.wait { shared.list("nanBeforeStart").count == 1 }, "a thread whose property was given no number starts")
+    check(shared.list("nanBeforeStart") == [String(16.0 / 62)], "and runs on the step of the value before: \(shared.list("nanBeforeStart"))")
+    _ = shared.wait { shared["enteredSelf0"] == 1 }
+    usleep(200_000)
+    check(shared["enteredSelf0"] == 1 && shared["returnedSelf0"] == 0, "the property set to 0 on the thread itself is not returned from")
+
     // Thread.exit() posts once, ends the block and drops the dictionary.
     let thread = Thread {
         Thread.current.threadDictionary["k"] = NSNumber(value: 1)
@@ -328,6 +384,15 @@ do {
     let twenty = sized.qualityOfService
     sized.qualityOfService = QualityOfService(rawValue: 5)!
     check(twenty == .default && sized.qualityOfService == .default, "a level that is no case's, 5 included, is the default")
+    for raw in [-3, 42, 69, 133, -1_000, Int.min, Int.max] {
+        let level = QualityOfService(rawValue: raw)!
+        sized.qualityOfService = level
+        let op = Operation()
+        op.qualityOfService = level
+        let queue = OperationQueue()
+        queue.qualityOfService = level
+        check(sized.qualityOfService == .default && op.qualityOfService == .default && queue.qualityOfService == .default, "the level \(raw) reads default on a thread, an operation and a queue (X28)")
+    }
     sized.name = "n"
     check(sized.description.contains(", name = n}"), "a named thread is described with its name")
 }

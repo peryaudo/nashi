@@ -13,10 +13,11 @@ import XCTest
 private let threadPrograms = repository.appendingPathComponent("Sources/Foundation/Threading/Tests/Programs")
 
 final class ThreadingTests: XCTestCase {
-    /// Locks under load, conditions, the priority scale, `Thread.exit()`, stack sizes, queue
-    /// priorities, block operations, priority order and barriers, and the queue's name.
+    /// Locks under load, conditions, the priority scale and the property on a running thread,
+    /// `Thread.exit()`, stack sizes, service levels, queue priorities, block operations,
+    /// priority order and barriers, and the queue's name.
     func testLocksThreadsOperationsAndQueues() throws {
-        try expectChecks(50, of: try FrameworkBuild.made().program("Threads", in: threadPrograms))
+        try expectChecks(65, of: try FrameworkBuild.made().program("Threads", in: threadPrograms))
     }
 
     /// An unlock by a thread that does not hold the lock is reported and leaves the lock held
@@ -40,6 +41,8 @@ final class ThreadingTests: XCTestCase {
             ("underlying-nonempty", "OperationQueue.underlyingQueue: the queue must hold no operation when it is set"),
             ("add-finished", "OperationQueue.addOperation(_:): the operation is in a queue, executes, or has finished"),
             ("add-twice", "OperationQueue.addOperation(_:): the operation is in a queue, executes, or has finished"),
+            ("add-same-in-array", "OperationQueue.addOperations(_:waitUntilFinished:): the operation is in a queue, executes, or has finished"),
+            ("add-queued-in-array", "OperationQueue.addOperations(_:waitUntilFinished:): the operation is in a queue, executes, or has finished"),
             ("block-after-finish", "BlockOperation.addExecutionBlock(_:): the operation executes or has finished"),
             ("start-unready", "Operation.start(): the operation is not ready"),
             ("execution-block-read", "BlockOperation.executionBlocks: an element of the array cannot be read"),

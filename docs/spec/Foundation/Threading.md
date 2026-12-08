@@ -1596,7 +1596,13 @@ R62).
   value set on a running thread is treated as the same value given to the class method on
   that thread would be, so that the two routes never give two answers for one value, and NaN
   through the property changes nothing, as X4 has it for the class method, so that the
-  thread starts as one whose priority was never set.
+  thread starts as one whose priority was never set. Set on the calling thread itself the
+  property is the class method, the stop of X25 included. Set from another thread on a thread
+  that runs, the value goes onto the scale as the class method puts it, and that thread runs
+  on at every step, step 4 and below included: no source says a running thread stops, the
+  stop of X25 rests on goldens the host's scheduler may decide (S4, RULEBOOK R67), and
+  stopping a thread from outside at a point it does not choose could leave a lock it holds
+  taken for good.
 - X30. One operation given twice in the array of `addOperations(_:waitUntilFinished:)`: D42
   has the call raise for any operation of the array that is in a queue, executes or has
   finished, and P7 records that `addOperation(_:)` of an operation waiting in the same queue
@@ -2247,6 +2253,14 @@ Not a statement about Apple's behavior.
   cases, and every other value reads `default`, as the goldens of every integer from -2 to 40
   and of the far values show; the values beyond -2 to 40 other than the far samples are
   unrecorded, and the code reads them like the far samples.
+- X28 to X30 as the code holds them (run of cycle 66): every level other than the five cases,
+  and 5 on an operation and a queue, reads `default` (`isCase`, `isOperationLevel` in
+  `Thread.swift`); the setter of `threadPriority` ignores NaN, keeps a value set before
+  `start()` as set, calls the class method when the thread is the caller, and puts a value set
+  on another running thread onto the scale; `addOperations(_:waitUntilFinished:)` and
+  `addOperation(_:)` trap, each with its own name, before anything is added, on an operation
+  of P7's precondition and on one given twice in the same call. The program `Threads` checks
+  each.
 - The choices R62 asks for are X2 to X4 and X23 to X30 under "Not probed". Of the
   priority scale, the goldens show steps 0 to 3 not returned from within the limit and step 5
   and above returned from (S1 to S3: `s3_set_priority_step3`, `s1_set_priority_step5`,

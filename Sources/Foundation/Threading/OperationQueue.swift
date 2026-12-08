@@ -102,16 +102,23 @@ open class OperationQueue: NSObject, @unchecked Sendable {
 
     @objc(addOperation:)
     open func addOperation(_ op: Operation) {
-        addOperations([op], waitUntilFinished: false)
+        add([op], waitUntilFinished: false, member: "OperationQueue.addOperation(_:)")
     }
 
-    /// D42: an operation that is in a queue, executes or has finished ends the process (P7).
     @objc(addOperations:waitUntilFinished:)
     open func addOperations(_ ops: [Operation], waitUntilFinished wait: Bool) {
+        add(ops, waitUntilFinished: wait, member: "OperationQueue.addOperations(_:waitUntilFinished:)")
+    }
+
+    /// D42: an operation that is in a queue, executes or has finished ends the process (P7),
+    /// and so does an operation given a second time in the same call, which the first has put
+    /// in this queue (X30). Nothing is added when the process ends.
+    private func add(_ ops: [Operation], waitUntilFinished wait: Bool, member: String) {
         operationLock.lock()
-        for op in ops where op.enqueued || op.hasBegun {
+        var seen = Set<ObjectIdentifier>()
+        for op in ops where op.enqueued || op.hasBegun || !seen.insert(ObjectIdentifier(op)).inserted {
             operationLock.unlock()
-            fatalError("OperationQueue.addOperation(_:): the operation is in a queue, executes, or has finished")
+            fatalError("\(member): the operation is in a queue, executes, or has finished")
         }
         for op in ops {
             op.enqueued = true
