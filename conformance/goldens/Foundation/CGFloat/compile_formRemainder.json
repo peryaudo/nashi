@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_formRemainder",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4208f6bbf4c44d7fb399c9fe8a73e42b74f6baabcef36a846dbd2b29a19dc4ca"
+}

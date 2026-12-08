@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_pi",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e54bcf045e44edd137edad13fe195e3179620db19ab1aa4801f98d772d3868cc"
+}

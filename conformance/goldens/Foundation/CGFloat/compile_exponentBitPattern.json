@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_exponentBitPattern",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8064e2d736fe6119f78aa39dff1f08e605d0c5a0084aa9cbfe3a5b267449cf6a"
+}

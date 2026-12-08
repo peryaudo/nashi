@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_conforms_BitwiseCopyable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bd6a58aa22459fa4cfe1da633f497b6737efa645b10056a0e0157d195466bc9"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/CGFloat/description_nonfinite",
+  "records": [
+    {
+      "key": "infinity",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "minusInfinity",
+      "kind": "value",
+      "value": "-inf"
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "minusNan",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "signalingNaN",
+      "kind": "value",
+      "value": "nan"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34832fc3fcc69e0c5b6d0ac1d4c503fada7e1f7a858b483d142d5854f62e385b"
+}

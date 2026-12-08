@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_init_Double",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fa76aff7f614cd21818e5b5ea7f6214b53ab428867f96f83471655f677d97ae"
+}

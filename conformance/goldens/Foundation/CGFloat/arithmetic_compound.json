@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/CGFloat/arithmetic_compound",
+  "records": [
+    {
+      "key": "afterAddBits",
+      "kind": "value",
+      "value": 4613937818241073152
+    },
+    {
+      "key": "afterAdd",
+      "kind": "value",
+      "value": "3.0"
+    },
+    {
+      "key": "afterMultiplyBits",
+      "kind": "value",
+      "value": 4621256167635550208
+    },
+    {
+      "key": "afterMultiply",
+      "kind": "value",
+      "value": "9.0"
+    },
+    {
+      "key": "afterSubtractBits",
+      "kind": "value",
+      "value": 4620974692658839552
+    },
+    {
+      "key": "afterSubtract",
+      "kind": "value",
+      "value": "8.5"
+    },
+    {
+      "key": "afterDivideBits",
+      "kind": "value",
+      "value": 4616471093031469056
+    },
+    {
+      "key": "afterDivide",
+      "kind": "value",
+      "value": "4.25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fb24310e65f7c3df3f395d966cbdf879b4de07ff7538d8d1f470e61f089f299"
+}

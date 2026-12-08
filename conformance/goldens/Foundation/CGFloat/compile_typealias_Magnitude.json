@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_typealias_Magnitude",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": "CGFloat"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccab1be071c1b87351d52dcb4d4f3745583e517f06fc306903cdc7a84d45a0b5"
+}

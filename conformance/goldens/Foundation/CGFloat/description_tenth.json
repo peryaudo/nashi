@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/description_tenth",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "0.1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2c24250117df8fe9b92f539a4d56396d47f0faa38831581b0214986159ad798"
+}

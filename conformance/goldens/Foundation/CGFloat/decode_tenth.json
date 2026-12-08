@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/decode_tenth",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": [4591870180066957722]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["0.1"]
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a17c1b8729208ea526b0475851d4fcf6a21d58901179c4e45b7cce67a6560dfa"
+}

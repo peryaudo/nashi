@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_conforms_Sendable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7f48c6bc7e17509ec0098fe68b9b518e3f556b7f99b634b2e23f86cb0525fca"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_operator_subtract_assign",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06e7004934fbfea806ad7a3270e0376c9df6379395ed6c54120479534b512693"
+}

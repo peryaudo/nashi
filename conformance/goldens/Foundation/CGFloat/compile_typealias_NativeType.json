@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_typealias_NativeType",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": "Double"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2b4ebd393a94646ef4ad321f6c307d49bbb1aaea29f2e6a71270253bf28a760"
+}

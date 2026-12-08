@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_binade",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9fa1037de2abeb61f1b63fa162d7f95fc4ac8fd7e8559ada1c5bb1cfe6af77f"
+}

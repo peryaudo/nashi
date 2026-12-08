@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/description_one",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "1.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df6889980b6699c6c618da7cc04135ef7f306fa75e7803571913ef36f8404898"
+}

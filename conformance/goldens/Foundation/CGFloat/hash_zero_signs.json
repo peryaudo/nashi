@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CGFloat/hash_zero_signs",
+  "records": [
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a23904b11b0e1a5fdf35e601624c4a659236b7c85855f1c129816bdc2d36f77d"
+}

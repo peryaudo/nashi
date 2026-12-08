@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_conforms_Decodable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "521d6bff499178bdb4b9d71f02b6a80b6448795bfd4add345ee39b8605073573"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/CGFloat/arithmetic_square_root",
+  "records": [
+    {
+      "key": "twoBits",
+      "kind": "value",
+      "value": 4609047870845172685
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": "1.4142135623730951"
+    },
+    {
+      "key": "fourBits",
+      "kind": "value",
+      "value": 4611686018427387904
+    },
+    {
+      "key": "four",
+      "kind": "value",
+      "value": "2.0"
+    },
+    {
+      "key": "minusOneIsNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "minusZeroBits",
+      "kind": "value",
+      "value": 9223372036854775808
+    },
+    {
+      "key": "minusZero",
+      "kind": "value",
+      "value": "-0.0"
+    },
+    {
+      "key": "infinityBits",
+      "kind": "value",
+      "value": 9218868437227405312
+    },
+    {
+      "key": "infinity",
+      "kind": "value",
+      "value": "inf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "004117c32d66d251b52d7ef1db84d38031ba80daf06b9eb3569d11ba74bc9625"
+}

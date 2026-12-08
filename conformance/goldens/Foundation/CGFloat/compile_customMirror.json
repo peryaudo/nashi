@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_customMirror",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5d488d6b394c798ff6f2a226257abbbc7045849ca6525f866a74965f7ff3254"
+}

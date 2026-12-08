@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/CGFloat/type_aliases",
+  "records": [
+    {
+      "key": "NativeType",
+      "kind": "value",
+      "value": "Double"
+    },
+    {
+      "key": "RawSignificand",
+      "kind": "value",
+      "value": "UInt"
+    },
+    {
+      "key": "RawExponent",
+      "kind": "value",
+      "value": "UInt"
+    },
+    {
+      "key": "Exponent",
+      "kind": "value",
+      "value": "Int"
+    },
+    {
+      "key": "Magnitude",
+      "kind": "value",
+      "value": "CGFloat"
+    },
+    {
+      "key": "Stride",
+      "kind": "value",
+      "value": "CGFloat"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0190aee3f2b04b6a0d964c7ddff2db18efc59c701d9a9ff1746a86ad1556270f"
+}

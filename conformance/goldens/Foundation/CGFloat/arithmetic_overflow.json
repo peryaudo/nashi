@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/CGFloat/arithmetic_overflow",
+  "records": [
+    {
+      "key": "greatestTimesTwoBits",
+      "kind": "value",
+      "value": 9218868437227405312
+    },
+    {
+      "key": "greatestTimesTwo",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "leastNonzeroHalfBits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "leastNonzeroHalf",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "minusLeastNonzeroHalfBits",
+      "kind": "value",
+      "value": 9223372036854775808
+    },
+    {
+      "key": "minusLeastNonzeroHalf",
+      "kind": "value",
+      "value": "-0.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e411154189d5c2ba94d5e40c72c9af0fde8c49b50fb6e62f171a7c5b422a2e57"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_isInfinite",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c39a081c6b124023bd3199eceba04cb96aee522a90127c1ea808738be7159f8"
+}

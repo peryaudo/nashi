@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/CGFloat/constants_relations",
+  "records": [
+    {
+      "key": "greatestNextUpIsInfinity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leastNormalIsNormal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leastNormalPrevIsSubnormal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leastNonzeroIsUlpOfZero",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "piRoundedDown",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfba3e141dace1fc261f96e175bf81fc72807660b2effc79fa535e3be9a011a5"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CGFloat/mirror_subject_type",
+  "records": [
+    {
+      "key": "reflecting",
+      "kind": "value",
+      "value": "Double"
+    },
+    {
+      "key": "customMirror",
+      "kind": "value",
+      "value": "Double"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48aa48f2b84f6f30ebca762175301ab52bc940d127e7466f7ff0b43fd0b5507f"
+}

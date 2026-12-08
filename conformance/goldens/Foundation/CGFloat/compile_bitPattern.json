@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_bitPattern",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0db0d7641fec1e5b09426962a95804d67398ca2b867e6a0a0bc017ca501a3a66"
+}

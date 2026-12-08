@@ -4,9 +4,10 @@
 // only ones of the Nashi target. Every requirement of its documented conformances is the native
 // value's own answer; encoding writes the native value through a single-value container, as
 // swift-corelibs-foundation's Sources/Foundation/CGFloat.swift does (Apple's official OSS), so an
-// encoder's strategies for Double apply (docs/spec/Foundation/JSONEncoder.md, T5).
-// Not declared: the initializers from NSNumber, the CVarArg conformance, and the conformances of
-// other frameworks (Animatable, VectorArithmetic, CVAttachmentValueRepresentable).
+// encoder's strategies for Double apply (docs/spec/Foundation/JSONEncoder.md, T5). The raw
+// significand is UInt, as the oracle records (docs/spec/Foundation/CGFloat.md), and a CVarArg is
+// passed as its native double. Not declared: the initializers from NSNumber, and the conformances
+// of other frameworks (Animatable, VectorArithmetic, CVAttachmentValueRepresentable).
 
 @frozen
 public struct CGFloat: BitwiseCopyable, Sendable {
@@ -50,7 +51,7 @@ public struct CGFloat: BitwiseCopyable, Sendable {
 }
 
 extension CGFloat: BinaryFloatingPoint {
-    public typealias RawSignificand = UInt64
+    public typealias RawSignificand = UInt
     public typealias RawExponent = UInt
     public typealias Exponent = Int
     public typealias Magnitude = CGFloat
@@ -59,8 +60,12 @@ extension CGFloat: BinaryFloatingPoint {
     public static var exponentBitCount: Int { NativeType.exponentBitCount }
     public static var significandBitCount: Int { NativeType.significandBitCount }
 
-    public init(sign: FloatingPointSign, exponentBitPattern: UInt, significandBitPattern: UInt64) {
-        native = NativeType(sign: sign, exponentBitPattern: exponentBitPattern, significandBitPattern: significandBitPattern)
+    public init(sign: FloatingPointSign, exponentBitPattern: UInt, significandBitPattern: UInt) {
+        native = NativeType(sign: sign, exponentBitPattern: exponentBitPattern, significandBitPattern: UInt64(significandBitPattern))
+    }
+
+    public init(nan payload: RawSignificand, signaling: Bool) {
+        native = NativeType(nan: NativeType.RawSignificand(payload), signaling: signaling)
     }
 
     public init(sign: FloatingPointSign, exponent: Int, significand: CGFloat) {
@@ -68,7 +73,7 @@ extension CGFloat: BinaryFloatingPoint {
     }
 
     public var exponentBitPattern: UInt { native.exponentBitPattern }
-    public var significandBitPattern: UInt64 { native.significandBitPattern }
+    public var significandBitPattern: UInt { UInt(native.significandBitPattern) }
     public var binade: CGFloat { CGFloat(native.binade) }
     public var significandWidth: Int { native.significandWidth }
 
@@ -155,4 +160,9 @@ extension CGFloat: Codable {
         var container = encoder.singleValueContainer()
         try container.encode(native)
     }
+}
+
+extension CGFloat: CVarArg, _CVarArgPassedAsDouble, _CVarArgAligned {
+    public var _cVarArgEncoding: [Int] { native._cVarArgEncoding }
+    public var _cVarArgAlignment: Int { native._cVarArgAlignment }
 }

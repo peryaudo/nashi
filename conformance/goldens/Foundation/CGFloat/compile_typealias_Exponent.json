@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_typealias_Exponent",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": "Int"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4b607c1bdec99a8f88a77b4fb5c232b65a8149502e4b6a79b80111fb637999d"
+}

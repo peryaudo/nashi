@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/hash_dictionary_lookup",
+  "records": [
+    {
+      "key": "literal",
+      "kind": "value",
+      "value": "one"
+    },
+    {
+      "key": "fromInt",
+      "kind": "value",
+      "value": "one"
+    },
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": "half"
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47295570c31c445470810236438297cde9ee686276fa3dafca2153106ed83edc"
+}

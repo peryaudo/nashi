@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/decode_string_mismatch",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "typeMismatch"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": ["Index 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00b6693dd5c470e7fc36eaf5855e29d695fb9415ea5fb5f98a3a3100ec332cda"
+}

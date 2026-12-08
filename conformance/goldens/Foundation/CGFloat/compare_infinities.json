@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/CGFloat/compare_infinities",
+  "records": [
+    {
+      "key": "inf,greatest.==",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inf,greatest.<",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inf,greatest.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inf,greatest.isLess",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inf,greatest.isLessThanOrEqualTo",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inf,greatest.>=",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "-inf,-greatest.==",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "-inf,-greatest.<",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "-inf,-greatest.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "-inf,-greatest.isLess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "-inf,-greatest.isLessThanOrEqualTo",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "-inf,-greatest.>=",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inf,inf.==",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inf,inf.<",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inf,inf.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inf,inf.isLess",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inf,inf.isLessThanOrEqualTo",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inf,inf.>=",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4022e070746e8e34fe38278d425f8d2bfd3f1fe85a80b123ac4f49f1eb68a1e"
+}

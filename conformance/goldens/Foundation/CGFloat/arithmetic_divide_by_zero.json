@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/CGFloat/arithmetic_divide_by_zero",
+  "records": [
+    {
+      "key": "oneByZeroBits",
+      "kind": "value",
+      "value": 9218868437227405312
+    },
+    {
+      "key": "oneByZero",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "minusOneByZeroBits",
+      "kind": "value",
+      "value": 18442240474082181120
+    },
+    {
+      "key": "minusOneByZero",
+      "kind": "value",
+      "value": "-inf"
+    },
+    {
+      "key": "oneByMinusZeroBits",
+      "kind": "value",
+      "value": 18442240474082181120
+    },
+    {
+      "key": "oneByMinusZero",
+      "kind": "value",
+      "value": "-inf"
+    },
+    {
+      "key": "zeroByZeroIsNaN",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e84a7c7d1e6f74458ccfd5535a0df33eee5c9bc7b857cdde800882f8795f310"
+}

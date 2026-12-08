@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_conforms_CustomReflectable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3094b228aafc560d578c9b858a14490bbdb510f1faf33e8ff92fc409ed41e30f"
+}

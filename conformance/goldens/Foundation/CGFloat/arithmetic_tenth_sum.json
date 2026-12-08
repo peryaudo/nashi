@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CGFloat/arithmetic_tenth_sum",
+  "records": [
+    {
+      "key": "sumBits",
+      "kind": "value",
+      "value": 4599075939470750516
+    },
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": "0.30000000000000004"
+    },
+    {
+      "key": "equalsPointThree",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd8d4493f60a7fb9457bad78f76e53fb55da4266f09feb094853dd89dfab35b7"
+}

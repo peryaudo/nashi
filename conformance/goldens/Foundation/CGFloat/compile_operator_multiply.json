@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_operator_multiply",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa10d6f22bd5b9d7d473f7040d9325d47ed5d3bd0094634e562cc9f134a2b23c"
+}

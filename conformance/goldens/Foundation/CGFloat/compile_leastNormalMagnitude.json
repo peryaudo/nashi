@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_leastNormalMagnitude",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a82de57b5fcdda75669ddd8585ffead272d0f63b4467f8e9014797c3dc74be6d"
+}

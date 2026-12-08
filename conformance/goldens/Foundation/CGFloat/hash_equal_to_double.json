@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CGFloat/hash_equal_to_double",
+  "records": [
+    {
+      "key": "1.5",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.1",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "baa1cb23dc17b604d67bc757518f5b1937f597ecf73dc7e8d0bab778d545c421"
+}

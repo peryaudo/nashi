@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/CGFloat/description_large_integers",
+  "records": [
+    {
+      "key": "1e15",
+      "kind": "value",
+      "value": "1000000000000000.0"
+    },
+    {
+      "key": "1e16",
+      "kind": "value",
+      "value": "1e+16"
+    },
+    {
+      "key": "2pow53",
+      "kind": "value",
+      "value": "9007199254740992.0"
+    },
+    {
+      "key": "intMax",
+      "kind": "value",
+      "value": "9.223372036854776e+18"
+    },
+    {
+      "key": "1e-4",
+      "kind": "value",
+      "value": "0.0001"
+    },
+    {
+      "key": "1e-5",
+      "kind": "value",
+      "value": "1e-05"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e87645bc46464d10478466c3b39f21ffa4a0d73c9f0a1b6f31fe333505654e0d"
+}

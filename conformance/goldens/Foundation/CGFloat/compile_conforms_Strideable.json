@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_conforms_Strideable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42d620315460dd218e72c55bf79e1342b609bc403a25680142bb8b621aa49030"
+}

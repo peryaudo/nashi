@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_conforms_ExpressibleByFloatLiteral",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6855fb95cd4ac5da14df89600100549e597c5710a0550b5a5d1ed6046853c8a"
+}

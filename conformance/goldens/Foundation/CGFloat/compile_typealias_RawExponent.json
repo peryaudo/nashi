@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_typealias_RawExponent",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": "UInt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f77ff639fa1bb8aea1520f991afaae8769ad611176f96c372849bd3bae1b1378"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/decode_beyond_float",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": [4715268810125344768, 4845873199050653696]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["16777217.0", "9007199254740992.0"]
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "139719115c43d741269b8a51eb4b34da0ee6872a4cb9b9d60dab5e22c9f40322"
+}

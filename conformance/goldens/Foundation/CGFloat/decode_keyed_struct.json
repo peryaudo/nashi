@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CGFloat/decode_keyed_struct",
+  "records": [
+    {
+      "key": "width",
+      "kind": "value",
+      "value": 4612811918334230528
+    },
+    {
+      "key": "height",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "decceb5154b499a91acc6fd70e4d975b5719956b7373e6af3d7c0eea08adf33c"
+}

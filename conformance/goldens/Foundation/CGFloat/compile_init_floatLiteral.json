@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_init_floatLiteral",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77549700acc5f5d5bec3c2b698b500fe4b990af460e8063547d8243307870c0b"
+}

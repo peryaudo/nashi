@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_exponent",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "720d1ec7b434d1806dc535ffcd9be55065f64dc6fb9cc1a77582acc06bfe7a01"
+}

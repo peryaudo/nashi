@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CGFloat/type_reflecting_values",
+  "records": [
+    {
+      "key": "array",
+      "kind": "value",
+      "value": "[1.0]"
+    },
+    {
+      "key": "optional",
+      "kind": "value",
+      "value": "Optional(1.0)"
+    },
+    {
+      "key": "arrayType",
+      "kind": "value",
+      "value": "Swift.Array<CoreGraphics.CGFloat>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffd6e86e2bac423f02a3a09fb1711d4720d46cd05a6b0b8e9c7f910d1056f3c4"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/CGFloat/arithmetic_remainder",
+  "records": [
+    {
+      "key": "rem5by3Bits",
+      "kind": "value",
+      "value": 13830554455654793216
+    },
+    {
+      "key": "rem5by3",
+      "kind": "value",
+      "value": "-1.0"
+    },
+    {
+      "key": "trunc5by3Bits",
+      "kind": "value",
+      "value": 4611686018427387904
+    },
+    {
+      "key": "trunc5by3",
+      "kind": "value",
+      "value": "2.0"
+    },
+    {
+      "key": "remMinus5by3Bits",
+      "kind": "value",
+      "value": 4607182418800017408
+    },
+    {
+      "key": "remMinus5by3",
+      "kind": "value",
+      "value": "1.0"
+    },
+    {
+      "key": "truncMinus5by3Bits",
+      "kind": "value",
+      "value": 13835058055282163712
+    },
+    {
+      "key": "truncMinus5by3",
+      "kind": "value",
+      "value": "-2.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffef3aa43cce18df080fbb3e77aa014969f94e26d2b5e729baafc1014b41bfc0"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/CGFloat/compare_zero_signs",
+  "records": [
+    {
+      "key": "-0,0.==",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "-0,0.<",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "-0,0.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "-0,0.isLess",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "-0,0.isLessThanOrEqualTo",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "-0,0.>=",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0,-0.==",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0,-0.<",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0,-0.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0,-0.isLess",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0,-0.isLessThanOrEqualTo",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0,-0.>=",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80c22e4c4943b25e2c97dad438bae61831f65688bfc1a61b303130039664a8fc"
+}

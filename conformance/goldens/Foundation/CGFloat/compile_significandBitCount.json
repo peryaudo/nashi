@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_significandBitCount",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec2ed8306f63ead01a3ab0b89d28cd5cd59f386c91ac790c04b6a08789be9832"
+}

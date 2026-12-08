@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_isEqual_to",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7e046dddd75701761525eeaa39588ca3d174b4ce6b5f0580265ccdecf22ce4b"
+}

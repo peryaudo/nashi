@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/stride_range",
+  "records": [
+    {
+      "key": "containsHalf",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "containsNan",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "containsMinusZero",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "halfOpenEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e22ed8d1bbe9184c5744189205c4bfcc4a783e4d81369c77fb976e23a08f7c56"
+}

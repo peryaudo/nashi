@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CGFloat/cvararg_format_nonfinite",
+  "records": [
+    {
+      "key": "infinity",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": "nan"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9df0ee3714830e2138aff4eff2267c8e0d89b42f946b7585341e1d2b22eb7084"
+}

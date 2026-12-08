@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CGFloat/hash_nan_set",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "containsNan",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26b175d684d674adb6fa29013fe0cdfc2f81c52877c4ff91b6c329bbd1d022fd"
+}

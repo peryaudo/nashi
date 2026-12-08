@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_greatestFiniteMagnitude",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab2db6170c537634e22871a57b4fa3a52c594448e1a1da59ea3013fd5dfb6bce"
+}

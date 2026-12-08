@@ -25,3 +25,4 @@ Foundation/Calendar
 Foundation/Date
 Foundation/Data
 Foundation/JSONEncoder
+Foundation/CGFloat

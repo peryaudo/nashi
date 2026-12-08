@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_formTruncatingRemainder",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5fd4b7e0e11469a186fc665a3d0a67a051c998dc39d41086544a4dfe237a078"
+}

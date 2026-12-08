@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CGFloat/decode_top_level",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": 4612248968380809216
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40e39486d4e0d7b87527f026204e50b6cbd368903a599aa1b9894f88d19f443c"
+}

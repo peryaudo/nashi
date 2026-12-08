@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CGFloat/description_in_collections",
+  "records": [
+    {
+      "key": "array",
+      "kind": "value",
+      "value": "[1.0, 0.5]"
+    },
+    {
+      "key": "optional",
+      "kind": "value",
+      "value": "Optional(2.0)"
+    },
+    {
+      "key": "dictionary",
+      "kind": "value",
+      "value": "[1.5: 1]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f036fa7ac4ed1f5d52b294c7e13476ee14e7b7d6b68d27a26bb877e60441f452"
+}

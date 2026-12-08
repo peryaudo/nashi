@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CGFloat/encode_integral",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[1,-0,100]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff328ff7fc8b3ff860a25ee8591474665e2dcfeedbb11d5972894b52710a3c58"
+}

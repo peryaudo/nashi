@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_init_bitPattern",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d0d6d9c1c3595e86377c3e9744d9a1c05922c133754c64f066ef5508a912be5"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_infinity",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d460d17c1a752446846ec976619575734f9590b0c812c7529103f28defc3fdbc"
+}

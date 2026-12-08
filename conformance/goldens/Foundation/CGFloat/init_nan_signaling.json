@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/CGFloat/init_nan_signaling",
+  "records": [
+    {
+      "key": "quietIsNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "quietIsSignaling",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "quietBits",
+      "kind": "value",
+      "value": 9221120237041090565
+    },
+    {
+      "key": "signalingIsNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "signalingIsSignaling",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "signalingBits",
+      "kind": "value",
+      "value": 9219994337134247941
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a2b3bebccb0a33430e811073c02f896c523dad2fd4c23af6e997d0e4076a295"
+}

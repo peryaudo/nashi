@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/decode_out_of_range",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "dataCorrupted"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24c6b2394978ba3c64888c1b816c13790d4482b6ebc8a02d6b3f454785adb309"
+}

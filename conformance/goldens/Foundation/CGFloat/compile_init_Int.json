@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_init_Int",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ffe2a3860390bbbdd82c1ad80c5e4af5ec01a631a2c9100d93468c1cf89048f"
+}

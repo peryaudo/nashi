@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_encode_to",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7dd7b9d1b42d1238a48ea46e6cea2753cfdcedf86aed06144159c4e4215bc8e7"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/CGFloat/constants_bit_patterns",
+  "records": [
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": 9221120237041090560
+    },
+    {
+      "key": "signalingNaN",
+      "kind": "value",
+      "value": 9219994337134247936
+    },
+    {
+      "key": "infinity",
+      "kind": "value",
+      "value": 9218868437227405312
+    },
+    {
+      "key": "greatestFiniteMagnitude",
+      "kind": "value",
+      "value": 9218868437227405311
+    },
+    {
+      "key": "pi",
+      "kind": "value",
+      "value": 4614256656552045848
+    },
+    {
+      "key": "leastNormalMagnitude",
+      "kind": "value",
+      "value": 4503599627370496
+    },
+    {
+      "key": "leastNonzeroMagnitude",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0602f4da973648b1612b97f5702f2dbaa071b2929ff8afabeefb0b2bef4c777c"
+}

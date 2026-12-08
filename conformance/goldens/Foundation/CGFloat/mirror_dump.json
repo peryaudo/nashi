@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/mirror_dump",
+  "records": [
+    {
+      "key": "dump",
+      "kind": "value",
+      "value": "- 1.5\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c20c45c330644f3c3cb2ca9930f698c67d232ce6a96e7bb6d9f04c09eec79666"
+}

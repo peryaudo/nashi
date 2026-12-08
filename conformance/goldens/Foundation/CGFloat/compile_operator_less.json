@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_operator_less",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "858ceff2ee3dd90ef0b9a3b97d05faa861143e6f856e65a671fa4d08e389b771"
+}

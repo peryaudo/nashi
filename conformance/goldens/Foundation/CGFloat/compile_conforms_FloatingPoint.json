@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_conforms_FloatingPoint",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c1bd2f137e8a95d3d533b51a39f8a7c2ca5cd909849969120c45a1d5c7da78c"
+}

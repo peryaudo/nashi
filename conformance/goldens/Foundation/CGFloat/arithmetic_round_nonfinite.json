@@ -1,0 +1,133 @@
+{
+  "probe": "Foundation/CGFloat/arithmetic_round_nonfinite",
+  "records": [
+    {
+      "key": "infinity.toNearestOrAwayFromZero",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "infinity.toNearestOrAwayFromZeroBits",
+      "kind": "value",
+      "value": 9218868437227405312
+    },
+    {
+      "key": "infinity.toNearestOrEven",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "infinity.toNearestOrEvenBits",
+      "kind": "value",
+      "value": 9218868437227405312
+    },
+    {
+      "key": "infinity.up",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "infinity.upBits",
+      "kind": "value",
+      "value": 9218868437227405312
+    },
+    {
+      "key": "infinity.down",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "infinity.downBits",
+      "kind": "value",
+      "value": 9218868437227405312
+    },
+    {
+      "key": "infinity.towardZero",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "infinity.towardZeroBits",
+      "kind": "value",
+      "value": 9218868437227405312
+    },
+    {
+      "key": "infinity.awayFromZero",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "infinity.awayFromZeroBits",
+      "kind": "value",
+      "value": 9218868437227405312
+    },
+    {
+      "key": "-0.4.toNearestOrAwayFromZero",
+      "kind": "value",
+      "value": "-0.0"
+    },
+    {
+      "key": "-0.4.toNearestOrAwayFromZeroBits",
+      "kind": "value",
+      "value": 9223372036854775808
+    },
+    {
+      "key": "-0.4.toNearestOrEven",
+      "kind": "value",
+      "value": "-0.0"
+    },
+    {
+      "key": "-0.4.toNearestOrEvenBits",
+      "kind": "value",
+      "value": 9223372036854775808
+    },
+    {
+      "key": "-0.4.up",
+      "kind": "value",
+      "value": "-0.0"
+    },
+    {
+      "key": "-0.4.upBits",
+      "kind": "value",
+      "value": 9223372036854775808
+    },
+    {
+      "key": "-0.4.down",
+      "kind": "value",
+      "value": "-1.0"
+    },
+    {
+      "key": "-0.4.downBits",
+      "kind": "value",
+      "value": 13830554455654793216
+    },
+    {
+      "key": "-0.4.towardZero",
+      "kind": "value",
+      "value": "-0.0"
+    },
+    {
+      "key": "-0.4.towardZeroBits",
+      "kind": "value",
+      "value": 9223372036854775808
+    },
+    {
+      "key": "-0.4.awayFromZero",
+      "kind": "value",
+      "value": "-1.0"
+    },
+    {
+      "key": "-0.4.awayFromZeroBits",
+      "kind": "value",
+      "value": 13830554455654793216
+    },
+    {
+      "key": "nanIsNaN",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d53098d6415481d07325bb016559bd2c3d497732cc9282b400e613f85ae83ced"
+}

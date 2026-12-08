@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/decode_nonconforming_strings",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": [9218868437227405312, 18442240474082181120, 4607182418800017408]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["inf", "-inf", "1.0"]
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00b2bf605851b50d0e02d91fa212b0b772a8476678bc778478bee3c9bd29e205"
+}

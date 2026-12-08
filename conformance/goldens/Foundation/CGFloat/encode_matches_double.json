@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/encode_matches_double",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fd98723b3cb528d2a7ccdb1331ac7e4f622aeedcea13c69144eaad380da8de1"
+}

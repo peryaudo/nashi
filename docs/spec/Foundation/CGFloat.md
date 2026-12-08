@@ -50,8 +50,11 @@ Not in this area:
 Type [C]
 - The basic floating-point scalar of Core Graphics. On 64-bit builds it is an IEEE 754 double,
   equivalent to `Double`; on 32-bit builds a single-precision value equivalent to `Float`. Every
-  iOS simulator Nashi matches is 64-bit, so `NativeType` is `Double` and `RawSignificand` is
-  `UInt64` (the `api-docs` declarations), `RawExponent` is `UInt`, and `Exponent` is `Int`.
+  iOS simulator Nashi matches is 64-bit, so `NativeType` is `Double`, `RawExponent` is `UInt`,
+  and `Exponent` is `Int`. `RawSignificand` is `UInt`, not `Double`'s `UInt64`: the oracle
+  records `"UInt"` for the alias (`type_aliases`, `RawSignificand`) and for the type of
+  `significandBitPattern` (`type_of_members`), so `api-docs` declares `significandBitPattern`,
+  `init(sign:exponentBitPattern:significandBitPattern:)` and the alias with `UInt`.
 - `native` is the stored value of type `NativeType`; `bitPattern` / `init(bitPattern:)` give and
   take the raw bits as `UInt`.
 - `init()` gives zero [C].
@@ -103,6 +106,44 @@ Each item names the public probe whose inputs make the possible answers come out
   (`decode_nonconforming_strings`, `error` and `bits`).
 - `encode(to:)`: whether `JSONEncoder` writes the text it writes for the native `Double`:
   `encode_tenth` (`json`), `encode_matches_double` (`equal`).
+
+## Oracle answers
+
+What the oracle run of 2026-12-08 recorded for the "Unspecified" items above (the public
+golden named after each answer):
+
+- `description` is the native `Double`'s for every value probed: `"1.0"` (`description_one`),
+  `"0.1"` (`description_tenth`), all equal (`description_matches_double`). The non-finite values
+  write `"inf"`, `"-inf"`, and `"nan"` for NaN, negated NaN and the signaling NaN alike
+  (`description_nonfinite`). `String(describing:)`, `String(reflecting:)`, interpolation,
+  `print` and `debugPrint` all write `0.1` (`description_forms`).
+- The mirror is the native's: no children, no display style, no superclass mirror
+  (`mirror_children`), subject type `Double` both through `Mirror(reflecting:)` and
+  `customMirror` (`mirror_subject_type`), and `dump` writes `- 1.5\n` (`mirror_dump`).
+- A value hashes as its native `Double` does (`hash_equal_to_double`), `0` and `-0` hash alike
+  and make one set member (`hash_zero_signs`), and an `AnyHashable` of a `CGFloat` is equal to
+  that of the same `CGFloat` only, not of the same `Double` or `Int`, with base type `CGFloat`
+  (`hash_anyhashable`).
+- The qualified type name is `CoreGraphics.CGFloat` and the plain one `CGFloat`
+  (`type_reflecting_name`), though the documentation files the page under Core Foundation
+  ([C]): the simulator contradicts the page's placement, and the oracle is followed.
+- `init(from:)` reads a JSON number through `Double`: `0.1` keeps `Double`'s bits
+  (`decode_tenth`), 16777217 and 2^53 are exact (`decode_beyond_float`), an integer `1` reads
+  as `1.0` (`decode_integer`), and `JSONDecoder`'s non-conforming float strategy reaches it,
+  reading `inf`, `-inf` and a number without an error (`decode_nonconforming_strings`).
+- `encode(to:)` writes the native's text: `[0.1]` (`encode_tenth`), equal to `Double`'s for
+  every value probed (`encode_matches_double`).
+
+Where Nashi differs from these answers:
+
+- The qualified name: Nashi declares `CGFloat` in its module `Foundation`, so it is
+  `Foundation.CGFloat` (`type_reflecting_name`, `type_reflecting_values` fail). Matching it
+  needs a module `CoreGraphics` that `Foundation` exports again, with its own `api-docs` file;
+  that is outside this area's `Foundation` entries and is left to an item of its own.
+- `compile_typealias_RawSignificand`, `compile_significandBitPattern` and
+  `compile_init_sign_exponentBitPattern_significandBitPattern` bind the members with `UInt64`,
+  where the oracle records `UInt` (`type_aliases`, `type_of_members`); the oracle wrote no
+  golden for them, and they need their types changed to `UInt` before they can pass.
 
 ## Not probed
 

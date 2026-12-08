@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CGFloat/mirror_nan",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "subjectType",
+      "kind": "value",
+      "value": "Double"
+    },
+    {
+      "key": "dump",
+      "kind": "value",
+      "value": "- nan\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "917120bc56145eebd405716e2656900a40cf304be3e1126613ae6f74a969b574"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/CGFloat/arithmetic_magnitude",
+  "records": [
+    {
+      "key": "minus2.5Bits",
+      "kind": "value",
+      "value": 4612811918334230528
+    },
+    {
+      "key": "minus2.5",
+      "kind": "value",
+      "value": "2.5"
+    },
+    {
+      "key": "minusZeroBits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "minusZero",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "minusInfinityBits",
+      "kind": "value",
+      "value": 9218868437227405312
+    },
+    {
+      "key": "minusInfinity",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "minusNanSign",
+      "kind": "value",
+      "value": "plus"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f8a795bee1cc71f352db24915c65feccd70e43d700b07ecc5e4aa2d8ca69faa"
+}

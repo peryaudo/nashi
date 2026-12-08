@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_distance_to",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "994a030081bee5b77c26b66e632ba9d9760d7e91f498641302ca3f0901e9cc68"
+}

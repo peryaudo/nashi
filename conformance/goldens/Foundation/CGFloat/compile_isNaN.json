@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_isNaN",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "934291f27260012cee063889c8461a4ada78ea5a74e5721af1513def3fe61ab5"
+}

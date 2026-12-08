@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_init_sign_exponent_significand",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bcaead2067950b329d0ff8e4a003cbd3ee269c8f684980dadbded4b3edff26a"
+}

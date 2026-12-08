@@ -50417,44 +50417,6 @@
       "area": "Foundation/CGFloat"
     },
     {
-      "name": "CGFloat.init(sign:exponentBitPattern:significandBitPattern:)",
-      "kind": "init",
-      "declaration": "init(sign: FloatingPointSign, exponentBitPattern: UInt, significandBitPattern: UInt64)",
-      "requirementOf": "BinaryFloatingPoint",
-      "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "1.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
-      "area": "Foundation/CGFloat",
-      "compileProbe": "Foundation/CGFloat/compile_init_sign_exponentBitPattern_significandBitPattern"
-    },
-    {
-      "name": "CGFloat.RawSignificand",
-      "kind": "typealias",
-      "declaration": "typealias RawSignificand = UInt64",
-      "requirementOf": "BinaryFloatingPoint",
-      "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "1.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
-      "area": "Foundation/CGFloat",
-      "compileProbe": "Foundation/CGFloat/compile_typealias_RawSignificand"
-    },
-    {
       "name": "CGFloat.RawExponent",
       "kind": "typealias",
       "declaration": "typealias RawExponent = UInt",
@@ -50529,25 +50491,6 @@
       "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
       "area": "Foundation/CGFloat",
       "compileProbe": "Foundation/CGFloat/compile_exponentBitPattern"
-    },
-    {
-      "name": "CGFloat.significandBitPattern",
-      "kind": "property",
-      "declaration": "var significandBitPattern: UInt64 { get }",
-      "requirementOf": "BinaryFloatingPoint",
-      "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "1.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
-      "area": "Foundation/CGFloat",
-      "compileProbe": "Foundation/CGFloat/compile_significandBitPattern"
     },
     {
       "name": "CGFloat.binade",
@@ -51685,6 +51628,63 @@
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
       "area": "Foundation/CGFloat",
       "compileProbe": "Foundation/CGFloat/compile_conforms_CVarArg"
+    },
+    {
+      "name": "CGFloat.init(sign:exponentBitPattern:significandBitPattern:)",
+      "kind": "init",
+      "declaration": "init(sign: FloatingPointSign, exponentBitPattern: UInt, significandBitPattern: UInt)",
+      "requirementOf": "BinaryFloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_init_sign_exponentBitPattern_significandBitPattern"
+    },
+    {
+      "name": "CGFloat.RawSignificand",
+      "kind": "typealias",
+      "declaration": "typealias RawSignificand = UInt",
+      "requirementOf": "BinaryFloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_typealias_RawSignificand"
+    },
+    {
+      "name": "CGFloat.significandBitPattern",
+      "kind": "property",
+      "declaration": "var significandBitPattern: UInt { get }",
+      "requirementOf": "BinaryFloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_significandBitPattern"
     }
   ]
 }

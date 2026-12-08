@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_exponentBitCount",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1f18101ee8a960cc2ad51b44533de7112233cb3ef76f7794bc5fcb37fdf782d"
+}

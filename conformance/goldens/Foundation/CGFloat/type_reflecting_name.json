@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CGFloat/type_reflecting_name",
+  "records": [
+    {
+      "key": "reflecting",
+      "kind": "value",
+      "value": "CoreGraphics.CGFloat"
+    },
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": "CGFloat"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90bb3481d8c8addfa9fac8d548b9240bd2f1fbc2474576394efc58255a5fd86c"
+}

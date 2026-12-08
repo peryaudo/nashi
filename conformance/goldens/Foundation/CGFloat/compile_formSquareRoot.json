@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_formSquareRoot",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80a1679e198443d9d14f397acf1d422fbc61f43820858c0eb333310a96685f81"
+}

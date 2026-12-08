@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CGFloat/type_memory_layout",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "stride",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "alignment",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "221e0daebef65baa786d38c8638214a03bec246069fba63c8648e814822ab0d1"
+}

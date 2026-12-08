@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compare_sort",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["-inf", "-2.5", "-1.0", "-0.0", "0.0", "0.5", "3.0", "inf"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ac8e8d1bf036b7f3694a32e26199974a868c24d6f85199b136fc98dab0b6ff5"
+}

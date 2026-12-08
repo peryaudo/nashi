@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CGFloat/init_default",
+  "records": [
+    {
+      "key": "valueBits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "0.0"
+    },
+    {
+      "key": "sign",
+      "kind": "value",
+      "value": "plus"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6bed27363f4d0098100eeecbf6b3c96d39f048a693c0da050e64f23fa57961d"
+}

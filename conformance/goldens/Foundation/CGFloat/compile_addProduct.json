@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_addProduct",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7f5100c89ef230b29a386f13f15d15be6391726a1c5b81e0af26fd20accce5a"
+}

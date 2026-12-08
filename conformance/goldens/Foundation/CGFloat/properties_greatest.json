@@ -1,0 +1,103 @@
+{
+  "probe": "Foundation/CGFloat/properties_greatest",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": 9218868437227405311
+    },
+    {
+      "key": "isNormal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isFinite",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isZero",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isSubnormal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isNaN",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isSignalingNaN",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isCanonical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sign",
+      "kind": "value",
+      "value": "plus"
+    },
+    {
+      "key": "exponent",
+      "kind": "value",
+      "value": 1023
+    },
+    {
+      "key": "exponentBitPattern",
+      "kind": "value",
+      "value": 2046
+    },
+    {
+      "key": "significandBitPattern",
+      "kind": "value",
+      "value": 4503599627370495
+    },
+    {
+      "key": "significandWidth",
+      "kind": "value",
+      "value": 52
+    },
+    {
+      "key": "significand",
+      "kind": "value",
+      "value": "1.9999999999999998"
+    },
+    {
+      "key": "ulp",
+      "kind": "value",
+      "value": "1.99584030953472e+292"
+    },
+    {
+      "key": "nextUp",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "nextUpBits",
+      "kind": "value",
+      "value": 9218868437227405312
+    },
+    {
+      "key": "binade",
+      "kind": "value",
+      "value": "8.98846567431158e+307"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9c586101afc99c527d710b8d5496dda6067730d46808f22409508c2437a03f5"
+}

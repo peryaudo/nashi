@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/hash_anyhashable",
+  "records": [
+    {
+      "key": "double",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "int",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cgfloat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "base",
+      "kind": "value",
+      "value": "CGFloat"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31681c8458fb302e27f4055b6d5708b20e8619782e702a18a2f95bbb7447b018"
+}

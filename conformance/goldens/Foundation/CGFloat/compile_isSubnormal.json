@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_isSubnormal",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecae611811d9372eaeb57164210acaf1f594e0cca77ea9a4f8c5c1929c817f80"
+}

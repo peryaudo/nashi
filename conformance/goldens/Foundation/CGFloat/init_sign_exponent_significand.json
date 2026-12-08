@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/CGFloat/init_sign_exponent_significand",
+  "records": [
+    {
+      "key": "minus6Bits",
+      "kind": "value",
+      "value": 13841813454723219456
+    },
+    {
+      "key": "minus6",
+      "kind": "value",
+      "value": "-6.0"
+    },
+    {
+      "key": "leastNonzeroBits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "leastNonzero",
+      "kind": "value",
+      "value": "5e-324"
+    },
+    {
+      "key": "overflowBits",
+      "kind": "value",
+      "value": 9218868437227405312
+    },
+    {
+      "key": "overflow",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "minusOfMinusBits",
+      "kind": "value",
+      "value": 4607182418800017408
+    },
+    {
+      "key": "minusOfMinus",
+      "kind": "value",
+      "value": "1.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db663cbfaf02a1bc65ba9cd70f647ef9c1ae4a7f294b38955587df07e2df837b"
+}

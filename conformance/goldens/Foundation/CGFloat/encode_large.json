@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CGFloat/encode_large",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[1e+16,1e+21,9007199254740992]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "130aa8b72ed9edf7726fa212268adfd4500e49f8339a06035f7af27aac93e120"
+}

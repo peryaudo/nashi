@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_operator_prefix_minus",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94251ef47f13ef5b3f30f38e1251dc6c71faa5394dab83daa6a23f98554dccca"
+}

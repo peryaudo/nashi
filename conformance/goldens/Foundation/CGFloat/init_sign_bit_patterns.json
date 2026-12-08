@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/CGFloat/init_sign_bit_patterns",
+  "records": [
+    {
+      "key": "oneBits",
+      "kind": "value",
+      "value": 4607182418800017408
+    },
+    {
+      "key": "one",
+      "kind": "value",
+      "value": "1.0"
+    },
+    {
+      "key": "minusSubnormalBits",
+      "kind": "value",
+      "value": 9223372036854775809
+    },
+    {
+      "key": "minusSubnormal",
+      "kind": "value",
+      "value": "-5e-324"
+    },
+    {
+      "key": "infinityBits",
+      "kind": "value",
+      "value": 9218868437227405312
+    },
+    {
+      "key": "infinity",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "nanBits",
+      "kind": "value",
+      "value": 9221120237041090560
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f736573d364f9bc0da291b3281b17ec61707f8d68aeb8eecfbab1d34fa187ad"
+}

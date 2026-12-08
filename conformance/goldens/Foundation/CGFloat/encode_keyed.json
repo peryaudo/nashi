@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CGFloat/encode_keyed",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"width\":2.5}"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85d6e026592c94634f4ba486a59be865c41803422ebad50d83699f418a6c60aa"
+}

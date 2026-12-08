@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CGFloat/mirror_in_struct",
+  "records": [
+    {
+      "key": "label",
+      "kind": "value",
+      "value": "width"
+    },
+    {
+      "key": "valueType",
+      "kind": "value",
+      "value": "CGFloat"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "2.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a2d985816f6332dd6e10e77a0e55f4136708ffce47dda47709330b6f7630e33"
+}

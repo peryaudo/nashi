@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/CGFloat/description_forms",
+  "records": [
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": "0.1"
+    },
+    {
+      "key": "reflecting",
+      "kind": "value",
+      "value": "0.1"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "<0.1>"
+    },
+    {
+      "key": "print",
+      "kind": "value",
+      "value": "0.1\n"
+    },
+    {
+      "key": "debugPrint",
+      "kind": "value",
+      "value": "0.1\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4234e970f212050fe74820b21026115a2ec4272afbfc2684e50083743d98c849"
+}

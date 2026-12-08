@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_typealias_Stride",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": "CGFloat"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cf4569dadad47d75687661791ab9dd6bdb29aa0665f42a985992b904f84eda0"
+}

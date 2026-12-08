@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_hash_into",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33ab155a10cee9b9654220c24d2ea0f943ab2dd3c5b27e575a173c30c7e676f8"
+}

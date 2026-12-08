@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/CGFloat/arithmetic_round_rules",
+  "records": [
+    {
+      "key": "2.5.toNearestOrAwayFromZero",
+      "kind": "value",
+      "value": "3.0"
+    },
+    {
+      "key": "2.5.toNearestOrAwayFromZeroBits",
+      "kind": "value",
+      "value": 4613937818241073152
+    },
+    {
+      "key": "2.5.toNearestOrEven",
+      "kind": "value",
+      "value": "2.0"
+    },
+    {
+      "key": "2.5.toNearestOrEvenBits",
+      "kind": "value",
+      "value": 4611686018427387904
+    },
+    {
+      "key": "2.5.up",
+      "kind": "value",
+      "value": "3.0"
+    },
+    {
+      "key": "2.5.upBits",
+      "kind": "value",
+      "value": 4613937818241073152
+    },
+    {
+      "key": "2.5.down",
+      "kind": "value",
+      "value": "2.0"
+    },
+    {
+      "key": "2.5.downBits",
+      "kind": "value",
+      "value": 4611686018427387904
+    },
+    {
+      "key": "2.5.towardZero",
+      "kind": "value",
+      "value": "2.0"
+    },
+    {
+      "key": "2.5.towardZeroBits",
+      "kind": "value",
+      "value": 4611686018427387904
+    },
+    {
+      "key": "2.5.awayFromZero",
+      "kind": "value",
+      "value": "3.0"
+    },
+    {
+      "key": "2.5.awayFromZeroBits",
+      "kind": "value",
+      "value": 4613937818241073152
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e12bf0f76f58fce1f84c6703cc96707790e3f041c3d7f0efebfffb6f3bbcc01"
+}

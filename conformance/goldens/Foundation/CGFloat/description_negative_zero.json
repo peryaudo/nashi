@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CGFloat/description_negative_zero",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "-0.0"
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": "0.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a46ac83a5b50c4b458e591b8be578027e2c6f8c3cd6dfa43cdf8edde4420d81"
+}

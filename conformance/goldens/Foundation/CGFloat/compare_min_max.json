@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/compare_min_max",
+  "records": [
+    {
+      "key": "minOneNan",
+      "kind": "value",
+      "value": "1.0"
+    },
+    {
+      "key": "maxNanOne",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "minimum",
+      "kind": "value",
+      "value": "1.0"
+    },
+    {
+      "key": "maximum",
+      "kind": "value",
+      "value": "0.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8233c834d379664e80c31f3ec3cf2a986d5b807ad4c487e9e172453e0a40da0d"
+}

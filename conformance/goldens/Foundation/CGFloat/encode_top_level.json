@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CGFloat/encode_top_level",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "2.25"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5774aae22964de6841f8d991b8ccb45b3e3908fc4ba753ffabe5772e0e634c45"
+}

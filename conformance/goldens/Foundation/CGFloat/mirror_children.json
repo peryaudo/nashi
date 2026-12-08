@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/mirror_children",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hasSuperclassMirror",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96dc526b5186c43730c23d343c36d485f57f924e39176b80e17290d21d2a306e"
+}

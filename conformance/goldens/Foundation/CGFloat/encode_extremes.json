@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CGFloat/encode_extremes",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[1.7976931348623157e+308,5e-324]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d851f3a89e1b63cc8a03cee4dc5b4d3557abffd733e6f7c8a8b23043ab51ce4e"
+}

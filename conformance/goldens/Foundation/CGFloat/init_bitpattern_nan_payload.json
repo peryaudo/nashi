@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/CGFloat/init_bitpattern_nan_payload",
+  "records": [
+    {
+      "key": "quietIsNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "quietIsSignaling",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "quietBits",
+      "kind": "value",
+      "value": 9221120237041090561
+    },
+    {
+      "key": "signalingIsNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "signalingIsSignaling",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "signalingBits",
+      "kind": "value",
+      "value": 9218868437227405313
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3b05164d37da9a90ff5a2e10fb1ecf753de693f46bd07ea6207285c3225d774"
+}

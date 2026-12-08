@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/init_copy",
+  "records": [
+    {
+      "key": "valueBits",
+      "kind": "value",
+      "value": 13836183955189006336
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "-2.5"
+    },
+    {
+      "key": "nanBits",
+      "kind": "value",
+      "value": 9221120237041090563
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": "nan"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30bf5d24baa26aa42f999861f303847b8b6edf49131d322d9db7d67cf7ab289b"
+}

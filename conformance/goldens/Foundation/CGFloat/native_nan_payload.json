@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/native_nan_payload",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": 9221120237041090567
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "736258d84379ed03346c9cc1802a7859ce2ec686a535835be3acdc4d5b995824"
+}

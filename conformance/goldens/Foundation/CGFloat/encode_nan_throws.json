@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CGFloat/encode_nan_throws",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": ["Index 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5352ccfc00545071117ac388777c6f88101a107813cf09bebdc8b339ce11573"
+}

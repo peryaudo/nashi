@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_operator_multiply_assign",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed67b4febeaa3707cff5c883bf763bd4744d1cedf2360004e275cf3a12f502e0"
+}

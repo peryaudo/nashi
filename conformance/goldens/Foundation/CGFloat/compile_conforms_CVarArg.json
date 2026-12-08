@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_conforms_CVarArg",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "172d26bbe1b08c0c0385ec7bfa2cdb75ac34623b64f6fbb38bbe24f02650a67b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_operator_divide",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e227920240e8f4ab5862dbfc7d77583f5f5fdcace74e0f83de1a6fe05e24974"
+}

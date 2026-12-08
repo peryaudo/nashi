@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_negate",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3860ead48852ff0a6406b45632695292a2d5cece2b1bf2822d68a2a97672a479"
+}

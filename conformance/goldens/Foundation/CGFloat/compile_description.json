@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_description",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb558645a988df7f970cdde374c1e7c74f9ab481da635c2d8fee19eca07f2ebc"
+}

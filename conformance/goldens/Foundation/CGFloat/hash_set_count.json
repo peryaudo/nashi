@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/hash_set_count",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "779d70995bd2db96c945b983c0c6b79f49c638047916f3fb3a0f2df55d62ceab"
+}

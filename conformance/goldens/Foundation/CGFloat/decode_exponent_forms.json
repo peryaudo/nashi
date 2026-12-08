@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/decode_exponent_forms",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": [4636737291354636288, 4576918229304087675, 9223372036854775808, 0, 13877683922067783680]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["100.0", "0.01", "-0.0", "0.0", "-1500.0"]
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "244dd4fec47ec2ef1f55cf185e6024e05236fae18e116bd5feaecc533dc83838"
+}

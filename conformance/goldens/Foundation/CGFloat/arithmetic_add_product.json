@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/arithmetic_add_product",
+  "records": [
+    {
+      "key": "fusedBits",
+      "kind": "value",
+      "value": 13560338478012563456
+    },
+    {
+      "key": "fused",
+      "kind": "value",
+      "value": "-8.673617379884035e-19"
+    },
+    {
+      "key": "separateBits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "separate",
+      "kind": "value",
+      "value": "0.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c860f0a70febc3d2bb10b4fd9796e9f94ad66abc8f79785261d28fdc2f9ccafd"
+}

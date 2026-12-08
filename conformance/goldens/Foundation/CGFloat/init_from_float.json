@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/init_from_float",
+  "records": [
+    {
+      "key": "tenthBits",
+      "kind": "value",
+      "value": 4591870180174331904
+    },
+    {
+      "key": "tenth",
+      "kind": "value",
+      "value": "0.10000000149011612"
+    },
+    {
+      "key": "greatestBits",
+      "kind": "value",
+      "value": 5183643170566569984
+    },
+    {
+      "key": "greatest",
+      "kind": "value",
+      "value": "3.4028234663852886e+38"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbf4c71ecd91b3c6df2a37d81b0d6cc60a5c0bb8d3d9b723b183e96794ea7607"
+}

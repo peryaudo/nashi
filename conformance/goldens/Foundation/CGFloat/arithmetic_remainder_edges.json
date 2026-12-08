@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/CGFloat/arithmetic_remainder_edges",
+  "records": [
+    {
+      "key": "byZeroIsNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ofInfinityIsNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "byInfinityBits",
+      "kind": "value",
+      "value": 4613937818241073152
+    },
+    {
+      "key": "byInfinity",
+      "kind": "value",
+      "value": "3.0"
+    },
+    {
+      "key": "minusZeroBits",
+      "kind": "value",
+      "value": 9223372036854775808
+    },
+    {
+      "key": "minusZero",
+      "kind": "value",
+      "value": "-0.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d0f8fce3c16c3333c532c036d52ef5b216c5d31c51047edcf467c8815907e76"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_significandWidth",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd33f62a3c743f7315f8d3cbe409521ac52a5405a923deb8a722a73a1dd7007e"
+}

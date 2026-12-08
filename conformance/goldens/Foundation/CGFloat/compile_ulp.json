@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_ulp",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1083097172bd5c3e8b671314e89a1155911af59ae661e6e2eff90a2083caf09c"
+}

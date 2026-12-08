@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/description_matches_double",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d230ee608666750763fce1de3687335b88722127a0564ced6b0de5a35fc91bb2"
+}

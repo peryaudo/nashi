@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/CGFloat/init_literals",
+  "records": [
+    {
+      "key": "floatLiteralBits",
+      "kind": "value",
+      "value": 4591870180066957722
+    },
+    {
+      "key": "floatLiteral",
+      "kind": "value",
+      "value": "0.1"
+    },
+    {
+      "key": "integerLiteralBits",
+      "kind": "value",
+      "value": 4613937818241073152
+    },
+    {
+      "key": "integerLiteral",
+      "kind": "value",
+      "value": "3.0"
+    },
+    {
+      "key": "initFloatLiteralBits",
+      "kind": "value",
+      "value": 4602678819172646912
+    },
+    {
+      "key": "initFloatLiteral",
+      "kind": "value",
+      "value": "0.5"
+    },
+    {
+      "key": "initIntegerLiteralBits",
+      "kind": "value",
+      "value": 13839561654909534208
+    },
+    {
+      "key": "initIntegerLiteral",
+      "kind": "value",
+      "value": "-4.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0aa4f8aab2e6146d0f4aa289747efe92cebc29f7290a49417a546546f3ba108"
+}

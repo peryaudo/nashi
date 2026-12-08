@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_nan",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afe7c231b54086d9630b9a1e7f26b1f3e2e4a073541cee1063c6a2d5287a4408"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/CGFloat/type_of_members",
+  "records": [
+    {
+      "key": "native",
+      "kind": "value",
+      "value": "Double"
+    },
+    {
+      "key": "magnitude",
+      "kind": "value",
+      "value": "CGFloat"
+    },
+    {
+      "key": "distance",
+      "kind": "value",
+      "value": "CGFloat"
+    },
+    {
+      "key": "exponent",
+      "kind": "value",
+      "value": "Int"
+    },
+    {
+      "key": "exponentBitPattern",
+      "kind": "value",
+      "value": "UInt"
+    },
+    {
+      "key": "significandBitPattern",
+      "kind": "value",
+      "value": "UInt"
+    },
+    {
+      "key": "bitPattern",
+      "kind": "value",
+      "value": "UInt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10431e4d2c0d8daaa7376ad64e9f38cee50ff3c6daa1c4af2134e5b75d614210"
+}

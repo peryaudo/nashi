@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_nextUp",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b9b88f958c2d2e4a4b4ab11a104ffc2ac7f765d3521c084058f85b5fcfb05ce"
+}

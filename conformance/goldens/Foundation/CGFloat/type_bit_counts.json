@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CGFloat/type_bit_counts",
+  "records": [
+    {
+      "key": "exponentBitCount",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "significandBitCount",
+      "kind": "value",
+      "value": 52
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55048790b0ad286a84334a5caf98e14e42e286612465ba11675e27856961d226"
+}

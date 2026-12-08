@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/CGFloat/compare_nan",
+  "records": [
+    {
+      "key": "nan,1.==",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan,1.<",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan,1.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan,1.isLess",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan,1.isLessThanOrEqualTo",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan,1.>=",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1,nan.==",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1,nan.<",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1,nan.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1,nan.isLess",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1,nan.isLessThanOrEqualTo",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1,nan.>=",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan,nan.==",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan,nan.<",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan,nan.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan,nan.isLess",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan,nan.isLessThanOrEqualTo",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan,nan.>=",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdd4d76979bc8779c9a181b8fda9c2b7cad07df7d3b0301cf9b6da4c0aa5ff61"
+}

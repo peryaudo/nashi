@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/decode_integer",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": [4607182418800017408]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["1.0"]
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5ead28179f103bf5ce1326a5b1f001cac5430d27491eb04281e741a01ed5e45"
+}

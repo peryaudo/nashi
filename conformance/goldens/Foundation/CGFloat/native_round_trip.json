@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/native_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": [true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23d8d73ef39a531f5a06209c40b7c83f92d3256009c26760d2ce87f8d39c3952"
+}

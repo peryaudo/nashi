@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/description_extremes",
+  "records": [
+    {
+      "key": "greatest",
+      "kind": "value",
+      "value": "1.7976931348623157e+308"
+    },
+    {
+      "key": "leastNormal",
+      "kind": "value",
+      "value": "2.2250738585072014e-308"
+    },
+    {
+      "key": "leastNonzero",
+      "kind": "value",
+      "value": "5e-324"
+    },
+    {
+      "key": "pi",
+      "kind": "value",
+      "value": "3.141592653589793"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "545896d6e7d3aba7588318109d2a673937f9ae9a71fe707f117247528c69191a"
+}

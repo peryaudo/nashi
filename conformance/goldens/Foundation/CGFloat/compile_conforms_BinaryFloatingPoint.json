@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_conforms_BinaryFloatingPoint",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbafe1aea6c8a590688d8b1f202b0a3036cd1d7197ad5dceed9752949f2d2c4f"
+}

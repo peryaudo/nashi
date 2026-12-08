@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_init_nan_signaling",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "beb909a57b1eb8d99f04e2af073fa50fd19885c9243278bb76ec0572d20a8ce6"
+}

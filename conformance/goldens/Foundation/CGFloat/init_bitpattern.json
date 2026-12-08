@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/CGFloat/init_bitpattern",
+  "records": [
+    {
+      "key": "onePointFiveBits",
+      "kind": "value",
+      "value": 4609434218613702656
+    },
+    {
+      "key": "onePointFive",
+      "kind": "value",
+      "value": "1.5"
+    },
+    {
+      "key": "minusZeroBits",
+      "kind": "value",
+      "value": 9223372036854775808
+    },
+    {
+      "key": "minusZero",
+      "kind": "value",
+      "value": "-0.0"
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": 4614256656552045848
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c23924d0a2983ef8f09444f827b7c7e367a5a5c42d2064e7782ac089522abb31"
+}

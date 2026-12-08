@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_magnitude",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff3dbe3b42f17dfedb584895f0a0e66ac779f7c7543792ed2459616046643c9e"
+}

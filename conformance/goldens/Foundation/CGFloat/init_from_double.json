@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/CGFloat/init_from_double",
+  "records": [
+    {
+      "key": "tenthBits",
+      "kind": "value",
+      "value": 4591870180066957722
+    },
+    {
+      "key": "tenth",
+      "kind": "value",
+      "value": "0.1"
+    },
+    {
+      "key": "sameBits",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "minusZeroBits",
+      "kind": "value",
+      "value": 9223372036854775808
+    },
+    {
+      "key": "minusZero",
+      "kind": "value",
+      "value": "-0.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "616de9bd050bc474f9593e80122f878a2ca8f9d2611323d9243620fd03b1193e"
+}

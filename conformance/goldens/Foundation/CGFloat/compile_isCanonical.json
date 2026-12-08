@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_isCanonical",
+  "records": [
+    {
+      "key": "writable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "426d5bce4e1848ffc89087959f3701dab9f8e5a418c2226b8365158ca358ebd7"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CGFloat/encode_tenth",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[0.1]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92aae54612b666b3f837b602a6f51f221a8cccbdbfbe63b730d53666370e1c47"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/CGFloat/init_from_int",
+  "records": [
+    {
+      "key": "maxBits",
+      "kind": "value",
+      "value": 4890909195324358656
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": "9.223372036854776e+18"
+    },
+    {
+      "key": "minBits",
+      "kind": "value",
+      "value": 14114281232179134464
+    },
+    {
+      "key": "min",
+      "kind": "value",
+      "value": "-9.223372036854776e+18"
+    },
+    {
+      "key": "2pow53plus1Bits",
+      "kind": "value",
+      "value": 4845873199050653696
+    },
+    {
+      "key": "2pow53plus1",
+      "kind": "value",
+      "value": "9007199254740992.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6319df62333f4d71f5a4ae496d52decdee681f10dbdc79e29bda6cca98c483c3"
+}

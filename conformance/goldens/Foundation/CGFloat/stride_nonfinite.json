@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/stride_nonfinite",
+  "records": [
+    {
+      "key": "toInfinityBits",
+      "kind": "value",
+      "value": 9218868437227405312
+    },
+    {
+      "key": "toInfinity",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "byNanIsNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinityToInfinityIsNaN",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63270f11bcf8b2bf23042a2908424e92440b9fc3f3f18adcaffd3c570d346cfc"
+}

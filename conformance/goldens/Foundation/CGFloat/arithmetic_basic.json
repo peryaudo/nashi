@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/CGFloat/arithmetic_basic",
+  "records": [
+    {
+      "key": "addBits",
+      "kind": "value",
+      "value": 4615626668101337088
+    },
+    {
+      "key": "add",
+      "kind": "value",
+      "value": "3.75"
+    },
+    {
+      "key": "subtractBits",
+      "kind": "value",
+      "value": 13836183955189006336
+    },
+    {
+      "key": "subtract",
+      "kind": "value",
+      "value": "-2.5"
+    },
+    {
+      "key": "multiplyBits",
+      "kind": "value",
+      "value": 13841813454723219456
+    },
+    {
+      "key": "multiply",
+      "kind": "value",
+      "value": "-6.0"
+    },
+    {
+      "key": "divideBits",
+      "kind": "value",
+      "value": 4599676419421066581
+    },
+    {
+      "key": "divide",
+      "kind": "value",
+      "value": "0.3333333333333333"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "542f06b980b118b966f10c3f2757c78fe51a9a247f4d0f1d0427563cad08b8a6"
+}

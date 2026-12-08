@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/decode_null",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "valueNotFound"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": ["Index 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7db4e820ca95c3c7cac4f5407a98a38dbfd415c50ffa8cf83e0621782e088034"
+}
