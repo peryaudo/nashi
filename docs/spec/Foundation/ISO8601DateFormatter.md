@@ -498,9 +498,18 @@ U22. Agreement with the neighbours that claim the same format.
 ## Not probed
 
 - Dates that are not finite. If a probe for one ended the process it would get no golden
-  (PROMPT.md §7.2), and no page says what should happen.
+  (PROMPT.md §7.2), and no page says what should happen. The target hands such a date to ICU
+  as swift-corelibs-foundation does (`CFDateFormatterCreateStringWithAbsoluteTime`) and returns
+  ICU's text; the inputs that would settle it: `string(from:)` of
+  `Date(timeIntervalSinceReferenceDate: .nan)`, `.infinity` and `-.infinity`, default options.
+- The empty text under options other than the empty set. `formatOptions_empty_date_from` shows
+  `nil` for it under `[]`, where any other text is read as the first instant of 2000; the target
+  answers `nil` for the empty text under every option set, the reading that assumes least (a
+  text without a character holds no date). The input that would settle it: `date(from: "")`
+  under `[.withYear]`, whose pattern is empty too.
 - The cost of assigning `formatOptions` or `timeZone` again [fo], [tz]: not a value.
-- Assigning `formatOptions` a value with a bit that no constant names. Oracle observation: the
+- Assigning `formatOptions` a value with a bit that no constant names (see "Ended the
+  process"). Oracle observation: the
   probe `formatOptions_unlisted_bit_on_formatter` (the default options with bit 20 added)
   ended the process in the simulator in oracle job `001795585648118-0ef9715b`, where the
   setter raised an exception that says the value must be empty or made of the fourteen named
@@ -511,6 +520,13 @@ U22. Agreement with the neighbours that claim the same format.
 - `CVarArg`, `NSObjectProtocol`, and for `Options` `BitwiseCopyable` and `Sendable`, have a
   compile probe only: they add no behavior of this class's own.
 - The members inherited from `Formatter`.
+
+## Ended the process
+
+- Assigning `formatOptions` a value that holds a bit outside the fourteen named options (bits
+  3 and 12 and up): the simulator raised an exception in the setter (oracle job
+  `001795585648118-0ef9715b`, under "Not probed"). The target ends the process there with a
+  message that names the member. The option set itself keeps such a bit.
 
 ## Probes
 
@@ -563,8 +579,40 @@ machine. Dates are given as seconds since the reference date and recorded the sa
 
 This section was a baseline note until 2026-12-08: the target had no `Formatter` and no
 `ISO8601DateFormatter`, and the probes judged the toolchain's Foundation on Linux. The item
-Foundation/ISO8601DateFormatter declares both under `Sources/Foundation/Formatter/`, every body
-`nashiUnimplemented("<Type.member>")`, for the implementer to fill in.
+Foundation/ISO8601DateFormatter declares both under `Sources/Foundation/Formatter/` and
+implements them.
+
+How the target writes and reads the text: an ICU date format set up as Apple's
+swift-corelibs-foundation sets up the one behind its ISO 8601 formatter
+(`Sources/CoreFoundation/CFDateFormatter.c`: `__createISO8601FormatString` for the pattern of
+the options, `__CreateCFDateFormatter` and `__SetCalendarProperties` for the locale
+en_US_POSIX, a Gregorian calendar whose weeks start on Monday and need four days and a strict
+parse, `CFDateFormatterGetAbsoluteTimeFromString` and `__CFDateFormatterHandleAmbiguousYear`
+for a parse that starts from the year 12000 and maps two-digit years to 1950 to 2049). ICU is
+the toolchain's (ADR-0041), linked by `libFoundation.so`. The answers the code itself states,
+each from the golden named:
+
+- `Options`: the raw values 1, 2, 4, 16, 32, 64, 128, 256, 512, 1024 and 2048 of the single
+  options, `withFullDate` 275, `withFullTime` 1632, `withInternetDateTime` 1907
+  (`Options_raw_values_of_single_options`, `Options_raw_values_of_combined_options`); the
+  default options are `withInternetDateTime` (`init_default_formatOptions_equals_documented_list`,
+  U16).
+- A component whose bit is the highest set is not written, so one option alone is the empty
+  pattern (U10; `withYear_alone_string`, `withTime_alone_string`), as the loop of
+  `__createISO8601FormatString` does.
+- `copy(with:)` answers the formatter itself (`copy_is_distinct_object`: `sameObject` true;
+  `copy_is_independent`).
+- Assigning `nil` to `timeZone` gives GMT again (`timeZone_set_nil`, U14).
+- The empty text is no date (`formatOptions_empty_date_from`; see "Not probed").
+- `supportsSecureCoding` is true (`secureCoding_supportsSecureCoding`).
+
+Every other answer of U1 to U22 comes out of ICU so set up: `make conform
+FILTER=Foundation/ISO8601DateFormatter` with the area listed in `conformance/TARGET_AREAS.txt`
+gave public 313 of 323 PASS on the target on 2026-12-08, the 10 that fail being the probes
+below that do not compile there. The area is therefore not listed yet: listing it would turn
+nine probes that pass against the toolchain's Foundation (`coding_round_trip_*`,
+`secureCoding_round_trip`, `init_default_matches_documented_pattern` and the three
+`date_from_*_beside_date_formatter_pattern`) into failures.
 
 What the pages give for the target:
 

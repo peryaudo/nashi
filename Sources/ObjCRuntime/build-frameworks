@@ -623,9 +623,10 @@ def build(out, swiftc, timeout, third_party, official):
     steps += runtime + [objective_c_module]
     steps += compiling(foundation_commands)
     # Foundation's Swift classes take closures from Objective-C as blocks (RunLoop, Timer), and the
-    # driver does not name the Blocks runtime itself (toolchain/README.md, "Left open").
+    # driver does not name the Blocks runtime itself (toolchain/README.md, "Left open"). The
+    # formatters call ICU, whose module map names no library to link.
     steps.append(Step(lambda: swift_library("Foundation", "Foundation", foundation_swift + foundation_objects,
-                                            ["-import-underlying-module", "-lBlocksRuntime"]), threads, list(steps)))
+                                            ["-import-underlying-module", "-lBlocksRuntime", "-l_FoundationICU"]), threads, list(steps)))
     at_once(steps, threads)
 
     os.makedirs(os.path.join(out, "toolchain"))

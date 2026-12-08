@@ -12,7 +12,7 @@ internal import NashiRuntime
 @objc(NSFormatter)
 open class Formatter: NSObject, NSCopying, NSCoding {
     public override init() {
-        nashiUnimplemented("Formatter.init()")
+        super.init()
     }
 
     @objc(initWithCoder:)
