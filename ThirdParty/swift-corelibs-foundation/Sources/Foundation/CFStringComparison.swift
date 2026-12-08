@@ -4,13 +4,14 @@
 // See http://swift.org/LICENSE.txt for license information
 // See http://swift.org/CONTRIBUTORS.txt for the list of Swift project authors
 //
-// Comparing and searching UTF-16 text with options and without a locale: what a cluster of
+// Comparing and searching UTF-16 text with options: what a cluster of
 // characters is folded to, where a match may end, and how a comparison goes on after a difference
 // that an option forgives. Adapted from swiftlang/swift-corelibs-foundation at the tag
 // swift-6.4.3-RELEASE: `CFStringCompareWithOptionsAndLocale`, `CFStringFindWithOptionsAndLocale`
 // and `__CFStringFoldCharacterClusterAtIndex` of `Sources/CoreFoundation/CFString.c`, and
 // `CFUniCharPrioritySort` of `Sources/CoreFoundation/CFUnicodeDecomposition.c`. Changed by Nashi:
-// written in Swift, without the handling of a locale and the paths for text of eight bits; the
+// written in Swift, with a callback for localized differences and no eight-bit fast path; the
+// Turkic mappings follow CFUniCharMapCaseTo in `Sources/CoreFoundation/CFUniChar.c`. The
 // properties of characters come from Nashi's StringComparison.swift and StringWidth.swift. The
 // oracle's answers are in docs/spec/Foundation/NSString.md (O-C, O-F).
 
@@ -19,7 +20,7 @@ private let foldCapacity = 64
 /// What the cluster of characters that begins at `index` with `character` is compared as under
 /// the flags: the characters, and how many code units they stand for. No characters means the
 /// cluster is compared as it is.
-private func foldCluster(_ first: UInt32, _ text: StringUnits, _ index: Int, _ flags: ComparisonFlags) -> (characters: [UInt32], used: Int) {
+func foldCluster(_ first: UInt32, _ text: StringUnits, _ index: Int, _ flags: ComparisonFlags) -> (characters: [UInt32], used: Int) {
     var character = first
     guard character != 0 else {
         return ([], 0)
@@ -27,7 +28,7 @@ private func foldCluster(_ first: UInt32, _ text: StringUnits, _ index: Int, _ f
     var out: [UInt32] = []
     var head = character
     var current = index + (character > 0xFFFF ? 2 : 1)
-    if character < 0x80 {
+    if character < 0x80 && !(flags.turkic && character == 0x49) {
         if flags.caseInsensitive && character >= 0x41 && character <= 0x5A {
             character += 0x20
             out = [character]
@@ -50,7 +51,21 @@ private func foldCluster(_ first: UInt32, _ text: StringUnits, _ index: Int, _ f
                 out = decomposed
             }
         }
-        if flags.caseInsensitive, let folded = caseFolding(character) {
+        var turkicCapitalI = false
+        if flags.caseInsensitive && flags.turkic && character == 0x49 {
+            if out.count > 1 && out[1] == 0x307 {
+                out.remove(at: 1)
+                out[0] = 0x69
+                character = 0x69
+                turkicCapitalI = true
+            } else if text.at(current) == 0x307 {
+                out = [0x69]
+                character = 0x69
+                current += 1
+                turkicCapitalI = true
+            }
+        }
+        if flags.caseInsensitive && !turkicCapitalI, let folded = turkicFolding(character, flags) ?? caseFolding(character) {
             let dropMarks = flags.diacriticInsensitive && character < 0x0510
             let rest = out.dropFirst()
             out = folded.filter { !dropMarks || !isGraphemeExtend($0) }
@@ -133,8 +148,27 @@ private func canonicallyOrder(_ characters: inout [UInt32], from first: Int) {
 private func isASCIIDigit(_ unit: UInt32) -> Bool { unit >= 0x30 && unit <= 0x39 }
 private func isASCIIUppercase(_ unit: UInt32) -> Bool { unit >= 0x41 && unit <= 0x5A }
 
+/// An ASCII capital that folds to its small letter by adding 0x20 under the flags.
+private func foldsByOffset(_ unit: UInt32, _ flags: ComparisonFlags) -> Bool {
+    isASCIIUppercase(unit) && !(flags.turkic && unit == 0x49)
+}
+
+/// The case folding of the Turkic letters where the flags ask for it.
+private func turkicFolding(_ scalar: UInt32, _ flags: ComparisonFlags) -> [UInt32]? {
+    guard flags.turkic else {
+        return nil
+    }
+    switch scalar {
+    case 0x49: return [0x131]
+    case 0x130: return [0x69]
+    default: return nil
+    }
+}
+
 /// -1, 0 or 1 as the first text is before, the same as, or after the second.
-func compareText(_ text1: StringUnits, _ text2: StringUnits, _ flags: ComparisonFlags) -> Int {
+/// With `localized`, a difference between characters is decided by it instead, from the indexes
+/// in the two texts where the difference was found (_CFCompareStringsWithLocale in CFString.c).
+func compareText(_ text1: StringUnits, _ text2: StringUnits, _ flags: ComparisonFlags, localized: ((Int, Int) -> Int)? = nil) -> Int {
     let length1 = text1.count, length2 = text2.count
     let equalityOptions = flags.caseInsensitive || flags.nonliteral || flags.diacriticInsensitive || flags.widthInsensitive
     var index1 = 0, index2 = 0
@@ -146,7 +180,7 @@ func compareText(_ text1: StringUnits, _ text2: StringUnits, _ flags: Comparison
         var character1: UInt32, character2: UInt32
         if buffer1.isEmpty {
             character1 = text1.at(index1)
-            if flags.caseInsensitive && isASCIIUppercase(character1) && (!flags.forcedOrdering || result != 0) {
+            if flags.caseInsensitive && foldsByOffset(character1, flags) && (!flags.forcedOrdering || result != 0) {
                 character1 += 0x20
             }
             used1 = 1
@@ -156,7 +190,7 @@ func compareText(_ text1: StringUnits, _ text2: StringUnits, _ flags: Comparison
         }
         if buffer2.isEmpty {
             character2 = text2.at(index2)
-            if flags.caseInsensitive && isASCIIUppercase(character2) && (!flags.forcedOrdering || result != 0) {
+            if flags.caseInsensitive && foldsByOffset(character2, flags) && (!flags.forcedOrdering || result != 0) {
                 character2 += 0x20
             }
             used2 = 1
@@ -187,13 +221,13 @@ func compareText(_ text1: StringUnits, _ text2: StringUnits, _ flags: Comparison
         }
         if character1 != character2 {
             if !equalityOptions {
-                return character1 < character2 ? -1 : 1
+                return localized?(index1, index2) ?? (character1 < character2 ? -1 : 1)
             }
             if flags.forcedOrdering && result == 0 {
                 result = character1 < character2 ? -1 : 1
             }
             if character1 < 0x80 && character2 < 0x80 && !flags.caseInsensitive {
-                return character1 < character2 ? -1 : 1
+                return localized?(index1, index2) ?? (character1 < character2 ? -1 : 1)
             }
             if isHighSurrogate(character1) && isLowSurrogate(text1.at(index1 + 1)) {
                 character1 = scalarOfPair(character1, text1.at(index1 + 1))
@@ -233,7 +267,7 @@ func compareText(_ text1: StringUnits, _ text2: StringUnits, _ flags: Comparison
                     }
                 }
                 if buffer1.isEmpty && !buffer2.isEmpty {
-                    return character1 < character2 ? -1 : 1
+                    return localized?(index1, index2) ?? (character1 < character2 ? -1 : 1)
                 }
                 if buffer2.isEmpty && (buffer1.isEmpty || character1 != character2) {
                     let folded = foldCluster(character2, text2, index2, flags)
@@ -244,7 +278,7 @@ func compareText(_ text1: StringUnits, _ text2: StringUnits, _ flags: Comparison
                         position2 = 1
                     }
                     if buffer2.isEmpty || character1 != character2 {
-                        return character1 < character2 ? -1 : 1
+                        return localized?(index1, index2) ?? (character1 < character2 ? -1 : 1)
                     }
                 }
             }
@@ -254,7 +288,7 @@ func compareText(_ text1: StringUnits, _ text2: StringUnits, _ flags: Comparison
                     position2 += 1
                 }
                 if position1 < buffer1.count && position2 < buffer2.count {
-                    return buffer1[position1] < buffer2[position2] ? -1 : 1
+                    return localized?(index1, index2) ?? (buffer1[position1] < buffer2[position2] ? -1 : 1)
                 }
             }
         }
@@ -353,7 +387,7 @@ private func matchFolded(_ text1: StringUnits, _ text2: StringUnits, from: Int, 
         var character1: UInt32, character2: UInt32
         if buffer1.isEmpty {
             character1 = text1.at(index1)
-            if flags.caseInsensitive && isASCIIUppercase(character1) {
+            if flags.caseInsensitive && foldsByOffset(character1, flags) {
                 character1 += 0x20
             }
             used1 = 1
@@ -363,7 +397,7 @@ private func matchFolded(_ text1: StringUnits, _ text2: StringUnits, from: Int, 
         }
         if buffer2.isEmpty {
             character2 = text2.at(index2)
-            if flags.caseInsensitive && isASCIIUppercase(character2) {
+            if flags.caseInsensitive && foldsByOffset(character2, flags) {
                 character2 += 0x20
             }
             used2 = 1

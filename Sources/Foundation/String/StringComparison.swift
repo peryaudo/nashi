@@ -83,6 +83,9 @@ struct ComparisonFlags {
     var forcedOrdering = false
     var backwards = false
     var anchored = false
+    /// The case of a Turkish or Azerbaijani locale: capital I folds to dotless small i, and
+    /// capital I with dot above to small i (CFUniCharMapCaseTo in CFUniChar.c).
+    var turkic = false
 
     /// `regularExpression` belongs to the area of regular expressions
     /// (https://developer.apple.com/documentation/foundation/nsstring/compareoptions/regularexpression).

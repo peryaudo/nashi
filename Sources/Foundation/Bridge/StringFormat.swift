@@ -7,7 +7,9 @@
 // (docs/spec/Foundation/String.md, "Format initializers"): those of printf, which the C library
 // formats one at a time (StringFormatSupport.m), `%@` for the description of an object, `%C` and `%S` for UTF-16, and
 // `n$` for an argument by its position. A width on `%@` is not applied and a specifier the
-// format ends in is left out, as that memo says. Locale-aware numbers use LocalizedFormatNumber.
+// format ends in is left out, as that memo says. Locale-aware numbers use LocalizedFormatNumber,
+// following __CFStringAppendFormatCore and __CFStringFormatLocalizedNumber in
+// Sources/CoreFoundation/CFString.c of swiftlang/swift-corelibs-foundation.
 
 import ObjectiveC
 import Glibc
@@ -259,6 +261,14 @@ extension String {
             }
             return bytes
         }
+    }
+}
+
+/// A String is passed to a variable argument list as the string object it bridges to, which
+/// `%@` describes. The object is autoreleased, so that it outlives the list that holds its address.
+extension String: CVarArg {
+    public var _cVarArgEncoding: [Int] {
+        _encodeBitsAsWords(Unmanaged.passRetained(_bridgeToObjectiveC()).autorelease().takeUnretainedValue())
     }
 }
 

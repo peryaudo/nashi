@@ -643,13 +643,12 @@ resolves to there:
   `addingPercentEncoding`, `removingPercentEncoding` and the `CompareOptions` alias in those
   files are behind `FOUNDATION_FRAMEWORK`, and the public `compare(_:options:range:locale:)` of
   `StringProtocol+Stub.swift` behind `FOUNDATION_ICU_STRING_COMPARE`; they are not built.
-- Already Nashi's: `range(of:options:range:locale:)` and `replacingOccurrences(of:with:options:range:)`
-  (`Sources/Foundation/Bridge/StringMembers.swift`), `init(format:_:)` and `init(format:arguments:)`
+- Already Nashi's: `init(format:_:)` and `init(format:arguments:)`
   (`Sources/Foundation/Bridge/StringFormat.swift`), and `CharacterSet` with `init()`,
   `init(charactersIn:)`, `whitespaces`, `whitespacesAndNewlines`, `decimalDigits`, `letters`
   (`Foundation/NSString`, D74 of that memo).
-- Declared by this item, each body `nashiUnimplemented("<name>")` with the entry's name
-  (`Sources/Foundation/String/StringProtocolMembers.swift`):
+- Declared and implemented by this item (`Sources/Foundation/String/StringProtocolMembers.swift`,
+  `CharacterSet.swift`):
   - on `StringProtocol`: `components(separatedBy:)` with a `CharacterSet`,
     `trimmingCharacters(in:)`, `replacingCharacters(in:with:)`,
     `rangeOfCharacter(from:options:range:)`, `padding(toLength:withPad:startingAt:)`,
@@ -662,10 +661,14 @@ resolves to there:
   - on `String`: `init(format:locale:_:)`, `init(format:locale:arguments:)`;
   - `NSString.EnumerationOptions`, a struct conforming to `OptionSet`, `Sendable` and
     `BitwiseCopyable` (with them `Equatable`, `RawRepresentable`, `SetAlgebra`,
-    `ExpressibleByArrayLiteral`, `SendableMetatype`, as [EnumOpt] lists), with a stored
-    `rawValue: UInt`, `init(rawValue:)` and the eight constants of [EnumOpt]; and the alias
-    `String.EnumerationOptions` of it. The page of each constant gives iOS 2.0 and no value;
-    the raw values are not on the pages.
+    `ExpressibleByArrayLiteral`, `SendableMetatype`, as [EnumOpt] lists), `@frozen` as an
+    imported C option set is (a resilient struct that states `BitwiseCopyable` makes the
+    compiler of a client fail), with a stored `rawValue: UInt`, `init(rawValue:)` and the eight
+    constants of [EnumOpt]; and the alias `String.EnumerationOptions` of it. The page of each
+    constant gives iOS 2.0 and no value (E1 below).
+  - on `StringProtocol` also `range(of:options:range:locale:)` and
+    `replacingOccurrences(of:with:options:range:)`, which `Bridge/StringMembers.swift` held
+    without options before.
   - `StringTransform`, a struct conforming to `Hashable`, `RawRepresentable` and `Sendable`,
     with a stored `rawValue: String`, `init(_:)`, `init(rawValue:)` (both iOS 2.0, no
     description) and the eight constants the probes use: `stripDiacritics`,
@@ -692,21 +695,127 @@ its `init(_:)`, `init(rawValue:)` and the eight constants; `https://developer.ap
 and the nine members. `StringTransform.rawValue` and `NSString.EnumerationOptions.rawValue` have
 no page of their own; api-docs cites the requirement of `RawRepresentable`.
 
+How the target's members work (2026-12-08). Each member works on the UTF-16 code units of the
+receiver, and its indexes are UTF-16 offsets from the receiver's start, as Apple's overlay of
+the string class has it (swiftlang/swift, `stdlib/public/Darwin/Foundation/NSStringAPI.swift`,
+release 5.4); the sources each part is adapted from are recorded in `THIRD_PARTY_NOTICES.md`.
+
+- The string class's engines (`Foundation/NSString`): `components(separatedBy:)` with a set,
+  `trimmingCharacters(in:)`, `replacingCharacters(in:with:)`, `rangeOfCharacter`,
+  `caseInsensitiveCompare(_:)`, `commonPrefix(with:options:)` (composed character sequences, or
+  Unicode scalars with `literal`), `folding` (CFStringFold: the clusters folded with only the
+  case, diacritic and width options), `replacingOccurrences` without `regularExpression`, and
+  `compare` and `range(of:)` with a locale.
+- swift-foundation's comparison and search (`Substring._unlocalizedCompare(other:options:)`
+  and `Substring._range(of:options:)`, `StringUnlocalizedComparison.swift`): `compare` and
+  `range(of:)` without a locale. The string class's order contradicts two goldens and its
+  search two more, which this order and search give: `compare_locale` (`noLocale`: `"\u{E4}"`
+  after `"z"`), `compare_non_bmp` (`literalEmojiVsBMP`: U+1F600 after U+FF5E), and
+  `range_partial_grapheme` (`markOnly` null), `range_zwj_sequence` (`firstPerson` null).
+- ICU (`StringICU.swift`, linked from `_FoundationICU`): `applyingTransform` (each constant's
+  raw value is its Core Foundation constant name and stands for the ICU identifier of
+  `__CFStringTransformNameMap`), word and sentence pieces of `enumerateSubstrings`, the
+  collator of a comparison with a locale (`__CompareTextDefault`), `regularExpression`, the four
+  normalization forms (each character with the marks after it normalized on its own, as
+  CFStringNormalize does), Shift JIS, and the numbers of a format with a locale
+  (`__CFStringFormatLocalizedNumber`).
+- Encodings: `lengthOfBytes`, `maximumLengthOfBytes` (the length in code units times 3 for
+  UTF-8, 2 for UTF-16 and Shift JIS, 4 for UTF-32, 6 for non-lossy ASCII, 1 for the others),
+  `canBeConverted`; Windows Latin 1 from the tables of `CFBuiltinConverters.c`; the encodings
+  of one byte per character compose a letter with its marks where that gives one character of
+  the encoding. swift-foundation hands what it has no code for to
+  `_cfStringEncodingConvert` and `_cfMakeStringFromBytes`, which Nashi's `Foundation` replaces
+  (`@_dynamicReplacement`); on the target it also hands ISO Latin 1 and Mac OS Roman to the
+  first (`ThirdParty/swift-foundation/README.md`, change 4).
+- `String` conforms to `CVarArg` by the string object it bridges to, autoreleased.
+
+Answered by the oracle run (public goldens), as the implementation uses them:
+
+- E1. `NSString.EnumerationOptions` raw values: not recorded; Nashi takes those of
+  swift-corelibs-foundation `Sources/Foundation/NSString.swift` (by lines 0, paragraphs 1,
+  composed sequences 2, words 3, sentences 4, reverse 1 << 8, substring not required 1 << 9,
+  localized 1 << 10). So `[]` is by lines: `enumerateSubstrings_no_options` records two lines,
+  and `enumerateSubstrings_default_options` one call with the line `"b c"`; the Swift page's
+  "once with the range" is the by-lines piece of a text without a terminator.
+- E2. Pieces are found in the text of the range alone, and the enclosing range of the first
+  piece starts at the range's start, of a word ends at the next word
+  (`enumerateSubstrings_range`, `_range_cuts_word`, `_words_enclosing`, `_paragraphs_range`,
+  `_closed_range`); `reverse` gives the forward pieces backwards with the same enclosing ranges
+  (`enumerateSubstrings_reverse_words`); a sentence keeps its trailing space
+  (`enumerateSubstrings_sentences`); CR LF is two composed character sequences
+  (`enumerateSubstrings_composed_characters`); words are ICU's words, numbers and `a_b` included
+  (`enumerateSubstrings_words_apostrophe_hyphen`).
+- E3. `regularExpression` ignores `backwards` (`range_regex_backwards`: the first match), finds
+  an empty match (`range_regex_empty_match`), replaces every empty match
+  (`replacing_regex_empty_match`), with `anchored` replaces only matches that follow on from the
+  start (`replacing_regex_anchored`), leaves the string as it is for a pattern ICU refuses
+  (`replacing_regex_invalid_pattern`), and reads `$n` in the template
+  (`replacing_regex_template`).
+- E4. `urlPathAllowed` holds `;` (`percent_add_path`), as swift-foundation's mask says and
+  `kURLPathAllowedCharacters` of `CFURLComponents_URIParser.c` does not: the simulator follows
+  swift-foundation, whose masks Nashi takes for all six sets; `urlHostAllowed` escapes `:` and
+  `/` (`percent_add_host`).
+- E5. `precomposedStringWithCompatibilityMapping` does not compose U+FF76 U+FF9E to U+30AC and
+  is not idempotent (`precomposedCompatibility_voiced_kana`, `normalization_idempotent`).
+- E6. Lossy ISO Latin 1 writes `?` for U+0159 and U+4E2D (`data_iso_latin1_lossy`); a lossy
+  conversion to Windows Latin 1 or Shift JIS writes `?` too (not probed, Core Foundation's
+  substitute for Latin 1 taken).
+- E7. A locale is Turkic when its identifier begins with `tr` or `az`: capital I folds to
+  dotless small i (`folding_locale_turkish`, `range_locale_turkish`); `de_DE` orders `"\u{E4}"`
+  before `"z"` and `sv_SE` after it (`compare_locale`).
+- E8. A format with a locale groups the integer digits and uses the locale's digits and
+  separators (`format_locale_integer_grouping`, `format_locale_digits`,
+  `format_locale_decimal_separator`), and `%@` of a number uses the locale
+  (`format_locale_object_number`).
+- E9. `StringTransform.stripDiacritics` in reverse leaves the text as it is
+  (`transform_reverse_of_one_way`). The toolchain's ICU refuses the first reverse transliterator
+  a process opens unless its registry was read before; Nashi reads it first.
+
+Not probed (target), each the documented-permitted choice that assumes least, and the probe
+that would settle it:
+
+- X1. `padding` with a negative length, a pad index outside the pad string, or an empty pad
+  string where the result is longer: the page names an exception; Nashi traps with
+  `nashiUnimplemented`. Settled by no probe (a trap gets no golden).
+- X2. `lengthOfBytes(using: .nonLossyASCII)` and a lossy conversion to it trap as not
+  implemented; `canBeConverted(to: .nonLossyASCII)` is true (`canBeConverted_non_lossy_ascii`).
+  Encodings other than the eleven of the string class, Windows Latin 1 and Shift JIS trap
+  (`nashiUnimplemented`) in the members of this file and in swift-foundation's hand-offs. A
+  probe recording `lengthOfBytes(using: .nonLossyASCII)` of `"a\u{E9}\u{3042}\\"` settles the
+  first.
+- X3. `caseInsensitiveCompare(_:)`, `commonPrefix(with:options:)` and `replacingOccurrences`
+  without `regularExpression` use the string class's engines, `compare` and `range(of:)` without
+  a locale swift-foundation's; a probe recording `"\u{E4}".caseInsensitiveCompare("z")` and
+  `"e\u{301}x".replacingOccurrences(of: "\u{301}", with: "-")` tells which engine each uses.
+- X4. With a locale, a width, the flags `-` and `0`, `%e` and `%g` follow
+  `__CFStringFormatLocalizedNumber`; `%@` describes only an `NSNumber` with the locale. Probes
+  recording `String(format: "[%8.2f][%-6d][%05d][%e][%g]", locale: Locale(identifier: "de_DE"), ...)`
+  settle them.
+- X5. A comparison with a locale starts the collator one character before the difference and
+  over the marks and punctuation before it (`__extendLocationBackward`), and with `literal` adds
+  `__CompareSpecials`; probes comparing `"a\u{E4}b"` with `"az"` under `de_DE` and `sv_SE`, with
+  and without `literal`, settle it.
+- X6. `enumerateSubstrings` with `localized` uses `Locale.current` for the boundaries of words
+  and sentences; kinds other than the five declared trap.
+- X7. `newlines` holds U+000A to U+000D, U+0085, U+2028 and U+2029 (`isNewline` of
+  `CFUniChar.c`); `alphanumerics` the categories L*, M* and N*; `inverted` the complement, a
+  lone surrogate included. The probe of Y3 below records `newlines` whole.
+
 Unspecified: confirm with a probe (target declarations; none of them is probed by name yet):
 
-- Y1. The raw values of the eight `NSString.EnumerationOptions` constants: the pages give none.
-  A probe recording `rawValue` of each constant, of `[]`, and of `[.byWords, .reverse]` tells a
-  bit layout (one bit per flag) apart from a numbered kind with flag bits above it.
-- Y2. The `rawValue` of each of the eight `StringTransform` constants: the pages name only the
-  Core Foundation constant each equals. A probe recording `StringTransform.<name>.rawValue` for
-  each tells an ICU transform identifier (such as `Any-Latin`) apart from another spelling.
-- Y3. Which characters `newlines` holds beyond U+000A to U+000D, U+0085, U+2028 and U+2029: a
-  probe recording, for each scalar of U+0000 to U+FFFF, whether `"<scalar>"
-  .rangeOfCharacter(from: .newlines)` is nil, records the set whole (R68).
-- Y4. Which ASCII characters each URL set holds: a probe recording, for each of U+0020 to
-  U+007E, the answer of `addingPercentEncoding(withAllowedCharacters:)` for each of the six
-  sets records them whole; whether any set holds a character above U+007F is told apart by the
-  same probe over U+0080 to U+00FF and a sample above.
+- Y1. The raw values of the eight `NSString.EnumerationOptions` constants: Nashi takes those of
+  E1; a probe recording `rawValue` of each constant, of `[]`, and of `[.byWords, .reverse]`
+  confirms them.
+- Y2. The `rawValue` of each of the eight `StringTransform` constants: Nashi takes the Core
+  Foundation constant names of `CFStringTransform.c` (`")kCFStringTransformToLatin"` and the
+  like). A probe recording `StringTransform.<name>.rawValue` for each settles it.
+- Y3. Which characters `newlines` holds beyond those of X7: a probe recording, for each scalar of
+  U+0000 to U+FFFF, whether `"<scalar>".rangeOfCharacter(from: .newlines)` is nil, records the set
+  whole (R68).
+- Y4. Which ASCII characters each URL set holds beyond the probed ones (E4): a probe recording,
+  for each of U+0020 to U+007E, the answer of `addingPercentEncoding(withAllowedCharacters:)` for
+  each of the six sets records them whole; whether any set holds a character above U+007F is
+  told apart by the same probe over U+0080 to U+00FF and a sample above.
 
 Not probed (target declarations): `CharacterSet.alphanumerics` beyond the characters the
 existing probes pass; `inverted` of a set other than `decimalDigits`; equality and hashing of

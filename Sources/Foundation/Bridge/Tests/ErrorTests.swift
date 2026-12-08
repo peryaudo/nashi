@@ -49,9 +49,14 @@ final class ErrorTests: XCTestCase {
             XCTAssertTrue(ended.errors.contains("Fatal error: " + message), "\(argument): \(ended.errors)")
             XCTAssertFalse(ended.errors.contains("unimplemented API"), "\(argument): \(ended.errors)")
         }
-        try expectUnimplemented("StringProtocol.replacingOccurrences(of:with:options:range:)", of: program, reaching: "replace-options")
-        try expectUnimplemented("StringProtocol.range(of:options:range:locale:)", of: program, reaching: "range-options")
-        try expectUnimplemented("StringProtocol.range(of:options:range:locale:)", of: program, reaching: "range-locale")
+        // The members with options and a locale, which trapped before Foundation/String implemented them.
+        for (argument, printed) in [("replace-options", "axc"), ("range-options", "1"), ("range-locale", "1")] {
+            let ended = try execute([program.path, argument], seconds: 120)
+            XCTAssertFalse(ended.signalled, "\(argument): \(ended.errors)")
+            XCTAssertEqual(ended.status, 0, argument)
+            XCTAssertEqual(ended.output, printed + "\nreturned\n", argument)
+            XCTAssertFalse(ended.errors.contains("unimplemented API"), "\(argument): \(ended.errors)")
+        }
     }
 
     /// The declarations have the types the documentation states, a subclass written in Swift

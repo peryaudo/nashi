@@ -948,3 +948,13 @@ existing URL search-directory initializer on the Nashi target as it delegates
 directly to FileManager.
 
 Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Directories.swift`, `Sources/FoundationEssentials/URL/URL.swift`.
+
+### `string-data-cf-encodings`
+
+`String.data(using:allowLossyConversion:)` converts to ISO Latin 1 and Mac OS Roman by its own
+code only outside the target, which, as the framework build hands these encodings to Core
+Foundation, hands them to `_cfStringEncodingConvert(string:using:allowLossyConversion:)`; Nashi's
+`Foundation` replaces that function (`Sources/Foundation/String/StringProtocolMembers.swift`).
+Upstream's own code writes no lossy conversion, which the oracle records
+(`docs/spec/Foundation/String.md`, `data_iso_latin1_lossy`).
+`FoundationEssentials/String/StringProtocol+Essentials.swift`.

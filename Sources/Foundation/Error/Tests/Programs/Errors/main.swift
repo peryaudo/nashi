@@ -109,9 +109,13 @@ if CommandLine.arguments.count > 1 {
     case "attempter-plain-delegate":
         let attempter = (Recoverable(log: Log()) as NSError).recoveryAttempter as AnyObject
         ErrorsAttemptWithDelegate(attempter, made(nil), 0, nil, false, nil)
-    case "replace-options": _ = "abc".replacingOccurrences(of: "B", with: "x", options: .caseInsensitive)
-    case "range-options": _ = "abc".range(of: "B", options: .caseInsensitive)
-    case "range-locale": _ = "abc".range(of: "b", locale: Locale(identifier: "en_US"))
+    case "replace-options": print("abc".replacingOccurrences(of: "B", with: "x", options: .caseInsensitive))
+    case "range-options":
+        let text = "abc"
+        print(text.range(of: "B", options: .caseInsensitive).map { text.utf16.distance(from: text.startIndex, to: $0.lowerBound) } ?? -1)
+    case "range-locale":
+        let text = "abc"
+        print(text.range(of: "b", locale: Locale(identifier: "en_US")).map { text.utf16.distance(from: text.startIndex, to: $0.lowerBound) } ?? -1)
     default: fatalError("no such call: \(argument)")
     }
     print("returned")

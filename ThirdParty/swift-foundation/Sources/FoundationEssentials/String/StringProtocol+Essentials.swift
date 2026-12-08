@@ -233,7 +233,7 @@ extension String {
             }
             
             return data + swapped
-#if !FOUNDATION_FRAMEWORK
+#if !FOUNDATION_FRAMEWORK && !(os(iOS) && canImport(Glibc))
         case .isoLatin1:
             // ISO Latin 1 encodes code points 0x0 through 0xFF (a maximum of 2 UTF-8 scalars per ISO Latin 1 Scalar)
             // The UTF-8 count is a cheap, reasonable starting capacity as it is precise for the all-ASCII case and it will only over estimate by 1 byte per non-ASCII character
@@ -254,6 +254,8 @@ extension String {
                     buffer.appendElement(value)
                 }
             }
+#endif
+#if !FOUNDATION_FRAMEWORK
         case .japaneseEUC:
             // Here we catch encodings that are supported by Foundation Framework
             // but are not supported by corelibs-foundation.

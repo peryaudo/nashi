@@ -72,3 +72,4 @@ Foundation/Locale
 Foundation/FileManager
 Foundation/SandboxDirectories
 Foundation/NSCoding
+Foundation/String
