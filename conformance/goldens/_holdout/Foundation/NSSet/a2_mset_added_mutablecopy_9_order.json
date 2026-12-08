@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/a2_mset_added_mutablecopy_9_order",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["9", "5", "1", "6", "2", "7", "3", "8", "4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8929c711cc6a61a02a024eeae31c39afaf96f29db5393c775f6ecffe88289d87"
+}

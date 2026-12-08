@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/a2_mset_objects_7_order",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["5", "1", "6", "2", "7", "3", "4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53c1140c0ccbfbfb6cee1cafb5dfb66af856c93a64447c70de73e6bac1064871"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/a2_counted_added8_removed_to4_then_to16_order",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["111", "109", "107", "105", "103", "101", "7", "5", "112", "110", "108", "106", "104", "102", "8", "6"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "068df2df652a93036a4450aa9c098f96cc0fa73c98dd8956852fcf4ec376621a"
+}
