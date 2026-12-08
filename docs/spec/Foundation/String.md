@@ -741,7 +741,7 @@ release 5.4); the sources each part is adapted from are recorded in `THIRD_PARTY
   the encoding. swift-foundation hands what it has no code for to
   `_cfStringEncodingConvert` and `_cfMakeStringFromBytes`, which Nashi's `Foundation` replaces
   (`@_dynamicReplacement`); on the target it also hands ISO Latin 1 and Mac OS Roman to the
-  first (`ThirdParty/swift-foundation/README.md`, change 4).
+  first (`ThirdParty/swift-foundation/README.md`, change 7).
 - `String` conforms to `CVarArg` by the string object it bridges to, autoreleased.
 
 Answered by the oracle run (public goldens), as the implementation uses them:
