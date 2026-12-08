@@ -572,5 +572,12 @@ module `Foundation` is Nashi's own and swift-foundation, which it exports, holds
   target would make a passing probe fail (PROMPT.md §2.3.4). The area is therefore not listed in
   `conformance/TARGET_AREAS.txt`: its probes are still built with the official toolchain, and
   the line is added with the conformance, once `Foundation/NSIndexSet` gives the class.
+  No probe of this area can change that: the compile probes already state both symbols as
+  `api-docs` has them, and the missing piece is a class outside the area. The order of work
+  decides it: the baseline `Foundation/NSIndexSet` (its `api-docs` entries and probes) has to
+  land before this area, then `IndexSet` declares `ReferenceConvertible` and `ReferenceType`
+  and its line goes back into `TARGET_AREAS.txt`. While `BACKLOG.md` puts that baseline
+  `after=Foundation/IndexSet`, the part of this item's goal that lists the area on the target
+  cannot be met; the rest of the goal does not depend on it.
 - Every declared member is implemented, written from this memo and the goldens; nothing is
   adapted from swift-corelibs-foundation. The set is held as its maximal ranges, ascending.
