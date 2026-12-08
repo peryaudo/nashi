@@ -527,6 +527,7 @@ https://developer.apple.com/documentation/foundation/dateformatter and below it 
   unwrapped optional that can be read and set, as their entries declare them; and
   `string(from:)`.
 - Not declared: every other member of the two classes, and the case `formatted(_:)` (T1).
+
 ## Implementation on the target (2026-12-08)
 
 - T1 is settled by compiling Nashi's `Formatter` and `DateFormatter`
