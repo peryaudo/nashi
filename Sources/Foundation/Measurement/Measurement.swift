@@ -60,22 +60,20 @@ extension Measurement where UnitType: Dimension {
         if lhs.unit.isEqual(rhs.unit) {
             return Measurement(value: lhs.value + rhs.value, unit: lhs.unit)
         }
-        return inBaseUnit(lhs, rhs, "Measurement.+(_:_:)", +)
+        return inBaseUnit(lhs, rhs, +)
     }
 
     public static func - (lhs: Measurement<UnitType>, rhs: Measurement<UnitType>) -> Measurement<UnitType> {
         if lhs.unit == rhs.unit {
             return Measurement(value: lhs.value - rhs.value, unit: lhs.unit)
         }
-        return inBaseUnit(lhs, rhs, "Measurement.-(_:_:)", -)
+        return inBaseUnit(lhs, rhs, -)
     }
 
     /// `combine` of the two amounts in the base unit of the left unit's class, in that unit.
-    private static func inBaseUnit(_ lhs: Measurement<UnitType>, _ rhs: Measurement<UnitType>, _ member: String,
+    private static func inBaseUnit(_ lhs: Measurement<UnitType>, _ rhs: Measurement<UnitType>,
                                    _ combine: (Double, Double) -> Double) -> Measurement<UnitType> {
-        guard let base = type(of: lhs.unit).baseDimension as? UnitType else {
-            fatalError("\(member): the base unit is not of the measurement's unit type \(UnitType.self)")
-        }
+        let base = type(of: lhs.unit).baseUnit()
         let left = lhs.unit.converter.baseUnitValue(fromValue: lhs.value)
         let right = rhs.unit.converter.baseUnitValue(fromValue: rhs.value)
         return Measurement(value: combine(left, right), unit: base)
@@ -141,8 +139,8 @@ extension Measurement: Equatable, Comparable {}
 extension Measurement: Hashable {
     /// A dimension's measurement is its amount in the base unit, so that equal ones hash alike.
     public func hash(into hasher: inout Hasher) {
-        if let (amount, _) = baseAmount(value, in: unit) {
-            hasher.combine(amount)
+        if let dimension = unit as? Dimension {
+            hasher.combine(dimension.converter.baseUnitValue(fromValue: value))
         } else {
             hasher.combine(unit)
             hasher.combine(value)
