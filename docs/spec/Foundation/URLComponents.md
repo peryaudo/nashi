@@ -29,7 +29,14 @@ M4
 
 The oracle has run for U1 to U30: each of their public probes has a golden under
 `conformance/goldens/Foundation/URLComponents/`, except `NSURLComponents_subclass_designated_init`
-and `NSURLComponents_subclass_inherited_init`, for which the oracle run left none (N10). "Answered by the oracle run" states what the goldens record, item by item of
+and `NSURLComponents_subclass_inherited_init`, for which the oracle run left none (N10), and the
+two `NSURLComponents_subclass_*_init_type` probes added after that run. The
+goldens of the probes added for U27 to U30 (`bridge_*`, `URLQueryItem_bridge_*`,
+`NSURLComponents_class_name`, `NSURLQueryItem_init_class_name`,
+`NSURLComponents_subclass_copy_type`, the four `*_password_*_colon` probes of U29 and
+`NSStringFromClass_*`), and their holdout goldens under `conformance/goldens/_holdout/`, were
+written by the oracle into the item's worktree and are committed by the runner's golden-commit
+step, not by an author (§2.3.3). "Answered by the oracle run" states what the goldens record, item by item of
 "Unspecified"; where a golden and a page disagree the golden decides (RULEBOOK R2). What no
 public golden records is under "Not probed".
 
@@ -271,7 +278,10 @@ holdout set.
   (the subclass, another `NSURLComponents`, or the receiver). Probes:
   `NSURLComponents_class_name`, `bridge_value_to_object_class`, `NSURLQueryItem_init_class_name`,
   `NSURLComponents_subclass_inherited_init`, `NSURLComponents_subclass_designated_init`,
-  `NSURLComponents_subclass_copy_type`.
+  `NSURLComponents_subclass_copy_type`; one step short of the two that read the value (no
+  conversion, and no read of the stored property), `NSURLComponents_subclass_inherited_init_type`
+  and `NSURLComponents_subclass_designated_init_type`, which record only whether the object is
+  exactly of the subclass and is an `NSURLComponents`.
 - U29 (was N8). Whether the parser takes an unescaped `:` in a password, as A24 shows the
   percent-encoded setters do: `http://u:a:b@h` through `init(string:)` (the encoded user,
   password and `string`), through `init(string:encodingInvalidCharacters: false)`, and through
@@ -522,8 +532,12 @@ No public golden records these; each stays open until a probe with the stated in
   `NSURLComponents_subclass_designated_init`, no golden). [D-ref] documents `init()` as the
   class's initializer; it is the designated one on the target, so a subclass's own designated
   initializer that calls `super.init()` keeps its object and its stored properties, and either
-  object is of the subclass and converts to the empty value, as the target test program checks.
-  Settled by a golden of either probe.
+  object is of the subclass and converts to the empty value, as the target test program checks
+  (the target's `tag` reads 7). Settled by a golden of either probe; this is the target's
+  reading, not an observation. Why the oracle run left no golden is not recorded: if the host's
+  process ended in either probe, the call that ended it is one of the initializer, the read of
+  `tag` and the conversion, and the two `…_type` probes (U28), which stop before the read and the
+  conversion, tell the initializer from the rest once they have goldens.
 - N11. The copy of an object of a program's own subclass of `NSURLQueryItem`: no probe. It gives
   an `_NSSwiftURLQueryItem` with the same name and value, the documented copy; settled by a probe
   like N9's for `NSURLQueryItem(name:value:)` in a subclass.
@@ -645,7 +659,11 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
   user and the password (`ThirdParty/swift-foundation/README.md`, change 7); what the parser's own
   validation does with it is U29, which the oracle answered (A29): `URLComponents`' parser
   already ends the user at the first `:`; the vendored parser of `URL(string:)` took the last,
-  and takes the first since `ThirdParty/swift-foundation/README.md`, change 8.
+  and takes the first since `ThirdParty/swift-foundation/README.md`, change 8. The area
+  `Foundation/URL` is not in `conformance/TARGET_AREAS.txt`, so on the target's build only
+  `url_password_unescaped_colon` and `url_password_escaped_colon` of this area judge that change
+  (and the holdout's copy of U29), once their goldens are committed; listing `Foundation/URL`
+  belongs to that area's own item.
 - T3. Every other public golden of the area is listed in `conformance/PASSING.txt` at the
   baseline, where the judge ran the Linux toolchain's Foundation, not the target's build. The
   area is listed in `conformance/TARGET_AREAS.txt` since the item `Foundation/URLComponents`, so
