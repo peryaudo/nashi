@@ -71,6 +71,8 @@ if CommandLine.arguments.count > 1 {
     case "remove-beyond": m.removeObjects(at: IndexSet([1, 9]))
     case "replace-mismatch": m.replaceObjects(at: IndexSet([0, 1]), with: ["x"])
     case "exchange-at-count": m.exchangeObject(at: 0, withObjectAt: 3)
+    case "add-while-enumerating": for x in m { m.add(x) }
+    case "remove-while-enumerating": for _ in m { m.removeObject(at: 0) }
     case "paths-number": _ = NSArray(array: ["a.txt", 7, "b.txt"]).pathsMatchingExtensions(["txt"])
     default: break
     }

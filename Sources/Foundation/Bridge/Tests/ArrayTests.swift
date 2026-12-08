@@ -34,7 +34,9 @@ final class ArrayTests: XCTestCase {
                                 ("insert-mismatch", "NSMutableArray.insert(_:at:)"), ("remove-beyond", "NSMutableArray.removeObjects(at:)"),
                                 ("replace-mismatch", "NSMutableArray.replaceObjects(at:with:)"),
                                 ("exchange-at-count", "NSMutableArray.exchangeObject(at:withObjectAt:)"),
-                                ("paths-number", "NSArray.pathsMatchingExtensions(_:)")] {
+                                ("paths-number", "NSArray.pathsMatchingExtensions(_:)"),
+                                ("add-while-enumerating", "NSFastEnumerationIterator.next()"),
+                                ("remove-while-enumerating", "NSFastEnumerationIterator.next()")] {
             try expectUnimplemented(api, of: program, reaching: argument)
         }
         let ended = try execute([program.path, "nothing"], seconds: 120)

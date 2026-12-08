@@ -5,6 +5,7 @@
 // and https://developer.apple.com/documentation/foundation/nsenumerator as a Sequence of it.
 
 import ObjectiveC
+internal import NashiRuntime
 
 public struct NSFastEnumerationIterator: IteratorProtocol {
     private let enumeration: FastEnumeration
@@ -27,7 +28,9 @@ extension NSEnumerator: Sequence {
 /// The state of one walk: the structure the enumerable keeps its place in and the buffer it may
 /// put objects into, both at addresses that stay the same from one call to the next, as the
 /// protocol asks. The enumerable writes the buffer without retaining what it puts there, so it is
-/// raw memory that this side never releases.
+/// raw memory that this side never releases. The count of mutations the first answer hands out is
+/// read again before every object, so that a change of the enumerable during the walk, which
+/// raises [G-En], ends the process before anything is read from storage the change may have freed.
 internal final class FastEnumeration {
     private static let batch = 16
 
@@ -37,6 +40,7 @@ internal final class FastEnumeration {
     private var index = 0
     private var count = 0
     private var finished = false
+    private var mutations: UInt?
 
     init(_ enumerable: any NSFastEnumeration) {
         self.enumerable = enumerable
@@ -66,11 +70,23 @@ internal final class FastEnumeration {
                 return nil
             }
         }
+        checkUnchanged()
         guard let items = state.pointee.itemsPtr, let object = items[index] else {
             finished = true
             return nil
         }
         index += 1
         return object
+    }
+
+    private func checkUnchanged() {
+        guard let counted = state.pointee.mutationsPtr?.pointee else {
+            preconditionFailure("countByEnumerating(with:objects:count:) handed out no count of mutations")
+        }
+        if mutations == nil {
+            mutations = counted
+        } else if mutations != counted {
+            nashiUnimplemented("NSFastEnumerationIterator.next()")
+        }
     }
 }
