@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/equal_mass_same_symbol_other_coefficient",
+  "records": [
+    {
+      "key": "different",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acbec1bc3521a56e47fdddd2c5f387174a9962c0769b793c4f45bae7e91c5556"
+}
