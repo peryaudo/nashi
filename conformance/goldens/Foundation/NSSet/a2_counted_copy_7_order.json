@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/a2_counted_copy_7_order",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["5", "1", "6", "2", "7", "3", "4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5bb63c306806cd18fff0aa66b1d539ad3857af4e6ef69e759120aba8da758fad"
+}

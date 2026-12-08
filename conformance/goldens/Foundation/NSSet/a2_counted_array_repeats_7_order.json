@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/a2_counted_array_repeats_7_order",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["5", "1", "6", "2", "7", "3", "4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "527cee9ff63c1d05a967c8aaa9362a60f00f2df353394edcbac0754bc31ab7c0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/n13_capacity_40_order",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["0", "6", "1", "2", "3", "4", "5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06a127cde2c6ef0981808403bf679da92f30d2d01ad0fb82c9d327f1c5e74652"
+}

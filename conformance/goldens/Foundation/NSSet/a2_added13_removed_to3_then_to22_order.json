@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/a2_added13_removed_to3_then_to22_order",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["21", "19", "17", "15", "13", "11", "22", "20", "18", "16", "14", "12"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e00e8641c6c85e8ce92c3448e2a440b032219adf53446103962189f7cca0e293"
+}

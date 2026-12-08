@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/a2_set_array_repeats_16_order",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["8", "16", "5", "13", "2", "10", "7", "15", "4", "12", "1", "9", "6", "14", "3", "11"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "628fb1d9a92d22e15e5045fcd8da59eb040588c304a15c7e210b18832df9d5f0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/a2_counted_array_21_order",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["19", "8", "16", "5", "13", "2", "21", "10", "18", "7", "15", "4", "12", "1", "20", "9", "17", "6", "14", "3", "11"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "179af5c27a50314fbe31f55eacb1308b3e31013708443aef6adf0111e26c1ea0"
+}
