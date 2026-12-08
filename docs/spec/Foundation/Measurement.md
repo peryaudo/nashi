@@ -49,16 +49,17 @@ the Swift standard library and Foundation's coders: `Comparable`, `Equatable`, `
 `CustomReflectable`, `Sendable`, `ReferenceConvertible`. They are the first 26 entries of
 `api-docs/Foundation.json` with `"area": "Foundation/Measurement"`.
 
-The same area also lists, as kind `class` and by type only, the nine classes the probes take as
-inputs: `Unit` [Unit], `Dimension` [Dim], `UnitLength` [UL], `UnitMass` [UM], `UnitDuration`
-[UD], `UnitTemperature` [UT], `UnitConverter` [UC], `UnitConverterLinear` [UCL], and
-`NSMeasurement` [NSM]. Each page gives the class declaration, the superclass (`NSObject` for
-`Unit`, `UnitConverter`, and `NSMeasurement`; `Unit` for `Dimension`; `Dimension` for the four
-`Unit*` classes; `UnitConverter` for `UnitConverterLinear`), and availability from iOS 10.0.
-Each has a `compile_class_*` probe that names the type and its superclass. The oracle host
-refuses a request while `api-docs` lists no class at all, because it takes the classes that have
-a documentation page from there; that is why these entries are here before the classes' own
-areas exist.
+The same area also holds the classes the probes take as inputs, now with the members the
+target needs to build and run them (the item that implements this area, `Foundation/Measurement`
+in BACKLOG.md): `Unit` [Unit], `Dimension` [Dim], `UnitLength` [UL], `UnitMass` [UM],
+`UnitDuration` [UD], `UnitTemperature` [UT], `UnitConverter` [UC], `UnitConverterLinear`
+[UCL], and `NSMeasurement` [NSM]. Each page gives the class declaration, the superclass
+(`NSObject` for `Unit`, `UnitConverter`, and `NSMeasurement`; `Unit` for `Dimension`;
+`Dimension` for the four `Unit*` classes; `UnitConverter` for `UnitConverterLinear`), and
+availability from iOS 10.0. Each class has a `compile_class_*` probe that names the type and its
+superclass. The members are listed under "The units" below; they have `api-docs` entries
+without `compileProbe`, since no compile probe of this area names them one by one (the
+behavior probes use most of them).
 
 Not in this area, and absent from `api-docs` until their own areas add them:
 
@@ -67,13 +68,13 @@ Not in this area, and absent from `api-docs` until their own areas add them:
 - `Specification`, `UnwrappedType`, `ValueType`, `defaultResolverSpecification` and the
   conformances `IntentValueConvertible`, `IntentValueExpressing`, `ElectricityInsightMeasure`
   [M]: they belong to AppIntents and EnergyKit.
-- The members of `Unit`, `Dimension`, `UnitConverter`, `UnitConverterLinear`, the `Unit*`
-  dimension classes, and `NSMeasurement`, and the `Unit*` classes no probe here uses: areas of
-  their own. The probes here use them only as inputs (a few units of
-  `UnitLength`, `UnitMass`, `UnitDuration`, `UnitTemperature`, `Unit(symbol:)`, and
-  `UnitConverterLinear(coefficient:)`), so a difference in those classes shows up here too.
+- The other eighteen `Dimension` subclasses of [Dim] Table 1 (`UnitSpeed`, `UnitVolume`, ...),
+  `Dimension.init(forLocale:)` and the `init(forLocale:usage:)` of the unit classes (locale
+  dependent, with the formatting area), and the `NSMeasurement` members `canBeConverted(to:)`,
+  `converting(to:)`, `adding(_:)` and `subtracting(_:)`: areas of their own.
 - `ReferenceConvertible` is only checked for the conformance and for `ReferenceType` being
-  `NSMeasurement`; bridging with `as` needs the Objective-C layer (M4).
+  `NSMeasurement`; no probe bridges with `as` yet. The declarations carry the
+  `_ObjectiveCBridgeable` requirements the conformance needs (see "Bridging").
 - `CustomReflectable`, `Hashable`, the two description protocols, and `Codable` have no member
   pages under [M]; only the conformance is documented. Their members are the requirements of
   those protocols, and all their behavior is "Unspecified" below.
@@ -129,6 +130,126 @@ Type [M]
 - Generic over two unit types.
 - With equal units the amounts are compared. Otherwise the right side is converted to the left
   side's unit and the amounts are compared.
+
+## The units
+
+Sources (fetched 2026-12-08, one page at a time, more than one second apart): the class pages
+of the Sources table, and the member pages
+`https://developer.apple.com/documentation/foundation/<class>/<member>` of every member below
+(the exact URL of each is in `api-docs/Foundation.json` under `url`).
+
+Declarations [Unit], [Dim], [UC], [UCL], [NSM]
+- `Unit`: a read-only `symbol: String`, `init(symbol:)`, and `init?(coder:)`; it conforms to
+  `NSCopying`, `NSSecureCoding` and `Sendable`. It is meant to be subclassed; a direct subclass
+  stands for a unit with no dimension.
+- `Dimension`: `init(symbol:converter:)` is its designated initializer; a read-only `converter`
+  (`@NSCopying`), and the class method `baseUnit() -> Self`. It inherits the conformances of
+  `Unit`. The page of `baseUnit()` says the class itself is not to be used directly and that a
+  subclass must override the method; what `Dimension.baseUnit()` itself does in Swift is not
+  said beyond that.
+- `UnitConverter`: abstract; `baseUnitValue(fromValue:)` and `value(fromBaseUnitValue:)`, which
+  a subclass must override. Its page lists no `NSCoding`, `NSCopying` or `Sendable`.
+- `UnitConverterLinear`: `init(coefficient:constant:)`, the convenience `init(coefficient:)`
+  (the same with a constant of 0), read-only `coefficient` and `constant`, and `init?(coder:)`;
+  `NSSecureCoding` and `Sendable`. The conversion to the base unit is coefficient times value
+  plus constant; the reverse is value minus constant, divided by the coefficient.
+- `NSMeasurement`: `init(doubleValue:unit:)`, read-only `unit` (`@NSCopying`) and
+  `doubleValue`, `init?(coder:)`; `NSCopying` and `NSSecureCoding`.
+- The four `Unit*` classes have only the predefined units as class properties (`@NSCopying
+  class var`, read-only) and the override of `baseUnit()`.
+
+Predefined units, from the tables of [UL], [UM], [UD], [UT] (each is a `UnitConverterLinear`
+with the coefficient given and a constant of 0 unless one is given):
+- `UnitLength`, base `meters`: megameters Mm 1e6, kilometers 1000 (the table gives the symbol as
+  `kM`; the oracle records `km`, see below), hectometers hm 100, decameters dam 10, meters m 1,
+  decimeters dm 0.1, centimeters cm 0.01, millimeters mm 0.001, micrometers µm 1e-6,
+  nanometers nm 1e-9, picometers pm 1e-12, inches in 0.0254, feet ft 0.3048, yards yd 0.9144,
+  miles mi 1609.34, scandinavianMiles smi 10000, lightyears ly 9.461e15, nauticalMiles NM
+  1852, fathoms ftm 1.8288, furlongs fur 201.168, astronomicalUnits au 1.496e11, parsecs pc
+  3.086e16.
+- `UnitMass`, base `kilograms`: kilograms kg 1, grams g 0.001, decigrams dg 0.0001, centigrams
+  cg 0.00001, milligrams mg 1e-6, micrograms µg 1e-9, nanograms ng 1e-12, picograms pg 1e-15,
+  ounces oz 0.0283495, pounds lb 0.453592, stones st 0.157473, metricTons t 1000, shortTons ton
+  907.185, carats ct 0.0002, ouncesTroy "oz t" 0.03110348, slugs slug 14.5939.
+- `UnitDuration`, base `seconds`: seconds sec 1, minutes min 60, hours hr 3600. The table has
+  no row for `milliseconds`, `microseconds`, `nanoseconds`, `picoseconds` (iOS 13.0 per their
+  pages).
+- `UnitTemperature`, base `kelvin`: kelvin K (1, 0), celsius °C (1, 273.15), fahrenheit °F
+  (0.55555555555556, 255.37222222222427).
+- The pages write the coefficients as decimal text; whether the stored `Double` is the nearest
+  double of that text is open (see "Unspecified about the units").
+
+Oracle answers about the units (goldens under `conformance/goldens/Foundation/Measurement/`)
+- `kilometers` has the symbol `km`, coefficient 1000 and constant 0: `description_basic`,
+  `encode_json_dimension`. The documentation table's `kM` is wrong for the simulator, which wins.
+- `celsius` encodes as coefficient 1 and constant 273.15 with symbol `°C`:
+  `encode_json_temperature`; 100 °C converts to 373.15 K: `converted_temperature`.
+- `miles` has the symbol `mi`: `converted_same_unit`.
+- Two `Unit(symbol:)` objects with one symbol are `isEqual`: `add_unit_equal_symbols`; two
+  plain units with different symbols are not: `equal_non_dimension`.
+- A `UnitLength` decoded from symbol `km`, coefficient 1000, constant 0 is `isEqual` to
+  `UnitLength.kilometers`: `decode_unit_equality`, so a dimension's equality does not need the
+  same object.
+
+Apple's official OSS: the Swift overlay of Measurement (swiftlang/swift, swift-5.4-RELEASE,
+stdlib/public/Darwin/Foundation/Measurement.swift,
+https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/Measurement.swift)
+shows how the struct was written against these classes; where a golden of this area records a
+point, the golden decides. In own words:
+- `value` is a stored `var` and `unit` a stored `let`.
+- Conversion: the same unit (`isEqual`) keeps the amount; otherwise the amount goes to the base
+  unit through the source converter, and, unless the target is the base unit of the source's
+  class (by `isEqual`), from there through the target converter. `convert(to:)` assigns the
+  result of `converted(to:)`.
+- The dimension `+` keeps the left unit when the units are `isEqual`, the dimension `-` when
+  they are `==`; otherwise both go to the base unit and the result carries
+  `type(of: lhs.unit).baseUnit()`.
+- The plain `+` and `-` require `isEqual` units and stop the process otherwise.
+- `==`: equal units (`==` on the objects) compare amounts; otherwise, when both units are
+  dimensions whose classes have equal base units, the base-unit amounts are compared; anything
+  else is not equal. `<` follows the same path and stops the process where `==` would answer
+  false for want of a common base.
+- `hash(into:)`: a dimension feeds the base-unit amount only; a plain unit feeds the unit and
+  the amount.
+- `description` and `debugDescription` are the amount's own description, a space, and the
+  symbol; the mirror has the children `value` (the amount) and `unit` (the symbol, a string),
+  with display style `struct`.
+- Coding: keyed container with `value` and `unit`; `unit` nests `symbol` and, only when
+  `UnitType` is a `Dimension` type, `converter` with `coefficient` and `constant`. Decoding
+  builds a new unit of `UnitType` through `init(symbol:converter:)` or `init(symbol:)` on the
+  metatype; encoding a dimension whose converter is not a `UnitConverterLinear` stops the
+  process.
+
+Bridging
+- `ReferenceType` and `_ObjectiveCType` are `NSMeasurement`; `_bridgeToObjectiveC` makes an
+  `NSMeasurement` of the amount and unit, the three bridges from Objective-C take its
+  `doubleValue` and `unit`, the conditional one failing when the unit is not of `UnitType`
+  (overlay, as above). The `_ObjectiveCBridgeable` requirements have no documentation page;
+  their names and types are those of that file.
+
+Unspecified about the units: confirm with a probe
+- The symbols and coefficients of `milliseconds`, `microseconds`, `nanoseconds`,
+  `picoseconds`: a probe recording `symbol`, `coefficient` and `constant` of each tells "sec
+  scaled by 1e-3, 1e-6, 1e-9, 1e-12 with symbols ms, µs, ns, ps" from any other answer. Until
+  then they trap as unimplemented.
+- Whether each tabled symbol other than `km`, `mi`, `m`, `K`, `°C` is as the table writes it,
+  and whether each coefficient is exactly the double of its decimal text (`fahrenheit` above
+  all): a probe recording `symbol`, `coefficient`, `constant` of every predefined unit settles
+  it; the domain has no rule, so it must be recorded whole.
+- Whether a predefined class property gives the same object on every read: `===` of two reads
+  of `UnitLength.meters` is true or false.
+- Whether `Dimension.isEqual` compares the class, the symbol, the converter, or some of
+  these: two `UnitLength` objects with one symbol and different coefficients, a `UnitLength`
+  and a `UnitMass` with one symbol and one converter.
+- Whether `UnitConverterLinear` overrides `isEqual` (two converters with one coefficient and
+  constant).
+- `UnitLength(symbol:)` with no converter: whether it compiles (a diagnostic) and, if so, what
+  `converter` it has.
+- `Unit.copy(with:)` and `NSMeasurement.copy(with:)`: `===` of the copy and the original is
+  true or false.
+- `Dimension.baseUnit()` called on `Dimension` itself: whether it returns (and then its symbol)
+  or ends the process; a process that ends gets no golden, so only the returning case can be
+  recorded.
 
 ## Unspecified: confirm with a probe
 
@@ -242,6 +363,17 @@ No probe depends on the locale, the time zone, the clock, or the file system.
 
 ## Declarations
 
-`Package.swift` has no `Foundation` target, so this is a baseline area (PROMPT_AMENDMENTS
-item 24, ADR-0018): nothing under `Sources/` declares this API, the probes judge the
-toolchain's Foundation on Linux, and every public probe has its oracle golden.
+This area is listed for the target by its implementing item. The declarations are in
+`Sources/Foundation/Measurement/`: `Measurement.swift` (the struct, its operators and
+conformances, and the `_ObjectiveCBridgeable` requirements), `Units.swift` (`Unit`,
+`Dimension`, the converters, the four unit classes) and `NSMeasurement.swift`. Every body is
+`nashiUnimplemented("<Type.member>")` until implemented. The classes carry the Objective-C
+names of the pages' Objective-C side (`NSUnit`, `NSDimension`, `NSUnitConverter`,
+`NSUnitConverterLinear`, `NSUnitLength`, `NSUnitMass`, `NSUnitDuration`, `NSUnitTemperature`,
+`NSMeasurement`). Beyond the page members they declare what the listed conformances require:
+`init?(coder:)` (also on `Dimension`, which has a designated initializer of its own),
+`copy(with:)` for `NSCopying`, and the `isEqual(_:)` and `hash` overrides of `Unit` that
+equality and hashing of units rest on. `Unit.init(symbol:)` and
+`Dimension.init(symbol:converter:)` are not `required` in the declarations; the decoder needs
+to build a unit of `UnitType` from its metatype, which the implementation may provide without a
+new public symbol.

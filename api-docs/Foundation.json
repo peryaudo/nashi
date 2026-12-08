@@ -46846,6 +46846,1196 @@
       "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset",
       "area": "Foundation/NSOrderedSet",
       "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_conforms_sequence"
+    },
+    {
+      "name": "Unit.symbol",
+      "kind": "property",
+      "declaration": "var symbol: String { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unit/symbol",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "Unit.init(symbol:)",
+      "kind": "init",
+      "declaration": "init(symbol: String)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unit/init(symbol:)",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "Unit.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unit/init(coder:)",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "Dimension.init(symbol:converter:)",
+      "kind": "init",
+      "declaration": "init(symbol: String, converter: UnitConverter)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/dimension/init(symbol:converter:)",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "Dimension.converter",
+      "kind": "property",
+      "declaration": "@NSCopying var converter: UnitConverter { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/dimension/converter",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "Dimension.baseUnit()",
+      "kind": "method",
+      "declaration": "class func baseUnit() -> Self",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/dimension/baseunit()",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitConverter.baseUnitValue(fromValue:)",
+      "kind": "method",
+      "declaration": "func baseUnitValue(fromValue value: Double) -> Double",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitconverter/baseunitvalue(fromvalue:)",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitConverter.value(fromBaseUnitValue:)",
+      "kind": "method",
+      "declaration": "func value(fromBaseUnitValue baseUnitValue: Double) -> Double",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitconverter/value(frombaseunitvalue:)",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitConverterLinear.coefficient",
+      "kind": "property",
+      "declaration": "var coefficient: Double { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitconverterlinear/coefficient",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitConverterLinear.constant",
+      "kind": "property",
+      "declaration": "var constant: Double { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitconverterlinear/constant",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitConverterLinear.init(coefficient:)",
+      "kind": "init",
+      "declaration": "convenience init(coefficient: Double)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitconverterlinear/init(coefficient:)",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitConverterLinear.init(coefficient:constant:)",
+      "kind": "init",
+      "declaration": "init(coefficient: Double, constant: Double)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitconverterlinear/init(coefficient:constant:)",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "NSMeasurement.init(doubleValue:unit:)",
+      "kind": "init",
+      "declaration": "init(doubleValue: Double, unit: Unit)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmeasurement/init(doublevalue:unit:)",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "NSMeasurement.unit",
+      "kind": "property",
+      "declaration": "@NSCopying var unit: Unit { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmeasurement/unit",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "NSMeasurement.doubleValue",
+      "kind": "property",
+      "declaration": "var doubleValue: Double { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmeasurement/doublevalue",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitLength.megameters",
+      "kind": "property",
+      "declaration": "@NSCopying class var megameters: UnitLength { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitlength/megameters",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitLength.kilometers",
+      "kind": "property",
+      "declaration": "@NSCopying class var kilometers: UnitLength { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitlength/kilometers",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitLength.hectometers",
+      "kind": "property",
+      "declaration": "@NSCopying class var hectometers: UnitLength { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitlength/hectometers",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitLength.decameters",
+      "kind": "property",
+      "declaration": "@NSCopying class var decameters: UnitLength { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitlength/decameters",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitLength.meters",
+      "kind": "property",
+      "declaration": "@NSCopying class var meters: UnitLength { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitlength/meters",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitLength.decimeters",
+      "kind": "property",
+      "declaration": "@NSCopying class var decimeters: UnitLength { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitlength/decimeters",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitLength.centimeters",
+      "kind": "property",
+      "declaration": "@NSCopying class var centimeters: UnitLength { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitlength/centimeters",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitLength.millimeters",
+      "kind": "property",
+      "declaration": "@NSCopying class var millimeters: UnitLength { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitlength/millimeters",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitLength.micrometers",
+      "kind": "property",
+      "declaration": "@NSCopying class var micrometers: UnitLength { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitlength/micrometers",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitLength.nanometers",
+      "kind": "property",
+      "declaration": "@NSCopying class var nanometers: UnitLength { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitlength/nanometers",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitLength.picometers",
+      "kind": "property",
+      "declaration": "@NSCopying class var picometers: UnitLength { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitlength/picometers",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitLength.inches",
+      "kind": "property",
+      "declaration": "@NSCopying class var inches: UnitLength { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitlength/inches",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitLength.feet",
+      "kind": "property",
+      "declaration": "@NSCopying class var feet: UnitLength { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitlength/feet",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitLength.yards",
+      "kind": "property",
+      "declaration": "@NSCopying class var yards: UnitLength { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitlength/yards",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitLength.miles",
+      "kind": "property",
+      "declaration": "@NSCopying class var miles: UnitLength { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitlength/miles",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitLength.scandinavianMiles",
+      "kind": "property",
+      "declaration": "@NSCopying class var scandinavianMiles: UnitLength { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitlength/scandinavianmiles",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitLength.lightyears",
+      "kind": "property",
+      "declaration": "@NSCopying class var lightyears: UnitLength { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitlength/lightyears",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitLength.nauticalMiles",
+      "kind": "property",
+      "declaration": "@NSCopying class var nauticalMiles: UnitLength { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitlength/nauticalmiles",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitLength.fathoms",
+      "kind": "property",
+      "declaration": "@NSCopying class var fathoms: UnitLength { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitlength/fathoms",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitLength.furlongs",
+      "kind": "property",
+      "declaration": "@NSCopying class var furlongs: UnitLength { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitlength/furlongs",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitLength.astronomicalUnits",
+      "kind": "property",
+      "declaration": "@NSCopying class var astronomicalUnits: UnitLength { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitlength/astronomicalunits",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitLength.parsecs",
+      "kind": "property",
+      "declaration": "@NSCopying class var parsecs: UnitLength { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitlength/parsecs",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitMass.kilograms",
+      "kind": "property",
+      "declaration": "@NSCopying class var kilograms: UnitMass { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitmass/kilograms",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitMass.grams",
+      "kind": "property",
+      "declaration": "@NSCopying class var grams: UnitMass { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitmass/grams",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitMass.decigrams",
+      "kind": "property",
+      "declaration": "@NSCopying class var decigrams: UnitMass { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitmass/decigrams",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitMass.centigrams",
+      "kind": "property",
+      "declaration": "@NSCopying class var centigrams: UnitMass { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitmass/centigrams",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitMass.milligrams",
+      "kind": "property",
+      "declaration": "@NSCopying class var milligrams: UnitMass { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitmass/milligrams",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitMass.micrograms",
+      "kind": "property",
+      "declaration": "@NSCopying class var micrograms: UnitMass { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitmass/micrograms",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitMass.nanograms",
+      "kind": "property",
+      "declaration": "@NSCopying class var nanograms: UnitMass { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitmass/nanograms",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitMass.picograms",
+      "kind": "property",
+      "declaration": "@NSCopying class var picograms: UnitMass { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitmass/picograms",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitMass.ounces",
+      "kind": "property",
+      "declaration": "@NSCopying class var ounces: UnitMass { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitmass/ounces",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitMass.pounds",
+      "kind": "property",
+      "declaration": "@NSCopying class var pounds: UnitMass { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitmass/pounds",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitMass.stones",
+      "kind": "property",
+      "declaration": "@NSCopying class var stones: UnitMass { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitmass/stones",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitMass.metricTons",
+      "kind": "property",
+      "declaration": "@NSCopying class var metricTons: UnitMass { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitmass/metrictons",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitMass.shortTons",
+      "kind": "property",
+      "declaration": "@NSCopying class var shortTons: UnitMass { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitmass/shorttons",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitMass.carats",
+      "kind": "property",
+      "declaration": "@NSCopying class var carats: UnitMass { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitmass/carats",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitMass.ouncesTroy",
+      "kind": "property",
+      "declaration": "@NSCopying class var ouncesTroy: UnitMass { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitmass/ouncestroy",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitMass.slugs",
+      "kind": "property",
+      "declaration": "@NSCopying class var slugs: UnitMass { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitmass/slugs",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitDuration.hours",
+      "kind": "property",
+      "declaration": "@NSCopying class var hours: UnitDuration { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitduration/hours",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitDuration.minutes",
+      "kind": "property",
+      "declaration": "@NSCopying class var minutes: UnitDuration { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitduration/minutes",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitDuration.seconds",
+      "kind": "property",
+      "declaration": "@NSCopying class var seconds: UnitDuration { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitduration/seconds",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitDuration.milliseconds",
+      "kind": "property",
+      "declaration": "@NSCopying class var milliseconds: UnitDuration { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitduration/milliseconds",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitDuration.microseconds",
+      "kind": "property",
+      "declaration": "@NSCopying class var microseconds: UnitDuration { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitduration/microseconds",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitDuration.nanoseconds",
+      "kind": "property",
+      "declaration": "@NSCopying class var nanoseconds: UnitDuration { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitduration/nanoseconds",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitDuration.picoseconds",
+      "kind": "property",
+      "declaration": "@NSCopying class var picoseconds: UnitDuration { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitduration/picoseconds",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitTemperature.kelvin",
+      "kind": "property",
+      "declaration": "@NSCopying class var kelvin: UnitTemperature { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unittemperature/kelvin",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitTemperature.celsius",
+      "kind": "property",
+      "declaration": "@NSCopying class var celsius: UnitTemperature { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unittemperature/celsius",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitTemperature.fahrenheit",
+      "kind": "property",
+      "declaration": "@NSCopying class var fahrenheit: UnitTemperature { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unittemperature/fahrenheit",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "Unit:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension Unit : NSCopying",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unit",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "Unit:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension Unit : NSSecureCoding",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unit",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "Unit:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Unit : Sendable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unit",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitConverterLinear:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension UnitConverterLinear : NSSecureCoding",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitconverterlinear",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "UnitConverterLinear:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UnitConverterLinear : Sendable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/unitconverterlinear",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "NSMeasurement:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSMeasurement : NSCopying",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmeasurement",
+      "area": "Foundation/Measurement"
+    },
+    {
+      "name": "NSMeasurement:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSMeasurement : NSSecureCoding",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmeasurement",
+      "area": "Foundation/Measurement"
     }
   ]
 }
