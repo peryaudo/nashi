@@ -21,15 +21,18 @@ final class SetTests: XCTestCase {
         try expectChecks(220, of: try FrameworkBuild.made().program("Sets", in: setPrograms))
     }
 
-    /// The primitive members no subclass overrides, a negative capacity, a nil member and the
-    /// key-value coding of the root class are unimplemented and say so.
+    /// The primitive members no subclass overrides, a negative capacity, a nil member, the
+    /// key-value coding of the root class and the coding members, which wait for the archivers
+    /// (Foundation/NSCoding), are unimplemented and say so.
     func testWhatWaitsForAnotherAreaIsUnimplemented() throws {
         let program = try FrameworkBuild.made().program("Sets", in: setPrograms)
         for (argument, api) in [("bare-count", "NSSet.count"), ("bare-member", "NSSet.member(_:)"), ("bare-enumerator", "NSSet.objectEnumerator()"),
                                 ("bare-init", "NSSet.init(objects:count:)"), ("bare-add", "NSMutableSet.add(_:)"), ("bare-remove", "NSMutableSet.remove(_:)"),
                                 ("capacity", "NSMutableSet.init(capacity:)"), ("counted-capacity", "NSCountedSet.init(capacity:)"),
                                 ("nil-member", "NSSet.init(objects:count:)"), ("value-at", "NSObject.value(forKey:)"),
-                                ("value-of-string", "NSObject.value(forKey:)"), ("set-value-of-string", "NSObject.setValue(_:forKey:)")] {
+                                ("value-of-string", "NSObject.value(forKey:)"), ("set-value-of-string", "NSObject.setValue(_:forKey:)"),
+                                ("init-coder", "NSSet.init(coder:)"), ("mutable-init-coder", "NSSet.init(coder:)"), ("counted-init-coder", "NSSet.init(coder:)"),
+                                ("encode-with", "NSSet.encode(with:)"), ("null-init-coder", "NSNull.init(coder:)"), ("null-encode-with", "NSNull.encode(with:)")] {
             try expectUnimplemented(api, of: program, reaching: argument)
         }
         let ended = try execute([program.path, "nothing"], seconds: 120)

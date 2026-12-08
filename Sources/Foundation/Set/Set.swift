@@ -3,10 +3,11 @@
 // (docs/spec/Foundation/NSSet.md): the initializers of [Ov] (`init(objects:)`, the array literal,
 // `init(set:)` taking an NSSet), the class as a Sequence, the mirror, block enumeration and the
 // members passing a test, NSSet's representation as AnyHashable, and the conformances of NSNull.
-// The rest of the classes is NSSet.m and NSNull.m. `init(coder:)` and `encode(with:)` wait for
-// NSCoder, which the target does not declare yet.
+// The rest of the classes is NSSet.m and NSNull.m. `init(coder:)` and `encode(with:)` trap until
+// the archivers are (Foundation/NSCoding); NSMutableSet and NSCountedSet inherit NSSet's.
 
 import ObjectiveC
+internal import NashiRuntime
 
 extension NSSet {
     /// D13: the arguments as an array.
@@ -48,7 +49,17 @@ extension NSSet: CustomReflectable {
     }
 }
 
-extension NSSet: NSSecureCoding {}
+extension NSSet: NSSecureCoding {
+    @objc(initWithCoder:)
+    public convenience init?(coder: NSCoder) {
+        nashiUnimplemented("NSSet.init(coder:)")
+    }
+
+    @objc(encodeWithCoder:)
+    public func encode(with coder: NSCoder) {
+        nashiUnimplemented("NSSet.encode(with:)")
+    }
+}
 
 /// K3: the oracle's compiler refused NSSet, NSMutableSet and NSCountedSet where Sendable is
 /// required, the conformance being unavailable.
@@ -82,4 +93,14 @@ extension NSSet {
     }
 }
 
-extension NSNull: NSSecureCoding, @unchecked Sendable {}
+extension NSNull: NSSecureCoding, @unchecked Sendable {
+    @objc(initWithCoder:)
+    public convenience init?(coder: NSCoder) {
+        nashiUnimplemented("NSNull.init(coder:)")
+    }
+
+    @objc(encodeWithCoder:)
+    public func encode(with coder: NSCoder) {
+        nashiUnimplemented("NSNull.encode(with:)")
+    }
+}

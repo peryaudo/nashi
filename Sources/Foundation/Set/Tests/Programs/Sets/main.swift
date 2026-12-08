@@ -83,6 +83,12 @@ if CommandLine.arguments.count > 1 {
     case "value-at": _ = set(["a"]).value(forKey: "@count")
     case "value-of-string": _ = set(["a"]).value(forKey: "length")
     case "set-value-of-string": set(["a"]).setValue(num(1), forKey: "length")
+    case "init-coder": _ = NSSet(coder: NSCoder())
+    case "mutable-init-coder": _ = NSMutableSet(coder: NSCoder())
+    case "counted-init-coder": _ = NSCountedSet(coder: NSCoder())
+    case "encode-with": set(["a"]).encode(with: NSCoder())
+    case "null-init-coder": _ = NSNull(coder: NSCoder())
+    case "null-encode-with": NSNull().encode(with: NSCoder())
     default: break
     }
     print("returned from", CommandLine.arguments[1])
