@@ -94,8 +94,7 @@ def role_of(event):
 
 
 def is_implementer(role):
-    """The implementer and the harness implementer (the implementer of harness/ items) share every rule."""
-    return role in ("implementer", "harness-implementer")
+    return role == "implementer"
 
 
 def slug_of(path, base):

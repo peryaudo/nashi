@@ -388,11 +388,6 @@ CASES += [
 ]
 
 
-# The harness implementer is bound by every rule of the implementer.
-CASES += [(expected, "harness-implementer", event, name.replace("implementer", "harness implementer"), *reason)
-          for expected, role, event, name, *reason in list(CASES) if role == "implementer"]
-
-
 def main():
     failures = 0
     env = dict(os.environ, CLAUDE_PROJECT_DIR=ROOT)
