@@ -224,7 +224,7 @@ Shared rules:
 
 ### 4.6 The supervisor and `./dev`
 
-`./dev`, at the repository root, is run by the human in their own terminal and never by an agent. It runs `make setup`, starts the profiler (`tools/profiler`, a read-only localhost page over Claude Code's transcripts) as a child process, and runs Claude Code in the foreground as `nashi-supervisor` in `auto` permission mode, inside a memory-limited scope when the system offers one. The hook and deny rules (§8.3) remain the hard guards.
+`./dev`, at the repository root, is run by the human in their own terminal and never by an agent. It runs `make setup`, starts the profiler (`tools/profiler`, a read-only page on `0.0.0.0:8765`, for the human to read from another machine on the network, over Claude Code's transcripts) as a child process, and runs Claude Code in the foreground as `nashi-supervisor` in `auto` permission mode, inside a memory-limited scope when the system offers one. The hook and deny rules (§8.3) remain the hard guards.
 
 The supervisor is a dispatcher. It never decomposes work, never reads implementation details, and never reads `BACKLOG.md` whole.
 - **On start:** for every leftover item worktree in `git worktree list`, `harness/item park` if its branch has commits, otherwise `abandon`; the item stays in the backlog. It schedules an hourly in-session self-wake.

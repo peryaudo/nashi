@@ -9,11 +9,11 @@ make -s setup || exit 1
 . harness/env.sh
 port="${NASHI_PROFILER_PORT:-8765}"
 if ! (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then
-  tools/profiler --port "$port" >/dev/null 2>&1 &
+  tools/profiler --host 0.0.0.0 --port "$port" >/dev/null 2>&1 &
   profiler=$!
   trap 'kill "$profiler" 2>/dev/null' EXIT
 fi
-echo "profiler: http://127.0.0.1:$port/   (over SSH: ssh -L $port:127.0.0.1:$port $(hostname))"
+echo "profiler: http://$(hostname):$port/   (listening on 0.0.0.0:$port)"
 session=(claude --agent nashi-supervisor --model claude-opus-5-5 --permission-mode auto "Start.")
 # The session gets a memory-limited scope of its own, outside the slice of the builds and tests:
 # a runaway child is killed alone and the session lives on.

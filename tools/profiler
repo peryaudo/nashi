@@ -2,9 +2,10 @@
 # SPDX-License-Identifier: Apache-2.0
 """Real-time profiler of the agent loop: where its time goes and which models it uses.
 
-  tools/profiler [--port 8765] [--projects-dir DIR]
+  tools/profiler [--host 127.0.0.1] [--port 8765] [--projects-dir DIR]
 
-Serves one page on 127.0.0.1 and the JSON behind it at /api/data. Read-only: it reads Claude
+Serves one page on --host (./dev passes 0.0.0.0, so that the human reads it from another machine
+on the network) and the JSON behind it at /api/data. Read-only: it reads Claude
 Code's transcripts of this repository and /proc, and writes only its utilization samples under
 ~/.cache/nashi-profiler/.
 
@@ -414,6 +415,7 @@ tick();
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--projects-dir", default=os.path.join(
         os.path.expanduser("~/.claude/projects"), ROOT.replace("/", "-").replace(".", "-")))
@@ -438,8 +440,8 @@ def main():
         def log_message(self, *_):
             pass
 
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
-    print(f"profiler: http://127.0.0.1:{args.port}/", flush=True)
+    server = ThreadingHTTPServer((args.host, args.port), Handler)
+    print(f"profiler: http://{args.host}:{args.port}/", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
