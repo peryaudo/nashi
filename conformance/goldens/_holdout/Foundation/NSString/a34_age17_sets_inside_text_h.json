@@ -1,0 +1,44 @@
+{
+  "probe": "Foundation/NSString/a34_age17_sets_inside_text_h",
+  "records": [
+    {
+      "key": "rows",
+      "kind": "value",
+      "value": [
+        [
+          73189,
+          [true, "NSNotFound", 0],
+          [true, "NSNotFound", 0],
+          [true, "NSNotFound", 0]
+        ],
+        [
+          124615,
+          [true, "NSNotFound", 0],
+          [true, "NSNotFound", 0],
+          [true, "NSNotFound", 0]
+        ],
+        [
+          67912,
+          [true, "NSNotFound", 0],
+          [true, "NSNotFound", 0],
+          [true, "NSNotFound", 0]
+        ],
+        [
+          208896,
+          [true, "NSNotFound", 0],
+          [true, "NSNotFound", 0],
+          [true, "NSNotFound", 0]
+        ],
+        [
+          8385,
+          [true, "NSNotFound", 0],
+          [true, "NSNotFound", 0],
+          [true, "NSNotFound", 0]
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ab71fbda39ad2393e82cba316555a13a0e806915377c94cca8102ecfbd523f9"
+}

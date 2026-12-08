@@ -1,0 +1,49 @@
+{
+  "probe": "Foundation/NSString/a34_age17_2B73A_to_2CEAD",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": [
+        [
+          177978,
+          177983,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          183970,
+          183981,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6788dacd75ce3b42599a3afb20da5f7ba56588b4312e19b44d5944674ce1805"
+}

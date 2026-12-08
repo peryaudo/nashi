@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSString/a34_age17_case_word_16EA0_h",
+  "records": [
+    {
+      "key": "lowercased",
+      "kind": "value",
+      "value": [55323, 57019, 55323, 56992, 42959, 55323, 57043, 42958]
+    },
+    {
+      "key": "uppercased",
+      "kind": "value",
+      "value": [55323, 57019, 55323, 56992, 42959, 55323, 57043, 42958]
+    },
+    {
+      "key": "capitalized",
+      "kind": "value",
+      "value": [55323, 57019, 55323, 56992, 42959, 55323, 57043, 42958]
+    },
+    {
+      "key": "compare_lower",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "compare_upper",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcb4525185229573272264d0c87dd340b61a70d81466c3a8a8ae5427705beda7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_String_init_utf16CodeUnits_count",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1df29cf3d89d6790e5ead20d2417fd052e1d1f019b002b646f787ce1040ae134"
+}

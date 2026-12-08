@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a36_utf16_units_lone_low_last",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 65533]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2038b131a33c70c94158f9102503b5f5f51487c676a10594f4a6889c38882dde"
+}

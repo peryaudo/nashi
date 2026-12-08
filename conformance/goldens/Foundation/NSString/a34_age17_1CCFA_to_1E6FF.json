@@ -1,0 +1,109 @@
+{
+  "probe": "Foundation/NSString/a34_age17_1CCFA_to_1E6FF",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": [
+        [
+          118010,
+          118012,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          118458,
+          118480,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          118496,
+          118512,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          124608,
+          124638,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          124640,
+          124661,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          124670,
+          124671,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74cb7d511082b61c6516e18726c12aa630a5e01e23f1efbbe326a8b170fe9e66"
+}

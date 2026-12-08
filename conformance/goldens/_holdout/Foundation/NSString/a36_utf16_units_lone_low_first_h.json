@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a36_utf16_units_lone_low_first_h",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [65533, 120]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0acdf41e01d51116a7c62402977eb3b2c55a9f4e29f73df1b932cdf2f95706c"
+}

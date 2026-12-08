@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/a36_utf16_units_lone_high_equals_characters",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameUnits",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53b5012d3743c21132cd84017292309d1159393a045b2d2d75788fc5b2b68c61"
+}

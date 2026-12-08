@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/NSString/a34_age17_323B0_to_32BFF",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": [
+        [
+          205744,
+          207871,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23fd5139e7d120587826499d11cf96a2364918081f6df14f73b8f40be66b66ad"
+}

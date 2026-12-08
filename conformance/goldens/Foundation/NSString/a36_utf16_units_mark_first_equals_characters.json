@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/a36_utf16_units_mark_first_equals_characters",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameUnits",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1add40f8a69c0284df961b8767d5803da26a0ce71cbe897fe33d0a1bce93ce43"
+}

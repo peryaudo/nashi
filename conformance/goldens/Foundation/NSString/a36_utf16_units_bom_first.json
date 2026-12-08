@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a36_utf16_units_bom_first",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [65279, 97]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b85aea0f519cd813512161ebe46637b5bd8cc141ea999fef83d772b584af2464"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a36_utf16_units_count_splits_pair",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [65533]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a29cb319e0fc37c64c2cf5aaf38cc8aaba048cf2159a213628a3af658f1fea7"
+}

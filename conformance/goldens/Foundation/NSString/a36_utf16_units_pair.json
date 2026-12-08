@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a36_utf16_units_pair",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [55357, 56832]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "542b4291a8bb93f231a1cf5eb3cb175ba755b58fc18b55c148b214d6c0d8baa1"
+}

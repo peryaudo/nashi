@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/a36_utf16_units_mark_alone",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [769]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6577eb6679bb4b0198bbe2096500cf59b2112fbdbb90faac71d41e8ef7b3bcd3"
+}
