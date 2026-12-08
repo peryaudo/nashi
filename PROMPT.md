@@ -192,7 +192,7 @@ Each role's model is written in exactly one place, the `model:` field of its def
 | `nashi-probe-author` | Sonnet 5.5 | Writes public and holdout probes and compile probes from the memo; repairs probes the oracle rejected; answers findings in probes. Never reads implementation code |
 | `nashi-implementer` | Opus 5.5 | Implements and applies review findings. Never reads the holdout. Never edits probes |
 | `nashi-supervisor` | Opus 5.5 | Dispatcher (§4.6) |
-| `nashi-runner` | Haiku 5.5 | Runs exactly one long command via `harness/long-run` and returns its final JSON line. Interprets nothing |
+| `nashi-runner` | Sonnet 5.5 | Runs exactly one long command via `harness/long-run` and returns its final JSON line. Interprets nothing |
 
 Each role's standing instructions are in its agent definition, so the system prompt is the same for every task of that role; agents are not told to read sections of this file as a first step. Task-specific content goes at the end of the first user message, which ends with the fixed line `ITEM: <id>`. Nothing volatile (dates, progress, counters) goes into `CLAUDE.md`, an agent definition, or the start of a task message.
 

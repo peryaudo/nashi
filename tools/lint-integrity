@@ -34,7 +34,7 @@ AVAILABLE_MODELS = [FABLE, OPUS, SONNET, HAIKU]
 REQUIRED_MODELS = {
     "nashi-planner": FABLE, "nashi-spec-author": OPUS, "nashi-reviewer": FABLE,
     "nashi-probe-author": SONNET, "nashi-implementer": OPUS, "nashi-supervisor": OPUS,
-    "nashi-runner": HAIKU,
+    "nashi-runner": SONNET,
 }
 WORKFLOWS = ["area.js", "fix.js", "nightly.js"]
 BASH_TIMEOUT_MS = "240000"
