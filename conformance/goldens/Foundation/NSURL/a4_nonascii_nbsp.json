@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/a4_nonascii_nbsp",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b.t%C2%A0xt"
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b.t%C2%A0xt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "546657b37c38d48520ebdf6baa9db48030b0972dce7687d5250c9a426ecc1334"
+}

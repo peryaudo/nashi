@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/a4_nonascii_domain",
+  "records": [
+    {
+      "key": "points",
+      "kind": "value",
+      "value": [128, 133, 159, 160, 161, 173, 233, 255, 256, 937, 2047, 2048, 8232, 8233, 12288, 65279, 65533, 65535, 65536, 128512, 1114111]
+    },
+    {
+      "key": "nsurl_absoluteStrings",
+      "kind": "value",
+      "value": ["http://example.com/a/b.t%C2%80xt", "http://example.com/a/b.t%C2%85xt", "http://example.com/a/b.t%C2%9Fxt", "http://example.com/a/b.t%C2%A0xt", "http://example.com/a/b.t%C2%A1xt", "http://example.com/a/b.t%C2%ADxt", "http://example.com/a/b.t%C3%A9xt", "http://example.com/a/b.t%C3%BFxt", "http://example.com/a/b.t%C4%80xt", "http://example.com/a/b.t%CE%A9xt", "http://example.com/a/b.t%DF%BFxt", "http://example.com/a/b.t%E0%A0%80xt", "http://example.com/a/b.t%E2%80%A8xt", "http://example.com/a/b.t%E2%80%A9xt", "http://example.com/a/b.t%E3%80%80xt", "http://example.com/a/b.t%EF%BB%BFxt", "http://example.com/a/b.t%EF%BF%BDxt", "http://example.com/a/b.t%EF%BF%BFxt", "http://example.com/a/b.t%F0%90%80%80xt", "http://example.com/a/b.t%F0%9F%98%80xt", "http://example.com/a/b.t%F4%8F%BF%BFxt"]
+    },
+    {
+      "key": "url_absoluteStrings",
+      "kind": "value",
+      "value": ["http://example.com/a/b.t%C2%80xt", "http://example.com/a/b.t%C2%85xt", "http://example.com/a/b.t%C2%9Fxt", "http://example.com/a/b.t%C2%A0xt", "http://example.com/a/b.t%C2%A1xt", "http://example.com/a/b.t%C2%ADxt", "http://example.com/a/b.t%C3%A9xt", "http://example.com/a/b.t%C3%BFxt", "http://example.com/a/b.t%C4%80xt", "http://example.com/a/b.t%CE%A9xt", "http://example.com/a/b.t%DF%BFxt", "http://example.com/a/b.t%E0%A0%80xt", "http://example.com/a/b.t%E2%80%A8xt", "http://example.com/a/b.t%E2%80%A9xt", "http://example.com/a/b.t%E3%80%80xt", "http://example.com/a/b.t%EF%BB%BFxt", "http://example.com/a/b.t%EF%BF%BDxt", "http://example.com/a/b.t%EF%BF%BFxt", "http://example.com/a/b.t%F0%90%80%80xt", "http://example.com/a/b.t%F0%9F%98%80xt", "http://example.com/a/b.t%F4%8F%BF%BFxt"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6934a1173d6401661fb0ac859939b07aac3b042c354549a58f0d5d6c310d9466"
+}

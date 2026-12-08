@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/c3_path_string_nul",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a%00b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8c717ad001d96305d91183ca599b9b607d581ea4a5ed8a861fbce459831d115"
+}

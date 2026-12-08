@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/f11_class_domain_high",
+  "records": [
+    {
+      "key": "absoluteStrings",
+      "kind": "value",
+      "value": ["file:///na%80b", "file:///na%81b", "file:///na%82b", "file:///na%83b", "file:///na%84b", "file:///na%85b", "file:///na%86b", "file:///na%87b", "file:///na%88b", "file:///na%89b", "file:///na%8Ab", "file:///na%8Bb", "file:///na%8Cb", "file:///na%8Db", "file:///na%8Eb", "file:///na%8Fb", "file:///na%90b", "file:///na%91b", "file:///na%92b", "file:///na%93b", "file:///na%94b", "file:///na%95b", "file:///na%96b", "file:///na%97b", "file:///na%98b", "file:///na%99b", "file:///na%9Ab", "file:///na%9Bb", "file:///na%9Cb", "file:///na%9Db", "file:///na%9Eb", "file:///na%9Fb", "file:///na%A0b", "file:///na%A1b", "file:///na%A2b", "file:///na%A3b", "file:///na%A4b", "file:///na%A5b", "file:///na%A6b", "file:///na%A7b", "file:///na%A8b", "file:///na%A9b", "file:///na%AAb", "file:///na%ABb", "file:///na%ACb", "file:///na%ADb", "file:///na%AEb", "file:///na%AFb", "file:///na%B0b", "file:///na%B1b", "file:///na%B2b", "file:///na%B3b", "file:///na%B4b", "file:///na%B5b", "file:///na%B6b", "file:///na%B7b", "file:///na%B8b", "file:///na%B9b", "file:///na%BAb", "file:///na%BBb", "file:///na%BCb", "file:///na%BDb", "file:///na%BEb", "file:///na%BFb", "file:///na%C0b", "file:///na%C1b", "file:///na%C2b", "file:///na%C3b", "file:///na%C4b", "file:///na%C5b", "file:///na%C6b", "file:///na%C7b", "file:///na%C8b", "file:///na%C9b", "file:///na%CAb", "file:///na%CBb", "file:///na%CCb", "file:///na%CDb", "file:///na%CEb", "file:///na%CFb", "file:///na%D0b", "file:///na%D1b", "file:///na%D2b", "file:///na%D3b", "file:///na%D4b", "file:///na%D5b", "file:///na%D6b", "file:///na%D7b", "file:///na%D8b", "file:///na%D9b", "file:///na%DAb", "file:///na%DBb", "file:///na%DCb", "file:///na%DDb", "file:///na%DEb", "file:///na%DFb", "file:///na%E0b", "file:///na%E1b", "file:///na%E2b", "file:///na%E3b", "file:///na%E4b", "file:///na%E5b", "file:///na%E6b", "file:///na%E7b", "file:///na%E8b", "file:///na%E9b", "file:///na%EAb", "file:///na%EBb", "file:///na%ECb", "file:///na%EDb", "file:///na%EEb", "file:///na%EFb", "file:///na%F0b", "file:///na%F1b", "file:///na%F2b", "file:///na%F3b", "file:///na%F4b", "file:///na%F5b", "file:///na%F6b", "file:///na%F7b", "file:///na%F8b", "file:///na%F9b", "file:///na%FAb", "file:///na%FBb", "file:///na%FCb", "file:///na%FDb", "file:///na%FEb", "file:///na%FFb"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1443ab4f9047ee2665173b7a4435c64336f72c966628c1c8e22cdb5e59acdf7"
+}

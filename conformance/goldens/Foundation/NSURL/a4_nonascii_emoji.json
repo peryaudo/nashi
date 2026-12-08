@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/a4_nonascii_emoji",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b.t%F0%9F%98%80xt"
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b.t%F0%9F%98%80xt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "458ba6d845a0983776331629e89a45ecf77cdb74889ba99789dfebfa27e85579"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/a4_nonascii_hiragana",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b.t%E3%81%82xt"
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b.t%E3%81%82xt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1b58cf7f6963a16d56b445250730dd462960fbda5cbbc8fcc94ba0c74109b0c"
+}

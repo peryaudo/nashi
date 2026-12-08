@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/f11_class_domain_ascii",
+  "records": [
+    {
+      "key": "absoluteStrings",
+      "kind": "value",
+      "value": ["file:///na%01b", "file:///na%02b", "file:///na%03b", "file:///na%04b", "file:///na%05b", "file:///na%06b", "file:///na%07b", "file:///na%08b", "file:///na%09b", "file:///na%0Ab", "file:///na%0Bb", "file:///na%0Cb", "file:///na%0Db", "file:///na%0Eb", "file:///na%0Fb", "file:///na%10b", "file:///na%11b", "file:///na%12b", "file:///na%13b", "file:///na%14b", "file:///na%15b", "file:///na%16b", "file:///na%17b", "file:///na%18b", "file:///na%19b", "file:///na%1Ab", "file:///na%1Bb", "file:///na%1Cb", "file:///na%1Db", "file:///na%1Eb", "file:///na%1Fb", "file:///na%20b", "file:///na!b", "file:///na%22b", "file:///na%23b", "file:///na$b", "file:///na%25b", "file:///na&b", "file:///na'b", "file:///na(b", "file:///na)b", "file:///na*b", "file:///na+b", "file:///na,b", "file:///na-b", "file:///na.b", "file:///na/b", "file:///na0b", "file:///na1b", "file:///na2b", "file:///na3b", "file:///na4b", "file:///na5b", "file:///na6b", "file:///na7b", "file:///na8b", "file:///na9b", "file:///na:b", "file:///na%3Bb", "file:///na%3Cb", "file:///na=b", "file:///na%3Eb", "file:///na%3Fb", "file:///na@b", "file:///naAb", "file:///naBb", "file:///naCb", "file:///naDb", "file:///naEb", "file:///naFb", "file:///naGb", "file:///naHb", "file:///naIb", "file:///naJb", "file:///naKb", "file:///naLb", "file:///naMb", "file:///naNb", "file:///naOb", "file:///naPb", "file:///naQb", "file:///naRb", "file:///naSb", "file:///naTb", "file:///naUb", "file:///naVb", "file:///naWb", "file:///naXb", "file:///naYb", "file:///naZb", "file:///na%5Bb", "file:///na%5Cb", "file:///na%5Db", "file:///na%5Eb", "file:///na_b", "file:///na%60b", "file:///naab", "file:///nabb", "file:///nacb", "file:///nadb", "file:///naeb", "file:///nafb", "file:///nagb", "file:///nahb", "file:///naib", "file:///najb", "file:///nakb", "file:///nalb", "file:///namb", "file:///nanb", "file:///naob", "file:///napb", "file:///naqb", "file:///narb", "file:///nasb", "file:///natb", "file:///naub", "file:///navb", "file:///nawb", "file:///naxb", "file:///nayb", "file:///nazb", "file:///na%7Bb", "file:///na%7Cb", "file:///na%7Db", "file:///na~b", "file:///na%7Fb"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb3ef864e4b0b54c1071aae130daca62fd8bbde1fbbcc14dbcb7d339d2500bff"
+}
