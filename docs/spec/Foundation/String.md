@@ -825,8 +825,10 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
 - Y2. The `rawValue` of each of the eight `StringTransform` constants: Nashi takes the Core
   Foundation constant names of `CFStringTransform.c` (`")kCFStringTransformToLatin"` and the
   like). A probe recording `StringTransform.<name>.rawValue` for each settles it.
-  Probe: `stringTransform_raw_values`; the oracle has recorded no golden for it yet, so Nashi
-  keeps the Core Foundation names.
+  Probe: `stringTransform_raw_values` records only the eight constants the target declares
+  (nine others it once named are not declared and were removed); the oracle has recorded no
+  golden for it yet, so Nashi keeps the Core Foundation names until the runner's oracle run
+  of this probe answers.
 - Y3. Which characters `newlines` holds beyond those of X7: a probe recording, for each scalar of
   U+0000 to U+FFFF, whether `"<scalar>".rangeOfCharacter(from: .newlines)` is nil, records the set
   whole (R68).
