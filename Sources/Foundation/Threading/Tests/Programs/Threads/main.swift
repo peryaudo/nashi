@@ -341,6 +341,30 @@ do {
     check(setOnRunning == 47.0 / 62 && nanOnRunning == 47.0 / 62 && zeroOnRunning == 0, "a running thread's property goes onto the scale: \(setOnRunning) \(nanOnRunning) \(zeroOnRunning)")
     check(shared.list("fromMain") == [47.0, 16.0, 16.0].map { String($0 / 62) }, "the property on the thread itself is the class method: \(shared.list("fromMain"))")
 
+    // Set from another thread at once after `start()`, before the new thread has begun: the
+    // same answer as on a thread that reported that it runs.
+    let setAtStart = Thread {
+        _ = shared.wait { shared["setAtStart"] == 1 }
+        shared.append(String(Thread.threadPriority()), to: "atStart")
+    }
+    setAtStart.start()
+    setAtStart.threadPriority = 0.0
+    let zeroAtStart = setAtStart.threadPriority
+    shared["setAtStart"] = 1
+    check(shared.wait { shared.list("atStart").count == 1 }, "a thread set to 0 at once after start() runs on")
+    check(zeroAtStart == 0 && shared.list("atStart") == [String(0.0)], "and reads 0 inside and out: \(zeroAtStart) \(shared.list("atStart"))")
+    var lostAtStart: [Double] = []
+    for _ in 0..<50 {
+        let raced = Thread {}
+        raced.start()
+        raced.threadPriority = 0.75
+        let read = raced.threadPriority
+        if !(read == 47.0 / 62 || (read == 0.75 && raced.isFinished)) {
+            lostAtStart.append(read)
+        }
+    }
+    check(lostAtStart.isEmpty, "a value set at once after start() is not lost: \(lostAtStart)")
+
     let stoppedBySelf = Thread {
         shared["enteredSelf0"] = 1
         Thread.current.threadPriority = 0.0
