@@ -7,12 +7,12 @@
       "value": 1
     },
     {
-      "key": "first_double",
+      "key": "kept_is",
       "kind": "value",
-      "value": 1.0
+      "value": [true, false, false]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f9983433c7af7469f1776e9ea925ec8768faf479fcba203cd2a4a73c0e7f5142"
+  "source_sha256": "09b9f24e08aae6a26a1530643ae8885424bdecf997e78fac671047c780b6e415"
 }

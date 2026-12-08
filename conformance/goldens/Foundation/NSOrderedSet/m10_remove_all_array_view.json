@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSOrderedSet/m10_remove_all_array_view",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "after_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "contains_a",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdf1d8a222400293ecc7040e179a5d3a70d32fb30626f2aa383adb5251eed40a"
+}

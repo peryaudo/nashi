@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/w3_intersectset_disjoint",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8ae0ffbfa079ce6b6f0df71bcdc7b3f4fc2e1d19db5a08fad89b9adf840c238"
+}

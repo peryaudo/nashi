@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/m7_remove_at_last",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28335c631ce49fdacf6507f12d5bae563bf2af86537ab83a536092e96346f627"
+}

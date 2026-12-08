@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/o1_sortedarray_equal_keys",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["c", "a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5412cc52eb29076aeccb2daedba5be6bae75d382afdb0753472a31276d24906b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/m17_exchange_last",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["c", "b", "a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b572094144ec5c5b0d1453f27470c8b7a1f795d7baee6fecbf1c5ee87229f818"
+}

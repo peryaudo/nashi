@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/w2_minusset_disjoint",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9df7fb7fcaf511f58171a35aba270ed293f017441d4e6c6a5dab82ff25cb738f"
+}

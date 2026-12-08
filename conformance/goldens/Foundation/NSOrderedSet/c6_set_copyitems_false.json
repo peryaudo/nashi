@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSOrderedSet/c6_set_copyitems_false",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "copies",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "546d4b1ef332705c12b81d58a35328b00af246e773414dd2c06187126a284028"
+}

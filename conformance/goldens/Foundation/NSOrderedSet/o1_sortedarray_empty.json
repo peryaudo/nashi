@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/o1_sortedarray_empty",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a7e83b459af029d7700f8752f3e1fb0fcdf2e8d5c24ad531e9edd7fff54c503"
+}

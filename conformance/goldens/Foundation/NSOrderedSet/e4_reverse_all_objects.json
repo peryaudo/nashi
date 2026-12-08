@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/e4_reverse_all_objects",
+  "records": [
+    {
+      "key": "all",
+      "kind": "value",
+      "value": ["c", "b", "a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4667f2a2ec11e1e8cb37dd5bb46bd94a5a6081856fbc6673a2fc06bb05b83b40"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/e4_reverse_empty",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8155e9dd060be7c4c9880cb881fbc85bf16c9c4c58da3ae9022c4c27f6e8cd6a"
+}

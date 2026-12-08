@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/m9_remove_objects_in_range_3_1",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bef3d96058495ee651d7d7fea59a5ea54f4b864ec115fe2a771ff8cce245c87b"
+}

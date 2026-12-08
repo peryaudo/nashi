@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/m17_exchange_adjacent",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "c", "b", "d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "426fb7a1eda46606042167065aafc3238e2a0822a33a8c937a3c17482cb23244"
+}

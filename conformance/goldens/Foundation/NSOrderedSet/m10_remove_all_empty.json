@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSOrderedSet/m10_remove_all_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2f3c907ab4abd2d1b4965f00ecee967b0c0bc251a39f1c38e1feb3ae6013a50"
+}
