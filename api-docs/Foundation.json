@@ -49601,6 +49601,25 @@
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Date.swift",
       "area": "Foundation/Date"
+    },
+    {
+      "name": "Date.ReferenceType",
+      "kind": "typealias",
+      "declaration": "typealias ReferenceType = NSDate",
+      "requirementOf": "ReferenceConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/referenceconvertible/referencetype",
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_conforms_reference_convertible"
     }
   ]
 }
