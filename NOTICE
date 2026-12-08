@@ -101,7 +101,9 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   stdlib/public/Darwin/Foundation/Notification.swift of the same tag,
   for the equality, hash, description and bridging of Notification;
   stdlib/public/Darwin/Foundation/NSStringAPI.swift of the same tag,
-  for the String that String(utf16CodeUnits:count:) makes.
+  for the String that String(utf16CodeUnits:count:) makes;
+  stdlib/public/Darwin/Foundation/Data.swift of the same tag, for the
+  conversion between Data and NSData (Sources/Foundation/Data/NSData.swift).
   llvm-project (https://github.com/swiftlang/llvm-project), part of the
   LLVM Project, Copyright the LLVM Project contributors. Apache License,
   Version 2.0, with the LLVM Exceptions (Apache-2.0 WITH LLVM-exception),
@@ -114,7 +116,9 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   swift-foundation/), Apache-2.0 WITH Swift-exception.
   Sources/FoundationEssentials/String/String+Path.swift, for the
   characters a path extension may not hold (Sources/Foundation/String/
-  StringPaths.swift).
+  StringPaths.swift); Sources/FoundationEssentials/Data/Data+Bridging.swift,
+  for the conversion between Data and NSData (Sources/Foundation/Data/
+  NSData.swift).
 
 Data adapted into Nashi's own files under Sources/:
   Unicode Character Database (UnicodeData.txt,

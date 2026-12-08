@@ -3,3 +3,10 @@ module _FoundationCShims {
 
     export *
 }
+
+// Nashi: the option sets of NSData (NashiDataOptions.h).
+module _NashiDataOptions {
+    header "NashiDataOptions.h"
+
+    export *
+}

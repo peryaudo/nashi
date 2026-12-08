@@ -110,3 +110,41 @@ upstream's other hooks of that module are replaced, with ICU's date formatter: t
 pattern upstream's comment gives for the framework, in GMT, and with a locale the full date
 and time styles of the locale in the default time zone, neither lenient, each given the
 instant rounded to the nearest millisecond (A10 to A17, A25).
+
+### `data-legacy-abi`
+
+`Foundation/Data` (2026-12-08, `docs/spec/Foundation/Data.md`, "Observed"). `build-frameworks`
+compiles FoundationEssentials with `DATA_LEGACY_ABI`, as upstream's `Package.swift` does for
+iOS, so `Data` has the inline form of at most 14 bytes the goldens show. The file that holds the
+representation of `Data` under that condition,
+`FoundationEssentials/Data/Representations/Data+LegacyRepresentation.swift`, which the
+`CMakeLists.txt` files leave out, is taken on 2026-12-08 from the same commit as the rest. Where
+the goldens answer as the Foundation overlay Apple published does (swiftlang/swift,
+swift-5.4-RELEASE, `stdlib/public/Darwin/Foundation/Data.swift`) and not as these sources do, the
+sources follow the overlay, each place marked `Nashi:`: the hash of a value that is not inline
+takes at most its first 80 bytes (`Data/Representations/Data+InlineSlice.swift`,
+`Data+LargeSlice.swift`); the mirror has its `bytes` child below 64 bytes (`Data/Data.swift`);
+`enumerateBytes(_:)` enumerates the representation (`Data/Data+Deprecated.swift`).
+
+### `data-option-aliases`
+
+The five option sets of `Data` (`ReadingOptions`, `WritingOptions`, `Base64EncodingOptions`,
+`Base64DecodingOptions`, `SearchOptions`) are aliases of C types, as on iOS, where they are the
+imported `NSData` options: Nashi's header `_FoundationCShims/include/NashiDataOptions.h`
+declares them as the module `_NashiDataOptions` of `_FoundationCShims/include/module.modulemap`,
+and the structs upstream declares where the framework is not built are replaced by the
+aliases (`Data/Data+Reading.swift`, `Data+Writing.swift`, `Data+Base64.swift`,
+`Data+Searching.swift`); `Data/Data+WritingOptions.swift`, `FileManager/FileManager+Files.swift`
+and `String/String+IO.swift` import the module for its members.
+
+### `cocoa-error-domain`
+
+`CocoaError`, where the framework is not built, states `_domain` and `_code`, so that an
+NSError made of it has the Cocoa domain and its code, as on iOS (`Error/CocoaError.swift`).
+
+### `data-nashi-bridging`
+
+Nashi's added file `Data/Data+NashiBridging.swift` (Apache-2.0) gives the module Foundation,
+compiled with the same package name, the `package` members its conversion between `Data` and
+`NSData` needs: the storage and range of a value that is not inline, and a value over the bytes
+of a reference, made as the overlay's `__DataStorage(immutableReference:offset:)` is.

@@ -71,6 +71,11 @@ public struct CocoaError : Error {
     }
     
     public static var errorDomain: String { "NSCocoaErrorDomain" }
+
+    // Nashi: the domain and the code an NSError made of the value has, as on iOS, where the
+    // type is a bridged NSError of the Cocoa domain.
+    public var _domain: String { Self.errorDomain }
+    public var _code: Int { code.rawValue }
 }
 #endif
 

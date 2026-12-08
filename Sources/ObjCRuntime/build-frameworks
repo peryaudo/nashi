@@ -133,6 +133,10 @@ FOUNDATION_FEATURES = {
     "FoundationInternationalization": ("AccessLevelOnImport", "Lifetimes", "ImportMacroAliases", "StrictConcurrency"),
 }
 FOUNDATION_UPCOMING = ("InferSendableFromCaptures", "MemberImportVisibility")
+# Upstream's Package.swift defines DATA_LEGACY_ABI for FoundationEssentials on Apple's platforms,
+# iOS among them: Data takes the representation of the iOS framework (an inline form of up to 14
+# bytes, slices, and a large form; Data+LegacyRepresentation.swift).
+FOUNDATION_OPTIONS = {"FoundationEssentials": ["-DDATA_LEGACY_ABI"]}
 # The memory a compiler thread is given room for. A file of Foundation takes about 220 MiB in its
 # frontend, FoundationEssentials compiled whole about 1.4 GiB with one thread, and the tests of the
 # package build the frameworks in three of their targets at once, in the limits of one command.
@@ -482,6 +486,7 @@ def value_type_steps(third_party, work, swiftc, clang, triple, threads):
         # framework for its own OS may; the declarations keep their versions for the clients.
         options = ["-package-name", "SwiftFoundation", "-Xcc", "-D_GNU_SOURCE", "-Xcc", "-fno-omit-frame-pointer",
                    "-Xfrontend", "-disable-availability-checking"]
+        options += FOUNDATION_OPTIONS.get(name, [])
         for feature in FOUNDATION_FEATURES[name]:
             options += ["-enable-experimental-feature", feature]
         for feature in FOUNDATION_UPCOMING:
@@ -630,9 +635,12 @@ def build(out, swiftc, timeout, third_party, official):
     steps += compiling(foundation_commands)
     # Foundation's Swift classes take closures from Objective-C as blocks (RunLoop, Timer), and the
     # driver does not name the Blocks runtime itself (toolchain/README.md, "Left open"). The
-    # formatters call ICU, whose module map names no library to link.
+    # formatters call ICU, whose module map names no library to link. It is of the package of the
+    # value types, whose `package` members the conversion of Data reads
+    # (ThirdParty/swift-foundation/README.md).
     steps.append(Step(lambda: swift_library("Foundation", "Foundation", foundation_swift + foundation_objects,
-                                            ["-import-underlying-module", "-lBlocksRuntime", "-l_FoundationICU"]), threads, list(steps)))
+                                            ["-import-underlying-module", "-lBlocksRuntime", "-l_FoundationICU",
+                                             "-package-name", "SwiftFoundation"]), threads, list(steps)))
     at_once(steps, threads)
 
     os.makedirs(os.path.join(out, "toolchain"))

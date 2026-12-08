@@ -10,6 +10,9 @@
 //
 //===----------------------------------------------------------------------===//
 
+// Nashi: the option sets are the C types of NashiDataOptions.h, as on iOS.
+public import _NashiDataOptions
+
 @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
 extension Data {
 #if FOUNDATION_FRAMEWORK
@@ -17,17 +20,7 @@ extension Data {
     public typealias SearchOptions = NSData.SearchOptions
 #else
     /// Options that control a data search operation.
-    public struct SearchOptions : OptionSet, Sendable {
-        public let rawValue: UInt
-
-        public init(rawValue: UInt) {
-            self.rawValue = rawValue
-        }
-        /// Search from the end of the data object.
-        public static let backwards = SearchOptions(rawValue: 1 << 0)
-        /// Search is limited to start (or end, if searching backwards) of the data object.
-        public static let anchored  = SearchOptions(rawValue: 1 << 1)
-    }
+    public typealias SearchOptions = NSDataSearchOptions
 #endif
 
     /// Find the given `Data` in the content of this `Data`.

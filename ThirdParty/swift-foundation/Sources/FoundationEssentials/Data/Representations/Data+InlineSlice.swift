@@ -299,7 +299,9 @@ extension Data {
         func hash(into hasher: inout Hasher) {
             hasher.combine(count)
             
-            self.withUnsafeBytes { bytes in
+            // Nashi: at most the first 80 bytes, as the iOS overlay hashes a value that is not inline.
+            let range = startIndex ..< Swift.min(startIndex + 80, endIndex)
+            storage.withUnsafeBytes(in: range) { bytes in
                 hasher.combine(bytes: bytes)
             }
         }

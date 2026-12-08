@@ -55,9 +55,7 @@ extension Data {
     /// - parameter block: The closure to invoke for each region of data. You may stop the enumeration by setting the `stop` parameter to `true`.
     @available(swift, deprecated: 5, message: "use `regions` or `for-in` instead")
     public func enumerateBytes(_ block: (_ buffer: UnsafeBufferPointer<UInt8>, _ byteIndex: Index, _ stop: inout Bool) -> Void) {
-        self.withUnsafeBytes {
-            var stop = false
-            block($0.assumingMemoryBound(to: UInt8.self), 0, &stop)
-        }
+        // Nashi: the representation enumerates, as the iOS overlay has it.
+        _representation.enumerateBytes(block)
     }
 }

@@ -10,6 +10,9 @@
 //
 //===----------------------------------------------------------------------===//
 
+// Nashi: the option sets of Data are the C types of NashiDataOptions.h.
+internal import _NashiDataOptions
+
 #if FOUNDATION_FRAMEWORK
 internal import _ForSwiftFoundation
 #endif

@@ -18,6 +18,8 @@ internal import DarwinPrivate // for VREG
 #endif
 
 internal import _FoundationCShims
+// Nashi: the option sets are the C types of NashiDataOptions.h, as on iOS.
+public import _NashiDataOptions
 
 #if canImport(Darwin)
 import Darwin
@@ -816,37 +818,8 @@ extension Data {
     /// Options to control the writing of data to a URL.
     public typealias WritingOptions = NSData.WritingOptions
 #else
-    
-    // This is imported from the ObjC 'option set', which is actually a combination of an option and an enumeration (file protection).
     /// Options to control the writing of data to a URL.
-    public struct WritingOptions : OptionSet, Sendable {
-        public let rawValue: UInt
-        public init(rawValue: UInt) { self.rawValue = rawValue }
-        
-        /// An option to write data to an auxiliary file first and then replace the original file with the auxiliary file when the write completes.
-#if os(WASI)
-        @available(*, unavailable, message: "atomic writing is unavailable in WASI because temporary files are not supported")
-#endif
-        public static let atomic = WritingOptions(rawValue: 1 << 0)
-        
-        /// An option that attempts to write data to a file and fails with an error if the destination file already exists.
-        public static let withoutOverwriting = WritingOptions(rawValue: 1 << 1)
-        
-        /// An option to not encrypt the file when writing it out.
-        public static let noFileProtection = WritingOptions(rawValue: 0x10000000)
-        
-        /// An option to make the file accessible only while the device is unlocked.
-        public static let completeFileProtection = WritingOptions(rawValue: 0x20000000)
-        
-        /// An option to allow the file to be accessible while the device is unlocked or the file is already open.
-        public static let completeFileProtectionUnlessOpen = WritingOptions(rawValue: 0x30000000)
-        
-        /// An option to allow the file to be accessible after a user first unlocks the device.
-        public static let completeFileProtectionUntilFirstUserAuthentication = WritingOptions(rawValue: 0x40000000)
-        
-        /// An option the system uses when determining the file protection options that the system assigns to the data.
-        public static let fileProtectionMask = WritingOptions(rawValue: 0xf0000000)
-    }
+    public typealias WritingOptions = NSDataWritingOptions
 #endif
     
     /// Writes the contents of the data buffer to a location.

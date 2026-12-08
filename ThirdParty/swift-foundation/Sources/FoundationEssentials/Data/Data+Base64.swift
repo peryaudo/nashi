@@ -10,6 +10,9 @@
 //
 //===----------------------------------------------------------------------===//
 
+// Nashi: the option sets are the C types of NashiDataOptions.h, as on iOS.
+public import _NashiDataOptions
+
 #if canImport(Darwin)
 import Darwin
 #elseif canImport(Bionic)
@@ -30,35 +33,12 @@ import stdlib_h
 #endif
 
 #if !FOUNDATION_FRAMEWORK
+@available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
 extension Data {
-    
-    @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public struct Base64EncodingOptions : OptionSet, Sendable {
-        public let rawValue: UInt
-        
-        public init(rawValue: UInt) {
-            self.rawValue = rawValue
-        }
-        /// Set the maximum line length to 64 characters, after which a line ending is inserted.
-        public static let lineLength64Characters = Base64EncodingOptions(rawValue: 1 << 0)
-        /// Set the maximum line length to 76 characters, after which a line ending is inserted.
-        public static let lineLength76Characters = Base64EncodingOptions(rawValue: 1 << 1)
-        /// When a maximum line length is set, specify that the line ending to insert should include a carriage return.
-        public static let endLineWithCarriageReturn = Base64EncodingOptions(rawValue: 1 << 4)
-        /// When a maximum line length is set, specify that the line ending to insert should include a line feed.
-        public static let endLineWithLineFeed       = Base64EncodingOptions(rawValue: 1 << 5)
-    }
-    
-    @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public struct Base64DecodingOptions : OptionSet, Sendable {
-        public let rawValue: UInt
-        
-        public init(rawValue: UInt) {
-            self.rawValue = rawValue
-        }
-        /// Modify the decoding algorithm so that it ignores unknown non-Base-64 bytes, including line ending characters.
-        public static let ignoreUnknownCharacters = Base64DecodingOptions(rawValue: 1 << 0)
-    }
+    /// Options to use when encoding data.
+    public typealias Base64EncodingOptions = NSDataBase64EncodingOptions
+    /// Options to use when decoding data.
+    public typealias Base64DecodingOptions = NSDataBase64DecodingOptions
 }
 #else
 @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)

@@ -7,4 +7,6 @@
 
 @_exported import FoundationEssentials
 @_exported import FoundationInternationalization
+// The option sets of NSData, which Data names (ThirdParty/swift-foundation/README.md).
+@_exported import _NashiDataOptions
 @_exported import Glibc

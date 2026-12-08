@@ -1176,7 +1176,8 @@ extension Data : CustomStringConvertible, CustomDebugStringConvertible, CustomRe
         }
 
         // Minimal size data is output as an array
-        if nBytes < 256 {
+        // Nashi: below 64 bytes, as the iOS overlay has it.
+        if nBytes < 64 {
             children.append((label: "bytes", value: Array(self)))
         }
 

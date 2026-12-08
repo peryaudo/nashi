@@ -15,6 +15,8 @@ internal import _ForSwiftFoundation
 #endif
 
 internal import _FoundationCShims
+// Nashi: the option sets are the C types of NashiDataOptions.h, as on iOS.
+public import _NashiDataOptions
 
 #if canImport(Darwin)
 import Darwin
@@ -523,14 +525,7 @@ extension Data {
     public typealias ReadingOptions = NSData.ReadingOptions
 #else
     /// Options to control the reading of data from a URL.
-    public struct ReadingOptions : OptionSet, Sendable {
-        public let rawValue: UInt
-        public init(rawValue: UInt) { self.rawValue = rawValue }
-        
-        public static let mappedIfSafe = ReadingOptions(rawValue: 1 << 0)
-        public static let uncached = ReadingOptions(rawValue: 1 << 1)
-        public static let alwaysMapped = ReadingOptions(rawValue: 1 << 3)
-    }
+    public typealias ReadingOptions = NSDataReadingOptions
 #endif
     
 #if !FOUNDATION_FRAMEWORK
