@@ -1340,6 +1340,13 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   first member (the remover) was sent `isEqual(_:)`, so a set that never sends it to the first
   member is told apart from one that does and tolerates the removal. `z3_swift_set_repeated` repeats Z3 over 200 sets of two `NSNull()`; its golden records
   0 sets whose count is not 1 and 200 pairs of equal hash values, the kept branch reported the same on its build; on main, with the toolchain's `NSSet`, it fails (200 sets whose count is not 1, 0 pairs of equal hash values).
+- N13. Whether the capacity of `NSMutableSet.init(capacity:)` and `NSCountedSet.init(capacity:)`
+  sizes the table the members go into, and so their order (D15, D16): the goldens record only
+  counts (C9). The build takes the capacity as a hint that sizes no table, as CoreFoundation's
+  `CFSetCreateMutable` takes it (swiftlang/swift-corelibs-foundation at swift-6.4.3-RELEASE,
+  Sources/CoreFoundation/CFSet.c), which also leaves a capacity of any size an empty set without
+  memory. Settled by `allObjects` of `NSMutableSet(capacity: 20)` after the integers 0 to 6 are
+  added, beside that of `NSMutableSet()` given the same members.
 
 ## Ended the process
 

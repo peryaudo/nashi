@@ -305,6 +305,7 @@ static id newImmutable(const id *objects, NSUInteger count) {
 
 static id newMutable(const id *objects, NSUInteger count) {
     _NashiMutableSet *set = [[_NashiMutableSet alloc] initWithCapacity:count];
+    _NashiTableResize(&set->_table, _NashiTableHolding(count));
     for (NSUInteger index = 0; index < count; index++) {
         addMember(&set->_table, objects[index], "NSSet.init(objects:count:)");
     }
@@ -745,19 +746,20 @@ static NSSet *adding(NSSet *set, const id *others, NSUInteger otherCount) {
     return [super init];
 }
 
-// The capacity is only where the table starts; the oracle's process ended for a negative one
-// (C9).
+// The capacity is a hint (D15) that sizes no table, as CoreFoundation's mutable sets take it
+// (swiftlang/swift-corelibs-foundation at swift-6.4.3-RELEASE,
+// Sources/CoreFoundation/CFSet.c, CFSetCreateMutable); the oracle's process ended for a
+// negative one (C9).
 - (instancetype)initWithCapacity:(NSUInteger)numItems {
     if ((NSInteger)numItems < 0) {
         NASHI_UNIMPLEMENTED("NSMutableSet.init(capacity:)");
     }
-    self = [super initWithCapacity:numItems];
-    _NashiTableResize(&_table, _NashiTableHolding(numItems));
-    return self;
+    return [super initWithCapacity:numItems];
 }
 
 - (instancetype)initWithObjects:(const id *)objects count:(NSUInteger)cnt {
     self = [self initWithCapacity:cnt];
+    _NashiTableResize(&_table, _NashiTableHolding(cnt));
     for (NSUInteger index = 0; index < cnt; index++) {
         addMember(&_table, objects[index], "NSSet.init(objects:count:)");
     }
@@ -931,14 +933,13 @@ static NSCountedSet *countedCopy(const NashiTable *table) {
     return [self initWithCapacity:0];
 }
 
-// D16: the capacity is a hint; the oracle's process ended for a negative one (C9).
+// D16: the capacity is a hint that sizes no table, as for NSMutableSet; the oracle's process
+// ended for a negative one (C9).
 - (instancetype)initWithCapacity:(NSUInteger)numItems {
     if ((NSInteger)numItems < 0) {
         NASHI_UNIMPLEMENTED("NSCountedSet.init(capacity:)");
     }
-    self = [super initWithCapacity:numItems];
-    _NashiTableResize(&_table, _NashiTableHolding(numItems));
-    return self;
+    return [super initWithCapacity:numItems];
 }
 
 // C11, K6: each object of the C array is counted, repeats included.
@@ -946,6 +947,7 @@ static NSCountedSet *countedCopy(const NashiTable *table) {
 #pragma clang diagnostic ignored "-Wobjc-designated-initializers"
 - (instancetype)initWithObjects:(const id *)objects count:(NSUInteger)cnt {
     self = [self initWithCapacity:cnt];
+    _NashiTableResize(&_table, _NashiTableHolding(cnt));
     for (NSUInteger index = 0; index < cnt; index++) {
         addCounted(&_table, objects[index], "NSSet.init(objects:count:)");
     }

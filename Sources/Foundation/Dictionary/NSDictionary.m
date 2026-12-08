@@ -95,22 +95,23 @@ static void addIfAbsent(Table *table, id key, id value, BOOL copyKey) {
 // Sets the value of a key: an equal key that is there stays and gets the value, any other key
 // is copied in, and the table searched again when copying changed it.
 static void setEntry(Table *table, id key, id value) {
+    // Retained before the search, so that nothing the table does not own runs between the search
+    // and the store but the copy, after which a changed table is searched again.
+    [value retain];
     for (;;) {
         NashiTablePlace place;
         NSUInteger bucket = _NashiTableFind(table, key, &place);
         if (bucket != NSNotFound) {
             id old = valueAt(table, bucket);
-            table->values[bucket] = [value retain];
+            table->values[bucket] = value;
             [old release];
             return;
         }
         id copy = [key copyWithZone:NULL];
-        [value retain];
         if (_NashiTableInsert(table, &place, copy, value)) {
             return;
         }
         [copy release];
-        [value release];
     }
 }
 
