@@ -725,7 +725,10 @@ release 5.4); the sources each part is adapted from are recorded in `THIRD_PARTY
   `CFStringGetMaximumSizeForEncoding` in `CFString.c` does; 2 for Shift JIS, where the
   simulator contradicts that function's default of 1 (E12); 1 for the others, Windows Latin 1
   among them),
-  `canBeConverted`; Windows Latin 1 from the tables of `CFBuiltinConverters.c`; the encodings
+  `canBeConverted`; Windows Latin 1 from the tables of `CFBuiltinConverters.c`; Shift JIS by
+  ICU's converter of that name; Japanese EUC by ICU's `EUC-JP` converter without code set 3
+  (JIS X 0212, the characters that start with byte 0x8F), so it writes ASCII, JIS X 0201 kana
+  and JIS X 0208 (E13), reads no byte 0x8F, and its `maximumLengthOfBytes` traps (X12); the encodings
   of one byte per character compose a letter with its marks where that gives one character of
   the encoding. swift-foundation hands what it has no code for to
   `_cfStringEncodingConvert` and `_cfMakeStringFromBytes`, which Nashi's `Foundation` replaces
@@ -813,6 +816,11 @@ Answered by the oracle run (public goldens), as the implementation uses them:
   Oracle answers: the simulator contradicts that for Shift JIS. It is twice the UTF-16 length
   for Shift JIS (`"\u{3042}a"` gives 4, `"abc"` 6) and the UTF-16 length for Windows Latin 1
   (`"\u{3042}a"` gives 2) (`maximumLengthOfBytes_shift_jis`). Nashi now takes these answers.
+- E13. `canBeConverted(to: .japaneseEUC)`: Oracle answers: true for `"\u{3042}\u{30AB}"`
+  (JIS X 0208 kana), U+03B1 (JIS X 0208 Greek) and `"abc"`, false for U+00E9
+  (`canBeConverted_euc_jp_kana`). U+00E9 is in JIS X 0212 alone, so the simulator's Japanese EUC
+  does not write code set 3; Nashi writes the code sets 0 to 2 only. That code set 2 (JIS X 0201
+  kana, byte 0x8E) is written is taken from the EUC-JP layout, not from a golden (X12).
 
 Not probed (target; X3 and X10 are now E10 and E12), each the documented-permitted choice that
 assumes least, and the probe that would settle it:
@@ -822,7 +830,7 @@ assumes least, and the probe that would settle it:
   `nashiUnimplemented`. Settled by no probe (a trap gets no golden).
 - X2. `lengthOfBytes(using: .nonLossyASCII)` and a lossy conversion to it trap as not
   implemented; `canBeConverted(to: .nonLossyASCII)` is true (`canBeConverted_non_lossy_ascii`).
-  Encodings other than the eleven of the string class, Windows Latin 1 and Shift JIS trap
+  Encodings other than the eleven of the string class, Windows Latin 1, Shift JIS and Japanese EUC trap
   (`nashiUnimplemented`) in the members of this file and in swift-foundation's hand-offs. A
   probe recording `lengthOfBytes(using: .nonLossyASCII)` of `"a\u{E9}\u{3042}\\"` settles the
   first.
@@ -848,6 +856,12 @@ assumes least, and the probe that would settle it:
   2^64 - 1 or the value at its own size; a probe recording
   `String(format: "%hu %hhu", locale: Locale(identifier: "en_US"), -1 as Int32, -1 as Int32)`
   settles it.
+- X12. Japanese EUC beyond E13: whether half-width kana (U+FF71) can be converted, whether
+  bytes of code set 3 (`8F AB B1`) are read, and `maximumLengthOfBytes(using: .japaneseEUC)`,
+  which traps (`nashiUnimplemented`) as no golden gives its factor. A probe recording
+  `"\u{FF71}".canBeConverted(to: .japaneseEUC)`, `String(data: Data([0x8F, 0xAB, 0xB1]),
+  encoding: .japaneseEUC)` and `"\u{3042}a".maximumLengthOfBytes(using: .japaneseEUC)`
+  settles them; a lossy conversion writes `?` as E6 takes for the others.
 - X11. `addingPercentEncoding` with `urlPathAllowed` of a `:` after a `/`, and with
   `urlHostAllowed` of a string that starts with `[` and ends with `]` (E4): Nashi follows
   `URLEncoder.swift`; probes recording `"a/b:c"` with the path set and `"[::1 x]"` with the host

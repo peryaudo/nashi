@@ -339,6 +339,7 @@ extension StringProtocol {
         case .standard(.utf32): return count * 4
         case .standard, .windows1252: return count
         case .shiftJIS: return count * 2
+        case .japaneseEUC: nashiUnimplemented("StringProtocol.maximumLengthOfBytes(using:)")
         case .nonLossyASCII: return count * 6
         }
     }
@@ -684,16 +685,18 @@ private func expandTemplate(_ template: [UInt16], match: [Range<Int>?], in units
 
 /// The encodings of String.Encoding that the members of this file convert to: those of the
 /// string class, Windows Latin 1 (the tables of __CFConverterWinLatin1 in
-/// Sources/CoreFoundation/CFBuiltinConverters.c), Shift JIS (ICU's converter of that name), and
-/// the non-lossy ASCII, which writes every character. Any other encoding is not implemented.
+/// Sources/CoreFoundation/CFBuiltinConverters.c), Shift JIS (ICU's converter of that name),
+/// Japanese EUC (ICU's converter without code set 3, JIS X 0212, which starts with byte 0x8F),
+/// and the non-lossy ASCII, which writes every character. Any other encoding is not implemented.
 enum StringConversion {
     case standard(StringEncoding)
-    case windows1252, shiftJIS, nonLossyASCII
+    case windows1252, shiftJIS, japaneseEUC, nonLossyASCII
 
     init(_ encoding: String.Encoding, for api: String) {
         switch encoding {
         case .windowsCP1252: self = .windows1252
         case .shiftJIS: self = .shiftJIS
+        case .japaneseEUC: self = .japaneseEUC
         case .nonLossyASCII: self = .nonLossyASCII
         case .ascii, .utf8, .isoLatin1, .macOSRoman, .utf16, .utf16BigEndian, .utf16LittleEndian, .utf32, .utf32BigEndian, .utf32LittleEndian:
             self = .standard(StringEncoding(encoding.rawValue, for: api))
@@ -730,22 +733,9 @@ enum StringConversion {
             }
             return bytes
         case .shiftJIS:
-            var bytes: [UInt8] = []
-            var index = 0
-            while index < units.count {
-                let count = scalar(in: units, at: index).count
-                guard let written = ICU.encode(Array(units[index..<(index + count)]), converter: "Shift_JIS") else {
-                    guard lossy else {
-                        return nil
-                    }
-                    bytes.append(0x3F)
-                    index += count
-                    continue
-                }
-                bytes += written
-                index += count
-            }
-            return bytes
+            return encodeEach(units, lossy: lossy, converter: "Shift_JIS")
+        case .japaneseEUC:
+            return encodeEach(units, lossy: lossy, converter: "EUC-JP") { $0.first != eucCodeSet3 }
         case .nonLossyASCII:
             nashiUnimplemented("String.Encoding.nonLossyASCII")
         }
@@ -767,10 +757,39 @@ enum StringConversion {
             return units
         case .shiftJIS:
             return ICU.decode(bytes, converter: "Shift_JIS")
+        case .japaneseEUC:
+            guard !bytes.contains(eucCodeSet3) else {
+                return nil
+            }
+            return ICU.decode(bytes, converter: "EUC-JP")
         case .nonLossyASCII:
             nashiUnimplemented("String.Encoding.nonLossyASCII")
         }
     }
+}
+
+/// The byte that starts a character of code set 3 of Japanese EUC; it is never a trail byte.
+private let eucCodeSet3: UInt8 = 0x8F
+
+/// The text written one character at a time by an ICU converter; a character it cannot write,
+/// or whose bytes `accepted` refuses, is a question mark when `lossy` and makes the result nil
+/// otherwise.
+private func encodeEach(_ units: [UInt16], lossy: Bool, converter: String,
+                        accepted: ([UInt8]) -> Bool = { _ in true }) -> [UInt8]? {
+    var bytes: [UInt8] = []
+    var index = 0
+    while index < units.count {
+        let count = scalar(in: units, at: index).count
+        if let written = ICU.encode(Array(units[index..<(index + count)]), converter: converter), accepted(written) {
+            bytes += written
+        } else if lossy {
+            bytes.append(0x3F)
+        } else {
+            return nil
+        }
+        index += count
+    }
+    return bytes
 }
 
 /// The text with each character composed with the marks after it where that gives one
