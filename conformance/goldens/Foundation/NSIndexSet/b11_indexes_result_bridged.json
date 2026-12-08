@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/b11_indexes_result_bridged",
+  "records": [
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8419c3ae3e1478a8c9126662f008f99b393fdb56b01fb84b7c959feb475e16d1"
+}

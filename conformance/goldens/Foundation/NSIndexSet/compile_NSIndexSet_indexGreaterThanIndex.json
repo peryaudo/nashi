@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/compile_NSIndexSet_indexGreaterThanIndex",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ad9f0ba3ee5d7e56bd19414edce1b21b8a4adb2cee037ffdc784fb10d93bfd6"
+}

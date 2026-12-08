@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/t1_description_empty_mutable",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<NSMutableIndexSet: 0x?>(no indexes)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16f87c6a743c81777075a17b24a67999ad179ecf7233d15575842ecefe14644f"
+}

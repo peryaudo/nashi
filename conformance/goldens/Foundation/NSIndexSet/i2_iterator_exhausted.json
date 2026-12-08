@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/i2_iterator_exhausted",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": [2, 3, null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7723daf3c5837fd064bab96681f98021712860eb371680f0ae1ec3a7b6d9cde"
+}

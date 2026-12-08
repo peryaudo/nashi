@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/p1_isequal_to_larger",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb4d6ed350db23b6fb3ec236f9986c683ceb962bdc80eca2babbcfdf500d5715"
+}

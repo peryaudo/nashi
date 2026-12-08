@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/m3_add_indexset_disjoint",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [1, 2, 7, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97e809f91e27abc2e11f0405f5e4fd7abcf40648faf7c35b02e63b5bc1a73039"
+}

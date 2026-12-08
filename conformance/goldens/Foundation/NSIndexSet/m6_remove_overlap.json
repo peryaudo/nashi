@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/m6_remove_overlap",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "756c68a6a6995ccd483b496f92c2b8b586ee7c5cb7554b6eb85423634937bf3e"
+}

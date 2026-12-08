@@ -1,0 +1,24 @@
+{
+  "probe": "Foundation/NSIndexSet/m5_remove_in_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [
+        [1, 4],
+        [11, 4]
+      ]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [
+        [2, 3],
+        [11, 4]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67993cb25e5d1871df9ef20dbd93ea85ed0182a41adeb7860c0c2af9e73ab2d6"
+}

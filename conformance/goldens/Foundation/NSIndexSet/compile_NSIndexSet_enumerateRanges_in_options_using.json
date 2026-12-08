@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/compile_NSIndexSet_enumerateRanges_in_options_using",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fef83b39334e52e918f452b60dd221438e32fca231d72f0c6da7b84f5c0272bb"
+}

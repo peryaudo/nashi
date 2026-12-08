@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_remove",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99b0cc8e44cf39f75a93e0387924c460a510d9b25a0007ea6b069bbdfad6fed5"
+}

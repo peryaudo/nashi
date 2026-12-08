@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSIndexSet/b2_bridge_other",
+  "records": [
+    {
+      "key": "ab",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ac",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "a_count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39db9ff0e7a14fab5663860ca63382eb525ca55750f0aa74d952ddcf1cfe2a07"
+}

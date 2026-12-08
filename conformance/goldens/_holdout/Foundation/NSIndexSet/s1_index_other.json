@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/s1_index_other",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": "20"
+    },
+    {
+      "key": "none",
+      "kind": "value",
+      "value": "nf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bb439fa5d21a7c1327676274b4c0051847921e8b6c2fffe1f0f0b6e91224784"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSIndexSet/x1_walk_enumerate_forin",
+  "records": [
+    {
+      "key": "walk_enumerate",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "walk_forin",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 49
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "562378253f7cac95e5dc864492a25aa8da4081feb7376014bccd7ef7698eb68a"
+}

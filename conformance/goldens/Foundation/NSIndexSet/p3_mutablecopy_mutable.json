@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/p3_mutablecopy_mutable",
+  "records": [
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": [1, 2, 9]
+    },
+    {
+      "key": "receiver",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "191db497df16446e2070a21cb39a282653495bbec3d2f42d203199b626e99551"
+}

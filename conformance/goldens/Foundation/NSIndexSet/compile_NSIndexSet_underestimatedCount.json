@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/compile_NSIndexSet_underestimatedCount",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c29d8d5622c4e579969a4b38fb55c1464b3e8a8e5fe4a3b9e838b3fca9006ad5"
+}

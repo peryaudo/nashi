@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/compile_NSIndexSetIterator_conforms_iteratorprotocol",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6d02178683478e516b90a66c4df721487edc38d01857fc75d25a4d580ef203d"
+}

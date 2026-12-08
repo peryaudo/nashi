@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/compile_NSIndexSet_indexLessThanIndex",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c9bc8dd7d1d942ec9f51b948cfed8d56f878b6e7c7bcaf765a387ab14667acf"
+}

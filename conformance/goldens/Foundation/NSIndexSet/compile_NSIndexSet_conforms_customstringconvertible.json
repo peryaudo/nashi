@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/compile_NSIndexSet_conforms_customstringconvertible",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89f1434619deb2fde6dcc317f17ca304d6dd75cd39bdab5f010465613b41a1fc"
+}

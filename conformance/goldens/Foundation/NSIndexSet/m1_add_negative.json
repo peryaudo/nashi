@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/m1_add_negative",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "-1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ba9bc1e194c43601bedfb8ee47c036219e415adfbaec76e2825ca503df7d80e"
+}

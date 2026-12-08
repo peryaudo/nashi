@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/h1_shift_past_last",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [1, 5, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10027db1610e0ebcc858d7154811e11fa68ced9a4abd580798ddfece60eb79ad"
+}

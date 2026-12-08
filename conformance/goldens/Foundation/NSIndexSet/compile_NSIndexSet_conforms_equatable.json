@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/compile_NSIndexSet_conforms_equatable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecb5cd4b2e1fd76a52a65a5c57ab78d1668d39cafe2627632e086d1c1ada0cd8"
+}

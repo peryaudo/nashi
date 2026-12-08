@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/m5_remove_in_huge",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc4ce27d6a522e11a0c5e99a94768c9b833fda4e27a34c80267d1674ea009f1f"
+}

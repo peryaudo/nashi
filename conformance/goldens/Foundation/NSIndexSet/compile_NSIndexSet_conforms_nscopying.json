@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/compile_NSIndexSet_conforms_nscopying",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f30b2e7551f7a148f2e1656c1b39fc4c48f79673a3a27c24ec66f1c3a8030f19"
+}

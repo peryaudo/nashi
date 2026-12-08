@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/NSIndexSet/g1_page_chain",
+  "records": [
+    {
+      "key": "steps",
+      "kind": "value",
+      "value": [
+        [20, 21, 80],
+        [20, 41, 60],
+        [20, 61, 40],
+        [20, 81, 20],
+        [20, 101, 0],
+        [0, 101, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7b2c8c4d7a2769b00ce8cc6e95e48eb3be96d40c37a57aed6818eb8f5d6c3c0"
+}

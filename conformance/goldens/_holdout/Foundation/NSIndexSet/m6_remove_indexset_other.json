@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/m6_remove_indexset_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d9abbf60140e160c02a099775fc6958834be8600d17ce56720f20becd8fe2d3"
+}

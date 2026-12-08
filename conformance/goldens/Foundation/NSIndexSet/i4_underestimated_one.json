@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/i4_underestimated_one",
+  "records": [
+    {
+      "key": "under",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8e5c440999ec04be94214cde0a2dd4f93a917de9ebd570f85b468c5b80b4d31"
+}

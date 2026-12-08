@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSIndexSet/p3_copy_other",
+  "records": [
+    {
+      "key": "copy_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable_copy_same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable_copy_mutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8bee473a0fae59f55f37427d937b35df841c5ad0c4eb39b57a98ffe6a583504"
+}

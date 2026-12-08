@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSIndexSet/c1_empty_mutable",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "nf"
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": "nf"
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "460b7349ea9ebcc810d44d52f2ad5bd767278947cd7e4281b6f47c4c90c37e60"
+}

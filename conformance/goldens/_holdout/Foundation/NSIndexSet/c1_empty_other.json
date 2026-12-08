@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSIndexSet/c1_empty_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "nf"
+    },
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "419868d66a73c72add059ef008e7ff4bf94d4517268edba54b0f8e0066481966"
+}

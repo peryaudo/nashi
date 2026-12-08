@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSIndexSet/b2_bridge_after_mutation",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "first_count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "second_count",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43efc3de810f208f76500395c26ab85c8cfeaa4131a24544ddeca4bb4ba5d945"
+}

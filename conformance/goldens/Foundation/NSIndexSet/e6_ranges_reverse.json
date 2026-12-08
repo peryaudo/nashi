@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/NSIndexSet/e6_ranges_reverse",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [10, 1],
+        [5, 3],
+        [1, 2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7289b01b3d83901a444c73f92024ea78b2906dfb70d37eb7accfc1e541ea7a54"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/p1_isequal_to_same",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c6d919cef0248504e1bcc9b93677de8bcc3e555934e5e09aef02156367a5608"
+}

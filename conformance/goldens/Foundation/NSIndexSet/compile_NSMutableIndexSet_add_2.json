@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_add_2",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3c02a6af2f91426b53f247d6fdf5af4b172b26b6bc5cf2f6708cfced607685c"
+}

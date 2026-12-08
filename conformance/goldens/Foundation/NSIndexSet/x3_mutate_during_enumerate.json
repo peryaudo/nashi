@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/x3_mutate_during_enumerate",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c32b301807809b2e06241eefba474fe5207bdd7e4254ce695a2a61d7d0827969"
+}

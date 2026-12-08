@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/c2_index_negative",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "-1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "826472431866292571c4807c54b0181cfac12f49940350a1ab719e9c2b773bc6"
+}

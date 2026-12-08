@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/q3_contains_in_empty_set",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c98783ef5ee3f9d1d7441a8416edbcf3fed53c0b12cd5285493381b85de9e06f"
+}

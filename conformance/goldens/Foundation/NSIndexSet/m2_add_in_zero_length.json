@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/m2_add_in_zero_length",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7add5ab924c1b8c30ddedbee43516f63fa53ff4bfd277cfaea00165cda3988d1"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/g3_max_zero",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 20]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1a66dbc4c0154c71aa0d8f7f25dcfb4895ecbb6b90303a4bc63d3a7b9373b0f"
+}

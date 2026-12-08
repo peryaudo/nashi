@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/m5_remove_in_absent",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d83eb1db736e4532a253d5b0efa6ff73305ac93ac3fd751e4ec7b28adf6ba8c"
+}

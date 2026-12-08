@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/h5_empty_left",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8b9b530d5531385b22744cf429e5014c540889ad8bc6b3b3198d976ea415c23"
+}

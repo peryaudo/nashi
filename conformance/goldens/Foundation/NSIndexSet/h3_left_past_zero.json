@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/h3_left_past_zero",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d32a36eaaebb31024303b3495aeb1f2aac5e645166aeb6d229f6313cdaf72ff6"
+}

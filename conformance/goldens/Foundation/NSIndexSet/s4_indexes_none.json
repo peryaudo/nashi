@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/s4_indexes_none",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02864173f79de55b1ee5b3dfc31e41aea6d03f5692fac2db388310b555efcff5"
+}

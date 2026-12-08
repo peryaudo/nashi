@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/g2_getindexes_nil_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [4, 8, 15, 16]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49973ec6b592dbfee5194c364a655367b1541cebaae0bdea6918eca8326115a7"
+}

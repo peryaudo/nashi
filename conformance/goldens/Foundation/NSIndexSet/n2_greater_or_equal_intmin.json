@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/n2_greater_or_equal_intmin",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": "2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9117ee8014d6d0f2321247dc49891a7d13c7ce787f494dac18a8fbc506baf9a2"
+}

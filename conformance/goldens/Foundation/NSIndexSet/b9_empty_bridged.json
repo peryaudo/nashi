@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/b9_empty_bridged",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "nf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a7680dda78f8dd3be5c5c79a8759c6cfe9fa0d4fa9dde81308a9cf6edb25e71"
+}

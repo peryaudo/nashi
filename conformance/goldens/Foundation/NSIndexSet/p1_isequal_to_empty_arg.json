@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/p1_isequal_to_empty_arg",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8eed575f0c9606f231fc2f0bbbd4d65fcd8e0e6f8ac58554751b30eeb9c93a62"
+}

@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSIndexSet/m2_add_in_overlap",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [1, 6]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c87da3c041bafb5fe014aa19fb9e8ecaa84c3a16b49cd4b3d3cf3e26cd9c2a6a"
+}

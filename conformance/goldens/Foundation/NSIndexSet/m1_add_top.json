@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/m1_add_top",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": "nf-1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5484bfe8624bb2a092882f34b93e213425b700092e945d718a2201ca42bc3570"
+}

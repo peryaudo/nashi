@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSIndexSet/g5_range_no_index",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [-7, -7, -7, -7]
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [30, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "713b407c6956a21eaa5f2218475a7991e0ab4d6d93c4398e77533e3c126d330c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/p2_vs_array",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e4412f9230668002b47eeb2cf4ad45776ed29e68a25fe7ae1005edb27910b33"
+}

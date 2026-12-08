@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/b2_bridge_twice",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c216bd34927efc4c1143f9c884300d8e545132df007615f95feeca35c52c4439"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/e1_enumerate_insertion_order",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [1, 4, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99e8200137fa0fc1b7b9ad7a42bd638e7b6cc5cdf125aaf9c234506984743bc0"
+}

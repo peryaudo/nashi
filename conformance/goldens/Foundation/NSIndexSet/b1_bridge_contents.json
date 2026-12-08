@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSIndexSet/b1_bridge_contents",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [1, 2, 5]
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6b2d962f97ca4c74ecff86a021a36a23b2aef078caa5d2d1778e78db02d944c"
+}

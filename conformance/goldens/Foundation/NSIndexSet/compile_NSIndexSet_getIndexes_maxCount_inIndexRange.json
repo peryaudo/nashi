@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/compile_NSIndexSet_getIndexes_maxCount_inIndexRange",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81d4267b65b87f8592ba13dd42aaf865a96ed02d9993bb53b4b96d9466319e9f"
+}

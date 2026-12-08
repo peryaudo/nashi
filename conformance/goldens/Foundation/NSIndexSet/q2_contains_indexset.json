@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/q2_contains_indexset",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": [true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3fe620f89c55338d3d60fb42a4fb6d89171e93a96435d0a1e7e257954471e7f"
+}

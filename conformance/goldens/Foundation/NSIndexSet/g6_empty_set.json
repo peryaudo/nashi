@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSIndexSet/g6_empty_set",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [-7, -7, -7, -7]
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 10]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c2a3b8555efb380e5ccf0e734e677ba2a8eece9a77cb41644a4706782f98519"
+}

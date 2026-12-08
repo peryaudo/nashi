@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSIndexSet/g4_range_overshoots",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [10, 20, -7, -7, -7, -7, -7, -7, -7, -7]
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [21, 29]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9267225767954d89f715275145cbc6359ef15cc48f607afd7df6cfe01abde55"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/q4_intersects_in",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": [true, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7e1608f869d2f91478218deadf2d7be9603470edf1544bf6b43e1816e43928e"
+}

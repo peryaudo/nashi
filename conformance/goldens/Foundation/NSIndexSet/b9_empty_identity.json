@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/b9_empty_identity",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1a90a93ab84021b6174366e1d63ed6486aef400514a9f20982040c8f3c796c3"
+}

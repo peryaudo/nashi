@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/k6_bridge_both_ways",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2109173ca9bdc193f9ffc49b40f56f5242713b0bd6ad6987d5fc7667538c8e4"
+}

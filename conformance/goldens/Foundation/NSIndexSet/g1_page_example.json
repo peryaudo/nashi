@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSIndexSet/g1_page_example",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [21, 80]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdaf7f40ca3965533906241dc053bc2f12d7f4c6c4608513a5ec0f1c0cc1fd0f"
+}

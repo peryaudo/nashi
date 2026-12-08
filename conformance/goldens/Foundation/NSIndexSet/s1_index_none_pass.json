@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/s1_index_none_pass",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": "nf"
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbff12be042db0f608a76b1cad4b5f2cd2022da1527f5480047aaa74fcd5a002"
+}

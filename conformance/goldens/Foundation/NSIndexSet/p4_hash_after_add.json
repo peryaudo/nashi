@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/p4_hash_after_add",
+  "records": [
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72bfbbcffbb253a0cc03d85508f633497b7a390f902224980de61ffb2d769297"
+}

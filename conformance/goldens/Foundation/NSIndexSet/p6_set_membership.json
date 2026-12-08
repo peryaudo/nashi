@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/p6_set_membership",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b2a0e0d6da61c79c8884f20f98569146c696621ea2127ca38e86c00485fbec1"
+}

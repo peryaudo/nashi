@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/m4_remove_absent",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b34cbe19e2c86ed2c8deff70315f0e94d3ad4121315703bcbb2a24aa6f2d3630"
+}

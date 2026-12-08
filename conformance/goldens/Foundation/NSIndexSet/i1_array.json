@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/i1_array",
+  "records": [
+    {
+      "key": "array",
+      "kind": "value",
+      "value": [2, 3, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36433fe37d3589c7c8193dede15c3591c4ea74ffd1b30d5612ac41ca57bdc668"
+}

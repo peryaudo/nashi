@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/NSIndexSet/e5_ranges_other",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 3],
+        [5, 1],
+        [9, 2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39cb76c743a7bf7eac91fedc2c3ea3de736a3571ad3c3a5a754a28147c69c086"
+}

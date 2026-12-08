@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/b8_array_to_indexsets",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79c5534a988928a5bc475ca61b0a0c977254860cab0cb25ad632b4be2b25de87"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/b7_anyhashable_mutable",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ed95f2d9ea896e6f07ad362a1dbcab5c571a1c49e213244219043cafbfe2152"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/h6_negative_argument",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be869efa72e3d01572a49377bf40e548547da92e9595c68064682f85e3a2d6c3"
+}

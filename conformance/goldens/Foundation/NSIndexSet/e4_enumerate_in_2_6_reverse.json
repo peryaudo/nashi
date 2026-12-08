@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/e4_enumerate_in_2_6_reverse",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [6, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "967ee8ba0857e92e4c716abb913993bfbf004b609098fcd4f525ba72cba55e45"
+}

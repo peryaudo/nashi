@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/s6_concurrent_other",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "568d1aed8bfa6e00cb8e234a86a3d516b24e779c4ebd0b1e2fcfa7bd34cd8877"
+}

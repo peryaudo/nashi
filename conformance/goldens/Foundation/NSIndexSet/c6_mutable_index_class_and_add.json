@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/c6_mutable_index_class_and_add",
+  "records": [
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "has9",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "178329b2ce51e1c93c6863c3361df6977a51ecec03eb9f0afbdfde992a36f8bf"
+}

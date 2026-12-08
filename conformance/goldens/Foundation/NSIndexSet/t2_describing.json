@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/t2_describing",
+  "records": [
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interpolated",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4dbddcb1c3892f6982f9ac2a15dabfc57e0acd8bbcb0610e02c31b3fe006b1fa"
+}

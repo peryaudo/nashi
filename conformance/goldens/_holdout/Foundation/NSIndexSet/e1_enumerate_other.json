@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/e1_enumerate_other",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [10, 11, 20, 30]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "009636bb95a15bb2c85ada71af537dbfe1f6bc1a3ed7e1d1e4d2b6440bbd918d"
+}

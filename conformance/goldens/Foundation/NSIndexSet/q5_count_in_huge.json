@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/q5_count_in_huge",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e390b420c263385c55e5194c4af70592f5a5c4f62ab3a71f154dd52a78d1622"
+}

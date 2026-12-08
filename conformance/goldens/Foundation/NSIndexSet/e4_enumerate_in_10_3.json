@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/e4_enumerate_in_10_3",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a33ec47d89aafe35064e9444dd3e853f7ed118c63f176bdf959299cae5c0df9a"
+}

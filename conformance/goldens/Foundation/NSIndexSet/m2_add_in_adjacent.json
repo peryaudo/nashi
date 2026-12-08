@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/NSIndexSet/m2_add_in_adjacent",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [1, 4]
+      ]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ae2e86001b2fd296d8fb9daee68a80f87a25f317677ab6b44b2cdfcee151a67"
+}

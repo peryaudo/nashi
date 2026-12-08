@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/q5_count_in",
+  "records": [
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [4, 0, 3, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ce79759d69fb84b86ed509fc0cffb7ea7847ce3bcd3b236cdd070b2f5d4b74d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/e3_enumerate_stop_other",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a95ac1ef9ec35d1d7cd283aeedc9ea3235a64edf875a534df8c8a71d52e4e132"
+}

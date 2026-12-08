@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/k4_isEqual_cast",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8d4996a0e6b41060c4f0ff7e6973bd046fdf91be852cf9c99d30d1b1c6465ae"
+}

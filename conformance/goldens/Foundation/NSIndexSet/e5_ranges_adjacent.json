@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSIndexSet/e5_ranges_adjacent",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [1, 4]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4172f3e7dba8a551ea3bce447a27536a8411a8e0079c38089828db3a9a73cb05"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/x4_count_equals_enumerated_10_3",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba34e73a6dea2e30bc83ece1d6c3d7d7b2f73e5b087d71c55a5bc531e6d39413"
+}

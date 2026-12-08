@@ -1,0 +1,22 @@
+{
+  "probe": "Foundation/NSIndexSet/n3_single_member",
+  "records": [
+    {
+      "key": "ends",
+      "kind": "value",
+      "value": ["3", "3"]
+    },
+    {
+      "key": "around",
+      "kind": "value",
+      "value": [
+        ["nf", "3"],
+        ["nf", "nf"],
+        ["3", "nf"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "829db77837da7929ba69761fcb41680cd1a2c4118af9cb08c020d701d64c077e"
+}

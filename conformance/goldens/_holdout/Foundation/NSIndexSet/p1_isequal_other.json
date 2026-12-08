@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/p1_isequal_other",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4c5c12d14f31de63d4ea8a21d96e503a76467c2be0db2f6063ded48ff5c29b5"
+}

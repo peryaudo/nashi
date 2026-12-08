@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/s3_stop_answers_true_indexes",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9be14af1df995f75ac324cd3f63245367fa1e401cf51bc56f9f9446c15d07cd0"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/p4_hash_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44d3d4c273b99a9f3e4f85ec7f4b7fec745ff23185f6b4bbc6dfac0079076533"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/t1_description_empty_immutable",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<NSIndexSet: 0x?>(no indexes)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd7d8ff24ffc470526f3f30c997a04a4ac839a0e7e0e39765537cb32ca40ad55"
+}

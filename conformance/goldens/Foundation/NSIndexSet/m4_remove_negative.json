@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/m4_remove_negative",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7e40327851bf34c8e461d4c04acd75e1c63b2580d6540baa82c45183d53e54e"
+}

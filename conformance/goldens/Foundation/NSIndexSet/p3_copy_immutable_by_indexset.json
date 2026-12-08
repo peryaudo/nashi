@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/p3_copy_immutable_by_indexset",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9409368f6f7aa0585bb6ea2ec61401be80194e97519fb406ce08e9be11cb674"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSIndexSet/p2_equal_mixed_classes",
+  "records": [
+    {
+      "key": "a_b",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "b_a",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "eq",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e82c057beea13196c3a4a38d72a8835552401711f1e3459d6134a9588f3112e9"
+}

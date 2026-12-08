@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/NSIndexSet/g1_getindexes_other",
+  "records": [
+    {
+      "key": "steps",
+      "kind": "value",
+      "value": [
+        [12, 22, 18],
+        [12, 34, 6],
+        [6, 40, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b258917a259afbc417e33847c5a5dc1d90738255f9a6c3aac78750e3fcbb2b9"
+}

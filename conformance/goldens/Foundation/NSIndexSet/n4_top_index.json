@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/n4_top_index",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": ["nf-1", "nf", "nf-1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2dfdb50020ac90ca2d7ee43404a3529cec2de10bedd8816fb366a8f941b10c2d"
+}

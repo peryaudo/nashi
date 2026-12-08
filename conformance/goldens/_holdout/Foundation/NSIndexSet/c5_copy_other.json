@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/c5_copy_other",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e237bba8d6b81cfc591a5535d62bfaf1363a1a7b7cfbcf3418de903a5d6706e"
+}

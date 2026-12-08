@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/c4_indexset_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [10, 11, 12, 20]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "159a292c992c690effb3d85e77e65664e45df5e989b3a9358de2ab990a9fdb2b"
+}

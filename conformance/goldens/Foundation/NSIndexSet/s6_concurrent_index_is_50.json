@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/s6_concurrent_index_is_50",
+  "records": [
+    {
+      "key": "is50",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "passes",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94144c4bbd5b313ab9226530b484bbb78df89f3f8e29f5472a6ac406ece54026"
+}

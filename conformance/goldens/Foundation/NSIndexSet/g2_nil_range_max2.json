@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/g2_nil_range_max2",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [2, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbdb503e9ec78136c1b9e7188587799a5916045f7205c533352b37abe26e48be"
+}

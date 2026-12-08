@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSIndexSet/n3_empty_neighbours",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": [
+        ["nf", "nf", "nf", "nf"],
+        ["nf", "nf", "nf", "nf"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bef6ed0d99871c4747dfafe1847d5ba22f38edfdce346b6260b2d1048172a3c9"
+}

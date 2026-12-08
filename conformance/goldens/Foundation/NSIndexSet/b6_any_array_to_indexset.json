@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/b6_any_array_to_indexset",
+  "records": [
+    {
+      "key": "as",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1844401e5fd00412df7029e2eb1b64a07908966e1118afabb2926e7c8c8ec19"
+}

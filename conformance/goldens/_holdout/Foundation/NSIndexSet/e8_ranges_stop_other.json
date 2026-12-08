@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSIndexSet/e8_ranges_stop_other",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 2],
+        [5, 2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab9f85b682fcd0a8a52a97885f60b22c3977d5047171b605c163954f2fa0c7d5"
+}

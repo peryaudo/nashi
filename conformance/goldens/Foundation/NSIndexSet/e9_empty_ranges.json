@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/e9_empty_ranges",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "159e056fa856af20cc80390c731004f157685c59e63d160b414c1dd5f8cd15cb"
+}

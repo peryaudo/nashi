@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSIndexSet/b10_members_with_bridged",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after_remove",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "after_add",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45a87e76e82de3f877fe72de0b8af6eb4108a412aea742f9a9f6a3388a1595b8"
+}

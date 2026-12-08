@@ -1,0 +1,22 @@
+{
+  "probe": "Foundation/NSIndexSet/m3_add_indexset_other",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [1, 2, 3, 5, 9]
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [1, 3],
+        [5, 1],
+        [9, 1]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ac431c7f519bc8938031b407eecd78e0102675d267100ec704c0f807e3f0e1c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/k8_map",
+  "records": [
+    {
+      "key": "doubled",
+      "kind": "value",
+      "value": [2, 4, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccbcbbd46b5afa039906c3bc5e056f25b02c98e2ffb4de7f82f929ad17c5a215"
+}

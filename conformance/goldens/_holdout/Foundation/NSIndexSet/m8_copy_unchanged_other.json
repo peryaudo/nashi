@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/m8_copy_unchanged_other",
+  "records": [
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": [1, 2, 3, 10, 11, 12]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01c2a106f7d2b68e2c3a176ee134dfa561c1f2d5ef1e1edbc8aefd73dc965701"
+}

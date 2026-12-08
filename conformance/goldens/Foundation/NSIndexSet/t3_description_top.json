@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/t3_description_top",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<NSIndexSet: 0x?>[number of indexes: 9223372036854775806 (in 1 ranges), indexes: (0-TOP)]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "014084085d523a6e654c55a6fd5b0f4db19d9deb794ae7608ccd8bd87fd86cdc"
+}

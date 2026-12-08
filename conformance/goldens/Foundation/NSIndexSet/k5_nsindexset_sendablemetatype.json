@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/k5_nsindexset_sendablemetatype",
+  "records": [
+    {
+      "key": "sendablemetatype",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57474e33df8270000b4a31f1db4787fead94c72292593b536317de9f23258c8b"
+}

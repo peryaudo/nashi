@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSIndexSet/n1_neighbours_other",
+  "records": [
+    {
+      "key": "less",
+      "kind": "value",
+      "value": ["nf", "0", "0", "7", "8", "8", "100"]
+    },
+    {
+      "key": "lessEq",
+      "kind": "value",
+      "value": ["0", "0", "7", "8", "8", "100", "100"]
+    },
+    {
+      "key": "greaterEq",
+      "kind": "value",
+      "value": ["0", "7", "7", "8", "100", "100", "nf"]
+    },
+    {
+      "key": "greater",
+      "kind": "value",
+      "value": ["7", "7", "8", "100", "100", "nf", "nf"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a8652b4041392d483d0d920d9de9acc20a2a932b8b173e6c3b2de22c3bc3e1d"
+}

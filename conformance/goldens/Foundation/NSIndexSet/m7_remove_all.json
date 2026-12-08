@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/m7_remove_all",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "nf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad4a0aa6109dc975135311fc15a0463f97bd6b6b604b20ec4103e68dc259ce19"
+}

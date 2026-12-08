@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/h2_left_deletes",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [0, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aaa3b97b60a6593449fd33bf4178d427b59503164834620a44f7daa1a097b930"
+}

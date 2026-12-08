@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSIndexSet/e8_ranges_stop",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [1, 2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c43a42c9003a8ed01783dc87c05fc491da167076dd9801ebaa18a9aab8fda1d9"
+}

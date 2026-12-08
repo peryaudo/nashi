@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/t1_description_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "<NSIndexSet: 0x?>[number of indexes: 1 (in 1 ranges), indexes: (0)]"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "<NSMutableIndexSet: 0x?>[number of indexes: 4 (in 2 ranges), indexes: (4-6 8)]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92fbaedce465e2508aaf8391b909a417b2661dce665039d2c4fcd116970dfeb0"
+}

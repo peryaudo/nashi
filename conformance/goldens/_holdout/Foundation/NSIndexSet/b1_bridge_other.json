@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/NSIndexSet/b1_bridge_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [0, 1, 2, 10]
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 3],
+        [10, 1]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "296044f54a61573155ff8857399c9482cb4f31132d3cc554962a7f02742b5936"
+}

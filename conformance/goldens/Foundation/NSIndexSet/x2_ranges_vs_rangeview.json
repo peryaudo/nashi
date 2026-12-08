@@ -1,0 +1,22 @@
+{
+  "probe": "Foundation/NSIndexSet/x2_ranges_vs_rangeview",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [1, 2],
+        [5, 3],
+        [10, 1]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f63a63abf3a949ffa1081e212123d90bc0a4ea24b9c36655c8e71a8a4e394886"
+}

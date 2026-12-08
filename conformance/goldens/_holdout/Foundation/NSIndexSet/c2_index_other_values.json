@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/NSIndexSet/c2_index_other_values",
+  "records": [
+    {
+      "key": "sets",
+      "kind": "value",
+      "value": [
+        ["1", "1"],
+        ["1", "100"],
+        ["1", "nf-2"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ca666d91eb83c6203214926eed796c1c8760b9164b4468267ff886c5f8506e5"
+}

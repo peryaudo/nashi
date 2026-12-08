@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/NSIndexSet/c3_range_values",
+  "records": [
+    {
+      "key": "sets",
+      "kind": "value",
+      "value": [
+        ["3", "2", "4"],
+        ["0", "nf", "nf"],
+        ["0", "nf", "nf"],
+        ["1", "nf-1", "nf-1"],
+        ["3", "nf-3", "nf-1"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5018ac1ea19067e3fd42b973729985d165ba159cc7d2a6435487a15c894654d"
+}

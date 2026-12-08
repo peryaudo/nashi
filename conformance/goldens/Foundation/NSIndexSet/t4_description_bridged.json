@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/t4_description_bridged",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abd4bf1eb5c50f2c0e3a195593aa883ede03053d9f690067aae9f8f7fb5fb7ea"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/i3_iterator_live",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [1, 3, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0801be8876bb77289dd6576006fcd16d88b15b52efd16b5c728eccc86e6a91e7"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSIndexSet/b4_roundtrip_other",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd70a101dd7cd23aded4a5fce2f0517158f8673981629a2c67cd640ad9ea2ab2"
+}

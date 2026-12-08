@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/t2_debug_description",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<NSMutableIndexSet: 0x?>[number of indexes: 3 (in 1 ranges), indexes: (1-3)]"
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c5beb0984ed3470c152057b29bd24afb1874c6a6a4d39ce8231895740b2c27b"
+}

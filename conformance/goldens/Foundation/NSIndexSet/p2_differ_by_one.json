@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/p2_differ_by_one",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a687892eaed94278113973baab19830d7f0623e6b032d3bb7bba7df74961717e"
+}

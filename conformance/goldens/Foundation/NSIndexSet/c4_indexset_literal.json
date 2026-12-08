@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/c4_indexset_literal",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [1, 3, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eee91259f53a17e394f38b167bcbe585bafbfecd2023f451b08ff326d995d637"
+}

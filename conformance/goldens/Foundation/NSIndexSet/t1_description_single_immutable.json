@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/t1_description_single_immutable",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<NSIndexSet: 0x?>[number of indexes: 1 (in 1 ranges), indexes: (5)]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f53e3b72c139445a2d7252b437e255f6030adb8e44d60ade9d0ab7b30f5a8dff"
+}

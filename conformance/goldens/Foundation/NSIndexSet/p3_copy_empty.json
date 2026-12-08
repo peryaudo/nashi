@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/p3_copy_empty",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4ef5985bece6cf901fbe32725bf5e571871c66bf3019f1b647de05e8b558227"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSIndexSet/x1_walk_other",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [1, 2, 3, 10, 11, 12, 100]
+    },
+    {
+      "key": "enumerate",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "forin",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15ef39f5712e8681e7f1b566c84a86b588df6a8b4499f2e952103df7b628ab86"
+}

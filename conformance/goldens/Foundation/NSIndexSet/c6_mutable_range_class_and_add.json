@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/c6_mutable_range_class_and_add",
+  "records": [
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "has9",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdcb37fee2c5fa399a7346d3ab7836d5cce61512ba98e94f43f188bc49910376"
+}

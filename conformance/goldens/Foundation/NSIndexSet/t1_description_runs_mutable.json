@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/t1_description_runs_mutable",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<NSMutableIndexSet: 0x?>[number of indexes: 6 (in 3 ranges), indexes: (1-3 7 9-10)]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bef89387cff8261921eb1f66ce5f2803e2e1caa451441ba5e0eb05bd755fd8ca"
+}

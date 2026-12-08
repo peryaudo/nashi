@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/b3_bridge_inserted_mutable_kind",
+  "records": [
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0e3e55b89ab03385c546eb516b1692a3b3f73dc7ced62356a7b04a769d19c3e"
+}

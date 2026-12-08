@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSIndexSet/b10_bridged_members_other",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cde6a9b91f315c61d854238337a0349297d473259528713b078314c6a30db1d"
+}

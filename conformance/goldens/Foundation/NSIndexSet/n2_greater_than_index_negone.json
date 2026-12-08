@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/n2_greater_than_index_negone",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": "2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c777baf9cf970f1146a24fd0a59c8d302d9a9174b63350d6685804b1336ff4b"
+}

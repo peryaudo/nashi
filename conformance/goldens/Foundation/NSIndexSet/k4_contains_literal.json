@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/k4_contains_literal",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd5eb5662c9badaf6a6c93e26c8702dbd2b816fadb2aefd35561036d2213f98b"
+}

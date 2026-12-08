@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/q2_contains_self_bridged",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fce838d67857593ce6b8c532c59782918c012c8cc8bd9a7891df2127821e4d71"
+}

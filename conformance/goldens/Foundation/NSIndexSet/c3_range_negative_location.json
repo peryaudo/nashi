@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSIndexSet/c3_range_negative_location",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "-2"
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80ea676bd80be56c4d24933bc7605b8d91de6596b4a2a3a1ff0c2e7af1b9355f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/m1_add_present",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ca0e40ab8435fa4f0964240e87d63f252f9c0c8283e5a3de0b76d6972ba6375"
+}

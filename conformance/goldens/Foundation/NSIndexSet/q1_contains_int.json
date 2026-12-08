@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/q1_contains_int",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": [false, true, true, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d21fd346a3d1f0a3e7e63cabdd7fe5e32f3317cf8fb446297c95b70c6028432"
+}

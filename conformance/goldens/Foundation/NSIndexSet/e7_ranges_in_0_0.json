@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/e7_ranges_in_0_0",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94fd2a5c022071ef5b6d6b0ebf2819fbf3d893fdef9fdd150079254e5775605c"
+}

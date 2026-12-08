@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/b7_anyhashable_equal",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7abda90b076f8c6a0f11b9a5991639f2366c440c792900f365d5a21906dacea5"
+}

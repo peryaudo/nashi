@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/n2_neighbours_beyond",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": ["6", "nf", "nf", "nf"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75621e72f2c615fd13a590685c524a87b98c746c956235dac1e680319041a376"
+}

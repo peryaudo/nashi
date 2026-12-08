@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/c4_indexset_from_mutable_then_change",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [4, 9]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99cc492d0d7f8af6872c30aeeba1c472330b5df150265c29796712144cd22fbe"
+}

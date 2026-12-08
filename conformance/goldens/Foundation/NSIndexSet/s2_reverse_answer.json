@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/s2_reverse_answer",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": "9"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f68f611f15f990e6e7fd32c175208579e4d35e08c313bf66623f7021a92b661b"
+}

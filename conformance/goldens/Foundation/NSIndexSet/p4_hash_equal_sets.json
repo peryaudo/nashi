@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/p4_hash_equal_sets",
+  "records": [
+    {
+      "key": "equalhash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8a4acf9a7cee05f42f6729ed198ff918c994811018bdc78e19f95894da9b2d9"
+}

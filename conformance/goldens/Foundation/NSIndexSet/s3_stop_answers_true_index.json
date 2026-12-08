@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/s3_stop_answers_true_index",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [1, 4]
+    },
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": "4"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c0e6d999b960e12ffbd5425ac39b71bbeadeefd8a5fb5fb68e65a4113f8eeff"
+}

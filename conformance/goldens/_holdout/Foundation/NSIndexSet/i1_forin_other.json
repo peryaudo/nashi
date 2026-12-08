@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/i1_forin_other",
+  "records": [
+    {
+      "key": "array",
+      "kind": "value",
+      "value": [5, 6, 100]
+    },
+    {
+      "key": "next",
+      "kind": "value",
+      "value": [5, 6, 100, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6dfe05dd389796dfe902b920c97581b1245df5f8abd71cf5d7ec391f90d83441"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/b6_any_other",
+  "records": [
+    {
+      "key": "ns_to_value",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value_to_ns",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76d100a4df94ceabfecdd99d7e804414bee7890dc5d123032e7c97949623e8d7"
+}

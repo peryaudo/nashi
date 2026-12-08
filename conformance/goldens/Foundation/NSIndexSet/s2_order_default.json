@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/s2_order_default",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [1, 4, 6, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1153cc9840a0749632c50ceaabde84f1b8a3f4f9789500fd0a3352da6fd3766"
+}

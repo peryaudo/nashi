@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/k7_referencetype",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fe486168395e8ac5adfa660927aab9265cf59374da163b7069fcad6e6b9c11f"
+}

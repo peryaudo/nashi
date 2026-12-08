@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/k8_for_in_int",
+  "records": [
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": 15
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63163d480577de86fe5b431e991c272d36d8497022c2151bc8f84a3a9fd52d00"
+}

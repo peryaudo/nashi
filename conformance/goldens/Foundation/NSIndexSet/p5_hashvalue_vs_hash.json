@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/p5_hashvalue_vs_hash",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6535318481fb73649f589c2521f8c0def8d97cffc51f12d4840c68d51d0ccdb8"
+}

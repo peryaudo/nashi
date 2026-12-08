@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/m3_add_indexset_overlap",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22ef6974172e3bcecfbd978a6af1b5f5e219b7f57f5706bc3659873153e19246"
+}

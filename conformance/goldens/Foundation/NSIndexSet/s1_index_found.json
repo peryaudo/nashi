@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/s1_index_found",
+  "records": [
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": "4"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb8a6ab0a5d29d9b170e4927647e55668c1a709bc9487eff0dde58014ef5d59b"
+}

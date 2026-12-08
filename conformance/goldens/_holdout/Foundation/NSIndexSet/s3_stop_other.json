@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/s3_stop_other",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [2, 6]
+    },
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [2, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f3f70c7190135ce0f362d44afc7943f187b61c60cbbc33cb95144b295b5974f"
+}

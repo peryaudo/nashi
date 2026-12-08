@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSIndexSet/s5_in_5_1",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": "nf"
+    },
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9fc47213d2e6e2aa90a2a8b0cd5e3b959cc8be086f92184b4b86b3b191ddcf7"
+}

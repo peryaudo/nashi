@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSIndexSet/p3_mutablecopy_immutable",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receiver",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "123167b0d6f8940f9178c4e9cb4832561f0f2ab46796f46a7edaf16b82ff3399"
+}

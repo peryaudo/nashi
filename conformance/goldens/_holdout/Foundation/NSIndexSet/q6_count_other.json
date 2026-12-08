@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSIndexSet/q6_count_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 2],
+        [4, 6]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d7b30e721c264b921d997a1de8bd004403a0f7b72e3adfe2775f98a8e35b35c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/h1_shift_by_zero",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [1, 5, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "256752e92c11c549b9e56d9f418effbe048281fa5b0b87b4b891e7c70dfc471d"
+}

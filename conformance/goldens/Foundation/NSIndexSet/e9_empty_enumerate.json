@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/e9_empty_enumerate",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8d9ef40d72550b043a4b84b400608165072defa0980d40ef19f262db0810618"
+}

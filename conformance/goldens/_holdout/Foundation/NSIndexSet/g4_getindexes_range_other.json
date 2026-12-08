@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSIndexSet/g4_getindexes_range_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [11, 12, 30]
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [31, 20]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3370cdc8f0d7806818bb95db51d4cf2a3952b802e285fc2f7a1a651caa3ad7cf"
+}

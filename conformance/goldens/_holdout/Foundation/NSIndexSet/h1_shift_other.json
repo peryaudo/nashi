@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/h1_shift_other",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": [2, 3, 15, 16]
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": [2, 4, 11, 12]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb6d192834608d6690cd5fe31dfd36dbba56e2ce3a25655105d3f9d388907e2d"
+}

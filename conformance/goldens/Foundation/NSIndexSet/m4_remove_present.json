@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSIndexSet/m4_remove_present",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [1, 1],
+        [3, 1]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e8440204cddf42cf3242de090269a3092be420884f1bc6bdeca79831a67e683"
+}

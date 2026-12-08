@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/s2_reverse_other",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [8, 5]
+    },
+    {
+      "key": "answer",
+      "kind": "value",
+      "value": "5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b5dbccd13d1e2ffa4b864bca1db8912f83c720ad5c03c3b41660ab78e0883ea"
+}

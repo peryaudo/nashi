@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/m6_remove_self",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0697df5c2fd9d8a77687b2f0ea4ae5bcd4cb29179edcf1741ef179d330b0aff0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/q6_count_after_adds",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e256a343c5ba039cab7f45a7fd108be183b4b11b6e981e018373e06116b97a0"
+}

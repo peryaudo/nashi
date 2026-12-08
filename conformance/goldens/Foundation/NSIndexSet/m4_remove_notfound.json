@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/m4_remove_notfound",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "978da8240b2e99b4bb96a7cdcf7d32cb91a90624d62c46392fc6754f880424fd"
+}

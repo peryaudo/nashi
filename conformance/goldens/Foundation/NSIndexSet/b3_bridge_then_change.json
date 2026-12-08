@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/b3_bridge_then_change",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2aeeaad4c63776dc06d5830b155dc5c770d043b2458122f6c5cd3b4a4b7ea550"
+}

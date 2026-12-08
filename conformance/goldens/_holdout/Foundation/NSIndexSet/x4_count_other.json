@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/x4_count_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a609d521026084bc8564836cc91799c4f0ad348ef131b927910ec539ba3bdc6"
+}

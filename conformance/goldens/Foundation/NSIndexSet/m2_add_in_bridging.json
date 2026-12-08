@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/NSIndexSet/m2_add_in_bridging",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [1, 7]
+      ]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b33279b91fd0830854140225a58f83b5149e54cf618f8a641321294564cfbbf"
+}

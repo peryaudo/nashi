@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/k9_default_options_omitted",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": [4, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "662fb85ed8f7680133fc723f07a49e1c267dd460b136d9d8b7b33ae1b877eb86"
+}

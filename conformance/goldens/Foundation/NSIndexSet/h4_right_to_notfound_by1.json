@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/h4_right_to_notfound_by1",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": "nf-1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f418fe3d4d51f2f2fda7964b3944367ab558a207f40379bf55d7ddba7597d80e"
+}

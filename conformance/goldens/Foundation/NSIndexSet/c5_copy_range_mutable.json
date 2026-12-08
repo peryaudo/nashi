@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/c5_copy_range_mutable",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0317d3957f9938af3bbb9dfa6a9a2636594c02e3f163c3bbe83ac51211652705"
+}

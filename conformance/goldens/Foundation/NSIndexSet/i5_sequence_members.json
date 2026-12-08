@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSIndexSet/i5_sequence_members",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": 12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d00e1ca7443416bccb29a765b2177a5a1f6a9e615629ea0afc439310091b87a8"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/b6_any_mutable_to_indexset",
+  "records": [
+    {
+      "key": "as",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d66a129e97412851e930a0e96259c1367e851276e893592278875055fe0cc638"
+}

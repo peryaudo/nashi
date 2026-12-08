@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/m3_add_indexset_empty",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c08540cfb1f159c0ddd228ff58b6247f613f98b9a7789257ca3dcf6566d86f5"
+}

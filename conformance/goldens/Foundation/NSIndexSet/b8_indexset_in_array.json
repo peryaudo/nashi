@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/b8_indexset_in_array",
+  "records": [
+    {
+      "key": "is",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23660b1b36f1e0ba2efa7c50a0b6d2ad3a82e7da6a8014d20862c3e96b988189"
+}

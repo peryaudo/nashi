@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/m3_add_self",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "272f1e701a4360577a70e55c31b412b883b2c354a4ff8d9d9ee58074d8078bd7"
+}

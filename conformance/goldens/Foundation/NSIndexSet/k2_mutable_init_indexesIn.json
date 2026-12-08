@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/k2_mutable_init_indexesIn",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b4e934664dc6f40ac34d522e047b565a53fdfbb8149e8cd0e0bda0e5f92c889"
+}

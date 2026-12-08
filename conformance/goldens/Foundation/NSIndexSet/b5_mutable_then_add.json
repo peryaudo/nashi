@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/b5_mutable_then_add",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39e2b0c9a2a9088ea9288938e6000126f8bc77c064b4e20e74722d41181a540a"
+}

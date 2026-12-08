@@ -1,0 +1,22 @@
+{
+  "probe": "Foundation/NSIndexSet/e5_ranges_example",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [1, 2],
+        [5, 3],
+        [10, 1]
+      ]
+    },
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [1, 2, 5, 6, 7, 10]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "894a04351ccd3b8cebcd2bfee13aeb93a082a576743c59f89ffcd6945ec07bfc"
+}

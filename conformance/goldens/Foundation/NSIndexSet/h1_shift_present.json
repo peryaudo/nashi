@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/h1_shift_present",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [1, 8, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4110098a56a097e9b37c13613594747f97a100009db66ace9fd7eefed278d0c6"
+}

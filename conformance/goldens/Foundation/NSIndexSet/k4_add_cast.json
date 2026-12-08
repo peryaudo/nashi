@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/k4_add_cast",
+  "records": [
+    {
+      "key": "indexes",
+      "kind": "value",
+      "value": [1, 5, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00963cc09c469a2db817ae6bcf3c5da474f0abcf6660cfc677e5bc6df1d3b47e"
+}
