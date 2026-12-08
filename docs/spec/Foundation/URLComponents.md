@@ -598,26 +598,36 @@ No public golden records these; each stays open until a probe with the stated in
 
 ## Ended the process
 
-For the area's `NSURLComponents` subclass probes with no golden after the oracle's third run
-(`NSURLComponents_subclass_copy_class_name`, `..._inherited_init`, `..._designated_init`,
-`..._inherited_init_convert`, `..._designated_init_convert`), the oracle job's report of how each
-stopped is not in the worktree, so no stopping call is recorded here as observed. The calls the
-`_type` goldens (A28) leave as candidates: the conversion `s as NSURLComponents as URLComponents`
-of an object of a program's own subclass (receiver type: a final subclass of `NSURLComponents`
-with no copy of its own or with a designated `init(tag:)`; inputs: none; precondition: none can
-be given), and, for the copy probe, `NSStringFromClass(type(of: copied))` or `copied is NSNull` on
-the result of `copy(with: nil)`. Probes one step short and at the nearest other inputs, which the
-oracle can complete: `NSURLComponents_subclass_copy_class_name_only` (class name only, no
-`NSNull` test), `NSURLComponents_subclass_upcast` (`s as NSURLComponents` with no value
-conversion), and the existing `_type` probes. Whether the five probes stay is for the §7.2
-quarantine after the next oracle run reports. The fourth run's golden of
-`NSURLComponents_subclass_upcast` shows the upcast returns the receiver, still of `Sub`
-(`sameObject`, `upcastIsSub` true), so of the conversion only the step from `NSURLComponents` to
-`URLComponents` stays a candidate; `NSURLComponents_subclass_copy_class_name_only` again has no
-golden, so the stop in the copy probes is at or after `NSStringFromClass(type(of: copied))`. The
-code answers neither N9 nor N10 without a public golden: the copy of such an object and its
-conversion to `URLComponents` stay `nashiUnimplemented` until then. The fifth run again left no golden for any of the six and
-brought no report of how they stopped into the worktree, so nothing above changes.
+Six public `NSURLComponents` subclass probes had no golden after the oracle's third, fourth and
+fifth runs (`NSURLComponents_subclass_copy_class_name`, `..._copy_class_name_only`,
+`..._inherited_init`, `..._designated_init`, `..._inherited_init_convert`,
+`..._designated_init_convert`). The oracle job's report of how each stopped is not in the
+worktree, so no stopping call is recorded as observed. They are retired (PROMPT.md 7.2 item 5:
+a probe that crashes is an error on the probe's side). Candidates the `_type` goldens (A28)
+leave: the conversion `s as NSURLComponents as URLComponents` of an object of a program's own
+subclass (receiver: a final subclass of `NSURLComponents`, with no copy of its own or with a
+designated `init(tag:)`; inputs: none; precondition: none can be given), and in the copy probes
+`NSStringFromClass(type(of: copied))` or `copied is NSNull` on the result of `copy(with: nil)`.
+Steps short of the calls, which have goldens: the `_type` probes and
+`NSURLComponents_subclass_upcast` (the upcast returns the receiver, still of `Sub`).
+The copy probes are replaced by `NSURLComponents_subclass_copy_null_reference`, which records
+only whether the result's bit pattern is zero (N9), before any use of its class. The conversion
+of a subclass object to `URLComponents` is left unobserved: the retired probes were its only
+public observers, and N10 stays open.
+
+- N13. The conversion of an object of a program's own subclass of `NSURLQueryItem` to
+  `URLQueryItem` (`Sub(name:value:) as NSURLQueryItem as URLQueryItem`), not covered by N11,
+  which covers the initializers and the copy. It is not known whether the value comes from the
+  stored name and value or from the `name` and `value` properties the subclass overrides, and
+  whether the conversion ends the host's process as the conversion in N10 is suspected to.
+  Public probes: `NSURLQueryItem_subclass_convert_fields` (plain subclass: name, value, equality
+  with a plain item), `NSURLQueryItem_subclass_convert_nil_value`, and
+  `NSURLQueryItem_subclass_override_convert` (a subclass overriding `name` and `value`: the
+  recorded name tells stored from overridden apart). Steps short of the conversion, recording
+  `built` before it: `NSURLQueryItem_subclass_convert_built` and
+  `NSURLQueryItem_subclass_override_built`. If the oracle leaves no golden for a convert probe
+  while the `built` probe has one, the conversion ends the process; the author records it here
+  after the oracle's report. No golden exists yet, so nothing is settled.
 
 - N12. A class with an `@objc(Name)` attribute, by `NSStringFromClass(_:)`: the Linux toolchain
   has no Objective-C interop and rejects `@objc`, so no probe source builds on both (R41).
