@@ -18,25 +18,21 @@ import FoundationEssentials
 internal import NashiRuntime
 
 @objc(NSURLComponents)
-open class NSURLComponents: NSObject, NSCopying, SharedInstanceInitializable {
+open class NSURLComponents: NSObject, NSCopying {
     internal let components: URLComponents
 
-    /// Usable from inline so that a subclass in another module inherits `init()`. Not inlined:
-    /// inlined into its allocating entry, the compiler sends `super.init()` past the dynamic
-    /// class instead of `NSURLComponents`, which recurses for a subclass of another module.
-    @usableFromInline @inline(never)
     internal init(components: URLComponents) {
         self.components = components
         super.init()
     }
 
-    /// The oracle answers an object of a subclass (`NSURLComponents_init_type`); a subclass of
-    /// the program's own gets an object of its class.
-    public override convenience init() {
-        if Self.self == NSURLComponents.self {
-            self.init(shared: unsafeDowncast(_NSSwiftURLComponents(components: URLComponents()), to: Self.self))
-        } else {
-            self.init(components: URLComponents())
+    /// The oracle answers an object of the class `_NSSwiftURLComponents`, which adds no storage
+    /// (`NSURLComponents_class_name`); a subclass of the program's own keeps its class.
+    public override init() {
+        components = URLComponents()
+        super.init()
+        if type(of: self) == NSURLComponents.self {
+            object_setClass(self, _NSSwiftURLComponents.self)
         }
     }
 
@@ -57,25 +53,21 @@ internal final class _NSSwiftURLComponents: NSURLComponents {
 }
 
 @objc(NSURLQueryItem)
-open class NSURLQueryItem: NSObject, NSCopying, SharedInstanceInitializable {
+open class NSURLQueryItem: NSObject, NSCopying {
     internal let item: URLQueryItem
 
-    /// Usable from inline so that a subclass in another module inherits `init(name:value:)`; not
-    /// inlined, as `NSURLComponents.init(components:)`.
-    @usableFromInline @inline(never)
     internal init(item: URLQueryItem) {
         self.item = item
         super.init()
     }
 
-    /// The oracle answers an object of a subclass (`NSURLQueryItem_init_class_name`); a subclass
-    /// of the program's own gets an object of its class.
-    public convenience init(name: String, value: String?) {
-        let item = URLQueryItem(name: name, value: value)
-        if Self.self == NSURLQueryItem.self {
-            self.init(shared: unsafeDowncast(_NSSwiftURLQueryItem(item: item), to: Self.self))
-        } else {
-            self.init(item: item)
+    /// The oracle answers an object of the class `_NSSwiftURLQueryItem`, which adds no storage
+    /// (`NSURLQueryItem_init_class_name`); a subclass of the program's own keeps its class.
+    public init(name: String, value: String?) {
+        item = URLQueryItem(name: name, value: value)
+        super.init()
+        if type(of: self) == NSURLQueryItem.self {
+            object_setClass(self, _NSSwiftURLQueryItem.self)
         }
     }
 

@@ -519,10 +519,11 @@ No public golden records these; each stays open until a probe with the stated in
 - N10. A program's own subclass of `NSURLComponents` without a copy: its inherited `init()`, a
   designated initializer of its own that calls `super.init()`, and the conversion of either
   object to `URLComponents` (`NSURLComponents_subclass_inherited_init`,
-  `NSURLComponents_subclass_designated_init`, no golden). On Linux the designated initializer
-  builds; `super.init()` resolves to the inherited `init()`, which makes a new object of the
-  subclass, so the stored property the initializer set reads `0` afterwards. Settled by a golden
-  of either probe.
+  `NSURLComponents_subclass_designated_init`, no golden). [D-ref] documents `init()` as the
+  class's initializer; it is the designated one on the target, so a subclass's own designated
+  initializer that calls `super.init()` keeps its object and its stored properties, and either
+  object is of the subclass and converts to the empty value, as the target test program checks.
+  Settled by a golden of either probe.
 - N11. The copy of an object of a program's own subclass of `NSURLQueryItem`: no probe. It gives
   an `_NSSwiftURLQueryItem` with the same name and value, the documented copy; settled by a probe
   like N9's for `NSURLQueryItem(name:value:)` in a subclass.
@@ -615,10 +616,12 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
     so an object always converts back to the value it was made from. `NSURLComponents()`,
     `NSURLQueryItem(name:value:)`, a copy and a conversion make objects of the subclasses
     `_NSSwiftURLComponents` and `_NSSwiftURLQueryItem`, under those Objective-C names (A26 to
-    A28); `NSStringFromClass(_:)` [D-ref of U28] gives that name, for a top-level Swift class without
+    A28): `init()` and `init(name:value:)` are the designated initializers and set the class of an
+    object made for exactly `NSURLComponents` or `NSURLQueryItem` to the subclass, which adds no
+    storage; `NSStringFromClass(_:)` [D-ref of U28] gives that name, for a top-level Swift class without
     one its name qualified by the module, and for any other Swift class the runtime's mangled
     `_Tt` name (A30). A program's own subclass gets an object of its own
-    class from the inherited initializer. The copy of an object of such a subclass of
+    class from the inherited initializer and from a designated initializer of its own. The copy of an object of such a subclass of
     `NSURLComponents` is `nashiUnimplemented` (N9). Ended the process: the unconditional
     conversion of a `nil` `NSURLQueryItem` to `URLQueryItem` ([OSS-pin] unwraps it by force).
     The classes' other members are not declared.

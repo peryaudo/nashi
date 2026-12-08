@@ -13,7 +13,7 @@ private let urlComponentsPrograms = repository.appendingPathComponent("Sources/F
 final class URLComponentsTests: XCTestCase {
     /// A value through its object and back, the copy, a program's own subclass, and items.
     func testConversionsCopiesAndSubclasses() throws {
-        try expectChecks(23, of: try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms))
+        try expectChecks(27, of: try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms))
     }
 
     /// The copy of an object of a program's own subclass is not implemented.

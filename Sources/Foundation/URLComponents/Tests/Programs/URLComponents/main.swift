@@ -24,6 +24,26 @@ func opaque<T>(_ value: T) -> T {
 
 final class OwnComponents: NSURLComponents {}
 
+final class TaggedComponents: NSURLComponents {
+    let tag: Int
+
+    init(tag: Int) {
+        self.tag = tag
+        super.init()
+    }
+}
+
+final class OwnItem: NSURLQueryItem {}
+
+final class TaggedItem: NSURLQueryItem {
+    let tag: Int
+
+    init(tag: Int) {
+        self.tag = tag
+        super.init(name: "t", value: nil)
+    }
+}
+
 if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "nil-item" {
     _ = URLQueryItem._unconditionallyBridgeFromObjectiveC(opaque(nil))
     print("returned")
@@ -61,6 +81,9 @@ check(type(of: own) == OwnComponents.self, "init() of a subclass makes an object
 check(((own as NSURLComponents) as URLComponents) == URLComponents(), "the subclass's object is the empty value")
 check(type(of: NSURLComponents()) == type(of: object), "init() and a conversion make objects of one class")
 check(NSStringFromClass(OwnComponents.self) == "URLComponents.OwnComponents", "a Swift class is named with its module")
+let tagged = TaggedComponents(tag: opaque(7))
+check(type(of: tagged) == TaggedComponents.self && tagged.tag == 7, "a designated initializer of a subclass keeps its object")
+check(((tagged as NSURLComponents) as URLComponents) == URLComponents(), "that object is the empty value")
 
 // Items: by name and value, a nil value and the empty one apart.
 let item = URLQueryItem(name: "a b&", value: "%41+é")
@@ -75,6 +98,11 @@ check(((URLQueryItem(name: "k", value: nil) as NSURLQueryItem) as URLQueryItem).
 check(((URLQueryItem(name: "k", value: "") as NSURLQueryItem) as URLQueryItem).value == "", "an empty value stays empty")
 check(URLQueryItem._unconditionallyBridgeFromObjectiveC(NSURLQueryItem(name: "n", value: "v")) == URLQueryItem(name: "n", value: "v"),
       "the unconditional conversion of an object")
+let ownItem = OwnItem(name: "o", value: "p")
+check(type(of: ownItem) == OwnItem.self && ownItem.name == "o" && ownItem.value == "p", "init(name:value:) of a subclass makes an object of that subclass")
+let taggedItem = TaggedItem(tag: opaque(5))
+check(type(of: taggedItem) == TaggedItem.self && taggedItem.tag == 5 && taggedItem.name == "t" && taggedItem.value == nil,
+      "a designated initializer of an item's subclass keeps its object")
 let items: [URLQueryItem] = [URLQueryItem(name: "n", value: "v"), URLQueryItem(name: "m", value: nil)]
 let objects = items.map { $0 as NSURLQueryItem }
 check(objects.map { $0 as URLQueryItem } == items, "items through their objects in order")
