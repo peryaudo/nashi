@@ -664,11 +664,17 @@ are in "What the oracle's build refused".
   `String(describing:)`, `"\(x)"`, the mutable object and the bridged value give the same
   text as `description`; `debugDescription` does not, being `<00010203>` (golden
   `g12_debug_description_4`).
-  Open (recorded, not yet answered by a golden): the rule that generates the `debugDescription`
-  text. The public probes `g12_debug_description_{0,5,8,9,24,25,1024}`,
-  `g12_mutable_debug_description_4` and `g12_bridged_debug_description_{4,100}` record it over
-  the lengths used for `description`, with an `equal` flag against `description`, so the
-  brackets, grouping, cut and mutable or bridged receivers are told apart by the goldens.
+  Answer for `debugDescription` (the ten goldens `g12_debug_description_{0,5,8,9,24,25,1024}`,
+  `g12_mutable_debug_description_4` and `g12_bridged_debug_description_{4,100}`): angle
+  brackets around the bytes in lower-case hexadecimal digits, a space after each group of four
+  bytes except the last, a short last group printed as it is (`<00010203 04>` at 5 bytes,
+  `<00010203 04050607 08>` at 9, `<00010203 04050607 08090a0b 0c0d0e0f 10111213 14151617 18>`
+  at 25), and the empty object gives `<>`. Nothing is cut: 25, 100 and 1024 bytes print every
+  byte (goldens `g12_debug_description_25`, `g12_bridged_debug_description_100`,
+  `g12_debug_description_1024`), and no length is printed. The text differs from
+  `description` at every length recorded, the empty object among them (`equal` false in each
+  of the seven plain goldens). The mutable object of 4 bytes and the bridged `Data` of 4 and of
+  100 bytes give the same text as the plain object of the same bytes (`equal_to_plain` true).
   The cut begins at 25 bytes: 24 bytes print whole (golden `g12_description_24`), and 25 bytes
   and each length to 31 print the first 16 and the last 8 bytes in the cut form (goldens
   `g12_description_25` to `g12_description_31`). So an object of more than 24 bytes is cut.
@@ -1205,7 +1211,7 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   and the `NSMutableData` receivers of G5, G13 (two), B7 and S8; the oracle's third run
   answered all 25. After the third run the area gained ten probes of G12
   (`debugDescription` over the lengths 0, 4, 5, 8, 9, 24, 25, 100 and 1024, with a mutable and two
-  bridged receivers); no oracle run has answered them. Each probe's name begins with the
+  bridged receivers); the oracle's fourth run answered all ten. Each probe's name begins with the
   item it observes in lower case (`g8_`, `s3_`), and each case an item lists has its own probe;
   every item of "Unspecified" has at least one public probe whose inputs make the answers it
   leaves open differ (RULEBOOK R59), except E8 and S9, whose members do not build, and the
