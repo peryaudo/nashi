@@ -522,6 +522,10 @@ says no more than that golden records (RULEBOOK R70).
   `+infinity` and `-infinity`, and no error.
 - U43: `error_underlying_from_value` records that the underlying error is the probe's own
   error and carries the number the probe threw (7).
+- U41: `userinfo_visible_in_super_encoder` (golden rewritten by the oracle after the second
+  review) records no error and an XML array whose one element is an array of the string
+  `above` and the integer 1: the encoder `superEncoder()` returned holds the caller's entry
+  and no other.
 - U42, with U5: `configuration_instance_top_level_int` records no error and an XML document
   whose only element is the integer. The configuration overload therefore does not refuse a
   value that is no container, where `encode(_:)` does (`top_level_error_details_int`).
