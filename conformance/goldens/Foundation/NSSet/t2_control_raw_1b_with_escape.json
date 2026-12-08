@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/t2_control_raw_1b_with_escape",
+  "records": [
+    {
+      "key": "member",
+      "kind": "value",
+      "value": [97, 27, 10, 98]
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [123, 40, 10, 32, 32, 32, 32, 34, 97, 27, 92, 110, 98, 34, 10, 41, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cebd8fc425dfdde6718e199d8fd0fa5fb03a5d721eab1a8de04d151c701dc4c3"
+}

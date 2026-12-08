@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/t2_control_nul_start",
+  "records": [
+    {
+      "key": "member",
+      "kind": "value",
+      "value": [0, 97, 98]
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [123, 40, 10, 32, 32, 32, 32, 34, 97, 98, 34, 10, 41, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2179d150bde6ac04bdd529518738b34d3f01cf3b16bafa3b731d39028df3230"
+}

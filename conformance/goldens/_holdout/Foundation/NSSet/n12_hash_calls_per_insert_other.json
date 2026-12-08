@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/NSSet/n12_hash_calls_per_insert_other",
+  "records": [
+    {
+      "key": "count_2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "first_hash_calls_2",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "last_hash_calls_2",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "total_hash_calls_2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "count_7",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "first_hash_calls_7",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "last_hash_calls_7",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "total_hash_calls_7",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "count_20",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "first_hash_calls_20",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "last_hash_calls_20",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "total_hash_calls_20",
+      "kind": "value",
+      "value": 45
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6404ca111fb7276f6b1859b560fa6fb207bbc4c0947f4c826abd37a94e5db4e2"
+}

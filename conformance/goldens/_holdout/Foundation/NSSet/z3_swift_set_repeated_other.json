@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/z3_swift_set_repeated_other",
+  "records": [
+    {
+      "key": "sets_not_one",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "equal_hash_values",
+      "kind": "value",
+      "value": 100
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6b04f957a090b05609dbb8b15e28e37088b13ae266f97ebc90e8707199d3fb8"
+}

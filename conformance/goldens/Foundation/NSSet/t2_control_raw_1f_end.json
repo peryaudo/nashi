@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/t2_control_raw_1f_end",
+  "records": [
+    {
+      "key": "member",
+      "kind": "value",
+      "value": [97, 98, 31]
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [123, 40, 10, 32, 32, 32, 32, 34, 97, 98, 31, 34, 10, 41, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3274378caaf08e3e348c03ebbf3e31ebfa48a70767352febb94f50e5dd6a35e3"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/t2_control_nul_two_places_other",
+  "records": [
+    {
+      "key": "member",
+      "kind": "value",
+      "value": [0, 120, 0, 121]
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [123, 40, 10, 32, 32, 32, 32, 34, 120, 121, 34, 10, 41, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9933fd99b2b94fcc0e74f8ce48ea577fb67ffb8d24fa173f81ec3cf42b64e1e5"
+}
