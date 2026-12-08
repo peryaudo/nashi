@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/nsmutabledata_init_nil_zero_length_append",
+  "records": [
+    {
+      "key": "lengthBefore",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "lengthAfter",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [7, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85c1780bfff3978aea1edd3d6a6f2fe0b34b052bfec315894ae5bb66c7c70445"
+}
