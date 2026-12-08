@@ -800,10 +800,6 @@ Oracle answers the implementation uses, each with the public probe that records 
   `dynamic` capitalizes as `unknown` does (`formattingContext_dynamic_fr_FR`).
 - The week fields follow the locale's week rules, not the assigned calendar's first weekday and
   minimum days in the first week (`calendar_first_weekday_used_for_week_fields`).
-- `isLenient` that nobody assigned leaves the calendar of the format as ICU makes it; with an
-  assigned calendar that calendar is a new one, which takes a day past the month's end and hour
-  24 without leniency (`date_from_day_past_month_end`, `date_from_hour_twenty_four`), while the
-  strict parse still refuses month 13 (`date_from_month_thirteen`).
 - An assigned format and relative formatting together leave an empty pattern, whichever was set
   first: the text is empty and `dateFormat` still reads the format
   (`doesRelativeDateFormatting_distant_date_with_dateFormat`,
@@ -825,6 +821,14 @@ Ended the process:
 
 Not probed (R62):
 
+- `isLenient` that nobody assigned, on a formatter whose calendar nobody assigned. The goldens
+  `date_from_day_past_month_end`, `date_from_hour_twenty_four` and `date_from_month_thirteen`
+  record only a formatter with an assigned calendar, which takes a day past the month's end and
+  hour 24 without leniency while the strict parse still refuses month 13. For the formatter
+  with no assigned calendar (the format's own calendar, as ICU makes it) the public probes
+  `date_from_no_calendar_{day_past_month_end,hour_twenty_four,month_thirteen}` with the suffix
+  `_lenient_unassigned`, `_lenient_true` and `_lenient_false` are written and wait for the
+  oracle; until their goldens exist nothing is stated about that case.
 - A time style whose raw value no case has, used to format: the implementation takes `medium`,
   as for the date style. A probe that sets `timeStyle` to `Style(rawValue: 5)!` with
   `dateStyle = .none` and records the text and `dateFormat` settles it.
