@@ -27,20 +27,9 @@ decides (PROMPT.md §3).
 
 M4
 
-The oracle has run for U1 to U26: each of their public probes has a golden under
-`conformance/goldens/Foundation/URLComponents/`. The public probes of U27 to U30 have no golden
-on the branch yet: `bridge_any_dynamic_cast`, `bridge_object_copy_to_value`,
-`bridge_object_init_to_value`, `bridge_value_round_trip`,
-`bridge_value_round_trip_after_setters`, `bridge_value_round_trip_empty`,
-`bridge_value_to_object_class`, `init_encoding_false_password_unescaped_colon`,
-`init_string_password_escaped_colon`, `init_string_password_unescaped_colon`,
-`NSURLComponents_class_name`, `NSURLComponents_subclass_copy_type`,
-`NSURLComponents_subclass_designated_init`, `NSURLComponents_subclass_inherited_init`,
-`NSURLQueryItem_init_class_name`, `url_password_escaped_colon`, `url_password_unescaped_colon`,
-`URLQueryItem_bridge_from_object_nil_value`, `URLQueryItem_bridge_round_trip_empty_strings`,
-`URLQueryItem_bridge_to_object`, and the seven `NSStringFromClass_…` probes of U30. Until the
-oracle path commits their goldens, A27 to A29 below are provisional and judge nothing, and U30
-has no answer. "Answered by the oracle run" states what the goldens record, item by item of
+The oracle has run for U1 to U30: each of their public probes has a golden under
+`conformance/goldens/Foundation/URLComponents/`, except `NSURLComponents_subclass_designated_init`
+and `NSURLComponents_subclass_inherited_init`, for which the oracle run left none (N10). "Answered by the oracle run" states what the goldens record, item by item of
 "Unspecified"; where a golden and a page disagree the golden decides (RULEBOOK R2). What no
 public golden records is under "Not probed".
 
@@ -466,7 +455,7 @@ the string `https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2F
   set as an item give the query `a%20b=c%26d` (`NSURLQueryItem_fields_in_components`); its copy is
   an `NSURLQueryItem` with the same name and value, a `nil` value included, and not the receiver
   (`NSURLQueryItem_copy_fields`, `NSURLQueryItem_copy_nil_value`, `NSURLQueryItem_copy_identity`).
-- A27 (U27). Provisional until its goldens reach the branch. A value through its object and back is equal to it and keeps its encoded
+- A27 (U27). A value through its object and back is equal to it and keeps its encoded
   components: `https://u%40x:p%3Aq@example.com:8443/a%20b/c?q=1&r=two%20words#frag%2Fx` with the
   port 8443 (`bridge_value_round_trip`); the empty value, with `nil` scheme, host and query and
   the empty path (`bridge_value_round_trip_empty`); and a value built by setters with the port
@@ -482,7 +471,7 @@ the string `https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2F
   (`URLQueryItem_bridge_to_object`); an object with a `nil` value converts to an equal item with a
   `nil` value (`URLQueryItem_bridge_from_object_nil_value`), and empty strings go through the
   object and back (`URLQueryItem_bridge_round_trip_empty_strings`).
-- A28 (U28). Provisional until its goldens reach the branch. `NSURLComponents()` is an object of the class `_NSSwiftURLComponents`
+- A28 (U28). `NSURLComponents()` is an object of the class `_NSSwiftURLComponents`
   (`NSURLComponents_class_name`), and `NSURLQueryItem(name:value:)` one of `_NSSwiftURLQueryItem`
   (`NSURLQueryItem_init_class_name`). The copy of an object of a program's own subclass of
   `NSURLComponents`, made by its inherited `init()`, is neither of that subclass nor an
@@ -491,7 +480,7 @@ the string `https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2F
   initializers make objects of other classes, and `copy(with:)`, documented to return a new
   instance, returns no `NSURLComponents` for that subclass. The oracle run left no golden for
   `NSURLComponents_subclass_inherited_init` and `NSURLComponents_subclass_designated_init`.
-- A29 (U29). Provisional until its goldens reach the branch. `http://u:a:b@h` parses through `init(string:)` and through
+- A29 (U29). `http://u:a:b@h` parses through `init(string:)` and through
   `init(string:encodingInvalidCharacters: false)` with the encoded user `u`, the encoded password
   `a:b` and `string` as given (`init_string_password_unescaped_colon`,
   `init_encoding_false_password_unescaped_colon`), and through `URL(string:)` with the user `u`,
@@ -499,6 +488,21 @@ the string `https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2F
   end the user at the first `:`. The escaped `http://u:a%3Ab@h` keeps `a%3Ab` as the encoded
   password, decoded `a:b` (`init_string_password_escaped_colon`), and `URL(string:)` gives the
   user `u` and the password `a%3Ab` (`url_password_escaped_colon`).
+- A30 (U30). `NSStringFromClass(_:)` gives `<module>.URLComponentsProbeTopLevelRoot` for a
+  top-level root class, not mangled (`NSStringFromClass_top_level_class`), and the same
+  `Module.Name` form for top-level subclasses of `NSObject` and of `NSURLComponents`
+  (`NSStringFromClass_NSObject_subclasses`); `NSObject`, `NSURLComponents` and `NSURLQueryItem`
+  give their own names (`NSStringFromClass_framework_classes`). Every other kind of declaration
+  gives the mangled `_Tt` name: `_TtCV<mangledModule>29URLComponentsProbeOuterStruct5Inner` for a
+  class nested in a struct (`NSStringFromClass_nested_class`), `_TtCF<mangledModule>60probe_…FC8ProbeKit8RecorderT_L_5Local`
+  for a class local to the probe function (`NSStringFromClass_local_class`),
+  `_TtC<mangledModule>P33_<hash>30URLComponentsProbePrivateClass` for a `private` top-level class
+  (`NSStringFromClass_private_class`), and `_TtGC<mangledModule>25URLComponentsProbeGenericSi_` and
+  `…SS_` for a generic class at `Int` and at `String`, which differ
+  (`NSStringFromClass_generic_class`). The page [D-ref of U28] does not state this for Swift; the
+  goldens agree with `copySwiftV1DemangledName` of Apple's objc4
+  (https://github.com/apple-oss-distributions/objc4, runtime/objc-runtime-new.mm), which reads
+  only the `_TtC<module><class>` form of a top-level class as `Module.Class`.
 
 ## Not probed
 
@@ -506,7 +510,7 @@ No public golden records these; each stays open until a probe with the stated in
 
 - N1 to N4 are now the items U22 to U25, which the oracle run answered (A22 to A25).
 - N5. The units of the ranges when `string` is not ASCII; no input is known that makes it so.
-- N6 to N8 are now the items U27 to U29 (A27 to A29, provisional). The members
+- N6 to N8 are now the items U27 to U29 (A27 to A29). The members
   of the two classes `api-docs` does not transcribe stay unprobed (see "On the target").
 - N9. What the copy of an object of a program's own subclass of `NSURLComponents` is: A28 shows
   only what it is not. Settled by a probe that records, of `Sub().copy(with: nil)` with
@@ -611,8 +615,9 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
     so an object always converts back to the value it was made from. `NSURLComponents()`,
     `NSURLQueryItem(name:value:)`, a copy and a conversion make objects of the subclasses
     `_NSSwiftURLComponents` and `_NSSwiftURLQueryItem`, under those Objective-C names (A26 to
-    A28); `NSStringFromClass(_:)` [D-ref of U28] gives that name, and for a Swift class without
-    one its name qualified by the module. A program's own subclass gets an object of its own
+    A28); `NSStringFromClass(_:)` [D-ref of U28] gives that name, for a top-level Swift class without
+    one its name qualified by the module, and for any other Swift class the runtime's mangled
+    `_Tt` name (A30). A program's own subclass gets an object of its own
     class from the inherited initializer. The copy of an object of such a subclass of
     `NSURLComponents` is `nashiUnimplemented` (N9). Ended the process: the unconditional
     conversion of a `nil` `NSURLQueryItem` to `URLQueryItem` ([OSS-pin] unwraps it by force).
