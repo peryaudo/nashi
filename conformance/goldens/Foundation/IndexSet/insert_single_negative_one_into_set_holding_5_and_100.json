@@ -1,0 +1,42 @@
+{
+  "probe": "Foundation/IndexSet/insert_single_negative_one_into_set_holding_5_and_100",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [5, 6],
+        [-1, 0],
+        [100, 101]
+      ]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 100
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [false, false, true, false, false, false, true, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [5, -1, 100]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65a77d957dffcef5cba2413c0a53c3c3ac8a485f73b0ecc1c6de70a0586bbb05"
+}

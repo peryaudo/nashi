@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/IndexSet/insert_range_location_minus_70_end_64",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [58, 64]
+      ]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 58
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 63
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, true, true, false, false, false]
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [58, 59, 60, 61, 62, 63]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0050260d0f8382dec2cea9a3a0cc7e834e27af76d2022a7adb304c8b8b474e31"
+}

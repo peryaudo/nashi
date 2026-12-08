@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/IndexSet/insert_range_negative_location_length_int_max_interior",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [-1, 9223372036854775806]
+      ]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 9223372036854775805
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "424e1f0a22ca560f0475f844b5a983ba2915d56c5bc3b36728e1d06a6a7e73cf"
+}

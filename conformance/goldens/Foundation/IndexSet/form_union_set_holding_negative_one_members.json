@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/IndexSet/form_union_set_holding_negative_one_members",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [5, 6],
+        [-1, 0]
+      ]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [false, false, true, false, false, false, true, false, false, false, false, false, false]
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [5, -1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41591ecbcc06fc3c170fa917e9212b29199d094e0c1eadd5bee92ac5e6021bc9"
+}

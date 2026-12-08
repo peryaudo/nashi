@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/IndexSet/insert_range_location_minus_100_length_150",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [28, 50]
+      ]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 22
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 28
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 49
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, false, false, false, false, true, false]
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce5203fe0d6e297d95a3ceb38c60bff584eb5aed2d2b64b5a403f05dd6144225"
+}

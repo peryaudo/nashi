@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/IndexSet/insert_range_location_minus_2_into_set_holding_5",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [5, 6],
+        [62, 64]
+      ]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 63
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, true, false, true, true, false, false, false]
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [5, 62, 63]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5fde15f6a2cde2aba79dbf992bd3d8becc9ead80b0ac01d83ddf750e688550e"
+}

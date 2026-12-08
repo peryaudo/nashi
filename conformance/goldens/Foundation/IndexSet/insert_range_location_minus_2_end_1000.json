@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/IndexSet/insert_range_location_minus_2_end_1000",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [-2, 1000]
+      ]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1002
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": -2
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 999
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59183dbf6cf73a8f5382eba92f3d0b0043d14c345040577614cb6f0ebd8b56fe"
+}
