@@ -1,0 +1,1114 @@
+{
+  "probe": "Foundation/NSString/a37_age16_changed_case_sets",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": [
+        [
+          661,
+          661,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          4096,
+          4138,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          4153,
+          4153,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          4159,
+          4159,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          4176,
+          4181,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          4186,
+          4189,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          4193,
+          4193,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          4197,
+          4198,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          4206,
+          4208,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          4213,
+          4225,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          4238,
+          4238,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          6016,
+          6067,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          6098,
+          6098,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          6688,
+          6740,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          6752,
+          6752,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          6923,
+          6924,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          6931,
+          6963,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          6980,
+          6988,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          7043,
+          7072,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          7083,
+          7083,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          7086,
+          7087,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          7099,
+          7101,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          42963,
+          42963,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          42965,
+          42965,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          43401,
+          43403,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          43407,
+          43442,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          43456,
+          43456,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          43488,
+          43492,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          43495,
+          43503,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          43514,
+          43518,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          43616,
+          43631,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          43633,
+          43635,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          43642,
+          43642,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          43646,
+          43647,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          43744,
+          43754,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          43766,
+          43766,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          43968,
+          43994,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 1],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          68096,
+          68096,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          68112,
+          68115,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          68117,
+          68119,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          68121,
+          68149,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          68159,
+          68159,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          69891,
+          69926,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          69939,
+          69939,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          69956,
+          69956,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          69959,
+          69959,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          70528,
+          70537,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          70539,
+          70539,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          70542,
+          70542,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          70544,
+          70581,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          70608,
+          70608,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          71936,
+          71942,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          71945,
+          71945,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          71948,
+          71955,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          71957,
+          71958,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          71960,
+          71983,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          71998,
+          71998,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          72192,
+          72192,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          72203,
+          72242,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          72263,
+          72263,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          72272,
+          72272,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          72284,
+          72323,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          72345,
+          72345,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          73476,
+          73488,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          73490,
+          73523,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          73538,
+          73538,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          73784,
+          73785,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          73849,
+          73849,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          74278,
+          74278,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          74283,
+          74283,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          74507,
+          74507,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          74509,
+          74509,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          74649,
+          74649,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0afaaa06eb1ad11f7072a44fd2c532e4ab906266e29238df2a946a87d1bc264c"
+}
