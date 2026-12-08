@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/init_bitpattern_other",
+  "records": [
+    {
+      "key": "twoBits",
+      "kind": "value",
+      "value": 4611686018427387904
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": "2.0"
+    },
+    {
+      "key": "leastNonzeroBits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "leastNonzero",
+      "kind": "value",
+      "value": "5e-324"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82f1c4d9e6e5bfea798d4473872a7726f7d6205a9f80e596898f505944b58459"
+}

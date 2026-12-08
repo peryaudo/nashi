@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/mirror_other_value",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "subjectType",
+      "kind": "value",
+      "value": "Double"
+    },
+    {
+      "key": "dump",
+      "kind": "value",
+      "value": "- -0.25\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cf4fb7bcbc35fb0cdf7c76371023451688e700538b65d648a27340d709a49ea"
+}

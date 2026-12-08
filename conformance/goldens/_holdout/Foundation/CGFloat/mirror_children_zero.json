@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CGFloat/mirror_children_zero",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "displayStyle",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "subjectType",
+      "kind": "value",
+      "value": "Double"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f176983049848e47939e5663d42e390b64330cdcb878f438fc408ecab7b98504"
+}

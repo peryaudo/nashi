@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/arithmetic_negate_other",
+  "records": [
+    {
+      "key": "negatedBits",
+      "kind": "value",
+      "value": 4615063718147915776
+    },
+    {
+      "key": "negated",
+      "kind": "value",
+      "value": "3.5"
+    },
+    {
+      "key": "prefixMinusZeroBits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "prefixMinusZero",
+      "kind": "value",
+      "value": "0.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05daa24d973c9a3e3d38ab83d4e7867549a6ae4c26aba25850523a0caf2b07e2"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/CGFloat/init_exactly",
+  "records": [
+    {
+      "key": "int",
+      "kind": "value",
+      "value": 4619567317775286272
+    },
+    {
+      "key": "2pow53",
+      "kind": "value",
+      "value": 4845873199050653696
+    },
+    {
+      "key": "2pow53plus1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "doubleTenth",
+      "kind": "value",
+      "value": 4591870180066957722
+    },
+    {
+      "key": "doubleNaN",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "doubleInfinity",
+      "kind": "value",
+      "value": 9218868437227405312
+    },
+    {
+      "key": "floatTenth",
+      "kind": "value",
+      "value": 4591870180174331904
+    },
+    {
+      "key": "uint8",
+      "kind": "value",
+      "value": 4641240890982006784
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7727e858f808dcbcdfa1fed2845c42b91240e0837f642de30ef434dae6dc1061"
+}

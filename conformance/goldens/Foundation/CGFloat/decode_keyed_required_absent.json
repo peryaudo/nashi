@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/CGFloat/decode_keyed_required_absent",
+  "records": [
+    {
+      "key": "secondError",
+      "kind": "value",
+      "value": "keyNotFound:y"
+    },
+    {
+      "key": "secondPath",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "firstError",
+      "kind": "value",
+      "value": "keyNotFound:x"
+    },
+    {
+      "key": "firstPath",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "emptyError",
+      "kind": "value",
+      "value": "keyNotFound:x"
+    },
+    {
+      "key": "emptyPath",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e64e9c7d88df4c466de88eb37ed4aafffd0527f81ede39b14df4f530f07ff2a"
+}

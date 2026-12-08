@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/decode_other_fractions",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": [13836746905142427648, 4532020583610935537, 4613937818241073152]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["-2.75", "1e-05", "3.0"]
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "270bcd2176a6ede8032852792344f13367e484c7223a33a7c51b1f59619b57a4"
+}

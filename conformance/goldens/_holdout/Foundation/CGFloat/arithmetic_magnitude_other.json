@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/arithmetic_magnitude_other",
+  "records": [
+    {
+      "key": "plusBits",
+      "kind": "value",
+      "value": 4616752568008179712
+    },
+    {
+      "key": "plus",
+      "kind": "value",
+      "value": "4.5"
+    },
+    {
+      "key": "minusLeastNonzeroBits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "minusLeastNonzero",
+      "kind": "value",
+      "value": "5e-324"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da62346c50e80c4fc35e797d346d40aa63b51bf3473d0951d39dcf6d27f07fcc"
+}

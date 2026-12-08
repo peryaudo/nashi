@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/CGFloat/init_from_other_integers",
+  "records": [
+    {
+      "key": "int32min",
+      "kind": "value",
+      "value": 13970166044103278592
+    },
+    {
+      "key": "int16max",
+      "kind": "value",
+      "value": 4674736138332667904
+    },
+    {
+      "key": "uint8max",
+      "kind": "value",
+      "value": 4643176031446892544
+    },
+    {
+      "key": "uint64max",
+      "kind": "value",
+      "value": 4895412794951729152
+    },
+    {
+      "key": "uintMax",
+      "kind": "value",
+      "value": 4895412794951729152
+    },
+    {
+      "key": "uint32max",
+      "kind": "value",
+      "value": 4751297606873776128
+    },
+    {
+      "key": "int64min",
+      "kind": "value",
+      "value": 14114281232179134464
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f63bed86bed3840b52879c073d2ca702cf9ed00c4b487d718d9c508e369645ef"
+}

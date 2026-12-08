@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CGFloat/decode_keyed_missing",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "keyNotFound:width"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94c3515ada0e146b6890d8671162db218e0844a90af422c2426be669c4baa160"
+}

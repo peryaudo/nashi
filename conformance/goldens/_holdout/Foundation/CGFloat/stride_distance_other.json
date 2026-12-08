@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/stride_distance_other",
+  "records": [
+    {
+      "key": "distanceBits",
+      "kind": "value",
+      "value": 4612248968380809216
+    },
+    {
+      "key": "distance",
+      "kind": "value",
+      "value": "2.25"
+    },
+    {
+      "key": "advancedBits",
+      "kind": "value",
+      "value": 4604930618986332160
+    },
+    {
+      "key": "advanced",
+      "kind": "value",
+      "value": "0.75"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df8522b6a524398480bc7b817f3e280529bb8192b05a22cf41638bf15f119f89"
+}

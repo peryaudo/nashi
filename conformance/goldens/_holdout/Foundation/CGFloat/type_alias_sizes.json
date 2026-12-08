@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/type_alias_sizes",
+  "records": [
+    {
+      "key": "RawSignificand",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "RawExponent",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "NativeType",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "NativeTypeName",
+      "kind": "value",
+      "value": "Double"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0445884b2e56ae81070b67aca34beb67269289a1712a73363d9767c0038fb157"
+}

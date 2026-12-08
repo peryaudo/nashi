@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/stride_through_other",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["2.0", "1.5", "1.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c8b33f1921ac645035efb9c439637ac445b03025878e1f70f3d0253c5eb55ce"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/description_other_values",
+  "records": [
+    {
+      "key": "2.5",
+      "kind": "value",
+      "value": "2.5"
+    },
+    {
+      "key": "-3",
+      "kind": "value",
+      "value": "-3.0"
+    },
+    {
+      "key": "1e-7",
+      "kind": "value",
+      "value": "1e-07"
+    },
+    {
+      "key": "123456.789",
+      "kind": "value",
+      "value": "123456.789"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de4b6ccec375f01bc5ae55c5f90db1d843799564ecb6fbc97963e6156f4c0e0b"
+}

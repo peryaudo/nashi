@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/init_from_int_other",
+  "records": [
+    {
+      "key": "2pow53plus3Bits",
+      "kind": "value",
+      "value": 4845873199050653698
+    },
+    {
+      "key": "2pow53plus3",
+      "kind": "value",
+      "value": "9.007199254740996e+15"
+    },
+    {
+      "key": "minusOneBits",
+      "kind": "value",
+      "value": 13830554455654793216
+    },
+    {
+      "key": "minusOne",
+      "kind": "value",
+      "value": "-1.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca0d6bb115d42cac27009c156dbadfb53386a1bebbe8ef6355e9d77ca16a6471"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/arithmetic_divide_by_zero_other",
+  "records": [
+    {
+      "key": "infinityByZeroBits",
+      "kind": "value",
+      "value": 9218868437227405312
+    },
+    {
+      "key": "infinityByZero",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "minusTwoByMinusZeroBits",
+      "kind": "value",
+      "value": 9218868437227405312
+    },
+    {
+      "key": "minusTwoByMinusZero",
+      "kind": "value",
+      "value": "inf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2045dc93571224eb3bd5d760d3dcbb08af1991ab0346614aaeeeea1862655dc0"
+}

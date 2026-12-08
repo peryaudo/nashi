@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/CGFloat/convert_implicit_double",
+  "records": [
+    {
+      "key": "asDouble",
+      "kind": "value",
+      "value": 4591870180066957722
+    },
+    {
+      "key": "argument",
+      "kind": "value",
+      "value": 4591870180066957722
+    },
+    {
+      "key": "backBits",
+      "kind": "value",
+      "value": 4599075939470750515
+    },
+    {
+      "key": "argumentBack",
+      "kind": "value",
+      "value": 4591870180066957722
+    },
+    {
+      "key": "sumBits",
+      "kind": "value",
+      "value": 4599075939470750516
+    },
+    {
+      "key": "mixedBits",
+      "kind": "value",
+      "value": 4599075939470750516
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": [4607182418800017408, 4612811918334230528]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "621052cafdd5fc933a2217db88dca056a5b2926119dcf1682547f7ce6a89b9c5"
+}

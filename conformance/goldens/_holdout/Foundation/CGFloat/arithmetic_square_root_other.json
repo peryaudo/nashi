@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/CGFloat/arithmetic_square_root_other",
+  "records": [
+    {
+      "key": "nineBits",
+      "kind": "value",
+      "value": 4613937818241073152
+    },
+    {
+      "key": "nine",
+      "kind": "value",
+      "value": "3.0"
+    },
+    {
+      "key": "quarterBits",
+      "kind": "value",
+      "value": 4602678819172646912
+    },
+    {
+      "key": "quarter",
+      "kind": "value",
+      "value": "0.5"
+    },
+    {
+      "key": "leastNonzeroBits",
+      "kind": "value",
+      "value": 2188749418902061056
+    },
+    {
+      "key": "leastNonzero",
+      "kind": "value",
+      "value": "2.2227587494850775e-162"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d77acd5afe83a2c2b5f6d2de368dd79fdbd2e69a1247867492b385f53493b33a"
+}

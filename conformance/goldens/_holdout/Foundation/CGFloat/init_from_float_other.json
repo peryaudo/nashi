@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/init_from_float_other",
+  "records": [
+    {
+      "key": "subnormalBits",
+      "kind": "value",
+      "value": 3936146074321813504
+    },
+    {
+      "key": "subnormal",
+      "kind": "value",
+      "value": "1.401298464324817e-45"
+    },
+    {
+      "key": "infinityBits",
+      "kind": "value",
+      "value": 9218868437227405312
+    },
+    {
+      "key": "infinity",
+      "kind": "value",
+      "value": "inf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7ed90d04e455a38acd971788865bc1aeceb87c39e26a504864924d5935aa8fd"
+}

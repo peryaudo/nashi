@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CGFloat/description_extremes_other",
+  "records": [
+    {
+      "key": "minusGreatest",
+      "kind": "value",
+      "value": "-1.7976931348623157e+308"
+    },
+    {
+      "key": "minusLeastNonzero",
+      "kind": "value",
+      "value": "-5e-324"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cc677092c10b041d72104ae863ec51777dcb2b0715280e8b73a93c8ec1a7323"
+}

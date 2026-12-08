@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/decode_nonconforming_other",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": [4602678819172646912, 18442240474082181120, 9218868437227405312]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["0.5", "-inf", "inf"]
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ca575c565a393636278e57f742c63cfaa8611dac07818f62e12e664e3f91cc0"
+}

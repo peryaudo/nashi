@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/decode_top_level_null",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "valueNotFound"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb636b08505cdb7832b1d9d7dd26058689445ffccb16f13349bbed24e0f35e99"
+}

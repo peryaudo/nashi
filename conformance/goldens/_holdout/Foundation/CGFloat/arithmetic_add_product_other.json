@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/arithmetic_add_product_other",
+  "records": [
+    {
+      "key": "sevenBits",
+      "kind": "value",
+      "value": 4619567317775286272
+    },
+    {
+      "key": "seven",
+      "kind": "value",
+      "value": "7.0"
+    },
+    {
+      "key": "infinityBits",
+      "kind": "value",
+      "value": 9218868437227405312
+    },
+    {
+      "key": "infinity",
+      "kind": "value",
+      "value": "inf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85129ac6fb975b1fb8ad510f244f9d15ca51d2416ca39e7867b365f6828619fe"
+}

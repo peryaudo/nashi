@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CGFloat/cvararg_format_nonfinite_other",
+  "records": [
+    {
+      "key": "minusInfinity",
+      "kind": "value",
+      "value": "-inf"
+    },
+    {
+      "key": "g",
+      "kind": "value",
+      "value": "inf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "213a8d40bf7f3b37c0aad6fc5e2c1e6e50a28ddd2061f81f79c31477501397ee"
+}

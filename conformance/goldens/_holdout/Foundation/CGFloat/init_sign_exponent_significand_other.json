@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/init_sign_exponent_significand_other",
+  "records": [
+    {
+      "key": "tenBits",
+      "kind": "value",
+      "value": 4621819117588971520
+    },
+    {
+      "key": "ten",
+      "kind": "value",
+      "value": "10.0"
+    },
+    {
+      "key": "minus1.5Bits",
+      "kind": "value",
+      "value": 13832806255468478464
+    },
+    {
+      "key": "minus1.5",
+      "kind": "value",
+      "value": "-1.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "512daa68de4f8726e2e9447e59e9feff3126597d39e2ca04760fb313f9d0dbf0"
+}

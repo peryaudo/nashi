@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CGFloat/hash_zero_signs_dictionary",
+  "records": [
+    {
+      "key": "minusZero",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f949824a02e7892237c83ba42c04d62a2afb1a0d20f03ab9ce3eb70ca0042a07"
+}

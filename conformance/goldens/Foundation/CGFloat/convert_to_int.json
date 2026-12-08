@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/CGFloat/convert_to_int",
+  "records": [
+    {
+      "key": "2.9",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "-2.9",
+      "kind": "value",
+      "value": -2
+    },
+    {
+      "key": "0.99",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "-0.5",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "1e15",
+      "kind": "value",
+      "value": 1000000000000000
+    },
+    {
+      "key": "int32max",
+      "kind": "value",
+      "value": 2147483647
+    },
+    {
+      "key": "uint8",
+      "kind": "value",
+      "value": 255
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "848bd3bf383b87034fc2ce14a0d704bcd884540b28554f08e1696824372fc2a2"
+}

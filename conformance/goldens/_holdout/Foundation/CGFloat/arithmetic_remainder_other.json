@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/CGFloat/arithmetic_remainder_other",
+  "records": [
+    {
+      "key": "remBits",
+      "kind": "value",
+      "value": 13826050856027422720
+    },
+    {
+      "key": "rem",
+      "kind": "value",
+      "value": "-0.5"
+    },
+    {
+      "key": "truncBits",
+      "kind": "value",
+      "value": 13832806255468478464
+    },
+    {
+      "key": "trunc",
+      "kind": "value",
+      "value": "-1.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63776313e1d1b63b08aef5156887053aa90d1e6e526b1af6a617ce8cc41a7854"
+}

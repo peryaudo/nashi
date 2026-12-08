@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/CGFloat/convert_to_float",
+  "records": [
+    {
+      "key": "tenthBits",
+      "kind": "value",
+      "value": 1036831949
+    },
+    {
+      "key": "halfBits",
+      "kind": "value",
+      "value": 1056964608
+    },
+    {
+      "key": "hugeIsInfinite",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tinyBits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negInfinity",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7edd8ad673126d0bc235a9022fd098e8912f277c7e1b0cd0c031ec4c6283275d"
+}

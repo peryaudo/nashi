@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CGFloat/encode_other_values",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[3.14159,-1e-07]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4b83b36eeb46a0a35ed542746dbfd08b3d6f43c353c6183153dce4fd9f9acdc"
+}

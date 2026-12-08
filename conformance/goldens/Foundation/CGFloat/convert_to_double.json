@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/CGFloat/convert_to_double",
+  "records": [
+    {
+      "key": "tenthBits",
+      "kind": "value",
+      "value": 4591870180066957722
+    },
+    {
+      "key": "greatestBits",
+      "kind": "value",
+      "value": 9218868437227405311
+    },
+    {
+      "key": "negZeroBits",
+      "kind": "value",
+      "value": 9223372036854775808
+    },
+    {
+      "key": "infinity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leastNonzeroBits",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee57c0305c840d0ae8a1cfd3cc5ee7c4e753066eecee1f04cb81b5245386b55f"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/CGFloat/encode_infinity_throws",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": ["Index 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3a91d439aa71080419c08a36f0175953fe18e9f970c5c05d80ea2597ee5fca6"
+}

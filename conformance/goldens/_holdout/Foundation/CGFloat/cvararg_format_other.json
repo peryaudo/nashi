@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CGFloat/cvararg_format_other",
+  "records": [
+    {
+      "key": "e",
+      "kind": "value",
+      "value": "1.23e+04"
+    },
+    {
+      "key": "f",
+      "kind": "value",
+      "value": "2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ec7ce62626a66295b14f5ac9a6e8f7d0def13edf915a2a292d7d260c58e7030"
+}

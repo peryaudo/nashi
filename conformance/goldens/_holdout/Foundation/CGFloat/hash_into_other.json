@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/hash_into_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "baeced55545828517f58a11ba1f23c89df87bb44b80487c1dceab11f236c57ae"
+}

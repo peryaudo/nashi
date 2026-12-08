@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CGFloat/stride_tenth_steps_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["0.0", "0.3", "0.6", "0.8999999999999999"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0faf11b32fa719ef37094fb02fd9f23a26a62283ee819ba261f39715b1857b74"
+}

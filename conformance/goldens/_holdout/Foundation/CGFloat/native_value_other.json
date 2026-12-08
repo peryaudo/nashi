@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/CGFloat/native_value_other",
+  "records": [
+    {
+      "key": "native",
+      "kind": "value",
+      "value": "-1e-10"
+    },
+    {
+      "key": "sameBits",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55f8d32873a534e834ebf8acb03e897418f292c38f53bed7ea34b881ee5c4c20"
+}
