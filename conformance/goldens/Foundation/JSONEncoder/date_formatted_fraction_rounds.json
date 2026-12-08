@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/JSONEncoder/date_formatted_fraction_rounds",
+  "records": [
+    {
+      "key": "carry",
+      "kind": "value",
+      "value": "[\"02.000\"]"
+    },
+    {
+      "key": "middle",
+      "kind": "value",
+      "value": "[\"02.568\"]"
+    },
+    {
+      "key": "lowDigits",
+      "kind": "value",
+      "value": "[\"03.12\"]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d584eba5bb9dfe25bfe36db1a22bb37af7b74aeca7abaebc5d39294bc717a72"
+}
