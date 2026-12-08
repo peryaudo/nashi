@@ -709,7 +709,8 @@ For every item, record each named accessor of the one number; values per "Means 
   `uint64Value` for each is part of the answer. `int64Value` is expected to be the value
   itself (A5, A7) and `stringValue` its decimal form (S3); they are recorded so that the
   number read is known to be the number written.
-  Answer (`a14_unsigned_of_negative_*`, oracle run of 2026-12-07): (a) for every row, the
+  Answer (`a14_unsigned_of_negative_*`, oracle run of 2026-12-07): (a) for every row that run
+  held, the
   `Float` rows as the `double` of the same value: `uint64Value` is 2^64 minus the magnitude
   (18446744073709551614 for -2.0, 18446744073709550591 for -1025.0, 18446744073709548544 for
   -3072.0, 18437736874454810625 for -9007199254740991.0, 9223372036854775808 for -2^63), and
@@ -717,8 +718,16 @@ For every item, record each named accessor of the one number; values per "Means 
   `stringValue` its decimal form (`-9.223372036854776e+18` for -2^63, as S3 has it). The
   simulator contradicts the arithmetic [CFN] publishes, answer (b), for the seven rows where
   (a) and (b) differ: no row shows the rounding of "value plus 2^64" to a multiple of 2048.
-  The rows -(2^53+2) and -(2^62+1024) were added after that run (review of 2026-12-07) and
-  await the oracle; the answer above covers magnitudes up to 2^53 and -2^63 only.
+  The rows -(2^53+2) and -(2^62+1024), added after that run (review of 2026-12-07), were
+  answered by the oracle run of 2026-12-07 that followed, and they part: -(2^53+2) gives (a),
+  `uint64Value` 18437736874454810622 (`a14_unsigned_of_negative_minus_two_pow53_plus_2`), but
+  -(2^62+1024) gives (b), `uint64Value` 13835058055282163712, which is 2^64 - 2^62 and not
+  the 13835058055282162688 of (a) (`a14_unsigned_of_negative_minus_two_pow62_plus_1024`);
+  `uintValue` equals `uint64Value` in both, `int64Value` is the value itself in both, and
+  `stringValue` is `-9007199254740994` and `-4.611686018427389e+18`. So answer (a) holds up
+  to a magnitude of at least 2^53+2, and the arithmetic [CFN] publishes, answer (b), holds at
+  2^62+1024; where between the two the answer changes is N25 of "Not probed". Nashi gives (a)
+  below a magnitude of 2^54 and (b) from 2^54 on.
 
 ### S: strings
 
@@ -1305,6 +1314,15 @@ R62).
   casts B10 holds, and the unconditional bridge of D32: written from [Ovl] for all thirteen
   types. Inputs: `NSNumber(value: Int(300)) as? Int8`, `NSNumber(value: Double(0.1)) as?
   Float`, `NSNumber(value: Int(-1)) as? UInt`.
+- N25. Where, between the magnitudes 2^53+2 and 2^62+1024, `uint64Value` and `uintValue` of
+  a negative `double` without a fraction stop giving the bits of the integer (answer (a) of
+  A14) and give what the arithmetic of [CFN] leaves (answer (b)). The two answers part only
+  for a magnitude that is no multiple of 2048, so no value between the two observed ones
+  settles more than its own binade. Nashi takes the least change from the observed side of
+  (a): (a) for a magnitude below 2^54, the binade above the last observed (a), and (b) from
+  there on. Inputs that would settle it, one per binade: -(2^54+4), -(2^55+8), -(2^56+16),
+  -(2^57+32), -(2^58+64), -(2^59+128), -(2^60+256), -(2^61+512), each recording
+  `uint64Value`, `uintValue`, `int64Value`, and `stringValue`.
 
 ## Ended the process
 

@@ -168,7 +168,12 @@ do {
         && NSNumber(value: -0.5).uint64Value == .max && NSNumber(value: 0.5).uint64Value == 0, "the unsigned 64-bit integer of a double is the low word of its 128-bit integer")
     check(NSNumber(value: -5.0).uint64Value == .max - 4 && NSNumber(value: Float(-1000)).uintValue == .max - 999 && NSNumber(value: -1.0).uint64Value == .max
         && NSNumber(value: -9_007_199_254_740_991.0).uint64Value == 18_437_736_874_454_810_625 && NSNumber(value: -5.5).uint64Value == .max
-        && NSNumber(value: 7.0).uint64Value == 7, "a double without a fraction within the signed 64-bit integer is read as that integer")
+        && NSNumber(value: -9_007_199_254_740_994.0).uint64Value == 18_437_736_874_454_810_622
+        && NSNumber(value: 7.0).uint64Value == 7, "a double without a fraction of a magnitude below 2^54 is read as that integer")
+    check(NSNumber(value: -18_014_398_509_481_988.0).uint64Value == 18_428_729_675_200_069_632
+        && NSNumber(value: -4_611_686_018_427_388_928.0).uintValue == 13_835_058_055_282_163_712
+        && NSNumber(value: 9_223_372_036_854_774_784.0).uint64Value == 9_223_372_036_854_774_784,
+          "a negative double of a magnitude from 2^54 is the low word of its 128-bit integer")
     check(NSNumber(value: 1e39).uint64Value == .max && NSNumber(value: -1e39).uint64Value == 0 && NSNumber(value: 18_446_744_073_710_600_192.0).uint64Value == 1_048_576,
           "the 128-bit integer of a double is kept within its type")
     check(all(NSNumber(value: UInt64.max - 1)) == ["-2", "254", "-2", "65534", "-2", "4294967294", "-2", "18446744073709551614", "-2", "18446744073709551614"],

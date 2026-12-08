@@ -16,7 +16,7 @@ final class NumberTests: XCTestCase {
     /// The selectors, the stored types, the conversions, comparison and hash, the layout of
     /// type encodings, the description with a locale, and the bridge of every numeric type.
     func testSelectorsStoredTypesConversionsEncodingsLocalesAndTheBridge() throws {
-        try expectChecks(140, of: try FrameworkBuild.made().program("Numbers", in: numberPrograms))
+        try expectChecks(141, of: try FrameworkBuild.made().program("Numbers", in: numberPrograms))
     }
 
     /// A call that breaks a stated precondition ends the process in that call, with a message
