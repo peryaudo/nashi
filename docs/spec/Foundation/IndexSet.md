@@ -582,13 +582,24 @@ The rule observed, which the implementation follows with no branch for any singl
   `last` read the same way; -1..<65 has `first` -1 and `last` 64 and so contains nothing
   (`insert_range_negative_location_length_66`).
 
-Not probed, each one input alone that would settle it: -2..<0 (the rule adds 62..<64; it lies
-between -2..<-1, which ended the process, and -2..<1, which did not); a range starting below -64
-that ends at 0 through 64, such as -65..<1 (the rule adds 63..<64); -2..<63, a range longer than
-the word it is cut to (the rule adds 62..<64); -1..<2 into a set holding 100 (whether what the set
-holds changes the rule); iterating a set that holds -1 together with 5 (the implementation walks
-the members in signed order, -1 first, while `first` is 5); `remove(-1)` and `insert(-1)` on
--1..<65; the encoding and the bridged `NSIndexSet` of a set holding -1 and 5.
+Open until the oracle runs the public probes added for them (no golden yet, so no answer is
+stated and the rule above is a fit to the goldens that exist, not a settled rule): -2..<0
+(`insert_range_location_minus_2_end_0`); a lower bound at or below -64 ending in 0 through 64
+(`insert_range_location_minus_65_length_67`, `insert_range_location_minus_100_length_150`,
+`insert_range_location_minus_70_end_64`); a range longer than the part kept
+(`insert_range_location_minus_2_end_63`); a range from below -1 ending past 64
+(`insert_range_location_minus_2_end_70`, `insert_range_location_minus_2_end_1000`); the rule on a
+set already holding members (`insert_range_location_minus_2_into_set_above_64`,
+`insert_range_location_minus_2_into_set_holding_5`); iteration order and `contains(5)` for a set
+holding -1 and 5 (`form_union_set_holding_negative_one_members`,
+`insert_single_negative_one_into_set_holding_5_and_100`); interior `contains` on -1..<65 and
+-1..<(Int.max - 1) (`insert_range_negative_location_length_66_members`,
+`insert_range_negative_location_length_int_max_interior`); `remove(-1)` and `insert(-1)` on
+-1..<65 (`remove_negative_one_from_range_from_negative_one`,
+`insert_negative_one_into_range_from_negative_one`); the encoding of a set holding -1 and 5
+(`codable_encode_set_holding_negative_one_and_5`). The bridged `NSIndexSet` of such a set stays
+unprobed. Any of these may end the process; if the oracle writes no golden for one, its input
+goes under "Ended the process".
 
 The key order of the encoded form without `.sortedKeys` stays open: the oracle's three runs of
 `codable_json_key_order` did not agree (`quarantine.txt`), so the same probe on the same build
