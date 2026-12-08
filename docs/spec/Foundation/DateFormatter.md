@@ -813,6 +813,17 @@ Oracle answers the implementation uses, each with the public probe that records 
   is the part of the text that was read, text after the date included
   (`getObjectValue_subrange_in`, `getObjectValue_range_with_trailing_text`).
 
+- On a formatter whose calendar nobody assigned, an `isLenient` nobody assigned parses as
+  `false` does: day 30 of February, hour 24 and month 13 give nil both unassigned and with
+  `false` (`date_from_no_calendar_{day_past_month_end,hour_twenty_four,month_thirteen}` with
+  the suffixes `_lenient_unassigned` and `_lenient_false`). With `true` they roll over to the
+  instants 5184000 (2001-03-02), 172800 (2001-01-03 00:00) and 31536000 (2002-01-01), in
+  seconds since the reference date, UTC (the same probes with `_lenient_true`). A formatter
+  with an assigned calendar takes day 30 of February and hour 24 without leniency
+  (`date_from_day_past_month_end`, `date_from_hour_twenty_four`): the implementation makes
+  the format strict unless `true` was assigned, and leaves the calendar ICU opens for an
+  assigned calendar as ICU opens it unless `isLenient` was assigned.
+
 Ended the process:
 
 - `getObjectValue(_:for:range:)` with a range that does not lie inside the text.
@@ -821,14 +832,6 @@ Ended the process:
 
 Not probed (R62):
 
-- `isLenient` that nobody assigned, on a formatter whose calendar nobody assigned. The goldens
-  `date_from_day_past_month_end`, `date_from_hour_twenty_four` and `date_from_month_thirteen`
-  record only a formatter with an assigned calendar, which takes a day past the month's end and
-  hour 24 without leniency while the strict parse still refuses month 13. For the formatter
-  with no assigned calendar (the format's own calendar, as ICU makes it) the public probes
-  `date_from_no_calendar_{day_past_month_end,hour_twenty_four,month_thirteen}` with the suffix
-  `_lenient_unassigned`, `_lenient_true` and `_lenient_false` are written and wait for the
-  oracle; until their goldens exist nothing is stated about that case.
 - A time style whose raw value no case has, used to format: the implementation takes `medium`,
   as for the date style. A probe that sets `timeStyle` to `Style(rawValue: 5)!` with
   `dateStyle = .none` and records the text and `dateFormat` settles it.
