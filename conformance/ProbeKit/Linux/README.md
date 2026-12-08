@@ -30,7 +30,7 @@ the one in the docstring of `tools/gen-registry`, format 2; the build is asked o
 | `test_limits.py` | the same for a build that a signal or the memory limit ended ("Builds that are ended") and for a run built in parts ("Parts"), and tests of the real `harness/limited` against what those two sections say of it |
 | `test_at_once.py`, `test_same_as_serial.py`, `test_same_as_serial_filters.py` | the same for the parts built and run at once ("At once"), each run at once held to the serial run of the same tree, and for the runs of both builds at once in `tools/conform`; apart, so that the self-test runs them at once |
 | `test_shared.py` | the same for the record that the worktrees of one repository share ("Shared with other worktrees"): a fresh worktree with several hundred probes that do not compile, a probe whose source changed since the record, and the record, its directory and its lock as entries that cannot be used |
-| `test_settles.py` | the same for the type-check after a failed build ("The type-check after a failed build"): a run in parts with 1,000 probes that do not compile and a build that names about five a failed build, from nothing, after a change of the package and from the shared record, at once as serially, and frontends that fail, are ended, or are of no source of the stage |
+| `test_settles.py` | the same for the type-check after a failed build ("The type-check after a failed build"): a run in parts with 1,000 probes that do not compile and a build that names about five a failed build, from nothing, after a change of the package and from the shared record, at once as serially, a failed job of few primary sources with its outputs among its arguments, and frontends that fail, are ended, or are of no source of the stage |
 | `test_build_daemon.py` | runs the tests of tools/build itself that start no compiler (`tools/build --self-test`): the three steps of a build and its answer ("Builds that are ended"). Those that build with Nashi's compilers are run by the daemon itself, as a part of the second step of the first good build of its life |
 | `target.py` | the third step of a build: ProbeKit's core, a stage of the self-probes, and the host for the Nashi target, and the self-probes run in that host ("The Nashi target"). Started by tools/build alone |
 | `test_target.py` | tests of `target.py` against stand-ins for Nashi's compiler and for the host it writes; run by `tools/conform --selftest`, and so by `make check` |
@@ -267,7 +267,11 @@ lie in the stage, reads the sources of the module from its file list (`-filelist
 sources among its arguments when it has none), and checks that each staged probe and the table
 are among them; otherwise it says so on standard error and no type-check follows. It then takes
 from the command line what is the job's own (`-c`, the primary sources, the outputs, the index,
-the file list and the style and colors of its diagnostics), and runs it with `-typecheck`,
+the file list and the style and colors of its diagnostics). The outputs are `-o`, the file map
+of the others, and every option spelled `-emit-<what>-path`, `-serialize-<what>-path` or
+`-save-<what>-path`: a job of few primary sources has no file list and no file map, and the Swift
+driver writes its outputs of every kind among its arguments, one for each primary source
+(`FrontendJobHelpers.swift` of swift-driver). It runs it with `-typecheck`,
 `-diagnostic-style llvm`, a file list of every source of the module, and as primary sources a
 share of them for each of as many frontends at once as the build had CPUs (the CPUs of
 `--cpus`, or all), each under `harness/limited`. The flags, the search paths and the sources are
@@ -282,7 +286,7 @@ line on standard error gives the number the type-check added, and no name; its f
 
 A frontend that a signal or the memory limit of its scope ended is said on standard error, and
 the type-check names nothing; the builds go on as without it. A frontend that ends with another
-status than 0 or 1, or with 1 and no error, ends the run (status 3) with a message that names the
+status than 0 or 1, or with 1 and no error in a file (as when it refuses its command line), ends the run (status 3) with a message that names the
 file below `type-check/` where what it said is kept. The type-check counts toward the seconds of
 the budget and is no build.
 

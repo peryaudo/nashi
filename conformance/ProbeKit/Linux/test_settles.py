@@ -4,7 +4,8 @@ run does", step 5): a run in parts with 1,000 probes that do not compile, whose 
 names about five of them to a failed build, as the builds of the kept branch of
 `Foundation/ValueClasses` did, settles in two builds a part from nothing, after a change of the
 package, and from the shared record, with the verdicts of a build that names every error at
-once; and what a frontend that fails, is ended, or is of no source of the stage does.
+once; a failed job of few primary sources, with no file list or file map; and what a frontend
+that fails, is ended, or is of no source of the stage does.
 
 Run by `tools/conform --selftest`, and so by `make check`.
 """
@@ -28,9 +29,11 @@ import test_runner as stand  # noqa: E402
 # Stands in for swift-frontend in a type-check: every primary source that holds DOES_NOT_COMPILE
 # (or NEEDS_API without Sources/Api.swift) gets the error the stand-in build gives it, on
 # standard error, as `-diagnostic-style llvm` writes it; the status is 1 when it gave an error.
-# It refuses (status 9) a command line that still holds what is the build's job's own. In
-# `frontend.mode`: `status 2` ends with that status and no diagnostic, `signal` kills itself,
-# `elsewhere` gives an error in a file outside the stage and none of the primaries'.
+# It refuses (status 9) a command line that still holds what is the build's job's own, and, as
+# swift-frontend refuses outputs whose number is not that of the primary sources, one that holds an
+# option naming an output with an error in no file (status 1). In `frontend.mode`: `status 2` ends
+# with that status and no diagnostic, `signal` kills itself, `elsewhere` gives an error in a file
+# outside the stage and none of the primaries', `no file` an error in no file and status 1.
 FRONTEND = r'''#!/usr/bin/env python3
 import json, os, signal, sys
 root = os.getcwd()
@@ -45,6 +48,12 @@ every = open(argv[argv.index("-filelist") + 1]).read().split()
 primaries = open(argv[argv.index("-primary-filelist") + 1]).read().split()
 if not set(primaries) <= set(every):
     sys.exit(9)
+if any(word.startswith(("-emit-", "-serialize-", "-save-")) and word.endswith("-path") for word in argv):
+    sys.stderr.write("<unknown>:0: error: the number of outputs does not match the number of primary sources\n")
+    sys.exit(1)
+if mode == "no file":
+    sys.stderr.write("error: no input files\n")
+    sys.exit(1)
 if mode == "status 2":
     sys.exit(2)
 if mode == "signal":
@@ -176,10 +185,10 @@ class Settles(unittest.TestCase):
         self.assertEqual(text.count(old), 1)
         return text.replace(old, new)
 
-    def small(self, frontend_mode):
+    def small(self, frontend_mode, gateway_mode="waves 2 frontend"):
         names = ["Mod/Area/p%02d" % index for index in range(60)]
         broken = names[::3]
-        tree = self.tree("waves 2 frontend", names=names, broken=broken)
+        tree = self.tree(gateway_mode, names=names, broken=broken)
         if frontend_mode:
             tree.mode("frontend", frontend_mode)
         return tree, names, broken
@@ -191,6 +200,33 @@ class Settles(unittest.TestCase):
         self.assertEqual(stop.status, runner.FAILED)
         self.assertRegex(stop.message, r"\Athe type-check of the stage after build 1 ended with status 2; what it said is in "
                                        r"\.build/conform/conformance/holdout/type-check/said-\d+\.txt\Z")
+
+    def test_a_failed_job_of_few_primaries_without_file_list_or_map_gives_a_type_check_of_no_output(self):
+        tree, names, broken = self.small("", "waves 2 frontend bare")
+        made, stop, printed = self.run_tree(tree)
+        self.assertIsNone(stop, stop and stop.message)
+        self.assertEqual(made.builds, 2)
+        # The build names the one broken probe of its first wave (p00, p01); the type-check the rest.
+        self.assertEqual(printed.count("conform: the type-check of the stage of build 1 named %d more probes that do not compile\n"
+                                       % (len(broken) - 1)), 1)
+        calls = self.frontend_calls(tree)
+        self.assertGreater(len(calls), 0)
+        for call in calls:
+            self.assertEqual([word for word in call if word.startswith("/out/") or word.endswith("-path")], [])
+        # Every source of the stage, from the job's arguments, a primary source of one frontend, once.
+        every = words(calls[0][calls[0].index("-filelist") + 1])
+        self.assertEqual(len(every), len(set(every)))
+        primaries = [path for call in calls for path in words(call[call.index("-primary-filelist") + 1])]
+        self.assertEqual(sorted(primaries), sorted(every))
+        self.assertEqual(sorted(name for name in names if tree.document(name).get("status") == "build_error"), broken)
+
+    def test_a_frontend_that_ends_with_status_1_and_no_error_in_a_file_ends_the_run(self):
+        tree, _, _ = self.small("no file")
+        _, stop, _ = self.run_tree(tree)
+        self.assertIsNotNone(stop)
+        self.assertEqual(stop.status, runner.FAILED)
+        self.assertRegex(stop.message, r"\Athe type-check of the stage after build 1 ended with status 1 and named no error in a file; "
+                                       r"what it said is in \.build/conform/conformance/holdout/type-check/said-\d+\.txt\Z")
 
     def test_a_frontend_that_is_ended_names_nothing_and_the_builds_go_on_with_the_same_verdicts(self):
         tree, names, broken = self.small("signal")

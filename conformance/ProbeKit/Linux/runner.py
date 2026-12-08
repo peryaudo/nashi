@@ -118,11 +118,16 @@ DIAGNOSTIC = re.compile(r"(?P<file>[^:\s][^:]*):(?P<line>\d{1,9}):(?P<column>\d{
 # stopped the others, a few of all that do not compile (README.md, "What a run does"). The line
 # its log puts before the command line of such a job; of that command line, what is the job's
 # own (its outputs, its primary sources) and so no part of a type-check of other sources; and
-# how long such a type-check may take.
+# how long such a type-check may take. Every option of the frontend that names an output file is
+# one of JOB_OPTIONS or is spelled -emit-<what>-path, -serialize-<what>-path or -save-<what>-path,
+# each followed by the path; a job of few primary sources has them on its command line, one per
+# primary source, where a larger one has them in its -supplementary-output-file-map (swift-driver,
+# FrontendJobHelpers.swift).
 FAILED_FRONTEND = "Failed frontend command:"
 JOB_FLAGS = {"-c", "-index-system-modules", "-color-diagnostics"}
-JOB_OPTIONS = {"-primary-file", "-o", "-filelist", "-supplementary-output-file-map", "-index-unit-output-path", "-index-store-path",
-               "-const-gather-protocols-file", "-diagnostic-style"}
+JOB_OPTIONS = {"-primary-file", "-primary-filelist", "-o", "-filelist", "-supplementary-output-file-map", "-index-unit-output-path",
+               "-index-store-path", "-const-gather-protocols-file", "-diagnostic-style"}
+OUTPUT_OPTION = re.compile(r"-(?:emit|serialize|save)-[a-z0-9-]+-path\Z")
 TYPE_CHECK_TIMEOUT = 4000
 PLAN_PROBES = 500
 STAGED = """// SPDX-License-Identifier: Apache-2.0
@@ -1612,7 +1617,7 @@ class Runner:
         for word in argv[2:]:
             if skip:
                 skip = False
-            elif word in JOB_OPTIONS:
+            elif word in JOB_OPTIONS or OUTPUT_OPTION.match(word):
                 skip = True
             elif word not in JOB_FLAGS and not (word.endswith(".swift") and self.in_stage(word)):
                 base.append(word)
@@ -1652,12 +1657,13 @@ class Runner:
             if status < 0 or status in (128 + 9, 128 + 15) or any(LIMIT_REACHED.match(line) or KILLED.search(line) for line in lines):
                 ended = True
                 continue
-            if status not in (0, 1) or (status == 1 and not any(SAYS_ERROR.search(line) for line in lines)):
+            found = self.log_diagnostics(err)
+            if status not in (0, 1) or (status == 1 and not any(item["severity"] == "error" for item in found)):
                 said = os.path.join(*self.kept_parts(), "type-check", "said-%d.txt" % index)
                 self.replace(os.path.join(self.root, said), err.encode("utf-8", "replace"))
                 raise Stop(FAILED, "the type-check of the stage after build %d ended with status %d%s; what it said is in %s"
-                           % (self.builds, status, "" if status != 1 else " and named no error", said))
-            items += self.log_diagnostics(err)
+                           % (self.builds, status, "" if status != 1 else " and named no error in a file", said))
+            items += found
         if ended:
             sys.stderr.write("conform: a frontend of the type-check of the stage of build %d was ended; the build names what it named\n" % self.builds)
             return {}

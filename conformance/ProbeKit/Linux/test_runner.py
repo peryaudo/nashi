@@ -48,7 +48,9 @@ KEPT = ("conform: STATUS.json and the lists of passing probes are tracked here a
 # compiles as the compiler was seen to: the sources in the order of their paths, n at a time,
 # stopping after the first n that hold an error and naming the errors of those n and of no other;
 # `waves <n> frontend` also ends the log of a failed build as swift-build does, with the command line
-# of the failed job (test_settles.py).
+# of the failed job (test_settles.py); `waves <n> frontend bare` with that of a job of few primary
+# sources, which has no file list and no file map but the sources and an output of each kind for
+# each primary source among its arguments, as the Swift driver writes it (FrontendJobHelpers.swift).
 # In the mode `batches <cpus> <jobs>` it compiles as the Swift driver splits a module and as the
 # build runs the parts: the sources in the order of their paths, in max(cpus, ceil(sources / 25))
 # batches of consecutive sources, the first ones one source larger where they do not come out
@@ -118,14 +120,22 @@ if mode.startswith("waves "):
             break
     diagnostics = [item for item in diagnostics if item["severity"] != "error" or item["file"] in named]
 frontend_log = None
-if mode.startswith("waves ") and mode.endswith(" frontend") and named:
+if mode.startswith("waves ") and mode.endswith((" frontend", " frontend bare")) and named:
     # The end of a log of swift-build whose failed job is of the stage's module: the line before the
     # job's command line, and the command line, of the stand-in frontend of test_settles.py.
     import shlex
-    listed = os.path.join(root, "sources-%d.list" % os.getpid())
+    listed, swift = os.path.join(root, "sources-%d.list" % os.getpid()), sorted(path for path in files if path.endswith(".swift"))
     with open(listed, "w") as f:
-        f.write("\n".join(sorted(path for path in files if path.endswith(".swift"))) + "\n")
+        f.write("\n".join(swift) + "\n")
     job = [os.path.join(root, "frontend"), "-frontend", "-c", "-filelist", listed] + [word for path in sorted(named) for word in ("-primary-file", os.path.join(root, path))]
+    if mode.endswith(" bare"):
+        primaries = [os.path.join(root, path) for path in sorted(named)]
+        job = [os.path.join(root, "frontend"), "-frontend", "-c"] + [
+            word for path in swift for word in (("-primary-file", path) if path in primaries else (path,))]
+        for path in primaries:
+            out = "/out/" + os.path.basename(path)[:-len(".swift")]
+            job += ["-emit-dependencies-path", out + ".d", "-emit-reference-dependencies-path", out + ".swiftdeps",
+                    "-serialize-diagnostics-path", out + ".dia", "-emit-const-values-path", out + ".swiftconstvalues", "-o", out + ".o"]
     frontend_log = os.path.join(root, "build-%d.log" % os.getpid())
     with open(frontend_log, "w") as f:
         f.write("error: SwiftCompile normal failed with a nonzero exit code\nFailed frontend command:\n%s\n" % shlex.join(
