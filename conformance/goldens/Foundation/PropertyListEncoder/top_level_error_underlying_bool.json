@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/PropertyListEncoder/top_level_error_underlying_bool",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "Unable to encode the given top-level value as a property list"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "underlying",
+      "kind": "value",
+      "value": "invalidValue"
+    },
+    {
+      "key": "ownCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "underlying.debugDescription",
+      "kind": "value",
+      "value": "Top-level Bool encoded as boolean property list fragment."
+    },
+    {
+      "key": "underlying.path",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "underlying.hasUnderlyingError",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "underlying.cocoaCode",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d22e2569055ec2f8bda713342ecc31fa7f9fe4e95014e6801907a165b6e190b"
+}

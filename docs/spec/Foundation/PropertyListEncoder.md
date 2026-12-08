@@ -539,8 +539,10 @@ five. The domain of the underlying description is these five cases, and the publ
 record it whole (RULEBOOK R68): number (`top_level_error_underlying_int`, `_int_binary`),
 string (`_string`, `_nil`), date (`_date`), boolean (`top_level_error_underlying_bool`) and
 encoded nothing (`top_level_error_underlying_encodes_nothing`). The last two were added after
-the third review and have no golden yet; until the oracle writes them, the boolean sentence and
-the encoded-nothing sentence rest on [OSS-E] alone.
+the third review; their goldens, read 2026-12-07, record each an underlying `invalidValue` with
+an empty path and no further error: `top_level_error_underlying_bool` with a description that
+names the type `Bool` and a boolean fragment, `top_level_error_underlying_encodes_nothing` with
+one that names the probe's type `Nothing` and says it encoded no values. Both agree with [OSS-E].
 
 ## What Nashi declares
 
