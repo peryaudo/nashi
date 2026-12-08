@@ -1,11 +1,18 @@
 # BACKLOG
 
 Input of `tools/next-work`. One item per line, in priority order:
-`- [ ] <kind> <id> [after=<id>,...] -- <one-sentence goal>` (`[x]` done, `[!]` stuck). Other lines are ignored.
+`- [ ] <kind> <id> [after=<id>,...] -- <one-sentence goal>`; a stuck item is `- [!] ... -- stuck: <reason>`.
+Only live work is here: a finished item's line is deleted, and an `after=` id is satisfied once its
+line is gone. A completed milestone is one line under "Completed milestones". Other lines are ignored.
 
 ## Completed milestones: M0, M1, M2, M3
 
-- [!] area Foundation/NSNumber -- Probes only, for memo item N24 of `docs/spec/Foundation/NSNumber.md`: public probes (with holdout twins) record `uint64Value` and `uintValue` of negative doubles and floats without a fraction other than -1.0, the oracle answers them, the memo states what was observed instead of "Not probed", and `NSNumber` gives those values on the target. (stuck: dirty: the run ended with 4 oracle goldens (2 public, 2 holdout, for the 2^53 and 2^62 probes added late) uncommitted in the worktree; 6 commits on item/Foundation_NSNumber incl. the implementation. Also: the probe-author's report named the holdout probes in its result text (flagged as a leak by auto mode); no holdout name is in any non-holdout file on the branch. Re-run so the oracle answers the late probes and the goldens are committed by the runner.)
+- M0 Bootstrap: complete 2026-11-23, ADR-0010
+- M1 Judges and oracle infrastructure: complete 2026-11-25, ADR-0023
+- M2 Toolchain and ObjC runtime: complete 2026-11-28, ADR-0037
+- M3 Combine: complete 2026-12-07, ADR-0066
+
+- [!] area Foundation/NSNumber -- Probes only, for memo item N24 of `docs/spec/Foundation/NSNumber.md`: public probes (with holdout twins) record `uint64Value` and `uintValue` of negative doubles and floats without a fraction other than -1.0, the oracle answers them, the memo states what was observed instead of "Not probed", and `NSNumber` gives those values on the target. -- stuck: dirty: the run ended with 4 oracle goldens (2 public, 2 holdout, for the 2^53 and 2^62 probes added late) uncommitted in the worktree; 6 commits on item/Foundation_NSNumber incl. the implementation. Also: the probe-author's report named the holdout probes in its result text (flagged as a leak by auto mode); no holdout name is in any non-holdout file on the branch. Re-run so the oracle answers the late probes and the goldens are committed by the runner.
 - [ ] fix harness/probe-parts-build-in-parallel -- `conformance/ProbeKit/Linux/runner.py` builds and runs the about 38 parts of a full run in at most `AT_ONCE` slots (a quarter of the CPUs), each part one build after another: make the part builds of the nightly and of `make check` keep the cores busy up to what the CPUs and the memory limit of `harness/limited` allow, with every probe's verdict, both lists and `STATUS.json` equal to those of the `NASHI_CONFORM_SERIAL` run of the same tree, a test of that, the wall time before and after in `conformance/ProbeKit/Linux/README.md`, and its "At once" section brought in line.
 - [ ] area Foundation/IndexSet -- The value type `IndexSet` is implemented under `Sources/Foundation/` (it may be adapted from swift-corelibs-foundation with the record of ADR-0052), `Foundation/IndexSet` is listed in `conformance/TARGET_AREAS.txt`, and its existing public probes pass on the target, those that fail against the toolchain's Foundation included (`docs/known-gaps.md`); the bridge to `NSIndexSet` is not part of it.
 - [ ] fix Foundation/NSArraySources after=Foundation/IndexSet -- `NSArray` and `NSMutableArray` are implemented whole under `Sources/Foundation/` from the memo and public probes of `Foundation/NSArray`, with target test programs and without a line in `TARGET_AREAS.txt` or a changed probe or golden (a carrier, ADR-0055); the file members (`write(to:)`, `write(toFile:atomically:)`, `init(contentsOf:)`, `init(contentsOfFile:)`) and `init(coder:)` and `encode(with:)` stay `nashiUnimplemented`.

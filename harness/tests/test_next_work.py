@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Tests of tools/next-work, the work queue read from BACKLOG.md, run by `make check` (tools/check).
+
+Each test copies the real tools/next-work into a scratch repository whose harness/commit-main is a
+stand-in that records its arguments, so the queue is driven exactly as the supervisor drives it.
+"""
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+TOOL = os.path.join(REPO, "tools", "next-work")
+HEADER = "# BACKLOG\n\nInput of `tools/next-work`.\n\n## Completed milestones: M0, M1, M2, M3\n\n"
+COMMIT = "#!/bin/sh\nprintf '%s\\n' \"$@\" > \"$(dirname \"$0\")/../commit-args\"\n"
+
+
+class NextWorkTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dir = os.path.realpath(self.tmp.name)
+        for sub in ("tools", "harness"):
+            os.mkdir(os.path.join(self.dir, sub))
+        shutil.copy(TOOL, os.path.join(self.dir, "tools", "next-work"))
+        commit = os.path.join(self.dir, "harness", "commit-main")
+        with open(commit, "w") as f:
+            f.write(COMMIT)
+        os.chmod(commit, 0o755)
+        subprocess.run(["git", "init", "-q", self.dir], check=True)
+
+    def backlog(self, *lines):
+        with open(os.path.join(self.dir, "BACKLOG.md"), "w") as f:
+            f.write(HEADER + "".join(line + "\n" for line in lines))
+
+    def read(self):
+        with open(os.path.join(self.dir, "BACKLOG.md")) as f:
+            return f.read()
+
+    def run_tool(self, *args):
+        return subprocess.run([os.path.join(self.dir, "tools", "next-work")] + list(args),
+                              capture_output=True, text=True, cwd=self.dir)
+
+    def queue(self):
+        done = self.run_tool()
+        self.assertEqual(done.returncode, 0, done.stderr)
+        return json.loads(done.stdout)
+
+    def test_done_deletes_the_line_and_commits(self):
+        self.backlog("- [ ] fix A/one -- First.", "- [ ] fix A/two -- Second.")
+        done = self.run_tool("--done", "A/one")
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertEqual(self.read(), HEADER + "- [ ] fix A/two -- Second.\n")
+        with open(os.path.join(self.dir, "commit-args")) as f:
+            args = f.read().split("\n")
+        self.assertEqual(args[:2], ["BACKLOG.md", "-m"])
+        self.assertTrue(args[2].startswith("[M4][backlog] Close A/one"), args[2])
+
+    def test_done_of_a_missing_item_fails_and_writes_nothing(self):
+        self.backlog("- [ ] fix A/one -- First.")
+        done = self.run_tool("--done", "A/none")
+        self.assertNotEqual(done.returncode, 0)
+        self.assertEqual(self.read(), HEADER + "- [ ] fix A/one -- First.\n")
+        self.assertFalse(os.path.exists(os.path.join(self.dir, "commit-args")))
+
+    def test_done_of_a_stuck_item_deletes_it(self):
+        self.backlog("- [!] fix A/one -- First. -- stuck: dirty", "- [ ] fix A/two -- Second.")
+        self.assertEqual(self.run_tool("--done", "A/one").returncode, 0)
+        self.assertEqual(self.read(), HEADER + "- [ ] fix A/two -- Second.\n")
+
+    def test_after_is_satisfied_once_the_line_is_gone(self):
+        self.backlog("- [ ] area A/one -- First.", "- [ ] fix A/two after=A/one -- Second.")
+        self.assertEqual([i["id"] for i in self.queue()["runnable"]], ["A/one"])
+        self.assertEqual(self.run_tool("--done", "A/one").returncode, 0)
+        self.assertEqual([i["id"] for i in self.queue()["runnable"]], ["A/two"])
+
+    def test_after_on_a_stuck_line_waits(self):
+        self.backlog("- [!] area A/one -- First. -- stuck: dirty", "- [ ] fix A/two after=A/one -- Second.")
+        self.assertEqual(self.queue()["runnable"], [])
+
+    def test_after_on_a_ticked_line_left_by_hand_is_satisfied(self):
+        self.backlog("- [x] area A/one -- First.", "- [ ] fix A/two after=A/one,A/three -- Second.")
+        self.assertEqual([i["id"] for i in self.queue()["runnable"]], ["A/two"])
+
+    def test_stuck_appends_one_reason_and_replaces_an_earlier_one(self):
+        self.backlog("- [ ] fix A/one after=A/zero -- First goal.")
+        self.assertEqual(self.run_tool("--stuck", "A/one", "the build\nfailed").returncode, 0)
+        self.assertEqual(self.read(), HEADER + "- [!] fix A/one after=A/zero -- First goal. -- stuck: the build failed\n")
+        self.assertEqual(self.run_tool("--stuck", "A/one", "dirty").returncode, 0)
+        self.assertEqual(self.read(), HEADER + "- [!] fix A/one after=A/zero -- First goal. -- stuck: dirty\n")
+
+    def test_stuck_rewrites_the_old_parenthesized_reason(self):
+        self.backlog("- [!] fix A/one -- First goal. (stuck: old)")
+        self.assertEqual(self.run_tool("--stuck", "A/one", "new").returncode, 0)
+        self.assertEqual(self.read(), HEADER + "- [!] fix A/one -- First goal. -- stuck: new\n")
+
+    def test_stuck_items_are_not_runnable(self):
+        self.backlog("- [!] fix A/one -- First. -- stuck: dirty", "- [ ] fix A/two -- Second.")
+        self.assertEqual([i["id"] for i in self.queue()["runnable"]], ["A/two"])
+
+    def test_milestone_is_one_past_the_last_completed(self):
+        self.backlog("- [ ] fix A/one -- First.")
+        self.assertEqual(self.queue()["milestone"], 4)
+
+
+if __name__ == "__main__":
+    unittest.main()

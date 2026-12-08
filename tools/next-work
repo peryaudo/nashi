@@ -2,14 +2,16 @@
 # SPDX-License-Identifier: Apache-2.0
 """The work queue: BACKLOG.md, top to bottom.
 
-  tools/next-work [--limit N]            the next runnable items as JSON: unticked, every id of
-                                         after= ticked, and no worktree of the item exists
-  tools/next-work --done <id>            tick the item and commit (harness/commit-main)
+  tools/next-work [--limit N]            the next runnable items as JSON: open, no line left for any
+                                         id of after=, and no worktree of the item exists
+  tools/next-work --done <id>            delete the item's line and commit (harness/commit-main)
   tools/next-work --stuck <id> <reason>  mark the item stuck with one line of reason and commit
 
-A line is `- [ ] <kind> <id> [after=<id>,...] -- <one-sentence goal>` with kind one of area,
-baseline, fix, fuzz, app; `[x]` is done and `[!]` is stuck (the planner decides what follows).
-Every other line of the file is ignored."""
+BACKLOG.md holds only live work. A line is `- [ ] <kind> <id> [after=<id>,...] -- <one-sentence goal>`
+with kind one of area, baseline, fix, fuzz, app; a stuck one is
+`- [!] <kind> <id> [after=...] -- <goal> -- stuck: <reason>` (the planner decides what follows).
+A finished item has no line, so an after= id is satisfied once its line is gone. A `[x]` line
+left by hand counts as gone. Every other line of the file is ignored."""
 import json
 import os
 import re
@@ -18,6 +20,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BACKLOG = os.path.join(ROOT, "BACKLOG.md")
+STUCK = re.compile(r" -- stuck: .*$| \(stuck: .*\)$")
 LINE = re.compile(r"^- \[( |x|!)\] (area|baseline|fix|fuzz|app) (\S+)(?: after=(\S+))? -- (.*)$")
 
 
@@ -36,19 +39,22 @@ def main():
         found = [index for index, m in items if m.group(3) == args[1] and m.group(1) != "x"]
         if not found:
             sys.exit("next-work: no open item %s" % args[1])
-        line = lines[found[0]]
-        lines[found[0]] = "- [x]" + line[5:] if args[0] == "--done" else "- [!]" + line[5:].split(" (stuck: ")[0] + " (stuck: %s)" % " ".join(args[2].split())
+        if args[0] == "--done":
+            del lines[found[0]]
+        else:
+            lines[found[0]] = "- [!]" + STUCK.sub("", lines[found[0]][5:]) + " -- stuck: %s" % " ".join(args[2].split())
         with open(BACKLOG, "w") as f:
             f.write("\n".join(lines))
         subject = "[M%d][backlog] %s %s" % (milestone(lines), "Close" if args[0] == "--done" else "Mark stuck", args[1])
-        body = "The item landed on main." if args[0] == "--done" else "The item did not land: %s. Its branch is kept." % args[2]
+        body = "The item landed on main; its line is deleted." if args[0] == "--done" else "The item did not land: %s. Its branch is kept." % args[2]
         return subprocess.run([os.path.join(ROOT, "harness", "commit-main"), "BACKLOG.md", "-m", subject[:72] + "\n\n" + body]).returncode
     limit = int(args[1]) if args[:1] == ["--limit"] and len(args) == 2 else 20
     worktrees = subprocess.run(["git", "-C", ROOT, "worktree", "list", "--porcelain"], capture_output=True, text=True).stdout
     running = set(re.findall(r"^branch refs/heads/item/(\S+)$", worktrees, re.M))
-    ticked = {m.group(3) for _, m in items if m.group(1) == "x"}
+    live = {m.group(3) for _, m in items if m.group(1) != "x"}
     runnable = [{"kind": m.group(2), "id": m.group(3), "goal": m.group(5)} for _, m in items
-                if m.group(1) == " " and m.group(3).replace("/", "_") not in running and set(filter(None, (m.group(4) or "").split(","))) <= ticked]
+                if m.group(1) == " " and m.group(3).replace("/", "_") not in running
+                and not set(filter(None, (m.group(4) or "").split(","))) & live]
     print(json.dumps({"milestone": milestone(lines), "runnable": runnable[:limit], "running": sorted(running)}))
     return 0
 
