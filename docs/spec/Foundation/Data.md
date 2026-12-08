@@ -349,7 +349,8 @@ vendored sources is listed in `ThirdParty/swift-foundation/README.md` (items 4 t
   at 0 and a copy of the bytes otherwise; any other object is `init(referencing:)`, which holds
   the reference's `copy()` and reads its bytes as the overlay's
   `__DataStorage(immutableReference:offset:)` does: with no capacity, so that a change that sets
-  a byte or resizes copies first. `NSData` as a key of `AnyHashable` is the `Data` it converts to.
+  a byte or resizes copies first (the overlay's rule, [OV]; whether the simulator does the same
+  for 1000 bytes is N15, settled by no golden yet). `NSData` as a key of `AnyHashable` is the `Data` it converts to.
 - `Data.Deallocator.virtualMemory` is a `.custom` deallocator whose call is the unimplemented
   trap `Data.Deallocator.virtualMemory`: the value exists, and the target has no Mach
   virtual-memory calls whose memory it would give back.
@@ -476,7 +477,9 @@ an implementation follows them (PROMPT.md §3).
   `NSMutableData()` and `Data() as NSData`: record whether `UInt(bitPattern: n.bytes)` is 0.
   [NSm] says nil and declares a non-optional pointer; [SF] returns a fixed non-null placeholder
   from the bridged subclass when the storage has no bytes.
-  Probes: `nsdata_bytes_zero_length`, `nsmutabledata_bytes_zero_length`, `bridge_empty_bytes`.
+  Also `NSMutableData(bytes:length:)` with a non-nil pointer and length 0.
+  Probes: `nsdata_bytes_zero_length`, `nsmutabledata_bytes_zero_length`, `bridge_empty_bytes`,
+  `nsmutabledata_bytes_length_zero_nonnil_pointer`.
 - N2. `init(bytes:length:)`: that it copies (overwrite the source after the call and read the
   object: old or new bytes); a `nil` pointer with length 0 (`length` 0, or the process ends);
   whether `NSData(bytes: p, length: 3) is NSMutableData`, and the same for
@@ -499,7 +502,9 @@ an implementation follows them (PROMPT.md §3).
   the same object (`===`); whether `copy()` of an `NSMutableData` answers `is NSMutableData`
   with false and keeps its bytes when the original is changed afterwards; whether
   `mutableCopy()` of an `NSData` is an `NSMutableData` whose change leaves the original alone.
-  Probes: `nsdata_copy_identity`, `nsmutabledata_copy_immutable`, `nsdata_mutable_copy`.
+  Also `mutableCopy()` of the object a 30-byte slice starting at 10 converts to.
+  Probes: `nsdata_copy_identity`, `nsmutabledata_copy_immutable`, `nsdata_mutable_copy`,
+  `nsdata_mutable_copy_of_bridged_slice`.
 - N6. The object a value converts to: whether `(Data([1, 2, 3]) as NSData) is NSMutableData`,
   for 3 bytes and for 100; whether two conversions of the same empty value give the same
   object (`===`), and the same question for 100 bytes; whether `(d as NSData).copy()` is the
@@ -566,9 +571,13 @@ an implementation follows them (PROMPT.md §3).
 - N15. `withUnsafeMutableBytes(_:)` on the only value made by `init(referencing:)` or `as Data`
   of an `NSData` of 1000 bytes, which N8 shows reads the reference's bytes in place: whether the
   write through the closure reaches the reference's `bytes` ([OV]'s storage writes in place
-  there, while setting a byte copies first, `init_referencing_mutation_leaves_reference`), and
-  the same with 3 bytes, which O1 holds inline.
-  Probes: `init_referencing_large_with_unsafe_mutable_bytes`,
+  there); and whether `subscript(_:)` set and `append(_:)` on the same values reach the
+  reference. `init_referencing_mutation_leaves_reference` has 3 bytes, which O1 holds inline and
+  which copy in any case, so it settles nothing for 1000; the answer for set and append is open
+  until the probes below have a golden. The same with 3 bytes for the closure.
+  Probes: `init_referencing_large_subscript_set`, `bridge_from_nsdata_large_subscript_set`,
+  `init_referencing_large_append`, `bridge_from_nsdata_large_append`,
+  `init_referencing_large_with_unsafe_mutable_bytes`,
   `bridge_from_nsdata_large_with_unsafe_mutable_bytes`,
   `init_referencing_small_with_unsafe_mutable_bytes`.
 - N16. `isEqual(_:)` and `hash` (of `NSObjectProtocol`) on two `NSData` objects made apart with
@@ -822,8 +831,12 @@ probe was removed; the precondition is stated as a property, and the probes of N
 
 ## Probes
 
-686 probes: 555 public and 131 holdout (19.1%).
+691 probes: 561 public and 130 holdout (18.8%).
 
+- Answering the review: the holdout probe of a 200-byte mapped file written in place was removed
+  (it ended the process, "Ended the process"; the 100-byte cases are bounded as listed there);
+  six public probes added for N1, N5 and N15 (the holdout probes of N1 and N5 now have public
+  counterparts with other inputs).
 - The probes added on 2026-12-08 for N13, N15 and N16: twelve public and three holdout. For N9
   and N17: eight public and one holdout.
 
