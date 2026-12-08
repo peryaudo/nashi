@@ -238,9 +238,10 @@ public probes pass on the target.
   is Gregorian 2018 + n, the year 00 included. [CF]'s ambiguous-year strategy is a CoreFoundation
   property `DateFormatter` does not expose; its default leaves the parse as it is, which is all
   Nashi does.
-- Not probed: the Chinese calendar, which [CF] alone decides here. A probe with
-  `Calendar(identifier: .chinese)`, `en_US_POSIX`, UTC and the patterns `yy-MM-dd`, `U-MM-dd`
-  and `MM-dd` (years 01, 40, 60) would settle it.
+- The Chinese calendar [CF] alone decides here; the public probes
+  `date_formatted_two_digit_year_calendar_chinese_yy` (`yy-MM-dd`), `..._chinese_U`
+  (`U-MM-dd`) and `..._chinese_noyear` (`MM-dd`) use `Calendar(identifier: .chinese)`,
+  `en_US_POSIX` and UTC, years 01, 40, 60 on 06-15, and record what the simulator answers (they await the oracle's first run).
 - Not probed, left to `Foundation/DateFormatter`: the calendar's first weekday and minimum days
   in the first week, which the parse does not hand to ICU (a week-of-year pattern with a
   calendar whose first weekday was changed).
@@ -538,6 +539,12 @@ What the `Decoder` handed to a type reports
   zone UTC+9, every hour of 31 December 49 and the hours either side; midnight UTC falls at
   09:00 there, midnight in the zone at 00:00): `date_formatted_two_digit_year_start_instant`.
   Answered by O-FD2: neither; the start year is 1950.
+  The minutes either side of the start, which O-FD2 leaves in a window, are public:
+  `date_formatted_two_digit_year_start_minutes_utc` (`49-12-31 23:58`, `23:59`, `50-01-01
+  00:00`, `00:01`), `..._east` (UTC+9, `50-01-01 08:58` to `09:01`) and `..._west` (UTC-5,
+  `49-12-31 18:58` to `19:01`, the branch where the start year in the zone is 1949). The
+  instant is settled by where each pair turns from 2049/1949 to 1950. These three await the
+  oracle's first run.
 - `formatted`: a formatter whose `dateFormat` was never set, and one set to the empty string,
   for an empty text and for others (whether a date, which one, or the error):
   `date_formatted_format_unset` (UTC; `""`, `2024-01-01`, `x`, and the `dateFormat` it reads),
