@@ -87,12 +87,14 @@ async function namingHoldout(findings, phase) {
 // A fix item whose branch changes Sources/ commits no probe, golden or memo of an area not in
 // conformance/TARGET_AREAS.txt (ADR-0055 (b) 2, ADR-0074 (c)): its where=probe findings of such an
 // area go to the planner, who queues a baseline item of the area. A finding's area is that of the
-// probe, golden or memo its file lies in, else the item's id. The runner answers from the worktree
-// with harness/carrier-areas: { sources, listed }, or { reason } when it gave no valid answer.
+// probe, golden or memo its file lies in; any other file names no area (a fix item's id need not be
+// one), so such a finding is not of an unlisted area and goes to the probe author. The runner answers
+// from the worktree with harness/carrier-areas: { sources, listed }, or { reason } when it gave no
+// valid answer.
 const AREA_OF_FILE = /(?:^|\/)(?:conformance\/(?:probes|holdout|goldens(?:\/_holdout)?|regressions)\/([A-Za-z0-9_][^/\s]*)\/([A-Za-z0-9_][^/\s]*)\/|docs\/spec\/([A-Za-z0-9_][^/\s]*)\/([A-Za-z0-9_][^/\s]*)\.md$)/
 const areaOf = finding => {
   const m = String(finding.file).match(AREA_OF_FILE)
-  return m ? (m[1] ? `${m[1]}/${m[2]}` : `${m[3]}/${m[4]}`) : id
+  return m ? (m[1] ? `${m[1]}/${m[2]}` : `${m[3]}/${m[4]}`) : null
 }
 async function carrierAreas(phase) {
   const ran = await run(wt, '../../harness/carrier-areas', phase)
@@ -146,7 +148,7 @@ for (let attempt = 1; attempt <= 2; attempt++) {
   if (kind === 'fix' && inProbes.some(f => f.where === 'probe')) {
     const state = await carrierAreas('Review')
     if (!state.listed) return result('stuck', `the check of the branch for a carrier's probe findings gave no valid answer: ${state.reason}`)
-    const carried = state.sources ? inProbes.filter(f => f.where === 'probe' && !state.listed.includes(areaOf(f))) : []
+    const carried = state.sources ? inProbes.filter(f => f.where === 'probe' && areaOf(f) !== null && !state.listed.includes(areaOf(f))) : []
     if (carried.length) {
       // A finding naming a holdout probe reaches the planner by its area alone (§7.4).
       const told = carried.map(f => named.includes(must.indexOf(f))

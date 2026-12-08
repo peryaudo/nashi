@@ -453,7 +453,6 @@ CARRIED = [FINDINGS[1], PROBE_FINDING, HELD_PROBE_FINDING, LISTED_MEMO_FINDING, 
 CARRIED_TOLD = [
     {"area": "Foundation/NSSet", "file": PROBE_FINDING["file"], "line": 2, "problem": PROBE_FINDING["problem"]},
     {"area": "Foundation/NSSet", "namesHoldoutProbe": True},
-    {"area": "Foundation/NSSet", "file": FINDINGS[4]["file"], "line": 20, "problem": FINDINGS[4]["problem"]},
 ]
 
 
@@ -480,7 +479,7 @@ class ACarrierGivesNoProbeFindingToAProbeAuthorTest(Scratch):
         self.assertEqual(out["result"]["status"], "landed", out["result"])
         self.assertEqual(out["result"]["forPlanner"]["item"], "Foundation/NSSet")
         self.assertEqual(out["result"]["forPlanner"]["probeFindings"], CARRIED_TOLD)
-        self.assertEqual(self.authored(out), [[LISTED_MEMO_FINDING]])
+        self.assertEqual(self.authored(out), [[LISTED_MEMO_FINDING, FINDINGS[4]]])
         self.assertEqual(self.code_review(out), [[FINDINGS[1]]])
         self.assertEqual([(e["command"], e["dir"]) for e in self.carrier_checks(out)], [("../../harness/carrier-areas", ".worktrees/Foundation_NSSet")])
         self.assertNotIn(SECRET.lower(), json.dumps(out["result"]).lower())
@@ -514,6 +513,24 @@ class ACarrierGivesNoProbeFindingToAProbeAuthorTest(Scratch):
         self.assertEqual(out["result"]["status"], "landed", out["result"])
         self.assertNotIn("forPlanner", out["result"])
         self.assertEqual(self.authored(out), [CARRIED[1:]])
+
+    def test_a_finding_whose_file_names_no_area_is_not_carried_when_the_id_is_no_area(self):
+        # A fix item's id need not be an area: the finding citing Sources/ of the listed area
+        # Foundation/NSSet must not count as of an area "Foundation/NSSetListing".
+        listing = os.path.join(self.root, ".worktrees", "Foundation_NSSetListing")
+        os.rename(self.wt, listing)
+        self.wt = listing
+        with open(os.path.join(self.wt, TARGET_AREAS), "a") as f:
+            f.write("Foundation/NSSet\n")
+        self.commit(TARGET_AREAS)
+        self.change_sources()
+        args = dict(FIX_ARGS, id="Foundation/NSSetListing")
+        out = self.run_workflow(os.path.join(WORKFLOWS, "fix.js"), args, [FINDINGS[1], FINDINGS[4], PROBE_FINDING])
+        self.assertEqual(out["result"]["status"], "landed", out["result"])
+        self.assertNotIn("forPlanner", out["result"])
+        self.assertEqual(self.authored(out), [[FINDINGS[4], PROBE_FINDING]])
+        self.assertEqual(self.code_review(out), [[FINDINGS[1]]])
+        self.assertEqual([(e["command"], e["dir"]) for e in self.carrier_checks(out)], [("../../harness/carrier-areas", ".worktrees/Foundation_NSSetListing")])
 
     def test_an_area_item_hands_its_probe_findings_to_the_probe_author(self):
         self.change_sources()
