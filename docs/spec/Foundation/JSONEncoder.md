@@ -547,6 +547,16 @@ https://developer.apple.com/documentation/foundation/dateformatter and below it 
   the first week to ICU's date format (UTS #35 [DFG]); a change made to the formatter after the
   assignment shows in the output, as `date_formatted_formatter_changed_later` records ("01").
   When ICU refuses the settings the call is a trap.
+- A fraction of a second beyond what the pattern shows is rounded, not cut: the golden of
+  `date_formatted_fraction_rounds` (iOS simulator) records `["02.000"]` for 1.9996 s and
+  `["02.568"]` for 2.5678 s under `ss.SSS`, and `["03.12"]` for 3.1234 s under `ss.SS`. ICU
+  drops a fraction of a millisecond, so `string(from:)` rounds the instant to the nearest
+  millisecond before ICU formats it. Not probed: a fraction of exactly half a millisecond, a
+  date before 1970, and whether a pattern of fewer than three `S` rounds to its own digits
+  (3.1234 s gives `03.12` either way); inputs such as 1.0005 s, -1.9996 s and 3.125 s under
+  `ss.SS` would settle them. Ties go away from zero (`rounded()`), the least assumption.
+- `DateFormatter` declares no initializer of its own; it inherits `init()` and the required
+  `init(coder:)` from `Formatter`.
 - The classes carry Apple's Objective-C names, `NSFormatter` and `NSDateFormatter`: the compiler
   takes an explicit `@objc` in a module that does not import Foundation under the frontend option
   `-disable-objc-attr-requires-foundation-module`, which build-frameworks gives FoundationEssentials.

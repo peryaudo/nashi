@@ -24,11 +24,8 @@ open class DateFormatter: Formatter {
         var timeZone: TimeZone?
     }
 
+    // No initializer of its own: it inherits Formatter's init() and the required init(coder:).
     private let settings = Mutex(Settings())
-
-    public override init() {
-        super.init()
-    }
 
     open var dateFormat: String! {
         get { settings.withLock { $0.dateFormat } }
@@ -69,7 +66,9 @@ open class DateFormatter: Formatter {
         swift_ucal_setAttribute(weeks, UCAL_FIRST_DAY_OF_WEEK, Int32(calendar.firstWeekday))
         swift_ucal_setAttribute(weeks, UCAL_MINIMAL_DAYS_IN_FIRST_WEEK, Int32(calendar.minimumDaysInFirstWeek))
         swift_udat_setCalendar(format, weeks)
-        let instant = date.timeIntervalSince1970 * 1000
+        // ICU drops a fraction of a millisecond; the simulator rounds it to the nearest one
+        // (golden of Foundation/JSONEncoder/date_formatted_fraction_rounds).
+        let instant = (date.timeIntervalSince1970 * 1000).rounded()
         var buffer = [UChar](repeating: 0, count: 64)
         var length = swift_udat_format(format, instant, &buffer, Int32(buffer.count), nil, &status)
         if status == U_BUFFER_OVERFLOW_ERROR {
