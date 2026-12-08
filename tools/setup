@@ -23,13 +23,10 @@ else
   miss "~/.nashi.env (ORACLE_HOST, ORACLE_REPO_DIR)"
 fi
 ls "$HOME"/.ssh/id_* >/dev/null 2>&1 || miss "an SSH key under ~/.ssh for the oracle host"
-if [ -f "$HOME/r2.env" ]; then
-  for name in R2_BUCKET R2_ENDPOINT R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY; do
-    grep -q "^\(export  *\)\{0,1\}$name=" "$HOME/r2.env" || miss "$name in ~/r2.env"
-  done
-else
-  miss "~/r2.env (R2_BUCKET, R2_ENDPOINT, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY)"
-fi
+[ -f "$HOME/r2.env" ] && . "$HOME/r2.env"   # the R2 variables may also be in ~/.nashi.env, which harness/env.sh has read
+for name in R2_BUCKET R2_ENDPOINT R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY; do
+  [ -n "${!name:-}" ] || miss "$name (in ~/.nashi.env or ~/r2.env)"
+done
 git config core.hooksPath harness/git-hooks
 tools/api-docs-merge --register || miss "the api-docs merge driver (tools/api-docs-merge --register failed)"
 [ "$missing" -eq 0 ] && echo "setup: ok"
