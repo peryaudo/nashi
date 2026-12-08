@@ -834,6 +834,20 @@ one is quarantined, and six do not build on the target: `compile_NSIndexSet_init
 (`NSArray(array:)` and `NSArray.firstObject`, entries of `Foundation/NSArray` the target does
 not declare yet). The line is therefore not kept.
 
+Answers to the review of these six:
+
+- `compile_NSIndexSet_getIndexes_maxCount_inIndexRange` now spells the third parameter
+  `UnsafeMutablePointer<NSRange>?`, the type `NSRangePointer` aliases, so it no longer needs an
+  alias `api-docs` does not hold. The `api-docs` declaration keeps the page's spelling.
+- `compile_NSIndexSet_init_coder` stays: `init(coder:)` and `encode(with:)` belong to the
+  conformance `NSCoding` and need `NSCoder`, an entry of `Foundation/NSCoding`; a compile probe
+  of `init(coder:)` cannot be written without naming `NSCoder`. It builds once that area is on
+  the target, and `encode(with:)` has no entry here (it is covered by the `NSCoding`
+  conformance probes).
+- `b6_any_array_to_indexset`, `b8_array_to_indexsets`, `b8_indexset_in_array`, `p2_vs_array`
+  observe the bridge and equality against an `NSArray`, so they must construct one; they wait for
+  `Foundation/NSArray` on the target and are not rewritten to avoid it.
+
 ## For the implementer
 
 - `NSIndexSet` and `NSMutableIndexSet` are `NSObject` subclasses holding sorted, disjoint
