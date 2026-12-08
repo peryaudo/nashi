@@ -282,6 +282,10 @@ do {
           "a value printed with an exponent or not finite stays as stringValue has it")
     check(NSNumber(value: 1234.5).description(withLocale: "fr_FR") == "1234.5" && NSNumber(value: 1234).description(withLocale: Box()) == "1234"
         && NSNumber(value: 1234).description(withLocale: NSLocale(localeIdentifier: "en_US")) == "1,234", "only a locale changes the description")
+    let comma: [String: Any] = ["NSDecimalSeparator": ","]
+    check(NSNumber(value: 1234.5).description(withLocale: comma) == "1234,5" && NSNumber(value: 1234567).description(withLocale: comma) == "1234567"
+        && NSNumber(value: true).description(withLocale: comma) == "1" && NSNumber(value: 1234.5).description(withLocale: ["NSThousandsSeparator": "."]) == "1234.5",
+          "a dictionary's decimal separator replaces the point and changes nothing else")
 }
 
 // MARK: - The bridge

@@ -153,6 +153,14 @@ static void removeBucket(NashiTable *table, NSUInteger bucket) {
     [member release];
 }
 
+// The same for a counted set, whose table shrinks as members go, as the oracle's order shows
+// (A2 construction orders: `a2_counted_added*_removed_to*_order`).
+static void removeCountedBucket(NashiTable *table, NSUInteger bucket) {
+    id member = table->keys[bucket];
+    _NashiTableRemove(table, bucket);
+    [member release];
+}
+
 // Retains every key of a table that was copied from another.
 static void retainKeys(const NashiTable *table) {
     NSUInteger next = 0;
@@ -835,6 +843,15 @@ static NSSet *adding(NSSet *set, const id *others, NSUInteger otherCount) {
     return immutableCopyAtSize(&_table);
 }
 
+// Q6: a mutable set in buckets of this table's size, as the oracle's order shows (A2
+// construction orders: `a2_mset_added_mutablecopy_*_order`).
+- (id)mutableCopyWithZone:(NSZone *)zone {
+    _NashiMutableSet *copy = [[_NashiMutableSet alloc] initWithCapacity:0];
+    _NashiTableCopyAtSize(&copy->_table, &_table, _table.size);
+    retainKeys(&copy->_table);
+    return copy;
+}
+
 - (void)dealloc {
     _NashiTableEmpty(&_table, releaseKey);
     [super dealloc];
@@ -1040,7 +1057,7 @@ static NSCountedSet *countedCopy(const NashiTable *table) {
     if (counter > 1) {
         _table.values[bucket] = (void *)(uintptr_t)(counter - 1);
     } else {
-        removeBucket(&_table, bucket);
+        removeCountedBucket(&_table, bucket);
     }
 }
 

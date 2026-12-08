@@ -273,6 +273,11 @@ open class NSNumber: NSValue, SharedInstanceInitializable, @unchecked Sendable {
     @discardableResult
     open func description(withLocale locale: Any?) -> String {
         let plain = stringValue
+        if !isBoolean, let separator = (locale as? [String: Any])?["NSDecimalSeparator"] as? String {
+            // The decimal separator of a dictionary replaces the point, and nothing else changes
+            // (docs/spec/Foundation/NSSet.md, T5: `t5_locale_dictionary`).
+            return plain.split(separator: ".", omittingEmptySubsequences: false).joined(separator: separator)
+        }
         guard let locale = (locale as? Locale) ?? (locale as? NSLocale)?.locale, !isBoolean else {
             return plain
         }

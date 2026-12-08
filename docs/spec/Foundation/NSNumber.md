@@ -1287,7 +1287,11 @@ R62).
 - N9. `description(withLocale:)` with an object that holds no locale information (a string, a
   number, a dictionary): D11 names the parameter as locale information; inputs that would
   settle it are `"fr_FR" as NSString` and a `[String: Any]` dictionary with a decimal-separator
-  key. Nashi reads a `Locale` and an `NSLocale` and treats every other object as `nil`.
+  key. The dictionary is settled elsewhere: the golden of `Foundation/NSSet/t5_locale_dictionary`
+  records `1234,5` for `NSNumber(value: 1234.5)` in a set described with
+  `["NSDecimalSeparator": ","]`, so Nashi puts a dictionary's `NSDecimalSeparator` string in
+  place of the point of `stringValue` and changes nothing else. It reads a `Locale` and an
+  `NSLocale` as locales and treats every other object as `nil`; a string is unsettled.
 - N10. The initializers of `NSValue` called on `NSNumber` (`NSNumber(bytes:objCType:)`,
   `NSNumber(pointer:)`, `NSNumber(range:)`), and `NSValue()` and `NSNumber()`: the pages say
   nothing of them (see "Decisions taken from the pages"). Nashi's declarations do not let Swift

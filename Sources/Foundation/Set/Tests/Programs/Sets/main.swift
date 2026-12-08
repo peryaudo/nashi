@@ -115,6 +115,11 @@ do {
     let full = ints(many.allObjects)
     for n in 1...29 { many.remove(num(n)) }
     check(ints(many.allObjects) == full.filter { $0 > 29 }, "removing members leaves the buckets of the others as they were")
+    let shrinking = NSCountedSet()
+    for n in 1...13 { shrinking.add(num(n)) }
+    for n in 1...10 { shrinking.remove(num(n)) }
+    check(ints(shrinking.allObjects) == [13, 12, 11], "a counted set's table shrinks as members are removed")
+    check(ints((seven.mutableCopy() as! NSMutableSet).allObjects) == [7, 3, 6, 2, 5, 1, 4], "a mutable copy of a mutable set keeps the size of its table")
     let boxes = (1...14).map { Box($0) }
     let grown = NSMutableSet()
     for box in boxes { grown.add(box) }

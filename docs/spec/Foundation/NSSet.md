@@ -1130,7 +1130,8 @@ re-read here.
 - T4 (`t4_`): the goldens hold the code units of each nested case; each level adds its own
   indentation, as recorded.
 - T5 (`t5_`): with `nil` the text equals `description` (string and nested set). `de_DE` gives
-  `1.234,5`, the dictionary gives `1234,5`, `en_US_POSIX` gives `1234.5`, equal to
+  `1.234,5`, the dictionary gives `1234,5` (`t5_locale_dictionary`: the dictionary's decimal
+  separator in place of the point, no grouping), `en_US_POSIX` gives `1234.5`, equal to
   `description`. A member that answers `description(withLocale:)` is shown by that text.
 - T6 (`t6_`): the mutable set reads as the immutable one; a counted set holding `a` once and
   three times reads the same, with no counter; an empty counted set reads as an empty set.
@@ -1399,22 +1400,39 @@ What the goldens answer:
 - Removing members leaves the buckets as they are, and later additions grow the table by the live
   count (`a2_added*_removed_to*_then_to*_order`).
 
-The probes `a2_mset_objects_{7,12,13,21}_order` (and the holdout ones of the same kind) had no
-golden: they passed an `[NSNumber]` to the pointer parameter, which does not type-check. They now
-go through an `[AnyObject]` and `withUnsafeBufferPointer`, as the NSArray probes do. What
-`NSMutableSet(objects:count:)` gives is unsettled until the oracle records them; the build gives
-the order of `NSMutableSet(array:)` of the same objects.
+The probes `a2_mset_objects_{7,12,13,21}_order` pass an `[AnyObject]` through
+`withUnsafeBufferPointer`, as the NSArray probes do; their goldens record the orders of
+`a2_mset_array_*_order`, so `NSMutableSet(objects:count:)` is sized by the count as
+`NSMutableSet(array:)` is.
 
-Cells of the construction-order domain with no golden yet (probes added, awaiting an oracle run;
-the build's answers for them are guesses, not recorded behavior):
+The oracle's run of 2026-12-08 answered the cells that had no golden:
 
-- `mutableCopy()` of a mutable set filled by `add(_:)` (`a2_mset_added_mutablecopy_*`), against
-  `copy()` of the same set, which is recorded to keep the source's table.
-- Removal from a counted set (`a2_counted_added*_removed_to*_order`, and `..._then_to*_order` for
-  later growth), against the same sequences on `NSMutableSet`.
-- `copy()` and `mutableCopy()` of a counted set after removals
-  (`a2_counted_added*_removed_to*_{copy,mutablecopy}_order`); the recorded counted copies cover
-  only a set that was added to.
+- `mutableCopy()` of a mutable set filled by `add(_:)` keeps its table's size, as `copy()` does:
+  `a2_mset_added_mutablecopy_7_order` and `..._12_order` record the orders of
+  `a2_size7_added_order` and `a2_size12_added_order` (7, 3, 6, 2, 5, 1, 4 for 7), not those of
+  `NSSet(array:)` of the same numbers.
+- A counted set's table shrinks as members are removed, where a mutable set's keeps its buckets:
+  `a2_counted_added13_removed_to3_order` records 13, 12, 11 (the mutable set of the same
+  sequence, `a2_added13_removed_to3_order`, keeps the order the members had),
+  `a2_counted_added21_removed_to4_order` 18, 19, 20, 21 and `a2_counted_added34_removed_to5_order`
+  31, 34, 30, 33, 32. These are the orders of a table made again at the smallest size holding the
+  count once the count falls below the capacity of the size two steps down, as CoreFoundation's
+  `__CFBasicHashRemoveValue` shrinks (swiftlang/swift-corelibs-foundation at
+  swift-6.4.3-RELEASE, Sources/CoreFoundation/CFBasicHash.c); the build shrinks so, and
+  `a2_counted_added12_removed_to7_order` and the two `..._then_to*_order` goldens agree with it.
+  The goldens, not that rule, are the answer at these counts; holdout probes ask others.
+- `copy()` of a counted set after removals is a counted set in a table sized by its count
+  (`a2_counted_added13_removed_to3_copy_order`: 12, 13, 11, the order of 3 buckets, where the
+  source lists 13, 12, 11). `a2_counted_added{12,13,21}_removed_to*_mutablecopy_order` still have
+  no golden after that run, so no answer is stated for `mutableCopy()` of a counted set after
+  removals; the build gives the order of its `copy()`.
+
+Not probed: whether a mutable copy of a mutable set that was made with a large capacity, or that
+had members removed, keeps the size of its source's table (the build keeps it, as for `copy()`;
+`NSMutableSet(capacity: 40)` with three members added, and its `mutableCopy()`'s order, would
+settle it); whether removing from a counted set sends `hash` to its members when the table
+shrinks (the build sends none; a probe counting `hash` calls across the removals of
+`a2_counted_added13_removed_to3_order` would settle it).
 
 ## Ended the process
 
