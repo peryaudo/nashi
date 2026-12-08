@@ -1393,5 +1393,17 @@ enum JSONError: Swift.Error, Equatable {
         }
         return .init(domain: NSCocoaErrorDomain, code: CocoaError.propertyListReadCorrupt.rawValue, userInfo: userInfo)
     }
+#else
+    // Nashi: the error of `nsError` as the CocoaError of the same code and user info, which
+    // Nashi's Foundation bridges to that NSError.
+    var cocoaError: CocoaError {
+        var userInfo : [String: Any] = [
+            NSDebugDescriptionErrorKey : self.debugDescription
+        ]
+        if let location = self.sourceLocation {
+            userInfo["NSJSONSerializationErrorIndex"] = location.index
+        }
+        return CocoaError(.propertyListReadCorrupt, userInfo: userInfo)
+    }
 #endif // FOUNDATION_FRAMEWORK
 }

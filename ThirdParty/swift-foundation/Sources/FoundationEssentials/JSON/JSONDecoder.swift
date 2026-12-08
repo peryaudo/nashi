@@ -19,6 +19,9 @@ import Darwin
 #if !NO_JSON_FOUNDATION_SPECIALIZATION
 internal import Synchronization
 #endif
+#if !FOUNDATION_FRAMEWORK
+public import _FoundationCShims // Nashi: the members of Decimal (Decimal.swift)
+#endif
 
 /// A marker protocol used to determine whether a value is a `String`-keyed `Dictionary`
 /// containing `Decodable` values (in which case it should be exempt from key conversion strategies).
@@ -439,7 +442,7 @@ open class JSONDecoder {
             #if FOUNDATION_FRAMEWORK
             let underlyingError: Error? = error.nsError
             #else
-            let underlyingError: Error? = nil
+            let underlyingError: Error? = error.cocoaError // Nashi: as the framework build has it
             #endif
             throw DecodingError.dataCorrupted(DecodingError.Context(codingPath: [], debugDescription: "The given data was not valid JSON.", underlyingError: underlyingError))
         } catch {

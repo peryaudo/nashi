@@ -23,6 +23,9 @@ import CRT
 #elseif os(WASI)
 @preconcurrency import WASILibc
 #endif
+#if !FOUNDATION_FRAMEWORK
+public import _FoundationCShims // Nashi: the members of Decimal (Decimal.swift)
+#endif
 
 private let powerOfTen: [Decimal.VariableLengthInteger] = [
     /*^00*/ [0x0001],

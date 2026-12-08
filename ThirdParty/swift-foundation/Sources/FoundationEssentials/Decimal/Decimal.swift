@@ -20,128 +20,19 @@ import ucrt
 
 #if !FOUNDATION_FRAMEWORK
 
+// Nashi: Decimal is the C structure NSDecimal (_FoundationCShims/include/decimal_shims.h), as in
+// the framework build, so that the type describes itself as Apple's does. Swift imports its
+// fields as `_exponent`, `_length`, `_isNegative`, `_isCompact`, `_reserved` and `_mantissa`,
+// its memberwise initializer, and `init()`, which makes the zero.
+public import _FoundationCShims
+
 /// A structure representing a base-10 number.
 @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-public struct Decimal: Sendable {
+public typealias Decimal = NSDecimal
+
+extension Decimal: @unchecked Sendable {
     @_spi(SwiftCorelibsFoundation)
     public typealias Mantissa = (UInt16, UInt16, UInt16, UInt16, UInt16, UInt16, UInt16, UInt16)
-
-    internal struct Storage: Sendable {
-        var exponent: Int8
-        // Layout:
-        // |  0  1  2  3 | 4 | 5 | 6  7 |
-        // | -> _length  | | | | | ->_reserved
-        // |             | | | |-> _isCompact
-        // |             | |-> _isNegative
-        var lengthFlagsAndReserved: UInt8
-        // 18 bits long
-        var reserved: UInt16
-        var mantissa: Mantissa
-    }
-
-    internal var storage: Storage
-
-    // Int8
-    internal var _exponent: Int32 {
-        get {
-            return Int32(self.storage.exponent)
-        }
-        set {
-            self.storage.exponent = Int8(newValue)
-        }
-    }
-
-    // 4 bits
-    internal var _length: UInt32 {
-        get {
-            return UInt32(self.storage.lengthFlagsAndReserved >> 4)
-        }
-        set {
-            let newLength = (UInt8(truncatingIfNeeded: newValue) & 0x0F) << 4
-            self.storage.lengthFlagsAndReserved &= 0x0F // clear the length
-            self.storage.lengthFlagsAndReserved |= newLength // set the new length
-        }
-    }
-    
-    // Bool
-    internal var _isNegative: UInt32 {
-        get {
-            return UInt32((self.storage.lengthFlagsAndReserved >> 3) & 0x01)
-        }
-        set {
-            if (newValue & 0x1) != 0 {
-                self.storage.lengthFlagsAndReserved |= 0b00001000
-            } else {
-                self.storage.lengthFlagsAndReserved &= 0b11110111
-            }
-        }
-    }
-    
-    // Bool
-    internal var _isCompact: UInt32 {
-        get {
-            return UInt32((self.storage.lengthFlagsAndReserved >> 2) & 0x01)
-        }
-        set {
-            if (newValue & 0x1) != 0 {
-                self.storage.lengthFlagsAndReserved |= 0b00000100
-            } else {
-                self.storage.lengthFlagsAndReserved &= 0b11111011
-            }
-        }
-    }
-    
-    // Only 18 bits
-    internal var _reserved: UInt32 {
-        get {
-            return (UInt32(self.storage.lengthFlagsAndReserved & 0x03) << 16) | UInt32(self.storage.reserved)
-        }
-        set {
-            // Bottom 16 bits
-            self.storage.reserved = UInt16(newValue & 0xFFFF)
-            self.storage.lengthFlagsAndReserved &= 0xFC
-            self.storage.lengthFlagsAndReserved |= UInt8(newValue >> 16) & 0xFF
-        }
-    }
-
-    internal var _mantissa: Mantissa {
-        get {
-            return self.storage.mantissa
-        }
-        set {
-            self.storage.mantissa = newValue
-        }
-    }
-
-    internal var _lengthFlagsAndReserved: UInt8 {
-        get {
-            return self.storage.lengthFlagsAndReserved
-        }
-        set {
-            self.storage.lengthFlagsAndReserved = newValue
-        }
-    }
-
-    @_spi(SwiftCorelibsFoundation)
-    public init(
-        _exponent: Int32 = 0,
-        _length: UInt32,
-        _isNegative: UInt32 = 0,
-        _isCompact: UInt32,
-        _reserved: UInt32 = 0,
-        _mantissa: Mantissa
-    ) {
-        let length: UInt8 = (UInt8(truncatingIfNeeded: _length) & 0xF) << 4
-        let isNegative: UInt8 = UInt8(truncatingIfNeeded: _isNegative & 0x1) == 0 ? 0 : 0b00001000
-        let isCompact: UInt8 = UInt8(truncatingIfNeeded: _isCompact & 0x1) == 0 ? 0 : 0b00000100
-        let reservedLeft: UInt8 = UInt8(truncatingIfNeeded: (_reserved & 0x3FFFF) >> 16)
-        self.storage = .init(
-            exponent: Int8(truncatingIfNeeded: _exponent),
-            lengthFlagsAndReserved: length | isNegative | isCompact | reservedLeft,
-            reserved: UInt16(truncatingIfNeeded: _reserved & 0xFFFF),
-            mantissa: _mantissa
-        )
-    }
 
     @_spi(SwiftCorelibsFoundation)
     public init(mantissa: UInt64, exponent: Int16, isNegative: Bool) {
@@ -149,16 +40,6 @@ public struct Decimal: Sendable {
         d._exponent += Int32(exponent)
         d._isNegative = isNegative ? 1 : 0
         self = d
-    }
-
-    /// Creates a decimal initialized to `0`.
-    public init() {
-        self.storage = .init(
-            exponent: 0,
-            lengthFlagsAndReserved: 0,
-            reserved: 0,
-            mantissa: (0, 0, 0, 0, 0, 0, 0, 0)
-        )
     }
 }
 

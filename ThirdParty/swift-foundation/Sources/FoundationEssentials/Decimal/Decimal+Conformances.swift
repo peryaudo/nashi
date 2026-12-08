@@ -13,6 +13,9 @@
 #if FOUNDATION_FRAMEWORK
 internal import _ForSwiftFoundation
 #endif // FOUNDATION_FRAMEWORK
+#if !FOUNDATION_FRAMEWORK
+public import _FoundationCShims // Nashi: the members of Decimal (Decimal.swift)
+#endif
 
 @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
 extension Decimal : CustomStringConvertible {
@@ -530,7 +533,7 @@ extension Decimal: Hashable {
 @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
 extension Decimal : Equatable {
     public static func ==(lhs: Decimal, rhs: Decimal) -> Bool {
-#if FOUNDATION_FRAMEWORK
+        // Nashi: Decimal is NSDecimal on the target too (Decimal.swift).
         let bitwiseEqual: Bool =
             lhs._exponent == rhs._exponent &&
             lhs._length == rhs._length &&
@@ -545,20 +548,6 @@ extension Decimal : Equatable {
             lhs._mantissa.5 == rhs._mantissa.5 &&
             lhs._mantissa.6 == rhs._mantissa.6 &&
             lhs._mantissa.7 == rhs._mantissa.7
-#else
-        let bitwiseEqual: Bool =
-            lhs.storage.exponent == rhs.storage.exponent &&
-            lhs.storage.lengthFlagsAndReserved == rhs.storage.lengthFlagsAndReserved &&
-            lhs.storage.reserved == rhs.storage.reserved &&
-            lhs.storage.mantissa.0 == rhs.storage.mantissa.0 &&
-            lhs.storage.mantissa.1 == rhs.storage.mantissa.1 &&
-            lhs.storage.mantissa.2 == rhs.storage.mantissa.2 &&
-            lhs.storage.mantissa.3 == rhs.storage.mantissa.3 &&
-            lhs.storage.mantissa.4 == rhs.storage.mantissa.4 &&
-            lhs.storage.mantissa.5 == rhs.storage.mantissa.5 &&
-            lhs.storage.mantissa.6 == rhs.storage.mantissa.6 &&
-            lhs.storage.mantissa.7 == rhs.storage.mantissa.7
-#endif
         if bitwiseEqual {
             return true
         }

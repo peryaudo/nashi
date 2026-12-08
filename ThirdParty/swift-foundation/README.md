@@ -186,3 +186,22 @@ build does it, while a path string handed to a system call stays as written, and
 `FileManager.createFile(atPath:contents:attributes:)` writes through its path string rather than
 a file URL (`URL/URL_File.swift`, `URL/URL_Impl.swift`, `String/String+Internals.swift`,
 `FileManager/FileManager+Files.swift`).
+
+### `jsondecoder-framework-build`
+
+What the framework build makes for three things the `Foundation/JSONDecoder` area observes
+(ADR-0089, `docs/spec/Foundation/JSONDecoder.md`, "What Nashi implements"):
+
+- `Decimal` is the C structure `NSDecimal`, declared in the new header
+  `_FoundationCShims/include/decimal_shims.h` with the fields and widths upstream's
+  `Decimal.swift` gives its storage, so that the type describes itself as `NSDecimal`
+  (`__C.NSDecimal`) as on iOS. `Decimal.swift` makes the name a type alias of it, imported
+  publicly; `Decimal+Conformances.swift` compares the fields as the framework build does; the
+  files that use the members import `_FoundationCShims` publicly, which `MemberImportVisibility`
+  asks for. `_FoundationCShims.h` includes the header.
+- The `dataCorrupted` error for data that is not valid JSON carries as its underlying error a
+  `CocoaError` with the code and user info of the framework build's `NSError`
+  (`JSON/JSONScanner.swift`, `JSON/JSONDecoder.swift`).
+- `CocoaError` states its domain and code to the runtime (`_domain`, `_code`), so that the
+  `NSError` Nashi's Foundation makes of it is in the Cocoa domain with that code
+  (`Error/CocoaError.swift`).

@@ -90,10 +90,11 @@ private func bridgedValue(_ error: any Error, _ key: String) -> Any? {
 /// The user info of an Error that states none, which the runtime asks for once when it makes
 /// the error an NSError. Outside the Cocoa domain the localized strings and the recovery are
 /// left to a provider, set for the domain unless it has one; in the Cocoa domain, which takes
-/// no provider, they are written into the dictionary.
+/// no provider, they are written into the dictionary. A CocoaError, a structure of
+/// swift-foundation that is not a CustomNSError, gives its own user info.
 public func _getErrorDefaultUserInfo<T: Error>(_ error: T) -> AnyObject? {
     let domain = error._domain
-    var entries = (error as? any CustomNSError)?.errorUserInfo ?? [:]
+    var entries = (error as? any CustomNSError)?.errorUserInfo ?? (error as? CocoaError)?.userInfo ?? [:]
     if domain != NSCocoaErrorDomain {
         ErrorProviders.setUnlessPresent(bridgedValue, for: domain)
     } else {

@@ -707,12 +707,15 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     steps += compiling(foundation_commands)
     # Foundation's Swift classes take closures from Objective-C as blocks (RunLoop, Timer), and the
     # driver does not name the Blocks runtime itself (toolchain/README.md, "Left open"). The
-    # formatters call ICU, whose module map names no library to link. It is of the package of the
+    # formatters call ICU, whose module map names no library to link, and names its functions by
+    # macros that rename them, which Swift sees with ImportMacroAliases, as for
+    # FoundationInternationalization; DateFormatter parses with it. It is of the package of the
     # value types, whose `package` members the conversion of Data reads
     # (ThirdParty/swift-foundation/README.md).
     steps.append(Step(lambda: swift_library("Foundation", "Foundation", foundation_swift + foundation_objects,
                                             ["-import-underlying-module", "-lBlocksRuntime", "-l_FoundationICU",
-                                             "-package-name", "SwiftFoundation"]), threads, list(steps)))
+                                             "-package-name", "SwiftFoundation",
+                                             "-enable-experimental-feature", "ImportMacroAliases"]), threads, list(steps)))
     at_once(steps, threads)
 
     os.makedirs(os.path.join(out, "toolchain"))

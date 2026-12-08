@@ -123,7 +123,8 @@ six name the pattern `.formatted` (`init_default_dateDecodingStrategy`,
 (`decode_invalid_json_underlying_error`, `json5_invalid_underlying_error`), and one records the
 name of the type (`float_convert_decimal_type`).
 
-What is declared, every body `nashiUnimplemented("<name in api-docs>")`:
+What was declared, every body `nashiUnimplemented("<name in api-docs>")` until the unit of
+"What Nashi implements":
 
 - `Sources/Foundation/JSON/JSONDecoder.swift`: the 35 entries of the area. An `open` class
   `JSONDecoder` of the module `Foundation` with its four nested enumerations (6, 3, 2, and 3
@@ -141,10 +142,8 @@ What is declared, every body `nashiUnimplemented("<name in api-docs>")`:
 - The declaration has the name of a class the module exports. Inside the module the module's
   own declaration is the one a bare `JSONDecoder` names; that a client of `import Foundation`
   gets it too, without an ambiguity, rests on the compiler preferring a module's own declaration
-  to one the module re-exports. **No build was run for this memo; the implementer's first build
-  of the public probes decides it**, and if the compiler reports an ambiguity the exported
-  class has to lose its public name in `ThirdParty/swift-foundation` (a change to record in its
-  `README.md`). Code inside the module that means the exported class writes
+  to one the module re-exports. The implementer's first build decided it: the public probes
+  compile against the module's own class, with no ambiguity. Code inside the module that means the exported class writes
   `FoundationEssentials.JSONDecoder`.
 - What the implementation may rest on. Everything [SF] does outside the three points is what
   the 399 probes of `PASSING.txt` were judged against on Linux, so the class may hand each
@@ -176,6 +175,54 @@ What is declared, every body `nashiUnimplemented("<name in api-docs>")`:
 
 Not declared: the conformances to `TopLevelDecoder` and `NetworkDecoder` ("Scope"); a
 conformance of `DateFormatter` other than `Sendable`; any member of `Formatter`.
+
+## What Nashi implements
+
+Since 2026-12-08 (ADR-0083) the area is listed in `conformance/TARGET_AREAS.txt`, and its 429
+public probes pass on the target.
+
+- `JSONDecoder` keeps the four strategies as they were set and hands each setting, and every
+  decode, to one decoder of swift-foundation that it holds. `userInfo`, `allowsJSON5` and
+  `assumesTopLevelDictionary` are that decoder's own, so a type decoded by a decoder that never
+  set `assumesTopLevelDictionary` sees only the entries it was given
+  (`userInfo_count_seen_by_type` records two). `formatted(_:)` reaches that decoder as a
+  `custom` function: the value read as a string, then the formatter's `date(from:)` at the time
+  of the decode; no date is `dataCorrupted` at the value's path with [SF]'s text (O-F1 to
+  O-F5). A setting changed inside a decode does not reach that decode
+  (`date_custom_changes_strategy_during_decode`).
+- Point 2: [SF]'s scanner error becomes the underlying error as a `CocoaError` with the code and
+  user info [SFS] gives the framework build's `NSError`. `CocoaError` states that domain and code
+  to the runtime, and Nashi's `_getErrorDefaultUserInfo` adds its user info, so the bridged
+  `NSError` for `[1, 2` is `NSCocoaErrorDomain`, 3840, with the one key `NSDebugDescription`
+  (`decode_invalid_json_underlying_error_nserror`). Every error of the scanner has one: no
+  bytes, a lone closing brace, and bytes that are not UTF-8 (`decode_empty_data_underlying_error`,
+  `decode_lone_close_brace_underlying_error`, `decode_invalid_utf8_underlying_error`).
+- Point 3: `Decimal` is the C structure `NSDecimal` (`ThirdParty/swift-foundation/README.md`,
+  change 4), so `String(describing:)` and `String(reflecting:)` give `NSDecimal` and
+  `__C.NSDecimal`, and the type the error carries is `Decimal.self`
+  (`float_convert_decimal_type_identity`). A string, null, and an array in place of a `Decimal`
+  give `typeMismatch NSDecimal`, `valueNotFound NSDecimal` and `typeMismatch NSDecimal` at the
+  first element (`decode_decimal_from_string`, `decode_decimal_null`, `decode_decimal_from_array`).
+- `DateFormatter`'s five members, as far as this area uses them. `dateFormat` is the empty
+  string until set and after `nil`; `locale`, `timeZone` and `calendar` are what was set, and
+  otherwise the current locale, the current time zone, and the locale's calendar (the public
+  goldens `dateFormat_default`, `dateFormat_set_nil`, `locale_set_nil`, `timeZone_set_nil` and
+  `calendar_set_nil` of `Foundation/DateFormatter`). `date(from:)` parses with ICU: the pattern,
+  the locale with the calendar's identifier, the formatter's time zone, not lenient
+  (`isLenient_default` there), the whole string or nothing (`date_formatted_partial_match`). A
+  field the text does not hold comes from midnight of 1 January 2000 in the formatter's zone
+  (`defaultDate_nil_time_only_parse` and `date_from_year_only` there; here
+  `date_formatted_empty_string_in_struct`: an empty string with `yyyyMMdd` in `Asia/Tokyo` is
+  946652400, while `date_from_empty_string` there is nil for `yyyy-MM-dd`). A two-digit year
+  counts from 31 December 1949 (`docs/spec/Foundation/DateFormatter.md`, [2d] there; `twoDigitStartDate_default_year_49`
+  and `twoDigitStartDate_default_year_50` there).
+- Not probed, left to `Foundation/DateFormatter`, with the inputs that settle each: the instant
+  of the default two-digit start, taken as midnight UTC (a text of 31 December 1949 with a
+  two-digit year, in a zone east of UTC); the instant missing fields come from under a calendar
+  other than the Gregorian, taken as the same instant (a pattern without a year under the
+  Hebrew calendar); a pattern ICU refuses, for which `date(from:)` gives nil (an unterminated
+  quote); the calendar's first weekday and minimum days in the first week, which the parse does
+  not hand to ICU (a week-of-year pattern with a calendar whose first weekday was changed).
 
 ## Documented behavior
 
@@ -657,8 +704,12 @@ O-S: settings
 
 ## Not probed
 
-Open after "Observed"; each now has public probes that ask the oracle, and the goldens they get
-are the answer:
+Open after "Observed"; each has public probes that asked the oracle, and the goldens are the
+answer. Those of the underlying error, of `Decimal` and of the empty string are stated under
+"What Nashi implements"; `decode_nested_depth_300` decodes the depth of 300;
+`data_base64_invalid_underlying_error` and `date_iso8601_invalid_underlying_error` record
+`dataCorrupted` with no underlying error; a strategy changed inside a decode does not reach it
+(`date_custom_changes_strategy_during_decode` records 20 and 40). The questions were:
 
 - The underlying error of O-U1: whether it is an `NSError`, and its domain, code and user-info
   keys. `decode_invalid_json_underlying_error_nserror` bridges `context.underlyingError` with

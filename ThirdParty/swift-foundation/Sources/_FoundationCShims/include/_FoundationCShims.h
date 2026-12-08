@@ -24,6 +24,7 @@
 #include "platform_shims.h"
 #include "filemanager_shims.h"
 #include "uuid.h"
+#include "decimal_shims.h"
 
 #if FOUNDATION_FRAMEWORK && !TARGET_OS_EXCLAVEKIT
 #include "sandbox_shims.h"
