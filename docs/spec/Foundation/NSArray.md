@@ -919,7 +919,7 @@ probes that held them were removed.
   `i12_exact_none_*`, `i13_exact_insertion_*`, `i12_trace_none_run8`,
   `i13_trace_insertion_run8`). The goldens hold one trace; that the probe sequence is the start
   of the range plus the greatest power of two below its length is the implementation's reading
-  of these values, not an observation (see "Not probed", N14).
+  of these values, not an observation; the sweeps of N14 record the traces that settle it.
 - I14. The binary search in a part of that array: the range (2, 3), the three fives: 1 with `[]`
   (`NSNotFound`); 1 with `.insertionIndex` (2); 9 with `.insertionIndex` (5); 5 with
   `.firstEqual` (2). The empty range (0, 0): 5 with `[]` (`NSNotFound`) and with
@@ -1578,11 +1578,14 @@ R62).
   the object itself. What a caller receives is W5. It would be settled only by sending the
   message through the Objective-C runtime, which these probes do not do.
 
-- N14. The order in which the binary search probes a range, beyond the two traces of I13, which record one call: the
-  comparator calls with `[]` and `.insertionIndex` on distinct numbers for range lengths 1 to 17
-  (each length's first probe and the sequence down to an absent object), and with `.firstEqual`
-  and `.lastEqual`, would settle it. The result does not depend on it except on equal runs, whose
-  recorded answers I13 states.
+- N14. The order in which the binary search probes a range is recorded whole by the sweeps `i12_sweep_*` and
+  `i13_sweep_*` (RULEBOOK R68); no rule is assumed, and none may be taken from the final indices of I13 alone.
+  `*_distinct_*` (one per option set: `[]`, `.insertionIndex`, `.firstEqual`, `.lastEqual`): distinct numbers 0, 2, 4, ...
+  with lengths 1 to 17, every target from -1 to twice the length (present and absent), searched over the whole array
+  and over a sub-range after three leading elements, recording the index and every pair the comparator received.
+  `*_runs_*` (the same four option sets): 5 searched on every run of fives (every start and length) in arrays of
+  lengths 1 to 10, between 1s and 9s, whole and sub-range. Any probe-order rule in the implementation is a reading
+  of these goldens.
 
 ## Ended the process
 
