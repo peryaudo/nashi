@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/nstimezone_default_followed_by_date_formatter",
+  "records": [
+    {
+      "key": "formatterFollowsDefault",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec2a1a843e4cd8946f4db35490ffeb2677beecc862ffe1443a1a8b9706925500"
+}

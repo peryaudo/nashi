@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/description_julian_leap_day",
+  "records": [
+    {
+      "key": "descriptions",
+      "kind": "value",
+      "value": ["1500-02-28 00:00:00 +0000", "1500-02-29 00:00:00 +0000", "1500-03-01 00:00:00 +0000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e74e7228833c431ccb9ad0b9d8423552b084a51e47269510cbdd9e9dcced8c0"
+}

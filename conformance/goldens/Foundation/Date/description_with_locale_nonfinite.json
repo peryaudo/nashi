@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/description_with_locale_nonfinite",
+  "records": [
+    {
+      "key": "descriptions",
+      "kind": "value",
+      "value": ["", "", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00387bacfb88aa9bc085cd77f2a8975014f1a1ba01e521e52a988e61036f3d29"
+}

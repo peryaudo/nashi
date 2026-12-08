@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/nstimezone_default_last_set_wins",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "Europe/London"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a522d76bfa95035ce078786567c3c0cdf89c67abe2364bfe51c520c060b087fa"
+}

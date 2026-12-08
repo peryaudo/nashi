@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/description_limit_other",
+  "records": [
+    {
+      "key": "descriptions",
+      "kind": "value",
+      "value": ["65378-06-24 03:33:20 +0000", "1586437-12-04 16:53:20 +0000", "", "", "-61376-10-15 20:26:40 +0000", "-1582404-07-29 07:06:40 +0000", "", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b98d6f6d48f9392918f1b9fe5a6b410a454e96816bb3abb9bcfbca0491ed6df6"
+}

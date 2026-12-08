@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/compile_class_nstimezone",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "deb11dcee2f0760521f7ed2739742b5f81e7822ea84c9890ff3417aec9559602"
+}

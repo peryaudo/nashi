@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/description_with_locale_five_digit_year",
+  "records": [
+    {
+      "key": "descriptions",
+      "kind": "value",
+      "value": ["Friday, December 31, 9999 at 11:59:59 PM GMT", "Saturday, January 1, 10000 at 12:00:00 AM GMT"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3caab99880ff8d208a654d561a32b2d9019b4ffe081578587323ee642ae16a24"
+}

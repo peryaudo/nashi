@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/description_powers_of_ten",
+  "records": [
+    {
+      "key": "positive",
+      "kind": "value",
+      "value": ["33689-09-27 01:46:40 +0000", "318888-05-20 17:46:40 +0000", "3170874-11-07 09:46:40 +0000", "", "", ""]
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": ["-29688-11-16 22:13:20 +0000", "-314880-02-02 06:13:20 +0000", "-3166808-03-08 14:13:20 +0000", "", "", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "777033fa2cbf79412c5ab8294dab27ba6386b052adc7b2f0f7c70fe1b766944a"
+}

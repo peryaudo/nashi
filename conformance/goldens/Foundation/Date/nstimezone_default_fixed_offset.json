@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/nstimezone_default_fixed_offset",
+  "records": [
+    {
+      "key": "equalsSet",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondsFromGMT",
+      "kind": "value",
+      "value": -36000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fa07219116e0221c528781473407bfbfa13516d11579ba76964497d470ec0da"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/description_with_locale_japanese_calendar",
+  "records": [
+    {
+      "key": "descriptions",
+      "kind": "value",
+      "value": ["平成31年4月30日 火曜日 0時00分00秒 グリニッジ標準時", "令和元年5月1日 水曜日 0時00分00秒 グリニッジ標準時"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35c91035ac71255beae6ff6465894873396791c7a08215fa70b2b4aee4af9805"
+}

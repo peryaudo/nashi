@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/nstimezone_default_followed_by_time_zone_current",
+  "records": [
+    {
+      "key": "currentFollowsDefault",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8868b0acc3e36b7eae952c74dfb405362b558e290d39ca45a8349b0f8fc298b"
+}

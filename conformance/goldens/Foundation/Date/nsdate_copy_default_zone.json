@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/nsdate_copy_default_zone",
+  "records": [
+    {
+      "key": "objectCopyIsNSDate",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "332fcad3f1aef0162c6a343b3dcd0531b98db402a90d9985bc11127e40de9f82"
+}

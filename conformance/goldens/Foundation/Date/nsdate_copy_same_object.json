@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/nsdate_copy_same_object",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c37451f3f8007c305f30b8a33dcea51d093bbdd784acf20fb4c1858c8ea7e90"
+}

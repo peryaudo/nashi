@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/nsdate_copy_of_copy",
+  "records": [
+    {
+      "key": "isNSDate",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76bdd8676280705fa868fd12b90764669e449593509847ce206176774498d624"
+}

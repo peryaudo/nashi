@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/nsdate_copy_is_nsdate",
+  "records": [
+    {
+      "key": "isNSDate",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b717b64f0b467b98cc8a0349165bfe0913bcfacb2e12194f1c789aa8c5561ff3"
+}

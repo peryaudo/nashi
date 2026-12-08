@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/nstimezone_default_set_then_read",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "equalsSet",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "281a6ef6f260aaf2523e2b4fdcca52399de57d046b998cceb291e575a8459b5c"
+}

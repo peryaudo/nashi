@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/description_with_locale_before_year_one",
+  "records": [
+    {
+      "key": "descriptions",
+      "kind": "value",
+      "value": ["Saturday, January 1, 1 at 12:00:00 AM GMT", "Friday, December 31, 1 at 12:00:00 AM GMT", "Wednesday, January 3, 4 at 12:00:00 AM GMT"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3640abdc1e3fe038b4499574901891c6a80c3160ee0ef19cf0ee683607f6ea73"
+}

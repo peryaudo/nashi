@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/description_integer_limit",
+  "records": [
+    {
+      "key": "descriptions",
+      "kind": "value",
+      "value": [
+        ["", "", "", "", "", ""],
+        ["", "", "", "", "", ""],
+        ["", "", "", "", "", ""],
+        ["", "", "", "", "", ""]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a95dfd3d17389be31fb7f6d52b503323742793f66b185be2f76a534f6b8a2b43"
+}

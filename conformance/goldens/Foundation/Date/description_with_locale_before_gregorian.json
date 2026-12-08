@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/description_with_locale_before_gregorian",
+  "records": [
+    {
+      "key": "descriptions",
+      "kind": "value",
+      "value": ["Thursday, February 20, 1500 at 12:00:00 AM GMT", "Thursday, October 4, 1582 at 11:59:59 PM GMT", "Friday, October 15, 1582 at 12:00:00 AM GMT"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c86ce00b64bf87126830032ce970536873fccb9406c6f09712d531941898441"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Date/nstimezone_default_set_then_read_other",
+  "records": [
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": "Europe/Paris"
+    },
+    {
+      "key": "equalsSet",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4968d45de268d5b3fef3543c08283fb37ad4abeba00aacc4deb496ce8c77461"
+}

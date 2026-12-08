@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Date/description_with_locale_before_gregorian_other",
+  "records": [
+    {
+      "key": "descriptions",
+      "kind": "value",
+      "value": ["Saturday, January 1, 1200 at 12:00:00 AM GMT", "Friday, June 1, 1582 at 12:00:00 AM GMT"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "476b8e7f76064af2661d00c443938658f3d612b9821781dd140d41c6a16b3b8e"
+}
