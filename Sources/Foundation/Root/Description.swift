@@ -28,10 +28,7 @@ private func topLevelSwiftClassName(_ mangled: String) -> String? {
     guard rest.hasPrefix("_TtC") else { return nil }
     rest = rest.dropFirst(4)
     let module: Substring
-    if rest.hasPrefix("Ss") {
-        module = "Swift"
-        rest = rest.dropFirst(2)
-    } else if rest.hasPrefix("s") {
+    if rest.hasPrefix("s") {
         module = "Swift"
         rest = rest.dropFirst(1)
     } else {
