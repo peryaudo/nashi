@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// P4: the real element <real>NaN</real>: the value read, or the error.
+// P4: the real element <real>1e3</real>: the value read, or the error.
 import Foundation
 import ProbeKit
 
@@ -102,8 +102,8 @@ private func noteRead(_ r: Recorder, _ data: Data, _ options: PropertyListSerial
     r.record("format", fname(f))
 }
 
-func probe_Foundation_PropertyList_p4_real_NaN(_ r: Recorder) {
-    let d = utf8("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<real>NaN</real>\n</array>\n</plist>\n")
+func probe_Foundation_PropertyList_p4_real_exp_lower(_ r: Recorder) {
+    let d = utf8("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<real>1e3</real>\n</array>\n</plist>\n")
     noteRead(r, d)
     if let a = (try? PropertyListSerialization.propertyList(from: d, options: [], format: nil)) as? [Any], let n = a.first as? NSNumber {
         r.record("is_nan", n.doubleValue.isNaN)

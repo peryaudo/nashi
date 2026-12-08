@@ -102,7 +102,7 @@ private func noteRead(_ r: Recorder, _ data: Data, _ options: PropertyListSerial
     r.record("format", fname(f))
 }
 
-func probe_Foundation_PropertyList_p4_real_nan(_ r: Recorder) {
+func probe_Foundation_PropertyList_p4_real_nan_lower(_ r: Recorder) {
     let d = utf8("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<real>nan</real>\n</array>\n</plist>\n")
     noteRead(r, d)
     if let a = (try? PropertyListSerialization.propertyList(from: d, options: [], format: nil)) as? [Any], let n = a.first as? NSNumber {
