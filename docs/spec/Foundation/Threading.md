@@ -1598,7 +1598,7 @@ R62).
   through the property changes nothing, as X4 has it for the class method, so that the
   thread starts as one whose priority was never set. Set on the calling thread itself the
   property is the class method, the stop of X25 included. Set from another thread on a thread
-  that runs, the value goes onto the scale as the class method puts it, and that thread runs
+  whose `start()` has returned and that has not finished, the value goes onto the scale as the class method puts it, and that thread runs
   on at every step, step 4 and below included: no source says a running thread stops, the
   stop of X25 rests on goldens the host's scheduler may decide (S4, RULEBOOK R67), and
   stopping a thread from outside at a point it does not choose could leave a lock it holds

@@ -67,6 +67,8 @@ open class Thread: NSObject {
     private var storedStackSize = 524_288
     private var storedQualityOfService: QualityOfService = .default
     private var storedPriority = 0.5
+    /// Whether `start()` found the priority on `highestStoppedStep` or below.
+    private var stopsWhenRun = false
     private var dictionary: NSMutableDictionary?
 
     private static let mainThread = Thread(becoming: .main)
@@ -244,6 +246,12 @@ open class Thread: NSObject {
         let first = !becameMultiThreaded
         becameMultiThreaded = true
         let stackSize = storedStackSize
+        let step = (min(storedPriority, 1.0) * priorityScale).rounded()
+        if step > highestStoppedStep {
+            storedPriority = step / priorityScale
+        } else {
+            stopsWhenRun = true
+        }
         threadLock.unlock()
         if first {
             NotificationCenter.default.post(name: .NSWillBecomeMultiThreaded, object: nil)
@@ -269,14 +277,13 @@ open class Thread: NSObject {
 
     /// The body of a started thread, on that thread.
     private func run() {
-        let step = threadLock.held { () -> Double in
+        let stops = threadLock.held { () -> Bool in
             executing = true
-            return (min(storedPriority, 1.0) * priorityScale).rounded()
+            return stopsWhenRun
         }
-        if !(step > highestStoppedStep) {
+        if stops {
             Thread.neverRunAgain()
         }
-        threadLock.held { storedPriority = step / priorityScale }
         main()
         finishRunning()
     }
@@ -369,10 +376,10 @@ open class Thread: NSObject {
         }
     }
 
-    /// Before `start()` the value is kept as set and goes onto the scale when the thread starts
-    /// (T13, A5, S2). On the calling thread it is the class method; on another running thread
-    /// it goes onto the scale as the class method puts it, and that thread runs on. A value
-    /// that is no number changes nothing (X29).
+    /// Before `start()` the value is kept as set and `start()` puts it onto the scale (T13, A5,
+    /// S2). On the calling thread it is the class method; on another thread that was started and
+    /// has not finished it goes onto the scale as the class method puts it, and that thread runs
+    /// on. A value that is no number changes nothing (X29).
     @objc(threadPriority)
     open var threadPriority: Double {
         get { threadLock.held { storedPriority } }
@@ -385,7 +392,7 @@ open class Thread: NSObject {
                 return
             }
             threadLock.held {
-                if executing && !finished {
+                if started && !finished {
                     storedPriority = (min(newValue, 1.0) * priorityScale).rounded() / priorityScale
                 } else {
                     storedPriority = newValue
