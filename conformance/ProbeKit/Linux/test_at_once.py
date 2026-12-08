@@ -46,7 +46,8 @@ def swapped(text, *pairs):
 # mode `garbage <slot>` it answers what is no answer for that slot. With gateway.meet the first build
 # of a stage waits (at most 30 s) until what it names has been seen when a build began: `held <n>`,
 # n builds at once, or `kinds`, a build of each kind at once; so that whether builds overlap does not
-# rest on how soon a thread or a process of the runner is scheduled.
+# rest on how soon a thread or a process of the runner is scheduled. A wait that ends without the
+# meeting is noted in meet.missed, which the tests that meet assert empty.
 PREAMBLE = r'''
 import fcntl, time
 argv, slot, kind, cpus = sys.argv[1:], None, None, None
@@ -82,8 +83,10 @@ os.makedirs(running, exist_ok=True)
 mine = os.open(os.path.join(running, "%d" % slot), os.O_RDWR | os.O_CREAT)
 try:
     fcntl.flock(mine, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    owned = True
 except BlockingIOError:
     note("slots.violations", json.dumps("slot %d built twice at once" % slot))
+    owned = False
 def held(name):
     if name == "%d" % slot:
         return True
@@ -95,8 +98,9 @@ def held(name):
         return True
     finally:
         os.close(other)
-os.ftruncate(mine, 0)
-os.pwrite(mine, (kind or "").encode(), 0)
+if owned:
+    os.ftruncate(mine, 0)
+    os.pwrite(mine, (kind or "").encode(), 0)
 waits = False
 if kind is not None:
     now = sorted(name for name in os.listdir(running) if held(name))
@@ -115,6 +119,8 @@ fcntl.flock(lock, fcntl.LOCK_UN)
 meeting = time.monotonic() + 30
 while waits and not os.path.exists(os.path.join(root, "meet.met")) and time.monotonic() < meeting:
     time.sleep(0.05)
+if waits and not os.path.exists(os.path.join(root, "meet.met")):
+    note("meet.missed", json.dumps([slot, kind]))
 time.sleep(float(open(os.path.join(root, "gateway.sleep")).read()) if os.path.exists(os.path.join(root, "gateway.sleep")) else 0.05)
 def finish():
     fcntl.flock(lock, fcntl.LOCK_EX)
@@ -327,6 +333,7 @@ class AtOnce(unittest.TestCase):
     def test_parts_are_built_at_once_never_more_than_the_pool_and_never_two_in_one_slot(self):
         self.tree.write("gateway.meet", "held 2")
         self.run_at_once(pool_size=2)
+        self.assertEqual(lines(self.tree, "meet.missed"), [])
         log = lines(self.tree, "slots.log")
         begun = [line for line in log if line[0] == "begin"]
         self.assertEqual(len(begun), 6)
@@ -351,6 +358,8 @@ class AtOnce(unittest.TestCase):
         self.tree.write("slot.mode", "garbage 2")
         self.tree.write("gateway.meet", "held 2")
         message = self.stop_at_once(runner.FAILED)
+        self.assertEqual(lines(self.tree, "meet.missed"), [])
+        self.assertTrue(os.path.exists(self.tree.path("meet.met")))
         self.assertIn("the answer of harness/build-request is not", message)
         self.assertFalse(os.path.exists(self.tree.path(".build", "conform", "results", "A")))
         begun = [line for line in lines(self.tree, "slots.log") if line[0] == "begin"]
@@ -494,6 +503,7 @@ class BothBuildsAtOnce(unittest.TestCase):
             else:
                 kinds.pop(line[1], None)
         self.assertTrue(mixed)
+        self.assertEqual(lines(at_once, "meet.missed"), [])
         self.assertEqual(len(lines(at_once, "base.calls")), 1)
         self.assertEqual(lines(at_once, "slots.violations"), [])
 
