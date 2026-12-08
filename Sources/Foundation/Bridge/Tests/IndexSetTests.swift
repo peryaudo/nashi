@@ -17,7 +17,7 @@ final class IndexSetTests: XCTestCase {
     /// The members against a model of random sets, the unobserved choices, the selectors and
     /// the reference type.
     func testMembersAgreeWithAModelAndTheRecordedChoices() throws {
-        try expectChecks(4843, of: try FrameworkBuild.made().program("IndexSets", in: indexSetPrograms))
+        try expectChecks(4845, of: try FrameworkBuild.made().program("IndexSets", in: indexSetPrograms))
     }
 
     /// A call that breaks a precondition of "Ended the process" ends the process in that call,
@@ -30,7 +30,9 @@ final class IndexSetTests: XCTestCase {
                      ("init-range-past-notfound", "NSIndexSet.init(indexesIn:)" + range), ("init-range-overflow", "NSIndexSet.init(indexesIn:)" + range),
                      ("add-notfound", "NSMutableIndexSet.add(_:)" + index), ("add-in-past-notfound", "NSMutableIndexSet.add(in:)" + range),
                      ("shift-to-notfound", "NSMutableIndexSet.shiftIndexesStarting(at:by:): no index may be moved to NSNotFound or past it"),
-                     ("shift-past-notfound", "NSMutableIndexSet.shiftIndexesStarting(at:by:): no index may be moved to NSNotFound or past it")]
+                     ("shift-past-notfound", "NSMutableIndexSet.shiftIndexesStarting(at:by:): no index may be moved to NSNotFound or past it"),
+                     ("indexset-insert-below-minus-one", "IndexSet.insert(integersIn:): the range must start at -1 or above"),
+                     ("indexset-decode-below-minus-one", "IndexSet.insert(integersIn:): the range must start at -1 or above")]
         for (argument, message) in cases {
             let ended = try execute([program.path, argument], seconds: 120)
             XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")

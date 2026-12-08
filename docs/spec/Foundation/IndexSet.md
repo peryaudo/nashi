@@ -315,7 +315,11 @@ Text and encoded forms
 - Decoding the one range location -1, length 3 does not throw and gives the set whose one
   range is 63..<64 (`codable_decode_negative_location`, oracle run of 2026-12-07). This
   contradicts the statement this memo made before that run (a negative location is held as
-  -1..<2, as plain integer arithmetic gives), and no documented rule yields it; see "Not probed".
+  -1..<2, as plain integer arithmetic gives), and no documented rule yields it.
+- Location -1 with any length from 1 on gives the one member 63 and nothing else, in the decode
+  and in `insert(integersIn:)` alike; length 0 gives the empty set; the members already there
+  stay, and the order of the decoded objects does not matter. The rule, its probes and the
+  locations below -1 are under "Negative locations and lengths" (oracle run of 2026-12-08).
 - The mirror of `S` has one child labeled `ranges` (`mirror_children`); the empty set's mirror
   has the same one label (`mirror_empty_set`). The child's value is a `[Range<Int>]` holding
   1..<5, 7..<10, 13..<14, not an array of closed ranges and not a `RangeView`
@@ -444,9 +448,7 @@ Other
 The ordinary cases of the documented behavior (counting, ends, set algebra, iteration, index
 movement, the `SetAlgebra` and `Collection` defaults used as interaction cases) are recorded by
 the remaining goldens of the directory; they agree with "Documented behavior" and add nothing
-to it. One answer is one datum of a domain without a rule: the decode of a negative location
-(`codable_decode_negative_location`). It is the only point of that domain with a golden, so
-it cannot be recorded whole; the points it lacks are named under "Not probed".
+to it. The answers for negative locations are under "Negative locations and lengths".
 
 ## Not probed
 
@@ -465,11 +467,11 @@ any of them. A negative integer is held and moved by plain integer arithmetic, a
 (a probe giving `insert(-1)`, `contains(-1)`, or a shift below zero would settle it, if the
 oracle's process survived it); an index is used as the integer and range it carries, and a
 subscript of a `RangeView` traps as an array does. A decoded range whose `length` is negative
-or whose end overflows ends the process (see "Ended the process"). A decoded negative `location`
-is held as plain integer arithmetic gives (location -1, length 3 gives -1..<2), which the oracle
-contradicts: it gives 63..<64 (`codable_decode_negative_location`). One datum gives no rule for
-other negative locations or lengths, so the implementation does not fit it and that public
-probe fails on the target. The probes below are to settle it.
+or whose end overflows ends the process (see "Ended the process"). A negative location given to
+`insert(integersIn:)`, decoded or not, follows the observed rule of the part below; `insert(_:)`,
+`update(with:)`, `formUnion(_:)` and `shift(startingAt:by:)` do not pass through it and keep
+plain integer arithmetic (`insert(-1)` holds -1), which no golden shows; a probe giving
+`insert(-1)` or `formUnion` with a set holding -1 would settle it.
 
 ### Negative locations and lengths
 
@@ -529,11 +531,35 @@ The answers the probes tell apart:
 - (f) The process ends for some of the inputs: those probes have no golden, and the inputs that
   did and did not end it bound the precondition ("Ended the process").
 
-When the goldens are in, this memo states under "Oracle answers" the rule they fit, and the
-implementation follows that rule for every negative location and length, with no branch for any
-single input (PROMPT.md §2.3 item 1). If no rule fits them, the domain (every negative location
-with every length) has no finite form that could be recorded whole; the points stay listed
-here and in `docs/known-gaps.md`, and the implementation is not fitted to them one by one.
+What the oracle run of 2026-12-08 recorded:
+- Location -1: every probe with a length from 1 on records the one range 63..<64, `count` 1,
+  `first` and `last` 63, `contains` true for 63 alone of -1, 0, 1, 62, 63, and the members [63]:
+  the decodes `codable_decode_negative_location_length_1`, `_length_2`, `_length_64`,
+  `_length_65` (and `codable_decode_negative_location`, length 3), and `insert(integersIn:)`
+  with -1..<0, -1..<1, -1..<2, -1..<63, -1..<64 (`insert_range_negative_location_length_1` to
+  `_length_65`) and with -1...1 (`insert_generic_negative_closed`). So the set really holds 63,
+  not -1 read back as 63, and the length does not change it: (a) and (c) do not hold, and the
+  part at and above 0 is dropped.
+- Location -1 with length 0 decodes, with no error, to the empty set
+  (`codable_decode_negative_location_length_0`).
+- With 10..<12 in the set: 10, 11, 63, ranges 10..<12 and 63..<64, whether the negative object
+  is decoded after or before (10, 2) (`codable_decode_negative_location_after_member`,
+  `codable_decode_negative_location_before_member`) or -1..<2 is inserted into the set
+  (`insert_range_negative_location_into_member`). So (d) does not hold, and the decode and
+  `insert(integersIn:)` agree at every point both have (not (e)).
+- Locations -2 and -64 with length 1: the four probes `codable_decode_location_minus_2`,
+  `codable_decode_location_minus_64`, `insert_range_location_minus_2`,
+  `insert_range_location_minus_64` have no golden, which is how the run shows that the process
+  ended ((f); "Ended the process"). This contradicts (b), which would give 62..<63 and 0..<1.
+
+The rule observed, which the implementation follows in `insert(integersIn:)` (the `Range` form,
+which the generic form and the decode reach) with no branch for any single input: a non-empty
+range that starts at -1 adds the one integer 63, whatever its end; a non-empty range that starts
+below -1 ends the process; an empty range changes nothing. Not probed, and taken as the rule
+extends: a range from -1 that ends past 64 (location -1 with length 66, or with `Int.max`) adds
+63 alone too; a range that starts below -1 and ends at 0 or above (location -2 with length 3)
+ends the process too. A probe of each of those inputs would settle it, as the inputs of
+`insert(_:)` named above would.
 
 The key order of the encoded form without `.sortedKeys` stays open: the oracle's three runs of
 `codable_json_key_order` did not agree (`quarantine.txt`), so the same probe on the same build
@@ -558,6 +584,18 @@ probe that ends the process gets no golden (PROMPT.md §7.2). Neither range can 
 
 The implementation traps on exactly these two preconditions, through the range formation and
 the checked addition, and throws no `DecodingError` for them.
+
+Source: the oracle run of 2026-12-08 of this area, which wrote goldens for the fourteen other
+probes of "Negative locations and lengths" and none for these four, each one input alone:
+
+- `codable_decode_location_minus_2` (location -2, length 1), `codable_decode_location_minus_64`
+  (location -64, length 1), `insert_range_location_minus_2` (-2..<-1),
+  `insert_range_location_minus_64` (-64..<-63). Precondition: a non-empty range given to
+  `insert(integersIn:)`, or decoded, starts at -1 or above. Bounded by the probes of location -1
+  with lengths 0 to 65, which have goldens.
+
+The implementation traps on that precondition in `insert(integersIn:)`, with a message that
+names the member, and the decode reaches it through that call; it throws no `DecodingError`.
 
 ## Probes
 
@@ -619,13 +657,20 @@ the target:
   `range_view_of_whole_equals_plain`, `filtered_in_range_gap`: the oracle recorded values for
   each (see "Oracle answers": `rangeView(of:)` with a bound in a gap or past the last member,
   and a filter over a gap), so the difference is on the toolchain's side.
-- `codable_decode_negative_location`: see "Not probed".
+- `codable_decode_negative_location`: see "Negative locations and lengths" under "Not probed".
 
 Built for the target (the area listed in `TARGET_AREAS.txt`, `make conform
 FILTER=Foundation/IndexSet` on the item branch of `Foundation/NSIndexSet`, 2026-12-08), 290 of
 the 294 public probes pass: every one `conformance/PASSING.txt` lists, `compile_conformances_IndexSet`
 among them. Of the four others, `codable_decode_negative_location` fails (see "Not probed"; not
 listed), `codable_decode_negative_length` and `codable_decode_overflowing_end` have no golden, and
+`codable_json_key_order` is quarantined.
+
+Built for the target on the item branch of this area after the oracle run of 2026-12-08 (`make
+conform FILTER=Foundation/IndexSet`, 2026-12-08): 305 of the 312 public probes pass,
+`codable_decode_negative_location` and the thirteen other probes of "Negative locations and
+lengths" with goldens among them; six have no golden (`codable_decode_negative_length`,
+`codable_decode_overflowing_end` and the four of "Ended the process" of that run) and
 `codable_json_key_order` is quarantined.
 
 ## Declarations

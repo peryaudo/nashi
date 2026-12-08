@@ -292,7 +292,7 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
 
     public mutating func formUnion(_ other: IndexSet) {
         for r in other.ranges {
-            insert(integersIn: r)
+            ranges.insertRange(r)
         }
     }
 
@@ -310,13 +310,18 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
     /// (memo, "Results the pages do not describe").
     @discardableResult
     public mutating func insert(_ integer: IndexSet.Element) -> (inserted: Bool, memberAfterInsert: IndexSet.Element) {
-        insert(integersIn: integer..<(integer + 1))
+        ranges.insertRange(integer..<(integer + 1))
         return (true, integer)
     }
 
+    /// A range that starts at -1 adds 63 alone, whatever its end; one that starts lower ends the
+    /// process (memo, "Negative locations and lengths" and "Ended the process").
     public mutating func insert(integersIn range: Range<IndexSet.Element>) {
         if range.isEmpty { return }
-        ranges.insertRange(range)
+        if range.lowerBound < -1 {
+            fatalError("IndexSet.insert(integersIn:): the range must start at -1 or above")
+        }
+        ranges.insertRange(range.lowerBound == -1 ? 63..<64 : range)
     }
 
     public mutating func insert<R>(integersIn range: R) where R: RangeExpression, R.Bound == Int {
@@ -448,7 +453,7 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
         }
         ranges = kept
         for r in moved {
-            insert(integersIn: r)
+            ranges.insertRange(r)
         }
     }
 

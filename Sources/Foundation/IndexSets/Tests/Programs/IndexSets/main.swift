@@ -62,6 +62,11 @@ if CommandLine.arguments.count > 1 {
     case "init-coder": _ = NSIndexSet(coder: NSCoder())
     case "mutable-init-coder": _ = NSMutableIndexSet(coder: NSCoder())
     case "encode-with": set.encode(with: NSCoder())
+    case "indexset-insert-below-minus-one":
+        var value = IndexSet()
+        value.insert(integersIn: -3..<5)
+    case "indexset-decode-below-minus-one":
+        _ = try? JSONDecoder().decode(IndexSet.self, from: Data(#"{"indexes":[{"location":-5,"length":2}]}"#.utf8))
     default: break
     }
     print("returned")
@@ -154,6 +159,14 @@ do {
     var emptied = IndexSet([4])
     emptied.remove(4)
     check((emptied as NSIndexSet) === (IndexSet() as NSIndexSet), "every empty IndexSet bridges to one object")
+    var wide = IndexSet([10])
+    wide.insert(integersIn: -1..<100)
+    check(Array(wide) == [10, 63], "a range from -1 adds 63 alone, past the lengths the oracle recorded too")
+    var single = IndexSet()
+    single.insert(-1)
+    var joined = IndexSet([5])
+    joined.formUnion(single)
+    check(Array(single) == [-1] && Array(joined) == [-1, 5], "insert(_:) and formUnion hold -1 as given")
     let top = NSMutableIndexSet()
     top.add(in: R(NSNotFound - 1, 1))
     top.remove(NSNotFound)
