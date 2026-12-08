@@ -36,6 +36,14 @@ def request(method, key="", query="", body=b""):
     missing = [name for name in ("R2_BUCKET", "R2_ENDPOINT", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY") if not os.environ.get(name)]
     if missing:
         raise Failed("%s not set" % ", ".join(missing))
+    try:
+        return send(method, key, query, body)
+    except ValueError as error:
+        # A malformed R2_ENDPOINT, or a key or credential that is not text, stops the request before it is sent.
+        raise Failed("%s %r: %s" % (method, key, error))
+
+
+def send(method, key, query, body):
     endpoint = os.environ["R2_ENDPOINT"].rstrip("/")
     if "://" not in endpoint:
         endpoint = "https://" + endpoint
@@ -71,6 +79,9 @@ def exists(key):
         status = request("HEAD", key=key)[0]
     except Failed as error:
         print("r2: exists could not ask the bucket: %s" % error, file=sys.stderr)
+        return EXISTS_NO_ANSWER
+    except Exception as error:
+        print("r2: exists could not ask the bucket: %s: %s" % (type(error).__name__, error), file=sys.stderr)
         return EXISTS_NO_ANSWER
     if status == 200:
         return EXISTS_YES

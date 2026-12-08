@@ -168,6 +168,21 @@ class ExistsTests(unittest.TestCase):
         self.assertTrue(output.startswith("r2: exists could not ask the bucket: HEAD /bucket/"), output)
         self.assertNotIn("Traceback", output)
 
+    def test_malformed_endpoint_is_4_with_a_diagnostic(self):
+        for endpoint in ("http://[::1", "://host"):
+            with self.subTest(endpoint=endpoint):
+                code, output = run_exists(credentials(endpoint))
+                self.assertEqual(code, 4, output)
+                self.assertTrue(output.startswith("r2: exists could not ask the bucket: HEAD "), output)
+                self.assertNotIn("Traceback", output)
+
+    def test_key_that_is_not_utf8_is_4_with_a_diagnostic(self):
+        code, output = run_exists(credentials(self.server.endpoint), key=os.fsdecode(b"shots/\xff.png"))
+        self.assertEqual(code, 4, output)
+        self.assertTrue(output.startswith("r2: exists could not ask the bucket: HEAD "), output)
+        self.assertNotIn("Traceback", output)
+        self.assertEqual(self.server.heads, 0)
+
     def test_each_missing_credential_is_4_and_named(self):
         for name in ("R2_BUCKET", "R2_ENDPOINT", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY"):
             for value in (None, ""):
