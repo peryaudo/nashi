@@ -170,11 +170,15 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
     }
 
     public var first: IndexSet.Element? {
-        ranges.first?.lowerBound
+        let ranges = ranges
+        let split = negativeRangeCount
+        return split < ranges.count ? ranges[split].lowerBound : ranges.first?.lowerBound
     }
 
     public var last: IndexSet.Element? {
-        ranges.last.map { $0.upperBound - 1 }
+        let ranges = ranges
+        let split = negativeRangeCount
+        return split > 0 ? ranges[split - 1].upperBound - 1 : ranges.last.map { $0.upperBound - 1 }
     }
 
     public var isEmpty: Bool {
@@ -314,14 +318,19 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
         return (true, integer)
     }
 
-    /// A range that starts at -1 adds 63 alone, whatever its end; one that starts lower ends the
-    /// process (memo, "Negative locations and lengths" and "Ended the process").
+    /// A range that starts below 0 and ends at 0 through 64 adds its lower bound taken modulo 64
+    /// up to 64; one that ends below 0 ends the process (memo, "Negative locations and lengths"
+    /// and "Ended the process").
     public mutating func insert(integersIn range: Range<IndexSet.Element>) {
         if range.isEmpty { return }
-        if range.lowerBound < -1 {
-            fatalError("IndexSet.insert(integersIn:): the range must start at -1 or above")
+        if range.upperBound < 0 {
+            fatalError("IndexSet.insert(integersIn:): a non-empty range must end at 0 or above")
         }
-        ranges.insertRange(range.lowerBound == -1 ? 63..<64 : range)
+        if range.lowerBound < 0 && range.upperBound <= 64 {
+            ranges.insertRange((range.lowerBound & 63)..<64)
+        } else {
+            ranges.insertRange(range)
+        }
     }
 
     public mutating func insert<R>(integersIn range: R) where R: RangeExpression, R.Bound == Int {
@@ -357,7 +366,14 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
 
     // Membership
 
+    /// Nothing outside `first...last`, both read as unsigned, is contained (memo, "Negative
+    /// locations and lengths").
     public func contains(_ integer: IndexSet.Element) -> Bool {
+        guard let first, let last,
+              UInt(bitPattern: first) <= UInt(bitPattern: integer),
+              UInt(bitPattern: integer) <= UInt(bitPattern: last) else {
+            return false
+        }
         let i = ranges.firstRange(endingAfter: integer)
         return i < ranges.count && ranges[i].contains(integer)
     }
@@ -460,7 +476,7 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
     // Range view
 
     public var rangeView: IndexSet.RangeView {
-        RangeView(ranges)
+        RangeView(listedRanges)
     }
 
     /// The view of the members inside the range, the ranges it cuts through clipped to it.
@@ -483,7 +499,7 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
     }
 
     public var customMirror: Mirror {
-        Mirror(self, children: ["ranges": ranges], displayStyle: .struct)
+        Mirror(self, children: ["ranges": listedRanges], displayStyle: .struct)
     }
 
     public func hash(into hasher: inout Hasher) {
@@ -501,7 +517,7 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
     public func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         var list = container.nestedUnkeyedContainer(forKey: .indexes)
-        for r in ranges {
+        for r in listedRanges {
             var item = list.nestedContainer(keyedBy: RangeCodingKeys.self)
             try item.encode(r.lowerBound, forKey: .location)
             try item.encode(r.count, forKey: .length)
@@ -509,6 +525,30 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
     }
 
     // Helpers
+
+    /// The number of ranges that start below 0; they lead `ranges`, which ascends.
+    private var negativeRangeCount: Int {
+        let ranges = ranges
+        var low = 0
+        var high = ranges.count
+        while low < high {
+            let mid = (low + high) / 2
+            if ranges[mid].lowerBound < 0 {
+                low = mid + 1
+            } else {
+                high = mid
+            }
+        }
+        return low
+    }
+
+    /// The ranges in the order of their lower bounds read as unsigned, the order the range view,
+    /// `first`, `last`, the mirror and the encoding give (memo, "Negative locations and lengths").
+    private var listedRanges: [Range<Int>] {
+        let ranges = ranges
+        let split = negativeRangeCount
+        return Array(ranges[split...] + ranges[..<split])
+    }
 
     /// A partial range starts at 0 and ends after `Int.max - 1` (memo, "Initializers and partial
     /// ranges").

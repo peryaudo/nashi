@@ -316,10 +316,11 @@ Text and encoded forms
   range is 63..<64 (`codable_decode_negative_location`, oracle run of 2026-12-07). This
   contradicts the statement this memo made before that run (a negative location is held as
   -1..<2, as plain integer arithmetic gives), and no documented rule yields it.
-- Location -1 with any length from 1 on gives the one member 63 and nothing else, in the decode
-  and in `insert(integersIn:)` alike; length 0 gives the empty set; the members already there
-  stay, and the order of the decoded objects does not matter. The rule, its probes and the
-  locations below -1 are under "Negative locations and lengths" (oracle run of 2026-12-08).
+- Location -1 with a length from 1 to 65 gives the one member 63 and nothing else, in the
+  decode and in `insert(integersIn:)` alike; length 0 gives the empty set; the members already
+  there stay, and the order of the decoded objects does not matter. A longer range is held as
+  given, and `insert(-1)` holds -1. The rule, its probes and the locations below -1 are under
+  "Negative locations and lengths" (oracle runs of 2026-12-08).
 - The mirror of `S` has one child labeled `ranges` (`mirror_children`); the empty set's mirror
   has the same one label (`mirror_empty_set`). The child's value is a `[Range<Int>]` holding
   1..<5, 7..<10, 13..<14, not an array of closed ranges and not a `RangeView`
@@ -470,8 +471,10 @@ subscript of a `RangeView` traps as an array does. A decoded range whose `length
 or whose end overflows ends the process (see "Ended the process"). A negative location given to
 `insert(integersIn:)`, decoded or not, follows the observed rule of the part below; `insert(_:)`,
 `update(with:)`, `formUnion(_:)` and `shift(startingAt:by:)` do not pass through it and keep
-plain integer arithmetic (`insert(-1)` holds -1), which no golden shows; `insert_single_negative_one` and
-`form_union_set_holding_negative_one` settle it once they have goldens.
+plain integer arithmetic: `insert(-1)` holds -1 (`insert_single_negative_one`), and so does
+`formUnion(_:)` with a set holding -1 (`form_union_set_holding_negative_one`); the order of the
+ranges and `contains(_:)` follow the unsigned reading of the part below. `update(with:)` and
+`shift(startingAt:by:)` with negative values have no golden.
 
 ### Negative locations and lengths
 
@@ -552,17 +555,40 @@ What the oracle run of 2026-12-08 recorded:
   `insert_range_location_minus_64` have no golden, which is how the run shows that the process
   ended ((f); "Ended the process"). This contradicts (b), which would give 62..<63 and 0..<1.
 
-The rule observed, which the implementation follows in `insert(integersIn:)` (the `Range` form,
-which the generic form and the decode reach) with no branch for any single input: a non-empty
-range that starts at -1 adds the one integer 63, whatever its end; a non-empty range that starts
-below -1 ends the process; an empty range changes nothing. Taken as the rule
-extends, and probed since, with no golden yet (the next oracle run gives it): a range from -1 that
-ends past 64 (`insert_range_negative_location_length_66`, -1..<65, and
-`insert_range_negative_location_length_int_max`, -1..<(Int.max - 1)) adds 63 alone too; a range
-that starts below -1 and ends at 0 or above (`insert_range_location_minus_2_length_3`, -2..<1)
-ends the process too (if it does, it has no golden and belongs under "Ended the process");
-`insert_single_negative_one` and `form_union_set_holding_negative_one` settle `insert(_:)` and
-`formUnion(_:)` with -1.
+What the oracle run of the second item of 2026-12-08 recorded:
+- -1..<65 into the empty set (`insert_range_negative_location_length_66`): the one range
+  -1..<65, `count` 66, `first` -1, `last` 64, and `contains` false for every one of -1, 0, 1,
+  62, 63, 64. -1..<(Int.max - 1) (`insert_range_negative_location_length_int_max`): the one
+  range -1..<(Int.max - 1), `count` `Int.max`, `first` -1, `last` `Int.max - 2`, `contains`
+  false for all six. So a range from -1 that ends past 64 is held as given, not as 63, and
+  `contains` does not answer from the range alone.
+- -2..<1 into the empty set (`insert_range_location_minus_2_length_3`) does not end the process:
+  the one range 62..<64, `count` 2, `first` 62, `last` 63, `contains` true for 62 and 63 alone.
+- `insert(-1)` into the empty set (`insert_single_negative_one`): the one range -1..<0, `count`
+  1, `first` and `last` -1, `contains(-1)` true and false for 0, 1, 62, 63, 64.
+- `formUnion(IndexSet(integer: -1))` into `IndexSet(integer: 5)`
+  (`form_union_set_holding_negative_one`): the ranges 5..<6 then -1..<0, in that order; `count`
+  2, `first` 5, `last` -1; `contains` true for -1 alone of the six.
+
+The rule observed, which the implementation follows with no branch for any single input:
+- `insert(integersIn:)` (the `Range` form, which the generic form and the decode reach), for a
+  non-empty range: one that ends below 0 ends the process; one that starts below 0 and ends at 0
+  through 64 adds the integers from its lower bound taken modulo 64 (the remainder in 0...63) up
+  to 64; any other is added as given. An empty range changes nothing.
+- The ranges are listed (range view, `first`, `last`, mirror, encoding) in the order of their
+  lower bounds read as unsigned 64-bit integers, so those that start below 0 come after the
+  others (`form_union_set_holding_negative_one`).
+- `contains(_:)` is false for an integer that, read as unsigned, lies below `first` or above
+  `last` read the same way; -1..<65 has `first` -1 and `last` 64 and so contains nothing
+  (`insert_range_negative_location_length_66`).
+
+Not probed, each one input alone that would settle it: -2..<0 (the rule adds 62..<64; it lies
+between -2..<-1, which ended the process, and -2..<1, which did not); a range starting below -64
+that ends at 0 through 64, such as -65..<1 (the rule adds 63..<64); -2..<63, a range longer than
+the word it is cut to (the rule adds 62..<64); -1..<2 into a set holding 100 (whether what the set
+holds changes the rule); iterating a set that holds -1 together with 5 (the implementation walks
+the members in signed order, -1 first, while `first` is 5); `remove(-1)` and `insert(-1)` on
+-1..<65; the encoding and the bridged `NSIndexSet` of a set holding -1 and 5.
 
 The key order of the encoded form without `.sortedKeys` stays open: the oracle's three runs of
 `codable_json_key_order` did not agree (`quarantine.txt`), so the same probe on the same build
@@ -594,13 +620,14 @@ probes of "Negative locations and lengths" and none for these four, each one inp
 - `codable_decode_location_minus_2` (location -2, length 1), `codable_decode_location_minus_64`
   (location -64, length 1), `insert_range_location_minus_2` (-2..<-1),
   `insert_range_location_minus_64` (-64..<-63). Precondition: a non-empty range given to
-  `insert(integersIn:)`, or decoded, starts at -1 or above. Bounded by the probes of location -1
-  with lengths 0 to 65, which have goldens.
+  `insert(integersIn:)`, or decoded, ends at 0 or above. Bounded by the probes of location -1
+  with lengths 0 to 65 and by -2..<1 (`insert_range_location_minus_2_length_3`, a golden of the
+  later run), which did not end it; -2..<0 is not probed.
 
 The four probes stay in the tree: a probe is removed only under the quarantine rules (PROMPT.md
 §2.3 item 3), and the runner does that once the oracle logs confirm the process ended. The probes
-one step short (location -1, lengths 0 to 65) and the nearest other inputs (-2 with length 3,
-above) are public.
+one step short (location -1, lengths 0 to 65) and the nearest other input (-2 with length 3)
+are public.
 
 The implementation traps on that precondition in `insert(integersIn:)`, with a message that
 names the member, and the decode reaches it through that call; it throws no `DecodingError`.
@@ -680,6 +707,10 @@ conform FILTER=Foundation/IndexSet`, 2026-12-08): 305 of the 312 public probes p
 lengths" with goldens among them; six have no golden (`codable_decode_negative_length`,
 `codable_decode_overflowing_end` and the four of "Ended the process" of that run) and
 `codable_json_key_order` is quarantined.
+
+With the five goldens of the later run of 2026-12-08 and before the rule above was written, 306
+of the 317 public probes passed and four of those five failed (all but `insert_single_negative_one`); the run
+after the change was not finished within the time limit of this item and is left to `make check`.
 
 ## Declarations
 
