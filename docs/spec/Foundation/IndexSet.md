@@ -38,7 +38,10 @@ the exact URL of each symbol is in `api-docs/Foundation.json` under `url`.
 | [rv-of] | `rangeview(of:)-5xqe8` (Range), `rangeview(of:)-4jdy1` (generic) |
 | [req] | the requirement pages of the protocols the three types conform to (fetched 2026-11-24): under https://developer.apple.com/documentation/swift/ `customstringconvertible/description`, `customdebugstringconvertible/debugdescription`, `customreflectable/custommirror`, `hashable/hash(into:)`, `equatable/==(_:_:)`, `encodable/encode(to:)`, `decodable/init(from:)`, `expressiblebyarrayliteral/init(arrayliteral:)`, `expressiblebyarrayliteral/arrayliteralelement`, the four operators of `comparable`; and https://developer.apple.com/documentation/foundation/referenceconvertible/referencetype |
 
-No fact in this memo comes from an oracle observation yet; the goldens will be the first.
+Oracle observations are the goldens under `conformance/goldens/Foundation/IndexSet/`, one file
+per public probe of the same name (267 files); "Oracle answers" below states what they record
+and nothing else. No page was fetched again for the revision of 2026-12-07, which added that
+section and the declarations.
 
 ## Scope
 
@@ -160,6 +163,9 @@ Range view [RV] [RV.*] [props] [rv-of]
 
 ## Unspecified: confirm with a probe
 
+What the public goldens answered for these items is under "Oracle answers"; the items stay
+listed here because the pages still do not say it.
+
 Text and encoded forms
 - The text of `description`: `description_basic`, `description_empty`, `string_interpolation`.
 - The text of `debugDescription`: a holdout probe.
@@ -244,6 +250,143 @@ Other
 - The largest valid value, `Int.max - 1`, as a member: `element_largest_valid`; a range of about
   4 * 10^12 integers held without enumerating it: a holdout probe.
 
+## Oracle answers
+
+Each line names the golden that records it (`conformance/goldens/Foundation/IndexSet/<name>.json`)
+and the input of the probe of that name. `S` is the set of 1, 2, 3, 4, 7, 8, 9, 13 (three
+ranges: 1..<5, 7..<10, 13..<14). An answer holds for the inputs given; what a golden does not
+record is under "Not probed". The answers of holdout probes are not stated here.
+
+Text and encoded forms
+- `description` is the count followed by the word "indexes": "8 indexes" for `S`
+  (`description_basic`), "0 indexes" for the empty set (`description_empty`), "3 indexes" for
+  3..<6, and string interpolation gives the same text (`string_interpolation`).
+- `Index.description` of `S.startIndex` is "index 1 in a range of 1..<5 [range #1/3]"
+  (`start_index_description`); of the index five steps later, whose element is 8, it is
+  "index 8 in a range of 7..<10 [range #2/3]" (`index_description_middle`). So the text holds
+  the element, the range that contains it, the position of that range counted from 1, and the
+  number of ranges.
+- JSON of `S` with sorted keys: an object with the one key `indexes`, whose value is an array
+  with one object per range in ascending order, each with `length` and `location`: (4, 1),
+  (3, 7), (1, 13) (`codable_json_encoding`). Encoding and decoding gives an equal set
+  (`codable_round_trip`).
+- Decoding the JSON array `[1, 2, 3]` as an `IndexSet` throws (`codable_decode_wrong_shape`),
+  and the error is `DecodingError.typeMismatch` (`codable_decode_wrong_shape_error`).
+- The mirror of `S` has one child labeled `ranges` (`mirror_children`); the empty set's mirror
+  has the same one label (`mirror_empty_set`). The child's value is a `[Range<Int>]` holding
+  1..<5, 7..<10, 13..<14, not an array of closed ranges and not a `RangeView`
+  (`mirror_child_value`); `String(describing:)` of it is
+  "[Range(1..<5), Range(7..<10), Range(13..<14)]" (`mirror_child_text`). The display style is
+  `struct` (`mirror_display_style`).
+
+Initializers and partial ranges
+- A range without a lower bound starts at 0: `init(integersIn: ..<4)` holds 0, 1, 2, 3
+  (`init_generic_partial_up_to`); `count(in: ..<0)` is 0, `..<3` is 2 and `...3` is 3 for `S`
+  (`count_in_generic_partial_through`); `intersects(integersIn: ..<1)` is false and `...1`
+  true (`intersects_generic_partial_up_to`); for 0..<6, `contains(integersIn:)` is true for
+  `...5` and `..<6`, false for `...6` (`contains_generic_partial`).
+- A range without an upper bound ends with `Int.max - 1` as its last member:
+  `init(integersIn: (Int.max - 4)...)` has 4 members, the first `Int.max - 4`, the last
+  `Int.max - 1` (`init_generic_partial_from`). For `S`, `count(in: 7...)` is 4 and `14...` is
+  0 (`count_in_generic_partial_from`); `indexRange(in: 8...)` covers 8, 9, 13 and its upper
+  bound equals `endIndex` (`index_range_generic_partial_from`); `rangeView(of: 8...)` is
+  8..<10, 13..<14 and of `14...` has no range (`range_view_of_generic_partial_from`).
+- `init?(integersIn:)` of a `RangeSet` of 1..<4 and 7..<9 is not `nil` and holds 1, 2, 3, 7, 8
+  (`init_rangeset_basic`); of 1..<3, 3..<5, 8..<9 it has the ranges 1..<5 and 8..<9
+  (`init_rangeset_range_view`); of -3..<2 it is `nil` (`init_rangeset_negative`).
+- `init(integersIn: 3..<3)` is empty and equal to `init()` (`init_range_empty`).
+- `init(integer: Int.max - 1)` has one member, which `contains` finds, and does not contain
+  `Int.max - 2` (`element_largest_valid`).
+- An array literal may be unsorted and repeat members (`array_literal_unsorted_duplicates`).
+
+Results the pages do not describe
+- `insert(2)` into the set of 1, 2 returns `inserted` true and `memberAfterInsert` 2, and the
+  set is unchanged (`insert_existing_member`): `inserted` is true for a member already
+  present. `insert(0)` into the set of 3 returns `inserted` true (`insert_zero`).
+- `update(with: 2)` on the set of 1, 2 returns 2 (`update_existing_member`). `update(with:)`
+  changes the set as `insert(_:)` does (`update_agrees_with_insert`).
+- `remove(7)` on `S` returns 7 (`remove_existing_member`); `remove(5)` returns `nil` and
+  leaves the set as it was (`remove_missing_member`).
+- The four searches return the nearest member. On `S`: `integerGreaterThan(2)` 3 and `(4)` 7
+  (`integer_greater_than_member`); `integerGreaterThanOrEqualTo(5)` 7, `(0)` 1
+  (`integer_greater_than_or_equal_gap`), `(13)` 13, `(14)` `nil`
+  (`integer_greater_than_or_equal_none`); `integerLessThan(6)` 4, `(100)` 13
+  (`integer_less_than_non_member`), `(1)` and `(0)` `nil` (`integer_less_than_none`);
+  `integerLessThanOrEqualTo(0)` `nil` (`integer_less_than_or_equal_none`);
+  `integerGreaterThan(13)` and `(50)` `nil` (`integer_greater_than_none`). On the empty set
+  each of the four returns `nil` (the same four `*_none` goldens).
+- `contains(integersIn:)` with an empty index set is true, on `S` and on the empty set
+  (`contains_index_set_empty_argument`); with an empty range it is false, at a member (2..<2)
+  and in a gap (5..<5) (`contains_range_empty`). A range that spans a gap is not contained
+  (`contains_range_spanning_gap`).
+- `intersects(integersIn: 2..<2)` on `S` is false, and so is 0..<10 on the empty set
+  (`intersects_range_empty`); `count(in: 3..<3)` is 0 (`count_in_range_empty_range`).
+- `indexRange(in:)` on `S` is an empty range for 5..<7 (`index_range_gap`), 0..<1 and 14..<30
+  (`index_range_outside`), 2..<2 (`index_range_empty_range`) and the generic 5...6
+  (`index_range_generic_partial_up_to`); for 0..<100 its bounds equal `startIndex` and
+  `endIndex` (`index_range_whole`). Which empty range it is (the two bounds) no golden records.
+
+Predicates
+- `filteredIndexSet(includeInteger:)` calls the predicate once per member in ascending order
+  (`filtered_call_order`) and not at all for the empty set (`filtered_empty_set`).
+- The `in:` forms call it only for the members inside the range, ascending: 3, 4, 7, 8 for
+  3..<9 (`filtered_in_range_calls`), 7 alone for 7...7 (`filtered_in_closed_single_member`),
+  and not at all for 3..<3 (`filtered_in_range_empty_range`) or the gap 5..<7
+  (`filtered_in_range_gap`); both results are empty.
+- An error thrown at the member 7 leaves all three forms as that error (`filtered_throwing`,
+  `filtered_in_range_throwing`, `filtered_in_closed_throwing`).
+
+Ranges inside the set
+- The range view always shows maximal ranges: the literal 3, 4, 5, 6 is 3..<7
+  (`array_literal_consecutive_form_one_range`); inserting 3 into 1, 2, 4, 5 gives 1..<6
+  (`insert_joins_ranges`); inserting 3..<10 or 5...6 into `S` gives 1..<10, 13..<14
+  (`insert_range_overlapping`, `insert_generic_bridges_gap`); removing 3..<6 from 0..<10
+  gives 0..<3, 6..<10 and removing 3...6 gives 0..<3, 7..<10 (`remove_range_splits`,
+  `remove_closed_splits`); the union of 1..<4 and 4..<8 is 1..<8
+  (`union_adjacent_ranges_merge`); the symmetric difference of 0..<10 and 5..<15 is 0..<5,
+  10..<15 (`symmetric_difference_ranges`); `S` after inserting 5..<7 and removing 2 is 1..<2,
+  3..<10, 13..<14 (`range_view_after_mutation`).
+- `rangeView(of:)` clips the ranges the given range cuts: on `S`, 2..<9 and 2...8 give 2..<5,
+  7..<9 (`range_view_of_basic`, `range_view_of_generic_closed`); `...2` gives 1..<3 and `..<8`
+  gives 1..<5, 7..<8 (`range_view_of_generic_partial_through`); 6..<14, whose lower bound is
+  in a gap, gives 7..<10, 13..<14 (`range_view_of_lower_bound_in_gap`); 0..<100 gives the
+  three ranges (`range_view_of_whole`).
+- `rangeView(of:)` has no range for 3..<3, for the gap 5..<7, and for 0..<10 on the empty set
+  (`range_view_of_empty`).
+- The indexes of a range view start at 0: `S.rangeView` has `startIndex` 0 and `endIndex` 3
+  (`range_view_indexes`); `S.rangeView(of: 7..<14)` has 0 and 2 (`range_view_of_indexes`), and
+  its element at `startIndex` is 7..<10 (`range_view_of_later_first_element`). A slice of a
+  view keeps the view's indexes (`range_view_slice_keeps_indexes`).
+- A range view taken before a mutation keeps the old ranges (`range_view_snapshot`).
+- Range views are equal by contents: the views of a set and its copy are equal and those of
+  `S` and of 1, 2 are not (`range_view_equatable`); the views of two equal sets built in
+  different ways are equal (`range_view_equal_separately_built`); `S.rangeView(of: 0..<100)`
+  equals `S.rangeView` (`range_view_of_whole_equals_plain`).
+
+Shifting
+- A positive amount adds it to every member at or after the start: 1, 2, 3, 7 with start 2 by
+  3 gives 1, 5, 6, 10 (`shift_right_basic`); `S` with start 0 by 10 gives every member plus
+  10 (`shift_right_from_zero`); `S` with start 5 (in a gap) by 2 gives 1, 2, 3, 4, 9, 10, 11,
+  15 (`shift_right_start_in_gap`).
+- A negative amount subtracts from every member at or after the start, and the members in the
+  stretch of that length just below the start are gone: 1, 2, 3, 7, 8 with start 7 by -2
+  gives 1, 2, 3, 5, 6 (`shift_left_basic`); 0, 1, 2, 3, 6, 7 with start 3 by -2 gives 0, 1, 4,
+  5 (`shift_left_overwrites_members`); 1, 2, 5, 6 with start 5 by -2 is the one range 1..<5
+  (`shift_left_joins_ranges`).
+- No change: an amount of 0 (`shift_zero_delta`), a start of 20 on `S` with 5 or -5
+  (`shift_start_past_last`), the empty set (`shift_empty_set`).
+
+Other
+- Equal sets built from a range and from a literal have equal `hashValue` within a process and
+  are one element of a `Set` and one key of a dictionary (`hashable_equal_sets`,
+  `hashable_dictionary_key`).
+
+The ordinary cases of the documented behavior (counting, ends, set algebra, iteration, index
+movement, the `SetAlgebra` and `Collection` defaults used as interaction cases) are recorded by
+the remaining goldens of the directory; they agree with "Documented behavior" and add nothing
+to it. No answer of this area is one datum per point of a domain without a rule (the two texts
+above follow the patterns shown), so nothing has to be recorded whole.
+
 ## Not probed
 
 A probe that ends the process gets no golden (PROMPT.md §7.2), so these stay open; the
@@ -255,6 +398,24 @@ implementation may do whatever the documentation permits (PROMPT.md §3):
 - A `RangeView` subscript outside `startIndex..<endIndex`.
 - `shift(startingAt:by:)` with a negative amount larger than the start, which would move
   members below zero.
+
+Open without a public golden, and not a matter of a crash; the inputs that would settle each:
+
+- `description` of a set of one member ("1 indexes" or a singular form):
+  `IndexSet(integer: 5).description`.
+- `debugDescription`: of `S` and of the empty set. Only a holdout probe observes it.
+- `Index.description` of `endIndex`, of the `startIndex` of the empty set, and of an index of a
+  set with one range.
+- What `update(with:)` returns for an integer not yet present: `update(with: 5)` on the set of
+  1, 2.
+- `insert(_:)`'s `memberAfterInsert` for a new integer (`insert_zero` records only `inserted`).
+- The bounds of the empty range `indexRange(in:)` returns when no member lies inside: compare
+  `S.indexRange(in: 5..<7).lowerBound` with `S.startIndex`, `S.endIndex` and the index of 7.
+- `init?(integersIn:)` of an empty `RangeSet`, and of one that reaches `Int.max`.
+- The order of the keys of the encoded form without `.sortedKeys`, and decoding an object whose
+  ranges overlap, are unsorted, or have a negative `location` or `length`.
+- `shift(startingAt:by:)` with a start inside a range (other than its first member) and a
+  negative amount that reaches below that range's start: 1..<10 with start 5 by -2.
 
 ## Probes
 
@@ -296,35 +457,38 @@ implementation may do whatever the documentation permits (PROMPT.md §3):
   `[lowerBound, upperBound]`. No probe depends on the locale, the time zone, the clock, or the
   file system. The JSON encoding probes set `.sortedKeys`.
 
-`tools/conform --filter Foundation/IndexSet` built and ran the probes on Linux against the
-toolchain's Foundation on 2026-11-23. That run is no judgment (there are no goldens yet), but
-it shows that the sources compile and end, with these exceptions, all of them on the side of
-the toolchain's Foundation and left for the oracle to settle:
+Against the toolchain's Foundation on Linux, 256 of the 267 public probes match their goldens
+(`conformance/PASSING.txt`). The other eleven (`docs/known-gaps.md`, "Foundation (baseline
+areas, before M4)") are part of the item's goal on the target:
 
-- The five probes of `init?(integersIn: RangeSet<Int>)` (`compile_init_integersIn_rangeSet`
-  and four behavior probes) do not build on Linux: the toolchain's `IndexSet` has no such
-  initializer.
-- Four probes trap inside the toolchain's `IndexSet` on Linux, among them
-  `range_view_of_indexes`, `range_view_of_lower_bound_in_gap`, and `filtered_in_range_gap`. If
-  the oracle records values for them, the difference is a defect of the Linux side; if they end
-  the process on iOS too, they are discarded in step 5.
+- `compile_init_integersIn_rangeSet`, `init_rangeset_basic`, `init_rangeset_negative`,
+  `init_rangeset_range_view`: the toolchain's `IndexSet` has no `RangeSet` initializer.
+- `range_view_of_empty`, `range_view_of_generic_partial_from`, `range_view_of_indexes`,
+  `range_view_of_lower_bound_in_gap`, `range_view_of_whole`,
+  `range_view_of_whole_equals_plain`, `filtered_in_range_gap`: the oracle recorded values for
+  each (see "Oracle answers": `rangeView(of:)` with a bound in a gap or past the last member,
+  and a filter over a gap), so the difference is on the toolchain's side.
 
-## Declarations: none under `Sources/` yet
+## Declarations
 
-No file under `Sources/` declares this API, and step 3 of §7.6 is in that part not done:
+`Sources/Foundation/ValueTypes/IndexSet.swift` declares the area for the target, where the
+module `Foundation` is Nashi's own and swift-foundation, which it exports, holds no `IndexSet`.
+Every body is `nashiUnimplemented("<name>")` with the symbol's `name` of `api-docs`.
 
-- Before M2, Nashi is built with the unmodified toolchain (PROMPT.md §6.3, RULEBOOK R16), where
-  `import Foundation` is the toolchain's own Foundation (swift-corelibs-foundation, Apple's
-  official OSS, PROMPT.md §2.2 item 8). It already declares `IndexSet`, and `NashiRuntime`,
-  ProbeKit, and every probe import it.
-- `Package.swift` has no `Foundation` target and this role may not edit `Package.swift`. A file
-  under `Sources/Foundation/` would therefore be compiled by nothing: `harness/build-request`
-  could not check it, and it would give app code neither a declaration nor a trap.
-- `harness/build-request` succeeds on the package as it is (0 errors), and the probes were built
-  through the same daemon by `tools/conform`.
-
-Consequence for step 6 of §7.6: on Linux these probes currently judge the toolchain's
-Foundation. Where it differs from the goldens, the fix belongs to the Foundation that M2 and
-later milestones put in its place (§6.1 reuses swift-foundation for value types), and the
-declarations with `nashiUnimplemented("IndexSet.<member>")` bodies are due when
-`Sources/Foundation` becomes a target.
+- Declared: the three structs, the three aliases (`Element`, `ArrayLiteralElement`,
+  `RangeView.Index`), every member of `api-docs` with a page under [IS], and the requirement
+  members of the conformances. `RangeView.startIndex` and `endIndex` are stored constants, as
+  their pages declare them; the type has no public initializer.
+- The `RangeSet` initializer carries the availability of its page (iOS 18.0); the target checks
+  availability as iOS does (`toolchain/README.md`).
+- Not declared: `IndexSet: ReferenceConvertible` and `IndexSet.ReferenceType`. The protocol of
+  the target requires a `ReferenceType` that is an `NSObject` subclass adopting `NSCopying`, and
+  the bridging protocol; both need the class `NSIndexSet`, which the target does not have and
+  which is the area `Foundation/NSIndexSet` (the item's goal excludes the bridge). Until then
+  `compile_conformances_IndexSet`, which asks for `ReferenceConvertible` together with the
+  other protocols, cannot build on the target (`docs/known-gaps.md`).
+- The conformance probes and every probe that calls a member at run time trap on these
+  declarations until the member is implemented; probes that only bind a member to a closure
+  pass on the declaration alone.
+- An implementation may be adapted from swift-corelibs-foundation with the record of ADR-0052;
+  where that source and a golden disagree (the eleven probes above), the golden decides.
