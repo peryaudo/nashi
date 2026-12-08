@@ -276,7 +276,12 @@ class Fixture(unittest.TestCase):
             os.makedirs(os.path.join(self.root, directory), exist_ok=True)
         for name in FILES + (".gitattributes", "tools/appends-merge"):
             shutil.copy(os.path.join(REPO, name), os.path.join(self.root, name))
-        self.commit(self.root, FILES + (".gitattributes", "tools/appends-merge"))
+        names = FILES + (".gitattributes", "tools/appends-merge")
+        self.git(self.root, "add", "--", *names)
+        # A clone of a HEAD that already holds the working tree's files has nothing to commit.
+        if self.git(self.root, "status", "--porcelain", "--", *names).stdout:
+            self.git(self.root, "commit", "-q", "-m", "change", "--", *names)
+        self.assertEqual(self.git(self.root, "status", "--porcelain", "--", *names).stdout, "")
         self.items = [os.path.join(base, "item_" + name) for name in ("a", "b")]
         for name, path in zip(("a", "b"), self.items):
             self.git(self.root, "worktree", "add", "-q", "-b", "item/" + name, path, "main")
