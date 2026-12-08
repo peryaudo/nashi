@@ -736,3 +736,12 @@ statement about Apple's behavior.
   another path; the inputs that would settle it are `String(format: "%@", s)` for the sets of T1.
 - No member of this area answers one datum per point of a domain that no rule generates; nothing
   here has to be recorded whole.
+
+## Holdout coverage
+
+The holdout (`conformance/holdout/Foundation/NSOrderedSet/`, 105 files) observes, each with other
+inputs than a public probe of the same behavior, items of these groups: C2 to C11 (duplicates,
+copy flags, ranges, set order, `init(objects:)`, `init(objects:count:)`, capacity, the inherited
+initializers, numbers), Q1 to Q5, B1 to B3, S1 to S6, E1 to E5, R1 to R3, V1 to V5, A1 to A3,
+O1 to O4, T1 to T4, M1 to M17, W1 to W4, P1 and P2. No holdout probe observes an item of K, a
+case that may end the process, X, or T5.

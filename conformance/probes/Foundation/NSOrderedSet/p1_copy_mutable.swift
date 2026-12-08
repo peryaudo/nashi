@@ -14,5 +14,5 @@ func probe_Foundation_NSOrderedSet_p1_copy_mutable(_ r: Recorder) {
     let m = mset(["a", "b"])
     let c = m.copy() as AnyObject
     r.record("same", c === m)
-    r.record("is_mutable", c.isKind(of: NSMutableOrderedSet.self))
+    r.record("is_mutable", c is NSMutableOrderedSet)
 }

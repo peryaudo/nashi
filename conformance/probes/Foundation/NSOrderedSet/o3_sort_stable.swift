@@ -22,6 +22,12 @@ private func mnum(_ a: [Int]) -> NSMutableOrderedSet {
     return m
 }
 
+/// Order by the tens digit: numbers 10 to 19 compare equal.
+private func tens(_ a: Any, _ b: Any) -> ComparisonResult {
+    let x = num(a) / 10, y = num(b) / 10
+    return x < y ? .orderedAscending : (x == y ? .orderedSame : .orderedDescending)
+}
+
 func probe_Foundation_NSOrderedSet_o3_sort_stable(_ r: Recorder) {
     let m = mnum([21, 13, 11, 22])
     m.sort(options: .stable, usingComparator: tens)
