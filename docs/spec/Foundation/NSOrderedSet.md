@@ -12,8 +12,8 @@ and observing members the pages list are not entries of this area.
 
 Every statement under "Documented behavior" is an own-words summary of the cited source; nothing
 is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
-make the open answers differ and the value that tells them apart. No oracle run of this area has
-happened yet, so the memo states no oracle answer. Where it names what the oracle found for
+make the open answers differ and the value that tells them apart. The oracle run of this area
+has happened and its answers are in "Oracle answers" below; the items above keep their open alternatives as written there, and the answers decide. Where it names what the oracle found for
 `Foundation/NSSet`, `Foundation/NSArray` or `Foundation/NSIndexSet`, it says so, and that is a
 fact about those classes only; here it is a reason to keep a case apart, not an answer.
 
@@ -736,6 +736,369 @@ statement about Apple's behavior.
   another path; the inputs that would settle it are `String(format: "%@", s)` for the sets of T1.
 - No member of this area answers one datum per point of a domain that no rule generates; nothing
   here has to be recorded whole.
+
+## Oracle answers
+
+The oracle ran the public probes of this area; the answers below are the records of the public
+goldens (`conformance/goldens/Foundation/NSOrderedSet/<probe>.json`), one line per probe, and
+settle the "Unspecified" items above that the probe name leads with (K, C, Q, B, S, E, R, V, A,
+O, T, M, W, P, X). A line is what the oracle recorded, not a reading of it; where it and an
+alternative in an item above differ, the line decides. A value in a golden is the answer of the
+simulator's runtime, including where the pages are silent. A few answers, read from the lines:
+`m[3] = "x"` on a three-member set appends (`m15_subscript_set_append`); the numbers 1, 1.0 and
+true count as one member (`c11_numbers_equal_across_types`, count; the kept member is observed
+by identity and awaits the oracle re-run of that probe); after a member's text is mutated
+neither the old nor the new text is found (`q6_*`); `description(withLocale:)` with `de_DE`
+prints `1,5` (`t2_description_locale_german`).
+
+- `a1_array`: members = ["a", "b", "c"]
+- `a1_empty_array_and_set`: array_count = 0; set_count = 0
+- `a1_set`: count = 3; sorted = ["a", "b", "c"]
+- `a2_array_after_changes`: count = 3; members = ["a", "b", "c"]
+- `a2_set_after_changes`: count = 3
+- `a3_array_view_identity`: same = false
+- `a3_array_view_kind`: is_mutable = false
+- `a3_set_view_kind`: is_mutable = false
+- `b1_hit_5`: index = 2; not_found = false
+- `b1_insertion_0`: index = 0; not_found = false
+- `b1_insertion_4`: index = 2; not_found = false
+- `b1_insertion_8`: index = 4; not_found = false
+- `b1_miss_4`: index = 9223372036854775807; not_found = true
+- `b2_tens_first_equal`: index = 0; not_found = false
+- `b2_tens_insertion_first`: index = 0; not_found = false
+- `b2_tens_insertion_last`: index = 3; not_found = false
+- `b2_tens_insertion_only`: index = 2; not_found = false
+- `b2_tens_last_equal`: index = 2; not_found = false
+- `b2_tens_no_options`: index = 2; not_found = false
+- `b3_empty_set`: not_found = true
+- `b3_empty_set_insertion`: index = 0
+- `b3_range_1_2_find_3`: index = 1; not_found = false
+- `b3_range_1_2_find_5`: index = 2; not_found = false
+- `b3_range_1_2_find_7`: index = 9223372036854775807; not_found = true
+- `b3_range_1_2_insertion_7`: index = 3; not_found = false
+- `b3_range_2_0_find_5`: index = 9223372036854775807; not_found = true
+- `b3_range_2_0_insertion_5`: index = 2; not_found = false
+- `c1_immutable_empty`: count = 0; first_nil = true; last_nil = true; is_mutable = false
+- `c1_mutable_empty`: count = 0; first_nil = true; last_nil = true; is_mutable = true
+- `c2_array_all_equal`: members = ["x"]
+- `c2_array_duplicates`: members = ["a", "b", "c"]
+- `c2_array_empty`: count = 0
+- `c2_array_which_object_kept`: count = 1; is_first = true; is_second = false
+- `c3_array_copyitems_dup_instance`: count = 1; copies = 2
+- `c3_array_copyitems_false`: copies = [0, 0]; same_as_original = [true, true]
+- `c3_array_copyitems_true`: copies = [1, 1]; same_as_original = [false, false]
+- `c4_array_range_0_4`: members = ["a", "b", "c", "d"]
+- `c4_array_range_1_2`: members = ["b", "c"]
+- `c4_array_range_2_0`: members = []
+- `c4_array_range_4_0`: members = []
+- `c4_array_range_with_copy`: count = 2; copies = [0, 1, 1, 0]
+- `c5_orderedset_copyitems_false`: copies = [0, 0]; same_as_original = [true, true]
+- `c5_orderedset_copyitems_true`: copies = [1, 1]; same_as_original = [false, false]
+- `c5_orderedset_immutable_identity`: same = false; members = ["a", "b"]
+- `c5_orderedset_range_0_4`: members = ["a", "b", "c", "d"]
+- `c5_orderedset_range_1_2`: members = ["b", "c"]
+- `c5_orderedset_range_2_0`: members = []
+- `c5_orderedset_range_4_0`: members = []
+- `c5_orderedset_source_changes_later`: count = 2
+- `c6_set_copyitems_true`: count = 2; copies = [1, 1]
+- `c6_set_count_and_sorted`: count = 3; sorted = ["a", "b", "c"]
+- `c6_set_order_matches_for_in`: same_order = true
+- `c7_literal`: members = ["a", "b"]; as_init_array = true
+- `c7_literal_empty`: count = 0
+- `c7_objects_variadic`: members = ["a", "b"]; as_init_array = true
+- `c8_objects_count_0`: members = []
+- `c8_objects_count_2`: members = ["a", "b"]
+- `c8_objects_count_3`: members = ["a", "b"]
+- `c8_objects_count_nil_pointer`: count = 0
+- `c9_capacity_0`: count = 0; count_after_adds = 3
+- `c9_capacity_10`: count = 0; count_after_adds = 3
+- `c9_capacity_100000`: count = 0; count_after_adds = 3
+- `c10_mutable_class_init_array`: is_mutable = true; last = "z"
+- `c10_mutable_class_init_object`: is_mutable = true; last = "z"
+- `c10_mutable_class_init_objects`: is_mutable = true; last = "z"
+- `c10_mutable_class_init_orderedset`: is_mutable = true; last = "z"
+- `c10_mutable_class_init_set`: is_mutable = true; last = "z"
+- `c11_string_and_number`: count = 2
+- `e1_enumerate_all`: members = ["a", "b", "c"]; indexes = [0, 1, 2]
+- `e1_enumerate_empty`: calls = 0
+- `e1_enumerate_stop`: calls = 2
+- `e2_enumerate_concurrent`: count = 50; sorted = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46,  ...
+- `e2_enumerate_reverse`: indexes = [2, 1, 0]
+- `e3_enumerate_at_0_2`: indexes = [0, 2]
+- `e3_enumerate_at_0_2_reverse`: indexes = [2, 0]
+- `e3_enumerate_at_empty`: calls = 0
+- `e4_allobjects_after_next`: first = "a"; all = ["b", "c"]
+- `e4_allobjects_fresh`: all = ["a", "b", "c"]
+- `e4_empty_enumerator`: nil = true
+- `e4_object_enumerator`: members = ["a", "b", "c"]; further_nil = true
+- `e4_reverse_enumerator`: members = ["c", "b", "a"]; further_nil = true
+- `e5_for_in`: members = ["a", "b", "c"]
+- `e5_make_iterator`: members = ["a", "b", "c"]; further_nil = true
+- `e5_underestimated_count_0`: underestimated = 0; count = 0
+- `e5_underestimated_count_1`: underestimated = 1; count = 1
+- `e5_underestimated_count_3`: underestimated = 3; count = 3
+- `e6_add_between_next`: seen = ["a", "b"]
+- `e6_add_inside_enumerate`: seen = ["a", "b", "a"]
+- `e6_add_inside_for_in`: seen = ["a", "b"]
+- `k1_init_immutable`: compiled = true
+- `k1_init_mutable`: compiled = true
+- `k2_objects_count_nonoptional_immutable`: compiled = true
+- `k2_objects_count_nonoptional_mutable`: compiled = true
+- `k2_objects_count_optional_immutable`: compiled = true
+- `k3_mutable_init_array`: compiled = true
+- `k3_mutable_init_object`: compiled = true
+- `k3_mutable_init_objects`: compiled = true
+- `k3_mutable_init_orderedset`: compiled = true
+- `k3_mutable_init_set`: compiled = true
+- `k3_mutable_literal`: compiled = true
+- `k4_sendablemetatype_immutable`: compiled = true
+- `k5_mutable_subscript_setter`: compiled = true
+- `k6_enumerate_at_default_options`: compiled = true
+- `k6_index_of_default_options`: compiled = true
+- `k6_index_ofobjectpassingtest_short`: compiled = true
+- `k6_indexes_ofobjectspassingtest_short`: compiled = true
+- `k6_sort_default_options`: compiled = true
+- `k6_sortedarray_default_options`: compiled = true
+- `k6_sortrange_default_options`: compiled = true
+- `k7_for_in_element_any`: compiled = true
+- `k7_map_identity`: compiled = true
+- `k8_array_literal_indexset`: compiled = true
+- `k8_array_literal_issubset`: compiled = true
+- `k8_array_literal_unionset`: compiled = true
+- `k8_nsindexset_as_cast`: compiled = true
+- `k8_nsset_forced_cast_issubset`: compiled = true
+- `k8_nsset_forced_cast_unionset`: compiled = true
+- `k9_anyhashable`: compiled = true
+- `k9_equal_immutable_mutable`: compiled = true
+- `k9_equal_two_immutable`: compiled = true
+- `k9_swift_set_of_ordered_sets`: compiled = true
+- `m1_add_equal_mutable_string`: count = 3; is_held = true; is_other = false
+- `m1_add_existing`: members = ["a", "b", "c"]
+- `m1_add_new`: members = ["a", "b", "c", "d"]
+- `m2_add_count`: members = ["a", "b", "c", "d"]
+- `m2_add_count_nil_zero`: members = ["a", "b"]
+- `m2_add_count_partial`: members = ["a", "b", "c"]
+- `m3_add_objects_from`: members = ["a", "b", "c", "d", "e"]
+- `m3_add_objects_from_empty`: members = ["a", "b", "c"]
+- `m4_insert_existing_at_0`: members = ["a", "b", "c"]
+- `m4_insert_x_at_0`: members = ["x", "a", "b", "c"]
+- `m4_insert_x_at_1`: members = ["a", "x", "b", "c"]
+- `m4_insert_x_at_3`: members = ["a", "b", "c", "x"]
+- `m5_insert_indexset`: members = ["a", "x", "b", "y", "c"]
+- `m5_insert_indexset_empty`: members = ["a", "b", "c"]
+- `m5_insert_indexset_existing`: members = ["x", "a", "b", "c"]
+- `m6_remove_absent`: members = ["a", "b", "c"]
+- `m6_remove_equal_mutable_string`: members = ["a", "b"]
+- `m6_remove_member`: members = ["a", "c"]
+- `m7_remove_at_0`: members = ["b", "c"]
+- `m7_remove_at_2`: members = ["a", "b"]
+- `m8_remove_objects_at_0_2`: members = ["b", "d"]
+- `m8_remove_objects_at_empty`: members = ["a", "b", "c", "d"]
+- `m9_remove_objects_in_array`: members = ["b"]
+- `m9_remove_objects_in_empty_array`: members = ["a", "b", "c"]
+- `m9_remove_objects_in_range_0_0`: members = ["a", "b", "c", "d"]
+- `m9_remove_objects_in_range_1_2`: members = ["a", "d"]
+- `m9_remove_objects_in_range_4_0`: members = ["a", "b", "c", "d"]
+- `m10_remove_all`: count = 0; members = ["c"]
+- `m11_replace_at_1_new`: members = ["a", "x", "c"]
+- `m11_replace_with_equal_mutable_string`: count = 3; is_held = false; is_other = true
+- `m11_replace_with_itself`: members = ["a", "b", "c"]
+- `m11_replace_with_member_elsewhere`: members = ["a", "b", "c"]; count = 3
+- `m12_replace_objects_at_0_2`: members = ["x", "b", "y", "d"]
+- `m12_replace_objects_at_member_elsewhere`: members = ["a", "c", "d"]; count = 3
+- `m13_replace_in_0_1_member_elsewhere`: members = ["b", "c", "d"]; count = 3
+- `m13_replace_in_1_1_grows`: members = ["a", "x", "y", "c", "d"]; count = 5
+- `m13_replace_in_1_2_delete`: members = ["a", "d"]; count = 2
+- `m13_replace_in_4_0_append`: members = ["a", "b", "c", "d", "x"]; count = 5
+- `m14_set_object_append`: members = ["a", "b", "c", "x"]
+- `m14_set_object_member_elsewhere`: members = ["a", "b", "c"]; count = 3
+- `m14_set_object_replace`: members = ["a", "x", "c"]
+- `m15_subscript_set_append`: members = ["a", "b", "c", "x"]
+- `m15_subscript_set_member_elsewhere`: members = ["a", "b", "c"]; count = 3
+- `m15_subscript_set_replace`: members = ["a", "x", "c"]
+- `m16_move_empty`: members = ["a", "b", "c"]
+- `m16_move_page_example`: members = ["a", "c", "b", "d", "e"]
+- `m16_move_to_0`: members = ["b", "d", "a", "c", "e"]
+- `m16_move_to_end_of_remaining`: members = ["b", "c", "d", "e", "a"]
+- `m17_exchange_0_2`: members = ["c", "b", "a"]
+- `m17_exchange_same_index`: members = ["a", "b", "c"]
+- `o1_sortedarray`: sorted = ["a", "b", "c"]; receiver = ["c", "a", "b"]
+- `o2_sortedarray_concurrent`: sorted = ["2", "7", "9", "40"]
+- `o2_sortedarray_stable`: sorted = ["13", "11", "21", "22"]
+- `o3_sort_empty`: count = 0
+- `o3_sort_stable`: members = ["13", "11", "21", "22"]
+- `o3_sort_strings`: members = ["a", "b", "c"]
+- `o4_sortrange_0_4`: members = ["a", "b", "c", "d"]
+- `o4_sortrange_1_2`: members = ["d", "b", "c", "a"]
+- `o4_sortrange_2_0`: members = ["d", "c", "b", "a"]
+- `o5_inconsistent_comparator`: count = 3; sorted = ["a", "b", "c"]
+- `p1_copy_immutable`: same = true; is_mutable = false
+- `p1_copy_mutable`: same = false; is_mutable = false
+- `p1_copy_mutable_then_add`: count = 2
+- `p2_mutablecopy_immutable`: same = false; is_mutable = true; receiver_count = 2
+- `p2_mutablecopy_mutable`: same = false; is_mutable = true; receiver_count = 2
+- `p3_copy_members_identity`: same = [true, true]
+- `p3_mutablecopy_members_identity`: same = [true, true]
+- `q1_contains_absent`: contains = false
+- `q1_contains_equal_mutable_string`: contains = true
+- `q1_contains_in_empty`: contains = false
+- `q1_contains_member`: contains = true
+- `q1_contains_number_in_strings`: contains = false
+- `q1_count`: count = 3
+- `q2_index_of_absent`: index = 9223372036854775807; not_found = true
+- `q2_index_of_equal_mutable_string`: index = 2; not_found = false
+- `q2_index_of_in_empty`: index = 9223372036854775807; not_found = true
+- `q2_index_of_member`: index = 2; not_found = false
+- `q3_first_last_empty`: first_nil = true; last_nil = true
+- `q3_first_last_one_identity`: first_is_member = true; last_is_member = true
+- `q3_first_last_three`: first = "a"; last = "c"
+- `q4_object_at_ends`: first = "a"; last = "c"
+- `q4_object_at_identity`: same = true
+- `q4_subscript_ends`: first = "a"; last = "c"
+- `q5_objects_at_all`: objects = ["a", "b", "c", "d"]
+- `q5_objects_at_empty`: objects = []
+- `q5_objects_at_reversed_pair`: objects = ["a", "c"]
+- `q6_mutated_member_contains_new_text`: contains = false
+- `q6_mutated_member_contains_old_text`: contains = false
+- `q6_mutated_member_index_of_new_text`: index = 9223372036854775807; not_found = true
+- `r1_reversed_empty`: count = 0
+- `r1_reversed_kind_immutable`: is_mutable = false
+- `r1_reversed_kind_mutable`: is_mutable = false
+- `r1_reversed_three`: members = ["c", "b", "a"]
+- `r2_reversed_live_or_copy`: count = 2
+- `r3_reversed_twice_equal`: equal = true
+- `r3_reversed_twice_identity`: same = false
+- `s1_empty_set`: index = 9223372036854775807; not_found = true; calls = 0
+- `s1_first_of_two_passing`: index = 1; not_found = false; calls = 2
+- `s1_found_c`: index = 2; not_found = false; calls = 3
+- `s1_none_pass`: index = 9223372036854775807; not_found = true; calls = 4
+- `s2_forward_two_pass`: seen = [0, 1]; index = 1
+- `s2_reverse_two_pass`: seen = [3, 2]; index = 2
+- `s2_seen_forward`: seen = [0, 1, 2, 3]; index = 9223372036854775807
+- `s2_seen_reverse`: seen = [3, 2, 1, 0]; index = 9223372036854775807
+- `s3_stop_and_false`: index = 9223372036854775807; not_found = true; calls = 2
+- `s3_stop_and_true`: index = 1; not_found = false; calls = 2
+- `s4_at_1_3_none`: seen = [1, 3]; index = 9223372036854775807; not_found = true
+- `s4_at_1_3_pass_d`: seen = [1, 3]; index = 3; not_found = false
+- `s4_at_1_3_reverse`: seen = [3, 1]; index = 9223372036854775807; not_found = true
+- `s4_at_empty`: seen = []; index = 9223372036854775807; not_found = true
+- `s5_indexes_at_0_1_3`: indexes = [1, 3]; count = 2
+- `s5_indexes_at_seen`: seen = [0, 1, 3]
+- `s5_indexes_b_and_d`: indexes = [1, 3]; count = 2
+- `s5_indexes_none`: indexes = []; count = 0
+- `s5_indexes_reverse_b_and_d`: indexes = [1, 3]; count = 2
+- `s5_indexes_reverse_none`: indexes = []; count = 0
+- `s6_indexes_stop_after_pass`: indexes = [0, 1]
+- `s7_concurrent_index`: index_passes = true
+- `s7_concurrent_indexes`: calls = 100; indexes = [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72, 75, 78, 81, 84, 87, 90, 93, 96, 99]
+- `t1_description_immutable_empty`: text = "{(\n)}"; utf16 = [123, 40, 10, 41, 125]
+- `t1_description_immutable_nested`: text = "{(\n        (\n        x\n    ),\n    \"a b\"\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 120, 10, 32, 32, 32, 32, 41, 44, 10, 32, 32, 3 ...
+- `t1_description_immutable_numbers`: text = "{(\n    1,\n    2\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 49, 44, 10, 32, 32, 32, 32, 50, 10, 41, 125]
+- `t1_description_immutable_one`: text = "{(\n    a\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 97, 10, 41, 125]
+- `t1_description_immutable_two`: text = "{(\n    a,\n    b\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 97, 44, 10, 32, 32, 32, 32, 98, 10, 41, 125]
+- `t1_description_mutable_empty`: text = "{(\n)}"; utf16 = [123, 40, 10, 41, 125]
+- `t1_description_mutable_nested`: text = "{(\n        (\n        x\n    ),\n    \"a b\"\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 120, 10, 32, 32, 32, 32, 41, 44, 10, 32, 32, 3 ...
+- `t1_description_mutable_numbers`: text = "{(\n    1,\n    2\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 49, 44, 10, 32, 32, 32, 32, 50, 10, 41, 125]
+- `t1_description_mutable_one`: text = "{(\n    a\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 97, 10, 41, 125]
+- `t1_description_mutable_two`: text = "{(\n    a,\n    b\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 97, 44, 10, 32, 32, 32, 32, 98, 10, 41, 125]
+- `t2_description_locale_german`: text = "{(\n    1,5\n)}"
+- `t2_description_locale_nil`: text = "{(\n    1.5\n)}"
+- `t2_description_locale_posix`: text = "{(\n    1.5\n)}"
+- `t3_description_indent_0`: utf16 = [123, 40, 10, 32, 32, 32, 32, 97, 44, 10, 32, 32, 32, 32, 98, 10, 41, 125]
+- `t3_description_indent_1`: utf16 = [32, 32, 32, 32, 123, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 97, 44, 10, 32, 32, 32, 32, 32, 32, 32, 32, 98, 10, 32, 32, 32, 32, 41, 125]
+- `t3_description_indent_2`: utf16 = [32, 32, 32, 32, 32, 32, 32, 32, 123, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 97, 44, 10, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 98, 10, 32, 32, 32, 32, 32, 32, 32, 32 ...
+- `t4_debug_description_equal`: equal = true; text = "{(\n    a,\n    b\n)}"
+- `t4_interpolation_equal`: equal = true
+- `t4_string_describing_equal`: equal = true
+- `t5_empty_string_member`: utf16 = [123, 40, 10, 32, 32, 32, 32, 34, 34, 10, 41, 125]
+- `t5_non_ascii_member`: utf16 = [123, 40, 10, 32, 32, 32, 32, 34, 92, 85, 48, 48, 101, 57, 34, 10, 41, 125]
+- `v1_equal_immutable_mutable`: equal = true
+- `v1_equal_longer`: equal = false
+- `v1_equal_mutable_immutable`: equal = true
+- `v1_equal_other_order`: equal = false
+- `v1_equal_same_order`: equal = true
+- `v1_equal_two_empty`: equal = true
+- `v2_isequal_array`: isEqual = false
+- `v2_isequal_object_immutable_mutable`: isEqual = true; operator = true
+- `v2_isequal_object_other_order`: isEqual = false; operator = false
+- `v2_isequal_set`: isEqual = false
+- `v3_intersects_both_empty`: intersects = false
+- `v3_intersects_disjoint`: intersects = false
+- `v3_intersects_empty_argument`: intersects = false
+- `v3_intersects_overlap`: intersects = true
+- `v3_intersectsset_disjoint`: intersects = false
+- `v3_intersectsset_empty`: intersects = false
+- `v3_intersectsset_overlap`: intersects = true
+- `v4_subset_empty_of_empty`: subset = true
+- `v4_subset_equal`: subset = true
+- `v4_subset_not`: subset = false
+- `v4_subset_of_empty_swift_set`: subset = false
+- `v4_subset_of_swift_set`: subset = true
+- `v4_subset_other_order`: subset = true
+- `v5_hash_changes_after_add`: changed = true
+- `v5_hash_empty_and_one`: equal = false
+- `v5_hash_immutable_mutable`: equal = true
+- `v5_hash_other_order`: equal = true
+- `v5_hashvalue_equals_hash`: equal = true
+- `v6_swift_set_of_both`: count = 1
+- `w1_union`: members = ["a", "b", "c", "d"]
+- `w1_unionset_one`: members = ["a", "b", "c"]
+- `w1_unionset_three`: count = 4; sorted = ["a", "b", "c", "d"]
+- `w2_minus`: members = ["a", "c"]
+- `w2_minusset`: members = ["b", "c", "d"]
+- `w3_intersect`: members = ["b", "d"]
+- `w3_intersectset`: members = ["a", "c"]
+- `w4_intersect_empty`: members = []
+- `w4_intersect_self`: members = ["a", "b", "c"]
+- `w4_intersectset_empty`: members = []
+- `w4_minus_empty`: members = ["a", "b", "c"]
+- `w4_minus_self`: members = []
+- `w4_minusset_empty`: members = ["a", "b", "c"]
+- `w4_union_empty`: members = ["a", "b", "c"]
+- `w4_union_self`: members = ["a", "b", "c"]
+- `w4_unionset_empty`: members = ["a", "b", "c"]
+- `x1_orders_agree`: order = ["0", "7", "14", "21", "28", "35", "42", "49", "6", "13", "20", "27", "34", "41", "48", "5", "12", "19", "26", "33", "40", "47", "4", "11", "18", "25", "32", "39", "46", "3", "10", "17", "24", ...
+- `x1_reverse_orders_agree`: enumerator = true; reversed = true; enumerate_reverse = true
+- `x2_index_of_each_member`: equal = true
+- `x2_objects_at_all_equals_array`: equal = true
+- `x3_sorted_index_of_each_member`: agree = true; sorted = true
+
+### Ended the process
+
+No golden was recorded for the calls below: the host ended the process, or the oracle's build
+refused the probe, so nothing but that is known of them. Each call was alone in its probe and was
+made after every other value of its case had been recorded; the probes are removed. The
+precondition of each, as a property: the index, range or index set reaches past the end of the
+receiver, or (for the three marked) the counts or flags disagree. The nearest inputs that do not
+end the process are public probes of the same area.
+
+| Call and receiver | Inputs | Precondition | Probes one step short |
+|---|---|---|---|
+| `index(of:inSortedRange:options:usingComparator:)` on an ordered set | options `[.firstEqual, .lastEqual]` together | both equality options set | `b2_tens_first_equal`, `b2_tens_last_equal` |
+| `init(array:range:copyItems:)` | range (3, 2) on four elements | range end past the count | `c4_array_range_3_1`, `c4_array_range_4_0` |
+| `init(orderedSet:range:copyItems:)` | range (3, 2) on four members | range end past the count | `c5_orderedset_range_3_1`, `c5_orderedset_range_4_0` |
+| `NSMutableOrderedSet(capacity:)` | -1 | negative capacity | `c9_capacity_0` |
+| `insert(_:at:)` with an index set on a mutable set | `["x"]` at `[0, 1]`; `["x"]` at `[5]` | the index set's count differs from the array's; an index past the count | `m5_insert_indexset`, `m5_insert_indexset_at_end` |
+| `removeObject(at:)` | 3 on three members | index at or past the count | `m7_remove_at_last` |
+| `removeObjects(at:)` | `[1, 9]` on four members | an index past the count | `m8_remove_objects_at_last` |
+| `removeObjects(in:)` | (3, 2) on four members | range end past the count | `m9_remove_objects_in_range_3_1`, `m9_remove_objects_in_range_4_0` |
+| `replaceObject(at:with:)` | 3 on three members | index at or past the count | `m11_replace_at_last` |
+| `replaceObjects(at:with:)` | `[0, 1]` with one object | counts differ | `m12_replace_objects_at_0_2`, `m12_replace_objects_at_last` |
+| `replaceObjects(in:with:count:)` | (3, 2) on four members | range end past the count | `m13_replace_in_3_1`, `m13_replace_in_4_0_append` |
+| `setObject(_:at:)` | index 4 on three members | index above the count | `m14_set_object_append` |
+| `moveObjects(at:to:)` | `[0]` to 5 on five members | target past the remaining count | `m16_move_to_end_of_remaining` |
+| `exchangeObject(at:withObjectAt:)` | 0 and 3 on three members | an index at or past the count | `m17_exchange_last`, `m17_exchange_adjacent` |
+| `sortRange(_:options:usingComparator:)` | (3, 2) on four members | range end past the count | `o4_sortrange_3_1`, `o4_sortrange_4_0`-style `o4_sortrange_2_0` |
+| `enumerateObjects(at:options:using:)`, `index(ofObjectAt:options:passingTest:)`, `indexes(ofObjectsAt:options:passingTest:)` | index set `[1, 10]` on four members | an index past the count | `s8_enumerate_at_last`, `s8_index_at_last`, `s8_indexes_at_last` |
+
+### Refused by the oracle's build
+
+- K4: `NSOrderedSet` as a `Sendable` requirement (`k4_sendable_immutable`) and `NSMutableOrderedSet`
+  (`compile_NSMutableOrderedSet_conforms_sendable`) got no golden: the build refused them. The
+  entry `NSMutableOrderedSet:Sendable` is removed from `api-docs`; the later implementation does
+  not declare that conformance. The `SendableMetatype` probes have goldens.
+- K8: `n as Set<AnyHashable>` for an `NSSet` `n` (`k8_nsset_as_cast_issubset`) was refused; the
+  forced cast `as!` has goldens (`k8_nsset_forced_cast_issubset`, `k8_nsset_forced_cast_unionset`).
 
 ## Holdout coverage
 

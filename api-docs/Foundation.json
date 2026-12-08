@@ -46812,24 +46812,6 @@
       "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_conforms_nssecurecoding"
     },
     {
-      "name": "NSMutableOrderedSet:Sendable",
-      "kind": "conformance",
-      "declaration": "extension NSMutableOrderedSet : Sendable",
-      "availability": {
-        "iOS": "5.0",
-        "iPadOS": "5.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.7",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/foundation/nsmutableorderedset",
-      "area": "Foundation/NSOrderedSet",
-      "compileProbe": "Foundation/NSOrderedSet/compile_NSMutableOrderedSet_conforms_sendable"
-    },
-    {
       "name": "NSMutableOrderedSet:SendableMetatype",
       "kind": "conformance",
       "declaration": "extension NSMutableOrderedSet : SendableMetatype",
