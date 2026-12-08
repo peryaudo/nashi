@@ -483,7 +483,7 @@ oracle; the oracle's answers are the goldens the sections above cite.
 - T2. `DateFormatter` is not on the target (`docs/known-gaps.md`, "Foundation on the target":
   the `Formatter` classes are not in swift-foundation). Nine public probes of this area name
   it: `compile_DateEncodingStrategy_formatted`, `date_set_and_read_back`,
-  `date_read_back_formatter`, `date_formatted_basic`, `date_formatted_milliseconds`,
+  `date_read_back_formatter`, `date_formatted_basic`, `date_formatted_milliseconds`, `date_formatted_fraction_rounds` (whether a fraction beyond the pattern's digits is rounded or cut),
   `date_formatted_slashes`, `date_formatted_time_zone`, `date_formatted_empty_pattern`,
   `date_formatted_formatter_changed_later`. They use `DateFormatter()`, the setters of
   `locale` (always `en_US_POSIX`), `calendar` (always Gregorian), `timeZone` (a fixed offset

@@ -124,6 +124,12 @@ Each item names the public probe whose inputs make the possible answers come out
   (`decode_nonconforming_strings`, `error` and `bits`).
 - `encode(to:)`: whether `JSONEncoder` writes the text it writes for the native `Double`:
   `encode_tenth` (`json`), `encode_matches_double` (`equal`).
+- Through a `Decoder` and an `Encoder` of the probe's own (not the JSON coders): which primitive
+  `init(from:)` asks a single-value container for, and whether it asks for `Float` after a
+  `DecodingError.typeMismatch` on `Double`, and what it rethrows: `decode_custom_decoder_accepts_all`,
+  `_refuses_double`, `_refuses_float`, `_refuses_both` (`calls`, `value`, `error`); which
+  container kind and primitive `encode(to:)` writes: `encode_custom_encoder_calls` (per value).
+  The goldens settle these; this memo states no answer before them.
 
 ## Oracle answers
 
