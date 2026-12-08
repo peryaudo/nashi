@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/characterSet_newlines_range_of_whole_bmp",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [10, 11, 12, 13, 133, 8232, 8233]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "771c47a5b2bf2d665825e61dda01aa4387a46a0fcfa7763dbcc7ba1db36a548d"
+}

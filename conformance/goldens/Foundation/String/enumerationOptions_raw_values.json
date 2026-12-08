@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/String/enumerationOptions_raw_values",
+  "records": [
+    {
+      "key": "byLines",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "byParagraphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "byComposedCharacterSequences",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "byWords",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bySentences",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": 256
+    },
+    {
+      "key": "substringNotRequired",
+      "kind": "value",
+      "value": 512
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": 1024
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bb5bccac6834178bc1a7ec63b326970d31a12a4854b9590828a03fb08004e15"
+}

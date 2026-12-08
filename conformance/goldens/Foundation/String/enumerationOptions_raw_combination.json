@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/enumerationOptions_raw_combination",
+  "records": [
+    {
+      "key": "combined",
+      "kind": "value",
+      "value": 259
+    },
+    {
+      "key": "localizedSentences",
+      "kind": "value",
+      "value": 1028
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "840d7512d6793268d3483a9d265aa8c50dffd4e8364837c45bf847887680e0be"
+}

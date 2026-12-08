@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/percent_set_high_urlQueryAllowed",
+  "records": [
+    {
+      "key": "allowed",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb55a3d09ed7b328926288f19bd53f60127b64d2667f788f61107272c82ed29d"
+}

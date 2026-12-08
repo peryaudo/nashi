@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/characterSet_newlines_astral_sample",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f94f34b17e2a82ccdc5b0581eecc183fc2fa558e99415973e4e44969b5b2833c"
+}

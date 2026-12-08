@@ -787,7 +787,17 @@ that would settle it:
   without `regularExpression` use the string class's engines, `compare` and `range(of:)` without
   a locale swift-foundation's; a probe recording `"\u{E4}".caseInsensitiveCompare("z")` and
   `"e\u{301}x".replacingOccurrences(of: "\u{301}", with: "-")` tells which engine each uses.
-  Probes: `caseInsensitiveCompare_umlaut_before_z`, `caseInsensitiveCompare_partial_grapheme`, `commonPrefix_partial_grapheme_case_insensitive`, `replacing_lone_mark_target`, `replacing_zwj_sequence_part`, `replacing_canonical_equivalent`, `compare_partial_grapheme_receiver`, `compare_umlaut_no_locale`; the goldens show which engine each follows (simulator answers win over the Core Foundation sources where they differ).
+  Oracle answers: `"\u{E4}".caseInsensitiveCompare("z")` is `-1` and the reverse `1`
+  (`caseInsensitiveCompare_umlaut_before_z`); `"e\u{301}".caseInsensitiveCompare("E")` is `1`
+  and the reverse `-1` (`caseInsensitiveCompare_partial_grapheme`);
+  `"e\u{301}x".commonPrefix(with: "E\u{302}y", options: .caseInsensitive)` is empty
+  (`commonPrefix_partial_grapheme_case_insensitive`); `"e\u{301}x".replacingOccurrences(of:
+  "\u{301}", with: "-")` is `e - x` (`replacing_lone_mark_target`); replacing U+1F468 in
+  U+1F468 U+200D U+1F469 gives `- U+200D U+1F469` (`replacing_zwj_sequence_part`); replacing
+  `"e\u{301}"` in `"a\u{E9}b"` gives `a - b` (`replacing_canonical_equivalent`);
+  `"e\u{301}".compare("e")` is `1` and the reverse `-1` (`compare_partial_grapheme_receiver`);
+  `"\u{E4}".compare("z")` is `1` and the reverse `-1` (`compare_umlaut_no_locale`). Nashi's
+  engines named above give the same answers, so it keeps them.
 - X4. With a locale, a width, the flags `-` and `0`, `%e` and `%g` follow
   `__CFStringFormatLocalizedNumber`; `%@` describes only an `NSNumber` with the locale. Probes
   recording `String(format: "[%8.2f][%-6d][%05d][%e][%g]", locale: Locale(identifier: "de_DE"), ...)`
@@ -800,27 +810,41 @@ that would settle it:
   and sentences; kinds other than the five declared trap.
 - X7. `newlines` holds U+000A to U+000D, U+0085, U+2028 and U+2029 (`isNewline` of
   `CFUniChar.c`); `alphanumerics` the categories L*, M* and N*; `inverted` the complement, a
-  lone surrogate included. The probe of Y3 below records `newlines` whole.
+  lone surrogate included. The oracle confirms `newlines` over U+0000 to U+FFFF (Y3).
 
 Unspecified: confirm with a probe (target declarations; probes named per item):
 
 - Y1. The raw values of the eight `NSString.EnumerationOptions` constants: Nashi takes those of
   E1; a probe recording `rawValue` of each constant, of `[]`, and of `[.byWords, .reverse]`
   confirms them.
-  Probes: `enumerationOptions_raw_values`, `enumerationOptions_raw_empty`, `enumerationOptions_raw_combination`.
+  Oracle answers: `byLines` 0, `byParagraphs` 1, `byComposedCharacterSequences` 2, `byWords` 3,
+  `bySentences` 4, `reverse` 256, `substringNotRequired` 512, `localized` 1024
+  (`enumerationOptions_raw_values`); `[]` is 0 (`enumerationOptions_raw_empty`);
+  `[.byWords, .reverse]` is 259 and `[.localized, .bySentences]` 1028
+  (`enumerationOptions_raw_combination`). They are E1's values.
 - Y2. The `rawValue` of each of the eight `StringTransform` constants: Nashi takes the Core
   Foundation constant names of `CFStringTransform.c` (`")kCFStringTransformToLatin"` and the
   like). A probe recording `StringTransform.<name>.rawValue` for each settles it.
-  Probe: `stringTransform_raw_values`.
+  Probe: `stringTransform_raw_values`; the oracle has recorded no golden for it yet, so Nashi
+  keeps the Core Foundation names.
 - Y3. Which characters `newlines` holds beyond those of X7: a probe recording, for each scalar of
   U+0000 to U+FFFF, whether `"<scalar>".rangeOfCharacter(from: .newlines)` is nil, records the set
   whole (R68).
-  Probes: `characterSet_newlines_whole_bmp` (members), `characterSet_newlines_range_of_whole_bmp` (through `rangeOfCharacter`), `characterSet_newlines_astral_sample`.
+  Oracle answer: the members of U+0000 to U+FFFF (surrogates left out) are exactly U+000A to
+  U+000D, U+0085, U+2028 and U+2029, through `rangeOfCharacter(from:)`
+  (`characterSet_newlines_range_of_whole_bmp`) and through `contains`
+  (`characterSet_newlines_whole_bmp`); U+10000, U+1F600, U+E0001 and U+10FFFF are not members
+  (`characterSet_newlines_astral_sample`). The last two probes call `CharacterSet.contains(_:)`,
+  which `api-docs/Foundation.json` does not list, so Nashi does not declare it and they do not
+  build on Linux; `contains` is held by the spec, not the implementation.
 - Y4. Which ASCII characters each URL set holds beyond the probed ones (E4): a probe recording,
   for each of U+0020 to U+007E, the answer of `addingPercentEncoding(withAllowedCharacters:)` for
   each of the six sets records them whole; whether any set holds a character above U+007F is
   told apart by the same probe over U+0080 to U+00FF and a sample above.
   Probes: `percent_set_ascii_<set>` and `percent_set_high_<set>` for each of the six sets (`urlPathAllowed` holds ';' per `percent_add_path`).
+  Oracle answer: each set allows over U+0020 to U+007E exactly the characters of the masks of
+  `URLComponentAllowedMask` (`percent_set_ascii_<set>`), and none above U+007F
+  (`percent_set_high_<set>`, which record an empty `allowed` for every set).
 
 Not probed (target declarations): `CharacterSet.alphanumerics` beyond the characters the
 existing probes pass; `inverted` of a set other than `decimalDigits`; equality and hashing of

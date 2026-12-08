@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/compare_partial_grapheme_receiver",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "longer",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1938ed0e3b9b5a20d5452e6738fd575e93eb5c3222ad9a2101aeeccde5f9710"
+}

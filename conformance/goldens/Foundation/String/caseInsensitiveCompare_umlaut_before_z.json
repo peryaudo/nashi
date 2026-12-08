@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/caseInsensitiveCompare_umlaut_before_z",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "reversed",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d08b03d64cf77f7ad07fbb02af953a329802d47061b1409b6b0175754986a014"
+}

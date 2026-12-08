@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/compare_umlaut_no_locale",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "reversed",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74dbfdb776f0e8a77b8667eee0d864f129c2eaa3a0ede70e2e96f5ccbd15f07a"
+}

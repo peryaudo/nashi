@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/commonPrefix_partial_grapheme_case_insensitive",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d51036333d8b2028db8abd7a461bcc736268ac9b2107c898f6367d8829d4a1a3"
+}

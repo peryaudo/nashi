@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/replacing_canonical_equivalent",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["61", "2d", "62"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c18cedf1519896e179e3b6d0a0f3d7a478d6580cb5f6abf64ff674d73fc75ba2"
+}

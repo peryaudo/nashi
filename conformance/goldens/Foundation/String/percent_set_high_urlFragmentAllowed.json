@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/percent_set_high_urlFragmentAllowed",
+  "records": [
+    {
+      "key": "allowed",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f411c9338a2da52697035b165e22e04e4a52af2304b72b9925c04b9b466170de"
+}

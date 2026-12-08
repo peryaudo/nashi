@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/replacing_lone_mark_target",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["65", "2d", "78"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9580f2bbb320246ed4678a292272808fb9dc813042d0f5a1001a9121a3801aa"
+}
