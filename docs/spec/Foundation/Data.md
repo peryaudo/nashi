@@ -283,7 +283,13 @@ it" says what each does since.
   to `super.init(bytes:length:)`. `compile_NSData_init_bytes_length_designated` pins the
   initializer kind: a final subclass of `NSData` whose designated initializer sets a stored
   property and then calls `super.init(bytes:length:)`, with the `required init?(coder:)` that
-  Swift asks of such a subclass because `NSData` conforms to `NSCoding` ([NSm]).
+  Swift asks of such a subclass because `NSData` conforms to `NSCoding` ([NSm]). Its golden
+  records that it compiles. The subclass names the class `NSCoder`, which
+  `Sources/Foundation/Number/NSCoding.swift` declares as a name only (`@objc(NSCoder)`, a
+  subclass of `NSObject`, no member; the members are Foundation/NSCoding's). `NSData` does not
+  yet conform to `NSCoding` there, so on the target the subclass's `required init?(coder:)` is
+  an initializer of its own rather than the override of a requirement; the probe builds either
+  way.
 - The class `NSMutableData`, a subclass of `NSData`, with `replaceBytes(in:withBytes:)`
   (`replaceBytesInRange:withBytes:`) and `append(_:length:)` (`appendBytes:length:`).
 - `NSData.ReadingOptions`, `WritingOptions`, `Base64EncodingOptions`, `Base64DecodingOptions`
@@ -661,6 +667,8 @@ records, except where noted.
   (`nsdata_hash_1000_differ_last`), and so do 100 and 101 bytes of 1
   (`nsdata_hash_differ_length`). The ELF hash of the first 80 bytes, without the length, gives
   all of these, and Nashi computes it.
+- The initializer kind of `NSData.init(bytes:length:)`: a designated initializer of a subclass
+  chains to it (`compile_NSData_init_bytes_length_designated` records `compiles` true).
 - The raw values of the file-protection options of `Data.WritingOptions`: `noFileProtection`
   268435456, `completeFileProtection` 536870912, `completeFileProtectionUnlessOpen` 805306368,
   `completeFileProtectionUntilFirstUserAuthentication` 1073741824, `fileProtectionMask`
