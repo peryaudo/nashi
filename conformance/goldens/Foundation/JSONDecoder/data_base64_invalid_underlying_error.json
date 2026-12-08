@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/JSONDecoder/data_base64_invalid_underlying_error",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [
+        "dataCorrupted",
+        ["Index 0"],
+        true
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c4e13d936adbf5b6f8114f69da1867546be0d04c79c3abef2f2700704cc4bc2"
+}

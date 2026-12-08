@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_invalid_utf8_underlying_error",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["dataCorrupted", 0, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8952fc83d46f0d562bcab4e8b98b67dfe1fbea1c92e85101491a6b0ef480909d"
+}

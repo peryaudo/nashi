@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/date_custom_changes_strategy_during_decode",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [20.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3936fd3b5c94fdd8fb6a540a7da07c9beca9e28a0fdb1d56027d65bb4687ffe2"
+}

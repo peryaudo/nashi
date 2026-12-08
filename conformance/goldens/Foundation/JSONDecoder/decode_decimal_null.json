@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_decimal_null",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "valueNotFound NSDecimal [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "578ddb012b1d96b47c070c3f672f124297489fda002526bd465539f2d33e95a9"
+}

@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/JSONDecoder/date_iso8601_invalid_underlying_error",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [
+        "dataCorrupted",
+        [],
+        true
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4404e267cfb654eb2a76aace3742b39c5c1edd58f8126a802c86d75f5077176c"
+}

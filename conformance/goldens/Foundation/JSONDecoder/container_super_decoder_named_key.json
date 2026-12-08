@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/container_super_decoder_named_key",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "up"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e23d4061b23b0591181ca68148bc09ffcc756da842b20d43c3c037071a9354b4"
+}

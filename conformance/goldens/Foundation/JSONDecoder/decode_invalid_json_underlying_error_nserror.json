@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_invalid_json_underlying_error_nserror",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": [
+        "dataCorrupted",
+        "NSCocoaErrorDomain",
+        3840,
+        ["NSDebugDescription"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8aa82cbd53b6f69a5a31a25fbb8eb7716e3488a8e951ab1dd7eeae0f0f7795ea"
+}

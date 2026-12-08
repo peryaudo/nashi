@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_float_underflow_negative",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d3ee06560bc866cf18bd16623928189d210c181ffe638d92e2a9c034ee39470"
+}

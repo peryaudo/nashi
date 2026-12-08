@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_decimal_from_string",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "typeMismatch NSDecimal [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f7b926ebdead4d87e040852e3e0111d3bb40f1595d3a11c0fc8bf395157f810"
+}

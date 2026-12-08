@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_nested_depth_300",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": 300
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "493dd5c2f9b02dccee0eded724b907c06788675c28522bd8b0812689d81a4e33"
+}

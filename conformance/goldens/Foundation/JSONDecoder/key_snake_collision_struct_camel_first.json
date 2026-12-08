@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/key_snake_collision_struct_camel_first",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0022c2bbbbbcfbc92d406d84374e4eb4d4b6c1cb7c7eb7f35627bafba93a87b1"
+}

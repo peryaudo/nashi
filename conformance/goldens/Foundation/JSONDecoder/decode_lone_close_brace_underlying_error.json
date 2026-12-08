@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_lone_close_brace_underlying_error",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["dataCorrupted", 0, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab4b18725773aa2018cacc14b2e219167770214a4d984fa66145548dae96aacd"
+}

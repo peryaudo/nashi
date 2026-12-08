@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/container_nested_unkeyed_plain_decode",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["b", "a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "989b16d827a4d8c9c32fb05592d074ce44ea058e28dee100faf8d94e6e1e08c3"
+}

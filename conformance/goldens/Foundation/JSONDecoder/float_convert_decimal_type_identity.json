@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/float_convert_decimal_type_identity",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": ["typeMismatch", true, "NSDecimal", "__C.NSDecimal"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60c7c90a6247aae54714e8228e88cd895b2e92d423fb088bf6e10d54c679ea8b"
+}

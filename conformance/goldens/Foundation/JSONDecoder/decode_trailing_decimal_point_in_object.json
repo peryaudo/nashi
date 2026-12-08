@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/JSONDecoder/decode_trailing_decimal_point_in_object",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "dataCorrupted []"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82e860ce45662e97a1aa1ec4d6af41a91075a365f0c74c03cbab5a3f0b126ba7"
+}
