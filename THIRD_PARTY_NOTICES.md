@@ -102,6 +102,7 @@ says it holds an adaptation, or names this file, needs a line of the first form.
 - `Sources/Foundation/Error/include/Foundation/NSError.h`: cites without adapting: `swiftlang/swift`
 - `Sources/Foundation/IndexSets/IndexSetBridging.swift`: cites without adapting: `swiftlang/swift`
 - `Sources/Foundation/IndexSets/NSIndexSet.swift`: cites without adapting: `apple/swift`
+- `Sources/Foundation/Measurement/Measurement.swift`: cites without adapting: `swiftlang/swift`
 - `Sources/Foundation/Root/Description.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation`
 - `Sources/Foundation/RunLoop/RunLoopClock.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation`
 - `Sources/Foundation/String/NSRange.swift`: cites without adapting: `swiftlang/swift`
