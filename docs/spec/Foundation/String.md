@@ -787,6 +787,7 @@ that would settle it:
   without `regularExpression` use the string class's engines, `compare` and `range(of:)` without
   a locale swift-foundation's; a probe recording `"\u{E4}".caseInsensitiveCompare("z")` and
   `"e\u{301}x".replacingOccurrences(of: "\u{301}", with: "-")` tells which engine each uses.
+  Probes: `caseInsensitiveCompare_umlaut_before_z`, `caseInsensitiveCompare_partial_grapheme`, `commonPrefix_partial_grapheme_case_insensitive`, `replacing_partial_grapheme`, `replacing_zwj_sequence_part`, `replacing_canonical_equivalent`, `compare_partial_grapheme_receiver`, `compare_umlaut_no_locale`; the goldens show which engine each follows (simulator answers win over the Core Foundation sources where they differ).
 - X4. With a locale, a width, the flags `-` and `0`, `%e` and `%g` follow
   `__CFStringFormatLocalizedNumber`; `%@` describes only an `NSNumber` with the locale. Probes
   recording `String(format: "[%8.2f][%-6d][%05d][%e][%g]", locale: Locale(identifier: "de_DE"), ...)`
@@ -801,21 +802,25 @@ that would settle it:
   `CFUniChar.c`); `alphanumerics` the categories L*, M* and N*; `inverted` the complement, a
   lone surrogate included. The probe of Y3 below records `newlines` whole.
 
-Unspecified: confirm with a probe (target declarations; none of them is probed by name yet):
+Unspecified: confirm with a probe (target declarations; probes named per item):
 
 - Y1. The raw values of the eight `NSString.EnumerationOptions` constants: Nashi takes those of
   E1; a probe recording `rawValue` of each constant, of `[]`, and of `[.byWords, .reverse]`
   confirms them.
+  Probes: `enumerationOptions_raw_values`, `enumerationOptions_raw_empty`, `enumerationOptions_raw_combination`.
 - Y2. The `rawValue` of each of the eight `StringTransform` constants: Nashi takes the Core
   Foundation constant names of `CFStringTransform.c` (`")kCFStringTransformToLatin"` and the
   like). A probe recording `StringTransform.<name>.rawValue` for each settles it.
+  Probe: `stringTransform_raw_values`.
 - Y3. Which characters `newlines` holds beyond those of X7: a probe recording, for each scalar of
   U+0000 to U+FFFF, whether `"<scalar>".rangeOfCharacter(from: .newlines)` is nil, records the set
   whole (R68).
+  Probes: `characterSet_newlines_whole_bmp` (members), `characterSet_newlines_range_of_whole_bmp` (through `rangeOfCharacter`), `characterSet_newlines_astral_sample`.
 - Y4. Which ASCII characters each URL set holds beyond the probed ones (E4): a probe recording,
   for each of U+0020 to U+007E, the answer of `addingPercentEncoding(withAllowedCharacters:)` for
   each of the six sets records them whole; whether any set holds a character above U+007F is
   told apart by the same probe over U+0080 to U+00FF and a sample above.
+  Probes: `percent_set_ascii_<set>` and `percent_set_high_<set>` for each of the six sets (`urlPathAllowed` holds ';' per `percent_add_path`).
 
 Not probed (target declarations): `CharacterSet.alphanumerics` beyond the characters the
 existing probes pass; `inverted` of a set other than `decimalDigits`; equality and hashing of
