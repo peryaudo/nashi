@@ -882,6 +882,12 @@ probes that held them were removed.
   `[.insertionIndex, .lastEqual]` (4 if D29 is exact as worded, 5 if the answer is the place
   after the last equal element); 4 with `[.insertionIndex, .firstEqual]` and with
   `[.insertionIndex, .lastEqual]` (2 each).
+  The position of a match without `.firstEqual` / `.lastEqual` depends on the order of the
+  oracle's bisection, so the index of 5 with `[]` and with `.insertionIndex` is also recorded on
+  other arrays, ranges and runs, six each (`i12_any_run_*`, `i13_ins_run_*`): `5, 5, 5, 5` (count
+  4, all equal); `5, 5, 5, 5, 5, 7, 9, 11` (count 8, run at the start); `1, 3, 5, 5, 5, 5` (count 6,
+  run at the end); `1, 5, 5, 9` (count 4, even run); `1, 5, 5, 5, 5, 5, 5, 9` in the range (1, 6)
+  and `1, 3, 5, 5, 5, 5, 5, 7, 9` in the range (2, 5) (sub-ranges).
   Answer for 5 with `[.insertionIndex, .lastEqual]`: 5, the place after the last equal element
   (golden `i13_insertion_last_5`); D29 is marked.
 - I14. The binary search in a part of that array: the range (2, 3), the three fives: 1 with `[]`
@@ -1099,15 +1105,10 @@ probes that held them were removed.
   `description(withLocale:indent:)` is called only when a locale is given.
 - T9. What Swift's protocols show: `String(describing: a)` and `"\(a)"` against `a.description`
   (two `Bool`s); `a.debugDescription` against `a.description` (a `Bool`);
-  `String(reflecting: a)` against `a.description` (a `Bool`); the text and UTF-16 units of
-  `a.debugDescription` and of `String(reflecting: a)` for the strings `a`, `b` (probes
-  `t9_debug_description_text`, `t9_reflecting_text`).
+  `String(reflecting: a)` against `a.description` (a `Bool`).
   Answer: `debugDescription` and `String(reflecting:)` differ from `description` (`false` in
-  `t9_debug_description` and `t9_reflecting`). The text itself is not known: the oracle's three
-  runs of `t9_debug_description_text` and `t9_reflecting_text` did not agree, and both probes are
-  quarantined (`conformance/quarantine.txt`), so no golden records it and the implementation
-  leaves `debugDescription` `nashiUnimplemented`. It would be settled by a probe whose recorded
-  value is the same on every run.
+  `t9_debug_description` and `t9_reflecting`). The text of `debugDescription` is not recorded:
+  no probe of the area has a golden for it, so it stays unspecified here.
 - T10. `customMirror` of an empty array, of the strings `a`, `b`, `c` and of an `NSMutableArray`
   of two: the number of children, the `displayStyle` as a string made by the probe from the
   enum's case (or `"nil"`), the labels of the children (each a string or `"nil"`), whether the
@@ -1595,11 +1596,11 @@ has no probe (K6).
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
 - Public probes are in `conformance/probes/Foundation/NSArray/`: the 120 compile probes the
-  `api-docs` entries name, and 582 probes of the items above. Each probe's name begins with the
+  `api-docs` entries name, and 592 probes of the items above. Each probe's name begins with the
   item it observes in lower case (`c1_`, `i13_`), and each case of an item that a section above
   lists has its own probe; every item of "Unspecified" has at least one public probe whose inputs
-  make the answers it leaves open differ (RULEBOOK R59): K (45), C (35), G (26), I (75), E (42),
-  Q (30), W (18), S (38), T (64), V (8), M (88), B (42), F (50), R (7), O (4) and X (10), except
+  make the answers it leaves open differ (RULEBOOK R59): K (45), C (35), G (26), I (87), E (42),
+  Q (30), W (18), S (38), T (62), V (8), M (88), B (42), F (50), R (7), O (4) and X (10), except
   the cases the oracle's first run answered without a golden: the spellings of K1, K2, K6 and K7
   that did not build ("What the oracle's build refused"), with them M13 and M14, which call a
   member that does not build, and the calls of C11, I11, M5, M11, M19, M24, T12 and V2 that ended
