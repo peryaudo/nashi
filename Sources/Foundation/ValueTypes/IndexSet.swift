@@ -7,10 +7,10 @@
 // The conformance to ReferenceConvertible and the bridge are in IndexSets/IndexSetBridging.swift.
 //
 // The set is held as a list of ranges, the one the range view, every index, `first`, `last`,
-// `count`, `contains(_:)` and the encoding read (memo, "Ranges inside the set"). Every member
-// but the two `insert` forms keeps it as the maximal ranges, neither overlapping nor adjacent,
-// in the order of their lower bounds read as unsigned; those two place a range by the rule the
-// oracle showed for negative bounds (memo, "Negative locations and lengths"). The ranges are
+// `count`, `contains(_:)`, the searches and the encoding read (memo, "Ranges inside the set").
+// Every member but the two `insert` forms and the union keeps it as the maximal ranges, neither
+// overlapping nor adjacent, in the order of their lower bounds read as unsigned; those place a
+// range by the rule the oracle showed for negative bounds (memo, "Negative locations and lengths"). The ranges are
 // those of an immutable NSIndexSet that no one changes, the object the set bridges to; a change
 // of the set makes a new one, and every empty set holds the same one
 // (docs/spec/Foundation/NSIndexSet.md, B2, B9).
@@ -281,9 +281,16 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
 
     // Set algebra
 
+    /// The set of more ranges is copied and each range of the other is inserted into it, the
+    /// other set taking the part of the copy when the two have as many ranges ([OvI], memo,
+    /// "Negative locations and lengths").
     public func union(_ other: IndexSet) -> IndexSet {
-        var result = self
-        result.formUnion(other)
+        let sparse = ranges.count > other.ranges.count
+        var result = sparse ? self : other
+        let dense = sparse ? other : self
+        for r in dense.ranges {
+            result.insert(integersIn: r)
+        }
         return result
     }
 
@@ -320,11 +327,7 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
     }
 
     public mutating func formUnion(_ other: IndexSet) {
-        var result = members
-        for r in other.members {
-            result.insertRange(r)
-        }
-        members = result
+        self = union(other)
     }
 
     public mutating func formIntersection(_ other: IndexSet) {
@@ -347,17 +350,21 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
 
     /// A range that ends at 64 or below, given to a set whose members all lie in 0..<64, is
     /// added as a run within one 64-bit word: from the lower bound modulo 64, of the length less
-    /// one modulo 64 plus one integers, cut at 64. Any other is placed as given. A non-empty
-    /// range that ends below 0 ends the process (memo, "Negative locations and lengths" and
+    /// one modulo 64 plus one integers, cut at 64. Any other is placed as given. A range whose
+    /// length does not fit in `Int`, and a non-empty range that ends below 0, end the process (memo, "Negative locations and lengths" and
     /// "Ended the process").
     public mutating func insert(integersIn range: Range<IndexSet.Element>) {
+        let (span, overflow) = range.upperBound.subtractingReportingOverflow(range.lowerBound)
+        if overflow {
+            fatalError("IndexSet.insert(integersIn:): the length of the range must fit in Int")
+        }
         if range.isEmpty { return }
         if range.upperBound < 0 {
             fatalError("IndexSet.insert(integersIn:): a non-empty range must end at 0 or above")
         }
         if range.upperBound <= 64 && ranges.allSatisfy({ $0.lowerBound >= 0 && $0.upperBound <= 64 }) {
             let start = range.lowerBound & 63
-            let length = Int((UInt(bitPattern: range.upperBound &- range.lowerBound) &- 1) & 63) + 1
+            let length = ((span - 1) & 63) + 1
             ranges.place(start..<Swift.min(64, start + length))
         } else {
             ranges.place(range)
@@ -399,24 +406,9 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
 
     // Membership
 
-    /// A binary search of the list as held, each range read as its first and last integer
-    /// taken as unsigned (memo, "Negative locations and lengths").
+    /// The search of the integer searches (memo, "Negative locations and lengths").
     public func contains(_ integer: IndexSet.Element) -> Bool {
-        let ranges = ranges
-        let value = UInt(bitPattern: integer)
-        var low = 0
-        var high = ranges.count - 1
-        while low <= high {
-            let mid = (low + high) / 2
-            if value < UInt(bitPattern: ranges[mid].lowerBound) {
-                high = mid - 1
-            } else if value > UInt(bitPattern: ranges[mid].upperBound - 1) {
-                low = mid + 1
-            } else {
-                return true
-            }
-        }
-        return false
+        search(integer).found
     }
 
     public func contains(integersIn indexSet: IndexSet) -> Bool {
@@ -446,29 +438,49 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
         intersects(integersIn: IndexSet.bounded(range))
     }
 
-    // Finding: each search returns the nearest member (memo, "Results the pages do not describe").
+    // Finding: each search returns the nearest member (memo, "Results the pages do not describe"),
+    // by the search of `contains(_:)` over the list as held (memo, "Negative locations and
+    // lengths"). Read as unsigned, no index lies above `NSNotFound - 1` or below 0.
 
     public func integerGreaterThan(_ integer: IndexSet.Element) -> IndexSet.Element? {
-        integer == Int.max ? nil : integerGreaterThanOrEqualTo(integer + 1)
+        UInt(bitPattern: integer) >= UInt(NSNotFound - 1) ? nil : integerGreaterThanOrEqualTo(integer + 1)
     }
 
     public func integerGreaterThanOrEqualTo(_ integer: IndexSet.Element) -> IndexSet.Element? {
-        let ranges = members
-        let i = ranges.firstRange(endingAfter: integer)
-        return i < ranges.count ? Swift.max(integer, ranges[i].lowerBound) : nil
+        let result = search(integer)
+        if result.found { return integer }
+        return result.low < ranges.count ? ranges[result.low].lowerBound : nil
     }
 
     public func integerLessThan(_ integer: IndexSet.Element) -> IndexSet.Element? {
-        integer == Int.min ? nil : integerLessThanOrEqualTo(integer - 1)
+        integer == 0 ? nil : integerLessThanOrEqualTo(integer &- 1)
     }
 
     public func integerLessThanOrEqualTo(_ integer: IndexSet.Element) -> IndexSet.Element? {
-        let ranges = members
-        let i = ranges.firstRange(endingAfter: integer)
-        if i < ranges.count && ranges[i].lowerBound <= integer {
-            return integer
+        let result = search(integer)
+        if result.found { return integer }
+        return result.high >= 0 ? ranges[result.high].upperBound - 1 : nil
+    }
+
+    /// A binary search of the list as held, each range read as its first and last integer taken
+    /// as unsigned: whether a range holds the integer, and else the positions the search ended
+    /// between (memo, "Negative locations and lengths").
+    private func search(_ integer: IndexSet.Element) -> (found: Bool, low: Int, high: Int) {
+        let ranges = ranges
+        let value = UInt(bitPattern: integer)
+        var low = 0
+        var high = ranges.count - 1
+        while low <= high {
+            let mid = (low + high) / 2
+            if value < UInt(bitPattern: ranges[mid].lowerBound) {
+                high = mid - 1
+            } else if value > UInt(bitPattern: ranges[mid].upperBound - 1) {
+                low = mid + 1
+            } else {
+                return (true, low, high)
+            }
         }
-        return i > 0 ? ranges[i - 1].upperBound - 1 : nil
+        return (false, low, high)
     }
 
     // Selecting: the predicate sees the members in ascending order, once each.

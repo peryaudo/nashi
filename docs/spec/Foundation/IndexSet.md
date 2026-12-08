@@ -36,7 +36,7 @@ the exact URL of each symbol is in `api-docs/Foundation.json` under `url`.
 | [iter] | `makeiterator()` |
 | [shift] | `shift(startingat:by:)` |
 | [rv-of] | `rangeview(of:)-5xqe8` (Range), `rangeview(of:)-4jdy1` (generic) |
-| [OvI] | https://github.com/apple/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/IndexSet.swift (Apple's official open source, Apache-2.0 with the runtime library exception; read 2026-12-08 for the decode path alone, see "Negative locations and lengths") |
+| [OvI] | https://github.com/apple/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/IndexSet.swift (Apple's official open source, Apache-2.0 with the runtime library exception; read 2026-12-08 for the decode path, and again that day for `union`, `formUnion`, the four integer searches and the range conversion of `insert(integersIn:)`, see "Negative locations and lengths") |
 | [req] | the requirement pages of the protocols the three types conform to (fetched 2026-11-24): under https://developer.apple.com/documentation/swift/ `customstringconvertible/description`, `customdebugstringconvertible/debugdescription`, `customreflectable/custommirror`, `hashable/hash(into:)`, `equatable/==(_:_:)`, `encodable/encode(to:)`, `decodable/init(from:)`, `expressiblebyarrayliteral/init(arrayliteral:)`, `expressiblebyarrayliteral/arrayliteralelement`, the four operators of `comparable`; and https://developer.apple.com/documentation/foundation/referenceconvertible/referencetype |
 
 Oracle observations are the goldens under `conformance/goldens/Foundation/IndexSet/`, one file
@@ -472,11 +472,11 @@ any of them. A negative integer is held and moved by plain integer arithmetic, a
 oracle's process survived it); an index is used as the integer and range it carries, and a
 subscript of a `RangeView` traps as an array does. A decoded range whose `length` is negative
 or whose end overflows ends the process (see "Ended the process"). A negative location given to
-`insert(integersIn:)`, decoded or not, follows the observed rule of the part below; `insert(_:)`,
-`update(with:)`, `formUnion(_:)` and `shift(startingAt:by:)` do not pass through its 64-bit
-word: `insert(-1)` holds -1 (`insert_single_negative_one`), and so does `formUnion(_:)` with a
-set holding -1 (`form_union_set_holding_negative_one`); where the range goes in the list and
-what `contains(_:)` answers follow the rule of the part below. `update(with:)` and
+`insert(integersIn:)`, decoded or not, follows the observed rule of the part below, and so does
+`formUnion(_:)`, which inserts the ranges of one set into the other; `insert(_:)`,
+`update(with:)` and `shift(startingAt:by:)` do not pass through its 64-bit word: `insert(-1)`
+holds -1 (`insert_single_negative_one`); where the range goes in the list and what
+`contains(_:)` answers follow the rule of the part below. `update(with:)` and
 `shift(startingAt:by:)` with negative values have no golden.
 
 ### Negative locations and lengths
@@ -607,8 +607,11 @@ The rule observed, which the implementation follows with no branch for any singl
 set is a list of ranges; the range view, iteration, `first` (the first range's lower bound),
 `last` (the last range's last integer), `count` (the sum of the lengths), the mirror and the
 encoding read it in its order, overlapping entries included.
-- `insert(integersIn:)` (the `Range` form, which the generic form and the decode reach), for a
-  non-empty range: one that ends below 0 ends the process. One that ends at 64 or below, given
+- `insert(integersIn:)` (the `Range` form, which the generic form and the decode reach): a range
+  whose length (upper bound less lower bound) does not fit in `Int` ends the process, as the
+  subtraction of [OvI]'s range conversion traps. For a non-empty range: one that ends below 0
+  ends the process. The length is otherwise taken in full: (Int.min + 1)..<0 into the empty set
+  is 1..<64, `count` 63 (`insert_range_int_min_plus_1_to_0`). One that ends at 64 or below, given
   to a set whose ranges all lie in 0..<64 (the empty set too), adds the run of one 64-bit word
   that starts at the lower bound modulo 64 (the remainder in 0...63), holds ((length - 1)
   modulo 64) + 1 integers, and is cut at 64; for a range inside 0...64 that is the range itself.
@@ -623,36 +626,56 @@ encoding read it in its order, overlapping entries included.
 - `contains(_:)` is a binary search of the list in its order, each range read as its first and
   last integer taken as unsigned; this is why -1..<65 and the set holding -2..<3 then 100..<103
   contain nothing, and the set 5, -1, 100 does not contain 100.
-- `formUnion(_:)` and every member that computes a new set (`union`, `intersection`,
-  `symmetricDifference`, `remove`, `shift`, the filters, `rangeView(of:)`) work on the members
-  as plain integers and hold the result as its maximal ranges in the order of their lower
-  bounds read as unsigned; `form_union_set_holding_negative_one` and
-  `form_union_set_holding_negative_one_members` show that order for `formUnion(_:)`. The
-  searches, `count(in:)`, `contains(integersIn:)` and `intersects(integersIn:)` read the same
-  maximal ranges.
+- `union(_:)` copies the set of more ranges, the argument when both have as many, and inserts
+  each range of the other into the copy by `insert(integersIn:)`; `formUnion(_:)` assigns that
+  union ([OvI]). So `IndexSet(integer: 5)` with -1 is 5..<6 then -1..<0 (5..<6 placed into the
+  set -1..<0, `form_union_set_holding_negative_one`), and `IndexSet([5, 100])` with -1 is
+  5..<6, -1..<0, 100..<101, equal with an equal hash to `[5, 100]` after `insert(-1)`
+  (`equatable_insert_negative_one_against_union`).
+- The four integer searches use the search of `contains(_:)` over the list as held: a range
+  that holds the integer answers it; otherwise `integerGreaterThanOrEqualTo` answers the lower
+  bound of the range where the search's lower end stopped and `integerLessThanOrEqualTo` the
+  last integer of the range where its upper end stopped, `nil` past either end.
+  `integerGreaterThan(n)` is `integerGreaterThanOrEqualTo(n + 1)`, but `nil` when `n` read as
+  unsigned is `NSNotFound - 1` or more (no index lies above it), which every negative `n` is;
+  `integerLessThan(n)` is `integerLessThanOrEqualTo(n - 1)`, but `nil` for `n` 0. On -1..<0
+  then -1..<65 (`integer_greater_than_after_overlapping_insert`): `integerGreaterThan` of -2
+  and -1 `nil` and of 0, 63, 64, 65 -1; `integerGreaterThanOrEqualTo` -1 for -2, -1, 0, 64, 65;
+  `integerLessThan` `nil` for -1, 0, 1, 65; `integerLessThanOrEqualTo` -1 for -1 and `nil` for
+  -2, 0, 64, 65.
+- Every other member that computes a new set (`intersection`, `symmetricDifference`, `remove`,
+  `shift`, the filters, `rangeView(of:)`) works on the members as plain integers and holds the
+  result as its maximal ranges in the order of their lower bounds read as unsigned.
+  `count(in:)`, `contains(integersIn:)` and `intersects(integersIn:)` read the same maximal
+  ranges.
 
-Probed in this rule, with the answers to come from the oracle run that follows (the goldens
-decide; the code rests on none of them until then). Each choice the code makes that the earlier
-runs did not settle has a public probe, and the holdout probes of the same behaviors take other
-inputs:
-- A range given to `insert(integersIn:)` whose length does not fit in `Int`:
-  `insert_range_int_min_to_64` and `insert_range_int_min_plus_1_to_0` (holdout twin: `Int.min..<10`).
-- The 64-bit word with a set holding a negative integer or one at 64 or above only in some of its
-  ranges: `insert_range_0_3_into_set_holding_negative_one`,
-  `insert_range_minus_2_to_0_into_set_60_to_70`,
-  `insert_range_minus_2_to_64_into_set_holding_negative_five`.
-- A range ending past 64 given to a non-empty set inside 0..<64:
-  `insert_range_minus_2_end_70_into_set_holding_5`, `insert_range_minus_4_end_80_into_set_5_to_9`.
-- A second `insert(-1)` into a set already holding -1: `insert_negative_one_twice`.
-- A list that overlaps (-1..<0 then -1..<65): `form_union_after_overlapping_insert`,
-  `remove_range_after_overlapping_insert`, `shift_after_overlapping_insert`,
-  `integer_greater_than_after_overlapping_insert`.
-- `==` and `hash(into:)` of `IndexSet([5, 100])` after `insert(-1)` against its union with
-  `IndexSet(integer: -1)`: `equatable_insert_negative_one_against_union`.
-- A decoded range that starts below 0 and ends past 64: `codable_decode_negative_location_end_past_64`
-  and `..._after_member`.
+What the oracle run of the fourth item of 2026-12-08 recorded, for the probes of the choices
+the earlier runs left open (each records what the third run's probes record):
+- `insert(-1)` twice into the empty set (`insert_negative_one_twice`): the ranges -1..<0 then
+  -1..<0, `count` 2, members -1, -1, `contains` true for -1 alone: the second goes before the
+  first, as the placing rule gives.
+- -2..<0 into `IndexSet(integersIn: 60..<70)` (`insert_range_minus_2_to_0_into_set_60_to_70`):
+  the ranges -2..<0 then 60..<70 as given, not the word run, `count` 12, `contains` true for -2
+  and -1 alone.
+- -2..<70 into `IndexSet(integer: 5)` (`insert_range_minus_2_end_70_into_set_holding_5`) and
+  -4..<80 into 5..<9 (`insert_range_minus_4_end_80_into_set_5_to_9`): the member's range, then
+  the new range as given, overlapping it; `contains` true for 5 alone of the integers asked.
+- The decodes of (-2, 100) (`codable_decode_negative_location_end_past_64`) and of (5, 1) then
+  (-3, 80) (`codable_decode_negative_location_end_past_64_after_member`): no error, the ranges
+  -2..<98, and 5..<6 then -3..<77, as `insert(integersIn:)` places them.
+- `insert_range_int_min_plus_1_to_0`, `equatable_insert_negative_one_against_union` and
+  `integer_greater_than_after_overlapping_insert`: see the rule above.
+- Six probes have no golden (see "Ended the process").
 
-Not probed: the bridged `NSIndexSet` of such a set.
+Not probed: the bridged `NSIndexSet` of such a set. What ends the process in the five cases of
+the fourth run of 2026-12-08 under "Ended the process" that no precondition bounds: a range
+inserted into a set holding a negative integer that touches it (-1..<0 with 1..<4, and with
+-3..<0), that lies apart from it (-1..<0 with 2..<3, with 10..<20), and the same with
+`remove(integersIn:)` and `shift(startingAt:by:)` on a set of one negative range, each one
+input alone, would settle which. The integer searches with a negative argument on a set of
+non-negative members (`integerLessThan(-5)` and `integerGreaterThanOrEqualTo(-5)` on `S`), and
+`integerGreaterThan(Int.max - 1)`, which the rule above answers by the unsigned search, have no
+golden. `remove(integersIn: Int.min..<1)`, whose length [OvI] would also trap on, has none.
 
 The key order of the encoded form without `.sortedKeys` stays open: the oracle's three runs of
 `codable_json_key_order` did not agree (`quarantine.txt`), so the same probe on the same build
@@ -697,6 +720,23 @@ are public.
 
 The implementation traps on that precondition in `insert(integersIn:)`, with a message that
 names the member, and the decode reaches it through that call; it throws no `DecodingError`.
+
+Source: the oracle run of the fourth item of 2026-12-08, which wrote no golden for these six
+public probes (each one input alone) while it wrote one for every other probe of that item:
+
+- `insert_range_int_min_to_64` (`Int.min..<64` into the empty set). Precondition: the length of
+  a range given to `insert(integersIn:)` fits in `Int`; [OvI] forms the length by a subtraction
+  that traps. Bounded by `insert_range_int_min_plus_1_to_0`, whose length is `Int.max`. The
+  implementation traps on it with a message that names the member.
+- `insert_range_0_3_into_set_holding_negative_one` (0..<3 into the set holding -1),
+  `insert_range_minus_2_to_64_into_set_holding_negative_five` (-2..<64 into the set of
+  `insert(-5)` then `insert(100)`), `form_union_after_overlapping_insert` (3 into -1..<0 then
+  -1..<65), `remove_range_after_overlapping_insert` (10..<20 removed from that set) and
+  `shift_after_overlapping_insert` (that set shifted from 5 by 2). No precondition stated by a
+  source bounds these: `formUnion` of `IndexSet(integer: 5)` and -1, which inserts 5..<6 into the
+  set holding -1, and `insert(-1)` into -1..<65 did not end the process. Any rule drawn from
+  these five inputs alone would be sized to them, so the implementation does not trap on them
+  and gives what the rule above computes; they are under "Not probed".
 
 ## Probes
 
@@ -781,6 +821,11 @@ With the sixteen goldens of the third run of 2026-12-08 and the rule above (`mak
 FILTER=Foundation/IndexSet`, 2026-12-08): 326 of the 333 public probes pass, every one with a
 golden but the quarantined `codable_json_key_order`; six have no golden (the two of the run of
 2026-12-07 and the four of "Ended the process" of the first run of 2026-12-08).
+
+With the goldens of the fourth run of 2026-12-08 (`make conform FILTER=Foundation/IndexSet`,
+2026-12-08): 335 of the 348 public probes pass, every one with a golden but the quarantined
+`codable_json_key_order`; twelve have no golden (the six above and the six of "Ended the
+process" of the fourth run).
 
 ## Declarations
 

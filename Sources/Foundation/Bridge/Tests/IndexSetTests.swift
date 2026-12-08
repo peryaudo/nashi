@@ -32,7 +32,8 @@ final class IndexSetTests: XCTestCase {
                      ("shift-to-notfound", "NSMutableIndexSet.shiftIndexesStarting(at:by:): no index may be moved to NSNotFound or past it"),
                      ("shift-past-notfound", "NSMutableIndexSet.shiftIndexesStarting(at:by:): no index may be moved to NSNotFound or past it"),
                      ("indexset-insert-ending-below-zero", "IndexSet.insert(integersIn:): a non-empty range must end at 0 or above"),
-                     ("indexset-decode-ending-below-zero", "IndexSet.insert(integersIn:): a non-empty range must end at 0 or above")]
+                     ("indexset-decode-ending-below-zero", "IndexSet.insert(integersIn:): a non-empty range must end at 0 or above"),
+                     ("indexset-insert-length-overflow", "IndexSet.insert(integersIn:): the length of the range must fit in Int")]
         for (argument, message) in cases {
             let ended = try execute([program.path, argument], seconds: 120)
             XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")

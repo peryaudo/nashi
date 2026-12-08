@@ -65,6 +65,9 @@ if CommandLine.arguments.count > 1 {
     case "indexset-insert-ending-below-zero":
         var value = IndexSet()
         value.insert(integersIn: -3 ..< -1)
+    case "indexset-insert-length-overflow":
+        var value = IndexSet()
+        value.insert(integersIn: Int.min ..< 1)
     case "indexset-decode-ending-below-zero":
         _ = try? JSONDecoder().decode(IndexSet.self, from: Data(#"{"indexes":[{"location":-5,"length":2}]}"#.utf8))
     default: break
@@ -166,7 +169,7 @@ do {
     single.insert(-1)
     var joined = IndexSet([5])
     joined.formUnion(single)
-    check(Array(single) == [-1] && Array(joined) == [-1, 5], "insert(_:) and formUnion hold -1 as given")
+    check(Array(single) == [-1] && Array(joined) == [5, -1], "insert(_:) and formUnion hold -1 as given, after 5")
     let top = NSMutableIndexSet()
     top.add(in: R(NSNotFound - 1, 1))
     top.remove(NSNotFound)
