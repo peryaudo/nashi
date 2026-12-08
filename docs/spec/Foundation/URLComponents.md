@@ -45,7 +45,9 @@ probes without one (N9, N10). A later run answered
 and left no golden for `NSURLComponents_subclass_copy_null_reference` (N9). The run after it
 answered `NSURLComponents_subclass_copy_any_kinds` (N9) and `NSObject_description_class_kinds`
 (A32). The run after that answered `NSURLComponents_subclass_copy_any_payload_zero` and
-`NSURLComponents_subclass_copy_optional_is_nil` (A33). The
+`NSURLComponents_subclass_copy_optional_is_nil` (A33). The run after a holdout probe was
+changed answered no public probe anew and again left no golden for
+`NSURLComponents_subclass_copy_null_reference` (N9); every other public probe has one. The
 goldens of the probes added for U27 to U30 (`bridge_*`, `URLQueryItem_bridge_*`,
 `NSURLComponents_class_name`, `NSURLQueryItem_init_class_name`,
 `NSURLComponents_subclass_copy_type`, the two `NSURLComponents_subclass_*_init_type` probes,
@@ -742,8 +744,9 @@ public observers, and N10 stays open.
   (`NSURLQueryItem_subclass_override_convert`: `over-n`, `over-v`, equal to
   `URLQueryItem(name: "over-n", value: "over-v")`). Implemented: the three conversions from
   `NSURLQueryItem` build the item from the object's `name` and `value` properties.
-  The same run left no golden for `NSURLComponents_subclass_copy_null_reference` (N9 stays
-  open); the oracle job's report of how it stopped is not in the worktree.
+  The same run, and every run after it, left no golden for
+  `NSURLComponents_subclass_copy_null_reference` (N9 stays open); the oracle job's report of
+  how it stopped is not in the worktree.
 
 - N12. A class with an `@objc(Name)` attribute, by `NSStringFromClass(_:)`: the Linux toolchain
   has no Objective-C interop and rejects `@objc`, so no probe source builds on both (R41).
