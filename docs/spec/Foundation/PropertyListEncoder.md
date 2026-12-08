@@ -589,7 +589,12 @@ probe sources and [OSS-D], [OSS-S]; nothing was built.
   its two methods and the codec behind them are that area's, and this unit declares none of
   it, so that the class and its `api-docs` entries exist once. Until that class is on main for
   the target, the 259 probes do not build there and the area cannot be listed. The dependency
-  goes one way: no probe of this area is needed by that one.
+  goes one way: no probe of this area is needed by that one. The item that lists this area
+  therefore comes after `Foundation/PropertyListListing` (which lists `Foundation/PropertyList`
+  and itself follows `Foundation/PropertyListSources`); its BACKLOG line needs that `after=`,
+  which the probes cannot supply. No probe is changed for it: the read-back through
+  `PropertyListSerialization` is how the binary output is observed ("After the second
+  review"), and dropping it would lose what those probes check.
 - The two names of the format must be one type, in whichever direction the alias runs:
   `compile_outputFormat` binds the key path of `outputFormat` under both, and the helper hands
   a `PropertyListSerialization.PropertyListFormat` to the property. [alias] and [PF] make the
