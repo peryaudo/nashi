@@ -41331,6 +41331,1412 @@
       "url": "https://developer.apple.com/documentation/foundation/nsnull",
       "area": "Foundation/NSSet",
       "compileProbe": "Foundation/NSSet/compile_NSNull_conforms_sendablemetatype"
+    },
+    {
+      "name": "NSIndexSet",
+      "kind": "class",
+      "declaration": "class NSIndexSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet"
+    },
+    {
+      "name": "NSIndexSet.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_init"
+    },
+    {
+      "name": "NSIndexSet.init(index:)",
+      "kind": "init",
+      "declaration": "convenience init(index value: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/init(index:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_init_index"
+    },
+    {
+      "name": "NSIndexSet.init(indexesIn:)",
+      "kind": "init",
+      "declaration": "init(indexesIn range: NSRange)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/init(indexesin:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_init_indexesIn"
+    },
+    {
+      "name": "NSIndexSet.init(indexSet:)",
+      "kind": "init",
+      "declaration": "init(indexSet: IndexSet)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/init(indexset:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_init_indexSet"
+    },
+    {
+      "name": "NSIndexSet.contains(_:)",
+      "kind": "method",
+      "declaration": "func contains(_ value: Int) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/contains(_:)-bb19",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_contains"
+    },
+    {
+      "name": "NSIndexSet.contains(_:)",
+      "kind": "method",
+      "declaration": "func contains(_ indexSet: IndexSet) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/contains(_:)-5j2kh",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_contains_2"
+    },
+    {
+      "name": "NSIndexSet.contains(in:)",
+      "kind": "method",
+      "declaration": "func contains(in range: NSRange) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/contains(in:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_contains_in"
+    },
+    {
+      "name": "NSIndexSet.intersects(in:)",
+      "kind": "method",
+      "declaration": "func intersects(in range: NSRange) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/intersects(in:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_intersects_in"
+    },
+    {
+      "name": "NSIndexSet.count",
+      "kind": "property",
+      "declaration": "var count: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/count",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_count"
+    },
+    {
+      "name": "NSIndexSet.countOfIndexes(in:)",
+      "kind": "method",
+      "declaration": "func countOfIndexes(in range: NSRange) -> Int",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/countofindexes(in:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_countOfIndexes_in"
+    },
+    {
+      "name": "NSIndexSet.index(passingTest:)",
+      "kind": "method",
+      "declaration": "func index(passingTest predicate: (Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/index(passingtest:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_index_passingTest"
+    },
+    {
+      "name": "NSIndexSet.indexes(passingTest:)",
+      "kind": "method",
+      "declaration": "func indexes(passingTest predicate: (Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/indexes(passingtest:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_indexes_passingTest"
+    },
+    {
+      "name": "NSIndexSet.index(options:passingTest:)",
+      "kind": "method",
+      "declaration": "func index(options opts: NSEnumerationOptions = [], passingTest predicate: (Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/index(options:passingtest:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_index_options_passingTest"
+    },
+    {
+      "name": "NSIndexSet.indexes(options:passingTest:)",
+      "kind": "method",
+      "declaration": "func indexes(options opts: NSEnumerationOptions = [], passingTest predicate: (Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/indexes(options:passingtest:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_indexes_options_passingTest"
+    },
+    {
+      "name": "NSIndexSet.index(in:options:passingTest:)",
+      "kind": "method",
+      "declaration": "func index(in range: NSRange, options opts: NSEnumerationOptions = [], passingTest predicate: (Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/index(in:options:passingtest:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_index_in_options_passingTest"
+    },
+    {
+      "name": "NSIndexSet.indexes(in:options:passingTest:)",
+      "kind": "method",
+      "declaration": "func indexes(in range: NSRange, options opts: NSEnumerationOptions = [], passingTest predicate: (Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/indexes(in:options:passingtest:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_indexes_in_options_passingTest"
+    },
+    {
+      "name": "NSIndexSet.enumerateRanges(in:options:using:)",
+      "kind": "method",
+      "declaration": "func enumerateRanges(in range: NSRange, options opts: NSEnumerationOptions = [], using block: (NSRange, UnsafeMutablePointer<ObjCBool>) -> Void)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/enumerateranges(in:options:using:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_enumerateRanges_in_options_using"
+    },
+    {
+      "name": "NSIndexSet.enumerateRanges(_:)",
+      "kind": "method",
+      "declaration": "func enumerateRanges(_ block: (NSRange, UnsafeMutablePointer<ObjCBool>) -> Void)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/enumerateranges(_:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_enumerateRanges"
+    },
+    {
+      "name": "NSIndexSet.enumerateRanges(options:using:)",
+      "kind": "method",
+      "declaration": "func enumerateRanges(options opts: NSEnumerationOptions = [], using block: (NSRange, UnsafeMutablePointer<ObjCBool>) -> Void)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/enumerateranges(options:using:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_enumerateRanges_options_using"
+    },
+    {
+      "name": "NSIndexSet.isEqual(to:)",
+      "kind": "method",
+      "declaration": "func isEqual(to indexSet: IndexSet) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/isequal(to:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_isEqual_to"
+    },
+    {
+      "name": "NSIndexSet.firstIndex",
+      "kind": "property",
+      "declaration": "var firstIndex: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/firstindex",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_firstIndex"
+    },
+    {
+      "name": "NSIndexSet.lastIndex",
+      "kind": "property",
+      "declaration": "var lastIndex: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/lastindex",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_lastIndex"
+    },
+    {
+      "name": "NSIndexSet.indexLessThanIndex(_:)",
+      "kind": "method",
+      "declaration": "func indexLessThanIndex(_ value: Int) -> Int",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/indexlessthanindex(_:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_indexLessThanIndex"
+    },
+    {
+      "name": "NSIndexSet.indexLessThanOrEqual(to:)",
+      "kind": "method",
+      "declaration": "func indexLessThanOrEqual(to value: Int) -> Int",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/indexlessthanorequal(to:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_indexLessThanOrEqual_to"
+    },
+    {
+      "name": "NSIndexSet.indexGreaterThanOrEqual(to:)",
+      "kind": "method",
+      "declaration": "func indexGreaterThanOrEqual(to value: Int) -> Int",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/indexgreaterthanorequal(to:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_indexGreaterThanOrEqual_to"
+    },
+    {
+      "name": "NSIndexSet.indexGreaterThanIndex(_:)",
+      "kind": "method",
+      "declaration": "func indexGreaterThanIndex(_ value: Int) -> Int",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/indexgreaterthanindex(_:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_indexGreaterThanIndex"
+    },
+    {
+      "name": "NSIndexSet.getIndexes(_:maxCount:inIndexRange:)",
+      "kind": "method",
+      "declaration": "func getIndexes(_ indexBuffer: UnsafeMutablePointer<Int>, maxCount bufferSize: Int, inIndexRange range: NSRangePointer?) -> Int",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/getindexes(_:maxcount:inindexrange:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_getIndexes_maxCount_inIndexRange"
+    },
+    {
+      "name": "NSIndexSet.enumerate(_:)",
+      "kind": "method",
+      "declaration": "func enumerate(_ block: (Int, UnsafeMutablePointer<ObjCBool>) -> Void)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/enumerate(_:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_enumerate"
+    },
+    {
+      "name": "NSIndexSet.enumerate(options:using:)",
+      "kind": "method",
+      "declaration": "func enumerate(options opts: NSEnumerationOptions = [], using block: (Int, UnsafeMutablePointer<ObjCBool>) -> Void)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/enumerate(options:using:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_enumerate_options_using"
+    },
+    {
+      "name": "NSIndexSet.enumerate(in:options:using:)",
+      "kind": "method",
+      "declaration": "func enumerate(in range: NSRange, options opts: NSEnumerationOptions = [], using block: (Int, UnsafeMutablePointer<ObjCBool>) -> Void)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/enumerate(in:options:using:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_enumerate_in_options_using"
+    },
+    {
+      "name": "NSIndexSet.makeIterator()",
+      "kind": "method",
+      "declaration": "func makeIterator() -> NSIndexSetIterator",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/makeiterator()",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_makeIterator"
+    },
+    {
+      "name": "NSIndexSet.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/init(coder:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_init_coder"
+    },
+    {
+      "name": "NSIndexSet.init(indexesInRange:)",
+      "kind": "init",
+      "declaration": "init(indexesInRange range: NSRange)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/init(indexesinrange:)-67dvw",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_init_indexesInRange"
+    },
+    {
+      "name": "NSIndexSet.init(indexesInRange:)",
+      "kind": "init",
+      "declaration": "convenience init(indexesInRange range: NSRange)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/init(indexesinrange:)-n2eh",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_init_indexesInRange_2"
+    },
+    {
+      "name": "NSIndexSet.underestimatedCount",
+      "kind": "property",
+      "declaration": "@nonobjc var underestimatedCount: Int { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset/underestimatedcount",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_underestimatedCount"
+    },
+    {
+      "name": "NSIndexSet:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSIndexSet : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_conforms_cvararg"
+    },
+    {
+      "name": "NSIndexSet:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSIndexSet : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_conforms_customdebugstringconvertible"
+    },
+    {
+      "name": "NSIndexSet:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSIndexSet : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_conforms_customstringconvertible"
+    },
+    {
+      "name": "NSIndexSet:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSIndexSet : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_conforms_equatable"
+    },
+    {
+      "name": "NSIndexSet:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSIndexSet : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_conforms_hashable"
+    },
+    {
+      "name": "NSIndexSet:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSIndexSet : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_conforms_nscoding"
+    },
+    {
+      "name": "NSIndexSet:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSIndexSet : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_conforms_nscopying"
+    },
+    {
+      "name": "NSIndexSet:NSMutableCopying",
+      "kind": "conformance",
+      "declaration": "extension NSIndexSet : NSMutableCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_conforms_nsmutablecopying"
+    },
+    {
+      "name": "NSIndexSet:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSIndexSet : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_conforms_nsobjectprotocol"
+    },
+    {
+      "name": "NSIndexSet:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSIndexSet : NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_conforms_nssecurecoding"
+    },
+    {
+      "name": "NSIndexSet:Sequence",
+      "kind": "conformance",
+      "declaration": "extension NSIndexSet : Sequence",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSet_conforms_sequence"
+    },
+    {
+      "name": "NSMutableIndexSet",
+      "kind": "class",
+      "declaration": "class NSMutableIndexSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet"
+    },
+    {
+      "name": "NSMutableIndexSet.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_init"
+    },
+    {
+      "name": "NSMutableIndexSet.add(_:)",
+      "kind": "method",
+      "declaration": "func add(_ value: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableindexset/add(_:)-6dtkj",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_add"
+    },
+    {
+      "name": "NSMutableIndexSet.add(_:)",
+      "kind": "method",
+      "declaration": "func add(_ indexSet: IndexSet)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableindexset/add(_:)-6zmti",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_add_2"
+    },
+    {
+      "name": "NSMutableIndexSet.add(in:)",
+      "kind": "method",
+      "declaration": "func add(in range: NSRange)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableindexset/add(in:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_add_in"
+    },
+    {
+      "name": "NSMutableIndexSet.remove(_:)",
+      "kind": "method",
+      "declaration": "func remove(_ value: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableindexset/remove(_:)-5li0r",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_remove"
+    },
+    {
+      "name": "NSMutableIndexSet.remove(_:)",
+      "kind": "method",
+      "declaration": "func remove(_ indexSet: IndexSet)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableindexset/remove(_:)-196u2",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_remove_2"
+    },
+    {
+      "name": "NSMutableIndexSet.removeAllIndexes()",
+      "kind": "method",
+      "declaration": "func removeAllIndexes()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableindexset/removeallindexes()",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_removeAllIndexes"
+    },
+    {
+      "name": "NSMutableIndexSet.remove(in:)",
+      "kind": "method",
+      "declaration": "func remove(in range: NSRange)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableindexset/remove(in:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_remove_in"
+    },
+    {
+      "name": "NSMutableIndexSet.shiftIndexesStarting(at:by:)",
+      "kind": "method",
+      "declaration": "func shiftIndexesStarting(at index: Int, by delta: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableindexset/shiftindexesstarting(at:by:)",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_shiftIndexesStarting_at_by"
+    },
+    {
+      "name": "NSMutableIndexSet:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSMutableIndexSet : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_conforms_cvararg"
+    },
+    {
+      "name": "NSMutableIndexSet:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSMutableIndexSet : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_conforms_customdebugstringconvertible"
+    },
+    {
+      "name": "NSMutableIndexSet:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSMutableIndexSet : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_conforms_customstringconvertible"
+    },
+    {
+      "name": "NSMutableIndexSet:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSMutableIndexSet : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_conforms_equatable"
+    },
+    {
+      "name": "NSMutableIndexSet:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSMutableIndexSet : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_conforms_hashable"
+    },
+    {
+      "name": "NSMutableIndexSet:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSMutableIndexSet : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_conforms_nscoding"
+    },
+    {
+      "name": "NSMutableIndexSet:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSMutableIndexSet : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_conforms_nscopying"
+    },
+    {
+      "name": "NSMutableIndexSet:NSMutableCopying",
+      "kind": "conformance",
+      "declaration": "extension NSMutableIndexSet : NSMutableCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_conforms_nsmutablecopying"
+    },
+    {
+      "name": "NSMutableIndexSet:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSMutableIndexSet : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_conforms_nsobjectprotocol"
+    },
+    {
+      "name": "NSMutableIndexSet:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSMutableIndexSet : NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_conforms_nssecurecoding"
+    },
+    {
+      "name": "NSMutableIndexSet:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSMutableIndexSet : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_conforms_sendable"
+    },
+    {
+      "name": "NSMutableIndexSet:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSMutableIndexSet : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_conforms_sendablemetatype"
+    },
+    {
+      "name": "NSMutableIndexSet:Sequence",
+      "kind": "conformance",
+      "declaration": "extension NSMutableIndexSet : Sequence",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableindexset",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSMutableIndexSet_conforms_sequence"
+    },
+    {
+      "name": "NSIndexSetIterator",
+      "kind": "struct",
+      "declaration": "struct NSIndexSetIterator",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexsetiterator",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSetIterator"
+    },
+    {
+      "name": "NSIndexSetIterator.next()",
+      "kind": "method",
+      "declaration": "mutating func next() -> Int?",
+      "requirementOf": "IteratorProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/iteratorprotocol/next()",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSetIterator_next"
+    },
+    {
+      "name": "NSIndexSetIterator.Element",
+      "kind": "typealias",
+      "declaration": "typealias Element = Int",
+      "requirementOf": "IteratorProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/iteratorprotocol/element",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSetIterator_Element"
+    },
+    {
+      "name": "NSIndexSetIterator:IteratorProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSIndexSetIterator : IteratorProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexsetiterator",
+      "area": "Foundation/NSIndexSet",
+      "compileProbe": "Foundation/NSIndexSet/compile_NSIndexSetIterator_conforms_iteratorprotocol"
+    },
+    {
+      "name": "IndexSet:_ObjectiveCBridgeable",
+      "kind": "conformance",
+      "declaration": "extension IndexSet : _ObjectiveCBridgeable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/IndexSet.swift",
+      "area": "Foundation/NSIndexSet"
+    },
+    {
+      "name": "IndexSet._ObjectiveCType",
+      "kind": "typealias",
+      "declaration": "typealias _ObjectiveCType = NSIndexSet",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/IndexSet.swift",
+      "area": "Foundation/NSIndexSet"
+    },
+    {
+      "name": "IndexSet._bridgeToObjectiveC()",
+      "kind": "method",
+      "declaration": "func _bridgeToObjectiveC() -> NSIndexSet",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/IndexSet.swift",
+      "area": "Foundation/NSIndexSet"
+    },
+    {
+      "name": "IndexSet._forceBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _forceBridgeFromObjectiveC(_ x: NSIndexSet, result: inout IndexSet?)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/IndexSet.swift",
+      "area": "Foundation/NSIndexSet"
+    },
+    {
+      "name": "IndexSet._conditionallyBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _conditionallyBridgeFromObjectiveC(_ x: NSIndexSet, result: inout IndexSet?) -> Bool",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/IndexSet.swift",
+      "area": "Foundation/NSIndexSet"
+    },
+    {
+      "name": "IndexSet._unconditionallyBridgeFromObjectiveC(_:)",
+      "kind": "method",
+      "declaration": "static func _unconditionallyBridgeFromObjectiveC(_ source: NSIndexSet?) -> IndexSet",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/IndexSet.swift",
+      "area": "Foundation/NSIndexSet"
+    },
+    {
+      "name": "NSIndexSet:_HasCustomAnyHashableRepresentation",
+      "kind": "conformance",
+      "declaration": "extension NSIndexSet : _HasCustomAnyHashableRepresentation",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/IndexSet.swift",
+      "area": "Foundation/NSIndexSet"
+    },
+    {
+      "name": "NSIndexSet._toCustomAnyHashable()",
+      "kind": "method",
+      "declaration": "func _toCustomAnyHashable() -> AnyHashable?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/IndexSet.swift",
+      "area": "Foundation/NSIndexSet"
     }
   ]
 }

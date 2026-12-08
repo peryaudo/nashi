@@ -1,0 +1,637 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Foundation/NSIndexSet
+
+Spec memo for the classes `NSIndexSet` and `NSMutableIndexSet` (creation, the queries, the
+neighbours of an index, the block searches, enumeration of indexes and of ranges, filling a
+buffer, iteration from Swift, mutation and shifting, `isEqual`, hashing, copying, the text
+descriptions), for the struct `NSIndexSetIterator`, and for the bridge between Swift's
+`IndexSet` and `NSIndexSet` in both directions (PROMPT.md §7.6 step 2). No archiver and no
+key-value coding is named: `init(coder:)` and the two coding conformances are entries, and their
+behaviour is `Foundation/NSCoding`'s.
+
+Every statement under "Documented behavior" is an own-words summary of the cited source; nothing
+is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
+make the open answers differ and the value that tells them apart. No statement of this memo rests
+on an observation yet: the oracle has not run this area, and every item under "Unspecified" is
+an open question until a golden of `conformance/goldens/Foundation/NSIndexSet/` answers it. Where
+the memo names what the oracle found for `Foundation/NSSet` or `Foundation/IndexSet`, it says so,
+and that is a fact about that area only; here it is a reason to keep a case apart, not an
+answer.
+
+This is a baseline area (PROMPT.md §7.6, "Baseline areas"): it is not listed in
+`conformance/TARGET_AREAS.txt`, so the unit is this memo, the `api-docs` entries, the probes and
+their goldens, and nothing under `Sources/`. The BACKLOG line
+`Foundation/NSIndexSetImplementation` implements the classes, their coding members and the
+bridge from this memo and the public probes, and lists the area.
+
+The reference pages say that an index set holds distinct non-negative integers below
+`NSNotFound`, kept sorted as ranges, that the class must not be subclassed, which initializers
+are designated, that `init(indexesIn:)` answers a set whose first index is the range's location
+and whose count is its length and raises on a range that overflows, what each query and each
+neighbour member answers (with `NSNotFound` where nothing qualifies), how `getIndexes` walks a
+range in chunks (with a worked example), that the block members run synchronously, may run in
+reverse or concurrently, and stop when the block sets its flag, that `enumerateRanges(in:...)`
+hands the block the intersection of each stored range with the given range, that a mutable set
+stays sorted whatever the order of additions, and how `shiftIndexesStarting(at:by:)` moves the
+tail of the set and what a left shift deletes. The archived "Collections Programming Topics"
+adds how to make an immutable set from a mutable one, a worked example of `add(in:)` and
+`add(_:)`, and the forward and backward walks with `firstIndex`/`indexGreaterThanIndex(_:)` and
+`lastIndex`/`indexLessThanIndex(_:)`. The open-source overlay gives the body of
+`NSIndexSetIterator`, of `makeIterator()`, of the bridge and of the `AnyHashable` form of an
+`NSIndexSet`. No source gives what the block searches answer when nothing passes, what the
+members do with negative indexes, with `NSNotFound`, with zero-length ranges or with ranges that
+reach past the set, the class of what each initializer of the mutable class answers, whether a
+copy is the same object, the value of `hash`, the text of any description, the value of
+`underestimatedCount`, which object a bridge hands over, or what the shift does at its edges.
+
+## Sources
+
+Fetched 2026-12-08, one page at a time, more than one second apart. The developer.apple.com
+reference pages were read as the page data the documentation site renders
+(`https://developer.apple.com/tutorials/data/documentation/<path>.json` for the page
+`https://developer.apple.com/documentation/<path>`); the archived guide was read as the HTML page
+named; the overlay files were read from their repository at the tag named. The exact URL of each
+symbol is in `api-docs/Foundation.json` under `url`.
+
+| Tag | Source |
+|---|---|
+| [IS] | https://developer.apple.com/documentation/foundation/nsindexset (overview: what an index set holds, the valid range of indexes, storage as sorted ranges, the designated initializers, no subclassing, the bridge to `IndexSet`; lists of members and conformances) |
+| [ISm] | the member pages under [IS]: `init(index:)`, `init(indexesin:)`, `init(indexset:)`, `contains(_:)-bb19`, `contains(_:)-5j2kh`, `contains(in:)`, `intersects(in:)`, `count`, `countofindexes(in:)`, `index(passingtest:)`, `indexes(passingtest:)`, `index(options:passingtest:)`, `indexes(options:passingtest:)`, `index(in:options:passingtest:)`, `indexes(in:options:passingtest:)`, `enumerateranges(in:options:using:)`, `enumerateranges(_:)`, `enumerateranges(options:using:)`, `isequal(to:)`, `firstindex`, `lastindex`, `indexlessthanindex(_:)`, `indexlessthanorequal(to:)`, `indexgreaterthanorequal(to:)`, `indexgreaterthanindex(_:)`, `getindexes(_:maxcount:inindexrange:)`, `enumerate(_:)`, `enumerate(options:using:)`, `enumerate(in:options:using:)`, `makeiterator()`, `init(coder:)`, `init(indexesinrange:)-67dvw`, `init(indexesinrange:)-n2eh`, `sequence-implementations`, `underestimatedcount` |
+| [MIS] | https://developer.apple.com/documentation/foundation/nsmutableindexset (overview: the valid range, sorted storage, no subclassing; lists of members and conformances) |
+| [MISm] | the member pages under [MIS]: `add(_:)-6dtkj`, `add(_:)-6zmti`, `add(in:)`, `remove(_:)-5li0r`, `remove(_:)-196u2`, `removeallindexes()`, `remove(in:)`, `shiftindexesstarting(at:by:)` |
+| [It] | https://developer.apple.com/documentation/foundation/nsindexsetiterator (abstract, overview, conformance to `IteratorProtocol`) |
+| [SwI] | https://developer.apple.com/documentation/swift/iteratorprotocol/element (fetched to confirm that the page the entry `NSIndexSetIterator.Element` cites exists; its text is not used). The page `swift/iteratorprotocol/next()` that `NSIndexSetIterator.next()` cites was read for `Foundation/NSDictionary` and not fetched again |
+| [G-IS] | https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Collections/Articles/index.html (archived "Collections Programming Topics", chapter "Index Sets: Storing Indexes into an Array": fundamentals, mutable index sets, iterating, index sets and blocks) |
+| [OvN] | https://github.com/apple/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSIndexSet.swift (Apple's official open source, Apache-2.0 with the runtime library exception: `NSIndexSetIterator` and `makeIterator()`) |
+| [OvI] | https://github.com/apple/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/IndexSet.swift (same repository and licence: the struct `IndexSet` over a pair of handles to `NSIndexSet` and `NSMutableIndexSet`, its conformance to `_ObjectiveCBridgeable`, and the `AnyHashable` form of `NSIndexSet`) |
+
+One path answered 404 and has no page: `foundation/nsindexsetiterator/next()`. The archived
+path `Collections/Articles/IndexSets.html` answered 404 too; the chapter is at the path in the
+table, found from the guide's table of contents.
+
+[G-IS] was last updated in 2010 and is written for Objective-C; it names methods by selector
+(`initWithIndexSet:` is `init(indexSet:)`, `initWithIndex:` is `init(index:)`,
+`initWithIndexesInRange:` is `init(indexesIn:)`, `addIndex:` is `add(_:)`,
+`addIndexesInRange:` is `add(in:)`, `removeIndex:` is `remove(_:)`, `removeIndexesInRange:` is
+`remove(in:)`, `enumerateIndexesUsingBlock:` is `enumerate(_:)`). Its statements about
+`NSArray` methods that take an index set are about `NSArray` and not used here.
+
+[OvN] and [OvI] are the overlay as of Swift 5.4, the last release that carried it in the
+compiler's repository; the overlay the oracle's runtime ships may differ. Their facts are taken
+as what is known of the members that have no text on their pages, each is marked where used, and
+each has an item under "Unspecified" that confirms it on the oracle. Nothing of their text is
+copied. `NSEnumerationOptions` is specified in `docs/spec/Foundation/NSDictionary.md`,
+`NSRange` and `NSNotFound` in the areas that own their entries (`Foundation/Bridge`,
+`Foundation/NSString`), and `IndexSet` itself in `docs/spec/Foundation/IndexSet.md`; their
+pages were not fetched again.
+
+## Scope
+
+### The declarations
+
+82 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSIndexSet"`:
+
+- `NSIndexSet`, kind `class` [IS]; 35 members: the initializers `init()` (see the decisions),
+  `init(index:)`, `init(indexesIn:)`, `init(indexSet:)`, `init(coder:)`, and two
+  `init(indexesInRange:)` (one designated, one `convenience`, both without text);
+  `contains(_:)` (two: one taking `Int`, one taking `IndexSet`), `contains(in:)`,
+  `intersects(in:)`, `count`, `countOfIndexes(in:)`; the six block searches
+  `index(passingTest:)`, `indexes(passingTest:)`, `index(options:passingTest:)`,
+  `indexes(options:passingTest:)`, `index(in:options:passingTest:)`,
+  `indexes(in:options:passingTest:)`; the three `enumerateRanges` (`(_:)`, `(options:using:)`,
+  `(in:options:using:)`); `isEqual(to:)`; `firstIndex`, `lastIndex`, `indexLessThanIndex(_:)`,
+  `indexLessThanOrEqual(to:)`, `indexGreaterThanOrEqual(to:)`, `indexGreaterThanIndex(_:)`,
+  `getIndexes(_:maxCount:inIndexRange:)`; the three `enumerate` (`(_:)`, `(options:using:)`,
+  `(in:options:using:)`); `makeIterator()`, `underestimatedCount`; and 11 conformances:
+  `CVarArg`, `CustomDebugStringConvertible`, `CustomStringConvertible`, `Equatable`,
+  `Hashable`, `NSCoding`, `NSCopying`, `NSMutableCopying`, `NSObjectProtocol`,
+  `NSSecureCoding`, `Sequence`.
+- `NSMutableIndexSet`, kind `class` [MIS]; 9 members: `init()` (see the decisions),
+  `add(_:)` (two: `Int` and `IndexSet`), `add(in:)`, `remove(_:)` (two: `Int` and `IndexSet`),
+  `removeAllIndexes()`, `remove(in:)`, `shiftIndexesStarting(at:by:)`; and 13 conformances: the
+  11 of `NSIndexSet` and `Sendable`, `SendableMetatype`.
+- `NSIndexSetIterator`, kind `struct` [It]; `next()` and `Element`, recorded as requirements of
+  `IteratorProtocol` (no page of their own; [OvN] declares `next()` with the result `Int?` and
+  the alias `Element = Int`); and the conformance `IteratorProtocol`.
+- The bridge, from [OvI], without a page (entries with the URL of [OvI] and no availability, as
+  the bridge entries of `Foundation/NSNumber` and `Foundation/Bridge` have):
+  `IndexSet:_ObjectiveCBridgeable`, `IndexSet._ObjectiveCType` (`NSIndexSet`),
+  `IndexSet._bridgeToObjectiveC()`, `IndexSet._forceBridgeFromObjectiveC(_:result:)`,
+  `IndexSet._conditionallyBridgeFromObjectiveC(_:result:)`,
+  `IndexSet._unconditionallyBridgeFromObjectiveC(_:)`,
+  `NSIndexSet:_HasCustomAnyHashableRepresentation`, `NSIndexSet._toCustomAnyHashable()`. No
+  probe calls them by name; they are what makes `as`, `as?`, `as!` and `AnyHashable` work, and
+  the implementing line needs them (PROMPT_AMENDMENTS item 28). They carry no compile probe.
+
+Every other entry names a compile probe under `compileProbe`
+(`Foundation/NSIndexSet/compile_<Type>_<member>`, a second overload with `_2`, a conformance as
+`compile_<Type>_conforms_<protocol>`); the probes themselves are the probe author's stage.
+Nothing is declared under `Sources/`: the area is a baseline area.
+
+`IndexSet:ReferenceConvertible` and `IndexSet.ReferenceType` stay entries of
+`Foundation/IndexSet`; that area waits for the class (`docs/known-gaps.md`, 2026-12-07). The
+probes here that bridge settle what they do; no entry moves.
+
+### Decisions taken from the pages
+
+- Availability is as each page gives it. From iOS 2.0: both classes and most members, the six
+  initializers and `countOfIndexes(in:)` among them (that page gives macOS 10.5 and Mac Catalyst
+  13.1). From 4.0: the six block searches and the three `enumerate`. From 5.0: the three
+  `enumerateRanges`. From 8.0: `makeIterator()`, `underestimatedCount` and
+  `NSIndexSetIterator`. No member is marked deprecated.
+- `init()`. [IS] lists no `init()` and [MIS] lists no initializer at all. [IS] gives `NSObject`
+  as the superclass, whose `init()` has a page and an entry (`NSObject.init()`), and [OvI] makes
+  an empty `IndexSet` with `NSIndexSet()`. The entries `NSIndexSet.init()` and
+  `NSMutableIndexSet.init()` cite that page and say nothing more than that the inherited
+  initializer is spelled `NSIndexSet()` and `NSMutableIndexSet()`, as `NSNull.init()` of
+  `Foundation/NSSet` does. Whether each builds is item K1; what it answers is C1.
+- The initializers of `NSIndexSet` reached through `NSMutableIndexSet`
+  (`NSMutableIndexSet(index:)`, `(indexesIn:)`, `(indexSet:)`) add no entry; whether they build
+  and what class they answer is K2 and C6.
+- `init(indexesInRange:)`. [IS] lists two pages under that name, with no text and the
+  availability of iOS 2.0; they look like the selector spelling next to the Swift name
+  `init(indexesIn:)`. Both are entries as the pages give them; whether a call with that label
+  builds, is ambiguous, or is refused is K3, and the compiler's answer corrects the entries.
+- The parameters of type `IndexSet` (`init(indexSet:)`, `contains(_:)`, `isEqual(to:)`,
+  `add(_:)`, `remove(_:)`) and the results of type `IndexSet` (`indexes(...passingTest:)`) are
+  kept as the pages spell them. A probe passes an `NSIndexSet` there only through `as IndexSet`
+  or a literal, as K4 asks.
+- `Sendable` and `SendableMetatype` are listed for `NSMutableIndexSet` and not for
+  `NSIndexSet`. For `NSMutableSet`, `NSMutableDictionary` and `NSMutableArray` the oracle's build
+  refused the `Sendable` conformance that their pages list
+  (`docs/spec/Foundation/NSSet.md`, "What the oracle's build refused"); for index sets that is
+  item K5, and the compile probe of `NSMutableIndexSet:Sendable` stands alone so that a refusal
+  costs one probe and corrects one entry.
+- [IS] lists `Copyable` and `Escapable`; neither is an entry, as in the earlier areas.
+- `NSEnumerationOptions`, `NSRange`, `NSRangePointer`, `NSNotFound`, `ObjCBool`, `NSCoder` and
+  `IndexSet` are used as the types of parameters and results and are not entries of this area.
+
+### Not in this area
+
+- The behaviour of `init(coder:)` and of the conformances `NSCoding`, `NSSecureCoding`:
+  `Foundation/NSCoding`. Here they are entries and compile probes, and nothing is archived.
+- Key-value coding and observing: not declared by [IS] or [MIS] for index sets; nothing here
+  sends `value(forKey:)` to an index set.
+- The `NSArray`, `NSMutableArray`, `NSOrderedSet`, `UITableView` and `UICollectionView` members
+  that take an index set ([G-IS] names some): their own areas.
+- `CFIndexSet`: there is none to bridge to; nothing toll-free is named by the pages.
+- Subclassing either class: forbidden by [IS] and [MIS].
+- The members of `IndexSet` itself, its `RangeView`, `Codable` and `SetAlgebra`:
+  `Foundation/IndexSet`. Here `IndexSet` appears only as the other side of the bridge and as the
+  type of parameters and results.
+
+## Documented behavior
+
+### What an index set holds
+
+- D1. An index set is a collection of distinct integers used as indexes into another
+  collection; it is not meant for arbitrary integers, because it is stored as sorted ranges and
+  each value can be in it at most once [IS], [G-IS].
+- D2. Valid indexes run from 0 up to one less than `NSNotFound` [IS], [MIS]; the initializers and
+  `add(_:)`, `add(in:)` say their argument must lie there [ISm], [MISm]. [MIS] adds that using an
+  index outside that range is invalid; what happens then is not said (C2, Q1, N2, M2).
+- D3. `NSIndexSet` cannot be changed after it is made; `NSMutableIndexSet` can, and its indexes
+  are always sorted, whatever the order in which they were added [IS], [MIS], [G-IS].
+- D4. Neither class may be subclassed [IS], [MIS].
+
+### Creating
+
+- D5. `init(index:)` makes a set of that one index [ISm].
+- D6. `init(indexesIn:)` makes a set whose `firstIndex` is the location of the range and whose
+  `count` is its length; a range of length zero gives an empty set. A range whose indexes would
+  go past the largest unsigned value raises a range exception [ISm].
+- D7. `init(indexSet:)` makes a set of the indexes of its argument [ISm]; [G-IS] uses it to make
+  an immutable set from a mutable one.
+- D8. The designated initializers are `init(index:)`, `init(indexesIn:)` and `init(indexSet:)`
+  by [IS]; the member pages call only `init(indexesIn:)` and `init(indexSet:)` designated, and
+  declare `init(index:)` as `convenience` [ISm]. The entries follow the member pages.
+- D9. `init(indexesInRange:)` and `init(coder:)` have pages without text [ISm].
+
+### Querying
+
+- D10. `contains(_:)` with an `Int` answers whether that index is in the set; with an `IndexSet`,
+  whether the receiver holds every index of the argument [ISm].
+- D11. `contains(in:)` answers whether every index of the range is in the set; `intersects(in:)`
+  whether at least one is [ISm].
+- D12. `count` is the number of indexes; `countOfIndexes(in:)` the number of them that lie in the
+  range [ISm].
+- D13. `isEqual(to:)` answers whether the receiver and the argument hold the same indexes [ISm].
+
+### Neighbours
+
+- D14. `firstIndex` and `lastIndex` are the smallest and largest index, or `NSNotFound` for an
+  empty set [ISm].
+- D15. `indexLessThanIndex(_:)`, `indexLessThanOrEqual(to:)`, `indexGreaterThanOrEqual(to:)` and
+  `indexGreaterThanIndex(_:)` answer the nearest index of the set on that side of the argument
+  (strictly or not, as the name says), or `NSNotFound` when there is none [ISm].
+- D16. [G-IS] walks a set forward from `firstIndex` with `indexGreaterThanIndex(_:)` and backward
+  from `lastIndex` with `indexLessThanIndex(_:)`, both ending at `NSNotFound`.
+
+### Block searches
+
+- D17. `index(passingTest:)` and its two variants answer the first index for which the block
+  answers `true`; `indexes(passingTest:)` and its variants answer the set of all such indexes.
+  The variants with `in:` look only at the indexes of the range [ISm].
+- D18. The block gets the index and a pointer to a stop flag; setting it to `true` stops the
+  search [ISm].
+- D19. The options say whether to run concurrently and whether to go in reverse
+  (`NSEnumerationOptions`); the default is the empty option set [ISm].
+- D20. The pages do not say what `index(...passingTest:)` answers when no index passes (S1).
+
+### Enumerating
+
+- D21. `enumerate(_:)` and its variants call the block once per index, synchronously; the variant
+  with `in:` covers the indexes of the range; the options are as in D19; the stop flag is as in
+  D18 [ISm].
+- D22. `enumerateRanges(_:)` and its variants call the block with ranges of the set and a stop
+  flag, synchronously. By default they go from the first to the last; `.reverse` and
+  `.concurrent` change that. The variant with `in:` hands the block the intersection of each
+  stored range with the given range [ISm]. A `nil` block raises, by the pages; Swift's
+  declaration takes a non-optional closure, so the case cannot be written.
+- D23. `makeIterator()` answers an `NSIndexSetIterator` in constant time [ISm], [It]. By [OvN]
+  the iterator answers `firstIndex` first, then each `indexGreaterThanIndex(_:)` of the last
+  answer, and `nil` once it reaches `NSNotFound`; after that it stays `nil`. It reads the set as
+  it is at each call, so it holds a reference to the set and no copy (I3).
+- D24. `underestimatedCount` is at most the number of elements, in constant time [ISm]. [OvN]
+  does not define it; its value is I4.
+
+### Filling a buffer
+
+- D25. `getIndexes(_:maxCount:inIndexRange:)` copies into the buffer, in order, the indexes that
+  are both in the set and in the range (all indexes when the range pointer is `nil`), at most
+  `maxCount` of them, and answers how many it copied. On return the range holds the part of the
+  input range whose indexes were not copied. The page's example: a set of 1 to 100, the range
+  (1, 100) and a buffer of 20 give 20 indexes, 1 to 20, and the range (21, 80). A result smaller
+  than `maxCount` means the range is exhausted [ISm].
+
+### Changing a mutable set
+
+- D26. `add(_:)` adds one index or the indexes of an `IndexSet`; `add(in:)` the indexes of a
+  range, raising a range exception when the range would go past the largest unsigned value;
+  `remove(_:)` removes one index or those of an `IndexSet`; `remove(in:)` those of a range;
+  `removeAllIndexes()` all of them [MISm]. [G-IS]'s example adds (1, 2), (5, 3) and 10 to an
+  empty set and gets 1, 2, 5, 6, 7, 10.
+- D27. `shiftIndexesStarting(at:by:)` moves the argument index and every index after it by the
+  delta, right for a positive delta and left for a negative one. A left shift first deletes the
+  indexes in the stretch of the delta's length just before the argument index; a right shift
+  leaves an empty stretch of the delta's length starting at the argument index. Every resulting
+  index must be valid (D2) [MISm]. What happens at the edges is items H1–H6.
+
+### The bridge
+
+- D28. `IndexSet` bridges to `NSIndexSet` and to `NSMutableIndexSet`; the class is for reference
+  semantics or behaviour particular to Foundation [IS], [MIS].
+- D29. By [OvI], `IndexSet` keeps a handle to either an immutable or a mutable set. Bridging to
+  Objective-C answers the object the handle holds, without copying; bridging from Objective-C
+  (forced, conditional or unconditional) keeps a `copy()` of the class object, the conditional
+  form always succeeds, and the unconditional form makes an empty set from `nil`. A mutation of
+  an `IndexSet` whose handle is shared, or holds an immutable object, first takes a
+  `mutableCopy()`. `IndexSet()` is made from `NSIndexSet()`, `IndexSet(integer:)` from
+  `init(index:)`, and `IndexSet(integersIn:)` from `init(indexesIn:)`.
+- D30. By [OvI], an `NSIndexSet` placed in an `AnyHashable` is represented by the `IndexSet` it
+  bridges to, so it compares and hashes as that value.
+
+## Means of observation
+
+What a probe needs in order to record these behaviors on both platforms; nothing here is a
+statement about Apple's behavior.
+
+- **Record Swift values only.** `Bool`, `Int`, `String`, and arrays of them. Never hand an
+  `NSIndexSet`, an `IndexSet`, an `NSRange` or a value of type `Any` to the recorder. A set is
+  recorded as its `count` and the array of its indexes in the order the probe reads them, taken
+  with `for i in set` only where the item is not about iteration, and otherwise with
+  `firstIndex`/`indexGreaterThanIndex(_:)` (D16). A range is recorded as the pair
+  `[location, length]`.
+- **`NSNotFound`** is recorded as the `Bool` "is `NSNotFound`" next to the number, so that a
+  golden does not depend on the platform's value of the constant.
+- **Hash values** are recorded as equalities between two hashes, never as numbers.
+- **Identity** is observed with `===` on two `AnyObject`s that are both alive at that point; each
+  object whose identity matters is kept in a constant to the end of the probe.
+- **Class and mutability** of a result are recorded only through `isKind(of:)` or `is` with
+  `NSIndexSet` or `NSMutableIndexSet`, never through `type(of:)` or a class name, which can give
+  private class names.
+- **Blocks.** Calls of a block are counted, and the indexes or ranges it gets are appended to a
+  local array, in the order of the calls; with `.concurrent` the probe guards the array with an
+  `NSLock` and records only the count and the sorted contents, never the order.
+- **Buffers** for `getIndexes` are arrays of `Int` filled with `-7` before the call, so that a
+  slot the call did not write is visible; the probe records the whole buffer, the result and
+  the range.
+- **Text** is recorded as the string. If the first run shows a part that changes between runs
+  (an address), the probe is changed by an oracle re-run to record the text with each `0x`
+  followed by hexadecimal digits replaced by `0x?`; nothing else is rewritten.
+- **May end the process.** Items so marked can raise an Objective-C exception, which Swift cannot
+  catch, or trap. Each such call is alone in its probe, made after every other value of its case
+  has been recorded. If it ends the process, the memo records only that the process ended, the
+  precondition and the bounding probes, never the text of the failure. The calls that the pages
+  say raise are not made at all ("Not probed").
+- **Large indexes.** `NSNotFound - 1`, `NSNotFound - 2` and nearby values are written from the
+  constant, never as literals. No probe makes a set of more than 10 000 indexes by enumeration;
+  sets with large ranges are made with `init(indexesIn:)` and only their counts and ends are read.
+- **Building on Linux.** A baseline probe is built on Linux against the toolchain's Foundation.
+  Members that module may lack or spell differently are found by building, not from this memo.
+- An item is a group for reference, not one behavior. Each case an item lists (one input, one
+  member on one kind of receiver) is a behavior with an answer of its own, and a probe of its
+  own.
+
+## Unspecified: confirm with a probe
+
+### K: what the compiler decides
+
+- K1. Whether `NSIndexSet()` and `NSMutableIndexSet()` build. Each is a compile probe of its own
+  (`compile_NSIndexSet_init`, `compile_NSMutableIndexSet_init`). A refusal removes that entry,
+  and the way to make an empty set goes to `docs/known-gaps.md` as an API without a page.
+- K2. Whether `NSMutableIndexSet(index: 3)`, `NSMutableIndexSet(indexesIn: NSRange(location: 2,
+  length: 3))` and `NSMutableIndexSet(indexSet: [1, 2])` build; each alone.
+- K3. Whether `NSIndexSet(indexesInRange: NSRange(location: 0, length: 2))` builds, and with
+  which of the two entries; the same for `NSMutableIndexSet`. Answers: builds, refused as
+  unavailable or renamed, refused as ambiguous.
+- K4. Whether an `NSIndexSet` value passes where `IndexSet` is the parameter type without a cast
+  (`a.contains(b)`, `a.isEqual(to: b)`, `m.add(b)` with `b: NSIndexSet`), with `b as IndexSet`,
+  and whether an array literal `[1, 3]` passes there. Each spelling alone.
+- K5. Whether `NSMutableIndexSet` and `NSIndexSet` satisfy a requirement of `Sendable`
+  (a generic function constrained to it); each alone, and `SendableMetatype` for the metatype of
+  each alone.
+- K6. Whether `let x: NSIndexSet = indexSet as NSIndexSet` and
+  `let y: IndexSet = nsIndexSet as IndexSet` build without `!` or `?`; whether
+  `mutable as IndexSet` builds for `mutable: NSMutableIndexSet`.
+- K7. Whether `IndexSet.ReferenceType.self == NSIndexSet.self` builds and answers `true`.
+- K8. Whether `for i in s` over an `NSIndexSet` gives `Int` elements (a probe that assigns the
+  element to an `Int` builds), and whether `s.map { $0 * 2 }` builds.
+- K9. Whether the default options can be omitted in every member with `options:` (`s.enumerate
+  (in: r) { _, _ in }` builds).
+
+### C: creating
+
+- C1. `NSIndexSet()` and `NSMutableIndexSet()`: the count, `firstIndex` and `lastIndex` (whether
+  `NSNotFound`), and `isKind(of: NSMutableIndexSet.self)`.
+- C2. `init(index:)` with 0, 5, `NSNotFound - 1`: count and indexes. With `NSNotFound` and with
+  -1, each alone and marked "may end the process": the process ends, or the count and
+  `firstIndex` show what was stored (1 and the argument, or 0 and `NSNotFound`).
+- C3. `init(indexesIn:)` with (2, 3), (0, 0), (7, 0), (`NSNotFound - 1`, 1), (`NSNotFound - 3`,
+  3): count, `firstIndex`, `lastIndex`. With (`NSNotFound - 1`, 2), whose last index would be
+  `NSNotFound` but does not overflow the unsigned range, and with (-2, 3), each alone and marked
+  "may end the process": the process ends, or count and both ends show what was stored.
+- C4. `init(indexSet:)` with `[1, 3, 5]`, with `[]`, and with `m as IndexSet` for a mutable set
+  holding 4, 9: the indexes; after the mutable set is then changed (`m.add(20)`), whether the new
+  set still holds two indexes.
+- C5. `init(indexesIn:)` with (0, 2) on `NSIndexSet` and on `NSMutableIndexSet`, then `copy()`:
+  whether the copy `===` the original (the same question as H3, for a set made by range).
+- C6. `NSMutableIndexSet(index: 3)`, `(indexesIn: (2, 3))`, `(indexSet: [1, 2])`, if K2 builds:
+  `isKind(of: NSMutableIndexSet.self)`, and whether `add(9)` then shows 9 in the set.
+
+### Q: querying
+
+- Q1. `contains(_:)` of `{2, 3, 4}` with 1, 2, 4, 5, -1, `NSNotFound`, `Int.min`: the `Bool`s;
+  and of the empty set with 0.
+- Q2. `contains(_:)` with an `IndexSet`: `{1, 2, 3}` with `[]`, `[2]`, `[2, 9]`; the empty set
+  with `[]`; `{1, 2, 3}` with itself bridged.
+- Q3. `contains(in:)` of `{2, 3, 4}` with (2, 3), (2, 4), (3, 0), (9, 0), (1, 1); of the empty set
+  with (0, 0). The open point is the zero-length range: `true` (vacuous) or `false`.
+- Q4. `intersects(in:)` of `{2, 3, 4}` with (0, 3), (5, 2), (3, 0), (0, 2); of the empty set with
+  (0, 5).
+- Q5. `countOfIndexes(in:)` of `{2, 3, 4, 10}` with (0, 100), (3, 0), (3, 8), (11, 5), and with
+  (0, `NSNotFound`).
+- Q6. `count` of `init(indexesIn: (0, NSNotFound - 1))` (the whole valid range) and of the set
+  made by adding (0, 3) and (10, 3) to a mutable set.
+
+### N: neighbours
+
+- N1. On `{2, 3, 4, 10}`: `indexLessThanIndex` of 2, 3, 10, 11, `NSNotFound`;
+  `indexLessThanOrEqual(to:)` of 1, 2, 5, 10, `NSNotFound`; `indexGreaterThanOrEqual(to:)` of 0,
+  4, 5, 11; `indexGreaterThanIndex` of 0, 4, 9, 10. Each answer with "is `NSNotFound`".
+- N2. The same four members on `{2, 3}` with -1 and with `Int.min`, each alone: an index of the
+  set, `NSNotFound`, or the process ends ("may end the process").
+- N3. On the empty set: all four with 0 and 5; `firstIndex`, `lastIndex`.
+- N4. On `{NSNotFound - 1}`: `indexGreaterThanIndex(NSNotFound - 2)` and
+  `indexGreaterThanIndex(NSNotFound - 1)`, `lastIndex`.
+
+### S: block searches
+
+- S1. `index(passingTest:)` on `{1, 4, 6}` with a block that answers `$0 > 3`, with one that
+  answers `false` always (`NSNotFound` or something else), and on the empty set (the result, and
+  whether the block was called).
+- S2. The order in which the block sees the indexes for the default options and for `.reverse`,
+  on `{1, 4, 6, 9}`; with `.reverse`, which index `index(options:passingTest:)` answers for
+  `$0 > 3` (the first passing index met in reverse, 9, or the smallest passing index, 4).
+- S3. The stop flag: on `{1, 4, 6, 9}` a block that sets it at 4 and answers `false` for 4: the
+  indexes seen and the result; a block that sets it at 4 and answers `true` for 4: whether 4 is
+  the answer of `index` and whether 4 is in the result of `indexes`.
+- S4. `indexes(passingTest:)` on `{1, 2, 3, 10, 11}` with `$0 % 2 == 1`: the result's indexes;
+  with `false` always: the empty set.
+- S5. The `in:` variants on `{1, 4, 6, 9}` with (3, 4), (0, 0), (10, 5), (5, 1): the indexes seen
+  and the result.
+- S6. `.concurrent`: the number of calls and the sorted indexes seen on 0..<100; the result of
+  `indexes(options: .concurrent)` with `$0 % 3 == 0` (count and first and last); the result of
+  `index(options: .concurrent)` with `$0 >= 50`, recorded only as whether it is 50 (it may be
+  any passing index).
+
+### E: enumerating
+
+- E1. `enumerate(_:)` on `{9, 1, 4}` made by `add` in that order: the order of the indexes seen.
+- E2. `enumerate(options: .reverse)`: the order. `enumerate(options: [.reverse, .concurrent])`:
+  the count and sorted contents only.
+- E3. The stop flag in `enumerate`: set at the second index of `{1, 4, 6}`; the indexes seen.
+- E4. `enumerate(in:)` on `{1, 4, 6, 9}` with (4, 3), (0, 0), (7, 1), (10, 3), and with
+  `.reverse` and (2, 6).
+- E5. `enumerateRanges(_:)` on the set made by adding (1, 2), (5, 3), 10 (D26): the ranges seen.
+  On a set made by adding (1, 2) then (3, 2), adjacent ranges: one range (1, 4) or two.
+- E6. `enumerateRanges(options: .reverse)` on the set of E5: the order of the ranges, and
+  and whether each range comes whole (location and length as in E5).
+- E7. `enumerateRanges(in:)` on the set of E5 with (2, 5), (0, 0), (11, 2), (6, 1): the ranges
+  seen (D22 says the intersections).
+- E8. The stop flag in `enumerateRanges`: set at the first range of E5's set.
+- E9. The empty set: whether any block of E1–E8 is called.
+
+### I: iteration from Swift
+
+- I1. `for i in s` on `{2, 3, 7}`: the order. `Array(s)`: the array.
+- I2. `makeIterator()` then `next()` five times on `{2, 3}`: `2, 3, nil, nil, nil` by [OvN].
+- I3. A mutable set `{1, 5, 9}`: make the iterator, take one `next()`, add 3 and remove 5, then
+  take the rest. By [OvN] the iterator reads the live set and gives 3, 9; a copy taken at
+  `makeIterator()` would give 5, 9.
+- I4. `underestimatedCount` of the empty set, of `{1}`, of `{1, 2, 3}`: 0 always, or the count.
+- I5. The `Sequence` members reached through the iterator agree with the class's own queries:
+  on `{4, 8}`, `s.contains(where: { $0 == 4 })`, `s.first(where: { $0 > 4 })` and
+  `s.reduce(0, +)`, each recorded as its value.
+
+### G: filling a buffer
+
+- G1. The example of D25: set 1...100, range (1, 100), `maxCount` 20: the result, the 20 slots and
+  the range after the call; repeated until the result is below 20: each result and range.
+- G2. `inIndexRange: nil` on `{2, 5, 9}` with `maxCount` 2: the result and the buffer (2, 5), and
+  with `maxCount` 5: the result 3 and untouched slots.
+- G3. `maxCount` 0: the result (0) and whether the range changes.
+- G4. A range that starts before the set and ends after it, (0, 50) on `{10, 20}`, `maxCount` 10:
+  the range after the call (the part of the input not copied: (50, 0), (21, 29), or another).
+- G5. A range with no index of the set, (30, 5) on `{10, 20}`: result and range after.
+- G6. The empty set with a range (0, 10): result and range after.
+
+### M: changing a mutable set
+
+- M1. `add(_:)` of an index already present; of 0; of `NSNotFound - 1`: the count. `add(_:)` of
+  -1 and of `NSNotFound`, each alone, "may end the process": the process ends, or the count and
+  the ends show what was stored.
+- M2. `add(in:)` with (3, 0), with a range adjacent to one present ((1, 2) then (3, 2)), with one
+  overlapping, with one bridging two ((1, 2), (6, 2), then (2, 5)): count and ranges (E5's
+  form).
+- M3. `add(_:)` with an `IndexSet`: `[]`, a disjoint set, an overlapping set; and `m.add(m as
+  IndexSet)` (itself): count unchanged.
+- M4. `remove(_:)` of an absent index, of -1 and of `NSNotFound` (the last two alone): count, and
+  whether the process ended.
+- M5. `remove(in:)` with a range splitting a stored range ((1, 10) less (4, 2)): the ranges; with
+  (20, 5) absent; with (0, 0); with (0, `NSNotFound`).
+- M6. `remove(_:)` with an `IndexSet`: `[]`, the set itself through `as IndexSet`, an overlapping
+  set.
+- M7. `removeAllIndexes()` on a non-empty and on an empty set: count, `firstIndex`.
+- M8. After each mutation of M1–M7, whether a `copy()` taken before the mutation is unchanged.
+
+### H: shifting
+
+- H1. `{1, 5, 6}` shifted at 5 by 3: `{1, 8, 9}` by D27; at 4 by 3 (the argument index absent):
+  whether 5 and 6 move; at 7 by 3 (past the last): unchanged or not; by 0: unchanged.
+- H2. Left shift deleting what precedes: `{0, 1, 2, 3, 4}` at 3 by -2 (D27 deletes 1 and 2 and
+  moves 3, 4 to 1, 2: `{0, 1, 2}`); `{1, 2, 3, 6, 7}` at 6 by -2 (deletes nothing in 4, 5):
+  `{1, 2, 3, 4, 5}`; `{1, 2, 3, 6, 7}` at 6 by -4 (deletes 2, 3, 4, 5): which indexes remain.
+- H3. Left shift past 0: `{2, 3}` at 2 by -5, alone, "may end the process": the process ends,
+  the indexes are clamped at 0, or those that would go negative are dropped.
+- H4. Right shift reaching `NSNotFound`: `{NSNotFound - 2}` at 0 by 1 and by 2, each alone, "may
+  end the process": the indexes after, or the process ends.
+- H5. Shift on the empty set at 0 by 5 and by -5: still empty.
+- H6. A negative argument index: `{1, 2}` at -1 by 1, alone, "may end the process".
+
+### P: equality, hash, copying
+
+- P1. `isEqual(to:)`: `{1, 2}` immutable with `[1, 2]`, with `[1, 2, 3]`, with `[]`; the empty set
+  with `[]`.
+- P2. `isEqual(_:)` (of `NSObject`) and `==` between an `NSIndexSet` and an `NSMutableIndexSet`
+  holding the same indexes, both ways; between sets that differ in one index; between an
+  `NSIndexSet` and an `NSArray` of the same numbers (`false` expected, recorded).
+- P3. `copy()` of an `NSIndexSet` made by each initializer: whether it `===` the receiver, and
+  `isKind(of: NSMutableIndexSet.self)`. `copy()` of an `NSMutableIndexSet`: whether `===`, and
+  whether it is mutable. `mutableCopy()` of each: whether `===` (expected not), whether mutable,
+  and whether adding to it leaves the receiver alone.
+- P4. `hash`: whether two equal sets (one immutable, one mutable; one made by range, one by
+  adding) have equal hashes; whether `{1}` and `{2}` have equal hashes, and `{}` and `{0}`; the
+  pairs are recorded as `Bool`s only. Whether `hash` of a mutable set changes after `add`.
+- P5. `hashValue` of an `NSIndexSet` against `hash`: equal or not (both read in the probe).
+- P6. An `NSIndexSet` and an equal `NSMutableIndexSet` as members of a Swift
+  `Set<NSIndexSet>`: the count (1 or 2).
+
+### T: text
+
+- T1. `description` of the empty set, of `{5}`, of `{1, 2, 3}`, of `{1, 2, 3, 7, 9, 10}`, each
+  made as an `NSIndexSet` by the plainest initializer, and the same four as `NSMutableIndexSet`.
+  The text is open in every part: the class name it shows (public or private), whether it holds
+  an address, how it writes a single index, a run, and several runs, and whether it gives counts.
+- T2. `debugDescription` of `{1, 2, 3}`: equal to `description` or not; `String(describing:)` and
+  `"\(s)"`: equal to `description` or not.
+- T3. `description` of `init(indexesIn: (0, NSNotFound - 1))`: the text (how the largest index is
+  written).
+- T4. `description` of an `NSIndexSet` bridged from `IndexSet` `[1, 2, 3]` against that of
+  `NSIndexSet(indexesIn: (1, 3))`: equal after the address rule of "Means of observation", or not.
+
+### B: bridging
+
+- B1. `IndexSet` `[1, 2, 5]` `as NSIndexSet`: the count and indexes; `isKind(of:
+  NSMutableIndexSet.self)`.
+- B2. The same `IndexSet` bridged twice: whether the two objects are `===` ([OvI]: the same
+  stored object). After `var x = ...; x.insert(9)`, bridged again: whether the new object `===`
+  the first, and whether the first still holds three indexes.
+- B3. An `IndexSet` made by inserting into an empty one (its handle then holds a mutable object
+  by [OvI]) bridged: `isKind(of: NSMutableIndexSet.self)`; then the `IndexSet` is changed again,
+  and the earlier object's count is read.
+- B4. `NSIndexSet` `as IndexSet`, then back `as NSIndexSet`: whether the result `===` the
+  original ([OvI] keeps a `copy()`; whether the copy of an immutable set is the same object is P3).
+- B5. `NSMutableIndexSet` `{1, 2}` `as IndexSet`, then the mutable set gets `add(7)`: whether the
+  `IndexSet` still holds two indexes. Then the `IndexSet` bridged back: whether it `===` the
+  mutable set.
+- B6. Conditional casts: an `Any` holding an `NSIndexSet`, `as? IndexSet` (succeeds?), and `is
+  IndexSet`; an `Any` holding an `NSMutableIndexSet`, the same; an `Any` holding an `IndexSet`,
+  `as? NSIndexSet` and `as? NSMutableIndexSet`; an `Any` holding an `NSArray`, `as? IndexSet`
+  (fails).
+- B7. `AnyHashable(ns) == AnyHashable(ns as IndexSet)`, and their `hashValue`s equal ([OvI],
+  D30); `AnyHashable(ns) == AnyHashable(mutableEqual)`; `(AnyHashable(ns).base as? IndexSet) !=
+  nil`.
+- B8. An `IndexSet` inside an `[Any]` bridged `as NSArray`: whether `firstObject` `is
+  NSIndexSet` and its count; an `NSArray` holding an `NSIndexSet` cast `as! [IndexSet]`: the
+  first element's count.
+- B9. The empty `IndexSet` bridged: count, `firstIndex` is `NSNotFound`, and whether two empty
+  `IndexSet`s bridge to `===` objects.
+- B10. The members taking `IndexSet` called with `ns as IndexSet` (K4) give the same results as
+  with the literal: `contains`, `isEqual(to:)`, `add`, `remove`.
+- B11. `indexes(passingTest:)` answers an `IndexSet`; bridged back `as NSIndexSet`:
+  `isKind(of: NSMutableIndexSet.self)`.
+
+### X: together
+
+- X1. The walk of D16 and `enumerate(_:)` and `for in` give the same order on a set of 50 indexes
+  in 7 runs: recorded as one `Bool` per pair and the indexes once.
+- X2. The ranges of `enumerateRanges(_:)` of an `NSIndexSet` and the `rangeView` of the
+  `IndexSet` it bridges to: the same list (one `Bool`), and the list once.
+- X3. A mutable set changed while `enumerate(_:)` runs over it (`add` of an index ahead of the
+  current one inside the block), alone, "may end the process": whether the new index is seen,
+  or the process ends.
+- X4. `countOfIndexes(in:)` equals the number of indexes `enumerate(in:)` sees, for the ranges of
+  E4 (one `Bool` per range).
+
+## Boundaries and interactions of each symbol
+
+- `NSIndexSet()`, `NSMutableIndexSet()`: K1, C1.
+- `init(index:)`: C2 (valid, `NSNotFound`, negative); K2, C6 on the mutable class.
+- `init(indexesIn:)`: C3 (zero length, the top of the range, past it, negative location), C5;
+  K2, C6. The overflow case is "Not probed".
+- `init(indexSet:)`: C4, K2, C6, K4.
+- `init(indexesInRange:)`: K3 only.
+- `init(coder:)`: compile probe only; behaviour in `Foundation/NSCoding`.
+- `contains(_:)` (both), `contains(in:)`, `intersects(in:)`, `count`, `countOfIndexes(in:)`:
+  Q1–Q6, X4, K4.
+- `firstIndex`, `lastIndex` and the four neighbours: N1–N4, C1, C3.
+- The six block searches: S1–S6, K9.
+- The three `enumerate`: E1–E4, E9, X1, X3, X4.
+- The three `enumerateRanges`: E5–E9, X2.
+- `getIndexes(_:maxCount:inIndexRange:)`: G1–G6.
+- `makeIterator()`, `NSIndexSetIterator`, `next()`, `Element`, `underestimatedCount`, `Sequence`:
+  I1–I5, K8, X1.
+- `isEqual(to:)`, `Equatable`, `Hashable`, `NSCopying`, `NSMutableCopying`: P1–P6, C5, M8.
+- `description`, `CustomStringConvertible`, `CustomDebugStringConvertible`: T1–T4.
+- `add(_:)` (both), `add(in:)`, `remove(_:)` (both), `remove(in:)`, `removeAllIndexes()`: M1–M8,
+  K4.
+- `shiftIndexesStarting(at:by:)`: H1–H6.
+- `Sendable`, `SendableMetatype`: K5.
+- `CVarArg`, `NSObjectProtocol`, `NSCoding`, `NSSecureCoding`: compile probes only.
+- The bridge entries: B1–B11, K6, K7, C4, X2.
+
+## Not probed
+
+- The calls the pages say raise: `init(indexesIn:)` and `add(in:)` with a range whose end
+  overflows the unsigned range (for example location `NSNotFound - 1`, length `Int.max`). An
+  Objective-C exception ends a Swift process; the inputs that would settle what the process does
+  are those two, each alone. C3 and M1 bound them from below with the valid top of the range.
+- A `nil` block: Swift's declarations take non-optional closures.
+- Archiving and unarchiving, `init(coder:)`, secure coding: `Foundation/NSCoding`.
+- Key-value coding and observing of an index set: not declared for these classes.
+- Subclasses of either class: forbidden [IS], [MIS].
+- The order of the calls under `.concurrent`, and the thread they run on: no answer is stable;
+  only counts and sorted contents are recorded (S6, E2).
+- Speed and memory: the claims of [IS] and [G-IS] about efficient storage are not behaviour a
+  probe can record.
+- `CVarArg` used with a format string: the text would be that of `%@`, which is T1's text through
+  another path; the inputs that would settle it are `String(format: "%@", s)` for the sets of T1.
+- No member of this area answers one datum per point of a domain that no rule generates; nothing
+  here has to be recorded whole.
+
+## Probes
+
+Written by the probe author: one public probe or more per case of each item above, and the
+holdout probes kept apart. Until then the area has none.
+
+## For the implementer
+
+- `NSIndexSet` and `NSMutableIndexSet` are `NSObject` subclasses holding sorted, disjoint
+  ranges (whether adjacent ranges merge is E5). Every member's edge behaviour is an item
+  above; nothing is to be guessed where a golden answers.
+- `NSIndexSetIterator` reads the live set ([OvN], I3).
+- The bridge follows [OvI] (D29, D30) as far as the goldens of B1–B11 agree with it; where a
+  golden disagrees, the golden decides.
+- When the classes exist, `Foundation/IndexSet` can declare `ReferenceConvertible` and
+  `ReferenceType` (`docs/spec/Foundation/IndexSet.md`, "Declarations").
