@@ -354,11 +354,11 @@ the documentation permits (PROMPT.md §3):
   Gregorian calendar, and a fixed offset from GMT.
 - One encoder used from several threads at once, which `Sendable` permits.
 - Whether `JSONEncoder` can be subclassed: [E] shows `class` and says nothing about `open`.
-- `CGFloat` beyond encoding an infinite value: its decoding (Nashi decodes a `Double` only;
-  swift-corelibs-foundation also tries a `Float` after a type mismatch, which no JSON number
-  gives), its `description` and mirror (the native value's), and its hash. A probe of the area
-  `Foundation/CGFloat` that decodes `[1.5]` into `[CGFloat]` and records `description` of
-  `CGFloat(0.1)` and `CGFloat(1)` would settle them.
+- `CGFloat` beyond encoding an infinite value: its decoding, `description`, mirror, hash, type
+  names and arithmetic are the area `Foundation/CGFloat` (`docs/spec/Foundation/CGFloat.md`),
+  whose public probes ask the oracle about each, among them `decode_fraction` (`[1.5]` into
+  `[CGFloat]`), `description_one`, `description_tenth`, `mirror_subject_type`,
+  `hash_equal_to_double`, `type_aliases`, and `type_reflecting_name`.
 - The conformances to `TopLevelEncoder` and `NetworkEncoder` (see "Scope").
 
 ## Probes

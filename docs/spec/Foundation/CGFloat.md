@@ -1,0 +1,151 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Foundation/CGFloat
+
+Spec memo for the structure `CGFloat` (PROMPT.md §7.6 step 2). Every statement is an own-words
+summary of the cited page; nothing is quoted. "Unspecified" marks what the pages do not say; each
+such item names the public probe that asks the oracle. Probe names are relative to
+`conformance/probes/Foundation/CGFloat/`.
+
+The area was opened from a review finding on `Foundation/JSONEncoder`: that area's
+`float_cgfloat_infinity` encodes one infinite `CGFloat`, and the type itself, which the iOS SDK
+reaches through `import Foundation`, had `api-docs` entries but no memo and no probes.
+
+## Sources
+
+Fetched 2026-12-08 from developer.apple.com (the DocC data of each page), one page at a time.
+
+| Tag | Page |
+|---|---|
+| [C] | https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct |
+| [CSC] | https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/customstringconvertible-implementations |
+| [CR] | https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/customreflectable-implementations |
+| [H] | https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/hashable-implementations |
+| [BFP] | https://developer.apple.com/documentation/swift/binaryfloatingpoint |
+| [FP] | https://developer.apple.com/documentation/swift/floatingpoint |
+
+The members that come from the standard-library protocols ([FP], [BFP], `Strideable`,
+`Numeric`, ...) are documented on the protocol pages; the `api-docs` entries of those members
+carry `requirementOf` and the protocol page's URL.
+
+## Scope
+
+In this area: the 93 `api-docs` entries of `Foundation/CGFloat` (the struct, its conformances,
+type aliases, initializers, properties, operators and methods). Three were added with this memo
+because [C] and [H] name them: `CGFloat:CVarArg`, `CGFloat.hashValue`, and
+`CGFloat.init(nan:signaling:)`.
+
+Not in this area:
+
+- `init(_: Float80)` is listed in `api-docs` but has no compile probe: `Float80` exists only on
+  x86 targets, and whether the oracle's simulator is one is the host's to decide (RULEBOOK R67).
+  It stays without `compileProbe` until a probe can ask without depending on the host.
+- `init(_: NSNumber)`, `init(exactly:)`, `init(truncating:)` of [C]: NSNumber bridging, for the
+  NSNumber area (M4, needs the Objective-C layer).
+- The conformances to `Animatable`, `VectorArithmetic` (SwiftUI) and
+  `CVAttachmentValueRepresentable` (CoreVideo) [C]: those frameworks' areas.
+- `CGPoint`, `CGSize`, `CGRect` and the rest of the geometry types [C, See Also]: their own areas.
+
+## Documented behavior
+
+Type [C]
+- The basic floating-point scalar of Core Graphics. On 64-bit builds it is an IEEE 754 double,
+  equivalent to `Double`; on 32-bit builds a single-precision value equivalent to `Float`. Every
+  iOS simulator Nashi matches is 64-bit, so `NativeType` is `Double` and `RawSignificand` is
+  `UInt64` (the `api-docs` declarations), `RawExponent` is `UInt`, and `Exponent` is `Int`.
+- `native` is the stored value of type `NativeType`; `bitPattern` / `init(bitPattern:)` give and
+  take the raw bits as `UInt`.
+- `init()` gives zero [C].
+- Available from iOS 2.0; nothing is deprecated.
+
+Floating-point members [FP], [BFP]
+- The protocols define the IEEE 754 semantics of the arithmetic operators, `round(_:)` with its
+  six rules, `formRemainder(dividingBy:)` (remainder of the division rounded to nearest, ties to
+  even), `formTruncatingRemainder(dividingBy:)` (rounded toward zero), `formSquareRoot()`,
+  `addProduct(_:_:)` (one rounding), the classification properties, `ulp`, `nextUp`, `binade`,
+  `significandWidth`, the constants, and the comparison predicates, where NaN is unordered and
+  unequal to everything including itself, and `-0 == 0`.
+- `init(sign:exponent:significand:)` gives `significand * 2^exponent` with the sign flipped for
+  `.minus`; `init(sign:exponentBitPattern:significandBitPattern:)` assembles the encoding.
+
+`description` [CSC], `customMirror` [CR], `hashValue` / `hash(into:)` [H]
+- Only that they exist: a textual representation, a mirror reflecting the instance, a hash. No
+  page says what text, which mirror, or how the hash relates to the native value's.
+
+`Codable`
+- [C] lists `Encodable` and `Decodable` and nothing else; how a value is written and read is
+  unspecified.
+
+## Unspecified: confirm with a probe
+
+Each item names the public probe whose inputs make the possible answers come out differently
+(RULEBOOK R59), and the value that tells them apart.
+
+- Text of `description` for a whole number: the native's `"1.0"`, or `"1"`:
+  `description_one` (`description`). The shortest text that reads back, `"0.1"`, or a longer
+  one: `description_tenth`. Infinities, NaN, signed NaN and the signaling NaN (`"inf"`, `"nan"`,
+  `"-nan"`, `"snan"` as `Double` writes them, or other spellings): `description_nonfinite`.
+  Whether it equals `Double`'s for a spread of values: `description_matches_double` (`equal`).
+- What `String(reflecting:)`, interpolation, `print` and `debugPrint` write, as the type lists no
+  `CustomDebugStringConvertible`: `description_forms`.
+- The mirror: no children like the native `Double`'s, or a child holding `native`; display style;
+  subject type `CGFloat` or `Double`: `mirror_children` (`count`, `displayStyle`),
+  `mirror_subject_type` (`reflecting`, `customMirror`), and what `dump` writes through it:
+  `mirror_dump`.
+- Whether a value hashes as its native `Double` does: `hash_equal_to_double` (within one
+  process; the hash values themselves are seeded per process and never recorded). Whether `0`
+  and `-0` hash alike: `hash_zero_signs`. Whether `AnyHashable` of a `CGFloat` equals that of the
+  same `Double` or `Int`: `hash_anyhashable`.
+- The module in the qualified type name (`CoreGraphics.CGFloat`, `CoreFoundation.CGFloat`,
+  `Foundation.CGFloat`): `type_reflecting_name` (`reflecting`).
+- `init(from:)`: whether it reads a JSON number through `Double` or through `Float`
+  (`decode_tenth` and `decode_beyond_float`, `bits`), whether it reads an integer
+  (`decode_integer`), and whether `JSONDecoder`'s non-conforming float strategy reaches it
+  (`decode_nonconforming_strings`, `error` and `bits`).
+- `encode(to:)`: whether `JSONEncoder` writes the text it writes for the native `Double`:
+  `encode_tenth` (`json`), `encode_matches_double` (`equal`).
+
+## Not probed
+
+- `init(_: Float80)`, see "Scope".
+- The exact hash values, which are seeded per process (PROMPT.md §7.1); only equalities of
+  hashes within one run are recorded.
+- `dump` of a struct that holds a `CGFloat`: its first line names the probe host's module, which
+  differs between the oracle app and Nashi's host. `mirror_in_struct` reads the child instead.
+- The `CVarArg` encoding itself: only what `String(format:)` prints is recorded.
+
+## Probes
+
+244 probes: 195 public and 49 holdout (20.1%).
+
+| Group | Public | Holdout | What |
+|---|---|---|---|
+| `compile_*` | 93 | 0 | one per `api-docs` entry with a compile probe |
+| `description_*` | 9 | 4 | `description` and the printing forms |
+| `mirror_*` | 5 | 2 | `customMirror`, `Mirror(reflecting:)`, `dump` |
+| `hash_*` | 7 | 4 | `hashValue`, `hash(into:)`, sets, dictionaries, `AnyHashable` |
+| `type_*` | 6 | 1 | type names, aliases, layout, bit counts |
+| `decode_*` | 13 | 6 | `init(from:)` through `JSONDecoder` |
+| `encode_*` | 8 | 4 | `encode(to:)` through `JSONEncoder` |
+| `init_*` | 11 | 5 | every initializer and the literals |
+| `native_*` | 3 | 1 | `native` |
+| `constants_*` | 2 | 0 | the static constants |
+| `properties_*` | 11 | 5 | classification and parts of one value per probe |
+| `arithmetic_*` | 14 | 9 | operators, `negate`, `magnitude`, rounding, remainders, roots |
+| `compare_*` | 6 | 3 | `==`, `<`, the predicates, sorting, `min`/`max` |
+| `stride_*` | 5 | 3 | `distance(to:)`, `advanced(by:)`, strides, ranges |
+| `cvararg_*` | 2 | 2 | `String(format:)` |
+
+- A compile probe binds the member to a function type, a key path or a local generic function
+  with the documented types and records one value. A property's compile probe records whether
+  its key path is writable, which tells `let`/get-only from `var`.
+- Values are recorded as their bit pattern (`UInt`, exact) and, for reading, as the text of the
+  `Double` with those bits, so that no `CGFloat` method decides what a probe outside the
+  `description_*` group records.
+- Every member has at least three probes counting the compile probe (a normal case, a boundary:
+  zeros, subnormals, infinities, NaN, the limits; an interaction: a member through a coder, a
+  collection, `String(format:)`, a stride); `tools/api-coverage Foundation` lists none of the
+  area under fewer than three.
+- The holdout repeats behaviors of the public groups with other inputs (RULEBOOK R60); the table
+  gives its counts only.
+- No probe depends on the clock, locale, time zone, network or file system; `String(format:)` is
+  called without a locale.

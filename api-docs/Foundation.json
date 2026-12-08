@@ -49943,7 +49943,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_type_CGFloat"
     },
     {
       "name": "CGFloat:AdditiveArithmetic",
@@ -49960,7 +49961,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_conforms_AdditiveArithmetic"
     },
     {
       "name": "CGFloat:BinaryFloatingPoint",
@@ -49977,7 +49979,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_conforms_BinaryFloatingPoint"
     },
     {
       "name": "CGFloat:BitwiseCopyable",
@@ -49994,7 +49997,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_conforms_BitwiseCopyable"
     },
     {
       "name": "CGFloat:Comparable",
@@ -50011,7 +50015,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_conforms_Comparable"
     },
     {
       "name": "CGFloat:CustomReflectable",
@@ -50028,7 +50033,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_conforms_CustomReflectable"
     },
     {
       "name": "CGFloat:CustomStringConvertible",
@@ -50045,7 +50051,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_conforms_CustomStringConvertible"
     },
     {
       "name": "CGFloat:Decodable",
@@ -50062,7 +50069,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_conforms_Decodable"
     },
     {
       "name": "CGFloat:Encodable",
@@ -50079,7 +50087,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_conforms_Encodable"
     },
     {
       "name": "CGFloat:Equatable",
@@ -50096,7 +50105,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_conforms_Equatable"
     },
     {
       "name": "CGFloat:ExpressibleByFloatLiteral",
@@ -50113,7 +50123,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_conforms_ExpressibleByFloatLiteral"
     },
     {
       "name": "CGFloat:ExpressibleByIntegerLiteral",
@@ -50130,7 +50141,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_conforms_ExpressibleByIntegerLiteral"
     },
     {
       "name": "CGFloat:FloatingPoint",
@@ -50147,7 +50159,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_conforms_FloatingPoint"
     },
     {
       "name": "CGFloat:Hashable",
@@ -50164,7 +50177,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_conforms_Hashable"
     },
     {
       "name": "CGFloat:Numeric",
@@ -50181,7 +50195,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_conforms_Numeric"
     },
     {
       "name": "CGFloat:Sendable",
@@ -50198,7 +50213,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_conforms_Sendable"
     },
     {
       "name": "CGFloat:SignedNumeric",
@@ -50215,7 +50231,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_conforms_SignedNumeric"
     },
     {
       "name": "CGFloat:Strideable",
@@ -50232,7 +50249,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_conforms_Strideable"
     },
     {
       "name": "CGFloat.NativeType",
@@ -50249,7 +50267,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/nativetype",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_typealias_NativeType"
     },
     {
       "name": "CGFloat.native",
@@ -50266,7 +50285,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/native",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_native"
     },
     {
       "name": "CGFloat.init()",
@@ -50283,7 +50303,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/init()",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_init"
     },
     {
       "name": "CGFloat.init(_:)",
@@ -50300,7 +50321,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/init(_:)-7dkuk",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_init_CGFloat"
     },
     {
       "name": "CGFloat.init(bitPattern:)",
@@ -50317,7 +50339,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/init(bitpattern:)",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_init_bitPattern"
     },
     {
       "name": "CGFloat.bitPattern",
@@ -50334,7 +50357,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/bitpattern",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_bitPattern"
     },
     {
       "name": "CGFloat.init(_:)",
@@ -50352,7 +50376,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_init_Float"
     },
     {
       "name": "CGFloat.init(_:)",
@@ -50370,7 +50395,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_init_Double"
     },
     {
       "name": "CGFloat.init(_:)",
@@ -50406,7 +50432,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_init_sign_exponentBitPattern_significandBitPattern"
     },
     {
       "name": "CGFloat.RawSignificand",
@@ -50424,7 +50451,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_typealias_RawSignificand"
     },
     {
       "name": "CGFloat.RawExponent",
@@ -50442,7 +50470,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_typealias_RawExponent"
     },
     {
       "name": "CGFloat.exponentBitCount",
@@ -50460,7 +50489,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_exponentBitCount"
     },
     {
       "name": "CGFloat.significandBitCount",
@@ -50478,7 +50508,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_significandBitCount"
     },
     {
       "name": "CGFloat.exponentBitPattern",
@@ -50496,7 +50527,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_exponentBitPattern"
     },
     {
       "name": "CGFloat.significandBitPattern",
@@ -50514,7 +50546,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_significandBitPattern"
     },
     {
       "name": "CGFloat.binade",
@@ -50532,7 +50565,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_binade"
     },
     {
       "name": "CGFloat.significandWidth",
@@ -50550,7 +50584,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_significandWidth"
     },
     {
       "name": "CGFloat.init(_:)",
@@ -50568,7 +50603,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_init_Int"
     },
     {
       "name": "CGFloat.init(sign:exponent:significand:)",
@@ -50586,7 +50622,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_init_sign_exponent_significand"
     },
     {
       "name": "CGFloat.Exponent",
@@ -50604,7 +50641,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_typealias_Exponent"
     },
     {
       "name": "CGFloat.nan",
@@ -50622,7 +50660,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_nan"
     },
     {
       "name": "CGFloat.signalingNaN",
@@ -50640,7 +50679,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_signalingNaN"
     },
     {
       "name": "CGFloat.infinity",
@@ -50658,7 +50698,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_infinity"
     },
     {
       "name": "CGFloat.greatestFiniteMagnitude",
@@ -50676,7 +50717,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_greatestFiniteMagnitude"
     },
     {
       "name": "CGFloat.pi",
@@ -50694,7 +50736,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_pi"
     },
     {
       "name": "CGFloat.leastNormalMagnitude",
@@ -50712,7 +50755,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_leastNormalMagnitude"
     },
     {
       "name": "CGFloat.leastNonzeroMagnitude",
@@ -50730,7 +50774,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_leastNonzeroMagnitude"
     },
     {
       "name": "CGFloat.ulp",
@@ -50748,7 +50793,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_ulp"
     },
     {
       "name": "CGFloat.sign",
@@ -50766,7 +50812,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_sign"
     },
     {
       "name": "CGFloat.exponent",
@@ -50784,7 +50831,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_exponent"
     },
     {
       "name": "CGFloat.significand",
@@ -50802,7 +50850,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_significand"
     },
     {
       "name": "CGFloat.nextUp",
@@ -50820,7 +50869,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_nextUp"
     },
     {
       "name": "CGFloat.isNormal",
@@ -50838,7 +50888,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_isNormal"
     },
     {
       "name": "CGFloat.isFinite",
@@ -50856,7 +50907,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_isFinite"
     },
     {
       "name": "CGFloat.isZero",
@@ -50874,7 +50926,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_isZero"
     },
     {
       "name": "CGFloat.isSubnormal",
@@ -50892,7 +50945,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_isSubnormal"
     },
     {
       "name": "CGFloat.isInfinite",
@@ -50910,7 +50964,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_isInfinite"
     },
     {
       "name": "CGFloat.isNaN",
@@ -50928,7 +50983,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_isNaN"
     },
     {
       "name": "CGFloat.isSignalingNaN",
@@ -50946,7 +51002,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_isSignalingNaN"
     },
     {
       "name": "CGFloat.isCanonical",
@@ -50964,7 +51021,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_isCanonical"
     },
     {
       "name": "CGFloat.round(_:)",
@@ -50982,7 +51040,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_round"
     },
     {
       "name": "CGFloat.formRemainder(dividingBy:)",
@@ -51000,7 +51059,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_formRemainder"
     },
     {
       "name": "CGFloat.formTruncatingRemainder(dividingBy:)",
@@ -51018,7 +51078,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_formTruncatingRemainder"
     },
     {
       "name": "CGFloat.formSquareRoot()",
@@ -51036,7 +51097,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_formSquareRoot"
     },
     {
       "name": "CGFloat.addProduct(_:_:)",
@@ -51054,7 +51116,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_addProduct"
     },
     {
       "name": "CGFloat.isEqual(to:)",
@@ -51072,7 +51135,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_isEqual_to"
     },
     {
       "name": "CGFloat.isLess(than:)",
@@ -51090,7 +51154,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_isLess_than"
     },
     {
       "name": "CGFloat.isLessThanOrEqualTo(_:)",
@@ -51108,7 +51173,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_isLessThanOrEqualTo"
     },
     {
       "name": "CGFloat./(_:_:)",
@@ -51126,7 +51192,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_operator_divide"
     },
     {
       "name": "CGFloat./=(_:_:)",
@@ -51144,7 +51211,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/floatingpoint",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_operator_divide_assign"
     },
     {
       "name": "CGFloat.negate()",
@@ -51162,7 +51230,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/signednumeric",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_negate"
     },
     {
       "name": "CGFloat.-(_:)",
@@ -51180,7 +51249,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/signednumeric",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_operator_prefix_minus"
     },
     {
       "name": "CGFloat.Magnitude",
@@ -51198,7 +51268,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/numeric",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_typealias_Magnitude"
     },
     {
       "name": "CGFloat.magnitude",
@@ -51216,7 +51287,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/numeric",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_magnitude"
     },
     {
       "name": "CGFloat.*(_:_:)",
@@ -51234,7 +51306,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/numeric",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_operator_multiply"
     },
     {
       "name": "CGFloat.*=(_:_:)",
@@ -51252,7 +51325,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/numeric",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_operator_multiply_assign"
     },
     {
       "name": "CGFloat.+(_:_:)",
@@ -51270,7 +51344,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/additivearithmetic",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_operator_add"
     },
     {
       "name": "CGFloat.-(_:_:)",
@@ -51288,7 +51363,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/additivearithmetic",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_operator_subtract"
     },
     {
       "name": "CGFloat.+=(_:_:)",
@@ -51306,7 +51382,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/additivearithmetic",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_operator_add_assign"
     },
     {
       "name": "CGFloat.-=(_:_:)",
@@ -51324,7 +51401,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/additivearithmetic",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_operator_subtract_assign"
     },
     {
       "name": "CGFloat.==(_:_:)",
@@ -51342,7 +51420,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_operator_equal"
     },
     {
       "name": "CGFloat.<(_:_:)",
@@ -51360,7 +51439,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/comparable",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_operator_less"
     },
     {
       "name": "CGFloat.Stride",
@@ -51378,7 +51458,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/strideable",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_typealias_Stride"
     },
     {
       "name": "CGFloat.distance(to:)",
@@ -51396,7 +51477,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/strideable",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_distance_to"
     },
     {
       "name": "CGFloat.advanced(by:)",
@@ -51414,7 +51496,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/strideable",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_advanced_by"
     },
     {
       "name": "CGFloat.init(floatLiteral:)",
@@ -51432,7 +51515,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/expressiblebyfloatliteral",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_init_floatLiteral"
     },
     {
       "name": "CGFloat.init(integerLiteral:)",
@@ -51450,7 +51534,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/expressiblebyintegerliteral",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_init_integerLiteral"
     },
     {
       "name": "CGFloat.hash(into:)",
@@ -51468,7 +51553,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/hashable",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_hash_into"
     },
     {
       "name": "CGFloat.description",
@@ -51486,7 +51572,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/customstringconvertible",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_description"
     },
     {
       "name": "CGFloat.customMirror",
@@ -51504,7 +51591,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/customreflectable",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_customMirror"
     },
     {
       "name": "CGFloat.init(from:)",
@@ -51522,7 +51610,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/decodable",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_init_from"
     },
     {
       "name": "CGFloat.encode(to:)",
@@ -51540,7 +51629,62 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/encodable",
-      "area": "Foundation/CGFloat"
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_encode_to"
+    },
+    {
+      "name": "CGFloat.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/hashvalue",
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_hashValue"
+    },
+    {
+      "name": "CGFloat.init(nan:signaling:)",
+      "kind": "init",
+      "declaration": "init(nan payload: CGFloat.RawSignificand, signaling: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/init(nan:signaling:)",
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_init_nan_signaling"
+    },
+    {
+      "name": "CGFloat:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension CGFloat : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
+      "area": "Foundation/CGFloat",
+      "compileProbe": "Foundation/CGFloat/compile_conforms_CVarArg"
     }
   ]
 }
