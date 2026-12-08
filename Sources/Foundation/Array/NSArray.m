@@ -205,13 +205,8 @@ static NSInteger compareBySelector(id one, id other, void *context) {
     _capacity = capacity;
 }
 
-// The new element is retained before the bounds are read and the storage is touched, so that
-// what its retain runs finds the array whole and its count current.
-- (void)insertObject:(id)anObject atIndex:(NSUInteger)index {
-    [anObject retain];
-    if (anObject == nil || index > _count) {
-        NASHI_UNIMPLEMENTED("NSMutableArray.insert(_:at:)");
-    }
+// Stores an element its caller has already retained at an index already checked against _count.
+- (void)storeRetainedObject:(id)anObject atIndex:(NSUInteger)index {
     [self makeRoom];
     memmove(&_objects[index + 1], &_objects[index], (_count - index) * sizeof(id));
     _objects[index] = anObject;
@@ -219,11 +214,23 @@ static NSInteger compareBySelector(id one, id other, void *context) {
     _mutations++;
 }
 
+// The new element is retained before the bounds are read and the storage is touched, so that
+// what its retain runs finds the array whole and its count current.
+- (void)insertObject:(id)anObject atIndex:(NSUInteger)index {
+    [anObject retain];
+    if (anObject == nil || index > _count) {
+        NASHI_UNIMPLEMENTED("NSMutableArray.insert(_:at:)");
+    }
+    [self storeRetainedObject:anObject atIndex:index];
+}
+
+// Retained first for the same reason as in insertObject:atIndex:; the end is read after it.
 - (void)addObject:(id)anObject {
     if (anObject == nil) {
         NASHI_UNIMPLEMENTED("NSMutableArray.add(_:)");
     }
-    [self insertObject:anObject atIndex:_count];
+    [anObject retain];
+    [self storeRetainedObject:anObject atIndex:_count];
 }
 
 // The element leaves the storage before it is released, so that what its release runs finds
