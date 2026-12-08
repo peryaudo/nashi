@@ -568,6 +568,14 @@ Format initializers
 
 ## Not probed
 
+Lossy conversion to Shift JIS, Japanese EUC and Windows Latin 1 was unrecorded; the public
+probes `data_lossy_shift_jis`, `data_lossy_euc_jp` and `data_lossy_windows_1252` now ask, and
+the oracle answer, not E6, decides. Whole domains with no generating rule are asked by public
+probes (R68): `shift_jis_*`, `euc_jp_*` and `windows_1252_*` (every byte, every lead and trail
+pair, every scalar of U+0000 to U+FFFF), `maximumLengthOfBytes_every_encoding`, and for the
+percent sets `percent_path_colon_*` and `percent_host_bracket*` (the colon positions and the
+bracketed host of X11).
+
 A probe that ends the process gets no golden (PROMPT.md §7.2), and a probe may not depend on
 the current locale (PROMPT.md §7.1), so these stay open; the implementation may do whatever the
 documentation permits (PROMPT.md §3):
@@ -773,8 +781,8 @@ Answered by the oracle run (public goldens), as the implementation uses them:
 - E5. `precomposedStringWithCompatibilityMapping` does not compose U+FF76 U+FF9E to U+30AC and
   is not idempotent (`precomposedCompatibility_voiced_kana`, `normalization_idempotent`).
 - E6. Lossy ISO Latin 1 writes `?` for U+0159 and U+4E2D (`data_iso_latin1_lossy`); a lossy
-  conversion to Windows Latin 1 or Shift JIS writes `?` too (not probed, Core Foundation's
-  substitute for Latin 1 taken).
+  conversion to Windows Latin 1 or Shift JIS writes `?` too (taken from Core Foundation's
+  substitute for Latin 1; see "Not probed" until the oracle answers `data_lossy_*`).
 - E7. With `tr_TR`, capital I folds to dotless small i and a case-insensitive search for U+0131
   finds the I at UTF-16 offset 1 of `"DIYARBAKIR"`; with `en_US` and without a locale it does neither
   (`folding_locale_turkish`, `range_locale_turkish`); which other locales do so is X8.
