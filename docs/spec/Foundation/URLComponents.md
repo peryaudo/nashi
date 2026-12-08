@@ -27,10 +27,22 @@ decides (PROMPT.md §3).
 
 M4
 
-The oracle has run: every public probe of the area has a golden under
-`conformance/goldens/Foundation/URLComponents/`. "Answered by the oracle run" states what they
-record, item by item of "Unspecified"; where a golden and a page disagree the golden decides
-(RULEBOOK R2). What no public golden records is under "Not probed".
+The oracle has run for U1 to U26: each of their public probes has a golden under
+`conformance/goldens/Foundation/URLComponents/`. The public probes of U27 to U30 have no golden
+on the branch yet: `bridge_any_dynamic_cast`, `bridge_object_copy_to_value`,
+`bridge_object_init_to_value`, `bridge_value_round_trip`,
+`bridge_value_round_trip_after_setters`, `bridge_value_round_trip_empty`,
+`bridge_value_to_object_class`, `init_encoding_false_password_unescaped_colon`,
+`init_string_password_escaped_colon`, `init_string_password_unescaped_colon`,
+`NSURLComponents_class_name`, `NSURLComponents_subclass_copy_type`,
+`NSURLComponents_subclass_designated_init`, `NSURLComponents_subclass_inherited_init`,
+`NSURLQueryItem_init_class_name`, `url_password_escaped_colon`, `url_password_unescaped_colon`,
+`URLQueryItem_bridge_from_object_nil_value`, `URLQueryItem_bridge_round_trip_empty_strings`,
+`URLQueryItem_bridge_to_object`, and the seven `NSStringFromClass_…` probes of U30. Until the
+oracle path commits their goldens, A27 to A29 below are provisional and judge nothing, and U30
+has no answer. "Answered by the oracle run" states what the goldens record, item by item of
+"Unspecified"; where a golden and a page disagree the golden decides (RULEBOOK R2). What no
+public golden records is under "Not probed".
 
 ## Scope
 
@@ -281,6 +293,18 @@ holdout set.
   `url_password_unescaped_colon`, `init_string_password_escaped_colon`,
   `url_password_escaped_colon` (`password_with_colons` already shows the decoded password
   `a:b:c` through `init(string:)`, A5).
+- U30. The name `NSStringFromClass(_:)` [D-ref of U28] gives a Swift class of the program's
+  own, which the page does not state for Swift: the module-qualified `Module.Name`, a mangled
+  `_Tt…` name, or another form, and whether the kind of declaration changes it. Inputs: a
+  top-level root class, a class nested in a struct, a class local to a function, a `private`
+  top-level class, a generic class at `Int` and at `String`, top-level subclasses of `NSObject`
+  and of `NSURLComponents`, and, for contrast, `NSObject`, `NSURLComponents` and
+  `NSURLQueryItem` themselves. Each probe masks the probe host's module name (plain and
+  length-prefixed) and a private discriminator's 32-character hash, which differ between builds,
+  and records whether the name starts with `_Tt`. Probes: `NSStringFromClass_top_level_class`,
+  `NSStringFromClass_nested_class`, `NSStringFromClass_local_class`,
+  `NSStringFromClass_private_class`, `NSStringFromClass_generic_class`,
+  `NSStringFromClass_NSObject_subclasses`, `NSStringFromClass_framework_classes`.
 
 ## Answered by the oracle run
 
@@ -442,7 +466,7 @@ the string `https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2F
   set as an item give the query `a%20b=c%26d` (`NSURLQueryItem_fields_in_components`); its copy is
   an `NSURLQueryItem` with the same name and value, a `nil` value included, and not the receiver
   (`NSURLQueryItem_copy_fields`, `NSURLQueryItem_copy_nil_value`, `NSURLQueryItem_copy_identity`).
-- A27 (U27). A value through its object and back is equal to it and keeps its encoded
+- A27 (U27). Provisional until its goldens reach the branch. A value through its object and back is equal to it and keeps its encoded
   components: `https://u%40x:p%3Aq@example.com:8443/a%20b/c?q=1&r=two%20words#frag%2Fx` with the
   port 8443 (`bridge_value_round_trip`); the empty value, with `nil` scheme, host and query and
   the empty path (`bridge_value_round_trip_empty`); and a value built by setters with the port
@@ -458,7 +482,7 @@ the string `https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2F
   (`URLQueryItem_bridge_to_object`); an object with a `nil` value converts to an equal item with a
   `nil` value (`URLQueryItem_bridge_from_object_nil_value`), and empty strings go through the
   object and back (`URLQueryItem_bridge_round_trip_empty_strings`).
-- A28 (U28). `NSURLComponents()` is an object of the class `_NSSwiftURLComponents`
+- A28 (U28). Provisional until its goldens reach the branch. `NSURLComponents()` is an object of the class `_NSSwiftURLComponents`
   (`NSURLComponents_class_name`), and `NSURLQueryItem(name:value:)` one of `_NSSwiftURLQueryItem`
   (`NSURLQueryItem_init_class_name`). The copy of an object of a program's own subclass of
   `NSURLComponents`, made by its inherited `init()`, is neither of that subclass nor an
@@ -467,7 +491,7 @@ the string `https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2F
   initializers make objects of other classes, and `copy(with:)`, documented to return a new
   instance, returns no `NSURLComponents` for that subclass. The oracle run left no golden for
   `NSURLComponents_subclass_inherited_init` and `NSURLComponents_subclass_designated_init`.
-- A29 (U29). `http://u:a:b@h` parses through `init(string:)` and through
+- A29 (U29). Provisional until its goldens reach the branch. `http://u:a:b@h` parses through `init(string:)` and through
   `init(string:encodingInvalidCharacters: false)` with the encoded user `u`, the encoded password
   `a:b` and `string` as given (`init_string_password_unescaped_colon`,
   `init_encoding_false_password_unescaped_colon`), and through `URL(string:)` with the user `u`,
@@ -482,7 +506,7 @@ No public golden records these; each stays open until a probe with the stated in
 
 - N1 to N4 are now the items U22 to U25, which the oracle run answered (A22 to A25).
 - N5. The units of the ranges when `string` is not ASCII; no input is known that makes it so.
-- N6 to N8 are now the items U27 to U29, which the oracle run answered (A27 to A29). The members
+- N6 to N8 are now the items U27 to U29 (A27 to A29, provisional). The members
   of the two classes `api-docs` does not transcribe stay unprobed (see "On the target").
 - N9. What the copy of an object of a program's own subclass of `NSURLComponents` is: A28 shows
   only what it is not. Settled by a probe that records, of `Sub().copy(with: nil)` with
@@ -499,6 +523,9 @@ No public golden records these; each stays open until a probe with the stated in
   an `_NSSwiftURLQueryItem` with the same name and value, the documented copy; settled by a probe
   like N9's for `NSURLQueryItem(name:value:)` in a subclass.
 
+- N12. A class with an `@objc(Name)` attribute, by `NSStringFromClass(_:)`: the Linux toolchain
+  has no Objective-C interop and rejects `@objc`, so no probe source builds on both (R41).
+
 ## Probes
 
 - Compile probes (§7.5 item 2), one per symbol, named `compile_<symbol>`; each only binds the
@@ -511,15 +538,8 @@ No public golden records these; each stays open until a probe with the stated in
   another member or with `URL`, `JSONEncoder`, `Set`), plus the probes of U1–U21.
 - About one probe in five is in the holdout tree, spread over every symbol group above; compile
   probes are all public.
-- Holdout probes of U22 to U26 (other inputs than the public ones): a query table with the
-  character first (`c` + `z`) and a path table in the first segment of a relative path; a user
-  `u:v` written out and parsed again; a password `%3A%3A` set through `percentEncodedPassword`;
-  two copies of one `NSURLComponents` compared with each other; an `NSURLQueryItem` with non-ASCII
-  name and value; the copy of an `NSURLQueryItem` with empty strings. U25 is covered from the
-  holdout by a `nil` and an empty value under another name. Holdout probes of U27 and U29: an
-  IPv6 host with an escaped non-ASCII path and query through `NSURLComponents` and back; a query
-  item with non-ASCII name and value through `NSURLQueryItem` and back; `URL(string:)` of a
-  password with three colons.
+- Every item of "Unspecified" is also covered from the holdout set with other inputs than the
+  public probes'; what each holdout probe does is written only under `conformance/holdout/`.
 - No probe depends on time, locale, the network, or the file system. The one `file:` URL is
   built from a string and never opened.
 
