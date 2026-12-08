@@ -157,9 +157,10 @@ What was declared, every body `nashiUnimplemented("<name in api-docs>")` until t
   formatter object itself, not a copy (O-F1, O-F4). Nothing in this may depend on a probe's
   name or input (PROMPT.md §2.3.1).
 - `Sources/Foundation/JSON/DateFormatterName.swift`: names of the area `Foundation/DateFormatter`
-  that this area does not build without [DFm], each with its entry in `api-docs`: the classes
-  `Formatter` (an `NSObject` subclass with the Objective-C name `NSFormatter`, no member) and
-  `DateFormatter` (`NSDateFormatter`; unchecked `Sendable`, which the payload of a case of a
+  that this area does not build without [DFm], each with its entry in `api-docs`: the class
+  `DateFormatter` (`NSDateFormatter`; a subclass of the `Formatter` that
+  `Sources/Foundation/Formatter/Formatter.swift` declares for `Foundation/ISO8601DateFormatter`;
+  unchecked `Sendable`, which the payload of a case of a
   `Sendable` enumeration needs and `api-docs` records), the four properties the public probes
   of this area set (`dateFormat`, `calendar`, `locale`, `timeZone`), and `date(from:)`, which
   the strategy calls. No member states a selector. `DateFormatter()` is the initializer the
@@ -171,12 +172,12 @@ What was declared, every body `nashiUnimplemented("<name in api-docs>")` until t
   `_number_mismatch`, reach `date(from:)`. Their whole use of the formatter: the Gregorian
   calendar, the locale `en_US_POSIX`, the time zones `UTC` and `Asia/Tokyo`, and the patterns
   `yyyy-MM-dd HH:mm`, `yyyy-MM-dd`, `dd.MM.yyyy` and `yyyyMMdd`. `Foundation/DateFormatter`
-  and `Foundation/ISO8601DateFormatter` stand later in `BACKLOG.md` and take the two classes
-  over; until one of them or this unit implements the five members, those eight probes end in
-  the trap.
+  takes the class over; this unit implements the five members as far as "What Nashi
+  implements" states.
 
 Not declared: the conformances to `TopLevelDecoder` and `NetworkDecoder` ("Scope"); a
-conformance of `DateFormatter` other than `Sendable`; any member of `Formatter`.
+conformance of `DateFormatter` other than `Sendable`; `Formatter` itself, which this area
+neither declares nor extends.
 
 ## What Nashi implements
 
