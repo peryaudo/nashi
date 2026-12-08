@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// W10: a mutable dictionary of mutable array, string and data gives the same binary bytes as the immutable Swift equivalent.
+// W10: a mutable dictionary of mutable array, string and data gives binary data that reads back equal to that of the immutable Swift equivalent (key order of binary output is not fixed, so bytes are not compared).
 import Foundation
 import ProbeKit
 
@@ -12,5 +12,12 @@ func probe_Foundation_PropertyList_w10_mutable_inputs_binary(_ r: Recorder) {
     let d1 = try? PropertyListSerialization.data(fromPropertyList: m, format: .binary, options: 0)
     let d2 = try? PropertyListSerialization.data(fromPropertyList: i, format: .binary, options: 0)
     r.record("both_ok", d1 != nil && d2 != nil)
-    r.record("equal", d1 == d2)
+    r.record("lengths_equal", d1?.count == d2?.count)
+    let b1 = d1.flatMap { try? PropertyListSerialization.propertyList(from: $0, options: [], format: nil) } as? NSDictionary
+    let b2 = d2.flatMap { try? PropertyListSerialization.propertyList(from: $0, options: [], format: nil) } as? NSDictionary
+    r.record("read_back_equal", b1 != nil && b1 == b2)
+    r.record("keys", (b1?.allKeys as? [String])?.sorted())
+    r.record("a", b1?["a"] as? [String])
+    r.record("s", b1?["s"] as? String)
+    r.record("x", (b1?["x"] as? Data).map { Array($0) })
 }

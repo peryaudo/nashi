@@ -766,11 +766,16 @@ until the oracle has run its probes.
 
 ## Ended the process
 
-Nothing is recorded yet: the oracle has not run the area. The calls marked "May end the process"
-are V3 (the struct and the optional), V6, W2, W7, B9 at 2000, P14 at 5000, Q3, M4, S2, S3, S7,
-S10 and L3. For each one that ends the oracle host's process the probe is removed and this
-section records that the process ended, the precondition as a property of the receiver and the
-inputs, and the probes that bound it, and nothing of the host's log (RULEBOOK R66).
+S7: `PropertyListSerialization.writePropertyList(_:to:format:options:error:)` with format
+`.openStep`, on an opened `OutputStream(toMemory:)` and the array `["a", "b"]`, produced no
+golden: the oracle recorded no answer and did not quarantine it, so the probe is taken to have
+ended the process and is removed. Precondition, as far as it can be stated: the format is
+`.openStep` (a format the stream writer does not write); that the stream or the value matters
+is not known, and no precondition narrower than the format can be given. The probes that bound
+it: S1 (`writePropertyList` with `xml` and `binary` on the same kind of stream, answered), W2
+(`data(fromPropertyList:format:.openStep)`, answered with an error record), and S5 and S6
+(`writePropertyList` failing without ending the process). The other calls marked "May end the
+process" were answered.
 
 ## Probes
 
