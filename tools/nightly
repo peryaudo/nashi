@@ -75,6 +75,8 @@ def main():
             with open(os.path.join(ROOT, "BACKLOG.md"), "w") as f:
                 f.write("\n".join(lines[:first] + [line] + lines[first:]))
             paths.append("BACKLOG.md")
+        subprocess.run([os.path.join(ROOT, "tools", "readme-status")], cwd=ROOT, check=True)  # README's block follows STATUS.json
+        paths.append("README.md")
         done = re.findall(r"M(\d+)", ([l for l in open(os.path.join(ROOT, "BACKLOG.md")) if l.startswith("## Completed milestones:")] or [""])[0])
         message = "[M%d][nightly] Record the full run of %s\n\nEvery public and holdout probe ran on %s. %s" % (
             max(map(int, done), default=-1) + 1, sys.argv[1], commit[:8],
