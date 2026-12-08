@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // How a Swift Error becomes an NSError and an NSError an Error
 // (docs/spec/Foundation/NSError.md, D28 to D40). None of what is here has a documentation page;
-// all of it is known from Apple's published sources (PROMPT_AMENDMENTS item 28):
+// all of it is known from Apple's published sources (PROMPT.md §2.1 item 1):
 //
 // - swiftlang/swift, stdlib/public/core/ErrorType.swift: the requirements of Error (`_domain`,
 //   `_code`, `_userInfo`, `_getEmbeddedNSError()`), which the runtime reads when it makes an
