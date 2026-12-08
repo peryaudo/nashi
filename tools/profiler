@@ -283,14 +283,21 @@ class Profiler:
         self.machine, self.lock = Machine(), threading.Lock()
 
     def summary(self, name, agents, now, since=None):
-        times, models, expiries, by_role = dict.fromkeys(CATS, 0.0), {}, [], {}
+        times, models, expiries, by_role, by_model = dict.fromkeys(CATS, 0.0), {}, [], {}, {}
         first = min((a.first for a in agents if a.first), default=None)
         last = max((a.last for a in agents if a.last), default=None)
         for a in agents:
+            counts = {}
+            for _, _, model, _ in a.messages.values():
+                m = next((x for x in MODELS if x in model), None)
+                if m:
+                    counts[m] = counts.get(m, 0) + 1
+            main = max(counts, key=counts.get) if counts else "other"
             for s, e, cat in a.segments(now):
                 if since is None or e > since:
                     times[cat] += e - max(s, since or s)
                     by_role[a.role] = by_role.get(a.role, 0.0) + e - max(s, since or s)
+                    by_model[main] = by_model.get(main, 0.0) + e - max(s, since or s)
             for start, _, model, usage in a.messages.values():
                 if since is None or start >= since:
                     m = next((x for x in MODELS if x in model), "other")
@@ -309,7 +316,7 @@ class Profiler:
         end = now if running else last
         return {"name": name, "times": times, "models": models, "expiries": expiries, "start": start,
                 "end": end, "running": running, "wall": (end - start) if start and end else 0,
-                "by_role": by_role,
+                "by_role": by_role, "by_model": by_model,
                 "util": self.machine.average(start, end) if start and end else None}
 
     def data(self):
@@ -335,7 +342,7 @@ class Profiler:
             recent = loops[:RECENT]
             since = min((l["start"] for l in recent), default=None)
             total = {"name": f"most recent {len(recent)} loops", "times": dict.fromkeys(CATS, 0.0), "models": {},
-                     "expiries": [], "wall": 0, "by_role": {}}
+                     "expiries": [], "wall": 0, "by_role": {}, "by_model": {}}
             for l in recent:
                 total["wall"] += l["wall"]
                 total["expiries"] += l["expiries"]
@@ -343,6 +350,8 @@ class Profiler:
                     total["times"][c] += l["times"][c]
                 for role, seconds in l["by_role"].items():
                     total["by_role"][role] = total["by_role"].get(role, 0.0) + seconds
+                for m, seconds in l["by_model"].items():
+                    total["by_model"][m] = total["by_model"].get(m, 0.0) + seconds
                 for m, row in l["models"].items():
                     mine = total["models"].setdefault(m, dict.fromkeys(row, 0))
                     for k, v in row.items():
@@ -364,7 +373,7 @@ table{border-collapse:collapse;margin-top:4px} td,th{padding:1px 8px;text-align:
 th{font-weight:500;color:#555} td:first-child,th:first-child{text-align:left}
 .key span{display:inline-block;margin-right:12px} .key i{display:inline-block;width:10px;height:10px;margin-right:4px}
 svg{display:block;width:100%}
-.label{color:#555;margin-top:6px} .label .key span{margin:0 0 0 10px} .model{margin-top:2px}
+.label{color:#555;margin-top:6px} .label .key span{margin:0 0 0 10px} .model{margin-top:2px} summary{cursor:pointer}
 </style></head><body>
 <h1>Nashi profiler</h1>
 <div class="key" id="key"></div>
@@ -406,6 +415,15 @@ function roles(r){
   const segs=all.map(([k,v])=>{const n=k.replace("nashi-","");return [n,v,roleColor(n),`${n}: ${dur(v)} (${pct(v,sum)})`]});
   const key=segs.map(([n,,c])=>`<span><i style="background:${c}"></i>${esc(n)}</span>`).join("");
   return `<div class="label">time by role <span class="key">${key}</span></div>${stacked(segs,sum)}`}
+const MODEL_COLORS={fable:"#b279a2",opus:"#4c78a8",sonnet:"#f58518",other:"#8c8c8c"};
+function modelShare(r){
+  const all=Object.entries(r.by_model||{}).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]),sum=all.reduce((a,b)=>a+b[1],0);
+  if(!sum)return "";
+  const segs=all.map(([m,v])=>{const t=(r.models||{})[m];
+    const more=t?` · ${num(t.output_tokens)} output tokens · ${num(t.requests)} requests`:"";
+    return [m,v,MODEL_COLORS[m]||"#8c8c8c",`${m}: ${dur(v)} of agent time (${pct(v,sum)})${more}`]});
+  const key=segs.map(([n,v,c])=>`<span><i style="background:${c}"></i>${esc(n)} ${pct(v,sum)}</span>`).join("");
+  return `<div class="label">agent time by model <span class="key">${key}</span></div>${stacked(segs,sum)}`}
 function models(r){
   const list=Object.entries(r.models);
   const totals=list.map(([,v])=>Object.keys(KEYS).reduce((a,k)=>a+v[k],0)),max=Math.max(1,...totals);
@@ -415,11 +433,11 @@ function models(r){
     const segs=Object.entries(KEYS).map(([k,[n,c]])=>[n,v[k],c,`${m} ${n}: ${num(v[k])} tokens (${pct(v[k],totals[i]||1)})`]);
     return `<div class="model"><span>${esc(m)}</span> <span class="dim">${num(totals[i])} tokens · cache-read ratio ${all?pct(v.cache_read_input_tokens,all):"–"} · ${v.requests} requests · </span><span class="${v.expiries?"red":"dim"}">${v.expiries} cache expiries</span>${stacked(segs,max)}</div>`}).join("");
   const ex=r.expiries.map(e=>`<div class="red" title="${esc(e.command)}">cache expiry: ${esc(e.role)} ${esc(e.agent)} waited ${dur(e.gap)} after: ${esc(e.command.slice(0,110))||"(no command)"}</div>`).join("");
-  return (rows?`<div class="label">tokens by model <span class="key">${key}</span></div>${rows}`:"")+ex}
+  return (rows?`<details data-k="${esc(r.name)}"${OPEN.has(r.name)?" open":""}><summary class="label">tokens by model <span class="key">${key}</span></summary>${rows}</details>`:"")+ex}
 function row(r){
   const u=r.util?` · avg CPU ${r.util.cpu.toFixed(0)}%, memory ${r.util.mem.toFixed(0)}%`:"";
   const when=r.start?` <span class="dim">${new Date(r.start*1000).toLocaleString()}${r.running?" · running":""}${u}</span>`:`<span class="dim">${u}</span>`;
-  return `<div class="row"><span class="name">${esc(r.name)}</span>${when}${roles(r)}${bar(r)}${models(r)}</div>`}
+  return `<div class="row"><span class="name">${esc(r.name)}</span>${when}${roles(r)}${modelShare(r)}${bar(r)}${models(r)}</div>`}
 function strip(d){
   const t1=d.now,t0=t1-86400,X=t=>(t-t0)/86400*1000,Y=v=>88-v*0.86;
   const line=i=>d.machine.filter(s=>s[0]>=t0).map(s=>X(s[0]).toFixed(1)+","+Y(s[i]).toFixed(1)).join(" ");
@@ -430,6 +448,8 @@ function strip(d){
   const last=d.machine[d.machine.length-1];
   if(last)out+=`<rect x="0" y="0" width="1000" height="90" fill="transparent"><title>now: CPU ${last[1]}%, memory ${last[2]}%</title></rect>`;
   document.getElementById("strip").innerHTML=out}
+const OPEN=new Set();
+document.addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k!==undefined)e.target.open?OPEN.add(k):OPEN.delete(k)},true);
 async function tick(){
   try{const d=await (await fetch("/api/data")).json();strip(d);
     document.getElementById("total").innerHTML=row(d.total)+row(d.supervisor);
