@@ -646,7 +646,11 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
 - A4. `appendingPathExtension(_:)`: `txt` on `/a/b`, on `/a/b/` (D28: the slash is removed, and
   whether one is put back), on `/a/b//`, on the root, on no path, on a last component `..`;
   the arguments empty, `.txt`, `t xt`, `t/xt`, `tar.gz`, an extension holding U+200F: "is nil",
-  `absoluteString`, each also from `URL.appendingPathExtension(_:)`.
+  `absoluteString`, each also from `URL.appendingPathExtension(_:)`. The domain of extension
+  characters is recorded whole (`a4_domain`: every code point U+0001 to U+007F as `<c>` in
+  `t<c>xt`, one array of "nil or absoluteString" from `NSURL` and one from `URL`), and the
+  other bidirectional controls (U+200E, U+061C, U+202A to U+202E, U+2066 to U+2069) each by a
+  single probe `a4_b_bidi_<hex>` beside `a4_b_rlm`.
 - A5. `deletingLastPathComponent`: `/a/b`, `/a/b/`, `/a`, the root (D29: a copy; equal to the
   receiver), no path, a single relative component `a` (D29 "the empty string": `nil`, an object
   with an empty relative string, `./`, or `../`), `..`, `a/..`, repeated until past the root, a
@@ -816,6 +820,10 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   against `init(fileURLWithPath:isDirectory: false)` of the same path (D11: `isEqual`, and both
   `absoluteString`s), an invalid scheme (`1x`, empty). "Is nil" and `absoluteString`. The
   encoding domain of the path is recorded whole as in F8, one array of 127 entries.
+  The encoding domain of the host is recorded as well: `x2_host_domain`, host `a<c>b.example`
+  for U+0001 to U+007F, one array of 127 entries; the delimiters `/ ? # @ : [ ] %` hold the
+  entry "apart" there and are probed each alone (`x2_host_delimiter_<name>`), as a call that
+  may end the process.
   Answer for the paths that do not start with `/`: the empty path and `a` ended the process (see
   "Ended the process"). The path `/` gives `http://example.com/` (`x2_path_root`) and `/a` gives
   `http://example.com/a` (`x2_path_slash_a`), neither `nil`.
@@ -899,7 +907,9 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 Each case below ended the oracle host's process on the area's first run (RULEBOOK R64). The
 probe was removed; the precondition is stated as a property of the receiver and the inputs, and
 the probes named bound the case. Of the other calls marked "May end the process" (C8, F8 with a
-NUL, F11 with bytes that are not UTF-8, E3, B9) none ended it.
+NUL, F11 with bytes that are not UTF-8, E3, B9 with a space) none ended it. B9 with empty
+Data, without and with a base, is probed alone (`b9_empty_data_no_base_as_url`,
+`b9_empty_data_with_base_as_url`); their outcome is read from the goldens.
 
 - F3. `NSURL.fileURL(withPath: "")`, the class method whose result is declared `URL` (probe
   `f3_class_empty`, removed). The host reported no exception text. Precondition: the path is not
