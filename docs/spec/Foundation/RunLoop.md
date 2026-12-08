@@ -1136,68 +1136,9 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   the clock read only for limits, margins and the comparisons the items name, weak references
   read after a pool of the probe's own drained, and every timer, message, port and block put
   away or made a no-op before the probe returns.
-- The holdout, each probe beside the public probe that observes the same behavior with other
-  inputs (R60):
-  `b10_block_and_timer_other` beside `b10_block_and_timer`;
-  `b12_block_capture_released_other` beside `b12_block_capture_released`;
-  `b1_perform_returns_first_other` beside `b1_perform_returns_first`;
-  `b3_inModes_one_mode_other` beside `b3_inModes_one_mode`;
-  `b7_block_ends_run_other` beside `b7_block_ends_run`;
-  `b8_order_same_mode_other` beside `b8_order_same_mode`;
-  `c1_current_identity_other` beside `c1_current_identity`;
-  `c3_mode_in_timer_block_other` beside `c3_mode_in_timer_block`;
-  `c5_nested_modes_other` beside `c5_nested_modes`;
-  `c6_mode_during_fire_other` beside `c6_mode_during_fire`;
-  `e10_run_until_queued_block_other` beside `e10_run_until_queued_block`;
-  `e12_accept_input_due_timer_other` beside `e12_accept_input_due_timer`;
-  `e13_nested_same_mode_run_other` beside `e13_nested_same_mode_run`;
-  `e1_empty_mode_results_other` beside `e1_empty_mode_results`;
-  `e4_limit_reached_result_other` beside `e4_limit_reached_result`;
-  `e5_due_timer_only_other` beside `e5_due_timer_only`;
-  `e6_due_and_never_due_other` beside `e6_due_timer_with_other`;
-  `e7_invalidated_timer_mode_other` beside `e7_invalidated_timer_mode`;
-  `e9_after_fired_timer_other` beside `e9_after_fired_timer`;
-  `f10_set_fire_date_advance_other` beside `f10_set_fire_date_advance`;
-  `f10_set_fire_date_unscheduled_other` beside `f10_set_fire_date_unscheduled`;
-  `f11_tolerance_values_other` beside `f11_tolerance_values`;
-  `f12_state_after_invalidate_other` beside `f12_state_after_invalidate`;
-  `f1_state_init_block_other` beside `f1_state_init_block`;
-  `f1_state_init_fireAt_other` beside `f1_state_init_fireAt`;
-  `f3_fire_date_exact_other` beside `f3_fire_date_exact`;
-  `f4_interval_init_block_other` beside `f4_interval_init_block`;
-  `f4_interval_nonrepeating_other` beside `f4_interval_nonrepeating`;
-  `f6_isValid_in_block_nonrepeating_other` beside `f6_isValid_in_block_nonrepeating`;
-  `f7_fire_date_after_fired_other` beside `f7_fire_date_after_fired`;
-  `f8_fire_date_invalidated_unfired_other` beside `f8_fire_date_invalidated_unfired`;
-  `f9_repeating_schedule_kept_other` beside `f9_repeating_schedule_kept`;
-  `k3_mode_constants_other` beside `k3_mode_constants`;
-  `l2_equality_other` beside `l2_equality`;
-  `l2_hash_and_set_other` beside `l2_hash_and_set`;
-  `l3_raw_value_unchanged_other` beside `l3_raw_value_unchanged`;
-  `p1_port_only_result_other` beside `p1_port_only_result`;
-  `p3_two_modes_remove_one_other` beside `p3_two_modes_remove_one`;
-  `s10_cancel_all_for_target_other` beside `s10_cancel_all_for_target`;
-  `s13_from_timer_iterating_other` beside `s13_from_timer_iterating`;
-  `s1_returns_before_send_other` beside `s1_returns_before_send`;
-  `s2_one_mode_other` beside `s2_one_mode`;
-  `s3_order_sorted_other` beside `s3_order_sorted`;
-  `s7_cancel_before_run_other` beside `s7_cancel_before_run`;
-  `t11_limitDate_in_block_with_other_other` beside `t11_limitDate_in_block_with_other`;
-  `t2_limitDate_one_timer_other` beside `t2_limitDate_one_timer`;
-  `t2_limitDate_two_timers_other` beside `t2_limitDate_two_timers`;
-  `t3_other_mode_not_fired_other` beside `t3_other_mode_not_fired`;
-  `t4_two_modes_once_other` beside `t4_two_modes_once`;
-  `t5_added_twice_once_other` beside `t5_added_twice_once`;
-  `t6_common_in_default_other` beside `t6_common_in_default`;
-  `t7_order_past_dates_other` beside `t7_order_past_dates`;
-  `v1_fire_unscheduled_nonrepeating_other` beside `v1_fire_unscheduled_nonrepeating`;
-  `v1_fire_unscheduled_repeating_other` beside `v1_fire_unscheduled_repeating`;
-  `v2_fire_keeps_schedule_unscheduled_other` beside `v2_fire_keeps_schedule_unscheduled`;
-  `v3_fire_scheduled_not_due_other` beside `v3_fire_scheduled_not_due`;
-  `v6_invalidate_in_block_third_other` beside `v6_invalidate_in_block_third`;
-  `v6_invalidate_state_other` beside `v6_invalidate_state`;
-  `v8_target_kept_unscheduled_other` beside `v8_target_kept_unscheduled`;
-  `v9_selector_receives_timer_other` beside `v9_selector_receives_timer`.
+- The holdout (kept under the protected paths) holds, for most behaviors observed by a public
+  probe, a second probe of the same behavior with other inputs (R60). The memo names none of
+  them; the files under `conformance/holdout/Foundation/RunLoop/` are the record.
 - Nothing under `Sources/` was read or written for the probes, and whether a probe builds or
   passes on Linux shaped none of them.
 
