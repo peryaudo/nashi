@@ -748,7 +748,7 @@ release 5.4); the sources each part is adapted from are recorded in `THIRD_PARTY
   `_cfStringEncodingConvert` and `_cfMakeStringFromBytes`, which Nashi's `Foundation` replaces
   (`@_dynamicReplacement`); on the target it also hands ISO Latin 1, Mac OS Roman and Japanese
   EUC to the first, and Mac OS Roman and Japanese EUC to the second
-  (`ThirdParty/swift-foundation/README.md`, change 7): upstream's own table reads byte 0x80 of
+  (`ThirdParty/swift-foundation/README.md`, `string-data-cf-encodings`): upstream's own table reads byte 0x80 of
   Mac OS Roman as U+00A0, where the simulator reads U+00C4 (`macOSRoman_decode_single_bytes`),
   and upstream hands Japanese EUC to an ICU converter, which on the target read no input of
   `euc_jp_decode_single_bytes` as text, ASCII included.
@@ -979,6 +979,13 @@ existing probes pass; `inverted` of a set other than `decimalDigits`; equality a
 `StringTransform` values; `String.EnumerationOptions` values built with `init(rawValue:)` from a
 value no constant has. Each would be settled by a probe recording the member's answer over the
 inputs just named.
+
+Not probed (alphanumerics and the Todhri letters): whether `alphanumerics` holds U+105C0 to
+U+105F3, which the target's `letters` leaves out though Unicode 16.0 makes them Lo
+(`docs/spec/Foundation/NSString.md`, A38, O-Y; that run recorded `letters`, `decimalDigits` and
+`whitespaces` only). Nashi takes `alphanumerics` as `letters` with the categories N*, so that
+`letters` stays inside it, and leaves them out. A probe recording, for each scalar of U+105C0 to
+U+105F3, whether `"<scalar>".rangeOfCharacter(from: .alphanumerics)` is nil settles it.
 
 Added in answer to review (public probes beside the holdout ones; goldens are the oracle's):
 Mac OS Roman through the String members whole (`macOSRoman_encode_scalars_0000_02ff`,
