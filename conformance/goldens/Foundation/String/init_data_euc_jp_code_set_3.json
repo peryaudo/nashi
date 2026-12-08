@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/init_data_euc_jp_code_set_3",
+  "records": [
+    {
+      "key": "code_set_3",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "code_set_1",
+      "kind": "value",
+      "value": ["3042"]
+    },
+    {
+      "key": "code_set_2",
+      "kind": "value",
+      "value": ["ff71"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55ed460c2dd2646b1076d8da5476b1fd89a3cf7d1545b3f38a7d15e4c011b4af"
+}

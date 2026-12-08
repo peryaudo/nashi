@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/maximumLengthOfBytes_euc_jp",
+  "records": [
+    {
+      "key": "kana_a",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "ascii",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "675a7d11195b08af0f73b90037989bab147bb83daed1c1bcb954a114ea8d98fb"
+}

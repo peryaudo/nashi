@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/canBeConverted_euc_jp_halfwidth_kana",
+  "records": [
+    {
+      "key": "halfwidth_a",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "halfwidth_run",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fullwidth_a",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "156c4af9ed49090d583217fdee16254f6f579cf7046b4893ca174e47dc565c0d"
+}
