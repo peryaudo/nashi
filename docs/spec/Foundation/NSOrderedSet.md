@@ -746,8 +746,8 @@ O, T, M, W, P, X). A line is what the oracle recorded, not a reading of it; wher
 alternative in an item above differ, the line decides. A value in a golden is the answer of the
 simulator's runtime, including where the pages are silent. A few answers, read from the lines:
 `m[3] = "x"` on a three-member set appends (`m15_subscript_set_append`); the numbers 1, 1.0 and
-true count as one member (`c11_numbers_equal_across_types`, count; the kept member is observed
-by identity and awaits the oracle re-run of that probe); after a member's text is mutated
+true count as one member (`c11_numbers_equal_across_types`: count 1, and the member kept is the
+first of them, the `NSNumber` of the integer 1, by identity); after a member's text is mutated
 neither the old nor the new text is found (`q6_*`); `description(withLocale:)` with `de_DE`
 prints `1,5` (`t2_description_locale_german`).
 
@@ -790,16 +790,21 @@ prints `1,5` (`t2_description_locale_german`).
 - `c4_array_range_0_4`: members = ["a", "b", "c", "d"]
 - `c4_array_range_1_2`: members = ["b", "c"]
 - `c4_array_range_2_0`: members = []
+- `c4_array_range_3_1`: members = ["d"]
 - `c4_array_range_4_0`: members = []
 - `c4_array_range_with_copy`: count = 2; copies = [0, 1, 1, 0]
+- `c5_orderedset_copyitems_empty`: count = 0
 - `c5_orderedset_copyitems_false`: copies = [0, 0]; same_as_original = [true, true]
 - `c5_orderedset_copyitems_true`: copies = [1, 1]; same_as_original = [false, false]
 - `c5_orderedset_immutable_identity`: same = false; members = ["a", "b"]
 - `c5_orderedset_range_0_4`: members = ["a", "b", "c", "d"]
 - `c5_orderedset_range_1_2`: members = ["b", "c"]
 - `c5_orderedset_range_2_0`: members = []
+- `c5_orderedset_range_3_1`: members = ["d"]
 - `c5_orderedset_range_4_0`: members = []
 - `c5_orderedset_source_changes_later`: count = 2
+- `c6_set_copyitems_empty`: count = 0
+- `c6_set_copyitems_false`: count = 2; copies = [0, 0]
 - `c6_set_copyitems_true`: count = 2; copies = [1, 1]
 - `c6_set_count_and_sorted`: count = 3; sorted = ["a", "b", "c"]
 - `c6_set_order_matches_for_in`: same_order = true
@@ -818,11 +823,12 @@ prints `1,5` (`t2_description_locale_german`).
 - `c10_mutable_class_init_objects`: is_mutable = true; last = "z"
 - `c10_mutable_class_init_orderedset`: is_mutable = true; last = "z"
 - `c10_mutable_class_init_set`: is_mutable = true; last = "z"
+- `c11_numbers_equal_across_types`: count = 1; kept_is = [true, false, false]
 - `c11_string_and_number`: count = 2
 - `e1_enumerate_all`: members = ["a", "b", "c"]; indexes = [0, 1, 2]
 - `e1_enumerate_empty`: calls = 0
 - `e1_enumerate_stop`: calls = 2
-- `e2_enumerate_concurrent`: count = 50; sorted = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46,  ...
+- `e2_enumerate_concurrent`: count = 50; sorted = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
 - `e2_enumerate_reverse`: indexes = [2, 1, 0]
 - `e3_enumerate_at_0_2`: indexes = [0, 2]
 - `e3_enumerate_at_0_2_reverse`: indexes = [2, 0]
@@ -831,6 +837,8 @@ prints `1,5` (`t2_description_locale_german`).
 - `e4_allobjects_fresh`: all = ["a", "b", "c"]
 - `e4_empty_enumerator`: nil = true
 - `e4_object_enumerator`: members = ["a", "b", "c"]; further_nil = true
+- `e4_reverse_all_objects`: all = ["c", "b", "a"]
+- `e4_reverse_empty`: nil = true
 - `e4_reverse_enumerator`: members = ["c", "b", "a"]; further_nil = true
 - `e5_for_in`: members = ["a", "b", "c"]
 - `e5_make_iterator`: members = ["a", "b", "c"]; further_nil = true
@@ -885,6 +893,7 @@ prints `1,5` (`t2_description_locale_german`).
 - `m4_insert_x_at_1`: members = ["a", "x", "b", "c"]
 - `m4_insert_x_at_3`: members = ["a", "b", "c", "x"]
 - `m5_insert_indexset`: members = ["a", "x", "b", "y", "c"]
+- `m5_insert_indexset_at_end`: members = ["a", "b", "c", "x"]
 - `m5_insert_indexset_empty`: members = ["a", "b", "c"]
 - `m5_insert_indexset_existing`: members = ["x", "a", "b", "c"]
 - `m6_remove_absent`: members = ["a", "b", "c"]
@@ -892,23 +901,34 @@ prints `1,5` (`t2_description_locale_german`).
 - `m6_remove_member`: members = ["a", "c"]
 - `m7_remove_at_0`: members = ["b", "c"]
 - `m7_remove_at_2`: members = ["a", "b"]
+- `m7_remove_at_last`: members = ["a", "b"]
+- `m7_remove_at_only_member`: count = 0; members = ["b"]
 - `m8_remove_objects_at_0_2`: members = ["b", "d"]
+- `m8_remove_objects_at_all`: count = 0
 - `m8_remove_objects_at_empty`: members = ["a", "b", "c", "d"]
+- `m8_remove_objects_at_last`: members = ["a", "c"]
 - `m9_remove_objects_in_array`: members = ["b"]
 - `m9_remove_objects_in_empty_array`: members = ["a", "b", "c"]
 - `m9_remove_objects_in_range_0_0`: members = ["a", "b", "c", "d"]
 - `m9_remove_objects_in_range_1_2`: members = ["a", "d"]
+- `m9_remove_objects_in_range_3_1`: members = ["a", "b", "c"]
 - `m9_remove_objects_in_range_4_0`: members = ["a", "b", "c", "d"]
 - `m10_remove_all`: count = 0; members = ["c"]
+- `m10_remove_all_array_view`: before = 2; after_count = 0; contains_a = false
+- `m10_remove_all_empty`: count = 0
 - `m11_replace_at_1_new`: members = ["a", "x", "c"]
+- `m11_replace_at_last`: members = ["a", "b", "x"]
 - `m11_replace_with_equal_mutable_string`: count = 3; is_held = false; is_other = true
 - `m11_replace_with_itself`: members = ["a", "b", "c"]
 - `m11_replace_with_member_elsewhere`: members = ["a", "b", "c"]; count = 3
 - `m12_replace_objects_at_0_2`: members = ["x", "b", "y", "d"]
+- `m12_replace_objects_at_empty`: members = ["a", "b", "c"]
+- `m12_replace_objects_at_last`: members = ["a", "b", "x", "y"]
 - `m12_replace_objects_at_member_elsewhere`: members = ["a", "c", "d"]; count = 3
 - `m13_replace_in_0_1_member_elsewhere`: members = ["b", "c", "d"]; count = 3
 - `m13_replace_in_1_1_grows`: members = ["a", "x", "y", "c", "d"]; count = 5
 - `m13_replace_in_1_2_delete`: members = ["a", "d"]; count = 2
+- `m13_replace_in_3_1`: members = ["a", "b", "c", "x"]
 - `m13_replace_in_4_0_append`: members = ["a", "b", "c", "d", "x"]; count = 5
 - `m14_set_object_append`: members = ["a", "b", "c", "x"]
 - `m14_set_object_member_elsewhere`: members = ["a", "b", "c"]; count = 3
@@ -921,8 +941,12 @@ prints `1,5` (`t2_description_locale_german`).
 - `m16_move_to_0`: members = ["b", "d", "a", "c", "e"]
 - `m16_move_to_end_of_remaining`: members = ["b", "c", "d", "e", "a"]
 - `m17_exchange_0_2`: members = ["c", "b", "a"]
+- `m17_exchange_adjacent`: members = ["a", "c", "b", "d"]
+- `m17_exchange_last`: members = ["c", "b", "a"]
 - `m17_exchange_same_index`: members = ["a", "b", "c"]
 - `o1_sortedarray`: sorted = ["a", "b", "c"]; receiver = ["c", "a", "b"]
+- `o1_sortedarray_empty`: sorted = []
+- `o1_sortedarray_equal_keys`: sorted = ["c", "a", "b"]
 - `o2_sortedarray_concurrent`: sorted = ["2", "7", "9", "40"]
 - `o2_sortedarray_stable`: sorted = ["13", "11", "21", "22"]
 - `o3_sort_empty`: count = 0
@@ -931,6 +955,7 @@ prints `1,5` (`t2_description_locale_german`).
 - `o4_sortrange_0_4`: members = ["a", "b", "c", "d"]
 - `o4_sortrange_1_2`: members = ["d", "b", "c", "a"]
 - `o4_sortrange_2_0`: members = ["d", "c", "b", "a"]
+- `o4_sortrange_3_1`: members = ["d", "c", "b", "a"]
 - `o5_inconsistent_comparator`: count = 3; sorted = ["a", "b", "c"]
 - `p1_copy_immutable`: same = true; is_mutable = false
 - `p1_copy_mutable`: same = false; is_mutable = false
@@ -991,13 +1016,16 @@ prints `1,5` (`t2_description_locale_german`).
 - `s6_indexes_stop_after_pass`: indexes = [0, 1]
 - `s7_concurrent_index`: index_passes = true
 - `s7_concurrent_indexes`: calls = 100; indexes = [0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72, 75, 78, 81, 84, 87, 90, 93, 96, 99]
+- `s8_enumerate_at_last`: seen = [1, 3]
+- `s8_index_at_last`: seen = [1, 3]
+- `s8_indexes_at_last`: seen = [1, 3]
 - `t1_description_immutable_empty`: text = "{(\n)}"; utf16 = [123, 40, 10, 41, 125]
-- `t1_description_immutable_nested`: text = "{(\n        (\n        x\n    ),\n    \"a b\"\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 120, 10, 32, 32, 32, 32, 41, 44, 10, 32, 32, 3 ...
+- `t1_description_immutable_nested`: text = "{(\n        (\n        x\n    ),\n    \"a b\"\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 120, 10, 32, 32, 32, 32, 41,  ...
 - `t1_description_immutable_numbers`: text = "{(\n    1,\n    2\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 49, 44, 10, 32, 32, 32, 32, 50, 10, 41, 125]
 - `t1_description_immutable_one`: text = "{(\n    a\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 97, 10, 41, 125]
 - `t1_description_immutable_two`: text = "{(\n    a,\n    b\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 97, 44, 10, 32, 32, 32, 32, 98, 10, 41, 125]
 - `t1_description_mutable_empty`: text = "{(\n)}"; utf16 = [123, 40, 10, 41, 125]
-- `t1_description_mutable_nested`: text = "{(\n        (\n        x\n    ),\n    \"a b\"\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 120, 10, 32, 32, 32, 32, 41, 44, 10, 32, 32, 3 ...
+- `t1_description_mutable_nested`: text = "{(\n        (\n        x\n    ),\n    \"a b\"\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 120, 10, 32, 32, 32, 32, 41, 44 ...
 - `t1_description_mutable_numbers`: text = "{(\n    1,\n    2\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 49, 44, 10, 32, 32, 32, 32, 50, 10, 41, 125]
 - `t1_description_mutable_one`: text = "{(\n    a\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 97, 10, 41, 125]
 - `t1_description_mutable_two`: text = "{(\n    a,\n    b\n)}"; utf16 = [123, 40, 10, 32, 32, 32, 32, 97, 44, 10, 32, 32, 32, 32, 98, 10, 41, 125]
@@ -1006,7 +1034,7 @@ prints `1,5` (`t2_description_locale_german`).
 - `t2_description_locale_posix`: text = "{(\n    1.5\n)}"
 - `t3_description_indent_0`: utf16 = [123, 40, 10, 32, 32, 32, 32, 97, 44, 10, 32, 32, 32, 32, 98, 10, 41, 125]
 - `t3_description_indent_1`: utf16 = [32, 32, 32, 32, 123, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 97, 44, 10, 32, 32, 32, 32, 32, 32, 32, 32, 98, 10, 32, 32, 32, 32, 41, 125]
-- `t3_description_indent_2`: utf16 = [32, 32, 32, 32, 32, 32, 32, 32, 123, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 97, 44, 10, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 98, 10, 32, 32, 32, 32, 32, 32, 32, 32 ...
+- `t3_description_indent_2`: utf16 = [32, 32, 32, 32, 32, 32, 32, 32, 123, 40, 10, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 97, 44, 10, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 98, 10, 32, 32, 32, 32, 32, 32, 32, 32, 41, 125]
 - `t4_debug_description_equal`: equal = true; text = "{(\n    a,\n    b\n)}"
 - `t4_interpolation_equal`: equal = true
 - `t4_string_describing_equal`: equal = true
@@ -1046,8 +1074,12 @@ prints `1,5` (`t2_description_locale_german`).
 - `w1_unionset_three`: count = 4; sorted = ["a", "b", "c", "d"]
 - `w2_minus`: members = ["a", "c"]
 - `w2_minusset`: members = ["b", "c", "d"]
+- `w2_minusset_all`: count = 0
+- `w2_minusset_disjoint`: members = ["a", "b", "c"]
 - `w3_intersect`: members = ["b", "d"]
 - `w3_intersectset`: members = ["a", "c"]
+- `w3_intersectset_all`: members = ["a", "b", "c"]
+- `w3_intersectset_disjoint`: count = 0
 - `w4_intersect_empty`: members = []
 - `w4_intersect_self`: members = ["a", "b", "c"]
 - `w4_intersectset_empty`: members = []
@@ -1057,7 +1089,7 @@ prints `1,5` (`t2_description_locale_german`).
 - `w4_union_empty`: members = ["a", "b", "c"]
 - `w4_union_self`: members = ["a", "b", "c"]
 - `w4_unionset_empty`: members = ["a", "b", "c"]
-- `x1_orders_agree`: order = ["0", "7", "14", "21", "28", "35", "42", "49", "6", "13", "20", "27", "34", "41", "48", "5", "12", "19", "26", "33", "40", "47", "4", "11", "18", "25", "32", "39", "46", "3", "10", "17", "24", ...
+- `x1_orders_agree`: order = ["0", "7", "14", "21", "28", "35", "42", "49", "6", "13", "20", "27", "34", "41", "48", "5", "12", "19", "26", "33", "40", "47", "4", "11", "18", "25", "32", "39", "46", "3", "10", "17", "24" ...
 - `x1_reverse_orders_agree`: enumerator = true; reversed = true; enumerate_reverse = true
 - `x2_index_of_each_member`: equal = true
 - `x2_objects_at_all_equals_array`: equal = true
