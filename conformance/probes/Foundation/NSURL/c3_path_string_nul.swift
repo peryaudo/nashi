@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: Apache-2.0
+// C3: U+0000 in the path of init(string:). May end the process; alone.
+import Foundation
+import ProbeKit
+
+func probe_Foundation_NSURL_c3_path_string_nul(_ r: Recorder) {
+    let n = NSURL(string: "http://example.com/a\u{0}b")
+    r.record("isNil", n == nil)
+    r.record("absoluteString", n?.absoluteString)
+}

@@ -542,6 +542,14 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   resolved), a NUL inside the Swift string (may end the process; alone).
   Answer for the NUL: the process goes on, and the object's `absoluteString` is `nil`
   (`f8_nul_inside`).
+  The domain is recorded for the other creators too, and whether they share the set of
+  `f8_domain` is read from the goldens: `fileURL(withPathComponents:)` with `<c>` inside a
+  component (`f10_domain`, U+0001 to U+007F), and the two file-system-representation creators
+  (`f11_init_domain_ascii`, `f11_class_domain_ascii`: bytes 0x01 to 0x7F; `f11_init_domain_high`,
+  `f11_class_domain_high`: bytes 0x80 to 0xFF, which may end the process; the domain of a C
+  string is bytes, not code points). U+0000 for the string-taking members is probed alone, each
+  as a call that may end the process: `c3_path_string_nul`, `c3_path_encoding_false_nul`,
+  `c3_path_encoding_true_nul`, `a1_nul`, `a4_nul`, `x2_nul`.
 - F9. `NSURLFileScheme`: its text; whether `NSURL(fileURLWithPath: "/nashi/a", isDirectory:
   false).scheme == NSURLFileScheme`.
 - F10. `fileURL(withPathComponents:)`: `["/", "nashi", "a b"]`, `["nashi", "a"]` (no leading
@@ -652,6 +660,11 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   `t<c>xt`, one array of "nil or absoluteString" from `NSURL` and one from `URL`), and the
   other bidirectional controls (U+200E, U+061C, U+202A to U+202E, U+2066 to U+2069) each by a
   single probe `a4_b_bidi_<hex>` beside `a4_b_rlm`.
+  Ordinary non-ASCII characters are probed beside them: `a4_nonascii_<name>` (U+00E9, U+0080,
+  U+00A0, U+3042, U+1F600), and `a4_nonascii_domain` (21 code points from U+0080 to U+10FFFF,
+  from `NSURL` and `URL`); the rule for them is the answer those goldens give, not a
+  statement made before the run. U+0000 in the extension is probed alone (`a4_nul`, may end the
+  process).
   Answer (`a4_domain`, third run): from `NSURL` the result is `nil` for U+0020 and `/` only; the
   other ASCII code points are kept as they are (`! $ & ' ( ) * + , - . : = @ _ ~`, digits
   and letters) or percent-encoded (U+0001 to U+001F, `" # % ; < > ? [ \ ] ^ { | }`, U+0060,
