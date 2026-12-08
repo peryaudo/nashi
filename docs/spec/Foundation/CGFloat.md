@@ -173,7 +173,8 @@ Where Nashi differs from these answers:
 - The qualified name: Nashi declares `CGFloat` in its module `Foundation`, so it is
   `Foundation.CGFloat` (`type_reflecting_name`, `type_reflecting_values` fail). Matching it
   needs a module `CoreGraphics` that `Foundation` exports again, with its own `api-docs` file;
-  that is outside this area's `Foundation` entries and is left to an item of its own.
+  that is outside this area's `Foundation` entries and is left to an item of its own,
+  recorded in `docs/known-gaps.md` (2026-12-08, `Foundation/CGFloat`).
 
 ## Not probed
 
