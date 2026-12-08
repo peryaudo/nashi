@@ -23,71 +23,90 @@ tests, benchmarks and proposals.
 ## What was changed
 
 The target answers `os(iOS)` with true and `os(Linux)` with false, and its availability platform
-is iOS, on glibc and the Linux kernel (`toolchain/README.md`). Three kinds of change follow from
-that, a fourth from the ICU library the target uses, and a fifth from the calendars that ICU
-lacks, in the eleven files below; a sixth, in twelve files and one added file, makes `Date` behave
-as the simulator does (`docs/spec/Foundation/Date.md`, "For the implementer"). Every other file
-is as upstream has it.
-
-1. Every `os(Linux)` of a Swift source reads `(os(Linux) || (os(iOS) && canImport(Glibc)))`, the
-   condition the standard library of the target uses for the same question (patch 0020 of
-   `toolchain/patches/swift`): what the sources do for Linux's kernel, C library and file system
-   they do on the target.
-   `FoundationEssentials/Data/Data+Reading.swift`, `Data/Data+Writing.swift`,
-   `FileManager/FileOperations.swift`, `Platform.swift`, `ProcessInfo/ProcessInfo.swift`,
-   `TimeZone/TimeZone_Cache.swift`, `URL/URL.swift`.
-2. `FileManager.homeDirectoryForCurrentUser` and `homeDirectory(forUser:)` are unavailable on iOS
-   and so on the target, where the compiler refuses the five calls the sources make outside the
-   framework build. Each call is replaced by what the called member does: the URL of
-   `String.homeDirectoryPath()` or of `String.homeDirectoryPath(forUser:)`.
-   `FoundationEssentials/URL/URL.swift` (two), `FileManager/SearchPaths/FileManager+XDGSearchPaths.swift`
-   (three).
-3. `String.CompareOptions` is `@frozen` and states its conformance to `BitwiseCopyable`. On iOS
-   the type is the system's set of options, a C type, which has the conformance
-   (https://developer.apple.com/documentation/foundation/nsstring/compareoptions); upstream's
-   own declaration, used where the framework is not built, leaves it out, and no other module
-   can add it.
-   `FoundationEssentials/String/String+Essentials.swift`.
-4. ICU is the official toolchain's library (ADR-0041), which differs from the ICU of iOS, and
-   where the simulator's answer is recorded the target gives it
-   (`docs/spec/Foundation/Calendar.md`, "Answered by the oracle"): a time zone of a fixed offset
-   from GMT made from an identifier ("UTC", "GMT+8"), and the one of offset 0, describes itself
-   as its identifier, any other as upstream writes it, `GMT (<offset>)`; the code that the
-   framework build runs for the repeated-day field (upstream's FIXME naming that ICU's lack of
-   the field) runs on the target too, the field being answered by the calendar engine of change
-   5 (0 for every calendar of the toolchain's ICU, as the ICU of iOS answers for them); and the
-   identifier `vietnamese`, for which that ICU has no type and computes a Gregorian calendar,
-   opens ICU's Chinese calendar and formats with its symbols.
-   `FoundationInternationalization/TimeZone/TimeZone_GMTICU.swift`,
-   `FoundationInternationalization/Calendar/Calendar_ICU.swift`.
-5. `_CalendarICU` makes its `ucal_*` calls on a calendar engine instead of a UCalendar: the
-   toolchain's UCalendar for every identifier but the nine Hindu ones, which the toolchain's ICU
-   computes otherwise than iOS, and for those Nashi's adaptation of the ICU of iOS
-   (`Sources/Foundation/Calendar/Internationalization/`, compiled into this module by
-   `Sources/ObjCRuntime/build-frameworks`; ADR-0083). The type of `ucalendar`, its two
-   creations, and the UCalendar handed to the daylight-saving search change.
-   `FoundationInternationalization/Calendar/Calendar_ICU.swift`.
-6. `Date`: the operators `<=` and `>=` are taken out of `FoundationEssentials/Date.swift`, so
-   that the defaults of `Comparable` answer, which give true with NaN on either side as the
-   simulator does (A7 of the memo). The package's own code keeps upstream's comparison of the
-   intervals: `Date` gains the package members `isAtOrBefore(_:)`, `isAtOrAfter(_:)` and
-   `later(_:_:)` (the standard library's `max` with upstream's `>=`), which every call of `<=`,
-   `>=` and `max` on dates in both modules now makes, as do `isValidForEnumeration`, `capped` and
-   the validity guard of `Calendar.compare(_:to:toGranularity:)` in place of
-   `ClosedRange.contains`; the comparisons of the C-library text of `description` with the
-   distant dates compare the intervals as well. Files: `FoundationEssentials/Date.swift`,
-   `DateInterval.swift`, `Calendar/Calendar.swift`, `Calendar/Calendar_Enumerate.swift`,
-   `Calendar/Calendar_Gregorian.swift`, `Calendar/Calendar_Recurrence.swift`;
-   `FoundationInternationalization/Calendar/Calendar_ICU.swift`,
-   `Formatting/Date/Date+AnchoredRelativeFormatStyle.swift`, `Formatting/Date/DateFormatStyle.swift`,
-   `TimeZone/TimeZone_ICUResource.swift`, `TimeZone/TimeZone_SingleDSTRule.swift`. `description` and `description(with:)`
-   (`FoundationEssentials/Calendar/Date+Locale.swift`) call `_dateDescription(_:locale:)`, a
-   `dynamic package` function whose body is upstream's C-library text, and the added file
-   `FoundationInternationalization/Date+Description.swift` (Nashi's, Apache-2.0) replaces it, as
-   upstream's other hooks of that module are replaced, with ICU's date formatter: the constant
-   pattern upstream's comment gives for the framework, in GMT, and with a locale the full date
-   and time styles of the locale in the default time zone, neither lenient, each given the
-   instant rounded to the nearest millisecond (A10 to A17, A25).
+is iOS, on glibc and the Linux kernel (`toolchain/README.md`). The changes below follow from
+that, from the ICU library the target uses, from the calendars that ICU lacks, and from what the
+simulator answers; each names the files it changes, and every other file is as upstream has it.
 
 Conditions that ask `targetEnvironment(simulator)` or `os(macOS) || os(iOS)` are as upstream has
 them and take the branch of the iOS simulator on the target.
+
+Each change has a name, its heading, by which it is cited. The changes made before names were
+given carry the number they were cited by (`change 4`, `item 6`) beside the name; a change added
+later gets a name only, and is added at the end of this file.
+
+### `linux-condition` (change 1)
+
+Every `os(Linux)` of a Swift source reads `(os(Linux) || (os(iOS) && canImport(Glibc)))`, the
+condition the standard library of the target uses for the same question (patch 0020 of
+`toolchain/patches/swift`): what the sources do for Linux's kernel, C library and file system
+they do on the target.
+`FoundationEssentials/Data/Data+Reading.swift`, `Data/Data+Writing.swift`,
+`FileManager/FileOperations.swift`, `Platform.swift`, `ProcessInfo/ProcessInfo.swift`,
+`TimeZone/TimeZone_Cache.swift`, `URL/URL.swift`.
+
+### `home-directory` (change 2)
+
+`FileManager.homeDirectoryForCurrentUser` and `homeDirectory(forUser:)` are unavailable on iOS
+and so on the target, where the compiler refuses the five calls the sources make outside the
+framework build. Each call is replaced by what the called member does: the URL of
+`String.homeDirectoryPath()` or of `String.homeDirectoryPath(forUser:)`.
+`FoundationEssentials/URL/URL.swift` (two), `FileManager/SearchPaths/FileManager+XDGSearchPaths.swift`
+(three).
+
+### `compare-options-frozen` (change 3)
+
+`String.CompareOptions` is `@frozen` and states its conformance to `BitwiseCopyable`. On iOS
+the type is the system's set of options, a C type, which has the conformance
+(https://developer.apple.com/documentation/foundation/nsstring/compareoptions); upstream's
+own declaration, used where the framework is not built, leaves it out, and no other module
+can add it.
+`FoundationEssentials/String/String+Essentials.swift`.
+
+### `toolchain-icu` (change 4)
+
+ICU is the official toolchain's library (ADR-0041), which differs from the ICU of iOS, and
+where the simulator's answer is recorded the target gives it
+(`docs/spec/Foundation/Calendar.md`, "Answered by the oracle"): a time zone of a fixed offset
+from GMT made from an identifier ("UTC", "GMT+8"), and the one of offset 0, describes itself
+as its identifier, any other as upstream writes it, `GMT (<offset>)`; the code that the
+framework build runs for the repeated-day field (upstream's FIXME naming that ICU's lack of
+the field) runs on the target too, the field being answered by the calendar engine of
+`calendar-engine` (0 for every calendar of the toolchain's ICU, as the ICU of iOS answers for them); and the
+identifier `vietnamese`, for which that ICU has no type and computes a Gregorian calendar,
+opens ICU's Chinese calendar and formats with its symbols.
+`FoundationInternationalization/TimeZone/TimeZone_GMTICU.swift`,
+`FoundationInternationalization/Calendar/Calendar_ICU.swift`.
+
+### `calendar-engine` (change 5)
+
+`_CalendarICU` makes its `ucal_*` calls on a calendar engine instead of a UCalendar: the
+toolchain's UCalendar for every identifier but the nine Hindu ones, which the toolchain's ICU
+computes otherwise than iOS, and for those Nashi's adaptation of the ICU of iOS
+(`Sources/Foundation/Calendar/Internationalization/`, compiled into this module by
+`Sources/ObjCRuntime/build-frameworks`; ADR-0083). The type of `ucalendar`, its two
+creations, and the UCalendar handed to the daylight-saving search change.
+`FoundationInternationalization/Calendar/Calendar_ICU.swift`.
+
+### `date-comparison-and-description` (change 6)
+
+`Date`: the operators `<=` and `>=` are taken out of `FoundationEssentials/Date.swift`, so
+that the defaults of `Comparable` answer, which give true with NaN on either side as the
+simulator does (A7 of the memo). The package's own code keeps upstream's comparison of the
+intervals: `Date` gains the package members `isAtOrBefore(_:)`, `isAtOrAfter(_:)` and
+`later(_:_:)` (the standard library's `max` with upstream's `>=`), which every call of `<=`,
+`>=` and `max` on dates in both modules now makes, as do `isValidForEnumeration`, `capped` and
+the validity guard of `Calendar.compare(_:to:toGranularity:)` in place of
+`ClosedRange.contains`; the comparisons of the C-library text of `description` with the
+distant dates compare the intervals as well. Files: `FoundationEssentials/Date.swift`,
+`DateInterval.swift`, `Calendar/Calendar.swift`, `Calendar/Calendar_Enumerate.swift`,
+`Calendar/Calendar_Gregorian.swift`, `Calendar/Calendar_Recurrence.swift`;
+`FoundationInternationalization/Calendar/Calendar_ICU.swift`,
+`Formatting/Date/Date+AnchoredRelativeFormatStyle.swift`, `Formatting/Date/DateFormatStyle.swift`,
+`TimeZone/TimeZone_ICUResource.swift`, `TimeZone/TimeZone_SingleDSTRule.swift`. `description` and `description(with:)`
+(`FoundationEssentials/Calendar/Date+Locale.swift`) call `_dateDescription(_:locale:)`, a
+`dynamic package` function whose body is upstream's C-library text, and the added file
+`FoundationInternationalization/Date+Description.swift` (Nashi's, Apache-2.0) replaces it, as
+upstream's other hooks of that module are replaced, with ICU's date formatter: the constant
+pattern upstream's comment gives for the framework, in GMT, and with a locale the full date
+and time styles of the locale in the default time zone, neither lenient, each given the
+instant rounded to the nearest millisecond (A10 to A17, A25).

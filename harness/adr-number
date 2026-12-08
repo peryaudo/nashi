@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Reserves the next free ADR number and prints it, `ADR-<number>` with four digits at least
+(ADR-0084 (b)). Run it once for each ADR before writing it, from the root checkout or any
+worktree, and write the ADR with that number; the number is never changed afterwards.
+
+Usage:
+  harness/adr-number
+
+The number is one more than the highest of: the ADRs (lines `## ADR-<digits>`) of DECISIONS.md
+on the branch main, of the DECISIONS.md of the root checkout and of every worktree `git worktree
+list` names, and every number reserved before. The reservations are the lines
+`<number><TAB><worktree><TAB><branch>` of the file `adr-numbers` in the repository's common git
+directory, which every worktree shares and no commit holds. That file is read and appended to
+under an exclusive lock of `adr-numbers.lock` beside it, so callers at once, in one worktree or
+in several, each get a number of their own.
+
+A worktree that git calls prunable (its directory is gone) is passed over.
+
+Exit status:
+  0  reserved and printed;
+  1  an input is missing or malformed: main or its DECISIONS.md, the DECISIONS.md of a worktree
+     (missing, or not a regular file), a line of the reservations, or the reservations or the
+     lock not a regular file; nothing is reserved;
+  2  usage;
+  3  git or the file system failed; nothing is reserved.
+"""
+import errno
+import fcntl
+import os
+import re
+import stat
+import subprocess
+import sys
+
+HEADING = re.compile(rb"^## ADR-([0-9]+)", re.M)
+RESERVATION = re.compile(r"([0-9]+)\t([^\t\n]*)\t([^\t\n]*)\n")
+
+
+class Malformed(Exception):
+    """An input is missing or malformed."""
+
+
+class Failed(Exception):
+    """Git or the file system failed."""
+
+
+def git(*args):
+    try:
+        done = subprocess.run(["git"] + list(args), capture_output=True)
+    except OSError as error:
+        raise Failed("git could not be run: %s" % error.strerror)
+    return done
+
+
+def required(*args):
+    done = git(*args)
+    if done.returncode != 0:
+        raise Failed("git %s failed: %s" % (" ".join(args), done.stderr.decode("utf-8", "replace").strip()))
+    return done.stdout.decode("utf-8")
+
+
+def highest(text):
+    return max((int(m.group(1)) for m in HEADING.finditer(text)), default=0)
+
+
+def of_main():
+    if git("rev-parse", "--verify", "--quiet", "refs/heads/main^{commit}").returncode != 0:
+        raise Malformed("there is no branch main")
+    done = git("cat-file", "blob", "refs/heads/main:DECISIONS.md")
+    if done.returncode != 0:
+        raise Malformed("main holds no DECISIONS.md: %s" % done.stderr.decode("utf-8", "replace").strip())
+    return highest(done.stdout)
+
+
+def worktrees():
+    """The directories of the worktrees git lists, prunable ones left out."""
+    found, current = [], None
+    for field in required("worktree", "list", "--porcelain", "-z").split("\0"):
+        if field.startswith("worktree "):
+            current = {"path": field[len("worktree "):]}
+            found.append(current)
+        elif current is not None and (field == "bare" or field.startswith("prunable")):
+            current["skip"] = True
+    return [w["path"] for w in found if not w.get("skip")]
+
+
+def of_worktree(top):
+    path = os.path.join(top, "DECISIONS.md")
+    try:
+        mode = os.lstat(path).st_mode
+    except FileNotFoundError:
+        raise Malformed("%s is missing" % path)
+    except OSError as error:
+        raise Failed("%s cannot be read: %s" % (path, error.strerror))
+    if not stat.S_ISREG(mode):
+        raise Malformed("%s is not a regular file" % path)
+    try:
+        with open(path, "rb") as f:
+            return highest(f.read())
+    except OSError as error:
+        raise Failed("%s cannot be read: %s" % (path, error.strerror))
+
+
+def opened(path, flags):
+    """Opens a regular file, refusing a symbolic link or any other kind of entry (a FIFO without
+    waiting for its writer)."""
+    try:
+        handle = os.open(path, flags | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NONBLOCK, 0o644)
+    except OSError as error:
+        if error.errno in (errno.ELOOP, errno.EISDIR, errno.ENXIO):
+            raise Malformed("%s is not a regular file" % path)
+        raise Failed("%s cannot be opened: %s" % (path, error.strerror))
+    if not stat.S_ISREG(os.fstat(handle).st_mode):
+        os.close(handle)
+        raise Malformed("%s is not a regular file" % path)
+    return handle
+
+
+def reserved(path):
+    """The highest number reserved before; 0 when nothing was."""
+    if not os.path.lexists(path):
+        return 0
+    handle = opened(path, os.O_RDONLY)
+    try:
+        with os.fdopen(handle, "rb") as f:
+            raw = f.read()
+    except OSError as error:
+        raise Failed("%s cannot be read: %s" % (path, error.strerror))
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        raise Malformed("%s is not UTF-8" % path)
+    numbers = []
+    for number, line in enumerate(text.splitlines(True), 1):
+        m = RESERVATION.fullmatch(line)
+        if not m:
+            raise Malformed("%s:%d: not `<number><TAB><worktree><TAB><branch>`: %r" % (path, number, line))
+        numbers.append(int(m.group(1)))
+    if len(set(numbers)) != len(numbers):
+        raise Malformed("%s holds a number twice" % path)
+    return max(numbers, default=0)
+
+
+def reserve():
+    common = required("rev-parse", "--path-format=absolute", "--git-common-dir").rstrip("\n")
+    top = required("rev-parse", "--show-toplevel").rstrip("\n")
+    branch = git("symbolic-ref", "--short", "-q", "HEAD").stdout.decode("utf-8").strip()
+    lock_path, record_path = os.path.join(common, "adr-numbers.lock"), os.path.join(common, "adr-numbers")
+    lock = opened(lock_path, os.O_RDWR | os.O_CREAT)
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        number = max([of_main(), reserved(record_path)] + [of_worktree(w) for w in worktrees()]) + 1
+        record = opened(record_path, os.O_WRONLY | os.O_CREAT | os.O_APPEND)
+        try:
+            os.write(record, ("%04d\t%s\t%s\n" % (number, re.sub(r"[\t\n]", " ", top), branch)).encode("utf-8"))
+            os.fsync(record)
+        except OSError as error:
+            raise Failed("%s cannot be written: %s" % (record_path, error.strerror))
+        finally:
+            os.close(record)
+    finally:
+        os.close(lock)
+    return number
+
+
+def main(argv):
+    if argv:
+        print("usage: harness/adr-number", file=sys.stderr)
+        return 2
+    print("ADR-%04d" % reserve())
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except Malformed as error:
+        print("adr-number: %s" % error, file=sys.stderr)
+        sys.exit(1)
+    except Failed as error:
+        print("adr-number: %s" % error, file=sys.stderr)
+        sys.exit(3)

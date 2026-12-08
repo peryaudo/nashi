@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Git merge driver of the text files that items append entries to: DECISIONS.md,
+THIRD_PARTY_NOTICES.md, NOTICE and ThirdParty/swift-foundation/README.md (ADR-0084 (b)).
+
+Usage:
+  tools/appends-merge <base> <ours> <theirs> [<path>]   what git hands a merge driver (%O %A %B %P)
+  tools/appends-merge --register                        define the driver in this repository
+
+Two items that each append an entry at the same place (an ADR at the end of DECISIONS.md, a row
+at the end of a table, a change at the end of the README) make git's line merge report a
+conflict. This driver merges the lines of the three files as git does, and settles that one case.
+
+The changes of each side are the hunks of a diff of the base with it. Hunks of the two sides that
+overlap, or touch at a line boundary, form one region, and a region is merged so:
+  only one side changed it, or both changed it alike     that text;
+  both sides only inserted lines there, at one place,    ours' lines, then theirs': in a rebase
+  and the two insertions hold no line in common but      ours is main and theirs the commit
+  blank ones                                             replayed on it, so what landed first
+                                                         stays first;
+  anything else                                          a conflict.
+An insertion that holds a line of the other one may be the same entry made twice, so it is a
+conflict too. Then each entry with a name must be held once: in the result no name of KEYS is
+held more than once that ours held at most once (an ADR number twice is a conflict, not two
+ADRs).
+
+When ours and theirs are the same, or one of them is the base, the result is the other one. An
+empty <base> is how git says that both sides added the file: every line is then an insertion.
+
+Exit status:
+  0  merged; <ours> holds the result.
+  1  conflict; every conflict is named on standard error, and <ours> holds what `git merge-file`
+     makes of the three files, with its conflict markers, so that it can be resolved by hand. Git
+     then records the path as unmerged.
+  2  usage, or an input that is not such a file (not a regular file, not UTF-8, a last line
+     without its newline); <ours> is left as it was.
+  3  the driver itself failed (a file could not be read or written, git failed).
+
+Git takes every status of a driver from 1 to 128 for a conflict, and a higher one for a merge that
+failed. The command --register defines therefore passes 0 and 1 on and answers every other status
+with 129: 2 and 3 above, and the shell's 126 and 127 when this file is missing or cannot be run.
+"""
+import collections
+import difflib
+import json
+import os
+import re
+import shlex
+import stat
+import subprocess
+import sys
+import tempfile
+
+DRIVER = "nashi-appends"
+
+# The entries that have a name, by the path git gives: the name is the text the pattern matches
+# at the start of a line.
+KEYS = {
+    "DECISIONS.md": re.compile(r"## ADR-[0-9]+\b"),
+    "THIRD_PARTY_NOTICES.md": re.compile(r"\| [^|\n]*\||- `[^`\n]+`: [^:\n]*"),
+    "ThirdParty/swift-foundation/README.md": re.compile(r"### `[^`\n]+`"),
+}
+
+
+class Malformed(Exception):
+    """An input is not a file this driver merges."""
+
+
+class Failed(Exception):
+    """The driver could not do its work."""
+
+
+def read(role, path, shown):
+    label = "%s (%s, %s)" % (shown, role, path) if shown else "%s (%s)" % (path, role)
+    try:
+        mode = os.lstat(path).st_mode
+    except OSError as error:
+        raise Failed("%s: cannot be read: %s" % (label, error.strerror))
+    if not stat.S_ISREG(mode):
+        raise Malformed("%s: not a regular file" % label)
+    try:
+        with open(path, "rb") as f:
+            raw = f.read()
+    except OSError as error:
+        raise Failed("%s: cannot be read: %s" % (label, error.strerror))
+    try:
+        raw.decode("utf-8")
+    except UnicodeDecodeError as error:
+        raise Malformed("%s: not UTF-8: %s" % (label, error))
+    if raw and not raw.endswith(b"\n"):
+        raise Malformed("%s: the last line has no newline" % label)
+    return raw.splitlines(True)
+
+
+def shown_line(line):
+    return json.dumps(line.decode("utf-8").rstrip("\n"), ensure_ascii=False)
+
+
+def hunks(base, side):
+    """The changes of the side: (first line of the base, line after the last, the lines put there)."""
+    matcher = difflib.SequenceMatcher(None, base, side, autojunk=False)
+    return [(i1, i2, side[j1:j2]) for tag, i1, i2, j1, j2 in matcher.get_opcodes() if tag != "equal"]
+
+
+def regions(base, ours, theirs):
+    """The regions of the base that either side changed, in order: (start, end, hunks of ours,
+    hunks of theirs)."""
+    tagged = sorted([(h, 0) for h in hunks(base, ours)] + [(h, 1) for h in hunks(base, theirs)], key=lambda t: (t[0][0], t[0][1]))
+    found = []
+    for hunk, side in tagged:
+        if found and hunk[0] <= found[-1][1]:
+            found[-1][1] = max(found[-1][1], hunk[1])
+        else:
+            found.append([hunk[0], hunk[1], [], []])
+        found[-1][2 + side].append(hunk)
+    return found
+
+
+def applied(base, start, end, side_hunks):
+    """The lines start to end of the base with the hunks of one side applied."""
+    result, at = [], start
+    for i1, i2, lines in side_hunks:
+        result += base[at:i1] + lines
+        at = i2
+    return result + base[at:end]
+
+
+def merge(base, ours, theirs, keys):
+    """Returns (the merged lines, the conflicts). The lines are None when there is a conflict."""
+    if ours == theirs or theirs == base:
+        return ours, []
+    if ours == base:
+        return theirs, []
+    result, conflicts, at = [], [], 0
+    for start, end, of_ours, of_theirs in regions(base, ours, theirs):
+        mine, yours, was = applied(base, start, end, of_ours), applied(base, start, end, of_theirs), base[start:end]
+        result += base[at:start]
+        at = end
+        if mine == was or mine == yours:
+            result += yours
+        elif yours == was:
+            result += mine
+        elif start == end:
+            shared = [line for line in mine if line.strip() and line in yours]
+            if shared:
+                conflicts.append("both sides inserted lines after line %d of the base, and both insertions hold the line %s" % (start, shown_line(shared[0])))
+            result += mine + yours
+        else:
+            conflicts.append("both sides changed lines %d to %d of the base" % (start + 1, end))
+    result += base[at:]
+    if keys is not None:
+        held = lambda lines: collections.Counter(m.group(0) for m in (keys.match(line.decode("utf-8")) for line in lines) if m)
+        before = held(ours)
+        for key, count in sorted(held(result).items()):
+            if count > 1 and before[key] <= 1:
+                conflicts.append("the entry %s would be held %d times" % (json.dumps(key, ensure_ascii=False), count))
+    return (None, conflicts) if conflicts else (result, [])
+
+
+def replace(path, data):
+    """Puts data in place of the file in one step, so that git never reads half a result."""
+    directory = os.path.dirname(os.path.abspath(path))
+    try:
+        mode = stat.S_IMODE(os.stat(path).st_mode)
+        handle, temporary = tempfile.mkstemp(dir=directory, prefix=".appends-merge-")
+    except OSError as error:
+        raise Failed("%s: the result cannot be written: %s" % (path, error.strerror))
+    try:
+        with os.fdopen(handle, "wb") as f:
+            f.write(data)
+        os.chmod(temporary, mode)
+        os.replace(temporary, path)
+    except OSError as error:
+        try:
+            os.unlink(temporary)
+        except OSError:
+            pass
+        raise Failed("%s: the result cannot be written: %s" % (path, error.strerror))
+
+
+def git(*args):
+    try:
+        return subprocess.run(["git"] + list(args), capture_output=True)
+    except OSError as error:
+        raise Failed("git %s could not be run: %s" % (" ".join(args), error.strerror))
+
+
+def marked(base_path, ours_path, theirs_path):
+    """What git merge-file makes of the three files, conflict markers and all."""
+    done = git("merge-file", "-p", "-L", "ours", "-L", "base", "-L", "theirs", ours_path, base_path, theirs_path)
+    if done.returncode < 0 or done.returncode > 127:
+        raise Failed("git merge-file failed: %s" % done.stderr.decode("utf-8", "replace").strip())
+    return done.stdout
+
+
+def drive(base_path, ours_path, theirs_path, shown):
+    base = read("base", base_path, shown)
+    ours = read("ours", ours_path, shown)
+    theirs = read("theirs", theirs_path, shown)
+    result, conflicts = merge(base, ours, theirs, KEYS.get(shown))
+    if conflicts:
+        replace(ours_path, marked(base_path, ours_path, theirs_path))
+        for conflict in conflicts:
+            print("appends-merge: %s: conflict: %s" % (shown or ours_path, conflict), file=sys.stderr)
+        return 1
+    replace(ours_path, b"".join(result))
+    return 0
+
+
+def command(path):
+    """What git runs for the driver at the path. Git expands % in the whole of it, so a % of the
+    path is doubled; every status but 0 (merged) and 1 (conflict) becomes 129, a failed merge."""
+    return '%s %%O %%A %%B %%P || { s=$?; [ "$s" -eq 1 ] || s=129; exit "$s"; }' % shlex.quote(path).replace("%", "%%")
+
+
+def config(*args):
+    done = git(*args)
+    return done.returncode, done.stdout.decode("utf-8", "replace"), done.stderr.decode("utf-8", "replace").strip()
+
+
+def register():
+    """Defines the driver in the repository's own configuration, which every worktree shares. The
+    command names the copy of this tool in the root worktree, which is on main, so every item
+    worktree merges with the same reviewed copy."""
+    status, out, err = config("rev-parse", "--path-format=absolute", "--git-common-dir")
+    if status != 0 or not out.strip():
+        raise Failed("not inside a git repository: %s" % err)
+    root = os.path.dirname(out.rstrip("\n"))
+    wanted = {
+        "merge.%s.name" % DRIVER: "merge the entries items append, and git's line merge for the rest",
+        "merge.%s.driver" % DRIVER: command(os.path.join(root, "tools", "appends-merge")),
+    }
+    for key, value in wanted.items():
+        status, out, err = config("config", "--local", "--null", "--get-all", key)
+        if status not in (0, 1):
+            raise Failed("git config could not read %s: %s" % (key, err))
+        if status == 0 and out == value + "\0":
+            continue
+        status, out, err = config("config", "--local", "--replace-all", key, value)
+        if status != 0:
+            raise Failed("git config could not set %s: %s" % (key, err))
+    return 0
+
+
+def main(argv):
+    if argv == ["--register"]:
+        return register()
+    if len(argv) not in (3, 4) or argv[0].startswith("--"):
+        print("usage: tools/appends-merge <base> <ours> <theirs> [<path>] | --register", file=sys.stderr)
+        return 2
+    return drive(argv[0], argv[1], argv[2], argv[3] if len(argv) == 4 else None)
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except Malformed as error:
+        print("appends-merge: %s" % error, file=sys.stderr)
+        sys.exit(2)
+    except Failed as error:
+        print("appends-merge: %s" % error, file=sys.stderr)
+        sys.exit(3)
+    except Exception as error:  # the top level: a failure of the driver is never a merge result
+        print("appends-merge: failed: %s: %s" % (type(error).__name__, error), file=sys.stderr)
+        sys.exit(3)

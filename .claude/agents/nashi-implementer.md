@@ -20,6 +20,7 @@ Rules:
 - Expose no public symbol missing from `api-docs/<Module>.json` (R13).
 - Use an allowlisted FOSS library for generic machinery; write only the Apple-shaped layer (R14).
 - Record every new dependency in `THIRD_PARTY_NOTICES.md` and an ADR before using it (R15).
+- Number every ADR you write with what `harness/adr-number` prints, run once for it, and never renumber an ADR, not even after a rebase; name a change to `ThirdParty/swift-foundation/README.md` by a heading `### \`<name>\`` at the end of the file, not by a number.
 - Reach a patent-royalty codec only through an optional system library found with `pkg-config`; trap with `nashiUnimplemented` when absent (R43).
 - Drive time only through the virtual clock; never read the wall clock in framework code (R17).
 - Where neither a cited source nor a golden decides a behavior, take the documented-permitted behavior that assumes the least, and name the case under "Not probed" in the memo with the inputs that would settle it (R62).

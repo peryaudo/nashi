@@ -2,6 +2,12 @@
 # Merge drivers, which tools/setup defines in the repository's configuration (--register):
 # api-docs merged by entries, not by lines (tools/api-docs-merge);
 api-docs/*.json merge=nashi-api-docs
-# the line lists merged as sets of lines against the base (tools/lines-merge).
+# the line lists merged as sets of lines against the base (tools/lines-merge);
 /conformance/quarantine.txt merge=nashi-lines
 /conformance/TARGET_AREAS.txt merge=nashi-lines
+# the files items append entries to merged as git merges lines, with two entries appended at one
+# place both kept (tools/appends-merge).
+/DECISIONS.md merge=nashi-appends
+/THIRD_PARTY_NOTICES.md merge=nashi-appends
+/NOTICE merge=nashi-appends
+/ThirdParty/swift-foundation/README.md merge=nashi-appends
