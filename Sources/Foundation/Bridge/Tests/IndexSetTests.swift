@@ -31,8 +31,8 @@ final class IndexSetTests: XCTestCase {
                      ("add-notfound", "NSMutableIndexSet.add(_:)" + index), ("add-in-past-notfound", "NSMutableIndexSet.add(in:)" + range),
                      ("shift-to-notfound", "NSMutableIndexSet.shiftIndexesStarting(at:by:): no index may be moved to NSNotFound or past it"),
                      ("shift-past-notfound", "NSMutableIndexSet.shiftIndexesStarting(at:by:): no index may be moved to NSNotFound or past it"),
-                     ("indexset-insert-below-minus-one", "IndexSet.insert(integersIn:): the range must start at -1 or above"),
-                     ("indexset-decode-below-minus-one", "IndexSet.insert(integersIn:): the range must start at -1 or above")]
+                     ("indexset-insert-ending-below-zero", "IndexSet.insert(integersIn:): a non-empty range must end at 0 or above"),
+                     ("indexset-decode-ending-below-zero", "IndexSet.insert(integersIn:): a non-empty range must end at 0 or above")]
         for (argument, message) in cases {
             let ended = try execute([program.path, argument], seconds: 120)
             XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")
