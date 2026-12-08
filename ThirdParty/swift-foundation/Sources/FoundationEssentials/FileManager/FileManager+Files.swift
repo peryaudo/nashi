@@ -271,7 +271,14 @@ extension _FileManagerImpl {
         #endif
         
         do {
+            #if os(iOS) && canImport(Glibc)
+            // Nashi: the path string reaches the system calls as written, not as a file URL's
+            // decomposed text, since Linux compares names byte for byte.
+            let contents = data ?? .init()
+            try writeToFile(path: path, buffer: contents.bytes, options: opts, reportProgress: true)
+            #else
             try (data ?? .init()).write(to: URL(fileURLWithPath: path), options: opts)
+            #endif
         } catch {
             return false
         }

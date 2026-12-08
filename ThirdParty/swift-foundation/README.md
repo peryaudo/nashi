@@ -182,5 +182,7 @@ trailing slashes of appended text, standardizing runs RFC 3986's remove_dot_segm
 written with no `/.` before a leading `//`, and decoded path text that is not UTF-8 reads as empty; a file system
 representation repairs ill-formed UTF-8 with U+FFFD (`URL/URL_Info.swift`); the text of a
 file URL and URL's file system representation are decomposed on the target as the framework
-build does it, while a path string handed to a system call stays as written
-(`URL/URL_File.swift`, `URL/URL_Impl.swift`, `String/String+Internals.swift`).
+build does it, while a path string handed to a system call stays as written, and
+`FileManager.createFile(atPath:contents:attributes:)` writes through its path string rather than
+a file URL (`URL/URL_File.swift`, `URL/URL_Impl.swift`, `String/String+Internals.swift`,
+`FileManager/FileManager+Files.swift`).
