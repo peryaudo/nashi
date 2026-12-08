@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/NSStringFromClass_framework_classes",
+  "records": [
+    {
+      "key": "NSObject",
+      "kind": "value",
+      "value": "NSObject"
+    },
+    {
+      "key": "NSURLComponents",
+      "kind": "value",
+      "value": "NSURLComponents"
+    },
+    {
+      "key": "NSURLQueryItem",
+      "kind": "value",
+      "value": "NSURLQueryItem"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df2462d8d11889bf41a8e4fc8b7507f2931b0d6a3ac902093b7199e3f03008eb"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/URLQueryItem_bridge_round_trip_non_ascii",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "é"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "日本"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2b9d5de493c5cc564afed25edba87430bcf07b8d54cad037621b0277a9317cd"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/bridge_value_to_object_class",
+  "records": [
+    {
+      "key": "className",
+      "kind": "value",
+      "value": "_NSSwiftURLComponents"
+    },
+    {
+      "key": "isExactlyNSURLComponents",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ded1fa629a671b1ed29dacc85321df20ba70e032b33138e8b92a8237a5901e24"
+}

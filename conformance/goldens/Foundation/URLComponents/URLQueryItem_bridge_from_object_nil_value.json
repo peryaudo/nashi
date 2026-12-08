@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/URLQueryItem_bridge_from_object_nil_value",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "k"
+    },
+    {
+      "key": "valueIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb484caf601ee0c03e356d854acc7548ba40636e85ad030901f601bd0a1a5aa5"
+}

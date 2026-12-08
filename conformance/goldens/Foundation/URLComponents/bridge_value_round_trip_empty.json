@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/URLComponents/bridge_value_round_trip_empty",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcf81561f31df1e1dc41f46153429fdaf0769ed64c60c2511c77be8214cb155f"
+}

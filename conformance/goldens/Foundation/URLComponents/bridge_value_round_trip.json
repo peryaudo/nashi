@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLComponents/bridge_value_round_trip",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "https://u%40x:p%3Aq@example.com:8443/a%20b/c?q=1&r=two%20words#frag%2Fx"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 8443
+    },
+    {
+      "key": "percentEncodedUser",
+      "kind": "value",
+      "value": "u%40x"
+    },
+    {
+      "key": "percentEncodedPassword",
+      "kind": "value",
+      "value": "p%3Aq"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f547ce16f7ae2b3a98b2dc8d45e22ff6123cd10c9f3aecac3490cf47f8067883"
+}

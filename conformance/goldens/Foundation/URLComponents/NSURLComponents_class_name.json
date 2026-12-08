@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_class_name",
+  "records": [
+    {
+      "key": "className",
+      "kind": "value",
+      "value": "_NSSwiftURLComponents"
+    },
+    {
+      "key": "isExactlyNSURLComponents",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6237ab359e9337e832f4085e498a1fd4632671cf8b2ffab9c68593afb89ba83"
+}

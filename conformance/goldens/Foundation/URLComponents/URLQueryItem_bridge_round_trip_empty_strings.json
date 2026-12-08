@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/URLQueryItem_bridge_round_trip_empty_strings",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e75f01d37334d5c249cea7049485d323b2879e6584f2184526ba725d8ae2b7de"
+}

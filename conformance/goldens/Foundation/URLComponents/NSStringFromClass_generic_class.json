@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLComponents/NSStringFromClass_generic_class",
+  "records": [
+    {
+      "key": "ofInt",
+      "kind": "value",
+      "value": "_TtGC<mangledModule>25URLComponentsProbeGenericSi_"
+    },
+    {
+      "key": "ofString",
+      "kind": "value",
+      "value": "_TtGC<mangledModule>25URLComponentsProbeGenericSS_"
+    },
+    {
+      "key": "ofIntIsMangled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differ",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91f403bbaaeb9f9958cb0528d278cf9aef66ec92dc3188f986172a961d755f56"
+}

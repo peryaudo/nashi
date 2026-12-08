@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_subclass_copy_type",
+  "records": [
+    {
+      "key": "copyIsSub",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copyIsNSURLComponents",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copyIsReceiver",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18da57a802f5932eb78ebcf13fa07ac08c43ee576865c0802c7ac2b8a23ace17"
+}

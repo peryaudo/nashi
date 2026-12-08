@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/NSStringFromClass_nested_class",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "_TtCV<mangledModule>29URLComponentsProbeOuterStruct5Inner"
+    },
+    {
+      "key": "isMangled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c3fa75305be1ea70331a04b8b00c0b954c8fe293ad925fa9c8f6c63705a8227"
+}

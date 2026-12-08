@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLComponents/bridge_object_init_to_value",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "equalsEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce5818230c40e5fe18a4f74d6a01644a90ed4ed96f36affe8e8e72b42fc77a50"
+}

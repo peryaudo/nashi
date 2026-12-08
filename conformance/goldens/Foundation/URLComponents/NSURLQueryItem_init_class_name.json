@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/NSURLQueryItem_init_class_name",
+  "records": [
+    {
+      "key": "className",
+      "kind": "value",
+      "value": "_NSSwiftURLQueryItem"
+    },
+    {
+      "key": "isExactlyNSURLQueryItem",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07f1d84dc5b2f3e8c60b17a47ff2a4c2352a34622445f12472ccb272609fa9f5"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/bridge_value_round_trip_ipv6",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "http://[::1]:80/%C3%A9?k=%26#x"
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "[::1]"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6d4be729df85f90b6b9cdb3d5db602d2ef2e9cce80fb989d059f3769477b93c"
+}

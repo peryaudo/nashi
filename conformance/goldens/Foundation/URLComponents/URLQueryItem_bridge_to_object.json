@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/URLQueryItem_bridge_to_object",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "a b&c"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "d=e%"
+    },
+    {
+      "key": "isExactlyNSURLQueryItem",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80b8895ae6e5f7d358754743b9d9f08091996c94e0ce24425508d3b2510a03e8"
+}

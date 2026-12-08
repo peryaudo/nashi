@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/bridge_any_dynamic_cast",
+  "records": [
+    {
+      "key": "castToObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "castToValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "https://example.com/p"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b10481b84cca243066b744cafdc7cf9030b10a6c74072490270e73bba5e43506"
+}

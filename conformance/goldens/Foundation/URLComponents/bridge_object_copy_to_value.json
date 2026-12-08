@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/bridge_object_copy_to_value",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "ftp://h/p?q#f"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4d77a9bc16ef78932a02a331c05760260102d6fa2c563752e617e0ec577bcf3"
+}

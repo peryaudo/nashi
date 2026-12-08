@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/NSStringFromClass_top_level_class",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "<module>.URLComponentsProbeTopLevelRoot"
+    },
+    {
+      "key": "isMangled",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "270c6a18661bd0bf680072f22e5db3c2e0d254f6ded9265df8728594b07edce7"
+}

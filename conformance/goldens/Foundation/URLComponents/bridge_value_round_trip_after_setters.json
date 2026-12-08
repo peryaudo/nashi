@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLComponents/bridge_value_round_trip_after_setters",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "http://h:70000/a%20b?k&x=y%26z"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 70000
+    },
+    {
+      "key": "queryItemCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "firstValueIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1e14bcb5506acc0222ed1817ef8ef84c44e65a6746bcdc4abde44ce986262c2"
+}

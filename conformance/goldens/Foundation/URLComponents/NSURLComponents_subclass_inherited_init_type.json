@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_subclass_inherited_init_type",
+  "records": [
+    {
+      "key": "isExactlySub",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isNSURLComponents",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fba36e412f4689aa83447d70d58f428836f072893486f0cd600feae0bafd4f2"
+}
