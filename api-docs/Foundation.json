@@ -49927,6 +49927,1620 @@
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/Data.swift",
       "area": "Foundation/Data"
+    },
+    {
+      "name": "CGFloat",
+      "kind": "struct",
+      "declaration": "@frozen struct CGFloat",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat:AdditiveArithmetic",
+      "kind": "conformance",
+      "declaration": "extension CGFloat : AdditiveArithmetic",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat:BinaryFloatingPoint",
+      "kind": "conformance",
+      "declaration": "extension CGFloat : BinaryFloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGFloat : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat:Comparable",
+      "kind": "conformance",
+      "declaration": "extension CGFloat : Comparable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat:CustomReflectable",
+      "kind": "conformance",
+      "declaration": "extension CGFloat : CustomReflectable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CGFloat : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat:Decodable",
+      "kind": "conformance",
+      "declaration": "extension CGFloat : Decodable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat:Encodable",
+      "kind": "conformance",
+      "declaration": "extension CGFloat : Encodable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGFloat : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat:ExpressibleByFloatLiteral",
+      "kind": "conformance",
+      "declaration": "extension CGFloat : ExpressibleByFloatLiteral",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat:ExpressibleByIntegerLiteral",
+      "kind": "conformance",
+      "declaration": "extension CGFloat : ExpressibleByIntegerLiteral",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat:FloatingPoint",
+      "kind": "conformance",
+      "declaration": "extension CGFloat : FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGFloat : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat:Numeric",
+      "kind": "conformance",
+      "declaration": "extension CGFloat : Numeric",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGFloat : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat:SignedNumeric",
+      "kind": "conformance",
+      "declaration": "extension CGFloat : SignedNumeric",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat:Strideable",
+      "kind": "conformance",
+      "declaration": "extension CGFloat : Strideable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.NativeType",
+      "kind": "typealias",
+      "declaration": "typealias NativeType = Double",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/nativetype",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.native",
+      "kind": "property",
+      "declaration": "var native: CGFloat.NativeType",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/native",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/init()",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ value: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/init(_:)-7dkuk",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.init(bitPattern:)",
+      "kind": "init",
+      "declaration": "init(bitPattern: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/init(bitpattern:)",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.bitPattern",
+      "kind": "property",
+      "declaration": "var bitPattern: UInt",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct/bitpattern",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ value: Float)",
+      "requirementOf": "BinaryFloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ value: Double)",
+      "requirementOf": "BinaryFloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ value: Float80)",
+      "requirementOf": "BinaryFloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.init(sign:exponentBitPattern:significandBitPattern:)",
+      "kind": "init",
+      "declaration": "init(sign: FloatingPointSign, exponentBitPattern: UInt, significandBitPattern: UInt64)",
+      "requirementOf": "BinaryFloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.RawSignificand",
+      "kind": "typealias",
+      "declaration": "typealias RawSignificand = UInt64",
+      "requirementOf": "BinaryFloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.RawExponent",
+      "kind": "typealias",
+      "declaration": "typealias RawExponent = UInt",
+      "requirementOf": "BinaryFloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.exponentBitCount",
+      "kind": "property",
+      "declaration": "static var exponentBitCount: Int { get }",
+      "requirementOf": "BinaryFloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.significandBitCount",
+      "kind": "property",
+      "declaration": "static var significandBitCount: Int { get }",
+      "requirementOf": "BinaryFloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.exponentBitPattern",
+      "kind": "property",
+      "declaration": "var exponentBitPattern: UInt { get }",
+      "requirementOf": "BinaryFloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.significandBitPattern",
+      "kind": "property",
+      "declaration": "var significandBitPattern: UInt64 { get }",
+      "requirementOf": "BinaryFloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.binade",
+      "kind": "property",
+      "declaration": "var binade: CGFloat { get }",
+      "requirementOf": "BinaryFloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.significandWidth",
+      "kind": "property",
+      "declaration": "var significandWidth: Int { get }",
+      "requirementOf": "BinaryFloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/binaryfloatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ value: Int)",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.init(sign:exponent:significand:)",
+      "kind": "init",
+      "declaration": "init(sign: FloatingPointSign, exponent: Int, significand: CGFloat)",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.Exponent",
+      "kind": "typealias",
+      "declaration": "typealias Exponent = Int",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.nan",
+      "kind": "property",
+      "declaration": "static var nan: CGFloat { get }",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.signalingNaN",
+      "kind": "property",
+      "declaration": "static var signalingNaN: CGFloat { get }",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.infinity",
+      "kind": "property",
+      "declaration": "static var infinity: CGFloat { get }",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.greatestFiniteMagnitude",
+      "kind": "property",
+      "declaration": "static var greatestFiniteMagnitude: CGFloat { get }",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.pi",
+      "kind": "property",
+      "declaration": "static var pi: CGFloat { get }",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.leastNormalMagnitude",
+      "kind": "property",
+      "declaration": "static var leastNormalMagnitude: CGFloat { get }",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.leastNonzeroMagnitude",
+      "kind": "property",
+      "declaration": "static var leastNonzeroMagnitude: CGFloat { get }",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.ulp",
+      "kind": "property",
+      "declaration": "var ulp: CGFloat { get }",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.sign",
+      "kind": "property",
+      "declaration": "var sign: FloatingPointSign { get }",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.exponent",
+      "kind": "property",
+      "declaration": "var exponent: Int { get }",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.significand",
+      "kind": "property",
+      "declaration": "var significand: CGFloat { get }",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.nextUp",
+      "kind": "property",
+      "declaration": "var nextUp: CGFloat { get }",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.isNormal",
+      "kind": "property",
+      "declaration": "var isNormal: Bool { get }",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.isFinite",
+      "kind": "property",
+      "declaration": "var isFinite: Bool { get }",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.isZero",
+      "kind": "property",
+      "declaration": "var isZero: Bool { get }",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.isSubnormal",
+      "kind": "property",
+      "declaration": "var isSubnormal: Bool { get }",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.isInfinite",
+      "kind": "property",
+      "declaration": "var isInfinite: Bool { get }",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.isNaN",
+      "kind": "property",
+      "declaration": "var isNaN: Bool { get }",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.isSignalingNaN",
+      "kind": "property",
+      "declaration": "var isSignalingNaN: Bool { get }",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.isCanonical",
+      "kind": "property",
+      "declaration": "var isCanonical: Bool { get }",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.round(_:)",
+      "kind": "method",
+      "declaration": "mutating func round(_ rule: FloatingPointRoundingRule)",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.formRemainder(dividingBy:)",
+      "kind": "method",
+      "declaration": "mutating func formRemainder(dividingBy other: CGFloat)",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.formTruncatingRemainder(dividingBy:)",
+      "kind": "method",
+      "declaration": "mutating func formTruncatingRemainder(dividingBy other: CGFloat)",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.formSquareRoot()",
+      "kind": "method",
+      "declaration": "mutating func formSquareRoot()",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.addProduct(_:_:)",
+      "kind": "method",
+      "declaration": "mutating func addProduct(_ lhs: CGFloat, _ rhs: CGFloat)",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.isEqual(to:)",
+      "kind": "method",
+      "declaration": "func isEqual(to other: CGFloat) -> Bool",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.isLess(than:)",
+      "kind": "method",
+      "declaration": "func isLess(than other: CGFloat) -> Bool",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.isLessThanOrEqualTo(_:)",
+      "kind": "method",
+      "declaration": "func isLessThanOrEqualTo(_ other: CGFloat) -> Bool",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat./(_:_:)",
+      "kind": "operator",
+      "declaration": "static func / (lhs: CGFloat, rhs: CGFloat) -> CGFloat",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat./=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func /= (lhs: inout CGFloat, rhs: CGFloat)",
+      "requirementOf": "FloatingPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/floatingpoint",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.negate()",
+      "kind": "method",
+      "declaration": "mutating func negate()",
+      "requirementOf": "SignedNumeric",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/signednumeric",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.-(_:)",
+      "kind": "operator",
+      "declaration": "static prefix func - (operand: CGFloat) -> CGFloat",
+      "requirementOf": "SignedNumeric",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/signednumeric",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.Magnitude",
+      "kind": "typealias",
+      "declaration": "typealias Magnitude = CGFloat",
+      "requirementOf": "Numeric",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/numeric",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.magnitude",
+      "kind": "property",
+      "declaration": "var magnitude: CGFloat { get }",
+      "requirementOf": "Numeric",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/numeric",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.*(_:_:)",
+      "kind": "operator",
+      "declaration": "static func * (lhs: CGFloat, rhs: CGFloat) -> CGFloat",
+      "requirementOf": "Numeric",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/numeric",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.*=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func *= (lhs: inout CGFloat, rhs: CGFloat)",
+      "requirementOf": "Numeric",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/numeric",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.+(_:_:)",
+      "kind": "operator",
+      "declaration": "static func + (lhs: CGFloat, rhs: CGFloat) -> CGFloat",
+      "requirementOf": "AdditiveArithmetic",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/additivearithmetic",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.-(_:_:)",
+      "kind": "operator",
+      "declaration": "static func - (lhs: CGFloat, rhs: CGFloat) -> CGFloat",
+      "requirementOf": "AdditiveArithmetic",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/additivearithmetic",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.+=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func += (lhs: inout CGFloat, rhs: CGFloat)",
+      "requirementOf": "AdditiveArithmetic",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/additivearithmetic",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.-=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func -= (lhs: inout CGFloat, rhs: CGFloat)",
+      "requirementOf": "AdditiveArithmetic",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/additivearithmetic",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CGFloat, rhs: CGFloat) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.<(_:_:)",
+      "kind": "operator",
+      "declaration": "static func < (lhs: CGFloat, rhs: CGFloat) -> Bool",
+      "requirementOf": "Comparable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/comparable",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.Stride",
+      "kind": "typealias",
+      "declaration": "typealias Stride = CGFloat",
+      "requirementOf": "Strideable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/strideable",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.distance(to:)",
+      "kind": "method",
+      "declaration": "func distance(to other: CGFloat) -> CGFloat",
+      "requirementOf": "Strideable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/strideable",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.advanced(by:)",
+      "kind": "method",
+      "declaration": "func advanced(by amount: CGFloat) -> CGFloat",
+      "requirementOf": "Strideable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/strideable",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.init(floatLiteral:)",
+      "kind": "init",
+      "declaration": "init(floatLiteral value: Double)",
+      "requirementOf": "ExpressibleByFloatLiteral",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/expressiblebyfloatliteral",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.init(integerLiteral:)",
+      "kind": "init",
+      "declaration": "init(integerLiteral value: Int)",
+      "requirementOf": "ExpressibleByIntegerLiteral",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/expressiblebyintegerliteral",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "requirementOf": "CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customstringconvertible",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.customMirror",
+      "kind": "property",
+      "declaration": "var customMirror: Mirror { get }",
+      "requirementOf": "CustomReflectable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customreflectable",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable",
+      "area": "Foundation/CGFloat"
+    },
+    {
+      "name": "CGFloat.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable",
+      "area": "Foundation/CGFloat"
     }
   ]
 }

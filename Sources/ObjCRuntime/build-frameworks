@@ -496,11 +496,12 @@ def value_type_steps(third_party, foundation_sources, work, swiftc, clang, tripl
     # FoundationEssentials also holds Nashi's own sources of ESSENTIALS_SOURCES, the classes its
     # declarations name that swift-foundation leaves to Apple's framework build (the payload of
     # JSONEncoder.DateEncodingStrategy.formatted(_:)); they import ObjectiveC from `out`.
+    # FoundationInternationalization imports FoundationEssentials, and with it ObjectiveC.
     nashi_sources = regular_files(os.path.join(foundation_sources, *ESSENTIALS_SOURCES), ".swift")
+    objective_c = ["-I", os.path.join(out, "include"), "-L", os.path.join(out, "lib")]
     for name, linked in (("FoundationEssentials", [word for path in shim_objects for word in ("-Xlinker", path)]
-                          + ["-l_FoundationCollections", "-l_FoundationICU", "-I", os.path.join(out, "include"), "-L", os.path.join(out, "lib"),
-                             "-D", "NASHI_DATE_FORMATTER", *nashi_sources]),
-                         ("FoundationInternationalization", ["-lFoundationEssentials", "-l_FoundationCollections", "-l_FoundationICU"])):
+                          + ["-l_FoundationCollections", "-l_FoundationICU", *objective_c, "-D", "NASHI_DATE_FORMATTER", *nashi_sources]),
+                         ("FoundationInternationalization", ["-lFoundationEssentials", "-l_FoundationCollections", "-l_FoundationICU", *objective_c])):
         # The sources use their own newer declarations without a guard, as a build of the
         # framework for its own OS may; the declarations keep their versions for the clients.
         options = ["-package-name", "SwiftFoundation", "-Xcc", "-D_GNU_SOURCE", "-Xcc", "-fno-omit-frame-pointer",

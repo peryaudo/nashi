@@ -354,6 +354,11 @@ the documentation permits (PROMPT.md §3):
   Gregorian calendar, and a fixed offset from GMT.
 - One encoder used from several threads at once, which `Sendable` permits.
 - Whether `JSONEncoder` can be subclassed: [E] shows `class` and says nothing about `open`.
+- `CGFloat` beyond encoding an infinite value: its decoding (Nashi decodes a `Double` only;
+  swift-corelibs-foundation also tries a `Float` after a type mismatch, which no JSON number
+  gives), its `description` and mirror (the native value's), and its hash. A probe of the area
+  `Foundation/CGFloat` that decodes `[1.5]` into `[CGFloat]` and records `description` of
+  `CGFloat(0.1)` and `CGFloat(1)` would settle them.
 - The conformances to `TopLevelEncoder` and `NetworkEncoder` (see "Scope").
 
 ## Probes
@@ -496,23 +501,16 @@ oracle; the oracle's answers are the goldens the sections above cite.
   where they ask for iOS; a type of swift-foundation described with its module's name).
 - T5. `float_cgfloat_infinity` names `CGFloat` (`[CGFloat.infinity]` encoded under
   `convertToString`), the public probe that settles the "Unspecified" item on `CGFloat`
-  (R59); it stays. `CGFloat` is not on the target: swift-foundation does not declare it,
-  nothing under `Sources/` does, and `api-docs/` has no entry for it, so the probe fails to
-  build there ("cannot find 'CGFloat' in scope"). Declaring it first needs entries in
-  `api-docs/Foundation.json` for the structure and the members and conformances its page gives
-  (https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct; among them
-  `BinaryFloatingPoint` and `Codable`), spec work not yet done. What this area needs of it:
-  the static `infinity`, and that `JSONEncoder` treats a `CGFloat` as its golden shows (the
-  strategy applied to it, or not). Until the declaration exists the area is not listed for the
-  target, because listing it makes this probe and the DateFormatter probes of T2 that are in
-  `conformance/PASSING.txt` ratchet failures.
+  (R59). swift-foundation does not declare `CGFloat`; Nashi's `Foundation` does since this
+  unit ("Implementation on the target"). Its golden records `["+inf"]` with no error: the
+  strategy is applied to an infinite `CGFloat` as to a `Double`.
 - T4. The order of unsorted keys stays undecided (see "Not probed"; `docs/known-gaps.md`,
   2026-11-24): no probe observes it and the target may give any order.
 
 ## Declarations
 
-`Sources/Foundation/Formatting/DateFormatter.swift`, written 2026-12-07; every body is
-`nashiUnimplemented("<Type.member>")` and nothing else. Each public name has its entry in
+`Sources/Foundation/ValueTypes/Essentials/DateFormatter.swift`, written 2026-12-07 with every
+body `nashiUnimplemented("<Type.member>")`; implemented since ("Implementation on the target"). Each public name has its entry in
 `api-docs/Foundation.json` under the area `Foundation/DateFormatter`, from the pages
 `docs/spec/Foundation/DateFormatter.md` cites
 (https://developer.apple.com/documentation/foundation/formatter,
@@ -527,12 +525,7 @@ https://developer.apple.com/documentation/foundation/dateformatter and below it 
   unwrapped optional that can be read and set, as their entries declare them; and
   `string(from:)`.
 - Not declared: every other member of the two classes, and the case `formatted(_:)` (T1).
-- Not checked by this unit, which runs no build: that the framework build takes sources from
-  the new directory `Sources/Foundation/Formatting/`, and that the four properties, whose
-  types are value types without a bridge on the target, are accepted in a class with an
-  Objective-C name without an attribute.
-
-## Implementation on the target (2026-12-07, in progress)
+## Implementation on the target (2026-12-08)
 
 - T1 is settled by compiling Nashi's `Formatter` and `DateFormatter`
   (`Sources/Foundation/ValueTypes/Essentials/DateFormatter.swift`) into FoundationEssentials,
@@ -550,7 +543,19 @@ https://developer.apple.com/documentation/foundation/dateformatter and below it 
 - Not probed in this area: the getters before an assignment and after assigning `nil`. They give
   the documented defaults (the user's locale, the system's time zone [loc], [tz]) and the
   locale's calendar; `Foundation/DateFormatter` holds the probes that settle them.
-- Still missing on the target: `CGFloat` (T5). With the area listed for the target the public
-  probes stood at 322 of 332 before the change above: the nine DateFormatter / `formatted(_:)`
-  probes of T2 and `float_cgfloat_infinity` failed, eight of the ten being in
-  `conformance/PASSING.txt`.
+- T5 is settled by `Sources/Foundation/Number/CGFloat.swift`: a structure over its native
+  `Double` (the native type of 64-bit architectures, the page's `NativeType`,
+  https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct), with the page's
+  `native`, `NativeType`, `init()`, `init(_:)` from a `CGFloat`, `init(bitPattern:)`,
+  `bitPattern`, and the conformances the page lists that belong to the standard library, every
+  requirement answered by the native value. It encodes and decodes its native value through a
+  single-value container, as swift-corelibs-foundation's `Sources/Foundation/CGFloat.swift`
+  (Apple's official OSS) does; that this reaches the float strategy is what the golden of
+  `float_cgfloat_infinity` shows (`["+inf"]`, error `none`). Its entries are in
+  `api-docs/Foundation.json` under the area `Foundation/CGFloat`, which has no probes yet.
+- Not declared: the initializers from `NSNumber`, `CVarArg`, and the conformances of other
+  frameworks the page lists (`Animatable`, `VectorArithmetic`, `CVAttachmentValueRepresentable`).
+- FoundationInternationalization is compiled with the frameworks' `include` and `lib`
+  directories too, since the module FoundationEssentials it imports now imports ObjectiveC.
+- The area is listed in `conformance/TARGET_AREAS.txt`. `tools/conform --no-write --filter
+  Foundation/JSONEncoder` against the target build of this tree printed `public 332/332 PASS`.

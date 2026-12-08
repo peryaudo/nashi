@@ -1,0 +1,158 @@
+// SPDX-License-Identifier: Apache-2.0
+// https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct: the basic type for
+// floating-point values of Core Graphics, whose native type is Double on 64-bit architectures, the
+// only ones of the Nashi target. Every requirement of its documented conformances is the native
+// value's own answer; encoding writes the native value through a single-value container, as
+// swift-corelibs-foundation's Sources/Foundation/CGFloat.swift does (Apple's official OSS), so an
+// encoder's strategies for Double apply (docs/spec/Foundation/JSONEncoder.md, T5).
+// Not declared: the initializers from NSNumber, the CVarArg conformance, and the conformances of
+// other frameworks (Animatable, VectorArithmetic, CVAttachmentValueRepresentable).
+
+@frozen
+public struct CGFloat: BitwiseCopyable, Sendable {
+    public typealias NativeType = Double
+
+    public var native: NativeType
+
+    public init() {
+        native = 0
+    }
+
+    public init(_ value: CGFloat) {
+        native = value.native
+    }
+
+    public init(_ value: Float) {
+        native = NativeType(value)
+    }
+
+    public init(_ value: Double) {
+        native = value
+    }
+
+#if arch(x86_64)
+    public init(_ value: Float80) {
+        native = NativeType(value)
+    }
+#endif
+
+    public init(_ value: Int) {
+        native = NativeType(value)
+    }
+
+    public init(bitPattern: UInt) {
+        native = NativeType(bitPattern: UInt64(bitPattern))
+    }
+
+    public var bitPattern: UInt {
+        UInt(native.bitPattern)
+    }
+}
+
+extension CGFloat: BinaryFloatingPoint {
+    public typealias RawSignificand = UInt64
+    public typealias RawExponent = UInt
+    public typealias Exponent = Int
+    public typealias Magnitude = CGFloat
+    public typealias Stride = CGFloat
+
+    public static var exponentBitCount: Int { NativeType.exponentBitCount }
+    public static var significandBitCount: Int { NativeType.significandBitCount }
+
+    public init(sign: FloatingPointSign, exponentBitPattern: UInt, significandBitPattern: UInt64) {
+        native = NativeType(sign: sign, exponentBitPattern: exponentBitPattern, significandBitPattern: significandBitPattern)
+    }
+
+    public init(sign: FloatingPointSign, exponent: Int, significand: CGFloat) {
+        native = NativeType(sign: sign, exponent: exponent, significand: significand.native)
+    }
+
+    public var exponentBitPattern: UInt { native.exponentBitPattern }
+    public var significandBitPattern: UInt64 { native.significandBitPattern }
+    public var binade: CGFloat { CGFloat(native.binade) }
+    public var significandWidth: Int { native.significandWidth }
+
+    public static var nan: CGFloat { CGFloat(NativeType.nan) }
+    public static var signalingNaN: CGFloat { CGFloat(NativeType.signalingNaN) }
+    public static var infinity: CGFloat { CGFloat(NativeType.infinity) }
+    public static var greatestFiniteMagnitude: CGFloat { CGFloat(NativeType.greatestFiniteMagnitude) }
+    public static var pi: CGFloat { CGFloat(NativeType.pi) }
+    public static var leastNormalMagnitude: CGFloat { CGFloat(NativeType.leastNormalMagnitude) }
+    public static var leastNonzeroMagnitude: CGFloat { CGFloat(NativeType.leastNonzeroMagnitude) }
+
+    public var ulp: CGFloat { CGFloat(native.ulp) }
+    public var sign: FloatingPointSign { native.sign }
+    public var exponent: Int { native.exponent }
+    public var significand: CGFloat { CGFloat(native.significand) }
+    public var nextUp: CGFloat { CGFloat(native.nextUp) }
+    public var magnitude: CGFloat { CGFloat(native.magnitude) }
+
+    public var isNormal: Bool { native.isNormal }
+    public var isFinite: Bool { native.isFinite }
+    public var isZero: Bool { native.isZero }
+    public var isSubnormal: Bool { native.isSubnormal }
+    public var isInfinite: Bool { native.isInfinite }
+    public var isNaN: Bool { native.isNaN }
+    public var isSignalingNaN: Bool { native.isSignalingNaN }
+    public var isCanonical: Bool { native.isCanonical }
+
+    public mutating func round(_ rule: FloatingPointRoundingRule) { native.round(rule) }
+    public mutating func negate() { native.negate() }
+    public mutating func formRemainder(dividingBy other: CGFloat) { native.formRemainder(dividingBy: other.native) }
+    public mutating func formTruncatingRemainder(dividingBy other: CGFloat) { native.formTruncatingRemainder(dividingBy: other.native) }
+    public mutating func formSquareRoot() { native.formSquareRoot() }
+    public mutating func addProduct(_ lhs: CGFloat, _ rhs: CGFloat) { native.addProduct(lhs.native, rhs.native) }
+
+    public func isEqual(to other: CGFloat) -> Bool { native.isEqual(to: other.native) }
+    public func isLess(than other: CGFloat) -> Bool { native.isLess(than: other.native) }
+    public func isLessThanOrEqualTo(_ other: CGFloat) -> Bool { native.isLessThanOrEqualTo(other.native) }
+
+    public static func == (lhs: CGFloat, rhs: CGFloat) -> Bool { lhs.native == rhs.native }
+    public static func < (lhs: CGFloat, rhs: CGFloat) -> Bool { lhs.native < rhs.native }
+
+    public static prefix func - (operand: CGFloat) -> CGFloat { CGFloat(-operand.native) }
+    public static func + (lhs: CGFloat, rhs: CGFloat) -> CGFloat { CGFloat(lhs.native + rhs.native) }
+    public static func - (lhs: CGFloat, rhs: CGFloat) -> CGFloat { CGFloat(lhs.native - rhs.native) }
+    public static func * (lhs: CGFloat, rhs: CGFloat) -> CGFloat { CGFloat(lhs.native * rhs.native) }
+    public static func / (lhs: CGFloat, rhs: CGFloat) -> CGFloat { CGFloat(lhs.native / rhs.native) }
+    public static func += (lhs: inout CGFloat, rhs: CGFloat) { lhs.native += rhs.native }
+    public static func -= (lhs: inout CGFloat, rhs: CGFloat) { lhs.native -= rhs.native }
+    public static func *= (lhs: inout CGFloat, rhs: CGFloat) { lhs.native *= rhs.native }
+    public static func /= (lhs: inout CGFloat, rhs: CGFloat) { lhs.native /= rhs.native }
+
+    public func distance(to other: CGFloat) -> CGFloat { CGFloat(native.distance(to: other.native)) }
+    public func advanced(by amount: CGFloat) -> CGFloat { CGFloat(native.advanced(by: amount.native)) }
+
+    public init(floatLiteral value: Double) {
+        native = value
+    }
+
+    public init(integerLiteral value: Int) {
+        native = NativeType(value)
+    }
+}
+
+extension CGFloat: Hashable {
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(native)
+    }
+}
+
+extension CGFloat: CustomStringConvertible {
+    public var description: String { native.description }
+}
+
+extension CGFloat: CustomReflectable {
+    public var customMirror: Mirror { Mirror(reflecting: native) }
+}
+
+extension CGFloat: Codable {
+    public init(from decoder: any Decoder) throws {
+        native = try decoder.singleValueContainer().decode(NativeType.self)
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        var container = encoder.singleValueContainer()
+        try container.encode(native)
+    }
+}

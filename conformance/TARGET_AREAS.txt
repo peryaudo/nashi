@@ -24,3 +24,4 @@ Foundation/Measurement
 Foundation/Calendar
 Foundation/Date
 Foundation/Data
+Foundation/JSONEncoder
