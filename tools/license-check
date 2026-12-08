@@ -223,7 +223,7 @@ LICENSE_TEXTS = {
     "ISC": [notice_text("Permission", "to", "use,", "copy,", "modify,", "and/or", "distribute"),
             notice_text("this", "permission", "notice", "appear", "in", "all", "copies")],
     "0BSD": [notice_text("Permission", "to", "use,", "copy,", "modify,", "and/or", "distribute")],
-    "Zlib": [notice_text("This", "software", "is", "provided", "as-is,", "without", "any", "express", "or", "implied")],
+    "Zlib": [notice_text("This", "software", "is", "provided", "'as-is',", "without", "any", "express", "or", "implied")],
     "BSL-1.0": [notice_text("Boost", "Software", "License", "Version", "1.0")],
     "MPL-2.0": [notice_text("Mozilla", "Public", "License", "Version", "2.0")],
     "APSL-2.0": [notice_text(*APSL_NAME.upper().split()), notice_text("Version", "2.0")],
@@ -844,6 +844,51 @@ LLVM_WHAT = "the Apache License with LLVM Exceptions header"
 APACHE_TEXT = "                                 Apache License\n                           Version 2.0, January 2004\n"
 SWIFT_EXCEPTION_TEXT = "\n## Runtime Library Exception to the Apache 2.0 License: ##\n"
 LLVM_EXCEPTION_TEXT = "\n---- LLVM Exceptions to the Apache 2.0 License ----\n"
+EXCEPTION_IDS = {"Swift-exception", "LLVM-exception"}
+# The text a license file of these carries before their own.
+BASE_OF = {"Swift-exception": "Apache-2.0", "LLVM-exception": "Apache-2.0", "BSD-3-Clause": "BSD-2-Clause"}
+# How each license (or exception) opens in its canonical text (spdx.org/licenses), word by word and
+# line by line, with a word the check needs: without it the text no longer states the license.
+CANONICAL_WORDING = {
+    "Apache-2.0": (" ".join(["Apache", "License"]) + "\n" + " ".join(["Version", "2.0,", "January", "2004"]),
+        "License"),
+    "Swift-exception": (" ".join(["##", "Runtime", "Library", "Exception", "to", "the", "Apache", "2.0", "License:", "##"]),
+        "Runtime"),
+    "LLVM-exception": (" ".join(["----", "LLVM", "Exceptions", "to", "the", "Apache", "2.0", "License", "----"]),
+        "Exceptions"),
+    "MIT": (" ".join(["Permission", "is", "hereby", "granted,", "free", "of", "charge,", "to", "any", "person"]),
+        "hereby"),
+    "BSD-2-Clause": (" ".join(["Redistribution", "and", "use", "in", "source", "and", "binary", "forms,", "with", "or", "without"]),
+        "binary"),
+    "BSD-3-Clause": (" ".join(["3.", "Neither", "the", "name", "of", "the", "copyright", "holder", "nor", "the", "names"]) + "\n" + " ".join(["of", "its", "contributors", "may", "be", "used", "to", "endorse", "or", "promote", "products"]),
+        "endorse"),
+    "ISC": (" ".join(["Permission", "to", "use,", "copy,", "modify,", "and/or", "distribute", "this", "software", "for"]) + "\n" + " ".join(["any", "purpose", "with", "or", "without", "fee", "is", "hereby", "granted,", "provided"]) + "\n" + " ".join(["that", "the", "above", "copyright", "notice", "and", "this", "permission", "notice", "appear", "in", "all", "copies."]),
+        "permission"),
+    "0BSD": (" ".join(["Permission", "to", "use,", "copy,", "modify,", "and/or", "distribute", "this", "software", "for"]),
+        "modify,"),
+    "Zlib": (" ".join(["This", "software", "is", "provided", "'as-is',", "without", "any", "express", "or", "implied"]) + "\n" + " ".join(["warranty.", "In", "no", "event"]),
+        "'as-is',"),
+    "BSL-1.0": (" ".join(["Boost", "Software", "License", "-", "Version", "1.0", "-", "August", "17th,", "2003"]),
+        "Boost"),
+    "MPL-2.0": (" ".join(["Mozilla", "Public", "License", "Version", "2.0"]) + "\n" + "=" * 33,
+        "Mozilla"),
+    "APSL-2.0": (" ".join(TITLE.split() + ["Version", "2.0", "-", "August", "6,", "2003"]),
+        TITLE.split()[0]),
+    "OFL-1.1": (" ".join(["SIL", "OPEN", "FONT", "LICENSE", "Version", "1.1", "-", "26", "February", "2007"]),
+        "FONT"),
+    "Unicode-3.0": (" ".join(["UNICODE", "LICENSE", "V3"]),
+        "V3"),
+    "Unicode-DFS-2016": (" ".join(["UNICODE,", "INC.", "LICENSE", "AGREEMENT", "-", "DATA", "FILES", "AND", "SOFTWARE"]),
+        "AGREEMENT"),
+    "CC0-1.0": (" ".join(["Creative", "Commons", "Legal", "Code"]) + "\n\n" + " ".join(["CC0", "1.0", "Universal"]),
+        "Universal"),
+    "Unlicense": (" ".join(["This", "is", "free", "and", "unencumbered", "software", "released", "into", "the", "public"]) + "\n" + "domain.",
+        "unencumbered"),
+    "IJG": (" ".join(["This", "software", "is", "based", "in", "part", "on", "the", "work", "of", "the", "Independent"]) + "\n" + " ".join(["JPEG", "Group."]),
+        "Independent"),
+    "FTL": (" ".join(["The", "FreeType", "Project", "LICENSE"]) + "\n" + "-" * 28,
+        "FreeType"),
+}
 
 
 OBJC4_NOTICE = "Fixture\n\nobjc4 (ThirdParty/objc4/): Apple Public " + "Source License Version 2.0\n"
@@ -1954,6 +1999,31 @@ class SelfTest(unittest.TestCase):
         os.remove(self.path("ThirdParty/v/LICENSE"))
         os.symlink("../objc4/APPLE_LICENSE", self.path("ThirdParty/v/LICENSE"))
         self.assertIn("ThirdParty/v/LICENSE is not a regular file", self.errors())
+
+    def test_every_license_text_is_found_in_its_canonical_wording(self):
+        self.assertEqual(sorted(CANONICAL_WORDING), sorted(LICENSE_TEXTS))
+        for license_id, (wording, needed) in sorted(CANONICAL_WORDING.items()):
+            expression = "Apache-2.0 WITH " + license_id if license_id in EXCEPTION_IDS else license_id
+            base = CANONICAL_WORDING[BASE_OF.get(license_id, license_id)][0] + "\n" if license_id in BASE_OF else ""
+            for directory in ("ThirdParty/v", "conformance/fonts"):
+                shutil.rmtree(self.path(directory), ignore_errors=True)
+            if license_id == "OFL-1.1":
+                row, license_file, shown = ("fonts", "1", expression, "test-only", "https://example.org/f", "x"), "conformance/fonts/OFL.txt", "conformance/fonts/OFL.txt"
+                self.write("conformance/fonts/A.ttf", "font")
+            else:
+                row, license_file, shown = ("v", "1", expression, "vendored", "https://example.org/v", "x"), "ThirdParty/v/LICENSE", "ThirdParty/v"
+            declared = "%s: no license file states %s, the license THIRD_PARTY_NOTICES.md declares" % (shown, expression)
+            self.assertEqual(wording.split().count(needed), 1, license_id)
+            broken = "\n".join(" ".join(word for word in line.split(" ") if word != needed) for line in wording.split("\n"))
+            for frame in ("", " * ", "# "):
+                for text, expected in ((wording, []), (broken, [declared])):
+                    text = base + "".join(frame + line + "\n" for line in text.split("\n"))
+                    with self.subTest(license_id=license_id, frame=frame, broken=bool(expected)):
+                        self.assertIs(states(text.encode(), expression), not expected)
+                        if license_id != "APSL-2.0":  # the APSL directory has its own test of its license text
+                            self.rows = [OBJC4_ROW, row]
+                            self.write(license_file, text)
+                            self.assertEqual(self.errors(), expected)
 
     def test_the_root_license_and_the_font_license_state_theirs(self):
         self.write("LICENSE", "                                 Apache License\n  Version 1.1\n")
