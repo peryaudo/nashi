@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_kannada_year_2025_repeated_days",
+  "records": [
+    {
+      "key": "trueIndexes",
+      "kind": "value",
+      "value": [18, 49, 103, 137, 158, 213, 267, 300, 321, 353]
+    },
+    {
+      "key": "nilCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3e0221748d5edf95624c3526633990935b66b55e6d60bb0c5a4927b50661b6f"
+}

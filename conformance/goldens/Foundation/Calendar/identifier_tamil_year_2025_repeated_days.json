@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_tamil_year_2025_repeated_days",
+  "records": [
+    {
+      "key": "trueIndexes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "nilCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02009612904be6314d212e0491453e20f49c90bf5b8e84dedae5a24d942735ef"
+}

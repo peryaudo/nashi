@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_vikram_year_2025_repeated_days",
+  "records": [
+    {
+      "key": "trueIndexes",
+      "kind": "value",
+      "value": [18, 49, 103, 137, 158, 213, 267, 300, 321, 353]
+    },
+    {
+      "key": "nilCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1fadee2ec7b720b5ed90859b4713390a6590123f162dd9c10aa916c181ae664"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/identifier_marathi_ranges_by_month_2026",
+  "records": [
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12]
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": [31, 30, 30, 30, 31, 30, 30, 31, 30, 31, 30, 31]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edfd9e88951b923f4ed359440c9bfa37be46c838315e32b145e899dcd9a2152c"
+}

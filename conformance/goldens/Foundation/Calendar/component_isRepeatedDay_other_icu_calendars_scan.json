@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Calendar/component_isRepeatedDay_other_icu_calendars_scan",
+  "records": [
+    {
+      "key": "hebrew_trues",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "hebrew_nils",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "islamic_trues",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "islamic_nils",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "dangi_trues",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "dangi_nils",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5ca80837c172728f28f18ad2e6ac4ea2fe20cd66af058f35bd1ea8a256ab304"
+}

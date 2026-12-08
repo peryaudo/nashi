@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_vietnamese_date_from_components",
+  "records": [
+    {
+      "key": "vietnamese_interval",
+      "kind": "value",
+      "value": 771681600.0
+    },
+    {
+      "key": "vietnamese_firstInterval",
+      "kind": "value",
+      "value": -533736000.0
+    },
+    {
+      "key": "chinese_interval",
+      "kind": "value",
+      "value": 771681600.0
+    },
+    {
+      "key": "chinese_firstInterval",
+      "kind": "value",
+      "value": -533736000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfe7f70d2ba42b4b957e4d7919989a68f4e45161bc9a00dce926afbc989dbbdd"
+}

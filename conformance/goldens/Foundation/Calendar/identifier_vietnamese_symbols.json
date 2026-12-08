@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Calendar/identifier_vietnamese_symbols",
+  "records": [
+    {
+      "key": "en_US_vietnamese_months",
+      "kind": "value",
+      "value": ["First Month", "Second Month", "Third Month", "Fourth Month", "Fifth Month", "Sixth Month", "Seventh Month", "Eighth Month", "Ninth Month", "Tenth Month", "Eleventh Month", "Twelfth Month"]
+    },
+    {
+      "key": "en_US_vietnamese_eras",
+      "kind": "value",
+      "value": ["BC", "AD"]
+    },
+    {
+      "key": "en_US_chinese_months",
+      "kind": "value",
+      "value": ["First Month", "Second Month", "Third Month", "Fourth Month", "Fifth Month", "Sixth Month", "Seventh Month", "Eighth Month", "Ninth Month", "Tenth Month", "Eleventh Month", "Twelfth Month"]
+    },
+    {
+      "key": "en_US_chinese_eras",
+      "kind": "value",
+      "value": ["BC", "AD"]
+    },
+    {
+      "key": "vi_VN_vietnamese_months",
+      "kind": "value",
+      "value": ["tháng 1", "tháng 2", "tháng 3", "tháng 4", "tháng 5", "tháng 6", "tháng 7", "tháng 8", "tháng 9", "tháng 10", "tháng 11", "tháng 12"]
+    },
+    {
+      "key": "vi_VN_vietnamese_eras",
+      "kind": "value",
+      "value": ["TCN", "SCN"]
+    },
+    {
+      "key": "vi_VN_chinese_months",
+      "kind": "value",
+      "value": ["tháng 1", "tháng 2", "tháng 3", "tháng 4", "tháng 5", "tháng 6", "tháng 7", "tháng 8", "tháng 9", "tháng 10", "tháng 11", "tháng 12"]
+    },
+    {
+      "key": "vi_VN_chinese_eras",
+      "kind": "value",
+      "value": ["TCN", "SCN"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9b096ec325fec748d9ec0c9519f007fdd4d79da8fafd4b1f05a3f20030609b4"
+}

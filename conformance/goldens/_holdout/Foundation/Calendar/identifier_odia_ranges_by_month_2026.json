@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/identifier_odia_ranges_by_month_2026",
+  "records": [
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": [13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13]
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": [30, 31, 31, 31, 32, 32, 33, 32, 32, 31, 31, 31]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afbde7e086c052b866ad1067eb65f1a6e124db9f7749062cf372c077eb4caaeb"
+}

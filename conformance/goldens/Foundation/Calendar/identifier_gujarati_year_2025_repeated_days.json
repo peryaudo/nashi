@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_gujarati_year_2025_repeated_days",
+  "records": [
+    {
+      "key": "trueIndexes",
+      "kind": "value",
+      "value": [18, 49, 103, 137, 158, 213, 267, 300, 321, 353]
+    },
+    {
+      "key": "nilCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27e74f438529a68757321f2b3fc1d9cb844730b975e7edfea8a503a1dbb0ca1c"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/identifier_telugu_ranges_by_month_2026",
+  "records": [
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12]
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": [31, 30, 30, 30, 31, 30, 30, 31, 30, 31, 30, 31]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e960dcd81ad7e45d1a52b9beb3be0af5115ad954899fa08e1e2a1c3726085a9f"
+}

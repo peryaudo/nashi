@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_bangla_ranges_by_month_2025",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": [13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13]
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": [30, 31, 30, 32, 32, 32, 33, 32, 32, 32, 31, 30]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "946782f320a80434b95a04fd5a5ba8d58c504770b93e3b8e94f03816444f3e96"
+}

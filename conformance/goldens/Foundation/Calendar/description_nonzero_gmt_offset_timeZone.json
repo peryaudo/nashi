@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/Calendar/description_nonzero_gmt_offset_timeZone",
+  "records": [
+    {
+      "key": "plus3600_identifier",
+      "kind": "value",
+      "value": "GMT+0100"
+    },
+    {
+      "key": "plus3600_description",
+      "kind": "value",
+      "value": "GMT (3600)"
+    },
+    {
+      "key": "plus3600_offset",
+      "kind": "value",
+      "value": 3600
+    },
+    {
+      "key": "minus7200_identifier",
+      "kind": "value",
+      "value": "GMT-0200"
+    },
+    {
+      "key": "minus7200_description",
+      "kind": "value",
+      "value": "GMT (-7200)"
+    },
+    {
+      "key": "minus7200_offset",
+      "kind": "value",
+      "value": -7200
+    },
+    {
+      "key": "gmtPlus8_identifier",
+      "kind": "value",
+      "value": "GMT+0800"
+    },
+    {
+      "key": "gmtPlus8_description",
+      "kind": "value",
+      "value": "GMT+0800"
+    },
+    {
+      "key": "gmtPlus8_offset",
+      "kind": "value",
+      "value": 28800
+    },
+    {
+      "key": "gmtMinus0330_identifier",
+      "kind": "value",
+      "value": "GMT-0330"
+    },
+    {
+      "key": "gmtMinus0330_description",
+      "kind": "value",
+      "value": "GMT-0330"
+    },
+    {
+      "key": "gmtMinus0330_offset",
+      "kind": "value",
+      "value": -12600
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "238e4d033db62d1ef6832321b8b8f0082e340bf8cbbcb4016ebc18f9c7c1787b"
+}

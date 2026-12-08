@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_telugu_ranges_by_month_2025",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": [13, 13, 13, 12, 12, 12, 12, 12, 12, 12, 12, 12]
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": [1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": [30, 30, 30, 31, 30, 31, 31, 30, 31, 30, 30, 31]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b9bcc0aa57e23c85f5140a793e78886bb606bc1239ee047e5715631411a0dc6"
+}

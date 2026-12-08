@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/description_nonzero_gmt_offset_calendar",
+  "records": [
+    {
+      "key": "plus3600",
+      "kind": "value",
+      "value": "gregorian (gregorian) locale: en_US time zone: GMT (3600) firstWeekday: 1 minDaysInFirstWeek: 1"
+    },
+    {
+      "key": "gmtPlus8",
+      "kind": "value",
+      "value": "gregorian (gregorian) locale: en_US time zone: GMT+0800 firstWeekday: 1 minDaysInFirstWeek: 1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "406199b97d9440ceb89b810eca6139e298003f23d3464a6fbf480bbd72def6d3"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/identifier_kannada_ranges_by_month_2026",
+  "records": [
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": [12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12]
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": [31, 30, 30, 30, 31, 30, 30, 31, 30, 31, 30, 31]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3654d9fc8732b9ed11bc4883b76d9f86024089f115d17b78864921ade66d03c"
+}

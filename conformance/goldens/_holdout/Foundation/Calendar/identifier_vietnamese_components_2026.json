@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/Calendar/identifier_vietnamese_components_2026",
+  "records": [
+    {
+      "key": "vietnamese_era",
+      "kind": "value",
+      "value": 78
+    },
+    {
+      "key": "vietnamese_year",
+      "kind": "value",
+      "value": 43
+    },
+    {
+      "key": "vietnamese_month",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "vietnamese_day",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "vietnamese_isLeapMonth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "chinese_era",
+      "kind": "value",
+      "value": 78
+    },
+    {
+      "key": "chinese_year",
+      "kind": "value",
+      "value": 43
+    },
+    {
+      "key": "chinese_month",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "chinese_day",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "chinese_isLeapMonth",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7674505813eb9bf0d32bb0c41b4fcc71cf5eb1f24d4f0aad3f3653ac4038122"
+}

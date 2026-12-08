@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/identifier_gujarati_ranges_by_month_2026",
+  "records": [
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": [13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13]
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": [1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": [31, 30, 30, 31, 31, 30, 30, 31, 30, 31, 30, 31]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ffaefe0d2b80904a346254a902655b8030b35c7ece16055cdeb113519979453"
+}

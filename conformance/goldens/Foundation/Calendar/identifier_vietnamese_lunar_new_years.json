@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_vietnamese_lunar_new_years",
+  "records": [
+    {
+      "key": "vietnamese",
+      "kind": "value",
+      "value": [28, 46, 36, 26, 45, 33, 22, 41, 30, 48, 37, 27, 46, 35, 24, 43, 32, 50]
+    },
+    {
+      "key": "chinese",
+      "kind": "value",
+      "value": [29, 47, 36, 26, 45, 33, 22, 41, 30, 48, 37, 27, 46, 35, 24, 43, 32, 50]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52d410dbc5274100599e59f97ea5fd0d09333886b015796fcbf8861165c0f287"
+}

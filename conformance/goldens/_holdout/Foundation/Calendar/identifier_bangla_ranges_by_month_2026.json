@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Calendar/identifier_bangla_ranges_by_month_2026",
+  "records": [
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": [13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13]
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": [30, 31, 31, 31, 32, 32, 33, 33, 32, 31, 31, 30]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "904afa5c85c0f40fcabe7790ca362d885cf95dc12ed35d53d814a258b87e18e3"
+}

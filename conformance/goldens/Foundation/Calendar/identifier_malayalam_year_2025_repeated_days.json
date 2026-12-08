@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_malayalam_year_2025_repeated_days",
+  "records": [
+    {
+      "key": "trueIndexes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "nilCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed4ab1997f4b7d547c4f0b98c81900704256f0d6bb7dc9ed9f4a47740298325c"
+}

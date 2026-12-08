@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_telugu_year_2025_repeated_days",
+  "records": [
+    {
+      "key": "trueIndexes",
+      "kind": "value",
+      "value": [18, 49, 103, 137, 158, 213, 267, 300, 321, 353]
+    },
+    {
+      "key": "nilCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cc1486fda0a8e4c59ec9b4beffb4dae499ea36724ba758b4241284981c6d6c1"
+}

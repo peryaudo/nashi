@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/Calendar/component_isRepeatedDay_other_icu_calendars",
+  "records": [
+    {
+      "key": "hebrew_day",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "hebrew_flag",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "islamic_day",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "islamic_flag",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "islamicCivil_day",
+      "kind": "value",
+      "value": 18
+    },
+    {
+      "key": "islamicCivil_flag",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "islamicUmmAlQura_day",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "islamicUmmAlQura_flag",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dangi_day",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "dangi_flag",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "persian_day",
+      "kind": "value",
+      "value": 25
+    },
+    {
+      "key": "persian_flag",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "japanese_day",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "japanese_flag",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "gregorian_day",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "gregorian_flag",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "chinese_day",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "chinese_flag",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "758da9aafa9470be983c3d73fc1c5dbfec84e5c90cf6439144317db149df1938"
+}

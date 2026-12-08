@@ -1,0 +1,138 @@
+{
+  "probe": "Foundation/Calendar/component_isRepeatedDay_more_icu_calendars",
+  "records": [
+    {
+      "key": "coptic_day",
+      "kind": "value",
+      "value": 29
+    },
+    {
+      "key": "coptic_flag",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ethiopicAmeteMihret_day",
+      "kind": "value",
+      "value": 29
+    },
+    {
+      "key": "ethiopicAmeteMihret_flag",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ethiopicAmeteAlem_day",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "ethiopicAmeteAlem_flag",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "indian_day",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "indian_flag",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "buddhist_day",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "buddhist_flag",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "republicOfChina_day",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "republicOfChina_flag",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "islamicTabular_day",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "islamicTabular_flag",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "iso8601_day",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "iso8601_flag",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "vietnamese_day",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "vietnamese_flag",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bangla_day",
+      "kind": "value",
+      "value": 21
+    },
+    {
+      "key": "bangla_flag",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "malayalam_day",
+      "kind": "value",
+      "value": 22
+    },
+    {
+      "key": "malayalam_flag",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "odia_day",
+      "kind": "value",
+      "value": 22
+    },
+    {
+      "key": "odia_flag",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "tamil_day",
+      "kind": "value",
+      "value": 22
+    },
+    {
+      "key": "tamil_flag",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c99807cc9360970cc219d46b7ebb811942696b67e8f6e3c5f7c3cc44728bc8c"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_malayalam_ranges_by_month_2025",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": [13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13]
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": [30, 31, 31, 31, 32, 32, 33, 32, 32, 32, 31, 30]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "122d9ee790c9a6546dfac1f706c5563264f3c7133bff99b171ffe2a06790737a"
+}

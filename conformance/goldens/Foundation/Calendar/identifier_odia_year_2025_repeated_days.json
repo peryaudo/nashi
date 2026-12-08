@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Calendar/identifier_odia_year_2025_repeated_days",
+  "records": [
+    {
+      "key": "trueIndexes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "nilCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39771ce1be5027823fd3ea7203fff16575b1cf7ea12400fa9f9aecb202443123"
+}

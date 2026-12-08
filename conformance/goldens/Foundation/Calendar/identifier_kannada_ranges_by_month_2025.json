@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_kannada_ranges_by_month_2025",
+  "records": [
+    {
+      "key": "monthsLower",
+      "kind": "value",
+      "value": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "monthsUpper",
+      "kind": "value",
+      "value": [13, 13, 13, 12, 12, 12, 12, 12, 12, 12, 12, 12]
+    },
+    {
+      "key": "daysLower",
+      "kind": "value",
+      "value": [1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "daysUpper",
+      "kind": "value",
+      "value": [30, 30, 30, 31, 30, 31, 31, 30, 31, 30, 30, 31]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "412b1b29fe5cfc2a551a938ab6f76b8e1b7145296dbd40b3c3a02b6afe9eb9bf"
+}
