@@ -26,6 +26,8 @@ Fetched 2026-11-24 from developer.apple.com, one page at a time. `B` stands for
 | [Oc] | the 14 constant pages B/options/`<name>`: withyear, withmonth, withweekofyear, withday, withtime, withtimezone, withspacebetweendateandtime, withdashseparatorindate, withcolonseparatorintime, withcolonseparatorintimezone, withfulldate, withfulltime, withinternetdatetime, withfractionalseconds |
 | [raw] | https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property |
 | [sa] | https://developer.apple.com/documentation/swift/setalgebra/init() |
+| [F] | https://developer.apple.com/documentation/foundation/formatter (fetched 2026-12-08: members, superclass `NSObject`, conformances, availability) |
+| [Fc] | https://developer.apple.com/documentation/foundation/formatter/init(coder:) (fetched 2026-12-08) |
 | [sec] | https://developer.apple.com/documentation/foundation/nssecurecoding (availability and member list) |
 
 ## Scope
@@ -46,10 +48,13 @@ In this area, 41 entries of `api-docs/Foundation.json` with
 
 Not in this area, and not added to `api-docs` by it:
 
-- `Formatter`, the superclass [I]: `api-docs` already holds it by type only, from the
-  DateFormatter area. The members inherited from it and from `NSObject` (`string(for:)`,
-  `getObjectValue(_:for:errorDescription:)`, `init(coder:)`, and the rest) belong to those
-  classes; the probes use `copy()`, `isEqual(_:)`, `hash`, and the keyed archiver as inputs only.
+- `Formatter`, the superclass [I]: `api-docs` holds it, `Formatter.Context` and, from this
+  item, `Formatter.init(coder:)` [Fc], all under the DateFormatter area. The other members of
+  [F] (`string(for:)`, `attributedString(for:withDefaultAttributes:)`, `editingString(for:)`,
+  `getObjectValue(_:for:errorDescription:)`, the two `isPartialStringValid` methods, and the
+  nested types `Context` and `UnitStyle`) are left to Foundation/DateFormatter, whose probes use
+  them; no probe of this area names one. The probes use `copy()`, `isEqual(_:)`, `hash`, and
+  the keyed archiver as inputs only. See "Declarations" for what the target needs of the class.
 - `SendableMetatype`, which [O] also lists: a marker protocol without members, left out as in
   the other Foundation areas.
 - The other requirements of `SetAlgebra` and `OptionSet` (`contains`, `union`, `insert`, and so
@@ -556,7 +561,44 @@ machine. Dates are given as seconds since the reference date and recorded the sa
 
 ## Declarations
 
-`Package.swift` has no `Foundation` target, so this is a baseline area (PROMPT_AMENDMENTS
-item 24, ADR-0018): nothing under `Sources/` declares this API, the probes judge the
-toolchain's Foundation on Linux, and the oracle's build decides whether the names and types in
-`api-docs` are right.
+This section was a baseline note until 2026-12-08: the target had no `Formatter` and no
+`ISO8601DateFormatter`, and the probes judged the toolchain's Foundation on Linux. The item
+Foundation/ISO8601DateFormatter declares both under `Sources/Foundation/Formatter/`, every body
+`nashiUnimplemented("<Type.member>")`, for the implementer to fill in.
+
+What the pages give for the target:
+
+- `Formatter` [F]: an abstract class that inherits from `NSObject` and conforms to `NSCoding`
+  and `NSCopying` (with `CVarArg`, `CustomStringConvertible`, `CustomDebugStringConvertible`,
+  `Equatable`, `Hashable`, `NSObjectProtocol` from `NSObject`); available from iOS 2.0. Its one
+  listed initializer is `init?(coder:)` [Fc]. The Objective-C name of the class on [F] and [I]
+  is `NSFormatter`; of this class, `NSISO8601DateFormatter`.
+- [F] says nothing of what the base class's own `init()`, `copy(with:)` or `encode(with:)` do;
+  none is asked by this area, since every probe makes an `ISO8601DateFormatter`.
+- The Objective-C side of [I] names the selectors `stringFromDate:`, `dateFromString:`, and the
+  class method `stringFromDate:timeZone:formatOptions:`. The declarations give these members no
+  selector, since `Date`, `TimeZone` and `Options` are swift-foundation value types that convert
+  to no Objective-C object on the target; only `initWithCoder:`, `encodeWithCoder:` and
+  `supportsSecureCoding` carry one.
+- `init(coder:)`, `encode(with:)` and `supportsSecureCoding` are the requirements of `NSCoding`
+  and `NSSecureCoding` [sec] (`api-docs` entries `NSCoding.init(coder:)`,
+  `NSCoding.encode(with:)`, `NSSecureCoding.supportsSecureCoding`, area Foundation/NSCoding);
+  `copy(with:)` is `NSCopying.copy(with:)` (area Foundation/Root).
+
+What the public probes need beside this area's API on the target (a probe whose input type the
+target lacks cannot pass until that type is there):
+
+- `NSKeyedArchiver.archivedData(withRootObject:requiringSecureCoding:)` and
+  `NSKeyedUnarchiver.unarchivedObject(ofClass:from:)`, area Foundation/NSCoding:
+  `coding_round_trip_default_formatter`, `coding_round_trip_formatOptions`,
+  `coding_round_trip_output`, `coding_round_trip_timeZone`, `secureCoding_round_trip`,
+  `secureCoding_decoding_as_other_class_fails`.
+- `DateFormatter`, area Foundation/DateFormatter: `init_default_matches_documented_pattern`,
+  `date_from_beside_date_formatter_pattern`, `date_from_zero_offset_beside_date_formatter_pattern`,
+  `date_from_zero_z_beside_date_formatter_pattern`.
+- `JSONEncoder`, `JSONDecoder`, `Date.ISO8601Format()`, `Calendar`, `TimeZone` and `Date`
+  come from swift-foundation, which the target exports (ADR-0041):
+  `string_from_matches_json_encoder_iso8601`, `date_from_beside_json_decoder_iso8601`,
+  `string_from_matches_iso8601_format_style`, `string_from_week_fields_beside_iso8601_calendar`.
+- `copy()`, `isEqual(_:)`, `hash`, `description` and `debugDescription` are `NSObject`'s,
+  reached through the class's `copy(with:)`; U21 lists what of them is asked.
