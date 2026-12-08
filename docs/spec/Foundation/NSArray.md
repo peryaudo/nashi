@@ -812,6 +812,16 @@ probes that held them were removed.
 
 ### I: finding an index
 
+- G9. The identity shortcut and the receiver of `isEqual(_:)` in the members that search or
+  compare by equality other than `contains(_:)` and `index(of:)` (G7, G8 settle only those two).
+  `isEqual(to:)`/`isEqual(_:)` on two arrays holding the same never-equal object, and on
+  distinct never-equal objects (`g8_isEqualToArray_*`); with call-counting boxes, equal and with
+  a differing first element (`g7_isEqualToArray_*`); `remove(_:)` and `remove(_:in:)` with a
+  never-equal element searched by itself (`g8_remove_*`) and with counting boxes, whose counts
+  also show the walk direction (`g7_remove_*`); `firstObjectCommon(with:)` with the same
+  never-equal object in both arrays and with counting boxes (`g8_firstObjectCommon_*`,
+  `g7_firstObjectCommon_receiver`). The implementation's shortcut is judged by these goldens.
+
 - I1. `index(of:)` on the strings `a`, `b`, `a`, `b`: for `"b"` (1, the lowest, by D21), for
   `"a"` (0), for `"z"` (`NSNotFound`, as a `Bool`); on an empty array (`NSNotFound`). Once:
   `NSNotFound == Int.max` (a `Bool`, D20).
@@ -872,6 +882,12 @@ probes that held them were removed.
   `[.insertionIndex, .lastEqual]` (4 if D29 is exact as worded, 5 if the answer is the place
   after the last equal element); 4 with `[.insertionIndex, .firstEqual]` and with
   `[.insertionIndex, .lastEqual]` (2 each).
+  Exact index on equal runs other than the one above (R68; no rule is assumed, the recorded
+  values tell the hypotheses apart): for 5 with `[]` and with `.insertionIndex`, on runs of two,
+  six, eight at the start, five at the end, and twelve searched in the sub-range (2, 7), each
+  the exact index (`i12_exact_none_*`, `i13_exact_insertion_*`), and on a run of eight the pairs
+  the comparator received in order (`i12_trace_none_run8`, `i13_trace_insertion_run8`), which
+  show the midpoint sequence.
   Answer for 5 with `[.insertionIndex, .lastEqual]`: 5, the place after the last equal element
   (golden `i13_insertion_last_5`); D29 is marked.
 - I14. The binary search in a part of that array: the range (2, 3), the three fives: 1 with `[]`
@@ -1024,6 +1040,10 @@ probes that held them were removed.
 - S8. `sortedArrayHint` of an empty array, of the numbers 1, 2, 3 and of ten numbers: `count` of
   the `Data` for each (D45: one hash per element; the width of one is not said) and `isEmpty`
   for the empty array.
+  The content of the `Data` is not stated by D45 and `count` alone was recorded in the first
+  goldens; the bytes are recorded for objects of known `hash` (1, 2, 3; 0x123456789; 0x01020304;
+  -2; 30, 10, 20 in this order) in `s8_hint_bytes_*`. Until those goldens exist the width, the
+  byte order and the order of the elements in the hint are unobserved.
 - S9. `sortedArray(_:context:hint:)`: an `NSMutableArray` of the numbers 1 to 20 in order, its
   `sortedArrayHint` taken, then 0 appended and 21 inserted at index 3: the result with that hint
   (0 to 21 in order) and whether it equals what `sortedArray(_:context:)` answers (a `Bool`).
@@ -1590,7 +1610,7 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   their goldens exist D68, D71 and the `CVarArg` and `NSObjectProtocol` rows of the table rest
   on the pages alone. The spellings of K1, K2, K6 and K7 that build are each in a probe that holds nothing
   else, and the other calls marked "May end the process" are each alone in a public probe.
-- The holdout, in `conformance/holdout/Foundation/NSArray/`, holds 181 probes (20.5% of 883):
+- The holdout, in `conformance/holdout/Foundation/NSArray/`, holds 181 probes (19.9% of 910):
   31 compile probes that reach a declaration in another form than its public compile probe, and
   150 probes of the groups K (8), C (7), G (8), I (16), E (11), Q (9), W (5), S (12), T (15),
   V (3), M (22), B (13), F (13), R (2), O (1) and X (5). Each holdout probe has a public probe
