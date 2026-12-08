@@ -47,6 +47,11 @@ KEPT = ("conform: STATUS.json and the lists of passing probes are tracked here a
 # `NEEDS_FILE <path>` compiles only while that file of the tree exists. In the mode `waves <n>` it
 # compiles as the compiler was seen to: the sources in the order of their paths, n at a time,
 # stopping after the first n that hold an error and naming the errors of those n and of no other.
+# In the mode `batches <cpus> <jobs>` it compiles as the Swift driver splits a module and as the
+# build runs the parts: the sources in the order of their paths, in max(cpus, ceil(sources / 25))
+# batches of consecutive sources, the first ones one source larger where they do not come out
+# even (swift-driver's batch partitions), `jobs` batches at a time, stopping after the first of
+# those rounds that holds an error and naming the errors of its batches and of no other.
 GATEWAY = r'''#!/usr/bin/env python3
 import json, os, re, sys
 root = os.getcwd()
@@ -107,6 +112,20 @@ if mode.startswith("waves "):
     wrong = {item["file"] for item in diagnostics if item["severity"] == "error"}
     for start in range(0, len(order), size):
         named = {path for path in order[start:start + size] if path in wrong}
+        if named:
+            break
+    diagnostics = [item for item in diagnostics if item["severity"] != "error" or item["file"] in named]
+if mode.startswith("batches "):
+    cpus, jobs = (int(word) for word in mode.split(" ")[1:3])
+    order, wrong, named = sorted(sources), {item["file"] for item in diagnostics if item["severity"] == "error"}, set()
+    count = max(cpus, -(-len(order) // 25))
+    size, more = divmod(len(order), count)
+    ends = [0]
+    for index in range(count):
+        ends.append(ends[-1] + size + (index < more))
+    batches = [order[ends[index]:ends[index + 1]] for index in range(count)]
+    for start in range(0, count, jobs):
+        named = {path for batch in batches[start:start + jobs] for path in batch if path in wrong}
         if named:
             break
     diagnostics = [item for item in diagnostics if item["severity"] != "error" or item["file"] in named]
@@ -891,8 +910,8 @@ class Build(RunnerCase):
     def test_the_budget_of_a_run_is_what_the_readme_states(self):
         self.assertEqual((runner.Runner.max_builds, runner.Runner.max_build_seconds), (200, 3600.0))
         with open(os.path.join(HERE, "README.md")) as f:
-            self.assertIn("One run asks for at most 200 builds, counting those of the search by halving and those of the\n"
-                          "probes built apart, and for none once\n3600 seconds have passed since it asked for the first; a build already asked for is waited for.", f.read())
+            self.assertIn("One run asks for at most 200 builds, counting those of the search by halving, and for none once\n"
+                          "3600 seconds have passed since it asked for the first; a build already asked for is waited for.", f.read())
 
     def test_the_tests_of_the_judges_cannot_build_through_the_build_daemon(self):
         """Under tools/conform --selftest a runner that was given no stand-in for the gateway
