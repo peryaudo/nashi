@@ -165,6 +165,7 @@ Where Nashi differs from these answers:
 ## Not probed
 
 - `init(_: Float80)`, see "Scope".
+- `Int(cg)` of NaN, infinities and out-of-range values: it ends the process, so only in-range values are recorded; `Int(exactly:)` covers the non-finite inputs.
 - The exact hash values, which are seeded per process (PROMPT.md §7.1); only equalities of
   hashes within one run are recorded.
 - `dump` of a struct that holds a `CGFloat`: its first line names the probe host's module, which
@@ -173,7 +174,8 @@ Where Nashi differs from these answers:
 
 ## Probes
 
-244 probes: 195 public and 49 holdout (20.1%).
+252 probes: 203 public and 49 holdout (19.4%). The 49 holdout probes have no golden yet: the oracle
+has not run them, and only an oracle run can write it.
 
 | Group | Public | Holdout | What |
 |---|---|---|---|
@@ -182,9 +184,9 @@ Where Nashi differs from these answers:
 | `mirror_*` | 5 | 2 | `customMirror`, `Mirror(reflecting:)`, `dump` |
 | `hash_*` | 7 | 4 | `hashValue`, `hash(into:)`, sets, dictionaries, `AnyHashable` |
 | `type_*` | 6 | 1 | type names, aliases, layout, bit counts |
-| `decode_*` | 13 | 6 | `init(from:)` through `JSONDecoder` |
+| `decode_*` | 14 | 6 | `init(from:)` through `JSONDecoder` |
 | `encode_*` | 8 | 4 | `encode(to:)` through `JSONEncoder` |
-| `init_*` | 11 | 5 | every initializer and the literals |
+| `init_*` | 13 | 5 | every initializer and the literals |
 | `native_*` | 3 | 1 | `native` |
 | `constants_*` | 2 | 0 | the static constants |
 | `properties_*` | 11 | 5 | classification and parts of one value per probe |
@@ -192,6 +194,7 @@ Where Nashi differs from these answers:
 | `compare_*` | 6 | 3 | `==`, `<`, the predicates, sorting, `min`/`max` |
 | `stride_*` | 5 | 3 | `distance(to:)`, `advanced(by:)`, strides, ranges |
 | `cvararg_*` | 2 | 2 | `String(format:)` |
+| `convert_*` | 5 | 0 | out of CGFloat: `Double(cg)`, `Float(cg)`, `Int(cg)`, `Int(exactly:)`, the implicit CGFloat/Double conversion |
 
 - A compile probe binds the member to a function type, a key path or a local generic function
   with the documented types and records one value. A property's compile probe records whether
