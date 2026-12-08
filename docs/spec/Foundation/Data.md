@@ -349,8 +349,8 @@ vendored sources is listed in `ThirdParty/swift-foundation/README.md` (items 4 t
   at 0 and a copy of the bytes otherwise; any other object is `init(referencing:)`, which holds
   the reference's `copy()` and reads its bytes as the overlay's
   `__DataStorage(immutableReference:offset:)` does: with no capacity, so that a change that sets
-  a byte or resizes copies first (the overlay's rule, [OV]; whether the simulator does the same
-  for 1000 bytes is N15, settled by no golden yet). `NSData` as a key of `AnyHashable` is the `Data` it converts to.
+  a byte or resizes copies first (the overlay's rule, [OV]; the simulator does the same for 1000
+  bytes, N15 in "Answered by the oracle run"). `NSData` as a key of `AnyHashable` is the `Data` it converts to.
 - `Data.Deallocator.virtualMemory` is a `.custom` deallocator whose call is the unimplemented
   trap `Data.Deallocator.virtualMemory`: the value exists, and the target has no Mach
   virtual-memory calls whose memory it would give back.
@@ -573,8 +573,8 @@ an implementation follows them (PROMPT.md §3).
   write through the closure reaches the reference's `bytes` ([OV]'s storage writes in place
   there); and whether `subscript(_:)` set and `append(_:)` on the same values reach the
   reference. `init_referencing_mutation_leaves_reference` has 3 bytes, which O1 holds inline and
-  which copy in any case, so it settles nothing for 1000; the answer for set and append is open
-  until the probes below have a golden. The same with 3 bytes for the closure.
+  which copy in any case, so it settles nothing for 1000; the probes below do (answered in
+  "Answered by the oracle run"). The same with 3 bytes for the closure.
   Probes: `init_referencing_large_subscript_set`, `bridge_from_nsdata_large_subscript_set`,
   `init_referencing_large_append`, `bridge_from_nsdata_large_append`,
   `init_referencing_large_with_unsafe_mutable_bytes`,
@@ -606,7 +606,9 @@ records, except where noted.
 - N1: `NSData()` and `NSData(bytes: nil, length: 0)` have a null `bytes`
   (`nsdata_bytes_zero_length`), `NSMutableData()` does not (`nsmutabledata_bytes_zero_length`,
   `length` 0), and `Data() as NSData` does (`bridge_empty_bytes`). The sentence of the page
-  holds for the immutable class only.
+  holds for the immutable class only. `NSMutableData(bytes:length:)` with a non-nil pointer and
+  length 0 has a non-null `bytes` too and appends to `length` 1
+  (`nsmutabledata_bytes_length_zero_nonnil_pointer`).
 - N2: the object keeps the old bytes after the source is overwritten
   (`nsdata_init_bytes_length_copies`: `[1, 1, 1]`); a nil pointer with length 0 gives `length` 0
   (`nsdata_init_nil_zero_length`); `NSData(bytes:length:)` is not an `NSMutableData` and
@@ -621,7 +623,9 @@ records, except where noted.
 - N5: `copy()` of an `NSData` is the same object (`nsdata_copy_identity`); `copy()` of an
   `NSMutableData` is not mutable and keeps `[1, 2, 3]` (`nsmutabledata_copy_immutable`);
   `mutableCopy()` of an `NSData` is mutable and its change leaves the original at 3 bytes
-  (`nsdata_mutable_copy`).
+  (`nsdata_mutable_copy`). `mutableCopy()` of the object the slice `10..<40` of the bytes 0 to 59
+  converts to is mutable, 30 bytes long, first 10; set to 99 it leaves the value's first at 10
+  and the object at 30 bytes (`nsdata_mutable_copy_of_bridged_slice`).
 - N6: neither 3 nor 100 bytes convert to an `NSMutableData` (`bridge_result_is_mutable`); two
   conversions of the empty value give one object (`bridge_empty_same_object`), of 100 bytes two
   (`bridge_large_same_object`); `copy()` of the converted object is itself for
@@ -670,6 +674,11 @@ records, except where noted.
   (`init_referencing_large_with_unsafe_mutable_bytes`,
   `bridge_from_nsdata_large_with_unsafe_mutable_bytes`); of 3 bytes it does not: value
   `[9, 2, 3]`, reference `[1, 2, 3]` (`init_referencing_small_with_unsafe_mutable_bytes`).
+  Setting a byte and appending copy first: after `d[0] = 9` the value's first is 9 and the
+  reference's 2, both 1000 bytes (`init_referencing_large_subscript_set`,
+  `bridge_from_nsdata_large_subscript_set`); after `append(9)` the value is 1001 bytes with first
+  2 and the reference 1000 bytes with first 2 (`init_referencing_large_append`,
+  `bridge_from_nsdata_large_append`), as [OV]'s storage does.
 - N16: by the bytes. Two objects made apart are not identical and are equal both ways
   (`nsdata_is_equal_same_bytes`) with one hash (`nsdata_hash_same_bytes`); a differing last byte
   or length is unequal, two empty objects equal (`nsdata_is_equal_different_bytes`); an
