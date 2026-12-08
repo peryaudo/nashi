@@ -408,8 +408,8 @@ O5. A mapped file that is written. `file_read_mapped_then_mutate`: three bytes r
 `.alwaysMapped`, the first then set to 9: the value reads `[9, 2, 3]` and the file, read again,
 `[1, 2, 3]`. [SF] maps the file read-only and private for that option where it maps at all, so
 the value must have its own copy of the bytes before the write lands; with three bytes the
-inline form of O1 already is one. A file longer than 14 bytes is not on record in a public
-golden (N13).
+inline form of O1 already is one. A file of 100 bytes ended the process ("Ended the
+process"); the probes that bound it are N13.
 
 O6. Declarations Xcode accepted (each golden records `compiles: true`):
 `compile_conformances_Data` (the conformance to `ReferenceConvertible` among twelve),
@@ -529,12 +529,30 @@ an implementation follows them (PROMPT.md §3).
   slice's own bytes begin.
   Probes: `enumerate_bytes_slice_10_20_of_40`, `enumerate_bytes_slice_0_3_of_6`,
   `enumerate_bytes_slice_of_slice`, `enumerate_bytes_slice_30_40_of_40`.
-- N13. O5 with a file of 100 bytes: the value after a write to its first byte and the file read
-  again, or the end of the process; the same with `.mappedIfSafe`.
-  Probes: `file_read_mapped_100_then_mutate`, `file_read_mapped_if_safe_100_then_mutate`.
+- N13. O5 near the write that ended the process ("Ended the process"): a file of 100 bytes read
+  with `.alwaysMapped` or `.mappedIfSafe` and only read (one step short of the write); the same
+  file written through a second value while the first still holds the bytes, so that the write
+  has to copy; a file of 14 bytes, the inline limit of O1, written in place.
+  Probes: `file_read_mapped_100_read_only`, `file_read_mapped_if_safe_100_read_only`,
+  `file_read_mapped_100_shared_then_mutate`, `file_read_mapped_if_safe_100_shared_then_mutate`,
+  `file_read_mapped_14_then_mutate`.
 - N14. `AnyHashable(n) == AnyHashable(d)` and `(n as AnyObject) as? Data` for an `NSData` `n`
   and a `Data` `d` with the same three bytes ([OV]: equal; the bytes).
   Probes: `anyhashable_nsdata_equals_data`, `nsdata_cast_to_data_from_anyobject`.
+- N15. `withUnsafeMutableBytes(_:)` on the only value made by `init(referencing:)` or `as Data`
+  of an `NSData` of 1000 bytes, which N8 shows reads the reference's bytes in place: whether the
+  write through the closure reaches the reference's `bytes` ([OV]'s storage writes in place
+  there, while setting a byte copies first, `init_referencing_mutation_leaves_reference`), and
+  the same with 3 bytes, which O1 holds inline.
+  Probes: `init_referencing_large_with_unsafe_mutable_bytes`,
+  `bridge_from_nsdata_large_with_unsafe_mutable_bytes`,
+  `init_referencing_small_with_unsafe_mutable_bytes`.
+- N16. `isEqual(_:)` and `hash` (of `NSObjectProtocol`) on two `NSData` objects made apart with
+  the same bytes: by the bytes, or by identity as `NSObject` compares. Also with a differing last
+  byte, a differing length and two empty objects; between an `NSMutableData` and an `NSData`;
+  and an `NSData` with a `Data` of the same bytes.
+  Probes: `nsdata_is_equal_same_bytes`, `nsdata_hash_same_bytes`,
+  `nsdata_is_equal_different_bytes`, `nsmutabledata_is_equal_nsdata`.
 
 ## Answered by the oracle run
 
@@ -592,9 +610,8 @@ records, except where noted.
   `enumerate_bytes_slice_30_40_of_40`), `4..<6` of `2..<6` gives `[1, 2]`
   (`enumerate_bytes_slice_of_slice`), and `150..<350` of 400 gives 200 bytes starting with 0
   (`enumerate_bytes_slice_150_350_of_400`).
-- N13: no golden (`file_read_mapped_100_then_mutate`, `file_read_mapped_if_safe_100_then_mutate`
-  have none). On the target the write ends the process: [SF] maps the file read-only and the
-  value of 100 bytes writes in place.
+- N13: the first run's probes of a write to a mapped 100-byte file ended the process and were
+  removed ("Ended the process"); the probes now listed under N13 wait for the oracle.
 - N14: `anyhashable_nsdata_equals_data` equal; `nsdata_cast_to_data_from_anyobject` the bytes
   `[1, 2, 3]`.
 
@@ -714,21 +731,36 @@ implementation may do whatever the documentation permits (PROMPT.md §3):
 - The deallocators `.unmap` and `.virtualMemory`, which need memory from `mmap` and from the
   Mach virtual-memory calls; they have compile probes only. The same holds for the typed
   `withUnsafeBytes(_:)` on an empty `Data`, whose pointer could only be recorded as an address.
-- `withUnsafeMutableBytes(_:)` on the only value made by `init(referencing:)` or `as Data` of
-  more than 14 bytes: the storage of [OV] it follows writes in place there, into the bytes of the
-  reference, while setting a byte or resizing copies first. Settled by a probe that writes
-  through the closure into such a value of 1000 bytes and reads the reference.
-- `isEqual(_:)` and `hash` of `NSData`: Nashi does not declare them, so two objects compare as
-  `NSObject` does, by identity. Settled by `NSData(bytes:length:)` twice with the same bytes,
-  compared with `isEqual(_:)`.
 - The names `NSDataReadingOptions` and the other four C types are visible to Swift on the
   target; on iOS the types carry the names below `NSData`. No probe uses the C names.
 - Discontiguous storage: no public initializer of `Data` in this area makes a value with more
   than one region, so `enumerateBytes(_:)` and `regions` are observed for contiguous values only.
 
+## Ended the process
+
+Each case below ended the oracle host's process on the area's first run (RULEBOOK R64). The
+probe was removed; the precondition is stated as a property, and the probes of N13 bound it.
+
+- `subscript(_:)` set (`mapped[0] = 200`) on a `var` `Data` that is the only value holding the
+  bytes of `Data(contentsOf:options:)` with `.alwaysMapped`, and the same with `.mappedIfSafe`,
+  of a file of the 100 bytes 0 to 99 that the probe had just written to the temporary directory
+  (probes `file_read_mapped_100_then_mutate`, `file_read_mapped_if_safe_100_then_mutate`,
+  removed). Precondition: none can be given from the pages, which promise a mutable value for
+  every reading option. [SF] maps the file read-only and private, and a value of more than 14
+  bytes that is the only holder of its storage writes into it in place, which fits a fault on the
+  write. Bounded by `file_read_mapped_100_read_only` and `file_read_mapped_if_safe_100_read_only`
+  (one step short: the same read, no write), `file_read_mapped_100_shared_then_mutate` and
+  `file_read_mapped_if_safe_100_shared_then_mutate` (the same write while a second value shares
+  the bytes), and `file_read_mapped_14_then_mutate` and `file_read_mapped_then_mutate` (the
+  nearest counts, held inline).
+
 ## Probes
 
-663 probes: 536 public and 127 holdout (19.2%).
+676 probes: 546 public and 130 holdout (19.2%).
+
+- The probes added on 2026-12-08 for N13, N15 and N16: twelve public, and three holdout probes
+  of the same behaviors with other inputs (the `.mappedIfSafe` read of 14 bytes, the closure
+  write into a value of 500 bytes, `isEqual(_:)` and `hash` of 1000 bytes).
 
 - Every `api-docs` entry has a compile probe, `compile_*` (PROMPT.md §7.5 item 2), named under
   `compileProbe`; there are 88, all public since `api-docs` names them. A compile probe binds
