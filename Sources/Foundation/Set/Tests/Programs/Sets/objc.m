@@ -124,6 +124,138 @@ static NSString *text(const char *characters) {
 @implementation STBareMutableSet
 @end
 
+// What an STMeddler does to its set the next time it is sent isEqual:.
+typedef enum { STLeave, STRemoveVictim, STRemoveItself, STAddMany } STMeddling;
+
+static long meddlerDeallocs;
+
+// An object whose hash is the same for all of its class, so that every one is compared with the
+// ones before it in the table, and whose isEqual: changes the set it is a member of once armed.
+@interface STMeddler : NSObject
+- (instancetype)initWithNumber:(NSUInteger)number;
+@property (nonatomic, readonly) NSUInteger number;
+@property (nonatomic) long hashes;
+@property (nonatomic) STMeddling meddling;
+@property (nonatomic, unsafe_unretained) NSMutableSet *set;
+@property (nonatomic, strong) id victim;
+@end
+
+@implementation STMeddler
+
+- (instancetype)initWithNumber:(NSUInteger)number {
+    self = [super init];
+    _number = number;
+    return self;
+}
+
+- (NSUInteger)hash {
+    _hashes += 1;
+    return 7;
+}
+
+- (BOOL)isEqual:(id)other {
+    STMeddling meddling = _meddling;
+    _meddling = STLeave;
+    NSMutableSet *set = _set;
+    if (meddling == STRemoveVictim) {
+        [set removeObject:_victim];
+    } else if (meddling == STRemoveItself) {
+        [set removeObject:self];
+    } else if (meddling == STAddMany) {
+        for (NSUInteger number = 100; number < 120; number++) {
+            [set addObject:[[STMeddler alloc] initWithNumber:number]];
+        }
+    }
+    return [other isKindOfClass:[STMeddler class]] && [(STMeddler *)other number] == _number;
+}
+
+- (void)dealloc {
+    meddlerDeallocs += 1;
+}
+
+@end
+
+// Whether every member of the set is found as itself and enumerating it yields its count.
+static BOOL whole(NSSet *set) {
+    NSUInteger seen = 0;
+    BOOL found = YES;
+    for (id member in set) {
+        seen += 1;
+        found = found && [set member:member] == member;
+    }
+    return found && seen == [set count];
+}
+
+// A set whose members change it from isEqual: while it searches its table.
+static void reentrancyChecks(void) {
+    NSMutableSet *set = [[NSMutableSet alloc] init];
+    STMeddler *meddlers[5];
+    for (NSUInteger number = 0; number < 5; number++) {
+        meddlers[number] = [[STMeddler alloc] initWithNumber:number];
+        meddlers[number].set = set;
+        [set addObject:meddlers[number]];
+    }
+    long hashes = 0;
+    for (NSUInteger number = 0; number < 5; number++) {
+        hashes += meddlers[number].hashes;
+    }
+    CHECK(hashes == 5, "each member is sent hash once when it goes in, and growing the table sends none");
+
+    STMeddler *first = meddlers[0], *victim = meddlers[3];
+    first.meddling = STRemoveVictim;
+    first.victim = victim;
+    STMeddler *newcomer = [[STMeddler alloc] initWithNumber:5];
+    [set addObject:newcomer];
+    CHECK([set count] == 5 && [set member:newcomer] == newcomer && [set member:victim] == nil && whole(set),
+          "a member removed by isEqual: during addObject: leaves the set whole, with the new member");
+    first.victim = nil;
+
+    long deallocs = meddlerDeallocs;
+    @autoreleasepool {
+        STMeddler *leaving = [[STMeddler alloc] initWithNumber:6];
+        leaving.set = set;
+        [set addObject:leaving];
+        leaving.meddling = STRemoveItself;
+    }
+    [set addObject:[[STMeddler alloc] initWithNumber:7]];
+    CHECK([set count] == 6 && meddlerDeallocs == deallocs + 1 && whole(set),
+          "a member that removes itself from isEqual: goes once the search is past it");
+
+    STMeddler *second = meddlers[1];
+    second.meddling = STAddMany;
+    [set addObject:[[STMeddler alloc] initWithNumber:8]];
+    CHECK([set count] == 27 && whole(set), "members added by isEqual: during addObject: grow the set, which stays whole");
+    [set removeObject:[[STMeddler alloc] initWithNumber:110]];
+    CHECK([set count] == 26 && whole(set), "removing after the growth leaves the set whole");
+
+    second.meddling = STRemoveVictim;
+    second.victim = meddlers[4];
+    [set removeObject:[[STMeddler alloc] initWithNumber:8]];
+    CHECK([set count] == 24 && [set member:meddlers[4]] == nil && whole(set),
+          "a member removed by isEqual: during removeObject: leaves the set whole, without either");
+    second.victim = nil;
+
+    NSCountedSet *counted = [[NSCountedSet alloc] init];
+    char name[] = "member a";
+    for (NSUInteger number = 0; number < 12; number++) {
+        name[7] = (char)('a' + number);
+        for (NSUInteger time = 0; time <= number % 3; time++) {
+            [counted addObject:text(name)];
+        }
+    }
+    for (NSUInteger number = 0; number < 6; number++) {
+        name[7] = (char)('a' + number);
+        [counted removeObject:text(name)];
+    }
+    NSCountedSet *copy = [counted copy];
+    BOOL same = [copy count] == [counted count];
+    for (id member in counted) {
+        same = same && [copy countForObject:member] == [counted countForObject:member];
+    }
+    CHECK(same && [[copy allObjects] isEqual:[[[NSCountedSet alloc] initWithSet:counted] allObjects]],
+          "the copy of a counted set has its counters, in the order a new set of its members has");
+}
+
 void STNilMember(void) {
     id objects[] = {text("a"), nil};
     (void)[[NSSet alloc] initWithObjects:objects count:2];
@@ -215,4 +347,5 @@ void STObjectiveCChecks(void) {
     CHECK([mutableSub count] == 3, "addObjectsFromArray: through addObject:");
     STMutableSet *filled = [[STMutableSet alloc] initWithObjects:objects count:3];
     CHECK([filled count] == 3 && [filled member:a] == a, "the designated initializer of a mutable subclass puts its members in with addObject:");
+    reentrancyChecks();
 }

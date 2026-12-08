@@ -100,29 +100,48 @@ static NSUInteger counterAt(const NashiTable *table, NSUInteger bucket) {
     return (NSUInteger)(uintptr_t)table->values[bucket];
 }
 
+// Adds the object with the counter 1 unless an equal one is a member; whether it was added.
+// The table is searched again when retaining the object changed it.
+static BOOL addAbsent(NashiTable *table, id object) {
+    for (;;) {
+        NashiTablePlace place;
+        if (_NashiTableFind(table, object, &place) != NSNotFound) {
+            return NO;
+        }
+        [object retain];
+        if (_NashiTableInsert(table, &place, object, (void *)(uintptr_t)1)) {
+            return YES;
+        }
+        [object release];
+    }
+}
+
 // Adds the object unless an equal one is a member (the first stays); whether it was added.
 static BOOL addMember(NashiTable *table, id object, const char *api) {
     if (object == nil) {
         NASHI_UNIMPLEMENTED(api);
     }
-    NSUInteger available;
-    if (_NashiTableFind(table, object, &available) != NSNotFound) {
-        return NO;
-    }
-    _NashiTableInsert(table, available, [object retain], (void *)(uintptr_t)1);
-    return YES;
+    return addAbsent(table, object);
 }
 
-// Raises the counter of an equal member, or adds the object with the counter 1.
+// Raises the counter of an equal member, or adds the object with the counter 1, searching again
+// when retaining the object changed the table.
 static void addCounted(NashiTable *table, id object, const char *api) {
     if (object == nil) {
         NASHI_UNIMPLEMENTED(api);
     }
-    NSUInteger available, bucket = _NashiTableFind(table, object, &available);
-    if (bucket != NSNotFound) {
-        table->values[bucket] = (void *)(uintptr_t)(counterAt(table, bucket) + 1);
-    } else {
-        _NashiTableInsert(table, available, [object retain], (void *)(uintptr_t)1);
+    for (;;) {
+        NashiTablePlace place;
+        NSUInteger bucket = _NashiTableFind(table, object, &place);
+        if (bucket != NSNotFound) {
+            table->values[bucket] = (void *)(uintptr_t)(counterAt(table, bucket) + 1);
+            return;
+        }
+        [object retain];
+        if (_NashiTableInsert(table, &place, object, (void *)(uintptr_t)1)) {
+            return;
+        }
+        [object release];
     }
 }
 
@@ -765,10 +784,8 @@ static NSSet *adding(NSSet *set, const id *others, NSUInteger otherCount) {
     if (object == nil) {
         NASHI_UNIMPLEMENTED("NSMutableSet.add(_:)");
     }
-    NSUInteger available;
-    if (_NashiTableFind(&_table, object, &available) == NSNotFound) {
+    if (addAbsent(&_table, object)) {
         _mutations++;
-        _NashiTableInsert(&_table, available, [object retain], (void *)(uintptr_t)1);
     }
 }
 
@@ -898,15 +915,12 @@ static NSSet *adding(NSSet *set, const id *others, NSUInteger otherCount) {
 
 // A new counted set with the members and counters of a table.
 static NSCountedSet *countedCopy(const NashiTable *table) {
-    NSCountedSet *copy = [[NSCountedSet alloc] initWithCapacity:table->count];
-    NSUInteger buckets = _NashiTableBuckets(table);
-    for (NSUInteger bucket = 0; bucket < buckets; bucket++) {
-        id member = table->keys[bucket];
-        if (_NashiTableLive(member)) {
-            NSUInteger available;
-            _NashiTableFind(&copy->_table, member, &available);
-            _NashiTableInsert(&copy->_table, available, [member retain], table->values[bucket]);
-        }
+    NSCountedSet *copy = [[NSCountedSet alloc] initWithCapacity:0];
+    _NashiTableCopy(&copy->_table, table);
+    NSUInteger next = 0;
+    id member;
+    while (_NashiTableRead(&copy->_table, &next, &member, NULL, 1) == 1) {
+        [member retain];
     }
     return copy;
 }

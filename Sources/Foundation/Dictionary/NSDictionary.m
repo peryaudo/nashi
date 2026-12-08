@@ -72,27 +72,45 @@ static void removeBucket(Table *table, NSUInteger bucket) {
 }
 
 // Adds an entry unless an equal key is there (the first of equal keys stays); the key is copied
-// or retained, the value retained.
+// or retained, the value retained, and the table searched again when that changed it.
 static void addIfAbsent(Table *table, id key, id value, BOOL copyKey) {
     if (key == nil || value == nil) {
         NASHI_UNIMPLEMENTED("NSDictionary.init(objects:forKeys:count:)");
     }
-    NSUInteger available;
-    if (_NashiTableFind(table, key, &available) == NSNotFound) {
-        _NashiTableInsert(table, available, copyKey ? [key copyWithZone:NULL] : [key retain], [value retain]);
+    for (;;) {
+        NashiTablePlace place;
+        if (_NashiTableFind(table, key, &place) != NSNotFound) {
+            return;
+        }
+        id owned = copyKey ? [key copyWithZone:NULL] : [key retain];
+        [value retain];
+        if (_NashiTableInsert(table, &place, owned, value)) {
+            return;
+        }
+        [owned release];
+        [value release];
     }
 }
 
 // Sets the value of a key: an equal key that is there stays and gets the value, any other key
-// is copied in.
+// is copied in, and the table searched again when copying changed it.
 static void setEntry(Table *table, id key, id value) {
-    NSUInteger available, bucket = _NashiTableFind(table, key, &available);
-    if (bucket != NSNotFound) {
-        id old = valueAt(table, bucket);
-        table->values[bucket] = [value retain];
-        [old release];
-    } else {
-        _NashiTableInsert(table, available, [key copyWithZone:NULL], [value retain]);
+    for (;;) {
+        NashiTablePlace place;
+        NSUInteger bucket = _NashiTableFind(table, key, &place);
+        if (bucket != NSNotFound) {
+            id old = valueAt(table, bucket);
+            table->values[bucket] = [value retain];
+            [old release];
+            return;
+        }
+        id copy = [key copyWithZone:NULL];
+        [value retain];
+        if (_NashiTableInsert(table, &place, copy, value)) {
+            return;
+        }
+        [copy release];
+        [value release];
     }
 }
 

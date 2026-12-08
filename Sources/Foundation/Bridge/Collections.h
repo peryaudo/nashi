@@ -44,9 +44,22 @@ typedef struct {
     NSUInteger deleted;
     // The index of the table's size.
     NSUInteger size;
+    // Goes up with every change of the entries or the buckets: what a search hands to code the
+    // table does not own compares it before and after.
+    NSUInteger changes;
     id _Nullable *_Nullable keys;
     void *_Nullable *_Nullable values;
+    // The hash of each bucket's key, as the key answered it when it went in.
+    NSUInteger *_Nullable hashes;
 } NashiTable;
+
+// Where a search left a key it did not find: its hash, the bucket an entry for it would go to
+// (NSNotFound when the search met no free one), and the table's changes when it was searched.
+typedef struct {
+    NSUInteger hash;
+    NSUInteger available;
+    NSUInteger changes;
+} NashiTablePlace;
 
 // Whether a bucket's key is an entry: neither nil nor the marker of a removed one.
 __attribute__((visibility("hidden")))
@@ -58,16 +71,22 @@ NSUInteger _NashiTableBuckets(const NashiTable *_Nonnull table);
 __attribute__((visibility("hidden")))
 NSUInteger _NashiTableHolding(NSUInteger count);
 // The bucket that holds a key equal to `key` (the stored key is sent isEqual:), or NSNotFound.
-// `available` gets the bucket where an entry for the key would go: the first that was deleted on
-// the way, or the empty one that ends the search, or NSNotFound when the search met neither.
+// `place` gets the key's hash and the bucket where an entry for the key would go: the first that
+// was deleted on the way, or the empty one that ends the search, or NSNotFound when the search
+// met neither. A table that the messages sent change is searched again.
 __attribute__((visibility("hidden")))
-NSUInteger _NashiTableFind(const NashiTable *_Nonnull table, id _Nonnull key, NSUInteger *_Nullable available);
+NSUInteger _NashiTableFind(const NashiTable *_Nonnull table, id _Nonnull key, NashiTablePlace *_Nullable place);
 // Moves the entries into a table of the size `index`, in the order of their buckets.
 __attribute__((visibility("hidden")))
 void _NashiTableResize(NashiTable *_Nonnull table, NSUInteger index);
-// Puts an entry whose key is not in the table into it; `available` is what the search gave.
+// Makes `copy`, a table without buckets, one of the smallest size that holds the entries of `table`, with them, in the
+// order of their buckets, without sending them a message.
 __attribute__((visibility("hidden")))
-void _NashiTableInsert(NashiTable *_Nonnull table, NSUInteger available, id _Nonnull key, void *_Nullable value);
+void _NashiTableCopy(NashiTable *_Nonnull copy, const NashiTable *_Nonnull table);
+// Puts an entry whose key the search of `place` did not find into the table, and YES; NO and
+// nothing when the table changed since that search, which the caller then makes again.
+__attribute__((visibility("hidden")))
+BOOL _NashiTableInsert(NashiTable *_Nonnull table, const NashiTablePlace *_Nonnull place, id _Nonnull key, void *_Nullable value);
 // Takes the entry of a bucket out; a table far larger than its entries need, or one with many
 // deleted buckets, is made again. The caller reads the entry first.
 __attribute__((visibility("hidden")))
