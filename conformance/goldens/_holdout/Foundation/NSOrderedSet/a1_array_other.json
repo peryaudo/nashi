@@ -4,10 +4,10 @@
     {
       "key": "members",
       "kind": "value",
-      "value": ["5", "6", "7"]
+      "value": ["40", "30", "20", "10"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "e17097a13b60f8cc40b023a9d04c54cfad3073e6a3ee457027c51a6dbc3e2678"
+  "source_sha256": "150e04383759ddb7233ff9910cc67381eef4727d9c98562e563bc4dcc80d745a"
 }
