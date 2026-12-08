@@ -861,7 +861,9 @@ assumes least, and the probe that would settle it:
   which traps (`nashiUnimplemented`) as no golden gives its factor. A probe recording
   `"\u{FF71}".canBeConverted(to: .japaneseEUC)`, `String(data: Data([0x8F, 0xAB, 0xB1]),
   encoding: .japaneseEUC)` and `"\u{3042}a".maximumLengthOfBytes(using: .japaneseEUC)`
-  settles them; a lossy conversion writes `?` as E6 takes for the others.
+  settles them; a lossy conversion writes `?` as E6 takes for the others. Public probes
+  `canBeConverted_euc_jp_halfwidth_kana`, `init_data_euc_jp_code_set_3` and
+  `maximumLengthOfBytes_euc_jp` record them (the last traps in Nashi until a golden gives the factor).
 - X11. `addingPercentEncoding` with `urlPathAllowed` of a `:` after a `/`, and with
   `urlHostAllowed` of a string that starts with `[` and ends with `]` (E4): Nashi follows
   `URLEncoder.swift`; probes recording `"a/b:c"` with the path set and `"[::1 x]"` with the host
