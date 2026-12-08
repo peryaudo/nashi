@@ -851,8 +851,8 @@ are the items of group K, each in a compile probe of its own.
   `init(array:)`: `isEqual(_:)` in both directions; whether their hashes are equal;
   `isEqual(to:)` of the second with the Swift set. Each a `Bool`.
 - B11. `AnyHashable` of sets (D45): whether `AnyHashable(NSSet(array: ["a"]))` is `==` to
-  `AnyHashable(Set<AnyHashable>(["a"]))` and to `AnyHashable(Set<String>(["a"]))`; whether `AnyHashable(nsset).base is NSSet` and `is
-  Set<AnyHashable>`. Each a `Bool`.
+  `AnyHashable(Set<AnyHashable>(["a"]))` and to `AnyHashable(Set<String>(["a"]))`;
+  whether `AnyHashable(nsset).base is NSSet` and `is Set<AnyHashable>`. Each a `Bool`.
 - B12. `copy()` of a set bridged from a Swift set: whether `===`, and its count. `mutableCopy()`
   of it: `isKind(of: NSMutableSet.self)` and the count after a member is added.
 - B13. A counted set holding `a` three times cast `as! Set<String>`: the count (1). A Swift set
