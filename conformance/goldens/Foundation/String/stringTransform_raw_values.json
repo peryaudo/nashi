@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/String/stringTransform_raw_values",
+  "records": [
+    {
+      "key": "fullwidthToHalfwidth",
+      "kind": "value",
+      "value": ")kCFStringTransformFullwidthHalfwidth"
+    },
+    {
+      "key": "hiraganaToKatakana",
+      "kind": "value",
+      "value": ")kCFStringTransformHiraganaKatakana"
+    },
+    {
+      "key": "latinToKatakana",
+      "kind": "value",
+      "value": ")kCFStringTransformLatinKatakana"
+    },
+    {
+      "key": "stripCombiningMarks",
+      "kind": "value",
+      "value": ")kCFStringTransformStripCombiningMarks"
+    },
+    {
+      "key": "stripDiacritics",
+      "kind": "value",
+      "value": ")kCFStringTransformStripDiacritics"
+    },
+    {
+      "key": "toLatin",
+      "kind": "value",
+      "value": ")kCFStringTransformToLatin"
+    },
+    {
+      "key": "toUnicodeName",
+      "kind": "value",
+      "value": ")kCFStringTransformToUnicodeName"
+    },
+    {
+      "key": "toXMLHex",
+      "kind": "value",
+      "value": ")kCFStringTransformToXMLHex"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c1580314708f4d80fbc3a025722ed698cdad651712765eb3f3aed10a9f8bee0"
+}
