@@ -202,7 +202,7 @@ internal enum URLEncoder {
                 readIndex += 1
             } else {
                 // Nashi: a component that needs escapes has the "%" of an escape already in it
-                // escaped too, as on iOS (README, change 4).
+                // escaped too, as on iOS (README, change 7).
                 guard output.freeCapacity >= 3 else { return false }
                 // Percent-encode this unallowed byte
                 output.append(UInt8(ascii: "%"))

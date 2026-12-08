@@ -275,7 +275,7 @@ extension _URLInfo {
             return (filePathInfo(string: "./", flags: flags), base)
         }
 
-        // Nashi: each ill-formed UTF-8 sequence becomes U+FFFD, as on iOS (README, change 4).
+        // Nashi: each ill-formed UTF-8 sequence becomes U+FFFD, as on iOS (README, change 7).
         let bytes = fileSystemRepresentation.withMemoryRebound(to: UInt8.self, capacity: length) {
             Array(String(decoding: UnsafeBufferPointer(start: $0, count: length), as: UTF8.self).utf8)
         }

@@ -410,7 +410,7 @@ extension URL {
             if let atIndex = buffer[authorityStart..<authorityEnd].lastIndex(of: T.CodeUnit(UInt8(ascii: "@"))) {
                 // Found "@", so user exists
                 hostStart = atIndex + 1
-                // Nashi: the first ":" ends the user, as it does on iOS (README, change 4).
+                // Nashi: the first ":" ends the user, as it does on iOS (README, change 7).
                 if let colonIndex = buffer[authorityStart..<atIndex].firstIndex(of: T.CodeUnit(UInt8(ascii: ":"))) {
                     // Found ":", so password exists
                     flags.insert([.hasUser, .hasPassword])
@@ -642,7 +642,7 @@ extension URL {
         // Path always exists
         let path = span.extracting(impl.pointee.pathRange)
         // Nashi: a relative-ref must not contain ":" before the first "/", whether or not the
-        // path needs encoding, as on iOS (README, change 4).
+        // path needs encoding, as on iOS (README, change 7).
         if useModernParsing && flags.isDisjoint(with: [.hasScheme, .hasHost]) {
             for i in path.indices {
                 if path[i] == UInt8(ascii: "/") {
