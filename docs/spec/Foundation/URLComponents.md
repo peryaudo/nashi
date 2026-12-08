@@ -552,9 +552,11 @@ No public golden records these; each stays open until a probe with the stated in
   `NSURLComponents_subclass_designated_init`, no golden). [D-ref] documents `init()` as the
   class's initializer; it is the designated one on the target, so a subclass's own designated
   initializer that calls `super.init()` keeps its object and its stored properties, and either
-  object is of the subclass and converts to the empty value, as the target test program checks
-  (the target's `tag` reads 7). Settled by a golden of either probe; this is the target's
-  reading, not an observation. Why the oracle run left no golden is not recorded. The two
+  object is of the subclass (the target's `tag` reads 7), as the target test program checks.
+  The conversion of either object to `URLComponents` is `nashiUnimplemented` in all three
+  conversions: no golden records it, and swift-foundation reads such an object's own properties,
+  which Nashi does not declare; only an object of `_NSSwiftURLComponents` hands over its value.
+  Settled by a golden of either probe. Why the oracle run left no golden is not recorded. The two
   `…_type` probes (U28), which stop before the read of `tag` and the conversion, have goldens
   (A28), so the initializers return normally on the oracle; if the host's process ended in
   either probe, the call that ended it is the conversion to `URLComponents` (the one call
@@ -568,9 +570,9 @@ No public golden records these; each stays open until a probe with the stated in
   probe that stops (`conformance/ProbeKit/README.md`), so no golden can hold `built` without
   `converted`. With the `…_type` goldens it narrows the call that did not complete to the
   conversion `s as NSURLComponents as URLComponents`, but no golden records that, and the target
-  keeps its reading (the conversion returns the empty value) until the oracle job's report of
-  how the probes stopped, which belongs under an "Ended the process" section with the removal of
-  the probes under PROMPT.md §7.2, settles it. The four probes without a golden stay until then.
+  keeps that conversion `nashiUnimplemented` until the oracle job's report of how the probes
+  stopped, which belongs under an "Ended the process" section with the removal of the probes
+  under PROMPT.md §7.2, settles it. The four probes without a golden stay until then.
 - N11. A program's own subclass of `NSURLQueryItem` (`final class Sub: NSURLQueryItem {}`, and a
   `Sub` with a designated `init(tag:)` that calls `super.init(name:value:)` and writes the
   required `init?(coder:)`). The oracle's fourth run answered it: the inherited initializer and
@@ -612,8 +614,9 @@ quarantine after the next oracle run reports. The fourth run's golden of
 `NSURLComponents_subclass_upcast` shows the upcast returns the receiver, still of `Sub`
 (`sameObject`, `upcastIsSub` true), so of the conversion only the step from `NSURLComponents` to
 `URLComponents` stays a candidate; `NSURLComponents_subclass_copy_class_name_only` again has no
-golden, so the stop in the copy probes is at or after `NSStringFromClass(type(of: copied))`; N9 and N10 are Unspecified items the code uses
-without a public golden until then. The fifth run again left no golden for any of the six and
+golden, so the stop in the copy probes is at or after `NSStringFromClass(type(of: copied))`. The
+code answers neither N9 nor N10 without a public golden: the copy of such an object and its
+conversion to `URLComponents` stay `nashiUnimplemented` until then. The fifth run again left no golden for any of the six and
 brought no report of how they stopped into the worktree, so nothing above changes.
 
 - N12. A class with an `@objc(Name)` attribute, by `NSStringFromClass(_:)`: the Linux toolchain

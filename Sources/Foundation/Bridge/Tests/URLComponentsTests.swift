@@ -13,13 +13,23 @@ private let urlComponentsPrograms = repository.appendingPathComponent("Sources/F
 final class URLComponentsTests: XCTestCase {
     /// A value through its object and back, the copy, a program's own subclass, and items.
     func testConversionsCopiesAndSubclasses() throws {
-        try expectChecks(29, of: try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms))
+        try expectChecks(27, of: try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms))
     }
 
     /// The copy of an object of a program's own subclass is not implemented.
     func testSubclassCopyIsUnimplemented() throws {
         let program = try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms)
         try expectUnimplemented("NSURLComponents.copy(with:)", of: program, reaching: "subclass-copy")
+    }
+
+    /// The conversion of an object of a program's own subclass is not implemented, by each of
+    /// the three conversions and for a subclass with a designated initializer of its own.
+    func testSubclassConversionIsUnimplemented() throws {
+        let program = try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms)
+        try expectUnimplemented("URLComponents._unconditionallyBridgeFromObjectiveC", of: program, reaching: "subclass-convert")
+        try expectUnimplemented("URLComponents._unconditionallyBridgeFromObjectiveC", of: program, reaching: "tagged-convert")
+        try expectUnimplemented("URLComponents._forceBridgeFromObjectiveC", of: program, reaching: "subclass-force")
+        try expectUnimplemented("URLComponents._conditionallyBridgeFromObjectiveC", of: program, reaching: "subclass-conditional")
     }
 
     /// The unconditional conversion of a nil NSURLQueryItem ends the process in that call.

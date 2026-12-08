@@ -104,16 +104,28 @@ extension URLComponents: ReferenceConvertible {
     }
 
     public static func _forceBridgeFromObjectiveC(_ source: NSURLComponents, result: inout URLComponents?) {
-        result = source.components
+        result = value(of: source, "URLComponents._forceBridgeFromObjectiveC")
     }
 
     public static func _conditionallyBridgeFromObjectiveC(_ source: NSURLComponents, result: inout URLComponents?) -> Bool {
-        result = source.components
+        result = value(of: source, "URLComponents._conditionallyBridgeFromObjectiveC")
         return true
     }
 
     public static func _unconditionallyBridgeFromObjectiveC(_ source: NSURLComponents?) -> URLComponents {
-        source?.components ?? URLComponents()
+        guard let source else {
+            return URLComponents()
+        }
+        return value(of: source, "URLComponents._unconditionallyBridgeFromObjectiveC")
+    }
+
+    /// The value an object of `_NSSwiftURLComponents` holds. An object of a program's own
+    /// subclass is not implemented: no golden records its conversion (N10).
+    private static func value(of source: NSURLComponents, _ member: String) -> URLComponents {
+        guard let source = source as? _NSSwiftURLComponents else {
+            nashiUnimplemented(member)
+        }
+        return source.components
     }
 }
 

@@ -3,7 +3,9 @@
 // two classes (docs/spec/Foundation/URLComponents.md, T1, N6 to N8). It prints one line for
 // every check that fails and, last, the number of checks made, which the test states. With the
 // argument `nil-item` it converts a nil NSURLQueryItem, which ends the process; with
-// `subclass-copy` it copies an object of its own subclass, which is not implemented.
+// `subclass-copy` it copies an object of its own subclass, and with `subclass-convert`,
+// `tagged-convert`, `subclass-force` or `subclass-conditional` it converts such an object to
+// URLComponents, which are not implemented.
 
 import Foundation
 
@@ -60,6 +62,32 @@ if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "subclass-cop
     exit(0)
 }
 
+if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "subclass-convert" {
+    _ = (OwnComponents() as NSURLComponents) as URLComponents
+    print("returned")
+    exit(0)
+}
+
+if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "tagged-convert" {
+    _ = (TaggedComponents(tag: opaque(7)) as NSURLComponents) as URLComponents
+    print("returned")
+    exit(0)
+}
+
+if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "subclass-force" {
+    var forced: URLComponents?
+    URLComponents._forceBridgeFromObjectiveC(OwnComponents(), result: &forced)
+    print("returned")
+    exit(0)
+}
+
+if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "subclass-conditional" {
+    var conditional: URLComponents?
+    _ = URLComponents._conditionallyBridgeFromObjectiveC(OwnComponents(), result: &conditional)
+    print("returned")
+    exit(0)
+}
+
 // A value through its object and back is the same value, with its encoded components.
 var value = URLComponents(string: "https://u:p%3Aq@example.com:8443/a/b%20c?x=1&y#frag%2Fx")!
 value.port = 99999
@@ -79,15 +107,13 @@ var forced: URLComponents?
 URLComponents._forceBridgeFromObjectiveC(object, result: &forced)
 check(forced == value, "the forced conversion")
 
-// A program's own subclass gets an object of its class, which converts as the others do.
+// A program's own subclass gets an object of its class; its conversion is not implemented.
 let own = OwnComponents()
 check(type(of: own) == OwnComponents.self, "init() of a subclass makes an object of that subclass")
-check(((own as NSURLComponents) as URLComponents) == URLComponents(), "the subclass's object is the empty value")
 check(type(of: NSURLComponents()) == type(of: object), "init() and a conversion make objects of one class")
 check(NSStringFromClass(OwnComponents.self) == "URLComponents.OwnComponents", "a Swift class is named with its module")
 let tagged = TaggedComponents(tag: opaque(7))
 check(type(of: tagged) == TaggedComponents.self && tagged.tag == 7, "a designated initializer of a subclass keeps its object")
-check(((tagged as NSURLComponents) as URLComponents) == URLComponents(), "that object is the empty value")
 
 // Items: by name and value, a nil value and the empty one apart.
 let item = URLQueryItem(name: "a b&", value: "%41+é")
