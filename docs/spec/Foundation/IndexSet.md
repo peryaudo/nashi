@@ -36,6 +36,7 @@ the exact URL of each symbol is in `api-docs/Foundation.json` under `url`.
 | [iter] | `makeiterator()` |
 | [shift] | `shift(startingat:by:)` |
 | [rv-of] | `rangeview(of:)-5xqe8` (Range), `rangeview(of:)-4jdy1` (generic) |
+| [OvI] | https://github.com/apple/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/IndexSet.swift (Apple's official open source, Apache-2.0 with the runtime library exception; read 2026-12-08 for the decode path alone, see "Negative locations and lengths") |
 | [req] | the requirement pages of the protocols the three types conform to (fetched 2026-11-24): under https://developer.apple.com/documentation/swift/ `customstringconvertible/description`, `customdebugstringconvertible/debugdescription`, `customreflectable/custommirror`, `hashable/hash(into:)`, `equatable/==(_:_:)`, `encodable/encode(to:)`, `decodable/init(from:)`, `expressiblebyarrayliteral/init(arrayliteral:)`, `expressiblebyarrayliteral/arrayliteralelement`, the four operators of `comparable`; and https://developer.apple.com/documentation/foundation/referenceconvertible/referencetype |
 
 Oracle observations are the goldens under `conformance/goldens/Foundation/IndexSet/`, one file
@@ -185,6 +186,8 @@ Text and encoded forms
   (whether it throws, with which kind of `DecodingError`, or what set it gives):
   `codable_decode_negative_length`, `codable_decode_negative_location`,
   `codable_decode_overflowing_end`.
+- What a negative location or length does, decoded and given to `insert(integersIn:)`: the
+  probes of "Negative locations and lengths" under "Not probed".
 - The children of the custom mirror: their labels `mirror_children`, the type and contents of
   the first child's value `mirror_child_value`, its text `mirror_child_text` and a holdout
   probe, the display style `mirror_display_style`, and the children for an empty set
@@ -466,9 +469,71 @@ or whose end overflows ends the process (see "Ended the process"). A decoded neg
 is held as plain integer arithmetic gives (location -1, length 3 gives -1..<2), which the oracle
 contradicts: it gives 63..<64 (`codable_decode_negative_location`). One datum gives no rule for
 other negative locations or lengths, so the implementation does not fit it and that public
-probe fails on the target. The probes that would settle the domain: decodes (and, apart from
-`Codable`, `insert(integersIn:)`) of location -1 with lengths 1, 2, 64 and 65, of locations
--2 and -64 with length 1, and of location -1 length 3 into a set that already holds 10..<12.
+probe fails on the target. The probes below are to settle it.
+
+### Negative locations and lengths
+
+Source of the path: [OvI], the overlay as of Swift 5.4, which the oracle's runtime may no longer
+ship. There `init(from:)` makes an empty set and, for each decoded object in order, calls
+`insert(integersIn: location..<(location + length))`; the `Range` form of `insert(integersIn:)`
+hands the class `NSMutableIndexSet` a range made of the lower bound and the difference of the
+bounds; the generic form first resolves its argument against `0..<Int.max`; the range view reads
+each range back from the class by its position. So, if the oracle still runs that path, a decode
+and an `insert(integersIn:)` of the same range give the same set. The class itself stores the
+range (-2, 3) as -2 through 0 (`c3_range_negative_location` of `Foundation/NSIndexSet`), which
+the IndexSet datum 63..<64 does not match; whether the difference lies in storing or in reading
+the ranges back is what the records below must show. Nothing on [IS] or its member pages speaks
+to any of this beyond calling a negative integer an error.
+
+Unspecified: confirm with a probe. Every probe below is one input alone (one may end the
+process, and a probe that does gets no golden, PROMPT.md §7.2), and records, after the call:
+for a decode the `DecodingError` kind or "none" as `codable_decode_negative_location` does;
+the ranges of `rangeView` as `[lowerBound, upperBound]`; `count`; `first` and `last`;
+`contains` of -1, 0, 1, 62 and 63; and the members by iteration when `count` is at most 256,
+otherwise `nil`, so the cost stays bounded. Recording `count`, `contains` and iteration next to
+`rangeView` tells a set that holds -1 but reads its range back as 63..<64 apart from a set that
+holds 63.
+
+Decodes, each a JSON object of one `indexes` array (names proposed for the public probes):
+- location -1 with length 1, 2, 64 and 65: `codable_decode_negative_location_length_1`,
+  `_length_2`, `_length_64`, `_length_65` (length 3 is the existing golden);
+- location -1 with length 0: `codable_decode_negative_location_length_0`;
+- location -2 and -64, each with length 1: `codable_decode_location_minus_2`,
+  `codable_decode_location_minus_64`;
+- the ranges (10, 2) then (-1, 3) in that order, and (-1, 3) then (10, 2):
+  `codable_decode_negative_location_after_member`, `codable_decode_negative_location_before_member`.
+
+`insert(integersIn:)` into an empty `IndexSet()` unless said otherwise:
+- the `Range` form with -1..<0, -1..<1, -1..<2, -1..<63, -1..<64:
+  `insert_range_negative_location_length_1`, `_length_2`, `_length_3`, `_length_64`, `_length_65`;
+- -2..<-1 and -64..<-63: `insert_range_location_minus_2`, `insert_range_location_minus_64`;
+- -1..<2 into the set 10..<12: `insert_range_negative_location_into_member`;
+- the generic form with the `ClosedRange` -1...1: `insert_generic_negative_closed`.
+
+The holdout twins of these probes use other negative locations and lengths in the same shapes;
+they are not named here (RULEBOOK R56).
+
+The answers the probes tell apart:
+- (a) Plain arithmetic: location -1 length L holds -1 through L - 2. Contradicted for L = 3 by
+  the existing golden, unless only the read-back differs (then `contains(-1)` is true and
+  `count` is 3).
+- (b) Wrap within a 64-bit word: a negative location n is held at n + 64 and the range is cut at
+  64, so (-1, L) is 63..<64 for every L >= 1, (-2, 1) is 62..<63, (-64, 1) is 0..<1; lengths 64
+  and 65 then tell whether the part at and above 0 is dropped or kept.
+- (c) Wrap of the whole range: -1..<(L - 1) is held as 63..<64 followed by 0..<(L - 1) or some
+  other placing of the non-negative part; `contains(0)` and `count` tell it from (b).
+- (d) The answer depends on what the set already holds: the two probes with 10..<12 and the
+  order of the decoded objects tell it.
+- (e) The decode and `insert(integersIn:)` differ: the two families above, each point of one
+  against the same point of the other.
+- (f) The process ends for some of the inputs: those probes have no golden, and the inputs that
+  did and did not end it bound the precondition ("Ended the process").
+
+When the goldens are in, this memo states under "Oracle answers" the rule they fit, and the
+implementation follows that rule for every negative location and length, with no branch for any
+single input (PROMPT.md §2.3 item 1). If no rule fits them, the domain (every negative location
+with every length) has no finite form that could be recorded whole; the points stay listed
+here and in `docs/known-gaps.md`, and the implementation is not fitted to them one by one.
 
 The key order of the encoded form without `.sortedKeys` stays open: the oracle's three runs of
 `codable_json_key_order` did not agree (`quarantine.txt`), so the same probe on the same build
@@ -534,6 +599,8 @@ the checked addition, and throws no `DecodingError` for them.
 - The holdout is every fourth behavior probe in the order of the members, so each group of
   members has probes in both sets. The probes added for the open points above follow the same split:
   each behavior a new holdout probe observes has a new public probe with other inputs.
+- The probes of "Negative locations and lengths" (under "Not probed") are added in the item of
+  2026-12-08 with their holdout twins; the counts above are those before it.
 - Sets are recorded as the array of their members and range views as arrays of
   `[lowerBound, upperBound]`. No probe depends on the locale, the time zone, the clock, or the
   file system. The JSON encoding probes set `.sortedKeys`.
