@@ -341,6 +341,9 @@ vendored sources is listed in `ThirdParty/swift-foundation/README.md` (items 4 t
 - `CocoaError` states `_domain` and `_code`, so that `error as NSError` has the domain
   `NSCocoaErrorDomain` and the code of the value, which the `file_*` goldens record (for example
   `file_read_missing`: 260).
+- `isEqual(_:)` of `NSData` takes any `NSData`, of either class, and any `Data` (which casts to
+  `NSData`), and compares length and bytes; `hash` is made of the bytes, so equal objects have
+  one hash (N16).
 
 ## Observed
 
@@ -611,9 +614,26 @@ records, except where noted.
   (`enumerate_bytes_slice_of_slice`), and `150..<350` of 400 gives 200 bytes starting with 0
   (`enumerate_bytes_slice_150_350_of_400`).
 - N13: the first run's probes of a write to a mapped 100-byte file ended the process and were
-  removed ("Ended the process"); the probes now listed under N13 wait for the oracle.
+  removed ("Ended the process"). One step short, the read alone gives 100 bytes, `[0, 1, 2]`
+  first and 99 last (`file_read_mapped_100_read_only`, `file_read_mapped_if_safe_100_read_only`);
+  the same write while a second value shares the bytes gives `[200, 1, 2]` to the written value
+  and leaves `[0, 1, 2]` in the other value and in the file, 100 bytes
+  (`file_read_mapped_100_shared_then_mutate`, `file_read_mapped_if_safe_100_shared_then_mutate`);
+  a 14-byte file written in place gives the value `[200, 2, ..., 14]` and leaves the file
+  `[1, ..., 14]` (`file_read_mapped_14_then_mutate`).
 - N14: `anyhashable_nsdata_equals_data` equal; `nsdata_cast_to_data_from_anyobject` the bytes
   `[1, 2, 3]`.
+- N15: for 1000 bytes the write through the closure reaches the reference: value and reference
+  both read 9 first and 7 last, `length` 1000 (`init_referencing_large_with_unsafe_mutable_bytes`,
+  `bridge_from_nsdata_large_with_unsafe_mutable_bytes`); for 3 bytes it does not: value
+  `[9, 2, 3]`, reference `[1, 2, 3]` (`init_referencing_small_with_unsafe_mutable_bytes`).
+- N16: by the bytes. Two objects made apart are not identical and are equal both ways
+  (`nsdata_is_equal_same_bytes`) with the same hash (`nsdata_hash_same_bytes`); a differing last
+  byte or length is not equal and two empty objects are (`nsdata_is_equal_different_bytes`); an
+  `NSMutableData` and an `NSData` of the same bytes are equal both ways with the same hash, and
+  an `NSData` is equal to a `Data` of its bytes (`nsmutabledata_is_equal_nsdata`). Nashi's
+  `hash` is made of all the bytes; the goldens record only that equal objects share it, not its
+  value, so how many bytes iOS hashes is not on record.
 
 ## Unspecified: confirm with a probe
 

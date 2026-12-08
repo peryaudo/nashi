@@ -62,6 +62,27 @@ open class NSData: NSObject, NSCopying, NSMutableCopying {
         NSMutableData(bytes: length == 0 ? nil : bytes, length: length)
     }
 
+    /// Equal to any NSData, of either class, or Data with the same bytes (memo, N16).
+    open override func isEqual(_ object: Any?) -> Bool {
+        guard let other = object as? NSData else {
+            return false
+        }
+        if other === self {
+            return true
+        }
+        let length = self.length
+        return other.length == length && (length == 0 || memcmp(bytes, other.bytes, length) == 0)
+    }
+
+    /// Made of the bytes alone, so that two equal objects have one hash.
+    open override var hash: Int {
+        var hash: UInt = 14_695_981_039_346_656_037
+        for byte in UnsafeRawBufferPointer(start: length == 0 ? nil : bytes, count: length) {
+            hash = (hash ^ UInt(byte)) &* 1_099_511_628_211
+        }
+        return Int(bitPattern: hash)
+    }
+
     /// Puts `newCount` bytes from `source` in place of the `removed` bytes at `location`, which
     /// the callers keep inside the contents. A mutable object always has an allocation.
     fileprivate func replace(at location: Int, removing removed: Int, with source: UnsafeRawPointer?, count newCount: Int) {
