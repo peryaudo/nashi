@@ -1039,6 +1039,12 @@ re-read here.
   order, 5, 1, 6, 2, 7, 3, 8, 4; the mutable set filled one by one and the same set after 3 is
   removed and added again give that order too; the strings `a` to `h` come out g, c, h, d, e, a,
   f, b.
+- A2 table size (`a2_size*`, `a2_added*_removed_to*`): the order of the numbers 1 to n, made with
+  `init(array:)` and added one by one to a mutable set, for n = 3, 4, 7, 8, 12, 13, 20, 21, 33,
+  34, 50 and 100, and of a set of 34, 21, 13 and 12 members after removals down to 5, 4, 3 and 7
+  and of 34 down to 14; the goldens, not a rule fitted to them, are the answer for each count
+  (the points where a table grows or shrinks are not stated by any page). The holdout set
+  covers the same behavior at other counts.
 - A3 (`a3_`): the kept array has 3 members (`a`, `b`, `c`); an empty set gives 0.
 - E1 (`e1_`): 5 calls with 1 to 5; 0 on an empty set; 2 on the counted set (one per object).
 - E2 (`e2_`): 1 and 3 calls, for both forms.
@@ -1305,8 +1311,11 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   hashing and has no answer that holds between runs.
 - N12. A member whose `hash` or `isEqual(_:)` reads or changes the set that holds it, and how
   often a set sends `hash` to a member (once when it goes in, or again whenever the table
-  grows). Nashi keeps each member's hash and sends `hash` once per search, never when the table
-  grows, and searches again when an `isEqual(_:)` it sent changed the table; no page says either.
+  grows). No page says either, and the goldens of this area settle only the first: the simulator
+  sends `hash` again to every member when the table grows (the numbers below), so a set that keeps
+  each member's hash and never re-sends it disagrees with the oracle. Whether a set searches again
+  when an `isEqual(_:)` it sent changed the table is unsettled: `n12_isequal_removes_member` has
+  no golden, so no answer for it is stated here and no behavior is asked of an implementation.
   The second case would be settled by a class whose `isEqual(_:)` removes another member of the
   same set during `add(_:)`, with the count and the members after; the first, as below.
   Probes `n12_hash_calls_per_insert` and `n12_isequal_removes_member` are those two.
