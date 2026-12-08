@@ -720,9 +720,11 @@ release 5.4); the sources each part is adapted from are recorded in `THIRD_PARTY
   normalization forms (each character with the marks after it normalized on its own, as
   CFStringNormalize does), Shift JIS, and the numbers of a format with a locale
   (`__CFStringFormatLocalizedNumber`).
-- Encodings: `lengthOfBytes`, `maximumLengthOfBytes` (the length in code units times 3 for
-  UTF-8, 2 for UTF-16, 4 for UTF-32, 6 for non-lossy ASCII, 1 for the others, Shift JIS among
-  them, as `CFStringGetMaximumSizeForEncoding` in `CFString.c` does),
+- Encodings: `lengthOfBytes`, `maximumLengthOfBytes` (the length in UTF-16 code units times 3
+  for UTF-8, 2 for UTF-16, 4 for UTF-32, 6 for non-lossy ASCII, as
+  `CFStringGetMaximumSizeForEncoding` in `CFString.c` does; 2 for Shift JIS, where the
+  simulator contradicts that function's default of 1 (E12); 1 for the others, Windows Latin 1
+  among them),
   `canBeConverted`; Windows Latin 1 from the tables of `CFBuiltinConverters.c`; the encodings
   of one byte per character compose a letter with its marks where that gives one character of
   the encoding. swift-foundation hands what it has no code for to
@@ -733,10 +735,11 @@ release 5.4); the sources each part is adapted from are recorded in `THIRD_PARTY
 
 Answered by the oracle run (public goldens), as the implementation uses them:
 
-- E1. `NSString.EnumerationOptions` raw values: not recorded; Nashi takes those of
-  swift-corelibs-foundation `Sources/Foundation/NSString.swift` (by lines 0, paragraphs 1,
-  composed sequences 2, words 3, sentences 4, reverse 1 << 8, substring not required 1 << 9,
-  localized 1 << 10). So `[]` is by lines: `enumerateSubstrings_no_options` records two lines,
+- E1. `NSString.EnumerationOptions` raw values: those of swift-corelibs-foundation
+  `Sources/Foundation/NSString.swift` (by lines 0, paragraphs 1, composed sequences 2, words 3,
+  sentences 4, reverse 1 << 8, substring not required 1 << 9, localized 1 << 10), which the
+  oracle records (Y1: `enumerationOptions_raw_values`, `enumerationOptions_raw_empty`,
+  `enumerationOptions_raw_combination`). So `[]` is by lines: `enumerateSubstrings_no_options` records two lines,
   and `enumerateSubstrings_default_options` one call with the line `"b c"`; the Swift page's
   "once with the range" is the by-lines piece of a text without a terminator.
 - E2. Pieces are found in the text of the range alone, and the enclosing range of the first
@@ -756,7 +759,14 @@ Answered by the oracle run (public goldens), as the implementation uses them:
 - E4. `urlPathAllowed` holds `;` (`percent_add_path`), as swift-foundation's mask says and
   `kURLPathAllowedCharacters` of `CFURLComponents_URIParser.c` does not: the simulator follows
   swift-foundation, whose masks Nashi takes for all six sets; `urlHostAllowed` escapes `:` and
-  `/` (`percent_add_host`).
+  `/` (`percent_add_host`). The path set's mask allows `:`, but a lone `:` is escaped
+  (`percent_set_ascii_urlPathAllowed` has no 58): Nashi takes the rule of
+  `URLEncoder.percentEncode(path:)` in swift-foundation `URLEncoder.swift`, which escapes every
+  `:` before the first `/` and writes the rest by the mask. The host set, for a string that
+  starts with `[` and ends with `]`, keeps the two brackets and writes what is between them by
+  the user set and `:` (`percentEncode(host:)`, `hostIPvFuture` of `URLParser.swift`). Both rules
+  come from that source, not from a golden: no probe records a `:` after a `/` for the path set
+  or a bracketed host for the host set (X11).
 - E5. `precomposedStringWithCompatibilityMapping` does not compose U+FF76 U+FF9E to U+30AC and
   is not idempotent (`precomposedCompatibility_voiced_kana`, `normalization_idempotent`).
 - E6. Lossy ISO Latin 1 writes `?` for U+0159 and U+4E2D (`data_iso_latin1_lossy`); a lossy
@@ -773,21 +783,8 @@ Answered by the oracle run (public goldens), as the implementation uses them:
 - E9. `StringTransform.stripDiacritics` in reverse leaves the text as it is
   (`transform_reverse_of_one_way`). The toolchain's ICU refuses the first reverse transliterator
   a process opens unless its registry was read before; Nashi reads it first.
-
-Not probed (target), each the documented-permitted choice that assumes least, and the probe
-that would settle it:
-
-- X1. `padding` with a negative length, a pad index outside the pad string, or an empty pad
-  string where the result is longer: the page names an exception; Nashi traps with
-  `nashiUnimplemented`. Settled by no probe (a trap gets no golden).
-- X2. `lengthOfBytes(using: .nonLossyASCII)` and a lossy conversion to it trap as not
-  implemented; `canBeConverted(to: .nonLossyASCII)` is true (`canBeConverted_non_lossy_ascii`).
-  Encodings other than the eleven of the string class, Windows Latin 1 and Shift JIS trap
-  (`nashiUnimplemented`) in the members of this file and in swift-foundation's hand-offs. A
-  probe recording `lengthOfBytes(using: .nonLossyASCII)` of `"a\u{E9}\u{3042}\\"` settles the
-  first.
-- X3. `caseInsensitiveCompare(_:)`, `commonPrefix(with:options:)` and `replacingOccurrences`
-  without `regularExpression` use the string class's engines, `compare` and `range(of:)` without
+- E10. (first listed as X3) `caseInsensitiveCompare(_:)`, `commonPrefix(with:options:)` and
+  `replacingOccurrences` without `regularExpression` use the string class's engines, `compare` and `range(of:)` without
   a locale swift-foundation's; a probe recording `"\u{E4}".caseInsensitiveCompare("z")` and
   `"e\u{301}x".replacingOccurrences(of: "\u{301}", with: "-")` tells which engine each uses.
   Oracle answers: `"\u{E4}".caseInsensitiveCompare("z")` is `-1` and the reverse `1`
@@ -801,6 +798,34 @@ that would settle it:
   `"e\u{301}".compare("e")` is `1` and the reverse `-1` (`compare_partial_grapheme_receiver`);
   `"\u{E4}".compare("z")` is `1` and the reverse `-1` (`compare_umlaut_no_locale`). Nashi's
   engines named above give the same answers, so it keeps them.
+- E11. (first listed as X9) `%u` (and `%hu`, `%hhu`, `%lu`) with a locale:
+  `__CFStringAppendFormatCore` of `CFString.c` reads every integer argument as signed and hands the signed 64-bit value to the
+  number formatter; without a locale `%u` stays the C library's unsigned conversion
+  (`format_32_bit_limits`).
+  Oracle answers: the simulator contradicts the signed reading. With `en_US`, `%u` of
+  `-1 as Int32` and `%lu` of `UInt.max` are both written `18,446,744,073,709,551,615`, grouped
+  by the locale; `%u` of `7 as Int32` is `7`; without a locale `%u` of `-1 as Int32` is
+  `4294967295` (`format_locale_unsigned_negative`). Nashi reads the argument as signed at the
+  size the modifier names and formats those 64 bits as unsigned.
+- E12. (first listed as X10) `maximumLengthOfBytes(using:)` for Shift JIS and Windows Latin 1:
+  Nashi first took the length in UTF-16 code units, the default of
+  `CFStringGetMaximumSizeForEncoding` in `CFString.c`.
+  Oracle answers: the simulator contradicts that for Shift JIS. It is twice the UTF-16 length
+  for Shift JIS (`"\u{3042}a"` gives 4, `"abc"` 6) and the UTF-16 length for Windows Latin 1
+  (`"\u{3042}a"` gives 2) (`maximumLengthOfBytes_shift_jis`). Nashi now takes these answers.
+
+Not probed (target; X3 and X10 are now E10 and E12), each the documented-permitted choice that
+assumes least, and the probe that would settle it:
+
+- X1. `padding` with a negative length, a pad index outside the pad string, or an empty pad
+  string where the result is longer: the page names an exception; Nashi traps with
+  `nashiUnimplemented`. Settled by no probe (a trap gets no golden).
+- X2. `lengthOfBytes(using: .nonLossyASCII)` and a lossy conversion to it trap as not
+  implemented; `canBeConverted(to: .nonLossyASCII)` is true (`canBeConverted_non_lossy_ascii`).
+  Encodings other than the eleven of the string class, Windows Latin 1 and Shift JIS trap
+  (`nashiUnimplemented`) in the members of this file and in swift-foundation's hand-offs. A
+  probe recording `lengthOfBytes(using: .nonLossyASCII)` of `"a\u{E9}\u{3042}\\"` settles the
+  first.
 - X4. With a locale, a width, the flags `-` and `0`, `%e` and `%g` follow
   `__CFStringFormatLocalizedNumber`; `%@` describes only an `NSNumber` with the locale. Probes
   recording `String(format: "[%8.2f][%-6d][%05d][%e][%g]", locale: Locale(identifier: "de_DE"), ...)`
@@ -819,24 +844,14 @@ that would settle it:
   `_CFStrGetSpecialCaseHandlingLanguageIdentifierForLocale` of `CFString.c` names, so `trv_TW`
   and `azb` do not. A probe recording `"I".folding(options: .caseInsensitive, locale:)` for
   `az_AZ`, `tr`, `trv_TW` and `azb_IR` settles it.
-- X9. `%u` (and `%hu`, `%hhu`, `%lu`) with a locale: `__CFStringAppendFormatCore` of
-  `CFString.c` reads every integer argument as signed and hands the signed 64-bit value to the
-  number formatter; without a locale `%u` stays the C library's unsigned conversion
-  (`format_32_bit_limits`).
-  Oracle answers: the simulator contradicts the signed reading. With `en_US`, `%u` of
-  `-1 as Int32` and `%lu` of `UInt.max` are both written `18,446,744,073,709,551,615`, grouped
-  by the locale; `%u` of `7 as Int32` is `7`; without a locale `%u` of `-1 as Int32` is
-  `4294967295` (`format_locale_unsigned_negative`). Nashi reads the argument as signed at the
-  size the modifier names and formats those 64 bits as unsigned.
-  Not probed: whether `%hu` or `%hhu` of a negative argument with a locale is also 2^64 - 1 or
-  the value at its own size; a probe recording
+- X9. The rest of E11: whether `%hu` or `%hhu` of a negative argument with a locale is also
+  2^64 - 1 or the value at its own size; a probe recording
   `String(format: "%hu %hhu", locale: Locale(identifier: "en_US"), -1 as Int32, -1 as Int32)`
   settles it.
-- X10. `maximumLengthOfBytes(using:)` for Shift JIS and Windows Latin 1: Nashi took the length in
-  UTF-16 code units, the default of `CFStringGetMaximumSizeForEncoding` in `CFString.c`.
-  Oracle answers: the simulator contradicts that for Shift JIS. It is twice the UTF-16 length
-  for Shift JIS (`"\u{3042}a"` gives 4, `"abc"` 6) and the UTF-16 length for Windows Latin 1
-  (`"\u{3042}a"` gives 2) (`maximumLengthOfBytes_shift_jis`).
+- X11. `addingPercentEncoding` with `urlPathAllowed` of a `:` after a `/`, and with
+  `urlHostAllowed` of a string that starts with `[` and ends with `]` (E4): Nashi follows
+  `URLEncoder.swift`; probes recording `"a/b:c"` with the path set and `"[::1 x]"` with the host
+  set settle them.
 
 Unspecified: confirm with a probe (target declarations; probes named per item):
 
@@ -874,8 +889,11 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   each of the six sets records them whole; whether any set holds a character above U+007F is
   told apart by the same probe over U+0080 to U+00FF and a sample above.
   Probes: `percent_set_ascii_<set>` and `percent_set_high_<set>` for each of the six sets (`urlPathAllowed` holds ';' per `percent_add_path`).
-  Oracle answer: each set allows over U+0020 to U+007E exactly the characters of the masks of
-  `URLComponentAllowedMask` (`percent_set_ascii_<set>`), and none above U+007F
+  Oracle answer: for each one-character string of U+0020 to U+007E, the characters left as
+  they are (`percent_set_ascii_<set>`) are, for the query, fragment, user, password and host
+  sets, exactly those of their masks in `URLComponentAllowedMask`; for the path set, those of its
+  mask without `:` (58), which a lone `:` escapes (E4's colon rule; the golden does not say
+  whether a `:` after a `/` is escaped). No set leaves a character above U+007F as it is
   (`percent_set_high_<set>`, which record an empty `allowed` for every set).
 
 Not probed (target declarations): `CharacterSet.alphanumerics` beyond the characters the
