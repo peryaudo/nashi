@@ -470,8 +470,8 @@ subscript of a `RangeView` traps as an array does. A decoded range whose `length
 or whose end overflows ends the process (see "Ended the process"). A negative location given to
 `insert(integersIn:)`, decoded or not, follows the observed rule of the part below; `insert(_:)`,
 `update(with:)`, `formUnion(_:)` and `shift(startingAt:by:)` do not pass through it and keep
-plain integer arithmetic (`insert(-1)` holds -1), which no golden shows; a probe giving
-`insert(-1)` or `formUnion` with a set holding -1 would settle it.
+plain integer arithmetic (`insert(-1)` holds -1), which no golden shows; `insert_single_negative_one` and
+`form_union_set_holding_negative_one` settle it once they have goldens.
 
 ### Negative locations and lengths
 
@@ -555,11 +555,14 @@ What the oracle run of 2026-12-08 recorded:
 The rule observed, which the implementation follows in `insert(integersIn:)` (the `Range` form,
 which the generic form and the decode reach) with no branch for any single input: a non-empty
 range that starts at -1 adds the one integer 63, whatever its end; a non-empty range that starts
-below -1 ends the process; an empty range changes nothing. Not probed, and taken as the rule
-extends: a range from -1 that ends past 64 (location -1 with length 66, or with `Int.max`) adds
-63 alone too; a range that starts below -1 and ends at 0 or above (location -2 with length 3)
-ends the process too. A probe of each of those inputs would settle it, as the inputs of
-`insert(_:)` named above would.
+below -1 ends the process; an empty range changes nothing. Taken as the rule
+extends, and probed since, with no golden yet (the next oracle run gives it): a range from -1 that
+ends past 64 (`insert_range_negative_location_length_66`, -1..<65, and
+`insert_range_negative_location_length_int_max`, -1..<(Int.max - 1)) adds 63 alone too; a range
+that starts below -1 and ends at 0 or above (`insert_range_location_minus_2_length_3`, -2..<1)
+ends the process too (if it does, it has no golden and belongs under "Ended the process");
+`insert_single_negative_one` and `form_union_set_holding_negative_one` settle `insert(_:)` and
+`formUnion(_:)` with -1.
 
 The key order of the encoded form without `.sortedKeys` stays open: the oracle's three runs of
 `codable_json_key_order` did not agree (`quarantine.txt`), so the same probe on the same build
@@ -594,12 +597,17 @@ probes of "Negative locations and lengths" and none for these four, each one inp
   `insert(integersIn:)`, or decoded, starts at -1 or above. Bounded by the probes of location -1
   with lengths 0 to 65, which have goldens.
 
+The four probes stay in the tree: a probe is removed only under the quarantine rules (PROMPT.md
+§2.3 item 3), and the runner does that once the oracle logs confirm the process ended. The probes
+one step short (location -1, lengths 0 to 65) and the nearest other inputs (-2 with length 3,
+above) are public.
+
 The implementation traps on that precondition in `insert(integersIn:)`, with a message that
 names the member, and the decode reaches it through that call; it throws no `DecodingError`.
 
 ## Probes
 
-364 probes: 294 public and 70 holdout (19.2%).
+369 probes: 299 public and 70 holdout (19.0%).
 
 - Every symbol has one compile probe, `compile_*` (PROMPT.md §7.5 item 2); `api-docs` names it
   under `compileProbe`. A compile probe binds the member to a closure or a local generic
