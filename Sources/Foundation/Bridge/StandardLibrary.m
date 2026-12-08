@@ -7,6 +7,7 @@
 #import <Foundation/NSArray.h>
 #import <Foundation/NSString.h>
 #import "Collections.h"
+#import "../Root/NashiUnimplemented.h"
 #include <objc/runtime.h>
 
 // stubs/SwiftNativeNSXXXBase.mm.gyb: the library makes the classes of these six names the
@@ -55,15 +56,37 @@
 @end
 
 // stubs/FoundationHelpers.mm: the hash of a bridged String is CoreFoundation's, which the
-// library finds by these names in the process. It calls CFStringGetTypeID once, to keep the
-// number for comparing it with what CFGetTypeID answers, which none of its callers on this
-// target asks for; the number is one of Nashi's own. The two hashes are those of NSString
+// library finds by these names in the process. The two hashes are those of NSString
 // (NSString.m): of a string of ASCII bytes, and of a string object read through the
 // primitive methods of NSString, by NSString's own method, since the library calls this
-// function from the `hash` of its own string class.
+// function from the `hash` of its own string class. Before the first hash it keeps the
+// number CFStringGetTypeID answers, to compare with what CFGetTypeID answers for an object.
+
+// The types of CoreFoundation that Nashi has, each by the class whose instances are of it.
+// A type's number is its place in the list, counted from 1; the numbers are Nashi's own.
+static const char *const NashiCFTypeClassNames[] = { "NSString" };
+
+// The number of the type of the instances of a class: that of the nearest class of the list
+// among the class and its superclasses.
+static unsigned long NashiCFTypeIDOfClass(Class cls) {
+    for (; cls != Nil; cls = class_getSuperclass(cls)) {
+        for (unsigned long index = 0; index < sizeof NashiCFTypeClassNames / sizeof *NashiCFTypeClassNames; index++) {
+            if (cls == objc_lookUpClass(NashiCFTypeClassNames[index])) {
+                return index + 1;
+            }
+        }
+    }
+    NASHI_UNIMPLEMENTED("CFGetTypeID");
+}
+
 OBJC_EXPORT unsigned long CFStringGetTypeID(void);
 unsigned long CFStringGetTypeID(void) {
-    return 7;
+    return NashiCFTypeIDOfClass([NSString class]);
+}
+
+OBJC_EXPORT unsigned long CFGetTypeID(id object);
+unsigned long CFGetTypeID(id object) {
+    return NashiCFTypeIDOfClass(object_getClass(object));
 }
 
 OBJC_EXPORT unsigned long CFStringHashCString(const uint8_t *bytes, long length);

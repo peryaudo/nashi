@@ -127,6 +127,8 @@ do {
     let long = String(repeating: "pear and nashi ", count: 8) + opaque("")
     let hashes = (texts + [long, long + "梨"]).allSatisfy { ($0 as NSString).hash == (FBTextObject(Array($0.utf16), $0.utf16.count) as! NSObject).hash }
     check(hashes && (opaque("pe") + "ar" as NSString).hash == ("pear" as NSString).hash, "the hash of a String as an NSString is NSString's")
+    check(CFStringGetTypeID() != 0 && CFGetTypeID(long as NSString) == CFStringGetTypeID() && CFGetTypeID(opaque("pear") as NSString) == CFStringGetTypeID(),
+          "a String as an NSString is of the type number CFStringGetTypeID answers")
 }
 
 // NSString to String.

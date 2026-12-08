@@ -69,6 +69,10 @@ id _Nonnull FBCopy(id _Nonnull object);
 NSString * _Nonnull FBSameText(NSString * _Nonnull string);
 NSArray * _Nonnull FBSameArray(NSArray * _Nonnull array);
 
+// The type numbers of CoreFoundation that the Swift standard library finds in the process.
+unsigned long CFStringGetTypeID(void);
+unsigned long CFGetTypeID(id _Nonnull object);
+
 void FBObjectiveCChecks(void);
 void FBManualChecks(void);
 

@@ -396,6 +396,11 @@ static void stringChecks(void) {
     CHECK(![text isEqual:prefix] && ![prefix isEqual:text] && ![copy isEqual:prefix] && ![empty isEqual:text] && ![text isEqual:empty], "strings of different lengths are not equal");
     id array = [[NSArray alloc] init];
     CHECK(![text isEqual:nil] && ![text isEqual:[[NSObject alloc] init]] && ![empty isEqual:array] && ![copy isEqual:[NSString class]], "a string equals no object that is not a string");
+
+    unsigned long stringType = CFStringGetTypeID();
+    CHECK(stringType != 0 && CFStringGetTypeID() == stringType, "CFStringGetTypeID answers one number that is not 0");
+    CHECK(CFGetTypeID(text) == stringType && CFGetTypeID(copy) == stringType && CFGetTypeID(empty) == stringType
+          && CFGetTypeID([[FBBareString alloc] init]) == stringType, "every string, of Foundation's class or a subclass, is of the string type");
 }
 
 static void arrayChecks(void) {
@@ -592,6 +597,10 @@ void FBReach(const char *what) {
         [[[NSMutableArray alloc] init] replaceObjectAtIndex:0 withObject:text];
     } else if (strcmp(what, "mutable-array-subclass-add") == 0) {
         [[[FBMutablePair alloc] init] addObject:text];
+    } else if (strcmp(what, "array-type-id") == 0) {
+        (void)CFGetTypeID(listCopy);
+    } else if (strcmp(what, "object-type-id") == 0) {
+        (void)CFGetTypeID([[NSObject alloc] init]);
     }
     printf("returned from %s\n", what);
     fflush(stdout);

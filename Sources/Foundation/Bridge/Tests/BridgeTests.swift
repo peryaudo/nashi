@@ -21,7 +21,7 @@ final class BridgeTests: XCTestCase {
     /// and without automatic reference counting, and the format initializers of String (the
     /// last nine checks).
     func testStringsAndArraysCrossInBothDirections() throws {
-        try expectChecks(155, of: try FrameworkBuild.made().program("Bridge", in: bridgePrograms))
+        try expectChecks(158, of: try FrameworkBuild.made().program("Bridge", in: bridgePrograms))
     }
 
     /// Where the documentation states an exception, and where the implementation covers only
@@ -48,7 +48,8 @@ final class BridgeTests: XCTestCase {
                                 ("mutable-array-add", "NSMutableArray.add(_:)"), ("swift-mutable-array-add", "NSMutableArray.add(_:)"),
                                 ("mutable-array-subclass-add", "NSMutableArray.add(_:)"), ("mutable-array-insert", "NSMutableArray.insert(_:at:)"),
                                 ("mutable-array-remove-last", "NSMutableArray.removeLastObject()"), ("mutable-array-remove", "NSMutableArray.removeObject(at:)"),
-                                ("mutable-array-replace", "NSMutableArray.replaceObject(at:with:)")] {
+                                ("mutable-array-replace", "NSMutableArray.replaceObject(at:with:)"),
+                                ("array-type-id", "CFGetTypeID"), ("object-type-id", "CFGetTypeID")] {
             try expectUnimplemented(api, of: program, reaching: argument)
         }
         let ended = try execute([program.path, "nothing"], seconds: 120)
