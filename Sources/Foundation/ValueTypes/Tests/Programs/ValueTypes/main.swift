@@ -93,6 +93,22 @@ if let home = getenv("CFFIXED_USER_HOME") ?? getenv("HOME") {
     check(URL.homeDirectory.path.hasPrefix("/"), "the home directory is a path")
 }
 
+// A path string reaches the C library as written: a file whose name holds the composed letter
+// U+00E9 is made, found, read and removed through the same text, and the Linux file system,
+// which compares names byte for byte, holds that name and not its decomposed form.
+let folder = FileManager.default.temporaryDirectory.path + "/nashi-value-types-\(getpid())"
+let composed = folder + "/caf\u{E9}.txt"
+let decomposed = folder + "/cafe\u{301}.txt"
+check(mkdir(folder, 0o700) == 0, "a fresh folder")
+check(FileManager.default.createFile(atPath: composed, contents: bytes), "a file of a composed name made")
+check(access(composed, F_OK) == 0 && access(decomposed, F_OK) != 0, "the file system holds the composed name")
+check(FileManager.default.fileExists(atPath: composed) && !FileManager.default.fileExists(atPath: decomposed),
+      "the file of a composed name found by its name")
+check(FileManager.default.contents(atPath: composed) == bytes, "the file of a composed name read")
+check((try? FileManager.default.removeItem(atPath: composed)) != nil && access(composed, F_OK) != 0,
+      "the file of a composed name removed")
+check(rmdir(folder) == 0, "the folder removed")
+
 // JSONEncoder and JSONDecoder over the value types.
 let entry = Entry(number: 7, link: link!, payload: bytes, stamp: moment)
 let encoder = JSONEncoder()

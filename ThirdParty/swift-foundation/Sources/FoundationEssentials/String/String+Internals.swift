@@ -195,8 +195,21 @@ extension String {
     }
     #endif
     
+    #if os(iOS) && canImport(Glibc)
+    // Nashi: the decomposed text of the framework build, for URL's file system representation
+    // alone; a path handed to a system call stays as written, since Linux compares names byte for byte.
+    internal func _withDecomposedFileSystemRepresentation<R>(_ block: (UnsafePointer<CChar>?) throws -> R) rethrows -> R {
+        try withUnsafeTemporaryAllocation(of: CChar.self, capacity: maxFileSystemRepresentationSize) { buffer in
+            guard _fileSystemRepresentation(into: buffer) else {
+                return try block(nil)
+            }
+            return try block(buffer.baseAddress!)
+        }
+    }
+    #endif
+
     package func withFileSystemRepresentation<R>(_ block: (UnsafePointer<CChar>?) throws -> R) rethrows -> R {
-        #if canImport(Darwin) || FOUNDATION_FRAMEWORK || (os(iOS) && canImport(Glibc))
+        #if canImport(Darwin) || FOUNDATION_FRAMEWORK
         try withUnsafeTemporaryAllocation(of: CChar.self, capacity: maxFileSystemRepresentationSize) { buffer in
             guard _fileSystemRepresentation(into: buffer) else {
                 return try block(nil)
@@ -222,7 +235,7 @@ extension String {
     }
     
     package func withMutableFileSystemRepresentation<R>(_ block: (UnsafeMutablePointer<CChar>?) throws -> R) rethrows -> R {
-        #if canImport(Darwin) || FOUNDATION_FRAMEWORK || (os(iOS) && canImport(Glibc))
+        #if canImport(Darwin) || FOUNDATION_FRAMEWORK
         try withUnsafeTemporaryAllocation(of: CChar.self, capacity: maxFileSystemRepresentationSize) { buffer in
             guard _fileSystemRepresentation(into: buffer) else {
                 return try block(nil)

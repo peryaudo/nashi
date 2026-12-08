@@ -23,7 +23,7 @@ final class ValueTypesTests: XCTestCase {
     /// One file imports Foundation and uses the value types and the classes of the Objective-C
     /// layer together; an Objective-C source of the same program uses the headers.
     func testOneFileUsesValueTypesAndTheObjectiveCLayer() throws {
-        try expectChecks(40, of: try FrameworkBuild.made().program("ValueTypes", in: valueTypePrograms))
+        try expectChecks(47, of: try FrameworkBuild.made().program("ValueTypes", in: valueTypePrograms))
     }
 
     /// `import Foundation` alone declares the value types, they are the types of

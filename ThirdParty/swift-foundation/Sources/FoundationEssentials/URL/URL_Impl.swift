@@ -805,7 +805,12 @@ extension _URL {
             return try fileSystemPath.withCString { try block($0) }
         }
         #endif
+        #if os(iOS) && canImport(Glibc)
+        // Nashi: decomposed as the framework build writes it (docs/spec/Foundation/URL.md, N-E).
+        return try fileSystemPath._withDecomposedFileSystemRepresentation { try block($0) }
+        #else
         return try fileSystemPath.withFileSystemRepresentation { try block($0) }
+        #endif
     }
 
     var hasDirectoryPath: Bool {
