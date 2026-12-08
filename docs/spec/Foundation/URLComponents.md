@@ -626,7 +626,10 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
     (`membersTranscribed: false`), as in M1.
   - `NSURLQueryItem`: the class, `init(name:value:)`, the read-only `name` and `value`, and
     `copy(with:)` [D-ref-item]. Its page also lists `NSSecureCoding` with `init(coder:)`; those
-    are not declared and not transcribed (`docs/known-gaps.md`).
+    are not declared and not transcribed (`docs/known-gaps.md`): the target has no `NSCoder`
+    yet (the line `Foundation/NSCoding`), and a conformance would also make `init(coder:)` a
+    required initializer, which every subclass with a designated initializer of its own must
+    then write (N11). Declaring it belongs with that line, together with a probe of a subclass.
   - `URLComponents` and `URLQueryItem`: `ReferenceType` and the four members of
     `_ObjectiveCBridgeable`. These have no documentation page; names and types are those of
     [OSS-pin] (PROMPT §2.3a), as `api-docs` records with that URL. [OSS-pin] also states what
