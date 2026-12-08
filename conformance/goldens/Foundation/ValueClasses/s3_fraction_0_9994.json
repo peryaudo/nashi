@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/s3_fraction_0_9994",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "2001-01-01 00:00:00 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12e0b7c15fe5afb06fe94fe27cd9925e9ad3b7e6d4b5d23b6386e40a44dca3c0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/s3_fraction_minus_0_4",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "2000-12-31 23:59:59 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc7dba63327e4ac87e03cfad6877134a112587a49de718ba7c6233e513e2f7ce"
+}

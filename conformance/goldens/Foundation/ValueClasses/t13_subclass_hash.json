@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/t13_subclass_hash",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "909bec2f6a13fd72089bb22a60b17efa69fba7b743697d20a4f0b4e0fd7831db"
+}

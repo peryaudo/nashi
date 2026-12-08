@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/t13_subclass_since_1970",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 978307210.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c7a5c4af45ccc1aea853a9858b6ae18f93ec74a09a2b64fb958497eb8c10b53"
+}

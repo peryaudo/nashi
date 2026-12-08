@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/f5_atomic_missing",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3862ab6eebe620cb685b0bd7f1b6c2dbaee237e45f379b9176724953b735ac0"
+}

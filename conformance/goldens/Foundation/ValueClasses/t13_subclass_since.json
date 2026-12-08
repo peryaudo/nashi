@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/t13_subclass_since",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 6.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "daba06a68207140f65c901b6da9e7ac267246251291de2836ac4a8f2674be46c"
+}

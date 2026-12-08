@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/t13_subclass_compare_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04e249dd9c948ac23f6fb9e21b30fa5ea67324600cd654efe176c8f9d1c73c0a"
+}

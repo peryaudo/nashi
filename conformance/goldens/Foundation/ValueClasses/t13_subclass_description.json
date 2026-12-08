@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/t13_subclass_description",
+  "records": [
+    {
+      "key": "equal_to_plain",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "2001-01-01 00:00:10 +0000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d14d9bd612b45d63fa9d4e358009623100d0e5b06a85145af41ae8adf1859d09"
+}

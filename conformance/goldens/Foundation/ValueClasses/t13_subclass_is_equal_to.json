@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/t13_subclass_is_equal_to",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f48b89917d1fcf3c51a817480f0e723694de1891145e54539db4c9bf92c7235b"
+}

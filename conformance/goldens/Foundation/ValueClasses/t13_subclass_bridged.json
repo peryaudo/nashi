@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/t13_subclass_bridged",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 10.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "516c8c24eb048350a38e311318b681a8a286cb26f2e49bd24e0d6f94decd2d31"
+}

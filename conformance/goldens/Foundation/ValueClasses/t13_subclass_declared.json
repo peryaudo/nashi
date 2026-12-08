@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/t13_subclass_declared",
+  "records": [
+    {
+      "key": "is_subclass",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70a2485c8e59e8b350ec1980dbcdae372dc3b8decebc5248f441f31e90d15ee7"
+}

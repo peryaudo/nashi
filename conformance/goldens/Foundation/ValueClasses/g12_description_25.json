@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/g12_description_25",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "{length = 25, bytes = 0x00010203 04050607 08090a0b 0c0d0e0f ... 11121314 15161718 }"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df31adadd9834392df850e181ab8c1f1a975176d3478bf88cd8381ced63f9496"
+}

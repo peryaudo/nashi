@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/t13_subclass_compare",
+  "records": [
+    {
+      "key": "sub_vs_plain",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "plain_vs_sub",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95196d8889d2e3c6bdf94554c29a69fcf6ffb4509bdee2954cc556fc03e3f034"
+}
