@@ -1,0 +1,95 @@
+// SPDX-License-Identifier: Apache-2.0
+// L5: propertyListFromData on a failing input (hello world): nil, the description, and the format pointee after the failure.
+import Foundation
+import ProbeKit
+
+/// Reads with the obsolete method; records nil-ness, the shape, the format pointee and the description.
+private func noteOld(_ r: Recorder, _ d: Data, _ o: PropertyListSerialization.MutabilityOptions?, preset: PropertyListSerialization.PropertyListFormat) -> Any? {
+    var f = preset
+    var desc: NSString? = nil
+    let v: Any?
+    if let o {
+        v = PropertyListSerialization.propertyListFromData(d, mutabilityOption: o, format: &f, errorDescription: &desc)
+    } else {
+        v = PropertyListSerialization.propertyListFromData(d, format: &f, errorDescription: &desc)
+    }
+    r.record("is_nil", v == nil)
+    r.record("value", v.map(shape))
+    r.record("format", fname(f))
+    r.record("description", desc.map { scrub($0 as String) })
+    return v
+}
+
+/// Lower-case hexadecimal digits of the bytes.
+private func hex(_ d: Data) -> String {
+    let digits = Array("0123456789abcdef")
+    var s = ""
+    for b in d {
+        s.append(digits[Int(b >> 4)])
+        s.append(digits[Int(b & 15)])
+    }
+    return s
+}
+
+/// The UTF-8 bytes of a string.
+private func utf8(_ s: String) -> Data { Data(s.utf8) }
+
+/// The text with every run of hexadecimal digits after "0x" replaced by "?", so that no address is recorded.
+private func scrub(_ s: String) -> String {
+    var out = ""
+    let chars = Array(s)
+    var i = 0
+    while i < chars.count {
+        if chars[i] == "0", i + 1 < chars.count, chars[i + 1] == "x", i + 2 < chars.count, chars[i + 2].isHexDigit {
+            out += "0x?"
+            i += 2
+            while i < chars.count, chars[i].isHexDigit { i += 1 }
+            continue
+        }
+        out.append(chars[i])
+        i += 1
+    }
+    return out
+}
+
+/// The name of a format.
+private func fname(_ f: PropertyListSerialization.PropertyListFormat) -> String {
+    if f == .openStep { return "openStep" }
+    if f == .xml { return "xml" }
+    if f == .binary { return "binary" }
+    return "raw \(f.rawValue)"
+}
+
+/// The name of the XML element the writer gives the value, read from the XML output of a one-element array holding it ("integer", "real", "true", ...), or "throws".
+private func kind(_ v: Any) -> String {
+    guard let d = try? PropertyListSerialization.data(fromPropertyList: [v], format: .xml, options: 0),
+          let s = String(data: d, encoding: .utf8),
+          let a = s.range(of: "<array>") else { return "throws" }
+    let rest = s[a.upperBound...]
+    guard let lt = rest.firstIndex(of: "<") else { return "none" }
+    var name = ""
+    for c in rest[rest.index(after: lt)...] {
+        if c == ">" || c == "/" || c == " " { break }
+        name.append(c)
+    }
+    return name
+}
+
+/// A recordable picture of a value read: its kind and content, nested for arrays and dictionaries; a number carries the XML element it is written as.
+private func shape(_ v: Any) -> Any {
+    if let s = v as? String { return ["string": s] }
+    if let d = v as? Data { return ["data": hex(d)] }
+    if let t = v as? Date { return ["date": t.timeIntervalSinceReferenceDate] }
+    if let a = v as? [Any] { return ["array": a.map(shape)] }
+    if let m = v as? [String: Any] {
+        var o: [String: Any] = [:]
+        for (k, x) in m { o[k] = shape(x) }
+        return ["dict": o]
+    }
+    if let n = v as? NSNumber { return ["number": kind(n), "int64": n.int64Value, "double": n.doubleValue] }
+    return ["other": true]
+}
+
+func probe_Foundation_PropertyList_l5_obsolete_read_failure_hello_world(_ r: Recorder) {
+    _ = noteOld(r, utf8("hello world"), nil, preset: .openStep)
+}

@@ -780,6 +780,44 @@ case (`x3_`, `p14_`), the compile probes are the 48 that `api-docs` names (prefi
 and each case of an item has a probe of its own where the item lists several inputs whose
 answers are independent. Holdout probes are counted here once they exist and never named.
 
+874 probes: 697 public and 177 holdout (20.3%).
+
+| Group | Public | Holdout | Items |
+|---|---|---|---|
+| `compile_*` | 48 | 0 | one per `api-docs` entry (T6, L6) |
+| `t*` | 19 | 5 | T1 to T5 |
+| `v*` | 46 | 16 | V1 to V9 |
+| `w*` | 57 | 17 | W1 to W10 |
+| `x*` | 88 | 25 | X1 to X13 |
+| `b*` | 54 | 18 | B1 to B10 |
+| `r*` | 57 | 20 | R1 to R9 |
+| `p*` | 148 | 31 | P1 to P14 |
+| `q*` | 49 | 12 | Q1 to Q8 |
+| `o*` | 64 | 15 | O1 to O10 |
+| `m*` | 23 | 5 | M1 to M5, with two control probes of the mutability reading |
+| `s*` | 24 | 8 | S1 to S15 |
+| `e*` | 3 | 1 | E1, E4; E2 and E3 are the error records of the failing probes of every group |
+| `l*` | 17 | 4 | L1 to L5 |
+
+- Every holdout probe repeats the behavior of a public probe of the same item with other inputs
+  (other values, keys, widths, depths, encodings or option bits); the holdout has no probe of the
+  calls marked "May end the process" and none of T1, V6, W2, W7, Q3, M4, S2, S3, S7, S10,
+  S12, S15, L3.
+- Errors are recorded through one helper per file: domain, code, the five comparisons with the
+  codes of D21, the sorted user-info keys, the debug description and `localizedDescription`,
+  each text with every run of hexadecimal digits after `0x` replaced by `?`, so that no address
+  is recorded (RULEBOOK R67).
+- Every value read is recorded as a tagged shape: string, data as hexadecimal digits, date as
+  its interval, arrays and dictionaries nested, a number as the XML element the writer gives it
+  with its `int64Value` and `doubleValue` ("Means of observation").
+- Binary inputs are spelled as hexadecimal digits laid out by A5 with one-byte offsets and
+  references; the trailer and offset faults of Q3 change one field of such an input.
+- On Linux (toolchain 6.4.3, a local run outside the runner, for the author only): the probes
+  that name `writePropertyList`, the two obsolete methods, `NSErrorPointer`,
+  `NSPropertyListErrorMinimum` or `NSPropertyListErrorMaximum`, and the two `BitwiseCopyable`
+  compile probes, do not build; 14 public probes end the process (W1 with -1, W2, V6's
+  dictionary, Q5's set, S10 to S12, S15, E4). The runner's results decide.
+
 ## For the implementer
 
 Not a statement about Apple's behavior.
