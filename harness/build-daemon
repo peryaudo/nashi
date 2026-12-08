@@ -1780,6 +1780,11 @@ final class Thing {}
                     # The first build waits (at most 10 s) until a second has begun, so that whether two
                     # run at once does not rest on how soon the second thread is scheduled.
                     lock.wait_for(lambda: sum(event[0] == "begin" for event in events) >= 2, timeout=10)
+                    # The first build of slot 1 ends only once slot 3 has begun (at most 10 s), so the
+                    # share of slot 2 is free first and the request of slot 3 must not wait behind the
+                    # second request of slot 1.
+                    if slot == 1 and ("end", 1) not in events:
+                        lock.wait_for(lambda: any(event[:2] == ("begin", 3) for event in events), timeout=10)
                 time.sleep(0.3)
                 with lock:
                     running.discard(slot)
@@ -1802,10 +1807,12 @@ final class Thing {}
                 time.sleep(0.02)
             begun = [event for event in events if event[0] == "begin"]
             # The first two start at once, in whichever order their threads begin, before any build
-            # ends; the second request of slot 1 waits for the first to end and lets the request of
+            # ends, and are handed the shares in the order they came in (slot 1 the first share);
+            # the second request of slot 1 waits for the first to end and lets the request of
             # slot 3 after it start first when the share of slot 2 is free first.
-            self.assertEqual(sorted(event[1] for event in begun[:2]), [1, 2])
+            self.assertEqual(sorted((event[1], event[2]) for event in begun[:2]), [(1, (0,)), (2, (1,))])
             self.assertLess(events.index(begun[1]), min(index for index, event in enumerate(events) if event[0] == "end"))
+            self.assertLess(min(index for index, event in enumerate(events) if event[:2] == ("begin", 3)), events.index(("end", 1)))
             self.assertEqual(sorted(event[1] for event in begun), [1, 1, 2, 3, 4])
             again = [index for index, event in enumerate(events) if event[:2] == ("begin", 1)][1]
             self.assertGreater(again, events.index(("end", 1)))
