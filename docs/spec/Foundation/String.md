@@ -787,7 +787,7 @@ that would settle it:
   without `regularExpression` use the string class's engines, `compare` and `range(of:)` without
   a locale swift-foundation's; a probe recording `"\u{E4}".caseInsensitiveCompare("z")` and
   `"e\u{301}x".replacingOccurrences(of: "\u{301}", with: "-")` tells which engine each uses.
-  Probes: `caseInsensitiveCompare_umlaut_before_z`, `caseInsensitiveCompare_partial_grapheme`, `commonPrefix_partial_grapheme_case_insensitive`, `replacing_partial_grapheme`, `replacing_zwj_sequence_part`, `replacing_canonical_equivalent`, `compare_partial_grapheme_receiver`, `compare_umlaut_no_locale`; the goldens show which engine each follows (simulator answers win over the Core Foundation sources where they differ).
+  Probes: `caseInsensitiveCompare_umlaut_before_z`, `caseInsensitiveCompare_partial_grapheme`, `commonPrefix_partial_grapheme_case_insensitive`, `replacing_lone_mark_target`, `replacing_zwj_sequence_part`, `replacing_canonical_equivalent`, `compare_partial_grapheme_receiver`, `compare_umlaut_no_locale`; the goldens show which engine each follows (simulator answers win over the Core Foundation sources where they differ).
 - X4. With a locale, a width, the flags `-` and `0`, `%e` and `%g` follow
   `__CFStringFormatLocalizedNumber`; `%@` describes only an `NSNumber` with the locale. Probes
   recording `String(format: "[%8.2f][%-6d][%05d][%e][%g]", locale: Locale(identifier: "de_DE"), ...)`

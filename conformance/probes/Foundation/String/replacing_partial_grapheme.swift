@@ -3,6 +3,8 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_String_replacing_partial_grapheme(_ r: Recorder) {
-    func sc(_ s: String) -> [String] { s.unicodeScalars.map { String($0.value, radix: 16) } }
-    r.record("value", sc("e\u{301}x".replacingOccurrences(of: "\u{301}", with: "-")))
+    func sc(_ s: String) -> [String] {
+        s.unicodeScalars.map { String($0.value, radix: 16) }
+    }
+    r.record("value", sc("e\u{301}e".replacingOccurrences(of: "e", with: "o")))
 }
