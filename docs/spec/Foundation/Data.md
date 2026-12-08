@@ -63,7 +63,8 @@ stand. Where a golden and a page disagree, the golden decides (RULEBOOK R2).
   requirement members named below. `api-docs/Foundation.json` lists them under the area
   `Foundation/Data`: 102 entries from the baseline (73 symbols with a page under [D],
   20 conformances, 7 requirement members without one, and the two reference classes) and
-  17 added on 2026-12-07 at the end of the file, which "What Nashi declares" names.
+  17 added on 2026-12-07 and 2 on 2026-12-08 at the end of the file, which "What Nashi declares"
+  names.
 - Requirement members, recorded with `requirementOf`: `withUnsafeBytes(_:)` with a raw buffer
   pointer (`ContiguousBytes`, [CB]; [D] lists only the deprecated typed form under that name),
   `regions` (`DataProtocol`, [DP]), `customMirror`, `encode(to:)`, `init(from:)`,
@@ -269,7 +270,7 @@ Comparing [eq]
 
 ## What Nashi declares
 
-`Sources/Foundation/Data/NSData.swift`. The 17 entries added to `api-docs` are these
+`Sources/Foundation/Data/NSData.swift`. The 19 entries added to `api-docs` are these
 declarations; until 2026-12-08 every body was an unimplemented trap, and "How Nashi implements
 it" says what each does since.
 
@@ -307,6 +308,11 @@ it" says what each does since.
   `as?` and `is` work. The bridging members have no page; their names and types are those of
   [OV] (PROMPT.md §2.3a), recorded in `api-docs` with the URL of that file and an empty
   availability.
+- `NSData: _HasCustomAnyHashableRepresentation` with `_toCustomAnyHashable()` (`@nonobjc`),
+  which makes an `NSData` in an `AnyHashable` stand for the `Data` it converts to; it has no
+  page, and its name and type are those of [OV] (the extension of `NSData` near the end of that
+  file), recorded in `api-docs` with that URL and an empty availability (added 2026-12-08).
+  `anyhashable_nsdata_equals_data` (N14) observes it.
 
 Not declared, because [SF] already gives it to the target: every other symbol of the area.
 
