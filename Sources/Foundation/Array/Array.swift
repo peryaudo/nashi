@@ -274,11 +274,11 @@ extension NSArray {
     /// D45: one hash per element in the array's order, each the low four bytes of the element's
     /// hash, least significant first (S8).
     public var sortedArrayHint: Data {
-        var hint = Data()
+        var bytes: [UInt8] = []
         for index in 0..<count {
-            withUnsafeBytes(of: UInt32(truncatingIfNeeded: (object(at: index) as AnyObject).hash).littleEndian) { hint.append(contentsOf: $0) }
+            withUnsafeBytes(of: UInt32(truncatingIfNeeded: (object(at: index) as AnyObject).hash).littleEndian) { bytes.append(contentsOf: $0) }
         }
-        return hint
+        return Data(bytes)
     }
 
     /// D44: the function's answer, an Int, orders two elements by its sign.

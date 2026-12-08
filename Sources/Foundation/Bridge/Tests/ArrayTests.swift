@@ -20,8 +20,8 @@ final class ArrayTests: XCTestCase {
         try expectChecks(65, of: try FrameworkBuild.made().program("Arrays", in: arrayPrograms))
     }
 
-    /// The file members wait for the property-list codec, the text of debugDescription has no
-    /// golden, the root class's key-value coding is Foundation/KVC's, and the preconditions the
+    /// The file members wait for the property-list codec, the oracle recorded no text of
+    /// debugDescription, the root class's key-value coding is Foundation/KVC's, and the preconditions the
     /// memo states under "Ended the process" end the process with the member's name.
     func testWhatWaitsOrEndsTheProcessIsUnimplemented() throws {
         let program = try FrameworkBuild.made().program("Arrays", in: arrayPrograms)
