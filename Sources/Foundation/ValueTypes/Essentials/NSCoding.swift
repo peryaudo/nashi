@@ -7,6 +7,10 @@
 // https://developer.apple.com/documentation/foundation/nscoder: the coder class as a name, so
 // that a class can declare `init(coder:)`; none of its members is declared until the archivers
 // are (Foundation/NSCoding).
+// Compiled into FoundationEssentials, beneath Formatter, which declares `init(coder:)`
+// (Sources/Foundation/ValueTypes/Essentials/Formatter.swift).
+
+import ObjectiveC
 
 @objc public protocol NSCoding {}
 
