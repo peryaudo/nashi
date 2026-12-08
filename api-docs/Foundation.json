@@ -49498,7 +49498,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdate",
-      "area": "Foundation/Date"
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_conforms_nsdate_nscopying"
     },
     {
       "name": "NSDate.copy(with:)",
@@ -49516,7 +49517,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
-      "area": "Foundation/Date"
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_nsdate_copy_with"
     },
     {
       "name": "NSTimeZone",
@@ -49534,6 +49536,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstimezone",
       "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_class_nstimezone",
       "membersTranscribed": false
     },
     {
@@ -49551,7 +49554,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nstimezone/default",
-      "area": "Foundation/Date"
+      "area": "Foundation/Date",
+      "compileProbe": "Foundation/Date/compile_nstimezone_default"
     },
     {
       "name": "Date:_ObjectiveCBridgeable",

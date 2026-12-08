@@ -81,7 +81,8 @@ of the baseline, listed first, and the nine the target needs (2026-12-07), liste
   `Sendable`, `ReferenceConvertible` (11 entries).
 - `TimeInterval` [TI], the type alias every signature here uses, and the class `NSDate` [NSDate],
   by type only (`membersTranscribed` is false): it is `Date.ReferenceType`.
-- Added for the target, none with a compile probe of its own (this item adds no probe):
+- Added for the target; the first four have compile and behavior probes ("Probes", added
+  2026-12-07), the five bridging entries none:
   - `NSDate:NSCopying` and its one requirement `NSDate.copy(with:)` [NSDate], [copy]. [RC]
     constrains `ReferenceType` to a subclass of `NSObject` that is `NSCopying`, so the class
     cannot be `Date.ReferenceType` without them.
@@ -497,7 +498,7 @@ Hashing, reflection, coding
   `nil` ends the process). A probe of `Date(timeIntervalSinceReferenceDate: 12.5) as NSDate`
   and back, and of `nil as NSDate?` through the unconditional member, would settle them once
   `NSDate` has its interval members.
-- `NSTimeZone.default` itself: no probe of this area records what it reads before anything is
+- `NSTimeZone.default` itself (until 2026-12-07; the probes added then are under "Probes"): no probe of this area records what it reads before anything is
   set (the system's zone, by [TZ], which R20 forbids recording) or whether a value set is the
   value read. The probes of A17 only show that a value set changes the text and that the value
   read first can be set again. Whether setting it changes `TimeZone.current`, `Calendar.current`
@@ -530,10 +531,10 @@ Hashing, reflection, coding
 
 ## Probes
 
-308 probes: 248 public and 60 holdout (19.5%). Every entry of `api-docs` has one compile probe
-(`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`; the nine entries
-added for the target on 2026-12-07 have none yet, "Scope"), 46 in all, each
-public. Every member, operator, and conformance other than those under "Not probed" has at
+337 probes: 271 public and 66 holdout (19.6%). Every entry of `api-docs` has one compile probe
+(`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`), 50 in all, each
+public, except the five bridging entries of "Scope": their names are underscored, not public
+API, and a probe may not call them (PROMPT.md §2.3a), so they stay without one. Every member, operator, and conformance other than those under "Not probed" has at
 least three public behavior probes (normal, boundary, interaction with another API).
 
 A compile probe records one value because a probe that records nothing stops the run. The four
@@ -551,9 +552,40 @@ instance intervals and the 1970 constant, `timeIntervalSince(_:)`, `distance(to:
 time zone), `description(with:)` (nil, a locale, two defaults), `debugDescription`, the mirror,
 hashing, and JSON encoding and decoding.
 
-No probe depends on the locale default, the network, random numbers, or the file system. Nine
-public and four holdout probes set `NSTimeZone.default` [TZ] to a zone they name and put the
-earlier value back before they return; no other probe is affected by the default time zone
+Added 2026-12-07, 23 public and 6 holdout:
+- Compile: `compile_conforms_nsdate_nscopying`, `compile_nsdate_copy_with`,
+  `compile_class_nstimezone`, `compile_nstimezone_default` (the last names the getter and the
+  setter inside closures it never calls, so it reads no system zone).
+- `NSTimeZone.default`, each setting named zones and putting the earlier value back: a value
+  set is the value read (`nstimezone_default_set_then_read`), the last of several sets wins
+  (`nstimezone_default_last_set_wins`), a fixed-offset zone (`nstimezone_default_fixed_offset`),
+  the value read first can be set again (`nstimezone_default_restore`), and whether
+  `TimeZone.current` and a `DateFormatter` made later follow it
+  (`nstimezone_default_followed_by_time_zone_current`,
+  `nstimezone_default_followed_by_date_formatter`). The last two set two zones in turn and
+  record only whether both were followed, which is false whatever the system zone is when they
+  are not (R20).
+- `NSDate.copy(with:)`, on an `NSDate()` whose value is never recorded: the copy is an `NSDate`
+  (`nsdate_copy_is_nsdate`), whether it is the receiver itself (`nsdate_copy_same_object`),
+  `copy()` against `copy(with: nil)` (`nsdate_copy_default_zone`), and through an `NSCopying`
+  existential (`nsdate_copy_through_nscopying`).
+- The open questions of "Not probed" on `description`: the Julian leap day of 1500
+  (`description_julian_leap_day`), and where the text turns empty, with the inputs named there
+  (`description_year_digit_limit`, `description_integer_limit`, `description_powers_of_ten`).
+- `description(with:)` with `en_US` under a UTC default for NaN and the infinities, dates before
+  the cutover, years before 1, five-digit years, and `ja_JP@calendar=japanese` across the era
+  change of 1 May 2019 (`description_with_locale_nonfinite`,
+  `description_with_locale_before_gregorian`, `description_with_locale_before_year_one`,
+  `description_with_locale_five_digit_year`, `description_with_locale_japanese_calendar`).
+
+The holdout adds, with other inputs: `NSTimeZone.default` set then read, `TimeZone.current`
+following it, the copy of a copy, Julian dates of `description`, where its text turns empty,
+and `description(with:)` before the cutover.
+
+No probe depends on the locale default, the network, random numbers, or the file system. Twenty
+public and seven holdout probes set `NSTimeZone.default` [TZ] to a zone they name and put the
+earlier value back before they return (`compile_nstimezone_default` names the setter and never
+calls it); no other probe is affected by the default time zone
 unless the goldens of `description_ignores_default_time_zone` and
 `description_with_nil_default_time_zone` show otherwise.
 
