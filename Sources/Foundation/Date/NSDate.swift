@@ -5,7 +5,10 @@
 // change, and its copy is the receiver itself (docs/spec/Foundation/Date.md, `nsdate_copy_same_object`).
 // The other members of the class belong to an area of its own and are not declared; the instant
 // is kept for the bridging of `Date` (DateBridging.swift). `NSDate()` holds the current instant,
-// as https://developer.apple.com/documentation/foundation/nsdate/init() states.
+// as https://developer.apple.com/documentation/foundation/nsdate/init() states. Two dates are
+// equal when their instants are, as
+// https://developer.apple.com/documentation/foundation/nsdate/isequal(to:) states and the golden
+// of `bridge_nsdate_objects_equal` shows; the hash follows that equality.
 
 import ObjectiveC
 import FoundationEssentials
@@ -17,6 +20,17 @@ open class NSDate: NSObject, NSCopying {
     internal convenience init(_ date: Date) {
         self.init()
         self.date = date
+    }
+
+    open override func isEqual(_ object: Any?) -> Bool {
+        guard let other = object as? NSDate else {
+            return false
+        }
+        return date == other.date
+    }
+
+    open override var hash: Int {
+        date.hashValue
     }
 
     @objc(copyWithZone:)

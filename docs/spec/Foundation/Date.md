@@ -604,6 +604,21 @@ Added 2026-12-08, from the goldens of the 9 public probes on bridging and NaN bo
   witness of A23 gives, true for `<=` with NaN on either side, in the standard library's bound
   check and `contains`.
 
+Added 2026-12-08, from the goldens of the 3 public probes added the same day
+- A30. The edges of A21: with `upper` = 183882168921600 - 978307200 and `lower` =
+  -184303902528000 - 978307200 seconds from 2001, `upper - 1` reads
+  5828963-12-19 23:59:59 +0000 and `upper + 1` is empty; `lower + 1` reads
+  -5838269-09-20 00:00:00 +0000 and `lower - 1` is empty; 1.8388e14 and -1.8430e14 seconds from
+  1970 have text and 1.8389e14 and -1.8431e14 are empty (`description_text_limit_neighbours`).
+  The instants at `upper` and `lower` themselves are not probed.
+- A31. `description(with:)` rounds to the millisecond as `description` does: 59.9996 seconds
+  from 2001 with `en_US` under a UTC default reads "Monday, January 1, 2001 at 12:01:00 AM
+  Greenwich Mean Time" (`description_with_locale_rounds_to_millisecond`).
+- A32. Two `NSDate` objects bridged from the same `Date` are `isEqual`, have equal `hash`, and
+  one is found by `contains` in an array holding the other; dates a second apart are not
+  `isEqual` (`bridge_nsdate_objects_equal`). Nashi compares the instants with `==` and hashes
+  the `Date`.
+
 ## Where the goldens contradict the pages
 
 - [descWith] says the `nil` text carries the offset of a time zone; A16 records `+0000` under a
@@ -632,8 +647,9 @@ Added 2026-12-08, from the goldens of the 9 public probes on bridging and NaN bo
   identifier, put the earlier value back. `TimeZone.current` and a `DateFormatter` made later
   are probed here since 2026-12-07 (A18, and "Probes" for why the formatter probe stays here).
 - Where `description` turns from text to the empty string between 1e14 and 1e15 and between
-  -1e14 and -1e15 (A21): the reading there is ICU's range; inputs that would refute it are the
-  instants next to 1.8388e14 - 978307200 and -1.8430e14 - 978307200 seconds from 2001.
+  -1e14 and -1e15 is answered by A30 to the second on each side of ICU's limits; the instants
+  exactly at the limits are not probed. Inputs that would settle them:
+  183882168921600 - 978307200 and -184303902528000 - 978307200 seconds from 2001.
 - What [OSS]'s own code does with a NaN date: the precondition of `DateInterval(start:end:)`,
   `DateInterval.range`, `Calendar.compare(_:to:toGranularity:)`, the search range of
   `Calendar.nextDate(after:matching:matchingPolicy:)` and of `Calendar.RecurrenceRule`, the
@@ -668,13 +684,14 @@ Added 2026-12-08, from the goldens of the 9 public probes on bridging and NaN bo
   `Double` from 2001 rarely holds: Nashi rounds half away from zero. Inputs that would settle it:
   -0.0005 and 0.0005 seconds from 1970 (`Date(timeIntervalSince1970:)`), the `Double` values
   nearest to half a millisecond on each side of 1970.
-- Whether `description(with:)` rounds to the millisecond as `description` does (A25): one probe
-  of `en_US` under a UTC default at 59.9996 seconds from 2001, which reads 12:01:00 AM under
-  rounding and 12:00:59 AM under flooring.
+- `NSDate` equality with NaN: whether a date bridged from NaN `isEqual` itself or another
+  NaN date (Nashi answers false, as `==` of `Date` does). Inputs: two `NSDate` from
+  `Date(timeIntervalSinceReferenceDate: .nan)`, `isEqual` and `[a].contains(b)`; and
+  0.0 against -0.0 (Nashi answers equal, with equal hashes).
 
 ## Probes
 
-358 probes: 291 public and 67 holdout (18.7%). Every entry of `api-docs` has one compile probe
+361 probes: 294 public and 67 holdout (18.6%). Every entry of `api-docs` has one compile probe
 (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`), 50 in all, each
 public, except the five bridging entries of "Scope": their names are underscored, not public
 API, and a probe may not call them (PROMPT.md §2.3a), so they stay without one. Every member, operator, and conformance other than those under "Not probed" has at
@@ -760,6 +777,11 @@ bounds (each listed under "Unspecified: confirm with a probe"):
 - `Range` and `ClosedRange` made with a NaN bound (`range_nan_lower_bound`,
   `closed_range_nan_upper_bound`).
 - The holdout probe observes the round trip and the conversion from `Any` with other inputs.
+
+Added 2026-12-08, 3 public, for the inputs "Not probed" named: the neighbours of ICU's text
+limits (`description_text_limit_neighbours`), rounding in `description(with:)`
+(`description_with_locale_rounds_to_millisecond`), and `isEqual` and `hash` of bridged `NSDate`
+objects (`bridge_nsdate_objects_equal`). Answered: A30, A31, A32.
 
 No probe depends on the locale default, the network, random numbers, or the file system. Twenty-five
 public and seven holdout probes set `NSTimeZone.default` [TZ] to a zone they name and put the
