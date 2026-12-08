@@ -267,6 +267,9 @@ BOOL _NashiSetTableInsert(NashiTable *table, const NashiTablePlace *place, id ke
         available = emptyBucket(table, hash);
     }
     store(table, available, key, value, hash);
+    if (table->deleted > 0 && table->count + table->deleted == _NashiTableBuckets(table)) {
+        _NashiTableResize(table, table->size);
+    }
     return YES;
 }
 

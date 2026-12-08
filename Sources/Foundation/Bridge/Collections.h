@@ -100,7 +100,9 @@ BOOL _NashiTableInsert(NashiTable *_Nonnull table, const NashiTablePlace *_Nonnu
 // when `fillsBuckets` and it is full or holds more entries than its size's capacity, as sets and
 // mutable sets do, or when not and one more is beyond that capacity, as counted sets do, and is made again by sending `hash` to every key it holds
 // and to `key` once more (a table without buckets gets its first ones without a message); a table
-// that an answer changed is left as it was, and NO.
+// that an answer changed is left as it was, and NO. A table the entry leaves with no bucket that
+// was never used, so that a search for an absent key would meet every bucket, is made again at
+// its size by the hashes it keeps, without a message.
 __attribute__((visibility("hidden")))
 BOOL _NashiSetTableInsert(NashiTable *_Nonnull table, const NashiTablePlace *_Nonnull place, id _Nonnull key, void *_Nullable value, BOOL fillsBuckets);
 // Takes the entry of a bucket out and leaves the buckets as they are, as the oracle's mutable sets

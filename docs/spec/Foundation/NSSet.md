@@ -1432,7 +1432,13 @@ had members removed, keeps the size of its source's table (the build keeps it, a
 `NSMutableSet(capacity: 40)` with three members added, and its `mutableCopy()`'s order, would
 settle it); whether removing from a counted set sends `hash` to its members when the table
 shrinks (the build sends none; a probe counting `hash` calls across the removals of
-`a2_counted_added13_removed_to3_order` would settle it).
+`a2_counted_added13_removed_to3_order` would settle it). Nor whether a mutable or counted set whose
+members are removed and others added at the same count, until no bucket is left that was never
+used, makes its table again at the same size: the build does, by the hashes it keeps and without a
+message, so that a search for an absent object stays bounded; `allObjects` of
+`NSMutableSet(capacity: 5)` (13 buckets) after adding 1 to 5, then repeatedly removing the oldest
+member and adding the next number up to 30, with counts of `hash` and `isEqual(_:)` calls on the
+members, would settle it.
 
 ## Ended the process
 
