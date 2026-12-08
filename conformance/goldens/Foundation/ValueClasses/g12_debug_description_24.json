@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/g12_debug_description_24",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "debug_description",
+      "kind": "value",
+      "value": "<00010203 04050607 08090a0b 0c0d0e0f 10111213 14151617>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6250ff21d700f4f4e1fc11beb76db5ebd35ea49ed42ad4dfa4ee87ec642eded"
+}
