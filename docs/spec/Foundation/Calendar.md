@@ -59,13 +59,17 @@ Fetched 2026-11-24 from developer.apple.com, one page at a time. `B` stands for
 | [sqc] | B/dates(byadding:startingat:in:wrappingcomponents:) |
 | [sqv] | B/dates(byadding:value:startingat:in:wrappingcomponents:) |
 | [sqm] | B/dates(bymatching:startingat:in:matchingpolicy:repeatedtimepolicy:direction:) |
-| [NSC] | https://developer.apple.com/documentation/foundation/nscalendar (declaration and availability only) |
+| [NSC] | https://developer.apple.com/documentation/foundation/nscalendar (declaration, availability, and the conformance list; fetched again 2026-12-08) |
+| [NCo] | https://developer.apple.com/documentation/foundation/nscopying/copy(with:) |
+| [SF] | Apple's official OSS: https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Calendar/Calendar.swift (the tag the toolchain is pinned to) |
+| [SFI] | Apple's official OSS: https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationInternationalization/Calendar/Calendar_ICU.swift |
+| [ICU] | Apple's official OSS: https://github.com/swiftlang/swift-foundation-icu/tree/swift-6.4.3-RELEASE/icuSources/i18n (`calendar.cpp`, `hinducal.cpp`) |
 | [DC] | https://developer.apple.com/documentation/foundation/datecomponents (member list only) |
 | [DI] | https://developer.apple.com/documentation/foundation/dateinterval (member list only) |
 
 ## Scope
 
-In this area, 154 entries of `api-docs/Foundation.json` with `"area": "Foundation/Calendar"`:
+In this area, 161 entries of `api-docs/Foundation.json` with `"area": "Foundation/Calendar"`:
 
 - the struct `Calendar` and its 62 members [C]: the initializer, the two type properties, 25
   instance properties, and 34 methods;
@@ -79,11 +83,16 @@ In this area, 154 entries of `api-docs/Foundation.json` with `"area": "Foundatio
   `Component` and `SearchDirection`, `Equatable`, `Hashable`, `Sendable`;
 - `NSCalendar` [NSC] as kind `class`, by type only (`membersTranscribed: false`), because
   `Calendar.ReferenceType` names it.
+- For the Nashi target (see "On the target"): `NSCalendar:NSCopying` and
+  `NSCalendar.copy(with:)` [NSC], [NCo], which `ReferenceConvertible` asks of a reference type,
+  and `Calendar:_ObjectiveCBridgeable` with its four requirements, whose names and types are
+  those of [SF] (no developer.apple.com page documents them).
 
 Not in this area, and absent from `api-docs` until their own areas add them:
 
 - `Calendar.RecurrenceRule` and `Calendar.CalendarDayChangedMessage` [C]: areas of their own.
-- The members of `NSCalendar`, and bridging with `as`, which needs the Objective-C layer (M4).
+- The members of `NSCalendar` other than `copy(with:)`, and the behavior of bridging with `as`
+  (declared as traps on the target, see "On the target").
 - `DateComponents`, `DateInterval`, `Date`, `TimeZone`, `Locale`: the probes use them as inputs
   and to read results (the memberwise initializer and the fields of `DateComponents` that [DC]
   lists, `start` and `duration` of `DateInterval` [DI], `timeIntervalSinceReferenceDate`,
@@ -545,7 +554,11 @@ Conformances of `Calendar` (no member pages)
   probe was withdrawn. The single addition `date(byAdding:value:to:wrappingComponents:)` with
   the same component answers nil (`date_byAdding_value_calendar_unit`).
 - How far a `.strict` search goes before it gives up, beyond the two cases above.
-- Bridging to and from `NSCalendar`.
+- Bridging to and from `NSCalendar`: no golden. Inputs that would settle it: a Gregorian
+  calendar (UTC, en_US, `firstWeekday` 2) through `as NSCalendar` and back with `as Calendar`,
+  recording equality with the original and the three settings; the same calendar as
+  `AnyHashable` compared with the `AnyHashable` of its `NSCalendar`; and `as? Calendar` of the
+  bridged object held in an `Any`.
 
 ## Probes
 
@@ -586,8 +599,124 @@ depends on the file system or the network; the only reads of the clock are the
 cannot reach, and the `current` and `autoupdatingCurrent` probes, which record nothing the
 user's settings decide.
 
+## On the target
+
+Where the area's symbols come from on the Nashi target (ADR-0041): `Calendar`, its five nested
+enumerations, `DateComponents`, `DateInterval`, `TimeZone`, and `Locale` are swift-foundation at
+the pinned tag [SF], which Nashi's `Foundation` exports again (`Sources/Foundation/ValueTypes`).
+Non-Gregorian identifiers are computed by swift-foundation's ICU calendar [SFI] over the
+toolchain's ICU library (`docs/known-gaps.md`, "Foundation on the target": not built from the
+pinned sources). Everything that [SF] declares for `Calendar` is therefore present, with these
+exceptions:
+
+- [SF] compiles the conformance to `ReferenceConvertible` (with `ReferenceType = NSCalendar`),
+  the four `_ObjectiveCBridgeable` requirements, and `NSCalendar`'s
+  `_HasCustomAnyHashableRepresentation` only in the framework build, so on the target neither the
+  name `NSCalendar` nor the conformance exists. Without them `compile_class_NSCalendar` and
+  `compile_conformances_Calendar` do not compile; both pass against the toolchain's Foundation on
+  Linux, whose swift-corelibs-foundation adds them.
+- Per [NSC], `NSCalendar` is a subclass of `NSObject` and conforms to `NSCopying`, `NSCoding`,
+  `NSSecureCoding`, `CVarArg`, `Equatable`, `Hashable`, `CustomStringConvertible`, and
+  `CustomDebugStringConvertible`; only `NSCopying` is needed by the protocol `ReferenceConvertible`
+  that Nashi declares (`ReferenceType: NSObject, NSCopying`).
+
+Declarations of this unit (every body is `nashiUnimplemented("<Type.member>")`):
+
+- `Sources/Foundation/Calendar/NSCalendar.swift`: `NSCalendar`, `@objc(NSCalendar)`, an open
+  subclass of `NSObject` conforming to `NSCopying`, with `copy(with:)` [NCo].
+- `Sources/Foundation/Calendar/CalendarBridging.swift`: `extension Calendar: ReferenceConvertible`
+  with `ReferenceType = NSCalendar` and the four requirements `_bridgeToObjectiveC()`,
+  `_forceBridgeFromObjectiveC(_:result:)`, `_conditionallyBridgeFromObjectiveC(_:result:)`,
+  `_unconditionallyBridgeFromObjectiveC(_:)` with the types of [SF].
+
+Not declared: the other members of `NSCalendar`, its coding conformances, and
+`_HasCustomAnyHashableRepresentation` (an area of their own; no public probe of this area reaches
+them). No public probe of this area passes a `Calendar` to Objective-C (no `as AnyObject`, no
+value in an `NSArray` or `NSDictionary`, no `AnyHashable` of an `NSCalendar`), so the two compile
+probes need the names only; a probe that does cross would reach a trap until the bridge is
+implemented. What [SF] does in the framework build, for whoever implements it: the bridge to
+Objective-C hands out an `NSCalendar` for the same calendar, the conditional bridge back always
+succeeds and makes a `Calendar` that refers to the object, the forced bridge ends the process when
+the conditional one fails, and the unconditional one force-unwraps its optional argument.
+
+## Answered by the oracle: probes that fail against the toolchain's Foundation
+
+Of the 943 public probes, 920 are listed in `conformance/PASSING.txt` (judged against the
+toolchain's Foundation on Linux, ADR-0018). The other 23, with what their goldens record (each
+golden is `conformance/goldens/Foundation/Calendar/<probe>.json`):
+
+Description text (`description_gregorian`, `debugDescription_gregorian`)
+- A Gregorian calendar with time zone `TimeZone(identifier: "UTC")` and locale en_US describes
+  itself, in both properties, as the identifier, the identifier again in parentheses, then
+  `locale: en_US`, `time zone: GMT`, `firstWeekday: 1`, `minDaysInFirstWeek: 1`, separated by
+  single spaces: the zone made from the identifier "UTC" is printed as `GMT`.
+- [SF] builds the same shape from the identifier, the inner calendar's text, the locale
+  identifier, the time zone's own `description`, and the two week settings. The probes that use
+  other zones (`description_interpolation` with Asia/Jerusalem, `description_changes_with_identifier`,
+  `debugDescription_versus_description`) pass on Linux, so the difference lies in the time-zone
+  part of the text for the "UTC" zone. Unspecified: confirm with a probe what
+  `TimeZone(identifier: "UTC")!.description` and its `identifier` read on iOS (expected answers to
+  tell apart: `GMT`, `UTC`, or a longer text), which belongs to an area of `TimeZone`; and whether
+  `TimeZone(identifier: "GMT")` in the calendar gives the same `description` text.
+
+`isRepeatedDay` from a Chinese calendar (`component_isRepeatedDay_boundary`)
+- A Chinese calendar in UTC at 2025-08-01T12:00:00Z (775742400) answers month 6, day 8, and
+  `isRepeatedDay` false: the flag is set (to false), not nil, when it is asked of a non-Gregorian
+  calendar. The Gregorian probe `component_isRepeatedDay_value` records nil for both the flag and
+  `value(for: .isRepeatedDay)`.
+- [SFI] fills the flag from ICU's repeated-day field when the component set contains it.
+  Unspecified: confirm with a probe whether any calendar ever answers true: ask
+  `dateComponents([.day, .isRepeatedDay], from:)` of `.gujarati` (UTC, en_US) for each noon from
+  2025-05-15 to 2025-07-15 and record the days with the flag true (none, or the day numbers);
+  and whether `.chinese` answers false or nil for `isRepeatedDay` when the set also omits `.month`
+  and `.day`.
+
+The eleven iOS 26 identifiers (`identifier_<id>_components`, `identifier_<id>_ranges` for `bangla`,
+`gujarati`, `kannada`, `malayalam`, `marathi`, `odia`, `tamil`, `telugu`, `vietnamese`, `vikram`;
+`dangi` passes on Linux)
+- All at 2025-06-15T12:00:00Z (771681600) in UTC with locale en_US; the components probe reads
+  era, year, month, day, weekday, the ranges probe `range(of: .month, in: .year)` and
+  `range(of: .day, in: .month)` (bounds as lower and upper, the upper excluded):
+
+  | Identifier | era | year | month | day | weekday | months | days |
+  |---|---|---|---|---|---|---|---|
+  | bangla | 0 | 1432 | 2 | 31 | 1 | 1..<13 | 1..<32 |
+  | gujarati | 0 | 2081 | 8 | 19 | 1 | 1..<13 | 2..<31 |
+  | kannada | 0 | 1947 | 3 | 19 | 1 | 1..<12 | 2..<31 |
+  | malayalam | 0 | 1200 | 11 | 1 | 1 | 1..<13 | 1..<33 |
+  | marathi | 0 | 1947 | 3 | 19 | 1 | 1..<12 | 2..<31 |
+  | odia | 0 | 1432 | 10 | 1 | 1 | 1..<13 | 1..<32 |
+  | tamil | 0 | 1947 | 3 | 1 | 1 | 1..<13 | 1..<32 |
+  | telugu | 0 | 1947 | 3 | 19 | 1 | 1..<12 | 2..<31 |
+  | vietnamese | 78 | 42 | 5 | 20 | 1 | 1..<13 | 1..<30 |
+  | vikram | 0 | 2082 | 4 | 4 | 1 | 1..<13 | 1..<31 |
+
+- Readings of the table, from the goldens alone: `bangla`, `malayalam`, `odia`, `tamil` give
+  day ranges starting at 1 and ending at 32 or 33 (exclusive); `kannada`, `marathi`, `telugu`
+  agree with one another in every value, their month range ends at 12 (exclusive) where every
+  other calendar's ends at 13, and like `gujarati` their day range starts at 2 (`gujarati`
+  differs from them in year, month, and month range);
+  `vietnamese` gives the same seven values as `chinese` and `dangi` at this instant (era 78,
+  year 42 of the cycle, month 5, day 20).
+- [ICU] at the pinned tag names `vikram`, `gujarati`, `kannada`, `marathi`, `telugu`, `bangla`,
+  `malayalam`, `odia`, and `tamil` among ICU's calendar types and computes them in
+  `hinducal.cpp`; it has no `vietnamese` type. [SFI] maps each identifier to the ICU keyword of
+  the same name. Which part differs on Linux (the identifier falling back to another calendar, or
+  other values) is not recorded here; the implementer's run on the target shows it.
+- Unspecified: confirm with a probe whether `.vietnamese` is the Chinese calendar or its own
+  (Vietnam keeps the lunar calendar on UTC+7): read era, year, month, day, and `isLeapMonth` of
+  `.vietnamese` and `.chinese` (UTC) at 1985-02-01T12:00:00Z, chosen as a date where the two
+  lunar new years are reported to differ (the probe, not this memo, decides it); equal answers
+  mean the same calendar, different ones a calendar of its own.
+- Unspecified: confirm with a probe what the day range starting at 2 means for `gujarati`,
+  `kannada`, `marathi`, `telugu`: record `dateComponents([.month, .day], from:)` for each noon of
+  the month that holds 2025-06-15 and read whether day 1 is missing (skipped) or present on a date
+  outside the range; and why `kannada`, `marathi`, `telugu` have a month range ending at 12: read
+  `range(of: .month, in: .year)` at noon of 2025-01-15, 2025-09-15, and 2026-03-15 (whether the
+  bound depends on the instant, for instance a year with an added month).
+
 ## Declarations
 
-`Package.swift` has no `Foundation` target, so this is a baseline area (PROMPT_AMENDMENTS
-item 24, ADR-0018): nothing under `Sources/` declares this API, and the probes judge the
-toolchain's Foundation on Linux against the oracle's goldens.
+This area's declarations on the target are those of "On the target": `NSCalendar` with
+`copy(with:)`, and the conformance of `Calendar` to `ReferenceConvertible` with its four bridging
+requirements, every body a trap. The rest of the area's API is swift-foundation's [SF].
