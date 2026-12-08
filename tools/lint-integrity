@@ -18,7 +18,7 @@
 Exit status: 0 nothing found, 1 violations or a failed self-test, 2 the check itself could not run.
 
 What a Swift file declares, its comments and its stubs come from tools/swift-decls (swift-syntax;
-its README states the format, version 1), run once over the Swift files of each module directory
+its README states the format, version 2), run once over the Swift files of each module directory
 of Sources/. Checks 5 and 8 read the declarations that other modules can see: types, typealiases,
 associated types, functions and operators, initializers, subscripts, properties, enum cases and
 macros, at file scope, in types and in extensions, named as api-docs names them
@@ -70,7 +70,7 @@ HOOK_TOOLS = {"Bash", "Write", "Edit", "MultiEdit", "NotebookEdit", "Read", "Gre
 C_FAMILY = (".c", ".h", ".m", ".mm", ".cpp")
 # The fakes of PROMPT.md §8 L6, which §2.3 item 2 exempts from the stub check.
 L6_FAKES = {"CoreLocation", "UserNotifications", "StoreKit", "PhotosUI", "AVFoundation", "MapKit", "WebKit"}
-SWIFT_DECLS_FORMAT = 1
+SWIFT_DECLS_FORMAT = 2
 BUILT = []  # holds True once this process has built tools/swift-decls
 # The requirements of the standard library's protocols that Nashi's types implement, each with the
 # protocols it inherits (swiftlang/swift, stdlib/public/core: Equatable.swift, Hashable.swift,
@@ -358,8 +358,8 @@ def check_public_symbols(errors, root=None, reports=None):
                     todo.append(parent)
         return seen
 
-    def known(declaration):
-        if declaration["name"] in names:
+    def known(declaration, own):
+        if declaration["name"] in own:
             return True
         enclosing = declaration["enclosing"]
         if not enclosing:
@@ -373,7 +373,7 @@ def check_public_symbols(errors, root=None, reports=None):
                 if docs[module] is None:
                     errors.append("%s:%d: public symbol in a module without api-docs/%s.json (§7.5)" % (path, declaration["line"], module))
                     break
-                if not known(declaration):
+                if not known(declaration, docs[module][0]):
                     errors.append("%s:%d: public symbol %s is not in api-docs/%s.json (§7.5)" % (path, declaration["line"], declaration["name"], module))
             if module not in L6_FAKES:
                 for stub in report["stubs"]:
@@ -506,6 +506,16 @@ class SelfTest(unittest.TestCase):
         self.assertEqual(self.errors(), [
             "Sources/Foundation/C.swift:7: public symbol C.notInherited() is not in api-docs/Foundation.json (§7.5)",
             "Sources/Foundation/C.swift:13: public symbol D.debugDescription is not in api-docs/Foundation.json (§7.5)",
+        ])
+
+    def test_a_symbol_is_held_to_the_api_docs_of_its_own_module(self):
+        self.docs("Combine", "OnlyInCombine", "Base", "Base.f()")
+        self.docs("Foundation", "OnlyInFoundation", "Sub")
+        self.swift("Sources/Combine/A.swift", "public struct OnlyInFoundation {}\nopen class Base { open func f() { print(0) } }\n")
+        self.swift("Sources/Foundation/B.swift", "public struct OnlyInCombine {}\nopen class Sub: Base { public override func f() { print(1) } }\n")
+        self.assertEqual(self.errors(), [
+            "Sources/Combine/A.swift:2: public symbol OnlyInFoundation is not in api-docs/Combine.json (§7.5)",
+            "Sources/Foundation/B.swift:2: public symbol OnlyInCombine is not in api-docs/Foundation.json (§7.5)",
         ])
 
     def test_what_other_modules_cannot_see_is_not_held_to_api_docs(self):

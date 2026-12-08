@@ -13,16 +13,19 @@ directory, a FIFO), a file that is not UTF-8, or one the parser reports syntax e
 run with exit status 1 and one line on standard error; a wrong command line exits 2. On success
 the answer is one JSON object on standard output, exit status 0.
 
-## Format, version 1
+## Format, version 2
 
 ```
-{"format": 1, "files": [<file>...]}            one <file> per argument, in the order given
+{"format": 2, "files": [<file>...]}            one <file> per argument, in the order given
 <file>        {"path", "declarations", "stubs", "inheritance", "comments"}
 declaration   {"name", "kind", "line", "enclosing"}
 stub          {"name", "what", "line"}
 inheritance   {"type", "inherits", "line"}
 comment       {"kind", "line", "endLine", "text"}
 ```
+
+Version 2 changed only which bodies are stubs (a comment must name a source) and made a type
+declared without an access level in a `public extension` public for later extensions of it.
 
 - `path` is the argument as given. Lines count from 1.
 - A **declaration** is one other modules can see: written `public` or `open`, or written without
@@ -38,10 +41,13 @@ comment       {"kind", "line", "endLine", "text"}
   names), `S.==(_:_:)` (an operator's parameters have none), `E.c(_:)`. Backticks are dropped.
   `enclosing` is the part before the last name, empty at file scope.
 - A **stub** is a body of a function, of a subscript's or a property's accessor (or its implicit
-  getter), of a visible declaration, with no comment in it, before the declaration (its
-  documentation among them) or after it on its last line, that has no statement (`what` is
-  `empty body`) or one statement that gives back a literal: `nil`, `true`, `false`, a number with or
-  without `-`, a string without interpolation, `[]`, `[:]` (`what` is `returns a literal`).
+  getter), of a visible declaration, that has no statement (`what` is `empty body`) or one
+  statement that gives back a literal: `nil`, `true`, `false`, a number with or without `-`, a
+  string without interpolation, `[]`, `[:]` (`what` is `returns a literal`), unless a comment
+  names where the answer comes from: a decision of a spec memo (`D26`, as a word), a memo path
+  `docs/spec/<...>.md`, or a `https://developer.apple.com/` page. Such a comment counts in the body,
+  after the declaration on its last line, or before the declaration (or the accessor) with no blank
+  line between them; any other comment, and one cut off by a blank line, does not exempt the body.
   Initializers are not read. `name` is that of the declaration, with ` (get)`, ` (set)` and the
   like for an accessor written out.
 - An **inheritance** entry is the clause after the colon of every type and extension, visible or

@@ -97,7 +97,7 @@ open class OperationQueue: NSObject, @unchecked Sendable {
         return runLoopOnMainThread() != 0 ? mainQueue : nil
     }
 
-    /// The value of `q1_defaults`.
+    /// -1, as the probe `q1_defaults` records (docs/spec/Foundation/Threading.md, D54).
     open class var defaultMaxConcurrentOperationCount: Int { -1 }
 
     @objc(addOperation:)

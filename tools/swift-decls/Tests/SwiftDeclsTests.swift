@@ -68,6 +68,31 @@ final class SwiftDeclsTests: XCTestCase {
             """]), ["Outer", "Outer.Inner", "Outer.Inner.g()", "Outer.Inner.h", "Array.sum()", "Optional.none2"])
     }
 
+    func testATypeWithoutAccessInAPublicExtensionIsPublicInEveryFile() throws {
+        XCTAssertEqual(try names(["""
+            extension Outer.Inner {
+                public func f() {}
+            }
+            extension Outer.Inner.Deep {
+                public func g() {}
+            }
+            """, """
+            public enum Outer {}
+            public extension Outer {
+                struct Inner {}
+            }
+            extension Outer.Inner {
+                public struct Deep {}
+            }
+            internal extension Outer {
+                struct Hidden {}
+            }
+            extension Outer.Hidden {
+                public func h() {}
+            }
+            """]), ["Outer.Inner.f()", "Outer.Inner.Deep.g()", "Outer", "Outer.Inner", "Outer.Inner.Deep"])
+    }
+
     func testOnlyWhatOtherModulesSeeIsListed() throws {
         XCTAssertEqual(try names(["""
             struct Internal {
@@ -181,6 +206,37 @@ final class SwiftDeclsTests: XCTestCase {
             """), [])
     }
 
+    func testACommentThatNamesNoSourceDoesNotExemptABody() throws {
+        XCTAssertEqual(try stubs("""
+            public struct S {
+                // MARK: - Values
+                public var a: Int { 0 }
+                /// The number of items.
+                public var b: Int { 0 }
+                /// D1: always zero.
+
+                public var c: Int { 0 }
+                /// D2: always zero.
+                \u{20}\u{20}
+                public var d: Int { 0 }
+                public func e() {
+                    // later
+                }
+                public func f() -> Bool { /* Done. */ false } // Simple.
+                public var g: Int {
+                    // Only a getter.
+                    get { 0 }
+                }
+                /// Documented at https://developer.apple.com/documentation/x/y.
+                public var h: Int { 0 }
+                /// As docs/spec/Combine/Sink.md says.
+                public var i: Int { 0 }
+                public var j: Int { 0 } // see docs/spec or D
+            }
+            """), ["S.a: returns a literal", "S.b: returns a literal", "S.c: returns a literal", "S.d: returns a literal",
+                   "S.e(): empty body", "S.f(): returns a literal", "S.g (get): returns a literal", "S.j: returns a literal"])
+    }
+
     func testCommentsComeWithTheirKindAndLines() throws {
         let source = "/// doc\n// line\nlet x = 1 // trailing\n/* block\n   two */\n/** docBlock */\nlet s = \"// not a comment\"\n"
         let found = try scan([("f.swift", source)]).files[0].comments
@@ -217,7 +273,7 @@ final class SwiftDeclsTests: XCTestCase {
         }
         let answer = try SwiftDeclsCore.run([directory + "/good.swift"])
         let report = try JSONDecoder().decode(Report.self, from: Data(answer.utf8))
-        XCTAssertEqual(report.format, 1)
+        XCTAssertEqual(report.format, 2)
         XCTAssertEqual(report.files.map(\.path), [directory + "/good.swift"])
         XCTAssertEqual(report.files[0].declarations.map(\.name), ["f()"])
     }

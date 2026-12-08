@@ -55,7 +55,7 @@ public struct FileReport: Codable, Equatable, Sendable {
 
 public struct Report: Codable, Equatable, Sendable {
     /// The version of the format tools/swift-decls/README.md states.
-    public var format = 1
+    public var format = 2
     public var files: [FileReport] = []
 }
 
@@ -69,10 +69,7 @@ public func scan(_ sources: [(path: String, source: String)]) throws -> Report {
         }
         trees.append((path, tree))
     }
-    var types = TypeTable()
-    for (_, tree) in trees {
-        types.collect(tree)
-    }
+    let types = TypeTable(trees.map(\.1))
     var report = Report()
     for (path, tree) in trees {
         var file = FileReport(path: path)
@@ -119,6 +116,21 @@ struct Context {
 
     static let fileScope = Context(path: [], visible: true, membersPublic: false)
 
+    init(path: [String], visible: Bool, membersPublic: Bool) {
+        self.path = path
+        self.visible = visible
+        self.membersPublic = membersPublic
+    }
+
+    /// The members of an extension: seen when the extended type can be and the extension is not
+    /// written with a narrower access; public without a written access in a `public extension`.
+    init(extension ext: ExtensionDeclSyntax, types: TypeTable) {
+        let extended = typeName(ext.extendedType)
+        let written = access(ext.modifiers)
+        self.init(path: [extended], visible: types.extensible(extended) && (written == .unwritten || written == .public || written == .open),
+                  membersPublic: written == .public)
+    }
+
     func isPublic(_ written: Access) -> Bool {
         guard visible else {
             return false
@@ -151,8 +163,16 @@ struct TypeTable {
     var publicity: [String: Bool] = [:]
     var roots: Set<String> = []
 
-    mutating func collect(_ tree: SourceFileSyntax) {
-        collect(tree.statements.compactMap { $0.item.as(DeclSyntax.self) }, path: [], visible: true, membersPublic: false)
+    /// A type declared in an extension is public only if the extended type is, which a later file may
+    /// declare: the files are read again until no answer changes (one round per level of nesting).
+    init(_ trees: [SourceFileSyntax]) {
+        var previous: [String: Bool]?
+        while previous != publicity {
+            previous = publicity
+            for tree in trees {
+                collect(tree.statements.compactMap { $0.item.as(DeclSyntax.self) }, path: [], visible: true, membersPublic: false)
+            }
+        }
     }
 
     private mutating func collect(_ decls: [DeclSyntax], path: [String], visible: Bool, membersPublic: Bool) {
@@ -171,8 +191,8 @@ struct TypeTable {
                 }
                 collect(members.map(\.decl), path: path + [name], visible: isPublic, membersPublic: false)
             } else if let ext = decl.as(ExtensionDeclSyntax.self) {
-                let extended = typeName(ext.extendedType)
-                collect(ext.memberBlock.members.map(\.decl), path: [extended], visible: true, membersPublic: false)
+                let context = Context(extension: ext, types: self)
+                collect(ext.memberBlock.members.map(\.decl), path: context.path, visible: context.visible, membersPublic: context.membersPublic)
             }
         }
     }
@@ -258,11 +278,8 @@ struct Walker {
             return
         }
         if let ext = decl.as(ExtensionDeclSyntax.self) {
-            let extended = typeName(ext.extendedType)
-            let written = access(ext.modifiers)
-            inherit(extended, decl, ext.extensionKeyword)
-            let visible = types.extensible(extended) && (written == .unwritten || written == .public || written == .open)
-            decls(ext.memberBlock.members.map(\.decl), in: Context(path: [extended], visible: visible, membersPublic: written == .public))
+            inherit(typeName(ext.extendedType), decl, ext.extensionKeyword)
+            decls(ext.memberBlock.members.map(\.decl), in: Context(extension: ext, types: types))
             return
         }
         if let f = decl.as(FunctionDeclSyntax.self) {
@@ -273,7 +290,7 @@ struct Walker {
             record(name, "func", f.name, context)
             if let body = f.body {
                 check(body: body.statements, between: body.leftBrace, body.rightBrace, name: qualified(name, context), at: f.name,
-                      commented: commented(Syntax(decl)))
+                      sourced: sourced(Syntax(decl)))
             }
         } else if let i = decl.as(InitializerDeclSyntax.self) {
             guard context.isPublic(access(i.modifiers)) else { return }
@@ -285,7 +302,7 @@ struct Walker {
             let name = "subscript" + labels(s.parameterClause.parameters.map { $0.secondName == nil ? "_" : $0.firstName.text })
             record(name, "subscript", s.subscriptKeyword, context)
             if let block = s.accessorBlock {
-                check(accessors: block, name: qualified(name, context), at: s.subscriptKeyword, commented: commented(Syntax(decl)))
+                check(accessors: block, name: qualified(name, context), at: s.subscriptKeyword, sourced: sourced(Syntax(decl)))
             }
         } else if let v = decl.as(VariableDeclSyntax.self) {
             guard context.isPublic(access(v.modifiers)) else { return }
@@ -295,7 +312,7 @@ struct Walker {
                     record(unquoted(token.text), "var", token, context)
                 }
                 if let block = binding.accessorBlock, names.count == 1 {
-                    check(accessors: block, name: qualified(unquoted(names[0].text), context), at: names[0], commented: commented(Syntax(decl)))
+                    check(accessors: block, name: qualified(unquoted(names[0].text), context), at: names[0], sourced: sourced(Syntax(decl)))
                 }
             }
         } else if let c = decl.as(EnumCaseDeclSyntax.self) {
@@ -324,28 +341,28 @@ struct Walker {
         }
     }
 
-    mutating func check(accessors block: AccessorBlockSyntax, name: String, at token: TokenSyntax, commented: Bool) {
+    mutating func check(accessors block: AccessorBlockSyntax, name: String, at token: TokenSyntax, sourced: Bool) {
         switch block.accessors {
         case .getter(let items):
-            check(body: items, between: block.leftBrace, block.rightBrace, name: name, at: token, commented: commented)
+            check(body: items, between: block.leftBrace, block.rightBrace, name: name, at: token, sourced: sourced)
         case .accessors(let list):
             for accessor in list {
                 guard let body = accessor.body else { continue }
                 let label = accessor.accessorSpecifier.text
                 check(body: body.statements, between: body.leftBrace, body.rightBrace, name: name + " (" + label + ")", at: accessor.accessorSpecifier,
-                      commented: commented || hasComment(accessor.leadingTrivia))
+                      sourced: sourced || citesSource(adjacent(accessor.leadingTrivia)))
             }
         @unknown default:
             stubs.append(Stub(name: name, what: "accessors of a kind this tool does not know", line: line(token)))
         }
     }
 
-    /// A body is a silent stub when neither it nor its declaration holds a comment and it has either no
-    /// statement or a single literal it gives back.
+    /// A body is a silent stub when it has either no statement or a single literal it gives back, and
+    /// no comment in it or on its declaration names where that answer comes from.
     mutating func check(body: CodeBlockItemListSyntax, between left: TokenSyntax, _ right: TokenSyntax, name: String, at token: TokenSyntax,
-                        commented: Bool) {
-        if commented || hasComment(left.trailingTrivia) || hasComment(right.leadingTrivia)
-            || body.tokens(viewMode: .sourceAccurate).contains(where: { hasComment($0.leadingTrivia) || hasComment($0.trailingTrivia) }) {
+                        sourced: Bool) {
+        if sourced || citesSource(left.trailingTrivia) || citesSource(right.leadingTrivia)
+            || body.tokens(viewMode: .sourceAccurate).contains(where: { citesSource($0.leadingTrivia) || citesSource($0.trailingTrivia) }) {
             return
         }
         if body.isEmpty {
@@ -364,9 +381,44 @@ struct Walker {
     }
 }
 
-/// A comment before the declaration (its documentation among them) or after it on its last line.
-func commented(_ decl: Syntax) -> Bool {
-    hasComment(decl.leadingTrivia) || hasComment(decl.trailingTrivia)
+/// Whether the comments right before the declaration (its documentation among them) or after it on
+/// its last line name a source.
+func sourced(_ decl: Syntax) -> Bool {
+    citesSource(adjacent(decl.leadingTrivia)) || citesSource(decl.trailingTrivia)
+}
+
+/// The part of leading trivia after its last blank line: the comments that end right before the token.
+func adjacent(_ trivia: Trivia) -> Trivia {
+    var kept: [TriviaPiece] = []
+    var lineIsBlank = false
+    for piece in trivia.reversed() {
+        switch piece {
+        case .newlines(let n), .carriageReturns(let n), .carriageReturnLineFeeds(let n):
+            if n > 1 || lineIsBlank {
+                return Trivia(pieces: kept.reversed())
+            }
+            lineIsBlank = true
+        case .spaces, .tabs:
+            break
+        default:
+            lineIsBlank = false
+        }
+        kept.append(piece)
+    }
+    return Trivia(pieces: kept.reversed())
+}
+
+/// A comment names a source when it gives a decision of a spec memo (`D26`), a memo under
+/// `docs/spec/`, or a page of developer.apple.com.
+func citesSource(_ trivia: Trivia) -> Bool {
+    trivia.contains { piece in
+        switch piece {
+        case .lineComment(let text), .blockComment(let text), .docLineComment(let text), .docBlockComment(let text):
+            return text.contains(#/\bD[0-9]+\b|docs/spec/[^\s)]+\.md|https://developer\.apple\.com/\S+/#)
+        default:
+            return false
+        }
+    }
 }
 
 func nameToken(_ decl: DeclSyntax) -> TokenSyntax? {
@@ -386,15 +438,6 @@ func identifiers(_ pattern: PatternSyntax) -> [TokenSyntax] {
         return tuple.elements.flatMap { identifiers($0.pattern) }
     }
     return []
-}
-
-func hasComment(_ trivia: Trivia) -> Bool {
-    trivia.contains { piece in
-        switch piece {
-        case .lineComment, .blockComment, .docLineComment, .docBlockComment: return true
-        default: return false
-        }
-    }
 }
 
 /// nil, a Boolean, a number (with a sign), a string without interpolation, an empty array or dictionary.
