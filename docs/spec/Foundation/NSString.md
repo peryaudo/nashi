@@ -1484,6 +1484,31 @@ stated here is a way to choose inputs, not a statement about Apple's behavior.
   making the object agree in value (A10 has equalities for one repeated letter only), and
   that the value is the same in a second launch (the oracle's repeated run shows it; if it
   is not, no golden can hold the value and the item falls back to N27).
+- A34. Case, the three sets and case folding for every scalar Unicode 17.0 added (N28). The
+  only record of where the target's data stops is U+A7CE (A32, O-U): it keeps its case and
+  is in no set. Nashi treats each 17.0 scalar as unassigned. Which 17.0 scalars the target
+  knows is one datum per scalar, and no rule gives it, so the domain is recorded whole
+  (R68). The domain is the 4803 scalars whose age is 17.0 in `DerivedAge.txt` of Unicode
+  17.0 as Apple's official OSS ships it (swiftlang/swift,
+  `utils/gen-unicode-data/Data/17/DerivedAge.txt`; the 47 ranges are written in each
+  probe), split into ten probes by range (`a34_age17_<first>_to_<last>`, the CJK block
+  U+323B0 to U+33479 in two). For each scalar `c`, with the receiver of `c` alone made by
+  `init(characters:length:)`, each probe records: `lowercased`, `uppercased` and
+  `capitalized` of `c`, and `capitalized` of `c`, `c` (each `same` when its code units are
+  the receiver's, else the code units); `rangeOfCharacter(from:)` with `.letters`,
+  `.decimalDigits` and `.whitespaces`; and the raw value of `compare(_:options:)` with
+  `caseInsensitive` of `c` against its `lowercased` and its `uppercased` result. Records are
+  runs of consecutive scalars with one value. The eight probes outside the CJK blocks also
+  record every two scalars of their ranges that compare equal with `caseInsensitive`. Case
+  folding then shows even where the case members leave both scalars alone (for example the
+  Beria Erfe capitals U+16EA0 to U+16EB8 against the smalls U+16EBB to U+16ED3). Open
+  answers, each scalar on its own: (a) unchanged, in no set, equal only to itself (the
+  target's data predates 17.0 for it, as for U+A7CE); (b) the 17.0 properties: a partner
+  for the cased letters (U+A7CE and U+A7CF, U+16EA0 and U+16EBB), `letters` for the
+  letters and ideographs, `decimalDigits` for U+11DE0 to U+11DE9; (c) a mix, e.g. sets
+  known but case not, or the other way around. Holdout: two probes put 17.0 scalars inside
+  longer texts. One applies the case members and `caseInsensitive` to a word of five 17.0
+  letters, the other applies the three sets to a 17.0 scalar between two hyphens.
 
 
 ## Boundaries and interactions of each symbol
@@ -1570,7 +1595,8 @@ path members; A18 the two composed-sequence members; A20 and A21 the four encodi
 properties and estimates; A22 the two classes; A26 the two range functions; A27 and A28 the
 searching and replacing members; A30 both `init(string:)` and the cast (the boundary: a mark
 first, at each size of the `String`); A31 `data(using:allowLossyConversion:)` and
-`canBeConverted(to:)`; A32 the three case members and `CharacterSet.letters`; A33 `hash`.
+`canBeConverted(to:)`; A32 the three case members and `CharacterSet.letters`; A33 `hash`; A34 the three case members, `compare(_:options:)`
+with `caseInsensitive`, and `rangeOfCharacter(from:)` with three sets.
 
 ## Observed
 
@@ -1992,10 +2018,8 @@ R62).
   would show it), and of texts of thousands of units beyond the three lengths of A33.
 - N28. The case mappings and the membership in `letters` of the 52 scalars of Unicode 16.0
   that the recorded case sets (O-S) hold are answered in O-U (A32), and with U+A7CE the
-  version of the target's data. Not probed: every other scalar Unicode 17.0 added (Nashi
-  takes each as unassigned, as the one recorded is); inputs: the three case members,
-  `rangeOfCharacter(from:)` with `.letters`, `.decimalDigits` and `.whitespaces`, and
-  `compare(_:options:)` with `caseInsensitive`, over the scalars whose age is 17.0. Still not
+  version of the target's data. Every other scalar Unicode 17.0 added is now asked in A34
+  (no golden yet). Still not
   probed for the 52: case folding (`compare(_:options:)` with
   `caseInsensitive` of each scalar against each result A32 records for it), canonical
   decompositions (`decomposedStringWithCanonicalMapping` is not of this area; `compare(_:)`

@@ -1,0 +1,53 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_NSString_a34_age17_32C00_to_33479(_ r: Recorder) {
+    func units16(_ v: UInt32) -> [UInt16] {
+        if v < 0x10000 { return [UInt16(v)] }
+        let w = v - 0x10000
+        return [UInt16(0xD800 + (w >> 10)), UInt16(0xDC00 + (w & 0x3FF))]
+    }
+    // The receiver is made from code units, never through a String.
+    func fromu(_ u: [UInt16]) -> NSString { NSString(characters: u, length: u.count) }
+    // A case result: "same" when its code units are those of the receiver, else the code units.
+    func cased(_ s: String, _ own: [UInt16]) -> Any { Array(s.utf16) == own ? "same" : s.utf16.map { Int($0) } }
+    func rng(_ x: NSRange) -> [Any] { x.location == NSNotFound ? [true, "NSNotFound", x.length] : [false, x.location, x.length] }
+    // Scalars whose age is 17.0 in DerivedAge.txt of Unicode 17.0 (swiftlang/swift,
+    // utils/gen-unicode-data/Data/17/DerivedAge.txt), these ranges: U+32C00 to U+33479
+    let ranges: [ClosedRange<UInt32>] = [0x32C00...0x33479]
+    let scalars = ranges.flatMap { Array($0) }
+    // For each scalar c, with x the receiver of c alone:
+    // [lowercased(x), uppercased(x), capitalized(x), capitalized(c c),
+    //  rangeOfCharacter(from: .letters), (from: .decimalDigits), (from: .whitespaces) of x,
+    //  x.compare(lowercased(x), options: .caseInsensitive).rawValue,
+    //  x.compare(uppercased(x), options: .caseInsensitive).rawValue]
+    // runs: [first, last, value], each a maximal stretch of consecutive scalars with one value.
+    var runs: [[Any]] = []
+    var lastKey = ""
+    var lastScalar: UInt32 = 0
+    for c in scalars {
+        let own = units16(c)
+        let x = fromu(own)
+        let lower = x.lowercased
+        let upper = x.uppercased
+        let value: [Any] = [
+            cased(lower, own), cased(upper, own), cased(x.capitalized, own),
+            cased(fromu(own + own).capitalized, own + own),
+            rng(x.rangeOfCharacter(from: .letters)),
+            rng(x.rangeOfCharacter(from: .decimalDigits)),
+            rng(x.rangeOfCharacter(from: .whitespaces)),
+            x.compare(lower, options: .caseInsensitive).rawValue,
+            x.compare(upper, options: .caseInsensitive).rawValue,
+        ]
+        let key = "\(value)"
+        if !runs.isEmpty, c == lastScalar + 1, key == lastKey {
+            runs[runs.count - 1][1] = Int(c)
+        } else {
+            runs.append([Int(c), Int(c), value])
+        }
+        lastKey = key
+        lastScalar = c
+    }
+    r.record("runs", runs)
+}
