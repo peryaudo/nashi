@@ -1340,11 +1340,13 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   first member (the remover) was sent `isEqual(_:)`, so a set that never sends it to the first
   member is told apart from one that does and tolerates the removal. `z3_swift_set_repeated` repeats Z3 over 200 sets of two `NSNull()`; its golden records
   0 sets whose count is not 1 and 200 pairs of equal hash values, the kept branch reported the same on its build; on main, with the toolchain's `NSSet`, it fails (200 sets whose count is not 1, 0 pairs of equal hash values).
-- B14. Whether an `NSMutableDictionary` member, read through `as! Set<AnyHashable>`, is `base` of
-  the `[AnyHashable: Any]` of its contents or the `NSDictionary` itself, and what
-  `init(set:copyItems: true)` makes of it. No page and no golden says; the public probes
-  `b14_dictionary_member_base` and `b14_dictionary_member_copyitems` (and a holdout probe of
-  the area, in `conformance/holdout/`) ask it and the next oracle run settles it.
+- B14 (settled). An `NSMutableDictionary` member read through `as! Set<AnyHashable>` is a
+  Swift `Dictionary` as `base` of its `AnyHashable`, which is also an `NSDictionary`, and it is not
+  the original object: the golden of `b14_dictionary_member_base` records `base is [AnyHashable: Any]`
+  true, `base is NSDictionary` true and `base === original` false. `init(set:copyItems: true)` of
+  such a set makes of the member an immutable copy: the golden of `b14_dictionary_member_copyitems`
+  records count 1, an `NSDictionary`, not an `NSMutableDictionary`, not the original, and the
+  value 1 under its key. A holdout probe of the area asks the same at other inputs.
 - N13. Whether the capacity of `NSMutableSet.init(capacity:)` and `NSCountedSet.init(capacity:)`
   sizes the table the members go into, and so their order (D15, D16). For `NSMutableSet` the
   oracle answers that it does: `n13_capacity_20_order` records 0, 5, 2, 4, 1, 6, 3 for the
@@ -1359,7 +1361,25 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   set does; no page or golden says what such a capacity does, and a probe would have to ask for
   more memory than a device has. Still unsettled: whether `NSCountedSet.init(capacity:)` sizes its
   table (the build sizes none); settled by `allObjects` of `NSCountedSet(capacity: 20)` after the
-  integers 0 to 6 are added, beside that of `NSCountedSet()` given the same members.
+  integers 0 to 6 are added, beside that of `NSCountedSet()` given the same members. The public
+  probes `n13_counted_capacity_20_added0_order` to `..._added7_order` and
+  `n13_counted_default_added7_order` ask it for 0 to 7 members, and `n13_capacity_{3,4,6,7,11,12,19}_order`
+  record the order of `NSMutableSet(capacity: c)` after 0 to 6 on both sides of the table-size
+  boundaries; no rule is fitted to the one point above until their goldens are recorded.
+  Holdout probes ask both at other capacities.
+
+## Construction orders of the mutable and counted classes (A2 beyond `add(_:)`)
+
+No golden yet says the order after these constructions; the public probes
+`a2_{mset_array,mset_objects,mset_mutablecopy,mset_copy,counted_array,counted_array_repeats,counted_copy,counted_mutablecopy,set_array_repeats}_{7,12,13,21}_order`
+record `allObjects` of the numbers 1 to n built by `NSMutableSet(array:)`,
+`NSMutableSet(objects:count:)`, `mutableCopy()` of `NSSet(array:)`, `copy()` of a mutable set filled
+by `add(_:)`, `NSCountedSet(array:)` (distinct, and each number twice), `copy()` and
+`mutableCopy()` of a counted set, and `NSSet(array:)` of each number twice. The probes
+`a2_added{12,6,13,20}_removed_to*_then_to*_order` record a mutable set that had members removed and
+others added across a growth point. Holdout probes of the area ask the same at other counts. The
+open questions are whether presizing by the count, by the count with repeats, or growth by the live
+count alone decides the table; the build's rules for them rest on no recorded value.
 
 ## Ended the process
 
