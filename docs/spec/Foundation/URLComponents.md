@@ -216,6 +216,39 @@ holdout set.
   `URLQueryItem_init_keeps_text_unencoded`.
 - U21. Value semantics of both structs (a copy does not follow later changes). Probes:
   `copy_is_independent`, `URLQueryItem_copy_is_independent`.
+- U22 (was N1). The whole table of what each decoded setter writes for each ASCII character (R68):
+  every code 0 to 127 set as `a<c>b` through `user` (with a host), `password` (with a user and
+  host), `host`, `path` (as `/a<c>b`, so after the first segment), `query`, `fragment`, and as an
+  item name and an item value through `queryItems`, reading the percent-encoded getter (the query
+  for the items). Each probe records one array of 128 strings, element `i` for code `i`, with
+  `(nil)` for a `nil` getter. Probes: `ascii_table_user`, `ascii_table_password`,
+  `ascii_table_host`, `ascii_table_path`, `ascii_table_query`, `ascii_table_fragment`,
+  `ascii_table_query_item_name`, `ascii_table_query_item_value`.
+- U23 (was N2). A user set as text holding `:`, written out by `string` and parsed again: what
+  `user` and `password` read then (the whole text in the user, or split at the first `:`).
+  Probe: `user_with_colon_reparsed` (A5's user text).
+- U24 (was N3). Whether `percentEncodedUser` and `percentEncodedPassword` accept an unescaped `:`
+  (the value stored and `string`), against the escaped form one step short of it. Probes:
+  `percentEncodedUser_set_unescaped_colon`, `percentEncodedPassword_set_unescaped_colon` (input
+  `a:b`; the call may end the process), `percentEncodedUser_set_escaped_colon`,
+  `percentEncodedPassword_set_escaped_colon` (input `a%3Ab`).
+- U25 (was N4). `URLQueryItem` with a `nil` value against one with an empty value and the same
+  name under `==`. Probe: `URLQueryItem_nil_value_equals_empty_value`.
+- U26 (part of N6). The two classes as far as `api-docs` transcribes them. `NSURLComponents()`
+  [D-ref, `https://developer.apple.com/documentation/foundation/nsurlcomponents/init()`] makes an
+  object of exactly that class; `copy(with:)` gives an `NSURLComponents`, and whether it is the
+  receiver itself. `NSURLQueryItem(name:value:)` stores the name and value as given (a `nil`
+  value, empty strings, text with `&`, `=`, space, `%`, `+`, non-ASCII); `copy(with:)` gives an
+  `NSURLQueryItem` with the same name and value, and whether it is the receiver itself (the class
+  is immutable, so either is possible). Each identity probe keeps both objects alive to the end.
+  Probes: `NSURLComponents_init_type`, `NSURLComponents_copy_type`,
+  `NSURLComponents_copy_distinct`, `NSURLComponents_copy_of_reference_type`,
+  `NSURLQueryItem_init`, `NSURLQueryItem_init_nil_value`, `NSURLQueryItem_init_empty_strings`,
+  `NSURLQueryItem_init_keeps_text_unencoded`, `NSURLQueryItem_fields_in_components`,
+  `NSURLQueryItem_copy_fields`, `NSURLQueryItem_copy_nil_value`, `NSURLQueryItem_copy_identity`.
+  The bridging members of the two structures are not public API and no probe calls them (R29);
+  the `as` conversion between a structure and its class does not compile without Objective-C
+  interoperability, so the Linux run could not build such a probe, and none is written.
 
 ## Answered by the oracle run
 
@@ -354,23 +387,11 @@ the string `https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2F
 
 No public golden records these; each stays open until a probe with the stated input has one.
 
-- N1. The full table of characters each decoded setter keeps. It is one answer per ASCII
-  character and component, and A5 shows that a grammar does not generate it (`:` in the user is
-  not allowed by RFC 3986's `userinfo` split, and stays), so it has to be recorded whole (R68):
-  each of the 128 ASCII characters set alone through `user`, `password`, `host`, `path`, `query`,
-  `fragment`, and as an item name and value, reading the percent-encoded getter. Not in a public
-  golden today: for user and password `"`, `%`, `<`, `>`, `\`, `^`, the backquote, `{`, `|`, `}`,
-  the control characters and DEL (and `[`, `]` for the password); for path `!$&'()*+,;=:@` after
-  the first segment and `;` anywhere; for fragment `[`, `]`; for host everything but letters,
-  digits, `.`, `-`, `:` and brackets.
-- N2. What a value whose user was set to text with `:` reads back after `string` is parsed again
-  (the first `:` would end the user); input: A5's user text, then `URLComponents(string:)` of the
-  result, reading `user` and `password`.
-- N3. Whether `percentEncodedUser` and `percentEncodedPassword` accept an unescaped `:`; the call
-  may end the process, so a probe needs the bounding inputs `a:b` and `a%3Ab`.
-- N4. `URLQueryItem` with a `nil` value against one with an empty value under `==`.
+- N1 to N4 are now the items U22 to U25, with probes and no golden yet; the oracle run decides
+  them.
 - N5. The units of the ranges when `string` is not ASCII; no input is known that makes it so.
-- N6. Everything about the two classes beyond their existence as types (see "On the target").
+- N6. The two classes beyond what U26 probes: the conversions between a value and its object,
+  and every member `api-docs` does not transcribe (see "On the target").
 
 ## Probes
 
@@ -384,6 +405,12 @@ No public golden records these; each stays open until a probe with the stated in
   another member or with `URL`, `JSONEncoder`, `Set`), plus the probes of U1–U21.
 - About one probe in five is in the holdout tree, spread over every symbol group above; compile
   probes are all public.
+- Holdout probes of U22 to U26 (other inputs than the public ones): a query table with the
+  character first (`c` + `z`) and a path table in the first segment of a relative path; a user
+  `u:v` written out and parsed again; a password `%3A%3A` set through `percentEncodedPassword`;
+  two copies of one `NSURLComponents` compared with each other; an `NSURLQueryItem` with non-ASCII
+  name and value; the copy of an `NSURLQueryItem` with empty strings. U25 is covered from the
+  holdout by a `nil` and an empty value under another name.
 - No probe depends on time, locale, the network, or the file system. The one `file:` URL is
   built from a string and never opened.
 

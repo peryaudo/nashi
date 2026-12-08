@@ -55512,7 +55512,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents",
-      "area": "Foundation/URLComponents"
+      "area": "Foundation/URLComponents",
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_conforms_nscopying"
     },
     {
       "name": "NSURLComponents.copy(with:)",
@@ -55530,7 +55531,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
-      "area": "Foundation/URLComponents"
+      "area": "Foundation/URLComponents",
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_copy_with"
     },
     {
       "name": "NSURLQueryItem:NSCopying",
@@ -55547,7 +55549,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlqueryitem",
-      "area": "Foundation/URLComponents"
+      "area": "Foundation/URLComponents",
+      "compileProbe": "Foundation/URLComponents/compile_NSURLQueryItem_conforms_nscopying"
     },
     {
       "name": "NSURLQueryItem.init(name:value:)",
@@ -55564,7 +55567,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlqueryitem/init(name:value:)",
-      "area": "Foundation/URLComponents"
+      "area": "Foundation/URLComponents",
+      "compileProbe": "Foundation/URLComponents/compile_NSURLQueryItem_init_name_value"
     },
     {
       "name": "NSURLQueryItem.name",
@@ -55581,7 +55585,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlqueryitem/name",
-      "area": "Foundation/URLComponents"
+      "area": "Foundation/URLComponents",
+      "compileProbe": "Foundation/URLComponents/compile_NSURLQueryItem_name"
     },
     {
       "name": "NSURLQueryItem.value",
@@ -55598,7 +55603,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlqueryitem/value",
-      "area": "Foundation/URLComponents"
+      "area": "Foundation/URLComponents",
+      "compileProbe": "Foundation/URLComponents/compile_NSURLQueryItem_value"
     },
     {
       "name": "NSURLQueryItem.copy(with:)",
@@ -55616,7 +55622,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
-      "area": "Foundation/URLComponents"
+      "area": "Foundation/URLComponents",
+      "compileProbe": "Foundation/URLComponents/compile_NSURLQueryItem_copy_with"
     },
     {
       "name": "URLComponents._bridgeToObjectiveC()",
@@ -55689,6 +55696,24 @@
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/URL/URLComponents.swift",
       "area": "Foundation/URLComponents"
+    },
+    {
+      "name": "NSURLComponents.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/init()",
+      "area": "Foundation/URLComponents",
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_init"
     }
   ]
 }
