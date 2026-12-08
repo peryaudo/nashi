@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/a14_unsigned_of_negative_minus_two_pow59_plus_128",
+  "records": [
+    {
+      "key": "uint64Value",
+      "kind": "value",
+      "value": "17870283321406128128"
+    },
+    {
+      "key": "uintValue",
+      "kind": "value",
+      "value": "17870283321406128128"
+    },
+    {
+      "key": "int64Value",
+      "kind": "value",
+      "value": "-576460752303423616"
+    },
+    {
+      "key": "stringValue",
+      "kind": "value",
+      "value": "-5.764607523034236e+17"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea2594735d6bf9da0f36dbc52ed967da8bfc2062bf7e83adb39a59d6a678d79f"
+}
