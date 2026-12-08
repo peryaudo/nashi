@@ -51794,6 +51794,42 @@
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSSet.swift",
       "area": "Foundation/NSSet"
+    },
+    {
+      "name": "NSArray:_HasCustomAnyHashableRepresentation",
+      "kind": "conformance",
+      "declaration": "extension NSArray : _HasCustomAnyHashableRepresentation",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSArray.swift",
+      "area": "Foundation/NSArray"
+    },
+    {
+      "name": "NSArray._toCustomAnyHashable()",
+      "kind": "method",
+      "declaration": "func _toCustomAnyHashable() -> AnyHashable?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSArray.swift",
+      "area": "Foundation/NSArray"
+    },
+    {
+      "name": "NSDictionary:_HasCustomAnyHashableRepresentation",
+      "kind": "conformance",
+      "declaration": "extension NSDictionary : _HasCustomAnyHashableRepresentation",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSDictionary.swift",
+      "area": "Foundation/NSDictionary"
+    },
+    {
+      "name": "NSDictionary._toCustomAnyHashable()",
+      "kind": "method",
+      "declaration": "func _toCustomAnyHashable() -> AnyHashable?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSDictionary.swift",
+      "area": "Foundation/NSDictionary"
     }
   ]
 }

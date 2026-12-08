@@ -102,6 +102,17 @@ extension NSDictionary: CustomReflectable {
 
 extension NSDictionary: NSSecureCoding {}
 
+extension NSDictionary: _HasCustomAnyHashableRepresentation {
+    /// The Dictionary of the entries as AnyHashable, as NSArray is its Array
+    /// (stdlib/public/Darwin/Foundation/NSDictionary.swift of swiftlang/swift, release 5.4); a
+    /// dictionary put in a Swift Set comes back as the Dictionary of the bridged entries
+    /// (B14 of docs/spec/Foundation/NSSet.md).
+    @nonobjc
+    public func _toCustomAnyHashable() -> AnyHashable? {
+        AnyHashable(self as! [AnyHashable: AnyHashable])
+    }
+}
+
 extension NSDictionary {
     /// D19 to D21: the Objective-C methods, which a subclass may override, given the closure as
     /// a block made here, so that a caller needs no Blocks runtime of its own.
