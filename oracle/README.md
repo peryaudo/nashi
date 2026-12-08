@@ -21,7 +21,7 @@ golden, and the line format of `quarantine.txt` in `tools/comparator/README.md`.
 ## One queue
 
 There is one queue, `oracle/queue/` of the root worktree, and one daemon, `harness/oracle-daemon`
-of the root worktree, whichever worktree asks. `harness/oracle-request` of a shard writes its job
+of the root worktree, whichever worktree asks. `harness/oracle-request` of any other worktree writes its job
 there and names its own worktree in it. The daemon holds `harness/state/oracle.lock`, which holds
 its process id.
 
