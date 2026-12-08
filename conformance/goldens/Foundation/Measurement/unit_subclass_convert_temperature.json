@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/unit_subclass_convert_temperature",
+  "records": [
+    {
+      "key": "kelvin",
+      "kind": "value",
+      "value": 500.0
+    },
+    {
+      "key": "isTemperature",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36b43116011906763d369b98e42e13de58d464f7416f8dda010cd6afc64c02c9"
+}

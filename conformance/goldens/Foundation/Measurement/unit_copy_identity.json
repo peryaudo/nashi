@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Measurement/unit_copy_identity",
+  "records": [
+    {
+      "key": "plainSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lengthSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "customSame",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed4f18fd762ca1823a796a9eb60aa63a6c59b1bc700316250bfccdf054fb8d47"
+}

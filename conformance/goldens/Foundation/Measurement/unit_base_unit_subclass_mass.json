@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/unit_base_unit_subclass_mass",
+  "records": [
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "kg"
+    },
+    {
+      "key": "isBase",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c4e8cf53edfd3343b00dcaf4a1d39012f5ffed2057b8d5aeea3e776112262aa"
+}

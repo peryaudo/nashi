@@ -117,7 +117,7 @@ open class Dimension: Unit, @unchecked Sendable {
     /// `baseDimension` typed as the receiver: for a user subclass of a unit class it is still the
     /// unit class's own object, as Objective-C returns it (`unit_base_unit_subclass`).
     internal final class func baseOfOwnClass() -> Self {
-        unsafeBitCast(baseDimension, to: self)
+        unsafeDowncast(baseDimension, to: self)
     }
 
     open override func isEqual(_ object: Any?) -> Bool {

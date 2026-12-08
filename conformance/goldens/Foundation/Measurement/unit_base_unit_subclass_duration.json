@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/unit_base_unit_subclass_duration",
+  "records": [
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "s"
+    },
+    {
+      "key": "isBase",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "072d056360f43845fd6733a9b53c605d0f07d7bd1c62b042d5a8a76263ab37c0"
+}

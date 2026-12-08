@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/unit_subclass_convert_duration",
+  "records": [
+    {
+      "key": "seconds",
+      "kind": "value",
+      "value": 2419200.0
+    },
+    {
+      "key": "isDuration",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00a4de4eb6749cf188706789db1304b24cdfb3b753fe6110bdd209b09d9f7f2c"
+}

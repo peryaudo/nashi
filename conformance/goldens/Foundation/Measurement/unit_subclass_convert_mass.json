@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/unit_subclass_convert_mass",
+  "records": [
+    {
+      "key": "grams",
+      "kind": "value",
+      "value": 12700586.36
+    },
+    {
+      "key": "isMass",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18c0d424a8c039474b2b8b743969a3e362d1079e9e8eef8b5a16f935bed8fc9a"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/equal_plain_unit_measurement",
+  "records": [
+    {
+      "key": "equalSymbols",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": 4.0
+    },
+    {
+      "key": "difference",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "otherSymbol",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22b02f3f4385858de981e2a9ffd5454b0f0047fa192643831304937cc9e38a23"
+}

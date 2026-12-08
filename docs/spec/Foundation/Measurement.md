@@ -268,8 +268,9 @@ Unspecified about the units: confirm with a probe
   break the build on whichever side rejects it, so no probe records this; every probe names
   the designated `init(symbol:converter:)` instead. The oracle's build diagnostic for any probe
   that calls `init(symbol:)` on a `Dimension` class is where it would show.
-- `Unit.copy(with:)` and `NSMeasurement.copy(with:)`: `===` of the copy and the original is
-  true or false (`unit_copy_identity`, `nsmeasurement_copy_identity`).
+- `Unit.copy(with:)` and `NSMeasurement.copy(with:)`: the copy is the original (`===`) for a
+  plain unit, a predefined unit, a custom dimension and a measurement, which keeps its amount
+  (`unit_copy_identity`, `nsmeasurement_copy_identity`).
 - `Dimension.baseUnit()` called on `Dimension` itself: whether it returns (and then its symbol)
   or ends the process; a process that ends gets no golden, so only the returning case can be
   recorded.
@@ -280,13 +281,21 @@ What the implementation takes for the units:
 - `Unit.isEqual` is true for the same object, or for an object of the same class (`type(of:)`)
   and an equal symbol; `Dimension.isEqual` also needs an equal converter;
   `UnitConverterLinear.isEqual` compares `coefficient` and `constant` (the goldens above). The
-  same-class test is in `Unit.isEqual`, so it also holds for plain units, which no golden
-  records across classes (see "Not probed"). The hash of a unit is that of its symbol and that of
+  same-class test is in `Unit.isEqual`, so it also holds for plain units: a `Unit` and a
+  `UnitLength`, a `Dimension` or a user subclass of `Unit` of one symbol are unequal both ways,
+  two objects of one user subclass and one symbol are equal, and two `Measurement`s of plain
+  units of one symbol are `==` and add and subtract (`equal_plain_unit_class`,
+  `equal_plain_unit_measurement`). The hash of a unit is that of its symbol and that of
   a linear converter is that of its coefficient and constant, so equal objects hash alike.
 - `Unit.copy(with:)` and `NSMeasurement.copy(with:)` return the receiver (swift-corelibs-foundation,
-  Apple's official OSS, Sources/Foundation/Unit.swift; not recorded by a golden).
+  Apple's official OSS, Sources/Foundation/Unit.swift; `unit_copy_identity`,
+  `nsmeasurement_copy_identity`).
 - `baseUnit()` of a unit class or any subclass of it returns the unit class's own base unit
-  object (`unit_base_unit_subclass`).
+  object (`unit_base_unit_subclass`): on empty subclasses of `UnitMass`, `UnitDuration` and
+  `UnitTemperature` it gives `kg`, `s` (`isEqual` to `seconds`) and `K` (`isEqual` to `kelvin`)
+  (`unit_base_unit_subclass_mass`, `_duration`, `_temperature`); units of such subclasses convert
+  as their unit class does: 2 of coefficient 6350.29318 is 12700586.36 g, 2 of 1209600 is
+  2419200 s, 900 of 5/9 is 500 K (`unit_subclass_convert_mass`, `_duration`, `_temperature`).
 - `Dimension.baseUnit()` and the two methods of `UnitConverter` itself stop the process: their
   pages require a subclass to override them.
 - The decoder makes its unit by sending `initWithSymbol:converter:` (or `initWithSymbol:`) to

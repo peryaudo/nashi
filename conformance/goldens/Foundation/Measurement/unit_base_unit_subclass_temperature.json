@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/unit_base_unit_subclass_temperature",
+  "records": [
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "K"
+    },
+    {
+      "key": "isBase",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5749f63448a8342238e4928f811011db9b40b4b078a2724a79c4a090d4442967"
+}

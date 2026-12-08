@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/Measurement/equal_plain_unit_class",
+  "records": [
+    {
+      "key": "plainPlain",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainOtherSymbol",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plainVsLength",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lengthVsPlain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plainVsDimension",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subclassAB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subclassAA",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subclassVsPlain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plainVsSubclass",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4be663de70955765fd09b02ada4a3c1410f760f24146eb44f7b2f6627a137734"
+}
