@@ -154,9 +154,9 @@ Where Nashi differs from these answers:
   needs a module `CoreGraphics` that `Foundation` exports again, with its own `api-docs` file;
   that is outside this area's `Foundation` entries and is left to an item of its own.
 - `compile_typealias_RawSignificand`, `compile_significandBitPattern` and
-  `compile_init_sign_exponentBitPattern_significandBitPattern` bind the members with `UInt64`,
-  where the oracle records `UInt` (`type_aliases`, `type_of_members`); the oracle wrote no
-  golden for them, and they need their types changed to `UInt` before they can pass.
+  `compile_init_sign_exponentBitPattern_significandBitPattern` first bound the members with
+  `UInt64`, and the oracle wrote no golden for them; they now bind them with `UInt`, the type the
+  oracle records (`type_aliases`, `type_of_members`), and wait for an oracle run.
 
 ## Not probed
 
