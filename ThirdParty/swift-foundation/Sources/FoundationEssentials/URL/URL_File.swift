@@ -168,7 +168,7 @@ extension URL {
     static func parsePOSIXPath(_ path: String, flags: inout _URLFlags, isDirectory: Bool) -> String {
         var path = path
         _ = URL.isAbsolute(standardizing: &path, pathStyle: .posix)
-        #if FOUNDATION_FRAMEWORK
+        #if FOUNDATION_FRAMEWORK || (os(iOS) && canImport(Glibc))
         #if !os(watchOS)
         if path.utf8Span.isKnownASCII {
             return parseUTF8Path(path, flags: &flags, isDirectory: isDirectory, compatibility: .swiftURL)

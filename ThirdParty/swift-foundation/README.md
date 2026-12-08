@@ -168,3 +168,18 @@ build defines `NASHI_DATE_FORMATTER` for FoundationEssentials, which also compil
 `DateFormatter` (`Sources/Foundation/ValueTypes/Essentials`), the payload of the case
 (ADR-0086).
 `FoundationEssentials/JSON/JSONEncoder.swift`.
+
+### `url-oracle-behavior`
+
+Behavior of `URL` that the oracle's goldens of `Foundation/URL` contradict (ADR-0087,
+`docs/spec/Foundation/URL.md`), each place marked `Nashi:`: the parser ends the user at the
+first colon, refuses a relative reference with a colon before its first slash whether or not
+it needs encoding, and escapes the `%` of an escape in a component it encodes
+(`URL/URL_Parsing.swift`, `URL/URLEncoder.swift`); the hash takes the relative string alone
+(`URL/URL.swift`); in `URL/URL_Impl.swift` deleting the last component and appending an
+extension follow `_SwiftURL` of `URL/URL_Swift.swift`, a not-directory hint keeps the
+trailing slashes of appended text, standardizing runs RFC 3986's remove_dot_segments as
+written, and decoded path text that is not UTF-8 reads as empty; a file system
+representation repairs ill-formed UTF-8 with U+FFFD (`URL/URL_Info.swift`); file system text
+is decomposed on the target as the framework build does it (`URL/URL_File.swift`,
+`URL/URL_Impl.swift`, `String/String+Internals.swift`).

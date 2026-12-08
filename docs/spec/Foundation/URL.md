@@ -13,7 +13,7 @@ where `URL` is the structure of swift-foundation that the module `Foundation` ex
 differ from the oracle; "Observed" states what the goldens record for the 41 public probes that
 `conformance/PASSING.txt` does not list; "Settled by the second run" states what the goldens of
 the 72 probes written for the inputs around them record, and names the twelve probes of the one
-domain still without a golden; "Not probed" keeps the one member left unasked. An answer is given only where a golden is named, and the simulator decides
+domain recorded whole, whose goldens now answer it; "Not probed" keeps the one member left unasked. An answer is given only where a golden is named, and the simulator decides
 against any page and against any source (CLAUDE.md).
 
 ## Sources
@@ -106,7 +106,20 @@ not set:
 
 Nothing else is declared: the other 81 entries are members the exported structure has, and a
 second declaration of a member of a structure of another module would not replace it for a
-client of `import Foundation`. **No build was run for this memo.**
+client of `import Foundation`.
+
+Where the behavior is changed (ADR-0085). The groups O-A to O-I and N-A to N-I are changed in
+the copy itself, `ThirdParty/swift-foundation` (its README, change 7): O-A and O-C take the rules
+of [SF-S]; O-B keeps the appended text's slashes under a not-directory hint; O-D hashes the
+relative string alone; O-E and N-E decompose file system text with the HFS Plus set of the copy's
+character bitmaps and the standard library's canonical decomposition on the target, and repair a
+file system representation's ill-formed UTF-8 with U+FFFD; O-F refuses a colon before the first
+slash of a relative reference and escapes the `%` of an escape in a component that is encoded;
+O-G splits at the first colon; O-H reads undecodable path text as empty; O-I runs
+remove_dot_segments of RFC 3986 section 5.2.4 as written. The probes
+`init_filePath_decomposition_*` call `decomposedStringWithCanonicalMapping`, which the target
+did not declare (build error on the target); `Sources/Foundation/String/StringNormalization.swift`
+declares it from the standard library's normalization form D.
 
 Where the exported type is read to differ from the oracle. [SF-U] fixes the implementation class
 outside the framework build to the one of [SF-I]. For each group of "Observed" this is what the
@@ -654,12 +667,15 @@ probes below on other input text.
     changes (`fsChanged`), those where the two differ (`fsDiffersFromNFD`, the exempt set and any
     other difference), every scalar whose file system text differs from both, with that text
     (`fsDiffersFromBoth`), and the scalars whose `absoluteString` did not have the expected form
-    (`unparsed`). They have no golden yet; until the oracle answers them the exempt set beyond
-    U+212B is open, and the rule this memo states for it will be taken from those goldens.
-    Apple's Technical Note TN1150 describes, for HFS Plus names, a decomposition that leaves
-    U+2000 to U+2FFF, U+F900 to U+FAFF and U+2F800 to U+2FAFF undecomposed
-    (https://developer.apple.com/library/archive/technotes/tn/tn1150.html); U+212B lies in the
-    first range, and the probes tell whether `URL` follows that table. Two holdout probes repeat
+    (`unparsed`). Their goldens answer it: over the whole scan the file system text of a
+    scalar is its canonical decomposition outside U+2000 to U+2FFF, U+F900 to U+FAFF and
+    U+2F800 to U+2FAFF and the scalar itself inside them, with no scalar whose text differs from
+    both (`fsDiffersFromBoth` empty and `unparsed` empty in all twelve); `fsDiffersFromNFD` is
+    exactly the scalars of those three ranges that `nfdChanged` lists (for example
+    `init_filePath_decomposition_0080_3FFF` from U+2000, `_C000_FFFF` from U+F900,
+    `_2C000_2FFFF` U+2F800 to U+2FA1D). These are the ranges Apple's Technical Note TN1150 leaves
+    undecomposed in HFS Plus names
+    (https://developer.apple.com/library/archive/technotes/tn/tn1150.html). Two holdout probes repeat
     the scan on other surrounding text for parts of the domain.
   - (b) A file URL decomposes the text it is given: `appending(path: "café")` on
     `file:///nashi/a` gives `file:///nashi/a/cafe%CC%81` (`appending_path_non_ascii_file`),
@@ -754,7 +770,11 @@ probes below on other input text.
 ## State on the target
 
 The area is not yet listed in `conformance/TARGET_AREAS.txt`; the unit that makes its probes
-pass on the target adds the line. Until then the probes are built with the official toolchain,
+pass on the target adds the line. Listing it now makes six probes of `PASSING.txt` fail on the
+target (`make conform FILTER=Foundation/URL` with the line, 2026-12-08): the five
+`codable_plist_shape_*` probes call `PropertyListSerialization` (BACKLOG
+`Foundation/PropertyListSources`) and `compile_URL_reference_type` needs `NSURL`
+(`Foundation/NSURLImplementation`), so the line waits for those two items. Until then the probes are built with the official toolchain,
 and neither the 41 probes of "Observed" nor the 72 of "Settled by the second run" are listed in
 `conformance/PASSING.txt` (`docs/known-gaps.md`). No process-stopping call
 is known for the area: no golden of it records one, so no trap message and no crash record

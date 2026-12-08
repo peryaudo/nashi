@@ -275,13 +275,15 @@ extension _URLInfo {
             return (filePathInfo(string: "./", flags: flags), base)
         }
 
-        let urlString = withUnsafeTemporaryAllocation(of: UInt8.self, capacity: length + 1) { buffer in
-            fileSystemRepresentation.withMemoryRebound(to: UInt8.self, capacity: length) {
-                buffer.baseAddress!.initialize(from: $0, count: length)
-            }
+        // Nashi: each ill-formed UTF-8 sequence becomes U+FFFD, as on iOS (README, change 4).
+        let bytes = fileSystemRepresentation.withMemoryRebound(to: UInt8.self, capacity: length) {
+            Array(String(decoding: UnsafeBufferPointer(start: $0, count: length), as: UTF8.self).utf8)
+        }
+        let urlString = withUnsafeTemporaryAllocation(of: UInt8.self, capacity: bytes.count + 1) { buffer in
+            _ = buffer.initialize(fromContentsOf: bytes)
             let finalLength = URL.finalPathLength(
                 updating: buffer,
-                currentLength: length,
+                currentLength: bytes.count,
                 flags: &flags,
                 isDirectory: isDirectory
             )

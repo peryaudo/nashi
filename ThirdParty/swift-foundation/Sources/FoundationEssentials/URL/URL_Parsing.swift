@@ -410,7 +410,8 @@ extension URL {
             if let atIndex = buffer[authorityStart..<authorityEnd].lastIndex(of: T.CodeUnit(UInt8(ascii: "@"))) {
                 // Found "@", so user exists
                 hostStart = atIndex + 1
-                if let colonIndex = buffer[authorityStart..<atIndex].lastIndex(of: T.CodeUnit(UInt8(ascii: ":"))) {
+                // Nashi: the first ":" ends the user, as it does on iOS (README, change 4).
+                if let colonIndex = buffer[authorityStart..<atIndex].firstIndex(of: T.CodeUnit(UInt8(ascii: ":"))) {
                     // Found ":", so password exists
                     flags.insert([.hasUser, .hasPassword])
                     impl.pointee.userRange = authorityStart..<colonIndex
@@ -640,19 +641,20 @@ extension URL {
 
         // Path always exists
         let path = span.extracting(impl.pointee.pathRange)
+        // Nashi: a relative-ref must not contain ":" before the first "/", whether or not the
+        // path needs encoding, as on iOS (README, change 4).
+        if useModernParsing && flags.isDisjoint(with: [.hasScheme, .hasHost]) {
+            for i in path.indices {
+                if path[i] == UInt8(ascii: "/") {
+                    break
+                } else if path[i] == UInt8(ascii: ":") {
+                    return false
+                }
+            }
+        }
         if !validate(span: path, component: .rfc3986Path) {
             if useModernParsing {
                 guard allowEncoding else { return false }
-                if flags.isDisjoint(with: [.hasScheme, .hasHost]) {
-                    // A relative-ref must not contain ":" before the first "/"
-                    for i in path.indices {
-                        if path[i] == UInt8(ascii: "/") {
-                            break
-                        } else if path[i] == UInt8(ascii: ":") {
-                            return false
-                        }
-                    }
-                }
             } else if !validate(span: path, component: .laxPath) {
                 guard allowEncoding else { return false }
             }

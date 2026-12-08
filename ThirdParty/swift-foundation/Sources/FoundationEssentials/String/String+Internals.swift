@@ -13,6 +13,8 @@
 #if FOUNDATION_FRAMEWORK
 @_spi(_Unicode) import Swift
 internal import Foundation_Private.NSString
+#elseif os(iOS) && canImport(Glibc)
+@_spi(_Unicode) import Swift
 #endif
 
 #if canImport(Darwin)
@@ -176,7 +178,7 @@ extension String {
         }
     }
     
-    #if canImport(Darwin) || FOUNDATION_FRAMEWORK
+    #if canImport(Darwin) || FOUNDATION_FRAMEWORK || (os(iOS) && canImport(Glibc))
     fileprivate func _fileSystemRepresentation(into buffer: UnsafeMutableBufferPointer<CChar>, nullTerminated: Bool = true) -> Bool {
         let result = buffer.withMemoryRebound(to: UInt8.self) { rebound in
             _decomposed(.hfsPlus, into: rebound, nullTerminated: nullTerminated)
@@ -194,7 +196,7 @@ extension String {
     #endif
     
     package func withFileSystemRepresentation<R>(_ block: (UnsafePointer<CChar>?) throws -> R) rethrows -> R {
-        #if canImport(Darwin) || FOUNDATION_FRAMEWORK
+        #if canImport(Darwin) || FOUNDATION_FRAMEWORK || (os(iOS) && canImport(Glibc))
         try withUnsafeTemporaryAllocation(of: CChar.self, capacity: maxFileSystemRepresentationSize) { buffer in
             guard _fileSystemRepresentation(into: buffer) else {
                 return try block(nil)
@@ -220,7 +222,7 @@ extension String {
     }
     
     package func withMutableFileSystemRepresentation<R>(_ block: (UnsafeMutablePointer<CChar>?) throws -> R) rethrows -> R {
-        #if canImport(Darwin) || FOUNDATION_FRAMEWORK
+        #if canImport(Darwin) || FOUNDATION_FRAMEWORK || (os(iOS) && canImport(Glibc))
         try withUnsafeTemporaryAllocation(of: CChar.self, capacity: maxFileSystemRepresentationSize) { buffer in
             guard _fileSystemRepresentation(into: buffer) else {
                 return try block(nil)
@@ -371,7 +373,7 @@ extension UnsafeBufferPointer {
             if isASCII {
                 try appendOutput(UInt8(scalar.value))
             } else {
-#if FOUNDATION_FRAMEWORK
+#if FOUNDATION_FRAMEWORK || (os(iOS) && canImport(Glibc))
                 // Only decompose scalars present in the declared set
                 if scalarSet.contains(scalar) {
                     sortBuffer.append(contentsOf: String(scalar)._nfd)
@@ -485,7 +487,7 @@ extension UTF8Span {
                 if isASCII {
                     try appendOutput(UInt8(scalar.value))
                 } else {
-#if FOUNDATION_FRAMEWORK
+#if FOUNDATION_FRAMEWORK || (os(iOS) && canImport(Glibc))
                     // Only decompose scalars present in the declared set
                     if scalarSet.contains(scalar) {
                         sortBuffer.append(contentsOf: String(scalar)._nfd)

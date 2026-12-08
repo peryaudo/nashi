@@ -69,6 +69,70 @@ final class _URL: Sendable {
 extension _URL: _URLProtocol {}
 #endif
 
+/// Nashi: the length of decoded path text, or zero where it is not UTF-8, which iOS reads as
+/// empty text (README, change 4).
+private func validUTF8Length(_ buffer: UnsafeMutableBufferPointer<UInt8>, _ length: Int) -> Int {
+    var iterator = UnsafeBufferPointer(rebasing: buffer[..<length]).makeIterator()
+    var parser = Unicode.UTF8.ForwardParser()
+    while true {
+        switch parser.parseScalar(from: &iterator) {
+        case .valid: continue
+        case .emptyInput: return length
+        case .error: return 0
+        }
+    }
+}
+
+/// remove_dot_segments of RFC 3986 section 5.2.4, step by step as the section states it.
+private func removingDotSegments(_ path: borrowing Span<UInt8>) -> [UInt8] {
+    var input: [UInt8] = []
+    input.reserveCapacity(path.count)
+    for i in path.indices {
+        input.append(path[i])
+    }
+    var output: [UInt8] = []
+    let dot = UInt8._dot, slash = UInt8._slash
+    func removeLastOutputSegment() {
+        if let lastSlash = output.lastIndex(of: slash) {
+            output.removeSubrange(lastSlash...)
+        } else {
+            output.removeAll()
+        }
+    }
+    var start = 0
+    func rest(is text: [UInt8]) -> Bool { input[start...].elementsEqual(text) }
+    func rest(startsWith text: [UInt8]) -> Bool { input[start...].starts(with: text) }
+    while start < input.count {
+        if rest(startsWith: [dot, dot, slash]) {
+            start += 3
+        } else if rest(startsWith: [dot, slash]) {
+            start += 2
+        } else if rest(startsWith: [slash, dot, slash]) {
+            start += 2
+        } else if rest(is: [slash, dot]) {
+            start += 1
+            input[start] = slash
+        } else if rest(startsWith: [slash, dot, dot, slash]) {
+            start += 3
+            removeLastOutputSegment()
+        } else if rest(is: [slash, dot, dot]) {
+            start += 2
+            input[start] = slash
+            removeLastOutputSegment()
+        } else if rest(is: [dot]) || rest(is: [dot, dot]) {
+            start = input.count
+        } else {
+            var end = start + 1
+            while end < input.count && input[end] != slash {
+                end += 1
+            }
+            output.append(contentsOf: input[start..<end])
+            start = end
+        }
+    }
+    return output
+}
+
 private func hasTrailingSeparator(_ path: String) -> Bool {
     #if os(Windows)
     path.utf8.last == ._backslash || path.utf8.last == ._slash
@@ -517,6 +581,7 @@ extension _URL {
                 ) else {
                     return 0
                 }
+                pathLength = validUTF8Length(buffer, pathLength)
                 // Don't check root length for non-file URLs
                 while pathLength > 1 && buffer[pathLength - 1] == ._slash {
                     pathLength -= 1
@@ -550,6 +615,7 @@ extension _URL {
                 ) else {
                     return 0
                 }
+                pathLength = validUTF8Length(buffer, pathLength)
                 while pathLength > 1 && buffer[pathLength - 1] == ._slash {
                     pathLength -= 1
                 }
@@ -619,6 +685,7 @@ extension _URL {
                     excludingASCII: .posixPath // Don't decode "%00" or "%2F"
                 ) ?? 0
             }
+            pathLength = validUTF8Length(outBuffer, pathLength)
 
             if stripTrailingSlashes {
                 // Strip trailing slashes up to the root prefix
@@ -754,7 +821,7 @@ extension _URL {
                 root: { _ in "/" },
                 component: { span in
                     String(unsafeUninitializedCapacity: span.count) {
-                        URLEncoder.percentDecodeUnchecked(input: span, output: $0) ?? 0
+                        validUTF8Length($0, URLEncoder.percentDecodeUnchecked(input: span, output: $0) ?? 0)
                     }
                 }
             )
@@ -778,11 +845,11 @@ extension _URL {
             // may expect it to return decoded.
             let mask: PercentDecodingASCIIExclusionMask = isFileURL ? .posixPath : .none
             return String(unsafeUninitializedCapacity: component.count) { buffer in
-                URLEncoder.percentDecodeUnchecked(
+                validUTF8Length(buffer, URLEncoder.percentDecodeUnchecked(
                     input: component,
                     output: buffer,
                     excludingASCII: mask
-                ) ?? 0
+                ) ?? 0)
             }
         }
     }
@@ -882,7 +949,7 @@ extension _URL {
             }
         }
 
-        #if FOUNDATION_FRAMEWORK
+        #if FOUNDATION_FRAMEWORK || (os(iOS) && canImport(Glibc))
         if isFileURL {
             let maxFSRSize = 3 * path.count
             return withUnsafeTemporaryAllocation(of: UInt8.self, capacity: maxFSRSize) { fsrBuffer in
@@ -984,8 +1051,7 @@ extension _URL {
                 appending(
                     span: spanToAppend,
                     encodingState: hasEncodedPath ? .encoded : .notEncoded,
-                    // Strip trailing slashes before checking the file system
-                    isDirectory: isDirectory ?? false
+                    isDirectory: isDirectory
                 )
             } else {
                 // If encodingSlashes is false, we know validation failed above,
@@ -1001,7 +1067,7 @@ extension _URL {
                     return appending(
                         span: $0,
                         encodingState: state,
-                        isDirectory: isDirectory ?? false
+                        isDirectory: isDirectory
                     )
                 }
             }
@@ -1033,10 +1099,13 @@ extension _URL {
         replacing(info: _info.appendingTrailingSlash())
     }
 
+    /// `isDirectory` true appends a trailing slash; false keeps the slashes the appended text
+    /// ends in, as iOS does (README, change 4); nil, the file system still to be checked,
+    /// strips them.
     private func appending(
         span: borrowing Span<UInt8>,
         encodingState: _URLInfo.PathEncodingState,
-        isDirectory: Bool
+        isDirectory: Bool?
     ) -> _URL? {
         if pathIsEmpty && !hasAuthority {
             // E.g. "scheme:" or "scheme:?query" or "?query"
@@ -1048,7 +1117,7 @@ extension _URL {
                 )
             }
 
-            if span.isEmpty && !isDirectory {
+            if span.isEmpty && isDirectory != true {
                 return nil // Return the URL unchanged
             }
 
@@ -1079,7 +1148,7 @@ extension _URL {
     private func appendingToSchemeOnly(
         span: borrowing Span<UInt8>,
         encodingState: _URLInfo.PathEncodingState,
-        isDirectory: Bool
+        isDirectory: Bool?
     ) -> _URL? {
         // E.g. "scheme:" or "scheme:?query", append directly such that
         // URL(string: "mailto:").appending(path: "user@example.com")
@@ -1090,7 +1159,7 @@ extension _URL {
         guard !span.isEmpty else {
             // Empty path + empty component: return the URL unchanged,
             // or with "/" path for consistency with isDirectory: true.
-            return isDirectory ? appendingTrailingSlash() : nil
+            return isDirectory == true ? appendingTrailingSlash() : nil
         }
 
         let info = _info.replacingPath(unsafeUninitializedCapacity: span.count + 1) { buffer in
@@ -1102,11 +1171,11 @@ extension _URL {
                 }
             }
             var writeIndex = buffer.initialize(fromSpan: span.extracting(offset...))
-            if !isDirectory {
+            if isDirectory == nil {
                 while writeIndex > 1, buffer[writeIndex - 1] == ._slash {
                     writeIndex -= 1
                 }
-            } else if buffer[writeIndex - 1] != ._slash {
+            } else if isDirectory == true && buffer[writeIndex - 1] != ._slash {
                 buffer[writeIndex] = ._slash
                 writeIndex += 1
             }
@@ -1119,7 +1188,7 @@ extension _URL {
         currentPath path: borrowing Span<UInt8>,
         toAppend: borrowing Span<UInt8>,
         encodingState: _URLInfo.PathEncodingState,
-        isDirectory: Bool
+        isDirectory: Bool?
     ) -> _URL {
         // Backslashes should be encoded, or converted to "/" on Windows
         assert(!toAppend.contains(._backslash))
@@ -1146,12 +1215,12 @@ extension _URL {
             writeIndex = buffer[writeIndex...].initialize(
                 fromSpan: toAppend.extracting(offset...)
             )
-            if !isDirectory {
+            if isDirectory == nil {
                 // Strip component's trailing slashes
                 while writeIndex > path.count + 1, buffer[writeIndex - 1] == ._slash {
                     writeIndex -= 1
                 }
-            } else if writeIndex == 0 || buffer[writeIndex - 1] != ._slash {
+            } else if isDirectory == true && (writeIndex == 0 || buffer[writeIndex - 1] != ._slash) {
                 // Append a trailing slash if one doesn't already exist
                 buffer[writeIndex] = ._slash
                 writeIndex += 1
@@ -1194,178 +1263,52 @@ extension _URL {
     }
     #endif // !NO_FILESYSTEM
 
+    // Nashi: the rules of `_SwiftURL` in URL_Swift.swift, which iOS follows (README, change 4).
     func deletingLastPathComponent() -> URL? {
-        @inline(__always)
-        func result(path: borrowing Span<UInt8>) -> URL? {
-            // We'll always generate a path ending in "/", and if the
-            // path is currently unencoded, it will remain unencoded.
-            // If it was encoded in the past, we can't be sure if we
-            // just deleted the only percent-encoded component.
-            assert(path.count > 0 && path[path.count - 1] == ._slash)
-            return replacing(
-                path: path,
-                encodingState: hasEncodedPath ? .unknown : .notEncoded
-            )
+        let path = String(_info.path)
+        let resolvesAgainstBase = !_info.hasScheme && !hasAuthority && path.utf8.first != ._slash
+        let lastComponent = path.lastPathComponent
+        var newPath = lastComponent == ".." ? path : path.deletingLastPathComponent()
+        if resolvesAgainstBase && (path.isEmpty || lastComponent == "." || lastComponent == "..") {
+            newPath = newPath.appendingPathComponent("..")
         }
-
-        @inline(__always)
-        func result(path: StaticString) -> URL? {
-            return replacing(path: path, encodingState: .notEncoded)
+        if newPath.isEmpty && resolvesAgainstBase {
+            newPath = "."
         }
-
-        guard !pathIsEmpty else {
-            guard flags.isDisjoint(with: [.hasScheme, .hasHost]) else {
-                // If we have a scheme or host, e.g. "http://example.com",
-                // don't delete the empty component. Return the original URL.
-                return nil
-            }
-            return result(path: "../")
+        if !newPath.isEmpty && newPath.utf8.last != ._slash {
+            newPath += "/"
         }
-
-        return withPathSpan { path -> URL? in
-            // First check common cases of last component length, then
-            // fall back to checking "." and ".." edge cases where we
-            // need to replace or append another ".." component.
-            let componentRange = path.urlLastPathComponentRange
-
-            if componentRange.count > 2 {
-                // Not a special case like ".." or "." or "/"
-                if componentRange.startIndex == 0 {
-                    // Relative path with a single component (e.g. "path").
-                    // Note we cannot have a host with a relative path.
-                    if _info.hasScheme {
-                        // Don't append "." or ".." to a lone "scheme:"
-                        return result(path: "")
-                    }
-                    // Replace a single component like "path" with "./"
-                    return result(path: "./")
-                }
-                // Delete the last component as usual
-                return result(path: path.extracting(first: componentRange.startIndex))
-            }
-
-            if componentRange.isEmpty {
-                if path.count == 1 {
-                    // Path is a root "/"
-                    #if FOUNDATION_FRAMEWORK
-                    if URL.compatibility1 {
-                        // Compatibility path for apps that loop on:
-                        // while !url.path.isEmpty {
-                        //     url = url.deletingPathComponent().standardized
-                        // }
-                        //
-                        // This used to work due to a combination of bugs where:
-                        // URL("/").deletingLastPathComponent == URL("/../")
-                        // URL("/../").standardized == URL("")
-                        return result(path: "/../")
-                    }
-                    #endif
-                    return nil // Return the original URL with "/"
-                } else {
-                    // Path is all separators, so compress e.g. "///" to "/"
-                    return result(path: "/")
-                }
-            }
-
-            // Last path component has length 1 or 2.
-            // Check for edge cases like "." and ".."
-            let component = path.extracting(componentRange)
-
-            if component.count == 2,
-               component[0] == ._dot,
-               component[1] == ._dot {
-                // ".." - append another "/../"
-                let info = _info.replacingPath(unsafeUninitializedCapacity: componentRange.endIndex + 4) { buffer in
-                    let writeIndex = buffer.initialize(
-                        fromSpan: path.extracting(..<componentRange.endIndex)
-                    )
-                    buffer[writeIndex + 0] = ._slash
-                    buffer[writeIndex + 1] = ._dot
-                    buffer[writeIndex + 2] = ._dot
-                    buffer[writeIndex + 3] = ._slash
-                    assert(writeIndex + 4 == buffer.count)
-                    return (writeIndex + 4, hasEncodedPath ? .unknown : .notEncoded)
-                }
-                return replacing(info: info).url
-            }
-
-            if component.count == 1, component[0] == ._dot {
-                // "." - replace with "../" by appending "./"
-                let info = _info.replacingPath(unsafeUninitializedCapacity: componentRange.endIndex + 2) { buffer in
-                    let writeIndex = buffer.initialize(
-                        fromSpan: path.extracting(..<componentRange.endIndex)
-                    )
-                    buffer[writeIndex + 0] = ._dot
-                    buffer[writeIndex + 1] = ._slash
-                    assert(writeIndex + 2 == buffer.count)
-                    return (writeIndex + 2, hasEncodedPath ? .unknown : .notEncoded)
-                }
-                return replacing(info: info).url
-            }
-
-            // Non-dot component of length 1 or 2
-            if componentRange.startIndex == 0 {
-                if _info.hasScheme {
-                    // Don't append "." or ".." to a lone "scheme:"
-                    return result(path: "")
-                }
-                // Replace a single component like "path" with "./"
-                return result(path: "./")
-            }
-            return result(path: path.extracting(first: componentRange.startIndex))
+        guard newPath != path else {
+            return nil
+        }
+        return newPath.withUTF8 {
+            replacing(path: $0.span, encodingState: hasEncodedPath ? .unknown : .notEncoded)
         }
     }
 
+    // Nashi: the extension is encoded, and decomposed in a file URL, before it is tested, and
+    // a path of slashes takes it, as `_SwiftURL` does and iOS (README, change 4).
     func appendingPathExtension(_ pathExtension: String) -> URL? {
         guard !pathExtension.isEmpty && !pathIsEmpty else {
             return nil
         }
-
-        return withPathSpan { path in
-            let componentRange = path.urlLastPathComponentRange
-            guard !componentRange.isEmpty else {
-                // Don't append an extension to "/" or "///"
-                return nil
-            }
-
-            var s = pathExtension
-            return s.withUTF8 {
-                let pathExtension = $0.span(trailingNullsRemoved: isFileURL)
-                guard pathExtension.isValidPathExtension else {
+        var s = pathExtension
+        return s.withUTF8 {
+            let pathExtension = $0.span(trailingNullsRemoved: isFileURL)
+            return Self.withEncodedURLPath(for: pathExtension, encodingSlashes: false, isFileURL: isFileURL) { encoded in
+                let path = String(_info.path)
+                let encodedExtension = String(unsafeUninitializedCapacity: encoded.count) { $0.initialize(fromSpan: encoded) }
+                var newPath = path.appendingPathExtension(encodedExtension)
+                guard newPath != path else {
                     return nil
                 }
-                let isDirectory = (path.last == ._slash)
-
-                func append(_ ext: borrowing Span<UInt8>, encodingState: _URLInfo.PathEncodingState) -> URL {
-                    // Append ".\(pathExtension)" with a potential trailing
-                    // slash and extra room to prepend "./" if needed.
-                    let maxLength = componentRange.endIndex + ext.count + 4
-                    let info = _info.replacingPath(unsafeUninitializedCapacity: maxLength) { buffer in
-                        var writeIndex = buffer.initialize(
-                            fromSpan: path.extracting(first: componentRange.endIndex)
-                        )
-                        buffer[writeIndex] = ._dot
-                        writeIndex += 1
-                        writeIndex = buffer[writeIndex...].initialize(
-                            fromSpan: ext
-                        )
-                        if isDirectory {
-                            buffer[writeIndex] = ._slash
-                            writeIndex += 1
-                        }
-                        let finalLength = prependDotSlashIfNeeded(buffer, pathLength: writeIndex)
-                        return (finalLength, encodingState)
+                return newPath.withUTF8 { newPathBuffer in
+                    // Extra room to prepend "./" if needed.
+                    let info = _info.replacingPath(unsafeUninitializedCapacity: newPathBuffer.count + 2) { buffer in
+                        let length = buffer.initialize(fromContentsOf: newPathBuffer)
+                        return (prependDotSlashIfNeeded(buffer, pathLength: length), .unknown)
                     }
                     return replacing(info: info).url
-                }
-
-                // Fast path for the common case that doesn't require encoding
-                if strictValidate(path: pathExtension) {
-                    return append(pathExtension, encodingState: hasEncodedPath ? .encoded : .notEncoded)
-                }
-
-                return Self.withEncodedURLPath(for: pathExtension, encodingSlashes: false, isFileURL: isFileURL) { encoded in
-                    return append(encoded, encodingState: .encoded)
                 }
             }
         }
@@ -1443,17 +1386,16 @@ extension _URL {
             }
             // The potential re-parse above must preserve the path bytes
             assert(path.count == info.pathRange.count)
+            // Nashi: remove_dot_segments of RFC 3986 section 5.2.4 as it stands, on the
+            // receiver's own path, as iOS does (README, change 4).
+            var resolved = removingDotSegments(path)
+            if !hasAuthority && resolved.starts(with: [._slash, ._slash]) {
+                // Keep "//" from reading as an authority
+                resolved.insert(contentsOf: [._slash, ._dot], at: 0)
+            }
             // + 2 reserves room to prepend "./" if needed
-            let newInfo = info.replacingPath(unsafeUninitializedCapacity: path.count + 2) { buffer in
-                _ = buffer.initialize(fromSpan: path)
-                let resolvedLength = resolveDotSegmentsInPlace(
-                    buffer: buffer[..<path.count],
-                    useRFC1808: true
-                )
-                // resolvedLength == path.count iff no resolution occurred
-                guard resolvedLength != path.count else {
-                    return (resolvedLength, hasEncodedPath ? .unknown : .notEncoded)
-                }
+            let newInfo = info.replacingPath(unsafeUninitializedCapacity: resolved.count + 2) { buffer in
+                let resolvedLength = buffer.initialize(fromContentsOf: resolved)
                 let finalLength = prependDotSlashIfNeeded(buffer, pathLength: resolvedLength)
                 return (finalLength, hasEncodedPath ? .unknown : .notEncoded)
             }

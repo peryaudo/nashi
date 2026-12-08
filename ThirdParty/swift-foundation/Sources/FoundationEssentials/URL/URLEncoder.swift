@@ -181,8 +181,7 @@ internal enum URLEncoder {
     }
 
     /// Percent-encodes bytes from `input` that are not allowed in `component`,
-    /// writing the result to `output`. This function preserves valid percent-
-    /// escape sequences in `input` and does not re-encode the `%` character.
+    /// writing the result to `output`, the `%` character included.
     ///
     /// - Note: This function checks the remaining capacity of `output` on every
     ///   iteration to ensure there's enough space to write.
@@ -201,17 +200,9 @@ internal enum URLEncoder {
                 // Write the allowed byte
                 output.append(byte)
                 readIndex += 1
-            } else if byte == UInt8(ascii: "%"),
-                      readIndex + 2 < input.count,
-                      input[readIndex + 1].isValidHexDigit,
-                      input[readIndex + 2].isValidHexDigit {
-                guard output.freeCapacity >= 3 else { return false }
-                // Copy the valid percent-escape to the output buffer
-                output.append(UInt8(ascii: "%"))
-                output.append(input[readIndex + 1])
-                output.append(input[readIndex + 2])
-                readIndex += 3
             } else {
+                // Nashi: a component that needs escapes has the "%" of an escape already in it
+                // escaped too, as on iOS (README, change 4).
                 guard output.freeCapacity >= 3 else { return false }
                 // Percent-encode this unallowed byte
                 output.append(UInt8(ascii: "%"))
