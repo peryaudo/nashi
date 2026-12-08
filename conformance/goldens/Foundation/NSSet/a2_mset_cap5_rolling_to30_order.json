@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/a2_mset_cap5_rolling_to30_order",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [28, 29, 30, 26, 27]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe3ae5b9811383372ac1cfc1076ff2d9f7b8d2a9a947fd8d413efc9499c04aa7"
+}

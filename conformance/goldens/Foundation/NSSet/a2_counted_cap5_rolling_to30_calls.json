@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/a2_counted_cap5_rolling_to30_calls",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "hash_calls",
+      "kind": "value",
+      "value": 59
+    },
+    {
+      "key": "isequal_calls",
+      "kind": "value",
+      "value": 95
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfb22ffbfbb1d4642521c9d1cd07bf9358ab674cd7bd16d777fdc59f2b8c6db1"
+}
