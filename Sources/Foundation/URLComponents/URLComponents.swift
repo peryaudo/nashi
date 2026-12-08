@@ -79,16 +79,22 @@ open class NSURLQueryItem: NSObject, NSCopying {
         item.value
     }
 
-    /// A new object: the oracle's copy is not the receiver (`NSURLQueryItem_copy_identity`).
+    /// Reached only by an object of a program's own subclass, whose copy the oracle answers with
+    /// the receiver (`NSURLQueryItem_subclass_copy_type`).
     open func copy(with zone: NSZone? = nil) -> Any {
-        _NSSwiftURLQueryItem(item: item)
+        self
     }
 }
 
 /// The class of the objects `NSURLQueryItem(name:value:)`, a copy and a conversion make
 /// (`NSURLQueryItem_init_class_name`, `URLQueryItem_bridge_to_object`).
 @objc(_NSSwiftURLQueryItem)
-internal final class _NSSwiftURLQueryItem: NSURLQueryItem {}
+internal final class _NSSwiftURLQueryItem: NSURLQueryItem {
+    /// A new object: the oracle's copy is not the receiver (`NSURLQueryItem_copy_identity`).
+    override func copy(with zone: NSZone? = nil) -> Any {
+        _NSSwiftURLQueryItem(item: item)
+    }
+}
 
 extension URLComponents: ReferenceConvertible {
     public typealias ReferenceType = NSURLComponents
