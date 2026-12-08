@@ -13,8 +13,8 @@ quoted. "What Apple's open source says" summarizes Apple's official open-source 
 and Foundation; it is the code of the toolchain's Foundation on Linux and is no statement about
 the simulator. "Unspecified" marks what the pages do not say; each item states the inputs that
 make the open answers differ and the value that tells them apart (RULEBOOK R59). The oracle's
-goldens of the public probes were recorded in commit c0e84b787 under
-`conformance/goldens/Foundation/PropertyList/`; a statement of this memo is an oracle answer
+goldens of the public probes were recorded in commit c0e84b787, those of W10's two later
+probes in 969b38249 and e8c400a3c, under `conformance/goldens/Foundation/PropertyList/`; a statement of this memo is an oracle answer
 only where it names the golden it rests on, and every other item stays a question that those
 goldens answer probe by probe (RULEBOOK R70). Where a page or the open source and a golden
 disagree, the golden decides (RULEBOOK R2), and the statement is then marked so.
@@ -411,14 +411,18 @@ Each item is asked for `xml` and for `binary` with `options: 0` unless it says o
   name, `w10_mutable_inputs_binary_read_back`: both writes succeed or not, the two lengths are
   equal or not, and each output read back with `propertyList(from:options: [], format: nil)`
   gives a dictionary whose sorted keys, array, string and data bytes are recorded and whose two
-  readings are equal or not. Unspecified: confirm with a probe; the answers to tell apart are
-  readings equal with lengths equal, readings equal with lengths differing, and readings
-  unequal. The read-back answers are themselves stable across runs or not; a second quarantine
-  of the new probe would say they are not.
+  readings are equal or not. The answers it told apart were readings equal with lengths equal,
+  readings equal with lengths differing, and readings unequal. Oracle answer (golden
+  `w10_mutable_inputs_binary_read_back`, commit 969b38249): both writes succeed, the two lengths
+  are equal, the two readings are equal, and the reading is the keys `a`, `s`, `x` with the
+  array `["x", "y"]`, the string `text` and the data bytes `[1, 2]`. That golden records one
+  answer; whether it is stable across runs is shown only by its staying out of quarantine.
   The byte comparison for binary is asked on an input without dictionary keys, so no key order
   is involved: public `w10_mutable_array_root_binary_bytes` records both writes succeeding and the
   bytes of a mutable array of three mutable strings equal or not to those of the immutable
-  equivalent; the holdout probe of the same behavior uses other strings.
+  equivalent; the holdout probe of the same behavior uses other strings. Oracle answer (golden
+  `w10_mutable_array_root_binary_bytes`, commit e8c400a3c): both writes succeed and the bytes
+  are equal.
 
 ### X. The bytes of XML output
 
@@ -761,9 +765,8 @@ The cases the probe stage covers for each entry beyond its compile probe (PROMPT
 ## Not probed
 
 Each case is left unobserved on purpose; the inputs that would settle it are named
-(RULEBOOK R70). An item of "Unspecified" whose probe has no golden (the holdout probes, the
-probes added after c0e84b787 such as W10's read-back, and a probe that is quarantined) is also
-unobserved until the oracle answers it.
+(RULEBOOK R70). An item of "Unspecified" whose probe has no golden (the holdout probes, and a
+probe that is quarantined) is also unobserved until the oracle answers it.
 
 - N1. Mutating a level of a result that the option does not document as mutable (adding to the
   root of a read with `[]`): the pages promise immutability, so the call is a misuse whose
@@ -815,14 +818,15 @@ named by a descriptor in lower case, never by its own spelling: of P4, `1e3` and
 upper-case hexadecimal digits of P7 and O-items, and any other pair. A check before the oracle
 request lowers every name of the area and finds no repeat.
 
-873 probes: 696 public and 177 holdout (20.3%), counted after S7 was removed.
+874 probes: 697 public and 177 holdout (20.3%), counted after S7 was removed, the quarantined
+`w10_mutable_inputs_binary` was discarded and W10's read-back and array-root probes were added.
 
 | Group | Public | Holdout | Items |
 |---|---|---|---|
 | `compile_*` | 48 | 0 | one per `api-docs` entry (T6, L6) |
 | `t*` | 19 | 5 | T1 to T5 |
 | `v*` | 46 | 16 | V1 to V9 |
-| `w*` | 57 | 17 | W1 to W10 |
+| `w*` | 58 | 17 | W1 to W10 |
 | `x*` | 88 | 25 | X1 to X13 |
 | `b*` | 54 | 18 | B1 to B10 |
 | `r*` | 57 | 20 | R1 to R9 |
@@ -852,6 +856,11 @@ request lowers every name of the area and finds no repeat.
   `NSPropertyListErrorMinimum` or `NSPropertyListErrorMaximum`, and the two `BitwiseCopyable`
   compile probes, do not build; 14 public probes end the process (W1 with -1, W2, V6's
   dictionary, Q5's set, S10 to S12, S15, E4). The runner's results decide.
+- Linux results (`make conform FILTER=Foundation/PropertyList` in the item's worktree, on the
+  goldens of e8c400a3c): 449 of 697 public probes PASS, 248 FAIL or TRAP, by the first letter of
+  the memo item: compile 7, b 4, e 3, l 17, m 21, o 23, p 70, q 30, r 23, s 17, t 8, v 1, w 23,
+  x 1. The three W10 probes pass; 133 of the failures differ from the golden only in the
+  `localizedDescription` of the error. They are listed in `docs/known-gaps.md`.
 
 ## For the implementer
 
