@@ -454,8 +454,8 @@ for options in optionSets {
 }
 
 // Case: every scalar value against the standard library, and the rules of words. A character
-// later than the target's Unicode version keeps its case, and no case member of an assigned one
-// gives a character later than that version.
+// later than the target's Unicode version keeps its case, and no case member gives a character
+// later than that version other than the one it was given.
 var upper = true, lower = true, withinTarget = true
 for value in (UInt32(0)...0x1FFFF) {
     guard let scalar = Unicode.Scalar(value) else {
@@ -463,7 +463,7 @@ for value in (UInt32(0)...0x1FFFF) {
     }
     let text = "x" + String(scalar)
     let assigned = assignedOnTarget(scalar)
-    for result in [ns(text).uppercased, ns(text).lowercased, ns(text).capitalized, ns(String(scalar)).capitalized] where !result.unicodeScalars.allSatisfy(assignedOnTarget) {
+    for result in [ns(text).uppercased, ns(text).lowercased, ns(text).capitalized, ns(String(scalar)).capitalized] where !result.unicodeScalars.allSatisfy({ assignedOnTarget($0) || $0 == scalar }) {
         withinTarget = false
         print("case result of \(value) beyond the target's version: \(result.unicodeScalars.map { $0.value })")
     }
