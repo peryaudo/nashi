@@ -11,8 +11,9 @@ their goldens, judged against the toolchain's Foundation. It is now an area of t
 where `URL` is the structure of swift-foundation that the module `Foundation` exports (ADR-0041).
 "What Nashi declares" states what that leaves to declare and where the exported type is read to
 differ from the oracle; "Observed" states what the goldens record for the 41 public probes that
-`conformance/PASSING.txt` does not list; "Not probed" lists the inputs around them that no public
-golden settles. An answer is given only where a golden is named, and the simulator decides
+`conformance/PASSING.txt` does not list; "Settled by the second run" states what the goldens of
+the 72 probes written for the inputs around them record, and names the twelve probes of the one
+domain still without a golden; "Not probed" keeps the one member left unasked. An answer is given only where a golden is named, and the simulator decides
 against any page and against any source (CLAUDE.md).
 
 ## Sources
@@ -549,8 +550,8 @@ probes; nothing here is a rule the oracle was seen to follow beyond them.
   `_colon_in_later_segment`, `init_string_no_scheme`, `_no_scheme_with_port_like`). The three
   refused strings share this: the text before the first colon holds no slash and is not a scheme
   of RFC 3986 section 3.1, so by section 4.2 it cannot be the first segment of a relative
-  reference either. That reading fits the goldens; no golden separates it from another rule
-  ("Not probed", N-F).
+  reference either. That reading fits the goldens, and the inputs written to separate it from another rule
+  agree with it ("Settled by the second run", N-F).
 - O-G. A second colon in the user information. `http://u:p:q@example.com/` is accepted with its
   text unchanged (`init_string_colon_in_password`, passing), and `password(percentEncoded: false)`
   is `p:q` (`password_method_false_colon_inside`).
@@ -584,95 +585,142 @@ probes; nothing here is a rule the oracle was seen to follow beyond them.
 - O-J. `compile_customPlaygroundQuickLook` built on the oracle: the property exists with the type
   `PlaygroundQuickLook`.
 
+## Settled by the second run
+
+The open inputs of the first run (N-A to N-I) were probed in this unit with 72 public probes
+(R59), and the oracle answered every one: the goldens are in `conformance/goldens/Foundation/URL/`
+(commit `29a96a28a`). Each line below names its goldens and states their answer; an implementer
+takes these answers as oracle facts. None of the 72 is in `conformance/PASSING.txt` yet. The
+holdout tree gains 18 probes for these lines, each running the statements of one of the public
+probes below on other input text.
+
+- N-A. Path extension.
+  - Direction marks: every mark is appended percent-encoded, as U+200F is, never refused:
+    U+061C (`appendingPathExtension_arabic_letter_mark`, `…/b.t%D8%9Cxt`), U+200E
+    (`_left_to_right_mark`), U+202A to U+202E (`_embedding_and_override_marks`) and U+2066 to
+    U+2069 (`_isolate_marks`), each recorded on `http://example.com/a/b` with the argument
+    `t` mark `xt`.
+  - On a file URL, made from a string or by `URL(filePath:)`, `t xt` gives `…/b.t%20xt`,
+    `t` U+200F `xt` gives `…/b.t%E2%80%8Fxt`, and `t` U+00E9 `xt` is appended decomposed,
+    `…/b.te%CC%81xt` (`_space_file_string`, `_space_filePath`,
+    `_right_to_left_mark_file_string`, `_right_to_left_mark_filePath`, `_non_ascii_file_string`,
+    `_non_ascii_filePath`). The file URL made from a string decomposes too.
+  - Root paths: `http://example.com//` with `txt` gives `http://example.com/.txt/`, the extension
+    put before the last slash (`_double_slash_root`); `file:///` gives `file:///.txt`
+    (`_file_root`).
+  - `a b.c` is appended as `…/b.a%20b.c` (`_space_before_dot`); `a.b/c`, an extension holding a
+    slash, leaves the URL unchanged, `http://example.com/a/b` (`_slash_after_dot`).
+- N-B. A trailing slash under `.notDirectory` is kept as given: `c//` appended to
+  `http://example.com/a/b` gives `…/a/b/c//` (both slashes), and `c/` appended to
+  `file:///nashi/a` gives `file:///nashi/a/c/`, by `appending(path:directoryHint:)`
+  (`appending_path_hint_not_directory_double_trailing_slash`, `_trailing_slash_file`) and by
+  `appendingPathComponent(_:isDirectory: false)`
+  (`appendingPathComponent_isDirectory_false_double_trailing_slash`, `_trailing_slash_file`).
+- N-C. Deleting the last component appends `../` when the last segment is `..`, and removes a
+  `.` segment as a component:
+
+  | Receiver | `deletingLastPathComponent()` | Golden |
+  |---|---|---|
+  | `http://example.com/a/../..` | `http://example.com/a/../../` | `deletingLastPathComponent_double_dot_twice` |
+  | `http://example.com/..` | `http://example.com/../` | `_root_double_dot` |
+  | `http://example.com/.` | `http://example.com/` | `_root_single_dot` |
+  | `a/..` | `a/../../` | `_relative_segment_double_dot` |
+  | `a/.` | `a/../` | `_relative_segment_single_dot` |
+  | `file:///nashi/a/..` | `file:///nashi/a/../` | `_file_double_dot_last` |
+  | `http://example.com//` | `http://example.com/` | `_root_double_slash` |
+  | `http://example.com/a//` | `http://example.com/` | `_trailing_double_slash` |
+
+  So a `..` is added under an authority too, and empty segments before the end are dropped
+  with the last component.
+- N-D. Hashing: equal relative strings hash alike whatever the bases, for both pairs recorded
+  (`hash_filePath_relative_different_base`: `c` made by `init(filePath:directoryHint:relativeTo:)`
+  against `/nashi/a/` and `/probe/b/`; `hash_query_reference_different_base`: `?q` against two
+  bases): `equal` false, `sameHashValue` true, the set holds both (2). These pairs support the
+  rule and cannot prove it.
+- N-E. File system text.
+  - (a) `URL(filePath:)` decomposes U+AC00 into the jamo U+1100 U+1161
+    (`init_filePath_hangul_syllable`), keeps U+212B ANGSTROM SIGN as written although its
+    canonical decomposition is U+0041 U+030A (`init_filePath_angstrom_sign`, `a%E2%84%ABb`),
+    and keeps the compatibility ligature U+FB01 (`init_filePath_ligature`). The decomposition is
+    therefore neither Unicode's compatibility decomposition nor its canonical one: it is a variant
+    that exempts some scalars. Which scalars it exempts is a domain no rule of the memo generates,
+    so it is recorded whole (R68) by the twelve public probes
+    `init_filePath_decomposition_0080_3FFF` to `init_filePath_decomposition_2C000_2FFFF`, one per
+    0x4000 scalars from U+0080 to U+2FFFF, which holds every scalar with a canonical
+    decomposition (surrogates are skipped). Each makes `URL(filePath: "/nashi/a" + s + "b",
+    directoryHint: .notDirectory)` for every scalar `s`, decodes the percent escapes between
+    `a` and `b`, and records as runs `[first, last]` the scalars the oracle's
+    `decomposedStringWithCanonicalMapping` changes (`nfdChanged`), those the file system text
+    changes (`fsChanged`), those where the two differ (`fsDiffersFromNFD`, the exempt set and any
+    other difference), every scalar whose file system text differs from both, with that text
+    (`fsDiffersFromBoth`), and the scalars whose `absoluteString` did not have the expected form
+    (`unparsed`). They have no golden yet; until the oracle answers them the exempt set beyond
+    U+212B is open, and the rule this memo states for it will be taken from those goldens.
+    Apple's Technical Note TN1150 describes, for HFS Plus names, a decomposition that leaves
+    U+2000 to U+2FFF, U+F900 to U+FAFF and U+2F800 to U+2FAFF undecomposed
+    (https://developer.apple.com/library/archive/technotes/tn/tn1150.html); U+212B lies in the
+    first range, and the probes tell whether `URL` follows that table. Two holdout probes repeat
+    the scan on other surrounding text for parts of the domain.
+  - (b) A file URL decomposes the text it is given: `appending(path: "café")` on
+    `file:///nashi/a` gives `file:///nashi/a/cafe%CC%81` (`appending_path_non_ascii_file`),
+    while `http` keeps it composed (`appending_path_non_ascii`), and `appendingPathExtension` as
+    in N-A. Reading does not decompose: for `file:///nashi/caf%C3%A9` the property `path`,
+    `lastPathComponent` and `pathComponents` give the composed U+00E9 as written
+    (`path_property_file_encoded_non_ascii`, `lastPathComponent_file_encoded_non_ascii`,
+    `pathComponents_file_encoded_non_ascii`, which record scalar values).
+  - (c) `file:///nashi/a%FFb`: `path` and `lastPathComponent` are empty
+    (`path_property_file_invalid_utf8`, `lastPathComponent_file_invalid_utf8`).
+  - (d) `init(fileURLWithFileSystemRepresentation:isDirectory:relativeTo:)` puts one U+FFFD for
+    each ill-formed byte, and one for a truncated sequence: 0xFF 0xFE gives `%EF%BF%BD%EF%BF%BD`
+    (`init_fileSystemRepresentation_two_invalid_bytes`), 0xE2 0x82 before `a` gives one
+    `%EF%BF%BD` (`init_fileSystemRepresentation_truncated_sequence`).
+- N-F. Creating from a string.
+  - (a) `1http`, `./1http://example.com` and `a_b/c:d` parse, as relative strings kept as written;
+    `1http:x` is `nil` (`init_string_digit_start_no_colon`, `_digit_scheme_after_dot_slash`,
+    `_underscore_before_slash_then_colon`, `_digit_start_colon_opaque`): the reading of O-F holds.
+  - (b) `-a://x`, `a~b://x` and `a b://x` are `nil`, with `init(string:)`, which encodes
+    invalid characters by default, and with `init(string:encodingInvalidCharacters: false)` (`init_string_scheme_starting_with_minus`,
+    `_scheme_with_tilde`, `_scheme_with_space`, and the same with `encoding_false_`). So `a b://x`
+    is `nil` even when encoding is allowed: a space in a scheme is not encoded.
+  - (c) With `encodingInvalidCharacters: true` each component encodes its own invalid
+    characters and an escape already written in another component is kept, never encoded again
+    (no `%2520`): `http://example.com/a%20b?q=c d` and `http://example.com/a b?q=c%20d` both give
+    `http://example.com/a%20b?q=c%20d`; the same for the fragment (`…/a%20b#c%20d`) and the user
+    (`http://u%20v@example.com/a%20b`) (`init_string_encoding_true_path_escape_query_space`,
+    `_path_space_query_escape`, `_path_escape_fragment_space`, `_path_space_fragment_escape`,
+    `_user_escape_path_space`, `_user_space_path_escape`).
+- N-G. `http://u:p:q@example.com/`: the user is `u` and the password `p:q`, from
+  `user(percentEncoded: false)`, the property `password` and `URLComponents`
+  (`user_method_false_colon_in_password`, `password_property_colon_inside`,
+  `URLComponents_colon_in_password`): the first colon splits.
+- N-H. `http://example.com/a%FFb`: `lastPathComponent` is empty, `pathComponents` is
+  `["/", ""]`, and `pathExtension` of `…/a%FFb.txt` is empty (`lastPathComponent_invalid_utf8`,
+  `pathComponents_invalid_utf8`, `pathExtension_invalid_utf8`). `c` relative to `http://example.com/a%FFb/` has
+  `path` empty, `relativePath` `c` and `absoluteString` `http://example.com/a%FFb/c`
+  (`path_property_relative_to_invalid_utf8_base`).
+- N-I. Standardizing (each golden records the relative string, the absolute string and the
+  base):
+
+  | Receiver | `relativeString` | `absoluteString` | base | Golden |
+  |---|---|---|---|---|
+  | `a/..` | `/` | `/` | none | `standardized_relative_up_to_empty` |
+  | `..` | empty | empty | none | `_relative_double_dot_only` |
+  | `.` | empty | empty | none | `_relative_single_dot_only` |
+  | `./a` | `a` | `a` | none | `_relative_dot_slash` |
+  | `a/b/../../../c` | `/c` | `/c` | none | `_relative_climb_past_start` |
+  | `file:/nashi/a/../b` | `file:///nashi/b` | `file:///nashi/b` | none | `_file_no_authority` |
+  | `nashi://` | `nashi:///` | `nashi:///` | none | `_scheme_empty_authority` |
+  | `mailto:a/../b` | `mailto:a/../b` | `mailto:a/../b` | none | `_opaque_mailto` |
+  | `?q` against `http://example.com/a/../b` | `?q` | `http://example.com/a/../b?q` | `http://example.com/a/../b` | `_query_reference_to_base` |
+  | `#f` against the same base | `#f` | `http://example.com/a/../b#f` | the same | `_fragment_reference_to_base` |
+
+  The routine of RFC 3986 section 5.2.4 gives each of these paths (O-I); an empty result is the
+  empty string, not the unchanged URL. An empty authority is written out (`file:///`,
+  `nashi:///`), an opaque URL is unchanged, and a reference with an empty path keeps its base
+  unstandardized.
+
 ## Not probed
 
-No public golden records these. Each line gives inputs that tell the open answers apart; until
-a golden exists nothing here is an oracle answer. The public probes written for them in this
-unit (72, R59) are, by line:
-
-- N-A: `appendingPathExtension_arabic_letter_mark`, `_left_to_right_mark`,
-  `_embedding_and_override_marks`, `_isolate_marks` (each mark of the range recorded, R68),
-  `_space_file_string`, `_right_to_left_mark_file_string`, `_non_ascii_file_string`,
-  `_space_filePath`, `_right_to_left_mark_filePath`, `_non_ascii_filePath`,
-  `_double_slash_root`, `_file_root`, `_space_before_dot`, `_slash_after_dot`.
-- N-B: `appending_path_hint_not_directory_double_trailing_slash`, `_trailing_slash_file`,
-  `appendingPathComponent_isDirectory_false_double_trailing_slash`, `_trailing_slash_file`.
-- N-C: `deletingLastPathComponent_double_dot_twice`, `_root_double_dot`, `_root_single_dot`,
-  `_relative_segment_double_dot`, `_relative_segment_single_dot`, `_file_double_dot_last`,
-  `_root_double_slash`, `_trailing_double_slash`.
-- N-D: `hash_filePath_relative_different_base`, `hash_query_reference_different_base`.
-- N-E: `init_filePath_hangul_syllable`, `_angstrom_sign`, `_ligature`,
-  `appending_path_non_ascii_file`, `path_property_file_encoded_non_ascii`,
-  `lastPathComponent_file_encoded_non_ascii`, `pathComponents_file_encoded_non_ascii` (these
-  three record Unicode scalar values, so composed and decomposed text differ in the golden),
-  `path_property_file_invalid_utf8`, `lastPathComponent_file_invalid_utf8`,
-  `init_fileSystemRepresentation_two_invalid_bytes`, `_truncated_sequence`.
-- N-F: `init_string_digit_start_no_colon`, `_digit_scheme_after_dot_slash`,
-  `_underscore_before_slash_then_colon`, `_digit_start_colon_opaque`,
-  `_scheme_starting_with_minus`, `_scheme_with_tilde`, `_scheme_with_space`, the last three
-  also as `init_string_encoding_false_*`; `init_string_encoding_true_path_escape_query_space`,
-  `_path_space_query_escape`, `_path_escape_fragment_space`, `_path_space_fragment_escape`,
-  `_user_escape_path_space`, `_user_space_path_escape`.
-- N-G: `user_method_false_colon_in_password`, `password_property_colon_inside`,
-  `URLComponents_colon_in_password`.
-- N-H: `lastPathComponent_invalid_utf8`, `pathComponents_invalid_utf8`,
-  `pathExtension_invalid_utf8`, `path_property_relative_to_invalid_utf8_base`.
-- N-I: `standardized_relative_up_to_empty`, `_relative_double_dot_only`,
-  `_relative_single_dot_only`, `_relative_dot_slash`, `_relative_climb_past_start`,
-  `_file_no_authority`, `_scheme_empty_authority` (`nashi://`), `_opaque_mailto`,
-  `_query_reference_to_base`, `_fragment_reference_to_base`; each records the relative string,
-  the absolute string and the base.
-
-The holdout tree gains 18 probes for these lines, each running the statements of one of the
-public probes above on other input text.
-
-- N-A. Path extension. (a) The other marks [SF-T] lists (U+061C, U+200E, U+202A to U+202E,
-  U+2066 to U+2069) inside an argument, on `http://example.com/a/b`: appended percent-encoded as
-  U+200F is, or the URL unchanged. (b) `t xt` and `t` U+200F `xt` on a file URL made from a
-  string and on one made by `URL(filePath:)`: appended, or unchanged, and for a non-ASCII
-  argument composed or decomposed. (c) `txt` on `http://example.com//` and on `file:///`:
-  `/.txt`, the extension before a kept slash, or unchanged. (d) An argument with a space
-  before its last dot (`a b.c`) and one with a slash after it (`a.b/c`).
-- N-B. A trailing slash under `.notDirectory`: `c//` (one slash kept, both, or none); a file URL
-  receiver (`file:///nashi/a` with `c/`); `URL(filePath: "/nashi/a/", directoryHint:
-  .notDirectory)` is recorded and passes (`init_filePath_not_directory_with_trailing_slash`),
-  so only the appending members are open.
-- N-C. Deleting: `http://example.com/a/../..`, `http://example.com/..` and `http://example.com/.`
-  (whether a `..` is ever added under an authority); `a/..` and `a/.` without a scheme;
-  `file:///nashi/a/..`; `http://example.com//` and `http://example.com/a//` (which slashes
-  remain).
-- N-D. Hashing: whether equal relative strings always hash alike whatever the bases, for a pair
-  other than `c` (a file URL made by `init(filePath:relativeTo:)` against two bases, and an
-  empty-path reference `?q` against two bases). A golden can record only that two hash values
-  agree, so a single differing pair would refute the rule and agreeing pairs only support it.
-- N-E. File system text. (a) Which decomposition: U+AC00 (a Hangul syllable), U+212B (ANGSTROM
-  SIGN, whose canonical decomposition is not its own letter plus a mark) and U+FB01 (a
-  compatibility ligature) through `URL(filePath:)`, to tell the canonical decomposition of
-  Unicode from a variant of it and from a compatibility decomposition. (b) Where it applies:
-  `appending(path:)` and `appendingPathExtension(_:)` of U+00E9 on a file URL against the same
-  calls on an `http` URL (`appending_path_non_ascii` records the composed text for `http`);
-  the property `path`, `lastPathComponent` and `pathComponents` of `file:///nashi/caf%C3%A9`
-  (composed as written, or decomposed as `withUnsafeFileSystemRepresentation` gives it).
-  (c) `path` and `lastPathComponent` of `file:///nashi/a%FFb`. (d) Two bytes 0xFF 0xFE in a row
-  and a truncated three-byte sequence given to `init(fileURLWithFileSystemRepresentation:)`:
-  one U+FFFD for each byte or for each ill-formed sequence.
-- N-F. Creating from a string. (a) `1http`, `./1http://example.com`, `a_b/c:d` and `1http:x`:
-  the reading of O-F expects the first three to parse and the last to be `nil`; a rule that
-  refuses any string starting with a digit, or any underscore before a colon, answers
-  otherwise. (b) `-a://x`, `a~b://x`, `a b://x` with and without
-  `encodingInvalidCharacters: false`. (c) Double encoding across components:
-  `http://example.com/a%20b?q=c d` (is the path's escape kept when only the query needs
-  encoding), `http://example.com/a b?q=c%20d`, and the same for the fragment and the user.
-- N-G. `http://u:p:q@example.com/`: `user(percentEncoded: false)`, the property `password`, and
-  `URLComponents(url:resolvingAgainstBaseURL:)` of it (`u` and `p:q` everywhere, or not).
-- N-H. `http://example.com/a%FFb`: `lastPathComponent`, `pathComponents`, `pathExtension` of
-  `…/a%FFb.txt` (empty as `path` is, or decoded some other way); a base with such a path under
-  a valid relative reference.
-- N-I. Standardizing: `a/..`, `..`, `.`, `./a` and `a/b/../../../c` without a scheme (the routine
-  of section 5.2.4 gives `/`, the empty string, the empty string, `a` and `/c`; whether an
-  empty result leaves the URL unchanged is open); `file:/nashi/a/../b` and `scheme://`, which
-  [SF-I] rewrites with an empty authority; a reference that is a query alone (`?q`) or empty
-  path with a fragment against a base; `mailto:a/../b`.
 - N-J. The value of `customPlaygroundQuickLook`: not asked, because the member is deprecated
   and announced for removal; [SF-U] is the only statement of it.
 
@@ -707,8 +755,10 @@ public probes above on other input text.
 
 The area is not yet listed in `conformance/TARGET_AREAS.txt`; the unit that makes its probes
 pass on the target adds the line. Until then the probes are built with the official toolchain,
-and the 41 probes of "Observed" do not pass there (`docs/known-gaps.md`). No process-stopping call
+and neither the 41 probes of "Observed" nor the 72 of "Settled by the second run" are listed in
+`conformance/PASSING.txt` (`docs/known-gaps.md`). No process-stopping call
 is known for the area: no golden of it records one, so no trap message and no crash record
-belongs in this memo. No domain of this area has one datum per point that no rule generates
-(R68): the answers above are text transformations, and the open ones are listed under "Not
-probed".
+belongs in this memo. One domain of this area has one datum per point that no rule
+generates (R68): the set of scalars that the file system text of `URL(filePath:)` leaves
+undecomposed (N-E (a)), recorded whole by the twelve `init_filePath_decomposition_*` probes. The
+other answers above are text transformations that the stated rules generate.
