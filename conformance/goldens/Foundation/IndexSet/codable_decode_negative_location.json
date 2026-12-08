@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/IndexSet/codable_decode_negative_location",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [63, 64]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7eae9cbb70844e07ad5cb2297051e4c83744c394274429382a9933f115473e88"
+}

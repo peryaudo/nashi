@@ -145,12 +145,7 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
             let item = try list.nestedContainer(keyedBy: RangeCodingKeys.self)
             let location = try item.decode(Int.self, forKey: .location)
             let length = try item.decode(Int.self, forKey: .length)
-            let (end, overflow) = location.addingReportingOverflow(length)
-            guard length >= 0, !overflow else {
-                throw DecodingError.dataCorruptedError(forKey: .length, in: item,
-                                                       debugDescription: "The range does not form a Range<Int>.")
-            }
-            insert(integersIn: location..<end)
+            insert(integersIn: location..<(location + length))
         }
     }
 

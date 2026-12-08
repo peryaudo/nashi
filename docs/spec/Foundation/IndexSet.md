@@ -309,6 +309,10 @@ Text and encoded forms
   and `ExpressibleByArrayLiteral` together (`compile_conformances_IndexSet_unbridged`).
 - Decoding the JSON array `[1, 2, 3]` as an `IndexSet` throws (`codable_decode_wrong_shape`),
   and the error is `DecodingError.typeMismatch` (`codable_decode_wrong_shape_error`).
+- Decoding the one range location -1, length 3 does not throw and gives the set whose one
+  range is 63..<64 (`codable_decode_negative_location`, oracle run of 2026-12-07). This
+  contradicts the statement this memo made before that run (a negative location is held as
+  -1..<2, as plain integer arithmetic gives), and no documented rule yields it; see "Not probed".
 - The mirror of `S` has one child labeled `ranges` (`mirror_children`); the empty set's mirror
   has the same one label (`mirror_empty_set`). The child's value is a `[Range<Int>]` holding
   1..<5, 7..<10, 13..<14, not an array of closed ranges and not a `RangeView`
@@ -437,8 +441,9 @@ Other
 The ordinary cases of the documented behavior (counting, ends, set algebra, iteration, index
 movement, the `SetAlgebra` and `Collection` defaults used as interaction cases) are recorded by
 the remaining goldens of the directory; they agree with "Documented behavior" and add nothing
-to it. No answer of this area is one datum per point of a domain without a rule (the two texts
-above follow the patterns shown), so nothing has to be recorded whole.
+to it. One answer is one datum of a domain without a rule: the decode of a negative location
+(`codable_decode_negative_location`). It is the only point of that domain with a golden, so
+it cannot be recorded whole; the points it lacks are named under "Not probed".
 
 ## Not probed
 
@@ -457,14 +462,13 @@ any of them. A negative integer is held and moved by plain integer arithmetic, a
 (a probe giving `insert(-1)`, `contains(-1)`, or a shift below zero would settle it, if the
 oracle's process survived it); an index is used as the integer and range it carries, and a
 subscript of a `RangeView` traps as an array does. A decoded range whose `length` is negative
-or whose end overflows throws `DecodingError.dataCorrupted`, since it cannot form a
-`Range<Int>`; a negative `location` is held as other negatives are. Those three decodes are
-no longer open: the public probes `codable_decode_negative_length` (location 1, length -1),
-`codable_decode_negative_location` (location -1, length 3) and
-`codable_decode_overflowing_end` (location `Int.max - 1`, length 4) record whether each
-throws, the kind of `DecodingError`, or the set it gives. They have no goldens yet; if the
-oracle's process ends on one, it is recorded under "Ended the process" and this paragraph
-states the implementation's choice for it again.
+or whose end overflows ends the process (see "Ended the process"). A decoded negative `location`
+is held as plain integer arithmetic gives (location -1, length 3 gives -1..<2), which the oracle
+contradicts: it gives 63..<64 (`codable_decode_negative_location`). One datum gives no rule for
+other negative locations or lengths, so the implementation does not fit it and that public
+probe fails on the target. The probes that would settle the domain: decodes (and, apart from
+`Codable`, `insert(integersIn:)`) of location -1 with lengths 1, 2, 64 and 65, of locations
+-2 and -64 with length 1, and of location -1 length 3 into a set that already holds 10..<12.
 
 The key order of the encoded form without `.sortedKeys` stays open: the oracle's three runs of
 `codable_json_key_order` did not agree (`quarantine.txt`), so the same probe on the same build
@@ -474,6 +478,21 @@ depend on it: the keys and values of each object of the form without `.sortedKey
 object's keys sorted after decoding, and the form's length in bytes (which also shows whether
 it has whitespace). The implementation writes `location` before `length`, one of the orders
 the documentation permits.
+
+## Ended the process
+
+Source: the oracle run of 2026-12-07 of this area. It wrote no golden for the two public probes
+below, while it wrote one for `codable_decode_negative_location`, which shares their prefix; a
+probe that ends the process gets no golden (PROMPT.md §7.2). Neither range can be formed as a
+`Range<Int>`, which every range member of [IS] takes.
+
+- `codable_decode_negative_length` (location 1, length -1). Precondition: the decoded `length`
+  is not negative, so that `location..<(location + length)` is a range.
+- `codable_decode_overflowing_end` (location `Int.max - 1`, length 4). Precondition:
+  `location + length` does not overflow `Int`.
+
+The implementation traps on exactly these two preconditions, through the range formation and
+the checked addition, and throws no `DecodingError` for them.
 
 ## Probes
 
