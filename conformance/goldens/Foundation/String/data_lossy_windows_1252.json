@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/String/data_lossy_windows_1252",
+  "records": [
+    {
+      "key": "czech",
+      "kind": "value",
+      "value": [63]
+    },
+    {
+      "key": "cjk",
+      "kind": "value",
+      "value": [97, 63, 98]
+    },
+    {
+      "key": "undefined",
+      "kind": "value",
+      "value": [63, 63, 63]
+    },
+    {
+      "key": "emoji",
+      "kind": "value",
+      "value": [120, 63, 63, 121]
+    },
+    {
+      "key": "kana",
+      "kind": "value",
+      "value": [63]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac6fdd8623317245430b510df94d18f6e0a745c4bcfe8050555e2481fe1d2788"
+}

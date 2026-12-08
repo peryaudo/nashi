@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/String/data_lossy_shift_jis",
+  "records": [
+    {
+      "key": "latin",
+      "kind": "value",
+      "value": [97, 63, 98]
+    },
+    {
+      "key": "euro",
+      "kind": "value",
+      "value": [63]
+    },
+    {
+      "key": "czech",
+      "kind": "value",
+      "value": [63]
+    },
+    {
+      "key": "emoji",
+      "kind": "value",
+      "value": [120, 63, 63, 121]
+    },
+    {
+      "key": "mixed",
+      "kind": "value",
+      "value": [130, 160, 63, 131, 65]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e8eecf4d2e0f7d902ad8837b8f172dd105ab25017e8deb3d76080dd818436ab"
+}

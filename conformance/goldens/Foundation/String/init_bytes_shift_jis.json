@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/String/init_bytes_shift_jis",
+  "records": [
+    {
+      "key": "kana",
+      "kind": "value",
+      "value": ["3042", "30a2"]
+    },
+    {
+      "key": "halfwidth",
+      "kind": "value",
+      "value": ["ff71", "ff9f"]
+    },
+    {
+      "key": "backslash",
+      "kind": "value",
+      "value": ["5c", "7e"]
+    },
+    {
+      "key": "wave",
+      "kind": "value",
+      "value": ["ff5e"]
+    },
+    {
+      "key": "truncated",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e3b4785f5661a1adb1f4344ff0b5542b3b94a634a76e69857df2df99634810f"
+}

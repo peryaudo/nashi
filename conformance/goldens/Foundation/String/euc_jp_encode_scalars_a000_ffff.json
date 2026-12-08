@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/euc_jp_encode_scalars_a000_ffff",
+  "records": [
+    {
+      "key": "encodable",
+      "kind": "value",
+      "value": ["ff01:a1 aa", "ff03:a1 f4", "ff04:a1 f0", "ff05:a1 f3", "ff06:a1 f5", "ff08:a1 ca", "ff09:a1 cb", "ff0a:a1 f6", "ff0b:a1 dc", "ff0c:a1 a4", "ff0e:a1 a5", "ff0f:a1 bf", "ff10:a3 b0", "ff11:a3 b1", "ff12:a3 b2", "ff13:a3 b3", "ff14:a3 b4", "ff15:a3 b5", "ff16:a3 b6", "ff17:a3 b7", "ff18:a3 b8", "ff19:a3 b9", "ff1a:a1 a7", "ff1b:a1 a8", "ff1c:a1 e3", "ff1d:a1 e1", "ff1e:a1 e4", "ff1f:a1 a9", "ff20:a1 f7", "ff21:a3 c1", "ff22:a3 c2", "ff23:a3 c3", "ff24:a3 c4", "ff25:a3 c5", "ff26:a3 c6", "ff27:a3 c7", "ff28:a3 c8", "ff29:a3 c9", "ff2a:a3 ca", "ff2b:a3 cb", "ff2c:a3 cc", "ff2d:a3 cd", "ff2e:a3 ce", "ff2f:a3 cf", "ff30:a3 d0", "ff31:a3 d1", "ff32:a3 d2", "ff33:a3 d3", "ff34:a3 d4", "ff35:a3 d5", "ff36:a3 d6", "ff37:a3 d7", "ff38:a3 d8", "ff39:a3 d9", "ff3a:a3 da", "ff3b:a1 ce", "ff3c:a1 c0", "ff3d:a1 cf", "ff3e:a1 b0", "ff3f:a1 b2", "ff40:a1 ae", "ff41:a3 e1", "ff42:a3 e2", "ff43:a3 e3", "ff44:a3 e4", "ff45:a3 e5", "ff46:a3 e6", "ff47:a3 e7", "ff48:a3 e8", "ff49:a3 e9", "ff4a:a3 ea", "ff4b:a3 eb", "ff4c:a3 ec", "ff4d:a3 ed", "ff4e:a3 ee", "ff4f:a3 ef", "ff50:a3 f0", "ff51:a3 f1", "ff52:a3 f2", "ff53:a3 f3", "ff54:a3 f4", "ff55:a3 f5", "ff56:a3 f6", "ff57:a3 f7", "ff58:a3 f8", "ff59:a3 f9", "ff5a:a3 fa", "ff5b:a1 d0", "ff5c:a1 c3", "ff5d:a1 d1", "ff61:8e a1", "ff62:8e a2", "ff63:8e a3", "ff64:8e a4", "ff65:8e a5", "ff66:8e a6", "ff67:8e a7", "ff68:8e a8", "ff69:8e a9", "ff6a:8e aa", "ff6b:8e ab", "ff6c:8e ac", "ff6d:8e ad", "ff6e:8e ae", "ff6f:8e af", "ff70:8e b0", "ff71:8e b1", "ff72:8e b2", "ff73:8e b3", "ff74:8e b4", "ff75:8e b5", "ff76:8e b6", "ff77:8e b7", "ff78:8e b8", "ff79:8e b9", "ff7a:8e ba", "ff7b:8e bb", "ff7c:8e bc", "ff7d:8e bd", "ff7e:8e be", "ff7f:8e bf", "ff80:8e c0", "ff81:8e c1", "ff82:8e c2", "ff83:8e c3", "ff84:8e c4", "ff85:8e c5", "ff86:8e c6", "ff87:8e c7", "ff88:8e c8", "ff89:8e c9", "ff8a:8e ca", "ff8b:8e cb", "ff8c:8e cc", "ff8d:8e cd", "ff8e:8e ce", "ff8f:8e cf", "ff90:8e d0", "ff91:8e d1", "ff92:8e d2", "ff93:8e d3", "ff94:8e d4", "ff95:8e d5", "ff96:8e d6", "ff97:8e d7", "ff98:8e d8", "ff99:8e d9", "ff9a:8e da", "ff9b:8e db", "ff9c:8e dc", "ff9d:8e dd", "ff9e:8e de", "ff9f:8e df", "ffe3:a1 b1", "ffe5:a1 ef"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67919201a1273b401d8311c67abf69c097dc4e931aeb53a4018d3e73a04a7472"
+}

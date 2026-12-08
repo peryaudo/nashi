@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/percent_path_colon_without_slash",
+  "records": [
+    {
+      "key": "a:b",
+      "kind": "value",
+      "value": "a%3Ab"
+    },
+    {
+      "key": ":",
+      "kind": "value",
+      "value": "%3A"
+    },
+    {
+      "key": "a:b:c",
+      "kind": "value",
+      "value": "a%3Ab%3Ac"
+    },
+    {
+      "key": "x:",
+      "kind": "value",
+      "value": "x%3A"
+    },
+    {
+      "key": ":y",
+      "kind": "value",
+      "value": "%3Ay"
+    },
+    {
+      "key": "dir:name.txt",
+      "kind": "value",
+      "value": "dir%3Aname.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "999821558328c7cb109398370e0965b00b050977f7ea89f681a2e35eea574c03"
+}

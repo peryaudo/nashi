@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/String/percent_host_brackets_unpaired",
+  "records": [
+    {
+      "key": "[::1",
+      "kind": "value",
+      "value": "%5B%3A%3A1"
+    },
+    {
+      "key": "::1]",
+      "kind": "value",
+      "value": "%3A%3A1%5D"
+    },
+    {
+      "key": "a[::1]",
+      "kind": "value",
+      "value": "a%5B%3A%3A1%5D"
+    },
+    {
+      "key": "[::1]a",
+      "kind": "value",
+      "value": "%5B%3A%3A1%5Da"
+    },
+    {
+      "key": "[",
+      "kind": "value",
+      "value": "%5B"
+    },
+    {
+      "key": "]",
+      "kind": "value",
+      "value": "%5D"
+    },
+    {
+      "key": "x:y",
+      "kind": "value",
+      "value": "x%3Ay"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d4269b18462ac5bc8a22b6be56168bd60f8776842fa2e20797b577e53fa16ab"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/windows_1252_encode_scalars_0300_ffff",
+  "records": [
+    {
+      "key": "encodable",
+      "kind": "value",
+      "value": ["2013:96", "2014:97", "2018:91", "2019:92", "201a:82", "201c:93", "201d:94", "201e:84", "2020:86", "2021:87", "2022:95", "2026:85", "2030:89", "2039:8b", "203a:9b", "20ac:80", "2122:99"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fde867aa02e5aa07b2c07838d22027371fa1f52748f983578d8ad955981e156b"
+}

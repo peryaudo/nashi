@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/percent_host_bracketed",
+  "records": [
+    {
+      "key": "[::1]",
+      "kind": "value",
+      "value": "[::1]"
+    },
+    {
+      "key": "[fe80::a b]",
+      "kind": "value",
+      "value": "[fe80::a%20b]"
+    },
+    {
+      "key": "[v1.x:y]",
+      "kind": "value",
+      "value": "[v1.x:y]"
+    },
+    {
+      "key": "[]",
+      "kind": "value",
+      "value": "[]"
+    },
+    {
+      "key": "[[x]]",
+      "kind": "value",
+      "value": "[%5Bx%5D]"
+    },
+    {
+      "key": "[a/b@c]",
+      "kind": "value",
+      "value": "[a%2Fb%40c]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcd1f4d88ce37ef609f178cfebaea454de4d12ef50f6bbe64557f48cdb94d4a8"
+}

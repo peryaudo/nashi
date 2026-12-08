@@ -1,0 +1,83 @@
+{
+  "probe": "Foundation/String/maximumLengthOfBytes_every_encoding",
+  "records": [
+    {
+      "key": "ascii",
+      "kind": "value",
+      "value": [4, 0, 1]
+    },
+    {
+      "key": "nonLossyASCII",
+      "kind": "value",
+      "value": [24, 0, 6]
+    },
+    {
+      "key": "isoLatin1",
+      "kind": "value",
+      "value": [4, 0, 1]
+    },
+    {
+      "key": "macOSRoman",
+      "kind": "value",
+      "value": [4, 0, 1]
+    },
+    {
+      "key": "windowsCP1252",
+      "kind": "value",
+      "value": [4, 0, 1]
+    },
+    {
+      "key": "utf8",
+      "kind": "value",
+      "value": [12, 0, 3]
+    },
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": [8, 0, 2]
+    },
+    {
+      "key": "utf16BigEndian",
+      "kind": "value",
+      "value": [8, 0, 2]
+    },
+    {
+      "key": "utf16LittleEndian",
+      "kind": "value",
+      "value": [8, 0, 2]
+    },
+    {
+      "key": "utf32",
+      "kind": "value",
+      "value": [16, 0, 4]
+    },
+    {
+      "key": "utf32BigEndian",
+      "kind": "value",
+      "value": [16, 0, 4]
+    },
+    {
+      "key": "utf32LittleEndian",
+      "kind": "value",
+      "value": [16, 0, 4]
+    },
+    {
+      "key": "unicode",
+      "kind": "value",
+      "value": [8, 0, 2]
+    },
+    {
+      "key": "shiftJIS",
+      "kind": "value",
+      "value": [8, 0, 2]
+    },
+    {
+      "key": "japaneseEUC",
+      "kind": "value",
+      "value": [12, 0, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33f0d3de7f8f659b88d74d9c4d5a0a1170127458d09b31ee7fa1300a9f8ed2a2"
+}

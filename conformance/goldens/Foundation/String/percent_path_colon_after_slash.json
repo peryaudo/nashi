@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/percent_path_colon_after_slash",
+  "records": [
+    {
+      "key": "a/b:c",
+      "kind": "value",
+      "value": "a/b:c"
+    },
+    {
+      "key": "/:",
+      "kind": "value",
+      "value": "/:"
+    },
+    {
+      "key": "x/y/z:w:v",
+      "kind": "value",
+      "value": "x/y/z:w:v"
+    },
+    {
+      "key": "/a:b/c:d",
+      "kind": "value",
+      "value": "/a:b/c:d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2e2a8b1a732ad42541518c3fbc5f08d5f1c1afaf434b582a797f9ae24f454eb"
+}

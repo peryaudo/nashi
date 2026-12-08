@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/init_data_shift_jis_extensions",
+  "records": [
+    {
+      "key": "nec_row13",
+      "kind": "value",
+      "value": ["2460", "2160"]
+    },
+    {
+      "key": "ibm_ext",
+      "kind": "value",
+      "value": ["2170", "7e8a"]
+    },
+    {
+      "key": "user_defined",
+      "kind": "value",
+      "value": ["e000"]
+    },
+    {
+      "key": "yen_overline",
+      "kind": "value",
+      "value": ["5c", "7e", "7f"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76cc4100df123dc95037d61eb29b53f8a53caa63ef0387a0b702566cac245bfa"
+}
