@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_empty_string_full_date_option",
+  "records": [
+    {
+      "key": "pattern",
+      "kind": "value",
+      "value": "2001-01-01"
+    },
+    {
+      "key": "emptyText",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73333a45c1259c65aade250228e83cd2666e6ca402f42766e62919082e9b93b3"
+}

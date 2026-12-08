@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_empty_string_time_zone_option",
+  "records": [
+    {
+      "key": "pattern",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "emptyText",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6737335ffadb188e6101814fdc05ea934dcfd83ebc57dbafdea30748c47d1e67"
+}

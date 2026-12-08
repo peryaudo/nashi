@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_empty_string_internet_date_time_option",
+  "records": [
+    {
+      "key": "pattern",
+      "kind": "value",
+      "value": "2001-01-01T00:00:00Z"
+    },
+    {
+      "key": "emptyText",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea8c29111634128b3cb0b132ffc7ebaf09085bc9520cf5e6ed2bc41147086a49"
+}

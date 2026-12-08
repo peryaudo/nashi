@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_empty_string_separator_only_option",
+  "records": [
+    {
+      "key": "pattern",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "emptyText",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b4f8642fcd7a44c97874520e3e8bee3af2cac148fa44f5382a0b2932b0121e8"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ISO8601DateFormatter/date_from_empty_string_year_month_option",
+  "records": [
+    {
+      "key": "pattern",
+      "kind": "value",
+      "value": "200101"
+    },
+    {
+      "key": "emptyText",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "207f3b9af9a8ef0c1de32dda0d535e487451ad07d424aedb059f101daf2f3f0f"
+}
