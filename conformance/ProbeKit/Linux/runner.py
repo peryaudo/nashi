@@ -75,7 +75,7 @@ MAX_BUILD_LOG = 64 * 1024 * 1024
 # seconds of the parts that were built at the first asking are not counted).
 MAX_BUILDS = 200
 MAX_BUILD_SECONDS = 3600.0
-APART_FROM = 25
+FIRST_FROM = 25
 # How often a build that was ended is asked for again, each time with fewer CPUs for its jobs.
 ENDED_RETRIES = 2
 # Where harness/limited takes the number of CPUs a command started in the worktree may see.
@@ -409,10 +409,10 @@ class Runner:
     max_builds = MAX_BUILDS
     max_build_seconds = MAX_BUILD_SECONDS
     part_probes = PART_PROBES
-    # More probes than this that an earlier run left out on something that has changed are built
-    # apart from the others first: about what one job of the compiler takes, and so what one
-    # failed build of all names when they are staged first.
-    apart_from = APART_FROM
+    # More probes than this that an earlier run left out on something that has changed are staged
+    # first from the first build of a part on: about what one batch of the compiler takes, and
+    # so what one failed build of all names at least when they are staged first.
+    first_from = FIRST_FROM
     clock = staticmethod(time.monotonic)
 
     def __init__(self, root, gateway=None, registry=None, limiter=None, host=None, pinned_hashing=True):
@@ -1277,44 +1277,19 @@ class Runner:
         # of the package that has changed: none of them is left out on what that run found.
         # A few are found by the builds of all: once a failed build has named probes, the
         # pending ones it did not name are staged first, so that the compiler gets to them
-        # together in the next build. More than a failed build names are first built apart
-        # from every other probe, as often as it takes: `named` are the ones those builds
-        # name, and the build of all then stages them first and, when it fails on one of
-        # them, leaves the others of them out as well.
+        # together in the next build. More than one batch of the compiler holds are staged
+        # first from the first build on. The driver splits a module's sources into consecutive batches of
+        # at most 25, and into no fewer batches than it has CPUs, so a stage of few sources
+        # gets batches of one or two and a failed build names a few; a build of all fills
+        # the batches, and the ones the compiler starts with hold the pending probes alone.
         trusted = {identifier: entry for identifier, entry in kept.items() if not still or identifier in doubted}
         excluded = {identifier: entry for identifier, entry in kept.items() if identifier not in trusted}
-        apart = [probe for probe in probes if probe.id in pending]
-        if len(apart) <= self.apart_from or len(apart) == len(probes) - len(excluded):
-            apart = []
-        settled, named = bool(apart), {}
-        if apart:
-            sys.stderr.write("conform: %d probes that an earlier run left out are built apart from the others first\n" % len(apart))
-        for probe in apart:
-            probe.first = True
-        while apart:
-            self.left_out = counts()
-            _, answer, blamed, stray = self.attempt(apart + own)
-            if answer is None:
-                break
-            if any(probe.id in blamed for probe in own):
-                raise self.outside(own, answer, blamed, stray)
-            if blamed:
-                named.update(blamed)
-            else:
-                # It breaks the build of whatever it is in.
-                probe, detail, placed = self.culprit(apart, own, stray)
-                excluded[probe.id] = (detail, found(probe, placed))
-                pending.discard(probe.id)
-            apart = [probe for probe in apart if probe.id not in named and probe.id not in excluded]
-            keep(elsewhere | pending)
-            sys.stderr.write("conform: build %d, of those probes alone, failed; it and the builds before it named %d of them\n" % (self.builds, len(named)))
-            sys.stderr.flush()
-        if settled:
-            # The others compile beside one another: the build of all takes them as any probe.
-            pending &= set(named)
-            for probe in probes:
-                probe.first = probe.id in named
-        moved = settled
+        ahead = [probe for probe in probes if probe.id in pending]
+        moved = self.first_from < len(ahead) < len(probes) - len(excluded)
+        for probe in probes:
+            probe.first = moved and probe.id in pending
+        if moved:
+            sys.stderr.write("conform: %d probes that an earlier run left out are staged first from the first build on\n" % len(ahead))
         while True:
             staged = [probe for probe in probes if probe.id not in excluded]
             self.left_out = counts()
@@ -1332,22 +1307,12 @@ class Runner:
             again = {identifier: entry for identifier, entry in trusted.items() if identifier not in excluded}
             excluded.update(again)
             trusted = {}
-            beside = {}
-            if any(identifier in excluded for identifier in named):
-                # The compiler got to the probes staged first, and those of them it did not
-                # name here it named in the build of them alone.
-                by_id = {probe.id: probe for probe in staged}
-                beside = {identifier: (detail, found(by_id[identifier], True)) for identifier, detail in named.items() if identifier not in excluded}
-                excluded.update(beside)
-                named = {}
             pending -= set(excluded)
             keep(elsewhere | pending)
             failed()
             if again:
                 sys.stderr.write("conform: %d of them were not named by this build and stay left out as an earlier run found them, "
                                  "their sources and the package being as they were\n" % len(again))
-            if beside:
-                sys.stderr.write("conform: %d of them were not named by this build and stay left out as the build of them alone named them\n" % len(beside))
             if blamed and pending and not moved:
                 moved = True
                 for probe in staged:

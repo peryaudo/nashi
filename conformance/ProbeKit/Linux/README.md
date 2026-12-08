@@ -137,7 +137,7 @@ What a run does with a probe of the list depends on what has changed since the l
   anything of the package or any probe of the build: the probe is tried again, and it is never
   `build_error` on what the earlier run found, so the list hides no probe that such a change
   lets compile. How it is tried depends on how many such probes the build has:
-  - At most 25 (about what one job of the compiler takes), or when they are all the build has:
+  - At most 25 (about what one batch of the compiler takes), or when they are all the build has:
     none is left out before a build of all has named it. The first build stages each where every
     probe lies. When that build fails and names probes, the ones still to be tried are staged
     first from then on, once in a run (`Stage/again/`, and `again_` in place of `held_` for a
@@ -146,24 +146,28 @@ What a run does with a probe of the list depends on what has changed since the l
     build wherever they lie in the tree (measured once on the 6,018 public probes of cycle 14,
     181 of which do not compile: 25 failed builds from nothing, 6 this way). One that no build
     names is in the build that succeeds, and runs.
-  - More: they are first built apart, with the runner's own probes and no other probe of the
-    tree, again without the ones each failed build named, until a build of them succeeds or none
-    is left. A failed build of the whole tree took two to four minutes on the 9,100 probes of
-    cycle 24 and named 25 to 50 of them, so 223 such probes took 16 builds and more than the
-    3600 seconds of the budget; a build of them alone compiles a few hundred sources. The probes
-    that compile apart are staged in the build of all like any probe. The ones a build apart
-    named are not left out on that alone, because the build of all holds declarations the build
-    apart lacks: they are staged first in the build of all, which says of them all that they
-    compile when it succeeds. When it fails and names one of them, the compiler has got to
-    them, and the others of them are left out too, with the diagnostics of the build apart;
-    when it names none of them they stay staged. So the builds of all are one that fails, at
-    most, for all of them together, and the one that succeeds. What this decides without a
-    build of all naming the probe is one case: a probe that compiles only with a declaration in
-    another probe's file, tried in the same run as one that still does not compile, is
-    `build_error` until its source or what it reaches of the package changes again; a probe
-    ought to need no other ("Filters").
+  - More: they are staged first from the first build of all on, and each failed build leaves out
+    the ones it names, as above. The Swift driver splits the sources of a module into consecutive
+    batches, in the order of their paths, of at most 25 sources and no fewer batches than it has
+    CPUs (`numberOfBatchPartitions` of swift-driver, Apple's official OSS), a failed batch names
+    the errors of all of its sources, and the build starts no batch once one has failed. So the
+    first batches of a build of all hold the probes staged first and no other, and a failed
+    build names those of the batch that failed first and of any that ended with it: 25 to a
+    batch in a part of 25 sources for every CPU or more, fewer in a smaller part, whose batches
+    are smaller. A stage of those probes alone, as runs built them until cycle 66, has batches
+    of one or two sources on a machine of 32 CPUs, and a failed build names that many: the 729
+    probes that a change of a file under `Sources/Foundation` or of ProbeKit sends back took
+    more than the 200 builds of the budget that way (requests `000006`, `000007`, `000009`, and
+    `000012` of the merge queue). Measured on the 11,775 public probes of Foundation in 23
+    parts, 1,104 of which do not compile, after a change of a file of ProbeKit: built apart,
+    the run stopped after 200 builds and 947 seconds with 910 of them found; this way it ended
+    after 98 builds in 955 seconds (75 failed, 276 seconds; 23 succeeded, 439 seconds), as many
+    builds as the run before it took to find them from a list of another tree, with the same
+    1,104 left out. None of these probes is left out on what an earlier run found or on what a
+    build of other probes found: each is left out when a build of all of its run names it, so
+    its verdict is that of a run that finds every probe again.
 
-  A line on standard error gives the number staged first or built apart, and no name. A build
+  A line on standard error gives the number staged first, and no name. A build
   that fails without an error placed in a probe (the search by halving) moves none.
 
 A run that does not build the holdout keeps what the list says of a holdout probe while that
@@ -192,9 +196,9 @@ with ` | ` between them), and `earlier`
 lists the ids that an earlier run found on something that has changed and that no build has
 settled since: the probes of a run that was stopped before it got to them, and holdout probes
 as said above. `carried` lists the ids of the entries that a run which did not build their
-probes kept through a change of the tree, as said above, and those that a run which was stopped
-while it built probes apart had yet to stage once; an entry leaves it when a build settles
-it. A list without `earlier` or `carried` has none. A probe that has left the tree leaves the list.
+probes kept through a change of the tree, as said above; an entry leaves it when a build
+settles it. A list without `earlier` or `carried` has none. A probe that has left the tree
+leaves the list.
 A list of the format before, `{"cache": 2}` with the same members but `sources`, is read as one
 whose probes have changed, and its entries were found on signatures of all of the package, which
 no probe has now where the manifest gives the targets: the first run after the change of format
@@ -202,13 +206,12 @@ tries each again. A list of the format before that, `{"cache": 1, "signature", "
 without `earlier`, says of no probe what it was found on: its ids are read as `earlier`, so the
 first run tries each again as well, and does not start from nothing.
 
-One run asks for at most 200 builds, counting those of the search by halving and those of the
-probes built apart, and for none once
+One run asks for at most 200 builds, counting those of the search by halving, and for none once
 3600 seconds have passed since it asked for the first; a build already asked for is waited for.
 Every build counts toward the seconds, the ones of a search by halving that succeed too, since
 none of them ends the run; the build that does is the last one asked for, so the time it takes
-on a large tree stops no run. The probes to try again cost builds of them alone and one failed
-build of all at most, whatever their number, so the seconds bound a run that does not get on.
+on a large tree stops no run. The probes to try again cost about one failed build for every
+batch of the compiler they fill, so the seconds bound a run that does not get on.
 A run that needs more ends with status 3 and a message that gives the builds asked for, the
 seconds, the number of probes left out so far, and both limits. The next run goes on from the
 probes the stopped one kept, as said above. The budget bounds what a cause
@@ -493,7 +496,7 @@ nowhere else. Standard error names a holdout probe only as "a holdout probe of `
 | `.build/conform/self-check/<n>/` | the launches of the self-check, which hold nothing of a probe of the tree |
 | `.harness/limited/cpus` | while a build is waited for, after a build of the run was ended: the CPUs `harness/limited` is asked to give that build ("Builds that are ended") |
 | `Stage/probes/<function>.swift` | during a run: a staged public probe; the compiler takes no two files of one name, so the file is named after the function |
-| `Stage/again/<function>.swift` | during a run: a public probe that an earlier run left out, staged first or built apart ("What a run does") |
+| `Stage/again/<function>.swift` | during a run: a public probe that an earlier run left out, staged first ("What a run does") |
 | `Stage/conformance/holdout/` | during a run: the staged holdout probes, under names that say nothing (`held_<hash>.swift`, staged first `again_<hash>.swift`), the table, and `Staged.swift` |
 
 The runner writes only through real directories. A symbolic link, a FIFO, or a file where a

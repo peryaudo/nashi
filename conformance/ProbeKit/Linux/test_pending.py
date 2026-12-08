@@ -6,9 +6,11 @@ real `swift package dump-package` reads, as the runner reads them.
 What must hold: a change below one module's sources leaves the entry of a probe that cannot
 reach the module as it is, at no build, and has every probe that can reach it tried again; no
 probe is `build_error` on what an earlier run found once something it reaches has changed, so
-one that compiles now is built, run, and judged; many such probes are built apart from the
-others, so that the builds of the whole tree are one that fails at most and the one that
-succeeds, whatever their number; and the seconds of the budget run from the first build asked
+one that compiles now is built, run, and judged; many such probes are staged first in every
+build of all, so that a failed build names as many of them as the compiler's batches that ran
+hold, and a change that every entry reaches (a file of a part, or of ProbeKit) ends in about
+one build for every batch they fill, with the verdicts and the record of a run from nothing;
+and the seconds of the budget run from the first build asked
 for through every build, those of a search by halving that succeed too, while the build that
 ends the run is not stopped for the time its tree takes.
 
@@ -26,7 +28,7 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import runner  # noqa: E402
-from test_runner import RunnerCase, Tree  # noqa: E402
+from test_runner import RunnerCase, Tree, judge  # noqa: E402
 
 # Alpha is built on Base; Beta and Dash-ed stand alone; Apart is a target the stage does not
 # depend on, so no probe is compiled against it as a module.
@@ -299,8 +301,9 @@ class Untold(PackageCase):
             self.assertIsNone(runner.swift_command(self.tree.root))
 
 
-class Apart(PackageCase):
-    """More probes to try again than a failed build names are built apart from the others."""
+class First(PackageCase):
+    """More probes to try again than one batch of the compiler takes are staged first from the
+    first build of all on."""
 
     FINE = ["Other/Area/fine%02d" % index for index in range(12)]
     KEPT = ["Beta/Area/broken", "Other/Area/broken"]
@@ -322,7 +325,7 @@ class Apart(PackageCase):
         self.assertEqual(self.list(), (sorted(broken + waits + self.KEPT), []))
         return broken, waits
 
-    def test_the_builds_of_the_whole_tree_are_two_whatever_the_number_of_probes_to_try_again(self):
+    def test_they_are_staged_first_in_every_build_and_each_failed_build_names_what_it_got_to(self):
         for count in (32, 64):
             with self.subTest(count=count):
                 self.tree = Tree(self)
@@ -330,22 +333,14 @@ class Apart(PackageCase):
                 broken, waits = self.many(count, waiting=3)
                 self.change("Sources/Alpha/Api.swift")
                 calls, printed = self.run_printing()
-                apart = [call for call in calls if call[1] == []]
-                whole = [call for call in calls if call[1] != []]
-                # The builds apart come first, hold the probes of Alpha that the list had and
-                # no other probe of the tree, and each is without what the ones before named.
-                self.assertEqual(calls, apart + whole)
-                self.assertEqual(apart[0], (sorted(broken + waits), []))
-                self.assertEqual(apart[-1], (waits, []))
-                self.assertEqual(len(apart), count // 8 + 1)
-                for earlier, later in zip(apart, apart[1:]):
-                    self.assertLess(set(later[0]), set(earlier[0]))
-                # One build of all that fails on the probes staged first, and the one that succeeds.
-                self.assertEqual(whole, [(broken, sorted(self.FINE + waits)), ([], sorted(self.FINE + waits))])
-                self.assertEqual(printed.splitlines()[0], "conform: %d probes that an earlier run left out are built apart from the others first" % (count + 3))
-                self.assertEqual(printed.splitlines()[-2:], [
-                    "conform: build %d failed; %d of %d probes are left out so far because they do not compile" % (len(calls) - 1, count + 2, count + 17),
-                    "conform: %d of them were not named by this build and stay left out as the build of them alone named them" % (count - 8)])
+                # Every build is of all: the probes of Alpha that the list had are staged first,
+                # each build without what the ones before named, the others where they lie.
+                self.assertEqual(calls, [(sorted(broken[index:] + waits), sorted(self.FINE)) for index in range(0, count, 8)]
+                                 + [(waits, sorted(self.FINE))])
+                self.assertEqual(printed.splitlines()[0], "conform: %d probes that an earlier run left out are staged first from the first build on" % (count + 3))
+                self.assertEqual(printed.splitlines()[-1], "conform: build %d failed; %d of %d probes are left out so far because they do not compile"
+                                 % (len(calls) - 1, count + 2, count + 17))
+                self.assertNotIn("not named by this build", printed)
                 self.assertEqual(self.statuses(broken + waits + self.KEPT + self.FINE),
                                  dict({identifier: "build_error" for identifier in broken + self.KEPT}, **{identifier: "ok" for identifier in waits + self.FINE}))
                 for identifier in broken + self.KEPT:
@@ -355,38 +350,39 @@ class Apart(PackageCase):
                 # The list is of this tree now: one build, with none of them.
                 self.assertEqual(self.run_printing(), ([([], sorted(self.FINE + waits))], ""))
 
-    def test_every_probe_that_compiles_apart_runs_after_one_build_of_them_and_one_of_all(self):
+    def test_every_probe_that_compiles_now_runs_after_one_build(self):
         broken, waits = self.many(0, waiting=30, mode="")
         self.change("Sources/Alpha/Api.swift")
         calls, printed = self.run_printing()
-        self.assertEqual(calls, [(waits, []), ([], sorted(self.FINE + waits))])
-        self.assertEqual(printed, "conform: 30 probes that an earlier run left out are built apart from the others first\n")
+        self.assertEqual(calls, [(waits, sorted(self.FINE))])
+        self.assertEqual(printed, "conform: 30 probes that an earlier run left out are staged first from the first build on\n")
         self.assertEqual(self.statuses(waits), {identifier: "ok" for identifier in waits})
         self.assertEqual(self.list(), (self.KEPT, []))
 
-    def test_as_many_as_one_failed_build_names_are_not_built_apart(self):
-        self.assertEqual(runner.Runner.apart_from, 25)
+    def test_as_many_as_one_batch_takes_are_staged_where_they_lie_in_the_first_build(self):
+        self.assertEqual(runner.Runner.first_from, 25)
         broken, waits = self.many(25, mode="")
         self.change("Sources/Alpha/File.swift")
         calls, printed = self.run_printing()
         self.assertEqual(calls, [([], sorted(broken + self.FINE)), ([], self.FINE)])
-        self.assertNotIn("apart", printed)
+        self.assertNotIn("first", printed)
         self.tree.probe("Alpha/Area/one_more", extra="DOES_NOT_COMPILE")
         self.run_printing()
         self.change("Sources/Alpha/File.swift")
         calls, printed = self.run_printing()
-        self.assertEqual(calls, [(sorted(broken + ["Alpha/Area/one_more"]), []), (sorted(broken + ["Alpha/Area/one_more"]), self.FINE), ([], self.FINE)])
+        self.assertEqual(calls, [(sorted(broken + ["Alpha/Area/one_more"]), self.FINE), ([], self.FINE)])
+        self.assertIn("conform: 26 probes that an earlier run left out are staged first from the first build on\n", printed)
 
-    def test_probes_that_are_all_the_build_has_are_not_built_twice(self):
+    def test_probes_that_are_all_the_build_has_are_not_moved(self):
         self.tree.probe("Alpha/Area/a", extra="NEEDS_FILE Sources/Alpha/Api.swift")
         self.tree.probe("Alpha/Area/b", extra="NEEDS_FILE Sources/Alpha/Api.swift")
         self.run_printing()
         self.change("Sources/Alpha/Api.swift")
-        self.assertEqual(self.run_printing(apart_from=1), ([([], ["Alpha/Area/a", "Alpha/Area/b"])], ""))
+        self.assertEqual(self.run_printing(first_from=1), ([([], ["Alpha/Area/a", "Alpha/Area/b"])], ""))
 
-    def test_a_probe_named_apart_that_the_build_of_all_compiles_runs(self):
-        """The build apart lacks the declarations of the other probes, so what it names is not
-        left out on that: the build of all decides, and here it compiles every one of them."""
+    def test_a_probe_staged_first_that_compiles_beside_another_probe_runs(self):
+        """A probe that compiles only with another probe's declaration is staged with it in
+        every build, and here it compiles."""
         needy = ["Alpha/Area/needs%d" % index for index in range(4)]
         for identifier in needy:
             self.tree.probe(identifier, extra="NEEDS_DECLARATION")
@@ -398,81 +394,78 @@ class Apart(PackageCase):
         # Their module changes, and another probe now declares what they lacked.
         self.change("Sources/Alpha/File.swift")
         self.tree.probe("Other/Area/fine", extra="// PROVIDES_IT")
-        calls, printed = self.run_printing(apart_from=3)
-        # Four builds apart name them one by one. The first build of all fails on the entry
-        # that was kept and names none of them, so they stay staged, and the next succeeds.
-        self.assertEqual(calls, [(needy[index:], []) for index in range(4)]
-                         + [(needy, ["Beta/Area/broken", "Other/Area/fine"]), (needy, ["Other/Area/fine"])])
-        self.assertNotIn("as the build of them alone named them", printed)
+        calls, printed = self.run_printing(first_from=3)
+        # The first build fails on the entry that was kept and names none of them; the next succeeds.
+        self.assertEqual(calls, [(needy, ["Beta/Area/broken", "Other/Area/fine"]), (needy, ["Other/Area/fine"])])
         self.assertEqual(self.statuses(needy + ["Beta/Area/broken"]), dict({identifier: "ok" for identifier in needy}, **{"Beta/Area/broken": "build_error"}))
         self.assertEqual(self.list(), (["Beta/Area/broken"], []))
 
-    def test_a_probe_named_apart_is_left_out_with_the_others_once_the_build_of_all_names_one_of_them(self):
-        """What README.md states as the case the builds apart decide without a build of all
-        naming the probe: it compiles only with another probe's declaration, and is tried in
-        the same run as one that still does not compile."""
+    def test_a_probe_that_compiles_only_beside_another_gets_the_verdict_of_a_run_from_nothing(self):
+        """Tried in the same run as probes that still do not compile, it is left out only when a
+        build names it, as in a run that finds every probe again."""
         for identifier, extra in (("Alpha/Area/a_broken", "DOES_NOT_COMPILE"), ("Alpha/Area/b_needs", "NEEDS_DECLARATION"), ("Alpha/Area/c_broken", "DOES_NOT_COMPILE")):
             self.tree.probe(identifier, extra=extra)
         self.tree.probe("Other/Area/fine", extra="// PROVIDES_IT")
         self.tree.mode("gateway", "first-error")
         self.run_printing()
         self.assertEqual(self.list(), (["Alpha/Area/a_broken", "Alpha/Area/c_broken"], []))
-        self.assertEqual(self.statuses(["Alpha/Area/b_needs"]), {"Alpha/Area/b_needs": "ok"})
         # Without the declaration it joins the list; with it again, only the builds of all can tell.
         self.tree.probe("Other/Area/fine")
         self.run_printing()
         self.tree.probe("Other/Area/fine", extra="// PROVIDES_IT")
         self.run_printing()
-        self.assertEqual(self.list(), (["Alpha/Area/a_broken", "Alpha/Area/b_needs", "Alpha/Area/c_broken"], []))
-        self.change("Sources/Alpha/File.swift")
-        calls, printed = self.run_printing(apart_from=2)
         three = ["Alpha/Area/a_broken", "Alpha/Area/b_needs", "Alpha/Area/c_broken"]
-        self.assertEqual(calls, [(three[index:], []) for index in range(3)] + [(three, ["Other/Area/fine"]), ([], ["Other/Area/fine"])])
-        self.assertIn("conform: 2 of them were not named by this build and stay left out as the build of them alone named them\n", printed)
-        self.assertEqual(self.statuses(three), {identifier: "build_error" for identifier in three})
-        self.assertEqual(self.tree.document("Alpha/Area/b_needs")["detail"], ERROR % "Alpha/Area/b_needs")
-        # Until what it reaches changes again: with few enough to try, the builds of all decide.
+        self.assertEqual(self.list(), (three, []))
         self.change("Sources/Alpha/File.swift")
-        self.run_printing()
+        calls, printed = self.run_printing(first_from=2)
+        self.assertEqual(calls, [(three, ["Other/Area/fine"]), (three[1:], ["Other/Area/fine"]), (["Alpha/Area/b_needs"], ["Other/Area/fine"])])
+        self.assertNotIn("not named by this build", printed)
+        verdicts = {identifier: self.tree.result(identifier) for identifier in three + ["Other/Area/fine"]}
         self.assertEqual(self.statuses(three), {"Alpha/Area/a_broken": "build_error", "Alpha/Area/b_needs": "ok", "Alpha/Area/c_broken": "build_error"})
+        self.assertEqual(self.list(), (["Alpha/Area/a_broken", "Alpha/Area/c_broken"], []))
+        os.unlink(self.tree.path(".build", "conform", "conformance", "holdout", "excluded.json"))
+        self.run_printing()
+        self.assertEqual({identifier: self.tree.result(identifier) for identifier in verdicts}, verdicts)
+        self.assertEqual(self.list(), (["Alpha/Area/a_broken", "Alpha/Area/c_broken"], []))
 
-    def test_a_run_stopped_while_it_builds_apart_keeps_every_probe_as_still_to_try(self):
+    def test_a_run_stopped_while_they_are_staged_first_keeps_what_it_found_and_the_rest_as_still_to_try(self):
         broken, waits = self.many(4, waiting=1, mode="first-error")
         self.change("Sources/Alpha/Api.swift")
         self.tree.mode("gateway", "first-error until %d" % (len(self.tree.gateway_calls()) + 2))
         with self.assertRaises(runner.Stop) as caught:
-            self.run_printing(apart_from=3)
+            self.run_printing(first_from=3)
         self.assertEqual(caught.exception.message, "the build daemon did not answer")
-        # Nothing of what the builds apart named is in the list as found: no build of all has seen it.
-        self.assertEqual(self.list(), (self.KEPT, sorted(broken + waits)))
+        # What the two failed builds of all named is found; the rest is still to try.
+        self.assertEqual(self.list(), (sorted(broken[:2] + self.KEPT), sorted(broken[2:] + waits)))
         self.assertEqual(os.listdir(self.tree.runner.stage), [])
         self.tree.mode("gateway", "first-error")
-        calls, _ = self.run_printing(apart_from=3)
-        self.assertEqual(calls[0], (sorted(broken + waits), []))
+        calls, _ = self.run_printing(first_from=1)
+        self.assertEqual(calls[0], (sorted(broken[2:] + waits), sorted(self.FINE)))
         self.assertEqual(self.statuses(broken + waits), dict({identifier: "build_error" for identifier in broken}, **{identifier: "ok" for identifier in waits}))
         self.assertEqual(self.list(), (sorted(broken + self.KEPT), []))
 
-    def test_a_run_stopped_while_it_builds_apart_keeps_the_entries_it_has_yet_to_stage_once(self):
+    def test_a_run_stopped_at_its_first_build_leaves_the_list_as_it_was(self):
         """After a change of another probe the entries that are kept are staged once in the
-        first build of all. A run that is stopped before that build has written the signatures
-        of the tree as it is, and must not leave them as entries that nothing has changed for."""
+        first build of all. A run that is stopped before that build has answered writes no
+        signature of the tree as it is, so the next run stages them once too."""
         broken, waits = self.many(4, mode="first-error")
+        cache = self.tree.path(".build", "conform", "conformance", "holdout", "excluded.json")
+        with open(cache, "rb") as f:
+            before = f.read()
         self.change("Sources/Alpha/File.swift")
         self.tree.probe("Other/Area/fine00", extra="// PROVIDES_IT")
-        self.tree.mode("gateway", "first-error until %d" % (len(self.tree.gateway_calls()) + 2))
+        self.tree.mode("gateway", "first-error until %d" % len(self.tree.gateway_calls()))
         with self.assertRaises(runner.Stop):
-            self.run_printing(apart_from=3)
-        self.assertEqual(self.list(), (self.KEPT, broken))
-        with open(self.tree.path(".build", "conform", "conformance", "holdout", "excluded.json")) as f:
-            self.assertEqual(json.load(f)["carried"], self.KEPT)
+            self.run_printing(first_from=3)
+        with open(cache, "rb") as f:
+            self.assertEqual(f.read(), before)
         self.tree.mode("gateway", "first-error")
-        calls, printed = self.run_printing(apart_from=3)
-        whole = [call for call in calls if call[1]]
-        self.assertEqual(whole[0], (broken, sorted(self.FINE + self.KEPT)))
+        calls, printed = self.run_printing(first_from=3)
+        self.assertEqual(calls[0], (broken, sorted(self.FINE + self.KEPT)))
         self.assertIn("conform: 2 of them were not named by this build and stay left out as an earlier run found them", printed)
         self.assertEqual(self.list(), (sorted(broken + self.KEPT), []))
 
-    def test_a_run_stopped_in_the_builds_of_all_keeps_as_still_to_try_only_what_the_builds_apart_named(self):
+    def test_a_run_stopped_in_the_builds_of_all_keeps_as_still_to_try_what_no_build_named(self):
         needy = ["Alpha/Area/needs%d" % index for index in range(4)]
         for identifier in needy:
             self.tree.probe(identifier, extra="NEEDS_DECLARATION")
@@ -483,18 +476,17 @@ class Apart(PackageCase):
         self.run_printing()
         self.change("Sources/Alpha/Api.swift")
         self.tree.probe("Other/Area/fine", extra="// PROVIDES_IT")
-        # Four builds apart that fail and one that succeeds, a build of all that fails on the
-        # entry that was kept, and no answer to the next.
+        # A build of all that fails on the entry that was kept, and no answer to the next.
         before = len(self.tree.gateway_calls())
-        self.tree.mode("gateway", "first-error until %d" % (before + 6))
+        self.tree.mode("gateway", "first-error until %d" % (before + 1))
         with self.assertRaises(runner.Stop):
-            self.run_printing(apart_from=3)
+            self.run_printing(first_from=3)
         calls = [staged(call) for call in self.tree.gateway_calls()[before:]]
-        self.assertEqual(calls[4:], [(["Alpha/Area/waits"], []), (needy, ["Alpha/Area/waits", "Beta/Area/broken", "Other/Area/fine"]), (needy, ["Alpha/Area/waits", "Other/Area/fine"])])
-        # The one that compiled apart is a probe like any other from then on.
-        self.assertEqual(self.list(), (["Beta/Area/broken"], needy))
+        tried = sorted(needy + ["Alpha/Area/waits"])
+        self.assertEqual(calls, [(tried, ["Beta/Area/broken", "Other/Area/fine"]), (tried, ["Other/Area/fine"])])
+        self.assertEqual(self.list(), (["Beta/Area/broken"], tried))
 
-    def test_a_probe_that_breaks_the_build_apart_outside_its_source_is_found_and_left_out(self):
+    def test_a_probe_that_breaks_the_build_outside_its_source_is_found_and_left_out(self):
         for index in range(4):
             self.tree.probe("Alpha/Area/p%d" % index, extra="NEEDS_FILE Sources/Alpha/Api.swift" + ("\n// NEEDS_FILE Sources/Alpha/More.swift" if index == 2 else ""))
         self.tree.probe("Other/Area/fine")
@@ -503,23 +495,89 @@ class Apart(PackageCase):
         self.change("Sources/Alpha/Api.swift")
         self.change("Sources/Alpha/More.swift")
         self.tree.probe("Alpha/Area/p2", extra="// UNPLACED HostError")
-        calls, _ = self.run_printing(apart_from=3)
+        calls, _ = self.run_printing(first_from=3)
         everyone = ["Alpha/Area/p%d" % index for index in range(4)]
-        self.assertEqual(calls[0], (everyone, []))
-        # The search is among them alone, and the build of all is asked for once, without it.
-        self.assertEqual([call for call in calls if call[1]], [([], ["Alpha/Area/p0", "Alpha/Area/p1", "Alpha/Area/p3", "Other/Area/fine"])])
+        self.assertEqual(calls[0], (everyone, ["Other/Area/fine"]))
+        # The search finds it, and the build of all that succeeds is without it.
+        self.assertEqual(calls[-1], (["Alpha/Area/p0", "Alpha/Area/p1", "Alpha/Area/p3"], ["Other/Area/fine"]))
         self.assertIn("the compiler places the error in no probe", self.tree.document("Alpha/Area/p2")["detail"])
-        self.assertEqual(self.statuses(["Alpha/Area/p%d" % index for index in range(4)]),
-                         {"Alpha/Area/p0": "ok", "Alpha/Area/p1": "ok", "Alpha/Area/p2": "build_error", "Alpha/Area/p3": "ok"})
+        self.assertEqual(self.statuses(everyone), {"Alpha/Area/p0": "ok", "Alpha/Area/p1": "ok", "Alpha/Area/p2": "build_error", "Alpha/Area/p3": "ok"})
 
-    def test_the_builds_apart_count_toward_the_builds_of_the_budget(self):
+    def test_the_builds_with_them_first_count_toward_the_builds_of_the_budget(self):
         broken, waits = self.many(6, mode="first-error")
         self.change("Sources/Alpha/File.swift")
         with self.assertRaises(runner.Stop) as caught:
-            self.run_printing(apart_from=3, max_builds=4)
+            self.run_printing(first_from=3, max_builds=4)
         self.assertEqual(caught.exception.status, runner.FAILED)
         self.assertIn("the build still fails after 4 builds in ", caught.exception.message)
-        self.assertEqual(self.list(), (self.KEPT, broken))
+        self.assertEqual(self.list(), (sorted(broken[:4] + self.KEPT), broken[4:]))
+
+
+class Rediscovery(PackageCase):
+    """A change of a part of the package, or of ProbeKit, that every probe the list holds
+    reaches: the run finds them again in about as many builds as the compiler's batches they
+    fill, under the stand-in that batches as the Swift driver does, and ends with what a run
+    from nothing ends with."""
+
+    MODE = "batches 8 2"
+    BROKEN = ["Alpha/Area/broken%02d" % index for index in range(40)]
+    WAITS = ["Alpha/Area/waits%d" % index for index in range(3)]
+    OTHER = ["Other/Area/broken%d" % index for index in range(10)]
+    FINE = ["Other/Area/fine%03d" % index for index in range(150)]
+    PASSING = FINE[:5]
+
+    def setUp(self):
+        super().setUp()
+        for identifier in self.BROKEN + self.OTHER:
+            self.tree.probe(identifier, extra="DOES_NOT_COMPILE")
+        for identifier in self.WAITS:
+            self.tree.probe(identifier, extra="NEEDS_FILE Sources/Alpha/Api.swift")
+            self.tree.golden(identifier)
+        for identifier in self.FINE:
+            self.tree.probe(identifier)
+        for identifier in self.PASSING + self.BROKEN[:2]:
+            self.tree.golden(identifier)
+        self.tree.mode("gateway", self.MODE)
+        self.run_printing()
+        self.assertEqual(self.list(), (sorted(self.BROKEN + self.OTHER + self.WAITS), []))
+
+    def record(self):
+        """Every result document, the list of probes that do not compile, and STATUS.json and
+        the list of passing probes the comparator writes of them."""
+        report = judge.run(self.tree.root, results_dir=self.tree.path(".build", "conform", "conformance", "holdout", "results"), write=True)
+        written = {}
+        for parts in (judge.STATUS_FILE, judge.PASSING_FILES[judge.PUBLIC]):
+            with open(self.tree.path(*parts)) as f:
+                written["/".join(parts)] = f.read()
+        everyone = self.BROKEN + self.WAITS + self.OTHER + self.FINE
+        return {identifier: self.tree.result(identifier) for identifier in everyone}, self.list(), written, len(report.entries)
+
+    def assertAsFromNothing(self, changed, calls, tried, ahead):
+        """The run after `changed` asked for `calls` builds and stages the `tried` probes first
+        until all `ahead` of them are named, and its record is that of a run from nothing."""
+        self.assertEqual(calls[0], (sorted(tried), self.FINE))
+        self.assertEqual(len(calls), ahead)
+        found = self.record()
+        self.assertEqual(found[1], (sorted(set(self.BROKEN + self.OTHER + self.WAITS) - (set(self.WAITS) if changed == "Sources/Alpha/Api.swift" else set())), []))
+        os.unlink(self.tree.path(".build", "conform", "conformance", "holdout", "excluded.json"))
+        self.run_printing()
+        self.assertEqual(self.record(), found)
+
+    def test_a_change_of_one_file_of_a_part_ends_in_two_builds(self):
+        self.change("Sources/Alpha/Api.swift")
+        calls, printed = self.run_printing(max_builds=2)
+        # The 43 probes of Alpha fill the first two batches of 23 of the build of all: one
+        # failed build names the 40 that do not compile, and the next succeeds.
+        self.assertIn("conform: 43 probes that an earlier run left out are staged first from the first build on\n", printed)
+        self.assertEqual(calls[1], (self.WAITS, self.FINE))
+        self.assertAsFromNothing("Sources/Alpha/Api.swift", calls, self.BROKEN + self.WAITS, 2)
+        self.assertEqual(self.statuses(self.WAITS + self.BROKEN[:1]), dict({identifier: "ok" for identifier in self.WAITS}, **{self.BROKEN[0]: "build_error"}))
+
+    def test_a_change_of_probekit_ends_in_three_builds(self):
+        self.change("conformance/ProbeKit/Sources/Recorder.swift")
+        calls, printed = self.run_printing(max_builds=3)
+        self.assertIn("conform: 53 probes that an earlier run left out are staged first from the first build on\n", printed)
+        self.assertAsFromNothing("conformance/ProbeKit/Sources/Recorder.swift", calls, self.BROKEN + self.WAITS + self.OTHER, 3)
 
 
 class Seconds(PackageCase):
