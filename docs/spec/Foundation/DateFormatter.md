@@ -249,6 +249,8 @@ Symbols [sym]
   Unspecified: confirm with a probe. A probe that records `rawValue` of each case and
   `init(rawValue:)` of 0 through 6 and of -1 tells apart whether the cases count up from 0 in
   the order of [FC], take some other numbers, and which numbers give `nil`.
+  Public probes `Context_raw_values` (the six raw values) and `Context_init_rawValue_range`
+  (`init(rawValue:)` of -1 through 6) record it.
 
 `Style`, `Behavior` [St], [Be], [raw]
 - Enumerations with `init?(rawValue: UInt)`; `rawValue` is the requirement of
@@ -568,6 +570,9 @@ Pattern letters in `string(from:)` (the standard [DFG] refers to is not a source
   `doesRelativeDateFormatting_distant_date_with_dateFormat`,
   `doesRelativeDateFormatting_distant_date_without_styles`. With a time style next to the date
   style: `doesRelativeDateFormatting_distant_date_with_both_styles`.
+  The reverse order, relative formatting set before `dateFormat`:
+  `doesRelativeDateFormatting_set_before_dateFormat`. A date style whose raw value (5) is
+  above `.full`, formatted: `Style_unlisted_value_as_dateStyle_text`.
 - Whether the flag changes the style properties or parsing:
   `doesRelativeDateFormatting_keeps_styles`, `doesRelativeDateFormatting_parses_distant_date`.
 
