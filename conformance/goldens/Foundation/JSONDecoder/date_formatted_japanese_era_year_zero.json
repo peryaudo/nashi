@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_japanese_era_year_zero",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [582336000.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [1529020800.0]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": [-3236112000.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aeb0e15872d53d36a07a30a7f29471dc54a8b5292ccb3ef882aad60f6ac4fc23"
+}

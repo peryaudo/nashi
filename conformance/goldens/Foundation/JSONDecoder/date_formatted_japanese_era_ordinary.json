@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_japanese_era_ordinary",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [613872000.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [1529020800.0]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [1560556800.0]
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": [1592179200.0]
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": [-1816041600.0]
+    },
+    {
+      "key": "5",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee329e779135734842f2fa5ea651b3c149fb3b10b82230a59ca30c1870d98c85"
+}

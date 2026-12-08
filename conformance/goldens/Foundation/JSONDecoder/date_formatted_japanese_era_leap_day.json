@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_japanese_era_leap_day",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [573091200.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [604713600.0]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [699321600.0]
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": [1519862400.0]
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": [1582934400.0]
+    },
+    {
+      "key": "5",
+      "kind": "value",
+      "value": [1551398400.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a65ecaa903dc25a4c17c6257bc4f2a93e35074aea690f8d91bac960a8d00a0f6"
+}

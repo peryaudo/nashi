@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_japanese_era_past_end",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [1592179200.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [1844640000.0]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": [-1658275200.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2d0799b0da37b2bcab365cd2a65d38da8a4cc313773f7295fe34b447fb463cc"
+}
