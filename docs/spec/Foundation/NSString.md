@@ -24,7 +24,7 @@ answers of [Or], and "A: asked after the run" the items that those answers leave
 RULEBOOK R68 asks to be recorded whole before the implementation can hold them. A30 to A33
 were added after the third run for four points that "Not probed" had held (N26 to N28); the
 fourth run answered them (O-U), the fifth answered A34, every scalar Unicode 17.0 added (O-V),
-and the sixth A35 and A36 (O-W).
+and the sixth A35 and A36 (O-W), the seventh A37 (O-X).
 
 The reference pages are uneven. The path members come with tables of examples; the searching and
 comparing members name their options and say which shorter member forwards to which longer one;
@@ -1555,7 +1555,7 @@ stated here is a way to choose inputs, not a statement about Apple's behavior.
   (`a37_age16_changed_incb_c_between`). Open answers, each scalar on its own: (a) the
   properties of 16.0 (U+A7D3 and U+A7D5 keep their case and compare unequal to U+A7D2 and
   U+A7D4 as the target's data does for them; no conjunct joining); (b) the 17.0 properties;
-  (c) a mix. Not yet answered: no golden stands until the oracle runs these.
+  (c) a mix. Answered in O-X: (a) for the case members, the three sets and case folding.
 - A36. `String.init(utf16CodeUnits:count:)`, the overlay initializer that A34 uses
   only with well-formed units of 17.0 scalars. The page says it makes a string of the first `count` units of
   the buffer; it says nothing of a text that starts with a mark, a lone surrogate, or a
@@ -1970,6 +1970,27 @@ the item names unless stated.
     (`a36_utf16_units_mark_first_equals_characters`,
     `a36_utf16_units_lone_high_equals_characters`), as Nashi's declaration makes it; the
     compile probe builds (`compile_String_init_utf16CodeUnits_count`).
+- O-X. What A37 recorded (seventh run), over the 696 scalars of age 16.0 or earlier that
+  Unicode 17.0 changed.
+  - Case and sets (`a37_age16_changed_case_sets`). The three case members leave every one of
+    them as it is, alone and twice; each is in `.letters` and in neither `.decimalDigits` nor
+    `.whitespaces`; each compares equal with `caseInsensitive` to its case results; and no two
+    of U+0295 and U+A7D2 to U+A7D5 compare equal. U+A7D3 and U+A7D5 keep their case, which is
+    answer (a): the target's case data for them is that of 16.0. The standard library of the
+    toolchain maps them to U+A7D2 and U+A7D4; Nashi keeps them for uppercase and titlecase
+    (`StringUnicodeData.swift`).
+  - Composed sequences and order. After `"a"`, the 14 linkers (U+1039, U+17D2, U+1A60, U+1B44,
+    U+1BAB, U+A9C0, U+AAF6, U+10A3F, U+11133, U+113D0, U+1193E, U+11A47, U+11A99, U+11F42)
+    join it (`a37_age16_changed_composed_at_0_after_a`, `..._at_1_after_a`), and the others
+    stand alone; the sequences of the first unit of `c` before `"a"` are (0, length of `c`)
+    (`a37_age16_changed_composed_sequences_c_then_a`). After U+0915, U+094D every `c` joins:
+    the sequence at 0 is the whole text (`a37_age16_changed_incb_linker_then_c`); between two
+    U+0915 the sequence at 0 is (0, 3) for the 14 linkers and (0, 1) for the others
+    (`a37_age16_changed_incb_c_between`). `"a"`, `c`, `m` against `"a"`, `m`, `c` is
+    `orderedAscending` (-1) for U+0295, `orderedSame` (0) for the 14 linkers and
+    `orderedDescending` (1) for the others, for U+0334 and U+0301 alike
+    (`a37_age16_changed_reorder_overlay`, `a37_age16_changed_reorder_acute`). Nashi's build
+    gives all of these as it was.
 
 ## Ended the process
 
@@ -2115,7 +2136,8 @@ R62).
   that the recorded case sets (O-S) hold are answered in O-U (A32), and with U+A7CE the
   version of the target's data. Every other scalar Unicode 17.0 added is answered in O-V
   (A34): unassigned for case, the three sets and case folding, and for composed sequences and
-  canonical order (A35, O-W). Still not
+  canonical order (A35, O-W). The scalars of age 16.0 or earlier whose properties 17.0
+  changed keep those of 16.0 for case, the three sets and case folding (A37, O-X). Still not
   probed for the 52: case folding (`compare(_:options:)` with
   `caseInsensitive` of each scalar against each result A32 records for it), canonical
   decompositions (`decomposedStringWithCanonicalMapping` is not of this area; `compare(_:)`

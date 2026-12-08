@@ -68,7 +68,7 @@ private func append(_ value: UInt32, mapped mapping: CaseMapping, to result: ino
         result.append(UInt16(truncatingIfNeeded: value))
         return
     }
-    guard isAssignedOnTarget(scalar) else {
+    guard isAssignedOnTarget(scalar), mapping == .lower || !keepsCaseForUpperOnTarget(scalar) else {
         result.append(contentsOf: String(scalar).utf16)
         return
     }
