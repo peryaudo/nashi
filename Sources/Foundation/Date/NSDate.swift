@@ -7,8 +7,8 @@
 // is kept for the bridging of `Date` (DateBridging.swift). `NSDate()` holds the current instant,
 // as https://developer.apple.com/documentation/foundation/nsdate/init() states. Two dates are
 // equal when their instants are, as
-// https://developer.apple.com/documentation/foundation/nsdate/isequal(to:) states and the golden
-// of `bridge_nsdate_objects_equal` shows; the hash follows that equality.
+// https://developer.apple.com/documentation/foundation/nsdate/isequal(to:) states and the
+// simulator shows (docs/spec/Foundation/Date.md, A32); the hash follows that equality.
 
 import ObjectiveC
 import FoundationEssentials
