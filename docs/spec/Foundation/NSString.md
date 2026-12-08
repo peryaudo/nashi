@@ -1977,8 +1977,9 @@ the item names unless stated.
     `.whitespaces`; each compares equal with `caseInsensitive` to its case results; and no two
     of U+0295 and U+A7D2 to U+A7D5 compare equal. U+A7D3 and U+A7D5 keep their case, which is
     answer (a): the target's case data for them is that of 16.0. The standard library of the
-    toolchain maps them to U+A7D2 and U+A7D4; Nashi keeps them for uppercase and titlecase
-    (`StringUnicodeData.swift`).
+    toolchain maps them to U+A7D2 and U+A7D4; Nashi takes no mapping (case or case folding)
+    of an assigned scalar whose result holds a scalar later than 16.0, so these two keep their
+    case (`StringUnicodeData.swift`).
   - Composed sequences and order. After `"a"`, the 14 linkers (U+1039, U+17D2, U+1A60, U+1B44,
     U+1BAB, U+A9C0, U+AAF6, U+10A3F, U+11133, U+113D0, U+1193E, U+11A47, U+11A99, U+11F42)
     join it (`a37_age16_changed_composed_at_0_after_a`, `..._at_1_after_a`), and the others

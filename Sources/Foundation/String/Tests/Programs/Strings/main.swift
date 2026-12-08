@@ -18,6 +18,12 @@ func check(_ holds: Bool, _ what: @autoclosure () -> String, line: Int = #line) 
     }
 }
 
+/// Whether the target's character data, that of Unicode 16.0 (docs/spec/Foundation/NSString.md,
+/// N28), assigns the scalar; the one statement of the cut every check below uses.
+func assignedOnTarget(_ scalar: Unicode.Scalar) -> Bool {
+    scalar.properties.age.map { $0.major < 16 || ($0.major == 16 && $0.minor == 0) } ?? false
+}
+
 func ns(_ units: [UInt16]) -> NSString {
     NSString(characters: units, length: units.count)
 }
@@ -448,25 +454,35 @@ for options in optionSets {
 }
 
 // Case: every scalar value against the standard library, and the rules of words. A character
-// later than the target's Unicode version keeps its case.
-var upper = true, lower = true
+// later than the target's Unicode version keeps its case, and no case member of an assigned one
+// gives a character later than that version.
+var upper = true, lower = true, withinTarget = true
 for value in (UInt32(0)...0x1FFFF) {
     guard let scalar = Unicode.Scalar(value) else {
         continue
     }
     let text = "x" + String(scalar)
-    let assigned = scalar.properties.age.map { $0.major < 16 || ($0.major == 16 && $0.minor == 0) } ?? false
-    if ns(text).uppercased != (assigned ? text.uppercased() : "X" + String(scalar)) {
+    let assigned = assignedOnTarget(scalar)
+    for result in [ns(text).uppercased, ns(text).lowercased, ns(text).capitalized, ns(String(scalar)).capitalized] where !result.unicodeScalars.allSatisfy(assignedOnTarget) {
+        withinTarget = false
+        print("case result of \(value) beyond the target's version: \(result.unicodeScalars.map { $0.value })")
+    }
+    // The standard library's mapping, unless it reaches beyond the target's version.
+    let mapsUpper = assigned && scalar.properties.uppercaseMapping.unicodeScalars.allSatisfy(assignedOnTarget)
+    let mapsLower = assigned && scalar.properties.lowercaseMapping.unicodeScalars.allSatisfy(assignedOnTarget)
+    if ns(text).uppercased != (mapsUpper ? text.uppercased() : "X" + String(scalar)) {
         upper = false
         print("uppercased \(value)")
     }
-    if ns(text).lowercased != "x" + (assigned ? scalar.properties.lowercaseMapping : String(scalar)) && value != 0x3A3 {
+    if ns(text).lowercased != "x" + (mapsLower ? scalar.properties.lowercaseMapping : String(scalar)) && value != 0x3A3 {
         lower = false
         print("lowercased \(value)")
     }
 }
 check(upper, "uppercased")
 check(lower, "lowercased")
+check(withinTarget, "case results within the target's version")
+check(ns("\u{A7D3}\u{A7D5}").uppercased == "\u{A7D3}\u{A7D5}" && ns("\u{A7D3} \u{A7D5}").capitalized == "\u{A7D3} \u{A7D5}", "a mapping to a character of Unicode 17.0 is not made")
 check(ns("\u{A7CE}").lowercased == "\u{A7CE}" && ns("\u{A7CF}").uppercased == "\u{A7CF}", "a character of Unicode 17.0 keeps its case")
 check(ns("\u{A7CE}").rangeOfCharacter(from: .letters).location == NSNotFound, "a character of Unicode 17.0 is no letter")
 check(ns("\u{A7CB}").lowercased == "\u{264}", "a character of Unicode 16.0 is mapped")
@@ -633,7 +649,7 @@ for value in UInt32(0)...0x2FFFF {
     // Made of its code units: init(string:) would drop U+FEFF from the start of a String.
     let text = ns(Array(String(scalar).utf16))
     // A character later than the target's Unicode version is unassigned there.
-    let assigned = scalar.properties.age.map { $0.major < 16 || ($0.major == 16 && $0.minor == 0) } ?? false
+    let assigned = assignedOnTarget(scalar)
     let category = assigned ? scalar.properties.generalCategory : .unassigned
     let space = category == .spaceSeparator || value == 9 || value == 0x200B
     let line = (0xA...0xD).contains(value) || value == 0x85 || value == 0x2028 || value == 0x2029

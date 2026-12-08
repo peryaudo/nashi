@@ -3,7 +3,11 @@
 // (docs/spec/Foundation/NSString.md, N28) show the case mappings and `letters` of the scalars
 // Unicode 16.0 added, and U+A7CE, which Unicode 17.0 added, unassigned. The standard library
 // of the toolchain may hold a later version, so its properties are asked only for scalars of
-// this version or before; a later one is taken as unassigned.
+// this version or before; a later one is taken as unassigned. A mapping of an earlier scalar
+// that gives a later one is not the target's either: the golden of
+// `a37_age16_changed_case_sets` (A37, O-X) records U+A7D3 and U+A7D5 kept for uppercase and
+// titlecase, where Unicode 17.0 maps them to U+A7D2 and U+A7D4. The other properties 17.0
+// changed for earlier scalars are those of the rest of A37, whose goldens Nashi matches.
 
 private let targetUnicodeVersion = (major: 16, minor: 0)
 
@@ -25,16 +29,9 @@ func assignedScalar(_ value: UInt32) -> Unicode.Scalar? {
     return scalar
 }
 
-/// The scalars of age 16.0 or earlier that map to themselves for uppercase and titlecase in the
-/// target's data but to another scalar in the standard library's of Unicode 17.0: U+A7D3 and
-/// U+A7D5, whose partners U+A7D2 and U+A7D4 are of age 17.0. They are every case mapping that
-/// differs between `Data/16` and `Data/17` of `UnicodeData.txt` and `SpecialCasing.txt` in
-/// swiftlang/swift (`utils/gen-unicode-data`); the golden of `a37_age16_changed_case_sets`
-/// (A37) records them unmapped.
-private let unmappedForUpperOnTarget: Set<UInt32> = [0xA7D3, 0xA7D5]
-
-/// Whether the target's data maps the scalar to itself for uppercase and titlecase where the
-/// standard library of a later version gives a partner.
-func keepsCaseForUpperOnTarget(_ scalar: Unicode.Scalar) -> Bool {
-    unmappedForUpperOnTarget.contains(scalar.value)
+/// The standard library's mapping of an assigned scalar when every scalar of it is assigned on
+/// the target too; nil where the mapping reaches a later scalar, which the target's data cannot
+/// give, so that the scalar maps to itself there.
+func mappingOnTarget(_ mapped: String) -> String? {
+    mapped.unicodeScalars.allSatisfy(isAssignedOnTarget) ? mapped : nil
 }

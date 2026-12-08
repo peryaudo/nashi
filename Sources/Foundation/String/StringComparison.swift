@@ -71,7 +71,9 @@ func caseFolding(_ scalar: UInt32) -> [UInt32]? {
     guard let scalar = assignedScalar(scalar) else {
         return nil
     }
-    let folded = scalar.properties._caseFolded.unicodeScalars.map { $0.value }
+    guard let folded = mappingOnTarget(scalar.properties._caseFolded)?.unicodeScalars.map({ $0.value }) else {
+        return nil
+    }
     return folded.count == 1 && folded[0] == scalar.value ? nil : folded
 }
 

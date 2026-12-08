@@ -68,16 +68,14 @@ private func append(_ value: UInt32, mapped mapping: CaseMapping, to result: ino
         result.append(UInt16(truncatingIfNeeded: value))
         return
     }
-    guard isAssignedOnTarget(scalar), mapping == .lower || !keepsCaseForUpperOnTarget(scalar) else {
-        result.append(contentsOf: String(scalar).utf16)
-        return
-    }
-    let properties = scalar.properties
-    switch mapping {
-    case .lower: result.append(contentsOf: properties.lowercaseMapping.utf16)
-    case .upper: result.append(contentsOf: properties.uppercaseMapping.utf16)
-    case .title: result.append(contentsOf: properties.titlecaseMapping.utf16)
-    }
+    let mapped: String? = isAssignedOnTarget(scalar) ? {
+        switch mapping {
+        case .lower: return mappingOnTarget(scalar.properties.lowercaseMapping)
+        case .upper: return mappingOnTarget(scalar.properties.uppercaseMapping)
+        case .title: return mappingOnTarget(scalar.properties.titlecaseMapping)
+        }
+    }() : nil
+    result.append(contentsOf: (mapped ?? String(scalar)).utf16)
 }
 
 func lowercasedUnits(_ units: [UInt16]) -> [UInt16] {
