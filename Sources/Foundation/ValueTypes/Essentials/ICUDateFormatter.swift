@@ -12,7 +12,6 @@
 // A value is made from all the settings at once and made again when one changes.
 
 internal import _FoundationICU
-import FoundationEssentials
 
 /// The settings a format is made from; nil stands for a setting nobody assigned.
 struct ICUDateFormatSettings {
@@ -279,8 +278,12 @@ final class ICUDateFormatter {
         }
     }
 
+    /// ICU floors to the millisecond, so adding half a millisecond rounds to the nearest one, a
+    /// tie toward +infinity. As `CFDateFormatterCreateStringWithAbsoluteTime` does, the 1970
+    /// offset is added in seconds before scaling (`date_formatted_fraction_tie_before_1970` of
+    /// `Foundation/JSONEncoder`).
     func string(from date: Date) -> String {
-        let instant = ICUDateFormatter.udate(date) + 0.5
+        let instant = (date.timeIntervalSinceReferenceDate + ICUDateFormatter.millisecondsFrom1970To2001 / 1000) * 1000 + 0.5
         return ICUDateFormatter.read { buffer, capacity, status in
             swift_udat_format(format, instant, buffer, capacity, nil, &status)
         }

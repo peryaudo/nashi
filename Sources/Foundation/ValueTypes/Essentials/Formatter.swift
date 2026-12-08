@@ -2,9 +2,9 @@
 // The abstract class Formatter, from https://developer.apple.com/documentation/foundation/formatter
 // and https://developer.apple.com/documentation/foundation/formatter/init(coder:)
 // (docs/spec/Foundation/ISO8601DateFormatter.md, "Declarations"). Only the class, its
-// initializers and the members of NSCoding and NSCopying are declared; the members that turn
-// values into text and back, Formatter.Context and Formatter.UnitStyle wait for
-// Foundation/DateFormatter.
+// initializers and the members of NSCoding and NSCopying are declared here, and Formatter.Context
+// in FormatterContext.swift; the members that turn values into text and back and
+// Formatter.UnitStyle are not declared yet.
 //
 // Compiled into FoundationEssentials, beneath DateFormatter, the payload of
 // JSONEncoder.DateEncodingStrategy.formatted(_:) (docs/spec/Foundation/JSONEncoder.md,

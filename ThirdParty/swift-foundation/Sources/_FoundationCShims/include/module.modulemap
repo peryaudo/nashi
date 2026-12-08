@@ -10,3 +10,11 @@ module _NashiDataOptions {
 
     export *
 }
+
+// Nashi: the C types of the formatters and NSRange (NashiFormatterTypes.h), a system module
+// as Foundation's headers are, so that Swift imports NSUInteger as Int as it does there.
+module _NashiFormatterTypes [system] {
+    header "NashiFormatterTypes.h"
+
+    export *
+}

@@ -6,8 +6,7 @@
 // State) and from the defaults of Sources/CoreFoundation/CFDateFormatter.c, both at the pin of
 // ICUDateFormatter.swift.
 
-@_spi(SwiftCorelibsFoundation) import FoundationEssentials
-import FoundationInternationalization
+import _NashiFormatterTypes
 internal import NashiRuntime
 
 struct DateFormatterState {

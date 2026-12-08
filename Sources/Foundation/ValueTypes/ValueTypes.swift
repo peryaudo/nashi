@@ -9,4 +9,6 @@
 @_exported import FoundationInternationalization
 // The option sets of NSData, which Data names (ThirdParty/swift-foundation/README.md).
 @_exported import _NashiDataOptions
+// The C types of the formatters and NSRange, which DateFormatter names (ThirdParty/swift-foundation/README.md).
+@_exported import _NashiFormatterTypes
 @_exported import Glibc

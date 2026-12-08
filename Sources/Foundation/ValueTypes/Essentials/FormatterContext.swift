@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
-// The enumeration Formatter.Context is that of include/Foundation/NSFormatter.h; here it gets its
-// Swift name and what ICU is given for each case.
+// The enumeration Formatter.Context is the C type of _FoundationCShims' NashiFormatterTypes.h;
+// here it gets its Swift name and what ICU is given for each case. Adapted from Apple's
+// swiftlang/swift-corelibs-foundation (Sources/Foundation/Formatter.swift at the pin of
+// ICUDateFormatter.swift): the six cases of the enumeration it declares; their raw values are
+// those the oracle recorded (`Context_raw_values`).
 
 internal import _FoundationICU
-import ObjectiveC
-import FoundationEssentials
+import _NashiFormatterTypes
 
 extension Formatter {
     public typealias Context = __NSFormattingContext

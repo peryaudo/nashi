@@ -728,15 +728,16 @@ given as seconds since the reference date and recorded the same way.
 
 This section was a baseline note until 2026-12-08, when the probes judged the toolchain's
 Foundation on Linux. The item Foundation/DateFormatter declares the API for the target, every
-body `nashiUnimplemented("<Type.member>")`, for the implementer to fill in:
+body `nashiUnimplemented("<Type.member>")`, for the implementer to fill in. Both files now lie in
+`Sources/Foundation/ValueTypes/Essentials/` ("Implementation", ADR-0092):
 
-- `Sources/Foundation/Formatter/DateFormatter.swift`: `DateFormatter` (Objective-C name
+- `DateFormatter.swift`: `DateFormatter` (Objective-C name
   `NSDateFormatter` [DF]) as an open subclass of `Formatter` that is `@unchecked Sendable`
   ([DF] lists `Sendable` for a class with mutable state), with every member of "Scope", the
   enumerations `Style` and `Behavior` nested in it, and the overrides `init()`, `init?(coder:)`,
   `encode(with:)` and `copy(with:)` of the inherited `Formatter` members, which the coding and
   copy probes reach.
-- `Sources/Foundation/Formatter/FormatterContext.swift`: `Formatter.Context` in an extension of
+- `FormatterContext.swift`: `Formatter.Context` in an extension of
   `Formatter`, since `NumberFormatter` uses it too.
 - No page gives the raw value of any case of the three enumerations, so each is declared
   without a raw type, with a hand-written `RawRepresentable` conformance whose `init(rawValue:)`
@@ -777,10 +778,15 @@ The item Foundation/DateFormatter implements the area for the target and lists i
 format from all of it when a text is next asked for, set up as Apple's
 swiftlang/swift-corelibs-foundation sets up a `CFDateFormatter` (`Sources/CoreFoundation/CFDateFormatter.c`
 and `Sources/Foundation/DateFormatter.swift` at swift-6.4.3-RELEASE; THIRD_PARTY_NOTICES.md, row
-CFDateFormatter): `Sources/Foundation/Formatter/DateFormatter.swift`,
-`DateFormatterState.swift`, `ICUDateFormatter.swift`, and the header
-`include/Foundation/NSDateFormatter.h` for the two enumerations, and
-`include/Foundation/NSFormatter.h` with `FormatterContext.swift` for `Formatter.Context`.
+CFDateFormatter): `Sources/Foundation/ValueTypes/Essentials/DateFormatter.swift`,
+`DateFormatterState.swift`, `ICUDateFormatter.swift` and `FormatterContext.swift`, compiled
+into FoundationEssentials, whose `JSONEncoder` and `JSONDecoder` take the class as the payload
+of `formatted(_:)` (ADR-0086, ADR-0092): it is the one `DateFormatter` of the target. The two
+enumerations, `Formatter.Context` and the `NSRange` that `getObjectValue(_:for:range:)` takes
+are the C types of `ThirdParty/swift-foundation/Sources/_FoundationCShims/include/NashiFormatterTypes.h`
+(README `date-formatter-types`), which Foundation's `NSRange.h` includes. The error of a failed
+`getObjectValue(_:for:range:)` is `CocoaError(.formatting)`, which converts to the `NSError` of
+domain `NSCocoaErrorDomain` and code 2048.
 
 Oracle answers the implementation uses, each with the public probe that records it:
 
@@ -807,6 +813,13 @@ Oracle answers the implementation uses, each with the public probe that records 
   `doesRelativeDateFormatting_set_before_dateFormat`). This contradicts CFDateFormatter.c,
   where a format assigned after the flag is used.
 - Assigning `nil` to `twoDigitStartDate` gives the default again (`twoDigitStartDate_set_nil`).
+- Answers of the goldens of `Foundation/JSONEncoder` and `Foundation/JSONDecoder`, whose
+  `formatted(_:)` strategies call this class: `string(from:)` rounds to the nearest
+  millisecond with a tie toward +infinity after adding the 1970 offset in seconds, so that
+  -1.0625 s is `23:59:58.938` and -1.9995 s `23:59:58.000` (`date_formatted_fraction_tie_before_1970`,
+  as stated in `docs/spec/Foundation/JSONEncoder.md`); `date(from:)` may leave U+200B unread,
+  which `CharacterSet.whitespaces` holds (`date_formatted_trailing_whitespace_zwsp`), and asks
+  FoundationEssentials' own whitespace set of CoreFoundation's members for it.
 - `getObjectValue(_:for:range:)` throws an error of domain `NSCocoaErrorDomain` and code 2048
   and leaves the object and the range as they were when the text holds no date
   (`getObjectValue_failure_throws`, `getObjectValue_failure_leaves_object`,

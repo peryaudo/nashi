@@ -206,3 +206,14 @@ What the framework build makes for three things the `Foundation/JSONDecoder` are
 - `CocoaError` states its domain and code to the runtime (`_domain`, `_code`), so that the
   `NSError` Nashi's Foundation makes of it is in the Cocoa domain with that code
   (`Error/CocoaError.swift`).
+
+### `date-formatter-types`
+
+The C types Nashi's `DateFormatter`, compiled into FoundationEssentials
+(`Sources/Foundation/ValueTypes/Essentials`, ADR-0092, ADR-0096), names as iOS declares them: the
+enumerations of `Formatter.Context`, `DateFormatter.Style` and `DateFormatter.Behavior`
+(`NSFormattingContext`, `NSDateFormatterStyle`, `NSDateFormatterBehavior`) and the structure
+`NSRange` (`_NSRange`). Nashi's header `_FoundationCShims/include/NashiFormatterTypes.h`
+(Apache-2.0) declares them as the module `_NashiFormatterTypes` of
+`_FoundationCShims/include/module.modulemap`; Nashi's Foundation header `NSRange.h` includes it,
+so that both modules name one type. No file of upstream changes for this.

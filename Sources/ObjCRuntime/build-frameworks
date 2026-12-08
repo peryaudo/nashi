@@ -702,10 +702,13 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
                               threads, runtime)
     steps = runtime + [objective_c_module]
     if earlier is not None:
-        steps += taken_value_types(out, earlier)
+        made_value_types = taken_value_types(out, earlier)
     else:
-        steps += value_types(out, third_party, foundation_sources, swiftc, clang, triple, unicode, timeout, threads, objective_c_module)
-    steps += compiling(foundation_commands)
+        made_value_types = value_types(out, third_party, foundation_sources, swiftc, clang, triple, unicode, timeout, threads, objective_c_module)
+    steps += made_value_types
+    # Foundation's headers include C types of _FoundationCShims (NSRange), which the last step of
+    # the value types puts into `out`/include.
+    steps += compiling(foundation_commands, made_value_types[-1:])
     # Foundation's Swift classes take closures from Objective-C as blocks (RunLoop, Timer), and the
     # driver does not name the Blocks runtime itself (toolchain/README.md, "Left open"). The
     # formatters call ICU, whose module map names no library to link. It is of the package of the
