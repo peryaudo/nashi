@@ -715,6 +715,13 @@ are in "What the oracle's build refused".
   200 bytes and differ in length (200 and 201): for each pair whether the hashes are equal.
   Open: the whole contents are hashed, or a prefix and perhaps the length.
 - H3. An `NSMutableData` before and after a byte is appended: the hash changed, or not.
+  Answer (the oracle's sixth run, the goldens of the four public probes named here): an empty
+  `NSData` hashes equal to an `NSData` of the single byte 0 (`h3_empty_vs_one_zero`) and to one
+  of the two bytes 0, 0 (`h3_empty_vs_two_zeros`), and the one-byte and two-byte zero objects
+  hash equal (`h3_one_zero_vs_two_zeros`); appending the byte 0 to an `NSMutableData` of the
+  bytes 7, 8 changes its hash (`h3_mutable_zero_append_nonempty`). What zero bytes do to the
+  hash beyond these inputs is not probed (N14).
+  The toolchain's Foundation on Linux passes all four.
 - H4. `hashValue == hash` for an `NSData` and for an `NSDate`; a `Set<NSData>` of three
   objects, two of equal bytes: count 2.
 - H5. `NSDate.hash`: equal for two objects of the same interval. For the intervals 0, 1,
@@ -1180,6 +1187,9 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 - N13. The exact interval at which `NSDate.description` turns from text to the empty string
   (S5), within the brackets the `s5_bound_` goldens leave, (1e14, 1e15) and (-1e15, -1e14):
   inputs halving each bracket, each alone, settle it (2e14, 5e14 and -2e14, -5e14 first).
+- N14. What zero bytes do to `NSData.hash` beyond the H3 goldens (empty, one 0 and two 0s hash
+  alike; 7, 8 and 7, 8, 0 differ): the hashes of 0, 0, 0 against empty, of 1 against 1, 0 and
+  of 0, 1 against 1 settle whether zeros are skipped only when every byte is 0.
 
 ## Ended the process
 
@@ -1232,7 +1242,8 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   (`debugDescription` over the lengths 0, 4, 5, 8, 9, 24, 25, 100 and 1024, with a mutable and two
   bridged receivers); the oracle's fourth run answered all ten. After that run the area gained the fifteen `s5_bound_`
   probes and four H3 probes (`h3_empty_vs_one_zero`, `h3_empty_vs_two_zeros`,
-  `h3_one_zero_vs_two_zeros`, `h3_mutable_zero_append_nonempty`), which no run has answered yet. Each probe's name begins with the
+  `h3_one_zero_vs_two_zeros`, `h3_mutable_zero_append_nonempty`); the oracle's fifth run
+  answered the fifteen `s5_bound_` probes and its sixth run the four H3 probes. Each probe's name begins with the
   item it observes in lower case (`g8_`, `s3_`), and each case an item lists has its own probe;
   every item of "Unspecified" has at least one public probe whose inputs make the answers it
   leaves open differ (RULEBOOK R59), except E8 and S9, whose members do not build, and the
