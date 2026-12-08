@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Date/description_text_limit_neighbours",
+  "records": [
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": ["5828647-01-30 06:13:20 +0000", "5828963-12-19 00:00:00 +0000", "5828963-12-19 23:59:59 +0000", "", "", ""]
+    },
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": ["", "", "", "-5838269-09-20 00:00:00 +0000", "-5838269-09-21 00:00:00 +0000", "-5837952-08-06 17:46:40 +0000"]
+    },
+    {
+      "key": "memoUpper",
+      "kind": "value",
+      "value": ["5828895-03-27 17:46:40 +0000", ""]
+    },
+    {
+      "key": "memoLower",
+      "kind": "value",
+      "value": ["-5838145-05-20 03:33:20 +0000", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "697465618a1c68f2fa1e63f3208319b6750de0eef749cb865a0ae422402a01ae"
+}

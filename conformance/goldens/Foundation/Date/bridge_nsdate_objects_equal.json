@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Date/bridge_nsdate_objects_equal",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inArray",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differentIsEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58ecdae483557c3b7b2758d4428da2f9590261d912d10a92406e29ca1dfd9e22"
+}
