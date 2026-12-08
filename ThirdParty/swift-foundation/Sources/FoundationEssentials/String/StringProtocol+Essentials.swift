@@ -255,7 +255,7 @@ extension String {
                 }
             }
 #endif
-#if !FOUNDATION_FRAMEWORK
+#if !FOUNDATION_FRAMEWORK && !(os(iOS) && canImport(Glibc))
         case .japaneseEUC:
             // Here we catch encodings that are supported by Foundation Framework
             // but are not supported by corelibs-foundation.

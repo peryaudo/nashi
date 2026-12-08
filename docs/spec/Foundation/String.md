@@ -733,15 +733,18 @@ release 5.4); the sources each part is adapted from are recorded in `THIRD_PARTY
   `CFStringGetMaximumSizeForEncoding` in `CFString.c` does; 2 for Shift JIS and 3 for Japanese
   EUC, where the simulator contradicts that function's default of 1 (E12, E14); 1 for the
   others, Windows Latin 1 among them),
-  `canBeConverted`; Windows Latin 1 from the tables of `CFBuiltinConverters.c`; Shift JIS by
-  ICU's converter of that name; Japanese EUC by ICU's `EUC-JP` converter without code set 3
-  (JIS X 0212, the characters that start with byte 0x8F), so it writes ASCII, JIS X 0201 kana
-  and JIS X 0208 (E13), reads no byte 0x8F (E14); the encodings
+  `canBeConverted`; Windows Latin 1 from the tables of `CFBuiltinConverters.c`; Shift JIS and
+  Japanese EUC by the tables the oracle recorded whole (E15), so Japanese EUC writes ASCII,
+  JIS X 0201 kana and JIS X 0208 (E13) and reads no byte 0x8F (E14); the encodings
   of one byte per character compose a letter with its marks where that gives one character of
   the encoding. swift-foundation hands what it has no code for to
   `_cfStringEncodingConvert` and `_cfMakeStringFromBytes`, which Nashi's `Foundation` replaces
-  (`@_dynamicReplacement`); on the target it also hands ISO Latin 1 and Mac OS Roman to the
-  first (`ThirdParty/swift-foundation/README.md`, change 7).
+  (`@_dynamicReplacement`); on the target it also hands ISO Latin 1, Mac OS Roman and Japanese
+  EUC to the first, and Mac OS Roman and Japanese EUC to the second
+  (`ThirdParty/swift-foundation/README.md`, change 7): upstream's own table reads byte 0x80 of
+  Mac OS Roman as U+00A0, where the simulator reads U+00C4 (`macOSRoman_decode_single_bytes`),
+  and upstream hands Japanese EUC to an ICU converter, which on the target read no input of
+  `euc_jp_decode_single_bytes` as text, ASCII included.
 - `String` conforms to `CVarArg` by the string object it bridges to, autoreleased.
 
 Answered by the oracle run (public goldens), as the implementation uses them:
@@ -838,6 +841,39 @@ Answered by the oracle run (public goldens), as the implementation uses them:
   `""` (`maximumLengthOfBytes_euc_jp`), three times the UTF-16 length, where the simulator
   contradicts the default of 1 of `CFStringGetMaximumSizeForEncoding`. Nashi takes these answers:
   code set 2 is written and read, code set 3 is not read, and the factor is 3.
+- E15. Shift JIS and Japanese EUC whole: Oracle answers: what every byte reads as alone
+  (`shift_jis_decode_single_bytes`, `euc_jp_decode_single_bytes`), what every lead byte with
+  every trail byte reads as (`shift_jis_decode_pairs_lead_81_9f`, `_lead_e0_fc`;
+  `euc_jp_decode_pairs_lead_8e`, `_lead_a1_cf`, `_lead_d0_fe`; with 0x8F before them, nil for
+  every pair, `euc_jp_decode_code_set_3_lead_a1_cf`, `_lead_d0_fe`), and the bytes each scalar of
+  U+0000 to U+FFFF is written as, or that it is not written (`shift_jis_encode_scalars_*`,
+  `euc_jp_encode_scalars_*`). ICU's converters do not give these tables (Shift JIS: bytes 0x1A,
+  0x1C and 0x7F, the pairs with trail 0x7F, and lead 0x85), and the two directions are not
+  inverse to each other (Shift JIS writes U+00A2 as 81 91, which reads as U+FFE0; Japanese EUC
+  reads 8E 80 as U+FF40 and writes U+FF40 as A1 AE), so Nashi holds each table whole
+  (`Sources/Foundation/String/StringJapaneseTables.swift`, made from these goldens). A lossy
+  conversion writes one `?` for each UTF-16 code unit the table does not write, two for a
+  character outside the BMP (`data_lossy_shift_jis`, `data_lossy_euc_jp`: `x\u{1F600}y` gives
+  78 3F 3F 79). Bytes read as text from the start: a byte that reads as a character alone is that
+  character, any other starts a pair with the byte after it, and a byte or pair with no character
+  makes the result nil (`init_data_shift_jis_extensions`, `init_data_euc_jp_code_set_3`).
+- E16. `precomposedStringWithCanonicalMapping` composes two characters of combining class zero
+  that compose canonically: U+09C7 U+09BE gives U+09CB, U+0B47 U+0B3E gives U+0B4B, U+0BC6
+  U+0BBE gives U+0BCA (`precomposedCanonical_starter_pair`). A Hangul syllable with a trailing
+  consonant takes no second one (`precomposedCanonical_hangul_syllable_trailing`). Nashi joins
+  a character of class zero to the run before it where the two compose.
+- E17. `compare` with a locale and `forcedOrdering` (X5): Oracle answers: with `en_US`, `"a"` and
+  `"A"` under `caseInsensitive` are the same without `forcedOrdering` and -1 (the reverse 1)
+  with it; `"e"` against `"e\u{301}"` under `diacriticInsensitive` and `forcedOrdering` is -1
+  (`compare_locale_forced_ordering`). Nashi follows `CFStringCompareWithOptionsAndLocale` of
+  `CFString.c`: with a locale `forcedOrdering` drops `diacriticInsensitive`, and a forced order
+  found where the texts are otherwise the same is the locale's collator's from where it was
+  found (not after a numeric run); an ASCII difference with a locale is the collator's.
+- E18. A search with `tr_TR` and `caseInsensitive` finds `"di"` in `"DI\u{307}Z"` at UTF-16
+  offsets 0 to 3, and `"d\u{131}"` nowhere; without a locale neither
+  (`range_locale_turkish_i_combining_dot`). Nashi does not stop at two ASCII characters that
+  differ where the case of the locale is Turkic, as `CFStringFindWithOptionsAndLocale` does
+  not, so capital I with U+0307 after it folds to small i.
 
 Not probed (target; X3, X10 and X12 are now E10, E12 and E14), each the documented-permitted choice that
 assumes least, and the probe that would settle it:
@@ -855,14 +891,15 @@ assumes least, and the probe that would settle it:
   `__CFStringFormatLocalizedNumber`; `%@` describes only an `NSNumber` with the locale. Public
   probes settle them: `format_locale_width_flags`, `format_locale_integer_precision`,
   `format_locale_exponent_general` and `format_locale_flags_mixed`. Their goldens are the
-  oracle's; until the runner's oracle run records them Nashi keeps the Core Foundation reading.
+  oracle's, and the Core Foundation reading Nashi keeps passes all four.
 - X5. A comparison with a locale starts the collator one character before the difference and
   over the marks and punctuation before it (`__extendLocationBackward`), and with `literal` adds
   `__CompareSpecials`. Public probes settle it: `compare_locale_marks_before`,
   `compare_locale_literal`, `compare_locale_punctuation_before`, and the options
   `caseInsensitive`, `diacriticInsensitive`, `numeric` and `forcedOrdering` with a locale in
   `compare_locale_case_insensitive`, `compare_locale_diacritic_insensitive`,
-  `compare_locale_numeric` and `compare_locale_forced_ordering`.
+  `compare_locale_numeric` and `compare_locale_forced_ordering`. Their goldens are the oracle's;
+  the reading passes all but the last, which E17 settles.
 - X6. `enumerateSubstrings` with `localized` uses `Locale.current` for the boundaries of words
   and sentences; kinds other than the five declared trap.
 - X7. `newlines` holds U+000A to U+000D, U+0085, U+2028 and U+2029 (`isNewline` of

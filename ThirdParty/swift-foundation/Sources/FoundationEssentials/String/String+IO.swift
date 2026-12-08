@@ -176,6 +176,7 @@ extension String {
             // ISO Latin 1 bytes are always valid since it's an 8-bit encoding that maps scalars 0x0 through 0xFF
             // Simply extend each byte to 16 bits and decode as UTF-16
             self.init(decoding: bytes.lazy.map { UInt16($0) }, as: UTF16.self)
+        #if !(os(iOS) && canImport(Glibc))
         case .macOSRoman:
             func buildString(_ bytes: UnsafeBufferPointer<UInt8>) -> String {
                 String(unsafeUninitializedCapacity: bytes.count * 3) { buffer in
@@ -203,6 +204,7 @@ extension String {
                 return nil
             }
             self = string
+        #endif
         #endif
         default:
 #if FOUNDATION_FRAMEWORK

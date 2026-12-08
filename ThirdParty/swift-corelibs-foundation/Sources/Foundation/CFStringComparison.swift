@@ -176,6 +176,7 @@ func compareText(_ text1: StringUnits, _ text2: StringUnits, _ flags: Comparison
     var position1 = 0, position2 = 0
     var used1 = 1, used2 = 1
     var result = 0
+    var forcedAt = (0, 0), numericEquivalence = false
     while index1 < length1 && index2 < length2 {
         var character1: UInt32, character2: UInt32
         if buffer1.isEmpty {
@@ -214,6 +215,8 @@ func compareText(_ text1: StringUnits, _ text2: StringUnits, _ flags: Comparison
             if value1 == value2 {
                 if flags.forcedOrdering && result == 0 && index1 - run1 != index2 - run2 {
                     result = index1 - run1 < index2 - run2 ? -1 : 1
+                    numericEquivalence = true
+                    forcedAt = (run1, run2)
                 }
                 continue
             }
@@ -225,9 +228,15 @@ func compareText(_ text1: StringUnits, _ text2: StringUnits, _ flags: Comparison
             }
             if flags.forcedOrdering && result == 0 {
                 result = character1 < character2 ? -1 : 1
+                forcedAt = (index1, index2)
             }
-            if character1 < 0x80 && character2 < 0x80 && !flags.caseInsensitive {
-                return localized?(index1, index2) ?? (character1 < character2 ? -1 : 1)
+            if character1 < 0x80 && character2 < 0x80 {
+                if let localized {
+                    return localized(index1, index2)
+                }
+                if !flags.caseInsensitive {
+                    return character1 < character2 ? -1 : 1
+                }
             }
             if isHighSurrogate(character1) && isLowSurrogate(text1.at(index1 + 1)) {
                 character1 = scalarOfPair(character1, text1.at(index1 + 1))
@@ -324,6 +333,9 @@ func compareText(_ text1: StringUnits, _ text2: StringUnits, _ flags: Comparison
         skipMarks(text1, &index1)
         skipMarks(text2, &index2)
     }
+    if let localized, !numericEquivalence, result != 0, index1 == length1, index2 == length2 {
+        result = localized(forcedAt.0, forcedAt.1)
+    }
     return index1 < length1 ? 1 : (index2 < length2 ? -1 : result)
 }
 
@@ -406,7 +418,7 @@ private func matchFolded(_ text1: StringUnits, _ text2: StringUnits, from: Int, 
             position2 += 1
         }
         if character1 != character2 {
-            if character1 < 0x80 && character2 < 0x80 {
+            if character1 < 0x80 && character2 < 0x80 && !(flags.turkic && flags.caseInsensitive) {
                 break scan
             }
             if isHighSurrogate(character1) && isLowSurrogate(text1.at(index1 + 1)) {

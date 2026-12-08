@@ -951,10 +951,14 @@ Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Directories
 
 ### `string-data-cf-encodings`
 
-`String.data(using:allowLossyConversion:)` converts to ISO Latin 1 and Mac OS Roman by its own
-code only outside the target, which, as the framework build hands these encodings to Core
-Foundation, hands them to `_cfStringEncodingConvert(string:using:allowLossyConversion:)`; Nashi's
-`Foundation` replaces that function (`Sources/Foundation/String/StringProtocolMembers.swift`).
+`String.data(using:allowLossyConversion:)` converts to ISO Latin 1 and Mac OS Roman, and hands
+Japanese EUC to ICU, only outside the target, which, as the framework build hands these
+encodings to Core Foundation, hands them to `_cfStringEncodingConvert(string:using:allowLossyConversion:)`;
+likewise `String.init(bytes:encoding:)` reads Mac OS Roman by its own table, and Japanese EUC
+by ICU, only outside the target, which hands both to `_cfMakeStringFromBytes(_:encoding:)`.
+Nashi's `Foundation` replaces those functions (`Sources/Foundation/String/StringProtocolMembers.swift`).
 Upstream's own code writes no lossy conversion, which the oracle records
-(`docs/spec/Foundation/String.md`, `data_iso_latin1_lossy`).
-`FoundationEssentials/String/StringProtocol+Essentials.swift`.
+(`docs/spec/Foundation/String.md`, `data_iso_latin1_lossy`), its Mac OS Roman table reads byte
+0x80 as U+00A0 where the simulator reads U+00C4, and its hand-off of Japanese EUC to ICU read
+no input as text on the target (memo, "Engines", and E15).
+`FoundationEssentials/String/StringProtocol+Essentials.swift`, `FoundationEssentials/String/String+IO.swift`.

@@ -255,7 +255,8 @@ extension StringProtocol {
     }
 
     /// Without a locale as swift-foundation compares (StringUnlocalizedComparison.swift); with
-    /// one as the string class compares, a difference decided by the locale's collator.
+    /// one as the string class compares, a difference decided by the locale's collator, and
+    /// `forcedOrdering` dropping `diacriticInsensitive` (CFStringCompareWithOptionsAndLocale).
     public func compare<T>(_ aString: T, options mask: String.CompareOptions = [], range: Range<Self.Index>? = nil,
                            locale: Locale? = nil) -> ComparisonResult where T: StringProtocol {
         guard let locale else {
@@ -265,6 +266,9 @@ extension StringProtocol {
         let range = range.map(nashiOffsets) ?? 0..<units.count
         var flags = ComparisonFlags(mask)
         flags.turkic = isTurkic(locale)
+        if flags.forcedOrdering {
+            flags.diacriticInsensitive = false
+        }
         var localized: ((Int, Int) -> Int)?
         if let collator = ICU.Collator(locale: locale.identifier) {
             localized = { [flags] index1, index2 in
@@ -611,8 +615,9 @@ private func substrings(of units: [UInt16], in range: Range<Int>, kind: UInt, lo
 }
 
 /// The runs of code units CFStringNormalize treats one at a time: a character of combining
-/// class zero with the characters of other classes after it, and the conjoining jamo of one
-/// Hangul syllable, a leading consonant with its vowel and trailing consonant.
+/// class zero with the characters of other classes after it, and with each character of class
+/// zero that canonically composes with the one before it (memo, E16), and the conjoining jamo
+/// of one Hangul syllable, a leading consonant with its vowel and trailing consonant.
 private func normalizationClusters(_ units: [UInt16]) -> [Range<Int>] {
     var result: [Range<Int>] = []
     var start = 0
@@ -623,6 +628,7 @@ private func normalizationClusters(_ units: [UInt16]) -> [Range<Int>] {
         let joins = ICU.combiningClass(current.value) != 0
             || (current.value >= 0x1161 && current.value <= 0x1175 && previous >= 0x1100 && previous <= 0x1112)
             || (current.value >= 0x11A8 && current.value <= 0x11C2 && previous >= 0x1161 && previous <= 0x1175 && index - start == 2)
+            || (index > start && ICU.composed(previous, current.value) != nil)
         if index > start && !joins {
             result.append(start..<index)
             start = index
@@ -686,9 +692,8 @@ private func expandTemplate(_ template: [UInt16], match: [Range<Int>?], in units
 
 /// The encodings of String.Encoding that the members of this file convert to: those of the
 /// string class, Windows Latin 1 (the tables of __CFConverterWinLatin1 in
-/// Sources/CoreFoundation/CFBuiltinConverters.c), Shift JIS (ICU's converter of that name),
-/// Japanese EUC (ICU's converter without code set 3, JIS X 0212, which starts with byte 0x8F),
-/// and the non-lossy ASCII, which writes every character. Any other encoding is not implemented.
+/// Sources/CoreFoundation/CFBuiltinConverters.c), Shift JIS and Japanese EUC (the oracle's
+/// tables, StringJapanese.swift), and the non-lossy ASCII, which writes every character. Any other encoding is not implemented.
 enum StringConversion {
     case standard(StringEncoding)
     case windows1252, shiftJIS, japaneseEUC, nonLossyASCII
@@ -734,9 +739,9 @@ enum StringConversion {
             }
             return bytes
         case .shiftJIS:
-            return encodeEach(units, lossy: lossy, converter: "Shift_JIS")
+            return JapaneseTable.shiftJIS.encode(units, lossy: lossy)
         case .japaneseEUC:
-            return encodeEach(units, lossy: lossy, converter: "EUC-JP") { $0.first != eucCodeSet3 }
+            return JapaneseTable.japaneseEUC.encode(units, lossy: lossy)
         case .nonLossyASCII:
             nashiUnimplemented("String.Encoding.nonLossyASCII")
         }
@@ -757,40 +762,13 @@ enum StringConversion {
             }
             return units
         case .shiftJIS:
-            return ICU.decode(bytes, converter: "Shift_JIS")
+            return JapaneseTable.shiftJIS.decode(bytes)
         case .japaneseEUC:
-            guard !bytes.contains(eucCodeSet3) else {
-                return nil
-            }
-            return ICU.decode(bytes, converter: "EUC-JP")
+            return JapaneseTable.japaneseEUC.decode(bytes)
         case .nonLossyASCII:
             nashiUnimplemented("String.Encoding.nonLossyASCII")
         }
     }
-}
-
-/// The byte that starts a character of code set 3 of Japanese EUC; it is never a trail byte.
-private let eucCodeSet3: UInt8 = 0x8F
-
-/// The text written one character at a time by an ICU converter; a character it cannot write,
-/// or whose bytes `accepted` refuses, is a question mark when `lossy` and makes the result nil
-/// otherwise.
-private func encodeEach(_ units: [UInt16], lossy: Bool, converter: String,
-                        accepted: ([UInt8]) -> Bool = { _ in true }) -> [UInt8]? {
-    var bytes: [UInt8] = []
-    var index = 0
-    while index < units.count {
-        let count = scalar(in: units, at: index).count
-        if let written = ICU.encode(Array(units[index..<(index + count)]), converter: converter), accepted(written) {
-            bytes += written
-        } else if lossy {
-            bytes.append(0x3F)
-        } else {
-            return nil
-        }
-        index += count
-    }
-    return bytes
 }
 
 /// The text with each character composed with the marks after it where that gives one

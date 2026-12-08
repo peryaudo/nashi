@@ -328,50 +328,6 @@ enum ICU {
         UInt8(swift_u_getCombiningClass(UChar32(bitPattern: scalar)))
     }
 
-    // MARK: Conversion
-
-    /// The bytes of one character in the converter's encoding, or nil where it has none.
-    static func encode(_ units: [UInt16], converter name: String) -> [UInt8]? {
-        var status = U_ZERO_ERROR
-        guard let converter = swift_ucnv_open(name, &status), succeeded(status) else {
-            return nil
-        }
-        defer { swift_ucnv_close(converter) }
-        swift_ucnv_setFromUCallBack(converter, swift_UCNV_FROM_U_CALLBACK_STOP, nil, nil, nil, &status)
-        var capacity: Int32 = Int32(units.count * 4 + 4)
-        while true {
-            var status = U_ZERO_ERROR
-            var bytes = [CChar](repeating: 0, count: Int(capacity))
-            let length = swift_ucnv_fromUChars(converter, &bytes, capacity, units, Int32(units.count), &status)
-            if status == U_BUFFER_OVERFLOW_ERROR {
-                capacity = length
-                continue
-            }
-            guard succeeded(status) else {
-                return nil
-            }
-            return bytes.prefix(Int(length)).map { UInt8(bitPattern: $0) }
-        }
-    }
-
-    /// The code units the bytes stand for in the converter's encoding, or nil where they are
-    /// not text in it.
-    static func decode(_ bytes: UnsafeRawBufferPointer, converter name: String) -> [UInt16]? {
-        var status = U_ZERO_ERROR
-        guard let converter = swift_ucnv_open(name, &status), succeeded(status) else {
-            return nil
-        }
-        defer { swift_ucnv_close(converter) }
-        swift_ucnv_setToUCallBack(converter, swift_UCNV_TO_U_CALLBACK_STOP, nil, nil, nil, &status)
-        guard succeeded(status) else {
-            return nil
-        }
-        let source = bytes.bindMemory(to: CChar.self)
-        return filled { buffer, capacity, status in
-            swift_ucnv_toUChars(converter, buffer, capacity, source.baseAddress, Int32(source.count), &status)
-        }
-    }
-
     // MARK: Numbers (__CFStringFormatLocalizedNumber in CFString.c)
 
     enum NumberStyle {
