@@ -1,0 +1,458 @@
+{
+  "probe": "Foundation/NSSet/n12_hash_calls_every_insert",
+  "records": [
+    {
+      "key": "count_after_01",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "calls_of_members_after_01",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "count_after_02",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "calls_of_members_after_02",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "count_after_03",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "calls_of_members_after_03",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "count_after_04",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "calls_of_members_after_04",
+      "kind": "value",
+      "value": [2, 2, 2, 2]
+    },
+    {
+      "key": "count_after_05",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "calls_of_members_after_05",
+      "kind": "value",
+      "value": [2, 2, 2, 2, 1]
+    },
+    {
+      "key": "count_after_06",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "calls_of_members_after_06",
+      "kind": "value",
+      "value": [2, 2, 2, 2, 1, 1]
+    },
+    {
+      "key": "count_after_07",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "calls_of_members_after_07",
+      "kind": "value",
+      "value": [2, 2, 2, 2, 1, 1, 1]
+    },
+    {
+      "key": "count_after_08",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "calls_of_members_after_08",
+      "kind": "value",
+      "value": [3, 3, 3, 3, 2, 2, 2, 2]
+    },
+    {
+      "key": "count_after_09",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "calls_of_members_after_09",
+      "kind": "value",
+      "value": [3, 3, 3, 3, 2, 2, 2, 2, 1]
+    },
+    {
+      "key": "count_after_10",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "calls_of_members_after_10",
+      "kind": "value",
+      "value": [3, 3, 3, 3, 2, 2, 2, 2, 1, 1]
+    },
+    {
+      "key": "count_after_11",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "calls_of_members_after_11",
+      "kind": "value",
+      "value": [3, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1]
+    },
+    {
+      "key": "count_after_12",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "calls_of_members_after_12",
+      "kind": "value",
+      "value": [3, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1]
+    },
+    {
+      "key": "count_after_13",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "calls_of_members_after_13",
+      "kind": "value",
+      "value": [4, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2]
+    },
+    {
+      "key": "count_after_14",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "calls_of_members_after_14",
+      "kind": "value",
+      "value": [4, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 1]
+    },
+    {
+      "key": "count_after_15",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "calls_of_members_after_15",
+      "kind": "value",
+      "value": [4, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1]
+    },
+    {
+      "key": "count_after_16",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "calls_of_members_after_16",
+      "kind": "value",
+      "value": [4, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1]
+    },
+    {
+      "key": "count_after_17",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "calls_of_members_after_17",
+      "kind": "value",
+      "value": [4, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1]
+    },
+    {
+      "key": "count_after_18",
+      "kind": "value",
+      "value": 18
+    },
+    {
+      "key": "calls_of_members_after_18",
+      "kind": "value",
+      "value": [4, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "count_after_19",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "calls_of_members_after_19",
+      "kind": "value",
+      "value": [4, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "count_after_20",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "calls_of_members_after_20",
+      "kind": "value",
+      "value": [4, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "count_after_21",
+      "kind": "value",
+      "value": 21
+    },
+    {
+      "key": "calls_of_members_after_21",
+      "kind": "value",
+      "value": [5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2]
+    },
+    {
+      "key": "count_after_22",
+      "kind": "value",
+      "value": 22
+    },
+    {
+      "key": "calls_of_members_after_22",
+      "kind": "value",
+      "value": [5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 1]
+    },
+    {
+      "key": "count_after_23",
+      "kind": "value",
+      "value": 23
+    },
+    {
+      "key": "calls_of_members_after_23",
+      "kind": "value",
+      "value": [5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1]
+    },
+    {
+      "key": "count_after_24",
+      "kind": "value",
+      "value": 24
+    },
+    {
+      "key": "calls_of_members_after_24",
+      "kind": "value",
+      "value": [5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1]
+    },
+    {
+      "key": "count_after_25",
+      "kind": "value",
+      "value": 25
+    },
+    {
+      "key": "calls_of_members_after_25",
+      "kind": "value",
+      "value": [5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1]
+    },
+    {
+      "key": "count_after_26",
+      "kind": "value",
+      "value": 26
+    },
+    {
+      "key": "calls_of_members_after_26",
+      "kind": "value",
+      "value": [5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "count_after_27",
+      "kind": "value",
+      "value": 27
+    },
+    {
+      "key": "calls_of_members_after_27",
+      "kind": "value",
+      "value": [5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "count_after_28",
+      "kind": "value",
+      "value": 28
+    },
+    {
+      "key": "calls_of_members_after_28",
+      "kind": "value",
+      "value": [5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "count_after_29",
+      "kind": "value",
+      "value": 29
+    },
+    {
+      "key": "calls_of_members_after_29",
+      "kind": "value",
+      "value": [5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "count_after_30",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "calls_of_members_after_30",
+      "kind": "value",
+      "value": [5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "count_after_31",
+      "kind": "value",
+      "value": 31
+    },
+    {
+      "key": "calls_of_members_after_31",
+      "kind": "value",
+      "value": [5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "count_after_32",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "calls_of_members_after_32",
+      "kind": "value",
+      "value": [5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "count_after_33",
+      "kind": "value",
+      "value": 33
+    },
+    {
+      "key": "calls_of_members_after_33",
+      "kind": "value",
+      "value": [5, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "count_after_34",
+      "kind": "value",
+      "value": 34
+    },
+    {
+      "key": "calls_of_members_after_34",
+      "kind": "value",
+      "value": [6, 6, 6, 6, 5, 5, 5, 5, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+    },
+    {
+      "key": "count_after_35",
+      "kind": "value",
+      "value": 35
+    },
+    {
+      "key": "calls_of_members_after_35",
+      "kind": "value",
+      "value": [6, 6, 6, 6, 5, 5, 5, 5, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1]
+    },
+    {
+      "key": "count_after_36",
+      "kind": "value",
+      "value": 36
+    },
+    {
+      "key": "calls_of_members_after_36",
+      "kind": "value",
+      "value": [6, 6, 6, 6, 5, 5, 5, 5, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1]
+    },
+    {
+      "key": "count_after_37",
+      "kind": "value",
+      "value": 37
+    },
+    {
+      "key": "calls_of_members_after_37",
+      "kind": "value",
+      "value": [6, 6, 6, 6, 5, 5, 5, 5, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1]
+    },
+    {
+      "key": "count_after_38",
+      "kind": "value",
+      "value": 38
+    },
+    {
+      "key": "calls_of_members_after_38",
+      "kind": "value",
+      "value": [6, 6, 6, 6, 5, 5, 5, 5, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1]
+    },
+    {
+      "key": "count_after_39",
+      "kind": "value",
+      "value": 39
+    },
+    {
+      "key": "calls_of_members_after_39",
+      "kind": "value",
+      "value": [6, 6, 6, 6, 5, 5, 5, 5, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "count_after_40",
+      "kind": "value",
+      "value": 40
+    },
+    {
+      "key": "calls_of_members_after_40",
+      "kind": "value",
+      "value": [6, 6, 6, 6, 5, 5, 5, 5, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "count_after_41",
+      "kind": "value",
+      "value": 41
+    },
+    {
+      "key": "calls_of_members_after_41",
+      "kind": "value",
+      "value": [6, 6, 6, 6, 5, 5, 5, 5, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "count_after_42",
+      "kind": "value",
+      "value": 42
+    },
+    {
+      "key": "calls_of_members_after_42",
+      "kind": "value",
+      "value": [6, 6, 6, 6, 5, 5, 5, 5, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "count_after_43",
+      "kind": "value",
+      "value": 43
+    },
+    {
+      "key": "calls_of_members_after_43",
+      "kind": "value",
+      "value": [6, 6, 6, 6, 5, 5, 5, 5, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "count_after_44",
+      "kind": "value",
+      "value": 44
+    },
+    {
+      "key": "calls_of_members_after_44",
+      "kind": "value",
+      "value": [6, 6, 6, 6, 5, 5, 5, 5, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "count_after_45",
+      "kind": "value",
+      "value": 45
+    },
+    {
+      "key": "calls_of_members_after_45",
+      "kind": "value",
+      "value": [6, 6, 6, 6, 5, 5, 5, 5, 4, 4, 4, 4, 4, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab598892a8c01878e677a09d6fbdcee3d9ef0c1c25b13482806f0eb0460a325f"
+}

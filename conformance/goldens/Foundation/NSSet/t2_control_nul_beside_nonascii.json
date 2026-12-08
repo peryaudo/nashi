@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/t2_control_nul_beside_nonascii",
+  "records": [
+    {
+      "key": "member",
+      "kind": "value",
+      "value": [233, 0, 120]
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [123, 40, 10, 32, 32, 32, 32, 34, 92, 85, 48, 48, 101, 57, 120, 34, 10, 41, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a25721f9e03f40f59e12071fb2f142beb4c1d63dda3ece424058cc1e086e5964"
+}

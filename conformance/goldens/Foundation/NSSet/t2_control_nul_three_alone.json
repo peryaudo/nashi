@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/t2_control_nul_three_alone",
+  "records": [
+    {
+      "key": "member",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [123, 40, 10, 32, 32, 32, 32, 34, 34, 10, 41, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e7a7144f4bf667e73d91a8e455a124f86d4400e6f92b04213e31143034b7fbd"
+}

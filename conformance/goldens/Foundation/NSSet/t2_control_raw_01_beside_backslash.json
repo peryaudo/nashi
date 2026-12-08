@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/t2_control_raw_01_beside_backslash",
+  "records": [
+    {
+      "key": "member",
+      "kind": "value",
+      "value": [120, 92, 1, 121]
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [123, 40, 10, 32, 32, 32, 32, 34, 120, 92, 92, 1, 121, 34, 10, 41, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aaed6a4e44aa5f9c58c42830eae10a4afb60a3664e7f9c32365274deea2db7a5"
+}

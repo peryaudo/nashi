@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/t2_control_raw_1b_beside_cr",
+  "records": [
+    {
+      "key": "member",
+      "kind": "value",
+      "value": [120, 27, 13, 121]
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [123, 40, 10, 32, 32, 32, 32, 34, 120, 27, 13, 121, 34, 10, 41, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f34c49beeaa36a0acdb2eaa744ff88039805de3da1894134632de8d3c2385682"
+}
