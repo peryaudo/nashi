@@ -1432,16 +1432,17 @@ had members removed, keeps the size of its source's table (the build keeps it, a
 `NSMutableSet(capacity: 40)` with three members added, and its `mutableCopy()`'s order, would
 settle it); whether removing from a counted set sends `hash` to its members when the table
 shrinks (the build sends none; a probe counting `hash` calls across the removals of
-`a2_counted_added13_removed_to3_order` would settle it). Nor whether a mutable or counted set whose
-members are removed and others added at the same count, until no bucket is left that was never
-used, makes its table again at the same size: the build does, by the hashes it keeps and without a
-message, so that a search for an absent object stays bounded; `allObjects` of
-`NSMutableSet(capacity: 5)` (13 buckets) after adding 1 to 5, then repeatedly removing the oldest
-member and adding the next number up to 30, with counts of `hash` and `isEqual(_:)` calls on the
-members, is asked by the public probes
-`a2_{mset,counted}_cap5_rolling_to30_{order,calls}` (the members' `hash` is their number; `calls`
-records the totals of `hash` and `isEqual(_:)` calls). They have no golden until the oracle runs;
-until then no answer is stated.
+`a2_counted_added13_removed_to3_order` would settle it).
+
+Answered: a mutable or counted set whose members are removed and others added at the same count
+does not make its table again when no bucket is left that was never used. The public probes
+`a2_{mset,counted}_cap5_rolling_to30_{order,calls}` add 1 to 5 to `NSMutableSet(capacity: 5)` or
+`NSCountedSet(capacity: 5)`, then repeatedly remove the oldest member and add the next number up
+to 30 (the members' `hash` is their number). Their goldens record count 5 and `allObjects` 28, 29,
+30, 26, 27 for both; for the mutable set 55 `hash` and 92 `isEqual(_:)` calls, for the counted set
+59 and 95. The build gives these by keeping the table of 7 buckets with its deleted buckets, so
+that every search for an absent object then meets every bucket; making it again (which an earlier
+build did) sends no `isEqual(_:)` at all there.
 
 ## Ended the process
 
