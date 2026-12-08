@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/date_formatted_fraction_tie_before_1970",
+  "records": [
+    {
+      "key": "tie",
+      "kind": "value",
+      "value": "[\"1969-12-31 23:59:58.938\"]"
+    },
+    {
+      "key": "tieCarry",
+      "kind": "value",
+      "value": "[\"1969-12-31 23:59:58.000\"]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1694646da5048b6d349b639b1b410269b42ed725667bbf57fea5a67f74f3216"
+}
