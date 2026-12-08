@@ -1218,7 +1218,7 @@ S5, B6) did not end it and have goldens.
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
 - Public probes are in `conformance/probes/Foundation/ValueClasses/`: the 182 compile probes the
-  `api-docs` entries name, and 556 probes of the items above (738 in all). The oracle's first
+  `api-docs` entries name, and 575 probes of the items above (757 in all). The oracle's first
   run refused 17 compile probes and 11 probes that called the refused spellings, and ended its
   process on three calls; those 31 probes were removed ("What the oracle's build refused",
   "Ended the process"). After that run the area gained the lengths 25 to 31 of G12, thirteen
@@ -1230,13 +1230,15 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   and the `NSMutableData` receivers of G5, G13 (two), B7 and S8; the oracle's third run
   answered all 25. After the third run the area gained ten probes of G12
   (`debugDescription` over the lengths 0, 4, 5, 8, 9, 24, 25, 100 and 1024, with a mutable and two
-  bridged receivers); the oracle's fourth run answered all ten. Each probe's name begins with the
+  bridged receivers); the oracle's fourth run answered all ten. After that run the area gained the fifteen `s5_bound_`
+  probes and four H3 probes (`h3_empty_vs_one_zero`, `h3_empty_vs_two_zeros`,
+  `h3_one_zero_vs_two_zeros`, `h3_mutable_zero_append_nonempty`), which no run has answered yet. Each probe's name begins with the
   item it observes in lower case (`g8_`, `s3_`), and each case an item lists has its own probe;
   every item of "Unspecified" has at least one public probe whose inputs make the answers it
   leaves open differ (RULEBOOK R59), except E8 and S9, whose members do not build, and the
   inputs that ended the process (C8 with -1, M3 with -1, F5 with both options), which that
   section answers: K (18, beside the compile probes, which hold K1 to K6 and the declarations
-  of K8), C (25), G (85), Q (21), H (21), M (43), E (53), F (56), O (32), T (84), S (57),
+  of K8), C (25), G (85), Q (21), H (25), M (43), E (53), F (56), O (32), T (84), S (72),
   B (51), R (5) and X (5). The 22 raw values of O1 are each in a public probe of their
   own (R68), as are the four old option names of O2, so that a name that does not build fails
   nothing else; `completeFileProtectionWhenUserInactive` is kept apart from the other four
@@ -1248,11 +1250,14 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   two open answers apart. G5's stop flag is set on an `NSMutableData` built by three appends,
   the receiver most likely to be held in more than one region; the number of calls is recorded
   whatever the layout.
-- The holdout, in `conformance/holdout/Foundation/ValueClasses/`, holds 184 probes (19.96% of
-  the 922 probe files of both sets): 54 compile probes that reach a declaration in another form than its public compile probe
+- The holdout, in `conformance/holdout/Foundation/ValueClasses/`, holds 184 probes (19.55% of
+  the 941 probe files of both sets): 54 compile probes that reach a declaration in another form than its public compile probe
   (an unapplied reference, a key path, an option-set literal, an existential metatype), and 130
   probes of the groups K (1), C (8), G (18), Q (8), H (7), M (14), E (13), F (13), O (3),
-  T (18), S (9), B (13), R (2) and X (3). Each holdout probe has a public probe that observes the
+  T (18), S (9), B (13), R (2) and X (3). H3's hash of an empty object against that of the
+  single byte 0 (`h3_mutable_after_append_other`) has public probes with other inputs
+  (`h3_empty_vs_one_zero`, `h3_empty_vs_two_zeros`, `h3_one_zero_vs_two_zeros`,
+  `h3_mutable_zero_append_nonempty`). Each holdout probe has a public probe that observes the
   same case of the same item with other inputs (RULEBOOK R60), as the files show: S7 has
   public probes for en_US, fr_FR and ja_JP at morning, afternoon, noon and midnight times and
   in other months and weekdays; F has public probes for `.withoutOverwriting` into a missing
