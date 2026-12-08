@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_subclass_copy_any_kinds_plain",
+  "records": [
+    {
+      "key": "isOptionalSub",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isBool",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isArray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isNSObject",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbd56a3b622477e988906f2c408659e60a18fcd05c80b17736446fbb439b7db3"
+}
