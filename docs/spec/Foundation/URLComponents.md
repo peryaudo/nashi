@@ -29,12 +29,13 @@ M4
 
 The oracle has run for U1 to U30: each of their public probes has a golden under
 `conformance/goldens/Foundation/URLComponents/`, except `NSURLComponents_subclass_designated_init`
-and `NSURLComponents_subclass_inherited_init`, for which the oracle run left none (N10), and the
-two `NSURLComponents_subclass_*_init_type` probes added after that run. The
+and `NSURLComponents_subclass_inherited_init`, for which the oracle run left none (N10); the
+two `NSURLComponents_subclass_*_init_type` probes added after that run have goldens from the
+oracle's second run. The
 goldens of the probes added for U27 to U30 (`bridge_*`, `URLQueryItem_bridge_*`,
 `NSURLComponents_class_name`, `NSURLQueryItem_init_class_name`,
-`NSURLComponents_subclass_copy_type`, the four `*_password_*_colon` probes of U29 and
-`NSStringFromClass_*`), and their holdout goldens under `conformance/goldens/_holdout/`, were
+`NSURLComponents_subclass_copy_type`, the two `NSURLComponents_subclass_*_init_type` probes,
+the four `*_password_*_colon` probes of U29 and `NSStringFromClass_*`), and their holdout goldens under `conformance/goldens/_holdout/`, were
 written by the oracle into the item's worktree and are committed by the runner's golden-commit
 step, not by an author (§2.3.3). "Answered by the oracle run" states what the goldens record, item by item of
 "Unspecified"; where a golden and a page disagree the golden decides (RULEBOOK R2). What no
@@ -489,7 +490,11 @@ the string `https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2F
   the golden does not record (N9). Both answers contradict what U26 reads in [D-ref]: the
   initializers make objects of other classes, and `copy(with:)`, documented to return a new
   instance, returns no `NSURLComponents` for that subclass. The oracle run left no golden for
-  `NSURLComponents_subclass_inherited_init` and `NSURLComponents_subclass_designated_init`.
+  `NSURLComponents_subclass_inherited_init` and `NSURLComponents_subclass_designated_init`. The
+  object the inherited `init()` makes is exactly of that subclass and is an `NSURLComponents`
+  (`NSURLComponents_subclass_inherited_init_type`), and so is the object a designated
+  initializer of the subclass's own makes after calling `super.init()`
+  (`NSURLComponents_subclass_designated_init_type`).
 - A29 (U29). `http://u:a:b@h` parses through `init(string:)` and through
   `init(string:encodingInvalidCharacters: false)` with the encoded user `u`, the encoded password
   `a:b` and `string` as given (`init_string_password_unescaped_colon`,
@@ -534,10 +539,14 @@ No public golden records these; each stays open until a probe with the stated in
   initializer that calls `super.init()` keeps its object and its stored properties, and either
   object is of the subclass and converts to the empty value, as the target test program checks
   (the target's `tag` reads 7). Settled by a golden of either probe; this is the target's
-  reading, not an observation. Why the oracle run left no golden is not recorded: if the host's
-  process ended in either probe, the call that ended it is one of the initializer, the read of
-  `tag` and the conversion, and the two `…_type` probes (U28), which stop before the read and the
-  conversion, tell the initializer from the rest once they have goldens.
+  reading, not an observation. Why the oracle run left no golden is not recorded. The two
+  `…_type` probes (U28), which stop before the read of `tag` and the conversion, have goldens
+  (A28), so the initializers return normally on the oracle; if the host's process ended in
+  either probe, the call that ended it is the conversion to `URLComponents` (the one call
+  `NSURLComponents_subclass_inherited_init` adds to its `…_type` probe) or, in the designated
+  case, also the read of `tag`. Settled by a probe that converts the object of a subclass to
+  `URLComponents` and records only whether the conversion returned, before any read of the
+  value.
 - N11. The copy of an object of a program's own subclass of `NSURLQueryItem`: no probe. It gives
   an `_NSSwiftURLQueryItem` with the same name and value, the documented copy; settled by a probe
   like N9's for `NSURLQueryItem(name:value:)` in a subclass.
