@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: Apache-2.0
+
+// Tests of NSURLComponents, NSURLQueryItem and the conversions of URLComponents and URLQueryItem
+// on the Nashi target (Sources/Foundation/URLComponents), beside the probes of
+// Foundation/URLComponents: what the spec memo names as unobserved (N6 to N7) and the call that
+// ends the process. They share the one build of the modules (FrameworkBuild.swift).
+
+import Foundation
+import XCTest
+
+private let urlComponentsPrograms = repository.appendingPathComponent("Sources/Foundation/URLComponents/Tests/Programs")
+
+final class URLComponentsTests: XCTestCase {
+    /// A value through its object and back, the copy, a program's own subclass, and items.
+    func testConversionsCopiesAndSubclasses() throws {
+        try expectChecks(19, of: try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms))
+    }
+
+    /// The unconditional conversion of a nil NSURLQueryItem ends the process in that call.
+    func testNilQueryItemEndsTheProcess() throws {
+        let program = try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms)
+        let ended = try execute([program.path, "nil-item"], seconds: 120)
+        XCTAssertTrue(ended.signalled, "status \(ended.status)")
+        XCTAssertEqual(ended.output, "")
+        XCTAssertTrue(ended.errors.contains("Fatal error: URLQueryItem._unconditionallyBridgeFromObjectiveC(_:): the object must not be nil"), ended.errors)
+        XCTAssertFalse(ended.errors.contains("unimplemented API"), ended.errors)
+    }
+}

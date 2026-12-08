@@ -30,3 +30,4 @@ Foundation/JSONDecoder
 Foundation/DateFormatter
 Foundation/NSOrderedSet
 Foundation/NSIndexSet
+Foundation/URLComponents

@@ -382,16 +382,56 @@ the string `https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2F
   value are equal with equal hashes; a different name or value is unequal (`URLQueryItem_equal`).
   The initializer stores text as given (`URLQueryItem_init_keeps_text_unencoded`).
 - A21 (U21). A copy keeps its own state (`copy_is_independent`, `URLQueryItem_copy_is_independent`).
+- A22 (U22). Of the ASCII codes 0 to 127, every setter keeps the letters and digits and escapes
+  every other code it does not keep, with two upper-case hex digits. Kept besides: user and
+  password `!$&'()*+,-.:;=_~` (`ascii_table_user`, `ascii_table_password`); host the same without
+  `:` (`ascii_table_host`); path, after its first segment, the user set plus `/` and `@`
+  (`ascii_table_path`); query and fragment the path set plus `?` (`ascii_table_query`,
+  `ascii_table_fragment`); an item name or value `!$'()*+,-./:;?@_~`, so `&` and `=` are escaped
+  there and `+` is kept (`ascii_table_query_item_name`, `ascii_table_query_item_value`). No getter
+  is `nil` in any table.
+- A23 (U23). The user `a b:c@d/é?#[]`, written out and parsed again, reads as the user `a b` and
+  the password `c@d/é?#[]`: the `:` the setter kept splits the user information
+  (`user_with_colon_reparsed`).
+- A24 (U24). `percentEncodedUser = "a:b"` (with the host `h`) is accepted and stored as given,
+  `string` `//a:b@h` (`percentEncodedUser_set_unescaped_colon`); `percentEncodedPassword = "a:b"`
+  (user `u`) likewise, `string` `//u:a:b@h` (`percentEncodedPassword_set_unescaped_colon`). The
+  escaped `a%3Ab` is kept as written in both (`percentEncodedUser_set_escaped_colon`,
+  `percentEncodedPassword_set_escaped_colon`).
+- A25 (U25). An item with a `nil` value and one with an empty value under the same name are not
+  equal (`URLQueryItem_nil_value_equals_empty_value`).
+- A26 (U26). `NSURLComponents()` is an object of a class other than `NSURLComponents`
+  (`NSURLComponents_init_type`); its copy is an `NSURLComponents` and not the receiver
+  (`NSURLComponents_copy_type`, `NSURLComponents_copy_distinct`), also when made through
+  `URLComponents.ReferenceType` (`NSURLComponents_copy_of_reference_type`).
+  `NSURLQueryItem(name:value:)` keeps the name and value as given: `n` and `v`, a `nil` value,
+  empty strings, `a b&c=` and `%41+é` (`NSURLQueryItem_init`, `NSURLQueryItem_init_nil_value`,
+  `NSURLQueryItem_init_empty_strings`, `NSURLQueryItem_init_keeps_text_unencoded`), and its fields
+  set as an item give the query `a%20b=c%26d` (`NSURLQueryItem_fields_in_components`); its copy is
+  an `NSURLQueryItem` with the same name and value, a `nil` value included, and not the receiver
+  (`NSURLQueryItem_copy_fields`, `NSURLQueryItem_copy_nil_value`, `NSURLQueryItem_copy_identity`).
 
 ## Not probed
 
 No public golden records these; each stays open until a probe with the stated input has one.
 
-- N1 to N4 are now the items U22 to U25, with probes and no golden yet; the oracle run decides
-  them.
+- N1 to N4 are now the items U22 to U25, which the oracle run answered (A22 to A25).
 - N5. The units of the ranges when `string` is not ASCII; no input is known that makes it so.
 - N6. The two classes beyond what U26 probes: the conversions between a value and its object,
-  and every member `api-docs` does not transcribe (see "On the target").
+  and every member `api-docs` does not transcribe (see "On the target"). Nashi converts as T1
+  says [OSS-pin]; a probe of `as` between each structure and its class on the target (a value
+  through an object and back, and the class of the object) would settle it.
+- N7. The name of the class of `NSURLComponents()` (A26 shows only that it is a subclass): Nashi
+  takes [OSS-pin]'s `_NSSwiftURLComponents`, which no golden records; a probe of
+  `NSStringFromClass(type(of: NSURLComponents()))` would settle it. The class of an object
+  `NSURLQueryItem(name:value:)` makes is not probed; Nashi answers `NSURLQueryItem` itself. The
+  copy of an object of a program's own subclass of `NSURLComponents` is not probed; Nashi answers
+  an object of the class `NSURLComponents()` answers with.
+- N8. Whether the parser's validation of a user or password in `init(string:)` and `URL` takes
+  `:` as A24 shows the percent-encoded setters do: Nashi uses one table for all of them
+  (`ThirdParty/swift-foundation/README.md`, change 7), so `http://u:a:b@h` keeps the password
+  `a:b` unescaped. A probe of `percentEncodedPassword` after `init(string:)` of that text, and after
+  `init(string:encodingInvalidCharacters: false)`, would settle it.
 
 ## Probes
 
@@ -477,6 +517,11 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
     encoded components (scheme, encoded user, password, host, path, query, fragment, and the
     port), a `nil` object converts to an empty `URLComponents`, and a query item converts by name
     and value. None of it is observed by a golden (N6).
+  - Implemented (cycle of the item `Foundation/URLComponents`): an `NSURLComponents` holds a
+    `URLComponents` and an `NSURLQueryItem` a `URLQueryItem`; the conversions hand over that value,
+    so an object always converts back to the value it was made from. Ended the process: the
+    unconditional conversion of a `nil` `NSURLQueryItem` to `URLQueryItem` ([OSS-pin] unwraps it
+    by force). The classes' other members are not declared.
   - Objective-C selectors are not written on the declarations. The Objective-C side of [D-ref-item]
     spells the members `initWithName:value:`, `name`, `value`, and `copyWithZone:` is
     `NSCopying`'s; attaching them is the implementer's, where the target's bridge of `String`
@@ -491,8 +536,12 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
   a user or password (the percent-encoded setters, and `init(string:)`, where the first `:` of the
   user information already separates the two) should change with it is not observed: N2, N3.
   `password_get_decodes` and `percentEncodedPassword_set` show only that an escaped `%3A` in a
-  password is kept as written and decoded by the getter.
+  password is kept as written and decoded by the getter. The oracle has since answered N2 and N3
+  (A23, A24): the setters keep `:`, the percent-encoded setters accept it, and the parser splits
+  the user information at the first `:`. Implemented by adding `:` to the vendored table of the
+  user and the password (`ThirdParty/swift-foundation/README.md`, change 7); what the parser's own
+  validation does with it is N8.
 - T3. Every other public golden of the area is listed in `conformance/PASSING.txt` at the
-  baseline, where the judge ran the Linux toolchain's Foundation, not the target's build. Whether
-  the vendored code matches them on the target is for `make conform` there to print; this memo
-  claims nothing about it.
+  baseline, where the judge ran the Linux toolchain's Foundation, not the target's build. The
+  area is listed in `conformance/TARGET_AREAS.txt` since the item `Foundation/URLComponents`, so
+  `make conform` judges every public probe on the target's build.

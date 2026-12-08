@@ -370,3 +370,12 @@ The class `NSDate` is Nashi's own, in `Sources/Foundation/Date/NSDate.swift` of 
 Files changed: none.
 
 Files added: `Sources/Foundation/DateBridging.swift`.
+
+### `url-userinfo-colon`
+
+The characters the user and the password may hold unescaped (`URLComponentAllowedMask.user`
+and `.password`) are upstream's set plus `:`, the `userinfo` set of RFC 3986 that the comment
+above the table names. The iOS simulator keeps `:` unescaped when a user or password is set
+and accepts it in `percentEncodedUser` and `percentEncodedPassword`
+(`docs/spec/Foundation/URLComponents.md`, T2 and A22 to A24).
+`FoundationEssentials/URL/URLParser.swift`.
