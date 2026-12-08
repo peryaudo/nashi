@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/NSURLQueryItem_subclass_designated_init_type",
+  "records": [
+    {
+      "key": "isExactlySub",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isNSURLQueryItem",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f66032d2304b011a9b4bf1506044bade84517b3c301162592fc648c020ce62f5"
+}

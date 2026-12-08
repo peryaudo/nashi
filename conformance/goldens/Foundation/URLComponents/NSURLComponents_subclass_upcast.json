@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_subclass_upcast",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upcastIsSub",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5190aa5ffbfb0a4591d4020b16d6c4935231eb60c0edbddc1254e32db8a52ed"
+}

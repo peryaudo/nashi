@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/NSURLQueryItem_subclass_inherited_init_fields",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "n"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "842584f67fc01e35de60fcd6b2cc97d8ef9bbba34a79e783d3a91770b2355383"
+}

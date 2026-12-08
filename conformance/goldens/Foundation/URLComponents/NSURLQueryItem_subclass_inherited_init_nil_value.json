@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/NSURLQueryItem_subclass_inherited_init_nil_value",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "n"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afb75591687295e13bc9bfaa1e2941abe0dc713bc5a817ab4fa083527d43ae2e"
+}

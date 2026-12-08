@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/NSURLQueryItem_subclass_copy_class_name",
+  "records": [
+    {
+      "key": "copyClassName",
+      "kind": "value",
+      "value": "_TtCF10OracleHost70probe_Foundation_URLComponents_NSURLQueryItem_subclass_copy_class_nameFC8ProbeKit8RecorderT_L_3Sub"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d344bfcf3149aee84af174413916c18a24128ab1dec24a5d01ccbee11649bfd7"
+}
