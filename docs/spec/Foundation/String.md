@@ -722,13 +722,13 @@ release 5.4); the sources each part is adapted from are recorded in `THIRD_PARTY
   (`__CFStringFormatLocalizedNumber`).
 - Encodings: `lengthOfBytes`, `maximumLengthOfBytes` (the length in UTF-16 code units times 3
   for UTF-8, 2 for UTF-16, 4 for UTF-32, 6 for non-lossy ASCII, as
-  `CFStringGetMaximumSizeForEncoding` in `CFString.c` does; 2 for Shift JIS, where the
-  simulator contradicts that function's default of 1 (E12); 1 for the others, Windows Latin 1
-  among them),
+  `CFStringGetMaximumSizeForEncoding` in `CFString.c` does; 2 for Shift JIS and 3 for Japanese
+  EUC, where the simulator contradicts that function's default of 1 (E12, E14); 1 for the
+  others, Windows Latin 1 among them),
   `canBeConverted`; Windows Latin 1 from the tables of `CFBuiltinConverters.c`; Shift JIS by
   ICU's converter of that name; Japanese EUC by ICU's `EUC-JP` converter without code set 3
   (JIS X 0212, the characters that start with byte 0x8F), so it writes ASCII, JIS X 0201 kana
-  and JIS X 0208 (E13), reads no byte 0x8F, and its `maximumLengthOfBytes` traps (X12); the encodings
+  and JIS X 0208 (E13), reads no byte 0x8F (E14); the encodings
   of one byte per character compose a letter with its marks where that gives one character of
   the encoding. swift-foundation hands what it has no code for to
   `_cfStringEncodingConvert` and `_cfMakeStringFromBytes`, which Nashi's `Foundation` replaces
@@ -820,9 +820,18 @@ Answered by the oracle run (public goldens), as the implementation uses them:
   (JIS X 0208 kana), U+03B1 (JIS X 0208 Greek) and `"abc"`, false for U+00E9
   (`canBeConverted_euc_jp_kana`). U+00E9 is in JIS X 0212 alone, so the simulator's Japanese EUC
   does not write code set 3; Nashi writes the code sets 0 to 2 only. That code set 2 (JIS X 0201
-  kana, byte 0x8E) is written is taken from the EUC-JP layout, not from a golden (X12).
+  kana, byte 0x8E) is written is settled by E14.
 
-Not probed (target; X3 and X10 are now E10 and E12), each the documented-permitted choice that
+- E14. (first listed as X12) Japanese EUC beyond E13: Oracle answers: U+FF71 alone and
+  `"\u{FF71}\u{FF72}\u{FF73}"` can be converted, as can U+30A2
+  (`canBeConverted_euc_jp_halfwidth_kana`); `Data([0x8F, 0xAB, 0xB1])` reads as nil, while
+  `A4 A2` reads as U+3042 and `8E B1` as U+FF71 (`init_data_euc_jp_code_set_3`);
+  `maximumLengthOfBytes(using: .japaneseEUC)` is 6 for `"\u{3042}a"`, 9 for `"abc"` and 0 for
+  `""` (`maximumLengthOfBytes_euc_jp`), three times the UTF-16 length, where the simulator
+  contradicts the default of 1 of `CFStringGetMaximumSizeForEncoding`. Nashi takes these answers:
+  code set 2 is written and read, code set 3 is not read, and the factor is 3.
+
+Not probed (target; X3, X10 and X12 are now E10, E12 and E14), each the documented-permitted choice that
 assumes least, and the probe that would settle it:
 
 - X1. `padding` with a negative length, a pad index outside the pad string, or an empty pad
@@ -856,14 +865,6 @@ assumes least, and the probe that would settle it:
   2^64 - 1 or the value at its own size; a probe recording
   `String(format: "%hu %hhu", locale: Locale(identifier: "en_US"), -1 as Int32, -1 as Int32)`
   settles it.
-- X12. Japanese EUC beyond E13: whether half-width kana (U+FF71) can be converted, whether
-  bytes of code set 3 (`8F AB B1`) are read, and `maximumLengthOfBytes(using: .japaneseEUC)`,
-  which traps (`nashiUnimplemented`) as no golden gives its factor. A probe recording
-  `"\u{FF71}".canBeConverted(to: .japaneseEUC)`, `String(data: Data([0x8F, 0xAB, 0xB1]),
-  encoding: .japaneseEUC)` and `"\u{3042}a".maximumLengthOfBytes(using: .japaneseEUC)`
-  settles them; a lossy conversion writes `?` as E6 takes for the others. Public probes
-  `canBeConverted_euc_jp_halfwidth_kana`, `init_data_euc_jp_code_set_3` and
-  `maximumLengthOfBytes_euc_jp` record them (the last traps in Nashi until a golden gives the factor).
 - X11. `addingPercentEncoding` with `urlPathAllowed` of a `:` after a `/`, and with
   `urlHostAllowed` of a string that starts with `[` and ends with `]` (E4): Nashi follows
   `URLEncoder.swift`; probes recording `"a/b:c"` with the path set and `"[::1 x]"` with the host

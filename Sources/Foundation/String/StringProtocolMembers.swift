@@ -329,8 +329,9 @@ extension StringProtocol {
     }
 
     /// CFStringGetMaximumSizeForEncoding: the length in code units times 3 for UTF-8, 2 for
-    /// UTF-16 and Shift JIS (maximumLengthOfBytes_shift_jis), 4 for UTF-32, 6 for non-lossy
-    /// ASCII, and 1 for every other encoding.
+    /// UTF-16 and Shift JIS (maximumLengthOfBytes_shift_jis), 3 for Japanese EUC
+    /// (maximumLengthOfBytes_euc_jp), 4 for UTF-32, 6 for non-lossy ASCII, and 1 for every
+    /// other encoding.
     public func maximumLengthOfBytes(using encoding: String.Encoding) -> Int {
         let count = utf16.count
         switch StringConversion(encoding, for: "StringProtocol.maximumLengthOfBytes(using:)") {
@@ -339,7 +340,7 @@ extension StringProtocol {
         case .standard(.utf32): return count * 4
         case .standard, .windows1252: return count
         case .shiftJIS: return count * 2
-        case .japaneseEUC: nashiUnimplemented("StringProtocol.maximumLengthOfBytes(using:)")
+        case .japaneseEUC: return count * 3
         case .nonLossyASCII: return count * 6
         }
     }

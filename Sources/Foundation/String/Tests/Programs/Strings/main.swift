@@ -664,5 +664,6 @@ check("\u{E9}".data(using: .japaneseEUC) == nil && !"x\u{E9}".canBeConverted(to:
 check("x\u{E9}\u{1F600}".data(using: .japaneseEUC, allowLossyConversion: true).map { [UInt8]($0) } == [0x78, 0x3F, 0x3F], "lossy Japanese EUC")
 check(String(data: Data([0x8F, 0xAB, 0xB1]), encoding: .japaneseEUC) == nil, "code set 3 not read")
 check("\u{3042}a".lengthOfBytes(using: .japaneseEUC) == 3 && "\u{E9}".lengthOfBytes(using: .japaneseEUC) == 0, "Japanese EUC length")
+check("\u{3042}a".maximumLengthOfBytes(using: .japaneseEUC) == 6 && "".maximumLengthOfBytes(using: .japaneseEUC) == 0, "Japanese EUC maximum length")
 
 print("checks: \(checks)")
