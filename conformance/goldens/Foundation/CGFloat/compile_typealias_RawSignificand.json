@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_typealias_RawSignificand",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": "UInt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcd870e61a96ac10907fa6a702e93c1ab4cd7ce634f2a23ae36ffd079ae87dbc"
+}

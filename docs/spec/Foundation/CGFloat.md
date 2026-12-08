@@ -146,6 +146,14 @@ golden named after each answer):
   reading `inf`, `-inf` and a number without an error (`decode_nonconforming_strings`).
 - `encode(to:)` writes the native's text: `[0.1]` (`encode_tenth`), equal to `Double`'s for
   every value probed (`encode_matches_double`).
+- `compile_typealias_RawSignificand`, `compile_significandBitPattern` and
+  `compile_init_sign_exponentBitPattern_significandBitPattern` first bound the members with
+  `UInt64` and got no golden. Bound with `UInt`, the type `type_aliases` and `type_of_members`
+  record, the later oracle run of 2026-12-08 compiled all three: `RawSignificand` is `UInt`
+  (`compile_typealias_RawSignificand`), `significandBitPattern` is get-only
+  (`compile_significandBitPattern`, `writable` false), and
+  `init(sign:exponentBitPattern:significandBitPattern:)` takes a `UInt` significand
+  (`compile_init_sign_exponentBitPattern_significandBitPattern`). Nashi passes the three.
 
 Where Nashi differs from these answers:
 
@@ -153,10 +161,6 @@ Where Nashi differs from these answers:
   `Foundation.CGFloat` (`type_reflecting_name`, `type_reflecting_values` fail). Matching it
   needs a module `CoreGraphics` that `Foundation` exports again, with its own `api-docs` file;
   that is outside this area's `Foundation` entries and is left to an item of its own.
-- `compile_typealias_RawSignificand`, `compile_significandBitPattern` and
-  `compile_init_sign_exponentBitPattern_significandBitPattern` first bound the members with
-  `UInt64`, and the oracle wrote no golden for them; they now bind them with `UInt`, the type the
-  oracle records (`type_aliases`, `type_of_members`), and wait for an oracle run.
 
 ## Not probed
 

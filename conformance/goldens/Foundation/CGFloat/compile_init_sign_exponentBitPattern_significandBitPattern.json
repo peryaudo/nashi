@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CGFloat/compile_init_sign_exponentBitPattern_significandBitPattern",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "825dad58d4d1e3aa2f4f14ba856a020dacd69445524203aab6b4b0ab6a5e68cb"
+}
