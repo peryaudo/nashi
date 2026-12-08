@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Added by Nashi (ThirdParty/swift-foundation/README.md, "What was changed", item 4): the text of
+// Added by Nashi (ThirdParty/swift-foundation/README.md, "What was changed", item 6): the text of
 // `Date.description` and `Date.description(with:)` as the framework makes it with its date
 // formatter (docs/spec/Foundation/Date.md, A10 to A17). `description` is the constant pattern the
 // comment of FoundationEssentials/Date.swift names, in GMT; `description(with:)` is the full date

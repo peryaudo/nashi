@@ -548,7 +548,7 @@ Added 2026-12-08, from the goldens of the probes added 2026-12-07
   oracle answer: the range of ICU's calendar, whose limits (`MIN_MILLIS`, `MAX_MILLIS` of ICU's
   `gregoimp.h`, about -1.843e14 and 1.839e14 seconds from 1970) lie between 1e14 and 1e15, and a
   formatter that is not lenient, which writes nothing for an instant outside them; Nashi formats
-  through ICU that way (`ThirdParty/swift-foundation/README.md`, item 4) and so takes the limits
+  through ICU that way (`ThirdParty/swift-foundation/README.md`, item 6) and so takes the limits
   from ICU, not from a table.
 - A22. `description(with:)` with `en_US` under a UTC default: NaN and both infinities give the
   empty string (`description_with_locale_nonfinite`); 1500-02-20, 1582-10-04 23:59:59 and
