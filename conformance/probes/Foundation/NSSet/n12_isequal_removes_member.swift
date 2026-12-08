@@ -32,11 +32,12 @@ func probe_Foundation_NSSet_n12_isequal_removes_member(_ r: Recorder) {
     m.add(b)
     a.remover = true
     a.victim = b
+    a.equalCalls = 0
     m.add(c)
     holder = nil
     r.record("count", m.count)
     r.record("contains_a", m.contains(a))
     r.record("contains_b", m.contains(b))
     r.record("contains_c", m.contains(c))
-    r.record("a_equal_calls_positive", a.equalCalls > 0)
+    r.record("a_equal_calls_during_add_c_positive", a.equalCalls > 0)
 }

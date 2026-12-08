@@ -1305,10 +1305,15 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   two calls. This contradicts Nashi's kept hashes: on the target the probe gives 1 call to each
   member (first and last 1, totals 13 and 30). Three points do not decide after which inserts the
   table sends `hash` again or to whom (a rule of growth fitted to them would fill the points
-  between, RULEBOOK R68), so Nashi keeps its hashes and the probe fails on the target. It would be
-  settled by the same class recording the `hash` calls of every member after each insert from 1
-  to at least 45. `n12_isequal_removes_member` has no golden yet, so the memo states no answer
-  for it. `z3_swift_set_repeated` repeats Z3 over 200 sets of two `NSNull()`; its golden records
+  between, RULEBOOK R68), so Nashi keeps its hashes and the probe fails on the target. The
+  public probe `n12_hash_calls_every_insert` records the `hash` calls of every member after each
+  insert from 1 to 45 (a list per insert, in the order the members went in); its golden is the
+  whole answer once the oracle has run it, and no growth rule is to be fitted before then.
+  `n12_isequal_removes_member` and its holdout twin had no golden at the last run; the oracle
+  has not answered them and no result names them as ended or left out, so the memo states no
+  answer for them. The first records, for the `add(_:)` of the third member only, whether the
+  first member (the remover) was sent `isEqual(_:)`, so a set that never sends it to the first
+  member is told apart from one that does and tolerates the removal. `z3_swift_set_repeated` repeats Z3 over 200 sets of two `NSNull()`; its golden records
   0 sets whose count is not 1 and 200 pairs of equal hash values, and the target gives the same.
 
 ## Ended the process
@@ -1341,25 +1346,30 @@ and have goldens: M3 (`m3_remove_absent`, `m3_remove_on_empty`), V3
 
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
-- Public probes are in `conformance/probes/Foundation/NSSet/`: 605 files, the 114 compile probes
+- Public probes are in `conformance/probes/Foundation/NSSet/`: 630 files, the 114 compile probes
   the `api-docs` entries name (`compile_<Class>_<member>`, `compile_<Class>_conforms_<protocol>`)
-  and 491 probes of the items above. Each probe's name begins with the item it observes in lower
+  and 516 probes of the items above. Each probe's name begins with the item it observes in lower
   case (`c1_`, `t2_`), each case an item lists has a probe of its own, and every item of
   "Unspecified" has at least one public probe (RULEBOOK R59), except the cases the oracle's first
   run answered without a golden: the spellings of K3 and K10 that did not build ("What the
   oracle's build refused") and the calls of C9 and V5 that ended the process ("Ended the
-  process"), whose probes were removed. The four `t2_quoting_` probes and
-  `t2_quoting_beyond_ascii` record the domain of T2 whole, one table per probe, keyed by the code
-  point (`U+0041`).
+  process"), whose probes were removed. N12 is a "Not probed" item that now has probes
+  (`n12_hash_calls_per_insert`, `n12_hash_calls_every_insert`, `n12_isequal_removes_member`), the
+  last without a golden. The four `t2_quoting_` probes and `t2_quoting_beyond_ascii` record the
+  one-character domain of T2 whole, one table per probe, keyed by the code point (`U+0041`);
+  strings of several units are sampled only, by the `t2_control_` probes, nine of them and twelve more that put three NULs alone, adjacent
+  NULs beside text, a raw control beside a carriage return, tab, quote or backslash, a raw
+  control or a NUL beside a non-ASCII unit, and a NUL beside a tab, quote or line feed (so the
+  holdout twins of the first nine are each matched by public cases with other inputs).
 - The other calls marked "May end the process" are each alone in a probe and come after a
   `before` record: `m3_remove_absent`, `m3_remove_on_empty`, `v3_value_forkey_at_count`,
   `z9_null_value_forkey`.
 - The five `v5_` probes bound the V5 calls that ended the process; they were added after the
   first run and have the goldens of the oracle's second run of the area.
-- The holdout, `conformance/holdout/Foundation/NSSet/`, holds 162 files (21.1% of the 767): 37
+- The holdout, `conformance/holdout/Foundation/NSSet/`, holds 174 files (21.6% of the 804): 37
   compile probes that reach a declaration by a direct call with a typed result, or require a
-  conformance of a value, and 125 probes of items K2, K4 to K10, C1 to C13, L1 to L8, A1 to A3,
-  E1 to E9, Q1 to Q10, W1 to W4, T1, T4 to T8, V1, V2, V4, M1 to M12, B2 to B11, B13, R1, R3,
+  conformance of a value, and 137 probes of items K2, K4 to K10, C1 to C13, L1 to L8, A1 to A3,
+  E1 to E9, Q1 to Q10, W1 to W4, T1, T2, T4 to T8, N12, V1, V2, V4, M1 to M12, B2 to B11, B13, R1, R3,
   R5, Z2, Z3, Z5 to Z8, X2, X3 and X5. Each observes a case that a public probe of the same item
   observes with other inputs; no item and no case is observed by the holdout alone.
 
@@ -1372,6 +1382,7 @@ Not a statement about Apple's behavior.
   public probes; `Foundation/CodingMembers` and `Foundation/KVC` carry the coding and key-value
   members; `Foundation/NSSetListing` lists the area in `conformance/TARGET_AREAS.txt` and is
   judged by the goldens of these probes.
-- The answers of T2 are a table recorded whole; hold them as the goldens give them.
+- The one-character answers of T2 are a table recorded whole; hold them as the goldens give them.
+  For strings of several units hold only the sampled cases the `t2_control_` goldens record.
 - A statement of this memo marked [Ov] describes the overlay as published for Swift 5.4; where a
   golden of the item named beside it disagrees, the golden decides.
