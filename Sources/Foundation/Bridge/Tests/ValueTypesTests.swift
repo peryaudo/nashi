@@ -147,7 +147,7 @@ final class ValueTypesTests: XCTestCase {
             XCTAssertEqual(all, widened, file.path)
             asked += widened
         }
-        XCTAssertEqual(files, 303)
+        XCTAssertEqual(files, 299)
         XCTAssertEqual(asked, 15)
     }
 
@@ -230,14 +230,19 @@ private final class StandIn {
             (thirdParty.appendingPathComponent("swift-collections/Sources/One/Collected.swift"), "public func collected() -> Int { 1 }\n"),
             (foundation.appendingPathComponent("_FoundationCShims/shim.c"), "#include \"three.h\"\nint shim_unused(void) { return shim_three(); }\n"),
             (shimHeader, "static inline int shim_three(void) { return 3; }\n"),
-            (foundation.appendingPathComponent("_FoundationCShims/include/module.modulemap"), "module _FoundationCShims {\n    header \"three.h\"\n    export *\n}\n"),
+            // With the module of the five option sets of NSData that Data's aliases name.
+            (foundation.appendingPathComponent("_FoundationCShims/include/options.h"),
+             ["Reading", "Writing", "Base64Encoding", "Base64Decoding", "Search"].map { "typedef enum __attribute__((flag_enum, enum_extensibility(open))) NSData\($0)Options : unsigned long { NSData\($0)None = 0 } NSData\($0)Options;\n" }.joined()),
+            (foundation.appendingPathComponent("_FoundationCShims/include/module.modulemap"),
+             "module _FoundationCShims {\n    header \"three.h\"\n    export *\n}\nmodule _NashiDataOptions {\n    header \"options.h\"\n    export *\n}\n"),
             (essentials, StandIn.imports + "public func essential() -> Int { Int(shim_three()) + 3 + collected() }\n"),
             // With what Foundation's own sources name of the two modules (Sources/Foundation/RunLoop,
             // Sources/Foundation/Number, Sources/Foundation/Error, Sources/Foundation/Bridge,
             // Sources/Foundation/String, Sources/Foundation/Dictionary, Sources/Foundation/Formatter,
-            // Sources/Foundation/Calendar, Sources/Foundation/Date).
+            // Sources/Foundation/Calendar, Sources/Foundation/Date, Sources/Foundation/Data,
+            // Sources/Foundation/ValueTypes).
             (foundation.appendingPathComponent("FoundationEssentials/Other.swift"),
-             "public func other() -> Int { essential() }\npublic typealias TimeInterval = Double\n"
+             "import _NashiDataOptions\npublic func other() -> Int { essential() }\npublic typealias TimeInterval = Double\n"
              + "public struct Date: Hashable, Sendable, CustomStringConvertible, CustomDebugStringConvertible {\n    public var timeIntervalSinceReferenceDate: TimeInterval\n"
              + "    public init(timeIntervalSinceReferenceDate: TimeInterval) { self.timeIntervalSinceReferenceDate = timeIntervalSinceReferenceDate }\n"
              + "    public init() { self.init(timeIntervalSinceReferenceDate: 0) }\n"
@@ -259,8 +264,19 @@ private final class StandIn {
              + "        public static let numeric = CompareOptions(rawValue: 64)\n        public static let diacriticInsensitive = CompareOptions(rawValue: 128)\n"
              + "        public static let widthInsensitive = CompareOptions(rawValue: 256)\n        public static let forcedOrdering = CompareOptions(rawValue: 512)\n"
              + "        public static let regularExpression = CompareOptions(rawValue: 1024)\n    }\n}\n"
-             + "public struct Data: Sendable {\n    var bytes: [UInt8]\n    public init(_ bytes: [UInt8]) { self.bytes = bytes }\n"
-             + "    public func withUnsafeBytes<R>(_ body: (UnsafeRawBufferPointer) throws -> R) rethrows -> R { try bytes.withUnsafeBytes(body) }\n}\n"
+             + "public let NSDebugDescriptionErrorKey = \"NSDebugDescription\"\n"
+             + "public struct Data: Hashable, Sendable, Sequence, CustomStringConvertible, CustomDebugStringConvertible {\n    var bytes: [UInt8]\n"
+             + "    public init() { bytes = [] }\n    public init<S: Sequence>(_ elements: S) where S.Element == UInt8 { bytes = Array(elements) }\n"
+             + "    public var isEmpty: Bool { bytes.isEmpty }\n    public func makeIterator() -> IndexingIterator<[UInt8]> { bytes.makeIterator() }\n"
+             + "    public var description: String { \"\" }\n    public var debugDescription: String { \"\" }\n"
+             + "    public func withUnsafeBytes<R>(_ body: (UnsafeRawBufferPointer) throws -> R) rethrows -> R { try bytes.withUnsafeBytes(body) }\n"
+             + "    public enum Deallocator {\n        case custom((UnsafeMutableRawPointer, Int) -> Void)\n    }\n"
+             + "    public typealias ReadingOptions = NSDataReadingOptions\n    public typealias WritingOptions = NSDataWritingOptions\n"
+             + "    public typealias Base64EncodingOptions = NSDataBase64EncodingOptions\n    public typealias Base64DecodingOptions = NSDataBase64DecodingOptions\n"
+             + "    public typealias SearchOptions = NSDataSearchOptions\n"
+             + "    package struct _BridgedStorage {\n        package let range: Range<Int>\n        package let base: UnsafeRawPointer?\n        package let copyWillRetain: Bool\n    }\n"
+             + "    package var _bridgedStorage: _BridgedStorage? { nil }\n"
+             + "    package init(_referencing bytes: UnsafeRawPointer, count: Int, owner: AnyObject) { self.bytes = Array(UnsafeRawBufferPointer(start: bytes, count: count)) }\n}\n"
              + "public struct URL: Sendable {}\n"
              + "public struct Calendar: Hashable, Sendable, CustomStringConvertible, CustomDebugStringConvertible {\n"
              + "    public enum Identifier: Sendable {\n        case gregorian\n        package var cfCalendarIdentifier: String { \"gregorian\" }\n    }\n"
