@@ -7,6 +7,13 @@ Last updated: 2026-12-07 (cycle 64 stopped by the human's order; the port is on 
 
 ## In progress
 
+- IN FLIGHT AT 2026-12-07 ~20:40 local (cycle 66): `M4/conform-rediscovery-converges` (task-loop, shard-3, workflow run
+  `wf_2c834454-d68`) and `Foundation/Threading` (area-loop, shard-0 synced with main at `1053c74a`, run
+  `wf_1d95170b-e2b`, continuing from run 4's commits). Threading's request is held for the repair (item 46 (b)): if
+  the workflow queues it first, the supervisor makes it come `after` the repair's request or takes it off the queue and
+  requests it again once the repair has merged. `M4/probe-parts-build-at-once` (2 fails) and
+  `M4/notification-timing-check` wait in shard-3 and shard-1 under the queue's reverts (BACKLOG says which) for the
+  repair to merge, then are restored and requested again. No request is open at the daemon.
 - NO IDLE SHARD (item 46, the human's instruction of 2026-12-08): `Foundation/Threading` is launched at once in
   shard-0 (synced with main first; the run continues from the shard's commits: review, fixer, holdout, its own full
   `make check`), beside `M4/conform-rediscovery-converges`. Its request to the queue waits for that repair to merge;
