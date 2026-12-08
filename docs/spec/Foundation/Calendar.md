@@ -64,6 +64,7 @@ Fetched 2026-11-24 from developer.apple.com, one page at a time. `B` stands for
 | [SF] | Apple's official OSS: https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Calendar/Calendar.swift (the tag the toolchain is pinned to) |
 | [SFI] | Apple's official OSS: https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationInternationalization/Calendar/Calendar_ICU.swift |
 | [ICU] | Apple's official OSS: https://github.com/swiftlang/swift-foundation-icu/tree/swift-6.4.3-RELEASE/icuSources/i18n (`calendar.cpp`, `hinducal.cpp`) |
+| [AICU] | Apple's official OSS: https://github.com/apple-oss-distributions/ICU at the tag ICU-76142.2, `icu/icu4c/source/i18n/` (`hinducal.cpp`, `hinducal.h`, `astro.cpp`, `astro.h`, `calendar.cpp`, `unicode/calendar.h`, `vietnamesecal.cpp`, `chnsecal.cpp`); the tags ICU-76133 and ICU-76142.3.1 hold the same `hinducal.cpp` and `astro.cpp` (fetched 2026-12-08) |
 | [DC] | https://developer.apple.com/documentation/foundation/datecomponents (member list only) |
 | [DI] | https://developer.apple.com/documentation/foundation/dateinterval (member list only) |
 
@@ -559,20 +560,41 @@ Conformances of `Calendar` (no member pages)
   of a zone made from an offset is `GMT+0100` / `GMT-0200`, and its description is
   `GMT (3600)` / `GMT (-7200)`; a zone made from the identifier `GMT+8` or `GMT-0330` has the
   identifier and the description `GMT+0800` / `GMT-0330` (so description is not always the
-  identifier). The calendar's description embeds the zone's description.
+  identifier). The calendar's description embeds the zone's description. On the target a zone
+  made from an identifier, and the zone of offset 0, describes itself as its identifier, any
+  other as `GMT (<offset>)` (change 4 of `ThirdParty/swift-foundation/README.md`). Not probed:
+  the description of `TimeZone(secondsFromGMT: 0)`, which the target gives as `GMT` (the same
+  object as the zone of the identifier `GMT`); a golden of it would settle the case.
 - `isRepeatedDay` of ICU calendars other than `.chinese`: settled for the nine identifiers of
   `component_isRepeatedDay_other_icu_calendars` (false for all but `.gregorian`, nil) and for
   `.hebrew`, `.islamic`, `.dangi` over 400 days (never true, never nil)
   (`..._other_icu_calendars_scan`). The thirteen other identifiers (coptic, both ethiopic, indian,
   buddhist, republicOfChina, islamicTabular, iso8601, vietnamese, bangla, malayalam, odia, tamil)
-  are probed at one instant in `component_isRepeatedDay_more_icu_calendars`, no golden yet.
+  are probed at one instant in `component_isRepeatedDay_more_icu_calendars`: all answer false
+  but `.iso8601`, which answers nil (as `.gregorian`).
 - `.vietnamese` beyond the two instants probed: symbols, lunar new years 1968 to 1985 and
   `date(from:)` have goldens from the oracle run (`identifier_vietnamese_symbols`,
-  `identifier_vietnamese_lunar_new_years`, `identifier_vietnamese_date_from_components`).
+  `identifier_vietnamese_lunar_new_years`, `identifier_vietnamese_date_from_components`). The
+  symbols are those of `.chinese` in en_US and vi_VN (`First Month`..., `tháng 1`..., eras
+  `BC AD` / `TCN SCN`). The new years differ from `.chinese` in 1968 and 1969 only (the day
+  index from January 1 is 28 and 46 where `.chinese` gives 29 and 47). [AICU] `vietnamesecal.cpp`
+  gives the rule: the Chinese calendar computed for the zone UTC+8 before 1968 and UTC+7 from
+  1968 on, without the adjustment tables `chnsecal.cpp` applies to `.chinese` (see "Left open on
+  the target").
 - Intercalary months of `.gujarati`, `.kannada`, `.marathi`, `.telugu`, `.vikram`: 2025 has none.
   `identifier_<id>_leap_month_2023` records era, year, month, day and `isLeapMonth` over 100 days
   from 2023-07-01 (the Hindu lunisolar leap month of 2023 falls in them) and the `date(from:)`
-  round trip of each; no golden yet.
+  round trip of each. The goldens record `isLeapMonth` false at every one of the 100 days for
+  all five identifiers (the adhik month of 2023 is not flagged), and round trips that land a day
+  off at repeated days (e.g. `.vikram` +1 at index 3, -1 at index 59); [AICU] computes both.
+- The Hindu calendars beyond what the goldens cover, all as [AICU] computes them: the month
+  starts of `.vikram` outside the table of 1956 to 2156 (and an index the table does not hold,
+  which the C source reads out of bounds; the target computes the month start as outside the
+  table), the solar calendars outside their tables of month starts, `minimumRange` and
+  `maximumRange` of `.isRepeatedDay` (nil on the target, whose ICU field code for it is nil),
+  and dates formatted by `DateFormatter` in these calendars (the toolchain's ICU formats them).
+  Goldens of `date(byAdding:)`, `dateInterval(of:)` and `ordinality` of these identifiers at the
+  table edges would settle them.
 - Bridging to and from `NSCalendar`: no golden. Inputs that would settle it: a Gregorian
   calendar (UTC, en_US, `firstWeekday` 2) through `as NSCalendar` and back with `as Calendar`,
   recording equality with the original and the three settings; the same calendar as
@@ -693,10 +715,11 @@ Description text (`description_gregorian`, `debugDescription_gregorian`)
   never nil, at each of the 62 noons from 2025-05-15, and true at two of them, whose days are 20
   and 12 in that order. Answered (`component_isRepeatedDay_chinese_without_month_day`): `.chinese`
   asked for `[.year, .isRepeatedDay]` at 2025-08-01T12:00:00Z answers year 42 and the flag false.
-- On the target an ICU calendar that is none of `gujarati`, `kannada`, `marathi`, `telugu`,
-  `vikram` (the five `Calendar` itself treats as having repeated days, [SF]) answers false when
-  the set holds `.isRepeatedDay` (change 4 of `ThirdParty/swift-foundation/README.md`); the five
-  still answer nil (see "Left open on the target").
+- On the target the code the framework build runs for the flag runs too (change 4 of
+  `ThirdParty/swift-foundation/README.md`): a calendar of the toolchain's ICU answers false, as
+  the ICU of iOS does for its calendars without repeated days, and the nine Hindu identifiers
+  answer the flag of [AICU] (true at the repeated days of the five lunisolar ones, false for
+  the four solar ones; `identifier_<id>_year_2025_repeated_days` records no nil).
 
 The eleven iOS 26 identifiers (`identifier_<id>_components`, `identifier_<id>_ranges` for `bangla`,
 `gujarati`, `kannada`, `malayalam`, `marathi`, `odia`, `tamil`, `telugu`, `vietnamese`, `vikram`;
@@ -748,29 +771,28 @@ The eleven iOS 26 identifiers (`identifier_<id>_components`, `identifier_<id>_ra
 
 ## Left open on the target
 
-The probes of the nine Hindu identifiers (`bangla`, `gujarati`, `kannada`, `malayalam`,
-`marathi`, `odia`, `tamil`, `telugu`, `vikram`: the `identifier_<id>_components` and
-`identifier_<id>_ranges` probes, `identifier_gujarati_days_of_june_2025`,
-`identifier_gujarati_isRepeatedDay_scan`, `identifier_kannada_month_range_by_instant`; 21 public
-probes) fail on the target as against the toolchain's Foundation. [SFI] hands these calendars to
-ICU, and the toolchain's ICU [ICU] computes them in `hinducal.cpp` with one lunisolar class whose
-regional subclasses differ only by name, one solar class likewise, no repeated-day field, and
-no limits of their own (on the target the four solar ones answer 1947, 4, 2 and the five
-lunisolar ones 2082, 4, 20 at 2025-06-15, and the ranges are nil). The simulator's ICU computes
-each region's calendar differently (the table above). Matching it needs an implementation of
-these calendars of Nashi's own beside ICU, with the era, the start of the year, the month rule
-(new moon or full moon), the solar month rule of each region, repeated and skipped days, and
-the limits the goldens record; no cited source gives those rules, so the goldens are the only
-specification, and the nine calendars are an area of their own (`docs/known-gaps.md`).
+The nine Hindu identifiers (`bangla`, `gujarati`, `kannada`, `malayalam`, `marathi`, `odia`,
+`tamil`, `telugu`, `vikram`) are computed on the target as [AICU] computes them (ADR-0083): the
+astronomy of `astro.cpp` (the Surya Siddhanta model, the modern solar longitude of the Tamil
+calendar, the table of Vikram month starts 1956 to 2156 and the table of day corrections with
+their repeated-day updates), the rules of `hinducal.cpp` (amanta for gujarati, kannada, marathi
+and telugu, purnimanta for vikram, the eras Vikram and Saka, the month offset -7 of gujarati,
+the solar day transitions of Bengal (midday), Kerala (13:12 by the sundial), Odisha (sunrise)
+and Tamil Nadu (astronomical sunset), their year offsets, and the solar tables of month starts),
+and the machinery of `calendar.cpp` that turns them into fields, ranges and dates. Every public
+probe of the nine identifiers passes, among them a whole year (2025) of components, repeated
+days and ranges for each (`identifier_<id>_year_2025_components`,
+`identifier_<id>_year_2025_repeated_days`, `identifier_<id>_ranges_by_month_2025`) and the leap
+months of 2023 with their round trips (`identifier_<id>_leap_month_2023`). The toolchain's ICU
+holds an older `hinducal.cpp` with one lunisolar and one solar class whose regional subclasses
+differ by name only; it is no longer used for these identifiers.
 
-Added for the rules of the nine Hindu calendars (R68): per identifier, public
-`identifier_<id>_year_2025_components` (year, month, day arrays at the noon of each of the 365
-days of 2025 in UTC, en_US, which gives every month start and the repeated and skipped days),
-`identifier_<id>_year_2025_repeated_days` (the day indexes whose `isRepeatedDay` is true and the
-count of nil answers), and `identifier_<id>_ranges_by_month_2025` (both ranges at the noon of
-each Gregorian month's first day); the holdout repeats behaviors of these with other inputs. No golden exists
-for them until the oracle runs; they are the data the rules (era, start of year, month rule,
-limits) must be derived from, so an implementation cannot rest on the single 2025-06-15 sample.
+One public probe fails on the target: `identifier_vietnamese_lunar_new_years` (1968 and 1969).
+The target opens the toolchain's Chinese calendar for `.vietnamese`, whose astronomer zone is
+UTC+8 throughout; [AICU] `vietnamesecal.cpp` computes the Chinese calendar of `chnsecal.cpp`
+with the zone UTC+8 before 1968 and UTC+7 from 1968 on, and without the adjustment tables of
+`.chinese`. Matching it needs an adaptation of `chnsecal.cpp` and of the sun and moon of
+`astro.cpp` beside the Hindu one (`docs/known-gaps.md`).
 
 ## Declarations
 

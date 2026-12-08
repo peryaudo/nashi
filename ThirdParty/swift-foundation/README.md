@@ -24,8 +24,8 @@ tests, benchmarks and proposals.
 
 The target answers `os(iOS)` with true and `os(Linux)` with false, and its availability platform
 is iOS, on glibc and the Linux kernel (`toolchain/README.md`). Three kinds of change follow from
-that, and a fourth from the ICU library the target uses; they are in the eleven files below, and
-every other file is as upstream has it.
+that, a fourth from the ICU library the target uses, and a fifth from the calendars that ICU
+lacks; they are in the eleven files below, and every other file is as upstream has it.
 
 1. Every `os(Linux)` of a Swift source reads `(os(Linux) || (os(iOS) && canImport(Glibc)))`, the
    condition the standard library of the target uses for the same question (patch 0020 of
@@ -49,13 +49,21 @@ every other file is as upstream has it.
 4. ICU is the official toolchain's library (ADR-0041), which differs from the ICU of iOS, and
    where the simulator's answer is recorded the target gives it
    (`docs/spec/Foundation/Calendar.md`, "Answered by the oracle"): a time zone of a fixed offset
-   from GMT describes itself as its identifier, as every other zone does, where upstream writes
-   `GMT (<offset>)`; outside the framework build `dateComponents(_:from:)` of an ICU calendar
-   answers `isRepeatedDay` false when the set asks for it and the calendar is none of the five
-   that `Calendar` itself counts as having repeated days (that ICU has no repeated-day field,
-   upstream's FIXME, and upstream answers nil); and the identifier `vietnamese`, for which that
-   ICU has no type and computes a Gregorian calendar, opens ICU's Chinese calendar.
+   from GMT made from an identifier ("UTC", "GMT+8"), and the one of offset 0, describes itself
+   as its identifier, any other as upstream writes it, `GMT (<offset>)`; the code that the
+   framework build runs for the repeated-day field (upstream's FIXME naming that ICU's lack of
+   the field) runs on the target too, the field being answered by the calendar engine of change
+   5 (0 for every calendar of the toolchain's ICU, as the ICU of iOS answers for them); and the
+   identifier `vietnamese`, for which that ICU has no type and computes a Gregorian calendar,
+   opens ICU's Chinese calendar and formats with its symbols.
    `FoundationInternationalization/TimeZone/TimeZone_GMTICU.swift`,
+   `FoundationInternationalization/Calendar/Calendar_ICU.swift`.
+5. `_CalendarICU` makes its `ucal_*` calls on a calendar engine instead of a UCalendar: the
+   toolchain's UCalendar for every identifier but the nine Hindu ones, which the toolchain's ICU
+   computes otherwise than iOS, and for those Nashi's adaptation of the ICU of iOS
+   (`Sources/Foundation/Calendar/Internationalization/`, compiled into this module by
+   `Sources/ObjCRuntime/build-frameworks`; ADR-0083). The type of `ucalendar`, its two
+   creations, and the UCalendar handed to the daylight-saving search change.
    `FoundationInternationalization/Calendar/Calendar_ICU.swift`.
 
 Conditions that ask `targetEnvironment(simulator)` or `os(macOS) || os(iOS)` are as upstream has

@@ -38,7 +38,8 @@ ThirdParty/ beside toolchain/, whose pins they are at, where that directory real
 that reaches toolchain/ by a link shares both with the tree the link leads to):
 swift-collections/Sources as the one module _FoundationCollections, and of swift-foundation/Sources
 the C sources of _FoundationCShims, FoundationEssentials and FoundationInternationalization, each
-from every *.swift file below its directory, with the options upstream's CMake files state for a
+from every *.swift file below its directory (and FoundationInternationalization also from the
+*.swift files of Sources/Foundation/Calendar/Internationalization), with the options upstream's CMake files state for a
 toolchain build and with library evolution, but for the availability macros: upstream gives every
 `FoundationPreview <version>` one OS version, since its builds outside Apple's platforms check no
 availability, and the target checks that of iOS, so each is the iOS version that introduces the
@@ -115,6 +116,9 @@ ASSEMBLY_NAMES = {"aarch64": "arm64", "x86_64": "x86_64"}
 # What the build of the value types makes besides the files of the two C modules.
 VALUE_TYPE_MODULES = ("_FoundationCollections", "FoundationEssentials", "FoundationInternationalization")
 VALUE_TYPE_LIBRARIES = VALUE_TYPE_MODULES + ("_FoundationICU",)
+# Nashi's own sources compiled into a module of the value types, beside swift-foundation's: they
+# use its package-internal declarations (the ICU calendars of Sources/Foundation/Calendar).
+NASHI_VALUE_TYPE_SOURCES = {"FoundationInternationalization": ("Foundation", "Calendar", "Internationalization")}
 ICU_HEADERS, SHIM_HEADERS = "_foundation_unicode", "_FoundationCShims"
 # The options of swift-foundation's CMakeLists.txt files (the top one, Sources/FoundationEssentials
 # and Sources/FoundationInternationalization) for a build on Linux.
@@ -484,7 +488,9 @@ def value_type_steps(third_party, work, swiftc, clang, triple, threads):
             options += ["-enable-upcoming-feature", feature]
         directory = os.path.join(foundation, name)
         stages.append([])
-        module(stages[-1], name, [os.path.join(directory, source) for source in tree_files(directory, ".swift")], options + previews, linked)
+        sources = [os.path.join(directory, source) for source in tree_files(directory, ".swift")]
+        sources += regular_files(os.path.join(SOURCES, *NASHI_VALUE_TYPE_SOURCES[name]), ".swift") if name in NASHI_VALUE_TYPE_SOURCES else []
+        module(stages[-1], name, sources, options + previews, linked)
     return stages
 
 

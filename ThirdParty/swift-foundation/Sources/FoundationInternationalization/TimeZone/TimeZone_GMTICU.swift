@@ -26,6 +26,9 @@ private func _timeZoneGMTClass_localized() -> _TimeZoneProtocol.Type {
 internal final class _TimeZoneGMTICU : _TimeZoneProtocol, @unchecked Sendable {
     let offset: Int
     let name: String
+    /// Made from an identifier ("UTC", "GMT+8"): the iOS simulator describes such a zone, and the
+    /// zone of offset 0, as its identifier, and any other zone as `GMT (<offset>)`.
+    let madeFromIdentifier: Bool
 
     // Allow using this class to represent time zone whose names take form of "GMT+<offset>" such as "GMT+8".
     init?(identifier: String) {
@@ -35,6 +38,7 @@ internal final class _TimeZoneGMTICU : _TimeZoneProtocol, @unchecked Sendable {
 
         self.name = offsetName
         self.offset = offset
+        madeFromIdentifier = true
     }
     
     init?(secondsFromGMT: Int) {
@@ -44,6 +48,7 @@ internal final class _TimeZoneGMTICU : _TimeZoneProtocol, @unchecked Sendable {
 
         self.name = name
         offset = secondsFromGMT
+        madeFromIdentifier = false
     }
 
     var identifier: String {
@@ -75,7 +80,7 @@ internal final class _TimeZoneGMTICU : _TimeZoneProtocol, @unchecked Sendable {
     }
 
     var debugDescription: String {
-        identifier
+        madeFromIdentifier || offset == 0 ? identifier : "GMT (\(offset))"
     }
     
     package func localizedName(for style: TimeZone.NameStyle, locale: Locale?) -> String? {

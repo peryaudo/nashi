@@ -42,7 +42,7 @@ internal final class _CalendarICU: _CalendarProtocol, @unchecked Sendable {
     let lock: Mutex<Void>
     let identifier: Calendar.Identifier
 
-    var ucalendar: UnsafeMutablePointer<UCalendar?>
+    var ucalendar: any _UCalendarEngine
 
     var _timeZone: TimeZone
 
@@ -70,7 +70,11 @@ internal final class _CalendarICU: _CalendarProtocol, @unchecked Sendable {
         customMinimumFirstDaysInWeek = minimumDaysInFirstWeek
         customGregorianStartDate = gregorianStartDate
         
-        ucalendar = Self.icuCalendar(identifier: identifier, timeZone: _timeZone, locale: locale ?? Locale(identifier: "", preferences: nil), firstWeekday: firstWeekday, minimumDaysInFirstWeek: minimumDaysInFirstWeek, gregorianStartDate: customGregorianStartDate)
+        let calendarLocale = locale ?? Locale(identifier: "", preferences: nil)
+        let calendarTimeZone = _timeZone
+        ucalendar = _calendarEngine(identifier: identifier) {
+            Self.icuCalendar(identifier: $0, timeZone: calendarTimeZone, locale: calendarLocale, firstWeekday: firstWeekday, minimumDaysInFirstWeek: minimumDaysInFirstWeek, gregorianStartDate: gregorianStartDate)
+        }
     }
 
     static func icuCalendar(identifier: Calendar.Identifier,
@@ -132,13 +136,15 @@ internal final class _CalendarICU: _CalendarProtocol, @unchecked Sendable {
 
     func _locked_regenerate() {
         ucal_close(ucalendar)
-        ucalendar = Self.icuCalendar(
-            identifier: identifier,
-            timeZone: _timeZone,
-            locale: locale ?? Locale(identifier: "", preferences: nil),
-            firstWeekday: customFirstWeekday,
-            minimumDaysInFirstWeek: customMinimumFirstDaysInWeek,
-            gregorianStartDate: customGregorianStartDate)
+        ucalendar = _calendarEngine(identifier: identifier) {
+            Self.icuCalendar(
+                identifier: $0,
+                timeZone: _timeZone,
+                locale: locale ?? Locale(identifier: "", preferences: nil),
+                firstWeekday: customFirstWeekday,
+                minimumDaysInFirstWeek: customMinimumFirstDaysInWeek,
+                gregorianStartDate: customGregorianStartDate)
+        }
     }
 
     var locale: Locale? {
@@ -1170,9 +1176,7 @@ internal final class _CalendarICU: _CalendarProtocol, @unchecked Sendable {
             ucal_set(ucalendar, UCAL_YEAR, 1)
             ucal_set(ucalendar, UCAL_MONTH, 0)
             ucal_set(ucalendar, UCAL_IS_LEAP_MONTH, 0)
-#if FOUNDATION_FRAMEWORK // FIXME: https://github.com/swiftlang/swift-foundation-icu/issues/62
             ucal_set(ucalendar, UCAL_IS_REPEATED_DAY, 0)
-#endif
             ucal_set(ucalendar, UCAL_DAY_OF_MONTH, 1)
             ucal_set(ucalendar, UCAL_HOUR_OF_DAY, 0)
             ucal_set(ucalendar, UCAL_MINUTE, 0)
@@ -1259,17 +1263,10 @@ internal final class _CalendarICU: _CalendarProtocol, @unchecked Sendable {
                 dc.isLeapMonth = result == 0 ? false : true
             }
 
-#if FOUNDATION_FRAMEWORK // FIXME: https://github.com/swiftlang/swift-foundation-icu/issues/62
             if components.contains(.isRepeatedDay) {
                 let result = ucal_get(ucalendar, UCAL_IS_REPEATED_DAY, &status)
                 dc.isRepeatedDay = result == 0 ? false : true
             }
-#else
-            let hasRepeatingDays = identifier == .gujarati || identifier == .kannada || identifier == .marathi || identifier == .telugu || identifier == .vikram
-            if components.contains(.isRepeatedDay) && !hasRepeatingDays {
-                dc.isRepeatedDay = false
-            }
-#endif
 
             if components.contains(.timeZone) {
                 dc.timeZone = timeZone
@@ -1716,7 +1713,7 @@ internal final class _CalendarICU: _CalendarProtocol, @unchecked Sendable {
     }
 
     private func _locked_nextDaylightSavingTimeTransition(startingAt: Date, limit: Date) -> Date? {
-        _TimeZoneICU.nextDaylightSavingTimeTransition(forLocked: ucalendar, startingAt: startingAt, limit: limit)
+        _TimeZoneICU.nextDaylightSavingTimeTransition(forLocked: ucalendar.zoneCalendar, startingAt: startingAt, limit: limit)
     }
 
     private func _locked_timeZoneTransitionInterval(at date: Date) -> DateInterval? {
@@ -1831,9 +1828,7 @@ internal final class _CalendarICU: _CalendarProtocol, @unchecked Sendable {
 
         case .month:
             ucal_set(ucalendar, UCAL_DAY_OF_MONTH, ucal_getLimit(ucalendar, UCAL_DAY_OF_MONTH, UCAL_ACTUAL_MINIMUM, &status))
-#if FOUNDATION_FRAMEWORK // FIXME: https://github.com/swiftlang/swift-foundation-icu/issues/62
             ucal_set(ucalendar, UCAL_IS_REPEATED_DAY, 0)
-#endif
             fallthrough
 
         case .weekdayOrdinal, .weekday, .day, .dayOfYear:
@@ -1892,7 +1887,6 @@ internal final class _CalendarICU: _CalendarProtocol, @unchecked Sendable {
 
         let useDayOfMonth = startAtUnit == .day || startAtUnit == .weekday || startAtUnit == .weekdayOrdinal
 
-#if FOUNDATION_FRAMEWORK // FIXME: https://github.com/swiftlang/swift-foundation-icu/issues/62
         if useDayOfMonth {
             let targetDay = ucal_get(ucalendar, UCAL_DAY_OF_MONTH, &status)
             let targetRepeat = ucal_get(ucalendar, UCAL_IS_REPEATED_DAY, &status)
@@ -1907,19 +1901,6 @@ internal final class _CalendarICU: _CalendarProtocol, @unchecked Sendable {
             } while (targetDay == currentDay) && (targetRepeat == currentRepeat)
             ucal_setMillis(ucalendar, udate, &status)
         }
-#else
-        if useDayOfMonth {
-            let targetDay = ucal_get(ucalendar, UCAL_DAY_OF_MONTH, &status)
-            var currentDay = targetDay
-
-            repeat {
-                udate = ucal_getMillis(ucalendar, &status)
-                ucal_add(ucalendar, UCAL_SECOND, -1, &status)
-                currentDay = ucal_get(ucalendar, UCAL_DAY_OF_MONTH, &status)
-            } while targetDay == currentDay
-            ucal_setMillis(ucalendar, udate, &status)
-        }
-#endif
         
         udate = ucal_getMillis(ucalendar, &status)
         let start = Date(udate: udate)
@@ -2332,7 +2313,8 @@ extension Calendar.Component {
 extension Calendar {
     static func localeIdentifierWithCalendar(localeIdentifier: String, calendarIdentifier: Calendar.Identifier) -> String? {
         var comps = Locale.Components(identifier: localeIdentifier)
-        comps.calendar = calendarIdentifier
+        // As in icuCalendar: the toolchain's ICU has no calendar type "vietnamese".
+        comps.calendar = calendarIdentifier == .vietnamese ? .chinese : calendarIdentifier
         return comps.icuIdentifier
     }
 }
