@@ -12,10 +12,12 @@ Every statement under "Documented behavior" is an own-words summary of the cited
 quoted. "What Apple's open source says" summarizes Apple's official open-source CoreFoundation
 and Foundation; it is the code of the toolchain's Foundation on Linux and is no statement about
 the simulator. "Unspecified" marks what the pages do not say; each item states the inputs that
-make the open answers differ and the value that tells them apart (RULEBOOK R59). **No golden of
-this area exists when this memo is written: nothing in it is an oracle answer** (RULEBOOK R70).
-Where a page or the open source and a golden later disagree, the golden decides (RULEBOOK R2),
-and the statement is then marked so.
+make the open answers differ and the value that tells them apart (RULEBOOK R59). The oracle's
+goldens of the public probes were recorded in commit c0e84b787 under
+`conformance/goldens/Foundation/PropertyList/`; a statement of this memo is an oracle answer
+only where it names the golden it rests on, and every other item stays a question that those
+goldens answer probe by probe (RULEBOOK R70). Where a page or the open source and a golden
+disagree, the golden decides (RULEBOOK R2), and the statement is then marked so.
 
 This is a baseline area (PROMPT.md §7.6 "Baseline areas"): it is not listed in
 `conformance/TARGET_AREAS.txt`, `import Foundation` in a probe is the toolchain's module, and the
@@ -397,8 +399,22 @@ Each item is asked for `xml` and for `binary` with `options: 0` unless it says o
   `Int8` 1, `UInt64.max`, `NSDecimalNumber` 1.5, `NSNumber(value: Int8(1))` (whose `objCType`
   is the same as a Boolean's: `integer` or `true`).
 - W10. Subclass-free inputs of both mutabilities: an `NSMutableDictionary` holding an
-  `NSMutableArray`, an `NSMutableString` and `NSMutableData` gives the same bytes as the
-  immutable Swift equivalents.
+  `NSMutableArray`, an `NSMutableString` and `NSMutableData`, against the immutable Swift
+  equivalents. For XML the two outputs are compared byte for byte; golden
+  `w10_mutable_inputs_xml` records both writes succeeding and the bytes equal. For binary the
+  byte comparison is not asked: probe `w10_mutable_inputs_binary`, which recorded success and
+  byte equality, gave answers that differed between the oracle's three runs and was quarantined
+  (`conformance/quarantine.txt`, "3 runs did not agree"). What varied is not known beyond that
+  the record set was not the same in each run; the memo draws no conclusion about the order of
+  binary entries from it. That probe is discarded with `tools/conform --discard`, never
+  repaired in place (ADR-0075), and the binary case is asked as a different record under a new
+  name, `w10_mutable_inputs_binary_read_back`: both writes succeed or not, the two lengths are
+  equal or not, and each output read back with `propertyList(from:options: [], format: nil)`
+  gives a dictionary whose sorted keys, array, string and data bytes are recorded and whose two
+  readings are equal or not. Unspecified: confirm with a probe; the answers to tell apart are
+  readings equal with lengths equal, readings equal with lengths differing, and readings
+  unequal. The read-back answers are themselves stable across runs or not; a second quarantine
+  of the new probe would say they are not.
 
 ### X. The bytes of XML output
 
@@ -741,8 +757,9 @@ The cases the probe stage covers for each entry beyond its compile probe (PROMPT
 ## Not probed
 
 Each case is left unobserved on purpose; the inputs that would settle it are named
-(RULEBOOK R70). Since no golden exists yet, every item of "Unspecified" is also unobserved
-until the oracle has run its probes.
+(RULEBOOK R70). An item of "Unspecified" whose probe has no golden (the holdout probes, the
+probes added after c0e84b787 such as W10's read-back, and a probe that is quarantined) is also
+unobserved until the oracle answers it.
 
 - N1. Mutating a level of a result that the option does not document as mutable (adding to the
   root of a read with `[]`): the pages promise immutability, so the call is a misuse whose
@@ -794,7 +811,7 @@ named by a descriptor in lower case, never by its own spelling: of P4, `1e3` and
 upper-case hexadecimal digits of P7 and O-items, and any other pair. A check before the oracle
 request lowers every name of the area and finds no repeat.
 
-874 probes: 697 public and 177 holdout (20.3%).
+873 probes: 696 public and 177 holdout (20.3%), counted after S7 was removed.
 
 | Group | Public | Holdout | Items |
 |---|---|---|---|
@@ -809,7 +826,7 @@ request lowers every name of the area and finds no repeat.
 | `q*` | 49 | 12 | Q1 to Q8 |
 | `o*` | 64 | 15 | O1 to O10 |
 | `m*` | 23 | 5 | M1 to M5, with two control probes of the mutability reading |
-| `s*` | 24 | 8 | S1 to S15 |
+| `s*` | 23 | 8 | S1 to S15 |
 | `e*` | 3 | 1 | E1, E4; E2 and E3 are the error records of the failing probes of every group |
 | `l*` | 17 | 4 | L1 to L5 |
 
