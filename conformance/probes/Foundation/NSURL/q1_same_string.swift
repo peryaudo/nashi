@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: Apache-2.0
+// Q1: isEqual(_:) of two NSURL objects.
+import Foundation
+import ProbeKit
+
+func probe_Foundation_NSURL_q1_same_string(_ r: Recorder) {
+    func absText(_ n: NSURL?) -> String? {
+        guard let n else { return nil }
+        let s: String? = n.absoluteString
+        return s
+    }
+    guard let a = NSURL(string: "http://example.com/a?b#c") else {
+        r.record("unwrapped_a", false)
+        return
+    }
+    guard let b = NSURL(string: "http://example.com/a?b#c") else {
+        r.record("unwrapped_b", false)
+        return
+    }
+    r.record("isEqual", a.isEqual(b))
+    r.record("isEqual_reversed", b.isEqual(a))
+    r.record("a_absoluteString", absText(a))
+    r.record("b_absoluteString", absText(b))
+}

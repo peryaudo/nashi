@@ -845,6 +845,12 @@ behavior. The counts are the probe author's to add.
   The whole-domain arrays (C3, F8, A1, X2) are public; a holdout probe of those items uses
   another surrounding text (`/probe/x<c>y`).
 - No probe depends on time, locale, the network, an archiver or key-value coding.
+- Written: 596 public probes, the 74 compile probes and 522 others (9 of them the compile
+  questions of K4 to K6). A probe whose relative readings may hold the working directory or a
+  home directory (F3, F4, F5, F6 with a `nil` base, F10 without a root) records the text of
+  `relativeString` and `relativePath` only when it is not in absolute form (it does not start
+  with `/` or `file:`) and otherwise records only that it is. A force-unwrapped creator that
+  gives `nil` records `unwrapped_<name>: false` and ends the probe.
 
 ## For the implementer
 
