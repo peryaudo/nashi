@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_encoding_true_query_escape_and_space",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/?q=a%2520b%20c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f4532d67a4c6062796c6065760424cb758e726b0b1cf42384297b5ad03c91e5"
+}

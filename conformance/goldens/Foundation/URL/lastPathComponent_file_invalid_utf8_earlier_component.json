@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/lastPathComponent_file_invalid_utf8_earlier_component",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "c.txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c29c2c69823583d479532f60ff163ad2209d144a6530a702200825e0e6ab3402"
+}

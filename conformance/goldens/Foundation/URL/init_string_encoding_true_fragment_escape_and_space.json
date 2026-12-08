@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_encoding_true_fragment_escape_and_space",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/#a%2520b%20c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2011d030de4ce62f5ecfd86bbb5b2a1465ebfc08c2b6941f55102aafa785cdc"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathExtension_invalid_utf8_earlier_component",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "370900522151db2115358c7d40e0f54c6d891379b09c66621653f0ef3ef61a19"
+}

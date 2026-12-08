@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/standardized_absolute_path_double_slash_after_dot_dot",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "//b"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "//b"
+    },
+    {
+      "key": "baseString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a80b2a61696cc96d8510d6bc22371e555967c2f21887988426ed0403a39cf737"
+}

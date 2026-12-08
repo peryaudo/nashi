@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/standardized_file_no_authority_double_slash_after_dot_dot",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "file:////b"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:////b"
+    },
+    {
+      "key": "baseString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77749bca0ff5f5fc89e8377f6ed79ce556bc04370e533b95481297e40b1fa4fa"
+}

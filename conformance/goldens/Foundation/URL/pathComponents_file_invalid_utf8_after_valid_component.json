@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/pathComponents_file_invalid_utf8_after_valid_component",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["/", "nashi", "ok", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38120ac165129afa192f67f696d2bf5dbc22c97ee00c07504d0daf31ec7e54e8"
+}
