@@ -12,9 +12,49 @@
       "value": ")kCFStringTransformHiraganaKatakana"
     },
     {
+      "key": "latinToArabic",
+      "kind": "value",
+      "value": ")kCFStringTransformLatinArabic"
+    },
+    {
+      "key": "latinToCyrillic",
+      "kind": "value",
+      "value": ")kCFStringTransformLatinCyrillic"
+    },
+    {
+      "key": "latinToGreek",
+      "kind": "value",
+      "value": ")kCFStringTransformLatinGreek"
+    },
+    {
+      "key": "latinToHangul",
+      "kind": "value",
+      "value": ")kCFStringTransformLatinHangul"
+    },
+    {
+      "key": "latinToHebrew",
+      "kind": "value",
+      "value": ")kCFStringTransformLatinHebrew"
+    },
+    {
+      "key": "latinToHiragana",
+      "kind": "value",
+      "value": ")kCFStringTransformLatinHiragana"
+    },
+    {
       "key": "latinToKatakana",
       "kind": "value",
       "value": ")kCFStringTransformLatinKatakana"
+    },
+    {
+      "key": "latinToThai",
+      "kind": "value",
+      "value": ")kCFStringTransformLatinThai"
+    },
+    {
+      "key": "mandarinToLatin",
+      "kind": "value",
+      "value": ")kCFStringTransformMandarinLatin"
     },
     {
       "key": "stripCombiningMarks",
@@ -44,5 +84,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6c1580314708f4d80fbc3a025722ed698cdad651712765eb3f3aed10a9f8bee0"
+  "source_sha256": "640d37ec5aba67a282948a6db097aac34c566283c7eaaed8c1b11058378b841c"
 }
