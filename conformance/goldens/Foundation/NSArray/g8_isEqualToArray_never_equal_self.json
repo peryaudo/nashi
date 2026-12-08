@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSArray/g8_isEqualToArray_never_equal_self",
+  "records": [
+    {
+      "key": "isEqual_to",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual_object",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual_object_reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "element_calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f7ad4a2a609e084986119ff62cb57909a817bd0aebb9c8a28ab6b7199bb15ae"
+}

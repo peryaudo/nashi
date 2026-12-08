@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/g7_remove_receiver",
+  "records": [
+    {
+      "key": "remaining_tags",
+      "kind": "value",
+      "value": [10, 12]
+    },
+    {
+      "key": "searched_calls",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "element_calls",
+      "kind": "value",
+      "value": [0, 0, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "489a8917f2aa35111814ded3d63fb6f775ca8541ea6b1e44b78e2a87be8e13fa"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/g8_remove_in_never_equal_self",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d8dfe756c1f3875b6cb79007b72e977047b75b9b7766bd6d67b096c9f0cc179"
+}

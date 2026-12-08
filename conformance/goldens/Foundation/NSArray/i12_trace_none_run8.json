@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/NSArray/i12_trace_none_run8",
+  "records": [
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [5, 5]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a76a75b35b765e4d0c932b3ac337df71ec99ba7f4713af07f5d690babe0a751"
+}

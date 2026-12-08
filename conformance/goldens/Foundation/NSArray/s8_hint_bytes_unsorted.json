@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/s8_hint_bytes_unsorted",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [30, 0, 0, 0, 10, 0, 0, 0, 20, 0, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ed7a40a5d026cfc75f93c03a16b89639a52be96204fe92490e11d91a4910d42"
+}

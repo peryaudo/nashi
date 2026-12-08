@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSArray/g8_isEqualToArray_two_never_equal",
+  "records": [
+    {
+      "key": "isEqual_to",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [1, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "954b5f4cb0fa6c5f070f148c9a17c0d774a3d85b1885cbd77348bd88d7807eed"
+}

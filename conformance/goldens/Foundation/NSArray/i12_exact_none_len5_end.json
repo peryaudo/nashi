@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/i12_exact_none_len5_end",
+  "records": [
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f70a127340f57f4fed0eb4fb21d955c34f1eb263084eab10e68e2adc967e1475"
+}

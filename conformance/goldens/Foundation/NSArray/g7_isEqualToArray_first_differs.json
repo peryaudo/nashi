@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/g7_isEqualToArray_first_differs",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "receiver_calls",
+      "kind": "value",
+      "value": [1, 0]
+    },
+    {
+      "key": "argument_calls",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e63ccd12c47e38d8b6d87f62b02d73d90fcae9c6d0c92e184b59567a625b023"
+}

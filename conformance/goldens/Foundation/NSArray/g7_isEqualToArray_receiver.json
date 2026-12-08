@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/g7_isEqualToArray_receiver",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "receiver_calls",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "argument_calls",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1103c3e3817862f0c6535cdefe62b341f486e1cd0b9cc1541553bf75a2dd8aea"
+}

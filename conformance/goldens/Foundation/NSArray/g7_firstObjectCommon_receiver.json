@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSArray/g7_firstObjectCommon_receiver",
+  "records": [
+    {
+      "key": "tag",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "receiver_calls",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "argument_calls",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bad9574cb3f7ede08bb60edc2c4c7006051ca56b3fd8f2d307cc33b9f955f12"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/s8_hint_bytes_negative",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [254, 255, 255, 255]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78ec0ce9f47901aafb361c9ad09bf9f07cd5d2991e911177ea2bcf00f92131d6"
+}

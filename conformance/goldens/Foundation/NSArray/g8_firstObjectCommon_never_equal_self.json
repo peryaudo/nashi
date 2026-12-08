@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/g8_firstObjectCommon_never_equal_self",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "745ababa078af76d4997d343c0d3a53984c9ee08ed6f0dfe1180a8b93a3633b6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/s8_hint_bytes_wide",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [137, 103, 69, 35]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f9f07bb6d214504d44a06a82dfc7631caaed74f577ec28033b5212797e1b5db"
+}

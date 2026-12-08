@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSArray/i13_exact_insertion_len8_start",
+  "records": [
+    {
+      "key": "index",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0973f77c3383ef8fc6f02429e0469d2bd82944ae719ac0ab26cd14842dc93a2a"
+}
