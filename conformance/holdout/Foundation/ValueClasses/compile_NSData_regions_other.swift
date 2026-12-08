@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: Apache-2.0
+// Compile probe of NSData.regions in another form than the public compile probe.
+import Foundation
+import ProbeKit
+
+func probe_Foundation_ValueClasses_compile_NSData_regions_other(_ r: Recorder) {
+    let f: KeyPath<NSData, [Data]> = \NSData.regions
+    _ = f
+    r.record("compiled", true)
+}

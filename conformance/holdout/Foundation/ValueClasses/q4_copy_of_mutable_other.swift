@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: Apache-2.0
+// Q4: copy() of an empty NSMutableData, the original then given 2 bytes: the copy's bytes, whether it is mutable.
+import Foundation
+import ProbeKit
+
+/// The bytes of a data object as integers, read with getBytes(_:length:) into a buffer of the probe.
+private func bytes(_ d: NSData) -> [Int] {
+    let n = d.length
+    if n == 0 { return [] }
+    var buf = [UInt8](repeating: 0, count: n)
+    buf.withUnsafeMutableBytes { d.getBytes($0.baseAddress!, length: n) }
+    return buf.map { Int($0) }
+}
+
+func probe_Foundation_ValueClasses_q4_copy_of_mutable_other(_ r: Recorder) {
+    let m = NSMutableData()
+    let c = m.copy() as AnyObject
+    m.append([4, 5] as [UInt8], length: 2)
+    r.record("copy_bytes", (c as? NSData).map { bytes($0) })
+    r.record("copy_is_mutable", c is NSMutableData)
+}

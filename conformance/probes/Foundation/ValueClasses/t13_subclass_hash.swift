@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: Apache-2.0
+// T13: a subclass overriding timeIntervalSinceReferenceDate: hash against that of a plain date of the same interval.
+import Foundation
+import ProbeKit
+
+/// An NSDate of an interval since the reference date.
+private func nd(_ t: Double) -> NSDate { NSDate(timeIntervalSinceReferenceDate: t) }
+
+/// A subclass of the probe: one stored interval and the two overrides the page asks for.
+private final class ProbeDate: NSDate, @unchecked Sendable {
+    private let stored: TimeInterval
+    required override init(timeIntervalSinceReferenceDate ti: TimeInterval) {
+        stored = ti
+        super.init(timeIntervalSinceReferenceDate: ti)
+    }
+    required init?(coder: NSCoder) {
+        stored = 0
+        super.init(timeIntervalSinceReferenceDate: 0)
+    }
+    override var timeIntervalSinceReferenceDate: TimeInterval { stored }
+}
+
+func probe_Foundation_ValueClasses_t13_subclass_hash(_ r: Recorder) {
+    let s = ProbeDate(timeIntervalSinceReferenceDate: 10)
+    r.record("equal", s.hash == nd(10).hash)
+}

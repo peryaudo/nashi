@@ -1003,20 +1003,39 @@ public probes that bound it (R64), without the crash text or a source-file name 
 
 ## Probes
 
-The probe files are the probe author's stage; nothing here is a statement about Apple's
-behavior.
+What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
-- Public probes go to `conformance/probes/Foundation/ValueClasses/`: the 199 compile probes
-  the `api-docs` entries name, and the probes of the items above. A probe's name begins with
-  the item it observes in lower case (`g8_`, `s3_`); each case an item lists has its own
-  probe; every item of "Unspecified" has at least one public probe whose inputs make the
-  answers it leaves open differ (R59); the 22 raw values of O1 are all in public probes
-  (R68).
-- The holdout, in `conformance/holdout/Foundation/ValueClasses/`, holds about one probe in
-  five; each observes a case a public probe observes with other inputs (R60); no call marked
-  "May end the process" is in the holdout.
-- This section is brought to the files (counts by group, what has no probe and why) by the
-  unit that writes them.
+- Public probes are in `conformance/probes/Foundation/ValueClasses/`: the 199 compile probes the
+  `api-docs` entries name, and 513 probes of the items above. Each probe's name begins with the
+  item it observes in lower case (`g8_`, `s3_`), and each case an item lists has its own probe;
+  every item of "Unspecified" has at least one public probe whose inputs make the answers it
+  leaves open differ (RULEBOOK R59): K (18, beside the compile probes, which hold K1 to K6 and
+  the declarations of K8), C (26), G (65), Q (21), H (21), M (44), E (55), F (49), O (32), T (85),
+  S (37), B (50), R (5) and X (5). The 22 raw values of O1 are each in a public probe of their
+  own (R68), as are the four old option names of O2, so that a name that does not build fails
+  nothing else; `completeFileProtectionWhenUserInactive` is kept apart from the other four
+  constants of O3 for the same reason. Every call marked "May end the process" is alone in a
+  public probe, after nothing else of its case.
+- Two readings differ from the wording of their items. G2 with the length 8: the bytes past the
+  object's length are not recorded, since they could be memory outside the object; the probe
+  records the bytes copied and whether the rest of the buffer still holds 0xAA, which tells the
+  two open answers apart. G5's stop flag is set on an `NSMutableData` built by three appends,
+  the receiver most likely to be held in more than one region; the number of calls is recorded
+  whatever the layout.
+- The holdout, in `conformance/holdout/Foundation/ValueClasses/`, holds 184 probes (20.5% of
+  896): 54 compile probes that reach a declaration in another form than its public compile probe
+  (an unapplied reference, a key path, an option-set literal, an existential metatype), and 130
+  probes of the groups K (1), C (8), G (18), Q (8), H (7), M (14), E (13), F (13), O (3),
+  T (18), S (9), B (13), R (2) and X (3). Each holdout probe has a public probe that observes the
+  same case of the same item with other inputs (RULEBOOK R60); no item and no case is observed by
+  the holdout alone, and no call marked "May end the process" is in the holdout. The holdout has
+  a probe in every group but not of every item: C2, C6, E8, F2, F11, G11, K7, K8, K9, K10, O1,
+  O2, R1, S5, S9, S10, T2 and X3 have public probes only.
+- Built on Linux with the official toolchain's Foundation before the oracle ran (a type check
+  of each file alone, not a judge): the compile probes of the members that module lacks or
+  spells differently, and the probes that call them, do not build there; the probes that drain
+  an `autoreleasepool` (C4, C5, C6) do not build there either. Which of them fail is for the
+  Linux results of the run to state, not this memo.
 
 ## For the implementer
 
