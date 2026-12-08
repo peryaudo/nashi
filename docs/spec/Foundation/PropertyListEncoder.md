@@ -167,12 +167,15 @@ Values that are not an array or a dictionary
   goldens): one description for all four, an empty path, and an underlying error, so the
   specific reason, if it is stated anywhere, is in the underlying error. What that is:
   `top_level_error_underlying_int`, `top_level_error_underlying_string`,
-  `top_level_error_underlying_date`, `top_level_error_underlying_nil`, and
-  `top_level_error_underlying_int_binary` record its kind (the probe's own error, an
+  `top_level_error_underlying_date`, `top_level_error_underlying_nil`,
+  `top_level_error_underlying_bool`, `top_level_error_underlying_encodes_nothing` (a value whose
+  `encode(to:)` asks for no container), and `top_level_error_underlying_int_binary` record its
+  kind (the probe's own error, an
   `EncodingError` and its case, a `CocoaError`, or another), and for an `EncodingError` its
   description, its coding path, and whether it names a further error, for a `CocoaError` its
-  code. The inputs differ in kind (integer, string, date, nil) so that a description that
-  names the kind shows it.
+  code. The inputs differ in kind (integer, string, date, nil, boolean, nothing encoded) so
+  that a description that names the kind shows it, and together they reach every sentence the
+  domain has (see "Observed after the reviews").
 - U7. A value whose `encode(to:)` asks for no container, or asks for one and writes nothing, as
   the whole value and as an element: `container_value_encodes_nothing`,
   `container_value_encodes_nothing_binary`, `container_value_encodes_nothing_in_array`,
@@ -532,9 +535,12 @@ says no more than that golden records (RULEBOOK R70).
 
 The texts of the descriptions are one sentence per kind of fragment (boolean, number, string,
 date) and one for a value that encoded nothing, with the type's name set in; [OSS-E] has the
-five and the goldens of the `top_level_error_underlying_*` probes record those they reach. No
-table has to be recorded whole (RULEBOOK R68 does not apply): the kinds are four and the rule
-is the sentence.
+five. The domain of the underlying description is these five cases, and the public probes
+record it whole (RULEBOOK R68): number (`top_level_error_underlying_int`, `_int_binary`),
+string (`_string`, `_nil`), date (`_date`), boolean (`top_level_error_underlying_bool`) and
+encoded nothing (`top_level_error_underlying_encodes_nothing`). The last two were added after
+the third review and have no golden yet; until the oracle writes them, the boolean sentence and
+the encoded-nothing sentence rest on [OSS-E] alone.
 
 ## What Nashi declares
 
