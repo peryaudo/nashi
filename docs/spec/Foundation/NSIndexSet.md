@@ -829,7 +829,7 @@ an immutable `NSIndexSet`, which is the object it bridges to. Declared from `api
 
 - `init(coder:)` (required, as `NSCoding` makes it for a class that can be subclassed) and
   `encode(with:)` are declared and trap with `nashiUnimplemented`. Their parameter type
-  `NSCoder` is declared in `Sources/Foundation/Number/NSCoding.swift` as the class alone, with
+  `NSCoder` is declared in `Sources/Foundation/ValueTypes/Essentials/NSCoding.swift` as the class alone, with
   none of its members, which `Foundation/NSCoding` adds with the archivers.
 - `getIndexes(_:maxCount:inIndexRange:)` spells its third parameter
   `UnsafeMutablePointer<NSRange>?`: `api-docs` holds no entry for the alias `NSRangePointer`

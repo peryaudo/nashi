@@ -373,6 +373,8 @@ private final class StandIn {
             (foundation.appendingPathComponent("Calendar/Internationalization/Version.swift"),
              "internal import _FoundationICU\n"
              + "public func unicodeVersion() -> Int { var version = UVersionInfo(0, 0, 0, 0); withUnsafeMutableBytes(of: &version) { u_getVersion($0.baseAddress!.assumingMemoryBound(to: UInt8.self)) }; return Int(version.0) }\n"),
+            // Compiled into FoundationEssentials, as the classes of Sources/Foundation/ValueTypes/Essentials are.
+            (foundation.appendingPathComponent("ValueTypes/Essentials/Nashi.swift"), "public func nashiEssential() -> Int { essential() }\n"),
             // A part of Foundation with a header, its module map, an Objective-C source, and the
             // Swift source that exports the value types again.
             (foundation.appendingPathComponent("Root/include/Foundation.modulemap"),

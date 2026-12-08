@@ -588,7 +588,10 @@ machine. Dates are given as seconds since the reference date and recorded the sa
 This section was a baseline note until 2026-12-08: the target had no `Formatter` and no
 `ISO8601DateFormatter`, and the probes judged the toolchain's Foundation on Linux. The item
 Foundation/ISO8601DateFormatter declares both under `Sources/Foundation/Formatter/` and
-implements them.
+implements them. Since 2026-12-08 `Formatter` itself lies in
+`Sources/Foundation/ValueTypes/Essentials/Formatter.swift`, compiled into FoundationEssentials
+beneath `DateFormatter` (`docs/spec/Foundation/JSONEncoder.md`, "Implementation on the target"),
+and `Sources/Foundation/Formatter/Formatter.swift` states its conformance to `NSCopying`.
 
 How the target writes and reads the text: an ICU date format set up as Apple's
 swift-corelibs-foundation sets up the one behind its ISO 8601 formatter (read at tag

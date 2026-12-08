@@ -1,10 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// https://developer.apple.com/documentation/foundation/formatter and
-// https://developer.apple.com/documentation/foundation/dateformatter: the two classes as the
+// https://developer.apple.com/documentation/foundation/dateformatter: the class as the
 // payload of `JSONEncoder.DateEncodingStrategy.formatted(_:)`
 // (https://developer.apple.com/documentation/foundation/jsonencoder/dateencodingstrategy-swift.enum/formatted(_:)),
 // with the members of `DateFormatter` the public probes of `Foundation/JSONEncoder` name and the
-// one the strategy calls. Their other members are not declared
+// one the strategy calls. Its other members are not declared
 // (docs/spec/Foundation/JSONEncoder.md, "On the target").
 //
 // Compiled into FoundationEssentials, where the enumeration is declared
@@ -16,9 +15,7 @@ internal import _FoundationICU
 internal import Synchronization
 internal import NashiRuntime
 
-open class Formatter: NSObject {
-}
-
+@objc(NSDateFormatter)
 open class DateFormatter: Formatter {
     private struct Settings {
         var dateFormat = ""
