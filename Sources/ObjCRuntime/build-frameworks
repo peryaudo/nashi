@@ -71,7 +71,7 @@ sources and _FoundationCollections, then each module after the one it imports, t
 directory of them renamed into place whole), NashiRuntime and the
 Objective-C sources of ObjectiveC (then ObjectiveC, which imports NashiRuntime), and the
 Objective-C sources of Foundation; FoundationEssentials, which holds Nashi's sources of
-Sources/Foundation/ValueTypes/Essentials besides swift-foundation's and imports ObjectiveC, after
+<foundation>/ValueTypes/Essentials besides swift-foundation's and imports ObjectiveC, after
 ObjectiveC; Foundation is built last, against all of them. With one thread
 nothing runs at once and no compiler is given a number: that is the serial build, which
 NASHI_COMPILER_THREADS=1 asks for. After any step fails none is started, those running are waited
