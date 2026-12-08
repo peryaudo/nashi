@@ -6,6 +6,15 @@ and its nested enumeration `URL.DirectoryHint`. Everything below is a summary in
 the pages are cited by URL and not quoted. The pinned oracle is iOS 26.2
 (`oracle/ORACLE_ENV.json`).
 
+The area was first written as a baseline area: this memo, the `api-docs` entries, the probes and
+their goldens, judged against the toolchain's Foundation. It is now an area of the Nashi target,
+where `URL` is the structure of swift-foundation that the module `Foundation` exports (ADR-0041).
+"What Nashi declares" states what that leaves to declare and where the exported type is read to
+differ from the oracle; "Observed" states what the goldens record for the 41 public probes that
+`conformance/PASSING.txt` does not list; "Not probed" lists the inputs around them that no public
+golden settles. An answer is given only where a golden is named, and the simulator decides
+against any page and against any source (CLAUDE.md).
+
 ## Sources
 
 | Tag | Source |
@@ -17,11 +26,22 @@ the pages are cited by URL and not quoted. The pinned oracle is iOS 26.2
 | D-swift | the requirement pages of the Swift protocols the type conforms to, under https://developer.apple.com/documentation/swift/ (`customstringconvertible/description`, `customdebugstringconvertible/debugdescription`, `hashable/hash(into:)`, `equatable/==(_:_:)`, `encodable/encode(to:)`, `decodable/init(from:)`) |
 | RFC | RFC 3986, which D-member `init(string:)` names as the grammar `URL` parses by since iOS 17: https://www.rfc-editor.org/rfc/rfc3986 (section 5.2 for reference resolution, section 5.4 for the inputs of the `resolve_*` probes) |
 | O | oracle observation: the goldens in `conformance/goldens/Foundation/URL/` of the probes named beside the statement |
+| SF | Apple's official OSS, swift-foundation at the tag `swift-6.4.3-RELEASE`, read 2026-12-07 in the pinned copy `ThirdParty/swift-foundation` (its `VERSION` names the tag and the commit `5fa10afe`); `S/` stands for `https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/` |
+| SF-U | `S/URL/URL.swift`: the public structure, which hands every member to one implementation class |
+| SF-I | `S/URL/URL_Impl.swift`: the class the structure uses outside Apple's framework build |
+| SF-S | `S/URL/URL_Swift.swift`: a second class with the same members, which the structure can use only inside the framework build |
+| SF-P | `S/URL/URL_Parsing.swift` (the parser SF-I is read to use) and `S/URL/URLParser.swift` (the parser SF-S names as its own) |
+| SF-R | `S/URL/URL_Resolution.swift`: removal of dot segments |
+| SF-T | `S/String/String+Path.swift` and `S/String/Span+Path.swift`: path text helpers, among them the test of a path extension |
 
 The goldens of the probes in `conformance/goldens/Foundation/URL/` are the oracle observations
 [O] of this area; every line marked "Unspecified" is settled by the golden of the probes named
 beside it, and where a golden and a page disagree the golden decides (RULEBOOK R2); the
-disagreements found so far are noted under the page's statement. No Apple OSS was read for this memo.
+disagreements found so far are noted under the page's statement. No Apple OSS was read for the
+sections written in M1 ("Behavior the documentation states", "Unspecified", "Probes"); [SF] was
+read on 2026-12-07 for "What Nashi declares" only, and nothing in "Observed" rests on it. No page
+of developer.apple.com was fetched on 2026-12-07: the 85 entries of the area are unchanged, and
+each has a compile probe the oracle built.
 
 ## Scope
 
@@ -61,6 +81,65 @@ disagreements found so far are noted under the page's statement. No Apple OSS wa
 - `URLComponents` and `URLQueryItem` are the area `Foundation/URLComponents`. Probes here use
   `URLQueryItem(name:value:)` as the argument of the two query-item members and
   `URLComponents(url:resolvingAgainstBaseURL:)` in three probes that compare the two types.
+
+## What Nashi declares
+
+Where the target stands. `import Foundation` on the target gives the `URL` of swift-foundation,
+exported from `FoundationEssentials`. Of the 85 entries of the area, [SF-U] declares all but four
+outside the condition that names Apple's framework build, which the build for the target does
+not set:
+
+1. `URL.customPlaygroundQuickLook` is declared only inside that condition [SF-U]. Nashi declares
+   it: `Sources/Foundation/URL/URLQuickLook.swift`, an extension of the exported structure in the
+   module `Foundation`, a read-only property of type `PlaygroundQuickLook` marked deprecated
+   without a version as `api-docs` records, its body `nashiUnimplemented("URL.customPlaygroundQuickLook")`.
+   [SF-U] gives all that is known of its value: the case `url` of `PlaygroundQuickLook` holding
+   the receiver's `absoluteString`. Only `compile_customPlaygroundQuickLook` names the member,
+   and it forms a key path without reading it.
+2. `URL: ReferenceConvertible`, `URL.ReferenceType` and the class `NSURL` are inside the same
+   condition [SF-U]. They are not declared by this unit: the conformance needs the class and the
+   bridge, which are the BACKLOG lines `Foundation/NSURL` and `Foundation/NSURLImplementation`.
+   `compile_URL_reference_type` is the one public probe that names them; it is in `PASSING.txt`
+   from the baseline and is read not to build on the target until that line lands
+   (`docs/known-gaps.md`).
+
+Nothing else is declared: the other 81 entries are members the exported structure has, and a
+second declaration of a member of a structure of another module would not replace it for a
+client of `import Foundation`. **No build was run for this memo.**
+
+Where the exported type is read to differ from the oracle. [SF-U] fixes the implementation class
+outside the framework build to the one of [SF-I]. For each group of "Observed" this is what the
+sources say; it is a reading, not a run, and the first `make conform FILTER=Foundation/URL` on
+the target decides which of the 41 probes fail there and whether others do.
+
+| Group | What [SF] is read to do outside the framework build |
+|---|---|
+| O-A path extension | [SF-I] tests the argument with the extension test of [SF-T] before any encoding; the string form of that test lists a space, a slash and twelve direction and isolate marks (U+200F among them), and the span form [SF-I] calls was read only down to the call of its scalar check; [SF-I] also returns the URL unchanged when the last path component is empty, which is the case of a path of slashes only |
+| O-B slash with a not-directory hint | [SF-I] turns `.notDirectory` and `isDirectory: false` into a request whose comment says trailing slashes are stripped; the routine that applies it was not read |
+| O-C deleting | for a last component `..` [SF-I] writes the path up to and including that component and then `/../`; for a last component `.` it writes the path up to and including the dot and then `./`; the branch for consecutive slashes was not read |
+| O-D hashing | not read in [SF-I] |
+| O-E file system text | the canonical decomposition of an appended or created file path is inside the framework condition in [SF-I]; outside it the text is percent-encoded as given |
+| O-F creating from a string | the parser of [SF-I] in [SF-P] ends the scheme at the first character a scheme may not hold and goes on to read the string as a relative reference; a first character that is not a letter means no scheme. How it encodes a component that holds both an escape and an invalid character was not read |
+| O-G password | the parser of [SF-I] splits user and password at the last colon before the last `@` [SF-P] |
+| O-H undecodable path | not read |
+| O-I standardizing | [SF-I] removes dot segments with the RFC 1808 option of [SF-R], whose comments say that leading `..` segments are kept and that a relative path is kept from becoming absolute, and it leaves alone a URL whose flags do not mark it decomposable (the flag's definition was not read) |
+| O-J quick look | point 1 above |
+
+[SF-S] is in the same copy and is compiled, though the structure does not use it outside the
+framework build. Read the same way, it agrees with the goldens where [SF-I] does not in these
+points: it percent-encodes the extension before the test of [SF-T], and the string helper it
+calls gives `/.<extension>` for the path `/` (O-A); its appending keeps a trailing slash of the
+argument under any hint (O-B); its deleting keeps a last component `..` and adds a slash, and
+removes a last component `.` (O-C); its hash takes the relative string alone and its equality the
+relative string and the base (O-D); its parser in [SF-P] splits at the first colon (O-G). Its
+standardizing uses the same RFC 1808 option as [SF-I], so O-I is not explained by it.
+
+What the implementer has to decide, since no rule here settles it: the goal names
+`Sources/Foundation/`, but the 39 behavior probes of "Observed" call members whose bodies are in
+`ThirdParty/swift-foundation`. That copy is Apache-2.0 and already carries recorded changes of
+three kinds (`ThirdParty/swift-foundation/README.md`); a change of behavior would be a fourth
+kind to record there and in an ADR. Whatever is chosen may rest on [SF] (official OSS) and on
+the goldens, and on nothing that depends on a probe's name or input (PROMPT.md §2.3.1).
 
 ## Availability and deprecation
 
@@ -408,6 +487,159 @@ stands for every public probe with that prefix.
   on the same text. Probes: `copy_is_independent`, `copy_is_independent_query_items`,
   `components_from_url_match_parts`, `init_string_agrees_with_URLComponents_on_space`.
 
+## Observed
+
+What the goldens of the 41 public probes that `PASSING.txt` does not list record, with the
+passing probes that bound each answer. Every `append…`/`delete…`/`standardize()` probe named
+with its non-mutating twin records the same text as the twin. All inputs are those of the named
+probes; nothing here is a rule the oracle was seen to follow beyond them.
+
+- O-A. Path extensions (`appendingPathExtension_space`, `_right_to_left_mark`, `_root` and the
+  three `appendPathExtension_*` twins). On `http://example.com/a/b` the argument `t xt` gives
+  `…/a/b.t%20xt` and `t` U+200F `xt` gives `…/a/b.t%E2%80%8Fxt`: both are appended,
+  percent-encoded. On `http://example.com/` the argument `txt` gives `http://example.com/.txt`.
+  Bounds from passing probes: the URL comes back unchanged for the empty argument
+  (`_empty`), for `t/xt` (`_slash`), for `txt.` (`_trailing_dot`) and for a URL without a path
+  (`_no_path`); `.txt` is appended as it is, giving `b..txt` (`_leading_dot`); `a?b`, `100%`
+  and non-ASCII letters are appended percent-encoded (`_question_mark`, `_percent`,
+  `_non_ascii`); a path ending in a slash gets the extension before the slash
+  (`_trailing_slash`, `_file_directory`).
+- O-B. A trailing slash under a hint that says "not a directory"
+  (`appending_path_hint_not_directory_trailing_slash`,
+  `appendingPathComponent_isDirectory_false_trailing_slash` and their two mutating twins). On
+  `http://example.com/a/b`, `appending(path: "c/", directoryHint: .notDirectory)` and
+  `appendingPathComponent("c/", isDirectory: false)` both give `http://example.com/a/b/c/`: the
+  slash of the argument stays. Bound: `appending(component: "c/", directoryHint: .notDirectory)`
+  gives `…/a/b/c%2F` (`appending_component_hint_not_directory_trailing_slash`, passing).
+- O-C. Deleting the last component (`deletingLastPathComponent_double_dot_last`,
+  `_single_dot_last`, `_double_slashes` and the three `deleteLastPathComponent_*` twins).
+  `http://example.com/a/..` gives `http://example.com/a/../`; `http://example.com/a/.` gives
+  `http://example.com/a/`; `http://example.com/a//b.txt//` gives `http://example.com/a/`.
+  Bounds: without a scheme, `..` gives `../../` and `.` gives `../`
+  (`_relative_double_dot`, `_relative_single_dot`, passing), so the `..` that is added there
+  is not added to a path that starts at the root of an `http` URL.
+- O-D. Hashing against a base (`hash_same_relative_different_base`,
+  `hash_relative_and_same_string_without_base`). `c` relative to `http://example.com/a/b` and
+  `c` relative to `http://example.org/a/b` are unequal, have the same `hashValue`, and make a
+  set of two; the same holds for `c` with that base and `c` with none. Bound:
+  `hash_relative_with_base_and_absolute` (passing) records different hash values for `c` with
+  the base and `http://example.com/a/c`. The goldens record only agreement, never a hash value.
+- O-E. File system text. `URL(filePath:)` and `URL(fileURLWithPath:isDirectory:)` given a path
+  with the composed letter U+00E9 write it decomposed, `e%CC%81`
+  (`init_filePath_non_ascii`, `init_fileURLWithPath_isDirectory_non_ascii`); the decomposed
+  input gives the same text (`init_filePath_non_ascii_decomposed`, passing).
+  `init(fileURLWithFileSystemRepresentation:)` does not decompose: the composed bytes give
+  `caf%C3%A9` (`init_fileSystemRepresentation_non_ascii`, passing), and the byte 0xFF between
+  valid bytes gives `%EF%BF%BD`, the encoding of U+FFFD, with the bytes around it kept
+  (`init_fileSystemRepresentation_invalid_utf8_bytes`). `withUnsafeFileSystemRepresentation`
+  of `file:///nashi/caf%C3%A9`, a URL made from a string, hands over the decomposed text
+  `/nashi/cafe` U+0301 (`withUnsafeFileSystemRepresentation_file_encoded_non_ascii`); of
+  `file:///nashi/a%FFb` it hands over a pointer that is not nil to an empty string
+  (`_file_invalid_utf8`). Bounds: `%2F` and `%00` stay escaped in that text
+  (`_file_encoded_slash`, `_file_encoded_zero_byte`, passing).
+- O-F. Creating from a string. With `encodingInvalidCharacters: true`,
+  `http://example.com/a%20b c` becomes `http://example.com/a%2520b%20c`
+  (`init_string_encoding_true_existing_escape_and_space`): in a path that holds a character to
+  encode, the `%` of a valid escape is encoded too. `1http://example.com`,
+  `my_app://example.com/` and `ht%74p://example.com/` give `nil`
+  (`init_string_scheme_starting_with_digit`, `_scheme_with_underscore`,
+  `init_string_percent_in_scheme`). Bounds from passing probes: `a+b.c-d://example.com/` is kept
+  (`init_string_scheme_with_plus_dot_minus`); `a:b/c`, `a/b:c`, `example.com/path` and
+  `example.com:8080/path` are not `nil` (`init_string_relative_path_colon_in_first_segment`,
+  `_colon_in_later_segment`, `init_string_no_scheme`, `_no_scheme_with_port_like`). The three
+  refused strings share this: the text before the first colon holds no slash and is not a scheme
+  of RFC 3986 section 3.1, so by section 4.2 it cannot be the first segment of a relative
+  reference either. That reading fits the goldens; no golden separates it from another rule
+  ("Not probed", N-F).
+- O-G. A second colon in the user information. `http://u:p:q@example.com/` is accepted with its
+  text unchanged (`init_string_colon_in_password`, passing), and `password(percentEncoded: false)`
+  is `p:q` (`password_method_false_colon_inside`).
+- O-H. A path whose escapes are not UTF-8. For `http://example.com/a%FFb` the property `path`
+  and `relativePath` are the empty string (`path_property_invalid_utf8`,
+  `relativePath_invalid_utf8`); `path(percentEncoded: false)` is the empty string too
+  (`path_method_false_invalid_utf8`, passing).
+- O-I. Standardizing a path that climbs or is relative (`standardized_above_root`,
+  `_relative_no_scheme`, `_relative_leading_double_dot`, `_relative_to_base`,
+  `_relative_to_base_climbing`, and `standardize_above_root`, `_relative_no_scheme`,
+  `_relative_leading_double_dot`, `_relative_to_base`, `_relative_to_file_base`):
+
+  | Receiver | Result |
+  |---|---|
+  | `http://example.com/../../a` | `http://example.com/a` |
+  | `a/../b` | `/b` |
+  | `../a/./b` | `a/b` |
+  | `c/../d` relative to `http://example.com/a/b` | `relativeString` `/d`, the same base, `absoluteString` `http://example.com/d` |
+  | `../../d` relative to `http://example.com/a/b/c` | `relativeString` `d`, the same base, `absoluteString` `http://example.com/a/b/d` |
+  | `c/../d` relative to `file:///nashi/a/b` (`standardize()`) | `relativeString` `/d`, the same base, `absoluteString` `file:///d` |
+
+  Each result path, and each of the passing `standardized_*` and `standardize_*` probes
+  (`_dot_segments`, `_double_slashes`, `_trailing_double_dot`, `_trailing_single_dot`,
+  `_file`, `_file_trailing_slash`, `_encoded_dots`, `_query_and_fragment_kept`), is what the
+  routine of RFC 3986 section 5.2.4 gives when it is run on the receiver's own path text, the
+  path of the relative string and not the path merged with the base: `a/../b` leaves that
+  routine as `/b`, and leading `../` segments are dropped. The base is kept and is not
+  standardized, so the result can name another resource than the receiver did (rows 4 to 6).
+  `standardizedFileURL` is another member: it leaves every URL that is not a file URL as it is
+  and resolves a relative file URL against its base (`standardizedFileURL_*`, all passing).
+- O-J. `compile_customPlaygroundQuickLook` built on the oracle: the property exists with the type
+  `PlaygroundQuickLook`.
+
+## Not probed
+
+No public golden records these. Each line gives inputs that tell the open answers apart; the
+probe author of the unit adds them where the implementation has to choose (R59, R70), and until
+a golden exists nothing here is an oracle answer.
+
+- N-A. Path extension. (a) The other marks [SF-T] lists (U+061C, U+200E, U+202A to U+202E,
+  U+2066 to U+2069) inside an argument, on `http://example.com/a/b`: appended percent-encoded as
+  U+200F is, or the URL unchanged. (b) `t xt` and `t` U+200F `xt` on a file URL made from a
+  string and on one made by `URL(filePath:)`: appended, or unchanged, and for a non-ASCII
+  argument composed or decomposed. (c) `txt` on `http://example.com//` and on `file:///`:
+  `/.txt`, the extension before a kept slash, or unchanged. (d) An argument with a space
+  before its last dot (`a b.c`) and one with a slash after it (`a.b/c`).
+- N-B. A trailing slash under `.notDirectory`: `c//` (one slash kept, both, or none); a file URL
+  receiver (`file:///nashi/a` with `c/`); `URL(filePath: "/nashi/a/", directoryHint:
+  .notDirectory)` is recorded and passes (`init_filePath_not_directory_with_trailing_slash`),
+  so only the appending members are open.
+- N-C. Deleting: `http://example.com/a/../..`, `http://example.com/..` and `http://example.com/.`
+  (whether a `..` is ever added under an authority); `a/..` and `a/.` without a scheme;
+  `file:///nashi/a/..`; `http://example.com//` and `http://example.com/a//` (which slashes
+  remain).
+- N-D. Hashing: whether equal relative strings always hash alike whatever the bases, for a pair
+  other than `c` (a file URL made by `init(filePath:relativeTo:)` against two bases, and an
+  empty-path reference `?q` against two bases). A golden can record only that two hash values
+  agree, so a single differing pair would refute the rule and agreeing pairs only support it.
+- N-E. File system text. (a) Which decomposition: U+AC00 (a Hangul syllable), U+212B (ANGSTROM
+  SIGN, whose canonical decomposition is not its own letter plus a mark) and U+FB01 (a
+  compatibility ligature) through `URL(filePath:)`, to tell the canonical decomposition of
+  Unicode from a variant of it and from a compatibility decomposition. (b) Where it applies:
+  `appending(path:)` and `appendingPathExtension(_:)` of U+00E9 on a file URL against the same
+  calls on an `http` URL (`appending_path_non_ascii` records the composed text for `http`);
+  the property `path`, `lastPathComponent` and `pathComponents` of `file:///nashi/caf%C3%A9`
+  (composed as written, or decomposed as `withUnsafeFileSystemRepresentation` gives it).
+  (c) `path` and `lastPathComponent` of `file:///nashi/a%FFb`. (d) Two bytes 0xFF 0xFE in a row
+  and a truncated three-byte sequence given to `init(fileURLWithFileSystemRepresentation:)`:
+  one U+FFFD for each byte or for each ill-formed sequence.
+- N-F. Creating from a string. (a) `1http`, `./1http://example.com`, `a_b/c:d` and `1http:x`:
+  the reading of O-F expects the first three to parse and the last to be `nil`; a rule that
+  refuses any string starting with a digit, or any underscore before a colon, answers
+  otherwise. (b) `-a://x`, `a~b://x`, `a b://x` with and without
+  `encodingInvalidCharacters: false`. (c) Double encoding across components:
+  `http://example.com/a%20b?q=c d` (is the path's escape kept when only the query needs
+  encoding), `http://example.com/a b?q=c%20d`, and the same for the fragment and the user.
+- N-G. `http://u:p:q@example.com/`: `user(percentEncoded: false)`, the property `password`, and
+  `URLComponents(url:resolvingAgainstBaseURL:)` of it (`u` and `p:q` everywhere, or not).
+- N-H. `http://example.com/a%FFb`: `lastPathComponent`, `pathComponents`, `pathExtension` of
+  `…/a%FFb.txt` (empty as `path` is, or decoded some other way); a base with such a path under
+  a valid relative reference.
+- N-I. Standardizing: `a/..`, `..`, `.`, `./a` and `a/b/../../../c` without a scheme (the routine
+  of section 5.2.4 gives `/`, the empty string, the empty string, `a` and `/c`; whether an
+  empty result leaves the URL unchanged is open); `file:/nashi/a/../b` and `scheme://`, which
+  [SF-I] rewrites with an empty authority; a reference that is a query alone (`?q`) or empty
+  path with a fragment against a base; `mailto:a/../b`.
+- N-J. The value of `customPlaygroundQuickLook`: not asked, because the member is deprecated
+  and announced for removal; [SF-U] is the only statement of it.
+
 ## Probes
 
 - Compile probes (§7.5 item 2), 71, all public, named `compile_<symbol>`; each only binds the
@@ -435,10 +667,12 @@ stands for every public probe with that prefix.
   simulator stops there, the probe gets no golden and is discarded in step 5.
 - The deprecated members compile with a warning at most, which is not an error.
 
-## Baseline area
+## State on the target
 
-`Foundation` has no target in `Package.swift`, so this is a baseline area (PROMPT_AMENDMENTS item
-24, RULEBOOK R61): the unit is this memo, the `api-docs` entries, the probes, and their goldens.
-Nothing is declared under `Sources/`. The oracle's build decides whether the names and types in
-`api-docs` are right, and the simulator decides every value; on Linux the probes run against the
-toolchain's Foundation and a FAIL or TRAP there is recorded, not fixed.
+The area is not yet listed in `conformance/TARGET_AREAS.txt`; the unit that makes its probes
+pass on the target adds the line. Until then the probes are built with the official toolchain,
+and the 41 probes of "Observed" do not pass there (`docs/known-gaps.md`). No process-stopping call
+is known for the area: no golden of it records one, so no trap message and no crash record
+belongs in this memo. No domain of this area has one datum per point that no rule generates
+(R68): the answers above are text transformations, and the open ones are listed under "Not
+probed".
