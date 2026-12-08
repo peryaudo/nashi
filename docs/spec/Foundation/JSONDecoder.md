@@ -215,7 +215,8 @@ public probes pass on the target.
   remainder rule of that repository's `DateFormatter.date(from:)` [CFD]. ICU parses with the
   pattern, the locale with the calendar's identifier, the formatter's time zone, not lenient
   (`isLenient_default` there), into a cleared calendar whose year is 12000 and whose two-digit
-  years count from the year 12000. The text may leave only whitespace unread, as
+  years count from the start of the year 12000 of the formatter's calendar in its time zone, the
+  instant of that cleared calendar [CF], not a fixed instant. The text may leave only whitespace unread, as
   `CharacterSet.whitespaces` counts it (`date_formatted_partial_match`,
   `date_formatted_format_set_empty`). A parsed year of 12000 to 12099, which a two-digit year or
   no year at all leaves, is read against the default two-digit start, midnight UTC of

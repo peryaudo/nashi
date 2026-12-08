@@ -55,7 +55,9 @@ open class JSONDecoder {
     open var dateDecodingStrategy: JSONDecoder.DateDecodingStrategy {
         get { monitor.held { dateStrategy } }
         set {
-            monitor.held {
+            // The replaced strategies are released once the monitor is left (R69).
+            let replaced = monitor.held { () -> (JSONDecoder.DateDecodingStrategy, FoundationEssentials.JSONDecoder.DateDecodingStrategy) in
+                let replaced = (dateStrategy, essential.dateDecodingStrategy)
                 dateStrategy = newValue
                 essential.dateDecodingStrategy = switch newValue {
                 case .deferredToDate: .deferredToDate
@@ -65,21 +67,27 @@ open class JSONDecoder {
                 case .formatted(let formatter): Self.parsed(by: formatter)
                 case .custom(let function): .custom(function)
                 }
+                return replaced
             }
+            withExtendedLifetime(replaced) {}
         }
     }
 
     open var dataDecodingStrategy: JSONDecoder.DataDecodingStrategy {
         get { monitor.held { dataStrategy } }
         set {
-            monitor.held {
+            // The replaced strategies are released once the monitor is left (R69).
+            let replaced = monitor.held { () -> (JSONDecoder.DataDecodingStrategy, FoundationEssentials.JSONDecoder.DataDecodingStrategy) in
+                let replaced = (dataStrategy, essential.dataDecodingStrategy)
                 dataStrategy = newValue
                 essential.dataDecodingStrategy = switch newValue {
                 case .deferredToData: .deferredToData
                 case .base64: .base64
                 case .custom(let function): .custom(function)
                 }
+                return replaced
             }
+            withExtendedLifetime(replaced) {}
         }
     }
 
@@ -100,14 +108,18 @@ open class JSONDecoder {
     open var keyDecodingStrategy: JSONDecoder.KeyDecodingStrategy {
         get { monitor.held { keyStrategy } }
         set {
-            monitor.held {
+            // The replaced strategies are released once the monitor is left (R69).
+            let replaced = monitor.held { () -> (JSONDecoder.KeyDecodingStrategy, FoundationEssentials.JSONDecoder.KeyDecodingStrategy) in
+                let replaced = (keyStrategy, essential.keyDecodingStrategy)
                 keyStrategy = newValue
                 essential.keyDecodingStrategy = switch newValue {
                 case .useDefaultKeys: .useDefaultKeys
                 case .convertFromSnakeCase: .convertFromSnakeCase
                 case .custom(let function): .custom(function)
                 }
+                return replaced
             }
+            withExtendedLifetime(replaced) {}
         }
     }
 

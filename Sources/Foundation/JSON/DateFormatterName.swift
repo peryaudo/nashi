@@ -35,11 +35,6 @@ open class DateFormatter: Formatter, @unchecked Sendable {
     /// in swift-corelibs-foundation, Apple's OSS; `date_formatted_two_digit_year_start_instant`).
     private static let twoDigitStart: Double = -631_152_000_000
 
-    /// The start of the year 12000, in milliseconds since 1970. CoreFoundation clears the
-    /// calendar, sets its year to 12000 and lets ICU's two-digit years count from there, so a year
-    /// in 12000 to 12099 after the parse is a two-digit year or no year at all.
-    private static let yearTwelveThousand: Double = 316_516_204_800_000
-
     // Each value with the default it stands for: the user's locale, the system's time zone, and
     // the calendar of the locale (docs/spec/Foundation/DateFormatter.md).
     private var currentLocale: Locale { chosenLocale ?? Locale.current }
@@ -80,14 +75,14 @@ open class DateFormatter: Formatter, @unchecked Sendable {
         defer { udat_close(format) }
         udat_setLenient(format, 0)
         let countsEras = calendar.identifier == .chinese || calendar.identifier == .japanese
-        if !countsEras {
-            udat_set2DigitYearStart(format, Self.yearTwelveThousand, &status)
-        }
         guard let parsed = ucal_clone(udat_getCalendar(format), &status), status.rawValue <= U_ZERO_ERROR.rawValue else {
             return nil
         }
         defer { ucal_close(parsed) }
         Self.prepare(parsed, for: calendar.identifier, &status)
+        if !countsEras {
+            udat_set2DigitYearStart(format, Self.instant(of: parsed, &status), &status)
+        }
         var position: Int32 = 0
         udat_parseCalendar(format, parsed, text, Int32(text.count), &position, &status)
         guard status.rawValue <= U_ZERO_ERROR.rawValue, Self.isWhitespace(text[Int(position)...]) else {
@@ -111,6 +106,18 @@ open class DateFormatter: Formatter, @unchecked Sendable {
         case .japanese: ucal_set(parsed, UCAL_ERA, ucal_getLimit(parsed, UCAL_ERA, UCAL_MAXIMUM, &status))
         default: ucal_set(parsed, UCAL_YEAR, 12000)
         }
+    }
+
+    /// The instant the prepared calendar stands for, read from a copy so that the calendar the
+    /// text is parsed into keeps only the fields `prepare` set. CoreFoundation lets ICU's
+    /// two-digit years count from the start of the year 12000 of the formatter's own calendar and
+    /// time zone, so a year in 12000 to 12099 after the parse is a two-digit year or no year.
+    private static func instant(of prepared: UnsafeMutablePointer<UCalendar?>, _ status: inout UErrorCode) -> Double {
+        guard let copy = ucal_clone(prepared, &status) else {
+            return .nan
+        }
+        defer { ucal_close(copy) }
+        return ucal_getMillis(copy, &status)
     }
 
     /// Whether what the parse left is whitespace only, as `CharacterSet.whitespaces` counts it

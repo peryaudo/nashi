@@ -28,7 +28,7 @@ inside it, where they show as a diff against the release placed there unmodified
 | swift-corelibs-foundation (CFString) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | Comparing, searching, character clusters, case mapping and the hash of `NSString`, from `CFString.c` and `CFUniChar.c` (ADR-0052) |
 | swift-corelibs-foundation (CFNumber) | branch `main` as fetched on 2026-12-02 (the source `[CFN]` of `docs/spec/Foundation/NSNumber.md`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The stored type, the conversion to an integer of 128 bits and the hash of `NSNumber`, from `CFNumber.c` and `ForFoundationOnly.h` (ADR-0052) |
 | swift-corelibs-foundation (CFBasicHash) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The numbers of buckets and the capacities of a hash table by the index of its size, and when the table of `NSDictionary` and the set classes grows and shrinks by them, from `CFBasicHash.c` (ADR-0052) |
-| swift-corelibs-foundation (CFDateFormatter) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The ICU date pattern of the options of `ISO8601DateFormatter`, and how its ICU date format is set up, formats and parses (the locale, the calendar's week rules, the strict parse, the start year 12000 and the two-digit years), from `CFDateFormatter.c` (ADR-0052) |
+| swift-corelibs-foundation (CFDateFormatter) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The ICU date pattern of the options of `ISO8601DateFormatter`, and how its ICU date format is set up, formats and parses (the locale, the calendar's week rules, the strict parse, the start year 12000 and the two-digit years), from `CFDateFormatter.c` (ADR-0052); how `DateFormatter.date(from:)` parses a string with ICU, the default two-digit start and the reading of an ambiguous year, from `CFDateFormatter.c`, and the rule that only whitespace may be left unread, from `DateFormatter.swift` (ADR-0089) |
 | swift (Foundation overlay) | swift-5.4-RELEASE | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift | The bridging of the Swift numeric types to `NSNumber` and whether a type holds a number exactly, from the Foundation overlay `stdlib/public/Darwin/Foundation/NSNumber.swift`; the equality, hash, description and bridging of `Notification`, from `stdlib/public/Darwin/Foundation/Notification.swift`; the String that `String(utf16CodeUnits:count:)` makes, from `stdlib/public/Darwin/Foundation/NSStringAPI.swift` (ADR-0052); the conversion between `Data` and `NSData` and `Data.init(referencing:)`, from `stdlib/public/Darwin/Foundation/Data.swift` (ADR-0052, ADR-0087) |
 | llvm-project (LLDB) | swift-6.4.3-RELEASE (commit fb5f84d903a3b4e7aea15cd5666598a46f56c833, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH LLVM-exception | adapted | https://github.com/swiftlang/llvm-project | Which numbers and strings iOS holds in a tagged pointer (the string lengths, the alphabet of 64 characters, the integer widths), from LLDB's data formatters `lldb/source/Plugins/Language/ObjC/NSString.cpp` and `lldb/source/Plugins/Language/ObjC/Cocoa.cpp` (ADR-0052) |
 | swift-foundation (Data+Bridging) | swift-6.4.3-RELEASE, the vendored release of the row swift-foundation | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-foundation | The object a `Data` converts to and the conversions back, from `Sources/FoundationEssentials/Data/Data+Bridging.swift` (ADR-0087) |
@@ -88,6 +88,7 @@ says it holds an adaptation, or names this file, needs a line of the first form.
 - `Sources/Foundation/Bridge/HashTable.m`: adapted from swift-corelibs-foundation (CFBasicHash): `Sources/CoreFoundation/CFBasicHash.c`
 - `Sources/Foundation/Formatter/ISO8601Pattern.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/CoreFoundation/CFDateFormatter.c`
 - `Sources/Foundation/Formatter/ICUDateFormat.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/CoreFoundation/CFDateFormatter.c`
+- `Sources/Foundation/JSON/DateFormatterName.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/CoreFoundation/CFDateFormatter.c`, `Sources/Foundation/DateFormatter.swift`
 - `Sources/Foundation/Bridge/NumberBridging.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSNumber.swift`
 - `Sources/Foundation/Number/NSNumber.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSNumber.swift`
 - `Sources/Foundation/Notification/Notification.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/Notification.swift`
@@ -158,6 +159,19 @@ Nothing of it is vendored or linked. Adapted from it, rewritten in Swift:
   integer above the largest signed one, a float that is not finite held as a double), the low
   word of the signed integer of 128 bits a floating-point value converts to, and the property
   `hash`, from CoreFoundation's hash of an integer and of a double.
+
+swift-corelibs-foundation, tag swift-6.4.3-RELEASE (commit
+8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`), Apache-2.0 WITH
+Swift-exception, Copyright Apple Inc. and the Swift project authors, with the years its files
+state; https://github.com/swiftlang/swift-corelibs-foundation, the files
+`Sources/CoreFoundation/CFDateFormatter.c` and `Sources/Foundation/DateFormatter.swift`.
+Nothing of it is vendored or linked. Adapted from it, rewritten in Swift:
+
+* `Sources/Foundation/JSON/DateFormatterName.swift`, the method `date(from:)`: how a string is
+  parsed with ICU into a cleared calendar (its year or era, the two-digit start counted from
+  it) and the default two-digit start, from `CFDateFormatterGetAbsoluteTimeFromString`; the
+  reading of an ambiguous year, from `__CFDateFormatterHandleAmbiguousYear`; and that only
+  whitespace may be left unread, from `DateFormatter.date(from:)`.
 
 swift (the Swift compiler and standard library), tag swift-5.4-RELEASE, Apache-2.0 WITH
 Swift-exception, Copyright Apple Inc. and the Swift project authors, with the years its files

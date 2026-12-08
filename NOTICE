@@ -91,7 +91,11 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   table of NSDictionary and the set classes and when it grows and shrinks;
   Sources/CoreFoundation/CFDateFormatter.c at tag swift-6.4.3-RELEASE,
   for the date pattern of the options of ISO8601DateFormatter and how
-  its ICU date format is set up, formats and parses.
+  its ICU date format is set up, formats and parses;
+  Sources/CoreFoundation/CFDateFormatter.c and
+  Sources/Foundation/DateFormatter.swift at tag swift-6.4.3-RELEASE, for
+  how DateFormatter.date(from:) parses a string and reads a two-digit
+  year (Sources/Foundation/JSON/DateFormatterName.swift).
   swift (https://github.com/swiftlang/swift), Copyright Apple Inc. and
   the Swift project authors. Apache License, Version 2.0, with the
   Runtime Library Exception (Apache-2.0 WITH Swift-exception).
