@@ -1904,15 +1904,15 @@ Cycle 61:
   (`b9_execution_blocks_first`, `b10_execution_blocks_iterate`,
   `b11_execution_block_finished`); reading an element of an array that holds a block ended the
   process (P10).
-- Q25: a barrier on an empty queue had not run when `waitUntilAllOperationsAreFinished()`
-  returned and ran afterwards, off the main thread, with `OperationQueue.current` not the queue
-  (`q25_barrier_empty`). The first of these was a race, not a documented order: nothing
-  ordered the barrier's thread against the return of the wait on an empty queue, and Nashi's
-  barrier, started on a Dispatch thread at once, was seen to finish first (`make check` of
-  Foundation/RetiredRuleReference recorded `ran_at_wait_return` `true`), against "Making a
-  race impossible, not unlikely" above. The probe now drops that record for
-  `wait_returned_while_barrier_ran`, whose order the block itself forces (Q25 above); its
-  golden awaits an oracle re-run. Q26: two barriers on a suspended empty queue are not counted, ran
+- Q25: `waitUntilAllOperationsAreFinished()`, called on a thread of the probe's own, returned
+  while a barrier block on an empty queue was still running (the block saw the wait's flag
+  within its 0.5 seconds: `wait_returned_while_barrier_ran` `true`), so the wait does not
+  cover a barrier block; the block ran, off the main thread, with `OperationQueue.current` not
+  the queue (`q25_barrier_empty`, oracle re-run after the probe change). The probe's earlier
+  record `ran_at_wait_return` was a race, not a documented order: nothing ordered the
+  barrier's thread against the return of the wait on an empty queue (`make check` of
+  Foundation/RetiredRuleReference read `true`, the golden `false`), against "Making a race
+  impossible, not unlikely" above; the block itself now forces the order (Q25 above). Q26: two barriers on a suspended empty queue are not counted, ran
   while the queue was suspended, in the order added (`q26_barriers_suspended`). Q27: a barrier
   behind two operations of a suspended queue never ran once `cancelAllOperations()` was called;
   neither operation ran `main()` and both are cancelled (`q27_barrier_cancel_all`).
