@@ -1347,6 +1347,8 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   Sources/CoreFoundation/CFSet.c), which also leaves a capacity of any size an empty set without
   memory. Settled by `allObjects` of `NSMutableSet(capacity: 20)` after the integers 0 to 6 are
   added, beside that of `NSMutableSet()` given the same members.
+  Probes `n13_capacity_20_order` and `n13_default_order` record the two orders (no golden yet;
+  the oracle's next run writes them, and until then no answer is stated here).
 
 ## Ended the process
 
@@ -1414,6 +1416,11 @@ Not a statement about Apple's behavior.
   public probes; `Foundation/CodingMembers` and `Foundation/KVC` carry the coding and key-value
   members; `Foundation/NSSetListing` lists the area in `conformance/TARGET_AREAS.txt` and is
   judged by the goldens of these probes.
+- `Foundation/NSSet` has no `TARGET_AREAS.txt` line while `Foundation/NSSetCarrier` is the
+  implementing item, so `make conform FILTER=Foundation/NSSet` runs the probes against the
+  toolchain's Foundation and says nothing about this branch's sets (the `n12_` and `a2_` probes
+  fail there). Only the target test program `SetTests` confirms the N12 counts and orders until
+  the area is listed by `Foundation/NSSetListing`.
 - The one-character answers of T2 are a table recorded whole; hold them as the goldens give them.
   For strings of several units hold only the sampled cases the `t2_control_` goldens record.
 - A statement of this memo marked [Ov] describes the overlay as published for Swift 5.4; where a
