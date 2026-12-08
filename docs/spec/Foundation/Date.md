@@ -240,6 +240,13 @@ The clock
 Comparison
 - NaN on either side of each operator, and `!=`: `equal_nan`, `less_nan`, `greater_nan`,
   `less_or_equal_nan`, `greater_or_equal_nan`.
+- Whether `<=` and `>=` reached through `Comparable` (the protocol witness, in a generic
+  function) give what the operators give on the concrete type, with NaN on either side:
+  `less_or_equal_nan_generic`, `greater_or_equal_nan_generic`; and the standard library's
+  ranges, which compare through that witness: `ClosedRange<Date>` from 0 to 10 and `contains`
+  and `~=` with a NaN date (`closed_range_contains_nan`: true under "not (right < left)", false
+  under the `Double` comparison), and the same for `Range<Date>` (`range_contains_nan`: false
+  under both, recorded as the interaction with `<`).
 - Negative zero against zero, the infinities, and neighbouring `Double` values (whether equality
   is exact or has a tolerance): `equal_negative_zero`, `less_negative_zero`,
   `less_or_equal_equal_values`, `greater_or_equal_equal_values`, `equal_infinities`,
@@ -305,6 +312,26 @@ Descriptions
   the other goldens do not show UTC, the text follows the system time zone of the simulator,
   those probes depend on a default no probe can set (R20), and they are to be discarded at the
   oracle step.
+- Whether `description` floors an instant to the millisecond, rounds it to the nearest one, or
+  truncates it toward zero before it formats it: `description_millisecond_below_second`
+  records -0.0004 and 59.9996 seconds from 2001, which read 2000-12-31 23:59:59 and 00:00:59
+  under flooring, 2001-01-01 00:00:00 and 00:01:00 under rounding, and 00:00:00 and 00:00:59
+  under truncation.
+- What `description(with:)` does with a keyword of the locale identifier other than `calendar`,
+  one probe per keyword under a UTC default at 13:45:30 on 1 January 2001, each recording the
+  `en_US` text beside the keyword's: `@rg=gbzzzz` (a region override, whose British data would
+  change the date order and the hour cycle), `description_with_locale_keyword_rg`;
+  `@numbers=arab` (other digits if it is honoured), `description_with_locale_keyword_numbers`;
+  `@hours=h23` (13:45:30 instead of 1:45:30 PM if honoured),
+  `description_with_locale_keyword_hours`. Equal texts say the keyword is ignored.
+- Whether a `DateFormatter` follows `NSTimeZone.default` set after the formatter was made, and
+  what `timeZone = nil` reads while a default is set: each probe makes the formatter first,
+  then sets two named zones in turn and records only whether both were followed, which is
+  false whatever the system zone is when they are not (R20):
+  `nstimezone_default_followed_by_earlier_date_formatter` (a zone taken at creation fails it),
+  `nstimezone_default_followed_by_date_formatter_nil_zone` (after each set the probe assigns
+  Europe/Lisbon, then `nil`; `TimeZone.current`, which A18 records does not follow the default,
+  fails it).
 - Whether `debugDescription` differs from `description`: `debug_description_basic`,
   `debug_description_reflecting`, `debug_description_fraction_and_nan`.
 
@@ -542,22 +569,13 @@ Added 2026-12-08, from the goldens of the probes added 2026-12-07
 - Where `description` turns from text to the empty string between 1e14 and 1e15 and between
   -1e14 and -1e15 (A21): the reading there is ICU's range; inputs that would refute it are the
   instants next to 1.8388e14 - 978307200 and -1.8430e14 - 978307200 seconds from 2001.
-- Whether the framework rounds an instant to the nearest millisecond before it formats it or
-  floors it: no golden lies within a millisecond of a second's end. Nashi gives ICU the exact
-  milliseconds, which assumes no rounding; inputs: -0.0004 and 59.9996 seconds from 2001 through
-  `description`.
-- A locale whose identifier carries more than language, region and calendar (`@rg=`,
-  `@numbers=`, `@hours=`): Nashi hands `Locale.identifier` to ICU as it is; one probe per keyword
-  under a UTC default would settle what the simulator does with each.
-- `DateFormatter.timeZone` set to `nil` reads a zone equal to `TimeZone.current` when no default
-  is set (the DateFormatter memo's `timeZone_set_nil`); whether it is the default zone or the
-  current one when a default is set is not probed. Nashi takes the default zone, which is the
-  current one when none is set; input: set `NSTimeZone.default` to a named zone, then `nil`, and
-  record the formatter's identifier.
-- `description` between 0000-12-31 and 1500 beyond the instants of A12 and A20 (the leap day
-  of 1500 is answered there): inputs -15805065600 (one day before the instant of
-  `description_before_gregorian`) and the instants around year 0's leap day. The reading of A12
-  predicts 1500-02-19 for the first.
+- `DateInterval(start:end:)` and `Calendar.nextDate(after:matching:matchingPolicy:)` with a NaN
+  date, which would show whether those types compare dates through the `Comparable` witness:
+  they belong to the areas of `DateInterval` and `Calendar`, whose memos and `api-docs` entries
+  this item does not write; the witness itself is probed here (`less_or_equal_nan_generic`,
+  `greater_or_equal_nan_generic`, `closed_range_contains_nan`, `range_contains_nan`).
+  `DateInterval(start:end:)` states a precondition that the end is not before the start, so a
+  NaN probe there must first be one step short of the call (R64).
 - `description(with:)` with a locale beyond the rows of A17 and A22 (which answer dates before
   the cutover, years before 1, five-digit years, NaN and the infinities, and
   `ja_JP@calendar=japanese`): another calendar (`th_TH`, `fa_IR`), another numbering system
@@ -573,7 +591,7 @@ Added 2026-12-08, from the goldens of the probes added 2026-12-07
 
 ## Probes
 
-337 probes: 271 public and 66 holdout (19.6%). Every entry of `api-docs` has one compile probe
+348 probes: 282 public and 66 holdout (19.0%). Every entry of `api-docs` has one compile probe
 (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`), 50 in all, each
 public, except the five bridging entries of "Scope": their names are underscored, not public
 API, and a probe may not call them (PROMPT.md §2.3a), so they stay without one. Every member, operator, and conformance other than those under "Not probed" has at
@@ -607,7 +625,7 @@ Added 2026-12-07, 23 public and 6 holdout:
   `nstimezone_default_followed_by_date_formatter`). The last two set two zones in turn and
   record only whether both were followed, which is false whatever the system zone is when they
   are not (R20).
-  `nstimezone_default_followed_by_date_formatter` is the one probe of this area that names a
+  `nstimezone_default_followed_by_date_formatter` was the first probe of this area that names a
   class of another area (`Foundation/DateFormatter`, a later item of `BACKLOG.md`). It stays
   here, not moved: the behavior it observes is what setting `NSTimeZone.default` does, the
   setter this area declares, and the interaction probe its three public behavior probes need
@@ -630,11 +648,27 @@ Added 2026-12-07, 23 public and 6 holdout:
   `description_with_locale_before_gregorian`, `description_with_locale_before_year_one`,
   `description_with_locale_five_digit_year`, `description_with_locale_japanese_calendar`).
 
-The holdout adds, with other inputs: `NSTimeZone.default` set then read, `TimeZone.current`
-following it, the copy of a copy, Julian dates of `description`, where its text turns empty,
-and `description(with:)` before the cutover.
+The holdout adds six behavior probes; each observes, with other inputs, a behavior that a
+public probe listed above observes.
 
-No probe depends on the locale default, the network, random numbers, or the file system. Twenty
+Added 2026-12-08, 11 public, for the open questions of the review (each listed under
+"Unspecified: confirm with a probe" with the readings it tells apart):
+- `<=` and `>=` through the `Comparable` witness with NaN (`less_or_equal_nan_generic`,
+  `greater_or_equal_nan_generic`), `ClosedRange` and `Range` `contains` and `~=` with a NaN date
+  (`closed_range_contains_nan`, `range_contains_nan`).
+- `description` of 1500-02-19 and of the Julian 28 and 29 February and 1 March of year 0
+  (`description_julian_year_zero`), and within half a millisecond below a second's end on
+  both sides of 2001 (`description_millisecond_below_second`).
+- `description(with:)` with the keywords `rg`, `numbers` and `hours`
+  (`description_with_locale_keyword_rg`, `description_with_locale_keyword_numbers`,
+  `description_with_locale_keyword_hours`).
+- A `DateFormatter` made before `NSTimeZone.default` is set, and `timeZone = nil` while a
+  default is set (`nstimezone_default_followed_by_earlier_date_formatter`,
+  `nstimezone_default_followed_by_date_formatter_nil_zone`); like
+  `nstimezone_default_followed_by_date_formatter` they touch only `DateFormatter()` and the
+  `timeZone` getter and setter, and they stay here for the reason given for it.
+
+No probe depends on the locale default, the network, random numbers, or the file system. Twenty-five
 public and seven holdout probes set `NSTimeZone.default` [TZ] to a zone they name and put the
 earlier value back before they return (`compile_nstimezone_default` names the setter and never
 calls it); no other probe is affected by the default time zone
@@ -652,8 +686,8 @@ whose `Date` is [OSS] compiled without the framework parts. This item lists the 
 | File | Declares | Needed by |
 |---|---|---|
 | `NSDate.swift` | `NSDate`, a subclass of `NSObject` that is `NSCopying`; `copy(with:)` | `compile_class_nsdate`, `compile_conforms_reference_convertible` |
-| `NSTimeZone.swift` | `NSTimeZone`, a subclass of `NSObject`; `class var default: TimeZone { get set }` | the twenty public probes that set the default zone |
-| `../Formatter/DateFormatter.swift` | `Formatter` and `DateFormatter` by type, with `DateFormatter.timeZone` only, whose value at creation is `NSTimeZone.default` (A18); the rest of both classes belongs to the area `Foundation/DateFormatter` | `nstimezone_default_followed_by_date_formatter` (the one cross-area probe; see "Probes") |
+| `NSTimeZone.swift` | `NSTimeZone`, a subclass of `NSObject`; `class var default: TimeZone { get set }` | the twenty-five public probes that set the default zone |
+| `../Formatter/DateFormatter.swift` | `Formatter` and `DateFormatter` by type, with `DateFormatter.timeZone` only, whose value at creation is `NSTimeZone.default` (A18); the rest of both classes belongs to the area `Foundation/DateFormatter` | `nstimezone_default_followed_by_date_formatter`, `nstimezone_default_followed_by_earlier_date_formatter`, `nstimezone_default_followed_by_date_formatter_nil_zone` (the cross-area probes; see "Probes"); the last needs the `timeZone` setter with `nil` |
 | `DateBridging.swift` | `extension Date: ReferenceConvertible` with `ReferenceType = NSDate` and the four bridging members; `customPlaygroundQuickLook`, deprecated with the message [OSS] gives | `compile_conforms_reference_convertible`, `compile_customPlaygroundQuickLook` |
 
 Not declared: the conformance of `Date` to the standard library's deprecated
