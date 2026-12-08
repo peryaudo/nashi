@@ -11,7 +11,7 @@ import subprocess
 import time
 
 CPU_BUSY = 90.0
-ITEM_PEAK_GIB = 16  # the measured peak of one item's `make check`, rounded up
+ITEM_PEAK_GIB = 8  # one `make check` of Foundation peaked at 6.4 GiB (2026-12-07), rounded up
 SAMPLES = os.path.expanduser("~/.cache/nashi-profiler/utilization.tsv")
 
 

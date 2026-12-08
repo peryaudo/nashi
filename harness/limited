@@ -44,9 +44,8 @@ INSIDE = "--inside-the-scope"
 UNITS = {"": 1, "K": 1024, "M": 1024 ** 2, "G": 1024 ** 3, "T": 1024 ** 4}
 SLICE = "nashi.slice"
 CEILING = 0.9
-# The largest peak measured for one command (a build of the package with its tests, on 32 CPUs)
-# was MEASURED_PEAK; a run gets twice that.
-MEASURED_PEAK = 12 * 1024 ** 3
+# The largest peak measured on 32 CPUs is MEASURED_PEAK; a run gets twice that.
+MEASURED_PEAK = 15 * 1024 ** 3  # 14.2 GiB: the nightly and three `make check`s together, 2026-12-07
 RUN_MEMORY = 2 * MEASURED_PEAK
 TASKS_PER_CPU = 512
 
