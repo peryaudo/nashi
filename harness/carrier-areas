@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""harness/carrier-areas: what .claude/workflows/fix.js needs to keep probe findings out of a carrier.
+
+A fix item whose branch changes Sources/ commits no probe, golden or memo of an area that is not
+listed in conformance/TARGET_AREAS.txt (ADR-0055 (b) 2, ADR-0074 (c)); fix.js then returns such
+review findings to the planner instead of handing them to a probe author. The runner runs this
+script in the item worktree, as `../../harness/carrier-areas`, with no argument.
+
+Prints one JSON line {"sources": <bool>, "listed": [<area>, ...]} and exits 0: whether the commits
+of the branch since its merge base with main change a path below Sources/, and the areas the
+worktree's conformance/TARGET_AREAS.txt lists, sorted, read by the parser of tools/conform (the
+format the file itself states). Exits 2, printing why to stderr and nothing on stdout, on any
+argument, outside a git worktree, when main or the merge base cannot be found or git fails, and
+on a list file that is missing, not a regular file, or not in its format.
+"""
+import importlib.machinery
+import importlib.util
+import json
+import os
+import subprocess
+import sys
+
+sys.dont_write_bytecode = True
+CONFORM = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "conform")
+
+
+def fail(message):
+    sys.stderr.write("carrier-areas: %s\n" % message)
+    sys.exit(2)
+
+
+def git(*argv):
+    ran = subprocess.run(["git", *argv], capture_output=True, text=True)
+    if ran.returncode != 0:
+        fail("git %s failed (exit %d): %s" % (" ".join(argv), ran.returncode, ran.stderr.strip()))
+    return ran.stdout
+
+
+def load_conform():
+    loader = importlib.machinery.SourceFileLoader("conform_for_carrier_areas", CONFORM)
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+    return module
+
+
+def main(argv):
+    if argv:
+        fail("usage: harness/carrier-areas (no argument), run in an item worktree")
+    top = git("rev-parse", "--show-toplevel").strip()
+    base = git("merge-base", "main", "HEAD").strip()
+    sources = git("diff", "--name-only", "-z", base, "HEAD", "--", "Sources/") != ""
+    conform = load_conform()
+    try:
+        listed = conform.read_target_areas(top, required=True)
+    except conform.judge.ConformError as error:
+        fail(str(error))
+    print(json.dumps({"sources": sources, "listed": sorted(listed)}))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

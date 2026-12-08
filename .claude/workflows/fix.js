@@ -10,7 +10,9 @@ export const meta = {
 const { id, kind, goal, milestone } = args
 const slug = id.replaceAll('/', '_')
 const wt = `.worktrees/${slug}`
-const result = (status, reason, more) => ({ status, item: id, branch: `item/${slug}`, reason, ...more })
+// What the planner gets back (a fuzz or app run's result, review findings a carrier may not answer).
+let forPlanner
+const result = (status, reason, more) => ({ status, item: id, branch: `item/${slug}`, reason, ...(forPlanner ? { forPlanner } : {}), ...more })
 
 const RUN = { type: 'object', properties: { exit: { type: 'integer' }, json: { type: 'string', description: 'the last JSON line of the output, unchanged; empty when there is none' }, tail: { type: 'string' } }, required: ['exit', 'tail'] }
 const WORK = {
@@ -82,6 +84,25 @@ async function namingHoldout(findings, phase) {
   return valid ? { held: answer.holdout } : { reason: 'exit 0 with an answer whose count, indexes or digest are not those of the findings given' }
 }
 
+// A fix item whose branch changes Sources/ commits no probe, golden or memo of an area not in
+// conformance/TARGET_AREAS.txt (ADR-0055 (b) 2, ADR-0074 (c)): its where=probe findings of such an
+// area go to the planner, who queues a baseline item of the area. A finding's area is that of the
+// probe, golden or memo its file lies in, else the item's id. The runner answers from the worktree
+// with harness/carrier-areas: { sources, listed }, or { reason } when it gave no valid answer.
+const AREA_OF_FILE = /(?:^|\/)(?:conformance\/(?:probes|holdout|goldens(?:\/_holdout)?|regressions)\/([A-Za-z0-9_][^/\s]*)\/([A-Za-z0-9_][^/\s]*)\/|docs\/spec\/([A-Za-z0-9_][^/\s]*)\/([A-Za-z0-9_][^/\s]*)\.md$)/
+const areaOf = finding => {
+  const m = String(finding.file).match(AREA_OF_FILE)
+  return m ? (m[1] ? `${m[1]}/${m[2]}` : `${m[3]}/${m[4]}`) : id
+}
+async function carrierAreas(phase) {
+  const ran = await run(wt, '../../harness/carrier-areas', phase)
+  if (!ran) return { reason: 'the runner gave no answer' }
+  if (ran.exit !== 0) return { reason: `exit ${ran.exit}: ${String(ran.tail).slice(-300)}` }
+  const answer = parsed(ran)
+  const valid = answer && typeof answer.sources === 'boolean' && Array.isArray(answer.listed) && answer.listed.every(a => typeof a === 'string')
+  return valid ? answer : { reason: 'exit 0 with an answer that is not {sources, listed}' }
+}
+
 async function implement(task, phase) {
   const done = await worker('nashi-implementer', task, phase)
   if (done && done.cappedCommand) await run(wt, done.cappedCommand, phase)
@@ -96,7 +117,6 @@ if (!args.started) {
 }
 
 phase('Work')
-let forPlanner
 if (kind === 'fuzz' || kind === 'app') {
   // The goal names the command of the run between backquotes; its result is the planner's.
   const command = (goal.match(/`([^`]+)`/) || [])[1]
@@ -118,11 +138,26 @@ for (let attempt = 1; attempt <= 2; attempt++) {
   // A finding that names a holdout probe goes to the probe author alone (§7.4); the script checks
   // every finding of the review, so each must-fix one keeps its index there.
   const checked = must.length ? await namingHoldout(findings, 'Review') : { held: [] }
-  if (!checked.held) return result('stuck', `the check of the review findings for holdout probe names gave no valid answer: ${checked.reason}`, { forPlanner })
+  if (!checked.held) return result('stuck', `the check of the review findings for holdout probe names gave no valid answer: ${checked.reason}`)
   const held = checked.held
   const named = must.flatMap((f, i) => held.includes(findings.indexOf(f)) ? [i] : [])
-  const inProbes = must.filter((f, i) => f.where === 'probe' || named.includes(i))
+  let inProbes = must.filter((f, i) => f.where === 'probe' || named.includes(i))
   const inCode = must.filter((f, i) => f.where !== 'probe' && !named.includes(i))
+  if (kind === 'fix' && inProbes.some(f => f.where === 'probe')) {
+    const state = await carrierAreas('Review')
+    if (!state.listed) return result('stuck', `the check of the branch for a carrier's probe findings gave no valid answer: ${state.reason}`)
+    const carried = state.sources ? inProbes.filter(f => f.where === 'probe' && !state.listed.includes(areaOf(f))) : []
+    if (carried.length) {
+      // A finding naming a holdout probe reaches the planner by its area alone (§7.4).
+      const told = carried.map(f => named.includes(must.indexOf(f))
+        ? { area: areaOf(f), namesHoldoutProbe: true }
+        : { area: areaOf(f), file: f.file, line: f.line, problem: f.problem })
+      const before = (forPlanner && forPlanner.probeFindings) || []
+      forPlanner = { ...(forPlanner || { item: id }), probeFindings: [...before, ...told],
+        note: 'review findings in probes of areas not in conformance/TARGET_AREAS.txt, which this item changing Sources/ may not answer (ADR-0055 (b) 2); queue a baseline item of each area' }
+      inProbes = inProbes.filter(f => !carried.includes(f))
+    }
+  }
   if (inProbes.length) {
     const ended = await probes(inProbes, 'Review')
     if (ended) return ended
@@ -134,11 +169,11 @@ for (let attempt = 1; attempt <= 2; attempt++) {
   phase('Land')
   const ran = await run('.', `harness/land ${id}`, 'Land')
   const land = ran && parsed(ran)
-  if (!land) return result('stuck', `harness/land gave no result: ${ran ? ran.tail.slice(-300) : 'no answer'}`, { forPlanner })
-  if (land.status === 'merged') return result('landed', land.commit, { forPlanner })
+  if (!land) return result('stuck', `harness/land gave no result: ${ran ? ran.tail.slice(-300) : 'no answer'}`)
+  if (land.status === 'merged') return result('landed', land.commit)
   const retry = land.status === 'check-failed' || (land.status === 'conflict' && !land.protected)
-  if (!retry) return result('stuck', `${land.status}${land.paths ? ': ' + land.paths.slice(0, 5).join(', ') : ''}`, { forPlanner })
-  if (attempt === 2) return result('stuck', `two review and land attempts failed, the last with ${land.status}`, { forPlanner })
+  if (!retry) return result('stuck', `${land.status}${land.paths ? ': ' + land.paths.slice(0, 5).join(', ') : ''}`)
+  if (attempt === 2) return result('stuck', `two review and land attempts failed, the last with ${land.status}`)
   const ended = await implement(land.status === 'conflict'
     ? `Landing stopped at a rebase conflict in ${JSON.stringify(land.paths)}. In the item worktree run \`git rebase main\`, resolve the conflict by hand keeping both sides' intent, continue the rebase, check that it builds, and leave the worktree clean.`
     : `\`make check\` failed at landing. Its output is ${land.output}; read the end of it, fix the cause in the item worktree and commit. A failure named only by area is of the holdout: fix the behavior the area's memo specifies.`, 'Land')

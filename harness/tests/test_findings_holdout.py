@@ -14,6 +14,10 @@ answer line instead. harness/item start is run on a scratch repository whose bra
 ignore line for the findings file.
 Every prompt an implementer gets is checked for that probe's name. harness/findings-holdout itself
 is run on scratch worktrees, where a holdout file shares its name with a public probe.
+Also tested here: a fix item whose branch changes Sources/ gives no where=probe finding of an area
+outside conformance/TARGET_AREAS.txt to a probe author but returns it in forPlanner, holdout names
+kept out (ADR-0055 (b) 2, ADR-0074 (c)); the runner's stand-in runs harness/carrier-areas for real
+in the scratch worktree, whose branch starts from a commit of main, and that script is tested here.
 """
 import json
 import os
@@ -28,11 +32,14 @@ HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
 WORKFLOWS = os.path.join(ROOT, ".claude", "workflows")
 SCRIPT = os.path.join(HARNESS, "findings-holdout")
+CARRIER = os.path.join(HARNESS, "carrier-areas")
 CONTRACT = os.path.join(HARNESS, "review-findings.md")
 HOOK = os.path.join(ROOT, ".claude", "hooks", "pretool.py")
 REVIEWER = os.path.join(ROOT, ".claude", "agents", "nashi-reviewer.md")
 ITEM = os.path.join(HARNESS, "item")
 FINDINGS_FILE = "conformance/holdout/.review-findings.json"
+TARGET_AREAS = "conformance/TARGET_AREAS.txt"
+LIST_HEAD = "# The areas built for the target.\n\n"
 SECRET = "zq_hidden_probe_7"
 HOLDOUT_PROBE = "conformance/holdout/Foundation/NSSet/%s.swift" % SECRET
 TWIN = "p_twin_count"
@@ -58,6 +65,12 @@ async function agent(prompt, opts) {
       const lines = (ran.stdout + ran.stderr).trim().split('\n')
       const json = [...ran.stdout.trim().split('\n')].reverse().find(l => l.startsWith('{')) || ''
       return { exit: ran.status, json, tail: lines.slice(-20).join('\n') }
+    }
+    if (command.includes('harness/carrier-areas')) {
+      if ('carrier' in scenario) return scenario.carrier
+      const ran = spawnSync(scenario.carrierScript, [], { cwd: path.join(scenario.root, dir), encoding: 'utf8' })
+      const json = [...ran.stdout.trim().split('\n')].reverse().find(l => l.startsWith('{')) || ''
+      return { exit: ran.status, json, tail: (ran.stdout + ran.stderr).trim().split('\n').slice(-20).join('\n') }
     }
     if (command.startsWith('harness/oracle-request')) return { exit: 0, tail: 'oracle' }
     if (command.startsWith('harness/land')) return { exit: 0, json: '{"status":"merged","commit":"abc"}', tail: '' }
@@ -157,12 +170,22 @@ class Scratch(unittest.TestCase):
         shutil.copy2(SCRIPT, os.path.join(self.root, "harness", "findings-holdout"))
         self.wt = os.path.join(self.root, ".worktrees", "Foundation_NSSet")
         os.makedirs(self.wt)
-        git(self.wt, "init", "-q", "-b", "item/Foundation_NSSet")
+        git(self.wt, "init", "-q", "-b", "main")
+        write(os.path.join(self.wt, TARGET_AREAS), LIST_HEAD + "Foundation/NSArray\n")
+        self.commit(TARGET_AREAS)
+        git(self.wt, "checkout", "-q", "-b", "item/Foundation_NSSet")
         write(os.path.join(self.wt, HOLDOUT_PROBE), "// probe\n")
         write(os.path.join(self.wt, "conformance/holdout/Foundation/NSSet/README.md"), "notes\n")
         write(os.path.join(self.wt, "conformance/probes/Foundation/NSSet/public_one.swift"), "// probe\n")
         write(os.path.join(self.wt, "conformance/holdout/Foundation/NSSet/%s.swift" % TWIN), "// probe\n")
         write(os.path.join(self.wt, "conformance/probes/Foundation/NSArray/%s.swift" % TWIN.upper()), "// probe\n")
+
+    def commit(self, *paths, where=None):
+        where = where or self.wt
+        present = [p for p in paths if os.path.lexists(os.path.join(where, p))]
+        if present:
+            git(where, "add", "--", *present)
+        git(where, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-q", "-m", "c")
 
     def check(self, findings, cwd=None):
         ran = self.check_text(json.dumps(findings), cwd, argv=[digest_of(findings)])
@@ -180,13 +203,15 @@ class Scratch(unittest.TestCase):
                 f.write(text.encode("utf-8") if isinstance(text, str) else text)
         return subprocess.run([SCRIPT, *argv], cwd=cwd, capture_output=True, text=True, timeout=60)
 
-    def run_workflow(self, path, args, findings=FINDINGS, written=None, forged=None, unwritten=False, runner=False, write_fails=False):
+    def run_workflow(self, path, args, findings=FINDINGS, written=None, forged=None, unwritten=False, runner=False, write_fails=False, carrier=False):
         """Runs the workflow; the reviewer's stand-in writes the findings file (unless unwritten), and
         its write fails exactly when write_fails says so. runner, when given, is the runner's report of
         the check (None: no answer)."""
         driver = os.path.join(self.root, "driver.js")
         write(driver, DRIVER)
-        scenario = {"root": self.root, "hook": HOOK, "findings": findings, "unwritten": unwritten}
+        scenario = {"root": self.root, "hook": HOOK, "findings": findings, "unwritten": unwritten, "carrierScript": CARRIER}
+        if carrier is not False:
+            scenario["carrier"] = carrier
         if written is not None:
             scenario["written"] = written
         if forged is not None:
@@ -419,6 +444,228 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
         out = self.run_workflow(copy, FIX_ARGS)
         with self.assertRaises(AssertionError):
             self.assert_no_leak(out)
+
+
+PROBE_FINDING = {"file": "conformance/probes/Foundation/NSSet/public_one.swift", "line": 2, "problem": "a control is missing", "mustFix": True, "where": "probe"}
+HELD_PROBE_FINDING = {"file": HOLDOUT_PROBE, "line": 1, "problem": "%s needs a public twin" % SECRET, "mustFix": True, "where": "probe"}
+LISTED_MEMO_FINDING = {"file": "docs/spec/Foundation/NSArray.md", "line": 7, "problem": "the memo omits a case", "mustFix": True, "where": "probe"}
+CARRIED = [FINDINGS[1], PROBE_FINDING, HELD_PROBE_FINDING, LISTED_MEMO_FINDING, FINDINGS[4]]
+CARRIED_TOLD = [
+    {"area": "Foundation/NSSet", "file": PROBE_FINDING["file"], "line": 2, "problem": PROBE_FINDING["problem"]},
+    {"area": "Foundation/NSSet", "namesHoldoutProbe": True},
+    {"area": "Foundation/NSSet", "file": FINDINGS[4]["file"], "line": 20, "problem": FINDINGS[4]["problem"]},
+]
+
+
+class ACarrierGivesNoProbeFindingToAProbeAuthorTest(Scratch):
+    """fix.js returns the where=probe findings of an area not in TARGET_AREAS.txt in forPlanner when
+    the branch changes Sources/, and the item goes on without them (ADR-0055 (b) 2, ADR-0074 (c))."""
+
+    def change_sources(self):
+        write(os.path.join(self.wt, "Sources/Foundation/NSSet.swift"), "// SPDX-License-Identifier: Apache-2.0\n")
+        self.commit("Sources/Foundation/NSSet.swift")
+
+    def authored(self, out):
+        return [json.loads(p.split("\n")[1]) for p in prompts(out, "nashi-probe-author") if "Answer these findings" in p]
+
+    def code_review(self, out):
+        return [json.loads(p.split("\n")[1]) for p in prompts(out, "nashi-implementer") if "must-fix review findings" in p]
+
+    def carrier_checks(self, out):
+        return [e for e in out["events"] if "carrier-areas" in (e.get("command") or "")]
+
+    def test_the_probe_findings_of_an_unlisted_area_go_to_the_planner(self):
+        self.change_sources()
+        out = self.run_workflow(os.path.join(WORKFLOWS, "fix.js"), FIX_ARGS, CARRIED)
+        self.assertEqual(out["result"]["status"], "landed", out["result"])
+        self.assertEqual(out["result"]["forPlanner"]["item"], "Foundation/NSSet")
+        self.assertEqual(out["result"]["forPlanner"]["probeFindings"], CARRIED_TOLD)
+        self.assertEqual(self.authored(out), [[LISTED_MEMO_FINDING]])
+        self.assertEqual(self.code_review(out), [[FINDINGS[1]]])
+        self.assertEqual([(e["command"], e["dir"]) for e in self.carrier_checks(out)], [("../../harness/carrier-areas", ".worktrees/Foundation_NSSet")])
+        self.assertNotIn(SECRET.lower(), json.dumps(out["result"]).lower())
+        self.assertNotIn("conformance/holdout", json.dumps(out["result"]))
+
+    def test_with_every_probe_finding_carried_no_probe_author_is_started(self):
+        self.change_sources()
+        out = self.run_workflow(os.path.join(WORKFLOWS, "fix.js"), FIX_ARGS, [FINDINGS[1], PROBE_FINDING])
+        self.assertEqual(out["result"]["status"], "landed", out["result"])
+        self.assertEqual(out["result"]["forPlanner"]["probeFindings"], CARRIED_TOLD[:1])
+        self.assertEqual(prompts(out, "nashi-probe-author"), [])
+        self.assertEqual(self.code_review(out), [[FINDINGS[1]]])
+
+    def test_a_branch_that_leaves_sources_alone_hands_every_probe_finding_to_the_probe_author(self):
+        write(os.path.join(self.wt, "docs/spec/Foundation/NSSet.md"), "memo\n")
+        write(os.path.join(self.wt, "SourcesX/NSSet.swift"), "// x\n")
+        self.commit("docs/spec/Foundation/NSSet.md", "SourcesX/NSSet.swift")
+        write(os.path.join(self.wt, "Sources/Foundation/NSSet.swift"), "// not committed\n")
+        out = self.run_workflow(os.path.join(WORKFLOWS, "fix.js"), FIX_ARGS, CARRIED)
+        self.assertEqual(out["result"]["status"], "landed", out["result"])
+        self.assertNotIn("forPlanner", out["result"])
+        self.assertEqual(self.authored(out), [CARRIED[1:]])
+        self.assertEqual(len(self.carrier_checks(out)), 1)
+
+    def test_the_probe_findings_of_a_listed_area_go_to_the_probe_author(self):
+        with open(os.path.join(self.wt, TARGET_AREAS), "a") as f:
+            f.write("Foundation/NSSet\n")
+        self.commit(TARGET_AREAS)
+        self.change_sources()
+        out = self.run_workflow(os.path.join(WORKFLOWS, "fix.js"), FIX_ARGS, CARRIED)
+        self.assertEqual(out["result"]["status"], "landed", out["result"])
+        self.assertNotIn("forPlanner", out["result"])
+        self.assertEqual(self.authored(out), [CARRIED[1:]])
+
+    def test_an_area_item_hands_its_probe_findings_to_the_probe_author(self):
+        self.change_sources()
+        out = self.run_workflow(os.path.join(WORKFLOWS, "area.js"), AREA_ARGS, CARRIED)
+        self.assertEqual(out["result"]["status"], "landed", out["result"])
+        self.assertNotIn("forPlanner", out["result"])
+        self.assertEqual(self.authored(out), [CARRIED[1:]])
+        self.assertEqual(self.carrier_checks(out), [])
+
+    def test_without_a_probe_finding_the_branch_is_not_checked(self):
+        self.change_sources()
+        out = self.run_workflow(os.path.join(WORKFLOWS, "fix.js"), FIX_ARGS, [FINDINGS[1], dict(PROBE_FINDING, mustFix=False)])
+        self.assertEqual(out["result"]["status"], "landed", out["result"])
+        self.assertEqual(self.carrier_checks(out), [])
+        self.assertNotIn("forPlanner", out["result"])
+
+    def test_a_check_without_a_valid_answer_ends_the_run_stuck_before_any_finding_is_handed_on(self):
+        self.change_sources()
+        causes = {
+            "missing list": (False, "exit 2: carrier-areas: conformance/TARGET_AREAS.txt is missing"),
+            "no answer": (None, "the runner gave no answer"),
+            "runner failed": ({"exit": 126, "json": "", "tail": "Permission denied"}, "exit 126: Permission denied"),
+            "no sources": ({"exit": 0, "json": json.dumps({"listed": []}), "tail": ""}, "not {sources, listed}"),
+            "listed not strings": ({"exit": 0, "json": json.dumps({"sources": True, "listed": [1]}), "tail": ""}, "not {sources, listed}"),
+            "no json": ({"exit": 0, "json": "", "tail": ""}, "not {sources, listed}"),
+        }
+        os.remove(os.path.join(self.wt, TARGET_AREAS))
+        for name, (carrier, words) in causes.items():
+            with self.subTest(cause=name):
+                out = self.run_workflow(os.path.join(WORKFLOWS, "fix.js"), FIX_ARGS, CARRIED, carrier=carrier)
+                self.assertEqual(out["result"]["status"], "stuck", out["result"])
+                reason = out["result"]["reason"]
+                self.assertTrue(reason.startswith("the check of the branch for a carrier's probe findings gave no valid answer: "), reason)
+                self.assertIn(words, reason)
+                self.assertEqual(self.authored(out), [])
+                self.assertEqual(self.code_review(out), [])
+
+    def test_a_workflow_that_ignores_the_list_is_caught(self):
+        with open(os.path.join(WORKFLOWS, "fix.js")) as f:
+            source = f.read()
+        mutated = source.replace("!state.listed.includes(areaOf(f))", "false")
+        self.assertNotEqual(mutated, source)
+        copy = os.path.join(self.root, "fix.js")
+        write(copy, mutated)
+        self.change_sources()
+        out = self.run_workflow(copy, FIX_ARGS, CARRIED)
+        self.assertNotIn("forPlanner", out["result"])
+        self.assertEqual(self.authored(out), [CARRIED[1:]])
+
+
+class CarrierAreasScriptTest(Scratch):
+    def carrier(self, *argv, cwd=None):
+        return subprocess.run([CARRIER, *argv], cwd=cwd or self.wt, capture_output=True, text=True, timeout=60)
+
+    def answer(self, ran):
+        self.assertEqual(ran.returncode, 0, ran.stderr)
+        self.assertEqual(ran.stderr, "")
+        return json.loads(ran.stdout)
+
+    def refused(self, ran, words):
+        self.assertEqual(ran.returncode, 2, ran.stdout + ran.stderr)
+        self.assertEqual(ran.stdout, "")
+        self.assertIn(words, ran.stderr)
+
+    def test_a_branch_without_a_sources_change(self):
+        self.assertEqual(self.answer(self.carrier()), {"sources": False, "listed": ["Foundation/NSArray"]})
+
+    def test_a_committed_change_below_sources_is_seen(self):
+        write(os.path.join(self.wt, "Sources/Foundation/deep/NSSet.swift"), "// x\n")
+        self.commit("Sources/Foundation/deep/NSSet.swift")
+        self.assertEqual(self.answer(self.carrier())["sources"], True)
+        git(self.wt, "rm", "-q", "Sources/Foundation/deep/NSSet.swift")
+        self.commit("Sources/Foundation/deep/NSSet.swift")
+        self.assertEqual(self.answer(self.carrier())["sources"], False)
+
+    def test_a_deletion_below_sources_is_a_change(self):
+        git(self.wt, "checkout", "-q", "main")
+        write(os.path.join(self.wt, "Sources/Foundation/NSSet.swift"), "// x\n")
+        self.commit("Sources/Foundation/NSSet.swift")
+        git(self.wt, "checkout", "-q", "item/Foundation_NSSet")
+        git(self.wt, "merge", "-q", "--ff-only", "main")
+        self.assertEqual(self.answer(self.carrier())["sources"], False)
+        git(self.wt, "rm", "-q", "Sources/Foundation/NSSet.swift")
+        self.commit("Sources/Foundation/NSSet.swift")
+        self.assertEqual(self.answer(self.carrier())["sources"], True)
+
+    def test_what_main_changed_after_the_branch_began_is_not_the_branchs(self):
+        git(self.wt, "checkout", "-q", "main")
+        write(os.path.join(self.wt, "Sources/Foundation/NSSet.swift"), "// x\n")
+        self.commit("Sources/Foundation/NSSet.swift")
+        git(self.wt, "checkout", "-q", "item/Foundation_NSSet")
+        self.assertEqual(self.answer(self.carrier())["sources"], False)
+
+    def test_uncommitted_and_neighbouring_paths_are_not_a_sources_change(self):
+        write(os.path.join(self.wt, "SourcesX/a.swift"), "// x\n")
+        write(os.path.join(self.wt, "docs/Sources/a.swift"), "// x\n")
+        self.commit("SourcesX/a.swift", "docs/Sources/a.swift")
+        write(os.path.join(self.wt, "Sources/a.swift"), "// uncommitted\n")
+        self.assertEqual(self.answer(self.carrier())["sources"], False)
+
+    def test_the_listed_areas_are_sorted(self):
+        with open(os.path.join(self.wt, TARGET_AREAS), "a") as f:
+            f.write("Combine/Just\nFoundation/NSSet\n")
+        self.assertEqual(self.answer(self.carrier())["listed"], ["Combine/Just", "Foundation/NSArray", "Foundation/NSSet"])
+        write(os.path.join(self.wt, TARGET_AREAS), LIST_HEAD)
+        self.assertEqual(self.answer(self.carrier())["listed"], [])
+
+    def test_an_argument_is_refused(self):
+        for argv in (["x"], ["--help"], [""]):
+            with self.subTest(argv=argv):
+                self.refused(self.carrier(*argv), "usage: harness/carrier-areas")
+
+    def test_outside_a_worktree_or_without_main_it_is_refused(self):
+        bare = os.path.join(self.root, "plain")
+        os.makedirs(bare)
+        self.refused(self.carrier(cwd=bare), "git rev-parse --show-toplevel failed")
+        git(self.wt, "branch", "-q", "-m", "main", "trunk")
+        self.refused(self.carrier(), "git merge-base main HEAD failed")
+
+    def test_a_missing_or_odd_list_is_refused(self):
+        path = os.path.join(self.wt, TARGET_AREAS)
+        os.remove(path)
+        self.refused(self.carrier(), "TARGET_AREAS.txt is missing")
+        os.makedirs(path)
+        self.refused(self.carrier(), "TARGET_AREAS.txt")
+        os.rmdir(path)
+        other = os.path.join(self.root, "list.txt")
+        write(other, LIST_HEAD)
+        os.symlink(other, path)
+        self.refused(self.carrier(), "TARGET_AREAS.txt")
+        os.remove(path)
+        os.mkfifo(path)
+        self.refused(self.carrier(), "TARGET_AREAS.txt")
+        os.remove(path)
+        write(os.path.join(self.wt, "conformance/target_areas.txt"), LIST_HEAD)
+        write(path, LIST_HEAD)
+        self.refused(self.carrier(), "differs from it only in case")
+
+    def test_a_list_out_of_its_format_is_refused(self):
+        cases = {
+            "no final newline": (LIST_HEAD + "Foundation/NSSet", "does not end with a newline"),
+            "twice": (LIST_HEAD + "Foundation/NSSet\nFoundation/NSSet\n", "listed twice"),
+            "case twins": (LIST_HEAD + "Foundation/NSSet\nFoundation/nsset\n", "differs only in case"),
+            "not an area": (LIST_HEAD + "Foundation/NSSet # note\n", "is not <Module>/<Area>"),
+            "hidden": (LIST_HEAD + " Foundation/NSSet\n", "is not <Module>/<Area>"),
+            "not utf-8": (b"\xff\n", "cannot be read"),
+        }
+        for name, (text, words) in cases.items():
+            with self.subTest(case=name):
+                with open(os.path.join(self.wt, TARGET_AREAS), "wb") as f:
+                    f.write(text if isinstance(text, bytes) else text.encode("utf-8"))
+                self.refused(self.carrier(), words)
 
 
 class FindingsHoldoutScriptTest(Scratch):
