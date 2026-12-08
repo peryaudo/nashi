@@ -39,4 +39,18 @@ final class IndexSetTests: XCTestCase {
             XCTAssertFalse(ended.errors.contains("unimplemented API"), "\(argument): \(ended.errors)")
         }
     }
+
+    /// The coding members are declared and trap as unimplemented until the archivers are
+    /// (Foundation/NSCoding), the subclass's inherited initializer too.
+    func testCodingMembersAreUnimplemented() throws {
+        let program = try FrameworkBuild.made().program("IndexSets", in: indexSetPrograms)
+        let cases = [("init-coder", "NSIndexSet.init(coder:)"), ("mutable-init-coder", "NSIndexSet.init(coder:)"),
+                     ("encode-with", "NSIndexSet.encode(with:)")]
+        for (argument, api) in cases {
+            let ended = try execute([program.path, argument], seconds: 120)
+            XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")
+            XCTAssertEqual(ended.output, "", argument)
+            XCTAssertTrue(ended.errors.contains("nashi: unimplemented API reached: \(api) (declared at "), "\(argument): \(ended.errors)")
+        }
+    }
 }

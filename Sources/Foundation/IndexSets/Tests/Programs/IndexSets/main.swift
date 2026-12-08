@@ -59,6 +59,9 @@ if CommandLine.arguments.count > 1 {
     case "shift-past-notfound":
         set.add(5)
         set.shiftIndexesStarting(at: 3, by: Int.max)
+    case "init-coder": _ = NSIndexSet(coder: NSCoder())
+    case "mutable-init-coder": _ = NSMutableIndexSet(coder: NSCoder())
+    case "encode-with": set.encode(with: NSCoder())
     default: break
     }
     print("returned")

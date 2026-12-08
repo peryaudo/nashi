@@ -6,7 +6,7 @@
 // is one of that memo). The selectors are those of the Objective-C side of the
 // same pages; the members that take a block have none, as in NSDictionary. `description` is
 // added in IndexSetSupport.m, since Swift cannot override the root class's. `init(coder:)`
-// waits for NSCoder, which the target does not declare yet.
+// and `encode(with:)` trap until the archivers are (Foundation/NSCoding).
 //
 // A set is held as its maximal ranges, ascending. Indexes are compared as signed integers: a
 // negative index is stored as given (C2, C3, M1) and the neighbours wrap at the ends (N2). The
@@ -14,6 +14,7 @@
 
 import ObjectiveC
 import FoundationEssentials
+internal import NashiRuntime
 
 @objc(NSIndexSet)
 open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
@@ -40,6 +41,16 @@ open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
     public init(indexSet: IndexSet) {
         ranges = indexSet.ranges
         super.init()
+    }
+
+    @objc(initWithCoder:)
+    public required init?(coder: NSCoder) {
+        nashiUnimplemented("NSIndexSet.init(coder:)")
+    }
+
+    @objc(encodeWithCoder:)
+    open func encode(with coder: NSCoder) {
+        nashiUnimplemented("NSIndexSet.encode(with:)")
     }
 
     @objc(initWithIndex:)

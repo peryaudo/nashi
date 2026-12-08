@@ -24,8 +24,9 @@ and the public probes (see "On the target"), so that `Foundation/IndexSet` can d
 `ReferenceConvertible` and is judged on the target again. `Foundation/NSIndexSet` itself is still
 not listed in `conformance/TARGET_AREAS.txt`: its probes are built with the official toolchain,
 and six of them cannot build on the target until members of other areas exist ("On the
-target"). `init(coder:)` waits for `NSCoder` (`Foundation/NSCoding`); the BACKLOG line
-`Foundation/NSIndexSetImplementation` adds the coding members and lists the area.
+target"). `init(coder:)` and `encode(with:)` are declared and trap with `nashiUnimplemented`
+until the archivers exist (`Foundation/NSCoding`); the BACKLOG line
+`Foundation/NSIndexSetImplementation` implements the coding members and lists the area.
 
 The reference pages say that an index set holds distinct non-negative integers below
 `NSNotFound`, kept sorted as ranges, that the class must not be subclassed, which initializers
@@ -820,8 +821,10 @@ after the first run (`s5_in_reverse_*`, `e3_enumerate_stop_reverse*`,
 and the bridge; `IndexSet` (`Sources/Foundation/ValueTypes/IndexSet.swift`) holds its ranges in
 an immutable `NSIndexSet`, which is the object it bridges to. Declared from `api-docs` except:
 
-- `init(coder:)`: its parameter type `NSCoder` is not declared on the target
-  (`Foundation/NSCoding`), as for `NSDictionary`.
+- `init(coder:)` (required, as `NSCoding` makes it for a class that can be subclassed) and
+  `encode(with:)` are declared and trap with `nashiUnimplemented`. Their parameter type
+  `NSCoder` is declared in `Sources/Foundation/Number/NSCoding.swift` as the class alone, with
+  none of its members, which `Foundation/NSCoding` adds with the archivers.
 - `getIndexes(_:maxCount:inIndexRange:)` spells its third parameter
   `UnsafeMutablePointer<NSRange>?`: `api-docs` holds no entry for the alias `NSRangePointer`
   the page uses, so the target does not declare it.
@@ -834,6 +837,12 @@ one is quarantined, and six do not build on the target: `compile_NSIndexSet_init
 (`NSArray(array:)` and `NSArray.firstObject`, entries of `Foundation/NSArray` the target does
 not declare yet). The line is therefore not kept.
 
+After `init(coder:)` was declared and the probe `compile_NSIndexSet_getIndexes_maxCount_inIndexRange`
+respelled (below), the same run in the worktree (2026-12-08) printed 276 of 282 PASS:
+`compile_NSIndexSet_init_coder` passes, the four `NSArray` probes FAIL (they do not build), the
+respelled getIndexes probe is NO_GOLDEN until the oracle records it again, and
+`s6_concurrent_indexes` is quarantined.
+
 Answers to the review of these six:
 
 - `compile_NSIndexSet_getIndexes_maxCount_inIndexRange` now spells the third parameter
@@ -841,8 +850,8 @@ Answers to the review of these six:
   alias `api-docs` does not hold. The `api-docs` declaration keeps the page's spelling.
 - `compile_NSIndexSet_init_coder` stays: `init(coder:)` and `encode(with:)` belong to the
   conformance `NSCoding` and need `NSCoder`, an entry of `Foundation/NSCoding`; a compile probe
-  of `init(coder:)` cannot be written without naming `NSCoder`. It builds once that area is on
-  the target, and `encode(with:)` has no entry here (it is covered by the `NSCoding`
+  of `init(coder:)` cannot be written without naming `NSCoder`. It builds on the target now that
+  `NSCoder` is declared as a class, and `encode(with:)` has no entry here (it is covered by the `NSCoding`
   conformance probes).
 - `b6_any_array_to_indexset`, `b8_array_to_indexsets`, `b8_indexset_in_array`, `p2_vs_array`
   observe the bridge and equality against an `NSArray`, so they must construct one; they wait for
