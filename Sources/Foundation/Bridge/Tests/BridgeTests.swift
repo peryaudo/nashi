@@ -41,13 +41,8 @@ final class BridgeTests: XCTestCase {
                                 ("array-bare-count", "NSArray.count"), ("array-bare-object", "NSArray.object(at:)"),
                                 ("array-range", "NSArray.getObjects:range:"), ("array-range-abstract", "NSArray.getObjects:range:"),
                                 ("array-range-wrapping", "NSArray.getObjects:range:"),
-                                ("array-hash", "NSArray.hash"), ("array-copy-hash", "NSArray.hash"), ("swift-array-hash", "NSArray.hash"),
                                 ("mutable-array-index", "NSArray.object(at:)"), ("mutable-array-bare-count", "NSArray.count"), ("mutable-array-bare-hash", "NSArray.count"),
-                                ("mutable-array-capacity", "NSMutableArray.init(capacity:)"), ("mutable-array-capacity-zero", "NSMutableArray.init(capacity:)"),
-                                ("swift-mutable-array-capacity", "NSMutableArray.init(capacity:)"),
-                                ("mutable-array-add", "NSMutableArray.add(_:)"), ("swift-mutable-array-add", "NSMutableArray.add(_:)"),
-                                ("mutable-array-subclass-add", "NSMutableArray.add(_:)"), ("mutable-array-insert", "NSMutableArray.insert(_:at:)"),
-                                ("mutable-array-remove-last", "NSMutableArray.removeLastObject()"), ("mutable-array-remove", "NSMutableArray.removeObject(at:)"),
+                                ("mutable-array-subclass-add", "NSMutableArray.add(_:)"), ("mutable-array-remove", "NSMutableArray.removeObject(at:)"),
                                 ("mutable-array-replace", "NSMutableArray.replaceObject(at:with:)"),
                                 ("array-type-id", "CFGetTypeID"), ("object-type-id", "CFGetTypeID")] {
             try expectUnimplemented(api, of: program, reaching: argument)
@@ -55,6 +50,21 @@ final class BridgeTests: XCTestCase {
         let ended = try execute([program.path, "nothing"], seconds: 120)
         XCTAssertEqual(ended.output, "returned from nothing\n")
         XCTAssertEqual(ended.status, 0)
+    }
+
+    /// The members of NSArray and NSMutableArray that Sources/Foundation/Array implements come
+    /// back: the hash of an array, of its copy and of one bridged from Swift, the capacity,
+    /// adding, inserting, and removing the last object of an empty array (ArrayTests.swift
+    /// holds their values).
+    func testTheImplementedArrayMembersComeBack() throws {
+        let program = try FrameworkBuild.made().program("Bridge", in: bridgePrograms)
+        for argument in ["array-hash", "array-copy-hash", "swift-array-hash", "mutable-array-capacity", "mutable-array-capacity-zero", "swift-mutable-array-capacity",
+                         "mutable-array-add", "swift-mutable-array-add", "mutable-array-insert", "mutable-array-remove-last"] {
+            let ended = try execute([program.path, argument], seconds: 120)
+            XCTAssertEqual(ended.output, "returned from \(argument)\n", argument)
+            XCTAssertEqual(ended.errors, "", argument)
+            XCTAssertTrue(ended.status == 0 && !ended.signalled, "\(argument): status \(ended.status)")
+        }
     }
 
     /// The declarations have the Swift types the documentation states for them, and String and

@@ -1,0 +1,197 @@
+// SPDX-License-Identifier: Apache-2.0
+// The program Arrays: NSArray and NSMutableArray on the Nashi target (Sources/Foundation/Array,
+// docs/spec/Foundation/NSArray.md). The expected values are those the oracle recorded for the
+// probes of Foundation/NSArray named beside each check, with the same inputs. Without an argument
+// it prints one line for every check that fails and, last, the number of checks made, which the
+// test states. With an argument it reaches the member the argument names and must not come back.
+
+import Foundation
+
+func check(_ holds: Bool, _ what: String, line: Int32 = #line) {
+    ATCheck(holds ? 1 : 0, what, "main.swift", line)
+}
+
+func strs(_ values: [String]) -> NSArray { NSArray(array: values) }
+func mstrs(_ values: [String]) -> NSMutableArray { NSMutableArray(array: values) }
+func nums(_ values: [Int]) -> NSArray { NSArray(array: values) }
+func texts(_ array: NSArray) -> [String] { (0..<array.count).map { (array.object(at: $0) as? String) ?? "?" } }
+func textsOf(_ objects: [Any]) -> [String] { objects.map { ($0 as? String) ?? "?" } }
+func ints(_ array: NSArray) -> [Int] { (0..<array.count).map { (array.object(at: $0) as? NSNumber)?.intValue ?? -1 } }
+func byInt(_ x: Any, _ y: Any) -> ComparisonResult { (x as! NSNumber).compare(y as! NSNumber) }
+func isMutable(_ object: AnyObject) -> Bool { object.isKind(of: NSMutableArray.self) }
+
+/// An object that counts the copies made of it, each of which is a new object equal to it.
+final class CopyBox: NSObject, NSCopying {
+    let value: Int
+    var copies = 0
+    init(_ value: Int) { self.value = value }
+    func copy(with zone: NSZone? = nil) -> Any {
+        copies += 1
+        return CopyBox(value)
+    }
+    override func isEqual(_ object: Any?) -> Bool { (object as? CopyBox)?.value == value }
+    override var hash: Int { value }
+}
+
+/// An object with a value to sort by and a tag to tell equal values apart.
+final class Tagged: NSObject {
+    let value: Int
+    let tag: Int
+    init(_ value: Int, tag: Int) {
+        self.value = value
+        self.tag = tag
+    }
+}
+
+if CommandLine.arguments.count > 1 {
+    let what = CommandLine.arguments[1]
+    let a = strs(["a", "b", "c"])
+    let m = mstrs(["a", "b", "c"])
+    let url = URL(fileURLWithPath: "/nonexistent/arrays.plist")
+    switch what {
+    case "write-url": try? a.write(to: url)
+    case "write-url-atomically": _ = a.write(to: url, atomically: true)
+    case "write-file": _ = a.write(toFile: url.path, atomically: false)
+    case "contents-url": _ = NSArray(contentsOf: url)
+    case "contents-url-error": _ = try? NSArray(contentsOf: url, error: ())
+    case "contents-file": _ = NSArray(contentsOfFile: url.path)
+    case "debug-description": _ = a.debugDescription
+    case "value-for-key": _ = nums([1]).value(forKey: "length")
+    case "index-at-count": _ = a.object(at: 3)
+    case "capacity-negative": _ = NSMutableArray(capacity: -CommandLine.arguments.count)
+    case "enumerate-beyond": a.enumerateObjects(at: IndexSet([1, 3]), options: [], using: { _, _, _ in })
+    case "insert-mismatch": m.insert(["x", "y"], at: IndexSet([1]))
+    case "remove-beyond": m.removeObjects(at: IndexSet([1, 9]))
+    case "replace-mismatch": m.replaceObjects(at: IndexSet([0, 1]), with: ["x"])
+    case "exchange-at-count": m.exchangeObject(at: 0, withObjectAt: 3)
+    case "paths-number": _ = NSArray(array: ["a.txt", 7, "b.txt"]).pathsMatchingExtensions(["txt"])
+    default: break
+    }
+    print("returned from \(what)")
+    exit(0)
+}
+
+// Creating (C10, C6, C8, C9).
+let grown = NSMutableArray(capacity: 2)
+for i in 0..<20 { grown.add(i) }
+check(grown.count == 20 && (grown.lastObject as? NSNumber)?.intValue == 19, "c10_capacity_grows")
+let copyBoxes = [CopyBox(1), CopyBox(2), CopyBox(3)]
+let copiedItems = NSArray(array: copyBoxes, copyItems: true)
+check(copyBoxes.map { $0.copies } == [1, 1, 1], "c6_copyItems_true_new: one copy of each element")
+check((0..<3).allSatisfy { (copiedItems.object(at: $0) as AnyObject) !== copyBoxes[$0] && copyBoxes[$0].isEqual(copiedItems.object(at: $0)) },
+      "c6_copyItems_true_new: equal elements that are not the same")
+let fromImmutable = NSMutableArray(array: strs(["a", "b", "c"]))
+check(isMutable(fromImmutable) && fromImmutable.count == 3, "c8_mutable_from_immutable")
+let literal: NSArray = ["a", 1]
+check(literal.count == 2 && (literal[0] as? String) == "a" && (literal[1] as? NSNumber)?.intValue == 1, "the array literal")
+check(NSArray(objects: "a", "b").count == 2 && NSArray(object: "a").count == 1, "init(objects:) and init(object:)")
+let pointed: [AnyObject] = ["p" as NSString, "q" as NSString]
+let fromPointer = pointed.withUnsafeBufferPointer { NSMutableArray(objects: $0.baseAddress!, count: 2) }
+check(isMutable(fromPointer) && texts(fromPointer) == ["p", "q"], "init(objects:count:) of the mutable class")
+
+// Reading and finding (G4, I1, I2, I12, I13, Q5).
+check(textsOf(strs(["a", "b", "c", "d", "e"]).objects(at: IndexSet([0, 2, 4]))) == ["a", "c", "e"], "g4_objects_at_set")
+check(NSNotFound == Int.max, "i1_notfound_is_int_max")
+check(strs(["a", "b", "a", "b"]).index(of: "a", in: NSRange(location: 1, length: 2)) == 2, "i2_index_of_in_a_1_2")
+let sorted = nums([1, 3, 5, 5, 5, 7, 9])
+let whole = NSRange(location: 0, length: 7)
+check(sorted.index(of: 5, inSortedRange: whole, options: .lastEqual, usingComparator: byInt) == 4, "i12_find_5_last")
+check(sorted.index(of: 4, inSortedRange: whole, options: .insertionIndex, usingComparator: byInt) == 2, "i13_insertion_absent_4")
+check(strs(["a", "b", "c"]).firstObjectCommon(with: ["c", "b"]) as? String == "b", "q5_common_strings")
+
+// Enumerating (E2, E5, E8).
+var reversed: [String] = []
+var reversedIndexes: [Int] = []
+strs(["a", "b", "c", "d", "e"]).enumerateObjects(options: .reverse, using: { x, i, _ in
+    reversed.append((x as? String) ?? "?")
+    reversedIndexes.append(i)
+})
+check(reversed == ["e", "d", "c", "b", "a"] && reversedIndexes == [4, 3, 2, 1, 0], "e2_options_reverse")
+var unnamed: [Int] = []
+strs(["a", "b", "c", "d", "e"]).enumerateObjects(options: NSEnumerationOptions(rawValue: 1 << 20), using: { _, i, _ in unnamed.append(i) })
+check(unnamed == [0, 1, 2, 3, 4], "e5_unnamed_option_bit")
+let backwards = strs(["a", "b", "c"]).reverseObjectEnumerator()
+check((0..<5).map { _ in backwards.nextObject() as? String } == ["c", "b", "a", nil, nil], "e8_reverse_next")
+var iterated: [String] = []
+for element in strs(["x", "y"]) { iterated.append((element as? String) ?? "?") }
+check(iterated == ["x", "y"] && strs(["x", "y"]).underestimatedCount == 2, "for-in and underestimatedCount")
+
+// Equality, hash, copying (Q4, Q6).
+check(NSArray().hash == 0 && nums(Array(0..<100)).hash == 100, "q4_hash_is_count")
+let immutable = strs(["a", "b", "c"])
+check((immutable.copy() as AnyObject) === immutable, "q6_copy_immutable: the copy is the array itself")
+let changing = mstrs(["a", "b", "c"])
+let snapshot = changing.copy() as AnyObject
+changing.add("d")
+check(snapshot !== changing && !isMutable(snapshot) && (snapshot as! NSArray).count == 3, "q6_copy_mutable")
+check(strs(["a", "b"]).isEqual(to: ["a", "b"]) && !strs(["a", "b"]).isEqual(to: ["b", "a"]), "isEqual(to:) in order")
+
+// Deriving (W3, W5).
+check(textsOf(strs(["a", "b", "c", "d", "e"]).subarray(with: NSRange(location: 1, length: 3))) == ["b", "c", "d"], "w3_subarray_1_3")
+let derivedFrom: NSArray = mstrs(["b", "a"])
+let derived = [derivedFrom.adding("c") as NSArray, derivedFrom.subarray(with: NSRange(location: 0, length: 1)) as NSArray,
+               derivedFrom.objects(at: IndexSet([0])) as NSArray]
+check(derived.allSatisfy { !isMutable($0) && ($0.copy() as AnyObject) === $0 }, "w5_derived_class_mutable")
+check(textsOf(strs(["a"]).addingObjects(from: ["b", "c"])) == ["a", "b", "c"], "addingObjects(from:)")
+
+// Sorting (S2, S8).
+let tagged = NSArray(array: (0..<8).map { Tagged($0 % 2 == 0 ? 1 : 2, tag: $0) })
+let stable = tagged.sortedArray(options: .stable, usingComparator: { x, y in
+    let (l, r) = ((x as! Tagged).value, (y as! Tagged).value)
+    return l < r ? .orderedAscending : (l > r ? .orderedDescending : .orderedSame)
+})
+check(stable.map { ($0 as! Tagged).tag } == [0, 2, 4, 6, 1, 3, 5, 7], "s2_stable_tags")
+check(nums([1, 2, 3]).sortedArrayHint.count == 12, "s8_hint_three")
+let toSort = NSMutableArray(array: [3, 1, 2])
+toSort.sort(comparator: byInt)
+check(ints(toSort) == [1, 2, 3], "sort(comparator:)")
+
+// Text and paths (T1, T2, T3, T4, T5, T6, T8, T10, T11).
+check(strs(["a", "b", "c"]).componentsJoined(by: ", ") == "a, b, c", "t1_join_comma_space")
+check(NSArray(array: ["a", ATBox()]).componentsJoined(by: "|") == "a|BOX", "t2_join_described_box")
+check(strs(["a", "b"]).description == "(\n    a,\n    b\n)", "t3_description_strings")
+check(strs(["a\"b"]).description == "(\n    \"a\\\"b\"\n)", "t3_description_string_quote")
+check(NSArray(array: [1, 2.5, true] as [Any]).description == "(\n    1,\n    \"2.5\",\n    1\n)", "t3_description_numbers")
+check(NSArray(array: [strs(["a", "b"])]).description == "(\n        (\n        a,\n        b\n    )\n)", "t4_description_nested")
+check(NSArray(array: [1234.5, 7] as [Any]).description(withLocale: Locale(identifier: "de_DE")) == "(\n    \"1234.5\",\n    7\n)", "t5_locale_de_DE")
+check(NSArray(array: [strs(["a", "b"])]).description(withLocale: nil, indent: 1)
+      == "    (\n                (\n            a,\n            b\n        )\n    )", "t6_indent_1_nested")
+let letters = [ATOnlyD(), ATWithL(), ATWithI()].map { object -> String in
+    NSArray(object: object).description(withLocale: Locale(identifier: "en_US_POSIX"), indent: 0)
+}
+check(letters.allSatisfy { $0 == "(\n    D\n)" }, "t8_order_withLocale_indent_locale")
+let mirror = strs(["a", "b", "c"]).customMirror
+check(mirror.children.count == 3 && mirror.displayStyle == .collection && mirror.children.allSatisfy { $0.label == nil }
+      && mirror.subjectType != NSArray.self, "t10_mirror_strings")
+check(strs(["a.txt", "b.TXT", "c.png", "d", "e.txt.bak", ".txt", "dir/f.txt", "g."]).pathsMatchingExtensions(["txt", "png"])
+      == ["a.txt", "c.png", "dir/f.txt"], "t11_paths_txt_png")
+
+// Changing a mutable array (M4, M10, M20, M21, M23).
+let inserted = mstrs(["one", "two", "three", "four"])
+inserted.insert(["a", "b", "c"], at: IndexSet([1, 2, 4]))
+check(texts(inserted) == ["one", "a", "b", "two", "c", "three", "four"], "m4_insert_set_abc_1_2_4")
+let removed = mstrs(["one", "a", "two", "b", "three", "four"])
+removed.removeObjects(at: IndexSet([1, 3]))
+check(texts(removed) == ["one", "two", "three", "four"], "m10_removeObjects_at_example")
+let replaced = mstrs(["a", "b", "c", "d"])
+replaced.replaceObjects(in: NSRange(location: 1, length: 2), withObjectsFrom: ["x", "y", "z"] as [Any])
+check(texts(replaced) == ["a", "x", "y", "z", "d"], "m20_replace_range_1_2_xyz")
+let ranged = mstrs(["a", "b", "c", "d"])
+ranged.replaceObjects(in: NSRange(location: 1, length: 1), withObjectsFrom: ["p", "q", "r", "s"], range: NSRange(location: 1, length: 2))
+check(texts(ranged) == ["a", "q", "r", "c", "d"], "m21_replace_ranges_1_1_1_2")
+let exchanged = mstrs(["a", "b", "c"])
+exchanged.exchangeObject(at: 0, withObjectAt: 2)
+check(texts(exchanged) == ["c", "b", "a"], "m23_exchange_0_2")
+let emptied = NSMutableArray()
+emptied.removeLastObject()
+check(emptied.count == 0, "m7_removeLast_empty")
+let subscripted = mstrs(["a"])
+subscripted[1] = "b"
+check(texts(subscripted) == ["a", "b"], "m25_subscript_set_at_count")
+
+// Bridging (B5).
+let swift: [String] = ["a", "b"]
+check((swift as NSArray) as? [String] == swift && (mstrs(["a"]) as! [String]) == ["a"], "an Array to an NSArray and back")
+
+ATObjectiveCChecks()
+print("checks: \(ATChecks())")

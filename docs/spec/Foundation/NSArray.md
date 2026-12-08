@@ -656,6 +656,11 @@ statement about Apple's behavior.
   Objective-C `compare:` the missing member belongs to the areas Foundation/NSString and
   Foundation/NSNumber, not to a change of these probes. Probes that need `NSNull`, keyed
   archiving, property-list files or the root class's key-value coding wait for those areas.
+  Measured on the target without the area's line (ADR-0055 (b) 4), the probes that override
+  `description` in a class of their own (`t2_join_described_box`, `t3_description_box`, the
+  `t8_` probes) do not build there either: the target's `NSObject` declares `description` public,
+  not open, which belongs to the root class's area, not to a change of these probes; and
+  `x3_in_set` waits for `NSSet`.
 - An item is a group for reference, not one behavior. Each case an item lists (one input, one
   member on one kind of receiver) is a behavior with an answer of its own; PROMPT.md §7.1 and
   RULEBOOK R19 apply to the case, not to the item.
@@ -1097,6 +1102,12 @@ probes that held them were removed.
   `String(reflecting: a)` against `a.description` (a `Bool`); the text and UTF-16 units of
   `a.debugDescription` and of `String(reflecting: a)` for the strings `a`, `b` (probes
   `t9_debug_description_text`, `t9_reflecting_text`).
+  Answer: `debugDescription` and `String(reflecting:)` differ from `description` (`false` in
+  `t9_debug_description` and `t9_reflecting`). The text itself is not known: the oracle's three
+  runs of `t9_debug_description_text` and `t9_reflecting_text` did not agree, and both probes are
+  quarantined (`conformance/quarantine.txt`), so no golden records it and the implementation
+  leaves `debugDescription` `nashiUnimplemented`. It would be settled by a probe whose recorded
+  value is the same on every run.
 - T10. `customMirror` of an empty array, of the strings `a`, `b`, `c` and of an `NSMutableArray`
   of two: the number of children, the `displayStyle` as a string made by the probe from the
   enum's case (or `"nil"`), the labels of the children (each a string or `"nil"`), whether the
@@ -1612,9 +1623,14 @@ What the probe files of the area hold; nothing here is a statement about Apple's
 
 Not a statement about Apple's behavior.
 
-- The area is a baseline area; nothing under `Sources/` is written for it. `NSArray` and
-  `NSMutableArray` reach the target through `M4/target-carries-nsarray-sources` and the listing
-  unit of this area (ADR-0055), which are judged by the goldens of these probes.
+- The area is a baseline area until its listing unit. `NSArray` and `NSMutableArray` reach the
+  target through the carrier `Foundation/NSArraySources` (ADR-0055), which puts them under
+  `Sources/Foundation/Array/` with the target test program `Arrays` (run by
+  `Sources/Foundation/Bridge/Tests/ArrayTests.swift`), and the listing unit of this area, which
+  is judged by the goldens of these probes. The carrier leaves `nashiUnimplemented` the file
+  members (they wait for Foundation/PropertyList), `init(coder:)` and `encode(with:)` (NSCoder),
+  the root class's key-value coding the key-value members send on to (Foundation/KVC), and
+  `debugDescription` (T9).
 - The documented exceptions of N1 are preconditions the pages state; an implementation traps on
   them as the pages word them (an index not below the count, a range whose end exceeds the
   count), never on the inputs of a probe (RULEBOOK R10, R64).

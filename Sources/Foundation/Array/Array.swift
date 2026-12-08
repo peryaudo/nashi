@@ -43,13 +43,6 @@ extension NSArray {
     }
 }
 
-extension NSMutableArray {
-    /// D9 for the mutable class.
-    public convenience init(objects: UnsafePointer<AnyObject>, count cnt: Int) {
-        self.init(objects: Optional(objects), count: cnt)
-    }
-}
-
 extension NSArray: Sequence {
     /// D36: the elements through fast enumeration.
     public final func makeIterator() -> NSFastEnumerationIterator {
