@@ -55,6 +55,35 @@ class LongRunTest(unittest.TestCase):
             os.kill(int(f.read()), 9)
         self.assertEqual(self.run_it("wait", "k", "30").stdout, "state=exited\nexit=killed\n")
 
+    def write_script(self, relpath, body):
+        path = os.path.join(self.repo, relpath)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as f:
+            f.write("#!/usr/bin/env bash\n" + body)
+        os.chmod(path, 0o755)
+
+    def run_in(self, subdir, *argv):
+        cwd = os.path.join(self.repo, subdir)
+        os.makedirs(cwd, exist_ok=True)
+        return subprocess.run([LONG_RUN, *argv], cwd=cwd, capture_output=True, text=True, timeout=60)
+
+    def test_a_command_as_words_and_as_one_string_give_the_same_run(self):
+        # The runners have sent the RUN: line both ways; a relative path and arguments must survive either.
+        self.write_script("harness/args", 'printf "<%s>" "$@"; echo; pwd; exit 5\n')
+        sub = ".worktrees/x"
+        words = self.run_in(sub, "start", "w", "../../harness/args", "one", "two three")
+        self.assertEqual(words.stdout, "start=ok\n")
+        line = self.run_in(sub, "start", "l", "../../harness/args one 'two three'")
+        self.assertEqual(line.stdout, "start=ok\n")
+        expected = "state=exited\nexit=5\n<one><two three>\n%s/%s\n" % (self.repo, sub)
+        self.assertEqual(self.run_in(sub, "wait", "w", "30").stdout, expected)
+        self.assertEqual(self.run_in(sub, "wait", "l", "30").stdout, expected)
+
+    def test_one_word_that_names_a_file_with_a_space_runs_that_file(self):
+        self.write_script("my tool", "echo ran $#\n")
+        self.assertEqual(self.run_it("start", "f", "./my tool").stdout, "start=ok\n")
+        self.assertEqual(self.run_it("wait", "f", "30").stdout, "state=exited\nexit=0\nran 0\n")
+
     def test_bad_requests_are_refused(self):
         self.assertEqual(self.run_it("start", "a/b", "true").returncode, 2)
         self.assertEqual(self.run_it("wait", "none").returncode, 2)
