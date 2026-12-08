@@ -564,11 +564,13 @@ module `Foundation` is Nashi's own and swift-foundation, which it exports, holds
 - Not declared: `IndexSet: ReferenceConvertible` and `IndexSet.ReferenceType`. The protocol of
   the target requires a `ReferenceType` that is an `NSObject` subclass adopting `NSCopying`, and
   the bridging protocol; both need the class `NSIndexSet`, which the target does not have and
-  which is the area `Foundation/NSIndexSet` (the item's goal excludes the bridge). Until then
+  which is the area `Foundation/NSIndexSet` (the item's goal excludes the bridge), and
+  `api-docs` holds no entry for that class, so it cannot be declared here either. Until then
   `compile_conformances_IndexSet`, which asks for `ReferenceConvertible` together with the
   other protocols, cannot build on the target (`docs/known-gaps.md`). It stays as it is (a probe
-  is never loosened); `tools/conform` judges a probe that does not compile as `build_error` of
-  that probe alone, so the area's other probes still build, and
-  `compile_conformances_IndexSet_unbridged` checks the other conformances on the target.
+  is never loosened), and since `conformance/PASSING.txt` lists it, judging the area on the
+  target would make a passing probe fail (PROMPT.md §2.3.4). The area is therefore not listed in
+  `conformance/TARGET_AREAS.txt`: its probes are still built with the official toolchain, and
+  the line is added with the conformance, once `Foundation/NSIndexSet` gives the class.
 - Every declared member is implemented, written from this memo and the goldens; nothing is
   adapted from swift-corelibs-foundation. The set is held as its maximal ranges, ascending.
