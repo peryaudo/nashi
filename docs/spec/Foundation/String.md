@@ -824,9 +824,11 @@ that would settle it:
   signed 64-bit value to the number formatter; without a locale `%u` stays the C library's
   unsigned conversion (`format_32_bit_limits`). A probe recording
   `String(format: "%u %lu", locale: Locale(identifier: "en_US"), -1 as Int32, UInt.max)` settles it.
+  Probe: `format_locale_unsigned_negative`.
 - X10. `maximumLengthOfBytes(using: .shiftJIS)` (and Windows Latin 1) is the length in UTF-16
   code units, the default of `CFStringGetMaximumSizeForEncoding` in `CFString.c`. A probe
   recording `"\u{3042}a".maximumLengthOfBytes(using: .shiftJIS)` settles it.
+  Probe: `maximumLengthOfBytes_shift_jis`.
 
 Unspecified: confirm with a probe (target declarations; probes named per item):
 
