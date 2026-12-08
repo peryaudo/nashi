@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_conformances_Formatter_Context",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9088fe89fd832b2b119fb5c76785f4854a67b61755bbe1a4a21b4d679af5f8f"
+}

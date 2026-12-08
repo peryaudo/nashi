@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateFormatter/compile_case_Formatter_Context_middleOfSentence",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd205c7642b63e68d4127ee9602ed499ef2feab3f46c11f7d5a3edf355b2d205"
+}
