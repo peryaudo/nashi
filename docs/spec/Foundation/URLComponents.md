@@ -317,6 +317,16 @@ holdout set.
   `NSStringFromClass_private_class`, `NSStringFromClass_generic_class`,
   `NSStringFromClass_NSObject_subclasses`, `NSStringFromClass_framework_classes`.
 
+- U32. Whether `description` and `debugDescription` of an `NSObject` subclass instance, which the
+  class page gives only as text of the class name and address, use the same name as
+  `NSStringFromClass(_:)` (U30) for each kind of declaration: `<module>.Name` or the mangled
+  `_Tt` name, and whether the two properties agree. Inputs: instances of a top-level class, a
+  class nested in a type, a class local to a function, a `private` class and a generic class at
+  `Int`; the module, the private hash and the address are masked. Probe:
+  `NSObject_description_class_kinds` (records `<kind>Description` and `<kind>DebugDescription`).
+  The oracle has not answered it yet; Foundation's code may not rely on the answer until a
+  golden records it.
+
 - U31. The members of `NSURLComponents` beyond `init()` and `copy(with:)` (T4). [D-ref-members]
   pairs each with the structure's member of the same name; [OSS-objc] has the object that
   `NSURLComponents()` makes (`_NSSwiftURLComponents`, A28) answer each by its held
@@ -476,9 +486,9 @@ the string `https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2F
   `port`, `query`, `scheme`, `user`, with decoded strings and the port as a number
   (`codable_json_shape`); an empty value is `{"path":""}` (`codable_json_shape_empty`).
 - A20 (U20). `URLQueryItem`: the description is `name=value`, the name alone for a `nil` value and
-  `=` for an empty name with an empty value (`URLQueryItem_description…`); the debug description
+  `=` for an empty name with an empty value (`URLQueryItem_description_nil_value`, `URLQueryItem_description_empty_strings`); the debug description
   is the same in the two cases recorded, the `nil` value and the empty strings
-  (`URLQueryItem_debug_description…`). The mirror has the children
+  (`URLQueryItem_debug_description_nil_value`, `URLQueryItem_debug_description_empty_strings`). The mirror has the children
   `name` and `value` and the style `struct` (`URLQueryItem_mirror…`). Items with the same name and
   value are equal with equal hashes; a different name or value is unequal (`URLQueryItem_equal`).
   The initializer stores text as given (`URLQueryItem_init_keeps_text_unencoded`).
@@ -589,7 +599,11 @@ No public golden records these; each stays open until a probe with the stated in
   Added: `NSURLComponents_subclass_copy_is_object_kinds` and `NSURLComponents_subclass_copy_is_value_kinds`
   record only `is` checks on the copy (the call `NSURLComponents_subclass_copy_type` shows the oracle
   completes), so the golden tells what the copy is without using its class name. `NSURLComponents_subclass_copy_null_reference`
-  keeps its place; if the oracle leaves it without a golden again, only the oracle's quarantine retires it.
+  keeps its place; if the oracle leaves it without a golden again, only the oracle's quarantine retires it
+  (`tools/conform --discard` refuses it until the list holds it). Added beside it, through calls the
+  oracle completes on the `Any` result before any cast to `AnyObject`:
+  `NSURLComponents_subclass_copy_any_kinds`, which records whether that value is an optional
+  object, an `Int`, a `String`, a `URLComponents` or an `NSURLComponents`.
   The oracle answered both: the copy is none of `NSObject`, `NSNull`, `NSURLQueryItem`,
   `NSCopying`, `NSString`, `NSNumber`, `NSURL`, `NSArray`, `NSDictionary`, `NSData` (every
   record `false` in the two goldens), besides not `Sub`, not `NSURLComponents` and not the
