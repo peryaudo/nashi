@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: Apache-2.0
+// U8: the effective range at index 2 of a plain "abcdef".
+import Foundation
+import ProbeKit
+
+/// A range of a location and a length.
+private func rg(_ location: Int, _ length: Int) -> NSRange { NSRange(location: location, length: length) }
+
+/// A range as [location, length].
+private func pair(_ range: NSRange) -> [Int] { [range.location, range.length] }
+
+func probe_Foundation_NSAttributedString_u8_plain_effective_range(_ r: Recorder) {
+    let s = NSAttributedString(string: "abcdef")
+    var got = rg(-1, -1)
+    _ = s.attributes(at: 2, effectiveRange: &got)
+    r.record("range", pair(got))
+}

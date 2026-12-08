@@ -90,8 +90,7 @@ taken; it is not evidence of what iOS answers, and no statement below rests on i
   `append(_:)`, `insert(_:at:)`, `setAttributedString(_:)`, `beginEditing()`, `endEditing()`
   [MSm]; and 12 conformances: the 10 of `NSAttributedString`, `Sendable` and `SendableMetatype`.
 
-Each entry names a compile probe under `compileProbe`; the probes themselves are the probe
-author's stage.
+Each entry names a compile probe under `compileProbe`; each such probe exists ("Probes").
 
 ### Decisions taken from the pages
 
@@ -504,6 +503,85 @@ further inputs of X3 and X4 with a small cost; each is one call on a six-charact
 No member of this area answers with one datum per point of a domain that no rule generates
 (RULEBOOK R68): there is no table of codes or names here. The nearest thing is `description`
 (U26), whose format is one rule to be found from a handful of inputs, not a table.
+
+## Boundaries and interactions of each symbol
+
+Where the three kinds of case of PROMPT.md §7.6 step 4 lie for each symbol; the names are probe
+names of `conformance/probes/Foundation/NSAttributedString/` without the `.swift`, and a bare
+item (`u27`) means every probe whose name begins with it.
+
+| Symbols | Normal | Boundary | Interaction |
+|---|---|---|---|
+| `NSAttributedString` (the class), `:NSObjectProtocol` | `c4_immutable_class`, `c5_not_nsstring` | `c1_init_string_empty` | `u23`, `u25_copy_immutable_identity` |
+| `:CustomStringConvertible`, `:CustomDebugStringConvertible` | `u26_description_plain`, `u26_debug_description_plain` | `u26_description_empty` | `u26_description_two_stretches`, `u26_description_two_keys`, `u26_description_mutable` |
+| `init(string:)` | `c1_init_string_cells`, `c1_init_string_text` | `c1_init_string_empty`, `u1_length_surrogate_pair` | `u2_nil_empty_plain` |
+| `init(string:attributes:)` | `c2_init_attributes_cells`, `c2_init_attributes_longest` | `c2_init_attributes_one_char`, `u3` | `u2` |
+| `init(attributedString:)` | `c3_init_attributed_cells` | `c3_init_attributed_empty` | `c3_init_attributed_isequal`, `u4` |
+| `init(coder:)`, `:NSCoding`, `:NSSecureCoding`, `:CVarArg` (both classes) | compile probe only: archiving is out of scope and no page gives `CVarArg` a behavior for this class | | |
+| `string` | `s1_string_ignores_attributes` | `c1_init_string_empty` | `s1_string_after_change`, `u5`, `u35_string_follows_at_once` |
+| `length` | `s2_length_ascii` | `c1_init_string_empty`, `u1_length_combining` | `s2_length_after_append`, `u1_index_unit` |
+| `attributedSubstring(from:)` | `s3_substring_middle` | `s3_substring_empty_at_end`, `s3_substring_empty_inside`, `x3_substring_beyond_empty`, `u1_substring_splits_pair` | `u6` |
+| `attributes(at:effectiveRange:)` | `a1_attributes_two_names`, `a2_range_one_add` | `a1_attributes_last_index`, `a1_attributes_index0`, `x1_attributes_at_length`, `x1_attributes_empty_index0`, `x1_attributes_index_minus1` | `u9`, `u14`, `u37`, `u34_remove_effective_range` |
+| `attribute(_:at:effectiveRange:)` | `a4_attribute_present`, `a5_range_present` | `a4_attribute_absent_index`, `x1_attribute_at_length` | `a6_walk_effective`, `u10_absent_effective_range` |
+| `attributes(at:longestEffectiveRange:in:)` | `l1_longest_clipped`, `l1_longest_dictionary` | `l1_longest_last_index`, `u13`, `x2` | `l4_walk_longest`, `u12`, `u34_remove_joins_longest` |
+| `attribute(_:at:longestEffectiveRange:in:)` | `l2_attribute_longest_present` | `l2_attribute_longest_clipped`, `l2_attribute_longest_absent_start` | `u12`, `u10_absent_longest_range`, `u11` |
+| `enumerateAttribute(_:in:options:using:)` | `e2_attribute_values` | `u16_empty_string`, `u17_enumerate_beyond_empty` | `u15`, `u19_attribute_ignores_other_names`, `u20_cut_attribute`, `e3_reverse_attribute` |
+| `enumerateAttributes(in:options:using:)` | `e1_attributes_three_stretches` | `u16_empty_range_inside`, `u17_enumerate_beyond_end`, `u17_enumerate_at_end_empty` | `e4_change_attributes_inside`, `u21`, `u18_reverse_stop_first` |
+| `isEqual(to:)`, `:Equatable`, `:Hashable` (both classes) | `q1_equal_same_content`, `u24_hash_equal_strings` | `q1_both_empty` | `u22`, `u23_double_equals`, `u24_hash_with_without_attribute` |
+| `:NSCopying`, `:NSMutableCopying` (both classes) | `u25_mutable_copy_class`, `u25_copy_mutable_class` | `u3_empty_with_attributes_mutable_copy` | `u25_copy_mutable_independent`, `u25_mutable_copy_independent` |
+| `Key`, `init(_:)`, `init(rawValue:)`, `rawValue`, `:Equatable`, `:Hashable`, `:RawRepresentable` | `k1` | `k2_raw_value_unicode`, `u38_empty_key`, `u38_normalization`, `u38_case` | `u38_init_vs_rawvalue_equal`, `u41`, `u40`, `u39` |
+| `Key:Sendable`, `Key:SendableMetatype`, the same two of `NSMutableAttributedString` and of `EnumerationOptions`, `EnumerationOptions:BitwiseCopyable` | compile probe only: no behavior beyond the conformance | | |
+| `EnumerationOptions`, `reverse`, `longestEffectiveRangeNotRequired`, `init(rawValue:)`, `rawValue`, `:OptionSet`, `:SetAlgebra`, `:ExpressibleByArrayLiteral`, `:Equatable`, `:RawRepresentable` | `o1_contains`, `o1_union` | `o1_empty`, `u30` | `e3_reverse_attributes`, `u19_not_required_attribute` |
+| `NSMutableAttributedString` (the class) | `c1_mutable_init_string_cells`, `c2_mutable_init_attributes`, `c3_mutable_init_attributed` | `u27_into_empty` | `u22_immutable_vs_mutable`, `u6_substring_class` |
+| `mutableString` | `m9_mutable_string_text` | `u35_mutable_string_set_empty` | `m9_mutable_string_append`, `m9_mutable_string_keeps_attributes`, `u35` |
+| `replaceCharacters(in:with:)` (a `String`) | `m2_replace_takes_first`, `m2_replace_outside_kept` | `u27`, `x4_replace_beyond_empty` | `u21_replace_longer`, `u3` |
+| `replaceCharacters(in:with:)` (an `NSAttributedString`) | `m7_replace_attributed` | `m7_replace_attributed_empty_range` | `u28_replace_plain_inside` |
+| `deleteCharacters(in:)` | `m6_delete_middle`, `m6_delete_first` | `m6_delete_all`, `x4_delete_at_end_empty`, `x4_delete_beyond_empty` | `u21_delete_handed_range`, `u21_delete_handed_string` |
+| `setAttributes(_:range:)` | `m3_set_replaces`, `m3_set_whole` | `m3_set_empty_dictionary`, `u31`, `u32_set_empty_range_inside`, `u32_set_empty_range_at_end` | `u22_history_set_vs_add`, `u41_attributes_one_entry`, `x4_whole_range_returns` |
+| `addAttribute(_:value:range:)` | `m4_add_one`, `m4_add_whole` | `u32_add_empty_range_inside`, `u32_add_empty_range_at_end`, `x4_add_beyond_empty` | `u33_add_overwrites`, `u33_add_keeps_other`, `u7`, `u11` |
+| `addAttributes(_:range:)` | `m4_add_dictionary` | `u33_add_empty_dictionary`, `u32_add_dictionary_empty_range`, `u32_add_dictionary_empty_range_at_end` | `e4_change_attributes_inside` (through `addAttribute`), `u33` |
+| `removeAttribute(_:range:)` | `m5_remove_middle`, `m5_remove_keeps_others` | `u32_remove_empty_range_inside`, `u32_remove_empty_range_at_end`, `u34_remove_absent_name` | `u34_remove_joins_longest`, `u25_mutable_copy_independent` |
+| `append(_:)` | `m8_append` | `u28_append_empty` | `u29_append_self`, `m8_append_longest_join`, `u28_append_plain` |
+| `insert(_:at:)` | `m8_insert_middle` | `m8_insert_at_start`, `u28_insert_at_length`, `x5_insert_minus1` | `u29_insert_self`, `u28_insert_plain_inside` |
+| `setAttributedString(_:)` | `m8_set_attributed_string` | `u28_set_empty` | `m8_set_attributed_string` (the receiver's own attributes are gone) |
+| `beginEditing()`, `endEditing()` | `m10_begin_end` | `m10_begin_end_empty`, `u36_end_without_begin` | `u36_visible_before_end`, `u36_nested` |
+
+## Probes
+
+What the probe files of the area hold; nothing here is a statement about Apple's behavior.
+
+- Public probes are in `conformance/probes/Foundation/NSAttributedString/`: the 73 compile probes
+  the `api-docs` entries name, and 252 probes of the items above. Each probe's name begins with
+  the item it observes in lower case (`c1_`, `u27_`); the enumeration probes `e3_reverse_*` also
+  observe U18 and `e3_default_joins_*` U19. By group: C (16), S (8), A (13), L (10), E (13),
+  Q (6), M (26), K (7), O (4), U (136) and X (13). Every item of "Unspecified" has at least one
+  public probe whose inputs make the answers it leaves open differ (RULEBOOK R59). Items without
+  a probe of their own: L3 (bounded by `l1_longest_last_index` and the `x2_` probes), M1 (the
+  primitives are observed through M2 and M3), M11 (no probe changes a value after setting it),
+  P1 (observed through U25), Q2 (through U23), O2 (through U30) and X6 (no Swift call can pass
+  `nil`).
+- "Ends the process": every cell of the column "Open, record which" has a probe that holds that
+  one call: `x1_attributes_at_length`, `x1_attribute_at_length`, `x1_attributes_empty_index0`,
+  `x1_attributes_index_minus1`, `x2_limit_empty_at_end`, `x2_index_at_length`,
+  `x3_substring_beyond_empty`, `x4_replace_beyond_empty`, `x4_delete_beyond_empty`,
+  `x4_add_beyond_empty`, `x4_delete_at_end_empty`, `x5_insert_minus1`, the four
+  `u32_*_at_end` probes, `u17_enumerate_beyond_end`, `u17_enumerate_at_end_empty` and
+  `u17_enumerate_beyond_empty`; so do the other calls that may end the process, `u13_` (both),
+  `u36_end_without_begin` and `u1_substring_splits_pair`. The column "Returns" is held by
+  `a1_attributes_last_index`, `l1_longest_last_index`, `s3_substring_empty_at_end`,
+  `x4_whole_range_returns`, `u28_insert_at_length` and `u17_enumerate_whole`. The cells of the
+  column "Ends the process (documented)" have no probe: the pages say each raises, and a probe
+  of one would only end the host's process; the inputs `NSNotFound` and an overflowing range
+  have none either.
+- The holdout, in `conformance/holdout/Foundation/NSAttributedString/`, holds 82 probes (20.1% of
+  407): 14 compile probes that reach a declaration in another form than its public compile
+  probe (a direct call in place of a function reference), and 68 probes of the groups C (4),
+  S (2), A (4), L (3), E (5), Q (2), M (13), K (1), O (1) and U (33). Each holdout probe has a
+  public probe that observes the same case of the same item with other inputs (RULEBOOK R60);
+  no item and no case is observed by the holdout alone, and
+  no call that may end the process is in the holdout. The holdout has no probe of A3, A5, C4,
+  C5, E4, K2, K3, S1, U2, U5, U7, U13, U14, U16, U17, U29, U39, U40 or of X1 to X5: those have
+  public probes only.
 
 ## Notes for the probe author
 
