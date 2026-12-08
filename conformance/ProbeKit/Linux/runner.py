@@ -1584,22 +1584,25 @@ class Runner:
 
     def attempt(self, staged, check=False):
         """Stages `staged`, asks for a build, and returns the stage's token, the answer of a
-        failed build (None for one that succeeded), the diagnostics by probe, and the rest.
-        With `check`, a failed build that names probes is followed by a type-check of every
-        source of the stage (type_check), and the probes it names are named as well."""
+        failed build (None for one that succeeded), the diagnostics by probe, the rest, and
+        whether a type-check ran. With `check`, a failed build that names probes is followed by
+        a type-check of every source of the stage (type_check), and the probes it names are
+        named as well."""
         token, table, rows = self.write_stage(sorted(staged, key=lambda probe: probe.id))
         answer = self.request_build()
         blamed, stray = self.blame(answer, staged, table, rows) if answer is not None else ({}, [])
+        checked = None
         if check and blamed:
             began = time.monotonic()
-            more = {identifier: detail for identifier, detail in self.type_check(answer, staged, table, rows).items() if identifier not in blamed}
+            checked = self.type_check(answer, staged, table, rows)
+            more = {identifier: detail for identifier, detail in (checked or {}).items() if identifier not in blamed}
             blamed.update(more)
             with self.budget.lock:
                 self.timing["builds"] += time.monotonic() - began
             if more:
                 # Counts only: a line of standard error names no probe (R56).
                 sys.stderr.write("conform: the type-check of the stage of build %d named %d more probes that do not compile\n" % (self.builds, len(more)))
-        return token, answer, blamed, stray
+        return token, answer, blamed, stray, checked is not None
 
     def in_stage(self, path):
         return os.path.normpath(path).startswith(self.stage + os.sep)
@@ -1645,16 +1648,16 @@ class Runner:
         command line of a failed job of the stage's module, from the build's log, with its own
         outputs and primary sources taken away, given every source of the module as primary
         sources, a share to each of as many frontends at once as the build had CPUs (those
-        tools/build gave the build of a slot, those asked for, or every one). It names
-        nothing when the log holds no such job, and nothing more when a frontend was ended."""
+        tools/build gave the build of a slot, those asked for, or every one). None when the
+        log holds no such job, so that no frontend ran; nothing when a frontend was ended."""
         job = self.stage_job(answer.get("log"))
         if job is None:
-            return {}
+            return None
         argv, sources = job
         expected = {os.path.join(self.stage, *probe.staged_parts()) for probe in staged} | {table}
         if sources is None or not expected <= set(sources):
             sys.stderr.write("conform: the failed job of build %d does not compile the sources of this stage; no type-check follows it\n" % self.builds)
-            return {}
+            return None
         base, skip = [argv[0], "-frontend", "-typecheck"], False
         for word in argv[2:]:
             if skip:
@@ -1712,13 +1715,13 @@ class Runner:
         any probe of the tree must succeed, or the failure is not theirs and ends the run; the
         probe is then the last of the shortest run of `candidates` with which the build fails.
         Returns the probe, what the build said of it, and whether that was placed in it."""
-        _, answer, blamed, bare = self.attempt(own)
+        _, answer, blamed, bare, _ = self.attempt(own)
         if answer is not None:
             raise self.outside(own, answer, blamed, bare)
         builds, fails, blamed = 0, len(candidates), {}
         while fails - builds > 1:
             middle = (builds + fails) // 2
-            _, answer, placed, found = self.attempt(candidates[:middle] + own)
+            _, answer, placed, found, _ = self.attempt(candidates[:middle] + own)
             if answer is None:
                 builds = middle
             else:
@@ -1815,10 +1818,16 @@ class Runner:
             probe.first = moved and probe.id in pending
         if moved:
             sys.stderr.write("conform: %d probes that an earlier run left out are staged first from the first build on\n" % len(ahead))
+        # The stage only loses probes from one round to the next, so a type-check of it names
+        # every probe whose error a later one could name, but for one that fails only once a
+        # probe left out no longer declares what it uses; the builds find that one and every
+        # error a type-check does not find. One type-check a build of a part, then.
+        checked = False
         while True:
             staged = [probe for probe in probes if probe.id not in excluded]
             self.left_out = counts()
-            token, answer, blamed, stray = self.attempt(staged + own, check=True)
+            token, answer, blamed, stray, ran = self.attempt(staged + own, check=not checked)
+            checked = checked or ran
             if answer is None:
                 break
             if not staged or any(probe.id in blamed for probe in own):

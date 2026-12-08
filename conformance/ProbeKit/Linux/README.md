@@ -30,7 +30,7 @@ the one in the docstring of `tools/gen-registry`, format 2; the build is asked o
 | `test_limits.py` | the same for a build that a signal or the memory limit ended ("Builds that are ended") and for a run built in parts ("Parts"), and tests of the real `harness/limited` against what those two sections say of it |
 | `test_at_once.py`, `test_same_as_serial.py`, `test_same_as_serial_filters.py` | the same for the parts built and run at once ("At once"), each run at once held to the serial run of the same tree, and for the runs of both builds at once in `tools/conform`; apart, so that the self-test runs them at once |
 | `test_shared.py` | the same for the record that the worktrees of one repository share ("Shared with other worktrees"): a fresh worktree with several hundred probes that do not compile, a probe whose source changed since the record, and the record, its directory and its lock as entries that cannot be used |
-| `test_settles.py` | the same for the type-check after a failed build ("The type-check after a failed build"): a run in parts with 1,000 probes that do not compile and a build that names about five a failed build, from nothing, after a change of the package and from the shared record, at once as serially, a failed job of few primary sources with its outputs among its arguments, and frontends that fail, are ended, or are of no source of the stage |
+| `test_settles.py` | the same for the type-check after a failed build ("The type-check after a failed build"): a run in parts with 1,000 probes that do not compile and a build that names about five a failed build, from nothing, after a change of the package and from the shared record, at once as serially, probes whose errors only the builds find with one type-check a part, a failed job of few primary sources with its outputs among its arguments, and frontends that fail, are ended, or are of no source of the stage |
 | `test_build_daemon.py` | runs the tests of tools/build itself that start no compiler (`tools/build --self-test`): the three steps of a build and its answer ("Builds that are ended"). Those that build with Nashi's compilers are run by the daemon itself, as a part of the second step of the first good build of its life |
 | `target.py` | the third step of a build: ProbeKit's core, a stage of the self-probes, and the host for the Nashi target, and the self-probes run in that host ("The Nashi target"). Started by tools/build alone |
 | `test_target.py` | tests of `target.py` against stand-ins for Nashi's compiler and for the host it writes; run by `tools/conform --selftest`, and so by `make check` |
@@ -280,7 +280,13 @@ they are placed in probes as the build's are, and every probe they name is left 
 build named, with the diagnostics of the type-check. A probe the build named keeps the build's
 diagnostics. Errors that only a later stage of the compiler finds (in SIL) are not type-check
 errors and are found by the builds as before, and so is everything the search by halving finds.
-The next build is then of what is left: it succeeds, or names what the type-check could not. A
+The next build is then of what is left: it succeeds, or names what the type-check could not.
+The type-check runs once a build of a part, after the first failed build that names probes and
+whose log gives a job of the stage (a type-check that was ended counts): from one round to the
+next the stage only loses probes, so a later type-check would name only a probe that fails once
+a probe left out no longer declares what it uses, and the builds find that one as they find the
+errors of SIL. A part with k probes whose errors only the builds find takes about k divided by
+what a failed build names more builds, and one type-check. A
 line on standard error gives the number the type-check added, and no name; its files are below
 `type-check/` of the directory of `excluded.json`.
 

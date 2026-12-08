@@ -4,8 +4,9 @@ run does", step 5): a run in parts with 1,000 probes that do not compile, whose 
 names about five of them to a failed build, as the builds of the kept branch of
 `Foundation/ValueClasses` did, settles in two builds a part from nothing, after a change of the
 package, and from the shared record, with the verdicts of a build that names every error at
-once; a failed job of few primary sources, with no file list or file map; and what a frontend
-that fails, is ended, or is of no source of the stage does.
+once; probes with an error only a later stage of the compiler finds, which the builds find
+after one type-check a part; a failed job of few primary sources, with no file list or file
+map; and what a frontend that fails, is ended, or is of no source of the stage does.
 
 Run by `tools/conform --selftest`, and so by `make check`.
 """
@@ -27,7 +28,8 @@ import test_at_once as twins  # noqa: E402
 import test_runner as stand  # noqa: E402
 
 # Stands in for swift-frontend in a type-check: every primary source that holds DOES_NOT_COMPILE
-# (or NEEDS_API without Sources/Api.swift) gets the error the stand-in build gives it, on
+# (or NEEDS_API without Sources/Api.swift) gets the error the stand-in build gives it, but for one
+# that also holds AFTER_TYPE_CHECK, whose error is one only a later stage of the compiler finds, on
 # standard error, as `-diagnostic-style llvm` writes it; the status is 1 when it gave an error.
 # It refuses (status 9) a command line that still holds what is the build's job's own, and, as
 # swift-frontend refuses outputs whose number is not that of the primary sources, one that holds an
@@ -64,6 +66,8 @@ if mode == "elsewhere":
 failed = False
 for path in primaries:
     text = open(path).read()
+    if "AFTER_TYPE_CHECK" in text:
+        continue
     if "DOES_NOT_COMPILE" in text or ("NEEDS_API" in text and not os.path.exists(os.path.join(root, "Sources", "Api.swift"))):
         sys.stderr.write("%s:2:5: error: cannot find 'missingAPI' in scope\n" % path)
         failed = True
@@ -89,10 +93,10 @@ class Settles(unittest.TestCase):
         self.home = os.path.realpath(tempfile.mkdtemp(prefix="nashi-settles-"))
         self.addCleanup(shutil.rmtree, self.home, True)
 
-    def tree(self, mode, names=NAMES, broken=BROKEN):
+    def tree(self, mode, names=NAMES, broken=BROKEN, later=()):
         tree = stand.Tree(self)
         for name in names:
-            tree.probe(name, extra="DOES_NOT_COMPILE" if name in broken else "")
+            tree.probe(name, extra="DOES_NOT_COMPILE AFTER_TYPE_CHECK" if name in later else "DOES_NOT_COMPILE" if name in broken else "")
         tree.write("frontend", FRONTEND)
         os.chmod(tree.path("frontend"), 0o755)
         tree.mode("gateway", mode)
@@ -192,6 +196,36 @@ class Settles(unittest.TestCase):
         if frontend_mode:
             tree.mode("frontend", frontend_mode)
         return tree, names, broken
+
+    def test_probes_only_the_build_names_are_found_by_the_builds_after_one_type_check_a_part(self):
+        # Two parts of 60 probes; in each, 20 do not compile, 8 of them with an error that only a
+        # later stage of the compiler finds. The stand-in build names 2 a failed build.
+        names = ["Mod/%s/p%02d" % (area, index) for area in AREAS[:2] for index in range(60)]
+        broken = [name for position, name in enumerate(names) if position % 3 == 0]
+        later = broken[1::5] + broken[2::5]
+        tree = self.tree("waves 2 frontend", names=names, broken=broken, later=later)
+        made = tree.new_runner()
+        made.part_probes = 60
+        printed = io.StringIO()
+        with contextlib.redirect_stderr(printed):
+            made.run().close()
+        printed = printed.getvalue()
+        self.assertEqual(len(later), 16)
+        self.assertEqual(sorted(name for name in names if tree.document(name).get("status") == "build_error"), sorted(broken))
+        # One type-check a part, after its first failed build; its count of CPUs of frontends each.
+        checks = re.findall(r"^conform: the type-check of the stage of build (\d+) named (\d+) more probes that do not compile$", printed, re.M)
+        self.assertEqual(len(checks), 2)
+        calls = self.frontend_calls(tree)
+        first = words(calls[0][calls[0].index("-filelist") + 1])
+        last = words(calls[-1][calls[-1].index("-filelist") + 1])
+        count = min(len(os.sched_getaffinity(0)), len(first))
+        self.assertEqual(len(calls), count + min(len(os.sched_getaffinity(0)), len(last)))
+        # Two good probes lie between any two that do not compile, so a failed build names one.
+        # Of a part, the first build names one that a type-check finds, the type-check the other
+        # 11 of those, and one failed build each the 8 with a later error; then one build succeeds.
+        self.assertEqual([int(more) for _, more in checks], [11, 11])
+        self.assertEqual(made.builds, 2 * (1 + 8 + 1))
+        self.assertEqual([int(build) for build, _ in checks], [1, 11])
 
     def test_a_frontend_that_ends_with_another_status_ends_the_run_and_its_output_is_kept(self):
         tree, _, _ = self.small("status 2")
