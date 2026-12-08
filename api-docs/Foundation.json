@@ -43981,6 +43981,890 @@
       "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring",
       "area": "Foundation/NSAttributedString",
       "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_conforms_sendablemetatype"
+    },
+    {
+      "name": "PropertyListSerialization",
+      "kind": "class",
+      "declaration": "class PropertyListSerialization",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_type_PropertyListSerialization"
+    },
+    {
+      "name": "PropertyListSerialization:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension PropertyListSerialization : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_conforms_cvararg"
+    },
+    {
+      "name": "PropertyListSerialization:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension PropertyListSerialization : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_conforms_customdebugstringconvertible"
+    },
+    {
+      "name": "PropertyListSerialization:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension PropertyListSerialization : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_conforms_customstringconvertible"
+    },
+    {
+      "name": "PropertyListSerialization:Equatable",
+      "kind": "conformance",
+      "declaration": "extension PropertyListSerialization : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_conforms_equatable"
+    },
+    {
+      "name": "PropertyListSerialization:Hashable",
+      "kind": "conformance",
+      "declaration": "extension PropertyListSerialization : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_conforms_hashable"
+    },
+    {
+      "name": "PropertyListSerialization:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension PropertyListSerialization : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_conforms_nsobjectprotocol"
+    },
+    {
+      "name": "PropertyListSerialization.data(fromPropertyList:format:options:)",
+      "kind": "method",
+      "declaration": "class func data(fromPropertyList plist: Any, format: PropertyListSerialization.PropertyListFormat, options opt: PropertyListSerialization.WriteOptions) throws -> Data",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/data(frompropertylist:format:options:)",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_data_fromPropertyList"
+    },
+    {
+      "name": "PropertyListSerialization.writePropertyList(_:to:format:options:error:)",
+      "kind": "method",
+      "declaration": "class func writePropertyList(_ plist: Any, to stream: OutputStream, format: PropertyListSerialization.PropertyListFormat, options opt: PropertyListSerialization.WriteOptions, error: NSErrorPointer) -> Int",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/writepropertylist(_:to:format:options:error:)",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_writePropertyList_to_stream"
+    },
+    {
+      "name": "PropertyListSerialization.propertyList(from:options:format:)",
+      "kind": "method",
+      "declaration": "class func propertyList(from data: Data, options opt: PropertyListSerialization.ReadOptions = [], format: UnsafeMutablePointer<PropertyListSerialization.PropertyListFormat>?) throws -> Any",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/propertylist(from:options:format:)",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_propertyList_from_data"
+    },
+    {
+      "name": "PropertyListSerialization.propertyList(with:options:format:)",
+      "kind": "method",
+      "declaration": "class func propertyList(with stream: InputStream, options opt: PropertyListSerialization.ReadOptions = [], format: UnsafeMutablePointer<PropertyListSerialization.PropertyListFormat>?) throws -> Any",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/propertylist(with:options:format:)",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_propertyList_with_stream"
+    },
+    {
+      "name": "PropertyListSerialization.propertyList(_:isValidFor:)",
+      "kind": "method",
+      "declaration": "class func propertyList(_ plist: Any, isValidFor format: PropertyListSerialization.PropertyListFormat) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/propertylist(_:isvalidfor:)",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_propertyList_isValidFor"
+    },
+    {
+      "name": "PropertyListSerialization.dataFromPropertyList(_:format:errorDescription:)",
+      "kind": "method",
+      "declaration": "class func dataFromPropertyList(_ plist: Any, format: PropertyListSerialization.PropertyListFormat, errorDescription errorString: UnsafeMutablePointer<NSString?>?) -> Data?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/datafrompropertylist(_:format:errordescription:)",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_dataFromPropertyList_errorDescription"
+    },
+    {
+      "name": "PropertyListSerialization.propertyListFromData(_:mutabilityOption:format:errorDescription:)",
+      "kind": "method",
+      "declaration": "class func propertyListFromData(_ data: Data, mutabilityOption opt: PropertyListSerialization.MutabilityOptions = [], format: UnsafeMutablePointer<PropertyListSerialization.PropertyListFormat>?, errorDescription errorString: UnsafeMutablePointer<NSString?>?) -> Any?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/propertylistfromdata(_:mutabilityoption:format:errordescription:)",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_propertyListFromData_errorDescription"
+    },
+    {
+      "name": "PropertyListSerialization.WriteOptions",
+      "kind": "typealias",
+      "declaration": "typealias WriteOptions = Int",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/writeoptions",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_type_WriteOptions"
+    },
+    {
+      "name": "PropertyListSerialization.ReadOptions",
+      "kind": "typealias",
+      "declaration": "typealias ReadOptions = PropertyListSerialization.MutabilityOptions",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/readoptions",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_type_ReadOptions"
+    },
+    {
+      "name": "PropertyListSerialization.MutabilityOptions",
+      "kind": "struct",
+      "declaration": "struct MutabilityOptions",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/mutabilityoptions",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_type_MutabilityOptions"
+    },
+    {
+      "name": "PropertyListSerialization.MutabilityOptions:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension PropertyListSerialization.MutabilityOptions : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/mutabilityoptions",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_MutabilityOptions_conforms_bitwisecopyable"
+    },
+    {
+      "name": "PropertyListSerialization.MutabilityOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension PropertyListSerialization.MutabilityOptions : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/mutabilityoptions",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_MutabilityOptions_conforms_equatable"
+    },
+    {
+      "name": "PropertyListSerialization.MutabilityOptions:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension PropertyListSerialization.MutabilityOptions : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/mutabilityoptions",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_MutabilityOptions_conforms_expressiblebyarrayliteral"
+    },
+    {
+      "name": "PropertyListSerialization.MutabilityOptions:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension PropertyListSerialization.MutabilityOptions : OptionSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/mutabilityoptions",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_MutabilityOptions_conforms_optionset"
+    },
+    {
+      "name": "PropertyListSerialization.MutabilityOptions:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension PropertyListSerialization.MutabilityOptions : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/mutabilityoptions",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_MutabilityOptions_conforms_rawrepresentable"
+    },
+    {
+      "name": "PropertyListSerialization.MutabilityOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension PropertyListSerialization.MutabilityOptions : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/mutabilityoptions",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_MutabilityOptions_conforms_sendable"
+    },
+    {
+      "name": "PropertyListSerialization.MutabilityOptions:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension PropertyListSerialization.MutabilityOptions : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/mutabilityoptions",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_MutabilityOptions_conforms_sendablemetatype"
+    },
+    {
+      "name": "PropertyListSerialization.MutabilityOptions:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension PropertyListSerialization.MutabilityOptions : SetAlgebra",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/mutabilityoptions",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_MutabilityOptions_conforms_setalgebra"
+    },
+    {
+      "name": "PropertyListSerialization.MutabilityOptions.mutableContainers",
+      "kind": "property",
+      "declaration": "static var mutableContainers: PropertyListSerialization.MutabilityOptions { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/mutabilityoptions/mutablecontainers",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_MutabilityOptions_mutableContainers"
+    },
+    {
+      "name": "PropertyListSerialization.MutabilityOptions.mutableContainersAndLeaves",
+      "kind": "property",
+      "declaration": "static var mutableContainersAndLeaves: PropertyListSerialization.MutabilityOptions { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/mutabilityoptions/mutablecontainersandleaves",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_MutabilityOptions_mutableContainersAndLeaves"
+    },
+    {
+      "name": "PropertyListSerialization.MutabilityOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/mutabilityoptions/init(rawvalue:)",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_MutabilityOptions_init_rawValue"
+    },
+    {
+      "name": "PropertyListSerialization.MutabilityOptions.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_MutabilityOptions_rawValue"
+    },
+    {
+      "name": "PropertyListSerialization.PropertyListFormat",
+      "kind": "enum",
+      "declaration": "enum PropertyListFormat",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/propertylistformat",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_type_PropertyListFormat"
+    },
+    {
+      "name": "PropertyListSerialization.PropertyListFormat:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension PropertyListSerialization.PropertyListFormat : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/propertylistformat",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_PropertyListFormat_conforms_bitwisecopyable"
+    },
+    {
+      "name": "PropertyListSerialization.PropertyListFormat:Equatable",
+      "kind": "conformance",
+      "declaration": "extension PropertyListSerialization.PropertyListFormat : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/propertylistformat",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_PropertyListFormat_conforms_equatable"
+    },
+    {
+      "name": "PropertyListSerialization.PropertyListFormat:Hashable",
+      "kind": "conformance",
+      "declaration": "extension PropertyListSerialization.PropertyListFormat : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/propertylistformat",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_PropertyListFormat_conforms_hashable"
+    },
+    {
+      "name": "PropertyListSerialization.PropertyListFormat:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension PropertyListSerialization.PropertyListFormat : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/propertylistformat",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_PropertyListFormat_conforms_rawrepresentable"
+    },
+    {
+      "name": "PropertyListSerialization.PropertyListFormat:Sendable",
+      "kind": "conformance",
+      "declaration": "extension PropertyListSerialization.PropertyListFormat : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/propertylistformat",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_PropertyListFormat_conforms_sendable"
+    },
+    {
+      "name": "PropertyListSerialization.PropertyListFormat:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension PropertyListSerialization.PropertyListFormat : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/propertylistformat",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_PropertyListFormat_conforms_sendablemetatype"
+    },
+    {
+      "name": "PropertyListSerialization.PropertyListFormat.openStep",
+      "kind": "case",
+      "declaration": "case openStep",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/propertylistformat/openstep",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_PropertyListFormat_openStep"
+    },
+    {
+      "name": "PropertyListSerialization.PropertyListFormat.xml",
+      "kind": "case",
+      "declaration": "case xml",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/propertylistformat/xml",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_PropertyListFormat_xml"
+    },
+    {
+      "name": "PropertyListSerialization.PropertyListFormat.binary",
+      "kind": "case",
+      "declaration": "case binary",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/propertylistformat/binary",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_PropertyListFormat_binary"
+    },
+    {
+      "name": "PropertyListSerialization.PropertyListFormat.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/propertylistserialization/propertylistformat/init(rawvalue:)",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_PropertyListFormat_init_rawValue"
+    },
+    {
+      "name": "PropertyListSerialization.PropertyListFormat.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_PropertyListFormat_rawValue"
+    },
+    {
+      "name": "NSPropertyListReadCorruptError",
+      "kind": "property",
+      "declaration": "var NSPropertyListReadCorruptError: Int { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspropertylistreadcorrupterror-swift.var",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_constant_NSPropertyListReadCorruptError"
+    },
+    {
+      "name": "NSPropertyListReadUnknownVersionError",
+      "kind": "property",
+      "declaration": "var NSPropertyListReadUnknownVersionError: Int { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspropertylistreadunknownversionerror-swift.var",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_constant_NSPropertyListReadUnknownVersionError"
+    },
+    {
+      "name": "NSPropertyListReadStreamError",
+      "kind": "property",
+      "declaration": "var NSPropertyListReadStreamError: Int { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspropertylistreadstreamerror-swift.var",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_constant_NSPropertyListReadStreamError"
+    },
+    {
+      "name": "NSPropertyListWriteStreamError",
+      "kind": "property",
+      "declaration": "var NSPropertyListWriteStreamError: Int { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspropertylistwritestreamerror-swift.var",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_constant_NSPropertyListWriteStreamError"
+    },
+    {
+      "name": "NSPropertyListWriteInvalidError",
+      "kind": "property",
+      "declaration": "var NSPropertyListWriteInvalidError: Int { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspropertylistwriteinvaliderror-swift.var",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_constant_NSPropertyListWriteInvalidError"
+    },
+    {
+      "name": "NSPropertyListErrorMinimum",
+      "kind": "property",
+      "declaration": "var NSPropertyListErrorMinimum: Int { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspropertylisterrorminimum-swift.var",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_constant_NSPropertyListErrorMinimum"
+    },
+    {
+      "name": "NSPropertyListErrorMaximum",
+      "kind": "property",
+      "declaration": "var NSPropertyListErrorMaximum: Int { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nspropertylisterrormaximum-swift.var",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_constant_NSPropertyListErrorMaximum"
     }
   ]
 }
