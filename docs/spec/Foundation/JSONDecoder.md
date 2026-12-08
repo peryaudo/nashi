@@ -200,8 +200,8 @@ neither declares nor extends.
 ## What Nashi implements
 
 Since 2026-12-08 (ADR-0089) the area is listed in `conformance/TARGET_AREAS.txt` and judged
-on the target. It has 462 public probes, each with a golden of the oracle except the new `userInfo_after_assumesTopLevelDictionary`, which waits for the oracle; `make conform
-FILTER=Foundation/JSONDecoder` reports which pass.
+on the target. It has 470 public probes, each with a golden of the oracle; `make conform
+FILTER=Foundation/JSONDecoder` reports which pass (470 of 470 on 2026-12-08).
 
 - Since ADR-0091, `JSONDecoder` is [SF]'s class: the four strategies, `userInfo`, `allowsJSON5`
   and `assumesTopLevelDictionary` are its own options, read once when a decode starts, so a
@@ -301,8 +301,14 @@ FILTER=Foundation/JSONDecoder` reports which pass.
     `date_formatted_day_past_month_end_gregorian` (days 30 and 31 of 30-day months, 02-29 and
     02-30 in leap and common years), `_day_32_gregorian`, `_day_zero_gregorian`,
     `_day_past_month_end_hebrew`, `_day_past_month_end_chinese` and
-    `_day_past_month_end_two_digit_year` (`yy`, years 49, 50, 99); their goldens decide the
-    bounds.
+    `_day_past_month_end_two_digit_year` (`yy`, years 49, 50, 99). Their goldens confirm the
+    bound: Gregorian `2001-04-31` is 1 May (988675200), `2001-02-29`, `-30`, `-31` are 1, 2 and
+    3 March (983404800, 983491200, 983577600), `2000-02-30` is 1 March 2000 (951868800), and
+    day 32 of every month and day 0 are `dataCorrupted` at `[Index 0]`; Hebrew `5780-04-30` is
+    accepted (1580083200) and `-31`, `-32`, `-00` are refused; Chinese `40-02-29` and `-30`
+    are accepted and `-31`, `-32`, `-00` refused; under `yy`, `50-04-31`, `49-04-31`,
+    `99-04-31` are 1 May 1950, 2049 and 1999, and `50-04-32`, `50-04-00` are refused. So the
+    bound is the most days a month of the calendar has (31, 30, 30), as Nashi does.
   [CF]'s ambiguous-year strategy is a CoreFoundation
   property `DateFormatter` does not expose; its default leaves the parse as it is, which is all
   Nashi does.
@@ -867,7 +873,12 @@ answer. Those of the underlying error, of `Decimal` and of the empty string are 
   `decode_invalid_json_underlying_error_position` (`[1 2]`, `[1, 2`, `}`, `{"a" 1}`, `[1,]`) and
   `decode_empty_data_underlying_error_userinfo` record, per input, the domain, code, sorted
   user-info keys and the values under `NSDebugDescription` and `NSJSONSerializationErrorIndex`
-  (or "none"), so the goldens settle whether the index key and the text appear.
+  (or "none"). The goldens: every one is `NSCocoaErrorDomain`, 3840; `[1 2]`, `}` and
+  `{"a" 1}` carry both keys, the index 3, 0 and 5, and the texts "Unexpected character '2' in
+  array around line 1, column 4.", "Unexpected character '}' around line 1, column 1." and
+  "Unexpected character '1' in object around line 1, column 6."; `[1, 2` and no bytes carry
+  only `NSDebugDescription`, "Unexpected end of file"; `[1,]` decodes. This is [SFS]'s
+  framework build: the index only where the scanner knows a position.
 - Whether the underlying error is present for every input that is not valid JSON, or only where
   the scanner reports a position: `decode_empty_data_underlying_error` (no bytes),
   `decode_lone_close_brace_underlying_error` (`}`), and `decode_invalid_utf8_underlying_error`
@@ -909,12 +920,10 @@ defaults of the machine (PROMPT.md §7.1), which rules out a probe of these:
 - The nesting depth at which decoding fails or the process ends.
 - Using one decoder from several threads at once, which `Sendable` permits.
 - `formatted(_:)` with a formatter left at its default locale, calendar, or time zone.
-- The text of the underlying error of a `dataCorrupted` context; only whether there is one is
-  recorded.
 
 ## Probes
 
-567 probes: 462 public and 105 holdout (18.5%). Each of the 35 entries has one compile probe
+575 probes: 470 public and 105 holdout (18.3%). Each of the 35 entries has one compile probe
 (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). `init()`, the
 three `decode` methods, the seven properties, and the fourteen cases each have at least three
 behavior probes (normal, boundary, interaction); the class entry, the four enumeration entries,
