@@ -663,7 +663,7 @@ Conformances of the class (no member pages under [DF])
 
 ## Probes
 
-589 probes: 485 public and 104 holdout (17.7%). Every entry of `api-docs` for the area names one
+590 probes: 486 public and 104 holdout (17.6%). Every entry of `api-docs` for the area names one
 of the 77 public compile probes (`compile_*`, PROMPT.md §7.5 item 2) under `compileProbe`: one
 per member, case, type, and class conformance, and one per enumeration for its conformances. A
 property's compile probe binds a `ReferenceWritableKeyPath` of the documented value type, which
@@ -812,7 +812,10 @@ Oracle answers the implementation uses, each with the public probe that records 
   (`doesRelativeDateFormatting_distant_date_with_dateFormat`,
   `doesRelativeDateFormatting_set_before_dateFormat`). This contradicts CFDateFormatter.c,
   where a format assigned after the flag is used.
-- Assigning `nil` to `twoDigitStartDate`: the golden of `twoDigitStartDate_set_nil_then_year_50` tells whether the default (1950) applies again; `twoDigitStartDate_set_nil` records only the read-back and a parse of `76-02-14`, which does not separate the two readings.
+- Assigning `nil` to `twoDigitStartDate` gives the default again: after 1976-01-06 and then
+  `nil`, the property reads non-nil and `50-02-14` parses as 14 February 1950
+  (`twoDigitStartDate_set_nil_then_year_50`); `twoDigitStartDate_set_nil` records the same
+  read-back and a parse of `76-02-14`, which alone does not separate the two readings.
 - Answers of the goldens of `Foundation/JSONEncoder` and `Foundation/JSONDecoder`, whose
   `formatted(_:)` strategies call this class: `string(from:)` rounds to the nearest
   millisecond with a tie toward +infinity after adding the 1970 offset in seconds, so that
@@ -859,7 +862,7 @@ Not probed (R62):
   flag, and one that sets the format, the flag, then `false`, each recording the text, settle
   them.
 
-Gaps on Linux (`make conform FILTER=Foundation/DateFormatter` on 2026-12-08: 473 of 485 public
+Gaps on Linux (`make conform FILTER=Foundation/DateFormatter` on 2026-12-08: 474 of 486 public
 probes pass): the six `coding_round_trip_*` probes need `NSKeyedArchiver` and
 `NSKeyedUnarchiver` (Foundation/NSCodingSources), and six of the seven `getObjectValue_*` probes
 that name `NSDate` read its `timeIntervalSinceReferenceDate`, which the target's `NSDate` does
