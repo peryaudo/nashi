@@ -965,6 +965,14 @@ With the default zone set to `Asia/Tokyo` (see "Means of observation").
   width and sign of the year, the calendar used before 1582.
 - S5. Extremes: 1e18, -1e18, `Double.greatestFiniteMagnitude`, NaN, +infinity: the text,
   open. May end the process.
+  Answer (the `s5_extreme_` goldens): all five answer the empty string. S4 shows text at 1e12
+  (`33689-09-27 01:46:40 +0000`) and at -1e11, so the bound at which `description` stops
+  printing a date lies in (1e12, 1e18) on the positive side and (-1e18, -1e11) on the
+  negative side. The public probes `s5_bound_1e13` to `s5_bound_1e17`, `s5_bound_6e16`,
+  `s5_bound_7e16` (2^31 years is about 6.8e16 seconds, the bound if the year is held in 32
+  bits) and `s5_bound_minus_1e12` to `s5_bound_minus_1e17`, `s5_bound_minus_6e16`,
+  `s5_bound_minus_7e16`, each alone, bracket it by a decade (the oracle has not yet run them;
+  their goldens give the answer). Which value inside the final bracket is not probed (N13).
 - S6. `debugDescription`, `String(describing:)` and `"\(d)"` of the interval 0: equal to
   `description`, or not.
 - S7. `description(with:)` with `Locale(identifier: "en_US")`, `"fr_FR"` and `"ja_JP"` for
@@ -1161,6 +1169,10 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   that would settle it: the intervals 0.99955 and 0.99945, each alone; 0.99955 prints the
   second 1 when the unit is at least 0.9 milliseconds, 0.99945 prints the second 0 when it is
   below 1.1 milliseconds.
+
+- N13. The exact interval at which `NSDate.description` turns from text to the empty string
+  (S5), within the bracket the `s5_bound_` goldens leave once the oracle has run: inputs
+  halving that bracket, each alone, settle it.
 
 ## Ended the process
 
