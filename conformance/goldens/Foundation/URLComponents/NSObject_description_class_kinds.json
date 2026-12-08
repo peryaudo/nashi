@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/URLComponents/NSObject_description_class_kinds",
+  "records": [
+    {
+      "key": "topDescription",
+      "kind": "value",
+      "value": "<<module>.URLComponentsDescTop: 0x<address>>"
+    },
+    {
+      "key": "topDebugDescription",
+      "kind": "value",
+      "value": "<<module>.URLComponentsDescTop: 0x<address>>"
+    },
+    {
+      "key": "nestedDescription",
+      "kind": "value",
+      "value": "<_TtCC<mangledModule>22URLComponentsDescOuter6Nested: 0x<address>>"
+    },
+    {
+      "key": "nestedDebugDescription",
+      "kind": "value",
+      "value": "<_TtCC<mangledModule>22URLComponentsDescOuter6Nested: 0x<address>>"
+    },
+    {
+      "key": "localDescription",
+      "kind": "value",
+      "value": "<_TtCF<mangledModule>63probe_Foundation_URLComponents_NSObject_description_class_kindsFC8ProbeKit8RecorderT_L_5Local: 0x<address>>"
+    },
+    {
+      "key": "localDebugDescription",
+      "kind": "value",
+      "value": "<_TtCF<mangledModule>63probe_Foundation_URLComponents_NSObject_description_class_kindsFC8ProbeKit8RecorderT_L_5Local: 0x<address>>"
+    },
+    {
+      "key": "privateDescription",
+      "kind": "value",
+      "value": "<_TtC<mangledModule>P33_<hash>24URLComponentsDescPrivate: 0x<address>>"
+    },
+    {
+      "key": "privateDebugDescription",
+      "kind": "value",
+      "value": "<_TtC<mangledModule>P33_<hash>24URLComponentsDescPrivate: 0x<address>>"
+    },
+    {
+      "key": "genericDescription",
+      "kind": "value",
+      "value": "<_TtGC<mangledModule>24URLComponentsDescGenericSi_: 0x<address>>"
+    },
+    {
+      "key": "genericDebugDescription",
+      "kind": "value",
+      "value": "<_TtGC<mangledModule>24URLComponentsDescGenericSi_: 0x<address>>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50759e918bdaea706f1d1ed871b47ecafa5bdc5e82f44d262ea233613caaab67"
+}

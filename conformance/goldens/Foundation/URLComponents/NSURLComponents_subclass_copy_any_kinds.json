@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_subclass_copy_any_kinds",
+  "records": [
+    {
+      "key": "isOptionalObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isInt",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isString",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isURLComponentsValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isNSURLComponents",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c64fa7b0cf974496b6fd2cbd051c9c5bec1697e8a5c09ae74ecdb2ec0bd1a235"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLComponents/NSObject_description_class_kinds_beside",
+  "records": [
+    {
+      "key": "deepDescription",
+      "kind": "value",
+      "value": "<_TtCOV<mangledModule>24URLComponentsHoldDescBox5Inner4Deep: 0x<address>>"
+    },
+    {
+      "key": "deepDebugDescription",
+      "kind": "value",
+      "value": "<_TtCOV<mangledModule>24URLComponentsHoldDescBox5Inner4Deep: 0x<address>>"
+    },
+    {
+      "key": "pairDescription",
+      "kind": "value",
+      "value": "<_TtGC<mangledModule>25URLComponentsHoldDescPairSSGSaSi__: 0x<address>>"
+    },
+    {
+      "key": "pairDebugDescription",
+      "kind": "value",
+      "value": "<_TtGC<mangledModule>25URLComponentsHoldDescPairSSGSaSi__: 0x<address>>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e976ddede91a5190ae38e00a198bfed1aa6ecc8036cdbc9acda40368b3083f2"
+}
