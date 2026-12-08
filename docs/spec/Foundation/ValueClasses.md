@@ -1104,10 +1104,11 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   (D39's undefined case): neither can be written in a Swift probe without ending the process
   or leaving the public API.
 - N11. The compression members and SensorKit members ("Not in this area").
-- N12. The unit to which `NSDate.description` rounds before it cuts to the second (S3): the
-  goldens bound it between 2 microseconds and 1.2 milliseconds. Inputs that would settle it:
-  the intervals 0.9996, 0.99996 and 0.999996, each alone; the second each prints tells whether
-  the unit is at least 0.8 milliseconds, 80 microseconds and 8 microseconds.
+- N12. The unit to which `NSDate.description` rounds before it cuts to the second (S3) is
+  settled by the public probes `s3_fraction_0_9996`, `s3_fraction_0_99996` and
+  `s3_fraction_0_999996`, each alone: the second each prints tells whether the unit is at
+  least 0.8 milliseconds, 80 microseconds and 8 microseconds. Their goldens come from the
+  oracle's next run; the unit is read from them, and until then it is not stated here.
 
 ## Ended the process
 
@@ -1174,8 +1175,13 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   (an unapplied reference, a key path, an option-set literal, an existential metatype), and 130
   probes of the groups K (1), C (8), G (18), Q (8), H (7), M (14), E (13), F (13), O (3),
   T (18), S (9), B (13), R (2) and X (3). Each holdout probe has a public probe that observes the
-  same case of the same item with other inputs (RULEBOOK R60); no item and no case is observed by
-  the holdout alone, and no call marked "May end the process" is in the holdout. The holdout has
+  same case of the same item with other inputs (RULEBOOK R60), as the files show: S7 has
+  public probes for en_US, fr_FR and ja_JP at morning, afternoon, noon and midnight times and
+  in other months and weekdays; F has public probes for `.withoutOverwriting` into a missing
+  directory, mapped reads of a missing file, a missing file in a missing directory, and a
+  protection option alone, combined with `.atomic` and into a missing directory; the mutable
+  receiver has public probes of G5 and G13 without stop, of B7 and of S8. No item and no case
+  is observed by the holdout alone, and no call marked "May end the process" is in the holdout. The holdout has
   a probe in every group but not of every item: C2, C6, E8, F2, F11, G11, K7, K8, K9, K10, O1,
   O2, R1, S5, S9, S10, T2 and X3 have public probes only.
 - Built on Linux with the official toolchain's Foundation before the oracle ran (a type check
